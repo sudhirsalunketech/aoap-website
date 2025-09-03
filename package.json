@@ -1,18 +1,37 @@
 {
-  "name": "demo",
-  "version": "0.0.0",
-  "private": "true",
-  "main": "server.js",
+  "name": "aoap-webportal",
+  "version": "0.1.0",
+  "private": true,
   "scripts": {
-    "test": "mocha --exit tests/*",
-    "start": "node server.js"
-  },
-  "license": "MIT",
-  "devDependencies": {
-    "mocha": "^10.2.0",
-    "supertest": "^6.3.4"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
   },
   "dependencies": {
-    "express": "^4.18.2"
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.542.0",
+    "next": "15.5.2",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "sass": "^1.92.0",
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }
