@@ -1,4 +1,24 @@
 {
+  "Auth": {
+    "login": "Iniciar sesión",
+    "register": "Registrarse",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "submit": "Enviar",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "noAccount": "¿No tienes cuenta?",
+    "goToLogin": "Ir a Iniciar sesión",
+    "goToRegister": "Registrarse",
+    "errors": {
+      "required": "Este campo es obligatorio",
+      "email": "Correo electrónico inválido",
+      "passwordMin": "La contraseña debe tener al menos 6 caracteres",
+      "passwordMismatch": "Las contraseñas no coinciden"
+    }
+  },
   "HomePage": {
     "title": "¡Hola mundo!",
     "tagline": "Bienvenido a AOAP.",

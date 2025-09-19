@@ -1,0 +1,85 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Link } from "@/i18n/navigation";
+
+type LoginValues = {
+  email: string;
+  password: string;
+};
+
+export default function LoginPage() {
+  const t = useTranslations("Auth");
+
+  const Schema = z.object({
+    email: z.string().min(1, t("errors.required")).email(t("errors.email")),
+    password: z.string().min(6, t("errors.passwordMin")),
+  });
+
+  const form = useForm<LoginValues>({
+    resolver: zodResolver(Schema),
+    defaultValues: { email: "", password: "" },
+  });
+
+  const onSubmit = (values: LoginValues) => {
+    console.log("Login submit:", values);
+  };
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = form;
+
+  return (
+    <div className="mx-auto max-w-md p-6">
+      <h1 className="text-2xl font-semibold mb-6">{t("login")}</h1>
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div>
+          <label className="block mb-1">{t("email")}</label>
+          <input
+            type="email"
+            {...register("email")}
+            className="w-full border rounded px-3 py-2"
+          />
+          {errors.email && (
+            <p className="text-sm text-red-600 mt-1">{errors.email.message}</p>
+          )}
+        </div>
+
+        <div>
+          <label className="block mb-1">{t("password")}</label>
+          <input
+            type="password"
+            {...register("password")}
+            className="w-full border rounded px-3 py-2"
+          />
+          {errors.password && (
+            <p className="text-sm text-red-600 mt-1">
+              {errors.password.message}
+            </p>
+          )}
+        </div>
+
+        <button
+          disabled={isSubmitting}
+          type="submit"
+          className="w-full rounded bg-blue-600 text-white py-2 font-medium disabled:opacity-60"
+        >
+          {t("submit")}
+        </button>
+      </form>
+
+      <p className="text-sm text-gray-600 mt-4">
+        {t("noAccount")}{" "}
+        <Link href="/register" className="underline">
+          {t("goToRegister")}
+        </Link>
+      </p>
+    </div>
+  );
+}

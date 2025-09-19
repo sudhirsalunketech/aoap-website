@@ -1,4 +1,24 @@
 {
+  "Auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "submit": "Submit",
+    "haveAccount": "Already have an account?",
+    "noAccount": "Don’t have an account?",
+    "goToLogin": "Go to Login",
+    "goToRegister": "Register",
+    "errors": {
+      "required": "This field is required",
+      "email": "Invalid email address",
+      "passwordMin": "Password must be at least 6 characters",
+      "passwordMismatch": "Passwords do not match"
+    }
+  },
   "HomePage": {
     "title": "Hello world!",
     "tagline": "Welcome to AOAP.",
