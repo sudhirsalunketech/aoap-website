@@ -1,4 +1,3 @@
-// src/app/[locale]/layout.tsx
 import { ReactNode } from "react";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { hasLocale } from "next-intl";
@@ -16,14 +15,15 @@ export function generateStaticParams() {
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
-  const { locale } = await params;
+  const { locale } = await params; // 👈 just use params directly
 
   if (!hasLocale(routing.locales, locale)) notFound();
 
   setRequestLocale(locale);
+
+  // ✅ This loads the correct JSON based on active locale
   const messages = await getMessages();
 
-  // ✅ Pass locale explicitly
   return (
     <LocaleProvider locale={locale} messages={messages}>
       {children}

@@ -1,6 +1,8 @@
 {
   "HomePage": {
-    "title": "Hello world!"
+    "title": "Hello world!",
+    "tagline": "Welcome to AOAP.",
+    "cta": "Get started"
   },
   "LocaleSwitcher": {
     "label": "Language"

@@ -1,4 +1,3 @@
-// src/app/[locale]/locale-provider.tsx
 "use client";
 
 import { NextIntlClientProvider } from "next-intl";
@@ -9,7 +8,7 @@ export default function LocaleProvider({
   children,
 }: {
   locale: string;
-  messages: Record<string, any>;
+  messages: Record<string, string>;
   children: React.ReactNode;
 }) {
   return (
