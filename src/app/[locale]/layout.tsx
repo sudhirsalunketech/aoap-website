@@ -21,7 +21,6 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
 
-  // ✅ This loads the correct JSON based on active locale
   const messages = await getMessages();
 
   return (

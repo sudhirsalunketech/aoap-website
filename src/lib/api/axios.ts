@@ -1,12 +1,12 @@
 import axios from "axios";
 
-const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000/api",
+const axiosAPI = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api",
   timeout: 10000, // 10s timeout
 });
 
 // Request interceptor → attach token if exists
-api.interceptors.request.use(
+axiosAPI.interceptors.request.use(
   (config) => {
     const token =
       typeof window !== "undefined" ? localStorage.getItem("token") : null;
@@ -19,7 +19,7 @@ api.interceptors.request.use(
 );
 
 // Response interceptor → unwrap data or handle errors globally
-api.interceptors.response.use(
+axiosAPI.interceptors.response.use(
   (response) => response.data,
   (error) => {
     if (error.response?.status === 401) {
@@ -29,4 +29,4 @@ api.interceptors.response.use(
   }
 );
 
-export default api;
+export default axiosAPI;

@@ -28,6 +28,11 @@ export default function LoginPage() {
     console.log("Login submit:", values);
   };
 
+  const onGoogleSignIn = () => {
+    const url = "http://localhost:3000/en"; // where to land after login
+    window.location.href = `http://localhost:9191/api/auth/google?url=${encodeURIComponent(url)}`;
+  };
+
   const {
     register,
     handleSubmit,
@@ -71,6 +76,14 @@ export default function LoginPage() {
           className="w-full rounded bg-blue-600 text-white py-2 font-medium disabled:opacity-60"
         >
           {t("submit")}
+        </button>
+        <button
+          disabled={isSubmitting}
+          type="button"
+          onClick={onGoogleSignIn}
+          className="w-full rounded bg-red-600 text-white py-2 font-medium disabled:opacity-60"
+        >
+          {t("googleLogin")}
         </button>
       </form>
 
