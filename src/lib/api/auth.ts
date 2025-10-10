@@ -5,8 +5,10 @@ export const registerNewUser = (payload: object) => {
 };
 
 export const loginUser = (payload: object) => {
-  console.log("🚀 ~ payload:", payload);
-  return axiosAPI.post("/guest/signin", payload);
+  return axiosAPI.post(
+    `/guest/signin?redirect=${encodeURIComponent("http://localhost:3000/en/callback")}`,
+    payload
+  );
 };
 
 export const fetchUserProfile = () => {
