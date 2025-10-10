@@ -33,8 +33,9 @@ export default function LoginPage() {
 
   const onSubmit = async (values: LoginValues) => {
     try {
-      await loginUser(values);
-      router.push(`/${locale}`);
+      const response = await loginUser(values);
+      console.log("Login response:", response.redirectUrl);
+      router.push(response.redirectUrl);
     } catch (error) {
       console.error("Registration error:", error);
     }
