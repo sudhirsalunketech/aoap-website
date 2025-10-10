@@ -5,6 +5,10 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
+
+import { loginUser } from "@/lib/api/auth";
 
 type LoginValues = {
   email: string;
@@ -13,6 +17,9 @@ type LoginValues = {
 
 export default function LoginPage() {
   const t = useTranslations("Auth");
+
+  const router = useRouter();
+  const locale = useLocale();
 
   const Schema = z.object({
     email: z.string().min(1, t("errors.required")).email(t("errors.email")),
@@ -24,13 +31,18 @@ export default function LoginPage() {
     defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit = (values: LoginValues) => {
-    console.log("Login submit:", values);
+  const onSubmit = async (values: LoginValues) => {
+    try {
+      await loginUser(values);
+      router.push(`/${locale}`);
+    } catch (error) {
+      console.error("Registration error:", error);
+    }
   };
 
   const onGoogleSignIn = () => {
-    const url = "http://localhost:3000/en"; // where to land after login
-    window.location.href = `http://localhost:9191/api/auth/google?url=${encodeURIComponent(url)}`;
+    const url = "http://localhost:3000/en/callback"; // where to land after login
+    window.location.href = `http://localhost:9191/api/auth/google/callback?url=${encodeURIComponent(url)}`;
   };
 
   const {

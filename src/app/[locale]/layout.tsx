@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import LocaleProvider from "./locale-provider";
+import AuthBootstrap from "./AuthBootstrap";
 
 type Props = {
   children: ReactNode;
@@ -25,6 +26,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <LocaleProvider locale={locale} messages={messages}>
+      <AuthBootstrap />
       {children}
     </LocaleProvider>
   );

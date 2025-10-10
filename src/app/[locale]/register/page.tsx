@@ -25,7 +25,7 @@ export default function RegisterPage() {
     defaultValues: {
       firstName: "",
       lastName: "",
-      gender: "male", // start empty, force user to pick
+      gender: "M", // start empty, force user to pick
       dob: undefined, // will coerce into Date
       email: "",
       mobile: "",
@@ -45,7 +45,7 @@ export default function RegisterPage() {
     console.log("Register submit:", values);
     const payload: Omit<RegisterFormValues, "confirmPassword"> =
       deepClone(values);
-
+    delete payload.confirmPassword;
     try {
       await registerNewUser(payload);
       router.push(`/${locale}/login`);
@@ -91,9 +91,9 @@ export default function RegisterPage() {
             className="w-full border rounded px-3 py-2"
           >
             <option value="">{t("selectGenderPlaceholder")}</option>
-            <option value="male">{t("genderMale")}</option>
-            <option value="female">{t("genderFemale")}</option>
-            <option value="other">{t("genderOther")}</option>
+            <option value="M">{t("genderMale")}</option>
+            <option value="F">{t("genderFemale")}</option>
+            <option value="Other">{t("genderOther")}</option>
           </select>
           {errors.gender && (
             <p className="text-sm text-red-600">{errors.gender.message}</p>

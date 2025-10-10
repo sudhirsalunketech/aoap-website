@@ -1,8 +1,14 @@
 import axiosAPI from "./axios";
 
-import { RegisterFormValues } from "@/types";
-export const registerNewUser = (
-  payload: Omit<RegisterFormValues, "confirmPassword">
-) => {
-  return axiosAPI.post("/auth/signup", payload);
+export const registerNewUser = (payload: object) => {
+  return axiosAPI.post("/guest/signup", payload);
+};
+
+export const loginUser = (payload: object) => {
+  console.log("🚀 ~ payload:", payload);
+  return axiosAPI.post("/guest/signin", payload);
+};
+
+export const fetchUserProfile = () => {
+  return axiosAPI.get("/guest/getProfile");
 };
