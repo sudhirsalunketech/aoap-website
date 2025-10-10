@@ -11,7 +11,7 @@ export const RegisterFormSchema = z
     lastName: z.string().min(1, "Last name is required"),
 
     // @ts-expect-error: zodResolver type mismatch with RegisterFormSchema, but works as intended
-    gender: z.enum(["male", "female", "other"], {
+    gender: z.enum(["MALE", "FEMALE", "OTHER"], {
       required_error: "Gender is required",
     }),
 

@@ -25,7 +25,7 @@ export default function RegisterPage() {
     defaultValues: {
       firstName: "",
       lastName: "",
-      gender: "M", // start empty, force user to pick
+      gender: "MALE", // start empty, force user to pick
       dob: undefined, // will coerce into Date
       email: "",
       mobile: "",
@@ -91,9 +91,9 @@ export default function RegisterPage() {
             className="w-full border rounded px-3 py-2"
           >
             <option value="">{t("selectGenderPlaceholder")}</option>
-            <option value="M">{t("genderMale")}</option>
-            <option value="F">{t("genderFemale")}</option>
-            <option value="Other">{t("genderOther")}</option>
+            <option value="MALE">{t("genderMale")}</option>
+            <option value="FEMALE">{t("genderFemale")}</option>
+            <option value="OTHER">{t("genderOther")}</option>
           </select>
           {errors.gender && (
             <p className="text-sm text-red-600">{errors.gender.message}</p>

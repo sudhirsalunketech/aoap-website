@@ -88,7 +88,7 @@ export default function LoginPage() {
           type="submit"
           className="w-full rounded bg-blue-600 text-white py-2 font-medium disabled:opacity-60"
         >
-          {t("submit")}
+          Sign In
         </button>
         <button
           disabled={isSubmitting}
