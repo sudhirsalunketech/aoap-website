@@ -30,6 +30,18 @@
       "invalidPhone": "Número de teléfono inválido"
     }
   },
+  "Sidebar": {
+    "dateSample": "OCT 15th",
+    "weekdaySample": "MIÉ",
+    "weatherTempSample": "82°F",
+    "weatherPartial": "Parcial",
+    "weatherClouds": "Nubes",
+    "events": "EVENTOS '25",
+    "waiver": "EXENCIÓN",
+    "maps": "MAPAS",
+    "contact": "CONTACTO",
+    "faqs": "FAQS"
+  },
   "HomePage": {
     "title": "¡Hola mundo!",
     "tagline": "Bienvenido a AOAP.",

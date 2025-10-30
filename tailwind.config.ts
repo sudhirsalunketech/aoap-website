@@ -8,6 +8,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        syne: ['var(--font-syne)'],
+      },
       colors: {
         primary: {
           DEFAULT: "#1d4ed8", // blue-700
@@ -27,8 +30,9 @@ const config: Config = {
         lg: "16px",
       },
       fontFamily: {
-        sans: ["Arial", "Helvetica", "sans-serif"],
+        sans: ["Poppins", "system-ui", "sans-serif"],
         mono: ["Menlo", "Monaco", "monospace"],
+        syne: ['var(--font-syne)'],
       },
     },
   },

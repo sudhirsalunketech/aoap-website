@@ -43,9 +43,7 @@ export default function RegisterPage() {
 
   const onSubmit = async (values: RegisterFormValues) => {
     console.log("Register submit:", values);
-    const payload: Omit<RegisterFormValues, "confirmPassword"> =
-      deepClone(values);
-    delete payload.confirmPassword;
+    const { confirmPassword, ...payload } = values;
     try {
       await registerNewUser(payload);
       router.push(`/${locale}/login`);
