@@ -8,9 +8,6 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      fontFamily: {
-        syne: ['var(--font-syne)'],
-      },
       colors: {
         primary: {
           DEFAULT: "#1d4ed8", // blue-700

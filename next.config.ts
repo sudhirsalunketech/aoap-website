@@ -1,7 +1,23 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import path from "path";
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  // Set the tracing root to the monorepo root to avoid incorrect root inference
+  outputFileTracingRoot: path.resolve(__dirname, ".."),
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "plus.unsplash.com",
+      },
+    ],
+  },
+};
 const withNextIntl = createNextIntlPlugin();
 
 export default withNextIntl(nextConfig);
