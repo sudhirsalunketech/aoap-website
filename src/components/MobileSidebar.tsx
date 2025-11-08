@@ -1,16 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
 import {
-  X,
-  ChevronDown,
-  Phone,
-  MapPin,
   Calendar,
+  ChevronDown,
   FileText,
   HelpCircle,
+  MapPin,
+  Phone,
+  X,
 } from "lucide-react";
+import Image from "next/image";
+import React, { useState } from "react";
+import CTAButton from "./ui/CTAButton";
 
 type MobileSidebarProps = {
   isOpen: boolean;
@@ -47,17 +48,11 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           className="flex items-center justify-between px-4 py-4"
           style={{ backgroundColor: "#785845" }}
         >
-          {/* Hamburger/Close Button */}
-          <button
-            onClick={onClose}
-            className="text-white p-2"
-            aria-label="Close menu"
-          >
-            <X className="w-6 h-6" />
-          </button>
+          {/* Spacer for alignment */}
+          <div className="w-10" />
 
           {/* Logo - Centered */}
-          <div className="flex-1 flex justify-center">
+          <div className="flex flex-1 justify-center">
             <Image
               src="/AOA-icon-white-text-transparent.png"
               alt="America's Outdoor Adventure Park"
@@ -69,8 +64,14 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             />
           </div>
 
-          {/* Spacer for alignment */}
-          <div className="w-10" />
+          {/* Close Button */}
+          <button
+            onClick={onClose}
+            className="p-2 text-white"
+            aria-label="Close menu"
+          >
+            <X className="h-6 w-6" />
+          </button>
         </header>
 
         {/* Main Content Area - Light Beige */}
@@ -207,21 +208,20 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           </nav>
 
           {/* Book My Experience Button */}
-          <button
-            className="w-full mt-8 px-6 py-4 rounded-lg text-white font-semibold flex items-center justify-center gap-2"
-            style={{ backgroundColor: "#EB8912" }}
-          >
-            <span>Book My Experience</span>
-            {/* ATV/Buggy Icon */}
-            <svg className="w-5 h-5" fill="white" viewBox="0 0 24 24">
-              <path d="M19 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-1.5-2c.8 0 1.5-.7 1.5-1.5S19.3 5 18.5 5 17 5.7 17 6.5 17.7 8 18.5 8zm-2.5-2c.8 0 1.5-.7 1.5-1.5S16.8 3 16 3s-1.5.7-1.5 1.5S15.2 6 16 6zm-2.5-2c.8 0 1.5-.7 1.5-1.5S14.3 1 13.5 1 12 1.7 12 2.5 12.7 4 13.5 4zM10 4c.8 0 1.5-.7 1.5-1.5S10.8 1 10 1 8.5 1.7 8.5 2.5 9.2 4 10 4zm-2.5 2c.8 0 1.5-.7 1.5-1.5S8.3 3 7.5 3 6 3.7 6 4.5 6.7 6 7.5 6zm-2.5 2c.8 0 1.5-.7 1.5-1.5S5.8 5 5 5 3.5 5.7 3.5 6.5 4.2 8 5 8z" />
-            </svg>
-          </button>
+          <div className="mt-8 flex justify-center">
+            <CTAButton
+              text="Book My Experience"
+              bgColor="#EB8912"
+              isMobile
+              icon={null}
+              className="w-[150px] justify-center"
+            />
+          </div>
         </div>
 
         {/* Announcement Bar - Dark Gray */}
         <div
-          className="px-4 py-3 flex items-center gap-2 overflow-x-auto"
+          className="flex items-center gap-2 overflow-hidden px-4 py-3"
           style={{ backgroundColor: "#494745" }}
         >
           {/* Megaphone Icon */}
@@ -235,40 +235,57 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           />
 
           {/* Scrolling Announcements */}
-          <div className="flex items-center gap-2 text-white text-xs whitespace-nowrap">
-            <span>All ATV Trails Open</span>
-            <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-              <circle
-                cx="12"
-                cy="12"
-                r="10"
-                fill="none"
-                stroke="white"
-                strokeWidth="1"
-              />
-              <path
-                d="M8 12l4-3 4 3"
-                fill="white"
-                transform="rotate(90 12 12)"
-              />
-            </svg>
-            <span>Lazy River Open</span>
-            <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-              <circle
-                cx="12"
-                cy="12"
-                r="10"
-                fill="none"
-                stroke="white"
-                strokeWidth="1"
-              />
-              <path
-                d="M8 12l4-3 4 3"
-                fill="white"
-                transform="rotate(90 12 12)"
-              />
-            </svg>
-            <span>Cabins 70% Booked</span>
+          <div className="relative flex-1 overflow-hidden">
+            <div className="flex items-center gap-4 text-white text-xs whitespace-nowrap animate-marquee">
+              <span>All ATV Trails Open</span>
+              <svg className="h-3 w-3" fill="white" viewBox="0 0 24 24">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M8 12l4-3 4 3"
+                  fill="white"
+                  transform="rotate(90 12 12)"
+                />
+              </svg>
+              <span>Lazy River Open</span>
+              <svg className="h-3 w-3" fill="white" viewBox="0 0 24 24">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M8 12l4-3 4 3"
+                  fill="white"
+                  transform="rotate(90 12 12)"
+                />
+              </svg>
+              <span>Cabins 70% Booked</span>
+              <svg className="h-3 w-3" fill="white" viewBox="0 0 24 24">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M8 12l4-3 4 3"
+                  fill="white"
+                  transform="rotate(90 12 12)"
+                />
+              </svg>
+            </div>
           </div>
         </div>
 

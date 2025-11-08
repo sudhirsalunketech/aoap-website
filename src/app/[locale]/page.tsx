@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import Sidebar from "@/components/Sidebar";
 import MobileSidebar from "@/components/MobileSidebar";
-import Image from "next/image";
-import GearheadExperience from "@/components/ui/GearheadExperience";
-import NewsletterSection from "@/components/ui/NewsletterSection";
-import Footer from "@/components/ui/Footer";
+import Sidebar from "@/components/Sidebar";
 import CTAButton from "@/components/ui/CTAButton";
+import Footer from "@/components/ui/Footer";
+import GearheadExperience from "@/components/ui/GearheadExperience";
+import MainNavBar from "@/components/ui/MainNavBar";
+import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
+import Image from "next/image";
+import React, { useMemo, useState } from "react";
 
 /**
  * AOAP – Wireframe – Homepage – Compressed
@@ -121,7 +122,7 @@ export default function AoapHomepageCompressed() {
           </div>
         )}
         {/* Booking Widget - centered below navbar */}
-        <section className={`sticky ${isMobile ? "top-0" : "top-22"} z-30`}>
+        <section className={`sticky ${isMobile ? "top-16" : "top-22"} z-30`}>
           <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
             <div
               className={`mt-1 shadow flex items-center justify-between mx-auto ${isMobile ? "p-2 gap-1" : ""}`}
@@ -237,7 +238,9 @@ export default function AoapHomepageCompressed() {
         </section>
         {/* Hero Banner — video with navbar inside */}
         <section
-          className={`relative h-screen min-h-[700px] w-full overflow-hidden ${isMobile ? "-mt-6" : "-mt-16"}`}
+          className={`relative h-screen min-h-[700px] w-full overflow-hidden ${
+            isMobile ? "-mt-12" : "-mt-16"
+          }`}
         >
           {/* Video background - Desktop */}
           <video
@@ -261,147 +264,37 @@ export default function AoapHomepageCompressed() {
           />
 
           {/* Navbar/Header over video */}
-          <header className="relative z-20">
-            <div
-              className={`max-w-[1200px] ${isMobile ? "mx-auto px-4" : "ml-1 sm:ml- lg:ml-6 px-2 sm:px-4 lg:px-6"} h-16 flex items-center ${isMobile ? "justify-between" : "gap-8"}`}
-            >
-              {/* Logo */}
-              <a href="#" className="flex items-center gap-9 -ml-1">
-                <Image
-                  src="/AOA-icon-white-text-transparent.png"
-                  alt="AOAP Logo"
-                  width={210}
-                  height={96}
-                  className={`${isMobile ? "h-8" : "h-12"} w-auto -ml-2`}
-                  priority
-                  quality={100}
-                />
-                <span className="sr-only">AOAP Home</span>
-              </a>
-              {/* Nav - hidden on mobile */}
-              <nav
-                className={`${isMobile ? "hidden" : "hidden md:flex"} items-center`}
-                style={{ gap: "40px" }}
-              >
-                {[
-                  "Stays",
-                  "Amenities",
-                  "Adventure",
-                  "Group Bookings",
-                  "More",
-                ].map((label) => (
-                  <a
-                    key={label}
-                    href="#"
-                    className="text-white flex items-center gap-1"
-                    style={{
-                      fontFamily: "Poppins",
-                      fontSize: "11px",
-                      fontWeight: 400,
-                      lineHeight: "18px",
-                    }}
-                  >
-                    {label}
-                    <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-                      <path d="M7 10l5 5 5-5z" />
-                    </svg>
-                  </a>
-                ))}
-              </nav>
-              <div
-                className={`${isMobile ? "flex" : "ml-auto flex"} items-center ${isMobile ? "gap-2" : "gap-4"}`}
-                style={{ fontSize: 14 }}
-              >
-                {/* Search Icon */}
-
-                {/* Login Section - hidden on mobile */}
-                {!isMobile && (
-                  <button
-                    className="flex items-center gap-2 text-white"
-                    style={{
-                      fontFamily: "Poppins",
-                      fontSize: "11px",
-                      lineHeight: "18px",
-                    }}
-                  >
-                    <Image
-                      src="/person.svg"
-                      alt="Login icon"
-                      width={20}
-                      height={20}
-                      className="w-5 h-5"
-                      unoptimized
-                    />
-                    <span style={{ fontWeight: 400 }}>LOGIN</span>
-                  </button>
-                )}
-                {/* Book My Experience Button */}
-                <CTAButton
-                  text={bookingCTAConfig.text}
-                  bgColor={bookingCTAConfig.bgColor}
-                  isMobile={isMobile}
-                />
-
-                {/* Language Selector - hidden on mobile */}
-                {!isMobile && (
-                  <button
-                    className="flex items-center gap-1 text-white"
-                    style={{
-                      fontFamily: "Poppins",
-                      fontSize: "11px",
-                      fontWeight: 400,
-                      lineHeight: "18px",
-                    }}
-                  >
-                    <span>EN</span>
-                    <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-                      <path d="M7 10l5 5 5-5z" />
-                    </svg>
-                  </button>
-                )}
-                {/* Mobile Menu Button */}
-                {isMobile && (
-                  <button
-                    onClick={() => setIsMobileMenuOpen(true)}
-                    className="text-white"
-                    aria-label="Open menu"
-                  >
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M4 6h16M4 12h16M4 18h16"
-                      />
-                    </svg>
-                  </button>
-                )}
-              </div>
-            </div>
-          </header>
+          <MainNavBar
+            isMobile={isMobile}
+            bookingCTAConfig={bookingCTAConfig}
+            onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+          />
 
           {/* Copy, positioned over the video */}
           <div
-            className={`absolute ${isMobile ? "left-4 top-20" : "left-6 top-6 sm:left-10 sm:top-50"} ${isMobile ? "max-w-[90%]" : "max-w-[520px]"} text-white z-10`}
+            className={`absolute ${
+              isMobile
+                ? "left-1/2 top-1/2 w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
+                : "left-6 top-6 sm:left-10 sm:top-50 max-w-[520px]"
+            } text-white z-10`}
           >
             <p
-              className={`${isMobile ? "text-xs" : "text-sm"} opacity-90 font-syne`}
+              className={`${isMobile ? "text-sm" : "text-sm"} opacity-90 font-syne`}
             >
               Adventure Awaits. All-Inclusive. All Fun.
             </p>
             <h1
-              className={`mt-2 ${isMobile ? "text-xl" : "text-2xl sm:text-4xl"} font-semibold leading-tight font-syne`}
+              className={`mt-3 ${
+                isMobile ? "text-3xl leading-tight" : "text-2xl sm:text-4xl"
+              } font-semibold font-syne`}
             >
               Stay 2 Nights, Get <br />
               <span className="inline-block">the 3rd Night FREE</span>
             </h1>
             <p
-              className={`mt-2 ${isMobile ? "text-xs" : "text-sm sm:text-base"} opacity-90 font-syne`}
+              className={`mt-3 ${
+                isMobile ? "text-sm" : "text-sm sm:text-base"
+              } opacity-90 font-syne`}
             >
               Limited-time offer, don't miss your chance to book.
             </p>
@@ -411,6 +304,7 @@ export default function AoapHomepageCompressed() {
               textColor="#1F1F1F"
               iconBackgroundColor="#F5A039"
               isMobile={isMobile}
+              className={isMobile ? "mt-4" : undefined}
             />
           </div>
         </section>
