@@ -11,7 +11,10 @@ type MobileSidebarProps = {
 
 export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const [expandedStays, setExpandedStays] = useState(false);
-  const [expandedResort, setExpandedResort] = useState(false);
+  const [expandedAmenities, setExpandedAmenities] = useState(false);
+  const [expandedAdventure, setExpandedAdventure] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState(false);
+  const [expandedMore, setExpandedMore] = useState(false);
 
   return (
     <>
@@ -64,7 +67,6 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         <div className="flex-1 px-6 py-8" style={{ backgroundColor: '#F5F5F0' }}>
           {/* Navigation Links */}
           <nav className="space-y-6">
-            {/* Stays - Expandable */}
             <div>
               <button
                 onClick={() => setExpandedStays(!expandedStays)}
@@ -84,38 +86,78 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               )}
             </div>
 
-            {/* Rentals */}
-            <a
-              href="#"
-              className="block text-gray-900 text-lg font-medium py-2"
-            >
-              Rentals
-            </a>
-
-            {/* Food & Beverage */}
-            <a
-              href="#"
-              className="block text-gray-900 text-lg font-medium py-2"
-            >
-              Food & Beverage
-            </a>
-
-            {/* The Resort - Expandable */}
             <div>
               <button
-                onClick={() => setExpandedResort(!expandedResort)}
+                onClick={() => setExpandedAmenities(!expandedAmenities)}
                 className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
               >
-                <span>The Resort</span>
+                <span>Amenities</span>
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedResort ? 'rotate-180' : ''}`}
+                  className={`w-5 h-5 transition-transform ${expandedAmenities ? 'rotate-180' : ''}`}
                 />
               </button>
-              {expandedResort && (
+              {expandedAmenities && (
                 <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">About Us</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">Amenities</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">Directions</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">Pools & Water Park</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">Dining Options</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">Spa & Wellness</a>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <button
+                onClick={() => setExpandedAdventure(!expandedAdventure)}
+                className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
+              >
+                <span>Adventure</span>
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${expandedAdventure ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {expandedAdventure && (
+                <div className="pl-4 mt-2 space-y-2">
+                  <a href="#" className="block text-gray-700 text-base py-1">Trail Rides</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">Zipline Course</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">ATV Rentals</a>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <button
+                onClick={() => setExpandedGroups(!expandedGroups)}
+                className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
+              >
+                <span>Group Bookings</span>
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${expandedGroups ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {expandedGroups && (
+                <div className="pl-4 mt-2 space-y-2">
+                  <a href="#" className="block text-gray-700 text-base py-1">Corporate Retreats</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">Family Reunions</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">School Trips</a>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <button
+                onClick={() => setExpandedMore(!expandedMore)}
+                className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
+              >
+                <span>More</span>
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${expandedMore ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {expandedMore && (
+                <div className="pl-4 mt-2 space-y-2">
+                  <a href="#" className="block text-gray-700 text-base py-1">Events Calendar</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">FAQs</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">Gift Cards</a>
                 </div>
               )}
             </div>
@@ -137,7 +179,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         {/* Announcement Bar - Dark Gray */}
         <div
           className="px-4 py-3 flex items-center gap-2 overflow-x-auto"
-          style={{ backgroundColor: '#2D2C2A' }}
+          style={{ backgroundColor: '#494745' }}
         >
           {/* Megaphone Icon */}
           <Image

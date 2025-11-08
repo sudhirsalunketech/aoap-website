@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import MobileSidebar from "@/components/MobileSidebar";
 import Image from "next/image";
 import GearheadExperience from "@/components/ui/GearheadExperience";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import Footer from "@/components/ui/Footer";
+import CTAButton from "@/components/ui/CTAButton";
 import { useMobile } from "@/hooks/useMobile";
 
 /**
@@ -18,6 +19,14 @@ import { useMobile } from "@/hooks/useMobile";
 export default function AoapHomepageCompressed() {
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const bookingCTAConfig = useMemo(
+    () => ({
+      text: isMobile ? "Book" : "Book My Experience",
+      bgColor: "#F5A039",
+    }),
+    [isMobile]
+  );
 
   // Prevent body scroll when sidebar is open
   React.useEffect(() => {
@@ -41,14 +50,14 @@ export default function AoapHomepageCompressed() {
       
       {/* Desktop Sidebar - hidden on mobile */}
       {!isMobile && (
-        <div className="flex flex-col" style={{backgroundColor: '#2D2C2A'}}>
+        <div className="flex flex-col" style={{backgroundColor: '#494745'}}>
           <Sidebar />
         </div>
       )}
       <main className="flex-1 flex flex-col">
       {/* Top Announcement Bar */}
         {!isMobile && (
-          <div className="text-white" style={{backgroundColor: '#2D2C2A', width: '100%'}}>
+          <div className="text-white" style={{backgroundColor: '#494745', width: '100%'}}>
             <div className={`px-4 sm:px-6 lg:px-8 flex items-center ${isMobile ? 'justify-start overflow-x-auto gap-2' : 'justify-center gap-4'} h-9`} style={{fontSize: 9}}>
               {/* Megaphone Icon */}
               <Image
@@ -141,7 +150,7 @@ export default function AoapHomepageCompressed() {
       </section>
 
       {/* Hero Banner — video with navbar inside */}
-      <section className={`relative h-[700px] overflow-hidden ${isMobile ? '-mt-6' : '-mt-16'}`}>
+      <section className={`relative h-screen min-h-[700px] w-full overflow-hidden ${isMobile ? '-mt-6' : '-mt-16'}`}>
         {/* Video background - Desktop */}
         <video
           className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 hidden md:block"
@@ -179,67 +188,53 @@ export default function AoapHomepageCompressed() {
             </a>
             {/* Nav - hidden on mobile */}
             <nav className={`${isMobile ? 'hidden' : 'hidden md:flex'} items-center`} style={{gap: '40px'}}>
-              <a href="#" className="text-white flex items-center gap-1" style={{fontFamily: 'Poppins', fontSize: '11px', fontWeight: 400, lineHeight: '18px'}}>
-                Experiences
-                <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </a>
-              <a href="#" className="text-white flex items-center gap-1" style={{fontFamily: 'Poppins', fontSize: '11px', fontWeight: 400, lineHeight: '18px'}}>
-                Stays
-                <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </a>
-              <a href="#" className="text-white" style={{fontFamily: 'Poppins', fontSize: '11px', fontWeight: 400, lineHeight: '18px'}}>
-                Rentals
-              </a>
-              <a href="#" className="text-white" style={{fontFamily: 'Poppins', fontSize: '11px', fontWeight: 400, lineHeight: '18px'}}>
-                Food & Beverage
-              </a>
-              <a href="#" className="text-white flex items-center gap-1" style={{fontFamily: 'Poppins', fontSize: '11px', fontWeight: 400, lineHeight: '18px'}}>
-                The Resort
-                <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </a>
+              {[
+                'Stays',
+                'Amenities',
+                'Adventure',
+                'Group Bookings',
+                'More',
+              ].map((label) => (
+                <a
+                  key={label}
+                  href="#"
+                  className="text-white flex items-center gap-1"
+                  style={{ fontFamily: 'Poppins', fontSize: '11px', fontWeight: 400, lineHeight: '18px' }}
+                >
+                  {label}
+                  <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
+                    <path d="M7 10l5 5 5-5z" />
+                  </svg>
+                </a>
+              ))}
             </nav>
             <div className={`${isMobile ? 'flex' : 'ml-auto flex'} items-center ${isMobile ? 'gap-2' : 'gap-4'}`} style={{fontSize: 14}}>
               {/* Search Icon */}
-              <button className="text-white">
-                <svg className={`${isMobile ? 'w-4 h-4' : 'w-5 h-5'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
+              
               {/* Login Section - hidden on mobile */}
               {!isMobile && (
-                <button className="flex items-center gap-2 text-white">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg>
-                  <span style={{fontFamily: 'Poppins', fontSize: '10px'}}>LOGIN</span>
+                <button className="flex items-center gap-2 text-white" style={{fontFamily: 'Poppins', fontSize: '11px', lineHeight: '18px'}}>
+                  <Image
+                    src="/person.svg"
+                    alt="Login icon"
+                    width={20}
+                    height={20}
+                    className="w-5 h-5"
+                    unoptimized
+                  />
+                  <span style={{fontWeight: 400}}>LOGIN</span>
                 </button>
               )}
               {/* Book My Experience Button */}
-              <button
-                className={`flex items-center gap-2 rounded-full ${isMobile ? 'px-2.5 py-1' : 'px-4 py-1'} text-white`}
-                style={{ backgroundColor: '#EB8912', fontFamily: 'Poppins', fontSize: isMobile ? '9px' : '11px', fontWeight: 600 }}
-              >
-                {isMobile ? 'Book' : 'Book My Experience'}
-                <span className={`inline-flex items-center justify-center bg-white rounded-full ${isMobile ? 'w-5 h-5' : 'w-7 h-7'}`}>
-                  <Image
-                    src="/car.svg"
-                    alt="Car icon"
-                    width={isMobile ? 12 : 16}
-                    height={isMobile ? 12 : 16}
-                    className={`${isMobile ? 'w-3 h-3' : 'w-4 h-4'}`}
-                    unoptimized
-                  />
-                </span>
-              </button>
+              <CTAButton
+                text={bookingCTAConfig.text}
+                bgColor={bookingCTAConfig.bgColor}
+                isMobile={isMobile}
+              />
+          
               {/* Language Selector - hidden on mobile */}
               {!isMobile && (
-                <button className="flex items-center gap-1 text-white" style={{fontFamily: 'Poppins', fontSize: '13px'}}>
+                <button className="flex items-center gap-1 text-white" style={{fontFamily: 'Poppins', fontSize: '11px', fontWeight: 400, lineHeight: '18px'}}>
                   <span>EN</span>
                   <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
                     <path d="M7 10l5 5 5-5z" />
@@ -269,28 +264,18 @@ export default function AoapHomepageCompressed() {
             Stay 2 Nights, Get <br />
             <span className="inline-block">
               the 3rd Night FREE
-              <div className={`-mt-1 ${isMobile ? 'w-32' : 'w-48 sm:w-64'}`}>
-                <Image
-                  src="/image.png"
-                  alt="Orange brush stroke decoration"
-                  width={300}
-                  height={50}
-                  className="w-full h-auto"
-                />
-              </div>
             </span>
           </h1>
-          <p className={`mt-2 ${isMobile ? 'text-xs' : 'text-sm sm:text-base'} opacity-90 font-syne`}>Limited-time offer, don't miss your chance to book.</p>
-          <button className={`mt-4 rounded-full bg-white ${isMobile ? 'px-3 py-1' : 'px-4 py-1'} ${isMobile ? 'text-sm' : 'text-base'} font-semibold text-gray-900 flex items-center gap-3`}>
-            
-            
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full" style={{ backgroundColor: '#EB8912' }}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 5l7 7-7 7" transform="translate(2, 0)" />
-              </svg>
-            </span>
-          </button>
+          <p className={`mt-2 ${isMobile ? 'text-xs' : 'text-sm sm:text-base'} opacity-90 font-syne`}>
+            Limited-time offer, don't miss your chance to book.
+          </p>
+          <CTAButton
+            text={isMobile ? 'Book' : 'Book Now'}
+            bgColor="#ffffff"
+            textColor="#1F1F1F"
+            iconBackgroundColor="#F5A039"
+            isMobile={isMobile}
+          />
         </div>
   </section>
 
