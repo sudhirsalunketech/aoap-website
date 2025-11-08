@@ -12,8 +12,8 @@ export default function LocaleProvider({
   children: React.ReactNode;
 }) {
   return (
-    <NextIntlClientProvider 
-      locale={locale} 
+    <NextIntlClientProvider
+      locale={locale}
       messages={messages}
       timeZone="America/New_York"
     >

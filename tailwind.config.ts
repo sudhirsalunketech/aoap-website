@@ -29,7 +29,7 @@ const config: Config = {
       fontFamily: {
         sans: ["Poppins", "system-ui", "sans-serif"],
         mono: ["Menlo", "Monaco", "monospace"],
-        syne: ['var(--font-syne)'],
+        syne: ["var(--font-syne)"],
       },
     },
   },

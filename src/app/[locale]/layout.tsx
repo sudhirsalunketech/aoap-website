@@ -8,9 +8,9 @@ import LocaleProvider from "./locale-provider";
 import AuthBootstrap from "./AuthBootstrap";
 
 const syne = Syne({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-syne',
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-syne",
 });
 
 type Props = {

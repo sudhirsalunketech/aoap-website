@@ -25,8 +25,8 @@ export function useMobile() {
  */
 export function useTablet() {
   const [hasMounted, setHasMounted] = useState(false);
-  const isTablet = useMediaQuery({ 
-    query: "(min-width: 769px) and (max-width: 1024px)" 
+  const isTablet = useMediaQuery({
+    query: "(min-width: 769px) and (max-width: 1024px)",
   });
 
   useEffect(() => {
@@ -50,4 +50,3 @@ export function useDesktop() {
 
   return hasMounted && isDesktop;
 }
-

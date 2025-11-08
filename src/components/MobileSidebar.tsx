@@ -2,7 +2,15 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { X, ChevronDown, Phone, MapPin, Calendar, FileText, HelpCircle } from "lucide-react";
+import {
+  X,
+  ChevronDown,
+  Phone,
+  MapPin,
+  Calendar,
+  FileText,
+  HelpCircle,
+} from "lucide-react";
 
 type MobileSidebarProps = {
   isOpen: boolean;
@@ -26,18 +34,18 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           aria-hidden="true"
         />
       )}
-      
+
       {/* Sidebar */}
       <aside
         className={`fixed left-0 top-0 h-full w-[85%] max-w-sm bg-white z-[70] flex flex-col overflow-y-auto transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+          isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
-        style={{ backgroundColor: '#F5F5F0' }}
+        style={{ backgroundColor: "#F5F5F0" }}
       >
         {/* Header - Dark Brown */}
         <header
           className="flex items-center justify-between px-4 py-4"
-          style={{ backgroundColor: '#785845' }}
+          style={{ backgroundColor: "#785845" }}
         >
           {/* Hamburger/Close Button */}
           <button
@@ -53,9 +61,11 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             <Image
               src="/AOA-icon-white-text-transparent.png"
               alt="America's Outdoor Adventure Park"
-              width={120}
-              height={50}
+              width={240}
+              height={100}
               className="h-auto w-auto max-w-[140px]"
+              priority
+              quality={100}
             />
           </div>
 
@@ -64,7 +74,10 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </header>
 
         {/* Main Content Area - Light Beige */}
-        <div className="flex-1 px-6 py-8" style={{ backgroundColor: '#F5F5F0' }}>
+        <div
+          className="flex-1 px-6 py-8"
+          style={{ backgroundColor: "#F5F5F0" }}
+        >
           {/* Navigation Links */}
           <nav className="space-y-6">
             <div>
@@ -74,14 +87,20 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               >
                 <span>Stays</span>
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedStays ? 'rotate-180' : ''}`}
+                  className={`w-5 h-5 transition-transform ${expandedStays ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedStays && (
                 <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">Cabins</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">RV Sites</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">Camping</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Cabins
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    RV Sites
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Camping
+                  </a>
                 </div>
               )}
             </div>
@@ -93,14 +112,20 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               >
                 <span>Amenities</span>
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedAmenities ? 'rotate-180' : ''}`}
+                  className={`w-5 h-5 transition-transform ${expandedAmenities ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedAmenities && (
                 <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">Pools & Water Park</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">Dining Options</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">Spa & Wellness</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Pools & Water Park
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Dining Options
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Spa & Wellness
+                  </a>
                 </div>
               )}
             </div>
@@ -112,14 +137,20 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               >
                 <span>Adventure</span>
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedAdventure ? 'rotate-180' : ''}`}
+                  className={`w-5 h-5 transition-transform ${expandedAdventure ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedAdventure && (
                 <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">Trail Rides</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">Zipline Course</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">ATV Rentals</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Trail Rides
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Zipline Course
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    ATV Rentals
+                  </a>
                 </div>
               )}
             </div>
@@ -131,14 +162,20 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               >
                 <span>Group Bookings</span>
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedGroups ? 'rotate-180' : ''}`}
+                  className={`w-5 h-5 transition-transform ${expandedGroups ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedGroups && (
                 <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">Corporate Retreats</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">Family Reunions</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">School Trips</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Corporate Retreats
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Family Reunions
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    School Trips
+                  </a>
                 </div>
               )}
             </div>
@@ -150,14 +187,20 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               >
                 <span>More</span>
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedMore ? 'rotate-180' : ''}`}
+                  className={`w-5 h-5 transition-transform ${expandedMore ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedMore && (
                 <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">Events Calendar</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">FAQs</a>
-                  <a href="#" className="block text-gray-700 text-base py-1">Gift Cards</a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Events Calendar
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    FAQs
+                  </a>
+                  <a href="#" className="block text-gray-700 text-base py-1">
+                    Gift Cards
+                  </a>
                 </div>
               )}
             </div>
@@ -166,12 +209,12 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* Book My Experience Button */}
           <button
             className="w-full mt-8 px-6 py-4 rounded-lg text-white font-semibold flex items-center justify-center gap-2"
-            style={{ backgroundColor: '#EB8912' }}
+            style={{ backgroundColor: "#EB8912" }}
           >
             <span>Book My Experience</span>
             {/* ATV/Buggy Icon */}
             <svg className="w-5 h-5" fill="white" viewBox="0 0 24 24">
-              <path d="M19 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-1.5-2c.8 0 1.5-.7 1.5-1.5S19.3 5 18.5 5 17 5.7 17 6.5 17.7 8 18.5 8zm-2.5-2c.8 0 1.5-.7 1.5-1.5S16.8 3 16 3s-1.5.7-1.5 1.5S15.2 6 16 6zm-2.5-2c.8 0 1.5-.7 1.5-1.5S14.3 1 13.5 1 12 1.7 12 2.5 12.7 4 13.5 4zM10 4c.8 0 1.5-.7 1.5-1.5S10.8 1 10 1 8.5 1.7 8.5 2.5 9.2 4 10 4zm-2.5 2c.8 0 1.5-.7 1.5-1.5S8.3 3 7.5 3 6 3.7 6 4.5 6.7 6 7.5 6zm-2.5 2c.8 0 1.5-.7 1.5-1.5S5.8 5 5 5 3.5 5.7 3.5 6.5 4.2 8 5 8z"/>
+              <path d="M19 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-1.5-2c.8 0 1.5-.7 1.5-1.5S19.3 5 18.5 5 17 5.7 17 6.5 17.7 8 18.5 8zm-2.5-2c.8 0 1.5-.7 1.5-1.5S16.8 3 16 3s-1.5.7-1.5 1.5S15.2 6 16 6zm-2.5-2c.8 0 1.5-.7 1.5-1.5S14.3 1 13.5 1 12 1.7 12 2.5 12.7 4 13.5 4zM10 4c.8 0 1.5-.7 1.5-1.5S10.8 1 10 1 8.5 1.7 8.5 2.5 9.2 4 10 4zm-2.5 2c.8 0 1.5-.7 1.5-1.5S8.3 3 7.5 3 6 3.7 6 4.5 6.7 6 7.5 6zm-2.5 2c.8 0 1.5-.7 1.5-1.5S5.8 5 5 5 3.5 5.7 3.5 6.5 4.2 8 5 8z" />
             </svg>
           </button>
         </div>
@@ -179,7 +222,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         {/* Announcement Bar - Dark Gray */}
         <div
           className="px-4 py-3 flex items-center gap-2 overflow-x-auto"
-          style={{ backgroundColor: '#494745' }}
+          style={{ backgroundColor: "#494745" }}
         >
           {/* Megaphone Icon */}
           <Image
@@ -190,18 +233,40 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             className="w-5 h-5 flex-shrink-0"
             unoptimized
           />
-          
+
           {/* Scrolling Announcements */}
           <div className="flex items-center gap-2 text-white text-xs whitespace-nowrap">
             <span>All ATV Trails Open</span>
             <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" fill="none" stroke="white" strokeWidth="1"/>
-              <path d="M8 12l4-3 4 3" fill="white" transform="rotate(90 12 12)"/>
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                fill="none"
+                stroke="white"
+                strokeWidth="1"
+              />
+              <path
+                d="M8 12l4-3 4 3"
+                fill="white"
+                transform="rotate(90 12 12)"
+              />
             </svg>
             <span>Lazy River Open</span>
             <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" fill="none" stroke="white" strokeWidth="1"/>
-              <path d="M8 12l4-3 4 3" fill="white" transform="rotate(90 12 12)"/>
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                fill="none"
+                stroke="white"
+                strokeWidth="1"
+              />
+              <path
+                d="M8 12l4-3 4 3"
+                fill="white"
+                transform="rotate(90 12 12)"
+              />
             </svg>
             <span>Cabins 70% Booked</span>
           </div>
@@ -210,7 +275,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         {/* Footer Navigation - Dark Brown */}
         <footer
           className="px-4 py-4 flex items-center justify-around"
-          style={{ backgroundColor: '#785845' }}
+          style={{ backgroundColor: "#785845" }}
         >
           {/* FAQs */}
           <a href="#" className="flex flex-col items-center gap-1 text-white">
@@ -246,4 +311,3 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     </>
   );
 }
-

@@ -28,16 +28,18 @@ export default function CTAButton({
   style,
   iconWrapperClassName = "",
 }: CTAButtonProps) {
-  const iconContent = icon ?? (iconSrc ? (
-    <Image
-      src={iconSrc}
-      alt={iconAlt}
-      width={isMobile ? 12 : 16}
-      height={isMobile ? 12 : 16}
-      className={`${isMobile ? "w-3 h-3" : "w-4 h-4"}`}
-      unoptimized
-    />
-  ) : null);
+  const iconContent =
+    icon ??
+    (iconSrc ? (
+      <Image
+        src={iconSrc}
+        alt={iconAlt}
+        width={isMobile ? 12 : 16}
+        height={isMobile ? 12 : 16}
+        className={`${isMobile ? "w-3 h-3" : "w-4 h-4"}`}
+        unoptimized
+      />
+    ) : null);
 
   return (
     <button
@@ -65,4 +67,3 @@ export default function CTAButton({
     </button>
   );
 }
-

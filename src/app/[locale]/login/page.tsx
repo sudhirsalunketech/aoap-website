@@ -34,7 +34,7 @@ export default function LoginPage() {
   const onSubmit = async (values: LoginValues) => {
     try {
       const response = await loginUser(values);
-      if (response && typeof response === 'object' && 'data' in response) {
+      if (response && typeof response === "object" && "data" in response) {
         const redirectUrl = response.data?.redirectUrl || `/${locale}`;
         router.push(redirectUrl);
       }

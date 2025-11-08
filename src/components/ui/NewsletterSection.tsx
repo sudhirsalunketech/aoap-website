@@ -68,7 +68,7 @@ export default function NewsletterSection() {
     <section className="relative w-full overflow-visible pb-8">
       {/* Newsletter Box - Small width, centered, overlapping footer */}
       <div
-        className={`relative z-20 mx-auto ${isMobile ? 'w-full px-6 py-10' : 'max-w-lg px-6 py-8'} flex flex-col items-center text-center ${isMobile ? 'gap-6' : 'gap-4'} ${!isMobile ? '-mb-16' : ''} rounded-2xl !shadow-none`}
+        className={`relative z-20 mx-auto ${isMobile ? "w-full px-6 py-10" : "max-w-lg px-6 py-8"} flex flex-col items-center text-center ${isMobile ? "gap-6" : "gap-4"} ${!isMobile ? "-mb-16" : ""} rounded-2xl !shadow-none`}
         style={{
           backgroundColor: "rgba(122, 94, 77, 0.95)",
           backgroundImage: `repeating-linear-gradient(
@@ -78,14 +78,14 @@ export default function NewsletterSection() {
             rgba(139, 107, 88, 0.3) 10px,
             rgba(139, 107, 88, 0.3) 20px
           )`,
-          position: 'relative',
-          boxShadow: 'none',
-          WebkitBoxShadow: 'none',
-          MozBoxShadow: 'none',
+          position: "relative",
+          boxShadow: "none",
+          WebkitBoxShadow: "none",
+          MozBoxShadow: "none",
         }}
       >
         {/* Background image with blur - only for the box */}
-       
+
         {/* Brown overlay */}
         <div
           className="absolute inset-0 rounded-2xl"
@@ -116,7 +116,8 @@ export default function NewsletterSection() {
                 : "text-white text-center text-sm mb-4 mx-auto leading-relaxed"
             }
           >
-            Subscrijjjbe to our newsletter and be the first to learn about new collaborations, exclusive events, and everything happening at AOAP.
+            Subscrijjjbe to our newsletter and be the first to learn about new
+            collaborations, exclusive events, and everything happening at AOAP.
           </p>
 
           {/* Form */}
@@ -167,4 +168,3 @@ export default function NewsletterSection() {
     </section>
   );
 }
-
