@@ -1,10 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Sidebar from "@/components/Sidebar";
+import MobileSidebar from "@/components/MobileSidebar";
 import Image from "next/image";
 import GearheadExperience from "@/components/ui/GearheadExperience";
+import NewsletterSection from "@/components/ui/NewsletterSection";
 import Footer from "@/components/ui/Footer";
+import { useMobile } from "@/hooks/useMobile";
 
 /**
  * AOAP – Wireframe – Homepage – Compressed
@@ -13,85 +16,122 @@ import Footer from "@/components/ui/Footer";
  */
 
 export default function AoapHomepageCompressed() {
+  const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  React.useEffect(() => {
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   return (
     <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne">
-      <div className="flex flex-col" style={{backgroundColor: '#2D2C2A'}}>
-        <Sidebar />
-      </div>
+      {/* Mobile Sidebar - Always render but only show on mobile */}
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+      
+      {/* Desktop Sidebar - hidden on mobile */}
+      {!isMobile && (
+        <div className="flex flex-col" style={{backgroundColor: '#2D2C2A'}}>
+          <Sidebar />
+        </div>
+      )}
       <main className="flex-1 flex flex-col">
       {/* Top Announcement Bar */}
-        <div className="text-white" style={{backgroundColor: '#2D2C2A', width: '100%'}}>
-        <div className="px-4 sm:px-6 lg:px-8 flex items-center justify-center gap-4 h-9" style={{fontSize: 9}}>
-          {/* Megaphone Icon */}
-          <svg className="w-4 h-4" fill="#FF6B35" viewBox="0 0 24 24">
-            <path d="M3 9v2a6.001 6.001 0 006 6c1.647 0 3.155-.825 4.043-2.089L15 19l-4-5H5l-2-5zm18 .5c0 1.38-1.12 2.5-2.5 2.5h-9c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5h9c1.38 0 2.5 1.12 2.5 2.5z"/>
-          </svg>
-          
-          {/* All ATV Trails Open */}
-          <span>All ATV Trails Open</span>
-          
-          {/* Right arrow icon */}
-          <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10" fill="none" stroke="white" strokeWidth="1"/>
-            <path d="M8 12l4-3 4 3" fill="white" transform="rotate(90 12 12)"/>
-          </svg>
-          
-          {/* Lazy River Open */}
-          <span>Lazy River Open</span>
-          
-          {/* Right arrow icon */}
-          <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10" fill="none" stroke="white" strokeWidth="1"/>
-            <path d="M8 12l4-3 4 3" fill="white" transform="rotate(90 12 12)"/>
-          </svg>
-          
-          {/* Cabins 70% Booked */}
-          <span>Cabins 70% Booked</span>
-        </div>
-      </div>
+        {!isMobile && (
+          <div className="text-white" style={{backgroundColor: '#2D2C2A', width: '100%'}}>
+            <div className={`px-4 sm:px-6 lg:px-8 flex items-center ${isMobile ? 'justify-start overflow-x-auto gap-2' : 'justify-center gap-4'} h-9`} style={{fontSize: 9}}>
+              {/* Megaphone Icon */}
+              <Image
+            src="/megaphone.gif"
+            alt="Announcement"
+            width={24}
+            height={24}
+            className="w-5 h-5 flex-shrink-0"
+            unoptimized
+          />
+              
+              {/* All ATV Trails Open */}
+              <span>All ATV Trails Open</span>
+              
+              {/* Right arrow icon */}
+              <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="none" stroke="white" strokeWidth="1"/>
+                <path d="M8 12l4-3 4 3" fill="white" transform="rotate(90 12 12)"/>
+              </svg>
+              
+              {/* Lazy River Open */}
+              <span>Lazy River Open</span>
+              
+              {/* Right arrow icon */}
+              <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="none" stroke="white" strokeWidth="1"/>
+                <path d="M8 12l4-3 4 3" fill="white" transform="rotate(90 12 12)"/>
+              </svg>
+              
+              {/* Cabins 70% Booked */}
+              <span>Cabins 70% Booked</span>
+            </div>
+          </div>
+        )}
 
 
       {/* Booking Widget - centered below navbar */}
-      <section className="sticky top-22 z-30">
+      <section className={`sticky ${isMobile ? 'top-0' : 'top-22'} z-30`}>
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
           <div
-            className="mt-1 shadow flex items-center justify-between mx-auto"
-            style={{ width: 600, height: 56, flexShrink: 0, borderRadius: 40, background: '#FFF', fontSize: 9 }}
+            className={`mt-1 shadow flex items-center justify-between mx-auto ${isMobile ? 'p-2 gap-1' : ''}`}
+            style={{ 
+              width: isMobile ? '100%' : 600, 
+              height: isMobile ? 'auto' : 56, 
+              flexShrink: 0, 
+              borderRadius: 40, 
+              background: '#FFF', 
+              fontSize: 9 
+            }}
           >
             {/* Left block: nights + date range */}
-            <div className="flex items-center gap-3 pl-6 py-3 flex-1">
-              <svg className="w-4 h-4 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className={`flex items-center ${isMobile ? 'gap-1.5 px-1' : 'gap-3 pl-6 py-3'} ${isMobile ? 'flex-shrink-0' : 'flex-1'}`}>
+              <svg className={`${isMobile ? 'w-3 h-3' : 'w-4 h-4'} text-gray-800 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3M4 11h16M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z" />
               </svg>
-              <div className="flex flex-col">
-                <span className="uppercase tracking-wide text-gray-700 text-sm" style={{fontSize: '10px'}}>1 Night</span>
-                <span className="text-gray-900" style={{fontSize: '12px'}}>Mon, Sep 15 – Tue, Sep 16</span>
+              <div className={`flex ${isMobile ? 'flex-col' : 'flex-col'}`}>
+                <span className={`uppercase tracking-wide text-gray-700 ${isMobile ? 'text-[8px]' : 'text-sm'}`} style={isMobile ? {} : {fontSize: '10px'}}>1 Night</span>
+                <span className={`text-gray-900 ${isMobile ? 'text-[9px]' : ''}`} style={isMobile ? {} : {fontSize: '12px'}}>Mon, Sep 15 – Tue, Sep 16</span>
               </div>
             </div>
 
-            {/* Divider */}
-            <div className="h-10 w-px bg-gray-300" />
+            {/* Divider - hidden on mobile */}
+            {!isMobile && <div className="h-10 w-px bg-gray-300" />}
 
             {/* Guests */}
-            <div className="flex items-center gap-3 px-6 py-3 flex-1">
-              <svg className="w-4 h-4 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className={`flex items-center ${isMobile ? 'gap-1.5 px-1' : 'gap-3 px-6 py-3'} ${isMobile ? 'flex-shrink-0' : 'flex-1'}`}>
+              <svg className={`${isMobile ? 'w-3 h-3' : 'w-4 h-4'} text-gray-800 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z" />
               </svg>
-              <div className="flex flex-col">
-                <span className="uppercase tracking-wide text-gray-700" style={{fontSize: '10px'}}>No. of Guests</span>
-                <span className="text-gray-500" style={{fontSize: '12px'}}>Add Guests</span>
+              <div className={`flex ${isMobile ? 'flex-col' : 'flex-col'}`}>
+                <span className={`uppercase tracking-wide text-gray-700 ${isMobile ? 'text-[8px]' : ''}`} style={isMobile ? {} : {fontSize: '10px'}}>No. of Guests</span>
+                <span className={`text-gray-500 ${isMobile ? 'text-[9px]' : ''}`} style={isMobile ? {} : {fontSize: '12px'}}>Add Guests</span>
               </div>
             </div>
 
             {/* CTA */}
             <button
-              className="mr-2 my-2 rounded-full text-white pl-5 pr-2 py-1.5 flex items-center gap-3"
+              className={`${isMobile ? 'px-2 py-1 flex-shrink-0' : 'mr-2 my-2'} rounded-full text-white ${isMobile ? 'pl-2 pr-1' : 'pl-5 pr-2'} py-1.5 flex items-center ${isMobile ? 'gap-1' : 'gap-3'}`}
               style={{ backgroundColor: '#2D2C2A' }}
             >
-              <span style={{ fontSize: '12px', fontWeight: 400 }}>Check Availability</span>
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-white/40">
-                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <span className={isMobile ? 'text-[9px]' : ''} style={isMobile ? {} : { fontSize: '12px', fontWeight: 400 }}>Check Availability</span>
+              <span className={`inline-flex items-center justify-center ${isMobile ? 'w-4 h-4' : 'w-6 h-6'} rounded-full border border-white/40`}>
+                <svg className={`${isMobile ? 'w-2 h-2' : 'w-3 h-3'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </span>
@@ -101,11 +141,21 @@ export default function AoapHomepageCompressed() {
       </section>
 
       {/* Hero Banner — video with navbar inside */}
-      <section className="relative h-[800px] overflow-hidden -mt-16">
-        {/* Video background */}
+      <section className={`relative h-[700px] overflow-hidden ${isMobile ? '-mt-6' : '-mt-16'}`}>
+        {/* Video background - Desktop */}
         <video
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
-          src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 hidden md:block"
+          src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/995e6976-2490-451c-99c3-69c1284c26b4.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
+        {/* Video background - Mobile */}
+        <video
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 block md:hidden"
+          src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4"
           autoPlay
           muted
           loop
@@ -115,7 +165,7 @@ export default function AoapHomepageCompressed() {
 
         {/* Navbar/Header over video */}
         <header className="relative z-20">
-          <div className="max-w-[1200px] ml-1 sm:ml- lg:ml-6 px-2 sm:px-4 lg:px-6 h-16 flex items-center gap-8">
+          <div className={`max-w-[1200px] ${isMobile ? 'mx-auto px-4' : 'ml-1 sm:ml- lg:ml-6 px-2 sm:px-4 lg:px-6'} h-16 flex items-center ${isMobile ? 'justify-between' : 'gap-8'}`}>
             {/* Logo */}
             <a href="#" className="flex items-center gap-9 -ml-1">
               <Image 
@@ -123,12 +173,12 @@ export default function AoapHomepageCompressed() {
                 alt="AOAP Logo" 
                 width={48}
                 height={48}
-                className="h-12 w-auto -ml-2"
+                className={`${isMobile ? 'h-8' : 'h-12'} w-auto -ml-2`}
               />
               <span className="sr-only">AOAP Home</span>
             </a>
-            {/* Nav */}
-            <nav className="hidden md:flex items-center" style={{gap: '40px'}}>
+            {/* Nav - hidden on mobile */}
+            <nav className={`${isMobile ? 'hidden' : 'hidden md:flex'} items-center`} style={{gap: '40px'}}>
               <a href="#" className="text-white flex items-center gap-1" style={{fontFamily: 'Poppins', fontSize: '11px', fontWeight: 400, lineHeight: '18px'}}>
                 Experiences
                 <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
@@ -154,47 +204,84 @@ export default function AoapHomepageCompressed() {
                 </svg>
               </a>
             </nav>
-            <div className="ml-auto flex items-center gap-4" style={{fontSize: 14}}>
+            <div className={`${isMobile ? 'flex' : 'ml-auto flex'} items-center ${isMobile ? 'gap-2' : 'gap-4'}`} style={{fontSize: 14}}>
               {/* Search Icon */}
               <button className="text-white">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className={`${isMobile ? 'w-4 h-4' : 'w-5 h-5'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </button>
-              {/* Login Section */}
-              <button className="flex items-center gap-2 text-white">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <span style={{fontFamily: 'Poppins', fontSize: '10px'}}>LOGIN</span>
-              </button>
+              {/* Login Section - hidden on mobile */}
+              {!isMobile && (
+                <button className="flex items-center gap-2 text-white">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  <span style={{fontFamily: 'Poppins', fontSize: '10px'}}>LOGIN</span>
+                </button>
+              )}
               {/* Book My Experience Button */}
-              <button className="flex items-center gap-2 rounded-full px-6 py-2 text-white" style={{backgroundColor: '#EB8912', fontFamily: 'Poppins', fontSize: '12px', fontWeight: 600}}>
-                Book My Experience
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5"/>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
+              <button
+                className={`flex items-center gap-2 rounded-full ${isMobile ? 'px-2.5 py-1' : 'px-4 py-1'} text-white`}
+                style={{ backgroundColor: '#EB8912', fontFamily: 'Poppins', fontSize: isMobile ? '9px' : '11px', fontWeight: 600 }}
+              >
+                {isMobile ? 'Book' : 'Book My Experience'}
+                <span className={`inline-flex items-center justify-center bg-white rounded-full ${isMobile ? 'w-5 h-5' : 'w-7 h-7'}`}>
+                  <Image
+                    src="/car.svg"
+                    alt="Car icon"
+                    width={isMobile ? 12 : 16}
+                    height={isMobile ? 12 : 16}
+                    className={`${isMobile ? 'w-3 h-3' : 'w-4 h-4'}`}
+                    unoptimized
+                  />
+                </span>
               </button>
-              {/* Language Selector */}
-              <button className="flex items-center gap-1 text-white" style={{fontFamily: 'Poppins', fontSize: '13px'}}>
-                <span>EN</span>
-                <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </button>
+              {/* Language Selector - hidden on mobile */}
+              {!isMobile && (
+                <button className="flex items-center gap-1 text-white" style={{fontFamily: 'Poppins', fontSize: '13px'}}>
+                  <span>EN</span>
+                  <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
+                    <path d="M7 10l5 5 5-5z" />
+                  </svg>
+                </button>
+              )}
+              {/* Mobile Menu Button */}
+              {isMobile && (
+                <button
+                  onClick={() => setIsMobileMenuOpen(true)}
+                  className="text-white"
+                  aria-label="Open menu"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
+              )}
             </div>
           </div>
         </header>
 
         {/* Copy, positioned over the video */}
-        <div className="absolute left-6 top-6 sm:left-10 sm:top-50 max-w-[520px] text-white z-10">
-          <p className="text-sm opacity-90 font-syne">Adventure Awaits. All-Inclusive. All Fun.</p>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-semibold leading-tight font-syne">
-            Stay 2 Nights, Get the 3rd Night FREE
+        <div className={`absolute ${isMobile ? 'left-4 top-20' : 'left-6 top-6 sm:left-10 sm:top-50'} ${isMobile ? 'max-w-[90%]' : 'max-w-[520px]'} text-white z-10`}>
+          <p className={`${isMobile ? 'text-xs' : 'text-sm'} opacity-90 font-syne`}>Adventure Awaits. All-Inclusive. All Fun.</p>
+          <h1 className={`mt-2 ${isMobile ? 'text-xl' : 'text-2xl sm:text-4xl'} font-semibold leading-tight font-syne`}>
+            Stay 2 Nights, Get <br />
+            <span className="inline-block">
+              the 3rd Night FREE
+              <div className={`-mt-1 ${isMobile ? 'w-32' : 'w-48 sm:w-64'}`}>
+                <Image
+                  src="/image.png"
+                  alt="Orange brush stroke decoration"
+                  width={300}
+                  height={50}
+                  className="w-full h-auto"
+                />
+              </div>
+            </span>
           </h1>
-          <p className="mt-2 text-sm sm:text-base opacity-90 font-syne">Limited-time offer, don’t miss your chance to book.</p>
-          <button className="mt-4 rounded-full bg-white px-4 py-1 text-base font-semibold text-gray-900 flex items-center gap-3">
+          <p className={`mt-2 ${isMobile ? 'text-xs' : 'text-sm sm:text-base'} opacity-90 font-syne`}>Limited-time offer, don't miss your chance to book.</p>
+          <button className={`mt-4 rounded-full bg-white ${isMobile ? 'px-3 py-1' : 'px-4 py-1'} ${isMobile ? 'text-sm' : 'text-base'} font-semibold text-gray-900 flex items-center gap-3`}>
             
             
             <span className="inline-flex items-center justify-center w-8 h-8 rounded-full" style={{ backgroundColor: '#EB8912' }}>
@@ -363,6 +450,9 @@ export default function AoapHomepageCompressed() {
           </div>
         </div>
       </section>
+
+      {/* Newsletter Section */}
+      <NewsletterSection />
 
       {/* Footer */}
       <Footer />
