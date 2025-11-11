@@ -4,9 +4,15 @@ import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import CTAButton from "@/components/ui/CTAButton";
 import Footer from "@/components/ui/Footer";
+import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
+import EventsSection from "@/components/ui/EventsSection";
+import ExpertAdviceSection from "@/components/ui/ExpertAdviceSection";
 import GearheadExperience from "@/components/ui/GearheadExperience";
+import InstagramGallery from "@/components/ui/InstagramGallery";
+import InteractiveMapTour from "@/components/ui/InteractiveMapTour";
 import MainNavBar from "@/components/ui/MainNavBar";
 import NewsletterSection from "@/components/ui/NewsletterSection";
+import ReviewsSection from "@/components/ui/ReviewsSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
@@ -319,149 +325,29 @@ export default function AoapHomepageCompressed() {
           }}
         >
           <GearheadExperience />
-        </div>{" "}
+        </div>
+
+        {/* Discover Ways to Stay Section - Desktop Only */}
+        {!isMobile && <DiscoverWaysToStay />}
+
+        {/* Reviews Section - Desktop Only */}
+        {!isMobile && <ReviewsSection />}
+
+        {/* Interactive Map Tour Section */}
+        <InteractiveMapTour />
+
+        {/* Events Section */}
+        <EventsSection />
+
+        {/* Instagram Gallery Section */}
+        <InstagramGallery />
+
+        {/* Expert Advice Section */}
+        <ExpertAdviceSection />
+
         {/* What's happening list */}
-        {/* Instagram grid */}
-        <section className="py-10">
-          <div className="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8 text-center">
-            <h3 className="text-sm font-medium">Join our community!</h3>
-            <p className="text-lg font-semibold">@aaooffroad</p>
-            <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-6">
-              {Array.from({ length: 12 }).map((_, i) => (
-                <div key={i} className="aspect-square rounded-md bg-gray-200" />
-              ))}
-            </div>
-          </div>
-        </section>
         {/* Top amenities */}
-        <section className="py-10">
-          <div className="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
-            <h3 className="text-center text-lg font-semibold">Top Amenities</h3>
-            <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="aspect-[4/3] rounded-md bg-gray-700 text-white p-4 flex items-end"
-                >
-                  Amenity {i + 1}
-                </div>
-              ))}
-            </div>
-            <div className="mt-4 text-center">
-              <button className="rounded-lg border px-4 py-2 text-sm">
-                See all amenities
-              </button>
-            </div>
-          </div>
-        </section>
-        {/* 3D Walkthrough Banner */}
-        <section className="py-10">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <div className="aspect-[16/5] w-full rounded-2xl bg-gray-200 flex items-center justify-center text-gray-600">
-              Take the 3D Walkthrough Tour
-            </div>
-          </div>
-        </section>
-        {/* Experience a full day */}
-        <section className="py-10">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-[1fr_360px]">
-            <div className="rounded-2xl bg-gray-200 aspect-[16/7]" />
-            <div className="space-y-3">
-              <h3 className="text-center md:text-left text-lg font-semibold">
-                Experience a Full Day of Fun, Thrills, and Relaxation — All in
-                One Pass!
-              </h3>
-              <div className="grid grid-cols-3 gap-3">
-                {Array.from({ length: 3 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="aspect-[4/3] rounded-xl bg-gray-200"
-                  />
-                ))}
-              </div>
-              <p className="text-sm text-gray-600">
-                Single affordable day pass. No hidden fees.
-              </p>
-              <button className="rounded-lg border px-4 py-2 text-sm">
-                See what’s included
-              </button>
-            </div>
-          </div>
-        </section>
-        {/* Not sure where to start */}
-        <section className="py-10">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-[1fr_520px]">
-            <div className="rounded-2xl border p-4">
-              <h3 className="text-lg font-semibold">
-                Not sure where to start?
-              </h3>
-              <p className="mt-1 text-sm text-gray-600">
-                We’ll recommend the perfect stay & activities based on your
-                interests.
-              </p>
-              <form className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <select className="rounded-lg border px-3 py-2 text-sm">
-                  <option>Trip Type</option>
-                </select>
-                <select className="rounded-lg border px-3 py-2 text-sm">
-                  <option>Group Size</option>
-                </select>
-                <select className="rounded-lg border px-3 py-2 text-sm sm:col-span-2">
-                  <option>Preferred Activities</option>
-                </select>
-                <input
-                  className="rounded-lg border px-3 py-2 text-sm sm:col-span-2"
-                  placeholder="Email address"
-                />
-                <button className="rounded-lg bg-gray-900 text-white px-4 py-2 text-sm w-fit">
-                  Get Guide
-                </button>
-              </form>
-            </div>
-            <div className="rounded-2xl bg-gray-200 aspect-[16/7]" />
-          </div>
-        </section>
-        {/* Help Center */}
-        <section className="py-10">
-          <div className="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8 text-center">
-            <h3 className="text-lg font-semibold">Help Center</h3>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[
-                "Booking & Cancel",
-                "Amenities & Rules",
-                "Location & Access",
-                "Support",
-              ].map((t) => (
-                <div key={t} className="rounded-xl border p-4">
-                  <p className="text-sm font-medium">{t}</p>
-                  <button className="mt-3 rounded-lg border px-3 py-1.5 text-xs">
-                    See FAQs
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        {/* Newsletter CTA */}
-        <section className="py-10">
-          <div className="mx-auto max-w-[900px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-2xl bg-gray-100 p-5 text-center">
-              <h3 className="text-lg font-semibold">Let’s Stay Connected</h3>
-              <p className="mt-1 text-sm text-gray-600">
-                Get offers, trail updates, and event alerts in your inbox.
-              </p>
-              <form className="mt-4 mx-auto grid max-w-[520px] grid-cols-[1fr_auto] gap-2">
-                <input
-                  className="rounded-lg border px-3 py-2 text-sm"
-                  placeholder="Your email"
-                />
-                <button className="rounded-lg bg-gray-900 px-4 py-2 text-sm text-white">
-                  Subscribe
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
+       
         {/* Newsletter Section */}
         <NewsletterSection />
         {/* Footer */}

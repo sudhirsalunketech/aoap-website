@@ -212,9 +212,11 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             <CTAButton
               text="Book My Experience"
               bgColor="#EB8912"
-              isMobile
+              isMobile={false}
               icon={null}
-              className="w-[150px] justify-center"
+              className="w-full max-w-[250px] justify-center px-3 py-3"
+              style={{ fontSize: "18px", fontWeight: 600 }}
+              iconWrapperClassName="w-8 h-8"
             />
           </div>
         </div>
