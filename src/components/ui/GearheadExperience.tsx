@@ -150,7 +150,17 @@ export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   return (
-    <section className="relative text-white overflow-hidden min-h-[420px]">
+    <section className="relative text-white overflow-hidden min-h-[420px] overflow-x-hidden w-full max-w-full">
+      {/* Top Border SVG */}
+      <div className="absolute top-0 left-0 w-full z-20 overflow-hidden" style={{ height: "56px", maxWidth: "100%" }}>
+        <img
+          src="/all-inclusive-section-border-top.svg"
+          alt=""
+          className="w-full h-full object-cover"
+          style={{ objectPosition: "top", maxWidth: "100%", width: "100%" }}
+          aria-hidden="true"
+        />
+      </div>
       <div
         className="absolute inset-0"
         style={
@@ -163,7 +173,7 @@ export default function GearheadExperience() {
         aria-hidden={true}
       />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-8 py-4">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-8 py-4 overflow-x-hidden w-full">
         <div className="text-center mb-4">
           <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
             Gearhead Getaway: All-Inclusive Experience
@@ -184,7 +194,7 @@ export default function GearheadExperience() {
               Your Stay:
             </h2>
 
-            <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative lg:translate-x-[90px] lg:z-30">
+            <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative lg:translate-x-[90px] lg:z-30 max-w-full">
               <div className="space-y-2">
                 {FEATURES.map((f, i) => {
                   const isSelected = i === selectedIndex;

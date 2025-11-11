@@ -48,7 +48,7 @@ export default function AoapHomepageCompressed() {
   }, [isMobileMenuOpen, isMobile]);
 
   return (
-    <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne">
+    <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full">
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
@@ -61,7 +61,7 @@ export default function AoapHomepageCompressed() {
           <Sidebar />
         </div>
       )}
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden">
         {/* Top Announcement Bar */}
         {!isMobile && (
           <div
