@@ -313,14 +313,25 @@ export default function AoapHomepageCompressed() {
               className={isMobile ? "mt-4" : undefined}
             />
           </div>
+          
+          {/* Jagged border at bottom of video section - overlaps without adding space */}
+          <div 
+            className="absolute bottom-0 left-0 right-0 z-20"
+            style={{ 
+              pointerEvents: 'none',
+              height: '56px',
+              backgroundImage: 'url("/Images/all-inclusive-section-border-top.svg")',
+              backgroundRepeat: 'repeat-x',
+              backgroundPosition: 'top center',
+              backgroundSize: '1920px 56px',
+            }}
+          />
         </section>
+        
         {/* Gearhead Experience Section */}
         <div
-          className="relative z-50 w-full"
+          className="relative z-50 w-full section-border-bottom"
           style={{
-            margin: "80px 0",
-            padding: "40px 0",
-            backgroundColor: "#333",
             minHeight: "600px",
           }}
         >

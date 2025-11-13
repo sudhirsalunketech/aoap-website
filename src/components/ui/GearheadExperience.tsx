@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
 import { ChevronRight } from "lucide-react";
+import Image from "next/image";
+import React, { useState } from "react";
 
 type Feature = {
   title: string;
@@ -82,18 +82,18 @@ const FEATURES: Feature[] = [
     title: "Cigar Lounge Access (2026)",
     desc: "Enjoy your first cigar and drink on us when the lounge opens.",
     icon: (
-      <span className="inline-flex items-center gap-1">
+      <span className="inline-flex items-center gap-0">
         <Image
-          src="/cigar%201.svg"
-          alt="Cigar icon"
+          src="/Mask%20group.svg"
+          alt="Lounge icon"
           width={20}
           height={20}
           className="w-[18px] h-[18px]"
         />
         <Image
-          src="/Mask%20group.svg"
-          alt="Lounge icon"
-          width={20}
+          src="/cigar%201.svg"
+          alt="Cigar icon"
+          width={10}
           height={20}
           className="w-[18px] h-[18px]"
         />
@@ -141,8 +141,7 @@ const FEATURES: Feature[] = [
   },
 ];
 
-const HERO_BG_URL =
-  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2060&auto=format&fit=crop";
+const HERO_BG_URL = "/Images/gearhead-bg.jpeg";
 const FEATURE_IMAGE_URL =
   "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?q=80&w=1974&auto=format&fit=crop";
 
@@ -150,22 +149,12 @@ export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   return (
-    <section className="relative text-white overflow-hidden min-h-[420px] overflow-x-hidden w-full max-w-full">
-      {/* Top Border SVG */}
-      <div className="absolute top-0 left-0 w-full z-20 overflow-hidden" style={{ height: "56px", maxWidth: "100%" }}>
-        <img
-          src="/all-inclusive-section-border-top.svg"
-          alt=""
-          className="w-full h-full object-cover"
-          style={{ objectPosition: "top", maxWidth: "100%", width: "100%" }}
-          aria-hidden="true"
-        />
-      </div>
+    <div className="relative text-white overflow-hidden min-h-[420px] overflow-x-hidden w-full max-w-full">
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 z-0"
         style={
           {
-            backgroundImage: `linear-gradient(rgba(22,38,30,0.65), rgba(22,38,30,0.65)), url(${HERO_BG_URL})`,
+            backgroundImage: `linear-gradient(180deg, var(--Accent-Green, #2D4937) 0%, rgba(51, 66, 56, 0.40) 41.99%, var(--Accent-Green, #2D4937) 100%), url(${HERO_BG_URL})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           } as React.CSSProperties
@@ -173,7 +162,7 @@ export default function GearheadExperience() {
         aria-hidden={true}
       />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-8 py-4 overflow-x-hidden w-full">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 py-4 overflow-x-hidden w-full">
         <div className="text-center mb-4">
           <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
             Gearhead Getaway: All-Inclusive Experience
@@ -187,15 +176,15 @@ export default function GearheadExperience() {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-3 items-start">
-          <div className="w-full lg:w-[38%]">
+          <div className="w-full lg:flex-1">
             <h2 className="text-white text-base font-semibold mb-1.5">
               What&apos;s Included During
               <br />
               Your Stay:
             </h2>
 
-            <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative lg:translate-x-[90px] lg:z-30 max-w-full">
-              <div className="space-y-2">
+            <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative lg:translate-x-[90px] lg:z-30 max-w-sm">
+              <div className="space-y-0.5">
                 {FEATURES.map((f, i) => {
                   const isSelected = i === selectedIndex;
                   return (
@@ -203,26 +192,26 @@ export default function GearheadExperience() {
                       key={f.title}
                       type="button"
                       onClick={() => setSelectedIndex(i)}
-                      className={`group w-full flex items-start gap-2 p-2 rounded-lg transition-all focus:outline-none ${isSelected ? "bg-[#2D4937]/10 border-l-4 border-[#2D4937]" : "hover:bg-[#2D4937] hover:text-white"}`}
+                      className={`group w-full flex items-center gap-2 py-1 px-2 rounded-lg transition-all focus:outline-none ${isSelected ? "bg-[#2D4937] text-white" : "hover:bg-[#2D4937] hover:text-white"}`}
                     >
                       <div
-                        className={`shrink-0 w-4 h-4 ${isSelected ? "text-[#2D4937]" : "text-gray-500"}`}
+                        className={`shrink-0 flex items-center ${isSelected ? "brightness-0 invert" : "text-gray-500 group-hover:brightness-0 group-hover:invert"}`}
                       >
                         {f.icon}
                       </div>
                       <div className="flex-1 text-left min-w-0">
-                        <h3
-                          className={`font-semibold text-[11px] ${isSelected ? "text-gray-900" : "text-gray-700"}`}
-                        >
-                          {f.title}
-                        </h3>
-                        <p className="mt-0.5 text-[11px] text-gray-600 leading-relaxed">
-                          {f.desc}
-                        </p>
-                      </div>
+                      <span
+                        className={`font-semibold text-[11px] ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
+                      >
+                        {f.title}
+                      </span>
+                      <span className={`text-[11px] ml-1 leading-[9px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}>
+                        {f.desc}
+                      </span>
+                    </div>
                       <ChevronRight
                         size={16}
-                        className={`shrink-0 ${isSelected ? "text-[#2D4937]" : "text-gray-400 group-hover:text-white"}`}
+                        className={`shrink-0 ${isSelected ? "text-white" : "text-gray-400 group-hover:text-white"}`}
                       />
                     </button>
                   );
@@ -230,13 +219,52 @@ export default function GearheadExperience() {
               </div>
             </div>
 
-            <div className="mt-3">
+            <div className="mt-3 relative inline-block">
               <button
                 type="button"
-                className="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-4 py-1.5 rounded-full text-[11px] font-semibold shadow-lg transition-colors"
+                className="relative group hover:scale-105 transition-transform duration-300 cursor-pointer"
               >
-                View Details
-                <ChevronRight size={16} className="text-white" />
+                {/* Wooden Post */}
+                <div className="absolute -bottom-8 left-8 z-0" style={{ height: '60px', width: '500px' }}>
+                  <Image
+                    src="/viewdetails image/Group (1).svg"
+                    alt="Wooden post"
+                    width={210}
+                    height={40}
+                    className="h-full w-auto"
+                  />
+                </div>
+                
+                {/* Wooden Sign Container */}
+                <div className="relative z-10" style={{ width: '175px', height: '50px' }}>
+                  <Image
+                    src="/viewdetails image/Group.svg"
+                    alt="Wooden sign"
+                    width={182}
+                    height={56}
+                    className="w-full h-full object-contain"
+                  />
+                  
+                  {/* View Details Text and Button Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-between" style={{ paddingLeft: '20px', paddingRight: '24px' }}>
+                    <span className="text-white text-sm font-semibold whitespace-nowrap">View Details</span>
+                    
+                    {/* Orange Circle with Double Chevrons */}
+                    <div className="relative flex items-center justify-center" style={{ width: '30px', height: '30px', transform: 'translateX(-12px)' }}>
+                      <Image
+                        src="/viewdetails image/Ellipse 6310.svg"
+                        alt="Orange circle"
+                        width={36}
+                        height={36}
+                        className="w-full h-full"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center gap-0">
+                        <ChevronRight size={15} className="text-white" strokeWidth={4} />
+                        <ChevronRight size={15} className="text-white -ml-1.5" strokeWidth={4} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </button>
             </div>
           </div>
@@ -264,13 +292,13 @@ export default function GearheadExperience() {
                 <path d="M0,20 C20,0 80,0 100,20" fill="currentColor" />
               </svg>
 
-              <div className="relative rounded-xl overflow-hidden">
+              <div className="relative rounded-xl overflow-hidden min-h-[600px]">
                 <Image
                   src={FEATURE_IMAGE_URL}
                   alt="Buffet pans with vegetables and food"
-                  width={1200}
-                  height={800}
-                  className="object-cover w-full h-auto block"
+                  width={1800}
+                  height={1200}
+                  className="object-cover w-full h-full block"
                 />
               </div>
             </div>
@@ -291,6 +319,6 @@ export default function GearheadExperience() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

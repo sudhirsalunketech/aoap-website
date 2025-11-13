@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 
-// Use the provided aerial image from the developer path
-const backgroundImage = "/mnt/data/Screenshot 2025-11-11 at 5.48.20 PM.png";
+// Use the provided aerial image from the Images folder
+const backgroundImage = "/Images/eedadc0ff427e2fc3ba84a1bd51eeb38dd3cee26.jpg";
 
 const spots = [
   { id: "entrance", name: "ENTRANCE", left: "8%", top: "80%" },

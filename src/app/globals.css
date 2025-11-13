@@ -67,6 +67,7 @@ body {
 }
 
 :root {
+  --Accent-Green: #2D4937;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.147 0.004 49.25);
@@ -171,5 +172,178 @@ body {
   .sidebar-marquee {
     animation: none;
     transform: none;
+  }
+}
+
+/* All-Inclusive Section Borders */
+
+/* Border Bottom Styles */
+.section-border-bottom {
+  position: relative;
+  padding-bottom: 48px; /* Match SVG height */
+}
+
+.section-border-bottom::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px; /* SVG height */
+  background-image: url("/Images/all-inclusive-section-border-bottom.svg");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: 1920px 48px; /* Original SVG dimensions */
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Alternative: Using as a single non-repeating border */
+.section-border-bottom-single {
+  position: relative;
+  padding-bottom: 48px;
+}
+
+.section-border-bottom-single::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background-image: url("/Images/all-inclusive-section-border-bottom.svg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 48px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Border Top Styles */
+.section-border-top {
+  position: relative;
+  padding-top: 56px; /* Match SVG height */
+}
+
+.section-border-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px; /* SVG height */
+  background-image: url("/Images/all-inclusive-section-border-top.svg");
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 1920px 56px; /* Original SVG dimensions */
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Alternative: Using as a single non-repeating border */
+.section-border-top-single {
+  position: relative;
+  padding-top: 56px;
+}
+
+.section-border-top-single::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background-image: url("/Images/all-inclusive-section-border-top.svg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 56px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Combined: Both Top and Bottom Borders */
+.section-border-both {
+  position: relative;
+  padding-top: 56px;
+  padding-bottom: 48px;
+}
+
+.section-border-both::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background-image: url("/Images/all-inclusive-section-border-top.svg");
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 1920px 56px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.section-border-both::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background-image: url("/Images/all-inclusive-section-border-bottom.svg");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: 1920px 48px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.section-border-both-single {
+  position: relative;
+  padding-top: 56px;
+  padding-bottom: 48px;
+}
+
+.section-border-both-single::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background-image: url("/Images/all-inclusive-section-border-top.svg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 56px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.section-border-both-single::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background-image: url("/Images/all-inclusive-section-border-bottom.svg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 48px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Responsive: Scale down on smaller screens */
+@media (max-width: 768px) {
+  .section-border-bottom::after,
+  .section-border-bottom-single::after,
+  .section-border-top::before,
+  .section-border-top-single::before,
+  .section-border-both::before,
+  .section-border-both::after,
+  .section-border-both-single::before,
+  .section-border-both-single::after {
+    background-size: contain;
   }
 }

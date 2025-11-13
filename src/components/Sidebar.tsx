@@ -1,5 +1,5 @@
-import React from "react";
 import { useTranslations } from "next-intl";
+import React from "react";
 
 type SidebarProps = {
   className?: string;
@@ -172,3 +172,4 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
     </aside>
   );
 }
+
