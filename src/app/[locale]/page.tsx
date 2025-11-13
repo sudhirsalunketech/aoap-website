@@ -313,8 +313,8 @@ export default function AoapHomepageCompressed() {
               leftIconSrc="/book your section image /arrow_forward.svg"
               leftIconBackgroundColor="#F5A039"
               isMobile={isMobile}
-              className={isMobile ? "mt-4 px-6! py-3!" : undefined}
-              style={isMobile ? { fontSize: "14px" } : undefined}
+              className={isMobile ? "mt-4 px-5! py-1!" : undefined}
+              style={isMobile ? { fontSize: "14px", height: "auto", minHeight: "auto" } : undefined}
             />
           </div>
           
@@ -334,19 +334,29 @@ export default function AoapHomepageCompressed() {
         
         {/* Gearhead Experience Section */}
         <div
-          className="relative z-50 w-full section-border-bottom"
-          style={{
-            minHeight: "600px",
-          }}
+          className="relative z-50 w-full overflow-visible"
         >
           <GearheadExperience />
+          {/* Jagged border overlay at bottom - overlaps without adding space */}
+          <div 
+            className="absolute bottom-0 left-0 right-0 z-40"
+            style={{ 
+              pointerEvents: 'none',
+              height: '56px',
+              backgroundImage: 'url("/Images/all-inclusive-section-border-bottom.svg")',
+              backgroundRepeat: 'repeat-x',
+              backgroundPosition: 'bottom center',
+              backgroundSize: '1920px 56px',
+              transform: 'translateY(52px)',
+            }}
+          />
         </div>
 
         {/* Discover Ways to Stay Section - Desktop Only */}
-        {!isMobile && <DiscoverWaysToStay />}
+        {<DiscoverWaysToStay />}
 
         {/* Reviews Section - Desktop Only */}
-        {!isMobile && <ReviewsSection />}
+        {<ReviewsSection />}
 
         {/* Interactive Map Tour Section */}
         <InteractiveMapTour />

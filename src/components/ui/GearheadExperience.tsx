@@ -147,7 +147,7 @@ export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   return (
-    <div className="relative text-white overflow-hidden min-h-[420px] overflow-x-hidden w-full max-w-full">
+    <div className="relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full">
       <div
         className="absolute inset-0 z-0"
         style={
@@ -160,14 +160,14 @@ export default function GearheadExperience() {
         aria-hidden={true}
       />
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 py-4 overflow-x-visible w-full">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
         <div className="text-center mb-4">
           <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
             Gearhead Getaway: All-Inclusive Experience
           </h1>
           <p className="text-sm text-white/90 max-w-2xl mx-auto">
             Hit the trails, splash in the water, unwind by the fire, and do it all again tomorrow.
-            <br />
+            <br className="hidden lg:inline" />
             AOAP is your go-to escape, whether it&apos;s for a day or a weekend.
           </p>
         </div>
@@ -176,12 +176,32 @@ export default function GearheadExperience() {
         <div className="flex flex-col lg:flex-row items-start relative overflow-visible gap-6 lg:gap-0">
           {/* Left column with higher z-index to overlap */}
           {/* ---------- LEFT COLUMN: updated for alignment ---------- */}
-          <div className="w-full lg:w-auto lg:flex-shrink-0 flex relative z-30 lg:px-6 lg:translate-x-16">
+          <div className="w-full lg:w-auto lg:shrink-0 flex relative z-30 lg:px-6 lg:translate-x-16">
             {/* Constrain the left block to a fixed width on large screens so heading, card and sign align */}
             <div className="w-full max-w-full lg:max-w-[380px] flex flex-col items-start">
+              {/* Mobile CTA Button - Only visible on mobile */}
+              <button
+                type="button"
+                className="lg:hidden w-full py-3 px-6 mb-4 rounded-full text-white font-semibold transition-all hover:scale-105 cursor-pointer self-center flex items-center justify-between gap-3"
+                style={{ backgroundColor: "#494745" }}
+                aria-label="Book Your Ultimate Experience"
+              >
+                <span>Book Your Ultimate Experience</span>
+                {/* Orange circle with arrow */}
+                <div className="relative flex items-center justify-center shrink-0 w-[28px] h-[28px] rounded-full" style={{ backgroundColor: "#F5A039" }}>
+                  <Image
+                    src="/book your section image /arrow_forward.svg"
+                    alt="Arrow forward"
+                    width={11}
+                    height={10}
+                    className="relative z-10"
+                  />
+                </div>
+              </button>
+
               {/* Feature Section Heading - aligned to left edge of the card */}
-              <h2 className="text-white text-base font-semibold mb-4">
-                What&apos;s Included During <br /> Your Stay:
+              <h2 className="text-white text-base font-semibold mb-4 text-center lg:text-left w-full self-center lg:self-start">
+                What's Included During <br className="hidden lg:block" /> Your Stay:
               </h2>
 
               {/* Card + items - fixed width so everything lines up */}
@@ -238,14 +258,14 @@ export default function GearheadExperience() {
 
               {/* View Details sign - placed directly under the card, aligned to card left edge.
                   On lg screens it uses a small negative translateX to visually match the wooden-post placement */}
-              <div className="mt-4 w-full flex">
+              <div className="mt-4 w-full flex lg:block">
                 <button
                   type="button"
-                  className="relative group hover:scale-105 transition-transform duration-300 cursor-pointer"
+                  className="relative group hover:scale-105 transition-transform duration-300 cursor-pointer mx-auto lg:mx-0"
                   aria-label="View Details"
                 >
                   {/* Wooden Post (keeps absolute image inside but sized to fit card) */}
-                  <div className="absolute -bottom-9 left-4 z-0 hidden lg:block" style={{ height: 60, width: 600 }}>
+                  <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px]" style={{ height: 60 }}>
                     <Image
                       src="/viewdetails image/Group (1).svg"
                       alt="Wooden post"
@@ -256,7 +276,7 @@ export default function GearheadExperience() {
                   </div>
 
                   {/* Wooden Sign Container - sized to card width */}
-                  <div className="relative z-10" style={{ width: '175px', height: '50px' }}>
+                  <div className="relative z-10" style={{ width: '165px', height: '45px' }}>
                     <Image
                       src="/viewdetails image/Group.svg"
                       alt="Wooden sign"
@@ -269,7 +289,7 @@ export default function GearheadExperience() {
                       className="absolute inset-0 flex items-center justify-between"
                       style={{ paddingLeft: '20px', paddingRight: '24px' }}
                     >
-                      <span className="text-white text-sm font-semibold whitespace-nowrap">View Details</span>
+                      <span className="text-white text-xs font-semibold whitespace-nowrap">View Details</span>
 
                       <div
                         className="relative flex items-center justify-center"
@@ -278,13 +298,13 @@ export default function GearheadExperience() {
                         <Image
                           src="/viewdetails image/Ellipse 6310.svg"
                           alt="Orange circle"
-                          width={36}
-                          height={36}
+                          width={32}
+                          height={32}
                           className="w-full h-full"
                         />
                         <div className="absolute inset-0 flex items-center justify-center gap-0">
-                          <ChevronRight size={15} className="text-white" strokeWidth={4} />
-                          <ChevronRight size={15} className="text-white -ml-1.5" strokeWidth={4} />
+                          <ChevronRight size={13} className="text-white" strokeWidth={4} />
+                          <ChevronRight size={13} className="text-white -ml-1.5" strokeWidth={4} />
                         </div>
                       </div>
                     </div>
@@ -296,7 +316,7 @@ export default function GearheadExperience() {
           {/* ---------- end updated left column ---------- */}
 
           {/* Right column: framed feature image (UNCHANGED) */}
-          <div className="w-full lg:w-[59%] lg:shrink-0 relative z-10 lg:-ml-[15px] lg:pr-6">
+          <div className="hidden lg:block w-full lg:w-[59%] lg:shrink-0 relative z-10 lg:-ml-[15px] lg:pr-6">
             <div
               className="relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6"
               style={{

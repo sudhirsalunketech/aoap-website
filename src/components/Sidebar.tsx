@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import React from "react";
 
 type SidebarProps = {
@@ -153,20 +154,18 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
           </svg>
         </div>
+        <div className="cursor-pointer">
+          <Image
+            src="/Images/Accessibility (1).svg"
+            alt="Accessibility"
+            width={25}
+            height={25}
+            style={{ width: "35px", height: "35px", flexShrink: 0 }}
+          />
+        </div>
       </div>
 
-      {/* Accessibility Button */}
-      <div className="mt-auto">
-        <button className="w-9 h-9 rounded-full bg-gray-600 flex items-center justify-center cursor-pointer">
-          <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
-            fill="white"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10Z" />
-          </svg>
-        </button>
-      </div>
+   
 
       {children}
     </aside>
