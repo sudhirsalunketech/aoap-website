@@ -210,7 +210,7 @@ export default function MainNavBar({
     return (
       <header className="absolute inset-x-0 top-0 z-50 text-white">
         <div className="bg-black/35 backdrop-blur-sm">
-          <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4">
+          <div className="mx-auto flex h-16 max-w-[1300px] items-center justify-between px-2">
             <button
               onClick={onOpenMobileMenu}
               className="text-white"
@@ -280,7 +280,7 @@ export default function MainNavBar({
   }
 
   return (
-    <header className="relative z-20">
+    <header className="relative z-20" style={{ overflowX: 'visible' }}>
       <div
         className={`transition-colors duration-200 ${
           isLightNav
@@ -288,7 +288,7 @@ export default function MainNavBar({
             : "bg-transparent text-white"
         }`}
       >
-        <div className="ml-1 flex h-16 items-center gap-8 px-2 sm:ml- lg:ml-6 sm:px-4 lg:px-6">
+        <div className="flex h-16 items-center gap-8 px-2 sm:px-3 lg:px-4">
           <a href="#" className="flex items-center gap-9 -ml-1">
             <Image
               src={

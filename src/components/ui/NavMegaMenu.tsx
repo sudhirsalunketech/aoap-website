@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -43,6 +43,7 @@ export default function NavMegaMenu({
   onOpenChange,
 }: NavMegaMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const handleOpenChange = (open: boolean) => {
     if (open === isOpen) return;
@@ -50,15 +51,40 @@ export default function NavMegaMenu({
     onOpenChange?.(open, label);
   };
 
+  const handleToggle = () => {
+    handleOpenChange(!isOpen);
+  };
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        if (isOpen) {
+          setIsOpen(false);
+          onOpenChange?.(false, label);
+        }
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen, label, onOpenChange]);
+
   const buttonIsLight = isLight || isOpen;
 
   return (
     <div
+      ref={menuRef}
       className={cn("relative", className)}
-      onMouseEnter={() => handleOpenChange(true)}
-      onMouseLeave={() => handleOpenChange(false)}
+      style={{ position: 'relative', overflow: 'visible' }}
     >
       <button
+        onClick={handleToggle}
         className={cn(
           "flex items-center gap-1 transition-colors",
           buttonIsLight ? "text-[#1F1F1F]" : "text-white",
@@ -87,8 +113,14 @@ export default function NavMegaMenu({
       </button>
 
       {isOpen && (
-        <div className="absolute left-1/2 top-full z-40 mt-4 w-[900px] -translate-x-1/2 rounded-3xl bg-[#F5EBDD] p-6 shadow-2xl">
-          <div className="grid grid-cols-[1.4fr_1.4fr_1fr] gap-6">
+        <div 
+          className="fixed left-0 right-0 top-16 z-40 bg-[#F5EBDD] p-6 shadow-2xl"
+          style={{
+            width: '100%',
+          }}
+          onMouseEnter={(e) => e.stopPropagation()}
+        >
+          <div className="mx-auto max-w-[1200px] grid grid-cols-[1.4fr_1.4fr_1fr] gap-6">
             {feature && (
               <div className="relative min-h-[260px] overflow-hidden rounded-3xl">
                 <Image

@@ -92,14 +92,14 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 />
               </button>
               {expandedStays && (
-                <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                <div className="mt-2 space-y-2 w-full">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Cabins
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     RV Sites
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Camping
                   </a>
                 </div>
@@ -117,14 +117,14 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 />
               </button>
               {expandedAmenities && (
-                <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                <div className="mt-2 space-y-2 w-full">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Pools & Water Park
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Dining Options
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Spa & Wellness
                   </a>
                 </div>
@@ -142,14 +142,14 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 />
               </button>
               {expandedAdventure && (
-                <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                <div className="mt-2 space-y-2 w-full">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Trail Rides
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Zipline Course
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     ATV Rentals
                   </a>
                 </div>
@@ -167,14 +167,14 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 />
               </button>
               {expandedGroups && (
-                <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                <div className="mt-2 space-y-2 w-full">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Corporate Retreats
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Family Reunions
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     School Trips
                   </a>
                 </div>
@@ -192,14 +192,14 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 />
               </button>
               {expandedMore && (
-                <div className="pl-4 mt-2 space-y-2">
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                <div className="mt-2 space-y-2 w-full">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Events Calendar
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     FAQs
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1">
+                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
                     Gift Cards
                   </a>
                 </div>
