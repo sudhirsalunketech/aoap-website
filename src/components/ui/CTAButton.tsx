@@ -10,6 +10,9 @@ type CTAButtonProps = {
   iconAlt?: string;
   icon?: React.ReactNode;
   iconBackgroundColor?: string;
+  leftIconSrc?: string | null;
+  leftIcon?: React.ReactNode;
+  leftIconBackgroundColor?: string;
   className?: string;
   style?: React.CSSProperties;
   iconWrapperClassName?: string;
@@ -24,6 +27,9 @@ export default function CTAButton({
   iconAlt = "CTA icon",
   icon,
   iconBackgroundColor = "#FFFFFF",
+  leftIconSrc,
+  leftIcon,
+  leftIconBackgroundColor = "#FFFFFF",
   className = "",
   style,
   iconWrapperClassName = "",
@@ -34,9 +40,22 @@ export default function CTAButton({
       <Image
         src={iconSrc}
         alt={iconAlt}
-        width={isMobile ? 12 : 16}
-        height={isMobile ? 12 : 16}
-        className={`${isMobile ? "w-3 h-3" : "w-4 h-4"}`}
+        width={isMobile ? 24 : 16}
+        height={isMobile ? 24 : 16}
+        className={`${isMobile ? "w-6 h-6" : "w-4 h-4"}`}
+        unoptimized
+      />
+    ) : null);
+
+  const leftIconContent =
+    leftIcon ??
+    (leftIconSrc ? (
+      <Image
+        src={leftIconSrc}
+        alt="Left icon"
+        width={isMobile ? 14 : 16}
+        height={isMobile ? 14 : 16}
+        className={`${isMobile ? "w-[14px] h-[14px]" : "w-4 h-4"}`}
         unoptimized
       />
     ) : null);
@@ -53,11 +72,21 @@ export default function CTAButton({
         ...style,
       }}
     >
-      <span className="text-left">{text}</span>
+      {leftIconContent && (
+        <span
+          className={`inline-flex items-center justify-center rounded-full ${
+            isMobile ? "w-6 h-6" : "w-7 h-7"
+          }`}
+          style={{ backgroundColor: leftIconBackgroundColor }}
+        >
+          {leftIconContent}
+        </span>
+      )}
+      <span className="text-left flex-1">{text}</span>
       {iconContent && (
         <span
           className={`inline-flex items-center justify-center rounded-full ml-auto ${
-            isMobile ? "w-5 h-5" : "w-7 h-7"
+            isMobile ? "w-10 h-10" : "w-7 h-7"
           } ${iconWrapperClassName}`}
           style={{ backgroundColor: iconBackgroundColor }}
         >

@@ -305,12 +305,16 @@ export default function AoapHomepageCompressed() {
               Limited-time offer, don't miss your chance to book.
             </p>
             <CTAButton
-              text={isMobile ? "Book" : "Book Now"}
+              text={isMobile ? "Book Now" : "Book Now"}
               bgColor="#ffffff"
               textColor="#1F1F1F"
-              iconBackgroundColor="#F5A039"
+              iconSrc="/car.svg"
+           
+              leftIconSrc="/book your section image /arrow_forward.svg"
+              leftIconBackgroundColor="#F5A039"
               isMobile={isMobile}
-              className={isMobile ? "mt-4" : undefined}
+              className={isMobile ? "mt-4 px-6! py-3!" : undefined}
+              style={isMobile ? { fontSize: "14px" } : undefined}
             />
           </div>
           
