@@ -84,7 +84,7 @@ export default function ReviewsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           {/* Left column */}
           <div className="flex flex-col items-start gap-10">
-            {left.map((r, i) => (
+            {left.map((r) => (
               <div key={r.id} className="w-64 relative">
                 <ReviewCard review={r} />
               </div>
@@ -99,9 +99,9 @@ export default function ReviewsSection() {
               Happy Adventures!
             </h2>
             <p className="max-w-[360px] text-sm text-gray-500 mb-6">
-              Every adventure tells a story — and our guests tell the best ones. From first-time explorers to
-              returning adventurers, hear what people love most about their all-inclusive escape at America's
-              Outdoor Adventure Park.
+              {"Every adventure tells a story — and our guests tell the best ones. From first-time explorers to"}
+              {"returning adventurers, hear what people love most about their all-inclusive escape at America's"}
+              {"Outdoor Adventure Park."}
             </p>
             <button className="flex items-center gap-3 bg-[#F7A840] text-white rounded-full px-5 py-2 shadow">
               <span className="font-medium">Load More Reviews</span>

@@ -201,7 +201,7 @@ export default function GearheadExperience() {
 
               {/* Feature Section Heading - aligned to left edge of the card */}
               <h2 className="text-white text-base font-semibold mb-4 text-center lg:text-left w-full self-center lg:self-start">
-                What's Included During <br className="hidden lg:block" /> Your Stay:
+                {"What's Included During"} <br className="hidden lg:block" /> Your Stay:
               </h2>
 
               {/* Card + items - fixed width so everything lines up */}

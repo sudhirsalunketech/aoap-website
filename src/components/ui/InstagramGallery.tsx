@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import React, { useEffect, useMemo, useState } from "react";
 
 type MediaItem = {
   id: string;
@@ -28,8 +28,6 @@ const LOCAL_IMAGES = [
 const VIDEO_FILE =
   "/Images/Welcome to the only \"Airbnb\" where you can…Rip seven racetracks before coffee.Blast through hund.mp4";
 
-const LOCAL_FALLBACKS = LOCAL_IMAGES;
-
 const ITEMS_PER_SLIDE = 5;
 const SLIDE_GAP = "0.5rem";
 
@@ -54,7 +52,7 @@ async function fetchIgDirect(
     const res = await fetch(url);
     if (!res.ok) throw new Error("ig fail");
     const json = await res.json();
-    return (json.data || []).map((m: any) => ({
+    return (json.data || []).map((m: MediaItem) => ({
       id: m.id,
       media_type: m.media_type || "IMAGE",
       media_url: m.media_url || m.thumbnail_url,
@@ -286,7 +284,6 @@ export default function InstagramGallery({
     [originalSlides]
   );
 
-  const totalSlideCount = infiniteSlides.length;
   const slidesPerSet = originalSlides.length;
   // Scroll exactly one set (1/3 of total since we have 3 copies) for seamless loop
   // Using 100% per slide, so scroll distance is slidesPerSet * 100%

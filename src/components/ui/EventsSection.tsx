@@ -81,7 +81,7 @@ export default function EventsSection() {
 
           {/* Events list column */}
           <div className="space-y-10 py-6">
-            {events.map((ev, idx) => (
+            {events.map((ev) => (
               <div key={ev.id} className="relative">
                 {/* Date pill */}
                 <div className="absolute -left-8 -top-6 z-20">

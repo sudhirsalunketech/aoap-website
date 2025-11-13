@@ -1,17 +1,16 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 
 import { RegisterFormSchema } from "@/schemas/auth";
 import { RegisterFormValues } from "@/types/auth";
 
 import { Link } from "@/i18n/navigation";
-import { deepClone } from "@/lib/utils";
 import { registerNewUser } from "@/lib/api/auth";
-import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
+import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
   const t = useTranslations("Auth");

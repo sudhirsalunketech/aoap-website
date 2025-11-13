@@ -9,7 +9,6 @@ type SidebarProps = {
 };
 
 export default function Sidebar({ className, style, children }: SidebarProps) {
-  const t = useTranslations("Sidebar");
 
   return (
     <aside

@@ -302,7 +302,7 @@ export default function AoapHomepageCompressed() {
                 isMobile ? "text-sm" : "text-sm sm:text-base"
               } opacity-90 font-syne`}
             >
-              Limited-time offer, don't miss your chance to book.
+              {"Limited-time offer, don't miss your chance to book."}
             </p>
             <CTAButton
               text={isMobile ? "Book Now" : "Book Now"}
