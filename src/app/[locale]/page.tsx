@@ -2,6 +2,7 @@
 
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
+import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
 import EventsSection from "@/components/ui/EventsSection";
@@ -14,6 +15,8 @@ import MainNavBar from "@/components/ui/MainNavBar";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import { useMobile } from "@/hooks/useMobile";
+import { useRouter } from "@/i18n/navigation";
+import { format } from "date-fns";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
@@ -25,7 +28,9 @@ import React, { useMemo, useState } from "react";
 
 export default function AoapHomepageCompressed() {
   const isMobile = useMobile();
+  const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
 
   const bookingCTAConfig = useMemo(
     () => ({
@@ -142,37 +147,10 @@ export default function AoapHomepageCompressed() {
               }}
             >
               {/* Left block: nights + date range */}
-              <div
-                className={`flex items-center ${isMobile ? "gap-1.5 px-1" : "gap-3 pl-6 py-3"} ${isMobile ? "flex-shrink-0" : "flex-1"}`}
-              >
-                <svg
-                  className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 flex-shrink-0`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M8 7V3m8 4V3M4 11h16M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"
-                  />
-                </svg>
-                <div className={`flex ${isMobile ? "flex-col" : "flex-col"}`}>
-                  <span
-                    className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : "text-sm"}`}
-                    style={isMobile ? {} : { fontSize: "10px" }}
-                  >
-                    1 Night
-                  </span>
-                  <span
-                    className={`text-gray-900 ${isMobile ? "text-[9px]" : ""}`}
-                    style={isMobile ? {} : { fontSize: "12px" }}
-                  >
-                    Mon, Sep 15 – Tue, Sep 16
-                  </span>
-                </div>
-              </div>
+              <BookingCalendar 
+                isMobile={isMobile} 
+                onDateRangeChange={setDateRange}
+              />
 
               {/* Divider - hidden on mobile */}
               {!isMobile && <div className="h-10 w-px bg-gray-300" />}
@@ -212,6 +190,13 @@ export default function AoapHomepageCompressed() {
 
               {/* CTA */}
               <button
+                onClick={() => {
+                  if (dateRange?.from && dateRange?.to) {
+                    const startDate = format(dateRange.from, "yyyy-MM-dd");
+                    const endDate = format(dateRange.to, "yyyy-MM-dd");
+                    router.push(`/listings?checkIn=${startDate}&checkOut=${endDate}`);
+                  }
+                }}
                 className={`${isMobile ? "px-2 py-1 flex-shrink-0" : "mr-2 my-2"} rounded-full text-white ${isMobile ? "pl-2 pr-1" : "pl-5 pr-2"} py-1.5 flex items-center ${isMobile ? "gap-1" : "gap-3"}`}
                 style={{ backgroundColor: "#2D2C2A" }}
               >
