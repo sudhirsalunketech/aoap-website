@@ -12,10 +12,13 @@ interface BookingCalendarProps {
   onDateRangeChange?: (dateRange: DateRange | undefined) => void;
 }
 
-export default function BookingCalendar({ isMobile = false, onDateRangeChange }: BookingCalendarProps) {
+export default function BookingCalendar({
+  isMobile = false,
+  onDateRangeChange,
+}: BookingCalendarProps) {
   const today = startOfToday();
   const tomorrow = addDays(today, 1);
-  
+
   const [isOpen, setIsOpen] = useState(false);
   // Final committed date range (what's displayed)
   const [dateRange, setDateRange] = useState<DateRange | undefined>({
@@ -23,13 +26,18 @@ export default function BookingCalendar({ isMobile = false, onDateRangeChange }:
     to: tomorrow,
   });
   // Temporary editing range (used only in calendar)
-  const [editingRange, setEditingRange] = useState<DateRange | undefined>(undefined);
+  const [editingRange, setEditingRange] = useState<DateRange | undefined>(
+    undefined
+  );
   const calendarRef = useRef<HTMLDivElement>(null);
 
   // Close calendar when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (calendarRef.current && !calendarRef.current.contains(event.target as Node)) {
+      if (
+        calendarRef.current &&
+        !calendarRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
         // Reset editing range when closing without selection
         setEditingRange(undefined);
@@ -48,10 +56,14 @@ export default function BookingCalendar({ isMobile = false, onDateRangeChange }:
   const handleDateSelect = (range: DateRange | undefined) => {
     // Update the editing range
     setEditingRange(range);
-    
+
     // Only commit and close calendar when both dates are selected AND they are different
     // This ensures proper range selection: first click sets 'from', second click sets 'to'
-    if (range?.from && range?.to && range.from.getTime() !== range.to.getTime()) {
+    if (
+      range?.from &&
+      range?.to &&
+      range.from.getTime() !== range.to.getTime()
+    ) {
       // Commit the range to the final state
       setDateRange(range);
       onDateRangeChange?.(range);
@@ -79,7 +91,9 @@ export default function BookingCalendar({ isMobile = false, onDateRangeChange }:
 
   const calculateNights = () => {
     if (dateRange?.from && dateRange?.to) {
-      const diffTime = Math.abs(dateRange.to.getTime() - dateRange.from.getTime());
+      const diffTime = Math.abs(
+        dateRange.to.getTime() - dateRange.from.getTime()
+      );
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
       return diffDays;
     }
@@ -107,7 +121,7 @@ export default function BookingCalendar({ isMobile = false, onDateRangeChange }:
     <div className="relative" ref={calendarRef}>
       {/* Compact Date Display - Clickable */}
       <div
-        onClick={() => isOpen ? setIsOpen(false) : handleCalendarOpen()}
+        onClick={() => (isOpen ? setIsOpen(false) : handleCalendarOpen())}
         className={`flex items-center ${isMobile ? "gap-1.5 px-1 cursor-pointer" : "gap-3 pl-6 py-3 cursor-pointer"} ${isMobile ? "flex-shrink-0" : "flex-1"}`}
       >
         <svg
@@ -160,27 +174,34 @@ export default function BookingCalendar({ isMobile = false, onDateRangeChange }:
               className="rounded-md"
               navLayout="around"
               classNames={{
-                months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
+                months:
+                  "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
                 month: "space-y-4",
                 caption: "flex justify-center pt-1 relative items-center",
                 caption_label: "text-sm font-medium text-gray-900 font-syne",
                 nav: "space-x-1 flex items-center",
-                nav_button: "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 cursor-pointer",
+                nav_button:
+                  "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 cursor-pointer",
                 nav_button_previous: "absolute left-1",
                 nav_button_next: "absolute right-1",
                 table: "w-full border-collapse space-y-1",
                 head_row: "flex",
-                head_cell: "text-gray-500 rounded-md w-9 font-normal text-[0.8rem] uppercase font-syne",
+                head_cell:
+                  "text-gray-500 rounded-md w-9 font-normal text-[0.8rem] uppercase font-syne",
                 row: "flex w-full mt-2",
                 cell: "text-center text-sm p-0 relative [&:has([aria-selected])]:bg-[#FFF5EA] first:[&:has([aria-selected])]:rounded-l-[38.027px] last:[&:has([aria-selected])]:rounded-r-[38.027px] focus-within:relative focus-within:z-20",
                 day: "h-9 w-9 p-0 font-normal font-syne rounded-md",
-                day_range_start: "day-range-start bg-[#FFE1BD] text-gray-900 rounded-l-[38.027px]",
-                day_range_end: "day-range-end bg-[#FFE1BD] text-gray-900 rounded-r-[38.027px]",
+                day_range_start:
+                  "day-range-start bg-[#FFE1BD] text-gray-900 rounded-l-[38.027px]",
+                day_range_end:
+                  "day-range-end bg-[#FFE1BD] text-gray-900 rounded-r-[38.027px]",
                 day_selected: "bg-[#FFE1BD] text-gray-900",
                 day_today: "bg-gray-100 text-gray-900 font-semibold",
-                day_outside: "day-outside text-gray-400 opacity-50 aria-selected:bg-[#FFF5EA] aria-selected:text-gray-400 aria-selected:opacity-30",
+                day_outside:
+                  "day-outside text-gray-400 opacity-50 aria-selected:bg-[#FFF5EA] aria-selected:text-gray-400 aria-selected:opacity-30",
                 day_disabled: "text-gray-400 opacity-50 cursor-not-allowed",
-                day_range_middle: "aria-selected:bg-[#FFF5EA] aria-selected:text-gray-900",
+                day_range_middle:
+                  "aria-selected:bg-[#FFF5EA] aria-selected:text-gray-900",
                 day_hidden: "invisible",
               }}
               styles={{
@@ -199,4 +220,3 @@ export default function BookingCalendar({ isMobile = false, onDateRangeChange }:
     </div>
   );
 }
-
