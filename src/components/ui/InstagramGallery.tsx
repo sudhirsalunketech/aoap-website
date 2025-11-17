@@ -16,17 +16,17 @@ const REMOTE_FALLBACK =
 
 // Local images from /public/Images folder
 const LOCAL_IMAGES = [
-  "/Images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
-  "/Images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
-  "/Images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
-  "/Images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-  "/Images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
-  "/Images/9998e3743c23c016e7459fa186ebd2d34b440b45.jpg",
+  "/images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
+  "/images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
+  "/images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
+  "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
+  "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
+  "/images/9998e3743c23c016e7459fa186ebd2d34b440b45.jpg",
 ];
 
 // Video file - using the exact filename from the Images folder
 const VIDEO_FILE =
-  "/Images/Welcome to the only \"Airbnb\" where you can…Rip seven racetracks before coffee.Blast through hund.mp4";
+  "/images/Welcome to the only \"Airbnb\" where you can…Rip seven racetracks before coffee.Blast through hund.mp4";
 
 const ITEMS_PER_SLIDE = 5;
 const SLIDE_GAP = "0.5rem";

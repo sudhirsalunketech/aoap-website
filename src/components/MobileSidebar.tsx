@@ -54,7 +54,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* Logo - Centered */}
           <div className="flex flex-1 justify-center">
             <Image
-              src="/AOA-icon-white-text-transparent.png"
+              src="/images/AOA-icon-white-text-transparent.png"
               alt="America's Outdoor Adventure Park"
               width={240}
               height={100}
@@ -228,7 +228,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         >
           {/* Megaphone Icon */}
           <Image
-            src="/megaphone.gif"
+            src="/images/megaphone.gif"
             alt="Announcement"
             width={24}
             height={24}

@@ -17,7 +17,7 @@ const FEATURES: Feature[] = [
     active: true,
     icon: (
       <Image
-        src="/svg4089.svg"
+        src="/images/svg/svg4089.svg"
         alt="Dining icon"
         width={24}
         height={24}
@@ -30,7 +30,7 @@ const FEATURES: Feature[] = [
     desc: "One unforgettable guided adventure is included with every stay.",
     icon: (
       <Image
-        src="/camping-tent%201.svg"
+        src="/images/svg/camping-tent 1.svg"
         alt="Guided excursion icon"
         width={24}
         height={24}
@@ -43,7 +43,7 @@ const FEATURES: Feature[] = [
     desc: "Your shaded lakeside lounge for rest, recharge, and connection.",
     icon: (
       <Image
-        src="/beach-cabana%201.svg"
+        src="/images/svg/beach-cabana 1.svg"
         alt="Cabana icon"
         width={24}
         height={24}
@@ -56,7 +56,7 @@ const FEATURES: Feature[] = [
     desc: "Take the controls with a complimentary RC boat or car rental.",
     icon: (
       <Image
-        src="/track%201.svg"
+        src="/images/svg/track 1.svg"
         alt="Track icon"
         width={24}
         height={24}
@@ -69,7 +69,7 @@ const FEATURES: Feature[] = [
     desc: "Share a chef-curated spread of artisanal bites and local flavor.",
     icon: (
       <Image
-        src="/charcuterie%201.svg"
+        src="/images/svg/charcuterie 1.svg"
         alt="Charcuterie icon"
         width={24}
         height={24}
@@ -83,14 +83,14 @@ const FEATURES: Feature[] = [
     icon: (
       <span className="inline-flex items-center gap-0">
         <Image
-          src="/Mask%20group.svg"
+          src="/images/svg/Mask group.svg"
           alt="Lounge icon"
           width={20}
           height={20}
           className="w-[18px] h-[18px]"
         />
         <Image
-          src="/cigar%201.svg"
+          src="/images/svg/cigar 1.svg"
           alt="Cigar icon"
           width={10}
           height={20}
@@ -104,7 +104,7 @@ const FEATURES: Feature[] = [
     desc: "Capture your adventure with a professional on-site shoot.",
     icon: (
       <Image
-        src="/video-camera%201.svg"
+        src="/images/svg/video-camera 1.svg"
         alt="Video camera icon"
         width={24}
         height={24}
@@ -117,7 +117,7 @@ const FEATURES: Feature[] = [
     desc: "Take home exclusive AOAP gear made for our guests only.",
     icon: (
       <Image
-        src="/merchandising%201.svg"
+        src="/images/svg/merchandising 1.svg"
         alt="Merchandising icon"
         width={24}
         height={24}
@@ -130,7 +130,7 @@ const FEATURES: Feature[] = [
     desc: "From booking to bonfire, every detail handled — effortlessly.",
     icon: (
       <Image
-        src="/employee%201.svg"
+        src="/images/svg/employee 1.svg"
         alt="Concierge icon"
         width={24}
         height={24}
@@ -140,8 +140,8 @@ const FEATURES: Feature[] = [
   },
 ];
 
-const HERO_BG_URL = "/Images/gearhead-bg.jpeg";
-const FEATURE_IMAGE_URL = "/Images/gearhead section images/5432e511479194f543f4fd282f40edf20c4bd3f9 (3).png";
+const HERO_BG_URL = "/images/gearhead-bg.jpeg";
+const FEATURE_IMAGE_URL = "/images/gearhead section images/5432e511479194f543f4fd282f40edf20c4bd3f9 (3).png";
 
 export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
@@ -190,7 +190,7 @@ export default function GearheadExperience() {
                 {/* Orange circle with arrow */}
                 <div className="relative flex items-center justify-center shrink-0 w-[28px] h-[28px] rounded-full" style={{ backgroundColor: "#F5A039" }}>
                   <Image
-                    src="/book your section image /arrow_forward.svg"
+                    src="/images/svg/book your section image /arrow_forward.svg"
                     alt="Arrow forward"
                     width={11}
                     height={10}
@@ -267,7 +267,7 @@ export default function GearheadExperience() {
                   {/* Wooden Post (keeps absolute image inside but sized to fit card) */}
                   <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px]" style={{ height: 60 }}>
                     <Image
-                      src="/viewdetails image/Group (1).svg"
+                      src="/images/svg/viewdetails image/Group (1).svg"
                       alt="Wooden post"
                       width={250}
                       height={40}
@@ -278,7 +278,7 @@ export default function GearheadExperience() {
                   {/* Wooden Sign Container - sized to card width */}
                   <div className="relative z-10" style={{ width: '165px', height: '45px' }}>
                     <Image
-                      src="/viewdetails image/Group.svg"
+                      src="/images/svg/viewdetails image/Group.svg"
                       alt="Wooden sign"
                       width={182}
                       height={50}
@@ -296,7 +296,7 @@ export default function GearheadExperience() {
                         style={{ width: '30px', height: '30px', transform: 'translateX(-12px)' }}
                       >
                         <Image
-                          src="/viewdetails image/Ellipse 6310.svg"
+                          src="/images/svg/viewdetails image/Ellipse 6310.svg"
                           alt="Orange circle"
                           width={32}
                           height={32}
@@ -321,7 +321,7 @@ export default function GearheadExperience() {
               className="relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(73,71,69,0.85), rgba(73,71,69,0.85)), url('/Images/bg-white.jpeg')",
+                  "linear-gradient(rgba(73,71,69,0.85), rgba(73,71,69,0.85)), url('/images/bg-white.jpeg')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
@@ -345,7 +345,7 @@ export default function GearheadExperience() {
               {/* Orange circle background */}
               <div className="absolute inset-0">
                 <Image
-                  src="/book your section image /Ellipse 6307.svg"
+                  src="/images/svg/book your section image /Ellipse 6307.svg"
                   alt="Orange circle background"
                   width={140}
                   height={140}
@@ -362,14 +362,14 @@ export default function GearheadExperience() {
               <div className="relative z-10 flex items-center justify-center mt-1">
                 <div className="relative w-[28px] h-[28px] flex items-center justify-center">
                   <Image
-                    src="/book your section image /Ellipse 6304.svg"
+                    src="/images/svg/book your section image /Ellipse 6304.svg"
                     alt="White circle outline"
                     width={28}
                     height={28}
                     className="absolute inset-0 w-full h-full"
                   />
                   <Image
-                    src="/book your section image /arrow_forward.svg"
+                    src="/images/svg/book your section image /arrow_forward.svg"
                     alt="Arrow forward"
                     width={11}
                     height={10}

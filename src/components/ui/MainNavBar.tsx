@@ -233,7 +233,7 @@ export default function MainNavBar({
 
             <a href="#" className="flex items-center gap-3">
               <Image
-                src="/AOA-icon-white-text-transparent.png"
+                src="/images/AOA-icon-white-text-transparent.png"
                 alt="AOAP Logo"
                 width={160}
                 height={60}
@@ -264,7 +264,7 @@ export default function MainNavBar({
                 aria-label="User account"
               >
                 <Image
-                  src="/person.svg"
+                  src="/images/svg/person.svg"
                   alt="Login icon"
                   width={20}
                   height={20}
@@ -293,8 +293,8 @@ export default function MainNavBar({
             <Image
               src={
                 isLightNav
-                  ? "/AOA-icon-black-text-transparent.png"
-                  : "/AOA-icon-white-text-transparent.png"
+                  ? "/images/AOA-icon-black-text-transparent.png"
+                  : "/images/AOA-icon-white-text-transparent.png"
               }
               alt="AOAP Logo"
               width={210}

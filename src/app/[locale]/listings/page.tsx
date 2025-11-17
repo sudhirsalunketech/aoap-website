@@ -47,7 +47,7 @@ export default function ListingsPage() {
     {
       id: 1,
       title: "Blue Duplex D Cabins",
-      image: "/Images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
+      image: "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
       rating: 4.9,
       reviews: 32,
       description: "Experience luxury in our spacious Blue Duplex D Cabins, perfect for families and groups seeking comfort and adventure.",
@@ -61,7 +61,7 @@ export default function ListingsPage() {
     {
       id: 2,
       title: "Trackside Cabin A7 (Accessible)",
-      image: "/Images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
+      image: "/images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
       rating: 4.8,
       reviews: 24,
       description: "Accessible cabin with modern amenities, located trackside for easy access to all activities.",
@@ -75,7 +75,7 @@ export default function ListingsPage() {
     {
       id: 3,
       title: "Trackside Bunk House",
-      image: "/Images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
+      image: "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
       rating: 4.7,
       reviews: 18,
       description: "Perfect for groups, featuring multiple bunk beds and shared spaces for an authentic adventure experience.",
@@ -89,7 +89,7 @@ export default function ListingsPage() {
     {
       id: 4,
       title: "Modern Cabin Suite",
-      image: "/Images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
+      image: "/images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
       rating: 4.9,
       reviews: 45,
       description: "Contemporary design meets outdoor adventure in this fully-equipped modern cabin suite.",
@@ -103,7 +103,7 @@ export default function ListingsPage() {
     {
       id: 5,
       title: "Riverside Cabin",
-      image: "/Images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
+      image: "/images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
       rating: 4.6,
       reviews: 28,
       description: "Peaceful riverside location with stunning views and easy access to water activities.",
@@ -119,27 +119,27 @@ export default function ListingsPage() {
   const whatsIncluded = [
     {
       title: "Food and Beverage",
-      image: "/Images/food-and-baverages.png",
+      image: "/images/food-and-baverages.png",
     },
     {
       title: "Accommodation",
-      image: "/Images/accomodation.png",
+      image: "/images/accomodation.png",
     },
     {
       title: "Transportation",
-      image: "/Images/transportation.png",
+      image: "/images/transportation.png",
     },
     {
       title: "Adventure Planner",
-      image: "/Images/adventure-planner.png",
+      image: "/images/adventure-planner.png",
     },
     {
       title: "All Activities",
-      image: "/Images/all-activities.png",
+      image: "/images/all-activities.png",
     },
     {
       title: "24 hours Support",
-      image: "/Images/24-hrs-support.png",
+      image: "/images/24-hrs-support.png",
     },
   ];
 
@@ -153,7 +153,7 @@ export default function ListingsPage() {
             {/* Logo */}
             <a href="/" className="flex items-center">
               <Image
-                src="/AOA-icon-blk-text-transparent.png"
+                src="/images/AOA-icon-blk-text-transparent.png"
                 alt="AOAP Logo"
                 width={210}
                 height={96}
@@ -200,7 +200,7 @@ export default function ListingsPage() {
             <div className="hidden md:flex items-center gap-2">
               <span className="text-gray-900 text-xs font-normal">LOGIN</span>
               <Image
-                src="/person.svg"
+                src="/images/svg/person.svg"
                 alt="User"
                 width={20}
                 height={20}
@@ -400,7 +400,7 @@ export default function ListingsPage() {
         <section className="relative w-full h-96 my-12">
           <div className="relative w-full h-full">
             <Image
-              src="/Images/let-the-adventure-begin.png"
+              src="/images/let-the-adventure-begin.png"
               alt="Let The Adventure Begin!"
               fill
               className="object-cover"

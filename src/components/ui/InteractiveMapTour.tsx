@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 // Use the provided aerial image from the Images folder
-const backgroundImage = "/Images/eedadc0ff427e2fc3ba84a1bd51eeb38dd3cee26.jpg";
+const backgroundImage = "/images/eedadc0ff427e2fc3ba84a1bd51eeb38dd3cee26.jpg";
 
 const spots = [
   { id: "entrance", name: "ENTRANCE", left: "8%", top: "80%" },

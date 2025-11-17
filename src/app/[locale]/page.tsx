@@ -79,7 +79,7 @@ export default function AoapHomepageCompressed() {
             >
               {/* Megaphone Icon */}
               <Image
-                src="/megaphone.gif"
+                src="/images/megaphone.gif"
                 alt="Announcement"
                 width={24}
                 height={24}
@@ -309,7 +309,7 @@ export default function AoapHomepageCompressed() {
             style={{ 
               pointerEvents: 'none',
               height: '56px',
-              backgroundImage: 'url("/Images/all-inclusive-section-border-top.svg")',
+              backgroundImage: 'url("/images/svg/all-inclusive-section-border-top.svg")',
               backgroundRepeat: 'repeat-x',
               backgroundPosition: 'top center',
               backgroundSize: '1920px 56px',
@@ -328,7 +328,7 @@ export default function AoapHomepageCompressed() {
             style={{ 
               pointerEvents: 'none',
               height: '56px',
-              backgroundImage: 'url("/Images/all-inclusive-section-border-bottom.svg")',
+              backgroundImage: 'url("/images/svg/all-inclusive-section-border-bottom.svg")',
               backgroundRepeat: 'repeat-x',
               backgroundPosition: 'bottom center',
               backgroundSize: '1920px 56px',

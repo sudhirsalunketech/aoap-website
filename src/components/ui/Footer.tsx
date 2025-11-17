@@ -58,7 +58,7 @@ export default function Footer() {
                 className="inline-flex items-center justify-center w-12 h-12"
               >
                 <Image
-                  src="/social-facebook.svg"
+                  src="/images/svg/social-facebook.svg"
                   alt="Facebook"
                   width={40}
                   height={40}
@@ -72,7 +72,7 @@ export default function Footer() {
                 className="inline-flex items-center justify-center w-12 h-12"
               >
                 <Image
-                  src="/social-linkedin.svg"
+                  src="/images/svg/social-linkedin.svg"
                   alt="LinkedIn"
                   width={40}
                   height={40}
@@ -86,7 +86,7 @@ export default function Footer() {
                 className="inline-flex items-center justify-center w-12 h-12"
               >
                 <Image
-                  src="/social-instagram.svg"
+                  src="/images/svg/social-instagram.svg"
                   alt="Instagram"
                   width={40}
                   height={40}
@@ -100,7 +100,7 @@ export default function Footer() {
                 className="inline-flex items-center justify-center w-12 h-12"
               >
                 <Image
-                  src="/social-youtube.svg"
+                  src="/images/svg/social-youtube.svg"
                   alt="YouTube"
                   width={40}
                   height={40}
@@ -143,7 +143,7 @@ export default function Footer() {
                 className="inline-flex items-center justify-center w-12 h-12"
               >
                 <Image
-                  src="/social-facebook.svg"
+                  src="/images/svg/social-facebook.svg"
                   alt="Facebook"
                   width={40}
                   height={40}
@@ -157,7 +157,7 @@ export default function Footer() {
                 className="inline-flex items-center justify-center w-12 h-12"
               >
                 <Image
-                  src="/social-linkedin.svg"
+                  src="/images/svg/social-linkedin.svg"
                   alt="LinkedIn"
                   width={40}
                   height={40}
@@ -171,7 +171,7 @@ export default function Footer() {
                 className="inline-flex items-center justify-center w-12 h-12"
               >
                 <Image
-                  src="/social-instagram.svg"
+                  src="/images/svg/social-instagram.svg"
                   alt="Instagram"
                   width={40}
                   height={40}
@@ -185,7 +185,7 @@ export default function Footer() {
                 className="inline-flex items-center justify-center w-12 h-12"
               >
                 <Image
-                  src="/social-youtube.svg"
+                  src="/images/svg/social-youtube.svg"
                   alt="YouTube"
                   width={40}
                   height={40}
@@ -243,7 +243,7 @@ export default function Footer() {
               className={`relative w-[130px] h-[54px] ${isMobile ? "mx-auto" : ""}`}
             >
               <Image
-                src="/AOA-icon-white-text-transparent.png"
+                src="/images/AOA-icon-white-text-transparent.png"
                 alt="AOAP logo"
                 fill
                 className="object-contain"
