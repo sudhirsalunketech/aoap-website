@@ -2,14 +2,16 @@
 
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import Footer from "@/components/ui/Footer";
+import Logo from "@/components/ui/Logo";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
+import { Link } from "@/i18n/navigation";
 import { parseISO } from "date-fns";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 
-export default function ListingsPage() {
+function ListingsPageContent() {
   const searchParams = useSearchParams();
   const isMobile = useMobile();
   const checkIn = searchParams.get("checkIn");
@@ -151,16 +153,9 @@ export default function ListingsPage() {
           {/* Top Navigation Bar */}
           <div className="flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
             {/* Logo */}
-            <a href="/" className="flex items-center">
-              <Image
-                src="/images/AOA-icon-blk-text-transparent.png"
-                alt="AOAP Logo"
-                width={210}
-                height={96}
-                className="h-12 w-auto"
-                priority
-              />
-            </a>
+            <Link href="/" className="flex items-center">
+              <Logo variant="black" width={120} height={32} />
+            </Link>
 
             {/* Navigation Menu - Desktop */}
             <nav className="hidden md:flex items-center gap-10">
@@ -362,7 +357,7 @@ export default function ListingsPage() {
           </div>
 
           {/* Right Column - Booking Summary */}
-          <aside className="hidden lg:block w-80 flex-shrink-0">
+          <aside className="hidden lg:block w-80 shrink-0">
             <div className="sticky top-24 bg-white border border-gray-200 rounded-lg p-6">
               <h2 className="text-xl font-semibold text-gray-900 mb-4">Booking Summary</h2>
               <p className="text-gray-500 text-sm mb-8">No Accommodations Added</p>
@@ -370,7 +365,7 @@ export default function ListingsPage() {
               {/* What's Included Section */}
               <div className="border-t border-gray-200 pt-6">
                 <div className="flex items-center gap-2 mb-2">
-                  <h3 className="text-lg font-semibold text-gray-900">What's Included?</h3>
+                  <h3 className="text-lg font-semibold text-gray-900">What&apos;s Included?</h3>
                   <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
@@ -420,5 +415,17 @@ export default function ListingsPage() {
         <Footer />
       </main>
     </div>
+  );
+}
+
+export default function ListingsPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-gray-900">Loading...</div>
+      </div>
+    }>
+      <ListingsPageContent />
+    </Suspense>
   );
 }

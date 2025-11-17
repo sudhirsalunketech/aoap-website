@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { Mail, Phone, MapPin, Plus, Minus } from "lucide-react";
 import { useMobile } from "@/hooks/useMobile";
+import { Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
+import Image from "next/image";
+import Logo from "./Logo";
+import React, { useState } from "react";
 
 type FooterLink = {
   label: string;
@@ -240,14 +241,9 @@ export default function Footer() {
             className={`space-y-3 max-w-sm ${isMobile ? "mx-auto text-center" : ""}`}
           >
             <div
-              className={`relative w-[130px] h-[54px] ${isMobile ? "mx-auto" : ""}`}
+              className={`relative ${isMobile ? "mx-auto" : ""}`}
             >
-              <Image
-                src="/images/AOA-icon-white-text-transparent.png"
-                alt="AOAP logo"
-                fill
-                className="object-contain"
-              />
+              <Logo variant="light" width={100} height={32} />
             </div>
             <p
               className={`text-[11px] text-white/80 leading-relaxed ${isMobile ? "text-center" : ""}`}
@@ -301,7 +297,7 @@ function FooterColumn({ title, links }: FooterColumnProps) {
         aria-label={`${isExpanded ? "Collapse" : "Expand"} ${title}`}
       >
         {isMobile && (
-          <span className="text-white flex-shrink-0">
+          <span className="text-white shrink-0">
             {isExpanded ? (
               <Minus className="w-4 h-4" />
             ) : (

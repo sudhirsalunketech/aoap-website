@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 type MegaMenuItem = {
   label: string;
@@ -114,10 +114,7 @@ export default function NavMegaMenu({
 
       {isOpen && (
         <div 
-          className="fixed left-0 right-0 top-16 z-40 bg-[#F5EBDD] p-6 shadow-2xl"
-          style={{
-            width: '100%',
-          }}
+          className="fixed left-[68px] right-0 top-16 z-30 bg-[#F5EBDD] p-6 shadow-2xl"
           onMouseEnter={(e) => e.stopPropagation()}
         >
           <div className="mx-auto max-w-[1200px] grid grid-cols-[1.4fr_1.4fr_1fr] gap-6">

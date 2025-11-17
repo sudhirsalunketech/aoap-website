@@ -16,6 +16,7 @@ type CTAButtonProps = {
   className?: string;
   style?: React.CSSProperties;
   iconWrapperClassName?: string;
+  onClick?: () => void;
 };
 
 export default function CTAButton({
@@ -33,7 +34,25 @@ export default function CTAButton({
   className = "",
   style,
   iconWrapperClassName = "",
+  onClick,
 }: CTAButtonProps) {
+  const normalize = (color?: string) =>
+    (color || "").trim().toLowerCase();
+
+  const resolveHoverColor = (baseColor?: string) => {
+    const c = normalize(baseColor);
+    // Treat variations of the key colors
+    const isGray = c === "#494745" || c === "494745";
+    const isOrange = c === "#f5a039" || c === "f5a039";
+    const isWhite =
+      c === "#ffffff" || c === "#fff" || c === "white";
+    if (isGray) return "#F5A039"; // gray -> orange on hover
+    // For orange or white (or anything else), go to gray on hover
+    return "#494745";
+  };
+
+  const hoverOverlayColor = resolveHoverColor(bgColor);
+
   const iconContent =
     icon ??
     (iconSrc ? (
@@ -62,37 +81,49 @@ export default function CTAButton({
 
   return (
     <button
-      className={`inline-flex items-center gap-2 rounded-full ${isMobile ? "px-2.5 py-1" : "px-2.5 py-1"} ${className}`}
+      onClick={onClick}
+      className={`relative overflow-hidden group inline-flex items-center gap-3 rounded-full ${className}`}
       style={{
         backgroundColor: bgColor,
         color: textColor,
         fontFamily: "Poppins",
         fontSize: isMobile ? "9px" : "11px",
         fontWeight: 600,
+        paddingLeft: isMobile ? "5px" : "5px",
+        paddingRight: isMobile ? "3px" : "3px",
+        paddingTop: isMobile ? "3px" : "3px",
+        paddingBottom: isMobile ? "3px" : "3px",
         ...style,
       }}
     >
-      {leftIconContent && (
-        <span
-          className={`inline-flex items-center justify-center rounded-full ${
-            isMobile ? "w-6 h-6" : "w-7 h-7"
-          }`}
-          style={{ backgroundColor: leftIconBackgroundColor }}
-        >
-          {leftIconContent}
-        </span>
-      )}
-      <span className="text-left flex-1">{text}</span>
-      {iconContent && (
-        <span
-          className={`inline-flex items-center justify-center rounded-full ml-auto ${
-            isMobile ? "w-10 h-10" : "w-7 h-7"
-          } ${iconWrapperClassName}`}
-          style={{ backgroundColor: iconBackgroundColor }}
-        >
-          {iconContent}
-        </span>
-      )}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 z-0 rounded-full transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"
+        style={{ backgroundColor: hoverOverlayColor }}
+      />
+      <span className="relative z-10 inline-flex items-center gap-3 w-full">
+        {leftIconContent && (
+          <span
+            className={`inline-flex items-center justify-center rounded-full ${
+              isMobile ? "w-6 h-6" : "w-7 h-7"
+            }`}
+            style={{ backgroundColor: leftIconBackgroundColor }}
+          >
+            {leftIconContent}
+          </span>
+        )}
+        <span className="text-left flex-1" style={{ paddingLeft: "4px", paddingRight: "4px", color: textColor }}>{text}</span>
+        {iconContent && (
+          <span
+            className={`inline-flex items-center justify-center rounded-full ml-auto ${
+              isMobile ? "w-10 h-10" : "w-7 h-7"
+            } ${iconWrapperClassName}`}
+            style={{ backgroundColor: iconBackgroundColor }}
+          >
+            {iconContent}
+          </span>
+        )}
+      </span>
     </button>
   );
 }

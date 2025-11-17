@@ -12,7 +12,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
 
   return (
     <aside
-      className={`sticky top-0 z-40 flex flex-col items-center py-6 ${className}`}
+      className={`sticky top-0 z-50 flex flex-col items-center py-6 ${className}`}
       style={{
         width: 68,
         height: "100vh",

@@ -39,7 +39,7 @@ export default function ExpertAdviceSection() {
 
             <form className="space-y-4">
               <div className="flex items-center gap-3 text-[#333] bg-white rounded-md p-2">
-                <span className="text-sm flex-shrink-0">We are a group of</span>
+                <span className="text-sm shrink-0">We are a group of</span>
                 <select className="flex-1 rounded-md border-none outline-none bg-transparent text-sm">
                   <option value="">Select</option>
                   <option value="2">2</option>
@@ -56,7 +56,7 @@ export default function ExpertAdviceSection() {
               </div>
 
               <div className="flex items-center gap-3 text-[#333] bg-white rounded-md p-2">
-                <span className="text-sm flex-shrink-0">
+                <span className="text-sm shrink-0">
                   When it comes to Side-by-Sides (SxS), we&apos;re
                 </span>
                 <select className="flex-1 rounded-md border-none outline-none bg-transparent text-sm">
@@ -68,7 +68,7 @@ export default function ExpertAdviceSection() {
               </div>
 
               <div className="flex items-center gap-3 text-[#333] bg-white rounded-md p-2">
-                <span className="text-sm flex-shrink-0">What matters most to us is</span>
+                <span className="text-sm shrink-0">What matters most to us is</span>
                 <select className="flex-1 rounded-md border-none outline-none bg-transparent text-sm">
                   <option value="">Select</option>
                   <option value="Safety">Safety</option>

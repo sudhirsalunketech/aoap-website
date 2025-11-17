@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import React, { useState } from "react";
 import CTAButton from "./ui/CTAButton";
+import Logo from "./ui/Logo";
 
 type MobileSidebarProps = {
   isOpen: boolean;
@@ -53,15 +54,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
 
           {/* Logo - Centered */}
           <div className="flex flex-1 justify-center">
-            <Image
-              src="/images/AOA-icon-white-text-transparent.png"
-              alt="America's Outdoor Adventure Park"
-              width={240}
-              height={100}
-              className="h-auto w-auto max-w-[140px]"
-              priority
-              quality={100}
-            />
+            <Logo variant="light" width={100} height={32} />
           </div>
 
           {/* Close Button */}
@@ -232,7 +225,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             alt="Announcement"
             width={24}
             height={24}
-            className="w-5 h-5 flex-shrink-0"
+            className="w-5 h-5 shrink-0"
             unoptimized
           />
 
