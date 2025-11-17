@@ -99,17 +99,18 @@ export default function NavMegaMenu({
         aria-expanded={isOpen}
       >
         {label}
-        <svg
+        <Image
+          src="/icons/vuesax/linear/arrow-down.svg"
+          alt="Dropdown"
+          width={16}
+          height={16}
           className={cn(
-            "h-3 w-3 transition-transform duration-150",
+            "w-4 h-4 transition-transform duration-150",
             isOpen ? "rotate-180" : "",
           )}
-          fill={buttonIsLight ? "#1F1F1F" : "white"}
-          viewBox="0 0 24 24"
+          unoptimized
           aria-hidden="true"
-        >
-          <path d="M7 10l5 5 5-5z" />
-        </svg>
+        />
       </button>
 
       {isOpen && (

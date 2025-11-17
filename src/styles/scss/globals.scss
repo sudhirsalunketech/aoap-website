@@ -80,14 +80,6 @@ a {
   color: inherit;
 }
 
-// 8. Remove button default styles
-button {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
 // 9. Root stacking context
 #root,
 #__next {
@@ -127,6 +119,28 @@ button {
 :root {
   // Font families
   font-family: $font-poppins;
+
+  // Design Tokens - Colors (from Figma)
+  --brand-orange: #{$brand-orange};
+  --brand-black: #{$brand-black};
+  --accent-2: #{$accent-2};
+  --accent-green: #{$accent-green};
+  --light-orange-100: #{$light-orange-100};
+  --accent-dark: #{$accent-dark};
+  --brand-orange-200: #{$brand-orange-200};
+  --light-orange-200: #{$light-orange-200};
+  --surface-bg-1: #{$surface-bg-1};
+  --pale-gray: #{$pale-gray};
+  --dark-gray-1: #{$dark-gray-1};
+  --light-gray-70: #{$light-gray-70};
+  --medium-gray: #{$medium-gray};
+  --light-gray: #{$light-gray};
+  --teal-green: #{$teal-green};
+  --very-light-gray-1: #{$very-light-gray-1};
+  --very-light-gray: #{$very-light-gray};
+  --off-white: #{$off-white};
+  --light-peach: #{$light-peach};
+  --very-light-peach: #{$very-light-peach};
 
   // Theme colors
   --Accent-Green: #2d4937;
@@ -249,6 +263,14 @@ button {
   html,
   body {
     @apply bg-background text-foreground;
+  }
+
+  // Remove button default styles (but don't reset padding to allow Tailwind utilities)
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    // Padding is handled by Tailwind utility classes, not reset here
   }
 
   // Typography Styles
@@ -512,4 +534,8 @@ button {
   .section-border-both-single::after {
     background-size: contain;
   }
+}
+
+.bg-brand-black {
+  background-color: var(--brand-black);
 }

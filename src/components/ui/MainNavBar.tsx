@@ -201,7 +201,7 @@ export default function MainNavBar({
         ],
       },
     ],
-    [],
+    []
   );
 
   const isLightNav = !isMobile && Boolean(activeMenu);
@@ -235,8 +235,8 @@ export default function MainNavBar({
               <Image
                 src="/images/AOA-icon-white-text-transparent.png"
                 alt="AOAP Logo"
-                width={160}
-                height={60}
+                width={80}
+                height={40}
                 className="h-8 w-auto"
                 priority
                 quality={100}
@@ -280,32 +280,40 @@ export default function MainNavBar({
   }
 
   return (
-    <header className="relative z-20" style={{ overflowX: 'visible' }}>
+    <header className="relative z-20 w-full" style={{ overflowX: "visible" }}>
       <div
-        className={`transition-colors duration-200 ${
-          isLightNav
-            ? "bg-white/95 shadow-md backdrop-blur text-[#1F1F1F]"
-            : "bg-transparent text-white"
-        }`}
+        className="text-white w-full"
+        style={{
+          display: "flex",
+          padding: isMobile
+            ? "1.0625rem 1rem 1.0625rem 1rem"
+            : "1.0625rem 9.9375rem 4.3125rem 10rem",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
       >
-        <div className="flex h-16 items-center gap-8 px-2 sm:px-3 lg:px-4">
-          <a href="#" className="flex items-center gap-9 -ml-1">
+        <div
+          className="flex items-center justify-between w-full"
+          style={{
+            maxWidth: "120rem",
+            width: "100%",
+          }}
+        >
+          {/* Logo */}
+          <a href="#" className="flex items-center">
             <Image
-              src={
-                isLightNav
-                  ? "/images/AOA-icon-black-text-transparent.png"
-                  : "/images/AOA-icon-white-text-transparent.png"
-              }
+              src="/images/AOA-icon-white-text-transparent.png"
               alt="AOAP Logo"
-              width={210}
-              height={96}
-              className="h-12 w-auto -ml-2"
+              width={175}
+              height={80}
+              className="h-10 w-auto"
               priority
               quality={100}
             />
             <span className="sr-only">AOAP Home</span>
           </a>
 
+          {/* Navigation Links - Centered */}
           <nav className="hidden items-center gap-[40px] md:flex">
             {navItems.map((item) => (
               <NavMegaMenu
@@ -315,7 +323,7 @@ export default function MainNavBar({
                 cards={item.cards}
                 linksColumn={item.linksColumn}
                 contact={item.contact}
-                isLight={isLightNav}
+                isLight={false}
                 onOpenChange={(open, label) =>
                   setActiveMenu(open ? label : null)
                 }
@@ -323,41 +331,48 @@ export default function MainNavBar({
             ))}
           </nav>
 
-          <div
-            className="ml-auto flex items-center gap-4"
-            style={{ fontSize: 14 }}
-          >
+          {/* Right Side - Phone, Login, Language */}
+          <div className="ml-auto flex items-center gap-6">
+            {/* Phone Icon */}
+            <a
+              href="tel:+18886604620"
+              className="text-white hover:opacity-80 transition-opacity"
+              aria-label="Call AOAP"
+            >
+              <Image
+                src="/icons/phone_in_talk.svg"
+                alt="Phone"
+                width={24}
+                height={24}
+                className="w-6 h-6"
+                unoptimized
+              />
+            </a>
+
+            {/* Login */}
             <button
-              className={`flex items-center gap-2 ${
-                isLightNav ? "text-[#1F1F1F]" : "text-white"
-              }`}
+              className="flex items-center gap-2 text-white hover:opacity-80 transition-opacity"
               style={{
                 fontFamily: "Poppins",
                 fontSize: "11px",
                 lineHeight: "18px",
+                fontWeight: 400,
               }}
             >
               <Image
-                src="/person.svg"
+                src="/icons/person.svg"
                 alt="Login icon"
                 width={20}
                 height={20}
-                className="h-5 w-5"
+                className="w-5 h-5"
                 unoptimized
               />
-              <span style={{ fontWeight: 400 }}>LOGIN</span>
+              <span>LOGIN</span>
             </button>
 
-            <CTAButton
-              text={bookingCTAConfig.text}
-              bgColor={bookingCTAConfig.bgColor}
-              isMobile={false}
-            />
-
+            {/* Language Selector */}
             <button
-              className={`flex items-center gap-1 ${
-                isLightNav ? "text-[#1F1F1F]" : "text-white"
-              }`}
+              className="flex items-center gap-1 text-white hover:opacity-80 transition-opacity"
               style={{
                 fontFamily: "Poppins",
                 fontSize: "11px",
@@ -366,9 +381,14 @@ export default function MainNavBar({
               }}
             >
               <span>EN</span>
-              <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M7 10l5 5 5-5z" />
-              </svg>
+              <Image
+                src="/icons/vuesax/linear/arrow-down.svg"
+                alt="Dropdown"
+                width={16}
+                height={16}
+                className="w-4 h-4"
+                unoptimized
+              />
             </button>
           </div>
         </div>

@@ -37,7 +37,7 @@ export default function AoapHomepageCompressed() {
       text: isMobile ? "Book" : "Book My Experience",
       bgColor: "#F5A039",
     }),
-    [isMobile],
+    [isMobile]
   );
 
   // Prevent body scroll when sidebar is open
@@ -133,7 +133,7 @@ export default function AoapHomepageCompressed() {
           </div>
         )}
         {/* Booking Widget - centered below navbar */}
-        <section className={`sticky ${isMobile ? "top-16" : "top-22"} z-30`}>
+        <section className={`sticky ${isMobile ? "top-16" : "top-30"} z-30`}>
           <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
             <div
               className={`mt-1 shadow flex items-center justify-between mx-auto ${isMobile ? "p-2 gap-1" : ""}`}
@@ -147,8 +147,8 @@ export default function AoapHomepageCompressed() {
               }}
             >
               {/* Left block: nights + date range */}
-              <BookingCalendar 
-                isMobile={isMobile} 
+              <BookingCalendar
+                isMobile={isMobile}
                 onDateRangeChange={setDateRange}
               />
 
@@ -194,14 +194,19 @@ export default function AoapHomepageCompressed() {
                   if (dateRange?.from && dateRange?.to) {
                     const startDate = format(dateRange.from, "yyyy-MM-dd");
                     const endDate = format(dateRange.to, "yyyy-MM-dd");
-                    router.push(`/listings?checkIn=${startDate}&checkOut=${endDate}`);
+                    router.push(
+                      `/listings?checkIn=${startDate}&checkOut=${endDate}`
+                    );
                   }
                 }}
-                className={`${isMobile ? "px-2 py-1 flex-shrink-0" : "mr-2 my-2"} rounded-full text-white ${isMobile ? "pl-2 pr-1" : "pl-5 pr-2"} py-1.5 flex items-center ${isMobile ? "gap-1" : "gap-3"}`}
-                style={{ backgroundColor: "#2D2C2A" }}
+                className={`${
+                  isMobile ? "px-2 py-1 flex-shrink-0" : "mr-2 my-2 py-1.5"
+                }
+                  rounded-full bg-brand-black ${isMobile ? "pl-2 pr-1" : "pl-5 pr-2"}
+                  flex items-center ${isMobile ? "gap-1" : "gap-3"}`}
               >
                 <span
-                  className={isMobile ? "text-[9px]" : ""}
+                  className={`text-white ${isMobile ? "text-[9px]" : ""}`}
                   style={isMobile ? {} : { fontSize: "12px", fontWeight: 400 }}
                 >
                   Check Availability
@@ -294,45 +299,48 @@ export default function AoapHomepageCompressed() {
               bgColor="#ffffff"
               textColor="#1F1F1F"
               iconSrc="/car.svg"
-           
               leftIconSrc="/book your section image /arrow_forward.svg"
               leftIconBackgroundColor="#F5A039"
               isMobile={isMobile}
               className={isMobile ? "mt-4 px-5! py-1!" : undefined}
-              style={isMobile ? { fontSize: "14px", height: "auto", minHeight: "auto" } : undefined}
+              style={
+                isMobile
+                  ? { fontSize: "14px", height: "auto", minHeight: "auto" }
+                  : undefined
+              }
             />
           </div>
-          
+
           {/* Jagged border at bottom of video section - overlaps without adding space */}
-          <div 
+          <div
             className="absolute bottom-0 left-0 right-0 z-20"
-            style={{ 
-              pointerEvents: 'none',
-              height: '56px',
-              backgroundImage: 'url("/images/svg/all-inclusive-section-border-top.svg")',
-              backgroundRepeat: 'repeat-x',
-              backgroundPosition: 'top center',
-              backgroundSize: '1920px 56px',
+            style={{
+              pointerEvents: "none",
+              height: "56px",
+              backgroundImage:
+                'url("/images/svg/all-inclusive-section-border-top.svg")',
+              backgroundRepeat: "repeat-x",
+              backgroundPosition: "top center",
+              backgroundSize: "1920px 56px",
             }}
           />
         </section>
-        
+
         {/* Gearhead Experience Section */}
-        <div
-          className="relative z-50 w-full overflow-visible"
-        >
+        <div className="relative z-50 w-full overflow-visible">
           <GearheadExperience />
           {/* Jagged border overlay at bottom - overlaps without adding space */}
-          <div 
+          <div
             className="absolute bottom-0 left-0 right-0 z-40"
-            style={{ 
-              pointerEvents: 'none',
-              height: '56px',
-              backgroundImage: 'url("/images/svg/all-inclusive-section-border-bottom.svg")',
-              backgroundRepeat: 'repeat-x',
-              backgroundPosition: 'bottom center',
-              backgroundSize: '1920px 56px',
-              transform: 'translateY(52px)',
+            style={{
+              pointerEvents: "none",
+              height: "56px",
+              backgroundImage:
+                'url("/images/svg/all-inclusive-section-border-bottom.svg")',
+              backgroundRepeat: "repeat-x",
+              backgroundPosition: "bottom center",
+              backgroundSize: "1920px 56px",
+              transform: "translateY(52px)",
             }}
           />
         </div>
@@ -357,7 +365,7 @@ export default function AoapHomepageCompressed() {
 
         {/* What's happening list */}
         {/* Top amenities */}
-       
+
         {/* Newsletter Section */}
         <NewsletterSection />
         {/* Footer */}
