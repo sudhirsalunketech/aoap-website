@@ -1,4 +1,4 @@
-// reusable mixins (like clearfix, text-truncate, etc.)
+// Reusable mixins (like clearfix, text-truncate, etc.)
 @mixin flex-center {
   display: flex;
   align-items: center;
@@ -10,3 +10,4 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
