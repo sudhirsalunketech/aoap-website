@@ -121,11 +121,11 @@ export default function BookingCalendar({
     <div className="relative" ref={calendarRef}>
       {/* Compact Date Display - Clickable */}
       <div
-        onClick={() => (isOpen ? setIsOpen(false) : handleCalendarOpen())}
-        className={`flex items-center ${isMobile ? "gap-1.5 px-1 cursor-pointer" : "gap-3 pl-6 py-3 cursor-pointer"} ${isMobile ? "flex-shrink-0" : "flex-1"}`}
+        onClick={() => isOpen ? setIsOpen(false) : handleCalendarOpen()}
+        className={`flex items-center ${isMobile ? "gap-1.5 px-1 cursor-pointer" : "gap-3 pl-6 py-3 cursor-pointer"} ${isMobile ? "shrink-0" : "flex-1"}`}
       >
         <svg
-          className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 flex-shrink-0`}
+          className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 shrink-0`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"

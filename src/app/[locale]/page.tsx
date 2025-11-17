@@ -18,7 +18,7 @@ import { useMobile } from "@/hooks/useMobile";
 import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 /**
  * AOAP – Wireframe – Homepage – Compressed
@@ -31,6 +31,8 @@ export default function AoapHomepageCompressed() {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
+  const [isScrolledPastGearhead, setIsScrolledPastGearhead] = useState(false);
+  const gearheadRef = useRef<HTMLDivElement>(null);
 
   const bookingCTAConfig = useMemo(
     () => ({
@@ -42,15 +44,100 @@ export default function AoapHomepageCompressed() {
 
   // Prevent body scroll when sidebar is open
   React.useEffect(() => {
+    if (typeof document === "undefined") return;
+
     if (isMobileMenuOpen && isMobile) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = "unset";
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
     };
   }, [isMobileMenuOpen, isMobile]);
+
+  // Scroll detection for GearheadExperience section
+  useEffect(() => {
+    // Ensure we're in the browser
+    if (typeof window === "undefined" || isMobile) return;
+
+    const handleScroll = () => {
+      if (!gearheadRef.current) {
+        return;
+      }
+
+      const rect = gearheadRef.current.getBoundingClientRect();
+      // Check if we've scrolled past the GearheadExperience section
+      // Trigger when the bottom of the section has passed the top of the viewport
+      // This means we've scrolled past the entire section
+      const hasScrolledPast = rect.bottom <= 0;
+      setIsScrolledPastGearhead(hasScrolledPast);
+    };
+
+    // Also check on resize in case layout changes
+    const handleResize = () => {
+      handleScroll();
+    };
+
+    // Use throttling for better performance
+    let ticking = false;
+    const throttledHandleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          handleScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    // Set up listeners immediately
+    window.addEventListener("scroll", throttledHandleScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    // Check immediately if ref is available
+    if (gearheadRef.current) {
+      handleScroll();
+    }
+
+    // Check periodically until ref is available (max 5 seconds)
+    let checkInterval: NodeJS.Timeout | null = null;
+    let checkCount = 0;
+    const maxChecks = 50; // 50 * 100ms = 5 seconds max
+
+    checkInterval = setInterval(() => {
+      checkCount++;
+      if (gearheadRef.current) {
+        handleScroll();
+        if (checkInterval) {
+          clearInterval(checkInterval);
+          checkInterval = null;
+        }
+      } else if (checkCount >= maxChecks) {
+        // Stop checking after max attempts
+        if (checkInterval) {
+          clearInterval(checkInterval);
+          checkInterval = null;
+        }
+      }
+    }, 100);
+
+    // Also check after a delay to catch any edge cases
+    const timeoutId = setTimeout(() => {
+      handleScroll();
+    }, 500);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (checkInterval) {
+        clearInterval(checkInterval);
+      }
+      window.removeEventListener("scroll", throttledHandleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isMobile]);
 
   return (
     <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full">
@@ -83,7 +170,7 @@ export default function AoapHomepageCompressed() {
                 alt="Announcement"
                 width={24}
                 height={24}
-                className="w-5 h-5 flex-shrink-0"
+                className="w-5 h-5 shrink-0"
                 unoptimized
               />
 
@@ -132,8 +219,120 @@ export default function AoapHomepageCompressed() {
             </div>
           </div>
         )}
-        {/* Booking Widget - centered below navbar */}
-        <section className={`sticky ${isMobile ? "top-16" : "top-30"} z-30`}>
+        {/* Sticky Navbar with Booking Widget - shown when scrolled past GearheadExperience on desktop */}
+        {!isMobile && isScrolledPastGearhead && (
+          <div className="fixed top-0 left-[68px] right-0 z-50">
+            <MainNavBar
+              isMobile={isMobile}
+              bookingCTAConfig={bookingCTAConfig}
+              onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+              isScrolledPastGearhead={isScrolledPastGearhead}
+              bookingWidget={
+                <div
+                  className={`shadow-lg flex items-center justify-between`}
+                  style={{
+                    width: 600,
+                    height: 56,
+                    flexShrink: 0,
+                    borderRadius: 40,
+                    background: "#FFFFFF",
+                    fontSize: 9,
+                    border: "1px solid #E0E0E0",
+                  }}
+                >
+                  {/* Left block: nights + date range */}
+                  <BookingCalendar
+                    isMobile={isMobile}
+                    onDateRangeChange={setDateRange}
+                  />
+
+                  {/* Divider */}
+                  <div className="h-10 w-px bg-gray-300 ml-4" />
+
+                  {/* Guests */}
+                  <div className={`flex items-center gap-3 px-6 py-3 flex-1`}>
+                    <svg
+                      className={`w-4 h-4 text-gray-800 shrink-0`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z"
+                      />
+                    </svg>
+                    <div className={`flex flex-col`}>
+                      <span
+                        className={`uppercase tracking-wide text-gray-700`}
+                        style={{ fontSize: "10px" }}
+                      >
+                        No. of Guests
+                      </span>
+                      <span
+                        className={`text-gray-500`}
+                        style={{ fontSize: "12px" }}
+                      >
+                        Add Guests
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* CTA */}
+                  <CTAButton
+                    text="Check Availability"
+                    bgColor="#2D2C2A"
+                    textColor="#FFFFFF"
+                    isMobile={isMobile}
+                    icon={
+                      <svg
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        style={{ color: "#FFFFFF" }}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    }
+                    iconBackgroundColor="transparent"
+                    iconWrapperClassName={`border border-white/40 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
+                    className={isMobile ? "mr-2" : "mr-2"}
+                    style={{
+                      fontSize: isMobile ? "9px" : "12px",
+                      fontWeight: 400,
+                      color: "#FFFFFF",
+                      paddingLeft: isMobile ? "12px" : "24px",
+                      paddingRight: isMobile ? "12px" : "24px",
+                      paddingTop: isMobile ? "8px" : "12px",
+                      paddingBottom: isMobile ? "8px" : "12px",
+                    }}
+                    onClick={() => {
+                      if (dateRange?.from && dateRange?.to) {
+                        const startDate = format(dateRange.from, "yyyy-MM-dd");
+                        const endDate = format(dateRange.to, "yyyy-MM-dd");
+                        router.push(
+                          `/listings?checkIn=${startDate}&checkOut=${endDate}`
+                        );
+                      }
+                    }}
+                  />
+                </div>
+              }
+            />
+          </div>
+        )}
+
+        {/* Booking Widget - centered below navbar - hidden on desktop when scrolled past GearheadExperience */}
+        <section
+          className={`sticky ${isMobile ? "top-16" : "top-22"} z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
+        >
           <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
             <div
               className={`mt-1 shadow flex items-center justify-between mx-auto ${isMobile ? "p-2 gap-1" : ""}`}
@@ -153,14 +352,14 @@ export default function AoapHomepageCompressed() {
               />
 
               {/* Divider - hidden on mobile */}
-              {!isMobile && <div className="h-10 w-px bg-gray-300" />}
+              {!isMobile && <div className="h-10 w-px bg-gray-300 ml-4" />}
 
               {/* Guests */}
               <div
-                className={`flex items-center ${isMobile ? "gap-1.5 px-1" : "gap-3 px-6 py-3"} ${isMobile ? "flex-shrink-0" : "flex-1"}`}
+                className={`flex items-center ${isMobile ? "gap-1.5 px-1" : "gap-3 px-6 py-3"} ${isMobile ? "shrink-0" : "flex-1"}`}
               >
                 <svg
-                  className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 flex-shrink-0`}
+                  className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 shrink-0`}
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -189,7 +388,39 @@ export default function AoapHomepageCompressed() {
               </div>
 
               {/* CTA */}
-              <button
+              <CTAButton
+                text="Check Availability"
+                bgColor="#2D2C2A"
+                textColor="#FFFFFF"
+                isMobile={isMobile}
+                icon={
+                  <svg
+                    className={isMobile ? "w-2 h-2" : "w-3 h-3"}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    style={{ color: "#FFFFFF" }}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                }
+                iconBackgroundColor="transparent"
+                iconWrapperClassName={`border border-white/40 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
+                className={isMobile ? "shrink-0" : "mr-2 my-2"}
+                style={{
+                  fontSize: isMobile ? "9px" : "12px",
+                  fontWeight: 400,
+                  color: "#FFFFFF",
+                  paddingLeft: isMobile ? "8px" : "20px",
+                  paddingRight: isMobile ? "8px" : "20px",
+                  paddingTop: isMobile ? "6px" : "10px",
+                  paddingBottom: isMobile ? "6px" : "10px",
+                }}
                 onClick={() => {
                   if (dateRange?.from && dateRange?.to) {
                     const startDate = format(dateRange.from, "yyyy-MM-dd");
@@ -199,36 +430,7 @@ export default function AoapHomepageCompressed() {
                     );
                   }
                 }}
-                className={`${
-                  isMobile ? "px-2 py-1 flex-shrink-0" : "mr-2 my-2 py-1.5"
-                }
-                  rounded-full bg-brand-black ${isMobile ? "pl-2 pr-1" : "pl-5 pr-2"}
-                  flex items-center ${isMobile ? "gap-1" : "gap-3"}`}
-              >
-                <span
-                  className={`text-white ${isMobile ? "text-[9px]" : ""}`}
-                  style={isMobile ? {} : { fontSize: "12px", fontWeight: 400 }}
-                >
-                  Check Availability
-                </span>
-                <span
-                  className={`inline-flex items-center justify-center ${isMobile ? "w-4 h-4" : "w-6 h-6"} rounded-full border border-white/40`}
-                >
-                  <svg
-                    className={`${isMobile ? "w-2 h-2" : "w-3 h-3"}`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </span>
-              </button>
+              />
             </div>
           </div>
         </section>
@@ -264,6 +466,7 @@ export default function AoapHomepageCompressed() {
             isMobile={isMobile}
             bookingCTAConfig={bookingCTAConfig}
             onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+            isScrolledPastGearhead={false}
           />
 
           {/* Copy, positioned over the video */}
@@ -298,8 +501,13 @@ export default function AoapHomepageCompressed() {
               text={isMobile ? "Book Now" : "Book Now"}
               bgColor="#ffffff"
               textColor="#1F1F1F"
-              iconSrc="/car.svg"
-              leftIconSrc="/book your section image /arrow_forward.svg"
+              iconSrc="/images/svg/car.svg"
+              iconBackgroundColor="#F5A039"
+              leftIconSrc={
+                isMobile
+                  ? "/images/svg/book your section image /arrow_forward.svg"
+                  : null
+              }
               leftIconBackgroundColor="#F5A039"
               isMobile={isMobile}
               className={isMobile ? "mt-4 px-5! py-1!" : undefined}
@@ -327,7 +535,10 @@ export default function AoapHomepageCompressed() {
         </section>
 
         {/* Gearhead Experience Section */}
-        <div className="relative z-50 w-full overflow-visible">
+        <div
+          ref={gearheadRef}
+          className="relative z-50 w-full overflow-visible"
+        >
           <GearheadExperience />
           {/* Jagged border overlay at bottom - overlaps without adding space */}
           <div

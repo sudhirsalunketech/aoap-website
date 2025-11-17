@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import CTAButton from "./CTAButton";
+import Logo from "./Logo";
 import NavMegaMenu from "./NavMegaMenu";
 
 type BookingCTAConfig = {
@@ -12,12 +13,16 @@ type MainNavBarProps = {
   isMobile: boolean;
   bookingCTAConfig: BookingCTAConfig;
   onOpenMobileMenu: () => void;
+  isScrolledPastGearhead?: boolean;
+  bookingWidget?: React.ReactNode;
 };
 
 export default function MainNavBar({
   isMobile,
   bookingCTAConfig,
   onOpenMobileMenu,
+  isScrolledPastGearhead = false,
+  bookingWidget,
 }: MainNavBarProps) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
 
@@ -204,47 +209,48 @@ export default function MainNavBar({
     []
   );
 
-  const isLightNav = !isMobile && Boolean(activeMenu);
+  const isLightNav =
+    !isMobile && (Boolean(activeMenu) || isScrolledPastGearhead);
 
   if (isMobile) {
     return (
       <header className="absolute inset-x-0 top-0 z-50 text-white">
         <div className="bg-black/35 backdrop-blur-sm">
-          <div className="mx-auto flex h-16 max-w-[1300px] items-center justify-between px-2">
-            <button
-              onClick={onOpenMobileMenu}
-              className="text-white"
-              aria-label="Open menu"
+          <div
+            className="mx-auto flex h-16 max-w-[1300px] items-center"
+            style={{ paddingLeft: "0px", paddingRight: "8px" }}
+          >
+            <div
+              className="flex items-center gap-3"
+              style={{ marginLeft: "-8px" }}
             >
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+              <button
+                onClick={onOpenMobileMenu}
+                className="text-white"
+                aria-label="Open menu"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            </button>
+                <svg
+                  className="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </button>
 
-            <a href="#" className="flex items-center gap-3">
-              <Image
-                src="/images/AOA-icon-white-text-transparent.png"
-                alt="AOAP Logo"
-                width={80}
-                height={40}
-                className="h-8 w-auto"
-                priority
-                quality={100}
-              />
-              <span className="sr-only">AOAP Home</span>
-            </a>
+              <a href="#" className="flex items-center gap-3">
+                <Logo variant="light" width={100} height={50} />
+                <span className="sr-only">AOAP Home</span>
+              </a>
+            </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 ml-auto">
               <a
                 href="tel:+18886604620"
                 className="text-white"
@@ -280,116 +286,111 @@ export default function MainNavBar({
   }
 
   return (
-    <header className="relative z-20 w-full" style={{ overflowX: "visible" }}>
+    <header className={`z-50 relative`} style={{ overflowX: "visible" }}>
       <div
-        className="text-white w-full"
-        style={{
-          display: "flex",
-          padding: isMobile
-            ? "1.0625rem 1rem 1.0625rem 1rem"
-            : "1.0625rem 9.9375rem 4.3125rem 10rem",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
+        className={`transition-colors duration-200 ${
+          isLightNav
+            ? "bg-white shadow-md text-[#1F1F1F]"
+            : "bg-transparent text-white"
+        }`}
       >
-        <div
-          className="flex items-center justify-between w-full"
-          style={{
-            maxWidth: "120rem",
-            width: "100%",
-          }}
-        >
-          {/* Logo */}
-          <a href="#" className="flex items-center">
-            <Image
-              src="/images/AOA-icon-white-text-transparent.png"
-              alt="AOAP Logo"
-              width={175}
-              height={80}
-              className="h-10 w-auto"
-              priority
-              quality={100}
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-15 pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-8 lg:ml-[10px]">
+          {/* moved right by ml-8; removed negative margins */}
+          <a href="#" className="flex items-center gap-9 ml-8 shrink-0">
+            <Logo
+              variant={isLightNav ? "dark" : "light"}
+              width={100}
+              height={50}
             />
             <span className="sr-only">AOAP Home</span>
           </a>
 
-          {/* Navigation Links - Centered */}
-          <nav className="hidden items-center gap-[40px] md:flex">
-            {navItems.map((item) => (
-              <NavMegaMenu
-                key={item.label}
-                label={item.label}
-                feature={item.feature}
-                cards={item.cards}
-                linksColumn={item.linksColumn}
-                contact={item.contact}
-                isLight={false}
-                onOpenChange={(open, label) =>
-                  setActiveMenu(open ? label : null)
-                }
-              />
-            ))}
-          </nav>
-
-          {/* Right Side - Phone, Login, Language */}
-          <div className="ml-auto flex items-center gap-6">
-            {/* Phone Icon */}
-            <a
-              href="tel:+18886604620"
-              className="text-white hover:opacity-80 transition-opacity"
-              aria-label="Call AOAP"
+          {/* bookingWidget now sits right of logo (also nudged by ml-4) */}
+          {bookingWidget && (
+            <div
+              className="hidden md:flex items-center ml-12"
+              style={{ transform: "translateX(75px)" }}
             >
-              <Image
-                src="/icons/phone_in_talk.svg"
-                alt="Phone"
-                width={24}
-                height={24}
-                className="w-6 h-6"
-                unoptimized
-              />
-            </a>
+              {bookingWidget}
+            </div>
+          )}
 
-            {/* Login */}
-            <button
-              className="flex items-center gap-2 text-white hover:opacity-80 transition-opacity"
-              style={{
-                fontFamily: "Poppins",
-                fontSize: "11px",
-                lineHeight: "18px",
-                fontWeight: 400,
-              }}
-            >
-              <Image
-                src="/icons/person.svg"
-                alt="Login icon"
-                width={20}
-                height={20}
-                className="w-5 h-5"
-                unoptimized
-              />
-              <span>LOGIN</span>
-            </button>
+          {/* Navigation - hidden when booking widget is shown */}
+          {!bookingWidget && (
+            <nav className="hidden items-center gap-[40px] md:flex flex-1">
+              {navItems.map((item) => (
+                <NavMegaMenu
+                  key={item.label}
+                  label={item.label}
+                  feature={item.feature}
+                  cards={item.cards}
+                  linksColumn={item.linksColumn}
+                  contact={item.contact}
+                  isLight={isLightNav}
+                  onOpenChange={(open, label) =>
+                    setActiveMenu(open ? label : null)
+                  }
+                />
+              ))}
+            </nav>
+          )}
 
-            {/* Language Selector */}
-            <button
-              className="flex items-center gap-1 text-white hover:opacity-80 transition-opacity"
-              style={{
-                fontFamily: "Poppins",
-                fontSize: "11px",
-                fontWeight: 400,
-                lineHeight: "18px",
-              }}
-            >
-              <span>EN</span>
-              <Image
-                src="/icons/vuesax/linear/arrow-down.svg"
-                alt="Dropdown"
-                width={16}
-                height={16}
-                className="w-4 h-4"
-                unoptimized
-              />
-            </button>
+          {/* Right side: Booking Widget (when scrolled past) or Login/CTA/EN */}
+          <div
+            className={`flex items-center gap-4 shrink-0 ${bookingWidget ? "ml-auto mr-8" : ""}`}
+          >
+            {/* NOTE: render login/CTA only when bookingWidget is NOT present */}
+            {!bookingWidget ? (
+              <>
+                <button
+                  className={`flex items-center gap-2 ${
+                    isLightNav ? "text-[#1F1F1F]" : "text-white"
+                  }`}
+                  style={{
+                    fontFamily: "Poppins",
+                    fontSize: "11px",
+                    lineHeight: "18px",
+                  }}
+                >
+                  <Image
+                    src="/images/svg/person.svg"
+                    alt="Login icon"
+                    width={20}
+                    height={20}
+                    className="h-5 w-5"
+                    unoptimized
+                  />
+                  <span style={{ fontWeight: 400 }}>LOGIN</span>
+                </button>
+
+                <CTAButton
+                  text={bookingCTAConfig.text}
+                  bgColor={bookingCTAConfig.bgColor}
+                  isMobile={false}
+                />
+
+                <button
+                  className={`flex items-center gap-1 ${
+                    isLightNav ? "text-[#1F1F1F]" : "text-white"
+                  }`}
+                  style={{
+                    fontFamily: "Poppins",
+                    fontSize: "11px",
+                    fontWeight: 400,
+                    lineHeight: "18px",
+                  }}
+                >
+                  <span>EN</span>
+                  <svg
+                    className="h-3 w-3"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M7 10l5 5 5-5z" />
+                  </svg>
+                </button>
+              </>
+            ) : null}
           </div>
         </div>
       </div>
