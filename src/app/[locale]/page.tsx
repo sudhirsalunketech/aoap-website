@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
@@ -12,6 +13,7 @@ import GearheadExperience from "@/components/ui/GearheadExperience";
 import InstagramGallery from "@/components/ui/InstagramGallery";
 import InteractiveMapTour from "@/components/ui/InteractiveMapTour";
 import MainNavBar from "@/components/ui/MainNavBar";
+import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import { useMobile } from "@/hooks/useMobile";
@@ -19,7 +21,6 @@ import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-
 /**
  * AOAP – Wireframe – Homepage – Compressed
  * Exact HTML + Tailwind-only implementation (no shadcn components).
@@ -175,47 +176,19 @@ export default function AoapHomepageCompressed() {
               />
 
               {/* All ATV Trails Open */}
-              <span>All ATV Trails Open</span>
+              <span className="text-announcement">All ATV Trails Open</span>
 
               {/* Right arrow icon */}
-              <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M8 12l4-3 4 3"
-                  fill="white"
-                  transform="rotate(90 12 12)"
-                />
-              </svg>
+              <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
 
               {/* Lazy River Open */}
-              <span>Lazy River Open</span>
+              <span className="text-announcement">Lazy River Open</span>
 
               {/* Right arrow icon */}
-              <svg className="w-3 h-3" fill="white" viewBox="0 0 24 24">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M8 12l4-3 4 3"
-                  fill="white"
-                  transform="rotate(90 12 12)"
-                />
-              </svg>
+              <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
 
               {/* Cabins 70% Booked */}
-              <span>Cabins 70% Booked</span>
+              <span className="text-announcement">Cabins 70% Booked</span>
             </div>
           </div>
         )}
@@ -331,113 +304,124 @@ export default function AoapHomepageCompressed() {
 
         {/* Booking Widget - centered below navbar - hidden on desktop when scrolled past GearheadExperience */}
         <section
-          className={`sticky ${isMobile ? "top-16" : "top-22"} z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
+          className={`sticky ${isMobile ? "top-18" : "top-22"} z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
         >
           <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
-            <div
-              className={`mt-1 shadow flex items-center justify-between mx-auto ${isMobile ? "p-2 gap-1" : ""}`}
-              style={{
-                width: isMobile ? "100%" : 600,
-                height: isMobile ? "auto" : 56,
-                flexShrink: 0,
-                borderRadius: 40,
-                background: "#FFF",
-                fontSize: 9,
-              }}
-            >
-              {/* Left block: nights + date range */}
-              <BookingCalendar
-                isMobile={isMobile}
-                onDateRangeChange={setDateRange}
-              />
-
-              {/* Divider - hidden on mobile */}
-              {!isMobile && <div className="h-10 w-px bg-gray-300 ml-4" />}
-
-              {/* Guests */}
-              <div
-                className={`flex items-center ${isMobile ? "gap-1.5 px-1" : "gap-3 px-6 py-3"} ${isMobile ? "shrink-0" : "flex-1"}`}
-              >
-                <svg
-                  className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 shrink-0`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z"
-                  />
-                </svg>
-                <div className={`flex ${isMobile ? "flex-col" : "flex-col"}`}>
-                  <span
-                    className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : ""}`}
-                    style={isMobile ? {} : { fontSize: "10px" }}
-                  >
-                    No. of Guests
-                  </span>
-                  <span
-                    className={`text-gray-500 ${isMobile ? "text-[9px]" : ""}`}
-                    style={isMobile ? {} : { fontSize: "12px" }}
-                  >
-                    Add Guests
-                  </span>
-                </div>
+            {/* Mobile-only Booking Widget */}
+            {isMobile && (
+              <div className="mt-1">
+                <MobileBookingWidget onDateRangeChange={setDateRange} />
               </div>
+            )}
 
-              {/* CTA */}
-              <CTAButton
-                text="Check Availability"
-                bgColor="#2D2C2A"
-                textColor="#FFFFFF"
-                isMobile={isMobile}
-                icon={
+            {!isMobile && (
+              <div
+                className={`mt-1 shadow flex items-center justify-between mx-auto ${isMobile ? "p-2 gap-1" : ""}`}
+                style={{
+                  width: isMobile ? "100%" : 600,
+                  height: isMobile ? "auto" : 56,
+                  flexShrink: 0,
+                  borderRadius: 40,
+                  background: "#FFF",
+                  fontSize: 9,
+                }}
+              >
+                {/* Left block: nights + date range */}
+                <BookingCalendar
+                  isMobile={isMobile}
+                  onDateRangeChange={setDateRange}
+                />
+
+                {/* Divider - hidden on mobile */}
+                {!isMobile && <div className="h-10 w-px bg-gray-300 ml-4" />}
+
+                {/* Guests */}
+                <div
+                  className={`flex items-center ${isMobile ? "gap-1.5 px-1" : "gap-3 px-6 py-3"} ${isMobile ? "shrink-0" : "flex-1"}`}
+                >
                   <svg
-                    className={isMobile ? "w-2 h-2" : "w-3 h-3"}
+                    className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 shrink-0`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
-                    style={{ color: "#FFFFFF" }}
                   >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
+                      strokeWidth={1.5}
+                      d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z"
                     />
                   </svg>
-                }
-                iconBackgroundColor="transparent"
-                iconWrapperClassName={`border border-white/40 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
-                className={isMobile ? "shrink-0" : "mr-2 my-2"}
-                style={{
-                  fontSize: isMobile ? "9px" : "12px",
-                  fontWeight: 400,
-                  color: "#FFFFFF",
-                  paddingLeft: isMobile ? "8px" : "20px",
-                  paddingRight: isMobile ? "8px" : "20px",
-                  paddingTop: isMobile ? "6px" : "10px",
-                  paddingBottom: isMobile ? "6px" : "10px",
-                }}
-                onClick={() => {
-                  if (dateRange?.from && dateRange?.to) {
-                    const startDate = format(dateRange.from, "yyyy-MM-dd");
-                    const endDate = format(dateRange.to, "yyyy-MM-dd");
-                    router.push(
-                      `/listings?checkIn=${startDate}&checkOut=${endDate}`
-                    );
-                  }
-                }}
-              />
-            </div>
+                  <div className={`flex ${isMobile ? "flex-col" : "flex-col"}`}>
+                    <span
+                      className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : ""}`}
+                      style={isMobile ? {} : { fontSize: "10px" }}
+                    >
+                      No. of Guests
+                    </span>
+                    <span
+                      className={`text-gray-500 ${isMobile ? "text-[9px]" : ""}`}
+                      style={isMobile ? {} : { fontSize: "12px" }}
+                    >
+                      Add Guests
+                    </span>
+                  </div>
+                </div>
+
+                {/* CTA */}
+                {!isMobile && (
+                  <CTAButton
+                    text="Check Availability"
+                    bgColor="#2D2C2A"
+                    textColor="#FFFFFF"
+                    isMobile={isMobile}
+                    icon={
+                      <svg
+                        className={isMobile ? "w-2 h-2" : "w-3 h-3"}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        style={{ color: "#FFFFFF" }}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    }
+                    iconBackgroundColor="transparent"
+                    iconWrapperClassName={`border border-white/40 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
+                    className={isMobile ? "shrink-0" : "mr-2 my-2"}
+                    style={{
+                      fontSize: isMobile ? "9px" : "12px",
+                      fontWeight: 400,
+                      color: "#FFFFFF",
+                      paddingLeft: isMobile ? "8px" : "10px",
+                      paddingRight: isMobile ? "8px" : "10px",
+                      paddingTop: isMobile ? "6px" : "6px",
+                      paddingBottom: isMobile ? "6px" : "6px",
+                    }}
+                    onClick={() => {
+                      if (dateRange?.from && dateRange?.to) {
+                        const startDate = format(dateRange.from, "yyyy-MM-dd");
+                        const endDate = format(dateRange.to, "yyyy-MM-dd");
+                        router.push(
+                          `/listings?checkIn=${startDate}&checkOut=${endDate}`
+                        );
+                      }
+                    }}
+                  />
+                )}
+              </div>
+            )}
           </div>
         </section>
         {/* Hero Banner — video with navbar inside */}
         <section
           className={`relative h-screen min-h-[700px] w-full overflow-hidden ${
-            isMobile ? "-mt-12" : "-mt-16"
+            isMobile ? "-mt-19" : "-mt-17"
           }`}
         >
           {/* Video background - Desktop */}

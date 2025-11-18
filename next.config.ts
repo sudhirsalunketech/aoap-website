@@ -4,6 +4,7 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   // Set the tracing root to the monorepo root to avoid incorrect root inference
+  devIndicators: false,
   outputFileTracingRoot: path.resolve(__dirname, ".."),
   images: {
     remotePatterns: [

@@ -35,8 +35,7 @@ export default function MainNavBar({
           description:
             "Cabins, RV sites, and more—perfect stays tailored to your adventure.",
           ctaLabel: "View all Stay Options",
-          image:
-            "https://images.unsplash.com/photo-1604017011826-d9d248131b4d?q=80&w=1200&auto=format&fit=crop",
+          image: "/images/stays-expand-menu-home.jpg",
         },
         cards: [
           {
@@ -214,7 +213,7 @@ export default function MainNavBar({
 
   if (isMobile) {
     return (
-      <header className="absolute inset-x-0 top-0 z-50 text-white">
+      <header className="absolute inset-x-0 top-3 z-50 text-white">
         <div className="bg-black/35 backdrop-blur-sm">
           <div
             className="mx-auto flex h-16 max-w-[1300px] items-center"
@@ -222,7 +221,7 @@ export default function MainNavBar({
           >
             <div
               className="flex items-center gap-3"
-              style={{ marginLeft: "-8px" }}
+              style={{ marginLeft: "12px" }}
             >
               <button
                 onClick={onOpenMobileMenu}

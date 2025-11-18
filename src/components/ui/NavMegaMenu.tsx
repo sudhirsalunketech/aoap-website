@@ -1,3 +1,4 @@
+import ArrowDropDown from "@/components/icons/ArrowDropDown";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -81,41 +82,31 @@ export default function NavMegaMenu({
     <div
       ref={menuRef}
       className={cn("relative", className)}
-      style={{ position: 'relative', overflow: 'visible' }}
+      style={{ position: "relative", overflow: "visible" }}
     >
       <button
         onClick={handleToggle}
         className={cn(
-          "flex items-center gap-1 transition-colors",
-          buttonIsLight ? "text-[#1F1F1F]" : "text-white",
+          "flex items-center transition-colors text-nav-label",
+          buttonIsLight ? "!text-[#1F1F1F]" : ""
         )}
-        style={{
-          fontFamily: "Poppins",
-          fontSize: "11px",
-          fontWeight: 400,
-          lineHeight: "18px",
-        }}
+        style={{ gap: "0.75rem" }}
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
         {label}
-        <Image
-          src="/icons/vuesax/linear/arrow-down.svg"
-          alt="Dropdown"
-          width={16}
-          height={16}
+        <ArrowDropDown
           className={cn(
-            "w-4 h-4 transition-transform duration-150",
-            isOpen ? "rotate-180" : "",
+            "transition-transform duration-150 text-current",
+            isOpen ? "rotate-180" : ""
           )}
-          unoptimized
           aria-hidden="true"
         />
       </button>
 
       {isOpen && (
-        <div 
-          className="fixed left-[68px] right-0 top-16 z-30 bg-[#F5EBDD] p-6 shadow-2xl"
+        <div
+          className="fixed left-[68px] right-0 top-25 z-30 bg-[#F5EBDD] p-6 shadow-2xl"
           onMouseEnter={(e) => e.stopPropagation()}
         >
           <div className="mx-auto max-w-[1200px] grid grid-cols-[1.4fr_1.4fr_1fr] gap-6">
@@ -139,7 +130,7 @@ export default function NavMegaMenu({
                   </div>
                   <a
                     href={feature.ctaHref ?? "#"}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-gray-900"
+                    className="nav-mega-menu-cta mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2"
                   >
                     {feature.ctaLabel}
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F5A039]">

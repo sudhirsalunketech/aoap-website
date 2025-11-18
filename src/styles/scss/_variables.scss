@@ -6,6 +6,7 @@ $font-syne: var(--font-syne), sans-serif;
 $font-weight-regular: 400;
 $font-weight-medium: 500;
 $font-weight-semibold: 600;
+$font-weight-bold: 700;
 
 // Typography Scale (from Figma)
 // Base font size
@@ -18,6 +19,8 @@ $font-size-h3: 24px;
 $font-size-card-title: 20px;
 $font-size-cta: 16px;
 $font-size-body: 14px;
+$font-size-announcement: 0.75rem; // 12px
+$font-size-nav-label: 0.875rem; // 14px
 
 // Line Heights
 $line-height-h1: 58px;
@@ -26,6 +29,7 @@ $line-height-h3: 30px;
 $line-height-card-title: 24px;
 $line-height-cta: 24px;
 $line-height-body: 21px;
+$line-height-nav-label: 1.1875rem; // 19px
 
 // Typography Styles Map
 $typography-styles: (

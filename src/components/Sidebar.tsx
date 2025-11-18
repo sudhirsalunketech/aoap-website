@@ -1,3 +1,9 @@
+import CalendarIcon from "@/components/icons/CalendarIcon";
+import ContactIcon from "@/components/icons/ContactIcon";
+import FAQsIcon from "@/components/icons/FAQsIcon";
+import MapsIcon from "@/components/icons/MapsIcon";
+import WaiverIcon from "@/components/icons/WaiverIcon";
+import WeatherIcon from "@/components/icons/WeatherIcon";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React from "react";
@@ -9,7 +15,6 @@ type SidebarProps = {
 };
 
 export default function Sidebar({ className, style, children }: SidebarProps) {
-
   return (
     <aside
       className={`sticky top-0 z-50 flex flex-col items-center py-6 ${className}`}
@@ -19,110 +24,68 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         flexShrink: 0,
         borderTopRightRadius: 20,
         borderBottomRightRadius: 20,
-        background: "#785845",
+        background: "#8C6B57",
         fontSize: 10,
         ...style,
       }}
     >
       {/* Date and Day */}
       <div className="text-center text-white mb-3">
-        <div className="text-[10px] font-semibold">OCT 15th</div>
-        <div className="text-[10px]">WED</div>
+        <div className="text-sidebar-date">OCT 15th</div>
+        <div className="text-sidebar-day">WED</div>
       </div>
 
       {/* Divider */}
-      <div className="w-12 h-px bg-white/30 mb-3"></div>
+      <div className="divider-sidebar"></div>
 
       {/* Weather Information */}
       <div className="text-center text-white mb-3">
-        <div className="text-[10px] font-semibold">82°F</div>
-        <div className="text-[10px]">Partial</div>
-        <div className="text-[10px]">Clouds</div>
+        <div className="text-sidebar">82°F</div>
+        <div className="text-sidebar">Partial</div>
+        <div className="text-sidebar">Clouds</div>
         <div className="mt-0">
-          <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
-            className="mx-auto"
-            fill="white"
-            viewBox="0 0 24 24"
-          >
-            <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" />
-          </svg>
+          <WeatherIcon className="mx-auto" style={{ flexShrink: 0 }} />
         </div>
       </div>
 
       {/* Divider */}
-      <div className="w-12 h-px bg-white/30 mb-3"></div>
+      <div className="divider-sidebar"></div>
 
       {/* Main Navigation Items */}
-      <div className="flex flex-col items-center space-y-5 mb-7">
+      <div className="flex flex-col items-center space-y-6 mb-7">
         {/* Events */}
         <div className="mt-3 flex flex-col items-center cursor-pointer">
-          <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
-            className="mb-1.5"
-            fill="white"
-            viewBox="0 0 24 24"
-          >
-            <path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V10h16v11zm0-13H4V5h16v3z" />
-          </svg>
-          <span className="text-white text-[8px]">EVENTS 25</span>
+          <CalendarIcon />
+          <span className="text-sidebar">EVENTS '25</span>
         </div>
 
         {/* Waiver */}
         <div className="flex flex-col items-center cursor-pointer">
-          <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
-            className="mb-1.5"
-            fill="white"
-            viewBox="0 0 24 24"
-          >
-            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z" />
-          </svg>
-          <span className="text-white text-[8px]">WAIVER</span>
+          <WaiverIcon />
+          <span className="text-sidebar">WAIVER</span>
         </div>
 
         {/* Maps */}
         <div className="flex flex-col items-center cursor-pointer">
-          <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
-            className="mb-1.5"
-            fill="white"
-            viewBox="0 0 24 24"
-          >
-            <path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" />
-          </svg>
-          <span className="text-white text-[8px]">MAPS</span>
+          <MapsIcon className="mb-1.5" style={{ flexShrink: 0 }} />
+          <span className="text-sidebar">MAPS</span>
         </div>
 
         {/* Contact */}
         <div className="flex flex-col items-center cursor-pointer">
-          <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
-            className="mb-1.5"
-            fill="white"
-            viewBox="0 0 24 24"
-          >
-            <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.58l2.2-2.21c.28-.27.36-.66.25-1.01C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z" />
-          </svg>
-          <span className="text-white text-[8px]">CONTACT</span>
+          <ContactIcon className="mb-1.5" style={{ flexShrink: 0 }} />
+          <span className="text-sidebar">CONTACT</span>
         </div>
 
         {/* FAQs */}
         <div className="flex flex-col items-center cursor-pointer">
-          <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
-            className="mb-1.5"
-            fill="white"
-            viewBox="0 0 24 24"
-          >
-            <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z" />
-          </svg>
-          <span className="text-white text-[8px]">FAQS</span>
+          <FAQsIcon className="mb-1.5" style={{ flexShrink: 0 }} />
+          <span className="text-sidebar">FAQS</span>
         </div>
       </div>
 
       {/* Divider */}
-      <div className="w-12 h-px bg-white/30 mb-6"></div>
+      <div className="divider-sidebar"></div>
 
       {/* Social Media Links */}
       <div className="flex flex-col items-center space-y-7 mb-8">
@@ -164,10 +127,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         </div>
       </div>
 
-   
-
       {children}
     </aside>
   );
 }
-

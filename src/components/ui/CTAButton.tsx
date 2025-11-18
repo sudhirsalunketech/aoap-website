@@ -36,16 +36,14 @@ export default function CTAButton({
   iconWrapperClassName = "",
   onClick,
 }: CTAButtonProps) {
-  const normalize = (color?: string) =>
-    (color || "").trim().toLowerCase();
+  const normalize = (color?: string) => (color || "").trim().toLowerCase();
 
   const resolveHoverColor = (baseColor?: string) => {
     const c = normalize(baseColor);
     // Treat variations of the key colors
     const isGray = c === "#494745" || c === "494745";
     const isOrange = c === "#f5a039" || c === "f5a039";
-    const isWhite =
-      c === "#ffffff" || c === "#fff" || c === "white";
+    const isWhite = c === "#ffffff" || c === "#fff" || c === "white";
     if (isGray) return "#F5A039"; // gray -> orange on hover
     // For orange or white (or anything else), go to gray on hover
     return "#494745";
@@ -101,7 +99,7 @@ export default function CTAButton({
         className="absolute inset-0 z-0 rounded-full transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"
         style={{ backgroundColor: hoverOverlayColor }}
       />
-      <span className="relative z-10 inline-flex items-center gap-3 w-full">
+      <span className="relative z-10 inline-flex items-center gap-1 w-full">
         {leftIconContent && (
           <span
             className={`inline-flex items-center justify-center rounded-full ${
@@ -112,7 +110,12 @@ export default function CTAButton({
             {leftIconContent}
           </span>
         )}
-        <span className="text-left flex-1" style={{ paddingLeft: "4px", paddingRight: "4px", color: textColor }}>{text}</span>
+        <span
+          className="text-left flex-1"
+          style={{ paddingLeft: "4px", paddingRight: "4px", color: textColor }}
+        >
+          {text}
+        </span>
         {iconContent && (
           <span
             className={`inline-flex items-center justify-center rounded-full ml-auto ${
