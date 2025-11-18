@@ -1,18 +1,34 @@
 "use client";
 
+import ArrowDropDown from "@/components/icons/ArrowDropDown";
+import CalendarIcon from "@/components/icons/CalendarIcon";
+import ChevronDown from "@/components/icons/ChevronDown";
+import FilterIcon from "@/components/icons/FilterIcon";
+import PersonIcon from "@/components/icons/PersonIcon";
+import TelephoneIcon from "@/components/icons/TelephoneIcon";
+import UserGroupIcon from "@/components/icons/UserGroupIcon";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import Footer from "@/components/ui/Footer";
 import ListingCard from "@/components/ui/ListingCard";
 import Logo from "@/components/ui/Logo";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { parseISO } from "date-fns";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
-function ListingsPageContent() {
+export default function ListingsPage() {
   const searchParams = useSearchParams();
   const isMobile = useMobile();
   const checkIn = searchParams.get("checkIn");
@@ -179,158 +195,168 @@ function ListingsPageContent() {
   return (
     <div className="min-h-screen bg-white font-syne">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-        <div className="max-w-[1920px] mx-auto">
-          {/* Top Navigation Bar */}
-          <div className="flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-            {/* Logo */}
-            <Link href="/" className="flex items-center">
-              <Logo variant="black" width={120} height={32} />
-            </Link>
-
-            {/* Navigation Menu - Desktop */}
-            <nav className="hidden md:flex items-center gap-10">
-              <a
-                href="#"
-                className="text-gray-900 text-sm font-medium hover:text-[#F5A039]"
+      <header className="white-header">
+        <div className="flex items-center gap-6 justify-between w-full">
+          <div className="flex items-center">
+            <Logo variant="dark" width={115} height={53} className="mr-16" />
+            <nav className="flex items-center gap-10">
+              <button
+                className={cn(
+                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
+                )}
+                style={{ gap: "0.75rem" }}
+                aria-haspopup="true"
+                aria-expanded={false}
               >
                 Stays
-                <svg
-                  className="inline-block ml-1 w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </a>
-              <a
-                href="#"
-                className="text-gray-900 text-sm font-medium hover:text-[#F5A039]"
+                <ArrowDropDown
+                  className={cn(
+                    "transition-transform duration-150 text-current",
+                    false ? "rotate-180" : ""
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+              <button
+                className={cn(
+                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
+                )}
+                style={{ gap: "0.75rem" }}
+                aria-haspopup="true"
+                aria-expanded={false}
               >
                 Amenities
-                <svg
-                  className="inline-block ml-1 w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </a>
-              <a
-                href="#"
-                className="text-gray-900 text-sm font-medium hover:text-[#F5A039]"
+                <ArrowDropDown
+                  className={cn(
+                    "transition-transform duration-150 text-current",
+                    false ? "rotate-180" : ""
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+              <button
+                className={cn(
+                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
+                )}
+                style={{ gap: "0.75rem" }}
+                aria-haspopup="true"
+                aria-expanded={false}
               >
                 Adventure
-                <svg
-                  className="inline-block ml-1 w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </a>
-              <a
-                href="#"
-                className="text-gray-900 text-sm font-medium hover:text-[#F5A039]"
+                <ArrowDropDown
+                  className={cn(
+                    "transition-transform duration-150 text-current",
+                    false ? "rotate-180" : ""
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+              <button
+                className={cn(
+                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
+                )}
+                style={{ gap: "0.75rem" }}
+                aria-haspopup="true"
+                aria-expanded={false}
               >
                 Group Bookings
-                <svg
-                  className="inline-block ml-1 w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </a>
-              <a
-                href="#"
-                className="text-gray-900 text-sm font-medium hover:text-[#F5A039]"
+                <ArrowDropDown
+                  className={cn(
+                    "transition-transform duration-150 text-current",
+                    false ? "rotate-180" : ""
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+              <button
+                className={cn(
+                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
+                )}
+                style={{ gap: "0.75rem" }}
+                aria-haspopup="true"
+                aria-expanded={false}
               >
                 More
-                <svg
-                  className="inline-block ml-1 w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </a>
+                <ArrowDropDown
+                  className={cn(
+                    "transition-transform duration-150 text-current",
+                    false ? "rotate-180" : ""
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
             </nav>
-
-            {/* Login - Desktop */}
-            <div className="hidden md:flex items-center gap-2">
-              <span className="text-gray-900 text-xs font-normal">LOGIN</span>
-              <Image
-                src="/images/svg/person.svg"
-                alt="User"
-                width={20}
-                height={20}
-                className="w-5 h-5"
-              />
-              <svg
-                className="w-3 h-3 text-gray-900"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M7 10l5 5 5-5z" />
-              </svg>
+          </div>
+          <div className="flex items-center gap-6">
+            <TelephoneIcon width={12} height={12} />
+            <div className="flex items-center gap-2">
+              <PersonIcon width={14} height={14} />
+              <span className="header-action-text">Login</span>
+            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <span className="flex items-center gap-2">
+                  <span className="header-action-text">EN</span>{" "}
+                  <ChevronDown width={14} height={14} />
+                </span>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuLabel>Language</DropdownMenuLabel>
+                <DropdownMenuCheckboxItem
+                  checked={true}
+                  onCheckedChange={() => {}}
+                >
+                  English
+                </DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem
+                  checked={false}
+                  onCheckedChange={() => {}}
+                >
+                  Spanish
+                </DropdownMenuCheckboxItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+        <div className="flex items-center justify-center gap-4">
+          <div className="booking-search-bar py-2 flex w-fit px-2">
+            <div className="booking-search-calendar flex items-start gap-2 pt-1 pb-2 px-6 mr-4">
+              <div>
+                <CalendarIcon dark width={22} height={22} />
+              </div>
+              <div className="flex flex-col">
+                <span className="booking-search-days-count">3 Nights</span>
+                <span className="booking-search-date">Any Week</span>
+              </div>
+              <div className="w-[100px]"></div>
+            </div>
+            <div className="flex items-start gap-2 pt-1 pb-2">
+              <div style={{ marginTop: "0.1rem" }}>
+                <UserGroupIcon width={22} height={22} />
+              </div>
+              <div className="flex flex-col mr-12">
+                <span className="booking-search-days-count">3 Nights</span>
+                <span className="booking-search-date">Add Guests</span>
+              </div>
+              <div style={{ marginTop: "0.1rem" }}>
+                <Image
+                  src="/images/search-checkavailability.png"
+                  alt="Check Availability"
+                  width={30}
+                  height={30}
+                />
+              </div>
             </div>
           </div>
-
-          {/* Booking/Search Bar */}
-          <div className="border-t border-gray-200 px-4 sm:px-6 lg:px-8 py-3">
-            <div className="flex items-center justify-between gap-4 max-w-[1400px] mx-auto">
-              <div className="flex items-center gap-6">
-                <span className="text-gray-900 text-sm font-medium">
-                  {nights} NIGHT
-                </span>
-                <div className="flex items-center gap-2">
-                  <span className="text-gray-600 text-sm">Any Week</span>
-                  <svg
-                    className="w-4 h-4 text-gray-600"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M7 10l5 5 5-5z" />
-                  </svg>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-gray-600 text-sm">NO. OF GUESTS</span>
-                  <button className="text-gray-900 text-sm font-medium border-b border-gray-900">
-                    Add Guests
-                  </button>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <button className="p-2 hover:bg-gray-100 rounded">
-                  <svg
-                    className="w-5 h-5 text-gray-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                  </svg>
-                </button>
-                <button className="px-4 py-2 text-gray-900 text-sm font-medium border border-gray-300 rounded hover:bg-gray-50">
-                  Filters
-                </button>
-              </div>
-            </div>
+          <div className="filter-button w-fit">
+            <FilterIcon />
+            <span className="filter-text">Filters</span>
           </div>
         </div>
       </header>
-
       {/* Main Content */}
       <main className="max-w-[1920px] mx-auto">
-        {/* Listings Section with Background */}
         <section className="relative w-full">
-          {/* Background Image - Behind Listings Content */}
           <div className="absolute inset-0" style={{ minHeight: "100%" }}>
             <Image
               src="/images/background-texture.png"
@@ -340,82 +366,6 @@ function ListingsPageContent() {
               priority
               sizes="100vw"
             />
-          </div>
-
-          {/* Right Column - Booking Summary */}
-          <aside className="hidden lg:block w-80 shrink-0">
-            <div className="sticky top-24 bg-white border border-gray-200 rounded-lg p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Booking Summary</h2>
-              <p className="text-gray-500 text-sm mb-8">No Accommodations Added</p>
-
-              {/* What's Included Section */}
-              <div className="border-t border-gray-200 pt-6">
-                <div className="flex items-center gap-2 mb-2">
-                  <h3 className="text-lg font-semibold text-gray-900">What&apos;s Included?</h3>
-                  <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <p className="text-gray-600 text-xs mb-4 uppercase tracking-wide">YOUR PACKAGE INCLUDES</p>
-                <div className="grid grid-cols-3 gap-4">
-                  {whatsIncluded.map((item, idx) => (
-                    <div key={idx} className="flex flex-col items-center">
-                      <div className="w-16 h-16 mb-2 relative">
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          className="object-contain"
-                        />
-                      </div>
-                      <p className="text-gray-900 text-xs text-center font-medium">{item.title}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column - Booking Summary & What's Included */}
-            <aside className="hidden lg:block w-80 flex-shrink-0">
-              <div className="space-y-6">
-                {/* Booking Summary Card */}
-                <div className="sticky top-24 bg-white border border-gray-200 rounded-lg p-6">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                    Booking Summary
-                  </h2>
-                  <p className="text-gray-500 text-sm">
-                    No Accommodations Added
-                  </p>
-                </div>
-
-                {/* What's Included Section */}
-                <div className="bg-white border border-gray-200 rounded-lg p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                    What's Included?
-                  </h3>
-                  <p className="text-gray-600 text-xs mb-4 uppercase tracking-wide">
-                    YOUR VIP PACKAGE INCLUDES
-                  </p>
-                  <div className="grid grid-cols-3 gap-4">
-                    {whatsIncluded.map((item, idx) => (
-                      <div key={idx} className="flex flex-col items-center">
-                        <div className="w-16 h-16 mb-2 relative">
-                          <Image
-                            src={item.image}
-                            alt={item.title}
-                            fill
-                            className="object-contain"
-                          />
-                        </div>
-                        <p className="text-gray-900 text-xs text-center font-medium">
-                          {item.title}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </aside>
           </div>
         </section>
 
@@ -446,17 +396,5 @@ function ListingsPageContent() {
         <Footer />
       </main>
     </div>
-  );
-}
-
-export default function ListingsPage() {
-  return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="text-gray-900">Loading...</div>
-      </div>
-    }>
-      <ListingsPageContent />
-    </Suspense>
   );
 }
