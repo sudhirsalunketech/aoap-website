@@ -1,9 +1,12 @@
 "use client";
 
 import ArrowDropDown from "@/components/icons/ArrowDropDown";
+import CalendarIcon from "@/components/icons/CalendarIcon";
 import ChevronDown from "@/components/icons/ChevronDown";
+import FilterIcon from "@/components/icons/FilterIcon";
 import PersonIcon from "@/components/icons/PersonIcon";
 import TelephoneIcon from "@/components/icons/TelephoneIcon";
+import UserGroupIcon from "@/components/icons/UserGroupIcon";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import {
   DropdownMenu,
@@ -315,7 +318,41 @@ export default function ListingsPage() {
             </DropdownMenu>
           </div>
         </div>
-        <div></div>
+        <div className="flex items-center justify-center gap-4">
+          <div className="booking-search-bar py-2 flex w-fit px-2">
+            <div className="booking-search-calendar flex items-start gap-2 pt-1 pb-2 px-6 mr-4">
+              <div>
+                <CalendarIcon dark width={22} height={22} />
+              </div>
+              <div className="flex flex-col">
+                <span className="booking-search-days-count">3 Nights</span>
+                <span className="booking-search-date">Any Week</span>
+              </div>
+              <div className="w-[100px]"></div>
+            </div>
+            <div className="flex items-start gap-2 pt-1 pb-2">
+              <div style={{ marginTop: "0.1rem" }}>
+                <UserGroupIcon width={22} height={22} />
+              </div>
+              <div className="flex flex-col mr-12">
+                <span className="booking-search-days-count">3 Nights</span>
+                <span className="booking-search-date">Add Guests</span>
+              </div>
+              <div style={{ marginTop: "0.1rem" }}>
+                <Image
+                  src="/images/search-checkavailability.png"
+                  alt="Check Availability"
+                  width={30}
+                  height={30}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="filter-button w-fit">
+            <FilterIcon />
+            <span className="filter-text">Filters</span>
+          </div>
+        </div>
       </header>
       {/* Main Content */}
       <main className="max-w-[1920px] mx-auto">

@@ -691,3 +691,68 @@ a {
   line-height: normal;
   text-transform: uppercase;
 }
+
+// Booking Search Bar Container
+.booking-search-bar {
+  border-radius: 2.5rem;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  height: 4rem;
+}
+
+// Calendar Icon Color Variants
+.calendar-icon-light {
+  path {
+    fill: white;
+  }
+}
+
+.calendar-icon-dark {
+  path {
+    fill: $brand-black; // #494745
+  }
+}
+
+.booking-search-calendar {
+  background-color: $light-orange;
+  border-radius: 2.5rem;
+}
+
+.booking-search-days-count {
+  color: $brand-black;
+  font-family: Poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1rem; /* 133.333% */
+  text-transform: uppercase;
+}
+
+.booking-search-date {
+  color: #000;
+  font-family: Poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+// Filter Button
+.filter-button {
+  border-radius: 1.875rem;
+  border: 1px solid $brand-black;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+}
+
+.filter-text {
+  color: $brand-black;
+  font-family: Poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
