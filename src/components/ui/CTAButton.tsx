@@ -41,7 +41,7 @@ export default function CTAButton({
   const resolveHoverColor = (baseColor?: string) => {
     const c = normalize(baseColor);
     // Treat variations of the key colors
-    const isGray = c === "#494745" || c === "494745";
+    const isGray = c === "#494745" || c === "494745" || c === "#2d2c2a" || c === "2d2c2a";
     const isOrange = c === "#f5a039" || c === "f5a039";
     const isWhite = c === "#ffffff" || c === "#fff" || c === "white";
     if (isGray) return "#F5A039"; // gray -> orange on hover

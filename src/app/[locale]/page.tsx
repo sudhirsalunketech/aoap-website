@@ -255,36 +255,30 @@ export default function AoapHomepageCompressed() {
 
                   {/* CTA */}
                   <CTAButton
-                    text="Check Availability"
+                    text="Check Availakkbility"
                     bgColor="#2D2C2A"
                     textColor="#FFFFFF"
                     isMobile={isMobile}
                     icon={
-                      <svg
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        style={{ color: "#FFFFFF" }}
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
+                      <Image
+                        src="/images/svg/book your section image /arrow_forward.svg"
+                        alt="Arrow forward"
+                        width={12}
+                        height={12}
+                        className="w-3 h-3 booking-arrow-animation"
+                      />
                     }
                     iconBackgroundColor="transparent"
-                    iconWrapperClassName={`border border-white/40 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
+                    iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
                     className={isMobile ? "mr-2" : "mr-2"}
                     style={{
                       fontSize: isMobile ? "9px" : "12px",
                       fontWeight: 400,
                       color: "#FFFFFF",
-                      paddingLeft: isMobile ? "12px" : "24px",
-                      paddingRight: isMobile ? "12px" : "24px",
-                      paddingTop: isMobile ? "8px" : "12px",
-                      paddingBottom: isMobile ? "8px" : "12px",
+                      paddingLeft: isMobile ? "6px" : "14px",
+                      paddingRight: isMobile ? "6px" : "14px",
+                      paddingTop: isMobile ? "6px" : "8px",
+                      paddingBottom: isMobile ? "6px" : "8px",
                     }}
                     onClick={() => {
                       if (dateRange?.from && dateRange?.to) {
@@ -376,23 +370,16 @@ export default function AoapHomepageCompressed() {
                     textColor="#FFFFFF"
                     isMobile={isMobile}
                     icon={
-                      <svg
-                        className={isMobile ? "w-2 h-2" : "w-3 h-3"}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        style={{ color: "#FFFFFF" }}
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
+                      <Image
+                        src="/images/svg/book your section image /arrow_forward.svg"
+                        alt="Arrow forward"
+                        width={12}
+                        height={12}
+                        className="w-3 h-3 booking-arrow-animation"
+                      />
                     }
                     iconBackgroundColor="transparent"
-                    iconWrapperClassName={`border border-white/40 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
+                    iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
                     className={isMobile ? "shrink-0" : "mr-2 my-2"}
                     style={{
                       fontSize: isMobile ? "9px" : "12px",
@@ -566,6 +553,35 @@ export default function AoapHomepageCompressed() {
         {/* Footer */}
         <Footer />
       </main>
+      <style jsx global>{`
+        @keyframes arrow-slide {
+          0% {
+            transform: translateX(0);
+            opacity: 1;
+          }
+          50% {
+            transform: translateX(30px);
+            opacity: 0;
+          }
+          51% {
+            transform: translateX(-30px);
+            opacity: 0;
+          }
+          100% {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        .group:hover .booking-icon-wrapper {
+          background-color: #494745 !important;
+          border-color: #494745 !important;
+        }
+
+        .group:hover .booking-arrow-animation {
+          animation: arrow-slide 0.6s ease-in-out forwards;
+        }
+      `}</style>
     </div>
   );
 }

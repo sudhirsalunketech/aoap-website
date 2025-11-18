@@ -342,6 +342,7 @@ function ListingsPageContent() {
             />
           </div>
 
+          <div className="relative z-10">
           {/* Right Column - Booking Summary */}
           <aside className="hidden lg:block w-80 shrink-0">
             <div className="sticky top-24 bg-white border border-gray-200 rounded-lg p-6">
@@ -374,6 +375,7 @@ function ListingsPageContent() {
                 </div>
               </div>
             </div>
+            </aside>
 
             {/* Right Column - Booking Summary & What's Included */}
             <aside className="hidden lg:block w-80 flex-shrink-0">
@@ -391,7 +393,7 @@ function ListingsPageContent() {
                 {/* What's Included Section */}
                 <div className="bg-white border border-gray-200 rounded-lg p-6">
                   <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                    What's Included?
+                    What&apos;s Included?
                   </h3>
                   <p className="text-gray-600 text-xs mb-4 uppercase tracking-wide">
                     YOUR VIP PACKAGE INCLUDES
