@@ -1,16 +1,14 @@
 "use client";
 
-import {
-  Calendar,
-  ChevronDown,
-  FileText,
-  HelpCircle,
-  MapPin,
-  Phone,
-  X,
-} from "lucide-react";
+import { X } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
+import ArrowDropDown from "./icons/ArrowDropDown";
+import CalendarIcon from "./icons/CalendarIcon";
+import ContactIcon from "./icons/ContactIcon";
+import FAQsIcon from "./icons/FAQsIcon";
+import MapsIcon from "./icons/MapsIcon";
+import WaiverIcon from "./icons/WaiverIcon";
 import CTAButton from "./ui/CTAButton";
 import Logo from "./ui/Logo";
 
@@ -58,12 +56,8 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           </div>
 
           {/* Close Button */}
-          <button
-            onClick={onClose}
-            className="p-2 text-white"
-            aria-label="Close menu"
-          >
-            <X className="h-6 w-6" />
+          <button onClick={onClose} className="p-2" aria-label="Close menu">
+            <X className="h-6 w-6 text-white" />
           </button>
         </header>
 
@@ -77,22 +71,31 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             <div>
               <button
                 onClick={() => setExpandedStays(!expandedStays)}
-                className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
+                className="w-full flex items-center justify-between text-left py-2"
               >
-                <span>Stays</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedStays ? "rotate-180" : ""}`}
+                <span className="mobile-sidebar-menu-item">Stays</span>
+                <ArrowDropDown
+                  className={`transition-transform ${expandedStays ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedStays && (
                 <div className="mt-2 space-y-2 w-full">
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Cabins
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     RV Sites
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Camping
                   </a>
                 </div>
@@ -102,22 +105,31 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             <div>
               <button
                 onClick={() => setExpandedAmenities(!expandedAmenities)}
-                className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
+                className="w-full flex items-center justify-between text-left py-2"
               >
-                <span>Amenities</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedAmenities ? "rotate-180" : ""}`}
+                <span className="mobile-sidebar-menu-item">Amenities</span>
+                <ArrowDropDown
+                  className={`transition-transform ${expandedAmenities ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedAmenities && (
                 <div className="mt-2 space-y-2 w-full">
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Pools & Water Park
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Dining Options
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Spa & Wellness
                   </a>
                 </div>
@@ -127,22 +139,31 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             <div>
               <button
                 onClick={() => setExpandedAdventure(!expandedAdventure)}
-                className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
+                className="w-full flex items-center justify-between text-left py-2"
               >
-                <span>Adventure</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedAdventure ? "rotate-180" : ""}`}
+                <span className="mobile-sidebar-menu-item">Adventure</span>
+                <ArrowDropDown
+                  className={`transition-transform ${expandedAdventure ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedAdventure && (
                 <div className="mt-2 space-y-2 w-full">
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Trail Rides
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Zipline Course
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     ATV Rentals
                   </a>
                 </div>
@@ -152,22 +173,31 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             <div>
               <button
                 onClick={() => setExpandedGroups(!expandedGroups)}
-                className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
+                className="w-full flex items-center justify-between text-left py-2"
               >
-                <span>Group Bookings</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedGroups ? "rotate-180" : ""}`}
+                <span className="mobile-sidebar-menu-item">Group Bookings</span>
+                <ArrowDropDown
+                  className={`transition-transform ${expandedGroups ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedGroups && (
                 <div className="mt-2 space-y-2 w-full">
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Corporate Retreats
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Family Reunions
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     School Trips
                   </a>
                 </div>
@@ -177,41 +207,53 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             <div>
               <button
                 onClick={() => setExpandedMore(!expandedMore)}
-                className="w-full flex items-center justify-between text-left text-gray-900 text-lg font-medium py-2"
+                className="w-full flex items-center justify-between text-left py-2"
               >
-                <span>More</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${expandedMore ? "rotate-180" : ""}`}
+                <span className="mobile-sidebar-menu-item">More</span>
+                <ArrowDropDown
+                  className={`transition-transform ${expandedMore ? "rotate-180" : ""}`}
                 />
               </button>
               {expandedMore && (
                 <div className="mt-2 space-y-2 w-full">
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Events Calendar
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     FAQs
                   </a>
-                  <a href="#" className="block text-gray-700 text-base py-1 w-full">
+                  <a
+                    href="#"
+                    className="block text-gray-700 text-base py-1 w-full"
+                  >
                     Gift Cards
                   </a>
                 </div>
               )}
             </div>
           </nav>
+        </div>
 
-          {/* Book My Experience Button */}
-          <div className="mt-8 flex justify-center">
-            <CTAButton
-              text="Book My Experience"
-              bgColor="#EB8912"
-              isMobile={false}
-              icon={null}
-              className="w-full max-w-[250px] justify-center px-3 py-3"
-              style={{ fontSize: "18px", fontWeight: 600 }}
-              iconWrapperClassName="w-8 h-8"
-            />
-          </div>
+        {/* Book My Experience Button - Sticky at bottom */}
+        <div
+          className="px-6 py-4 flex justify-center"
+          style={{ backgroundColor: "#F5F5F0" }}
+        >
+          <CTAButton
+            text="Book My Experience"
+            bgColor="#EB8912"
+            isMobile={false}
+            icon={null}
+            className="mobile-sidebar-cta-button w-full max-w-[250px] justify-center px-4 py-3"
+            style={{ fontSize: "18px", fontWeight: 600 }}
+            iconWrapperClassName="w-8 h-8"
+          />
         </div>
 
         {/* Announcement Bar - Dark Gray */}
@@ -290,33 +332,43 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           style={{ backgroundColor: "#785845" }}
         >
           {/* FAQs */}
-          <a href="#" className="flex flex-col items-center gap-1 text-white">
-            <HelpCircle className="w-6 h-6" />
-            <span className="text-[10px] font-medium">FAQS</span>
+          <a href="#" className="flex flex-col items-center gap-1">
+            <FAQsIcon width={24} height={24} />
+            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+              FAQS
+            </span>
           </a>
 
           {/* MAPS */}
-          <a href="#" className="flex flex-col items-center gap-1 text-white">
-            <MapPin className="w-6 h-6" />
-            <span className="text-[10px] font-medium">MAPS</span>
+          <a href="#" className="flex flex-col items-center gap-1">
+            <MapsIcon width={24} height={24} />
+            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+              MAPS
+            </span>
           </a>
 
           {/* CONTACT */}
-          <a href="#" className="flex flex-col items-center gap-1 text-white">
-            <Phone className="w-6 h-6" />
-            <span className="text-[10px] font-medium">CONTACT</span>
+          <a href="#" className="flex flex-col items-center gap-1">
+            <ContactIcon width={24} height={24} />
+            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+              CONTACT
+            </span>
           </a>
 
           {/* EVENTS */}
-          <a href="#" className="flex flex-col items-center gap-1 text-white">
-            <Calendar className="w-6 h-6" />
-            <span className="text-[10px] font-medium">EVENTS</span>
+          <a href="#" className="flex flex-col items-center gap-1">
+            <CalendarIcon width={24} height={24} />
+            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+              EVENTS
+            </span>
           </a>
 
           {/* WAIVER */}
-          <a href="#" className="flex flex-col items-center gap-1 text-white">
-            <FileText className="w-6 h-6" />
-            <span className="text-[10px] font-medium">WAIVER</span>
+          <a href="#" className="flex flex-col items-center gap-1">
+            <WaiverIcon width={24} height={24} />
+            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+              WAIVER
+            </span>
           </a>
         </footer>
       </aside>

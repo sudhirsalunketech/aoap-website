@@ -652,3 +652,26 @@ a {
   line-height: normal;
   letter-spacing: -0.00875rem;
 }
+
+// Mobile Sidebar Menu Item Text Style
+.mobile-sidebar-menu-item {
+  color: $brand-black; // #494745
+  font-family: $font-poppins;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: $font-weight-regular; // 400
+  line-height: 1.1875rem; // 105.556%
+}
+
+// Mobile Sidebar CTA Button Text Style
+.mobile-sidebar-cta-button {
+  span span.text-left {
+    color: #FFF;
+    font-family: $font-poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: $font-weight-medium; // 500
+    line-height: normal;
+    text-transform: capitalize;
+  }
+}
