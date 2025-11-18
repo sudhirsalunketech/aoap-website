@@ -9,6 +9,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Design Tokens - Colors (from Figma)
+        "brand-orange": "#f5a039",
+        "brand-black": "#494745",
+        "accent-2": "#8c6b57",
+        "accent-green": "#2d4937",
+        "light-orange-100": "#fff5ea",
+        "accent-dark": "#585c60",
+        "brand-orange-200": "#e48109",
+        "light-orange-200": "#ffebd2",
+        "surface-bg-1": "#fefff6",
+        "pale-gray": "#e2e2e2",
+        // Additional colors from Figma palette
+        "dark-gray-1": "#5d5d5d",
+        "light-gray-70": "#ebebeb",
+        "medium-gray": "#848484",
+        "light-gray": "#b6b6b6",
+        "teal-green": "#60a388",
+        "very-light-gray-1": "#e4e4e4",
+        "very-light-gray": "#eeeeee",
+        "off-white": "#f0f0f0",
+        "light-peach": "#ffebd2",
+        "very-light-peach": "#ffedd9",
+        // Legacy colors (keeping for backward compatibility)
         primary: {
           DEFAULT: "#1d4ed8", // blue-700
           foreground: "#ffffff", // text color on primary
@@ -27,8 +50,27 @@ const config: Config = {
         lg: "16px",
       },
       fontFamily: {
-        sans: ["Arial", "Helvetica", "sans-serif"],
+        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        poppins: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        syne: ["var(--font-syne)", "sans-serif"],
         mono: ["Menlo", "Monaco", "monospace"],
+      },
+      fontSize: {
+        base: "14px",
+        h1: "46px",
+        h2: "42px",
+        h3: "24px",
+        "card-title": "20px",
+        cta: "16px",
+        body: "14px",
+      },
+      lineHeight: {
+        h1: "58px",
+        h2: "52px",
+        h3: "30px",
+        "card-title": "24px",
+        cta: "24px",
+        body: "21px",
       },
     },
   },

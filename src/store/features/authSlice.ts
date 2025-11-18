@@ -81,8 +81,10 @@ export const meThunk = createAsyncThunk<
   try {
     const { data } = await fetchUserProfile();
     return { user: data.user as User };
-  } catch (e: any) {
-    return rejectWithValue(e?.message || "Failed to fetch profile.");
+  } catch (error) {
+    const errorMessage =
+      error instanceof Error ? error.message : "Failed to fetch profile.";
+    return rejectWithValue(errorMessage);
   }
 });
 

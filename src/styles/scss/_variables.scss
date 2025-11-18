@@ -1,0 +1,111 @@
+// Font Families
+$font-poppins: var(--font-poppins), system-ui, sans-serif;
+$font-syne: var(--font-syne), sans-serif;
+
+// Font Weights
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Typography Scale (from Figma)
+// Base font size
+$font-size-base: 14px;
+
+// Heading Sizes
+$font-size-h1: 46px;
+$font-size-h2: 42px;
+$font-size-h3: 24px;
+$font-size-card-title: 20px;
+$font-size-cta: 16px;
+$font-size-body: 14px;
+$font-size-announcement: 0.75rem; // 12px
+$font-size-nav-label: 0.875rem; // 14px
+
+// Line Heights
+$line-height-h1: 58px;
+$line-height-h2: 52px;
+$line-height-h3: 30px;
+$line-height-card-title: 24px;
+$line-height-cta: 24px;
+$line-height-body: 21px;
+$line-height-nav-label: 1.1875rem; // 19px
+
+// Typography Styles Map
+$typography-styles: (
+  h1: (
+    font-size: $font-size-h1,
+    line-height: $line-height-h1,
+    font-family: $font-syne,
+    font-weight: $font-weight-semibold,
+  ),
+  h2: (
+    font-size: $font-size-h2,
+    line-height: $line-height-h2,
+    font-family: $font-syne,
+    font-weight: $font-weight-semibold,
+  ),
+  h3: (
+    font-size: $font-size-h3,
+    line-height: $line-height-h3,
+    font-family: $font-syne,
+    font-weight: $font-weight-semibold,
+  ),
+  card-title: (
+    font-size: $font-size-card-title,
+    line-height: $line-height-card-title,
+    font-family: $font-syne,
+    font-weight: $font-weight-semibold,
+  ),
+  body: (
+    font-size: $font-size-body,
+    line-height: $line-height-body,
+    font-family: $font-poppins,
+    font-weight: $font-weight-regular,
+  ),
+  cta: (
+    font-size: $font-size-cta,
+    line-height: $line-height-cta,
+    font-family: $font-poppins,
+    font-weight: $font-weight-medium,
+  ),
+);
+
+// Design Tokens - Colors (from Figma)
+$brand-orange: #f5a039;
+$brand-black: #494745;
+$accent-2: #8c6b57;
+$accent-green: #2d4937;
+$light-orange-100: #fff5ea;
+$accent-dark: #585c60;
+$brand-orange-200: #e48109;
+$light-orange-200: #ffebd2;
+$surface-bg-1: #fefff6;
+$pale-gray: #e2e2e2;
+
+// Additional colors from Figma palette
+$white: #ffffff;
+$dark-gray-1: #5d5d5d;
+$light-gray-70: #ebebeb; // 70% opacity
+$black: #000000;
+$medium-gray: #848484;
+$light-gray: #b6b6b6;
+$teal-green: #60a388;
+$very-light-gray-1: #e4e4e4; // 1% opacity
+$very-light-gray: #eeeeee;
+$off-white: #f0f0f0;
+$light-peach: #ffebd2;
+$very-light-peach: #ffedd9; // 1% opacity
+$white-30: #ffffff; // 30% opacity
+
+// Legacy color variables (keeping for backward compatibility)
+$primary: #1d4ed8;
+$secondary: #9333ea;
+$text-color: #171717;
+
+$spacing-unit: 1rem;
+
+// Border radius
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 16px;
