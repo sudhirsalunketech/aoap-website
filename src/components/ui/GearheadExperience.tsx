@@ -164,11 +164,11 @@ export default function GearheadExperience() {
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden={true} />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
-        <div className="text-center mb-4">
+        <div className="text-center mb-4 flex flex-col items-center">
           <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
             Gearhead Getaway: All-Inclusive Experience
           </h1>
-          <p className="text-sm text-white/90 max-w-2xl mx-auto">
+          <p className={`text-sm text-white/90 max-w-2xl text-center ${styles.centeredText}`}>
             Hit the trails, splash in the water, unwind by the fire, and do it all again tomorrow.
             <br className="hidden lg:inline" />
             AOAP is your go-to escape, whether it&apos;s for a day or a weekend.

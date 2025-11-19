@@ -116,7 +116,7 @@ export default function NewsletterSection() {
                 : "text-white text-center text-sm mb-4 mx-auto leading-relaxed"
             }
           >
-            Subscrijjjbe to our newsletter and be the first to learn about new
+            Subscribe to our newsletter and be the first to learn about new
             collaborations, exclusive events, and everything happening at AOAP.
           </p>
 
