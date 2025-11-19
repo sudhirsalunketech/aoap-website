@@ -9,13 +9,13 @@
 }
 
 .featureBgTexture::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: url('/Images/gearhead-section-images/vector.png');
+  background-image: url("/images/gearhead-section-images/vector.png");
   background-size: 150px auto;
   background-position: top left;
   background-repeat: repeat;
@@ -30,13 +30,13 @@
 }
 
 .cardWithTexture::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: url('/Images/gearhead-section-images/vector.png');
+  background-image: url("/Images/gearhead-section-images/vector.png");
   background-size: 150px auto;
   background-position: top left;
   background-repeat: repeat;
@@ -55,4 +55,3 @@
   position: relative;
   z-index: 1;
 }
-

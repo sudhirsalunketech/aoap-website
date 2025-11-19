@@ -153,7 +153,8 @@ const FEATURES: Feature[] = [
 ];
 
 const HERO_BG_URL = "/images/gearhead-bg.jpeg";
-const DEFAULT_FEATURE_IMAGE_URL = "/images/gearhead-section-images/accordion-1.png";
+const DEFAULT_FEATURE_IMAGE_URL =
+  "/images/gearhead-section-images/accordion-1.png";
 
 export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
@@ -169,7 +170,8 @@ export default function GearheadExperience() {
             Gearhead Getaway: All-Inclusive Experience
           </h1>
           <p className="text-sm text-white/90 max-w-2xl mx-auto">
-            Hit the trails, splash in the water, unwind by the fire, and do it all again tomorrow.
+            Hit the trails, splash in the water, unwind by the fire, and do it
+            all again tomorrow.
             <br className="hidden lg:inline" />
             AOAP is your go-to escape, whether it&apos;s for a day or a weekend.
           </p>
@@ -189,7 +191,7 @@ export default function GearheadExperience() {
                 {/* Glow SVG - positioned with utilities */}
                 <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                   <Image
-                    src="/Images/gearhead-section-images/glow.svg"
+                    src="iImages/gearhead-section-images/glow.svg"
                     alt="Glow effect"
                     width={180}
                     height={180}
@@ -240,11 +242,12 @@ export default function GearheadExperience() {
 
               {/* Feature Section Heading - aligned to left edge of the card */}
               <h2 className="text-white text-base font-semibold mb-4 text-center lg:text-left w-full self-center lg:self-start">
-                {"What's Included During"} <br className="hidden lg:block" /> Your Stay:
+                {"What's Included During"} <br className="hidden lg:block" />{" "}
+                Your Stay:
               </h2>
 
               {/* Card + items - fixed width so everything lines up */}
-              <div 
+              <div
                 className={`backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0 min-w-0 ${styles.cardWithTexture}`}
               >
                 <div className={`space-y-0.5 ${styles.cardContent}`}>
@@ -276,7 +279,9 @@ export default function GearheadExperience() {
                           >
                             {f.title}
                           </span>
-                          <span className={`text-[11px] ml-1 leading-[9px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}>
+                          <span
+                            className={`text-[11px] ml-1 leading-[9px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
+                          >
                             {f.desc}
                           </span>
                         </div>
@@ -292,7 +297,11 @@ export default function GearheadExperience() {
 
               {/* View Details sign */}
               <div className="mt-4 w-full flex lg:block">
-                <button type="button" className="relative group cursor-pointer mx-auto lg:mx-0" aria-label="View Details">
+                <button
+                  type="button"
+                  className="relative group cursor-pointer mx-auto lg:mx-0"
+                  aria-label="View Details"
+                >
                   {/* Wooden Post */}
                   <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px] h-[60px]">
                     <Image
@@ -315,7 +324,9 @@ export default function GearheadExperience() {
                     />
 
                     <div className="absolute inset-0 flex items-center justify-between pl-5 pr-6">
-                      <span className="text-white text-[13px] font-semibold whitespace-nowrap">View Details</span>
+                      <span className="text-white text-[13px] font-semibold whitespace-nowrap">
+                        View Details
+                      </span>
 
                       <div className="relative flex items-center justify-center w-[22px] h-[22px] -translate-x-[1px]">
                         <Image
@@ -344,12 +355,15 @@ export default function GearheadExperience() {
 
           {/* Right column: framed feature image (UNCHANGED) */}
           <div className="hidden lg:block w-full lg:w-[59%] lg:shrink-0 relative z-10 lg:-ml-[15px] lg:pr-6">
-            <div 
+            <div
               className={`relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6 ${styles.featureBgTexture}`}
             >
               <div className="relative rounded-xl overflow-hidden min-h-[600px] w-full z-10">
                 <Image
-                  src={FEATURES[selectedIndex]?.imageUrl || DEFAULT_FEATURE_IMAGE_URL}
+                  src={
+                    FEATURES[selectedIndex]?.imageUrl ||
+                    DEFAULT_FEATURE_IMAGE_URL
+                  }
                   alt={FEATURES[selectedIndex]?.title || "Feature image"}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 62vw, 868px"
@@ -366,7 +380,7 @@ export default function GearheadExperience() {
               {/* Glow SVG */}
               <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <Image
-                  src="/Images/gearhead-section-images/glow.svg"
+                  src="/images/gearhead-section-images/glow.svg"
                   alt="Glow effect"
                   width={180}
                   height={180}
@@ -421,12 +435,17 @@ export default function GearheadExperience() {
       {/* Local CSS to replace inline styles (keeps design identical) */}
       <style jsx>{`
         .hero-bg {
-          background-image: linear-gradient(180deg, var(--Accent-Green, #2D4937) 0%, rgba(51, 66, 56, 0.4) 41.99%, var(--Accent-Green, #2D4937) 100%), url(${HERO_BG_URL});
+          background-image:
+            linear-gradient(
+              180deg,
+              var(--Accent-Green, #2d4937) 0%,
+              rgba(51, 66, 56, 0.4) 41.99%,
+              var(--Accent-Green, #2d4937) 100%
+            ),
+            url(${HERO_BG_URL});
           background-size: cover;
           background-position: center;
         }
-
-
       `}</style>
       <style jsx global>{`
         @keyframes arrow-slide {
