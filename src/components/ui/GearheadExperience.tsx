@@ -2,6 +2,7 @@
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
+import styles from "./GearheadExperience.module.scss";
 
 type Feature = {
   title: string;
@@ -16,7 +17,7 @@ const FEATURES: Feature[] = [
     title: "All–You–Can–Eat Dining",
     desc: "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
     active: true,
-    imageUrl: "/images/gearhead section images/accordion-1.png",
+    imageUrl: "/images/gearhead-section-images/accordion-1.png",
     icon: (
       <Image
         src="/images/svg/svg4089.svg"
@@ -30,10 +31,10 @@ const FEATURES: Feature[] = [
   {
     title: "Guided Excursion Pass",
     desc: "One unforgettable guided adventure is included with every stay.",
-    imageUrl: "/images/gearhead section images/accordion-2.png",
+    imageUrl: "/images/gearhead-section-images/accordion-2.png",
     icon: (
       <Image
-        src="/images/svg/camping-tent 1.svg"
+        src="/images/svg/camping-tent-1.svg"
         alt="Guided excursion icon"
         width={24}
         height={24}
@@ -44,11 +45,11 @@ const FEATURES: Feature[] = [
   {
     title: "Private Cabana Escape",
     desc: "Your shaded lakeside lounge for rest, recharge, and connection.",
-    imageUrl: "/images/gearhead section images/accordion-3.png",
+    imageUrl: "/images/gearhead-section-images/accordion-3.png",
 
     icon: (
       <Image
-        src="/images/svg/beach-cabana 1.svg"
+        src="/images/svg/beach-cabana-1.svg"
         alt="Cabana icon"
         width={24}
         height={24}
@@ -59,10 +60,10 @@ const FEATURES: Feature[] = [
   {
     title: "RC Adventure Rental",
     desc: "Take the controls with a complimentary RC boat or car rental.",
-    imageUrl: "/images/gearhead section images/accordion-4.png",
+    imageUrl: "/images/gearhead-section-images/accordion-4.png",
     icon: (
       <Image
-        src="/images/svg/track 1.svg"
+        src="/images/svg/track-1.svg"
         alt="Track icon"
         width={24}
         height={24}
@@ -73,10 +74,10 @@ const FEATURES: Feature[] = [
   {
     title: "Gourmet Charcuterie Board",
     desc: "Share a chef-curated spread of artisanal bites and local flavor.",
-    imageUrl: "/images/gearhead section images/accordion-5.png",
+    imageUrl: "/images/gearhead-section-images/accordion-5.png",
     icon: (
       <Image
-        src="/images/svg/charcuterie 1.svg"
+        src="/images/svg/charcuterie-1.svg"
         alt="Charcuterie icon"
         width={24}
         height={24}
@@ -87,18 +88,18 @@ const FEATURES: Feature[] = [
   {
     title: "Cigar Lounge Access (2026)",
     desc: "Enjoy your first cigar and drink on us when the lounge opens.",
-    imageUrl: "/images/gearhead section images/accordion-6.png",
+    imageUrl: "/images/gearhead-section-images/accordion-6.png",
     icon: (
       <span className="inline-flex items-center gap-0">
         <Image
-          src="/images/svg/Mask group.svg"
+          src="/images/svg/Mask-group.svg"
           alt="Lounge icon"
           width={20}
           height={20}
           className="w-[18px] h-[18px]"
         />
         <Image
-          src="/images/svg/cigar 1.svg"
+          src="/images/svg/cigar-1.svg"
           alt="Cigar icon"
           width={10}
           height={20}
@@ -110,10 +111,10 @@ const FEATURES: Feature[] = [
   {
     title: "1-Hour Pro Photo Session",
     desc: "Capture your adventure with a professional on-site shoot.",
-    imageUrl: "/images/gearhead section images/accordion-7.png",
+    imageUrl: "/images/gearhead-section-images/accordion-7.png",
     icon: (
       <Image
-        src="/images/svg/video-camera 1.svg"
+        src="/images/svg/video-camera-1.svg"
         alt="Video camera icon"
         width={24}
         height={24}
@@ -124,10 +125,10 @@ const FEATURES: Feature[] = [
   {
     title: "Limited-Edition Merch Pack",
     desc: "Take home exclusive AOAP gear made for our guests only.",
-    imageUrl: "/images/gearhead section images/accordion-8.png",
+    imageUrl: "/images/gearhead-section-images/accordion-8.png",
     icon: (
       <Image
-        src="/images/svg/merchandising 1.svg"
+        src="/images/svg/merchandising-1.svg"
         alt="Merchandising icon"
         width={24}
         height={24}
@@ -138,10 +139,10 @@ const FEATURES: Feature[] = [
   {
     title: "Full Concierge Service",
     desc: "From booking to bonfire, every detail handled — effortlessly.",
-    imageUrl: "/images/gearhead section images/accordion-9.png",
+    imageUrl: "/images/gearhead-section-images/accordion-9.png",
     icon: (
       <Image
-        src="/images/svg/employee 1.svg"
+        src="/images/svg/employee-1.svg"
         alt="Concierge icon"
         width={24}
         height={24}
@@ -152,7 +153,7 @@ const FEATURES: Feature[] = [
 ];
 
 const HERO_BG_URL = "/images/gearhead-bg.jpeg";
-const DEFAULT_FEATURE_IMAGE_URL = "/images/gearhead section images/5432e511479194f543f4fd282f40edf20c4bd3f9 (3).png";
+const DEFAULT_FEATURE_IMAGE_URL = "/images/gearhead-section-images/accordion-1.png";
 
 export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
@@ -188,7 +189,7 @@ export default function GearheadExperience() {
                 {/* Glow SVG - positioned with utilities */}
                 <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                   <Image
-                    src="/Images/gearhead section images/glow.svg"
+                    src="/Images/gearhead-section-images/glow.svg"
                     alt="Glow effect"
                     width={180}
                     height={180}
@@ -200,7 +201,7 @@ export default function GearheadExperience() {
                 {/* Orange circle background (no hover scale here) */}
                 <div className="absolute inset-0 z-10 flex items-center justify-center">
                   <Image
-                    src="/images/svg/book your section image /Ellipse 6307.svg"
+                    src="/images/svg/book-your-section-image/Ellipse-6307.svg"
                     alt="Orange circle background"
                     width={120}
                     height={120}
@@ -220,14 +221,14 @@ export default function GearheadExperience() {
                 <div className="relative z-20 flex items-center justify-center mt-1">
                   <div className="relative w-[28px] h-[28px] flex items-center justify-center">
                     <Image
-                      src="/images/svg/book your section image /Ellipse 6304.svg"
+                      src="/images/svg/book-your-section-image/Ellipse-6304.svg"
                       alt="White circle outline"
                       width={28}
                       height={28}
                       className="absolute inset-0 w-full h-full pointer-events-none"
                     />
                     <Image
-                      src="/images/svg/book your section image /arrow_forward.svg"
+                      src="/images/svg/book-your-section-image/arrow_forward.svg"
                       alt="Arrow forward"
                       width={11}
                       height={10}
@@ -244,12 +245,9 @@ export default function GearheadExperience() {
 
               {/* Card + items - fixed width so everything lines up */}
               <div 
-                className="backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0 min-w-0 card-with-texture"
-                style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.95)'
-                }}
+                className={`backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0 min-w-0 ${styles.cardWithTexture}`}
               >
-                <div className="space-y-0.5" style={{ position: 'relative', zIndex: 1 }}>
+                <div className={`space-y-0.5 ${styles.cardContent}`}>
                   {FEATURES.map((f, i) => {
                     const isSelected = i === selectedIndex;
                     return (
@@ -298,7 +296,7 @@ export default function GearheadExperience() {
                   {/* Wooden Post */}
                   <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px] h-[60px]">
                     <Image
-                      src="/images/svg/viewdetails image/Group (1).svg"
+                      src="/images/svg/viewdetails-image/Group-1.svg"
                       alt="Wooden post"
                       width={250}
                       height={30}
@@ -309,7 +307,7 @@ export default function GearheadExperience() {
                   {/* Wooden Sign Container */}
                   <div className="relative z-10 group-hover:rotate-[-3deg] group-hover:scale-105 transition-transform duration-300 w-[155px] h-[45px]">
                     <Image
-                      src="/images/svg/viewdetails image/Group.svg"
+                      src="/images/svg/viewdetails-image/Group.svg"
                       alt="Wooden sign"
                       width={175}
                       height={45}
@@ -321,7 +319,7 @@ export default function GearheadExperience() {
 
                       <div className="relative flex items-center justify-center w-[22px] h-[22px] -translate-x-[1px]">
                         <Image
-                          src="/images/svg/viewdetails image/Ellipse 6310.svg"
+                          src="/images/svg/viewdetails-image/Ellipse-6310.svg"
                           alt="Orange circle"
                           width={22}
                           height={22}
@@ -329,7 +327,7 @@ export default function GearheadExperience() {
                         />
                         <div className="absolute inset-0 flex items-center justify-center">
                           <Image
-                            src="/images/svg/viewdetails image/57b4f55f812ddc9a42e80d87e6c21bf06a050179.gif"
+                            src="/images/svg/viewdetails-image/57b4f55f812ddc9a42e80d87e6c21bf06a050179.gif"
                             alt="Arrow animation"
                             width={14}
                             height={14}
@@ -347,10 +345,7 @@ export default function GearheadExperience() {
           {/* Right column: framed feature image (UNCHANGED) */}
           <div className="hidden lg:block w-full lg:w-[59%] lg:shrink-0 relative z-10 lg:-ml-[15px] lg:pr-6">
             <div 
-              className="relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6 feature-bg-texture"
-              style={{
-                backgroundColor: 'rgba(73, 71, 69, 0.85)'
-              }}
+              className={`relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6 ${styles.featureBgTexture}`}
             >
               <div className="relative rounded-xl overflow-hidden min-h-[600px] w-full z-10">
                 <Image
@@ -371,7 +366,7 @@ export default function GearheadExperience() {
               {/* Glow SVG */}
               <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <Image
-                  src="/Images/gearhead section images/glow.svg"
+                  src="/Images/gearhead-section-images/glow.svg"
                   alt="Glow effect"
                   width={180}
                   height={180}
@@ -383,7 +378,7 @@ export default function GearheadExperience() {
               {/* Orange circle background */}
               <div className="absolute inset-0 z-10 flex items-center justify-center">
                 <Image
-                  src="/images/svg/book your section image /Ellipse 6307.svg"
+                  src="/images/svg/book-your-section-image/Ellipse-6307.svg"
                   alt="Orange circle background"
                   width={120}
                   height={120}
@@ -403,14 +398,14 @@ export default function GearheadExperience() {
               <div className="relative z-10 flex items-center justify-center mt-1">
                 <div className="relative w-[28px] h-[28px] flex items-center justify-center">
                   <Image
-                    src="/images/svg/book your section image /Ellipse 6304.svg"
+                    src="/images/svg/book-your-section-image/Ellipse-6304.svg"
                     alt="White circle outline"
                     width={28}
                     height={28}
                     className="absolute inset-0 w-full h-full pointer-events-none"
                   />
                   <Image
-                    src="/images/svg/book your section image /arrow_forward.svg"
+                    src="/images/svg/book-your-section-image/arrow_forward.svg"
                     alt="Arrow forward"
                     width={11}
                     height={10}
@@ -434,52 +429,6 @@ export default function GearheadExperience() {
 
       `}</style>
       <style jsx global>{`
-        .feature-bg-texture::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background-image: url('/Images/gearhead section images/vector.png');
-          background-size: 150px auto;
-          background-position: top left;
-          background-repeat: repeat;
-          opacity: 0.4;
-          pointer-events: none;
-          z-index: 0;
-        }
-
-        .feature-bg-texture > * {
-          position: relative;
-          z-index: 1;
-        }
-
-        .card-with-texture {
-          position: relative;
-        }
-
-        .card-with-texture::after {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background-image: url('/Images/gearhead section images/vector.png');
-          background-size: 150px auto;
-          background-position: top left;
-          background-repeat: repeat;
-          opacity: 0.5;
-          pointer-events: none;
-          z-index: 0;
-          border-radius: 24px;
-        }
-
-        .card-with-texture > * {
-          position: relative;
-          z-index: 1;
-        }
         @keyframes arrow-slide {
           0% {
             transform: translateX(0);

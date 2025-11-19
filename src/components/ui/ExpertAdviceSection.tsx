@@ -8,9 +8,6 @@ export default function ExpertAdviceSection() {
       {/* Background gradient and fade effect */}
       <div
         className="absolute inset-0 bg-gradient-to-b from-[#f6eee6] via-[#f9f4ee] to-[#fff] opacity-90 pointer-events-none"
-        style={{
-          backgroundImage: "url(/mnt/data/Screenshot 2025-11-11 at 6.54.35 PM.png)",
-        }}
       />
 
       <div className="relative max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between px-6 gap-8">
@@ -96,13 +93,9 @@ export default function ExpertAdviceSection() {
         {/* Right Side Image */}
         <div className="w-full lg:w-1/2">
           <div className="rounded-2xl overflow-hidden shadow-md">
-            <Image
-              src="/mnt/data/Screenshot 2025-11-11 at 5.42.01 PM.png"
-              alt="AOAP Reception"
-              width={600}
-              height={500}
-              className="object-cover w-full h-auto"
-            />
+            <div className="w-full h-[500px] bg-gradient-to-br from-[#b19175] to-[#8b6f4f] rounded-2xl flex items-center justify-center">
+              <span className="text-white text-lg opacity-70">Image Placeholder</span>
+            </div>
           </div>
         </div>
       </div>

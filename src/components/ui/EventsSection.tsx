@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 
-const bgTexture = "/mnt/data/Screenshot 2025-11-11 at 6.07.19 PM.png";
-const posterSample = "/mnt/data/Screenshot 2025-11-11 at 5.42.01 PM.png";
+const bgTexture = ""; // Removed invalid path
+const posterSample = ""; // Removed invalid path - use placeholder
 
 const events = [
   {
@@ -59,7 +59,7 @@ export default function EventsSection() {
       {/* textured background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${bgTexture})`, opacity: 0.95 }}
+        style={bgTexture ? { backgroundImage: `url(${bgTexture})`, opacity: 0.95 } : {}}
       />
 
       <div className="relative mx-auto max-w-[1200px] px-6 lg:px-8">
@@ -95,7 +95,13 @@ export default function EventsSection() {
                   {/* Poster */}
                   <div className="w-[160px]">
                     <div className="rounded-md overflow-hidden border">
-                      <Image src={ev.poster} alt={ev.title} width={160} height={220} className="object-cover" />
+                      {ev.poster ? (
+                        <Image src={ev.poster} alt={ev.title} width={160} height={220} className="object-cover" />
+                      ) : (
+                        <div className="w-[160px] h-[220px] bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center">
+                          <span className="text-gray-600 text-xs text-center px-2">Poster Placeholder</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 

@@ -28,7 +28,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
-export default function ListingsPage() {
+function ListingsPageContent() {
   const searchParams = useSearchParams();
   const isMobile = useMobile();
   const checkIn = searchParams.get("checkIn");
@@ -396,5 +396,13 @@ export default function ListingsPage() {
         <Footer />
       </main>
     </div>
+  );
+}
+
+export default function ListingsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white font-syne">Loading...</div>}>
+      <ListingsPageContent />
+    </Suspense>
   );
 }

@@ -261,7 +261,7 @@ export default function AoapHomepageCompressed() {
                     isMobile={isMobile}
                     icon={
                       <Image
-                        src="/images/svg/book your section image /arrow_forward.svg"
+                        src="/images/svg/book-your-section-image/arrow_forward.svg"
                         alt="Arrow forward"
                         width={12}
                         height={12}
@@ -371,7 +371,7 @@ export default function AoapHomepageCompressed() {
                     isMobile={isMobile}
                     icon={
                       <Image
-                        src="/images/svg/book your section image /arrow_forward.svg"
+                        src="/images/svg/book-your-section-image/arrow_forward.svg"
                         alt="Arrow forward"
                         width={12}
                         height={12}
@@ -476,7 +476,7 @@ export default function AoapHomepageCompressed() {
               iconBackgroundColor="#F5A039"
               leftIconSrc={
                 isMobile
-                  ? "/images/svg/book your section image /arrow_forward.svg"
+                  ? "/images/svg/book-your-section-image/arrow_forward.svg"
                   : null
               }
               leftIconBackgroundColor="#F5A039"
