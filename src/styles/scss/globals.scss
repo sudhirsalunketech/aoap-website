@@ -677,9 +677,14 @@ a {
 }
 
 .white-header {
-  padding: 1.0625rem 9.9375rem 4.3125rem 10rem;
+  padding: 1.0625rem 9.9375rem 1rem 10rem;
 }
 
+.header-layout {
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: #fff;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.16);
+}
 // Header Action Text Style (Login, Language)
 .header-action-text {
   color: $brand-black; // #494745
