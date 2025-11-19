@@ -20,7 +20,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage: "/mnt/data/Screenshot 2025-11-11 at 5.42.01 PM.png",
+    profileImage: "", // Placeholder - add actual profile image path
   },
   {
     id: "2",
@@ -30,7 +30,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage: "/mnt/data/Screenshot 2025-11-11 at 5.42.01 PM.png",
+    profileImage: "", // Placeholder - add actual profile image path
   },
   {
     id: "3",
@@ -40,7 +40,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage: "/mnt/data/Screenshot 2025-11-11 at 5.42.01 PM.png",
+    profileImage: "", // Placeholder - add actual profile image path
   },
   {
     id: "4",
@@ -50,7 +50,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage: "/mnt/data/Screenshot 2025-11-11 at 5.42.01 PM.png",
+    profileImage: "", // Placeholder - add actual profile image path
   },
   {
     id: "5",
@@ -60,7 +60,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage: "/mnt/data/Screenshot 2025-11-11 at 5.42.01 PM.png",
+    profileImage: "", // Placeholder - add actual profile image path
   },
   {
     id: "6",
@@ -70,7 +70,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage: "/mnt/data/Screenshot 2025-11-11 at 5.42.01 PM.png",
+    profileImage: "", // Placeholder - add actual profile image path
   },
 ];
 
@@ -164,7 +164,13 @@ function ReviewCard({ review }: { review: Review }) {
       <div className="absolute -top-20 left-1/2 transform -translate-x-1/2 w-56">
         <div className="bg-white rounded-lg shadow-lg pb-4">
           <div className="w-full h-36 overflow-hidden rounded-md border border-gray-100">
-            <Image src={review.profileImage} alt={review.name} width={224} height={144} className="object-cover" />
+            {review.profileImage ? (
+              <Image src={review.profileImage} alt={review.name} width={224} height={144} className="object-cover" />
+            ) : (
+              <div className="w-full h-[144px] bg-gradient-to-br from-gray-400 to-gray-500 flex items-center justify-center">
+                <span className="text-white text-xs opacity-70">Profile Image</span>
+              </div>
+            )}
           </div>
           <h4 className="text-center mt-3 text-xl" style={{ fontFamily: "'Great Vibes', cursive" }}>
             {review.name}
