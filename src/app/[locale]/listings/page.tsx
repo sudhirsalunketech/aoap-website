@@ -34,6 +34,7 @@ function ListingsPageContent() {
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
+  const [isWhatsIncludedExpanded, setIsWhatsIncludedExpanded] = useState(false);
 
   // Initialize date range from query params
   useEffect(() => {
@@ -374,7 +375,7 @@ function ListingsPageContent() {
           <div className="listings-left-section">
             <div className="listings-scroll-container">
               {/* Search Results Header */}
-              <div className="sticky top-0 bg-white/95 backdrop-blur-sm z-10 py-4 px-6 border-b">
+              {/* <div className="sticky top-0 bg-white/95 backdrop-blur-sm z-10 py-4 px-6 border-b">
                 <h2 className="text-2xl font-semibold text-gray-900">
                   Search results for {16} guests, {nights} Nights
                 </h2>
@@ -386,7 +387,7 @@ function ListingsPageContent() {
                     </span>
                   </label>
                 </div>
-              </div>
+              </div> */}
 
               {/* Listings Container */}
               <div className="px-6 py-6 space-y-6">
@@ -403,7 +404,70 @@ function ListingsPageContent() {
               {/* Booking Summary Card */}
               <div className="booking-summary-card">
                 <p className="booking-summary-card__title">Booking Summary</p>
-                <div className="booking-summary-card__no-content"></div>
+                <div className="flex flex-col items-center justify-center">
+                  <Image
+                    src="/images/svg/empty-cart.svg"
+                    alt="No Content"
+                    width={55}
+                    height={49}
+                    style={{ width: "3.4375rem", height: "3.0625rem" }}
+                  />
+                  <p className="booking-summary-card__no-content-text">
+                    No Accommodations Added
+                  </p>
+                </div>
+              </div>
+
+              <div className="whats-included-section">
+                <div className="whats-included-section__header-container flex items-center justify-center flex-col">
+                  <p className="whats-included-section__header-text">
+                    What's Included
+                  </p>
+                  <Image
+                    src="/images/svg/arrow-circle-down.svg"
+                    alt="Arrow Circle Down"
+                    width={19}
+                    height={19}
+                    className={cn(
+                      "transition-transform duration-300 cursor-pointer",
+                      isWhatsIncludedExpanded ? "rotate-180" : ""
+                    )}
+                    onClick={() =>
+                      setIsWhatsIncludedExpanded(!isWhatsIncludedExpanded)
+                    }
+                  />
+                </div>
+                {isWhatsIncludedExpanded && (
+                  <div className="whats-included-section__content">
+                    <div className="whats-included-section__banner">
+                      <span className="whats-included-section__star">★</span>
+                      <span className="whats-included-section__banner-text">
+                        YOUR VIP PACKAGE INCLUDES
+                      </span>
+                      <span className="whats-included-section__star">★</span>
+                    </div>
+                    <div className="whats-included-section__grid">
+                      {whatsIncluded.map((item, index) => (
+                        <div
+                          key={index}
+                          className="whats-included-section__card"
+                        >
+                          <div className="whats-included-section__card-image">
+                            <Image
+                              src={item.image}
+                              alt={item.title}
+                              fill
+                              className="object-cover"
+                            />
+                          </div>
+                          <p className="whats-included-section__card-text">
+                            {item.title}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -444,7 +508,11 @@ function ListingsPageContent() {
 
 export default function ListingsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white font-syne">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white font-syne">Loading...</div>
+      }
+    >
       <ListingsPageContent />
     </Suspense>
   );
