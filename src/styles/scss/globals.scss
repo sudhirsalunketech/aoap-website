@@ -761,3 +761,59 @@ a {
   font-weight: 500;
   line-height: normal;
 }
+
+// Listings Page Layout
+.listings-main-container {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 200px);
+}
+
+.listings-left-section {
+  width: 60%;
+  padding-right: 1rem;
+
+  .listings-scroll-container {
+    height: 100%;
+    overflow-y: auto;
+    max-height: calc(100vh - 200px);
+
+    // Smooth scrolling
+    scroll-behavior: smooth;
+
+    // Hide scrollbar but keep scrolling functionality
+    scrollbar-width: none; // Firefox
+    -ms-overflow-style: none; // IE and Edge
+
+    &::-webkit-scrollbar {
+      display: none; // Chrome, Safari, Opera
+    }
+  }
+}
+
+.listings-right-section {
+  width: 40%;
+  padding-left: 1rem;
+}
+
+.booking-summary-card {
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
+
+  &__title {
+    color: #000;
+    text-align: center;
+    font-family: Syne;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  &__no-content {
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
+  }
+}

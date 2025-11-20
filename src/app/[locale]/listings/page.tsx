@@ -354,46 +354,89 @@ export default function ListingsPage() {
           </div>
         </div>
       </header>
-      {/* Main Content */}
-      <main className=" mx-auto">
-        <section className="relative w-full">
-          <div className="absolute inset-0" style={{ minHeight: "100%" }}>
-            <Image
-              src="/images/background-texture.png"
-              alt="Background"
-              fill
-              className="object-cover"
-              priority
-              sizes="100vw"
-            />
-          </div>
+      {/* Main Content - 70-30 Split Layout */}
+      <main className="relative w-full">
+        {/* Background Texture */}
+        <section className="absolute inset-0" style={{ minHeight: "100%" }}>
+          <Image
+            src="/images/background-texture.png"
+            alt="Background"
+            fill
+            className="object-cover"
+            priority
+            sizes="100vw"
+          />
         </section>
 
-        {/* Promotional Banner */}
-        {/* <section className="relative w-full h-96 my-12">
-          <div className="relative w-full h-full">
-            <Image
-              src="/images/let-the-adventure-begin.png"
-              alt="Let The Adventure Begin!"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <h2
-                className="text-6xl font-bold text-white"
-                style={{ fontFamily: "cursive" }}
-              >
-                Let The Adventure Begin!
-              </h2>
+        {/* Main Split Section */}
+        <div className="listings-main-container relative">
+          {/* Left Section - 70% with independent scrolling */}
+          <div className="listings-left-section">
+            <div className="listings-scroll-container">
+              {/* Search Results Header */}
+              <div className="sticky top-0 bg-white/95 backdrop-blur-sm z-10 py-4 px-6 border-b">
+                <h2 className="text-2xl font-semibold text-gray-900">
+                  Search results for {16} guests, {nights} Nights
+                </h2>
+                <div className="mt-2">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" defaultChecked className="w-4 h-4" />
+                    <span className="text-sm text-gray-700">
+                      Showing with All Inclusive Package
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              {/* Listings Container */}
+              <div className="px-6 py-6 space-y-6">
+                {listings.map((listing) => (
+                  <ListingCard key={listing.id} {...listing} nights={nights} />
+                ))}
+              </div>
             </div>
           </div>
-        </section> */}
 
-        {/* Newsletter Section */}
-        {/* <NewsletterSection /> */}
+          {/* Right Section - 30% with normal scrolling */}
+          <div className="listings-right-section">
+            <div className="space-y-6 py-6">
+              {/* Booking Summary Card */}
+              <div className="booking-summary-card">
+                <p className="booking-summary-card__title">Booking Summary</p>
+                <div className="booking-summary-card__no-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        {/* Footer */}
-        {/* <Footer /> */}
+        {/* Additional Sections Below - These scroll normally */}
+        <div className="relative">
+          {/* Promotional Banner */}
+          {/* <section className="relative w-full h-96 my-12">
+            <div className="relative w-full h-full">
+              <Image
+                src="/images/let-the-adventure-begin.png"
+                alt="Let The Adventure Begin!"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <h2
+                  className="text-6xl font-bold text-white"
+                  style={{ fontFamily: "cursive" }}
+                >
+                  Let The Adventure Begin!
+                </h2>
+              </div>
+            </div>
+          </section> */}
+
+          {/* Newsletter Section */}
+          {/* <NewsletterSection /> */}
+
+          {/* Footer */}
+          {/* <Footer /> */}
+        </div>
       </main>
     </div>
   );
