@@ -195,7 +195,7 @@ export default function ListingsPage() {
   return (
     <div className="min-h-screen bg-white font-syne">
       {/* Header */}
-      <header className="white-header">
+      <header className="white-header header-layout w-full">
         <div className="flex items-center gap-6 justify-between w-full">
           <div className="flex items-center">
             <Logo variant="dark" width={115} height={53} className="mr-16" />
@@ -320,7 +320,7 @@ export default function ListingsPage() {
         </div>
         <div className="flex items-center justify-center gap-4">
           <div className="booking-search-bar py-2 flex w-fit px-2">
-            <div className="booking-search-calendar flex items-start gap-2 pt-1 pb-2 px-6 mr-4">
+            <div className="booking-search-calendar flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4">
               <div>
                 <CalendarIcon dark width={22} height={22} />
               </div>
@@ -355,7 +355,7 @@ export default function ListingsPage() {
         </div>
       </header>
       {/* Main Content */}
-      <main className="max-w-[1920px] mx-auto">
+      <main className=" mx-auto">
         <section className="relative w-full">
           <div className="absolute inset-0" style={{ minHeight: "100%" }}>
             <Image
@@ -370,7 +370,7 @@ export default function ListingsPage() {
         </section>
 
         {/* Promotional Banner */}
-        <section className="relative w-full h-96 my-12">
+        {/* <section className="relative w-full h-96 my-12">
           <div className="relative w-full h-full">
             <Image
               src="/images/let-the-adventure-begin.png"
@@ -387,13 +387,13 @@ export default function ListingsPage() {
               </h2>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Newsletter Section */}
-        <NewsletterSection />
+        {/* <NewsletterSection /> */}
 
         {/* Footer */}
-        <Footer />
+        {/* <Footer /> */}
       </main>
     </div>
   );
