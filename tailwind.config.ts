@@ -72,6 +72,17 @@ const config: Config = {
         cta: "24px",
         body: "21px",
       },
+      keyframes: {
+        "arrow-slide": {
+          "0%": { transform: "translateX(0)" },
+          "50%": { transform: "translateX(30px)", opacity: "0" },
+          "51%": { transform: "translateX(-30px)", opacity: "0" },
+          "100%": { transform: "translateX(0)", opacity: "1" },
+        },
+      },
+      animation: {
+        "arrow-slide": "arrow-slide 0.6s ease-in-out forwards",
+      },
     },
   },
   plugins: [],

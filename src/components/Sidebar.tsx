@@ -56,7 +56,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         {/* Events */}
         <div className="mt-3 flex flex-col items-center cursor-pointer">
           <CalendarIcon />
-          <span className="text-sidebar">EVENTS '25</span>
+          <span className="text-sidebar">EVENTS &apos;25</span>
         </div>
 
         {/* Waiver */}
@@ -118,7 +118,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         </div>
         <div className="cursor-pointer">
           <Image
-            src="/images/Accessibility (1).svg"
+            src="/images/accessibility.svg"
             alt="Accessibility"
             width={25}
             height={25}

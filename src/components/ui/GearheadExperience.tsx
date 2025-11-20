@@ -2,12 +2,14 @@
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
+import styles from "./GearheadExperience.module.scss";
 
 type Feature = {
   title: string;
   desc: string;
   icon: React.ReactNode;
   active?: boolean;
+  imageUrl?: string;
 };
 
 const FEATURES: Feature[] = [
@@ -15,22 +17,24 @@ const FEATURES: Feature[] = [
     title: "All–You–Can–Eat Dining",
     desc: "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
     active: true,
+    imageUrl: "/images/gearhead-section-images/accordion-1.png",
     icon: (
       <Image
         src="/images/svg/svg4089.svg"
         alt="Dining icon"
         width={24}
         height={24}
-        className="w-6 h-6"
+        className="w-6 h-6 brightness-0"
       />
     ),
   },
   {
     title: "Guided Excursion Pass",
     desc: "One unforgettable guided adventure is included with every stay.",
+    imageUrl: "/images/gearhead-section-images/accordion-2.png",
     icon: (
       <Image
-        src="/images/svg/camping-tent 1.svg"
+        src="/images/svg/camping-tent-1.svg"
         alt="Guided excursion icon"
         width={24}
         height={24}
@@ -41,9 +45,11 @@ const FEATURES: Feature[] = [
   {
     title: "Private Cabana Escape",
     desc: "Your shaded lakeside lounge for rest, recharge, and connection.",
+    imageUrl: "/images/gearhead-section-images/accordion-3.png",
+
     icon: (
       <Image
-        src="/images/svg/beach-cabana 1.svg"
+        src="/images/svg/beach-cabana-1.svg"
         alt="Cabana icon"
         width={24}
         height={24}
@@ -54,9 +60,10 @@ const FEATURES: Feature[] = [
   {
     title: "RC Adventure Rental",
     desc: "Take the controls with a complimentary RC boat or car rental.",
+    imageUrl: "/images/gearhead-section-images/accordion-4.png",
     icon: (
       <Image
-        src="/images/svg/track 1.svg"
+        src="/images/svg/track-1.svg"
         alt="Track icon"
         width={24}
         height={24}
@@ -67,9 +74,10 @@ const FEATURES: Feature[] = [
   {
     title: "Gourmet Charcuterie Board",
     desc: "Share a chef-curated spread of artisanal bites and local flavor.",
+    imageUrl: "/images/gearhead-section-images/accordion-5.png",
     icon: (
       <Image
-        src="/images/svg/charcuterie 1.svg"
+        src="/images/svg/charcuterie-1.svg"
         alt="Charcuterie icon"
         width={24}
         height={24}
@@ -80,17 +88,18 @@ const FEATURES: Feature[] = [
   {
     title: "Cigar Lounge Access (2026)",
     desc: "Enjoy your first cigar and drink on us when the lounge opens.",
+    imageUrl: "/images/gearhead-section-images/accordion-6.png",
     icon: (
       <span className="inline-flex items-center gap-0">
         <Image
-          src="/images/svg/Mask group.svg"
+          src="/images/svg/Mask-group.svg"
           alt="Lounge icon"
           width={20}
           height={20}
           className="w-[18px] h-[18px]"
         />
         <Image
-          src="/images/svg/cigar 1.svg"
+          src="/images/svg/cigar-1.svg"
           alt="Cigar icon"
           width={10}
           height={20}
@@ -102,9 +111,10 @@ const FEATURES: Feature[] = [
   {
     title: "1-Hour Pro Photo Session",
     desc: "Capture your adventure with a professional on-site shoot.",
+    imageUrl: "/images/gearhead-section-images/accordion-7.png",
     icon: (
       <Image
-        src="/images/svg/video-camera 1.svg"
+        src="/images/svg/video-camera-1.svg"
         alt="Video camera icon"
         width={24}
         height={24}
@@ -115,9 +125,10 @@ const FEATURES: Feature[] = [
   {
     title: "Limited-Edition Merch Pack",
     desc: "Take home exclusive AOAP gear made for our guests only.",
+    imageUrl: "/images/gearhead-section-images/accordion-8.png",
     icon: (
       <Image
-        src="/images/svg/merchandising 1.svg"
+        src="/images/svg/merchandising-1.svg"
         alt="Merchandising icon"
         width={24}
         height={24}
@@ -128,9 +139,10 @@ const FEATURES: Feature[] = [
   {
     title: "Full Concierge Service",
     desc: "From booking to bonfire, every detail handled — effortlessly.",
+    imageUrl: "/images/gearhead-section-images/accordion-9.png",
     icon: (
       <Image
-        src="/images/svg/employee 1.svg"
+        src="/images/svg/employee-1.svg"
         alt="Concierge icon"
         width={24}
         height={24}
@@ -141,24 +153,16 @@ const FEATURES: Feature[] = [
 ];
 
 const HERO_BG_URL = "/images/gearhead-bg.jpeg";
-const FEATURE_IMAGE_URL = "/images/gearhead section images/5432e511479194f543f4fd282f40edf20c4bd3f9 (3).png";
+const DEFAULT_FEATURE_IMAGE_URL =
+  "/images/gearhead-section-images/accordion-1.png";
 
 export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   return (
     <div className="relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full">
-      <div
-        className="absolute inset-0 z-0"
-        style={
-          {
-            backgroundImage: `linear-gradient(180deg, var(--Accent-Green, #2D4937) 0%, rgba(51, 66, 56, 0.40) 41.99%, var(--Accent-Green, #2D4937) 100%), url(${HERO_BG_URL})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          } as React.CSSProperties
-        }
-        aria-hidden={true}
-      />
+      {/* background via CSS class to avoid inline styles */}
+      <div className="absolute inset-0 z-0 hero-bg" aria-hidden={true} />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
         <div className="text-center mb-4">
@@ -166,7 +170,8 @@ export default function GearheadExperience() {
             Gearhead Getaway: All-Inclusive Experience
           </h1>
           <p className="text-sm text-white/90 max-w-2xl mx-auto">
-            Hit the trails, splash in the water, unwind by the fire, and do it all again tomorrow.
+            Hit the trails, splash in the water, unwind by the fire, and do it
+            all again tomorrow.
             <br className="hidden lg:inline" />
             AOAP is your go-to escape, whether it&apos;s for a day or a weekend.
           </p>
@@ -175,41 +180,77 @@ export default function GearheadExperience() {
         {/* LEFT SHIFT PRESERVED */}
         <div className="flex flex-col lg:flex-row items-start relative overflow-visible gap-6 lg:gap-0">
           {/* Left column with higher z-index to overlap */}
-          {/* ---------- LEFT COLUMN: updated for alignment ---------- */}
           <div className="w-full lg:w-auto lg:shrink-0 flex relative z-30 lg:px-6 lg:translate-x-16">
-            {/* Constrain the left block to a fixed width on large screens so heading, card and sign align */}
             <div className="w-full max-w-full lg:max-w-[380px] flex flex-col items-start">
-              {/* Mobile CTA Button - Only visible on mobile */}
+              {/* Mobile CTA Button - Only visible on mobile (no inline styles) */}
               <button
                 type="button"
-                className="lg:hidden w-full py-3 px-6 mb-4 rounded-full text-white font-semibold transition-all hover:scale-105 cursor-pointer self-center flex items-center justify-between gap-3"
-                style={{ backgroundColor: "#494745" }}
+                className="lg:hidden absolute top-[50%] -translate-y-1/2 -right-[66px] z-20 w-[130px] h-[130px] flex flex-col items-center justify-center cursor-pointer group overflow-visible"
                 aria-label="Book Your Ultimate Experience"
               >
-                <span>Book Your Ultimate Experience</span>
-                {/* Orange circle with arrow */}
-                <div className="relative flex items-center justify-center shrink-0 w-[28px] h-[28px] rounded-full" style={{ backgroundColor: "#F5A039" }}>
+                {/* Glow SVG - positioned with utilities */}
+                <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                   <Image
-                    src="/images/svg/book your section image /arrow_forward.svg"
-                    alt="Arrow forward"
-                    width={11}
-                    height={10}
-                    className="relative z-10"
+                    src="iImages/gearhead-section-images/glow.svg"
+                    alt="Glow effect"
+                    width={180}
+                    height={180}
+                    className="opacity-100 group-hover:opacity-0 transition-opacity duration-300"
+                    unoptimized
                   />
+                </div>
+
+                {/* Orange circle background (no hover scale here) */}
+                <div className="absolute inset-0 z-10 flex items-center justify-center">
+                  <Image
+                    src="/images/svg/book-your-section-image/Ellipse-6307.svg"
+                    alt="Orange circle background"
+                    width={120}
+                    height={120}
+                    className="pointer-events-none transition-all duration-300 w-[120px] h-[120px]"
+                  />
+
+                  {/* Color overlay on hover */}
+                  <div className="absolute rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[rgba(45,73,55,1)] w-[120px] h-[120px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
+                </div>
+
+                {/* Text content (keeps same look) */}
+                <div className="relative z-20 text-white text-xs font-semibold leading-tight text-center px-3 mb-2">
+                  Book Your <br /> Ultimate <br /> Experience
+                </div>
+
+                {/* White circle with arrow */}
+                <div className="relative z-20 flex items-center justify-center mt-1">
+                  <div className="relative w-[28px] h-[28px] flex items-center justify-center">
+                    <Image
+                      src="/images/svg/book-your-section-image/Ellipse-6304.svg"
+                      alt="White circle outline"
+                      width={28}
+                      height={28}
+                      className="absolute inset-0 w-full h-full pointer-events-none"
+                    />
+                    <Image
+                      src="/images/svg/book-your-section-image/arrow_forward.svg"
+                      alt="Arrow forward"
+                      width={11}
+                      height={10}
+                      className="relative z-20 arrow-slide-animation"
+                    />
+                  </div>
                 </div>
               </button>
 
               {/* Feature Section Heading - aligned to left edge of the card */}
               <h2 className="text-white text-base font-semibold mb-4 text-center lg:text-left w-full self-center lg:self-start">
-                {"What's Included During"} <br className="hidden lg:block" /> Your Stay:
+                {"What's Included During"} <br className="hidden lg:block" />{" "}
+                Your Stay:
               </h2>
 
               {/* Card + items - fixed width so everything lines up */}
               <div
-                className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0"
-                style={{ minWidth: 0 }}
+                className={`backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0 min-w-0 ${styles.cardWithTexture}`}
               >
-                <div className="space-y-0.5">
+                <div className={`space-y-0.5 ${styles.cardContent}`}>
                   {FEATURES.map((f, i) => {
                     const isSelected = i === selectedIndex;
                     return (
@@ -234,21 +275,19 @@ export default function GearheadExperience() {
                         </div>
                         <div className="flex-1 text-left min-w-0">
                           <span
-                            className={`font-semibold text-[11px] ${
-                              isSelected ? "text-white" : "text-gray-700 group-hover:text-white"
-                            } leading-[9px]`}
+                            className={`font-semibold text-[11px] ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
                           >
                             {f.title}
                           </span>
-                          <span className={`text-[11px] ml-1 leading-[9px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}>
+                          <span
+                            className={`text-[11px] ml-1 leading-[9px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
+                          >
                             {f.desc}
                           </span>
                         </div>
                         <ChevronRight
                           size={16}
-                          className={`shrink-0 ${
-                            isSelected ? "text-white" : "text-gray-400 group-hover:text-white"
-                          }`}
+                          className={`shrink-0 ${isSelected ? "text-white" : "text-gray-400 group-hover:text-white"}`}
                         />
                       </button>
                     );
@@ -256,55 +295,55 @@ export default function GearheadExperience() {
                 </div>
               </div>
 
-              {/* View Details sign - placed directly under the card, aligned to card left edge.
-                  On lg screens it uses a small negative translateX to visually match the wooden-post placement */}
+              {/* View Details sign */}
               <div className="mt-4 w-full flex lg:block">
                 <button
                   type="button"
-                  className="relative group hover:scale-105 transition-transform duration-300 cursor-pointer mx-auto lg:mx-0"
+                  className="relative group cursor-pointer mx-auto lg:mx-0"
                   aria-label="View Details"
                 >
-                  {/* Wooden Post (keeps absolute image inside but sized to fit card) */}
-                  <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px]" style={{ height: 60 }}>
+                  {/* Wooden Post */}
+                  <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px] h-[60px]">
                     <Image
-                      src="/images/svg/viewdetails image/Group (1).svg"
+                      src="/images/svg/viewdetails-image/Group-1.svg"
                       alt="Wooden post"
                       width={250}
-                      height={40}
+                      height={30}
                       className="h-full w-auto"
                     />
                   </div>
 
-                  {/* Wooden Sign Container - sized to card width */}
-                  <div className="relative z-10" style={{ width: '165px', height: '45px' }}>
+                  {/* Wooden Sign Container */}
+                  <div className="relative z-10 group-hover:rotate-[-3deg] group-hover:scale-105 transition-transform duration-300 w-[155px] h-[45px]">
                     <Image
-                      src="/images/svg/viewdetails image/Group.svg"
+                      src="/images/svg/viewdetails-image/Group.svg"
                       alt="Wooden sign"
-                      width={182}
-                      height={50}
+                      width={175}
+                      height={45}
                       className="w-full h-full object-contain"
                     />
 
-                    <div
-                      className="absolute inset-0 flex items-center justify-between"
-                      style={{ paddingLeft: '20px', paddingRight: '24px' }}
-                    >
-                      <span className="text-white text-xs font-semibold whitespace-nowrap">View Details</span>
+                    <div className="absolute inset-0 flex items-center justify-between pl-5 pr-6">
+                      <span className="text-white text-[13px] font-semibold whitespace-nowrap">
+                        View Details
+                      </span>
 
-                      <div
-                        className="relative flex items-center justify-center"
-                        style={{ width: '30px', height: '30px', transform: 'translateX(-12px)' }}
-                      >
+                      <div className="relative flex items-center justify-center w-[22px] h-[22px] -translate-x-[1px]">
                         <Image
-                          src="/images/svg/viewdetails image/Ellipse 6310.svg"
+                          src="/images/svg/viewdetails-image/Ellipse-6310.svg"
                           alt="Orange circle"
-                          width={32}
-                          height={32}
+                          width={22}
+                          height={22}
                           className="w-full h-full"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center gap-0">
-                          <ChevronRight size={13} className="text-white" strokeWidth={4} />
-                          <ChevronRight size={13} className="text-white -ml-1.5" strokeWidth={4} />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <Image
+                            src="/images/svg/viewdetails-image/57b4f55f812ddc9a42e80d87e6c21bf06a050179.gif"
+                            alt="Arrow animation"
+                            width={14}
+                            height={14}
+                            className="w-3.5 h-3.5"
+                          />
                         </div>
                       </div>
                     </div>
@@ -313,67 +352,78 @@ export default function GearheadExperience() {
               </div>
             </div>
           </div>
-          {/* ---------- end updated left column ---------- */}
 
           {/* Right column: framed feature image (UNCHANGED) */}
           <div className="hidden lg:block w-full lg:w-[59%] lg:shrink-0 relative z-10 lg:-ml-[15px] lg:pr-6">
             <div
-              className="relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(73,71,69,0.85), rgba(73,71,69,0.85)), url('/images/bg-white.jpeg')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
+              className={`relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6 ${styles.featureBgTexture}`}
             >
-              <div className="relative rounded-xl overflow-hidden min-h-[600px] w-full">
+              <div className="relative rounded-xl overflow-hidden min-h-[600px] w-full z-10">
                 <Image
-                  src={FEATURE_IMAGE_URL}
-                  alt="Buffet pans with vegetables and food"
+                  src={
+                    FEATURES[selectedIndex]?.imageUrl ||
+                    DEFAULT_FEATURE_IMAGE_URL
+                  }
+                  alt={FEATURES[selectedIndex]?.title || "Feature image"}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 62vw, 868px"
-                  className="object-cover"
-                  style={{ objectPosition: 'center' }}
+                  className="object-cover object-center"
                 />
               </div>
             </div>
 
             <button
               type="button"
-              className="absolute top-[50%] -translate-y-1/2 -right-[66px] z-20 w-[140px] h-[140px] flex flex-col items-center justify-center transition-all hover:scale-105 cursor-pointer"
+              className="absolute top-[50%] -translate-y-1/2 -right-[66px] z-20 w-[120px] h-[120px] flex flex-col items-center justify-center cursor-pointer group overflow-visible"
+              aria-label="Book Your Ultimate Experience"
             >
-              {/* Orange circle background */}
-              <div className="absolute inset-0">
+              {/* Glow SVG */}
+              <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <Image
-                  src="/images/svg/book your section image /Ellipse 6307.svg"
-                  alt="Orange circle background"
-                  width={140}
-                  height={140}
-                  className="w-full h-full"
+                  src="/images/gearhead-section-images/glow.svg"
+                  alt="Glow effect"
+                  width={180}
+                  height={180}
+                  className="opacity-100 group-hover:opacity-0 transition-opacity duration-300"
+                  unoptimized
                 />
               </div>
-              
+
+              {/* Orange circle background */}
+              <div className="absolute inset-0 z-10 flex items-center justify-center">
+                <Image
+                  src="/images/svg/book-your-section-image/Ellipse-6307.svg"
+                  alt="Orange circle background"
+                  width={120}
+                  height={120}
+                  className="pointer-events-none transition-all duration-300 w-[120px] h-[120px]"
+                />
+
+                {/* Color overlay on hover */}
+                <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[rgba(45,73,55,1)]" />
+              </div>
+
               {/* Text content */}
               <div className="relative z-10 text-white text-xs font-semibold leading-tight text-center px-3 mb-2">
                 Book Your <br /> Ultimate <br /> Experience
               </div>
-              
+
               {/* White circle with arrow */}
               <div className="relative z-10 flex items-center justify-center mt-1">
                 <div className="relative w-[28px] h-[28px] flex items-center justify-center">
                   <Image
-                    src="/images/svg/book your section image /Ellipse 6304.svg"
+                    src="/images/svg/book-your-section-image/Ellipse-6304.svg"
                     alt="White circle outline"
                     width={28}
                     height={28}
-                    className="absolute inset-0 w-full h-full"
+                    className="absolute inset-0 w-full h-full pointer-events-none"
                   />
                   <Image
-                    src="/images/svg/book your section image /arrow_forward.svg"
+                    src="/images/svg/book-your-section-image/arrow_forward.svg"
                     alt="Arrow forward"
                     width={11}
                     height={10}
-                    className="relative z-10"
+                    className="relative z-10 arrow-slide-animation"
                   />
                 </div>
               </div>
@@ -381,6 +431,46 @@ export default function GearheadExperience() {
           </div>
         </div>
       </div>
+
+      {/* Local CSS to replace inline styles (keeps design identical) */}
+      <style jsx>{`
+        .hero-bg {
+          background-image:
+            linear-gradient(
+              180deg,
+              var(--Accent-Green, #2d4937) 0%,
+              rgba(51, 66, 56, 0.4) 41.99%,
+              var(--Accent-Green, #2d4937) 100%
+            ),
+            url(${HERO_BG_URL});
+          background-size: cover;
+          background-position: center;
+        }
+      `}</style>
+      <style jsx global>{`
+        @keyframes arrow-slide {
+          0% {
+            transform: translateX(0);
+            opacity: 1;
+          }
+          50% {
+            transform: translateX(30px);
+            opacity: 0;
+          }
+          51% {
+            transform: translateX(-30px);
+            opacity: 0;
+          }
+          100% {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        .group:hover .arrow-slide-animation {
+          animation: arrow-slide 0.6s ease-in-out forwards;
+        }
+      `}</style>
     </div>
   );
 }

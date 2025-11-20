@@ -88,9 +88,9 @@ a {
 }
 
 // Tailwind CSS imports
+// Note: @import is deprecated but required for Tailwind CSS currently
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
-@custom-variant dark (&:is(.dark *));
 
 // Keyframes
 @keyframes marquee {
