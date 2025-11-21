@@ -3,7 +3,7 @@
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import Image from "next/image";
 import React from "react";
-import styles from "./AnnouncementBar.module.scss";
+import styles from "./styles/AnnouncementBar.module.scss";
 
 type AnnouncementBarProps = {
   isMobile: boolean;

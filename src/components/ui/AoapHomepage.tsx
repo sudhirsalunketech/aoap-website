@@ -22,7 +22,7 @@ import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import homepageStyles from "./AoapHomepage.module.scss";
+import homepageStyles from "./styles/AoapHomepage.module.scss";
 /**
  * AOAP – Wireframe – Homepage – Compressed
  * Exact HTML + Tailwind-only implementation (no shadcn components).

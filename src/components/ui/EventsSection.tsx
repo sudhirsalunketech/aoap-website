@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import styles from "./EventsSection.module.scss";
+import styles from "./styles/EventsSection.module.scss";
 
 const bgTexture = ""; // Removed invalid path
 const posterSample = ""; // Removed invalid path - use placeholder

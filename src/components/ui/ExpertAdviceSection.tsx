@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import styles from "./ExpertAdviceSection.module.scss";
+import styles from "./styles/ExpertAdviceSection.module.scss";
 
 export default function ExpertAdviceSection() {
   return (

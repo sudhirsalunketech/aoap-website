@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CTAButton from "./CTAButton";
 import FAQSection from "./FAQSection";
-import styles from "./NavMegaMenu.module.scss";
+import styles from "./styles/NavMegaMenu.module.scss";
 
 type MegaMenuItem = {
   label: string;
@@ -59,6 +59,7 @@ export default function NavMegaMenu({
 }: NavMegaMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const scrollPositionRef = useRef<number>(0);
 
   const handleOpenChange = (open: boolean) => {
     if (open === isOpen) return;
@@ -69,6 +70,39 @@ export default function NavMegaMenu({
   const handleToggle = () => {
     handleOpenChange(!isOpen);
   };
+
+  // Prevent body scroll when dropdown is open
+  useEffect(() => {
+    if (isOpen) {
+      // Save current scroll position
+      scrollPositionRef.current = window.scrollY;
+      
+      // Prevent body scroll when dropdown is open
+      document.body.style.overflow = "hidden";
+      // Prevent scrolling on touch devices while preserving scroll position
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollPositionRef.current}px`;
+      document.body.style.width = "100%";
+    } else {
+      // Restore body scroll when dropdown is closed
+      const scrollY = scrollPositionRef.current;
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      
+      // Restore scroll position
+      window.scrollTo(0, scrollY);
+    }
+    
+    return () => {
+      // Cleanup: restore body styles on unmount
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+    };
+  }, [isOpen]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -89,6 +123,11 @@ export default function NavMegaMenu({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen, label, onOpenChange]);
+
+  const handleBackdropClick = () => {
+    setIsOpen(false);
+    onOpenChange?.(false, label);
+  };
 
   const buttonIsLight = isLight || isOpen;
 
@@ -118,11 +157,20 @@ export default function NavMegaMenu({
       </button>
 
       {isOpen && (
-        <div
-          /* IMPORTANT: removed vertical padding here so the dropdown top/bottom aligns */
-          className="fixed left-0 right-0 top-29 z-30 bg-[#F5EBDD] px-3 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl"
-          onMouseEnter={(e) => e.stopPropagation()}
-        >
+        <>
+          {/* Backdrop overlay - blocks interaction with content behind */}
+          <div
+            className={styles.backdrop}
+            onClick={handleBackdropClick}
+            aria-hidden="true"
+          />
+          {/* Dropdown content */}
+          <div
+            /* IMPORTANT: removed vertical padding here so the dropdown top/bottom aligns */
+            className={`fixed left-0 right-0 top-29 z-30 bg-[#F5EBDD] px-3 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl ${styles.dropdown}`}
+            onClick={(e) => e.stopPropagation()}
+            onMouseEnter={(e) => e.stopPropagation()}
+          >
           {/* Grid container: removed inner padding and made children stretch */}
           <div
             className={`mx-auto w-full max-w-full border-br-3xl border-bl-3xl grid gap-4 p-0 min-h-[360px] items-stretch bg-[#FAF6EE] ${
@@ -470,6 +518,7 @@ export default function NavMegaMenu({
             )}
           </div>
         </div>
+        </>
       )}
     </div>
   );

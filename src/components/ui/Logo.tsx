@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./Logo.module.scss";
+import styles from "./styles/Logo.module.scss";
 
 type LogoVariant = "light" | "dark" | "black";
 

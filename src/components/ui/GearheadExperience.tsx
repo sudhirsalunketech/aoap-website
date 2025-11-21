@@ -2,7 +2,7 @@
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
-import styles from "./GearheadExperience.module.scss";
+import styles from "./styles/GearheadExperience.module.scss";
 
 type Feature = {
   title: string;

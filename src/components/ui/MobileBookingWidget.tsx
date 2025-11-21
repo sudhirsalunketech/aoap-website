@@ -4,7 +4,7 @@ import CalendarIcon from "@/components/icons/CalendarIcon";
 import { addDays, format, startOfToday } from "date-fns";
 import React, { useState } from "react";
 import { DateRange } from "./BookingCalendar";
-import styles from "./MobileBookingWidget.module.scss";
+import styles from "./styles/MobileBookingWidget.module.scss";
 
 interface MobileBookingWidgetProps {
   onDateRangeChange?: (dateRange: DateRange | undefined) => void;

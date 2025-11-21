@@ -7,7 +7,7 @@ import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
 import React from "react";
-import styles from "./StickyNavBar.module.scss";
+import styles from "./styles/StickyNavBar.module.scss";
 
 type StickyNavBarProps = {
   isMobile: boolean;

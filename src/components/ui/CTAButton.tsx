@@ -1,6 +1,6 @@
 import Image from "next/image";
 import React from "react";
-import styles from "./CTAButton.module.scss";
+import styles from "./styles/CTAButton.module.scss";
 
 type CTAButtonProps = {
   text: string;

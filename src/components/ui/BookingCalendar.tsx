@@ -4,7 +4,7 @@ import { addDays, format, startOfToday } from "date-fns";
 import React, { useEffect, useRef, useState } from "react";
 import { DateRange, DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
-import styles from "./BookingCalendar.module.scss";
+import styles from "./styles/BookingCalendar.module.scss";
 
 export type { DateRange };
 

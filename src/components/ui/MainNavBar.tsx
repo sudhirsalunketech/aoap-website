@@ -2,8 +2,8 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
-import styles from "./MainNavBar.module.scss";
 import NavMegaMenu from "./NavMegaMenu";
+import styles from "./styles/MainNavBar.module.scss";
 
 type BookingCTAConfig = {
   text: string;
