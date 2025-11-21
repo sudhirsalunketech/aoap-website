@@ -1,5 +1,6 @@
 "use client";
 
+import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import ArrowDropDown from "@/components/icons/ArrowDropDown";
 import CalendarIcon from "@/components/icons/CalendarIcon";
 import ChevronDown from "@/components/icons/ChevronDown";
@@ -21,20 +22,31 @@ import ListingCard from "@/components/ui/ListingCard";
 import Logo from "@/components/ui/Logo";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { parseISO } from "date-fns";
+import { format, parseISO } from "date-fns";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
+type CartItem = {
+  id: number;
+  title: string;
+  image: string;
+  capacity: number;
+  price: number;
+};
+
 function ListingsPageContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const isMobile = useMobile();
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [isWhatsIncludedExpanded, setIsWhatsIncludedExpanded] = useState(false);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [guestCount, setGuestCount] = useState(16); // Default guest count
 
   // Initialize date range from query params
   useEffect(() => {
@@ -61,6 +73,35 @@ function ListingsPageContent() {
       // Keep default
     }
   }
+
+  // Format dates for display
+  const formattedCheckIn = checkIn
+    ? format(parseISO(checkIn), "EEE, MMM d")
+    : "Fri, Nov 7";
+  const formattedCheckOut = checkOut
+    ? format(parseISO(checkOut), "EEE, MMM d")
+    : "Tue, Nov 10";
+
+  // Cart handlers
+  const handleBookNow = (listing: (typeof listings)[0]) => {
+    const cartItem: CartItem = {
+      id: listing.id,
+      title: listing.title,
+      image: listing.images[0],
+      capacity: listing.capacity,
+      price: listing.price,
+    };
+    setCart((prev) => [...prev, cartItem]);
+  };
+
+  const handleRemoveFromCart = (id: number) => {
+    setCart((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  // Calculate total capacity and remaining guests
+  const totalCapacity = cart.reduce((sum, item) => sum + item.capacity, 0);
+  const remainingGuests = Math.max(0, guestCount - totalCapacity);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
 
   // Sample listing data - replace with real data later
   const listings = [
@@ -392,7 +433,12 @@ function ListingsPageContent() {
               {/* Listings Container */}
               <div className="px-6 py-6 space-y-6">
                 {listings.map((listing) => (
-                  <ListingCard key={listing.id} {...listing} nights={nights} />
+                  <ListingCard
+                    key={listing.id}
+                    {...listing}
+                    nights={nights}
+                    onBookNow={() => handleBookNow(listing)}
+                  />
                 ))}
               </div>
             </div>
@@ -404,18 +450,249 @@ function ListingsPageContent() {
               {/* Booking Summary Card */}
               <div className="booking-summary-card">
                 <p className="booking-summary-card__title">Booking Summary</p>
-                <div className="flex flex-col items-center justify-center">
-                  <Image
-                    src="/images/svg/empty-cart.svg"
-                    alt="No Content"
-                    width={55}
-                    height={49}
-                    style={{ width: "3.4375rem", height: "3.0625rem" }}
-                  />
-                  <p className="booking-summary-card__no-content-text">
-                    No Accommodations Added
-                  </p>
-                </div>
+                {cart.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center py-8">
+                    <Image
+                      src="/images/svg/empty-cart.svg"
+                      alt="No Content"
+                      width={55}
+                      height={49}
+                      style={{ width: "3.4375rem", height: "3.0625rem" }}
+                    />
+                    <p className="booking-summary-card__no-content-text">
+                      No Accommodations Added
+                    </p>
+                  </div>
+                ) : (
+                  <div className="px-4 pb-4">
+                    {/* Dates and Guests */}
+                    <div className="flex justify-between items-center mb-4">
+                      <div className="flex flex-col">
+                        <span className="text-sm text-gray-600">
+                          {formattedCheckIn} - {formattedCheckOut}
+                        </span>
+                        <span className="text-sm text-gray-600">
+                          {nights} Nights
+                        </span>
+                      </div>
+                    </div>
+                    <div className="mb-4">
+                      <span className="text-sm font-medium text-gray-900">
+                        For {guestCount} Guests
+                      </span>
+                    </div>
+
+                    {/* Cart Items */}
+                    <div className="space-y-4 mb-4">
+                      {cart.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex gap-3 p-3 border border-gray-200 rounded-lg"
+                        >
+                          <div className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden">
+                            <Image
+                              src={item.image}
+                              alt={item.title}
+                              fill
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-sm font-semibold text-gray-900 mb-1 truncate">
+                              {item.title}
+                            </h4>
+                            <div className="flex items-center gap-1 mb-2">
+                              <Image
+                                src="/icons/groups.svg"
+                                alt="Capacity"
+                                width={14}
+                                height={14}
+                                className="w-3.5 h-3.5"
+                                unoptimized
+                              />
+                              <span className="text-xs text-gray-600">
+                                {item.capacity}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span
+                                className="text-sm font-semibold"
+                                style={{ color: "#F5A039" }}
+                              >
+                                $
+                                {item.price.toLocaleString("en-US", {
+                                  minimumFractionDigits: 2,
+                                  maximumFractionDigits: 2,
+                                })}
+                              </span>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  className="p-1 hover:bg-gray-100 rounded transition-colors"
+                                  aria-label="Edit"
+                                >
+                                  <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 16 16"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M11.3333 2.00001C11.5084 1.82491 11.7163 1.68601 11.9447 1.5913C12.1731 1.49659 12.4173 1.44775 12.6667 1.44775C12.916 1.44775 13.1602 1.49659 13.3886 1.5913C13.617 1.68601 13.8249 1.82491 14 2.00001C14.1751 2.1751 14.314 2.38305 14.4087 2.61143C14.5034 2.83981 14.5522 3.08403 14.5522 3.33334C14.5522 3.58265 14.5034 3.82687 14.4087 4.05525C14.314 4.28363 14.1751 4.49158 14 4.66668L5.00001 13.6667L1.33334 14.6667L2.33334 11L11.3333 2.00001Z"
+                                      stroke="currentColor"
+                                      strokeWidth="1.5"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                </button>
+                                <button
+                                  className="p-1 hover:bg-gray-100 rounded transition-colors"
+                                  onClick={() => handleRemoveFromCart(item.id)}
+                                  aria-label="Delete"
+                                >
+                                  <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 16 16"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M2 4H14M12.6667 4V13.3333C12.6667 13.687 12.5262 14.0261 12.2761 14.2761C12.0261 14.5262 11.687 14.6667 11.3333 14.6667H4.66667C4.31305 14.6667 3.97391 14.5262 3.72386 14.2761C3.47381 14.0261 3.33334 13.687 3.33334 13.3333V4M5.33334 4V2.66667C5.33334 2.31305 5.47381 1.97391 5.72386 1.72386C5.97391 1.47381 6.31305 1.33334 6.66667 1.33334H9.33334C9.68696 1.33334 10.0261 1.47381 10.2761 1.72386C10.5262 1.97391 10.6667 2.31305 10.6667 2.66667V4"
+                                      stroke="currentColor"
+                                      strokeWidth="1.5"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Warning Message */}
+                    {remainingGuests > 0 && (
+                      <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg flex items-start gap-2">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="flex-shrink-0 mt-0.5"
+                        >
+                          <path
+                            d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                            stroke="#EF4444"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M10 6.66667V10M10 13.3333H10.0083"
+                            stroke="#EF4444"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <p className="text-sm text-gray-800">
+                          Additional Accommodation Required For{" "}
+                          {remainingGuests} Remaining Guest
+                          {remainingGuests !== 1 ? "s" : ""}.
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Checkbox for remaining guests */}
+                    {remainingGuests > 0 && (
+                      <div className="mb-4 flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          id="skip-remaining"
+                          className="w-4 h-4 rounded border-gray-300"
+                        />
+                        <label
+                          htmlFor="skip-remaining"
+                          className="text-sm text-gray-700 cursor-pointer"
+                        >
+                          I don't want to book for remaining ({remainingGuests})
+                          guests
+                        </label>
+                      </div>
+                    )}
+
+                    {/* Financial Summary */}
+                    <div className="border-t border-gray-200 pt-4 mb-4 space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Subtotal</span>
+                        <span className="text-sm font-semibold text-gray-900">
+                          $
+                          {totalPrice.toLocaleString("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-base font-semibold text-gray-900">
+                          Total Amount
+                        </span>
+                        <span className="text-base font-semibold text-gray-900">
+                          $
+                          {totalPrice.toLocaleString("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Proceed to Payment Button */}
+                    <button
+                      className="w-full py-3 px-4 rounded-lg text-white font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90 mb-4"
+                      style={{ backgroundColor: "#F5A039" }}
+                      onClick={() => {
+                        // Navigate to addons page with cart data
+                        const cartParams = new URLSearchParams();
+                        if (checkIn) cartParams.set("checkIn", checkIn);
+                        if (checkOut) cartParams.set("checkOut", checkOut);
+                        router.push(`/addons?${cartParams.toString()}`);
+                      }}
+                    >
+                      <span>Proceed to Payment</span>
+                      <ArrowCircleRight
+                        width={20}
+                        height={20}
+                        className="text-white"
+                      />
+                    </button>
+
+                    {/* Share Cart */}
+                    <div
+                      className="flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors"
+                      style={{ color: "#F5A039" }}
+                    >
+                      <span>Share this Cart</span>
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 18 18"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M13.5 12.06C13.1475 12.06 12.825 12.18 12.5625 12.375L6.6825 8.5275C6.72 8.3475 6.75 8.1675 6.75 7.98C6.75 7.7925 6.72 7.6125 6.6825 7.4325L12.495 3.615C12.7725 3.825 13.1175 3.96 13.5 3.96C14.4975 3.96 15.3 3.1575 15.3 2.16C15.3 1.1625 14.4975 0.36 13.5 0.36C12.5025 0.36 11.7 1.1625 11.7 2.16C11.7 2.3475 11.73 2.5275 11.7675 2.7075L5.955 6.525C5.6775 6.315 5.3325 6.18 4.95 6.18C3.9525 6.18 3.15 6.9825 3.15 7.98C3.15 8.9775 3.9525 9.78 4.95 9.78C5.3325 9.78 5.6775 9.645 5.955 9.435L11.835 13.2825C11.7975 13.455 11.775 13.635 11.775 13.815C11.775 14.7825 12.5325 15.54 13.5 15.54C14.4675 15.54 15.225 14.7825 15.225 13.815C15.225 12.8475 14.4675 12.09 13.5 12.09V12.06Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="whats-included-section">
