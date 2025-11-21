@@ -118,7 +118,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         </div>
         <div className="cursor-pointer">
           <Image
-            src="/images/Accessibility (1).svg"
+            src="/images/accessibility.svg"
             alt="Accessibility"
             width={25}
             height={25}

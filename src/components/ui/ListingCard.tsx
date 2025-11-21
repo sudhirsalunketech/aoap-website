@@ -19,6 +19,7 @@ type ListingCardProps = {
   availability: number;
   tags?: string[]; // e.g., ["POPULAR", "GUEST'S FAVOURITE"]
   allInclusive?: boolean;
+  onBookNow?: () => void;
 };
 
 export default function ListingCard({
@@ -37,6 +38,7 @@ export default function ListingCard({
   availability,
   tags = [],
   allInclusive = false,
+  onBookNow,
 }: ListingCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -255,6 +257,7 @@ export default function ListingCard({
               <button
                 className="px-6 py-2 text-white text-sm font-medium rounded-full hover:opacity-90 flex items-center gap-2 transition-opacity"
                 style={{ backgroundColor: "#F5A039" }}
+                onClick={onBookNow}
               >
                 Book Now
                 <Image
