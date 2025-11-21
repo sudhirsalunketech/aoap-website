@@ -1,8 +1,8 @@
 "use client";
 
-import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
+import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
@@ -35,6 +35,7 @@ export default function AoapHomepageCompressed() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [isScrolledPastGearhead, setIsScrolledPastGearhead] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const gearheadRef = useRef<HTMLDivElement>(null);
 
   const bookingCTAConfig = useMemo(
@@ -143,7 +144,10 @@ export default function AoapHomepageCompressed() {
   }, [isMobile]);
 
   return (
-    <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full">
+    <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
+      {/* Top Announcement Bar - Full width, behind sidebar */}
+      <AnnouncementBar isMobile={isMobile} activeMenu={activeMenu} />
+      
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
@@ -152,46 +156,11 @@ export default function AoapHomepageCompressed() {
 
       {/* Desktop Sidebar - hidden on mobile */}
       {!isMobile && (
-        <div className={`flex flex-col ${homepageStyles.desktopSidebar}`}>
+        <div className={`flex flex-col ${homepageStyles.desktopSidebar} relative z-50`}>
           <Sidebar />
         </div>
       )}
       <main className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden">
-        {/* Top Announcement Bar */}
-        {!isMobile && (
-          <div
-            className={`text-white ${homepageStyles.announcementBarContainer}`}
-          >
-            <div
-              className={`px-4 sm:px-6 lg:px-8 flex items-center ${isMobile ? "justify-start overflow-x-auto gap-2" : "justify-center gap-4"} h-9 ${homepageStyles.announcementBarInner}`}
-            >
-              {/* Megaphone Icon */}
-              <Image
-                src="/images/megaphone.gif"
-                alt="Announcement"
-                width={24}
-                height={24}
-                className="w-5 h-5 shrink-0"
-                unoptimized
-              />
-
-              {/* All ATV Trails Open */}
-              <span className="text-announcement">All ATV Trails Open</span>
-
-              {/* Right arrow icon */}
-              <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
-
-              {/* Lazy River Open */}
-              <span className="text-announcement">Lazy River Open</span>
-
-              {/* Right arrow icon */}
-              <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
-
-              {/* Cabins 70% Booked */}
-              <span className="text-announcement">Cabins 70% Booked</span>
-            </div>
-          </div>
-        )}
         {/* Sticky Navbar with Booking Widget - shown when scrolled past GearheadExperience on desktop */}
         <StickyNavBar
           isMobile={isMobile}
@@ -200,6 +169,8 @@ export default function AoapHomepageCompressed() {
           dateRange={dateRange}
           onDateRangeChange={setDateRange}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+          activeMenu={activeMenu}
+          onActiveMenuChange={setActiveMenu}
         />
 
         {/* Booking Widget - centered below navbar - hidden on desktop when scrolled past GearheadExperience */}
@@ -325,6 +296,9 @@ export default function AoapHomepageCompressed() {
             bookingCTAConfig={bookingCTAConfig}
             onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
             isScrolledPastGearhead={false}
+            activeMenu={activeMenu}
+            onActiveMenuChange={setActiveMenu}
+            isHomepage={true}
           />
 
           {/* Copy, positioned over the video */}

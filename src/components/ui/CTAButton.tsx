@@ -45,7 +45,8 @@ export default function CTAButton({
     const isOrange = c === "#f5a039" || c === "f5a039";
     const isWhite = c === "#ffffff" || c === "#fff" || c === "white";
     if (isGray) return "#F5A039"; // gray -> orange on hover
-    // For orange or white (or anything else), go to gray on hover
+    if (isWhite) return "#F5A039"; // white -> orange on hover
+    // For orange or anything else, go to gray on hover
     return "#494745";
   };
 

@@ -450,10 +450,11 @@ export default function DiscoverWaysToStay() {
         </h2>
 
         {/* Three Column Layout */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[250px_1.8fr_1fr]">
+        <div className="grid grid-cols-1 gap-0 lg:grid-cols-[250px_1.8fr_1fr]">
           {/* Left Column - Navigation Menu */}
-          <div className="bg-[#F5F5ED] rounded-lg overflow-hidden">
-            <nav className="flex flex-col">
+          {/* Reduced height: h-[420px] and compacted buttons (py-2) with overflow-auto */}
+          <div className="bg-[#F5F5ED] rounded-lg overflow-hidden h-[420px]">
+            <nav className="flex flex-col h-full overflow-auto">
               {accommodations.map((acc, index) => {
                 const isSelected = acc.id === selectedId;
                 return (
@@ -463,7 +464,7 @@ export default function DiscoverWaysToStay() {
                         setSelectedId(acc.id);
                         setCurrentImageIndex(0);
                       }}
-                      className={`w-full px-6 py-4 text-center font-medium transition-colors ${
+                      className={`w-full px-6 py-2 text-center text-sm font-medium transition-colors ${
                         isSelected
                           ? "bg-[#F7A840] text-white"
                           : "bg-[#F5F5ED] text-gray-800 hover:bg-[#F0F0E0]"
@@ -499,7 +500,7 @@ export default function DiscoverWaysToStay() {
 
           {/* Middle Column - Image Carousel */}
           <div className="relative">
-            <div className="relative h-[600px] w-full overflow-hidden rounded-lg">
+            <div className="relative h-[450px] w-full overflow-hidden rounded-lg">
               <Image
                 src={selected.image}
                 alt={selected.title}
@@ -526,22 +527,23 @@ export default function DiscoverWaysToStay() {
           </div>
 
           {/* Right Column - Details */}
-          <div className="bg-[#F5F5ED] p-6 rounded-lg flex flex-col justify-start max-h-[600px]">
-            <p className="mb-1 text-xs font-medium text-gray-600">
+          {/* Reduced height: h-[420px] and overflow-auto so content won't stretch */}
+          <div className="bg-[#F5F5ED] p-4 rounded-lg flex flex-col justify-start h-[420px] overflow-auto">
+            <p className="mb-0.5 text-xs font-medium text-gray-600">
               {selected.subtitle}
             </p>
-            <h3 className="mb-2 text-xl font-bold text-gray-800">
+            <h3 className="mb-1 text-xl font-bold text-gray-800">
               {selected.title}
             </h3>
-            <p className="mb-3 text-xs font-semibold text-gray-800">
+            <p className="mb-2 text-xs font-semibold text-gray-800">
               GUESTS: {selected.guests}
             </p>
-            <p className="mb-4 text-xs leading-relaxed text-gray-700 line-clamp-4">
+            <p className="mb-3 text-xs leading-relaxed text-gray-700 line-clamp-4">
               {selected.description}
             </p>
 
             {/* Amenities Icons */}
-            <div className="mb-4 flex gap-4">
+            <div className="mb-3 flex gap-4">
               {selected.amenities.map((amenity, index) => (
                 <div key={index} className="flex flex-col items-center">
                   <div className="mb-1 scale-75">{amenity.icon}</div>
@@ -553,7 +555,7 @@ export default function DiscoverWaysToStay() {
             </div>
 
             {/* Includes Tag */}
-            <div className="mb-4 rounded-md bg-[#E0D7C0] px-3 py-1.5 text-center">
+            <div className="mb-3 rounded-md bg-[#E0D7C0] px-3 py-1.5 text-center">
               <span className="text-[10px] font-medium text-gray-800">
                 INCLUDES: 20+ Amenities
               </span>

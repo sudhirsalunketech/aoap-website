@@ -23,7 +23,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         height: "100vh",
         flexShrink: 0,
         borderTopRightRadius: 20,
-        borderBottomRightRadius: 20,
+        borderBottomLeftRadius: 20,
         background: "#8C6B57",
         fontSize: 10,
         ...style,

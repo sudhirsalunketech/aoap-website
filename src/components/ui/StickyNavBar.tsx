@@ -19,6 +19,8 @@ type StickyNavBarProps = {
   dateRange: DateRange | undefined;
   onDateRangeChange: (range: DateRange | undefined) => void;
   onOpenMobileMenu: () => void;
+  activeMenu?: string | null;
+  onActiveMenuChange?: (menu: string | null) => void;
 };
 
 export default function StickyNavBar({
@@ -28,17 +30,22 @@ export default function StickyNavBar({
   dateRange,
   onDateRangeChange,
   onOpenMobileMenu,
+  activeMenu,
+  onActiveMenuChange,
 }: StickyNavBarProps) {
   const router = useRouter();
 
   if (!isMobile && isScrolledPastGearhead) {
+    const isDropdownActive = Boolean(activeMenu);
     return (
-      <div className="fixed top-0 left-[68px] right-0 z-50">
+      <div className={`fixed top-0 ${isDropdownActive ? "left-0 right-0 w-full" : "left-[68px] right-0"} z-50`}>
         <MainNavBar
           isMobile={isMobile}
           bookingCTAConfig={bookingCTAConfig}
           onOpenMobileMenu={onOpenMobileMenu}
           isScrolledPastGearhead={isScrolledPastGearhead}
+          activeMenu={activeMenu}
+          onActiveMenuChange={onActiveMenuChange}
           bookingWidget={
             <div
               className={`shadow-lg flex items-center justify-between ${styles.bookingWidget}`}
@@ -83,7 +90,7 @@ export default function StickyNavBar({
 
               {/* CTA */}
               <CTAButton
-                text="Check Availakkbility"
+                text="Check Availbility"
                 bgColor="#2D2C2A"
                 textColor="#FFFFFF"
                 isMobile={isMobile}
