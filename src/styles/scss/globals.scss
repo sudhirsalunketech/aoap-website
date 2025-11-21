@@ -1,0 +1,918 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ============================================
+// CSS Reset / Normalize
+// ============================================
+
+// 1. Use border-box sizing
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// 2. Remove default margins and set base styles
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  font-size: $font-size-base; // 14px - base for rem calculations
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-poppins;
+  font-size: $font-size-base;
+  line-height: $line-height-body;
+  color: $text-color;
+  background-color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+// 3. Improve media defaults
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+// 4. Remove built-in form typography styles
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+// 5. Avoid text overflow
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+// 6. Remove list styles
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// 7. Remove default link styles (can be styled as needed)
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// 9. Root stacking context
+#root,
+#__next {
+  isolation: isolate;
+}
+
+// Tailwind CSS imports
+// Note: @import is deprecated but required for Tailwind CSS currently
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+// Keyframes
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes sidebar-marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+// Animations
+.animate-marquee {
+  animation: marquee 15s linear infinite;
+}
+
+// Root CSS Variables
+:root {
+  // Font families
+  font-family: $font-poppins;
+
+  // Design Tokens - Colors (from Figma)
+  --brand-orange: #{$brand-orange};
+  --brand-black: #{$brand-black};
+  --accent-2: #{$accent-2};
+  --accent-green: #{$accent-green};
+  --light-orange-100: #{$light-orange-100};
+  --accent-dark: #{$accent-dark};
+  --brand-orange-200: #{$brand-orange-200};
+  --light-orange-200: #{$light-orange-200};
+  --surface-bg-1: #{$surface-bg-1};
+  --pale-gray: #{$pale-gray};
+  --dark-gray-1: #{$dark-gray-1};
+  --light-gray-70: #{$light-gray-70};
+  --medium-gray: #{$medium-gray};
+  --light-gray: #{$light-gray};
+  --teal-green: #{$teal-green};
+  --very-light-gray-1: #{$very-light-gray-1};
+  --very-light-gray: #{$very-light-gray};
+  --off-white: #{$off-white};
+  --light-peach: #{$light-peach};
+  --very-light-peach: #{$very-light-peach};
+
+  // Theme colors
+  --Accent-Green: #2d4937;
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.147 0.004 49.25);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.147 0.004 49.25);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.147 0.004 49.25);
+  --primary: oklch(0.216 0.006 56.043);
+  --primary-foreground: oklch(0.985 0.001 106.423);
+  --secondary: oklch(0.97 0.001 106.424);
+  --secondary-foreground: oklch(0.216 0.006 56.043);
+  --muted: oklch(0.97 0.001 106.424);
+  --muted-foreground: oklch(0.553 0.013 58.071);
+  --accent: oklch(0.97 0.001 106.424);
+  --accent-foreground: oklch(0.216 0.006 56.043);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.923 0.003 48.717);
+  --input: oklch(0.923 0.003 48.717);
+  --ring: oklch(0.709 0.01 56.259);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0.001 106.423);
+  --sidebar-foreground: oklch(0.147 0.004 49.25);
+  --sidebar-primary: oklch(0.216 0.006 56.043);
+  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-accent: oklch(0.97 0.001 106.424);
+  --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
+  --sidebar-border: oklch(0.923 0.003 48.717);
+  --sidebar-ring: oklch(0.709 0.01 56.259);
+}
+
+// Dark theme
+.dark {
+  --background: oklch(0.147 0.004 49.25);
+  --foreground: oklch(0.985 0.001 106.423);
+  --card: oklch(0.216 0.006 56.043);
+  --card-foreground: oklch(0.985 0.001 106.423);
+  --popover: oklch(0.216 0.006 56.043);
+  --popover-foreground: oklch(0.985 0.001 106.423);
+  --primary: oklch(0.923 0.003 48.717);
+  --primary-foreground: oklch(0.216 0.006 56.043);
+  --secondary: oklch(0.268 0.007 34.298);
+  --secondary-foreground: oklch(0.985 0.001 106.423);
+  --muted: oklch(0.268 0.007 34.298);
+  --muted-foreground: oklch(0.709 0.01 56.259);
+  --accent: oklch(0.268 0.007 34.298);
+  --accent-foreground: oklch(0.985 0.001 106.423);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.553 0.013 58.071);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.216 0.006 56.043);
+  --sidebar-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-accent: oklch(0.268 0.007 34.298);
+  --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.553 0.013 58.071);
+}
+
+// Tailwind theme variables
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+// Base styles
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  // Remove button default styles (but don't reset padding to allow Tailwind utilities)
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    // Padding is handled by Tailwind utility classes, not reset here
+  }
+
+  // Typography Styles
+  h1 {
+    font-size: $font-size-h1;
+    line-height: $line-height-h1;
+    font-family: $font-syne;
+    font-weight: $font-weight-semibold;
+  }
+
+  h2 {
+    font-size: $font-size-h2;
+    line-height: $line-height-h2;
+    font-family: $font-syne;
+    font-weight: $font-weight-semibold;
+  }
+
+  h3 {
+    font-size: $font-size-h3;
+    line-height: $line-height-h3;
+    font-family: $font-syne;
+    font-weight: $font-weight-semibold;
+  }
+
+  p {
+    font-size: $font-size-body;
+    line-height: $line-height-body;
+    font-family: $font-poppins;
+    font-weight: $font-weight-regular;
+  }
+
+  // Utility classes for typography
+  .text-h1 {
+    font-size: $font-size-h1;
+    line-height: $line-height-h1;
+    font-family: $font-syne;
+    font-weight: $font-weight-semibold;
+  }
+
+  .text-h2 {
+    font-size: $font-size-h2;
+    line-height: $line-height-h2;
+    font-family: $font-syne;
+    font-weight: $font-weight-semibold;
+  }
+
+  .text-h3 {
+    font-size: $font-size-h3;
+    line-height: $line-height-h3;
+    font-family: $font-syne;
+    font-weight: $font-weight-semibold;
+  }
+
+  .text-card-title {
+    font-size: $font-size-card-title;
+    line-height: $line-height-card-title;
+    font-family: $font-syne;
+    font-weight: $font-weight-semibold;
+  }
+
+  .text-body {
+    font-size: $font-size-body;
+    line-height: $line-height-body;
+    font-family: $font-poppins;
+    font-weight: $font-weight-regular;
+  }
+
+  .text-cta {
+    font-size: $font-size-cta;
+    line-height: $line-height-cta;
+    font-family: $font-poppins;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// Sidebar marquee styles
+.sidebar-marquee-wrapper {
+  overflow: hidden;
+}
+
+.sidebar-marquee {
+  display: inline-flex;
+  gap: 0.5rem;
+  white-space: nowrap;
+  animation: sidebar-marquee 18s linear infinite;
+
+  @media (min-width: 768px) {
+    animation: none;
+    transform: none;
+  }
+}
+
+// All-Inclusive Section Borders
+
+// Border Bottom Styles
+.section-border-bottom {
+  position: relative;
+  padding-bottom: 48px; // Match SVG height
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px; // SVG height
+    background-image: url("/images/svg/all-inclusive-section-border-bottom.svg");
+    background-repeat: repeat-x;
+    background-position: bottom center;
+    background-size: 1920px 48px; // Original SVG dimensions
+    z-index: 20;
+    pointer-events: none;
+  }
+}
+
+// Alternative: Using as a single non-repeating border
+.section-border-bottom-single {
+  position: relative;
+  padding-bottom: 48px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background-image: url("/images/svg/all-inclusive-section-border-bottom.svg");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% 48px;
+    z-index: 20;
+    pointer-events: none;
+  }
+}
+
+// Border Top Styles
+.section-border-top {
+  position: relative;
+  padding-top: 56px; // Match SVG height
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px; // SVG height
+    background-image: url("/images/svg/all-inclusive-section-border-top.svg");
+    background-repeat: repeat-x;
+    background-position: top center;
+    background-size: 1920px 56px; // Original SVG dimensions
+    z-index: 20;
+    pointer-events: none;
+  }
+}
+
+// Alternative: Using as a single non-repeating border
+.section-border-top-single {
+  position: relative;
+  padding-top: 56px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background-image: url("/images/svg/all-inclusive-section-border-top.svg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% 56px;
+    z-index: 20;
+    pointer-events: none;
+  }
+}
+
+// Combined: Both Top and Bottom Borders
+.section-border-both {
+  position: relative;
+  padding-top: 56px;
+  padding-bottom: 48px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background-image: url("/images/svg/all-inclusive-section-border-top.svg");
+    background-repeat: repeat-x;
+    background-position: top center;
+    background-size: 1920px 56px;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background-image: url("/images/svg/all-inclusive-section-border-bottom.svg");
+    background-repeat: repeat-x;
+    background-position: bottom center;
+    background-size: 1920px 48px;
+    z-index: 20;
+    pointer-events: none;
+  }
+}
+
+.section-border-both-single {
+  position: relative;
+  padding-top: 56px;
+  padding-bottom: 48px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background-image: url("/images/svg/all-inclusive-section-border-top.svg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% 56px;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background-image: url("/images/svg/all-inclusive-section-border-bottom.svg");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% 48px;
+    z-index: 20;
+    pointer-events: none;
+  }
+}
+
+// Responsive: Scale down on smaller screens
+@media (max-width: 768px) {
+  .section-border-bottom::after,
+  .section-border-bottom-single::after,
+  .section-border-top::before,
+  .section-border-top-single::before,
+  .section-border-both::before,
+  .section-border-both::after,
+  .section-border-both-single::before,
+  .section-border-both-single::after {
+    background-size: contain;
+  }
+}
+
+.bg-brand-black {
+  background-color: var(--brand-black);
+}
+
+// Announcement text style (from Figma)
+.text-announcement {
+  color: $white;
+  font-family: $font-poppins;
+  font-size: $font-size-announcement;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+}
+
+// Nav label text style (from Figma)
+.text-nav-label {
+  color: $white;
+  font-family: $font-poppins;
+  font-size: $font-size-nav-label;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-nav-label;
+}
+
+// Sidebar date text style (from Figma)
+.text-sidebar-date {
+  color: $white;
+  text-align: center;
+  font-family: $font-poppins;
+  // font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: 1.1875rem; // 135.714%
+  text-transform: uppercase;
+}
+
+// Sidebar day text style (from Figma)
+.text-sidebar-day {
+  color: $white;
+  text-align: center;
+  font-family: $font-poppins;
+  // font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 1.1875rem; // 135.714%
+}
+
+// Sidebar text style (for weather and navigation items)
+.text-sidebar {
+  color: $white;
+  text-align: center;
+  font-family: $font-poppins;
+  font-size: 10px; // 10.5px (0.75 * 14px base) // 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+}
+
+// Sidebar divider style
+.divider-sidebar {
+  background: #9b7158;
+  height: 1px; // Minimum visible height (0.0625rem = ~0.875px on 14px base is too thin)
+  align-self: stretch;
+  min-height: 1px; // Ensure it's at least 1px
+  margin-bottom: 1.25rem;
+  margin-top: 1.25rem;
+  margin-left: 0.9rem;
+  margin-right: 0.9rem;
+}
+
+// Nav Mega Menu CTA label style
+.nav-mega-menu-cta {
+  color: $brand-black; // #494745
+  text-align: center;
+  font-family: $font-poppins;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: $font-weight-bold; // 700
+  line-height: normal;
+}
+
+// Mobile Booking Widget Styles
+.booking-widget-label {
+  color: $brand-black; // #494745
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-medium; // 500
+  line-height: 1rem; // 133.333%
+  letter-spacing: -0.0075rem;
+  text-transform: uppercase;
+}
+
+.booking-widget-date {
+  overflow: hidden;
+  color: #5d5d5d;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-regular; // 400
+  line-height: 1.1875rem; // 135.714%
+  letter-spacing: -0.00875rem;
+}
+
+.booking-widget-guests {
+  color: #5d5d5d;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-regular; // 400
+  line-height: normal;
+  letter-spacing: -0.00875rem;
+}
+
+// Mobile Sidebar Menu Item Text Style
+.mobile-sidebar-menu-item {
+  color: $brand-black; // #494745
+  font-family: $font-poppins;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: $font-weight-regular; // 400
+  line-height: 1.1875rem; // 105.556%
+}
+
+// Mobile Sidebar CTA Button Text Style
+.mobile-sidebar-cta-button {
+  span span.text-left {
+    color: #fff;
+    font-family: $font-poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: $font-weight-medium; // 500
+    line-height: normal;
+    text-transform: capitalize;
+  }
+}
+
+.white-header {
+  padding: 1.0625rem 9.9375rem 1rem 10rem;
+}
+
+.header-layout {
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: #fff;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.16);
+}
+// Header Action Text Style (Login, Language)
+.header-action-text {
+  color: $brand-black; // #494745
+  text-align: right;
+  font-family: $font-poppins;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: $font-weight-regular; // 400
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+// Booking Search Bar Container
+.booking-search-bar {
+  border-radius: 2.5rem;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  height: 4rem;
+}
+
+// Calendar Icon Color Variants
+.calendar-icon-light {
+  path {
+    fill: white;
+  }
+}
+
+.calendar-icon-dark {
+  path {
+    fill: $brand-black; // #494745
+  }
+}
+
+.booking-search-calendar {
+  background-color: $light-orange;
+  border-radius: 2.5rem;
+}
+
+.booking-search-days-count {
+  color: $brand-black;
+  font-family: Poppins;
+  font-size: 0.65rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1rem; /* 133.333% */
+  text-transform: uppercase;
+}
+
+.booking-search-date {
+  color: #000;
+  font-family: Poppins;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+// Filter Button
+.filter-button {
+  border-radius: 1.875rem;
+  border: 1px solid $brand-black;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+}
+
+.filter-text {
+  color: $brand-black;
+  font-family: Poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+// Listings Page Layout
+.listings-main-container {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 200px);
+}
+
+.listings-left-section {
+  width: 70%;
+  padding-right: 1rem;
+
+  .listings-scroll-container {
+    height: 100%;
+    overflow-y: auto;
+    max-height: calc(100vh - 200px);
+
+    // Smooth scrolling
+    scroll-behavior: smooth;
+
+    // Hide scrollbar but keep scrolling functionality
+    scrollbar-width: none; // Firefox
+    -ms-overflow-style: none; // IE and Edge
+
+    &::-webkit-scrollbar {
+      display: none; // Chrome, Safari, Opera
+    }
+  }
+}
+
+.listings-right-section {
+  width: 30%;
+  padding-left: 1rem;
+  padding-right: 8.75rem;
+}
+
+.booking-summary-card {
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
+  padding-top: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  &__title {
+    color: #000;
+    text-align: center;
+    font-family: Syne;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin-bottom: 1.25rem;
+  }
+
+  &__no-content-text {
+    color: #a9a9a9;
+    text-align: center;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+}
+
+.whats-included-section {
+  background: $white;
+  box-shadow: 0 8px 4px 0 rgba(0, 0, 0, 0.12);
+  overflow: hidden; // Clip children to parent border-radius
+  border-radius: 1.25rem; // Default: all corners rounded
+
+  &__header-container {
+    background: $accent-2;
+    background-image: url("/images/svg/waves-black.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    height: 5.75rem;
+    border-radius: 1.25rem 1.25rem 0 0; // Top corners only
+  }
+
+  &__header-text {
+    color: $white;
+    font-family: $font-syne;
+    font-size: 1.25rem;
+    font-weight: $font-weight-semibold;
+    line-height: 1.375rem; /* 110% */
+    margin-bottom: 1rem;
+  }
+
+  &__content {
+    background: $white;
+    border-radius: 0 0 1.25rem 1.25rem; // Bottom corners only
+    padding: 1.5rem;
+  }
+
+  &__banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    background: $light-orange-100;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__banner-text {
+    color: $brand-black;
+    font-family: Poppins;
+    font-size: 0.875rem;
+    font-weight: $font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__star {
+    color: $brand-orange;
+    font-size: 0.75rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: $light-orange-100;
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+
+  &__card-image {
+    position: relative;
+    width: 100%;
+    height: 5rem;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+  }
+
+  &__card-text {
+    color: $brand-black;
+    font-family: Poppins;
+    font-size: 0.75rem;
+    font-weight: $font-weight-medium;
+    text-align: center;
+  }
+}

@@ -15,7 +15,7 @@ export const incrementAsync = createAsyncThunk(
   async (amount: number) => {
     await new Promise((resolve) => setTimeout(resolve, 1000)); // wait 1s
     return amount;
-  }
+  },
 );
 
 const counterSlice = createSlice({
