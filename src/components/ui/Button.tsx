@@ -1,7 +1,8 @@
 "use client";
 
-import { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils"; // shadcn provides this utility
+import { ButtonHTMLAttributes } from "react";
+import styles from "./Button.module.scss";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "danger";

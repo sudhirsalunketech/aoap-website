@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CTAButton from "./CTAButton";
 import FAQSection from "./FAQSection";
+import styles from "./NavMegaMenu.module.scss";
 
 type MegaMenuItem = {
   label: string;
@@ -94,16 +95,15 @@ export default function NavMegaMenu({
   return (
     <div
       ref={menuRef}
-      className={cn("relative", className)}
-      style={{ position: "relative", overflow: "visible" }}
+      className={cn("relative", className, styles.menuContainer)}
     >
       <button
         onClick={handleToggle}
         className={cn(
           "flex items-center transition-colors text-nav-label",
-          buttonIsLight ? "!text-[#1F1F1F]" : ""
+          buttonIsLight ? "!text-[#1F1F1F]" : "",
+          styles.menuButton
         )}
-        style={{ gap: "0.75rem" }}
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
@@ -278,15 +278,7 @@ export default function NavMegaMenu({
                         loop
                         muted
                         playsInline
-                        className="absolute inset-0 h-full w-full object-cover"
-                        style={{ 
-                          objectFit: 'cover',
-                          width: '100%',
-                          height: '100%',
-                          transform: 'scale(2.2)',
-                          minWidth: '100%',
-                          minHeight: '100%'
-                        }}
+                        className={`absolute inset-0 h-full w-full ${styles.video}`}
                       />
                     ) : feature.image ? (
                       <Image

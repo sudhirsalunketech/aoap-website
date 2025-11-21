@@ -4,6 +4,7 @@ import { addDays, format, startOfToday } from "date-fns";
 import React, { useEffect, useRef, useState } from "react";
 import { DateRange, DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
+import styles from "./BookingCalendar.module.scss";
 
 export type { DateRange };
 
@@ -118,14 +119,14 @@ export default function BookingCalendar({
   const nights = calculateNights();
 
   return (
-    <div className="relative" ref={calendarRef}>
+    <div className={styles.container} ref={calendarRef}>
       {/* Compact Date Display - Clickable */}
       <div
         onClick={() => isOpen ? setIsOpen(false) : handleCalendarOpen()}
-        className={`flex items-center ${isMobile ? "gap-1.5 px-1 cursor-pointer" : "gap-3 pl-6 py-3 cursor-pointer"} ${isMobile ? "shrink-0" : "flex-1"}`}
+        className={`${styles.dateDisplay} ${isMobile ? styles.mobile : ""}`}
       >
         <svg
-          className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 shrink-0`}
+          className={`${styles.calendarIcon} ${isMobile ? styles.mobile : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -137,16 +138,14 @@ export default function BookingCalendar({
             d="M8 7V3m8 4V3M4 11h16M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"
           />
         </svg>
-        <div className={`flex ${isMobile ? "flex-col" : "flex-col"}`}>
+        <div className={styles.dateInfo}>
           <span
-            className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : "text-sm"}`}
-            style={isMobile ? {} : { fontSize: "10px" }}
+            className={`${styles.nightsLabel} ${isMobile ? styles.mobile : ""}`}
           >
             {nights} {nights === 1 ? "Night" : "Nights"}
           </span>
           <span
-            className={`text-gray-900 ${isMobile ? "text-[9px]" : ""}`}
-            style={isMobile ? {} : { fontSize: "12px" }}
+            className={`${styles.dateRange} ${isMobile ? styles.mobile : ""}`}
           >
             {formatDateRange()}
           </span>
@@ -156,14 +155,9 @@ export default function BookingCalendar({
       {/* Expanded Calendar Popup */}
       {isOpen && (
         <div
-          className={`absolute ${isMobile ? "left-0 right-0" : "left-0"} top-full mt-2 z-50 bg-white rounded-lg shadow-2xl border border-gray-200 ${
-            isMobile ? "w-full" : "w-auto"
-          }`}
-          style={{
-            minWidth: isMobile ? "100%" : "600px",
-          }}
+          className={`${styles.calendarPopup} ${isMobile ? styles.mobile : ""}`}
         >
-          <div className="p-6 font-syne">
+          <div className={styles.calendarContent}>
             <DayPicker
               mode="range"
               selected={editingRange}
@@ -203,15 +197,6 @@ export default function BookingCalendar({
                 day_range_middle:
                   "aria-selected:bg-[#FFF5EA] aria-selected:text-gray-900",
                 day_hidden: "invisible",
-              }}
-              styles={{
-                months: { display: "flex", gap: "1rem" },
-                month: { margin: 0 },
-                caption: { position: "relative", paddingTop: "0.5rem" },
-                nav: { display: "flex", gap: "0.25rem" },
-                day: {
-                  mixBlendMode: "multiply",
-                },
               }}
             />
           </div>

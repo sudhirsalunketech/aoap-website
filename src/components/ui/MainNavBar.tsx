@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
+import styles from "./MainNavBar.module.scss";
 import NavMegaMenu from "./NavMegaMenu";
 
 type BookingCTAConfig = {
@@ -265,14 +266,8 @@ export default function MainNavBar({
     return (
       <header className="absolute inset-x-0 top-3 z-[60] text-white">
         <div className="bg-black/35 backdrop-blur-sm">
-          <div
-            className="mx-auto flex h-20 max-w-[1300px] items-center"
-            style={{ paddingLeft: "0px", paddingRight: "8px" }}
-          >
-            <div
-              className="flex items-center gap-3"
-              style={{ marginLeft: "12px" }}
-            >
+          <div className={`mx-auto flex h-20 max-w-[1300px] items-center ${styles.mobileContainer}`}>
+            <div className={`flex items-center gap-3 ${styles.mobileLogoContainer}`}>
               <button
                 onClick={onOpenMobileMenu}
                 className="text-white"
@@ -341,7 +336,7 @@ export default function MainNavBar({
   // When not scrolled: relative positioning
   
   return (
-    <header className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-6" : ""}`} style={{ overflowX: "visible" }}>
+    <header className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-6" : ""} ${styles.header}`}>
       <div
         className={`transition-colors duration-200 ${
           isLightNav
@@ -362,10 +357,7 @@ export default function MainNavBar({
 
           {/* bookingWidget now sits right of logo (also nudged by ml-4) */}
           {bookingWidget && (
-            <div
-              className="hidden md:flex items-center ml-12"
-              style={{ transform: "translateX(75px)" }}
-            >
+            <div className={`hidden md:flex items-center ml-12 ${styles.bookingWidgetContainer}`}>
               {bookingWidget}
             </div>
           )}
@@ -402,12 +394,7 @@ export default function MainNavBar({
                 <button
                   className={`flex items-center gap-2 ${
                     isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  }`}
-                  style={{
-                    fontFamily: "Poppins",
-                    fontSize: "11px",
-                    lineHeight: "18px",
-                  }}
+                  } ${styles.loginButton}`}
                 >
                   <Image
                     src="/images/svg/person.svg"
@@ -417,7 +404,7 @@ export default function MainNavBar({
                     className="h-5 w-5"
                     unoptimized
                   />
-                  <span style={{ fontWeight: 400 }}>LOGIN</span>
+                  <span className={styles.loginText}>LOGIN</span>
                 </button>
 
                 <CTAButton
@@ -429,13 +416,7 @@ export default function MainNavBar({
                 <button
                   className={`flex items-center gap-1 ${
                     isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  }`}
-                  style={{
-                    fontFamily: "Poppins",
-                    fontSize: "11px",
-                    fontWeight: 400,
-                    lineHeight: "18px",
-                  }}
+                  } ${styles.languageButton}`}
                 >
                   <span>EN</span>
                   <svg

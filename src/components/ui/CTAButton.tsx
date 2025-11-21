@@ -1,5 +1,6 @@
 import Image from "next/image";
 import React from "react";
+import styles from "./CTAButton.module.scss";
 
 type CTAButtonProps = {
   text: string;
@@ -81,48 +82,40 @@ export default function CTAButton({
   return (
     <button
       onClick={onClick}
-      className={`relative overflow-hidden group inline-flex items-center gap-3 rounded-full ${className}`}
+      className={`group ${styles.button} ${isMobile ? styles.mobile : ""} ${className}`}
       style={{
-        backgroundColor: bgColor,
-        color: textColor,
-        fontFamily: "Poppins",
-        fontSize: isMobile ? "9px" : "11px",
-        fontWeight: 600,
-        paddingLeft: isMobile ? "5px" : "5px",
-        paddingRight: isMobile ? "3px" : "3px",
-        paddingTop: isMobile ? "3px" : "3px",
-        paddingBottom: isMobile ? "3px" : "3px",
+        "--cta-bg-color": bgColor,
+        "--cta-text-color": textColor,
+        "--cta-hover-color": hoverOverlayColor,
+        "--cta-left-icon-bg": leftIconBackgroundColor,
+        "--cta-icon-bg": iconBackgroundColor,
         ...style,
+      } as React.CSSProperties & {
+        "--cta-bg-color"?: string;
+        "--cta-text-color"?: string;
+        "--cta-hover-color"?: string;
+        "--cta-left-icon-bg"?: string;
+        "--cta-icon-bg"?: string;
       }}
     >
       <span
         aria-hidden="true"
-        className="absolute inset-0 z-0 rounded-full transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"
-        style={{ backgroundColor: hoverOverlayColor }}
+        className={styles.hoverOverlay}
       />
-      <span className="relative z-10 inline-flex items-center gap-1 w-full">
+      <span className={styles.contentWrapper}>
         {leftIconContent && (
           <span
-            className={`inline-flex items-center justify-center rounded-full ${
-              isMobile ? "w-6 h-6" : "w-7 h-7"
-            }`}
-            style={{ backgroundColor: leftIconBackgroundColor }}
+            className={`${styles.leftIconWrapper} ${isMobile ? styles.mobile : ""}`}
           >
             {leftIconContent}
           </span>
         )}
-        <span
-          className="text-left flex-1"
-          style={{ paddingLeft: "4px", paddingRight: "4px", color: textColor }}
-        >
+        <span className={styles.textSpan}>
           {text}
         </span>
         {iconContent && (
           <span
-            className={`inline-flex items-center justify-center rounded-full ml-auto ${
-              isMobile ? "w-10 h-10" : "w-7 h-7"
-            } ${iconWrapperClassName}`}
-            style={{ backgroundColor: iconBackgroundColor }}
+            className={`${styles.iconWrapper} ${isMobile ? styles.mobile : ""} ${iconWrapperClassName}`}
           >
             {iconContent}
           </span>

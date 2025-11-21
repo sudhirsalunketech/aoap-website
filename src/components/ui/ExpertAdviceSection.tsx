@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import styles from "./ExpertAdviceSection.module.scss";
 
 export default function ExpertAdviceSection() {
   return (
@@ -14,14 +15,7 @@ export default function ExpertAdviceSection() {
         {/* Left Panel - Form Section */}
         <div className="bg-[#b19175] text-white rounded-xl p-10 w-full lg:w-1/2 relative overflow-hidden shadow-lg">
           {/* Polka dot pattern overlay */}
-          <div
-            className="absolute inset-0 opacity-15 pointer-events-none"
-            style={{
-              backgroundImage:
-                "radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px)",
-              backgroundSize: "10px 10px",
-            }}
-          />
+          <div className={styles.polkaDotPattern} />
 
           <div className="relative z-10">
             <h2 className="text-3xl font-semibold mb-2 flex items-center gap-3">
