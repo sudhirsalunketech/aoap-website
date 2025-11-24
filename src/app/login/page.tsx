@@ -1,12 +1,10 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
 
 import { loginUser } from "@/lib/api/auth";
 
@@ -15,19 +13,19 @@ type LoginValues = {
   password: string;
 };
 
+const LoginSchema = z.object({
+  email: z
+    .string()
+    .min(1, "This field is required")
+    .email("Invalid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
 export default function LoginPage() {
-  const t = useTranslations("Auth");
-
   const router = useRouter();
-  const locale = useLocale();
-
-  const Schema = z.object({
-    email: z.string().min(1, t("errors.required")).email(t("errors.email")),
-    password: z.string().min(6, t("errors.passwordMin")),
-  });
 
   const form = useForm<LoginValues>({
-    resolver: zodResolver(Schema),
+    resolver: zodResolver(LoginSchema),
     defaultValues: { email: "", password: "" },
   });
 
@@ -35,17 +33,19 @@ export default function LoginPage() {
     try {
       const response = await loginUser(values);
       if (response && typeof response === "object" && "data" in response) {
-        const redirectUrl = response.data?.redirectUrl || `/${locale}`;
+        const redirectUrl = (response as { data?: { redirectUrl?: string } }).data?.redirectUrl || "/";
         router.push(redirectUrl);
       }
     } catch (error) {
-      console.error("Registration error:", error);
+      console.error("Login error:", error);
     }
   };
 
   const onGoogleSignIn = () => {
-    const url = "http://localhost:3000/en/callback"; // where to land after login
-    window.location.href = `http://localhost:9191/api/auth/google/callback?url=${encodeURIComponent(url)}`;
+    const url = "http://localhost:3000/callback"; // where to land after login
+    window.location.href = `http://localhost:9191/api/auth/google/callback?url=${encodeURIComponent(
+      url
+    )}`;
   };
 
   const {
@@ -56,11 +56,11 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md p-6">
-      <h1 className="text-2xl font-semibold mb-6">{t("login")}</h1>
+      <h1 className="text-2xl font-semibold mb-6">Login</h1>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="block mb-1">{t("email")}</label>
+          <label className="block mb-1">Email</label>
           <input
             type="email"
             {...register("email")}
@@ -72,7 +72,7 @@ export default function LoginPage() {
         </div>
 
         <div>
-          <label className="block mb-1">{t("password")}</label>
+          <label className="block mb-1">Password</label>
           <input
             type="password"
             {...register("password")}
@@ -98,16 +98,20 @@ export default function LoginPage() {
           onClick={onGoogleSignIn}
           className="w-full rounded bg-red-600 text-white py-2 font-medium disabled:opacity-60"
         >
-          {t("googleLogin")}
+          Sign in with Google
         </button>
       </form>
 
       <p className="text-sm text-gray-600 mt-4">
-        {t("noAccount")}{" "}
+        Don’t have an account?{" "}
         <Link href="/register" className="underline">
-          {t("goToRegister")}
+          Register
         </Link>
       </p>
     </div>
   );
 }
+
+
+
+

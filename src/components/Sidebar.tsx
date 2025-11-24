@@ -4,7 +4,6 @@ import FAQsIcon from "@/components/icons/FAQsIcon";
 import MapsIcon from "@/components/icons/MapsIcon";
 import WaiverIcon from "@/components/icons/WaiverIcon";
 import WeatherIcon from "@/components/icons/WeatherIcon";
-import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React from "react";
 import styles from "./Sidebar.module.scss";

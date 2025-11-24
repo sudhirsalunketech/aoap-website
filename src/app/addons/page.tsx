@@ -8,25 +8,20 @@ import FilterIcon from "@/components/icons/FilterIcon";
 import PersonIcon from "@/components/icons/PersonIcon";
 import TelephoneIcon from "@/components/icons/TelephoneIcon";
 import UserGroupIcon from "@/components/icons/UserGroupIcon";
-import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
+import AddonCard from "@/components/ui/AddonCard";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import Footer from "@/components/ui/Footer";
-import ListingCard from "@/components/ui/ListingCard";
 import Logo from "@/components/ui/Logo";
-import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
-import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
 type CartItem = {
@@ -37,29 +32,39 @@ type CartItem = {
   price: number;
 };
 
-function ListingsPageContent() {
+function AddonsPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isMobile = useMobile();
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
-  const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [isWhatsIncludedExpanded, setIsWhatsIncludedExpanded] = useState(false);
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [guestCount, setGuestCount] = useState(16); // Default guest count
 
-  // Initialize date range from query params
+  // Get cart from URL params or localStorage (for demo, we'll use sample data)
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [guestCount, setGuestCount] = useState(16);
+
+  // Initialize cart from sample data (in real app, this would come from state management or API)
   useEffect(() => {
-    if (checkIn && checkOut) {
-      try {
-        const from = parseISO(checkIn);
-        const to = parseISO(checkOut);
-        setDateRange({ from, to });
-      } catch (e) {
-        // Invalid dates, keep undefined
-      }
-    }
-  }, [checkIn, checkOut]);
+    // Sample cart items - in production, get from state management
+    const sampleCart: CartItem[] = [
+      {
+        id: 3,
+        title: "Trackside Bunk House",
+        image: "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
+        capacity: 12,
+        price: 6669.0,
+      },
+      {
+        id: 1,
+        title: "Blue Duplex D Cabins",
+        image: "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
+        capacity: 4,
+        price: 6669.0,
+      },
+    ];
+    setCart(sampleCart);
+  }, []);
 
   // Calculate nights
   let nights = 3; // Default
@@ -82,16 +87,43 @@ function ListingsPageContent() {
     ? format(parseISO(checkOut), "EEE, MMM d")
     : "Tue, Nov 10";
 
-  // Cart handlers
-  const handleBookNow = (listing: (typeof listings)[0]) => {
-    const cartItem: CartItem = {
-      id: listing.id,
-      title: listing.title,
-      image: listing.images[0],
-      capacity: listing.capacity,
-      price: listing.price,
-    };
-    setCart((prev) => [...prev, cartItem]);
+  // Sample addon data
+  const addons = [
+    {
+      id: 1,
+      title: "Polaris RZR 2-Seater",
+      image: "/images/2-seater-vehicle.png",
+      rating: 4.9,
+      reviews: 32,
+      description:
+        "Experience the freedom of the trails with a full-day Polaris RZR 2-Seater rental.",
+      price: 6669.0,
+      originalPrice: 7410.0,
+      discount: 10,
+      nights: nights,
+      availability: 4,
+      tags: ["POPULAR", "GUEST'S FAVOURITE"],
+    },
+    {
+      id: 2,
+      title: "Polaris RZR 2-Seater",
+      image: "/images/2-seater-vehicle.png",
+      rating: 4.9,
+      reviews: 32,
+      description:
+        "Experience the freedom of the trails with a full-day Polaris RZR 2-Seater rental.",
+      price: 6669.0,
+      originalPrice: 7410.0,
+      discount: 10,
+      nights: nights,
+      availability: 4,
+      tags: ["POPULAR", "GUEST'S FAVOURITE"],
+    },
+  ];
+
+  const handleAddToCart = (addon: (typeof addons)[0]) => {
+    // Add addon to cart logic here
+    console.log("Add to cart:", addon);
   };
 
   const handleRemoveFromCart = (id: number) => {
@@ -102,110 +134,6 @@ function ListingsPageContent() {
   const totalCapacity = cart.reduce((sum, item) => sum + item.capacity, 0);
   const remainingGuests = Math.max(0, guestCount - totalCapacity);
   const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
-
-  // Sample listing data - replace with real data later
-  const listings = [
-    {
-      id: 1,
-      title: "Blue Duplex D Cabins",
-      images: [
-        "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
-        "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg", // Add more images for slider
-      ],
-      rating: 4.9,
-      reviews: 32,
-      capacity: 4,
-      description:
-        "Discover the perfect blend of relaxation and convenience in our Blue Duplex Cabins. Ideal for families or groups, each unit offers a...",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 20,
-      tags: ["POPULAR", "GUEST'S FAVOURITE"],
-      allInclusive: true,
-    },
-    {
-      id: 2,
-      title: "Trackside Cabin A7 (Accessible)",
-      images: [
-        "/images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
-        "/images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
-      ],
-      rating: 4.8,
-      reviews: 24,
-      capacity: 2,
-      description:
-        "Accessible cabin with modern amenities, located trackside for easy access to all activities.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 5,
-      tags: [],
-      allInclusive: true,
-    },
-    {
-      id: 3,
-      title: "Trackside Bunk House",
-      images: [
-        "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-        "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-      ],
-      rating: 4.7,
-      reviews: 18,
-      capacity: 12,
-      description:
-        "Cabin A1 is a bunkhouse with 6 bunk beds: twin mattresses on top, full size on the bottom. This cabin does not have a private restro...",
-      features: "6 Bunkbeds • 2 Bedrooms • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 1,
-      tags: ["POPULAR"],
-      allInclusive: true,
-    },
-    {
-      id: 4,
-      title: "Modern Cabin Suite",
-      images: [
-        "/images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
-        "/images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
-      ],
-      rating: 4.9,
-      reviews: 45,
-      capacity: 4,
-      description:
-        "Contemporary design meets outdoor adventure in this fully-equipped modern cabin suite.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 15,
-      tags: ["GUEST'S FAVOURITE"],
-      allInclusive: true,
-    },
-    {
-      id: 5,
-      title: "Riverside Cabin",
-      images: [
-        "/images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
-        "/images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
-      ],
-      rating: 4.6,
-      reviews: 28,
-      capacity: 2,
-      description:
-        "Peaceful riverside location with stunning views and easy access to water activities.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 8,
-      tags: [],
-      allInclusive: true,
-    },
-  ];
 
   const whatsIncluded = [
     {
@@ -360,43 +288,9 @@ function ListingsPageContent() {
             </DropdownMenu>
           </div>
         </div>
-        <div className="flex items-center justify-center gap-4">
-          <div className="booking-search-bar py-2 flex w-fit px-2">
-            <div className="booking-search-calendar flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4">
-              <div>
-                <CalendarIcon dark width={22} height={22} />
-              </div>
-              <div className="flex flex-col">
-                <span className="booking-search-days-count">3 Nights</span>
-                <span className="booking-search-date">Any Week</span>
-              </div>
-              <div className="w-[100px]"></div>
-            </div>
-            <div className="flex items-start gap-2 pt-1 pb-2">
-              <div style={{ marginTop: "0.1rem" }}>
-                <UserGroupIcon width={22} height={22} />
-              </div>
-              <div className="flex flex-col mr-12">
-                <span className="booking-search-days-count">3 Nights</span>
-                <span className="booking-search-date">Add Guests</span>
-              </div>
-              <div style={{ marginTop: "0.1rem" }}>
-                <Image
-                  src="/images/search-checkavailability.png"
-                  alt="Check Availability"
-                  width={30}
-                  height={30}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="filter-button w-fit">
-            <FilterIcon />
-            <span className="filter-text">Filters</span>
-          </div>
-        </div>
       </header>
-      {/* Main Content - 70-30 Split Layout */}
+
+      {/* Main Content */}
       <main className="relative w-full">
         {/* Background Texture */}
         <section className="absolute inset-0" style={{ minHeight: "100%" }}>
@@ -412,39 +306,54 @@ function ListingsPageContent() {
 
         {/* Main Split Section */}
         <div className="listings-main-container relative">
-          {/* Left Section - 70% with independent scrolling */}
+          {/* Left Section - 70% with Addons */}
           <div className="listings-left-section">
             <div className="listings-scroll-container">
-              {/* Search Results Header */}
-              {/* <div className="sticky top-0 bg-white/95 backdrop-blur-sm z-10 py-4 px-6 border-b">
-                <h2 className="text-2xl font-semibold text-gray-900">
-                  Search results for {16} guests, {nights} Nights
-                </h2>
-                <div className="mt-2">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" defaultChecked className="w-4 h-4" />
-                    <span className="text-sm text-gray-700">
-                      Showing with All Inclusive Package
-                    </span>
-                  </label>
-                </div>
-              </div> */}
+              <div className="px-6 py-6">
+                {/* Back Link */}
+                <button
+                  onClick={() => router.back()}
+                  className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition-colors"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M10 12L6 8L10 4"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span className="text-sm font-medium">Back</span>
+                </button>
 
-              {/* Listings Container */}
-              <div className="px-6 py-6 space-y-6">
-                {listings.map((listing) => (
-                  <ListingCard
-                    key={listing.id}
-                    {...listing}
-                    nights={nights}
-                    onBookNow={() => handleBookNow(listing)}
-                  />
-                ))}
+                {/* Title */}
+                <h1 className="text-2xl font-semibold text-gray-900 mb-6">
+                  Enhance your stay with these{" "}
+                  <span className="font-bold">Addons</span>
+                </h1>
+
+                {/* Addon Cards Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {addons.map((addon) => (
+                    <AddonCard
+                      key={addon.id}
+                      {...addon}
+                      onAddToCart={() => handleAddToCart(addon)}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Section - 30% with normal scrolling */}
+          {/* Right Section - 30% with Booking Summary */}
           <div className="listings-right-section">
             <div className="space-y-6 py-6">
               {/* Booking Summary Card */}
@@ -574,58 +483,6 @@ function ListingsPageContent() {
                       ))}
                     </div>
 
-                    {/* Warning Message */}
-                    {remainingGuests > 0 && (
-                      <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg flex items-start gap-2">
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="flex-shrink-0 mt-0.5"
-                        >
-                          <path
-                            d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
-                            stroke="#EF4444"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                          <path
-                            d="M10 6.66667V10M10 13.3333H10.0083"
-                            stroke="#EF4444"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                        <p className="text-sm text-gray-800">
-                          Additional Accommodation Required For{" "}
-                          {remainingGuests} Remaining Guest
-                          {remainingGuests !== 1 ? "s" : ""}.
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Checkbox for remaining guests */}
-                    {remainingGuests > 0 && (
-                      <div className="mb-4 flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          id="skip-remaining"
-                          className="w-4 h-4 rounded border-gray-300"
-                        />
-                        <label
-                          htmlFor="skip-remaining"
-                          className="text-sm text-gray-700 cursor-pointer"
-                        >
-                          I don't want to book for remaining ({remainingGuests})
-                          guests
-                        </label>
-                      </div>
-                    )}
-
                     {/* Financial Summary */}
                     <div className="border-t border-gray-200 pt-4 mb-4 space-y-2">
                       <div className="flex justify-between items-center">
@@ -652,19 +509,12 @@ function ListingsPageContent() {
                       </div>
                     </div>
 
-                    {/* Proceed to Payment Button */}
+                    {/* Skip & Proceed to Payment Button */}
                     <button
                       className="w-full py-3 px-4 rounded-lg text-white font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90 mb-4"
                       style={{ backgroundColor: "#F5A039" }}
-                      onClick={() => {
-                        // Navigate to addons page with cart data
-                        const cartParams = new URLSearchParams();
-                        if (checkIn) cartParams.set("checkIn", checkIn);
-                        if (checkOut) cartParams.set("checkOut", checkOut);
-                        router.push(`/addons?${cartParams.toString()}`);
-                      }}
                     >
-                      <span>Proceed to Payment</span>
+                      <span>Skip & Proceed to Payment</span>
                       <ArrowCircleRight
                         width={20}
                         height={20}
@@ -674,7 +524,7 @@ function ListingsPageContent() {
 
                     {/* Share Cart */}
                     <div
-                      className="flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors"
+                      className="flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors mb-4"
                       style={{ color: "#F5A039" }}
                     >
                       <span>Share this Cart</span>
@@ -695,10 +545,11 @@ function ListingsPageContent() {
                 )}
               </div>
 
+              {/* What's Included Section */}
               <div className="whats-included-section">
                 <div className="whats-included-section__header-container flex items-center justify-center flex-col">
                   <p className="whats-included-section__header-text">
-                    What's Included
+                    What&apos;s Included
                   </p>
                   <Image
                     src="/images/svg/arrow-circle-down.svg"
@@ -749,48 +600,23 @@ function ListingsPageContent() {
             </div>
           </div>
         </div>
-
-        {/* Additional Sections Below - These scroll normally */}
-        <div className="relative">
-          {/* Promotional Banner */}
-          {/* <section className="relative w-full h-96 my-12">
-            <div className="relative w-full h-full">
-              <Image
-                src="/images/let-the-adventure-begin.png"
-                alt="Let The Adventure Begin!"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <h2
-                  className="text-6xl font-bold text-white"
-                  style={{ fontFamily: "cursive" }}
-                >
-                  Let The Adventure Begin!
-                </h2>
-              </div>
-            </div>
-          </section> */}
-
-          {/* Newsletter Section */}
-          {/* <NewsletterSection /> */}
-
-          {/* Footer */}
-          {/* <Footer /> */}
-        </div>
       </main>
     </div>
   );
 }
 
-export default function ListingsPage() {
+export default function AddonsPage() {
   return (
     <Suspense
       fallback={
         <div className="min-h-screen bg-white font-syne">Loading...</div>
       }
     >
-      <ListingsPageContent />
+      <AddonsPageContent />
     </Suspense>
   );
 }
+
+
+
+

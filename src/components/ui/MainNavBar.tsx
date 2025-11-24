@@ -49,38 +49,38 @@ export default function MainNavBar({
         feature: {
           heading: "Discover Ways to Stay at AOAP",
           ctaLabel: "View all Stay Options",
-          image: "/Images/dropdown-section-images/Stay/main-img.png",
+          image: "/images/dropdown-section-images/Stay/main-img.png",
         },
         cards: [
           {
             title: "Duplex Cabins",
             image:
-              "/Images/dropdown-section-images/Stay/duplex-cabin.png",
+              "/images/dropdown-section-images/Stay/duplex-cabin.png",
           },
           {
             title: "Dry Cabins",
             image:
-              "/Images/dropdown-section-images/Stay/dry-cabin.png",
+              "/images/dropdown-section-images/Stay/dry-cabin.png",
           },
           {
             title: "Modern Cabins",
             image:
-              "/Images/dropdown-section-images/Stay/modern-cabins.png",
+              "/images/dropdown-section-images/Stay/modern-cabins.png",
           },
           {
             title: "Bunkhouse Cabin",
             image:
-              "/Images/dropdown-section-images/Stay/bunk-house-cabin.png",
+              "/images/dropdown-section-images/Stay/bunk-house-cabin.png",
           },
           {
             title: "RV Site",
             image:
-              "/Images/dropdown-section-images/Stay/rv-site.png",
+              "/images/dropdown-section-images/Stay/rv-site.png",
           },
           {
             title: "Camping",
             image:
-              "/Images/dropdown-section-images/Stay/camping.png",
+              "/images/dropdown-section-images/Stay/camping.png",
           },
         ],
         linksColumn: [
@@ -99,7 +99,7 @@ export default function MainNavBar({
         feature: {
           heading: "Discover All Amenities at AOAP",
           ctaLabel: "View all Amenities",
-          image: "/Images/dropdown-section-images/amenities-pool.png",
+          image: "/images/dropdown-section-images/amenities-pool.png",
         },
         amenitiesList: [
           { label: "Resort Pool", highlighted: false },
@@ -138,23 +138,23 @@ export default function MainNavBar({
           description:
             "Thrilling trails, guided tours, and exciting activities for every adventure seeker.",
           ctaLabel: "View all Adventures",
-          video: "/Images/dropdown-section-images/Adventure/hero-section.mp4",
+          video: "/images/dropdown-section-images/Adventure/hero-section.mp4",
         },
         cards: [
           {
             title: "All Inclusive Activities",
             image:
-              "/Images/dropdown-section-images/Adventure/all-inclusive-activities.png",
+              "/images/dropdown-section-images/Adventure/all-inclusive-activities.png",
           },
           {
             title: "Food! All you can eat Meals!",
             image:
-              "/Images/dropdown-section-images/Adventure/food.png",
+              "/images/dropdown-section-images/Adventure/food.png",
           },
           {
             title: "Example Itineraries",
             image:
-              "/Images/dropdown-section-images/Adventure/example-Itineraries.png",
+              "/images/dropdown-section-images/Adventure/example-Itineraries.png",
           },
         ],
         linksColumn: [
@@ -175,27 +175,27 @@ export default function MainNavBar({
           {
             title: "Corporate Events",
             image:
-              "/Images/dropdown-section-images/Group Bookings/corporate-events.png",
+              "/images/dropdown-section-images/Group Bookings/corporate-events.png",
           },
           {
             title: "Weddings",
             image:
-              "/Images/dropdown-section-images/Group Bookings/weddings.png",
+              "/images/dropdown-section-images/Group Bookings/weddings.png",
           },
           {
             title: "Business Retreats",
             image:
-              "/Images/dropdown-section-images/Group Bookings/business-retreats.png",
+              "/images/dropdown-section-images/Group Bookings/business-retreats.png",
           },
           {
             title: "Family Retreats",
             image:
-              "/Images/dropdown-section-images/Group Bookings/family-retreats.png",
+              "/images/dropdown-section-images/Group Bookings/family-retreats.png",
           },
           {
             title: "Event Venues",
             image:
-              "/Images/dropdown-section-images/Group Bookings/event-venues.png",
+              "/images/dropdown-section-images/Group Bookings/event-venues.png",
           },
         ],
         linksColumn: [
@@ -216,22 +216,22 @@ export default function MainNavBar({
           {
             title: "About Us",
             image:
-              "/Images/dropdown-section-images/More/about-us.png",
+              "/images/dropdown-section-images/More/about-us.png",
           },
           {
             title: "Contact Us",
             image:
-              "/Images/dropdown-section-images/More/contact-us.png",
+              "/images/dropdown-section-images/More/contact-us.png",
           },
           {
             title: "Upcoming Events",
             image:
-              "/Images/dropdown-section-images/More/Event.png",
+              "/images/dropdown-section-images/More/Event.png",
           },
           {
             title: "Newsroom & Announcement",
             image:
-              "/Images/dropdown-section-images/More/newsroom-&-announcement.png",
+              "/images/dropdown-section-images/More/newsroom-&-announcement.png",
           },
         ],
         simpleList: [

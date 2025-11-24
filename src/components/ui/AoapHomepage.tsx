@@ -8,6 +8,7 @@ import CTAButton from "@/components/ui/CTAButton";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
 import EventsSection from "@/components/ui/EventsSection";
 import ExpertAdviceSection from "@/components/ui/ExpertAdviceSection";
+import FoodSection from "@/components/ui/FoodSection";
 import Footer from "@/components/ui/Footer";
 import GearheadExperience from "@/components/ui/GearheadExperience";
 import InstagramGallery from "@/components/ui/InstagramGallery";
@@ -18,9 +19,9 @@ import NewsletterSection from "@/components/ui/NewsletterSection";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import StickyNavBar from "@/components/ui/StickyNavBar";
 import { useMobile } from "@/hooks/useMobile";
-import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
 /**
@@ -372,6 +373,9 @@ export default function AoapHomepageCompressed() {
 
         {/* Interactive Map Tour Section */}
         <InteractiveMapTour />
+
+        {/* Food Section */}
+        <FoodSection />
 
         {/* Events Section */}
         <EventsSection />

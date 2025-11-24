@@ -3,10 +3,10 @@
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
 import MainNavBar from "@/components/ui/MainNavBar";
-import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
 import React from "react";
+import { useRouter } from "next/navigation";
 import styles from "./styles/StickyNavBar.module.scss";
 
 type StickyNavBarProps = {

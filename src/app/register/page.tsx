@@ -1,22 +1,16 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { RegisterFormSchema } from "@/schemas/auth";
 import { RegisterFormValues } from "@/types/auth";
-
-import { Link } from "@/i18n/navigation";
 import { registerNewUser } from "@/lib/api/auth";
-import { useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
-  const t = useTranslations("Auth");
-
   const router = useRouter();
-  const locale = useLocale();
 
   const form = useForm<RegisterFormValues>({
     // @ts-expect-error: zodResolver type mismatch with RegisterFormSchema, but works as intended
@@ -24,8 +18,8 @@ export default function RegisterPage() {
     defaultValues: {
       firstName: "",
       lastName: "",
-      gender: "MALE", // start empty, force user to pick
-      dob: undefined, // will coerce into Date
+      gender: "MALE",
+      dob: undefined,
       email: "",
       mobile: "",
       password: "",
@@ -41,11 +35,10 @@ export default function RegisterPage() {
   } = form;
 
   const onSubmit = async (values: RegisterFormValues) => {
-    console.log("Register submit:", values);
     const { confirmPassword, ...payload } = values;
     try {
       await registerNewUser(payload);
-      router.push(`/${locale}/login`);
+      router.push("/login");
     } catch (error) {
       console.error("Registration error:", error);
     }
@@ -53,12 +46,12 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md p-6">
-      <h1 className="text-2xl font-semibold mb-6">{t("register")}</h1>
+      <h1 className="text-2xl font-semibold mb-6">Register</h1>
       {/* @ts-expect-error: zodResolver type mismatch with RegisterFormSchema, but works as intended */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* First Name */}
         <div>
-          <label className="block mb-1">{t("firstName")}</label>
+          <label className="block mb-1">First Name</label>
           <input
             {...register("firstName")}
             className="w-full border rounded px-3 py-2"
@@ -70,7 +63,7 @@ export default function RegisterPage() {
 
         {/* Last Name */}
         <div>
-          <label className="block mb-1">{t("lastName")}</label>
+          <label className="block mb-1">Last Name</label>
           <input
             {...register("lastName")}
             className="w-full border rounded px-3 py-2"
@@ -82,15 +75,15 @@ export default function RegisterPage() {
 
         {/* Gender */}
         <div>
-          <label className="block mb-1">{t("gender")}</label>
+          <label className="block mb-1">Gender</label>
           <select
             {...register("gender")}
             className="w-full border rounded px-3 py-2"
           >
-            <option value="">{t("selectGenderPlaceholder")}</option>
-            <option value="MALE">{t("genderMale")}</option>
-            <option value="FEMALE">{t("genderFemale")}</option>
-            <option value="OTHER">{t("genderOther")}</option>
+            <option value="">Select gender</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+            <option value="OTHER">Other</option>
           </select>
           {errors.gender && (
             <p className="text-sm text-red-600">{errors.gender.message}</p>
@@ -99,7 +92,7 @@ export default function RegisterPage() {
 
         {/* DOB */}
         <div>
-          <label className="block mb-1">{t("dob")}</label>
+          <label className="block mb-1">Date of Birth</label>
           <input
             type="date"
             {...register("dob", { valueAsDate: true })}
@@ -113,7 +106,7 @@ export default function RegisterPage() {
 
         {/* Mobile */}
         <div>
-          <label className="block mb-1">{t("mobile")}</label>
+          <label className="block mb-1">Mobile Number</label>
           <input
             {...register("mobile")}
             className="w-full border rounded px-3 py-2"
@@ -125,7 +118,7 @@ export default function RegisterPage() {
 
         {/* Email */}
         <div>
-          <label className="block mb-1">{t("email")}</label>
+          <label className="block mb-1">Email</label>
           <input
             type="email"
             {...register("email")}
@@ -138,7 +131,7 @@ export default function RegisterPage() {
 
         {/* Password */}
         <div>
-          <label className="block mb-1">{t("password")}</label>
+          <label className="block mb-1">Password</label>
           <input
             type="password"
             {...register("password")}
@@ -151,7 +144,7 @@ export default function RegisterPage() {
 
         {/* Confirm Password */}
         <div>
-          <label className="block mb-1">{t("confirmPassword")}</label>
+          <label className="block mb-1">Confirm Password</label>
           <input
             type="password"
             {...register("confirmPassword")}
@@ -170,16 +163,20 @@ export default function RegisterPage() {
           type="submit"
           className="w-full rounded bg-green-600 text-white py-2 font-medium disabled:opacity-60"
         >
-          {t("submit")}
+          Submit
         </button>
       </form>
 
       <p className="text-sm text-gray-600 mt-4">
-        {t("haveAccount")}{" "}
+        Already have an account?{" "}
         <Link href="/login" className="underline">
-          {t("goToLogin")}
+          Go to Login
         </Link>
       </p>
     </div>
   );
 }
+
+
+
+

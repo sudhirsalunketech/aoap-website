@@ -14,8 +14,8 @@ type LogoProps = {
 
 export default function Logo({
   variant = "light",
-  width = 120,
-  height = 32,
+  width = 240,
+  height = 64,
   className = "",
   style,
   priority = false,

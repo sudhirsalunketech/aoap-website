@@ -13,7 +13,15 @@ export default function ExpertAdviceSection() {
 
       <div className="relative max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between px-6 gap-8">
         {/* Left Panel - Form Section */}
-        <div className="bg-[#b19175] text-white rounded-xl p-10 w-full lg:w-1/2 relative overflow-hidden shadow-lg">
+        <div 
+          className="text-white rounded-xl p-10 w-full lg:w-2/3 relative overflow-hidden shadow-lg"
+          style={{
+            backgroundImage: "url('/images/image.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
           {/* Polka dot pattern overlay */}
           <div className={styles.polkaDotPattern} />
 

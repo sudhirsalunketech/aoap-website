@@ -1,7 +1,0 @@
-"use client";
-
-import AoapHomepageCompressed from "@/components/ui/AoapHomepage";
-
-export default function Page() {
-  return <AoapHomepageCompressed />;
-}
