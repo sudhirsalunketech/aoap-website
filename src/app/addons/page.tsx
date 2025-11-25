@@ -3,19 +3,12 @@
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import ArrowDropDown from "@/components/icons/ArrowDropDown";
 import CalendarIcon from "@/components/icons/CalendarIcon";
-import ChevronDown from "@/components/icons/ChevronDown";
 import FilterIcon from "@/components/icons/FilterIcon";
 import PersonIcon from "@/components/icons/PersonIcon";
 import TelephoneIcon from "@/components/icons/TelephoneIcon";
 import UserGroupIcon from "@/components/icons/UserGroupIcon";
 import AddonCard from "@/components/ui/AddonCard";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import LocaleSwitcher from "@/components/ui/LocaleSwitcher";
 import Logo from "@/components/ui/Logo";
 import { useMobile } from "@/hooks/useMobile";
 import { cn } from "@/lib/utils";
@@ -263,29 +256,7 @@ function AddonsPageContent() {
               <PersonIcon width={14} height={14} />
               <span className="header-action-text">Login</span>
             </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <span className="flex items-center gap-2">
-                  <span className="header-action-text">EN</span>{" "}
-                  <ChevronDown width={14} height={14} />
-                </span>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuLabel>Language</DropdownMenuLabel>
-                <DropdownMenuCheckboxItem
-                  checked={true}
-                  onCheckedChange={() => {}}
-                >
-                  English
-                </DropdownMenuCheckboxItem>
-                <DropdownMenuCheckboxItem
-                  checked={false}
-                  onCheckedChange={() => {}}
-                >
-                  Spanish
-                </DropdownMenuCheckboxItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <LocaleSwitcher />
           </div>
         </div>
       </header>
@@ -616,7 +587,3 @@ export default function AddonsPage() {
     </Suspense>
   );
 }
-
-
-
-

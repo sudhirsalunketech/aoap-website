@@ -1,13 +1,8 @@
 "use client";
 
+import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
+import WhiteHeader from "@/components/common/WhiteHeader";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
-import ArrowDropDown from "@/components/icons/ArrowDropDown";
-import CalendarIcon from "@/components/icons/CalendarIcon";
-import ChevronDown from "@/components/icons/ChevronDown";
-import FilterIcon from "@/components/icons/FilterIcon";
-import PersonIcon from "@/components/icons/PersonIcon";
-import TelephoneIcon from "@/components/icons/TelephoneIcon";
-import UserGroupIcon from "@/components/icons/UserGroupIcon";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import {
   DropdownMenu,
@@ -19,12 +14,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Footer from "@/components/ui/Footer";
 import ListingCard from "@/components/ui/ListingCard";
-import Logo from "@/components/ui/Logo";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
 import { Link, useRouter } from "@/i18n/navigation";  
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
@@ -41,10 +36,12 @@ function ListingsPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isMobile = useMobile();
+  const t = useTranslations("Listings");
+  const locale = useLocale();
+
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
-  const [isWhatsIncludedExpanded, setIsWhatsIncludedExpanded] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [guestCount, setGuestCount] = useState(16); // Default guest count
 
@@ -237,165 +234,12 @@ function ListingsPageContent() {
   return (
     <div className="min-h-screen bg-white font-syne">
       {/* Header */}
-      <header className="white-header header-layout w-full">
-        <div className="flex items-center gap-6 justify-between w-full">
-          <div className="flex items-center">
-            <Logo variant="dark" width={115} height={53} className="mr-16" />
-            <nav className="flex items-center gap-10">
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                Stays
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                Amenities
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                Adventure
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                Group Bookings
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                More
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-            </nav>
-          </div>
-          <div className="flex items-center gap-6">
-            <TelephoneIcon width={12} height={12} />
-            <div className="flex items-center gap-2">
-              <PersonIcon width={14} height={14} />
-              <span className="header-action-text">Login</span>
-            </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <span className="flex items-center gap-2">
-                  <span className="header-action-text">EN</span>{" "}
-                  <ChevronDown width={14} height={14} />
-                </span>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuLabel>Language</DropdownMenuLabel>
-                <DropdownMenuCheckboxItem
-                  checked={true}
-                  onCheckedChange={() => {}}
-                >
-                  English
-                </DropdownMenuCheckboxItem>
-                <DropdownMenuCheckboxItem
-                  checked={false}
-                  onCheckedChange={() => {}}
-                >
-                  Spanish
-                </DropdownMenuCheckboxItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
-        <div className="flex items-center justify-center gap-4">
-          <div className="booking-search-bar py-2 flex w-fit px-2">
-            <div className="booking-search-calendar flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4">
-              <div>
-                <CalendarIcon dark width={22} height={22} />
-              </div>
-              <div className="flex flex-col">
-                <span className="booking-search-days-count">3 Nights</span>
-                <span className="booking-search-date">Any Week</span>
-              </div>
-              <div className="w-[100px]"></div>
-            </div>
-            <div className="flex items-start gap-2 pt-1 pb-2">
-              <div style={{ marginTop: "0.1rem" }}>
-                <UserGroupIcon width={22} height={22} />
-              </div>
-              <div className="flex flex-col mr-12">
-                <span className="booking-search-days-count">3 Nights</span>
-                <span className="booking-search-date">Add Guests</span>
-              </div>
-              <div style={{ marginTop: "0.1rem" }}>
-                <Image
-                  src="/images/search-checkavailability.png"
-                  alt="Check Availability"
-                  width={30}
-                  height={30}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="filter-button w-fit">
-            <FilterIcon />
-            <span className="filter-text">Filters</span>
-          </div>
-        </div>
-      </header>
+      <WhiteHeader
+        checkIn={checkIn}
+        checkOut={checkOut}
+        guestCount={guestCount}
+        nights={nights}
+      />
       {/* Main Content - 70-30 Split Layout */}
       <main className="relative w-full">
         {/* Background Texture */}
@@ -449,7 +293,9 @@ function ListingsPageContent() {
             <div className="space-y-6 py-6">
               {/* Booking Summary Card */}
               <div className="booking-summary-card">
-                <p className="booking-summary-card__title">Booking Summary</p>
+                <p className="booking-summary-card__title">
+                  {t("bookingSummary")}
+                </p>
                 {cart.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-8">
                     <Image
@@ -460,7 +306,7 @@ function ListingsPageContent() {
                       style={{ width: "3.4375rem", height: "3.0625rem" }}
                     />
                     <p className="booking-summary-card__no-content-text">
-                      No Accommodations Added
+                      {t("noAccommodationsAdded")}
                     </p>
                   </div>
                 ) : (
@@ -472,13 +318,15 @@ function ListingsPageContent() {
                           {formattedCheckIn} - {formattedCheckOut}
                         </span>
                         <span className="text-sm text-gray-600">
-                          {nights} Nights
+                          {nights} {nights === 1 ? t("night") : t("nights")}
                         </span>
                       </div>
                     </div>
                     <div className="mb-4">
                       <span className="text-sm font-medium text-gray-900">
-                        For {guestCount} Guests
+                        {guestCount === 1
+                          ? t("forGuest", { count: guestCount })
+                          : t("forGuests", { count: guestCount })}
                       </span>
                     </div>
 
@@ -504,7 +352,7 @@ function ListingsPageContent() {
                             <div className="flex items-center gap-1 mb-2">
                               <Image
                                 src="/icons/groups.svg"
-                                alt="Capacity"
+                                alt={t("capacity")}
                                 width={14}
                                 height={14}
                                 className="w-3.5 h-3.5"
@@ -528,7 +376,7 @@ function ListingsPageContent() {
                               <div className="flex items-center gap-2">
                                 <button
                                   className="p-1 hover:bg-gray-100 rounded transition-colors"
-                                  aria-label="Edit"
+                                  aria-label={t("edit")}
                                 >
                                   <svg
                                     width="16"
@@ -549,7 +397,7 @@ function ListingsPageContent() {
                                 <button
                                   className="p-1 hover:bg-gray-100 rounded transition-colors"
                                   onClick={() => handleRemoveFromCart(item.id)}
-                                  aria-label="Delete"
+                                  aria-label={t("delete")}
                                 >
                                   <svg
                                     width="16"
@@ -601,9 +449,9 @@ function ListingsPageContent() {
                           />
                         </svg>
                         <p className="text-sm text-gray-800">
-                          Additional Accommodation Required For{" "}
-                          {remainingGuests} Remaining Guest
-                          {remainingGuests !== 1 ? "s" : ""}.
+                          {t("additionalAccommodationRequired", {
+                            count: remainingGuests,
+                          })}
                         </p>
                       </div>
                     )}
@@ -620,8 +468,7 @@ function ListingsPageContent() {
                           htmlFor="skip-remaining"
                           className="text-sm text-gray-700 cursor-pointer"
                         >
-                          I don't want to book for remaining ({remainingGuests})
-                          guests
+                          {t("skipRemainingGuests", { count: remainingGuests })}
                         </label>
                       </div>
                     )}
@@ -629,7 +476,9 @@ function ListingsPageContent() {
                     {/* Financial Summary */}
                     <div className="border-t border-gray-200 pt-4 mb-4 space-y-2">
                       <div className="flex justify-between items-center">
-                        <span className="text-sm text-gray-600">Subtotal</span>
+                        <span className="text-sm text-gray-600">
+                          {t("subtotal")}
+                        </span>
                         <span className="text-sm font-semibold text-gray-900">
                           $
                           {totalPrice.toLocaleString("en-US", {
@@ -640,7 +489,7 @@ function ListingsPageContent() {
                       </div>
                       <div className="flex justify-between items-center">
                         <span className="text-base font-semibold text-gray-900">
-                          Total Amount
+                          {t("totalAmount")}
                         </span>
                         <span className="text-base font-semibold text-gray-900">
                           $
@@ -664,7 +513,7 @@ function ListingsPageContent() {
                         router.push(`/addons?${cartParams.toString()}`);
                       }}
                     >
-                      <span>Proceed to Payment</span>
+                      <span>{t("proceedToPayment")}</span>
                       <ArrowCircleRight
                         width={20}
                         height={20}
@@ -677,7 +526,7 @@ function ListingsPageContent() {
                       className="flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors"
                       style={{ color: "#F5A039" }}
                     >
-                      <span>Share this Cart</span>
+                      <span>{t("shareCart")}</span>
                       <svg
                         width="18"
                         height="18"
@@ -695,57 +544,7 @@ function ListingsPageContent() {
                 )}
               </div>
 
-              <div className="whats-included-section">
-                <div className="whats-included-section__header-container flex items-center justify-center flex-col">
-                  <p className="whats-included-section__header-text">
-                    What's Included
-                  </p>
-                  <Image
-                    src="/images/svg/arrow-circle-down.svg"
-                    alt="Arrow Circle Down"
-                    width={19}
-                    height={19}
-                    className={cn(
-                      "transition-transform duration-300 cursor-pointer",
-                      isWhatsIncludedExpanded ? "rotate-180" : ""
-                    )}
-                    onClick={() =>
-                      setIsWhatsIncludedExpanded(!isWhatsIncludedExpanded)
-                    }
-                  />
-                </div>
-                {isWhatsIncludedExpanded && (
-                  <div className="whats-included-section__content">
-                    <div className="whats-included-section__banner">
-                      <span className="whats-included-section__star">★</span>
-                      <span className="whats-included-section__banner-text">
-                        YOUR VIP PACKAGE INCLUDES
-                      </span>
-                      <span className="whats-included-section__star">★</span>
-                    </div>
-                    <div className="whats-included-section__grid">
-                      {whatsIncluded.map((item, index) => (
-                        <div
-                          key={index}
-                          className="whats-included-section__card"
-                        >
-                          <div className="whats-included-section__card-image">
-                            <Image
-                              src={item.image}
-                              alt={item.title}
-                              fill
-                              className="object-cover"
-                            />
-                          </div>
-                          <p className="whats-included-section__card-text">
-                            {item.title}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+              <WhatsIncludedSection items={whatsIncluded} />
             </div>
           </div>
         </div>
