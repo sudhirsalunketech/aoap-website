@@ -4,8 +4,7 @@ import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "@/i18n/navigation";
-import { useRouter } from "next/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 
 import { loginUser } from "@/lib/api/auth";
@@ -35,7 +34,7 @@ export default function LoginPage() {
     try {
       const response = await loginUser(values);
       if (response && typeof response === "object" && "data" in response) {
-        const redirectUrl = response.data?.redirectUrl || `/${locale}`;
+        const redirectUrl = response.data?.redirectUrl || "/";
         router.push(redirectUrl);
       }
     } catch (error) {
@@ -44,8 +43,9 @@ export default function LoginPage() {
   };
 
   const onGoogleSignIn = () => {
-    const url = "http://localhost:3000/en/callback"; // where to land after login
-    window.location.href = `http://localhost:9191/api/auth/google/callback?url=${encodeURIComponent(url)}`;
+    // Use locale-aware callback URL
+    const callbackUrl = `http://localhost:3000/${locale}/callback`;
+    window.location.href = `http://localhost:9191/api/auth/google/callback?url=${encodeURIComponent(callbackUrl)}`;
   };
 
   const {

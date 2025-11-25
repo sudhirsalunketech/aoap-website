@@ -7,16 +7,12 @@ import { useForm } from "react-hook-form";
 import { RegisterFormSchema } from "@/schemas/auth";
 import { RegisterFormValues } from "@/types/auth";
 
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { registerNewUser } from "@/lib/api/auth";
-import { useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
   const t = useTranslations("Auth");
-
   const router = useRouter();
-  const locale = useLocale();
 
   const form = useForm<RegisterFormValues>({
     // @ts-expect-error: zodResolver type mismatch with RegisterFormSchema, but works as intended
@@ -45,7 +41,7 @@ export default function RegisterPage() {
     const { confirmPassword, ...payload } = values;
     try {
       await registerNewUser(payload);
-      router.push(`/${locale}/login`);
+      router.push("/login");
     } catch (error) {
       console.error("Registration error:", error);
     }
