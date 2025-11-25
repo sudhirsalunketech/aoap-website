@@ -7,11 +7,11 @@ import Image from "next/image";
 export default function FoodSection() {
   const isMobile = useMobile();
   const foodImages = [
-    { src: "/images/FoodSectionImages/image-1.jpg", alt: "Salad Bar" },
-    { src: "/images/FoodSectionImages/image-2.png", alt: "Grilled Chicken and Potatoes" },
-    { src: "/images/FoodSectionImages/image-3.png", alt: "American Fast Food" },
-    { src: "/images/FoodSectionImages/image-4.png", alt: "Asian Dishes" },
-    { src: "/images/FoodSectionImages/image-5.png", alt: "Food Selection" },
+    { src: "/images/food-section-images/image-1.jpg", alt: "Salad Bar" },
+    { src: "/images/food-section-images/image-2.png", alt: "Grilled Chicken and Potatoes" },
+    { src: "/images/food-section-images/image-3.png", alt: "American Fast Food" },
+    { src: "/images/food-section-images/image-4.png", alt: "Asian Dishes" },
+    { src: "/images/food-section-images/image-5.png", alt: "Food Selection" },
   ];
 
   const duplicatedImages = [...foodImages, ...foodImages, ...foodImages];
