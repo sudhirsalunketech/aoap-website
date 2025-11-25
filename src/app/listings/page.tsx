@@ -22,7 +22,7 @@ import ListingCard from "@/components/ui/ListingCard";
 import Logo from "@/components/ui/Logo";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";  
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
 import Image from "next/image";

@@ -2,7 +2,7 @@
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
-import styles from "./GearheadExperience.module.scss";
+import styles from "./styles/GearheadExperience.module.scss";
 
 type Feature = {
   title: string;
@@ -165,7 +165,7 @@ export default function GearheadExperience() {
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden={true} />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
-        <div className="text-center mb-4">
+        <div className="text-center mb-4 flex flex-col items-center">
           <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
             Gearhead Getaway: All-Inclusive Experience
           </h1>
@@ -191,7 +191,7 @@ export default function GearheadExperience() {
                 {/* Glow SVG - positioned with utilities */}
                 <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                   <Image
-                    src="iImages/gearhead-section-images/glow.svg"
+                    src="/images/gearhead-section-images/glow.svg"
                     alt="Glow effect"
                     width={180}
                     height={180}
@@ -208,6 +208,7 @@ export default function GearheadExperience() {
                     width={120}
                     height={120}
                     className="pointer-events-none transition-all duration-300 w-[120px] h-[120px]"
+                    unoptimized
                   />
 
                   {/* Color overlay on hover */}
@@ -228,6 +229,7 @@ export default function GearheadExperience() {
                       width={28}
                       height={28}
                       className="absolute inset-0 w-full h-full pointer-events-none"
+                      unoptimized
                     />
                     <Image
                       src="/images/svg/book-your-section-image/arrow_forward.svg"
@@ -235,6 +237,7 @@ export default function GearheadExperience() {
                       width={11}
                       height={10}
                       className="relative z-20 arrow-slide-animation"
+                      unoptimized
                     />
                   </div>
                 </div>
@@ -310,6 +313,7 @@ export default function GearheadExperience() {
                       width={250}
                       height={30}
                       className="h-full w-auto"
+                      unoptimized
                     />
                   </div>
 
@@ -317,6 +321,7 @@ export default function GearheadExperience() {
                   <div className="relative z-10 group-hover:rotate-[-3deg] group-hover:scale-105 transition-transform duration-300 w-[155px] h-[45px]">
                     <Image
                       src="/images/svg/viewdetails-image/Group.svg"
+                      unoptimized
                       alt="Wooden sign"
                       width={175}
                       height={45}
@@ -335,6 +340,7 @@ export default function GearheadExperience() {
                           width={22}
                           height={22}
                           className="w-full h-full"
+                          unoptimized
                         />
                         <div className="absolute inset-0 flex items-center justify-center">
                           <Image
@@ -342,6 +348,7 @@ export default function GearheadExperience() {
                             alt="Arrow animation"
                             width={14}
                             height={14}
+                            unoptimized
                             className="w-3.5 h-3.5"
                           />
                         </div>
@@ -368,6 +375,7 @@ export default function GearheadExperience() {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 62vw, 868px"
                   className="object-cover object-center"
+                  unoptimized
                 />
               </div>
             </div>
@@ -397,6 +405,7 @@ export default function GearheadExperience() {
                   width={120}
                   height={120}
                   className="pointer-events-none transition-all duration-300 w-[120px] h-[120px]"
+                  unoptimized
                 />
 
                 {/* Color overlay on hover */}
@@ -417,6 +426,7 @@ export default function GearheadExperience() {
                     width={28}
                     height={28}
                     className="absolute inset-0 w-full h-full pointer-events-none"
+                    unoptimized
                   />
                   <Image
                     src="/images/svg/book-your-section-image/arrow_forward.svg"
@@ -424,6 +434,7 @@ export default function GearheadExperience() {
                     width={11}
                     height={10}
                     className="relative z-10 arrow-slide-animation"
+                    unoptimized
                   />
                 </div>
               </div>

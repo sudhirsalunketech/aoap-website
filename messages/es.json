@@ -1,53 +1,53 @@
 {
-  "Auth": {
-    "login": "Iniciar sesión",
-    "register": "Registrarse",
-    "firstName": "Nombre",
-    "lastName": "Apellido",
-    "gender": "Género",
-    "genderMale": "Masculino",
-    "genderFemale": "Femenino",
-    "genderOther": "Otro",
-    "selectGenderPlaceholder": "Seleccione género",
-    "dob": "Fecha de nacimiento",
-    "mobile": "Número de teléfono",
-    "email": "Correo electrónico",
-    "password": "Contraseña",
-    "confirmPassword": "Confirmar contraseña",
-    "submit": "Enviar",
-    "haveAccount": "¿Ya tienes cuenta?",
-    "noAccount": "¿No tienes cuenta?",
-    "goToLogin": "Ir a iniciar sesión",
-    "goToRegister": "Registrarse",
-    "googleLogin": "Sign in with Google",
-    "errors": {
-      "required": "Este campo es obligatorio",
-      "email": "Correo electrónico inválido",
-      "passwordMin": "La contraseña debe tener al menos 6 caracteres",
-      "passwordMismatch": "Las contraseñas no coinciden",
-      "invalidDob": "Por favor seleccione una fecha válida",
-      "age": "Debe tener al menos 13 años",
-      "invalidPhone": "Número de teléfono inválido"
+    "Auth": {
+      "login": "Iniciar sesión",
+      "register": "Registrarse",
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "gender": "Género",
+      "genderMale": "Masculino",
+      "genderFemale": "Femenino",
+      "genderOther": "Otro",
+      "selectGenderPlaceholder": "Seleccione género",
+      "dob": "Fecha de nacimiento",
+      "mobile": "Número de teléfono",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "submit": "Enviar",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "noAccount": "¿No tienes cuenta?",
+      "goToLogin": "Ir a iniciar sesión",
+      "goToRegister": "Registrarse",
+      "googleLogin": "Sign in with Google",
+      "errors": {
+        "required": "Este campo es obligatorio",
+        "email": "Correo electrónico inválido",
+        "passwordMin": "La contraseña debe tener al menos 6 caracteres",
+        "passwordMismatch": "Las contraseñas no coinciden",
+        "invalidDob": "Por favor seleccione una fecha válida",
+        "age": "Debe tener al menos 13 años",
+        "invalidPhone": "Número de teléfono inválido"
+      }
+    },
+    "Sidebar": {
+      "dateSample": "OCT 15th",
+      "weekdaySample": "MIÉ",
+      "weatherTempSample": "82°F",
+      "weatherPartial": "Parcial",
+      "weatherClouds": "Nubes",
+      "events": "EVENTOS '25",
+      "waiver": "EXENCIÓN",
+      "maps": "MAPAS",
+      "contact": "CONTACTO",
+      "faqs": "FAQS"
+    },
+    "HomePage": {
+      "title": "¡Hola mundo!",
+      "tagline": "Bienvenido a AOAP.",
+      "cta": "Empezar"
+    },
+    "LocaleSwitcher": {
+      "label": "Idioma"
     }
-  },
-  "Sidebar": {
-    "dateSample": "OCT 15th",
-    "weekdaySample": "MIÉ",
-    "weatherTempSample": "82°F",
-    "weatherPartial": "Parcial",
-    "weatherClouds": "Nubes",
-    "events": "EVENTOS '25",
-    "waiver": "EXENCIÓN",
-    "maps": "MAPAS",
-    "contact": "CONTACTO",
-    "faqs": "FAQS"
-  },
-  "HomePage": {
-    "title": "¡Hola mundo!",
-    "tagline": "Bienvenido a AOAP.",
-    "cta": "Empezar"
-  },
-  "LocaleSwitcher": {
-    "label": "Idioma"
   }
-}

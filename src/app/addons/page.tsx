@@ -18,11 +18,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Logo from "@/components/ui/Logo";
 import { useMobile } from "@/hooks/useMobile";
-import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
 type CartItem = {
@@ -40,7 +39,7 @@ function AddonsPageContent() {
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
   const [isWhatsIncludedExpanded, setIsWhatsIncludedExpanded] = useState(false);
-  
+
   // Get cart from URL params or localStorage (for demo, we'll use sample data)
   const [cart, setCart] = useState<CartItem[]>([]);
   const [guestCount, setGuestCount] = useState(16);
@@ -550,7 +549,7 @@ function AddonsPageContent() {
               <div className="whats-included-section">
                 <div className="whats-included-section__header-container flex items-center justify-center flex-col">
                   <p className="whats-included-section__header-text">
-                    What's Included
+                    What&apos;s Included
                   </p>
                   <Image
                     src="/images/svg/arrow-circle-down.svg"
@@ -617,4 +616,7 @@ export default function AddonsPage() {
     </Suspense>
   );
 }
+
+
+
 
