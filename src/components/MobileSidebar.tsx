@@ -11,6 +11,7 @@ import MapsIcon from "./icons/MapsIcon";
 import WaiverIcon from "./icons/WaiverIcon";
 import CTAButton from "./ui/CTAButton";
 import Logo from "./ui/Logo";
+import styles from "./MobileSidebar.module.scss";
 
 type MobileSidebarProps = {
   isOpen: boolean;
@@ -39,14 +40,10 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
       <aside
         className={`fixed left-0 top-0 h-full w-[85%] max-w-sm bg-white z-[70] flex flex-col overflow-y-auto transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-        style={{ backgroundColor: "#F5F5F0" }}
+        } ${styles.sidebar}`}
       >
         {/* Header - Dark Brown */}
-        <header
-          className="flex items-center justify-between px-4 py-4"
-          style={{ backgroundColor: "#785845" }}
-        >
+        <header className={`flex items-center justify-between px-4 py-4 ${styles.header}`}>
           {/* Spacer for alignment */}
           <div className="w-10" />
 
@@ -62,10 +59,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </header>
 
         {/* Main Content Area - Light Beige */}
-        <div
-          className="flex-1 px-6 py-8"
-          style={{ backgroundColor: "#F5F5F0" }}
-        >
+        <div className={`flex-1 px-6 py-8 ${styles.mainContent}`}>
           {/* Navigation Links */}
           <nav className="space-y-6">
             <div>
@@ -241,26 +235,19 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </div>
 
         {/* Book My Experience Button - Sticky at bottom */}
-        <div
-          className="px-6 py-4 flex justify-center"
-          style={{ backgroundColor: "#F5F5F0" }}
-        >
+        <div className={`px-6 py-4 flex justify-center ${styles.bookButtonContainer}`}>
           <CTAButton
             text="Book My Experience"
             bgColor="#EB8912"
             isMobile={false}
             icon={null}
-            className="mobile-sidebar-cta-button w-full max-w-[250px] justify-center px-4 py-3"
-            style={{ fontSize: "18px", fontWeight: 600 }}
+            className={`mobile-sidebar-cta-button w-full max-w-[250px] justify-center px-4 py-3 ${styles.bookButton}`}
             iconWrapperClassName="w-8 h-8"
           />
         </div>
 
         {/* Announcement Bar - Dark Gray */}
-        <div
-          className="flex items-center gap-2 overflow-hidden px-4 py-3"
-          style={{ backgroundColor: "#494745" }}
-        >
+        <div className={`flex items-center gap-2 overflow-hidden px-4 py-3 ${styles.announcementBar}`}>
           {/* Megaphone Icon */}
           <Image
             src="/images/megaphone.gif"
@@ -327,14 +314,11 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </div>
 
         {/* Footer Navigation - Dark Brown */}
-        <footer
-          className="px-4 py-4 flex items-center justify-around"
-          style={{ backgroundColor: "#785845" }}
-        >
+        <footer className={`px-4 py-4 flex items-center justify-around ${styles.footer}`}>
           {/* FAQs */}
           <a href="#" className="flex flex-col items-center gap-1">
             <FAQsIcon width={24} height={24} />
-            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
               FAQS
             </span>
           </a>
@@ -342,7 +326,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* MAPS */}
           <a href="#" className="flex flex-col items-center gap-1">
             <MapsIcon width={24} height={24} />
-            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
               MAPS
             </span>
           </a>
@@ -350,7 +334,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* CONTACT */}
           <a href="#" className="flex flex-col items-center gap-1">
             <ContactIcon width={24} height={24} />
-            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
               CONTACT
             </span>
           </a>
@@ -358,7 +342,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* EVENTS */}
           <a href="#" className="flex flex-col items-center gap-1">
             <CalendarIcon width={24} height={24} />
-            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
               EVENTS
             </span>
           </a>
@@ -366,7 +350,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* WAIVER */}
           <a href="#" className="flex flex-col items-center gap-1">
             <WaiverIcon width={24} height={24} />
-            <span className="text-[10px] font-medium" style={{ color: "#fff" }}>
+            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
               WAIVER
             </span>
           </a>

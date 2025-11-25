@@ -4,9 +4,9 @@ import FAQsIcon from "@/components/icons/FAQsIcon";
 import MapsIcon from "@/components/icons/MapsIcon";
 import WaiverIcon from "@/components/icons/WaiverIcon";
 import WeatherIcon from "@/components/icons/WeatherIcon";
-import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React from "react";
+import styles from "./Sidebar.module.scss";
 
 type SidebarProps = {
   className?: string;
@@ -17,17 +17,8 @@ type SidebarProps = {
 export default function Sidebar({ className, style, children }: SidebarProps) {
   return (
     <aside
-      className={`sticky top-0 z-50 flex flex-col items-center py-6 ${className}`}
-      style={{
-        width: 68,
-        height: "100vh",
-        flexShrink: 0,
-        borderTopRightRadius: 20,
-        borderBottomRightRadius: 20,
-        background: "#8C6B57",
-        fontSize: 10,
-        ...style,
-      }}
+      className={`sticky top-0 z-50 flex flex-col items-center py-6 ${styles.sidebar} ${className}`}
+      style={style}
     >
       {/* Date and Day */}
       <div className="text-center text-white mb-3">
@@ -44,7 +35,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         <div className="text-sidebar">Partial</div>
         <div className="text-sidebar">Clouds</div>
         <div className="mt-0">
-          <WeatherIcon className="mx-auto" style={{ flexShrink: 0 }} />
+          <WeatherIcon className={`mx-auto ${styles.icon}`} />
         </div>
       </div>
 
@@ -67,19 +58,19 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
 
         {/* Maps */}
         <div className="flex flex-col items-center cursor-pointer">
-          <MapsIcon className="mb-1.5" style={{ flexShrink: 0 }} />
+          <MapsIcon className={`mb-1.5 ${styles.icon}`} />
           <span className="text-sidebar">MAPS</span>
         </div>
 
         {/* Contact */}
         <div className="flex flex-col items-center cursor-pointer">
-          <ContactIcon className="mb-1.5" style={{ flexShrink: 0 }} />
+          <ContactIcon className={`mb-1.5 ${styles.icon}`} />
           <span className="text-sidebar">CONTACT</span>
         </div>
 
         {/* FAQs */}
         <div className="flex flex-col items-center cursor-pointer">
-          <FAQsIcon className="mb-1.5" style={{ flexShrink: 0 }} />
+          <FAQsIcon className={`mb-1.5 ${styles.icon}`} />
           <span className="text-sidebar">FAQS</span>
         </div>
       </div>
@@ -91,7 +82,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       <div className="flex flex-col items-center space-y-7 mb-8">
         <div className="cursor-pointer">
           <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
+            className={styles.socialIcon}
             fill="white"
             viewBox="0 0 24 24"
           >
@@ -100,7 +91,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         </div>
         <div className="cursor-pointer">
           <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
+            className={styles.socialIcon}
             fill="white"
             viewBox="0 0 24 24"
           >
@@ -109,7 +100,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         </div>
         <div className="cursor-pointer">
           <svg
-            style={{ width: "18px", height: "18px", flexShrink: 0 }}
+            className={styles.socialIcon}
             fill="white"
             viewBox="0 0 24 24"
           >
@@ -122,7 +113,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
             alt="Accessibility"
             width={25}
             height={25}
-            style={{ width: "35px", height: "35px", flexShrink: 0 }}
+            className={styles.accessibilityIcon}
           />
         </div>
       </div>

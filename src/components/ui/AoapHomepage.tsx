@@ -1,13 +1,14 @@
 "use client";
 
-import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
+import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
 import EventsSection from "@/components/ui/EventsSection";
 import ExpertAdviceSection from "@/components/ui/ExpertAdviceSection";
+import FoodSection from "@/components/ui/FoodSection";
 import Footer from "@/components/ui/Footer";
 import GearheadExperience from "@/components/ui/GearheadExperience";
 import InstagramGallery from "@/components/ui/InstagramGallery";
@@ -16,11 +17,13 @@ import MainNavBar from "@/components/ui/MainNavBar";
 import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import ReviewsSection from "@/components/ui/ReviewsSection";
+import StickyNavBar from "@/components/ui/StickyNavBar";
 import { useMobile } from "@/hooks/useMobile";
-import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import homepageStyles from "./styles/AoapHomepage.module.scss";
 /**
  * AOAP – Wireframe – Homepage – Compressed
  * Exact HTML + Tailwind-only implementation (no shadcn components).
@@ -33,6 +36,7 @@ export default function AoapHomepageCompressed() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [isScrolledPastGearhead, setIsScrolledPastGearhead] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const gearheadRef = useRef<HTMLDivElement>(null);
 
   const bookingCTAConfig = useMemo(
@@ -141,7 +145,10 @@ export default function AoapHomepageCompressed() {
   }, [isMobile]);
 
   return (
-    <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full">
+    <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
+      {/* Top Announcement Bar - Full width, behind sidebar */}
+      <AnnouncementBar isMobile={isMobile} activeMenu={activeMenu} />
+      
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
@@ -150,151 +157,22 @@ export default function AoapHomepageCompressed() {
 
       {/* Desktop Sidebar - hidden on mobile */}
       {!isMobile && (
-        <div className="flex flex-col" style={{ backgroundColor: "#494745" }}>
+        <div className={`flex flex-col ${homepageStyles.desktopSidebar} relative z-50`}>
           <Sidebar />
         </div>
       )}
       <main className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden">
-        {/* Top Announcement Bar */}
-        {!isMobile && (
-          <div
-            className="text-white"
-            style={{ backgroundColor: "#494745", width: "100%" }}
-          >
-            <div
-              className={`px-4 sm:px-6 lg:px-8 flex items-center ${isMobile ? "justify-start overflow-x-auto gap-2" : "justify-center gap-4"} h-9`}
-              style={{ fontSize: 9 }}
-            >
-              {/* Megaphone Icon */}
-              <Image
-                src="/images/megaphone.gif"
-                alt="Announcement"
-                width={24}
-                height={24}
-                className="w-5 h-5 shrink-0"
-                unoptimized
-              />
-
-              {/* All ATV Trails Open */}
-              <span className="text-announcement">All ATV Trails Open</span>
-
-              {/* Right arrow icon */}
-              <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
-
-              {/* Lazy River Open */}
-              <span className="text-announcement">Lazy River Open</span>
-
-              {/* Right arrow icon */}
-              <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
-
-              {/* Cabins 70% Booked */}
-              <span className="text-announcement">Cabins 70% Booked</span>
-            </div>
-          </div>
-        )}
         {/* Sticky Navbar with Booking Widget - shown when scrolled past GearheadExperience on desktop */}
-        {!isMobile && isScrolledPastGearhead && (
-          <div className="fixed top-0 left-[68px] right-0 z-50">
-            <MainNavBar
-              isMobile={isMobile}
-              bookingCTAConfig={bookingCTAConfig}
-              onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-              isScrolledPastGearhead={isScrolledPastGearhead}
-              bookingWidget={
-                <div
-                  className={`shadow-lg flex items-center justify-between`}
-                  style={{
-                    width: 600,
-                    height: 56,
-                    flexShrink: 0,
-                    borderRadius: 40,
-                    background: "#FFFFFF",
-                    fontSize: 9,
-                    border: "1px solid #E0E0E0",
-                  }}
-                >
-                  {/* Left block: nights + date range */}
-                  <BookingCalendar
-                    isMobile={isMobile}
-                    onDateRangeChange={setDateRange}
-                  />
-
-                  {/* Divider */}
-                  <div className="h-10 w-px bg-gray-300 ml-4" />
-
-                  {/* Guests */}
-                  <div className={`flex items-center gap-3 px-6 py-3 flex-1`}>
-                    <svg
-                      className={`w-4 h-4 text-gray-800 shrink-0`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1.5}
-                        d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z"
-                      />
-                    </svg>
-                    <div className={`flex flex-col`}>
-                      <span
-                        className={`uppercase tracking-wide text-gray-700`}
-                        style={{ fontSize: "10px" }}
-                      >
-                        No. of Guests
-                      </span>
-                      <span
-                        className={`text-gray-500`}
-                        style={{ fontSize: "12px" }}
-                      >
-                        Add Guests
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* CTA */}
-                  <CTAButton
-                    text="Check Availakkbility"
-                    bgColor="#2D2C2A"
-                    textColor="#FFFFFF"
-                    isMobile={isMobile}
-                    icon={
-                      <Image
-                        src="/images/svg/book-your-section-image/arrow_forward.svg"
-                        alt="Arrow forward"
-                        width={12}
-                        height={12}
-                        className="w-3 h-3 booking-arrow-animation"
-                      />
-                    }
-                    iconBackgroundColor="transparent"
-                    iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
-                    className={isMobile ? "mr-2" : "mr-2"}
-                    style={{
-                      fontSize: isMobile ? "9px" : "12px",
-                      fontWeight: 400,
-                      color: "#FFFFFF",
-                      paddingLeft: isMobile ? "6px" : "14px",
-                      paddingRight: isMobile ? "6px" : "14px",
-                      paddingTop: isMobile ? "6px" : "8px",
-                      paddingBottom: isMobile ? "6px" : "8px",
-                    }}
-                    onClick={() => {
-                      if (dateRange?.from && dateRange?.to) {
-                        const startDate = format(dateRange.from, "yyyy-MM-dd");
-                        const endDate = format(dateRange.to, "yyyy-MM-dd");
-                        router.push(
-                          `/listings?checkIn=${startDate}&checkOut=${endDate}`
-                        );
-                      }
-                    }}
-                  />
-                </div>
-              }
-            />
-          </div>
-        )}
+        <StickyNavBar
+          isMobile={isMobile}
+          isScrolledPastGearhead={isScrolledPastGearhead}
+          bookingCTAConfig={bookingCTAConfig}
+          dateRange={dateRange}
+          onDateRangeChange={setDateRange}
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+          activeMenu={activeMenu}
+          onActiveMenuChange={setActiveMenu}
+        />
 
         {/* Booking Widget - centered below navbar - hidden on desktop when scrolled past GearheadExperience */}
         <section
@@ -310,15 +188,7 @@ export default function AoapHomepageCompressed() {
 
             {!isMobile && (
               <div
-                className={`mt-1 shadow flex items-center justify-between mx-auto ${isMobile ? "p-2 gap-1" : ""}`}
-                style={{
-                  width: isMobile ? "100%" : 600,
-                  height: isMobile ? "auto" : 56,
-                  flexShrink: 0,
-                  borderRadius: 40,
-                  background: "#FFF",
-                  fontSize: 9,
-                }}
+                className={`mt-1 shadow flex items-center justify-between mx-auto ${homepageStyles.bookingWidgetContainer} ${homepageStyles.bookingWidgetContainerDesktop}`}
               >
                 {/* Left block: nights + date range */}
                 <BookingCalendar
@@ -348,14 +218,12 @@ export default function AoapHomepageCompressed() {
                   </svg>
                   <div className={`flex ${isMobile ? "flex-col" : "flex-col"}`}>
                     <span
-                      className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : ""}`}
-                      style={isMobile ? {} : { fontSize: "10px" }}
+                      className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : ""} ${!isMobile ? homepageStyles.guestsLabelDesktop : ""}`}
                     >
                       No. of Guests
                     </span>
                     <span
-                      className={`text-gray-500 ${isMobile ? "text-[9px]" : ""}`}
-                      style={isMobile ? {} : { fontSize: "12px" }}
+                      className={`text-gray-500 ${isMobile ? "text-[9px]" : ""} ${!isMobile ? homepageStyles.guestsValueDesktop : ""}`}
                     >
                       Add Guests
                     </span>
@@ -380,16 +248,7 @@ export default function AoapHomepageCompressed() {
                     }
                     iconBackgroundColor="transparent"
                     iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
-                    className={isMobile ? "shrink-0" : "mr-2 my-2"}
-                    style={{
-                      fontSize: isMobile ? "9px" : "12px",
-                      fontWeight: 400,
-                      color: "#FFFFFF",
-                      paddingLeft: isMobile ? "8px" : "10px",
-                      paddingRight: isMobile ? "8px" : "10px",
-                      paddingTop: isMobile ? "6px" : "6px",
-                      paddingBottom: isMobile ? "6px" : "6px",
-                    }}
+                    className={`${isMobile ? "shrink-0" : "mr-2 my-2"} ${isMobile ? homepageStyles.ctaButtonMobile : homepageStyles.ctaButtonDesktop}`}
                     onClick={() => {
                       if (dateRange?.from && dateRange?.to) {
                         const startDate = format(dateRange.from, "yyyy-MM-dd");
@@ -438,6 +297,9 @@ export default function AoapHomepageCompressed() {
             bookingCTAConfig={bookingCTAConfig}
             onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
             isScrolledPastGearhead={false}
+            activeMenu={activeMenu}
+            onActiveMenuChange={setActiveMenu}
+            isHomepage={true}
           />
 
           {/* Copy, positioned over the video */}
@@ -481,27 +343,13 @@ export default function AoapHomepageCompressed() {
               }
               leftIconBackgroundColor="#F5A039"
               isMobile={isMobile}
-              className={isMobile ? "mt-4 px-5! py-1!" : undefined}
-              style={
-                isMobile
-                  ? { fontSize: "14px", height: "auto", minHeight: "auto" }
-                  : undefined
-              }
+              className={`${isMobile ? "mt-4 px-5! py-1!" : ""} ${isMobile ? homepageStyles.heroCtaButtonMobile : ""}`}
             />
           </div>
 
           {/* Jagged border at bottom of video section - overlaps without adding space */}
           <div
-            className="absolute bottom-0 left-0 right-0 z-20"
-            style={{
-              pointerEvents: "none",
-              height: "56px",
-              backgroundImage:
-                'url("/images/svg/all-inclusive-section-border-top.svg")',
-              backgroundRepeat: "repeat-x",
-              backgroundPosition: "top center",
-              backgroundSize: "1920px 56px",
-            }}
+            className={`absolute bottom-0 left-0 right-0 z-20 ${homepageStyles.jaggedBorderTop}`}
           />
         </section>
 
@@ -513,17 +361,7 @@ export default function AoapHomepageCompressed() {
           <GearheadExperience />
           {/* Jagged border overlay at bottom - overlaps without adding space */}
           <div
-            className="absolute bottom-0 left-0 right-0 z-40"
-            style={{
-              pointerEvents: "none",
-              height: "56px",
-              backgroundImage:
-                'url("/images/svg/all-inclusive-section-border-bottom.svg")',
-              backgroundRepeat: "repeat-x",
-              backgroundPosition: "bottom center",
-              backgroundSize: "1920px 56px",
-              transform: "translateY(52px)",
-            }}
+            className={`absolute bottom-0 left-0 right-0 z-40 ${homepageStyles.jaggedBorderBottom}`}
           />
         </div>
 
@@ -535,6 +373,9 @@ export default function AoapHomepageCompressed() {
 
         {/* Interactive Map Tour Section */}
         <InteractiveMapTour />
+
+        {/* Food Section */}
+        <FoodSection />
 
         {/* Events Section */}
         <EventsSection />
@@ -585,3 +426,4 @@ export default function AoapHomepageCompressed() {
     </div>
   );
 }
+

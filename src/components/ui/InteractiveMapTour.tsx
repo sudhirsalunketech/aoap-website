@@ -35,6 +35,7 @@ export default function InteractiveMapTour() {
             fill
             className="object-cover"
             sizes="(max-width: 1200px) 100vw, 1200px"
+            unoptimized
           />
 
           {/* soft fog at top */}
@@ -62,6 +63,7 @@ export default function InteractiveMapTour() {
                   width={56}
                   height={56}
                   className="object-cover"
+                  unoptimized
                 />
               </div>
 

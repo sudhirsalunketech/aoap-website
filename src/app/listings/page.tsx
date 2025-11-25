@@ -16,7 +16,7 @@ import Footer from "@/components/ui/Footer";
 import ListingCard from "@/components/ui/ListingCard";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";  
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";

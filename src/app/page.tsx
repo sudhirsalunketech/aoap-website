@@ -1,6 +1,7 @@
-// src/app/page.tsx
-import { redirect } from "next/navigation";
+"use client";
 
-export default function RootRedirect() {
-  redirect("/en");
+import AoapHomepageCompressed from "@/components/ui/AoapHomepage";
+
+export default function Page() {
+  return <AoapHomepageCompressed />;
 }

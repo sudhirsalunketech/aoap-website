@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import styles from "./styles/EventsSection.module.scss";
 
 const bgTexture = ""; // Removed invalid path
 const posterSample = ""; // Removed invalid path - use placeholder
@@ -55,12 +56,15 @@ const events = [
 
 export default function EventsSection() {
   return (
-    <section className="w-full relative py-20" style={{ backgroundColor: '#3b3b3b' }}>
+    <section className={styles.section}>
       {/* textured background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={bgTexture ? { backgroundImage: `url(${bgTexture})`, opacity: 0.95 } : {}}
-      />
+      {bgTexture && (
+        <div
+          className={styles.backgroundTexture}
+          data-bg-texture
+          style={{ "--bg-texture-url": `url(${bgTexture})` } as React.CSSProperties}
+        />
+      )}
 
       <div className="relative mx-auto max-w-[1200px] px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-8">
@@ -151,10 +155,6 @@ export default function EventsSection() {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        section { background-attachment: fixed; }
-      `}</style>
     </section>
   );
 }
