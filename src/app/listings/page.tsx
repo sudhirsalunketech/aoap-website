@@ -13,6 +13,7 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -21,10 +22,11 @@ import ListingCard from "@/components/ui/ListingCard";
 import Logo from "@/components/ui/Logo";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import { useMobile } from "@/hooks/useMobile";
+import { Link, useRouter } from "@/i18n/navigation";  
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
 type CartItem = {
@@ -108,7 +110,7 @@ function ListingsPageContent() {
       title: "Blue Duplex D Cabins",
       images: [
         "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
-        "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
+        "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg", // Add more images for slider
       ],
       rating: 4.9,
       reviews: 32,
@@ -413,6 +415,21 @@ function ListingsPageContent() {
           {/* Left Section - 70% with independent scrolling */}
           <div className="listings-left-section">
             <div className="listings-scroll-container">
+              {/* Search Results Header */}
+              {/* <div className="sticky top-0 bg-white/95 backdrop-blur-sm z-10 py-4 px-6 border-b">
+                <h2 className="text-2xl font-semibold text-gray-900">
+                  Search results for {16} guests, {nights} Nights
+                </h2>
+                <div className="mt-2">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" defaultChecked className="w-4 h-4" />
+                    <span className="text-sm text-gray-700">
+                      Showing with All Inclusive Package
+                    </span>
+                  </label>
+                </div>
+              </div> */}
+
               {/* Listings Container */}
               <div className="px-6 py-6 space-y-6">
                 {listings.map((listing) => (
@@ -584,8 +601,8 @@ function ListingsPageContent() {
                           />
                         </svg>
                         <p className="text-sm text-gray-800">
-                          Additional Accommodation Required For {remainingGuests}{" "}
-                          Remaining Guest
+                          Additional Accommodation Required For{" "}
+                          {remainingGuests} Remaining Guest
                           {remainingGuests !== 1 ? "s" : ""}.
                         </p>
                       </div>
@@ -603,7 +620,7 @@ function ListingsPageContent() {
                           htmlFor="skip-remaining"
                           className="text-sm text-gray-700 cursor-pointer"
                         >
-                          I don&apos;t want to book for remaining ({remainingGuests})
+                          I don't want to book for remaining ({remainingGuests})
                           guests
                         </label>
                       </div>
@@ -640,6 +657,7 @@ function ListingsPageContent() {
                       className="w-full py-3 px-4 rounded-lg text-white font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90 mb-4"
                       style={{ backgroundColor: "#F5A039" }}
                       onClick={() => {
+                        // Navigate to addons page with cart data
                         const cartParams = new URLSearchParams();
                         if (checkIn) cartParams.set("checkIn", checkIn);
                         if (checkOut) cartParams.set("checkOut", checkOut);
@@ -680,7 +698,7 @@ function ListingsPageContent() {
               <div className="whats-included-section">
                 <div className="whats-included-section__header-container flex items-center justify-center flex-col">
                   <p className="whats-included-section__header-text">
-                    What&apos;s Included
+                    What's Included
                   </p>
                   <Image
                     src="/images/svg/arrow-circle-down.svg"
@@ -734,6 +752,26 @@ function ListingsPageContent() {
 
         {/* Additional Sections Below - These scroll normally */}
         <div className="relative">
+          {/* Promotional Banner */}
+          {/* <section className="relative w-full h-96 my-12">
+            <div className="relative w-full h-full">
+              <Image
+                src="/images/let-the-adventure-begin.png"
+                alt="Let The Adventure Begin!"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <h2
+                  className="text-6xl font-bold text-white"
+                  style={{ fontFamily: "cursive" }}
+                >
+                  Let The Adventure Begin!
+                </h2>
+              </div>
+            </div>
+          </section> */}
+
           {/* Newsletter Section */}
           {/* <NewsletterSection /> */}
 
@@ -756,7 +794,3 @@ export default function ListingsPage() {
     </Suspense>
   );
 }
-
-
-
-
