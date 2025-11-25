@@ -58,8 +58,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Note: lang attribute will be set dynamically by the locale layout
+  // Using suppressHydrationWarning to allow client-side updates
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link
           rel="stylesheet"
