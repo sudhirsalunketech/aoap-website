@@ -1,7 +1,7 @@
-"use client";
+import { redirect } from "next/navigation";
+import { routing } from "@/i18n/routing";
 
-import AoapHomepageCompressed from "@/components/ui/AoapHomepage";
-
-export default function Page() {
-  return <AoapHomepageCompressed />;
+// Redirect root to default locale
+export default function RootPage() {
+  redirect(`/${routing.defaultLocale}`);
 }

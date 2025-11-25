@@ -3,10 +3,10 @@
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
 import MainNavBar from "@/components/ui/MainNavBar";
+import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
 import React from "react";
-import { useRouter } from "next/navigation";
 import styles from "./styles/StickyNavBar.module.scss";
 
 type StickyNavBarProps = {
@@ -38,7 +38,9 @@ export default function StickyNavBar({
   if (!isMobile && isScrolledPastGearhead) {
     const isDropdownActive = Boolean(activeMenu);
     return (
-      <div className={`fixed top-0 ${isDropdownActive ? "left-0 right-0 w-full" : "left-[68px] right-0"} z-50`}>
+      <div
+        className={`fixed top-0 ${isDropdownActive ? "left-0 right-0 w-full" : "left-[68px] right-0"} z-50`}
+      >
         <MainNavBar
           isMobile={isMobile}
           bookingCTAConfig={bookingCTAConfig}
@@ -80,9 +82,7 @@ export default function StickyNavBar({
                   >
                     No. of Guests
                   </span>
-                  <span
-                    className={`text-gray-500 ${styles.guestsValue}`}
-                  >
+                  <span className={`text-gray-500 ${styles.guestsValue}`}>
                     Add Guests
                   </span>
                 </div>
@@ -125,4 +125,3 @@ export default function StickyNavBar({
 
   return null;
 }
-

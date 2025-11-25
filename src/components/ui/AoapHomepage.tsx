@@ -19,9 +19,9 @@ import NewsletterSection from "@/components/ui/NewsletterSection";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import StickyNavBar from "@/components/ui/StickyNavBar";
 import { useMobile } from "@/hooks/useMobile";
+import { useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
 /**
@@ -148,7 +148,7 @@ export default function AoapHomepageCompressed() {
     <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
       {/* Top Announcement Bar - Full width, behind sidebar */}
       <AnnouncementBar isMobile={isMobile} activeMenu={activeMenu} />
-      
+
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
@@ -157,7 +157,9 @@ export default function AoapHomepageCompressed() {
 
       {/* Desktop Sidebar - hidden on mobile */}
       {!isMobile && (
-        <div className={`flex flex-col ${homepageStyles.desktopSidebar} relative z-50`}>
+        <div
+          className={`flex flex-col ${homepageStyles.desktopSidebar} relative z-50`}
+        >
           <Sidebar />
         </div>
       )}
@@ -426,4 +428,3 @@ export default function AoapHomepageCompressed() {
     </div>
   );
 }
-
