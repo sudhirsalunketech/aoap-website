@@ -1,4 +1,4 @@
-import styles from "./MyTestimonialsView.module.scss";
+import styles from "./styles/MyTestimonialsView.module.scss";
 
 export default function MyTestimonialsView() {
   return (
