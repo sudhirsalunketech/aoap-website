@@ -1,0 +1,48 @@
+export type NavItem = {
+  label: string;
+  icon: React.ReactNode;
+  active?: boolean;
+  subItems?: string[];
+};
+
+export type UserData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  mobile: string;
+  gender: string;
+  dob: string;
+  profilePic: string;
+  rewardLevel: string;
+  rewardPoints: number;
+};
+
+export type Guest = {
+  srNo: number;
+  fullName: string;
+  age: number;
+  phoneNumber: string;
+  emailId: string;
+};
+
+export type UpdateRequest = {
+  srNo: number;
+  bookingId: string;
+  requestedDate: string;
+  subject: string;
+  message: string;
+  status: string;
+  statusColor: string;
+};
+
+export type BookingData = {
+  bookingId: string;
+  title: string;
+  duration: string;
+  checkIn: string;
+  checkOut: string;
+  depositAmount: number;
+  balanceAmount: number;
+  includedItems: string[];
+};
+

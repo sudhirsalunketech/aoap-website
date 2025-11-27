@@ -1,0 +1,304 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bookingId {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.progressIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progressText {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #10b981;
+}
+
+.progressDivider {
+  width: 4rem;
+  height: 1px;
+  border-top: 2px dashed #d1d5db;
+}
+
+.progressTextSecondary {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.bookingCard {
+  background-color: white;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+}
+
+.bookingGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.imageColumn {
+  @media (min-width: 1024px) {
+    grid-column: span 1;
+  }
+}
+
+.imageContainer {
+  position: relative;
+  height: 16rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.imageGrid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.imageTopRow {
+  position: relative;
+  flex: 1;
+}
+
+.imageBottomRow {
+  position: relative;
+  flex: 1;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.imageBottomItem {
+  position: relative;
+  flex: 1;
+}
+
+.allInclusiveBadge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background-color: #F5A039;
+  color: white;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.bookingInfoColumn {
+  @media (min-width: 1024px) {
+    grid-column: span 1;
+  }
+}
+
+.bookingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bookingTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.bookingDuration {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.checkInOut {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.75rem;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+  }
+}
+
+.checkInOutItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkInOutLabel {
+  color: #4b5563;
+}
+
+.checkInOutValue {
+  font-weight: 500;
+  color: #111827;
+}
+
+.includedSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.includedTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.includedTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.includedTag {
+  background-color: #F5EBDD;
+  color: #374151;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+}
+
+.paymentColumn {
+  @media (min-width: 1024px) {
+    grid-column: span 1;
+  }
+}
+
+.paymentCard {
+  background-color: #F5EBDD;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.paymentContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.paymentSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.paymentTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.75rem;
+}
+
+.paymentDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.paymentLabel {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.paymentAmount {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.paymentDivider {
+  padding-top: 1rem;
+  border-top: 1px solid #d1d5db;
+}
+
+.paymentDetailsWithMargin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.paymentDetailsWithMargin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.payButton {
+  width: 100%;
+  background-color: #F5A039;
+  color: white;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e48109;
+  }
+}
+
+.payButtonIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+}
+
+.viewButton {
+  border: 2px solid #F5A039;
+  color: #F5A039;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #F5A039;
+    color: white;
+  }
+}
+
+.viewButtonIcon {
+  width: 1rem;
+  height: 1rem;
+}
