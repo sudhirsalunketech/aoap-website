@@ -10,15 +10,17 @@ export const RegisterFormSchema = z
     firstName: z.string().min(1, "First name is required"),
     lastName: z.string().min(1, "Last name is required"),
 
-    // @ts-expect-error: zodResolver type mismatch with RegisterFormSchema, but works as intended
-    gender: z.enum(["MALE", "FEMALE", "OTHER"], {
-      required_error: "Gender is required",
-    }),
+    gender: z
+      .string()
+      .min(1, "Gender is required")
+      .refine((val) => ["MALE", "FEMALE", "OTHER"].includes(val), {
+        message: "Please select a valid gender",
+      }),
 
     dob: z.coerce
       .date()
-      .refine((d) => !isNaN(d.getTime()), "Invalid date")
-      .max(today, "Invalid date")
+      .refine((d) => !isNaN(d.getTime()), "Date of birth is required")
+      .refine((d) => d <= today, "Date cannot be in the future")
       .refine((d) => d <= minBirthDate, "You must be at least 13 years old"),
 
     mobile: z
