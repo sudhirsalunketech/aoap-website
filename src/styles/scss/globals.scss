@@ -916,3 +916,14 @@ a {
     text-align: center;
   }
 }
+
+// Calendar icon orange color override
+.calendar-icon-orange {
+  svg {
+    g {
+      path {
+        fill: #f5a039 !important;
+      }
+    }
+  }
+}

@@ -18,7 +18,7 @@
 }
 
 .addButton {
-  background-color: #F5A039;
+  background-color: #f5a039;
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
@@ -39,37 +39,6 @@
 .addButtonIcon {
   width: 1rem;
   height: 1rem;
-}
-
-.tableContainer {
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-}
-
-.tableHeader {
-  background-color: #F5EBDD;
-}
-
-.tableHeaderCell {
-  padding: 0.75rem 1rem;
-  text-align: left;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #111827;
-}
-
-.tableRow {
-  background-color: white;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.tableCell {
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  color: #111827;
 }
 
 .actionsContainer {

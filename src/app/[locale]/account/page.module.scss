@@ -1,3 +1,5 @@
+@use "../../../styles/scss/variables" as *;
+
 .page {
   min-height: 100vh;
   background-color: white;
@@ -62,7 +64,7 @@
 }
 
 .editButton {
-  background-color: #F5A039;
+  background-color: $brand-orange;
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
@@ -76,8 +78,13 @@
   cursor: pointer;
 
   &:hover {
-    background-color: #e48109;
+    background-color: $brand-orange-200;
   }
+}
+
+// Booking CTA Wrapper - for conditional styling based on device
+.bookingCTAWrapper {
+  --booking-cta-bg-color: #{$brand-orange};
 }
 
 .editButtonIcon {

@@ -71,5 +71,21 @@
     "shareCart": "Share this Cart",
     "whatsIncluded": "What's Included",
     "vipPackageIncludes": "YOUR VIP PACKAGE INCLUDES"
+  },
+  "Account": {
+    "pageTitle": "Your Account",
+    "book": "Book",
+    "bookMyExperience": "Book My Experience",
+    "overview": "Overview",
+    "yourDetails": "Your Details",
+    "sendUpdateRequest": "Send Update Request",
+    "savedGuests": "Saved Guests",
+    "myTestimonials": "My Testimonials",
+    "logout": "Logout",
+    "activeBookings": "Active Bookings",
+    "helloAdrian": "Hello, Adrian",
+    "nextAdventureSubtitle": "Your next adventure begins soon. Let's get everything ready!",
+    "yourDetailsSubtitle": "Manage your personal information and account settings",
+    "editDetails": "Edit Details"
   }
 }

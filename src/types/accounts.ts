@@ -1,8 +1,9 @@
 export type NavItem = {
   label: string;
-  icon: React.ReactNode;
+  icon: React.ReactNode | null;
   active?: boolean;
   subItems?: string[];
+  isSubItem?: boolean;
 };
 
 export type UserData = {
@@ -45,4 +46,3 @@ export type BookingData = {
   balanceAmount: number;
   includedItems: string[];
 };
-

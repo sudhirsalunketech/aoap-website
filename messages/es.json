@@ -71,5 +71,21 @@
     "shareCart": "Compartir este Carrito",
     "whatsIncluded": "Qué Está Incluido",
     "vipPackageIncludes": "TU PAQUETE VIP INCLUYE"
+  },
+  "Account": {
+    "pageTitle": "Tu Cuenta",
+    "book": "Reservar",
+    "bookMyExperience": "Reservar Mi Experiencia",
+    "overview": "Resumen",
+    "yourDetails": "Tus Detalles",
+    "sendUpdateRequest": "Enviar Solicitud de Actualización",
+    "savedGuests": "Huéspedes Guardados",
+    "myTestimonials": "Mis Testimonios",
+    "logout": "Cerrar Sesión",
+    "activeBookings": "Reservas Activas",
+    "helloAdrian": "Hola, Adrian",
+    "nextAdventureSubtitle": "Tu próxima aventura comienza pronto. ¡Preparemos todo!",
+    "yourDetailsSubtitle": "Administra tu información personal y configuración de cuenta",
+    "editDetails": "Editar Detalles"
   }
 }
