@@ -1,0 +1,534 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.bookingId {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.backButton {
+  font-size: 0.875rem;
+  color: #4b5563;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    color: #F5A039;
+  }
+}
+
+.backButtonIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mainLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @media (min-width: 1024px) {
+    grid-column: span 1;
+  }
+}
+
+.rightColumn {
+  @media (min-width: 1024px) {
+    grid-column: span 2;
+  }
+}
+
+.card {
+  background-color: white;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.statusContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.statusItem {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.statusLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.statusIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.statusIconSvg {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: white;
+}
+
+.statusTextContainer {
+  flex: 1;
+}
+
+.statusIconConfirmed {
+  background-color: #10b981;
+}
+
+.statusIconPending {
+  background-color: #d1d5db;
+}
+
+.statusIconInner {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: white;
+}
+
+.statusText {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+  display: block;
+}
+
+.statusRight {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.statusDate {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.statusNote {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.statusLabel {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.infoContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.infoField {
+  background-color: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+}
+
+.infoText {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.infoSubtext {
+  font-size: 0.75rem;
+  color: #4b5563;
+  margin-top: 0.25rem;
+}
+
+.summaryContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rewardPoints {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.rewardIcon {
+  width: 1rem;
+  height: 1rem;
+  color: #F5A039;
+}
+
+.rewardText {
+  font-weight: 600;
+}
+
+.financialBreakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.financialRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.financialRowNegative {
+  color: #dc2626;
+}
+
+.financialTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.paymentDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.paymentSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.paymentSectionInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.paymentSectionInnerWithMargin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.paymentLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.paymentSubLabel {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.paymentAmount {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.paymentDivider {
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.payButton {
+  width: 100%;
+  background-color: #F5A039;
+  color: white;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+  margin-top: 1rem;
+
+  &:hover {
+    background-color: #e48109;
+  }
+}
+
+.payButtonIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.tabsContainer {
+  background-color: white;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+}
+
+.tabsHeader {
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+}
+
+.tabButton {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #4b5563;
+
+  &:hover {
+    color: #111827;
+  }
+}
+
+.tabButtonActive {
+  color: #F5A039;
+  border-bottom: 2px solid #F5A039;
+}
+
+.tabContent {
+  padding: 1.5rem;
+}
+
+.tabContentList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bookingItem {
+  background-color: white;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+  }
+}
+
+.bookingImageContainer {
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    width: 14rem;
+    flex-shrink: 0;
+  }
+}
+
+.bookingImage {
+  position: relative;
+  height: 12rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+
+  @media (min-width: 1024px) {
+    height: 10rem;
+  }
+}
+
+.allInclusiveBadge {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  background-color: #F5A039;
+  color: white;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.bookingDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bookingTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.bookingInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.bookingInfoIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.bookingDetailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.bookingDetailLabel {
+  color: #4b5563;
+}
+
+.bookingDetailValue {
+  color: #111827;
+  font-weight: 500;
+}
+
+.bookingQuantity {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.quantityText {
+  font-weight: 500;
+}
+
+.bookingPrice {
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    width: 12rem;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.priceText {
+  text-align: left;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+
+  @media (min-width: 1024px) {
+    text-align: right;
+  }
+}
+
+.priceActions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.addGuestButton {
+  width: 100%;
+  background-color: #F5A039;
+  color: white;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e48109;
+  }
+}
+
+.addGuestIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.guestsAdded {
+  font-size: 0.75rem;
+  color: #4b5563;
+  text-align: center;
+}
+
+.emptyTabContent {
+  text-align: center;
+  padding: 3rem 0;
+  color: #4b5563;
+}
+
+.emptyTabText {
+  font-size: 0.875rem;
+}
