@@ -1,26 +1,53 @@
-import React, { useMemo } from "react";
+import Image from "next/image";
+import React, { useMemo, useState } from "react";
+import { FALLBACK_MEDIA } from "./fallback-media";
 import { LOCAL_MEDIA, MediaItem } from "./local-media";
 
 interface StyledDivProps {
-  media?: MediaItem[];
+  media?: MediaItem[]; // IG / Local / Fallback media passed from parent
 }
 
 const ITEMS_PER_SLIDE = 5;
 
-const MediaRenderer: React.FC<{ item: MediaItem }> = ({ item }) => (
-  <div className="media-item">
-    {item.type === "image" ? (
-      <img src={item.url} alt={item.caption} />
-    ) : (
-      <video src={item.url} autoPlay loop muted playsInline />
-    )}
-  </div>
-);
+// Utility: get a fallback item
+const getFallback = (index: number) =>
+  FALLBACK_MEDIA[index % FALLBACK_MEDIA.length];
+
+const MediaRenderer: React.FC<{ item: MediaItem; index: number }> = ({
+  item,
+  index
+}) => {
+  const [src, setSrc] = useState(item.url);
+
+  const handleError = () => {
+    const fallbackItem = getFallback(index);
+    setSrc(fallbackItem.url);
+  };
+
+  return (
+    <div className="media-item">
+      {item.type === "image" ? (
+        <Image src={src} alt={item.caption} onError={handleError} height={100} width={100}/>
+        
+      ) : (
+        <video
+          src={src}
+          autoPlay
+          loop
+          muted
+          playsInline
+          onError={handleError}
+        />
+      )}
+    </div>
+  );
+};
 
 const DynamicMediaGrid: React.FC<{
   mediaItems: MediaItem[];
   unitWidth: string;
-}> = ({ mediaItems, unitWidth }) => {
+  startIndex: number;
+}> = ({ mediaItems, unitWidth, startIndex }) => {
   if (!mediaItems.length) return null;
 
   const [main, ...rest] = mediaItems;
@@ -29,12 +56,14 @@ const DynamicMediaGrid: React.FC<{
   return (
     <div className="carousel__slide" style={{ width: unitWidth }}>
       <div className="media-grid--main">
-        <div>{main && <MediaRenderer item={main} />}</div>
+        <div>
+          <MediaRenderer item={main} index={startIndex} />
+        </div>
 
         <div className="media-grid--nested">
           {smallItems.map((item, i) => (
             <div key={i}>
-              <MediaRenderer item={item} />
+              <MediaRenderer item={item} index={startIndex + i + 1} />
             </div>
           ))}
 
@@ -42,7 +71,7 @@ const DynamicMediaGrid: React.FC<{
             .fill(0)
             .map((_, i) => (
               <div key={i} className="media-placeholder">
-                Placeholder
+                Image unavailable
               </div>
             ))}
         </div>
@@ -51,14 +80,28 @@ const DynamicMediaGrid: React.FC<{
   );
 };
 
-const StyledDiv: React.FC<StyledDivProps> = ({ media = LOCAL_MEDIA }) => {
+// FIXED: Ig → Local → Unsplash fallback logic
+const StyledDiv: React.FC<StyledDivProps> = ({ media }) => {
+
+  let finalMedia: MediaItem[] = [];
+
+  if (media && media.length > 0) {
+    finalMedia = media;                   // IG Media
+  } else if (LOCAL_MEDIA && LOCAL_MEDIA.length > 0) {
+    finalMedia = LOCAL_MEDIA;             // Local Media
+  } else {
+    finalMedia = FALLBACK_MEDIA;          // Backup Fallback Media
+  }
+
+  console.log("Rendering media:", finalMedia);
+
   const slides = useMemo(() => {
     const result: MediaItem[][] = [];
-    for (let i = 0; i < media.length; i += ITEMS_PER_SLIDE) {
-      result.push(media.slice(i, i + ITEMS_PER_SLIDE));
+    for (let i = 0; i < finalMedia.length; i += ITEMS_PER_SLIDE) {
+      result.push(finalMedia.slice(i, i + ITEMS_PER_SLIDE));
     }
     return result;
-  }, [media]);
+  }, [finalMedia]);
 
   const totalSlideCount = slides.length * 2;
   const scrollAmount = `${slides.length * 10}%`;
@@ -82,6 +125,7 @@ const StyledDiv: React.FC<StyledDivProps> = ({ media = LOCAL_MEDIA }) => {
                 key={i}
                 mediaItems={slide}
                 unitWidth={`${100 / totalSlideCount}%`}
+                startIndex={i * ITEMS_PER_SLIDE}
               />
             ))}
           </div>

@@ -1,9 +1,9 @@
-export const FALLBACK_MEDIA = [
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80", // dirt trail
-  "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80", // ATV rider
-  "https://images.unsplash.com/photo-1496497243327-3e0b658d43c6?auto=format&fit=crop&w=1600&q=80", // mud terrain
-  "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1600&q=80", // motorbike jump
-  "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80", // forest trail
-  "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1600&q=80", // jeep off-road
-  "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1600&q=80"  // night ride
+import { MediaItem } from './local-media';
+export const FALLBACK_MEDIA: MediaItem[]= [
+ { id: 1, type: "video", url: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", caption: "Mud Run Action" },
+  { id: 2, type: "image", url: "https://picsum.photos/id/357/800/600", caption: "High Jump Course" },
+  { id: 3, type: "image", url: "https://picsum.photos/id/403/800/600", caption: "Event Check-In" },
+  { id: 4, type: "video", url: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", caption: "Night Truck Battle" },
+  { id: 5, type: "image", url: "https://picsum.photos/id/405/800/600", caption: "Rider Profile" },
 ];
+

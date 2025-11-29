@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 import StyledDiv from "./Styled-div";
 
@@ -48,10 +49,13 @@ export default function InstagramGallery() {
             className="social-link-hover center-inline"
           >
             <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-pink-500 rounded-lg flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="3" strokeWidth="2" />
-                <rect x="3" y="3" width="18" height="18" rx="5" strokeWidth="2" />
-              </svg>
+              <Image
+                src="/images/svg/instagram.svg"
+                alt="Instagram Icon"
+                width={20}
+                height={20}
+                className="text-white"
+              />
             </div>
             <span className="text-gray-700 font-medium">@aoapoffroad</span>
           </a>

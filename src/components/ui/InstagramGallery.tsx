@@ -1,6 +1,6 @@
 "use client";
-import React from 'react'
-import InstaGallery from './InstagramGallery/page';
+import InstaGallery from '@/components/common/InstagramGallery/page';
+import React from 'react';
 const InstagramGallery = () => {
   return (
     <div>

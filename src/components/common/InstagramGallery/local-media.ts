@@ -23,4 +23,5 @@ export const LOCAL_MEDIA: MediaItem[] = [
   { id: 13, type: "image", url: "https://picsum.photos/id/403/800/600", caption: "Water Splash" },
   { id: 14, type: "image", url: "https://picsum.photos/id/405/800/600", caption: "Buildings View" },
   { id: 15, type: "video", url: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", caption: "End of Day" }
+
 ];
