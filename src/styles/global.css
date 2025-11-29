@@ -1,0 +1,173 @@
+
+/* Star / confetti bounce used in page.tsx */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(10deg);
+  }
+}
+
+/* Utility class to apply the bounce animation */
+.animate-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* Generic carousel scroll keyframes.
+   The final translate value is read from the CSS custom property
+   --carousel-end (set inline from the component, e.g. "--carousel-end: -300%").
+   This keeps the keyframe in CSS while letting JS adjust the end position.
+*/
+@keyframes carousel-scroll {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  90% {
+    transform: translateX(var(--carousel-mid, -100%));
+    opacity: 1;
+  }
+  98% {
+    transform: translateX(var(--carousel-mid, -100%));
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+/* ---------- Carousel / Scroller Base ---------- */
+
+/* Track wrapper that holds the entire animated content.
+   Width and the animation property are intentionally set inline by JS
+   because they depend on runtime calculations (slide count, speed).
+*/
+.carousel__infinite-scroller {
+  display: flex;
+  height: 100%;
+  /* width and animation properties are set inline in the component */
+  /* Example inline: style={{ width: totalContentWidth, animation: `carousel-scroll ${animationDuration} linear infinite`, ["--carousel-mid"]: `-${scrollAmount}` }} */
+}
+
+/* Container around the track (keeps overflow handling centralized) */
+.carousel__infinite-scroller-container {
+  width: 100%;
+  height: 100%;
+  /* overflow is handled on parent in the component; keep this neutral */
+}
+
+/* Each slide inside the track. The component will set the exact width inline
+   (unitWidth) because it is calculated from the slide count and track width. */
+.carousel__slide {
+  flex-shrink: 0;
+  height: 100%;
+  /* width set inline: style={{ width: unitWidth }} */
+}
+
+/* ---------- Media Grid (one slide layout) ---------- */
+
+/* Main grid for a slide: left large + right 2x2 smaller */
+.media-grid--main {
+  display: grid;
+  gap: 0.5rem; /* moved from SLIDE_GAP constant */
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  width: 100%;
+  height: 100%;
+  padding: 1rem; /* original used p-4 (Tailwind) — keep a safe equivalent */
+  border-radius: 1rem; /* keep consistent with rounded-2xl */
+}
+
+/* Nested 2x2 grid on the right side of the slide */
+.media-grid--nested {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  height: 100%;
+  gap: 0.5rem; /* moved from SLIDE_GAP constant */
+}
+
+/* Media item container (the card holding image or video) */
+/* Many visual styles were applied via Tailwind classes in the component.
+   Only structural/common styles that were inline have been centralized here.
+*/
+.media-item {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem; /* rounded-xl */
+  transition: transform 0.3s, box-shadow 0.3s;
+  background-color: #111827; /* fallback for bg-gray-900 */
+  border: 2px solid rgba(255,255,255,0.05);
+}
+
+/* Hover scale & shadow — matches the original hover:scale & hover:shadow */
+.media-item:hover {
+  transform: scale(1.01);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Media content (img / video) style to keep object-fit behavior */
+.media-item > img,
+.media-item > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.media-item > img:hover {
+  transform: scale(1.05);
+}
+
+/* Placeholder cell when fewer than 4 small items are present */
+.media-placeholder {
+  background-color: #1f2937; /* gray-800 */
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af; /* gray-400 */
+  font-size: 0.875rem;
+}
+
+/* ---------- Utility / Small helpers ---------- */
+
+/* Social link transition helper (from page.tsx) */
+.social-link-hover {
+  transition: opacity 0.2s;
+}
+.social-link-hover:hover {
+  opacity: 0.8;
+}
+
+/* Small visual container helpers (to match some Tailwind combos that were used inline)
+   These are safe, general-purpose, and non-opinionated.
+*/
+.center-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Star absolute positions were kept inline in the JSX (top/left/animationDelay/color).
+   The .star style covers basic text sizing and pointer behavior.
+*/
+.star {
+  position: absolute;
+  font-size: 1rem; /* text-lg */
+  pointer-events: none; /* decorative */
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-bounce,
+  .carousel__infinite-scroller {
+    animation: none !important;
+    transition: none !important;
+  }
+}
