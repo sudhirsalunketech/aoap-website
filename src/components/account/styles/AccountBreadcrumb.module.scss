@@ -1,0 +1,45 @@
+.container {
+  background-color: transparent;
+}
+
+.inner {
+  padding: 1rem 0.5rem;
+
+  @media (min-width: 640px) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+.link {
+  font-size: 0.75rem;
+  color: #4b5563;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+
+  &:hover {
+    color: #F5A039;
+  }
+}
+
+.icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.separator {
+  color: #9ca3af;
+}
+
+.current {
+  color: #111827;
+  font-weight: 500;
+}
