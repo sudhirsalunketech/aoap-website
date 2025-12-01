@@ -8,8 +8,14 @@ export default function FoodSection() {
   const isMobile = useMobile();
   const foodImages = [
     { src: "/images/food-section-images/image-1.jpg", alt: "Salad Bar" },
-    { src: "/images/food-section-images/image-2.png", alt: "Grilled Chicken and Potatoes" },
-    { src: "/images/food-section-images/image-3.png", alt: "American Fast Food" },
+    {
+      src: "/images/food-section-images/image-2.png",
+      alt: "Grilled Chicken and Potatoes",
+    },
+    {
+      src: "/images/food-section-images/image-3.png",
+      alt: "American Fast Food",
+    },
     { src: "/images/food-section-images/image-4.png", alt: "Asian Dishes" },
     { src: "/images/food-section-images/image-5.png", alt: "Food Selection" },
   ];
@@ -25,7 +31,9 @@ export default function FoodSection() {
             Good Food, Good times!
           </h2>
           <p className="text-base md:text-sm text-gray-600 max-w-2xl leading-relaxed">
-            Because every adventure deserves great food. From hearty breakfasts to <br />Sunset Dinners, We&apos;ve Got You Covered.
+            Because every adventure deserves great food. From hearty breakfasts
+            to <br />
+            Sunset Dinners, We&apos;ve Got You Covered.
           </p>
         </div>
 
@@ -52,7 +60,7 @@ export default function FoodSection() {
         {/* CTA Button */}
         <div className="flex justify-center">
           <CTAButton
-            text="Explore Buffet Menu" 
+            text="Explore Buffet Menu"
             bgColor="#F5A039"
             textColor="#FFFFFF"
             iconSrc="/images/svg/car.svg"

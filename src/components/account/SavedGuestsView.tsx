@@ -1,4 +1,4 @@
-import type { Guest } from "../../types/accounts";
+import type { Guest } from "../../types/account";
 import Table, { type TableColumn } from "../common/Table";
 import styles from "./styles/SavedGuestsView.module.scss";
 
@@ -97,11 +97,7 @@ export default function SavedGuestsView() {
       </div>
 
       {/* Table */}
-      <Table
-        columns={columns}
-        data={mockGuests}
-        keyExtractor={(guest) => guest.srNo}
-      />
+      <Table columns={columns} data={mockGuests} />
     </div>
   );
 }

@@ -7,12 +7,14 @@ export default function ActiveBookingsView() {
       {/* Header */}
       <div className={styles.header}>
         <p className={styles.bookingId}>Booking ID: #2145638</p>
-        
+
         {/* Progress Indicator */}
         <div className={styles.progressIndicator}>
           <span className={styles.progressText}>Booking Confirmed</span>
           <div className={styles.progressDivider}></div>
-          <span className={styles.progressTextSecondary}>Balance Payment Completed</span>
+          <span className={styles.progressTextSecondary}>
+            Balance Payment Completed
+          </span>
         </div>
       </div>
 
@@ -62,29 +64,38 @@ export default function ActiveBookingsView() {
           <div className={styles.bookingInfoColumn}>
             <div className={styles.bookingInfo}>
               <h4 className={styles.bookingTitle}>
-                Trackside Bunk House, Blue Duplex D Cabin - D3, Polaris RZR 4-Seater
+                Trackside Bunk House, Blue Duplex D Cabin - D3, Polaris RZR
+                4-Seater
               </h4>
               <p className={styles.bookingDuration}>3 NIGHTS 4 DAYS</p>
               <div className={styles.checkInOut}>
                 <div className={styles.checkInOutItem}>
                   <p className={styles.checkInOutLabel}>Check-in</p>
-                  <p className={styles.checkInOutValue}>Fri, Nov 7, 2025 | 4:00 PM</p>
+                  <p className={styles.checkInOutValue}>
+                    Fri, Nov 7, 2025 | 4:00 PM
+                  </p>
                 </div>
                 <div className={styles.checkInOutItem}>
                   <p className={styles.checkInOutLabel}>Check-out</p>
-                  <p className={styles.checkInOutValue}>Tue, Nov 10, 2025 | 11:00 AM</p>
+                  <p className={styles.checkInOutValue}>
+                    Tue, Nov 10, 2025 | 11:00 AM
+                  </p>
                 </div>
               </div>
-              
+
               {/* What's Included */}
               <div className={styles.includedSection}>
                 <p className={styles.includedTitle}>What&apos;s included?</p>
                 <div className={styles.includedTags}>
-                  {["Food & Beverage", "Accomodation", "All Activities", "Transportation", "Adventure Planner", "24 hours Support"].map((item, index) => (
-                    <span
-                      key={index}
-                      className={styles.includedTag}
-                    >
+                  {[
+                    "Food & Beverage",
+                    "Accomodation",
+                    "All Activities",
+                    "Transportation",
+                    "Adventure Planner",
+                    "24 hours Support",
+                  ].map((item, index) => (
+                    <span key={index} className={styles.includedTag}>
                       {item}
                     </span>
                   ))}
@@ -104,8 +115,10 @@ export default function ActiveBookingsView() {
                     <p className={styles.paymentAmount}>$5,000.00</p>
                   </div>
                 </div>
-                
-                <div className={`${styles.paymentSection} ${styles.paymentDivider}`}>
+
+                <div
+                  className={`${styles.paymentSection} ${styles.paymentDivider}`}
+                >
                   <h4 className={styles.paymentTitle}>Balance to be paid</h4>
                   <div className={styles.paymentDetailsWithMargin}>
                     <p className={styles.paymentLabel}>Balance Amount</p>
@@ -113,8 +126,18 @@ export default function ActiveBookingsView() {
                   </div>
                   <button className={styles.payButton}>
                     Pay Balance Due
-                    <svg className={styles.payButtonIcon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    <svg
+                      className={styles.payButtonIcon}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -128,8 +151,18 @@ export default function ActiveBookingsView() {
       <div className={styles.footer}>
         <button className={styles.viewButton}>
           View Booking Details
-          <svg className={styles.viewButtonIcon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          <svg
+            className={styles.viewButtonIcon}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 5l7 7-7 7"
+            />
           </svg>
         </button>
       </div>

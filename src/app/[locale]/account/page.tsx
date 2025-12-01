@@ -11,11 +11,11 @@ import { createNavItems } from "@/components/account/navItems";
 import OverviewView from "@/components/account/OverviewView";
 import SavedGuestsView from "@/components/account/SavedGuestsView";
 import SendUpdateRequestView from "@/components/account/SendUpdateRequestView";
-import type { NavItem } from "@/types/accounts";
 import YourDetailsView from "@/components/account/YourDetailsView";
 import EditIcon from "@/components/icons/EditIcon";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
+import type { NavItem } from "@/types/account";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import styles from "./page.module.scss";
@@ -38,7 +38,7 @@ export default function AccountPage() {
     bgColor: BRAND_ORANGE,
   };
 
-  const NavItems = createNavItems(activeSection, activeSubSection);
+  const NavItems = createNavItems(activeSection);
 
   const handleNavItemClick = (item: NavItem) => {
     // Reset booking details view when navigating
@@ -85,17 +85,11 @@ export default function AccountPage() {
 
     switch (activeSection) {
       case "Overview":
-        return (
-          <AccountHeader
-            title={t("helloAdrian")}
-            subtitle={t("nextAdventureSubtitle")}
-          />
-        );
+        return <AccountHeader title={"Overview"} />;
       case "Your Details":
         return (
           <AccountHeader
             title={t("yourDetails")}
-            subtitle={t("yourDetailsSubtitle")}
             actionButton={
               !isEditingDetails && (
                 <button

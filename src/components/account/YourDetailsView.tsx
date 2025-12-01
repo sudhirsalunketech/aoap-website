@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { UserData } from "../../types/accounts";
+import type { UserData } from "../../types/account";
 import styles from "./styles/YourDetailsView.module.scss";
 
 interface YourDetailsViewProps {
@@ -22,7 +22,10 @@ const defaultUserData: UserData = {
   rewardPoints: 34900,
 };
 
-export default function YourDetailsView({ isEditing, setIsEditing }: YourDetailsViewProps) {
+export default function YourDetailsView({
+  isEditing,
+  setIsEditing,
+}: YourDetailsViewProps) {
   const [formData, setFormData] = useState<UserData>(defaultUserData);
 
   const handleInputChange = (field: keyof UserData, value: string) => {
@@ -56,15 +59,23 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
                 className="w-full h-full object-cover"
               />
             ) : (
-              <svg className={styles.profileImageIcon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              <svg
+                className={styles.profileImageIcon}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                />
               </svg>
             )}
           </div>
           {isEditing && (
-            <button className={styles.changePhotoButton}>
-              Change Photo
-            </button>
+            <button className={styles.changePhotoButton}>Change Photo</button>
           )}
         </div>
       </div>
@@ -76,15 +87,23 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
           <div className={styles.rewardItem}>
             <p className={styles.rewardLabel}>Reward Level</p>
             <div className={styles.rewardLevel}>
-              <span className={styles.rewardLevelText}>{formData.rewardLevel}</span>
-              <svg className={styles.rewardLevelIcon} fill="currentColor" viewBox="0 0 24 24">
+              <span className={styles.rewardLevelText}>
+                {formData.rewardLevel}
+              </span>
+              <svg
+                className={styles.rewardLevelIcon}
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
             </div>
           </div>
           <div className={styles.rewardItem}>
             <p className={styles.rewardLabel}>Reward Points</p>
-            <p className={styles.rewardPoints}>{formData.rewardPoints.toLocaleString()}</p>
+            <p className={styles.rewardPoints}>
+              {formData.rewardPoints.toLocaleString()}
+            </p>
           </div>
         </div>
       </div>
@@ -96,14 +115,14 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
           {/* First Name & Last Name */}
           <div className={styles.formGrid}>
             <div className={styles.formField}>
-              <label className={styles.label}>
-                First Name
-              </label>
+              <label className={styles.label}>First Name</label>
               {isEditing ? (
                 <input
                   type="text"
                   value={formData.firstName}
-                  onChange={(e) => handleInputChange("firstName", e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("firstName", e.target.value)
+                  }
                   className={styles.input}
                 />
               ) : (
@@ -111,14 +130,14 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
               )}
             </div>
             <div className={styles.formField}>
-              <label className={styles.label}>
-                Last Name
-              </label>
+              <label className={styles.label}>Last Name</label>
               {isEditing ? (
                 <input
                   type="text"
                   value={formData.lastName}
-                  onChange={(e) => handleInputChange("lastName", e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("lastName", e.target.value)
+                  }
                   className={styles.input}
                 />
               ) : (
@@ -129,9 +148,7 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
 
           {/* Email */}
           <div className={styles.formField}>
-            <label className={styles.label}>
-              Email Address
-            </label>
+            <label className={styles.label}>Email Address</label>
             {isEditing ? (
               <input
                 type="email"
@@ -146,9 +163,7 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
 
           {/* Mobile */}
           <div className={styles.formField}>
-            <label className={styles.label}>
-              Mobile Number
-            </label>
+            <label className={styles.label}>Mobile Number</label>
             {isEditing ? (
               <input
                 type="tel"
@@ -164,9 +179,7 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
           {/* Gender & Date of Birth */}
           <div className={styles.formGrid}>
             <div className={styles.formField}>
-              <label className={styles.label}>
-                Gender
-              </label>
+              <label className={styles.label}>Gender</label>
               {isEditing ? (
                 <select
                   value={formData.gender}
@@ -179,14 +192,16 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
                 </select>
               ) : (
                 <p className={styles.displayText}>
-                  {formData.gender === "MALE" ? "Male" : formData.gender === "FEMALE" ? "Female" : "Other"}
+                  {formData.gender === "MALE"
+                    ? "Male"
+                    : formData.gender === "FEMALE"
+                      ? "Female"
+                      : "Other"}
                 </p>
               )}
             </div>
             <div className={styles.formField}>
-              <label className={styles.label}>
-                Date of Birth
-              </label>
+              <label className={styles.label}>Date of Birth</label>
               {isEditing ? (
                 <input
                   type="date"
@@ -197,7 +212,13 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
                 />
               ) : (
                 <p className={styles.displayText}>
-                  {formData.dob ? new Date(formData.dob).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : "Not set"}
+                  {formData.dob
+                    ? new Date(formData.dob).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })
+                    : "Not set"}
                 </p>
               )}
             </div>
@@ -206,16 +227,10 @@ export default function YourDetailsView({ isEditing, setIsEditing }: YourDetails
           {/* Action Buttons */}
           {isEditing && (
             <div className={styles.actionButtons}>
-              <button
-                onClick={handleSave}
-                className={styles.saveButton}
-              >
+              <button onClick={handleSave} className={styles.saveButton}>
                 Save Changes
               </button>
-              <button
-                onClick={handleCancel}
-                className={styles.cancelButton}
-              >
+              <button onClick={handleCancel} className={styles.cancelButton}>
                 Cancel
               </button>
             </div>

@@ -240,9 +240,7 @@ export default function Footer() {
           <div
             className={`space-y-3 max-w-sm ${isMobile ? "mx-auto text-center" : ""}`}
           >
-            <div
-              className={`relative ${isMobile ? "mx-auto" : ""}`}
-            >
+            <div className={`relative ${isMobile ? "mx-auto" : ""}`}>
               <Logo variant="light" width={100} height={32} />
             </div>
             <p

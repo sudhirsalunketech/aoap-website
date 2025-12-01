@@ -122,7 +122,7 @@ export default function BookingCalendar({
     <div className={styles.container} ref={calendarRef}>
       {/* Compact Date Display - Clickable */}
       <div
-        onClick={() => isOpen ? setIsOpen(false) : handleCalendarOpen()}
+        onClick={() => (isOpen ? setIsOpen(false) : handleCalendarOpen())}
         className={`${styles.dateDisplay} ${isMobile ? styles.mobile : ""}`}
       >
         <svg

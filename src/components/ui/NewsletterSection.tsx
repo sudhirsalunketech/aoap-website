@@ -170,7 +170,7 @@ function NewsletterBox() {
 
 export default function NewsletterSection() {
   return (
-    <section 
+    <section
       className="relative w-full overflow-visible py-24 pb-0"
       style={{
         backgroundImage: "url('/images/adventure-bg-image.jpg')",
