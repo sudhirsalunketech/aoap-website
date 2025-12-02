@@ -4,21 +4,9 @@ import Checkbox from "@/components/common/form-fields/Checkbox";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
 import WhiteHeader from "@/components/common/WhiteHeader";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
-import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import Footer from "@/components/ui/Footer";
+import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
-import NewsletterSection from "@/components/ui/NewsletterSection";
-import { useMobile } from "@/hooks/useMobile";
-import { Link, useRouter } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { useRouter } from "@/i18n/navigation";
 import { format, parseISO } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -36,16 +24,17 @@ type CartItem = {
 function ListingsPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const isMobile = useMobile();
   const t = useTranslations("Listings");
-  const locale = useLocale();
 
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [guestCount, setGuestCount] = useState(16); // Default guest count
+  const [guestCount] = useState(16); // Default guest count
   const [showAllInclusive, setShowAllInclusive] = useState(false);
+  const [adults, setAdults] = useState(14);
+  const [children, setChildren] = useState(2);
+  const [pets, setPets] = useState(0);
 
   // Initialize date range from query params
   useEffect(() => {
@@ -54,11 +43,96 @@ function ListingsPageContent() {
         const from = parseISO(checkIn);
         const to = parseISO(checkOut);
         setDateRange({ from, to });
-      } catch (e) {
+      } catch {
         // Invalid dates, keep undefined
       }
     }
   }, [checkIn, checkOut]);
+
+  // Update URL params and call API when dates change
+  const handleDateRangeChange = (newDateRange: DateRange | undefined) => {
+    setDateRange(newDateRange);
+    if (newDateRange?.from && newDateRange?.to) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("checkIn", newDateRange.from.toISOString().split("T")[0]);
+      params.set("checkOut", newDateRange.to.toISOString().split("T")[0]);
+      router.push(`/listings?${params.toString()}`, { scroll: false });
+      // Call API to update listings
+      fetchListings({
+        checkIn: newDateRange.from.toISOString().split("T")[0],
+        checkOut: newDateRange.to.toISOString().split("T")[0],
+        adults,
+        children,
+        pets,
+      });
+    }
+  };
+
+  // Update and call API when guest counts change
+  const handleAdultsChange = (count: number) => {
+    setAdults(count);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("adults", count.toString());
+    router.push(`/listings?${params.toString()}`, { scroll: false });
+    fetchListings({
+      checkIn: checkIn || undefined,
+      checkOut: checkOut || undefined,
+      adults: count,
+      children,
+      pets,
+    });
+  };
+
+  const handleChildrenChange = (count: number) => {
+    setChildren(count);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("children", count.toString());
+    router.push(`/listings?${params.toString()}`, { scroll: false });
+    fetchListings({
+      checkIn: checkIn || undefined,
+      checkOut: checkOut || undefined,
+      adults,
+      children: count,
+      pets,
+    });
+  };
+
+  const handlePetsChange = (count: number) => {
+    setPets(count);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("pets", count.toString());
+    router.push(`/listings?${params.toString()}`, { scroll: false });
+    fetchListings({
+      checkIn: checkIn || undefined,
+      checkOut: checkOut || undefined,
+      adults,
+      children,
+      pets: count,
+    });
+  };
+
+  // API call function to fetch listings
+  const fetchListings = async (params: {
+    checkIn?: string;
+    checkOut?: string;
+    adults: number;
+    children: number;
+    pets: number;
+  }) => {
+    try {
+      // TODO: Replace with actual API endpoint
+      // const response = await fetch(`/api/listings?${new URLSearchParams(params)}`);
+      // const data = await response.json();
+      // setListings(data);
+      console.log("Fetching listings with params:", params);
+      // TODO: Replace with actual API endpoint
+      // const response = await fetch(`/api/listings?${new URLSearchParams(params)}`);
+      // const data = await response.json();
+      // setListings(data);
+    } catch (error) {
+      console.error("Error fetching listings:", error);
+    }
+  };
 
   // Calculate nights
   let nights = 3; // Default
@@ -68,7 +142,7 @@ function ListingsPageContent() {
       const end = parseISO(checkOut);
       const diffTime = Math.abs(end.getTime() - start.getTime());
       nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    } catch (e) {
+    } catch {
       // Keep default
     }
   }
@@ -241,6 +315,14 @@ function ListingsPageContent() {
         checkOut={checkOut}
         guestCount={guestCount}
         nights={nights}
+        dateRange={dateRange}
+        adults={adults}
+        childrenCount={children}
+        pets={pets}
+        onDateRangeChange={handleDateRangeChange}
+        onAdultsChange={handleAdultsChange}
+        onChildrenChange={handleChildrenChange}
+        onPetsChange={handlePetsChange}
       />
       {/* Main Content - 70-30 Split Layout */}
       <main className="relative w-full">

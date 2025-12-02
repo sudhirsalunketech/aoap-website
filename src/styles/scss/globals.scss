@@ -1018,6 +1018,62 @@ a {
   -webkit-backdrop-filter: blur(4px);
 }
 
+// Guest Selector Styles
+.guest-selector-title {
+  color: #000;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold; // 600
+  line-height: normal;
+}
+
+.guest-selector-label {
+  color: #000;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: $font-weight-regular; // 400
+  line-height: normal;
+}
+
+.guest-selector-count {
+  color: #000;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: $font-weight-regular; // 400
+  line-height: normal;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.guest-selector-button {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: $brand-black;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.guest-selector-row {
+  padding: 0.5rem 0;
+}
+
 .bg-brand-orange {
   background-color: $brand-orange;
 }
