@@ -1,14 +1,21 @@
 "use client";
 
 import Checkbox from "@/components/common/form-fields/Checkbox";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
+import NoRecordsFound from "@/components/common/NoRecordsFound";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
 import WhiteHeader from "@/components/common/WhiteHeader";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
 import { useRouter } from "@/i18n/navigation";
+import {
+  fetchBulkProductPricing,
+  mapApiResponseToProductPricing,
+  ProductPricing,
+} from "@/lib/api/catalogs";
 import { format, parseISO } from "date-fns";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
@@ -35,6 +42,9 @@ function ListingsPageContent() {
   const [adults, setAdults] = useState(14);
   const [children, setChildren] = useState(2);
   const [pets, setPets] = useState(0);
+  const [listings, setListings] = useState<ProductPricing[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   // Initialize date range from query params
   useEffect(() => {
@@ -119,20 +129,61 @@ function ListingsPageContent() {
     children: number;
     pets: number;
   }) => {
+    if (!params.checkIn || !params.checkOut) {
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+
     try {
-      // TODO: Replace with actual API endpoint
-      // const response = await fetch(`/api/listings?${new URLSearchParams(params)}`);
-      // const data = await response.json();
-      // setListings(data);
-      console.log("Fetching listings with params:", params);
-      // TODO: Replace with actual API endpoint
-      // const response = await fetch(`/api/listings?${new URLSearchParams(params)}`);
-      // const data = await response.json();
-      // setListings(data);
-    } catch (error) {
-      console.error("Error fetching listings:", error);
+      const numberOfGuests = params.adults + params.children + params.pets;
+      const response = await fetchBulkProductPricing({
+        startDate: params.checkIn,
+        endDate: params.checkOut,
+        numberOfGuests,
+        page: 1,
+        limit: 10,
+      });
+
+      // Map API response to ProductPricing format
+      const mappedListings = (response.data || []).map(
+        mapApiResponseToProductPricing
+      );
+      setListings(mappedListings);
+    } catch (err) {
+      console.error("Error fetching listings:", err);
+      setError("Failed to load listings. Please try again.");
+      setListings([]);
+    } finally {
+      setLoading(false);
     }
   };
+
+  // Fetch listings on mount and when params change
+  useEffect(() => {
+    const adultsParam = searchParams.get("adults");
+    const childrenParam = searchParams.get("children");
+    const petsParam = searchParams.get("pets");
+
+    if (adultsParam) setAdults(parseInt(adultsParam, 10));
+    if (childrenParam) setChildren(parseInt(childrenParam, 10));
+    if (petsParam) setPets(parseInt(petsParam, 10));
+
+    if (checkIn && checkOut) {
+      fetchListings({
+        checkIn,
+        checkOut,
+        adults: adultsParam ? parseInt(adultsParam, 10) : adults,
+        children: childrenParam ? parseInt(childrenParam, 10) : children,
+        pets: petsParam ? parseInt(petsParam, 10) : pets,
+      });
+    } else {
+      setLoading(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkIn, checkOut, searchParams]);
 
   // Calculate nights
   let nights = 3; // Default
@@ -175,110 +226,6 @@ function ListingsPageContent() {
   const totalCapacity = cart.reduce((sum, item) => sum + item.capacity, 0);
   const remainingGuests = Math.max(0, guestCount - totalCapacity);
   const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
-
-  // Sample listing data - replace with real data later
-  const listings = [
-    {
-      id: 1,
-      title: "Blue Duplex D Cabins",
-      images: [
-        "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
-        "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg", // Add more images for slider
-      ],
-      rating: 4.9,
-      reviews: 32,
-      capacity: 4,
-      description:
-        "Discover the perfect blend of relaxation and convenience in our Blue Duplex Cabins. Ideal for families or groups, each unit offers a...",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 20,
-      tags: ["POPULAR", "GUEST'S FAVOURITE"],
-      allInclusive: true,
-    },
-    {
-      id: 2,
-      title: "Trackside Cabin A7 (Accessible)",
-      images: [
-        "/images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
-        "/images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
-      ],
-      rating: 4.8,
-      reviews: 24,
-      capacity: 2,
-      description:
-        "Accessible cabin with modern amenities, located trackside for easy access to all activities.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 5,
-      tags: [],
-      allInclusive: true,
-    },
-    {
-      id: 3,
-      title: "Trackside Bunk House",
-      images: [
-        "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-        "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-      ],
-      rating: 4.7,
-      reviews: 18,
-      capacity: 12,
-      description:
-        "Cabin A1 is a bunkhouse with 6 bunk beds: twin mattresses on top, full size on the bottom. This cabin does not have a private restro...",
-      features: "6 Bunkbeds • 2 Bedrooms • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 1,
-      tags: ["POPULAR"],
-      allInclusive: true,
-    },
-    {
-      id: 4,
-      title: "Modern Cabin Suite",
-      images: [
-        "/images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
-        "/images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
-      ],
-      rating: 4.9,
-      reviews: 45,
-      capacity: 4,
-      description:
-        "Contemporary design meets outdoor adventure in this fully-equipped modern cabin suite.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 15,
-      tags: ["GUEST'S FAVOURITE"],
-      allInclusive: true,
-    },
-    {
-      id: 5,
-      title: "Riverside Cabin",
-      images: [
-        "/images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
-        "/images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
-      ],
-      rating: 4.6,
-      reviews: 28,
-      capacity: 2,
-      description:
-        "Peaceful riverside location with stunning views and easy access to water activities.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 8,
-      tags: [],
-      allInclusive: true,
-    },
-  ];
 
   const whatsIncluded = [
     {
@@ -346,7 +293,12 @@ function ListingsPageContent() {
               {/* Search Results Header */}
               <div className="flex items-center gap-4 justify-between mb-4">
                 <p className="mb-0 text-search-results">
-                  Search results for <span>16 guests, 3 nights</span>
+                  Search results for{" "}
+                  <span>
+                    {adults + children + pets} guest
+                    {adults + children + pets !== 1 ? "s" : ""}, {nights}{" "}
+                    {nights === 1 ? "night" : "nights"}
+                  </span>
                 </p>
                 <Checkbox
                   checked={showAllInclusive}
@@ -357,16 +309,42 @@ function ListingsPageContent() {
               </div>
 
               {/* Listings Container */}
-              <div className="space-y-6">
-                {listings.map((listing) => (
-                  <ListingCard
-                    key={listing.id}
-                    {...listing}
-                    nights={nights}
-                    onBookNow={() => handleBookNow(listing)}
-                  />
-                ))}
-              </div>
+              {loading ? (
+                <LoadingSpinner message="Loading listings..." />
+              ) : error ? (
+                <div className="py-12 text-center">
+                  <p className="text-red-600 mb-4">{error}</p>
+                  <button
+                    onClick={() => {
+                      if (checkIn && checkOut) {
+                        fetchListings({
+                          checkIn,
+                          checkOut,
+                          adults,
+                          children,
+                          pets,
+                        });
+                      }
+                    }}
+                    className="px-4 py-2 bg-[#F5A039] text-white rounded-lg hover:opacity-90 transition-opacity"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : listings.length === 0 ? (
+                <NoRecordsFound message="No listings found for your search criteria" />
+              ) : (
+                <div className="space-y-6">
+                  {listings.map((listing) => (
+                    <ListingCard
+                      key={listing.id}
+                      {...listing}
+                      nights={nights}
+                      onBookNow={() => handleBookNow(listing)}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
