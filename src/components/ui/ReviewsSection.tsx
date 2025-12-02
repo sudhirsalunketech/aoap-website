@@ -99,7 +99,11 @@ export default function ReviewsSection() {
           {/* Left column */}
           <div className="flex flex-col items-start gap-10 lg:gap-30">
             {left.map((r, index) => (
-              <ReviewCard key={r.id} review={r} align={index === 2 ? "center-left" : "left"} />
+              <ReviewCard
+                key={r.id}
+                review={r}
+                align={index === 2 ? "center-left" : "left"}
+              />
             ))}
           </div>
 
@@ -111,15 +115,26 @@ export default function ReviewsSection() {
               Happy Adventures!
             </h2>
             <p className="max-w-[380px] text-sm sm:text-base text-gray-500 leading-relaxed mb-8">
-              Every adventure tells a story — and our guests tell the best ones. From first-time explorers to
-              returning adventurers, hear what people love most about their all-inclusive escape at America{"'"}s
+              Every adventure tells a story — and our guests tell the best ones.
+              From first-time explorers to returning adventurers, hear what
+              people love most about their all-inclusive escape at America{"'"}s
               Outdoor Adventure Park.
             </p>
             <button className="group flex items-center gap-4 rounded-full bg-[#F7A840] px-7 py-3 text-sm font-semibold text-white shadow-[0_15px_45px_rgba(247,168,64,0.35)] transition-transform hover:-translate-y-0.5">
               <span>Load More Reviews</span>
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#F7A840]">
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M3 16h18l-2 4H5l-2-4Z" strokeLinecap="round" strokeLinejoin="round" />
+                <svg
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path
+                    d="M3 16h18l-2 4H5l-2-4Z"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                   <circle cx="7" cy="20" r="1.2" />
                   <circle cx="17" cy="20" r="1.2" />
                 </svg>
@@ -130,14 +145,18 @@ export default function ReviewsSection() {
           {/* Right column */}
           <div className="flex flex-col items-end gap-12 lg:gap-30 lg:pt-30">
             {right.map((r, index) => (
-              <ReviewCard key={r.id} review={r} align={index === 2 ? "center-right" : "right"} />
+              <ReviewCard
+                key={r.id}
+                review={r}
+                align={index === 2 ? "center-right" : "right"}
+              />
             ))}
           </div>
         </div>
       </div>
 
       <style jsx>{`
-        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+        @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
       `}</style>
     </section>
   );
@@ -162,17 +181,19 @@ function ReviewCard({
     align === "left"
       ? "self-start mr-auto ml-4 lg:ml-8"
       : align === "right"
-      ? "self-end ml-auto"
-      : align === "center-left"
-      ? "self-start mr-auto ml-12 lg:ml-16"
-      : align === "center-right"
-      ? "self-end ml-auto mr-24 lg:mr-32"
-      : "self-center mx-auto";
+        ? "self-end ml-auto"
+        : align === "center-left"
+          ? "self-start mr-auto ml-12 lg:ml-16"
+          : align === "center-right"
+            ? "self-end ml-auto mr-24 lg:mr-32"
+            : "self-center mx-auto";
 
   return (
     <div className={`relative w-full max-w-[286px] ${alignmentClasses}`}>
       {/* Base card */}
-      <div className={`${cardBg} relative rounded-[12px] pt-30 pb-6 px-5 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)] overflow-hidden`}>
+      <div
+        className={`${cardBg} relative rounded-[12px] pt-30 pb-6 px-5 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)] overflow-hidden`}
+      >
         <svg
           className="absolute inset-0 h-full w-full opacity-20 pointer-events-none"
           preserveAspectRatio="none"
@@ -180,7 +201,12 @@ function ReviewCard({
           style={{ transform: "rotate(8deg)" }}
         >
           <defs>
-            <pattern id={`wave-${review.id}`} width="20" height="20" patternUnits="userSpaceOnUse">
+            <pattern
+              id={`wave-${review.id}`}
+              width="20"
+              height="20"
+              patternUnits="userSpaceOnUse"
+            >
               <path
                 d="M0 12 Q5 4 10 12 T20 12"
                 stroke="#FFFFFF"
@@ -194,7 +220,9 @@ function ReviewCard({
         </svg>
 
         <div className="relative z-10">
-          <p className="text-sm font-medium leading-relaxed mb-2 opacity-95">{review.headline}</p>
+          <p className="text-sm font-medium leading-relaxed mb-2 opacity-95">
+            {review.headline}
+          </p>
           <p className="text-xs text-white/75 mb-4">{review.placeholder}</p>
           <div className="pt-2">
             <CTAButton
@@ -232,15 +260,22 @@ function ReviewCard({
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-400 to-gray-500">
-                <span className="text-white text-sm opacity-70">Profile Image</span>
+                <span className="text-white text-sm opacity-70">
+                  Profile Image
+                </span>
               </div>
             )}
           </div>
-          <h4 className="mt-4 text-center text-2xl text-[#1F1F1F]" style={{ fontFamily: "'Great Vibes', cursive" }}>
+          <h4
+            className="mt-4 text-center text-2xl text-[#1F1F1F]"
+            style={{ fontFamily: "'Great Vibes', cursive" }}
+          >
             {review.name}
           </h4>
           <div className="mt-2 flex justify-center">
-            <span className={`${badgeClasses} text-xs font-semibold rounded-full px-4 py-1`}>
+            <span
+              className={`${badgeClasses} text-xs font-semibold rounded-full px-4 py-1`}
+            >
               {review.date}
             </span>
           </div>

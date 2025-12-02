@@ -49,10 +49,7 @@ export default function WhatsIncludedSection({
           </div>
           <div className="whats-included-section__grid">
             {items.map((item, index) => (
-              <div
-                key={index}
-                className="whats-included-section__card"
-              >
+              <div key={index} className="whats-included-section__card">
                 <div className="whats-included-section__card-image">
                   <Image
                     src={item.image}
@@ -72,4 +69,3 @@ export default function WhatsIncludedSection({
     </div>
   );
 }
-

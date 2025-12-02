@@ -76,7 +76,7 @@ export default function NavMegaMenu({
     if (isOpen) {
       // Save current scroll position
       scrollPositionRef.current = window.scrollY;
-      
+
       // Prevent body scroll when dropdown is open
       document.body.style.overflow = "hidden";
       // Prevent scrolling on touch devices while preserving scroll position
@@ -90,11 +90,11 @@ export default function NavMegaMenu({
       document.body.style.position = "";
       document.body.style.top = "";
       document.body.style.width = "";
-      
+
       // Restore scroll position
       window.scrollTo(0, scrollY);
     }
-    
+
     return () => {
       // Cleanup: restore body styles on unmount
       document.body.style.overflow = "";
@@ -171,41 +171,22 @@ export default function NavMegaMenu({
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={(e) => e.stopPropagation()}
           >
-          {/* Grid container: removed inner padding and made children stretch */}
-          <div
-            className={`mx-auto w-full max-w-full border-br-3xl border-bl-3xl grid gap-4 p-0 min-h-[360px] items-stretch bg-[#FAF6EE] ${
-              !feature && cards && (cards.length === 5 || (cards.length === 4 && simpleList))
-                ? "grid-cols-[2.8fr_1fr]" 
-                : "grid-cols-[1.4fr_1.4fr_1fr]"
-            }`}
-          >
-            {!feature && cards && (cards.length === 5 || (cards.length === 4 && simpleList)) ? (
-              <>
-                {cards.length === 5 ? (
-                  <div className="grid gap-3 h-full content-start auto-rows-fr grid-cols-5 py-3">
-                    {cards.map((card) => (
-                      <a
-                        key={card.title}
-                        href="#"
-                        className="group relative overflow-hidden rounded-2xl h-full min-h-[160px]"
-                      >
-                        <Image
-                          src={card.image}
-                          alt={card.title}
-                          fill
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          sizes="300px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                        <span className="absolute bottom-3 left-3 text-sm font-medium text-white">
-                          {card.title}
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex gap-3 h-full py-3">
-                    <div className="grid gap-3 h-full content-start auto-rows-fr grid-cols-4 flex-1">
+            {/* Grid container: removed inner padding and made children stretch */}
+            <div
+              className={`mx-auto w-full max-w-full border-br-3xl border-bl-3xl grid gap-4 p-0 min-h-[360px] items-stretch bg-[#FAF6EE] ${
+                !feature &&
+                cards &&
+                (cards.length === 5 || (cards.length === 4 && simpleList))
+                  ? "grid-cols-[2.8fr_1fr]"
+                  : "grid-cols-[1.4fr_1.4fr_1fr]"
+              }`}
+            >
+              {!feature &&
+              cards &&
+              (cards.length === 5 || (cards.length === 4 && simpleList)) ? (
+                <>
+                  {cards.length === 5 ? (
+                    <div className="grid gap-3 h-full content-start auto-rows-fr grid-cols-5 py-3">
                       {cards.map((card) => (
                         <a
                           key={card.title}
@@ -226,298 +207,325 @@ export default function NavMegaMenu({
                         </a>
                       ))}
                     </div>
-
-                    {/* FAQ / simple list column: use full height and remove vertical inner gaps */}
-                    {simpleList && (
-                      <div className="flex flex-col bg-white rounded-3xl px-6 py-0 min-w-[240px] h-full">
-                        <ul className="flex-1 overflow-auto">
-                          {simpleList.map((item, index) => (
-                            <li key={item.label || index}>
-                              <a
-                                href={item.href ?? "#"}
-                                className="flex items-center justify-between py-3 text-sm font-medium text-gray-900 hover:text-[#F5A039] transition-colors border-b border-gray-200 last:border-b-0"
-                              >
-                                <span>{item.label}</span>
-                                <svg
-                                  className="w-4 h-4 shrink-0 text-gray-400"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  viewBox="0 0 24 24"
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M9 5l7 7-7 7"
-                                  />
-                                </svg>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Links + contact column: made h-full and removed extra vertical padding */}
-                <div className="flex flex-col justify-between  border-bottom-right-radius-3xl bg-[#F1EDE6] px-6 py-2 h-full">
-                  {linksColumn && (
-                    <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
-                      {linksColumn.map((item) => 
-                        item.label === "FAQs" ? (
-                          <FAQSection key={item.label} />
-                        ) : (
-                          <li key={item.label}>
-                            <a
-                              href={item.href ?? "#"}
-                              className="transition-colors hover:text-[#F5A039]"
-                            >
-                              {item.label}
-                            </a>
-                          </li>
-                        )
-                      )}
-                    </ul>
-                  )}
-
-                  {contact && (
-                    <div className="mt-auto space-y-3 text-sm text-gray-600 py-4">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5E1C9]">
-                        <svg
-                          className="h-5 w-5 text-[#F5A039]"
-                          fill="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
-                        </svg>
-                      </span>
-                      <div>
-                        <p className="font-medium text-gray-900">
-                          {contact.question}
-                        </p>
-                        <a
-                          href={`tel:${contact.phone}`}
-                          className="mt-1 flex items-center gap-2 font-semibold text-gray-900"
-                        >
-                          <svg
-                            className="h-4 w-4"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
+                  ) : (
+                    <div className="flex gap-3 h-full py-3">
+                      <div className="grid gap-3 h-full content-start auto-rows-fr grid-cols-4 flex-1">
+                        {cards.map((card) => (
+                          <a
+                            key={card.title}
+                            href="#"
+                            className="group relative overflow-hidden rounded-2xl h-full min-h-[160px]"
                           >
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
-                          </svg>
-                          {contact.phone}
-                        </a>
+                            <Image
+                              src={card.image}
+                              alt={card.title}
+                              fill
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              sizes="300px"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                            <span className="absolute bottom-3 left-3 text-sm font-medium text-white">
+                              {card.title}
+                            </span>
+                          </a>
+                        ))}
                       </div>
+
+                      {/* FAQ / simple list column: use full height and remove vertical inner gaps */}
+                      {simpleList && (
+                        <div className="flex flex-col bg-white rounded-3xl px-6 py-0 min-w-[240px] h-full">
+                          <ul className="flex-1 overflow-auto">
+                            {simpleList.map((item, index) => (
+                              <li key={item.label || index}>
+                                <a
+                                  href={item.href ?? "#"}
+                                  className="flex items-center justify-between py-3 text-sm font-medium text-gray-900 hover:text-[#F5A039] transition-colors border-b border-gray-200 last:border-b-0"
+                                >
+                                  <span>{item.label}</span>
+                                  <svg
+                                    className="w-4 h-4 shrink-0 text-gray-400"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}
+                                      d="M9 5l7 7-7 7"
+                                    />
+                                  </svg>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
                   )}
-                </div>
-              </>
-            ) : (
-              <>
-                {feature ? (
-                 <div className="flex flex-col justify-between bg-[#FAF6EE] rounded-3xl  px-6 py-4 h-full">
-                 <div className="relative h-full overflow-hidden rounded-bl-3xl ">
-                    {feature.video ? (
-                      <video
-                        src={feature.video}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className={`absolute inset-0 h-full w-full ${styles.video}`}
-                      />
-                    ) : feature.image ? (
-                      <Image
-                        src={feature.image}
-                        alt={feature.heading}
-                        fill
-                        className="object-cover"
-                        sizes="(min-width: 768px) 35vw, 90vw"
-                      />
-                    ) : null}
-                    <div className="relative z-10 flex h-full flex-col justify-between bg-black/40 p-5 text-white">
-                      <div>
-                        <p className="text-lg font-semibold leading-tight">
-                          {feature.heading}
-                        </p>
-                        {feature.description && (
-                          <p className="mt-2 text-sm opacity-80">
-                            {feature.description}
-                          </p>
+
+                  {/* Links + contact column: made h-full and removed extra vertical padding */}
+                  <div className="flex flex-col justify-between  border-bottom-right-radius-3xl bg-[#F1EDE6] px-6 py-2 h-full">
+                    {linksColumn && (
+                      <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
+                        {linksColumn.map((item) =>
+                          item.label === "FAQs" ? (
+                            <FAQSection key={item.label} />
+                          ) : (
+                            <li key={item.label}>
+                              <a
+                                href={item.href ?? "#"}
+                                className="transition-colors hover:text-[#F5A039]"
+                              >
+                                {item.label}
+                              </a>
+                            </li>
+                          )
                         )}
-                      </div>
-                      <div className="mt-4">
-                        <CTAButton
-                          text={feature.ctaLabel}
-                          bgColor="#FFFFFF"
-                          textColor="#1F1F1F"
-                          isMobile={false}
-                          iconBackgroundColor="#FFFFFF"
-                          iconWrapperClassName="border-1 border-[#F5A039]"
-                          onClick={() => {
-                            if (feature.ctaHref) {
-                              window.location.href = feature.ctaHref;
-                            }
-                          }}
-                        />
-                      </div>
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                  </div>
-                  </div>
-                ) : (
-                  <div className="relative h-full"></div>
-                )}
-
-                {amenitiesList ? (
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-2 h-full content-start py-3">
-                    {amenitiesList.map((item, index) => (
-                      <a
-                        key={index}
-                        href="#"
-                        className={`flex items-center justify-between py-2 text-sm font-medium transition-colors ${
-                          item.highlighted
-                            ? "bg-[#F5A039] text-white px-3 rounded"
-                            : "text-gray-900 hover:text-[#F5A039]"
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        <svg
-                          className={`w-4 h-4 shrink-0 ${
-                            item.highlighted ? "text-white" : "text-gray-900"
-                          }`}
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 5l7 7-7 7"
-                          />
-                        </svg>
-                      </a>
-                    ))}
-                  </div>
-                ) : cards ? (
-                  <div className="flex gap-3 h-full py-3">
-                    <div
-                      className={`grid gap-3 h-full content-start auto-rows-fr ${
-                        cards.length === 5 ? "grid-cols-5" : simpleList ? "grid-cols-2" : "grid-cols-3"
-                      } flex-1`}
-                    >
-                      {cards.map((card) => (
-                        <a
-                          key={card.title}
-                          href="#"
-                          className="group relative overflow-hidden rounded-2xl h-full min-h-[160px]"
-                        >
-                          <Image
-                            src={card.image}
-                            alt={card.title}
-                            fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                            sizes="300px"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                          <span className="absolute bottom-3 left-3 text-sm font-medium text-white">
-                            {card.title}
-                          </span>
-                        </a>
-                      ))}
-                    </div>
-
-                    {simpleList && (
-                      <div className="flex flex-col bg-white rounded-3xl px-6 py-0 min-w-[240px] h-full">
-                        <ul className="space-y-0 flex-1 overflow-auto">
-                          {simpleList.map((item, index) => (
-                            <li key={item.label || index}>
-                              <a
-                                href={item.href ?? "#"}
-                                className="flex items-center justify-between py-3 text-sm font-medium text-gray-900 hover:text-[#F5A039] transition-colors border-b border-gray-200 last:border-b-0"
-                              >
-                                <span>{item.label}</span>
-                                <svg
-                                  className="w-4 h-4 shrink-0 text-gray-400"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  viewBox="0 0 24 24"
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M9 5l7 7-7 7"
-                                  />
-                                </svg>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      </ul>
                     )}
-                  </div>
-                ) : null}
 
-                <div className="flex flex-col justify-between bg-[#F1EDE6] px-6 py-0 h-full">
-                  {linksColumn && (
-                    <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
-                      {linksColumn.map((item) => 
-                        item.label === "FAQs" ? (
-                          <FAQSection key={item.label} />
-                        ) : (
-                          <li key={item.label}>
-                            <a
-                              href={item.href ?? "#"}
-                              className="transition-colors hover:text-[#F5A039]"
-                            >
-                              {item.label}
-                            </a>
-                          </li>
-                        )
-                      )}
-                    </ul>
-                  )}
-
-                  {contact && (
-                    <div className="mt-auto space-y-3 text-sm text-gray-600 py-4">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5E1C9]">
-                        <svg
-                          className="h-5 w-5 text-[#F5A039]"
-                          fill="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
-                        </svg>
-                      </span>
-                      <div>
-                        <p className="font-medium text-gray-900">
-                          {contact.question}
-                        </p>
-                        <a
-                          href={`tel:${contact.phone}`}
-                          className="mt-1 flex items-center gap-2 font-semibold text-gray-900"
-                        >
+                    {contact && (
+                      <div className="mt-auto space-y-3 text-sm text-gray-600 py-4">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5E1C9]">
                           <svg
-                            className="h-4 w-4"
+                            className="h-5 w-5 text-[#F5A039]"
                             fill="currentColor"
                             viewBox="0 0 24 24"
                           >
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                           </svg>
-                          {contact.phone}
-                        </a>
+                        </span>
+                        <div>
+                          <p className="font-medium text-gray-900">
+                            {contact.question}
+                          </p>
+                          <a
+                            href={`tel:${contact.phone}`}
+                            className="mt-1 flex items-center gap-2 font-semibold text-gray-900"
+                          >
+                            <svg
+                              className="h-4 w-4"
+                              fill="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
+                            </svg>
+                            {contact.phone}
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <>
+                  {feature ? (
+                    <div className="flex flex-col justify-between bg-[#FAF6EE] rounded-3xl  px-6 py-4 h-full">
+                      <div className="relative h-full overflow-hidden rounded-bl-3xl ">
+                        {feature.video ? (
+                          <video
+                            src={feature.video}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            className={`absolute inset-0 h-full w-full ${styles.video}`}
+                          />
+                        ) : feature.image ? (
+                          <Image
+                            src={feature.image}
+                            alt={feature.heading}
+                            fill
+                            className="object-cover"
+                            sizes="(min-width: 768px) 35vw, 90vw"
+                          />
+                        ) : null}
+                        <div className="relative z-10 flex h-full flex-col justify-between bg-black/40 p-5 text-white">
+                          <div>
+                            <p className="text-lg font-semibold leading-tight">
+                              {feature.heading}
+                            </p>
+                            {feature.description && (
+                              <p className="mt-2 text-sm opacity-80">
+                                {feature.description}
+                              </p>
+                            )}
+                          </div>
+                          <div className="mt-4">
+                            <CTAButton
+                              text={feature.ctaLabel}
+                              bgColor="#FFFFFF"
+                              textColor="#1F1F1F"
+                              isMobile={false}
+                              iconBackgroundColor="#FFFFFF"
+                              iconWrapperClassName="border-1 border-[#F5A039]"
+                              onClick={() => {
+                                if (feature.ctaHref) {
+                                  window.location.href = feature.ctaHref;
+                                }
+                              }}
+                            />
+                          </div>
+                        </div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                       </div>
                     </div>
+                  ) : (
+                    <div className="relative h-full"></div>
                   )}
-                </div>
-              </>
-            )}
+
+                  {amenitiesList ? (
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-2 h-full content-start py-3">
+                      {amenitiesList.map((item, index) => (
+                        <a
+                          key={index}
+                          href="#"
+                          className={`flex items-center justify-between py-2 text-sm font-medium transition-colors ${
+                            item.highlighted
+                              ? "bg-[#F5A039] text-white px-3 rounded"
+                              : "text-gray-900 hover:text-[#F5A039]"
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          <svg
+                            className={`w-4 h-4 shrink-0 ${
+                              item.highlighted ? "text-white" : "text-gray-900"
+                            }`}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M9 5l7 7-7 7"
+                            />
+                          </svg>
+                        </a>
+                      ))}
+                    </div>
+                  ) : cards ? (
+                    <div className="flex gap-3 h-full py-3">
+                      <div
+                        className={`grid gap-3 h-full content-start auto-rows-fr ${
+                          cards.length === 5
+                            ? "grid-cols-5"
+                            : simpleList
+                              ? "grid-cols-2"
+                              : "grid-cols-3"
+                        } flex-1`}
+                      >
+                        {cards.map((card) => (
+                          <a
+                            key={card.title}
+                            href="#"
+                            className="group relative overflow-hidden rounded-2xl h-full min-h-[160px]"
+                          >
+                            <Image
+                              src={card.image}
+                              alt={card.title}
+                              fill
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              sizes="300px"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                            <span className="absolute bottom-3 left-3 text-sm font-medium text-white">
+                              {card.title}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+
+                      {simpleList && (
+                        <div className="flex flex-col bg-white rounded-3xl px-6 py-0 min-w-[240px] h-full">
+                          <ul className="space-y-0 flex-1 overflow-auto">
+                            {simpleList.map((item, index) => (
+                              <li key={item.label || index}>
+                                <a
+                                  href={item.href ?? "#"}
+                                  className="flex items-center justify-between py-3 text-sm font-medium text-gray-900 hover:text-[#F5A039] transition-colors border-b border-gray-200 last:border-b-0"
+                                >
+                                  <span>{item.label}</span>
+                                  <svg
+                                    className="w-4 h-4 shrink-0 text-gray-400"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}
+                                      d="M9 5l7 7-7 7"
+                                    />
+                                  </svg>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  ) : null}
+
+                  <div className="flex flex-col justify-between bg-[#F1EDE6] px-6 py-0 h-full">
+                    {linksColumn && (
+                      <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
+                        {linksColumn.map((item) =>
+                          item.label === "FAQs" ? (
+                            <FAQSection key={item.label} />
+                          ) : (
+                            <li key={item.label}>
+                              <a
+                                href={item.href ?? "#"}
+                                className="transition-colors hover:text-[#F5A039]"
+                              >
+                                {item.label}
+                              </a>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    )}
+
+                    {contact && (
+                      <div className="mt-auto space-y-3 text-sm text-gray-600 py-4">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5E1C9]">
+                          <svg
+                            className="h-5 w-5 text-[#F5A039]"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
+                          </svg>
+                        </span>
+                        <div>
+                          <p className="font-medium text-gray-900">
+                            {contact.question}
+                          </p>
+                          <a
+                            href={`tel:${contact.phone}`}
+                            className="mt-1 flex items-center gap-2 font-semibold text-gray-900"
+                          >
+                            <svg
+                              className="h-4 w-4"
+                              fill="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
+                            </svg>
+                            {contact.phone}
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
-        </div>
         </>
       )}
     </div>

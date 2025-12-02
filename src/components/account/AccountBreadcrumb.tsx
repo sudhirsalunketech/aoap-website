@@ -6,8 +6,18 @@ export default function AccountBreadcrumb() {
     <div className={styles.container}>
       <div className={styles.inner}>
         <Link href="/" className={styles.link}>
-          <svg className={styles.icon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          <svg
+            className={styles.icon}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
           <span>Back Home</span>
           <span className={styles.separator}>/</span>

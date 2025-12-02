@@ -1,7 +1,11 @@
 "use client";
 
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { increment, decrement, reset } from "@/store/features/counter/counterSlice";
+import {
+  increment,
+  decrement,
+  reset,
+} from "@/store/features/counter/counterSlice";
 
 export default function CounterClient() {
   const count = useAppSelector((state) => state.counter.value);
@@ -33,5 +37,3 @@ export default function CounterClient() {
     </div>
   );
 }
-
-

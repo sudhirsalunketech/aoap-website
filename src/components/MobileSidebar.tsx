@@ -43,7 +43,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         } ${styles.sidebar}`}
       >
         {/* Header - Dark Brown */}
-        <header className={`flex items-center justify-between px-4 py-4 ${styles.header}`}>
+        <header
+          className={`flex items-center justify-between px-4 py-4 ${styles.header}`}
+        >
           {/* Spacer for alignment */}
           <div className="w-10" />
 
@@ -235,7 +237,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </div>
 
         {/* Book My Experience Button - Sticky at bottom */}
-        <div className={`px-6 py-4 flex justify-center ${styles.bookButtonContainer}`}>
+        <div
+          className={`px-6 py-4 flex justify-center ${styles.bookButtonContainer}`}
+        >
           <CTAButton
             text="Book My Experience"
             bgColor="#EB8912"
@@ -247,7 +251,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </div>
 
         {/* Announcement Bar - Dark Gray */}
-        <div className={`flex items-center gap-2 overflow-hidden px-4 py-3 ${styles.announcementBar}`}>
+        <div
+          className={`flex items-center gap-2 overflow-hidden px-4 py-3 ${styles.announcementBar}`}
+        >
           {/* Megaphone Icon */}
           <Image
             src="/images/megaphone.gif"
@@ -314,11 +320,15 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         </div>
 
         {/* Footer Navigation - Dark Brown */}
-        <footer className={`px-4 py-4 flex items-center justify-around ${styles.footer}`}>
+        <footer
+          className={`px-4 py-4 flex items-center justify-around ${styles.footer}`}
+        >
           {/* FAQs */}
           <a href="#" className="flex flex-col items-center gap-1">
             <FAQsIcon width={24} height={24} />
-            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
+            <span
+              className={`text-[10px] font-medium ${styles.footerLinkText}`}
+            >
               FAQS
             </span>
           </a>
@@ -326,7 +336,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* MAPS */}
           <a href="#" className="flex flex-col items-center gap-1">
             <MapsIcon width={24} height={24} />
-            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
+            <span
+              className={`text-[10px] font-medium ${styles.footerLinkText}`}
+            >
               MAPS
             </span>
           </a>
@@ -334,7 +346,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* CONTACT */}
           <a href="#" className="flex flex-col items-center gap-1">
             <ContactIcon width={24} height={24} />
-            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
+            <span
+              className={`text-[10px] font-medium ${styles.footerLinkText}`}
+            >
               CONTACT
             </span>
           </a>
@@ -342,7 +356,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* EVENTS */}
           <a href="#" className="flex flex-col items-center gap-1">
             <CalendarIcon width={24} height={24} />
-            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
+            <span
+              className={`text-[10px] font-medium ${styles.footerLinkText}`}
+            >
               EVENTS
             </span>
           </a>
@@ -350,7 +366,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* WAIVER */}
           <a href="#" className="flex flex-col items-center gap-1">
             <WaiverIcon width={24} height={24} />
-            <span className={`text-[10px] font-medium ${styles.footerLinkText}`}>
+            <span
+              className={`text-[10px] font-medium ${styles.footerLinkText}`}
+            >
               WAIVER
             </span>
           </a>

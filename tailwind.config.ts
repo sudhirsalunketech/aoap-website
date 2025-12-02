@@ -63,6 +63,7 @@ const config: Config = {
         "card-title": "20px",
         cta: "16px",
         body: "14px",
+        "1.125": "1.125rem", // 18px
       },
       lineHeight: {
         h1: "58px",

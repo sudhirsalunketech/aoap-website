@@ -7,7 +7,7 @@ export const registerNewUser = (payload: object) => {
 export const loginUser = (payload: object) => {
   return axiosAPI.post(
     `/guest/signin?redirect=${encodeURIComponent("http://localhost:3000/en/callback")}`,
-    payload,
+    payload
   );
 };
 

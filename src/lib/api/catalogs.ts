@@ -1,0 +1,108 @@
+import axiosAPI from "./axios";
+
+export type BulkProductPricingParams = {
+  startDate: string;
+  endDate: string;
+  numberOfGuests: number;
+  page?: number;
+  limit?: number;
+};
+
+// API Response Types
+export type CatalogProduct = {
+  productId: number;
+  name: string;
+  description: string;
+  title: string;
+  overview: string;
+  images: string[];
+  attributes: Record<string, unknown>;
+  amenityCount: number;
+};
+
+export type BulkProductPricingItem = {
+  productCodeId: string;
+  productCode: string;
+  dateRange: {
+    start: string;
+    end: string;
+  };
+  totalMinPrice: number;
+  stayNight: number;
+  currencyCode: string;
+  source: string;
+  catalogProduct: CatalogProduct;
+};
+
+export type BulkProductPricingResponse = {
+  data: BulkProductPricingItem[];
+  total: number;
+  page: number;
+  limit: number;
+  numberOfSearchGuests: number;
+};
+
+// Mapped type for ListingCard component
+export type ProductPricing = {
+  id: number;
+  title: string;
+  images: string[];
+  rating: number;
+  reviews: number;
+  capacity: number;
+  description: string;
+  features: string;
+  price: number;
+  originalPrice: number;
+  discount: number;
+  availability: number;
+  tags: string[];
+  allInclusive: boolean;
+};
+
+/**
+ * Map API response item to ProductPricing format for ListingCard
+ */
+export const mapApiResponseToProductPricing = (
+  item: BulkProductPricingItem
+): ProductPricing => {
+  return {
+    id: item.catalogProduct.productId,
+    title: item.catalogProduct.name,
+    images: item.catalogProduct.images || [],
+    description: item.catalogProduct.description,
+    // Placeholder/default values until more mapping info is provided
+    rating: 0,
+    reviews: 0,
+    capacity: 0,
+    features: "",
+    price: item.totalMinPrice || 0,
+    originalPrice: item.totalMinPrice || 0,
+    discount: 0,
+    availability: 0,
+    tags: [],
+    allInclusive: false,
+  };
+};
+
+/**
+ * Fetch bulk product pricing from the API
+ */
+export const fetchBulkProductPricing = async (
+  params: BulkProductPricingParams
+): Promise<BulkProductPricingResponse> => {
+  const queryParams = new URLSearchParams({
+    startDate: params.startDate,
+    endDate: params.endDate,
+    numberOfGuests: params.numberOfGuests.toString(),
+    page: (params.page || 1).toString(),
+    limit: (params.limit || 10).toString(),
+  });
+
+  const response = await axiosAPI.get<BulkProductPricingResponse>(
+    `/api/pricing/bulk-product-pricing?${queryParams.toString()}`
+  );
+
+  // Axios interceptor unwraps response.data, so response is already BulkProductPricingResponse
+  return response as unknown as BulkProductPricingResponse;
+};

@@ -31,9 +31,12 @@ export default function MainNavBar({
   onActiveMenuChange,
   isHomepage = false,
 }: MainNavBarProps) {
-  const [internalActiveMenu, setInternalActiveMenu] = useState<string | null>(null);
-  const activeMenu = externalActiveMenu !== undefined ? externalActiveMenu : internalActiveMenu;
-  
+  const [internalActiveMenu, setInternalActiveMenu] = useState<string | null>(
+    null
+  );
+  const activeMenu =
+    externalActiveMenu !== undefined ? externalActiveMenu : internalActiveMenu;
+
   const setActiveMenu = (menu: string | null) => {
     if (onActiveMenuChange) {
       onActiveMenuChange(menu);
@@ -54,33 +57,27 @@ export default function MainNavBar({
         cards: [
           {
             title: "Duplex Cabins",
-            image:
-              "/images/dropdown-section-images/stay/duplex-cabin.png",
+            image: "/images/dropdown-section-images/stay/duplex-cabin.png",
           },
           {
             title: "Dry Cabins",
-            image:
-              "/images/dropdown-section-images/stay/dry-cabin.png",
+            image: "/images/dropdown-section-images/stay/dry-cabin.png",
           },
           {
             title: "Modern Cabins",
-            image:
-              "/images/dropdown-section-images/stay/modern-cabins.png",
+            image: "/images/dropdown-section-images/stay/modern-cabins.png",
           },
           {
             title: "Bunkhouse Cabin",
-            image:
-              "/images/dropdown-section-images/stay/bunk-house-cabin.png",
+            image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
           },
           {
             title: "RV Site",
-            image:
-              "/images/dropdown-section-images/stay/rv-site.png",
+            image: "/images/dropdown-section-images/stay/rv-site.png",
           },
           {
             title: "Camping",
-            image:
-              "/images/dropdown-section-images/stay/camping.png",
+            image: "/images/dropdown-section-images/stay/camping.png",
           },
         ],
         linksColumn: [
@@ -148,8 +145,7 @@ export default function MainNavBar({
           },
           {
             title: "Food! All you can eat Meals!",
-            image:
-              "/images/dropdown-section-images/adventure/food.png",
+            image: "/images/dropdown-section-images/adventure/food.png",
           },
           {
             title: "Example Itineraries",
@@ -215,18 +211,15 @@ export default function MainNavBar({
         cards: [
           {
             title: "About Us",
-            image:
-              "/images/dropdown-section-images/more/about-us.png",
+            image: "/images/dropdown-section-images/more/about-us.png",
           },
           {
             title: "Contact Us",
-            image:
-              "/images/dropdown-section-images/more/contact-us.png",
+            image: "/images/dropdown-section-images/more/contact-us.png",
           },
           {
             title: "Upcoming Events",
-            image:
-              "/images/dropdown-section-images/more/Event.png",
+            image: "/images/dropdown-section-images/more/Event.png",
           },
           {
             title: "Newsroom & Announcement",
@@ -266,8 +259,12 @@ export default function MainNavBar({
     return (
       <header className="absolute inset-x-0 top-3 z-[60] text-white">
         <div className="bg-black/35 backdrop-blur-sm">
-          <div className={`mx-auto flex h-20 max-w-[1300px] items-center ${styles.mobileContainer}`}>
-            <div className={`flex items-center gap-3 ${styles.mobileLogoContainer}`}>
+          <div
+            className={`mx-auto flex h-20 max-w-[1300px] items-center ${styles.mobileContainer}`}
+          >
+            <div
+              className={`flex items-center gap-3 ${styles.mobileLogoContainer}`}
+            >
               <button
                 onClick={onOpenMobileMenu}
                 className="text-white"
@@ -334,9 +331,11 @@ export default function MainNavBar({
   // When dropdown is active: full width
   // When scrolled but not dropdown: StickyNavBar wrapper handles it, so we don't position
   // When not scrolled: relative positioning
-  
+
   return (
-    <header className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-6" : ""} ${styles.header}`}>
+    <header
+      className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-6" : ""} ${styles.header}`}
+    >
       <div
         className={`transition-colors duration-200 ${
           isLightNav
@@ -344,7 +343,9 @@ export default function MainNavBar({
             : "bg-transparent text-white"
         }`}
       >
-        <div className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-8 lg:ml-[10px]"}`}>
+        <div
+          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-8 lg:ml-[10px]"}`}
+        >
           {/* moved right by ml-8; removed negative margins */}
           <a href="#" className="flex items-center gap-9 ml-8 shrink-0">
             <Logo
@@ -357,7 +358,9 @@ export default function MainNavBar({
 
           {/* bookingWidget now sits right of logo (also nudged by ml-4) */}
           {bookingWidget && (
-            <div className={`hidden md:flex items-center ml-12 ${styles.bookingWidgetContainer}`}>
+            <div
+              className={`hidden md:flex items-center ml-12 ${styles.bookingWidgetContainer}`}
+            >
               {bookingWidget}
             </div>
           )}

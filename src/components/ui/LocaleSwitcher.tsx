@@ -31,15 +31,13 @@ export default function LocaleSwitcher() {
 
     // Preserve query params when switching locale
     const queryString = searchParams.toString();
-    const pathWithQuery = queryString
-      ? `${pathname}?${queryString}`
-      : pathname;
-    
+    const pathWithQuery = queryString ? `${pathname}?${queryString}` : pathname;
+
     // Use full page navigation for locale changes
     // This ensures all components re-render with the new locale
     // pathname from usePathname() is locale-agnostic (e.g., "/listings")
     const newUrl = `/${newLocale}${pathWithQuery}`;
-    
+
     // Force a hard navigation with cache bypass
     window.location.replace(newUrl);
   };
