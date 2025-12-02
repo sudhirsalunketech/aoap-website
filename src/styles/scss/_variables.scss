@@ -74,6 +74,8 @@ $typography-styles: (
 // Design Tokens - Colors (from Figma)
 $brand-orange: #f5a039;
 $brand-black: #494745;
+// #494745A6 = rgba(73, 71, 69, 0.651) where A6 hex = 166 decimal = 166/255 ≈ 0.651
+$brand-black-overlay: rgba(73, 71, 69, 0.651);
 $accent-2: #8c6b57;
 $accent-green: #2d4937;
 $light-orange-100: #fff5ea;

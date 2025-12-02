@@ -1,0 +1,68 @@
+"use client";
+
+import { cn } from "@/lib/utils";
+import React from "react";
+
+type CheckboxProps = {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  label?: string;
+  normalText?: string;
+  boldText?: string;
+  className?: string;
+  labelClassName?: string;
+  id?: string;
+  name?: string;
+};
+
+/**
+ * Reusable Checkbox component that supports mixed text rendering (normal and bold)
+ *
+ * Usage examples:
+ * 1. Simple text: <Checkbox checked={isChecked} onChange={setIsChecked} label="Simple label" />
+ * 2. Mixed text: <Checkbox checked={isChecked} onChange={setIsChecked} normalText="Showing with" boldText="All Inclusive Package" />
+ */
+export default function Checkbox({
+  checked,
+  onChange,
+  label,
+  normalText,
+  boldText,
+  className,
+  labelClassName,
+  id,
+  name,
+}: CheckboxProps) {
+  const checkboxId =
+    id || `checkbox-${Math.random().toString(36).substr(2, 9)}`;
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    onChange(e.target.checked);
+  };
+
+  return (
+    <div className={cn("flex items-center gap-2", className)}>
+      <input
+        type="checkbox"
+        id={checkboxId}
+        name={name}
+        checked={checked}
+        onChange={handleChange}
+        className="checkbox-input"
+      />
+      <label
+        htmlFor={checkboxId}
+        className={cn("checkbox-label cursor-pointer", labelClassName)}
+      >
+        {label ? (
+          label
+        ) : (
+          <>
+            {normalText && <span>{normalText}</span>}
+            {boldText && <span className="font-semibold">{boldText}</span>}
+          </>
+        )}
+      </label>
+    </div>
+  );
+}

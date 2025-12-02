@@ -38,6 +38,7 @@ export default function WhiteHeader({
 }: WhiteHeaderProps) {
   const [isSticky, setIsSticky] = useState(false);
   const [showNav, setShowNav] = useState(false);
+  const [isBookingSearchExpanded, setIsBookingSearchExpanded] = useState(false);
   const headerInitialHeightRef = useRef<number>(0);
 
   useEffect(() => {
@@ -94,13 +95,27 @@ export default function WhiteHeader({
 
   const dateRangeText = `${formattedCheckIn} - ${formattedCheckOut}`;
 
+  const handleBookingSearchClick = () => {
+    if (!isBookingSearchExpanded) {
+      setIsBookingSearchExpanded(true);
+      setShowNav(true);
+    }
+  };
+
   return (
     <header className="white-header header-layout w-full">
       <div className="flex items-start gap-6 justify-between w-full">
         <div className="flex items-start">
           <Logo variant="dark" width={115} height={53} className="mr-16" />
           <div className="flex flex-col mt-3">
-            <nav className="flex items-center gap-10 mb-6">
+            <nav
+              className={cn(
+                "flex items-center gap-10 transition-all duration-700 ease-in-out",
+                isBookingSearchExpanded
+                  ? "opacity-100 translate-y-0 visible max-h-[100px] mb-6"
+                  : "opacity-0 -translate-y-4 pointer-events-none invisible max-h-0 overflow-hidden mb-0 h-0"
+              )}
+            >
               <button
                 className={cn(
                   "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
@@ -187,9 +202,17 @@ export default function WhiteHeader({
                 />
               </button>
             </nav>
-            <div className="flex items-center justify-center gap-4 ml-8">
+            <div
+              className={cn(
+                "flex items-center justify-center gap-4 ml-8 transition-all duration-700 ease-in-out",
+                isBookingSearchExpanded ? "translate-y-0" : "-translate-y-2"
+              )}
+            >
               <div className="booking-search-bar py-2 flex w-fit px-2">
-                <div className="rounded-[2.5rem] flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4 booking-search-active-section">
+                <div
+                  className="rounded-[2.5rem] flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4 booking-search-active-section cursor-pointer"
+                  onClick={handleBookingSearchClick}
+                >
                   <div>
                     <CalendarIcon dark width={22} height={22} />
                   </div>
@@ -199,7 +222,10 @@ export default function WhiteHeader({
                   </div>
                   <div className="w-[80px]"></div>
                 </div>
-                <div className="rounded-[2.5rem] flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4 booking-search-active-section">
+                <div
+                  className="rounded-[2.5rem] flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4 booking-search-active-section cursor-pointer"
+                  onClick={handleBookingSearchClick}
+                >
                   <div>
                     <UserGroupIcon dark width={22} height={22} />
                   </div>

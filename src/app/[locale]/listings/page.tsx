@@ -1,5 +1,6 @@
 "use client";
 
+import Checkbox from "@/components/common/form-fields/Checkbox";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
 import WhiteHeader from "@/components/common/WhiteHeader";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
@@ -44,6 +45,7 @@ function ListingsPageContent() {
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [guestCount, setGuestCount] = useState(16); // Default guest count
+  const [showAllInclusive, setShowAllInclusive] = useState(false);
 
   // Initialize date range from query params
   useEffect(() => {
@@ -258,24 +260,22 @@ function ListingsPageContent() {
         <div className="listings-main-container relative">
           {/* Left Section - 70% with independent scrolling */}
           <div className="listings-left-section">
-            <div className="listings-scroll-container">
+            <div className="listings-scroll-container mt-12">
               {/* Search Results Header */}
-              {/* <div className="sticky top-0 bg-white/95 backdrop-blur-sm z-10 py-4 px-6 border-b">
-                <h2 className="text-2xl font-semibold text-gray-900">
-                  Search results for {16} guests, {nights} Nights
-                </h2>
-                <div className="mt-2">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" defaultChecked className="w-4 h-4" />
-                    <span className="text-sm text-gray-700">
-                      Showing with All Inclusive Package
-                    </span>
-                  </label>
-                </div>
-              </div> */}
+              <div className="flex items-center gap-4 justify-between mb-4">
+                <p className="mb-0 text-search-results">
+                  Search results for <span>16 guests, 3 nights</span>
+                </p>
+                <Checkbox
+                  checked={showAllInclusive}
+                  onChange={setShowAllInclusive}
+                  normalText="Showing with "
+                  boldText="All Inclusive Package"
+                />
+              </div>
 
               {/* Listings Container */}
-              <div className="px-6 py-6 space-y-6">
+              <div className="space-y-6">
                 {listings.map((listing) => (
                   <ListingCard
                     key={listing.id}
@@ -289,8 +289,8 @@ function ListingsPageContent() {
           </div>
 
           {/* Right Section - 30% with normal scrolling */}
-          <div className="listings-right-section">
-            <div className="space-y-6 py-6">
+          <div className="listings-right-section ml-50 mt-12">
+            <div className="space-y-6">
               {/* Booking Summary Card */}
               <div className="booking-summary-card">
                 <p className="booking-summary-card__title">
