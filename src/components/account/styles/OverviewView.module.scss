@@ -8,6 +8,26 @@
   }
 }
 
+.greetingSection {
+  margin-bottom: 1rem;
+
+  @media (min-width: 1024px) {
+    grid-column: span 3;
+  }
+}
+
+.greetingTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.greetingSubtitle {
+  font-size: 1rem;
+  color: #4b5563;
+}
+
 .adventureCard {
   background-color: white;
   border-radius: 1rem;
@@ -33,7 +53,7 @@
 }
 
 .badge {
-  background-color: #F5A039;
+  background-color: #f5a039;
   color: white;
   padding: 0.25rem 1rem;
   border-radius: 9999px;
@@ -142,7 +162,7 @@
 
 .viewButton {
   width: 100%;
-  background-color: #F5A039;
+  background-color: #f5a039;
   color: white;
   padding: 0.625rem;
   border-radius: 0.5rem;
@@ -192,7 +212,7 @@
 }
 
 .listNumber {
-  color: #F5A039;
+  color: #f5a039;
   font-weight: 700;
 }
 
@@ -202,7 +222,7 @@
 
 .payButton {
   width: 100%;
-  background-color: #F5A039;
+  background-color: #f5a039;
   color: white;
   padding: 0.625rem;
   border-radius: 0.5rem;
@@ -257,7 +277,7 @@
   transition: color 0.2s;
 
   &:hover {
-    color: #F5A039;
+    color: #f5a039;
   }
 }
 

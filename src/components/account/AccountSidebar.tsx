@@ -1,6 +1,6 @@
 "use client";
 
-import type { NavItem } from "../../types/accounts";
+import type { NavItem } from "../../types/account";
 import styles from "./styles/AccountSidebar.module.scss";
 
 interface AccountSidebarProps {
@@ -22,16 +22,18 @@ export default function AccountSidebar({
     <aside className={styles.sidebar}>
       <nav className={styles.nav}>
         {navItems.map((item, index) => (
-          <div key={index} className={styles.navItem}>
+          <div
+            key={index}
+            className={`${styles.navItem} ${!item.isSubItem && item.label !== "Logout" ? styles.mainNavItem : ""}`}
+          >
             {item.isSubItem ? (
               <button
                 onClick={() => onItemClick(item)}
-                className={`${styles.subItemButton} ${
+                className={`${styles.subItemButton} ${styles.subItemButtonIndented} ${
                   activeSubSection === item.label
                     ? styles.subItemButtonActive
                     : styles.subItemButtonInactive
                 }`}
-                style={{ fontSize: "10px", marginLeft: "2rem" }}
               >
                 {item.label}
               </button>
@@ -47,7 +49,7 @@ export default function AccountSidebar({
                   >
                     {item.label}
                   </span>
-                  {item.subItems && (
+                  {item.subItems && item.label !== "Bookings" && (
                     <svg
                       className={`${styles.navArrow} ${expandedBookings ? styles.navArrowExpanded : ""}`}
                       fill="none"
@@ -74,7 +76,6 @@ export default function AccountSidebar({
                             ? styles.subItemButtonActive
                             : styles.subItemButtonInactive
                         }`}
-                        style={{ fontSize: "10px" }}
                       >
                         {subItem}
                       </button>
@@ -90,15 +91,12 @@ export default function AccountSidebar({
                 <div className={styles.rewardRow}>
                   <p className={styles.rewardLabel}>Reward Level:</p>
                   <div className={styles.rewardValueContainer}>
-                    <div className={styles.rewardIconContainer}>
-                      <svg
-                        className={styles.rewardIcon}
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                    </div>
+                    <img
+                      src="/images/svg/Icon.svg"
+                      alt="Reward Icon"
+                      className={styles.rewardIcon}
+                    />
+
                     <span className={styles.rewardValue}>Gold</span>
                   </div>
                 </div>

@@ -133,9 +133,7 @@ export default function ListingCard({
                 <button
                   key={idx}
                   className={`w-2 h-2 rounded-full transition-all ${
-                    idx === currentImageIndex
-                      ? "bg-white w-6"
-                      : "bg-white/50"
+                    idx === currentImageIndex ? "bg-white w-6" : "bg-white/50"
                   }`}
                   aria-label={`Go to image ${idx + 1}`}
                 />
@@ -219,14 +217,16 @@ export default function ListingCard({
                   className="text-lg font-bold"
                   style={{ color: "#F5A039" }}
                 >
-                  ${price.toLocaleString("en-US", {
+                  $
+                  {price.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
                   })}
                 </span>
               </div>
               <p className="text-gray-500 text-sm line-through">
-                ${originalPrice.toLocaleString("en-US", {
+                $
+                {originalPrice.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}{" "}
@@ -241,9 +241,7 @@ export default function ListingCard({
 
             {/* Action Buttons */}
             <div className="flex gap-3">
-              <button
-                className="px-6 py-2 border border-gray-300 text-brand-black text-sm font-medium rounded-full hover:bg-gray-50 flex items-center gap-2 transition-colors"
-              >
+              <button className="px-6 py-2 border border-gray-300 text-brand-black text-sm font-medium rounded-full hover:bg-gray-50 flex items-center gap-2 transition-colors">
                 View Details
                 <Image
                   src="/icons/arrow_forward.svg"
@@ -276,4 +274,3 @@ export default function ListingCard({
     </div>
   );
 }
-

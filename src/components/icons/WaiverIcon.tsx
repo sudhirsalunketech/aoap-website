@@ -57,10 +57,7 @@ export default function WaiverIcon({
           width="24"
           height="24"
         >
-          <path
-            d="M0 1.90735e-06H24V24H0V1.90735e-06Z"
-            fill="white"
-          />
+          <path d="M0 1.90735e-06H24V24H0V1.90735e-06Z" fill="white" />
         </mask>
         <g mask="url(#mask0_2480_25382)">
           <path
@@ -89,4 +86,3 @@ export default function WaiverIcon({
     </svg>
   );
 }
-

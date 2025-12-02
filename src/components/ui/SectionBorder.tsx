@@ -62,7 +62,9 @@ export function BorderTopDivider({
   repeat = true,
   className = "",
 }: Omit<SectionBorderProps, "children" | "top" | "bottom">) {
-  const borderClass = repeat ? "section-border-top" : "section-border-top-single";
+  const borderClass = repeat
+    ? "section-border-top"
+    : "section-border-top-single";
 
   return (
     <div
@@ -91,6 +93,3 @@ export function BorderBottomDivider({
     </div>
   );
 }
-
-
-

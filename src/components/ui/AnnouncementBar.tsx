@@ -10,7 +10,10 @@ type AnnouncementBarProps = {
   activeMenu?: string | null;
 };
 
-export default function AnnouncementBar({ isMobile, activeMenu }: AnnouncementBarProps) {
+export default function AnnouncementBar({
+  isMobile,
+  activeMenu,
+}: AnnouncementBarProps) {
   if (isMobile) {
     return null;
   }
@@ -18,7 +21,9 @@ export default function AnnouncementBar({ isMobile, activeMenu }: AnnouncementBa
   const isDropdownActive = Boolean(activeMenu);
 
   return (
-    <div className={`text-white ${styles.announcementBarContainer} ${isDropdownActive ? "fixed top-0 left-0 right-0 w-full z-[60]" : "fixed top-0 left-0 right-0 w-full z-40"} rounded-bl-2xl rounded-br-2xl`}>
+    <div
+      className={`text-white ${styles.announcementBarContainer} ${isDropdownActive ? "fixed top-0 left-0 right-0 w-full z-[60]" : "fixed top-0 left-0 right-0 w-full z-40"} rounded-bl-2xl rounded-br-2xl`}
+    >
       <div
         className={`px-4 sm:px-6 lg:px-8 flex items-center justify-center gap-4 h-9 ${styles.announcementBarInner}`}
       >
@@ -50,4 +55,3 @@ export default function AnnouncementBar({ isMobile, activeMenu }: AnnouncementBa
     </div>
   );
 }
-

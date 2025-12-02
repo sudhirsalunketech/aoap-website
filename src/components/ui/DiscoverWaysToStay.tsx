@@ -37,7 +37,7 @@ const accommodations: AccommodationType[] = [
             width={32}
             height={32}
             className="h-8 w-8"
-            />
+          />
         ),
         label: "PRIVATE BATHROOM",
       },
@@ -49,7 +49,7 @@ const accommodations: AccommodationType[] = [
             width={32}
             height={32}
             className="h-8 w-8"
-            />
+          />
         ),
         label: "MINI FRIDGE",
       },
@@ -61,7 +61,7 @@ const accommodations: AccommodationType[] = [
             width={32}
             height={32}
             className="h-8 w-8"
-            />
+          />
         ),
         label: "MICROWAVE",
       },
@@ -538,8 +538,8 @@ export default function DiscoverWaysToStay() {
                   <div className="flex flex-col items-center">
                     <div className="mb-1 scale-90">{amenity.icon}</div>
                     <span className="text-xs font-semibold text-[#A08D6B] text-center leading-tight">
-                    {amenity.label}
-                  </span>
+                      {amenity.label}
+                    </span>
                   </div>
                   {index < selected.amenities.length - 1 && (
                     <div className="h-12 w-px bg-gray-300 mx-4" />

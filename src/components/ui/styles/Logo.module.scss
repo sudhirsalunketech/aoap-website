@@ -1,9 +1,8 @@
 .logo {
   object-fit: contain;
   display: block;
-  
+
   // Dynamic width and height set via CSS variables
   width: var(--logo-width, 120px);
   height: var(--logo-height, 32px);
 }
-

@@ -38,12 +38,7 @@ export default function AddonCard({
       <div className="flex flex-col">
         {/* Image Section */}
         <div className="relative w-full" style={{ height: "20.625rem" }}>
-          <Image
-            src={image}
-            alt={title}
-            fill
-            className="object-cover"
-          />
+          <Image src={image} alt={title} fill className="object-cover" />
 
           {/* Tags - Top Left */}
           {tags.length > 0 && (
@@ -100,18 +95,17 @@ export default function AddonCard({
               >
                 FLAT {discount}% OFF
               </span>
-              <span
-                className="text-lg font-bold"
-                style={{ color: "#F5A039" }}
-              >
-                ${price.toLocaleString("en-US", {
+              <span className="text-lg font-bold" style={{ color: "#F5A039" }}>
+                $
+                {price.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}
               </span>
             </div>
             <p className="text-gray-500 text-sm line-through">
-              ${originalPrice.toLocaleString("en-US", {
+              $
+              {originalPrice.toLocaleString("en-US", {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
               })}{" "}
@@ -126,9 +120,7 @@ export default function AddonCard({
 
           {/* Action Buttons */}
           <div className="flex gap-3">
-            <button
-              className="px-6 py-2 border border-gray-300 text-brand-black text-sm font-medium rounded-full hover:bg-gray-50 flex items-center gap-2 transition-colors"
-            >
+            <button className="px-6 py-2 border border-gray-300 text-brand-black text-sm font-medium rounded-full hover:bg-gray-50 flex items-center gap-2 transition-colors">
               View Details
               <Image
                 src="/icons/arrow_forward.svg"
@@ -167,4 +159,3 @@ export default function AddonCard({
     </div>
   );
 }
-

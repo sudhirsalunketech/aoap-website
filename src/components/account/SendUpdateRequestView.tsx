@@ -1,4 +1,4 @@
-import type { UpdateRequest } from "../../types/accounts";
+import type { UpdateRequest } from "../../types/account";
 import Table, { type TableColumn } from "../common/Table";
 import styles from "./styles/SendUpdateRequestView.module.scss";
 
@@ -89,11 +89,7 @@ export default function SendUpdateRequestView() {
       </div>
 
       {/* Table */}
-      <Table
-        columns={columns}
-        data={mockRequests}
-        keyExtractor={(request) => request.srNo}
-      />
+      <Table columns={columns} data={mockRequests} />
     </div>
   );
 }

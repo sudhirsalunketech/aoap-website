@@ -3,21 +3,19 @@
 }
 
 .inner {
-  padding: 1rem 0.5rem;
-
   @media (min-width: 640px) {
-    padding-left: 0.5rem;
+    padding-left: 8.5rem;
     padding-right: 0.5rem;
   }
 
   @media (min-width: 1024px) {
-    padding-left: 0.5rem;
+    padding-left: 8.5rem;
     padding-right: 0.5rem;
   }
 }
 
 .link {
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   color: #4b5563;
   transition: color 0.2s;
   display: flex;
@@ -26,7 +24,7 @@
   text-decoration: none;
 
   &:hover {
-    color: #F5A039;
+    color: #f5a039;
   }
 }
 
@@ -41,5 +39,5 @@
 
 .current {
   color: #111827;
-  font-weight: 500;
+  font-weight: 400;
 }
