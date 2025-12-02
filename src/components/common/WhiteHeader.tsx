@@ -1,6 +1,7 @@
 "use client";
 
 import CalendarWidget from "@/components/common/CalendarWidget";
+import FiltersPopup from "@/components/common/FiltersPopup";
 import GuestSelector from "@/components/common/GuestSelector";
 import ArrowDropDown from "@/components/icons/ArrowDropDown";
 import CalendarIcon from "@/components/icons/CalendarIcon";
@@ -197,7 +198,7 @@ export default function WhiteHeader({
   return (
     <header
       className="white-header header-layout w-full"
-      style={{ zIndex: 1000, position: "relative" }}
+      style={{ zIndex: 50, position: "relative" }}
     >
       <div className="flex items-start gap-6 justify-between w-full">
         <div className="flex items-start">
@@ -376,10 +377,20 @@ export default function WhiteHeader({
                   </div>
                 </div>
               </div>
-              <div className="filter-button w-fit">
-                <FilterIcon />
-                <span className="filter-text">Filters</span>
-              </div>
+              <FiltersPopup>
+                <button
+                  type="button"
+                  className="filter-button w-fit"
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    cursor: "pointer",
+                  }}
+                >
+                  <FilterIcon />
+                  <span className="filter-text">Filters</span>
+                </button>
+              </FiltersPopup>
             </div>
           </div>
         </div>
