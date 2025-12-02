@@ -718,9 +718,8 @@ a {
   }
 }
 
-.booking-search-calendar {
+.booking-search-active-section {
   background-color: $light-orange;
-  border-radius: 2.5rem;
 }
 
 .booking-search-days-count {
@@ -914,5 +913,16 @@ a {
     font-size: 0.75rem;
     font-weight: $font-weight-medium;
     text-align: center;
+  }
+}
+
+// Calendar icon orange color override
+.calendar-icon-orange {
+  svg {
+    g {
+      path {
+        fill: #f5a039 !important;
+      }
+    }
   }
 }

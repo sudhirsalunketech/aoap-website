@@ -220,7 +220,7 @@ export default function WhiteHeader({
       </div>
       <div className="flex items-center justify-center gap-4">
         <div className="booking-search-bar py-2 flex w-fit px-2">
-          <div className="booking-search-calendar flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4">
+          <div className="rounded-[2.5rem] flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4 booking-search-active-section">
             <div>
               <CalendarIcon dark width={22} height={22} />
             </div>
@@ -228,16 +228,19 @@ export default function WhiteHeader({
               <span className="booking-search-days-count">3 Nights</span>
               <span className="booking-search-date">Any Week</span>
             </div>
-            <div className="w-[100px]"></div>
+            <div className="w-[80px]"></div>
           </div>
-          <div className="flex items-start gap-2 pt-1 pb-2">
-            <div style={{ marginTop: "0.1rem" }}>
-              <UserGroupIcon width={22} height={22} />
+          <div className="rounded-[2.5rem] flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4 booking-search-active-section">
+            <div>
+              <UserGroupIcon dark width={22} height={22} />
             </div>
-            <div className="flex flex-col mr-12">
-              <span className="booking-search-days-count">3 Nights</span>
+            <div className="flex flex-col">
+              <span className="booking-search-days-count">No. of Guests</span>
               <span className="booking-search-date">Add Guests</span>
             </div>
+            <div className="w-[80px]"></div>
+          </div>
+          <div className="flex items-start gap-2 pt-1 pb-0.5">
             <div style={{ marginTop: "0.1rem" }}>
               <Image
                 src="/images/search-checkavailability.png"
