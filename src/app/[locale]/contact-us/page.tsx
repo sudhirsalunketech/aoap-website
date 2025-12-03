@@ -1,16 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import { Syne } from "next/font/google";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Syne } from "next/font/google";
+import Image from "next/image";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import CTAButton from "@/components/ui/CTAButton"; // kept as external component
+import Footer from "@/components/ui/Footer";
 import MainNavBar from "@/components/ui/MainNavBar";
 import NewsletterSection from "@/components/ui/NewsletterSection";
-import Footer from "@/components/ui/Footer";
-import CTAButton from "@/components/ui/CTAButton"; // kept as external component
 import { useMobile } from "@/hooks/useMobile";
 
 const syne = Syne({ subsets: ["latin"], weight: ["600"] });
@@ -237,19 +237,25 @@ export default function ContactPage() {
   const isMobile = useMobile();
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  useEffect(() => {
+    let lastY = 0;
+    let ticking = false;
 
- useEffect(() => {
-  let lastY = 0;
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setShowNavbar(window.scrollY < lastY);
+          lastY = window.scrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
 
-  const handleScroll = () => {
-    setShowNavbar(window.scrollY < lastY);
-    lastY = window.scrollY;
-  };
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
-
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const {
     register,
