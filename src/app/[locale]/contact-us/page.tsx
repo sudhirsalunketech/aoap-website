@@ -17,27 +17,27 @@ const syne = Syne({ subsets: ["latin"], weight: ["600"] });
 
 const CONTACT_CARDS = [
   {
-    icon: "/Images/contactuspage-images/crewcall.png",
+    icon: "/Images/contactuspage-images/crewcall-icon.png",
     label: "Call Our Crew",
     lines: ["+1 (888) 660-4620", "Monday to Saturday (8:00 am to 7:00 pm)"],
   },
   {
-    icon: "/Images/contactuspage-images/queries.png",
+    icon: "/Images/contactuspage-images/queries-icon.png",
     label: "For all other Queries",
     lines: ["+1 (888) 660-1234", "Monday to Friday (8:00 am to 6:00 pm)"],
   },
   {
-    icon: "/Images/contactuspage-images/location.png",
+    icon: "/Images/contactuspage-images/location-icon.png",
     label: "Location",
     lines: ["42162 OK-127, Jay, OK 74346"],
   },
   {
-    icon: "/Images/contactuspage-images/mail.png",
+    icon: "/Images/contactuspage-images/mail-icon.png",
     label: "Write to us",
     lines: ["info@aoapark.com"],
   },
   {
-    icon: "/Images/contactuspage-images/patership.png",
+    icon: "/Images/contactuspage-images/partnership-icon.png",
     label: "Partner With AOAP",
     lines: [
       "Interested in a potential partnership?",
@@ -45,12 +45,12 @@ const CONTACT_CARDS = [
     ],
   },
   {
-    icon: "/Images/contactuspage-images/collab.png",
+    icon: "/Images/contactuspage-images/collab-icon.png",
     label: "For Collaboration",
     lines: ["collaboration@aoappark.com"],
   },
   {
-    icon: "/Images/contactuspage-images/livechat.png",
+    icon: "/Images/contactuspage-images/livechat-icon.png",
     label: "Live Chat",
     lines: ["WhatsApp/Snapchat"],
   },
@@ -74,7 +74,7 @@ function Hero({ className = "" }: { className?: string }) {
       className={`relative w-full h-[70vh] min-h-[500px] md:h-[60vh] mb-[180px] ${className}`}
     >
       <div
-        className="absolute inset-0 bg-[url('/Images/contactuspage-images/contact-bg.jpg')] bg-cover bg-center bg-no-repeat brightness-[1.15]"
+        className="absolute inset-0 bg-[url('/Images/contactuspage-images/contact-bg.png')] bg-cover bg-center bg-no-repeat brightness-[1.15]"
         aria-hidden
       >
         <div className="absolute inset-0 bg-black/30" />
@@ -82,7 +82,7 @@ function Hero({ className = "" }: { className?: string }) {
 
       <div className="absolute left-1/2 -translate-x-1/2 bottom-[-110px] w-[92%] max-w-[900px] z-10">
         <Image
-          src="/Images/contactuspage-images/topgrungeborder.png"
+          src="/Images/contactuspage-images/top-grunge-border.png"
           alt="top border"
           width={1600}
           height={40}
@@ -92,7 +92,7 @@ function Hero({ className = "" }: { className?: string }) {
         <div className="bg-[#2E4A38] w-full text-center py-10 px-6 relative">
           <div className="relative w-fit mx-auto mb-3">
             <Image
-              src="/Images/contactuspage-images/Vector.png"
+              src="/Images/contactuspage-images/Vector-bg.png"
               alt="Brush"
               width={660}
               height={120}
@@ -117,7 +117,7 @@ function Hero({ className = "" }: { className?: string }) {
         </div>
 
         <Image
-          src="/Images/contactuspage-images/grungeborderbottom.png"
+          src="/Images/contactuspage-images/grunge-border-bottom.png"
           alt="bottom border"
           width={1600}
           height={45}
@@ -174,7 +174,7 @@ function MapSection() {
       <div className="flex justify-center w-full">
         <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow">
           <Image
-            src="/Images/contactuspage-images/bigmap.png"
+            src="/Images/contactuspage-images/contact-map.png"
             alt="Big Map"
             width={1200}
             height={480}
@@ -190,14 +190,13 @@ function FooterBackground() {
   return (
     <div className="relative w-full h-[560px] md:h-[650px] overflow-hidden mt-[80px]">
       <Image
-        src="/Images/contactuspage-images/advparkview.png"
-        alt="Park View"
+        src="/Images/contactuspage-images/adventure-park-view.png       alt="Park View"
         fill
         className="object-cover"
       />
       <div className="absolute top-0 left-0 w-full pointer-events-none">
         <Image
-          src="/Images/contactuspage-images/clouds.png"
+          src="/Images/contactuspage-images/clouds-background.png"
           alt="Cloud overlay"
           width={1600}
           height={200}
@@ -206,7 +205,7 @@ function FooterBackground() {
       </div>
       <div className="absolute top-[45px] left-1/2 -translate-x-1/2">
         <Image
-          src="/Images/contactuspage-images/advbeginmask.png"
+          src="/Images/contactuspage-images/adventure-begins-text.png"
           alt="Adventure Begins"
           width={400}
           height={200}
@@ -383,7 +382,7 @@ export default function ContactPage() {
                   text="Submit"
                   bgColor="#E6A243"
                   textColor="#FFFFFF"
-                  iconSrc="/Images/contactuspage-images/arrowtransparent.png"
+                  iconSrc="/Images/contactuspage-images/submit-button-arrow.png"
                   iconAlt="Arrow Icon"
                   iconBackgroundColor="transparent"
                   iconWrapperClassName="w-[28px] h-[28px] rounded-full border border-white flex items-center justify-center"
@@ -400,7 +399,7 @@ export default function ContactPage() {
 
       <div className="relative z-[20] -mt-[65px] md:-mt-[85px] leading-none">
         <Image
-          src="/Images/contactuspage-images/footertopborder.png"
+          src="/Images/contactuspage-images/footer-top-border.png"
           alt="Footer border"
           width={1600}
           height={40}
