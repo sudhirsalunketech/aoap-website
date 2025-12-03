@@ -77,10 +77,7 @@ function Hero({ className = "" }: { className?: string }) {
       className={`relative w-full h-[70vh] min-h-[500px] md:h-[60vh] mb-[180px] ${className}`}
     >
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat brightness-[1.15]"
-        style={{
-          backgroundImage: "url('/Images/contactuspage-images/contact-bg.jpg')",
-        }}
+        className="absolute inset-0 bg-[url('/Images/contactuspage-images/contact-bg.jpg')] bg-cover bg-center bg-no-repeat brightness-[1.15]"
         aria-hidden
       >
         <div className="absolute inset-0 bg-black/30" />
@@ -144,13 +141,7 @@ function ContactCards() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[30px] gap-y-[30px] ">
           {CONTACT_CARDS.map((card, idx) => (
             <div key={idx} className="w-full sm:w-[270px]">
-              <div
-                className="flex items-center gap-2 h-[34px] px-3 rounded-t-[5px]"
-                style={{
-                  background:
-                    "linear-gradient(90deg, #F6E6D0 0%, #FFF7F1 50%, #F0F7E8 100%)",
-                }}
-              >
+              <div className="flex items-center gap-2 h-[34px] px-3 rounded-t-[5px] bg-[linear-gradient(90deg,#F6E6D0_0%,#FFF7F1_50%,#F0F7E8_100%)]">
                 <Image
                   src={card.icon}
                   alt={card.label}
