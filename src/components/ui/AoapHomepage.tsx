@@ -24,6 +24,7 @@ import { format } from "date-fns";
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
+import Panorama2D from "../map/Panorama2D";
 /**
  * AOAP – Wireframe – Homepage – Compressed
  * Exact HTML + Tailwind-only implementation (no shadcn components).
@@ -374,7 +375,8 @@ export default function AoapHomepageCompressed() {
         {<ReviewsSection />}
 
         {/* Interactive Map Tour Section */}
-        <InteractiveMapTour />
+        {/* <InteractiveMapTour /> */}
+        <Panorama2D />
 
         {/* Food Section */}
         <FoodSection />

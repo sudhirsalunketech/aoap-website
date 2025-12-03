@@ -1243,3 +1243,8 @@ a {
     background: #e48109;
   }
 }
+
+// faq
+div::-webkit-scrollbar {
+  display: none;
+}
