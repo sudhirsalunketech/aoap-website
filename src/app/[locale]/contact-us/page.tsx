@@ -15,7 +15,6 @@ import { useMobile } from "@/hooks/useMobile";
 
 const syne = Syne({ subsets: ["latin"], weight: ["600"] });
 
-/***** Constants (moved out of component) *****/
 const CONTACT_CARDS = [
   {
     icon: "/Images/contactuspage-images/crewcall.png",
@@ -57,7 +56,6 @@ const CONTACT_CARDS = [
   },
 ];
 
-/***** Zod schema and types *****/
 const formSchema = z.object({
   firstName: z.string().min(1, "Required"),
   lastName: z.string().min(1, "Required"),
@@ -70,7 +68,6 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-/***** Small presentational components (kept local for single-file delivery) *****/
 function Hero({ className = "" }: { className?: string }) {
   return (
     <section
@@ -223,7 +220,6 @@ function FooterBackground() {
   );
 }
 
-/***** Main page (composed of small components) *****/
 export default function ContactPage() {
   const isMobile = useMobile();
   const [showNavbar, setShowNavbar] = useState(true);
