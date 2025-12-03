@@ -238,14 +238,18 @@ export default function ContactPage() {
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowNavbar(window.scrollY < lastScrollY);
-      setLastScrollY(window.scrollY);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+ useEffect(() => {
+  let lastY = 0;
+
+  const handleScroll = () => {
+    setShowNavbar(window.scrollY < lastY);
+    lastY = window.scrollY;
+  };
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+
+  return () => window.removeEventListener("scroll", handleScroll);
+}, []);
 
   const {
     register,
