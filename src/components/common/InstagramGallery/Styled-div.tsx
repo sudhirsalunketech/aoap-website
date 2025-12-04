@@ -1,21 +1,21 @@
+import styles from "@/styles/carousel.module.scss"; // MODULE IMPORT
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 import { FALLBACK_MEDIA } from "./fallback-media";
 import { LOCAL_MEDIA, MediaItem } from "./local-media";
 
 interface StyledDivProps {
-  media?: MediaItem[]; // IG / Local / Fallback media passed from parent
+  media?: MediaItem[];
 }
 
 const ITEMS_PER_SLIDE = 5;
 
-// Utility: get a fallback item
 const getFallback = (index: number) =>
   FALLBACK_MEDIA[index % FALLBACK_MEDIA.length];
 
 const MediaRenderer: React.FC<{ item: MediaItem; index: number }> = ({
   item,
-  index
+  index,
 }) => {
   const [src, setSrc] = useState(item.url);
 
@@ -25,10 +25,9 @@ const MediaRenderer: React.FC<{ item: MediaItem; index: number }> = ({
   };
 
   return (
-    <div className="media-item">
+    <div className={`${styles["media-item"]} relative`}>
       {item.type === "image" ? (
-        <Image src={src} alt={item.caption} onError={handleError} height={100} width={100}/>
-        
+        <Image src={src} alt={item.caption} onError={handleError} fill />
       ) : (
         <video
           src={src}
@@ -54,15 +53,15 @@ const DynamicMediaGrid: React.FC<{
   const smallItems = rest.slice(0, 4);
 
   return (
-    <div className="carousel__slide" style={{ width: unitWidth }}>
-      <div className="media-grid--main">
-        <div>
+    <div className={styles.carousel__slide} style={{ width: unitWidth }}>
+      <div className={styles["media-grid--main"]}>
+        <div className="h-full">
           <MediaRenderer item={main} index={startIndex} />
         </div>
 
-        <div className="media-grid--nested">
+        <div className={styles["media-grid--nested"]}>
           {smallItems.map((item, i) => (
-            <div key={i}>
+            <div key={i} className="h-full">
               <MediaRenderer item={item} index={startIndex + i + 1} />
             </div>
           ))}
@@ -70,7 +69,7 @@ const DynamicMediaGrid: React.FC<{
           {Array(4 - smallItems.length)
             .fill(0)
             .map((_, i) => (
-              <div key={i} className="media-placeholder">
+              <div key={i} className={styles["media-placeholder"]}>
                 Image unavailable
               </div>
             ))}
@@ -80,49 +79,49 @@ const DynamicMediaGrid: React.FC<{
   );
 };
 
-// FIXED: Ig → Local → Unsplash fallback logic
 const StyledDiv: React.FC<StyledDivProps> = ({ media }) => {
-
-  let finalMedia: MediaItem[] = [];
-
-  if (media && media.length > 0) {
-    finalMedia = media;                   // IG Media
-  } else if (LOCAL_MEDIA && LOCAL_MEDIA.length > 0) {
-    finalMedia = LOCAL_MEDIA;             // Local Media
-  } else {
-    finalMedia = FALLBACK_MEDIA;          // Backup Fallback Media
-  }
-
-  console.log("Rendering media:", finalMedia);
-
   const slides = useMemo(() => {
+    let finalMedia: MediaItem[] = [];
+
+    if (media?.length) finalMedia = media;
+    else if (LOCAL_MEDIA?.length) finalMedia = LOCAL_MEDIA;
+    else finalMedia = FALLBACK_MEDIA;
     const result: MediaItem[][] = [];
     for (let i = 0; i < finalMedia.length; i += ITEMS_PER_SLIDE) {
       result.push(finalMedia.slice(i, i + ITEMS_PER_SLIDE));
     }
     return result;
-  }, [finalMedia]);
+  }, [media]);
 
   const totalSlideCount = slides.length * 2;
-  const scrollAmount = `${slides.length * 10}%`;
+  const scrollAmount = `${slides.length * (100 / totalSlideCount)}%`;
   const totalContentWidth = `${totalSlideCount * 100}%`;
-  const animationDuration = `${slides.length * 10}s`;
+  const animationDuration = `${slides.length * 100}s`;
 
   return (
     <div className="h-full w-full text-white font-sans flex flex-col relative">
       <div className="w-full h-full rounded-3xl overflow-hidden">
-        <div className="carousel__infinite-scroller-container w-full h-full">
+        <div className={styles["carousel__infinite-scroller-container"]}>
           <div
-            className="carousel__infinite-scroller"
+            className={styles["carousel__infinite-scroller"]}
             style={{
               width: totalContentWidth,
-              animation: `carousel-scroll ${animationDuration} linear infinite`,
-              ["--carousel-mid" as any]: `-${scrollAmount}`
+              animation: `${styles["carousel-scroll"]} ${animationDuration} linear infinite`,
+              ["--carousel-mid" as string]: `-${scrollAmount}`,
             }}
           >
             {slides.map((slide, i) => (
               <DynamicMediaGrid
                 key={i}
+                mediaItems={slide}
+                unitWidth={`${100 / totalSlideCount}%`}
+                startIndex={i * ITEMS_PER_SLIDE}
+              />
+            ))}
+
+            {slides.map((slide, i) => (
+              <DynamicMediaGrid
+                key={`clone-${i}`}
                 mediaItems={slide}
                 unitWidth={`${100 / totalSlideCount}%`}
                 startIndex={i * ITEMS_PER_SLIDE}

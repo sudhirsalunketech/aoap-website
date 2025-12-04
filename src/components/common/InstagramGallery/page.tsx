@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/styles/carousel.module.scss"; // MODULE IMPORT
 
 import Image from "next/image";
 import React from "react";
@@ -21,7 +22,6 @@ export default function InstagramGallery() {
   return (
     <section className="w-full py-12 bg-white z-50">
       <div className="mx-auto max-w-[95%] px-4 z-50">
-
         {/* Header */}
         <div className="relative text-center mb-6">
           <h3 className="text-3xl font-medium text-gray-700 relative inline-block">
@@ -29,7 +29,7 @@ export default function InstagramGallery() {
             {stars.map((star, i) => (
               <span
                 key={i}
-                className={`star animate-bounce ${star.color}`}
+                className={`${styles.star} animate-bounce ${star.color}`}
                 style={{
                   top: star.top,
                   left: star.left,
@@ -46,15 +46,14 @@ export default function InstagramGallery() {
         <div className="flex items-center justify-center gap-6 mb-8">
           <a
             href="#"
-            className="social-link-hover center-inline"
+            className={`${styles["social-link-hover"]} !flex !flex-row !gap-2 !justify-center !items-center`}
           >
-            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-pink-500 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-pink-500 rounded-lg flex flex-cols items-center justify-center">
               <Image
                 src="/images/svg/instagram.svg"
                 alt="Instagram Icon"
                 width={20}
                 height={20}
-                className="text-white"
               />
             </div>
             <span className="text-gray-700 font-medium">@aoapoffroad</span>
@@ -62,16 +61,18 @@ export default function InstagramGallery() {
 
           <a
             href="#"
-            className="social-link-hover center-inline"
+            className={`${styles["social-link-hover"]} !flex !flex-row !gap-2 !justify-center !item-center`}
           >
             <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
               <span className="text-white font-bold text-sm">f</span>
             </div>
-            <span className="text-gray-700 font-medium">America's Outdoor Adventure Park</span>
+            <span className="text-gray-700 font-medium mt-1">
+              America&apos;s Outdoor Adventure Park
+            </span>
           </a>
         </div>
 
-        {/* Slider uses local base media */}
+        {/* Slider */}
         <StyledDiv />
       </div>
     </section>

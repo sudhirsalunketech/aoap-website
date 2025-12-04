@@ -1,14 +1,13 @@
 "use client";
-import InstaGallery from '@/components/common/InstagramGallery/page';
-import React from 'react';
+import InstaGallery from "@/components/common/InstagramGallery/page";
+import "@/styles/carousel.module.scss";
+import React from "react";
 const InstagramGallery = () => {
   return (
     <div>
-      <InstaGallery/>
+      <InstaGallery />
     </div>
-  )
-}
+  );
+};
 
-export default InstagramGallery
-
-
+export default InstagramGallery;

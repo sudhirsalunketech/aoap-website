@@ -42,7 +42,8 @@ export default function CTAButton({
   const resolveHoverColor = (baseColor?: string) => {
     const c = normalize(baseColor);
     // Treat variations of the key colors
-    const isGray = c === "#494745" || c === "494745" || c === "#2d2c2a" || c === "2d2c2a";
+    const isGray =
+      c === "#494745" || c === "494745" || c === "#2d2c2a" || c === "2d2c2a";
     const isOrange = c === "#f5a039" || c === "f5a039";
     const isWhite = c === "#ffffff" || c === "#fff" || c === "white";
     if (isGray) return "#F5A039"; // gray -> orange on hover
@@ -83,25 +84,24 @@ export default function CTAButton({
     <button
       onClick={onClick}
       className={`group ${styles.button} ${isMobile ? styles.mobile : ""} ${className}`}
-      style={{
-        "--cta-bg-color": bgColor,
-        "--cta-text-color": textColor,
-        "--cta-hover-color": hoverOverlayColor,
-        "--cta-left-icon-bg": leftIconBackgroundColor,
-        "--cta-icon-bg": iconBackgroundColor,
-        ...style,
-      } as React.CSSProperties & {
-        "--cta-bg-color"?: string;
-        "--cta-text-color"?: string;
-        "--cta-hover-color"?: string;
-        "--cta-left-icon-bg"?: string;
-        "--cta-icon-bg"?: string;
-      }}
+      style={
+        {
+          "--cta-bg-color": bgColor,
+          "--cta-text-color": textColor,
+          "--cta-hover-color": hoverOverlayColor,
+          "--cta-left-icon-bg": leftIconBackgroundColor,
+          "--cta-icon-bg": iconBackgroundColor,
+          ...style,
+        } as React.CSSProperties & {
+          "--cta-bg-color"?: string;
+          "--cta-text-color"?: string;
+          "--cta-hover-color"?: string;
+          "--cta-left-icon-bg"?: string;
+          "--cta-icon-bg"?: string;
+        }
+      }
     >
-      <span
-        aria-hidden="true"
-        className={styles.hoverOverlay}
-      />
+      <span aria-hidden="true" className={styles.hoverOverlay} />
       <span className={styles.contentWrapper}>
         {leftIconContent && (
           <span
@@ -110,9 +110,7 @@ export default function CTAButton({
             {leftIconContent}
           </span>
         )}
-        <span className={styles.textSpan}>
-          {text}
-        </span>
+        <span className={styles.textSpan}>{text}</span>
         {iconContent && (
           <span
             className={`${styles.iconWrapper} ${isMobile ? styles.mobile : ""} ${iconWrapperClassName}`}

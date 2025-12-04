@@ -1,4 +1,3 @@
-import '@/styles/global.css';
 import "@/styles/scss/globals.scss";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
