@@ -1,14 +1,37 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
 export default function FaqSearch() {
+  const [value, setValue] = useState("");
+  const [focused, setFocused] = useState(false);
+
+  const shouldHideIcon = focused || value.length > 0;
+
   return (
-    <div className="w-full mb-10">
+    <div className="w-full mb-10 relative bg-white ">
+      {/* INPUT */}
       <input
         type="text"
         placeholder="Search your question"
-        className="
-          w-full border border-[#E5E5E5] rounded-xl px-4 py-3 text-gray-700
-          focus:outline-none
-        "
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        className="w-full border border-[#D9DEE7] rounded-xl py-3 pl-4 pr-12 text-sm "
       />
+
+      {/* SEARCH ICON — hides on focus or typing */}
+      {!shouldHideIcon && (
+        <Image
+          src="/icons/magnifiying-glass.svg"
+          alt="search"
+          width={18}
+          height={18}
+          className="absolute right-4 top-1/2 -translate-y-1/2"
+        />
+      )}
     </div>
   );
 }

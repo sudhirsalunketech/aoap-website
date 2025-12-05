@@ -10,12 +10,13 @@ import { faqCategories } from "@/components/faqs/faq-data";
 import FaqSearch from "@/components/faqs/FaqSearch";
 import FaqSidebar from "@/components/faqs/FaqSidebar";
 
-import { useRef } from "react";
+import Footer from "@/components/ui/Footer";
+import { useEffect, useRef, useState } from "react";
 
 export default function FAQPage() {
   const isMobile = useMobile();
 
-  // Type-safe refs for scrolling
+  // Type-safe refs
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const handleNavigate = (id: string) => {
@@ -24,6 +25,37 @@ export default function FAQPage() {
       section.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  // ⭐ NEW — Active section for scroll spy
+  const [activeSection, setActiveSection] = useState<string>(
+    faqCategories[0].id
+  );
+
+  // ⭐ NEW — Scroll spy observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("data-id");
+            if (id) setActiveSection(id);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: "-40% 0px -40% 0px",
+        threshold: 0,
+      }
+    );
+
+    const sections = Object.values(sectionRefs.current).filter(
+      (el): el is HTMLDivElement => el !== null
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -48,42 +80,44 @@ export default function FAQPage() {
           height={600}
           alt="FAQ Hero Background"
         />
-
         <FaqHero />
       </section>
 
-      {/* FAQ MAIN SECTION (SEARCH + SIDEBAR + ACCORDIONS) */}
-      <section className="max-w-7xl mx-auto px-6 mt-20">
-        <div className="flex gap-10 mt-10">
-          {/* LEFT SIDEBAR */}
-          <FaqSidebar categories={faqCategories} onNavigate={handleNavigate} />
+      {/* FAQ MAIN SECTION */}
+      <section>
+        <div className="max-w-7xl mx-auto px-6 mt-20">
+          <div className="md:flex gap-10 mt-10">
+            {/* LEFT SIDEBAR */}
+            <FaqSidebar
+              categories={faqCategories}
+              onNavigate={handleNavigate}
+              activeId={activeSection} // ⭐ NEW
+            />
 
-          {/* RIGHT CONTENT (SEARCH + ACCORDIONS) */}
-          <div className="flex-1">
-            <FaqSearch/>
+            {/* RIGHT CONTENT */}
+            <div className="flex-1">
+              <FaqSearch />
 
-            {/* RIGHT SIDE – SCROLL ENABLED BUT SCROLLBAR HIDDEN */}
-            <div
-              className="
-                flex-1 space-y-12 h-[80vh] overflow-y-scroll pr-4 
-                scrollbar-hide
-              "
-            >
-              {faqCategories.map((cat) => (
-                <div
-                  key={cat.id}
-                  ref={(el) => {
-                    sectionRefs.current[cat.id] = el;
-                  }}
-                >
-                  <h2 className="text-xl font-bold mb-4">{cat.title}</h2>
-
-                  {/* Only your accordion, unchanged */}
-                  <AccordionFAQ items={cat.items} />
-                </div>
-              ))}
+              <div className="flex-1 space-y-12 pr-4 scrollbar-hide">
+                {faqCategories.map((cat) => (
+                  <div
+                    key={cat.id}
+                    data-id={cat.id} // ⭐ NEW
+                    ref={(el) => {
+                      sectionRefs.current[cat.id] = el;
+                    }}
+                  >
+                    <h2 className="text-xl font-bold mb-4">{cat.title}</h2>
+                    <AccordionFAQ items={cat.items} />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-40">
+          <Footer />
         </div>
       </section>
     </>

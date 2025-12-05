@@ -1,32 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { FAQCategory } from "./faq-data";
 
 interface FaqSidebarProps {
   categories: FAQCategory[];
   onNavigate: (id: string) => void;
+  activeId: string;
 }
 
 export default function FaqSidebar({
   categories,
   onNavigate,
+  activeId,
 }: FaqSidebarProps) {
-  const [activeId, setActiveId] = useState<string>(categories[0]?.id ?? "");
-
   const handleClick = (id: string) => {
-    setActiveId(id);
     onNavigate(id);
   };
 
   return (
-    <div
-      className="
-        w-72 bg-white rounded-2xl shadow-sm p-4 
-        sticky top-24 h-fit space-y-2
-      "
-    >
+    <div className="w-90 bg-white rounded-2xl shadow-sm p-4 md:sticky top-24 h-fit space-y-2">
       {categories.map((cat, index) => {
         const isActive = activeId === cat.id;
 
@@ -37,23 +30,29 @@ export default function FaqSidebar({
             className={`
               w-full flex items-center justify-between px-5 py-3 rounded-xl 
               text-left font-semibold transition-all
-              ${isActive ? "bg-[#F4A64C] text-white" : "text-[#4A4A4A]"}
+              ${
+                isActive
+                  ? "bg-[#F4A64C] !text-white"
+                  : "text-black hover:bg-[#F4A64C] hover:!text-white"
+              }
             `}
           >
-            {/* TEXT → white if active, black otherwise */}
-            <span className="text-[12px]">
+            <span className="text-base">
               {index + 1}. {cat.title}
             </span>
 
-            {/* ICON → white if active, black otherwise */}
             <Image
-              src="/images/faq/arrow-back.svg"
+              src="/icons/arrow-back.svg"
               alt="arrow"
               width={18}
               height={18}
               className={`
                 transition-all
-                ${isActive ? "invert brightness-200" : ""}
+                ${
+                  isActive
+                    ? "brightness-0 invert"
+                    : "brightness-0 hover:brigthness-1"
+                }
               `}
             />
           </button>

@@ -23,18 +23,18 @@ export default function AccordionFAQ({ items }: AccordionFAQProps) {
           value={`item-${index}`}
           className="border-none rounded-xl bg-[#FFF6EF] px-5"
         >
-          <AccordionTrigger className="group flex w-full items-center justify-between py-5 text-base font-medium hover:no-underline">
+          <AccordionTrigger className="group flex w-full items-center justify-between py-3 text-base font-medium hover:no-underline">
             {/* LEFT ICON + TEXT */}
             <div className="flex items-center gap-4">
-              <Image src="/images/faq/help.svg" alt="" width={26} height={26} />
-              <span className="text-[16px]">{item.question}</span>
+              <Image src="/icons/help.svg" alt="" width={26} height={26} />
+              <span className="text-base font-bold">{item.question}</span>
             </div>
 
             {/* RIGHT — PLUS / MINUS */}
             <div className="relative h-6 w-6">
               {/* PLUS ICON */}
               <Image
-                src="/images/faq/add-circle.svg"
+                src="/icons/add-circle.svg"
                 alt="plus"
                 fill
                 className="group-data-[state=open]:opacity-0 transition-opacity"
@@ -42,7 +42,7 @@ export default function AccordionFAQ({ items }: AccordionFAQProps) {
 
               {/* MINUS ICON */}
               <Image
-                src="/images/faq/minus-circle.svg"
+                src="/icons/minus-circle.svg"
                 alt="minus"
                 fill
                 className="opacity-0 group-data-[state=open]:opacity-100 transition-opacity"
@@ -50,7 +50,7 @@ export default function AccordionFAQ({ items }: AccordionFAQProps) {
             </div>
           </AccordionTrigger>
 
-          <AccordionContent className="pb-4 text-[15px] text-gray-600">
+          <AccordionContent className="pb-4 text-[14px] text-black">
             {item.answer}
           </AccordionContent>
         </AccordionItem>

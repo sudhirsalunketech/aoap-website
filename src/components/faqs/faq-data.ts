@@ -18,7 +18,8 @@ export const faqCategories: FAQCategory[] = [
     items: [
       {
         question: "How do I book an experience with AOAP?",
-        answer: "You can book directly through our website.",
+        answer:
+          "You can book directly through our website.Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make",
       },
       {
         question: "Can I reserve an experience without making full payment?",
@@ -60,7 +61,7 @@ export const faqCategories: FAQCategory[] = [
 
   {
     id: "packages",
-    title: "Packages, Customizations & Discounts",
+    title: "Packages & Discounts",
     items: [
       {
         question: "Can I customize my itinerary?",
@@ -77,6 +78,29 @@ export const faqCategories: FAQCategory[] = [
       {
         question: "Can I add extra days?",
         answer: "Yes, additional days can be added on request.",
+      },
+    ],
+  },
+
+  {
+    id: "Events",
+    title: "Events and Activities",
+    items: [
+      {
+        question: "I need help with an existing booking.",
+        answer: "You can contact our support team anytime.",
+      },
+      {
+        question: "Where can I find support?",
+        answer: "Email or live chat support is available 24/7.",
+      },
+      {
+        question: "Lorem ipsum dolor sit amet?",
+        answer: "Placeholder answer here.",
+      },
+      {
+        question: "Lorem ipsum dolor sit amet?",
+        answer: "Placeholder answer here.",
       },
     ],
   },
