@@ -26,7 +26,7 @@ const LOCAL_IMAGES = [
 
 // Video file - using the exact filename from the Images folder
 const VIDEO_FILE =
-  "/images/welcome-video.mp4";
+  "https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/0cd22874-6b7f-4b42-b790-f146c32e9aee.mp4";
 
 const ITEMS_PER_SLIDE = 5;
 const SLIDE_GAP = "0.5rem";
@@ -114,12 +114,13 @@ const DynamicMediaGrid: React.FC<DynamicMediaGridProps> = ({
   };
 
   return (
-    <div className="shrink-0 h-full" style={{ width: unitWidth, minWidth: 0, maxWidth: '100%' }}>
+    <div
+      className="shrink-0 h-full"
+      style={{ width: unitWidth, minWidth: 0, maxWidth: "100%" }}
+    >
       <div className="w-full h-full grid rounded-2xl p-4" style={mainGridStyle}>
         {/* Left Side (Large Image) - Item 1 */}
-        <div className="h-full">
-          {main && <MediaRenderer item={main} />}
-        </div>
+        <div className="h-full">{main && <MediaRenderer item={main} />}</div>
 
         {/* Right Side (4 Small Squares) - Nested 2x2 grid */}
         <div
@@ -184,7 +185,8 @@ export default function InstagramGallery({
           media_type: "VIDEO",
           media_url: VIDEO_FILE,
           thumbnail_url: LOCAL_IMAGES[0], // Use first image as thumbnail
-          caption: "Welcome to the only Airbnb where you can rip seven racetracks before coffee",
+          caption:
+            "Welcome to the only Airbnb where you can rip seven racetracks before coffee",
         },
         // Add all local images
         ...LOCAL_IMAGES.map((u, i) => ({
@@ -270,7 +272,9 @@ export default function InstagramGallery({
       // Create placeholder slides if needed
       const placeholderSlide = mediaData.slice(0, ITEMS_PER_SLIDE);
       while (placeholderSlide.length < ITEMS_PER_SLIDE) {
-        placeholderSlide.push(mediaData[placeholderSlide.length % mediaData.length]);
+        placeholderSlide.push(
+          mediaData[placeholderSlide.length % mediaData.length]
+        );
       }
       result.push(placeholderSlide);
     }
@@ -299,7 +303,10 @@ export default function InstagramGallery({
   `;
 
   return (
-    <section className="w-full py-12 bg-white overflow-x-hidden" style={{ maxWidth: '100vw', overflowX: 'hidden' }}>
+    <section
+      className="w-full py-12 bg-white overflow-x-hidden"
+      style={{ maxWidth: "100vw", overflowX: "hidden" }}
+    >
       <div className="mx-auto max-w-[1400px] px-6">
         {/* Header */}
         <h3 className="text-center text-3xl font-medium text-gray-700 mb-3">
@@ -328,43 +335,42 @@ export default function InstagramGallery({
       </div>
 
       {/* Infinite Scrolling Grid - Full width, no padding */}
-      <div className="w-full h-[600px] overflow-x-hidden overflow-y-hidden relative" style={{ maxWidth: '100%', overflowX: 'hidden' }}>
-          <style jsx>{`
-            ${scrollKeyframes}
-            .infinite-scroller-container {
-              width: 100%;
-              height: 100%;
-              overflow: hidden;
-              position: relative;
-            }
-            .infinite-scroller {
-              display: flex;
-              height: 100%;
-              width: max-content;
-              animation: scroll-left ${animationDuration} linear infinite;
-              will-change: transform;
-            }
-            .infinite-scroller:hover {
-              animation-play-state: paused;
-            }
-          `}</style>
+      <div
+        className="w-full h-[600px] overflow-x-hidden overflow-y-hidden relative"
+        style={{ maxWidth: "100%", overflowX: "hidden" }}
+      >
+        <style jsx>{`
+          ${scrollKeyframes}
+          .infinite-scroller-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+          }
+          .infinite-scroller {
+            display: flex;
+            height: 100%;
+            width: max-content;
+            animation: scroll-left ${animationDuration} linear infinite;
+            will-change: transform;
+          }
+          .infinite-scroller:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
 
-          <div className="infinite-scroller-container">
-            <div className="infinite-scroller">
-              {infiniteSlides.map((slide, i) => (
-                <DynamicMediaGrid
-                  key={`slide-${i}`}
-                  mediaItems={slide}
-                  unitWidth="100%"
-                />
-              ))}
-            </div>
+        <div className="infinite-scroller-container">
+          <div className="infinite-scroller">
+            {infiniteSlides.map((slide, i) => (
+              <DynamicMediaGrid
+                key={`slide-${i}`}
+                mediaItems={slide}
+                unitWidth="100%"
+              />
+            ))}
           </div>
         </div>
+      </div>
     </section>
   );
 }
-
-
-
-

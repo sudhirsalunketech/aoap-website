@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./styles/Logo.module.scss";
 
 type LogoVariant = "light" | "dark" | "black";
 
@@ -13,8 +14,8 @@ type LogoProps = {
 
 export default function Logo({
   variant = "light",
-  width = 120,
-  height = 32,
+  width = 240,
+  height = 64,
   className = "",
   style,
   priority = false,
@@ -31,22 +32,25 @@ export default function Logo({
     }
   };
 
-  const defaultStyle: React.CSSProperties = {
-    width: typeof width === "number" ? `${width}px` : width,
-    height: typeof height === "number" ? `${height}px` : height,
-    objectFit: "contain",
-    display: "block",
+  const widthValue = typeof width === "number" ? `${width}px` : width;
+  const heightValue = typeof height === "number" ? `${height}px` : height;
+
+  const dynamicStyle: React.CSSProperties = {
+    "--logo-width": widthValue,
+    "--logo-height": heightValue,
     ...style,
+  } as React.CSSProperties & {
+    "--logo-width"?: string;
+    "--logo-height"?: string;
   };
 
   return (
     <img
       src={getLogoSrc()}
       alt="AOAP Logo"
-      className={className}
-      style={defaultStyle}
+      className={`${styles.logo} ${className}`}
+      style={dynamicStyle}
       loading={priority ? "eager" : "lazy"}
     />
   );
 }
-

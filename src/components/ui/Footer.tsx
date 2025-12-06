@@ -3,8 +3,8 @@
 import { useMobile } from "@/hooks/useMobile";
 import { Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
 import Image from "next/image";
-import Logo from "./Logo";
 import React, { useState } from "react";
+import Logo from "./Logo";
 
 type FooterLink = {
   label: string;
@@ -43,7 +43,7 @@ export default function Footer() {
   const isMobile = useMobile();
 
   return (
-    <footer className="bg-[#494745] text-white">
+    <footer className="bg-[#494745]/95 text-white pt-8 relative  backdrop-blur-sm">
       {/* Social + Contact row */}
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-6">
         {isMobile ? (
@@ -240,9 +240,7 @@ export default function Footer() {
           <div
             className={`space-y-3 max-w-sm ${isMobile ? "mx-auto text-center" : ""}`}
           >
-            <div
-              className={`relative ${isMobile ? "mx-auto" : ""}`}
-            >
+            <div className={`relative ${isMobile ? "mx-auto" : ""}`}>
               <Logo variant="light" width={100} height={32} />
             </div>
             <p

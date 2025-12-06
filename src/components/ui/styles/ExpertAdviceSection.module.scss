@@ -1,0 +1,23 @@
+.polkaDotPattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.3) 1px,
+    transparent 1px
+  );
+  background-size: 10px 10px;
+}
+
+.cardBackdrop {
+  background-image: url("/images/image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.innerCard {
+  background-color: rgba(122, 94, 77, 0.95);
+  position: relative;
+}

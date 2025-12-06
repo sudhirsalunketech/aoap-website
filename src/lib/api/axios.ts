@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosAPI = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api",
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9292",
   timeout: 10000, // 10s timeout
 });
 
@@ -15,7 +15,7 @@ axiosAPI.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error),
+  (error) => Promise.reject(error)
 );
 
 // Response interceptor → unwrap data or handle errors globally
@@ -26,7 +26,7 @@ axiosAPI.interceptors.response.use(
       console.error("Unauthorized — maybe redirect to login");
     }
     return Promise.reject(error);
-  },
+  }
 );
 
 export default axiosAPI;

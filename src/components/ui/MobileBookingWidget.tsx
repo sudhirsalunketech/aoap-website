@@ -4,6 +4,7 @@ import CalendarIcon from "@/components/icons/CalendarIcon";
 import { addDays, format, startOfToday } from "date-fns";
 import React, { useState } from "react";
 import { DateRange } from "./BookingCalendar";
+import styles from "./styles/MobileBookingWidget.module.scss";
 
 interface MobileBookingWidgetProps {
   onDateRangeChange?: (dateRange: DateRange | undefined) => void;
@@ -54,12 +55,7 @@ export default function MobileBookingWidget({
     <div className="flex items-center justify-between rounded-[40px] border border-gray-300 bg-white p-2">
       {/* Date Section */}
       <div className="flex items-center gap-1.5 px-1 shrink-0">
-        <div
-          className="shrink-0"
-          style={{
-            filter: "brightness(0) saturate(100%) invert(35%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(95%) contrast(90%)",
-          }}
-        >
+        <div className={`shrink-0 ${styles.calendarIconWrapper}`}>
           <CalendarIcon width={20} height={20} />
         </div>
         <div className="flex flex-col min-w-0">
@@ -96,4 +92,3 @@ export default function MobileBookingWidget({
     </div>
   );
 }
-

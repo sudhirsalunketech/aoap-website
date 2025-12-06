@@ -1,0 +1,192 @@
+.sidebar {
+  width: 100%;
+  flex-shrink: 0;
+
+  @media (min-width: 1024px) {
+    width: 14rem;
+  }
+}
+
+.nav {
+  background-color: #fff5ea;
+  border-radius: 1rem;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.mainNavItem {
+  position: relative;
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.25rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 1px;
+    background-color: #e5d5c0;
+  }
+}
+
+.navButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.navButtonActive {
+  background-color: transparent;
+}
+
+.navButtonInactive {
+  color: #374151;
+
+  &:hover {
+    background-color: #f5e1c9;
+  }
+}
+
+.navIcon {
+  color: #f5a039;
+}
+
+.navLabel {
+  flex: 1;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navLabelActive {
+  color: #f5a039;
+}
+
+.navLabelInactive {
+  color: #374151;
+
+  .navButton:hover & {
+    color: #f5a039;
+  }
+}
+
+.navArrow {
+  width: 1rem;
+  height: 1rem;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+  color: #f5a039;
+}
+
+.navArrowExpanded {
+  transform: rotate(180deg);
+}
+
+.subItems {
+  margin-left: 2rem;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.subItemButton {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.625rem;
+  line-height: 1.25;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.subItemButtonIndented {
+  margin-left: 2rem;
+}
+
+.subItemButtonActive {
+  color: #f5a039;
+  font-weight: 600;
+}
+
+.subItemButtonInactive {
+  color: #4b5563;
+
+  &:hover {
+    color: #f5a039;
+  }
+}
+
+.rewardCard {
+  margin-top: 0.5rem;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  background-color: white;
+  border-radius: 0rem;
+  border: 0px solid #e5e7eb;
+  padding: 0.5rem;
+}
+
+.rewardRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.rewardLabel {
+  font-size: 0.6rem;
+  color: #4b5563;
+}
+
+.rewardValueContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rewardIconContainer {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background-color: #dbeafe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rewardIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.rewardValue {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #111827;
+}

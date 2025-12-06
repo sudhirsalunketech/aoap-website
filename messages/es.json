@@ -48,6 +48,44 @@
     "cta": "Empezar"
   },
   "LocaleSwitcher": {
-    "label": "Idioma"
+    "label": "Idioma",
+    "languages": "Idiomas",
+    "english": "Inglés",
+    "spanish": "Español"
+  },
+  "Listings": {
+    "bookingSummary": "Resumen de Reserva",
+    "noAccommodationsAdded": "No Se Agregaron Alojamientos",
+    "nights": "Noches",
+    "night": "Noche",
+    "forGuests": "Para {count} Huéspedes",
+    "forGuest": "Para {count} Huésped",
+    "capacity": "Capacidad",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "additionalAccommodationRequired": "Se Requiere Alojamiento Adicional Para {count} {count, plural, =1 {Huésped Restante} other {Huéspedes Restantes}}.",
+    "skipRemainingGuests": "No quiero reservar para los ({count}) huéspedes restantes",
+    "subtotal": "Subtotal",
+    "totalAmount": "Monto Total",
+    "proceedToPayment": "Proceder al Pago",
+    "shareCart": "Compartir este Carrito",
+    "whatsIncluded": "Qué Está Incluido",
+    "vipPackageIncludes": "TU PAQUETE VIP INCLUYE"
+  },
+  "Account": {
+    "pageTitle": "Tu Cuenta",
+    "book": "Reservar",
+    "bookMyExperience": "Reservar Mi Experiencia",
+    "overview": "Resumen",
+    "yourDetails": "Tus Detalles",
+    "sendUpdateRequest": "Enviar Solicitud de Actualización",
+    "savedGuests": "Huéspedes Guardados",
+    "myTestimonials": "Mis Testimonios",
+    "logout": "Cerrar Sesión",
+    "activeBookings": "Reservas Activas",
+    "helloAdrian": "Hola, Adrian",
+    "nextAdventureSubtitle": "Tu próxima aventura comienza pronto. ¡Preparemos todo!",
+    "yourDetailsSubtitle": "Administra tu información personal y configuración de cuenta",
+    "editDetails": "Editar Detalles"
   }
 }

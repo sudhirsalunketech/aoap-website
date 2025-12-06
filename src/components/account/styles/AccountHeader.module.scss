@@ -1,0 +1,60 @@
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.navLinkItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navLink {
+  font-size: 0.875rem;
+  color: #4b5563;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    color: #f5a039;
+  }
+}
+
+.navLinkText {
+  font-size: 0.875rem;
+  color: #111827;
+  font-weight: 500;
+}
+
+.navSeparator {
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+.headerWithAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 1500;
+  color: #111827;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: #4b5563;
+}

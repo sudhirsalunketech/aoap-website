@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 type ListingCardProps = {
   id: number;
@@ -19,6 +19,7 @@ type ListingCardProps = {
   availability: number;
   tags?: string[]; // e.g., ["POPULAR", "GUEST'S FAVOURITE"]
   allInclusive?: boolean;
+  onBookNow?: () => void;
 };
 
 export default function ListingCard({
@@ -37,6 +38,7 @@ export default function ListingCard({
   availability,
   tags = [],
   allInclusive = false,
+  onBookNow,
 }: ListingCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -52,7 +54,7 @@ export default function ListingCard({
   }, [images.length]);
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+    <div className="bg-white border border-gray-200 overflow-hidden listing-card">
       <div className="flex flex-col md:flex-row">
         {/* Image Slider Section */}
         <div
@@ -69,38 +71,61 @@ export default function ListingCard({
 
           {/* Tags - Top Left */}
           {tags.length > 0 && (
-            <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
-              {tags.map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1 bg-white/70 backdrop-blur-sm text-brand-black text-xs font-semibold rounded-full"
-                  style={{ backgroundColor: "rgba(255, 255, 255, 0.7)" }}
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="absolute top-2 left-2 flex gap-2 z-10">
+              {tags.map((tag, idx) => {
+                // Map tag names to their corresponding icon paths
+                const getIconPath = (tagName: string) => {
+                  if (tagName === "POPULAR") {
+                    return "/icons/popular.svg";
+                  }
+                  if (tagName === "GUEST'S FAVOURITE") {
+                    return "/icons/guest-favourite.svg";
+                  }
+                  return null;
+                };
+
+                const iconPath = getIconPath(tag);
+
+                return (
+                  <span
+                    key={idx}
+                    className="px-3 py-1 bg-white/70 backdrop-blur-sm text-brand-black text-xs font-semibold rounded-full flex items-center gap-1.5"
+                    style={{ backgroundColor: "rgba(255, 255, 255, 0.7)" }}
+                  >
+                    {iconPath && (
+                      <Image
+                        src={iconPath}
+                        alt={tag}
+                        width={tag === "POPULAR" ? 10 : 11}
+                        height={tag === "POPULAR" ? 12 : 13}
+                        className="flex-shrink-0"
+                        unoptimized
+                      />
+                    )}
+                    {tag}
+                  </span>
+                );
+              })}
             </div>
           )}
 
           {/* ALL INCLUSIVE Badge - Bottom Left */}
           {allInclusive && (
-            <div className="absolute bottom-4 left-4 z-10">
-              <span
-                className="px-3 py-1 text-white text-xs font-semibold rounded"
-                style={{ backgroundColor: "#F5A039" }}
-              >
-                ALL INCLUSIVE
-              </span>
+            <div className="absolute bottom-0 left-0 z-10">
+              <div className="px-4 py-2 text-white text-xs font-semibold bg-brand-orange rounded-tr-[1.25rem]">
+                <p className="mb-0 text-center">ALL</p>
+                <p className="mb-0 text-center">INCLUSIVE</p>
+              </div>
             </div>
           )}
 
           {/* Heart Icon - Top Right */}
           <button
-            className="absolute top-4 right-4 z-10 p-2 bg-white/70 backdrop-blur-sm rounded-full hover:bg-white transition-colors"
+            className="absolute top-4 right-4 z-10 p-2 listing-card-overlay-bg rounded-full transition-colors"
             aria-label="Add to favorites"
           >
             <Image
-              src="/icons/like 1.svg"
+              src="/icons/like.svg"
               alt="Favorite"
               width={20}
               height={20}
@@ -111,7 +136,7 @@ export default function ListingCard({
 
           {/* Share Icon - Bottom Right */}
           <button
-            className="absolute bottom-4 right-4 z-10 p-2 bg-white/70 backdrop-blur-sm rounded-full hover:bg-white transition-colors"
+            className="absolute bottom-4 right-4 z-10 p-2 listing-card-overlay-bg rounded-full transition-colors"
             aria-label="Share"
           >
             <Image
@@ -131,9 +156,7 @@ export default function ListingCard({
                 <button
                   key={idx}
                   className={`w-2 h-2 rounded-full transition-all ${
-                    idx === currentImageIndex
-                      ? "bg-white w-6"
-                      : "bg-white/50"
+                    idx === currentImageIndex ? "bg-white w-6" : "bg-white/50"
                   }`}
                   aria-label={`Go to image ${idx + 1}`}
                 />
@@ -217,14 +240,16 @@ export default function ListingCard({
                   className="text-lg font-bold"
                   style={{ color: "#F5A039" }}
                 >
-                  ${price.toLocaleString("en-US", {
+                  $
+                  {price.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
                   })}
                 </span>
               </div>
               <p className="text-gray-500 text-sm line-through">
-                ${originalPrice.toLocaleString("en-US", {
+                $
+                {originalPrice.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}{" "}
@@ -239,9 +264,7 @@ export default function ListingCard({
 
             {/* Action Buttons */}
             <div className="flex gap-3">
-              <button
-                className="px-6 py-2 border border-gray-300 text-brand-black text-sm font-medium rounded-full hover:bg-gray-50 flex items-center gap-2 transition-colors"
-              >
+              <button className="px-6 py-2 border border-gray-300 text-brand-black text-sm font-medium rounded-full hover:bg-gray-50 flex items-center gap-2 transition-colors">
                 View Details
                 <Image
                   src="/icons/arrow_forward.svg"
@@ -255,6 +278,7 @@ export default function ListingCard({
               <button
                 className="px-6 py-2 text-white text-sm font-medium rounded-full hover:opacity-90 flex items-center gap-2 transition-opacity"
                 style={{ backgroundColor: "#F5A039" }}
+                onClick={onBookNow}
               >
                 Book Now
                 <Image
@@ -273,4 +297,3 @@ export default function ListingCard({
     </div>
   );
 }
-

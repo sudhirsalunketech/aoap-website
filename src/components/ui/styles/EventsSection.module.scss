@@ -1,0 +1,21 @@
+.section {
+  width: 100%;
+  position: relative;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  background-color: #3b3b3b;
+  background-attachment: fixed;
+}
+
+.backgroundTexture {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.95;
+
+  // Dynamic background-image set via data attribute
+  &[data-bg-texture] {
+    background-image: var(--bg-texture-url);
+  }
+}

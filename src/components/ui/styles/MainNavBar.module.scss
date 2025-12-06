@@ -1,0 +1,38 @@
+// Mobile styles
+.mobileContainer {
+  padding-left: 0;
+  padding-right: 8px;
+}
+
+.mobileLogoContainer {
+  margin-left: 12px;
+}
+
+// Desktop header
+.header {
+  overflow-x: visible;
+}
+
+// Booking widget transform
+.bookingWidgetContainer {
+  transform: translateX(75px);
+}
+
+// Login button styles
+.loginButton {
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.loginText {
+  font-weight: 400;
+}
+
+// Language selector button
+.languageButton {
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 18px;
+}

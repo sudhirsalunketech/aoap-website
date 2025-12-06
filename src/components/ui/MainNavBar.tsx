@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
 import NavMegaMenu from "./NavMegaMenu";
+import styles from "./styles/MainNavBar.module.scss";
 
 type BookingCTAConfig = {
   text: string;
@@ -15,6 +16,9 @@ type MainNavBarProps = {
   onOpenMobileMenu: () => void;
   isScrolledPastGearhead?: boolean;
   bookingWidget?: React.ReactNode;
+  activeMenu?: string | null;
+  onActiveMenuChange?: (menu: string | null) => void;
+  isHomepage?: boolean;
 };
 
 export default function MainNavBar({
@@ -23,8 +27,23 @@ export default function MainNavBar({
   onOpenMobileMenu,
   isScrolledPastGearhead = false,
   bookingWidget,
+  activeMenu: externalActiveMenu,
+  onActiveMenuChange,
+  isHomepage = false,
 }: MainNavBarProps) {
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [internalActiveMenu, setInternalActiveMenu] = useState<string | null>(
+    null
+  );
+  const activeMenu =
+    externalActiveMenu !== undefined ? externalActiveMenu : internalActiveMenu;
+
+  const setActiveMenu = (menu: string | null) => {
+    if (onActiveMenuChange) {
+      onActiveMenuChange(menu);
+    } else {
+      setInternalActiveMenu(menu);
+    }
+  };
 
   const navItems = useMemo(
     () => [
@@ -32,41 +51,33 @@ export default function MainNavBar({
         label: "Stays",
         feature: {
           heading: "Discover Ways to Stay at AOAP",
-          description:
-            "Cabins, RV sites, and more—perfect stays tailored to your adventure.",
           ctaLabel: "View all Stay Options",
-          image: "/images/stays-expand-menu-home.jpg",
+          image: "/images/dropdown-section-images/stay/main-img.png",
         },
         cards: [
           {
             title: "Duplex Cabins",
-            image:
-              "https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=600&auto=format&fit=crop",
+            image: "/images/dropdown-section-images/stay/duplex-cabin.png",
           },
           {
             title: "Dry Cabins",
-            image:
-              "https://images.unsplash.com/photo-1534088568595-a066f410bcda?q=80&w=600&auto=format&fit=crop",
+            image: "/images/dropdown-section-images/stay/dry-cabin.png",
           },
           {
             title: "Modern Cabins",
-            image:
-              "https://images.unsplash.com/photo-1505691723518-36a5ac3be353?q=80&w=600&auto=format&fit=crop",
+            image: "/images/dropdown-section-images/stay/modern-cabins.png",
           },
           {
             title: "Bunkhouse Cabin",
-            image:
-              "https://images.unsplash.com/photo-1512914890250-353c57f79de6?q=80&w=600&auto=format&fit=crop",
+            image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
           },
           {
             title: "RV Site",
-            image:
-              "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?q=80&w=600&auto=format&fit=crop",
+            image: "/images/dropdown-section-images/stay/rv-site.png",
           },
           {
             title: "Camping",
-            image:
-              "https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=600&auto=format&fit=crop",
+            image: "/images/dropdown-section-images/stay/camping.png",
           },
         ],
         linksColumn: [
@@ -82,127 +93,159 @@ export default function MainNavBar({
       },
       {
         label: "Amenities",
-        cards: [
-          {
-            title: "Water Park",
-            image:
-              "https://images.unsplash.com/photo-1554797589-7241bb691973?q=80&w=600&auto=format&fit=crop",
-          },
-          {
-            title: "Dining",
-            image:
-              "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=600&auto=format&fit=crop",
-          },
-          {
-            title: "Wellness",
-            image:
-              "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=600&auto=format&fit=crop",
-          },
-          {
-            title: "Kid-Friendly",
-            image:
-              "https://images.unsplash.com/photo-1503455637927-730bce8583c0?q=80&w=600&auto=format&fit=crop",
-          },
+        feature: {
+          heading: "Discover All Amenities at AOAP",
+          ctaLabel: "View all Amenities",
+          image: "/images/dropdown-section-images/amenities-pool.png",
+        },
+        amenitiesList: [
+          { label: "Resort Pool", highlighted: false },
+          { label: "Exclusive Cabanas", highlighted: false },
+          { label: "Cigar and VIP Lounge", highlighted: false },
+          { label: "Playground", highlighted: true },
+          { label: "Trail Accessible Creeks & Springs", highlighted: false },
+          { label: "ATV / UTV Trails", highlighted: false },
+          { label: "All Level Race Tracks", highlighted: false },
+          { label: "Drag Strip", highlighted: false },
+          { label: "Custom RC Track", highlighted: false },
+          { label: "ATV/UTV Washbay", highlighted: false },
+          { label: "Public Bathhouse", highlighted: false },
+          { label: "Lodge Restaurant & Bar", highlighted: false },
+          { label: "Food Truck Court", highlighted: false },
+          { label: "Pavilion Venue and Gardens", highlighted: false },
+          { label: "General Store and Coffee Shop", highlighted: false },
+          { label: "Pool Side Bar", highlighted: false },
         ],
         linksColumn: [
+          { label: "FAQs" },
           { label: "All Amenities" },
           { label: "Dining Experiences" },
           { label: "Spa Menu" },
           { label: "Guest Services" },
         ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
       },
       {
         label: "Adventure",
+        feature: {
+          heading: "Discover All Adventures at AOAP",
+          description:
+            "Thrilling trails, guided tours, and exciting activities for every adventure seeker.",
+          ctaLabel: "View all Adventures",
+          video: "/images/dropdown-section-images/adventure/hero-section.mp4",
+        },
         cards: [
           {
-            title: "ATV Trails",
+            title: "All Inclusive Activities",
             image:
-              "https://images.unsplash.com/photo-1605120869560-16057e4d521f?q=80&w=600&auto=format&fit=crop",
+              "/images/dropdown-section-images/adventure/all-inclusive-activities.png",
           },
           {
-            title: "Zipline",
-            image:
-              "https://images.unsplash.com/photo-1528819622765-d6bcf132f793?q=80&w=600&auto=format&fit=crop",
+            title: "Food! All you can eat Meals!",
+            image: "/images/dropdown-section-images/adventure/food.png",
           },
           {
-            title: "Guided Tours",
+            title: "Example Itineraries",
             image:
-              "https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=600&auto=format&fit=crop",
-          },
-          {
-            title: "Night Rides",
-            image:
-              "https://images.unsplash.com/photo-1520694478166-daaaaec95b69?q=80&w=600&auto=format&fit=crop",
+              "/images/dropdown-section-images/adventure/example-Itineraries.png",
           },
         ],
         linksColumn: [
+          { label: "FAQs" },
           { label: "Adventure Overview" },
           { label: "Group Activities" },
           { label: "Safety Briefing" },
           { label: "Waiver & Policies" },
         ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
       },
       {
         label: "Group Bookings",
         cards: [
           {
-            title: "Corporate Retreats",
+            title: "Corporate Events",
             image:
-              "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600&auto=format&fit=crop",
+              "/images/dropdown-section-images/group-bookings/corporate-events.png",
           },
           {
-            title: "Family Reunions",
+            title: "Weddings",
             image:
-              "https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=80&w=600&auto=format&fit=crop",
+              "/images/dropdown-section-images/group-bookings/weddings.png",
           },
           {
-            title: "Team Building",
+            title: "Business Retreats",
             image:
-              "https://images.unsplash.com/photo-1423479185714-b92a5c0aeccd?q=80&w=600&auto=format&fit=crop",
+              "/images/dropdown-section-images/group-bookings/business-retreats.png",
           },
           {
-            title: "Private Events",
+            title: "Family Retreats",
             image:
-              "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600&auto=format&fit=crop",
+              "/images/dropdown-section-images/group-bookings/family-retreats.png",
+          },
+          {
+            title: "Event Venues",
+            image:
+              "/images/dropdown-section-images/group-bookings/event-venues.png",
           },
         ],
         linksColumn: [
+          { label: "FAQs" },
           { label: "Group Packages" },
           { label: "Event Planning" },
           { label: "Catering Options" },
           { label: "Book a Tour" },
         ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
       },
       {
         label: "More",
         cards: [
           {
-            title: "Events Calendar",
-            image:
-              "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=600&auto=format&fit=crop",
+            title: "About Us",
+            image: "/images/dropdown-section-images/more/about-us.png",
           },
           {
-            title: "Member Benefits",
-            image:
-              "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=600&auto=format&fit=crop",
+            title: "Contact Us",
+            image: "/images/dropdown-section-images/more/contact-us.png",
           },
           {
-            title: "Blog & Guides",
-            image:
-              "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=600&auto=format&fit=crop",
+            title: "Upcoming Events",
+            image: "/images/dropdown-section-images/more/Event.png",
           },
           {
-            title: "Gift Cards",
+            title: "Newsroom & Announcement",
             image:
-              "https://images.unsplash.com/photo-1473186505569-9c61870c11f9?q=80&w=600&auto=format&fit=crop",
+              "/images/dropdown-section-images/more/newsroom-&-announcement.png",
           },
         ],
+        simpleList: [
+          { label: "Hours of Operation" },
+          { label: "Invest with us" },
+          { label: "Blogs" },
+          { label: "Careers" },
+          { label: "Terms & Conditions" },
+          { label: "Privacy Policy" },
+        ],
         linksColumn: [
+          { label: "FAQs" },
           { label: "About AOAP" },
           { label: "Careers" },
           { label: "Press & Media" },
           { label: "Contact Us" },
         ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
       },
     ],
     []
@@ -210,18 +253,17 @@ export default function MainNavBar({
 
   const isLightNav =
     !isMobile && (Boolean(activeMenu) || isScrolledPastGearhead);
+  const isDropdownActive = Boolean(activeMenu);
 
   if (isMobile) {
     return (
-      <header className="absolute inset-x-0 top-3 z-50 text-white">
+      <header className="absolute inset-x-0 top-3 z-[60] text-white">
         <div className="bg-black/35 backdrop-blur-sm">
           <div
-            className="mx-auto flex h-16 max-w-[1300px] items-center"
-            style={{ paddingLeft: "0px", paddingRight: "8px" }}
+            className={`mx-auto flex h-20 max-w-[1300px] items-center ${styles.mobileContainer}`}
           >
             <div
-              className="flex items-center gap-3"
-              style={{ marginLeft: "12px" }}
+              className={`flex items-center gap-3 ${styles.mobileLogoContainer}`}
             >
               <button
                 onClick={onOpenMobileMenu}
@@ -284,8 +326,16 @@ export default function MainNavBar({
     );
   }
 
+  // When StickyNavBar wraps this component (isScrolledPastGearhead=true), it handles positioning
+  // So we only position ourselves when dropdown is active (and not wrapped) or when not scrolled
+  // When dropdown is active: full width
+  // When scrolled but not dropdown: StickyNavBar wrapper handles it, so we don't position
+  // When not scrolled: relative positioning
+
   return (
-    <header className={`z-50 relative`} style={{ overflowX: "visible" }}>
+    <header
+      className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-6" : ""} ${styles.header}`}
+    >
       <div
         className={`transition-colors duration-200 ${
           isLightNav
@@ -293,7 +343,9 @@ export default function MainNavBar({
             : "bg-transparent text-white"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-15 pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-8 lg:ml-[10px]">
+        <div
+          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-8 lg:ml-[10px]"}`}
+        >
           {/* moved right by ml-8; removed negative margins */}
           <a href="#" className="flex items-center gap-9 ml-8 shrink-0">
             <Logo
@@ -307,8 +359,7 @@ export default function MainNavBar({
           {/* bookingWidget now sits right of logo (also nudged by ml-4) */}
           {bookingWidget && (
             <div
-              className="hidden md:flex items-center ml-12"
-              style={{ transform: "translateX(75px)" }}
+              className={`hidden md:flex items-center ml-12 ${styles.bookingWidgetContainer}`}
             >
               {bookingWidget}
             </div>
@@ -323,6 +374,8 @@ export default function MainNavBar({
                   label={item.label}
                   feature={item.feature}
                   cards={item.cards}
+                  amenitiesList={item.amenitiesList}
+                  simpleList={item.simpleList}
                   linksColumn={item.linksColumn}
                   contact={item.contact}
                   isLight={isLightNav}
@@ -344,12 +397,7 @@ export default function MainNavBar({
                 <button
                   className={`flex items-center gap-2 ${
                     isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  }`}
-                  style={{
-                    fontFamily: "Poppins",
-                    fontSize: "11px",
-                    lineHeight: "18px",
-                  }}
+                  } ${styles.loginButton}`}
                 >
                   <Image
                     src="/images/svg/person.svg"
@@ -359,7 +407,7 @@ export default function MainNavBar({
                     className="h-5 w-5"
                     unoptimized
                   />
-                  <span style={{ fontWeight: 400 }}>LOGIN</span>
+                  <span className={styles.loginText}>LOGIN</span>
                 </button>
 
                 <CTAButton
@@ -371,13 +419,7 @@ export default function MainNavBar({
                 <button
                   className={`flex items-center gap-1 ${
                     isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  }`}
-                  style={{
-                    fontFamily: "Poppins",
-                    fontSize: "11px",
-                    fontWeight: 400,
-                    lineHeight: "18px",
-                  }}
+                  } ${styles.languageButton}`}
                 >
                   <span>EN</span>
                   <svg

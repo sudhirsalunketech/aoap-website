@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import styles from "./styles/EventsSection.module.scss";
 
 const bgTexture = ""; // Removed invalid path
 const posterSample = ""; // Removed invalid path - use placeholder
@@ -55,25 +56,49 @@ const events = [
 
 export default function EventsSection() {
   return (
-    <section className="w-full relative py-20" style={{ backgroundColor: '#3b3b3b' }}>
+    <section className={styles.section}>
       {/* textured background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={bgTexture ? { backgroundImage: `url(${bgTexture})`, opacity: 0.95 } : {}}
-      />
+      {bgTexture && (
+        <div
+          className={styles.backgroundTexture}
+          data-bg-texture
+          style={
+            { "--bg-texture-url": `url(${bgTexture})` } as React.CSSProperties
+          }
+        />
+      )}
 
       <div className="relative mx-auto max-w-[1200px] px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-8">
           {/* Left intro column */}
           <aside className="pt-6">
-            <h3 className="text-4xl leading-tight text-white font-semibold mb-4">What’s Happening<br/>at AOAP</h3>
+            <h3 className="text-4xl leading-tight text-white font-semibold mb-4">
+              What’s Happening
+              <br />
+              at AOAP
+            </h3>
             <p className="text-sm text-gray-200 mb-6 max-w-[280px]">
-              Stay up to date with all the excitement happening in your favorite green spaces! With us, you’re just a click away from discovering the unmissable events and unforgettable experiences.
+              Stay up to date with all the excitement happening in your favorite
+              green spaces! With us, you’re just a click away from discovering
+              the unmissable events and unforgettable experiences.
             </p>
 
-            <a className="inline-flex items-center gap-2 text-[#F7A840] font-semibold" href="#">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 002-2V7H3v12a2 2 0 002 2z" />
+            <a
+              className="inline-flex items-center gap-2 text-[#F7A840] font-semibold"
+              href="#"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 002-2V7H3v12a2 2 0 002 2z"
+                />
               </svg>
               See Full Calendar
             </a>
@@ -96,10 +121,18 @@ export default function EventsSection() {
                   <div className="w-[160px]">
                     <div className="rounded-md overflow-hidden border">
                       {ev.poster ? (
-                        <Image src={ev.poster} alt={ev.title} width={160} height={220} className="object-cover" />
+                        <Image
+                          src={ev.poster}
+                          alt={ev.title}
+                          width={160}
+                          height={220}
+                          className="object-cover"
+                        />
                       ) : (
                         <div className="w-[160px] h-[220px] bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center">
-                          <span className="text-gray-600 text-xs text-center px-2">Poster Placeholder</span>
+                          <span className="text-gray-600 text-xs text-center px-2">
+                            Poster Placeholder
+                          </span>
                         </div>
                       )}
                     </div>
@@ -107,27 +140,51 @@ export default function EventsSection() {
 
                   {/* Content */}
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-800 mb-3">{ev.title}</h4>
+                    <h4 className="text-lg font-semibold text-gray-800 mb-3">
+                      {ev.title}
+                    </h4>
 
                     <ul className="text-sm text-gray-600 space-y-2 mb-4">
                       {ev.bullets.map((b, i) => (
                         <li key={i} className="flex items-center gap-3">
-                          <svg className="w-4 h-4 text-green-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          <svg
+                            className="w-4 h-4 text-green-600 shrink-0"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M5 13l4 4L19 7"
+                            />
                           </svg>
                           <span>{b}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <p className="text-sm text-gray-700 mb-4">{ev.description}</p>
+                    <p className="text-sm text-gray-700 mb-4">
+                      {ev.description}
+                    </p>
 
                     <div className="flex items-center gap-4">
                       <button className="inline-flex items-center gap-3 bg-[#F7A840] text-white rounded-full px-4 py-2 text-sm shadow">
                         <span>Book Your Event Ticket</span>
                         <span className="inline-flex items-center justify-center h-7 w-7 rounded-full bg-white/20">
-                          <svg className="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          <svg
+                            className="h-4 w-4 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M9 5l7 7-7 7"
+                            />
                           </svg>
                         </span>
                       </button>
@@ -142,8 +199,18 @@ export default function EventsSection() {
               <button className="inline-flex items-center gap-3 bg-white rounded-full px-5 py-2 shadow text-sm">
                 <span>Load More Events</span>
                 <span className="inline-flex items-center justify-center h-7 w-7 rounded-full border">
-                  <svg className="h-4 w-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  <svg
+                    className="h-4 w-4 text-gray-700"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </span>
               </button>
@@ -151,10 +218,6 @@ export default function EventsSection() {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        section { background-attachment: fixed; }
-      `}</style>
     </section>
   );
 }

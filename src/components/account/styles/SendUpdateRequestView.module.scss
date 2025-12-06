@@ -1,0 +1,64 @@
+@use "../../../styles/scss/variables" as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.headerTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.createButton {
+  background-color: $brand-orange;
+  color: $white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $brand-orange-200;
+  }
+}
+
+.createButtonIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.statusBadge {
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.statusSubmitted {
+  background-color: #10b981;
+}
+
+.statusInProgress {
+  background-color: $brand-orange;
+}
+
+.statusCompleted {
+  background-color: #60a5fa;
+}

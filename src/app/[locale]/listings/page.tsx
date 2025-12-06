@@ -1,39 +1,50 @@
 "use client";
 
-import ArrowDropDown from "@/components/icons/ArrowDropDown";
-import CalendarIcon from "@/components/icons/CalendarIcon";
-import ChevronDown from "@/components/icons/ChevronDown";
-import FilterIcon from "@/components/icons/FilterIcon";
-import PersonIcon from "@/components/icons/PersonIcon";
-import TelephoneIcon from "@/components/icons/TelephoneIcon";
-import UserGroupIcon from "@/components/icons/UserGroupIcon";
-import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import Footer from "@/components/ui/Footer";
+import Checkbox from "@/components/common/form-fields/Checkbox";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
+import NoRecordsFound from "@/components/common/NoRecordsFound";
+import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
+import WhiteHeader from "@/components/common/WhiteHeader";
+import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
+import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
-import Logo from "@/components/ui/Logo";
-import NewsletterSection from "@/components/ui/NewsletterSection";
-import { useMobile } from "@/hooks/useMobile";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
-import { parseISO } from "date-fns";
+import { useRouter } from "@/i18n/navigation";
+import {
+  fetchBulkProductPricing,
+  mapApiResponseToProductPricing,
+  ProductPricing,
+} from "@/lib/api/catalogs";
+import { format, parseISO } from "date-fns";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
+type CartItem = {
+  id: number;
+  title: string;
+  image: string;
+  capacity: number;
+  price: number;
+};
+
 function ListingsPageContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const isMobile = useMobile();
+  const t = useTranslations("Listings");
+
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [guestCount] = useState(16); // Default guest count
+  const [showAllInclusive, setShowAllInclusive] = useState(false);
+  const [adults, setAdults] = useState(14);
+  const [children, setChildren] = useState(2);
+  const [pets, setPets] = useState(0);
+  const [listings, setListings] = useState<ProductPricing[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   // Initialize date range from query params
   useEffect(() => {
@@ -42,11 +53,137 @@ function ListingsPageContent() {
         const from = parseISO(checkIn);
         const to = parseISO(checkOut);
         setDateRange({ from, to });
-      } catch (e) {
+      } catch {
         // Invalid dates, keep undefined
       }
     }
   }, [checkIn, checkOut]);
+
+  // Update URL params and call API when dates change
+  const handleDateRangeChange = (newDateRange: DateRange | undefined) => {
+    setDateRange(newDateRange);
+    if (newDateRange?.from && newDateRange?.to) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("checkIn", newDateRange.from.toISOString().split("T")[0]);
+      params.set("checkOut", newDateRange.to.toISOString().split("T")[0]);
+      router.push(`/listings?${params.toString()}`, { scroll: false });
+      // Call API to update listings
+      fetchListings({
+        checkIn: newDateRange.from.toISOString().split("T")[0],
+        checkOut: newDateRange.to.toISOString().split("T")[0],
+        adults,
+        children,
+        pets,
+      });
+    }
+  };
+
+  // Update and call API when guest counts change
+  const handleAdultsChange = (count: number) => {
+    setAdults(count);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("adults", count.toString());
+    router.push(`/listings?${params.toString()}`, { scroll: false });
+    fetchListings({
+      checkIn: checkIn || undefined,
+      checkOut: checkOut || undefined,
+      adults: count,
+      children,
+      pets,
+    });
+  };
+
+  const handleChildrenChange = (count: number) => {
+    setChildren(count);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("children", count.toString());
+    router.push(`/listings?${params.toString()}`, { scroll: false });
+    fetchListings({
+      checkIn: checkIn || undefined,
+      checkOut: checkOut || undefined,
+      adults,
+      children: count,
+      pets,
+    });
+  };
+
+  const handlePetsChange = (count: number) => {
+    setPets(count);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("pets", count.toString());
+    router.push(`/listings?${params.toString()}`, { scroll: false });
+    fetchListings({
+      checkIn: checkIn || undefined,
+      checkOut: checkOut || undefined,
+      adults,
+      children,
+      pets: count,
+    });
+  };
+
+  // API call function to fetch listings
+  const fetchListings = async (params: {
+    checkIn?: string;
+    checkOut?: string;
+    adults: number;
+    children: number;
+    pets: number;
+  }) => {
+    if (!params.checkIn || !params.checkOut) {
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+
+    try {
+      const numberOfGuests = params.adults + params.children + params.pets;
+      const response = await fetchBulkProductPricing({
+        startDate: params.checkIn,
+        endDate: params.checkOut,
+        numberOfGuests,
+        page: 1,
+        limit: 10,
+      });
+
+      // Map API response to ProductPricing format
+      const mappedListings = (response.data || []).map(
+        mapApiResponseToProductPricing
+      );
+      setListings(mappedListings);
+    } catch (err) {
+      console.error("Error fetching listings:", err);
+      setError("Failed to load listings. Please try again.");
+      setListings([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Fetch listings on mount and when params change
+  useEffect(() => {
+    const adultsParam = searchParams.get("adults");
+    const childrenParam = searchParams.get("children");
+    const petsParam = searchParams.get("pets");
+
+    if (adultsParam) setAdults(parseInt(adultsParam, 10));
+    if (childrenParam) setChildren(parseInt(childrenParam, 10));
+    if (petsParam) setPets(parseInt(petsParam, 10));
+
+    if (checkIn && checkOut) {
+      fetchListings({
+        checkIn,
+        checkOut,
+        adults: adultsParam ? parseInt(adultsParam, 10) : adults,
+        children: childrenParam ? parseInt(childrenParam, 10) : children,
+        pets: petsParam ? parseInt(petsParam, 10) : pets,
+      });
+    } else {
+      setLoading(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkIn, checkOut, searchParams]);
 
   // Calculate nights
   let nights = 3; // Default
@@ -56,114 +193,39 @@ function ListingsPageContent() {
       const end = parseISO(checkOut);
       const diffTime = Math.abs(end.getTime() - start.getTime());
       nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    } catch (e) {
+    } catch {
       // Keep default
     }
   }
 
-  // Sample listing data - replace with real data later
-  const listings = [
-    {
-      id: 1,
-      title: "Blue Duplex D Cabins",
-      images: [
-        "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
-        "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg", // Add more images for slider
-      ],
-      rating: 4.9,
-      reviews: 32,
-      capacity: 4,
-      description:
-        "Discover the perfect blend of relaxation and convenience in our Blue Duplex Cabins. Ideal for families or groups, each unit offers a...",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 20,
-      tags: ["POPULAR", "GUEST'S FAVOURITE"],
-      allInclusive: true,
-    },
-    {
-      id: 2,
-      title: "Trackside Cabin A7 (Accessible)",
-      images: [
-        "/images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
-        "/images/288863031f89ca32ab9284a2979e9b0fbaacccbb.jpg",
-      ],
-      rating: 4.8,
-      reviews: 24,
-      capacity: 2,
-      description:
-        "Accessible cabin with modern amenities, located trackside for easy access to all activities.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 5,
-      tags: [],
-      allInclusive: true,
-    },
-    {
-      id: 3,
-      title: "Trackside Bunk House",
-      images: [
-        "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-        "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-      ],
-      rating: 4.7,
-      reviews: 18,
-      capacity: 12,
-      description:
-        "Cabin A1 is a bunkhouse with 6 bunk beds: twin mattresses on top, full size on the bottom. This cabin does not have a private restro...",
-      features: "6 Bunkbeds • 2 Bedrooms • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 1,
-      tags: ["POPULAR"],
-      allInclusive: true,
-    },
-    {
-      id: 4,
-      title: "Modern Cabin Suite",
-      images: [
-        "/images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
-        "/images/6ae290696d1583e4242c002b6a140cd3a803ff9d.jpg",
-      ],
-      rating: 4.9,
-      reviews: 45,
-      capacity: 4,
-      description:
-        "Contemporary design meets outdoor adventure in this fully-equipped modern cabin suite.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 15,
-      tags: ["GUEST'S FAVOURITE"],
-      allInclusive: true,
-    },
-    {
-      id: 5,
-      title: "Riverside Cabin",
-      images: [
-        "/images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
-        "/images/832ace25e9ae7096ade65d364f21a94c5a41a0c4.jpg",
-      ],
-      rating: 4.6,
-      reviews: 28,
-      capacity: 2,
-      description:
-        "Peaceful riverside location with stunning views and easy access to water activities.",
-      features: "1 King Size Bed • 1 Bedroom • 10+ Amenities",
-      price: 6669.0,
-      originalPrice: 7410.0,
-      discount: 10,
-      availability: 8,
-      tags: [],
-      allInclusive: true,
-    },
-  ];
+  // Format dates for display
+  const formattedCheckIn = checkIn
+    ? format(parseISO(checkIn), "EEE, MMM d")
+    : "Fri, Nov 7";
+  const formattedCheckOut = checkOut
+    ? format(parseISO(checkOut), "EEE, MMM d")
+    : "Tue, Nov 10";
+
+  // Cart handlers
+  const handleBookNow = (listing: (typeof listings)[0]) => {
+    const cartItem: CartItem = {
+      id: listing.id,
+      title: listing.title,
+      image: listing.images[0],
+      capacity: listing.capacity,
+      price: listing.price,
+    };
+    setCart((prev) => [...prev, cartItem]);
+  };
+
+  const handleRemoveFromCart = (id: number) => {
+    setCart((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  // Calculate total capacity and remaining guests
+  const totalCapacity = cart.reduce((sum, item) => sum + item.capacity, 0);
+  const remainingGuests = Math.max(0, guestCount - totalCapacity);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
 
   const whatsIncluded = [
     {
@@ -195,205 +257,386 @@ function ListingsPageContent() {
   return (
     <div className="min-h-screen bg-white font-syne">
       {/* Header */}
-      <header className="white-header">
-        <div className="flex items-center gap-6 justify-between w-full">
-          <div className="flex items-center">
-            <Logo variant="dark" width={115} height={53} className="mr-16" />
-            <nav className="flex items-center gap-10">
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                Stays
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                Amenities
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                Adventure
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                Group Bookings
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                className={cn(
-                  "flex items-center transition-colors text-nav-label !text-[#1F1F1F]"
-                )}
-                style={{ gap: "0.75rem" }}
-                aria-haspopup="true"
-                aria-expanded={false}
-              >
-                More
-                <ArrowDropDown
-                  className={cn(
-                    "transition-transform duration-150 text-current",
-                    false ? "rotate-180" : ""
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-            </nav>
-          </div>
-          <div className="flex items-center gap-6">
-            <TelephoneIcon width={12} height={12} />
-            <div className="flex items-center gap-2">
-              <PersonIcon width={14} height={14} />
-              <span className="header-action-text">Login</span>
-            </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <span className="flex items-center gap-2">
-                  <span className="header-action-text">EN</span>{" "}
-                  <ChevronDown width={14} height={14} />
-                </span>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuLabel>Language</DropdownMenuLabel>
-                <DropdownMenuCheckboxItem
-                  checked={true}
-                  onCheckedChange={() => {}}
-                >
-                  English
-                </DropdownMenuCheckboxItem>
-                <DropdownMenuCheckboxItem
-                  checked={false}
-                  onCheckedChange={() => {}}
-                >
-                  Spanish
-                </DropdownMenuCheckboxItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
-        <div className="flex items-center justify-center gap-4">
-          <div className="booking-search-bar py-2 flex w-fit px-2">
-            <div className="booking-search-calendar flex items-start gap-2 pt-1 pb-2 px-6 mr-4">
-              <div>
-                <CalendarIcon dark width={22} height={22} />
-              </div>
-              <div className="flex flex-col">
-                <span className="booking-search-days-count">3 Nights</span>
-                <span className="booking-search-date">Any Week</span>
-              </div>
-              <div className="w-[100px]"></div>
-            </div>
-            <div className="flex items-start gap-2 pt-1 pb-2">
-              <div style={{ marginTop: "0.1rem" }}>
-                <UserGroupIcon width={22} height={22} />
-              </div>
-              <div className="flex flex-col mr-12">
-                <span className="booking-search-days-count">3 Nights</span>
-                <span className="booking-search-date">Add Guests</span>
-              </div>
-              <div style={{ marginTop: "0.1rem" }}>
-                <Image
-                  src="/images/search-checkavailability.png"
-                  alt="Check Availability"
-                  width={30}
-                  height={30}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="filter-button w-fit">
-            <FilterIcon />
-            <span className="filter-text">Filters</span>
-          </div>
-        </div>
-      </header>
-      {/* Main Content */}
-      <main className="max-w-[1920px] mx-auto">
-        <section className="relative w-full">
-          <div className="absolute inset-0" style={{ minHeight: "100%" }}>
-            <Image
-              src="/images/background-texture.png"
-              alt="Background"
-              fill
-              className="object-cover"
-              priority
-              sizes="100vw"
-            />
-          </div>
+      <WhiteHeader
+        checkIn={checkIn}
+        checkOut={checkOut}
+        guestCount={guestCount}
+        nights={nights}
+        dateRange={dateRange}
+        adults={adults}
+        childrenCount={children}
+        pets={pets}
+        onDateRangeChange={handleDateRangeChange}
+        onAdultsChange={handleAdultsChange}
+        onChildrenChange={handleChildrenChange}
+        onPetsChange={handlePetsChange}
+      />
+      {/* Main Content - 70-30 Split Layout */}
+      <main className="relative w-full">
+        {/* Background Texture */}
+        <section className="absolute inset-0" style={{ minHeight: "100%" }}>
+          <Image
+            src="/images/background-texture.png"
+            alt="Background"
+            fill
+            className="object-cover"
+            priority
+            sizes="100vw"
+          />
         </section>
 
-        {/* Promotional Banner */}
-        <section className="relative w-full h-96 my-12">
-          <div className="relative w-full h-full">
-            <Image
-              src="/images/let-the-adventure-begin.png"
-              alt="Let The Adventure Begin!"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <h2
-                className="text-6xl font-bold text-white"
-                style={{ fontFamily: "cursive" }}
-              >
-                Let The Adventure Begin!
-              </h2>
+        {/* Main Split Section */}
+        <div className="listings-main-container relative">
+          {/* Left Section - 70% with independent scrolling */}
+          <div className="listings-left-section">
+            <div className="listings-scroll-container mt-12">
+              {/* Search Results Header */}
+              <div className="flex items-center gap-4 justify-between mb-4">
+                <p className="mb-0 text-search-results">
+                  Search results for{" "}
+                  <span>
+                    {adults + children + pets} guest
+                    {adults + children + pets !== 1 ? "s" : ""}, {nights}{" "}
+                    {nights === 1 ? "night" : "nights"}
+                  </span>
+                </p>
+                <Checkbox
+                  checked={showAllInclusive}
+                  onChange={setShowAllInclusive}
+                  normalText="Showing with "
+                  boldText="All Inclusive Package"
+                />
+              </div>
+
+              {/* Listings Container */}
+              {loading ? (
+                <LoadingSpinner message="Loading listings..." />
+              ) : error ? (
+                <div className="py-12 text-center">
+                  <p className="text-red-600 mb-4">{error}</p>
+                  <button
+                    onClick={() => {
+                      if (checkIn && checkOut) {
+                        fetchListings({
+                          checkIn,
+                          checkOut,
+                          adults,
+                          children,
+                          pets,
+                        });
+                      }
+                    }}
+                    className="px-4 py-2 bg-[#F5A039] text-white rounded-lg hover:opacity-90 transition-opacity"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : listings.length === 0 ? (
+                <NoRecordsFound message="No listings found for your search criteria" />
+              ) : (
+                <div className="space-y-6">
+                  {listings.map((listing) => (
+                    <ListingCard
+                      key={listing.id}
+                      {...listing}
+                      nights={nights}
+                      onBookNow={() => handleBookNow(listing)}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-        </section>
 
-        {/* Newsletter Section */}
-        <NewsletterSection />
+          {/* Right Section - 30% with normal scrolling */}
+          <div className="listings-right-section ml-50 mt-12">
+            <div className="space-y-6">
+              {/* Booking Summary Card */}
+              <div className="booking-summary-card">
+                <p className="booking-summary-card__title">
+                  {t("bookingSummary")}
+                </p>
+                {cart.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center py-8">
+                    <Image
+                      src="/images/svg/empty-cart.svg"
+                      alt="No Content"
+                      width={55}
+                      height={49}
+                      style={{ width: "3.4375rem", height: "3.0625rem" }}
+                    />
+                    <p className="booking-summary-card__no-content-text">
+                      {t("noAccommodationsAdded")}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="px-4 pb-4">
+                    {/* Dates and Guests */}
+                    <div className="flex justify-between items-center mb-4">
+                      <div className="flex flex-col">
+                        <span className="text-sm text-gray-600">
+                          {formattedCheckIn} - {formattedCheckOut}
+                        </span>
+                        <span className="text-sm text-gray-600">
+                          {nights} {nights === 1 ? t("night") : t("nights")}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="mb-4">
+                      <span className="text-sm font-medium text-gray-900">
+                        {guestCount === 1
+                          ? t("forGuest", { count: guestCount })
+                          : t("forGuests", { count: guestCount })}
+                      </span>
+                    </div>
 
-        {/* Footer */}
-        <Footer />
+                    {/* Cart Items */}
+                    <div className="space-y-4 mb-4">
+                      {cart.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex gap-3 p-3 border border-gray-200 rounded-lg"
+                        >
+                          <div className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden">
+                            <Image
+                              src={item.image}
+                              alt={item.title}
+                              fill
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-sm font-semibold text-gray-900 mb-1 truncate">
+                              {item.title}
+                            </h4>
+                            <div className="flex items-center gap-1 mb-2">
+                              <Image
+                                src="/icons/groups.svg"
+                                alt={t("capacity")}
+                                width={14}
+                                height={14}
+                                className="w-3.5 h-3.5"
+                                unoptimized
+                              />
+                              <span className="text-xs text-gray-600">
+                                {item.capacity}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span
+                                className="text-sm font-semibold"
+                                style={{ color: "#F5A039" }}
+                              >
+                                $
+                                {item.price.toLocaleString("en-US", {
+                                  minimumFractionDigits: 2,
+                                  maximumFractionDigits: 2,
+                                })}
+                              </span>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  className="p-1 hover:bg-gray-100 rounded transition-colors"
+                                  aria-label={t("edit")}
+                                >
+                                  <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 16 16"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M11.3333 2.00001C11.5084 1.82491 11.7163 1.68601 11.9447 1.5913C12.1731 1.49659 12.4173 1.44775 12.6667 1.44775C12.916 1.44775 13.1602 1.49659 13.3886 1.5913C13.617 1.68601 13.8249 1.82491 14 2.00001C14.1751 2.1751 14.314 2.38305 14.4087 2.61143C14.5034 2.83981 14.5522 3.08403 14.5522 3.33334C14.5522 3.58265 14.5034 3.82687 14.4087 4.05525C14.314 4.28363 14.1751 4.49158 14 4.66668L5.00001 13.6667L1.33334 14.6667L2.33334 11L11.3333 2.00001Z"
+                                      stroke="currentColor"
+                                      strokeWidth="1.5"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                </button>
+                                <button
+                                  className="p-1 hover:bg-gray-100 rounded transition-colors"
+                                  onClick={() => handleRemoveFromCart(item.id)}
+                                  aria-label={t("delete")}
+                                >
+                                  <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 16 16"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M2 4H14M12.6667 4V13.3333C12.6667 13.687 12.5262 14.0261 12.2761 14.2761C12.0261 14.5262 11.687 14.6667 11.3333 14.6667H4.66667C4.31305 14.6667 3.97391 14.5262 3.72386 14.2761C3.47381 14.0261 3.33334 13.687 3.33334 13.3333V4M5.33334 4V2.66667C5.33334 2.31305 5.47381 1.97391 5.72386 1.72386C5.97391 1.47381 6.31305 1.33334 6.66667 1.33334H9.33334C9.68696 1.33334 10.0261 1.47381 10.2761 1.72386C10.5262 1.97391 10.6667 2.31305 10.6667 2.66667V4"
+                                      stroke="currentColor"
+                                      strokeWidth="1.5"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Warning Message */}
+                    {remainingGuests > 0 && (
+                      <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg flex items-start gap-2">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="flex-shrink-0 mt-0.5"
+                        >
+                          <path
+                            d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
+                            stroke="#EF4444"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M10 6.66667V10M10 13.3333H10.0083"
+                            stroke="#EF4444"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <p className="text-sm text-gray-800">
+                          {t("additionalAccommodationRequired", {
+                            count: remainingGuests,
+                          })}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Checkbox for remaining guests */}
+                    {remainingGuests > 0 && (
+                      <div className="mb-4 flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          id="skip-remaining"
+                          className="w-4 h-4 rounded border-gray-300"
+                        />
+                        <label
+                          htmlFor="skip-remaining"
+                          className="text-sm text-gray-700 cursor-pointer"
+                        >
+                          {t("skipRemainingGuests", { count: remainingGuests })}
+                        </label>
+                      </div>
+                    )}
+
+                    {/* Financial Summary */}
+                    <div className="border-t border-gray-200 pt-4 mb-4 space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">
+                          {t("subtotal")}
+                        </span>
+                        <span className="text-sm font-semibold text-gray-900">
+                          $
+                          {totalPrice.toLocaleString("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-base font-semibold text-gray-900">
+                          {t("totalAmount")}
+                        </span>
+                        <span className="text-base font-semibold text-gray-900">
+                          $
+                          {totalPrice.toLocaleString("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Proceed to Payment Button */}
+                    <button
+                      className="w-full py-3 px-4 rounded-lg text-white font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90 mb-4"
+                      style={{ backgroundColor: "#F5A039" }}
+                      onClick={() => {
+                        // Navigate to addons page with cart data
+                        const cartParams = new URLSearchParams();
+                        if (checkIn) cartParams.set("checkIn", checkIn);
+                        if (checkOut) cartParams.set("checkOut", checkOut);
+                        router.push(`/addons?${cartParams.toString()}`);
+                      }}
+                    >
+                      <span>{t("proceedToPayment")}</span>
+                      <ArrowCircleRight
+                        width={20}
+                        height={20}
+                        className="text-white"
+                      />
+                    </button>
+
+                    {/* Share Cart */}
+                    <div
+                      className="flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors"
+                      style={{ color: "#F5A039" }}
+                    >
+                      <span>{t("shareCart")}</span>
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 18 18"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M13.5 12.06C13.1475 12.06 12.825 12.18 12.5625 12.375L6.6825 8.5275C6.72 8.3475 6.75 8.1675 6.75 7.98C6.75 7.7925 6.72 7.6125 6.6825 7.4325L12.495 3.615C12.7725 3.825 13.1175 3.96 13.5 3.96C14.4975 3.96 15.3 3.1575 15.3 2.16C15.3 1.1625 14.4975 0.36 13.5 0.36C12.5025 0.36 11.7 1.1625 11.7 2.16C11.7 2.3475 11.73 2.5275 11.7675 2.7075L5.955 6.525C5.6775 6.315 5.3325 6.18 4.95 6.18C3.9525 6.18 3.15 6.9825 3.15 7.98C3.15 8.9775 3.9525 9.78 4.95 9.78C5.3325 9.78 5.6775 9.645 5.955 9.435L11.835 13.2825C11.7975 13.455 11.775 13.635 11.775 13.815C11.775 14.7825 12.5325 15.54 13.5 15.54C14.4675 15.54 15.225 14.7825 15.225 13.815C15.225 12.8475 14.4675 12.09 13.5 12.09V12.06Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <WhatsIncludedSection items={whatsIncluded} />
+            </div>
+          </div>
+        </div>
+
+        {/* Additional Sections Below - These scroll normally */}
+        <div className="relative">
+          {/* Promotional Banner */}
+          {/* <section className="relative w-full h-96 my-12">
+            <div className="relative w-full h-full">
+              <Image
+                src="/images/let-the-adventure-begin.png"
+                alt="Let The Adventure Begin!"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <h2
+                  className="text-6xl font-bold text-white"
+                  style={{ fontFamily: "cursive" }}
+                >
+                  Let The Adventure Begin!
+                </h2>
+              </div>
+            </div>
+          </section> */}
+
+          {/* Newsletter Section */}
+          {/* <NewsletterSection /> */}
+
+          {/* Footer */}
+          {/* <Footer /> */}
+        </div>
       </main>
     </div>
   );
@@ -401,7 +644,11 @@ function ListingsPageContent() {
 
 export default function ListingsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white font-syne">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white font-syne">Loading...</div>
+      }
+    >
       <ListingsPageContent />
     </Suspense>
   );

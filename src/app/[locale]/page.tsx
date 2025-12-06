@@ -2,6 +2,6 @@
 
 import AoapHomepageCompressed from "@/components/ui/AoapHomepage";
 
-export default function Page() {
+export default function HomePage() {
   return <AoapHomepageCompressed />;
 }

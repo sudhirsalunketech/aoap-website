@@ -1,0 +1,197 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: white;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.titleLarge {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1.5rem;
+}
+
+.profileContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profileImage {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 9999px;
+  background-color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.profileImageIcon {
+  width: 4rem;
+  height: 4rem;
+  color: #9ca3af;
+}
+
+.changePhotoButton {
+  font-size: 0.875rem;
+  color: #f5a039;
+  font-weight: 500;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #e48109;
+  }
+}
+
+.rewardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rewardItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.rewardLabel {
+  font-size: 0.75rem;
+  color: #4b5563;
+  margin-bottom: 0.25rem;
+}
+
+.rewardLevel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rewardLevelText {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #f5a039;
+}
+
+.rewardLevelIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #f5a039;
+}
+
+.rewardPoints {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #f5a039;
+    border-color: transparent;
+  }
+}
+
+.select {
+  @extend .input;
+}
+
+.displayText {
+  font-size: 0.875rem;
+  color: #111827;
+  padding: 0.625rem 0;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+.saveButton {
+  flex: 1;
+  background-color: #f5a039;
+  color: white;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e48109;
+  }
+}
+
+.cancelButton {
+  flex: 1;
+  background-color: #e5e7eb;
+  color: #374151;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #d1d5db;
+  }
+}

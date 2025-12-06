@@ -16,6 +16,7 @@ export default function LocaleProvider({
       locale={locale}
       messages={messages}
       timeZone="America/New_York"
+      key={locale} // Force re-render when locale changes
     >
       {children}
     </NextIntlClientProvider>

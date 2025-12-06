@@ -21,4 +21,3 @@ export default function ArrowDropDown({ className = "" }: ArrowDropDownProps) {
     </svg>
   );
 }
-

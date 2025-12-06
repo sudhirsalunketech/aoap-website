@@ -1,27 +1,27 @@
 "use client";
 
 import Image from "next/image";
+import styles from "./styles/ExpertAdviceSection.module.scss";
 
 export default function ExpertAdviceSection() {
   return (
     <section className="relative py-24 overflow-hidden bg-[#f9f4ee]">
       {/* Background gradient and fade effect */}
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-[#f6eee6] via-[#f9f4ee] to-[#fff] opacity-90 pointer-events-none"
-      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#f6eee6] via-[#f9f4ee] to-[#fff] opacity-90 pointer-events-none" />
 
       <div className="relative max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between px-6 gap-8">
         {/* Left Panel - Form Section */}
-        <div className="bg-[#b19175] text-white rounded-xl p-10 w-full lg:w-1/2 relative overflow-hidden shadow-lg">
+        <div
+          className="text-white rounded-xl p-10 w-full lg:w-2/3 relative overflow-hidden shadow-lg"
+          style={{
+            backgroundImage: "url('/images/image.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
           {/* Polka dot pattern overlay */}
-          <div
-            className="absolute inset-0 opacity-15 pointer-events-none"
-            style={{
-              backgroundImage:
-                "radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px)",
-              backgroundSize: "10px 10px",
-            }}
-          />
+          <div className={styles.polkaDotPattern} />
 
           <div className="relative z-10">
             <h2 className="text-3xl font-semibold mb-2 flex items-center gap-3">
@@ -65,7 +65,9 @@ export default function ExpertAdviceSection() {
               </div>
 
               <div className="flex items-center gap-3 text-[#333] bg-white rounded-md p-2">
-                <span className="text-sm shrink-0">What matters most to us is</span>
+                <span className="text-sm shrink-0">
+                  What matters most to us is
+                </span>
                 <select className="flex-1 rounded-md border-none outline-none bg-transparent text-sm">
                   <option value="">Select</option>
                   <option value="Safety">Safety</option>
@@ -94,7 +96,9 @@ export default function ExpertAdviceSection() {
         <div className="w-full lg:w-1/2">
           <div className="rounded-2xl overflow-hidden shadow-md">
             <div className="w-full h-[500px] bg-gradient-to-br from-[#b19175] to-[#8b6f4f] rounded-2xl flex items-center justify-center">
-              <span className="text-white text-lg opacity-70">Image Placeholder</span>
+              <span className="text-white text-lg opacity-70">
+                Image Placeholder
+              </span>
             </div>
           </div>
         </div>
@@ -102,7 +106,9 @@ export default function ExpertAdviceSection() {
 
       {/* Help Center Section */}
       <div className="relative mt-24 max-w-[1100px] mx-auto text-center px-4">
-        <h3 className="text-2xl font-semibold text-gray-700 mb-8">Help Center</h3>
+        <h3 className="text-2xl font-semibold text-gray-700 mb-8">
+          Help Center
+        </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <HelpCard title="Sponsor an event at AOAP" linkText="Get in Touch" />
           <HelpCard
@@ -113,10 +119,7 @@ export default function ExpertAdviceSection() {
             title="Online Payments and Discounts"
             linkText="Make a Payment"
           />
-          <HelpCard
-            title="Work with us – Careers at AOAP"
-            linkText="Join us"
-          />
+          <HelpCard title="Work with us – Careers at AOAP" linkText="Join us" />
         </div>
         <button className="flex items-center gap-3 bg-[#F7A840] text-white rounded-full px-6 py-2 text-sm mx-auto shadow-md">
           <span>View All FAQs</span>
@@ -129,13 +132,7 @@ export default function ExpertAdviceSection() {
   );
 }
 
-function HelpCard({
-  title,
-  linkText,
-}: {
-  title: string;
-  linkText: string;
-}) {
+function HelpCard({ title, linkText }: { title: string; linkText: string }) {
   return (
     <div className="bg-white rounded-xl shadow-sm p-6 text-center border border-gray-100 hover:shadow-md transition">
       <div className="flex justify-center mb-3">
@@ -166,4 +163,3 @@ function HelpCard({
     </div>
   );
 }
-

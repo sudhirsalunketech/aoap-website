@@ -48,6 +48,44 @@
     "cta": "Get started"
   },
   "LocaleSwitcher": {
-    "label": "Language"
+    "label": "Language",
+    "languages": "Languages",
+    "english": "English",
+    "spanish": "Spanish"
+  },
+  "Listings": {
+    "bookingSummary": "Booking Summary",
+    "noAccommodationsAdded": "No Accommodations Added",
+    "nights": "Nights",
+    "night": "Night",
+    "forGuests": "For {count} Guests",
+    "forGuest": "For {count} Guest",
+    "capacity": "Capacity",
+    "edit": "Edit",
+    "delete": "Delete",
+    "additionalAccommodationRequired": "Additional Accommodation Required For {count} Remaining {count, plural, =1 {Guest} other {Guests}}.",
+    "skipRemainingGuests": "I don't want to book for remaining ({count}) guests",
+    "subtotal": "Subtotal",
+    "totalAmount": "Total Amount",
+    "proceedToPayment": "Proceed to Payment",
+    "shareCart": "Share this Cart",
+    "whatsIncluded": "What's Included",
+    "vipPackageIncludes": "YOUR VIP PACKAGE INCLUDES"
+  },
+  "Account": {
+    "pageTitle": "Your Account",
+    "book": "Book",
+    "bookMyExperience": "Book My Experience",
+    "overview": "Overview",
+    "yourDetails": "Your Details",
+    "sendUpdateRequest": "Send Update Request",
+    "savedGuests": "Saved Guests",
+    "myTestimonials": "My Testimonials",
+    "logout": "Logout",
+    "activeBookings": "Active Bookings",
+    "helloAdrian": "Hello, Adrian",
+    "nextAdventureSubtitle": "Your next adventure begins soon. Let's get everything ready!",
+    "yourDetailsSubtitle": "Manage your personal information and account settings",
+    "editDetails": "Edit Details"
   }
 }

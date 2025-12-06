@@ -1,7 +1,8 @@
 "use client";
 
-import { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils"; // shadcn provides this utility
+import { ButtonHTMLAttributes } from "react";
+import styles from "./styles/Button.module.scss";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "danger";
@@ -22,7 +23,7 @@ export function Button({
         variant === "secondary" &&
           "bg-secondary text-secondary-foreground hover:opacity-90",
         variant === "danger" && "bg-red-600 text-white hover:bg-red-700",
-        className,
+        className
       )}
     />
   );

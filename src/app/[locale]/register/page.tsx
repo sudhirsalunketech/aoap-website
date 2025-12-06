@@ -5,26 +5,23 @@ import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 
 import { RegisterFormSchema } from "@/schemas/auth";
-import { RegisterFormValues } from "@/types/auth";
+import { RegisterFormInput, RegisterFormValues } from "@/types/auth";
 
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { registerNewUser } from "@/lib/api/auth";
-import { useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
   const t = useTranslations("Auth");
-
   const router = useRouter();
-  const locale = useLocale();
 
-  const form = useForm<RegisterFormValues>({
-    // @ts-expect-error: zodResolver type mismatch with RegisterFormSchema, but works as intended
-    resolver: zodResolver(RegisterFormSchema),
+  const form = useForm<RegisterFormInput>({
+    // Type assertion needed due to z.coerce.date() type inference limitation with react-hook-form
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    resolver: zodResolver(RegisterFormSchema) as any,
     defaultValues: {
       firstName: "",
       lastName: "",
-      gender: "MALE", // start empty, force user to pick
+      gender: "", // start empty, force user to pick
       dob: undefined, // will coerce into Date
       email: "",
       mobile: "",
@@ -40,12 +37,15 @@ export default function RegisterPage() {
     formState: { errors, isSubmitting },
   } = form;
 
-  const onSubmit = async (values: RegisterFormValues) => {
+  const onSubmit = async (values: RegisterFormInput) => {
     console.log("Register submit:", values);
-    const { confirmPassword, ...payload } = values;
+    // After zodResolver validation, values match RegisterFormValues
+    const validatedValues = values as RegisterFormValues;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { confirmPassword: _confirmPassword, ...payload } = validatedValues;
     try {
       await registerNewUser(payload);
-      router.push(`/${locale}/login`);
+      router.push("/login");
     } catch (error) {
       console.error("Registration error:", error);
     }
@@ -54,7 +54,6 @@ export default function RegisterPage() {
   return (
     <div className="mx-auto max-w-md p-6">
       <h1 className="text-2xl font-semibold mb-6">{t("register")}</h1>
-      {/* @ts-expect-error: zodResolver type mismatch with RegisterFormSchema, but works as intended */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* First Name */}
         <div>

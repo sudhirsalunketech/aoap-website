@@ -31,55 +31,37 @@ const accommodations: AccommodationType[] = [
     amenities: [
       {
         icon: (
-          <svg
+          <Image
+            src="/images/svg/bathtub.svg"
+            alt="Private Bathroom"
+            width={32}
+            height={32}
             className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"
-            />
-          </svg>
+          />
         ),
         label: "PRIVATE BATHROOM",
       },
       {
         icon: (
-          <svg
+          <Image
+            src="/images/svg/fridge.svg"
+            alt="Mini Fridge"
+            width={32}
+            height={32}
             className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-            />
-          </svg>
+          />
         ),
         label: "MINI FRIDGE",
       },
       {
         icon: (
-          <svg
+          <Image
+            src="/images/svg/microwave.svg"
+            alt="Microwave"
+            width={32}
+            height={32}
             className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
-            />
-          </svg>
+          />
         ),
         label: "MICROWAVE",
       },
@@ -442,52 +424,64 @@ export default function DiscoverWaysToStay() {
     accommodations.find((acc) => acc.id === selectedId) || accommodations[0];
 
   return (
-    <section className="w-full bg-white py-16 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[1400px]">
-        {/* Header */}
+    <section className="w-full bg-white py-24 px-0 sm:px-0 lg:px-0">
+      <div className="mx-auto max-w-[1800px]">
         <h2 className="mb-12 text-center text-3xl font-semibold text-gray-800">
           Discover Ways to Stay
         </h2>
 
-        {/* Three Column Layout */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[250px_1.8fr_1fr]">
-          {/* Left Column - Navigation Menu */}
-          <div className="bg-[#F5F5ED] rounded-lg overflow-hidden">
-            <nav className="flex flex-col">
+        <div className="grid grid-cols-1 gap-0 lg:grid-cols-[312px_1.2fr_0.9fr]">
+          {/* LEFT COLUMN - updated */}
+          <div
+            className="bg-[#F5F5ED] rounded-3xl h-[350px] w-full mt-9 relative overflow-visible"
+            aria-hidden={false}
+          >
+            {/* make the immediate container relative + overflow-visible */}
+            <nav className="flex flex-col h-full justify-between relative overflow-visible">
               {accommodations.map((acc, index) => {
                 const isSelected = acc.id === selectedId;
                 return (
-                  <div key={acc.id}>
+                  <div
+                    key={acc.id}
+                    className="flex-1 flex flex-col relative overflow-visible"
+                  >
+                    {/* button stays normal (no arrow inside) */}
                     <button
                       onClick={() => {
                         setSelectedId(acc.id);
                         setCurrentImageIndex(0);
                       }}
-                      className={`w-full px-6 py-4 text-center font-medium transition-colors ${
+                      className={`group relative w-full h-full px-6 py-3 text-center text-lg font-semibold transition-colors flex items-center ${
                         isSelected
                           ? "bg-[#F7A840] text-white"
-                          : "bg-[#F5F5ED] text-gray-800 hover:bg-[#F0F0E0]"
-                      }`}
+                          : "bg-[#F5F5ED] text-gray-800"
+                      } hover:bg-[#F7A840] hover:text-white`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="flex-1 text-sm">{acc.name}</span>
-                        {isSelected && (
-                          <svg
-                            className="ml-2 h-4 w-4 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M9 5l7 7-7 7"
-                            />
-                          </svg>
-                        )}
+                      <div className="flex items-center justify-between w-full pr-4">
+                        <span className="flex-1 text-lg font-semibold group-hover:text-white">
+                          {acc.name}
+                        </span>
                       </div>
                     </button>
+
+                    {/* arrow is a SIBLING of the button and absolutely positioned relative to this parent */}
+                    {isSelected && (
+                      <div
+                        className="absolute -right-6 top-1/2 -translate-y-1/2 z-30 pointer-events-none"
+                        aria-hidden
+                      >
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F7A840]">
+                          <Image
+                            src="/images/svg/book-your-section-image/arrow_forward.svg"
+                            alt="Arrow forward"
+                            width={15}
+                            height={15}
+                            className="w-5 h-5 booking-arrow-animation"
+                          />
+                        </div>
+                      </div>
+                    )}
+
                     {index < accommodations.length - 1 && (
                       <div className="h-px bg-gray-300" />
                     )}
@@ -497,9 +491,9 @@ export default function DiscoverWaysToStay() {
             </nav>
           </div>
 
-          {/* Middle Column - Image Carousel */}
+          {/* MIDDLE and RIGHT columns unchanged */}
           <div className="relative">
-            <div className="relative h-[600px] w-full overflow-hidden rounded-lg">
+            <div className="relative h-[413px] w-full overflow-hidden rounded-3xl">
               <Image
                 src={selected.image}
                 alt={selected.title}
@@ -508,7 +502,6 @@ export default function DiscoverWaysToStay() {
                 sizes="(min-width: 1024px) 60vw, 100vw"
               />
             </div>
-            {/* Carousel Dots */}
             <div className="mt-4 flex justify-center gap-2">
               {[0, 1, 2, 3, 4].map((index) => (
                 <button
@@ -525,44 +518,45 @@ export default function DiscoverWaysToStay() {
             </div>
           </div>
 
-          {/* Right Column - Details */}
-          <div className="bg-[#F5F5ED] p-6 rounded-lg flex flex-col justify-start max-h-[600px]">
-            <p className="mb-1 text-xs font-medium text-gray-600">
+          <div className="bg-[#F5F5ED] p-6 rounded-3xl flex flex-col justify-start h-[350px] overflow-auto w-full mt-9">
+            <p className="mb-1 text-sm font-semibold text-gray-600">
               {selected.subtitle}
             </p>
-            <h3 className="mb-2 text-xl font-bold text-gray-800">
+            <h3 className="mb-2 text-2xl font-bold text-gray-800">
               {selected.title}
             </h3>
-            <p className="mb-3 text-xs font-semibold text-gray-800">
+            <p className="mb-3 text-sm font-bold text-gray-800">
               GUESTS: {selected.guests}
             </p>
-            <p className="mb-4 text-xs leading-relaxed text-gray-700 line-clamp-4">
+            <p className="mb-4 text-sm leading-relaxed text-gray-700 line-clamp-4 font-medium">
               {selected.description}
             </p>
 
-            {/* Amenities Icons */}
-            <div className="mb-4 flex gap-4">
+            <div className="mb-3 flex items-center gap-9">
               {selected.amenities.map((amenity, index) => (
-                <div key={index} className="flex flex-col items-center">
-                  <div className="mb-1 scale-75">{amenity.icon}</div>
-                  <span className="text-[10px] font-medium text-[#A08D6B] text-center leading-tight">
-                    {amenity.label}
-                  </span>
+                <div key={index} className="flex items-center">
+                  <div className="flex flex-col items-center">
+                    <div className="mb-1 scale-90">{amenity.icon}</div>
+                    <span className="text-xs font-semibold text-[#A08D6B] text-center leading-tight">
+                      {amenity.label}
+                    </span>
+                  </div>
+                  {index < selected.amenities.length - 1 && (
+                    <div className="h-12 w-px bg-gray-300 mx-4" />
+                  )}
                 </div>
               ))}
             </div>
 
-            {/* Includes Tag */}
-            <div className="mb-4 rounded-md bg-[#E0D7C0] px-3 py-1.5 text-center">
-              <span className="text-[10px] font-medium text-gray-800">
+            <div className="mb-4 rounded-md bg-[#E0D7C0] px-4 py-2 text-center">
+              <span className="text-xs font-semibold text-gray-800">
                 INCLUDES: 20+ Amenities
               </span>
             </div>
 
-            {/* View Details Button */}
             <a
               href="#"
-              className="inline-flex items-center gap-2 text-xs font-medium text-gray-800 transition-colors hover:text-[#F7A840]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-gray-800 transition-colors hover:text-[#F7A840]"
             >
               <span>VIEW DETAILS</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-gray-800">
