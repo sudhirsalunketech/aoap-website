@@ -1,4 +1,4 @@
-import styles from "@/styles/carousel.module.scss"; // MODULE IMPORT
+import styles from "@/styles/scss/carousel.module.scss"; // MODULE IMPORT
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 import { FALLBACK_MEDIA } from "./fallback-media";

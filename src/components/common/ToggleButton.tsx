@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import styles from "../../styles/Checkout.module.scss";
+import styles from "../../styles/scss/Checkout.module.scss";
 
 const ToggleButton: React.FC = () => {
   // Simulating the state for Guest Checkout or Login/Signup

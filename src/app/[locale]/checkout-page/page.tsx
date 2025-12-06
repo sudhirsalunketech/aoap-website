@@ -6,7 +6,7 @@ import Policies from "../../../../checkout/checkout-components/Policies";
 import Terms from "../../../../checkout/checkout-components/Terms";
 import ThingsToKnow from "../../../../checkout/checkout-components/ThingsToKnow";
 import CheckoutForm from "../../../../checkout/CheckoutForm";
-import styles from "../../../styles/Checkout.module.scss";
+import styles from "../../../styles/scss/Checkout.module.scss";
 import Footer from "@/components/common/checkout-footer/page";
 
 const CheckoutPage: React.FC = () => {

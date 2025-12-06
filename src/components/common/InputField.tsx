@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "@/styles/Checkout.module.scss";
+import styles from "@/styles/scss/Checkout.module.scss";
 import React from "react";
 import { FormField } from "../../../data/checkoutFormConfig";
 import { CalendarIcon } from "./Icons";

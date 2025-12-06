@@ -1,5 +1,5 @@
 "use client";
-import styles from "@/styles/carousel.module.scss"; // MODULE IMPORT
+import styles from "@/styles/scss/carousel.module.scss"; // MODULE IMPORT
 
 import Image from "next/image";
 import React from "react";

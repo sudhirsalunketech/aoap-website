@@ -1,7 +1,7 @@
 import React from "react";
 import { amenitiesData } from "../data/amenitiesData";
 import { CheckIcon, IconMap } from "../src/components/common/Icons";
-import styles from "../src/styles/Checkout.module.scss";
+import styles from "@/styles/scss/Checkout.module.scss";
 
 const Amenities: React.FC = () => {
   // Assuming the first cabin is the active one in the screenshot

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import React from "react";
-import styles from "../../../styles/Checkout.module.scss";
+import styles from "../../../styles/scss/Checkout.module.scss";
 import InsuranceSvg from "../../../../public/images/svg/insurance.svg";
 import Link from "next/link";
 

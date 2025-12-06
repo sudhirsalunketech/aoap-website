@@ -3,7 +3,7 @@
 import arrow from "@/components/common/Icons/arrow_forward.svg";
 import InputField from "@/components/common/InputField";
 import ToggleButton from "@/components/common/ToggleButton";
-import styles from "@/styles/Checkout.module.scss";
+import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
 import React from "react";
 import { addressDetails, personalDetails } from "../data/checkoutFormConfig";

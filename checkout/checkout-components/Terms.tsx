@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "../../src/styles/Checkout.module.scss";
+import styles from "@/styles/scss/Checkout.module.scss";
 
 const Terms: React.FC = () => {
   return (
