@@ -28,7 +28,7 @@ preview:
 
 c-build:
 	@echo "Docker building webportal with tag $(IMAGE_TAG)..."
-	@docker build -t $(IMAGE_TAG) .
+	@docker buildx build --platform linux/amd64 -t $(IMAGE_TAG) .
 
 c-push:
 	@echo "Docker pushing webportal with tag $(IMAGE_TAG)..."
