@@ -257,6 +257,7 @@ function ReviewCard({
                 width={160}
                 height={115}
                 className="h-full w-full object-cover"
+                unoptimized
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-400 to-gray-500">

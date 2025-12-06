@@ -58,12 +58,12 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
     };
   }, [left, top]);
 
-  const next = (e: any) => {
+  const next = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     setIndex((i) => (i + 1) % globalSlides.length);
   };
 
-  const prev = (e: any) => {
+  const prev = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     setIndex((i) => (i - 1 + globalSlides.length) % globalSlides.length);
   };

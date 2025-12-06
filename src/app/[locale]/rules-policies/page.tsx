@@ -7,7 +7,7 @@ import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
 
-const page = () => {
+const Page = () => {
   const isMobile = useMobile();
 
   return (
@@ -187,4 +187,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
