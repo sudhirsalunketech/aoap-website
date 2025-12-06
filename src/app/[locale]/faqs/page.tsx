@@ -80,7 +80,14 @@ export default function FAQPage() {
           height={600}
           alt="FAQ Hero Background"
         />
-        <FaqHero />
+        <FaqHero
+          h1="FAQs"
+          h2="Everything You Need to Know for an Epic Adventure!"
+          paragraph="Got Questions? We’ve Got Answers! Find everything you need to know about your upcoming adventure. From bookings to activities, we’re here to help! Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
+          bgImage="/images/faq/faqs-bg.png"
+          topEdgeImage="/images/faq/top-edge.png"
+          bottomEdgeImage="/images/faq/bottom-edge.png"
+        />
       </section>
 
       {/* FAQ MAIN SECTION */}
