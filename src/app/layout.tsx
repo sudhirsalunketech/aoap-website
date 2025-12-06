@@ -1,7 +1,8 @@
-import "@/styles/scss/globals.scss";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Providers from "./providers";
+
+import "@/styles/scss/globals.scss";
 
 const poppins = localFont({
   src: [

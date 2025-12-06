@@ -1,6 +1,5 @@
 "use client";
 
-import arrow from "@/components/common/Icons/arrow_forward.svg";
 import InputField from "@/components/common/InputField";
 import ToggleButton from "@/components/common/ToggleButton";
 import styles from "@/styles/scss/Checkout.module.scss";
@@ -113,7 +112,13 @@ const CheckoutForm: React.FC = () => {
           // --- FUNCTIONAL PROPS ---
           onClick={handleSubmit(onSubmit)}
           icon={
-            <Image src={arrow} alt="arrow" width={16} height={16} unoptimized />
+            <Image
+              src="/icons/arrow_forward.svg"
+              alt="arrow"
+              width={16}
+              height={16}
+              unoptimized
+            />
           }
         />
       </form>
