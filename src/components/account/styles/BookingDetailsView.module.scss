@@ -1,3 +1,5 @@
+@use "../../../styles/scss/variables" as *;
+
 .container {
   display: flex;
   flex-direction: column;
@@ -11,12 +13,12 @@
   margin-bottom: 1rem;
 }
 
-.bookingId {
+.booking-id {
   font-size: 0.875rem;
   color: #4b5563;
 }
 
-.backButton {
+.back-button {
   font-size: 0.875rem;
   color: #4b5563;
   transition: color 0.2s;
@@ -28,16 +30,16 @@
   cursor: pointer;
 
   &:hover {
-    color: #f5a039;
+    color: $brand-orange;
   }
 }
 
-.backButtonIcon {
+.back-button-icon {
   width: 1rem;
   height: 1rem;
 }
 
-.mainLayout {
+.main-layout {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -53,7 +55,7 @@
   }
 }
 
-.leftColumn {
+.left-column {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -63,7 +65,7 @@
   }
 }
 
-.rightColumn {
+.right-column {
   @media (min-width: 1024px) {
     grid-column: span 2;
   }
@@ -76,34 +78,34 @@
   padding: 1.5rem;
 }
 
-.cardTitle {
+.card-title {
   font-size: 1rem;
   font-weight: 700;
   color: #111827;
   margin-bottom: 1rem;
 }
 
-.statusContainer {
+.status-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.statusItem {
+.status-item {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.statusLeft {
+.status-left {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
   flex: 1;
 }
 
-.statusIcon {
+.status-icon {
   width: 1.25rem;
   height: 1.25rem;
   border-radius: 9999px;
@@ -114,90 +116,90 @@
   margin-top: 0.125rem;
 }
 
-.statusIconSvg {
+.status-icon-svg {
   width: 0.75rem;
   height: 0.75rem;
   color: white;
 }
 
-.statusTextContainer {
+.status-text-container {
   flex: 1;
 }
 
-.statusIconConfirmed {
+.status-icon-confirmed {
   background-color: #10b981;
 }
 
-.statusIconPending {
+.status-icon-pending {
   background-color: #d1d5db;
 }
 
-.statusIconInner {
+.status-icon-inner {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
   background-color: white;
 }
 
-.statusText {
+.status-text {
   font-size: 0.875rem;
   font-weight: 500;
   color: #111827;
   display: block;
 }
 
-.statusRight {
+.status-right {
   text-align: right;
   flex-shrink: 0;
 }
 
-.statusDate {
+.status-date {
   font-size: 0.75rem;
   color: #4b5563;
 }
 
-.statusNote {
+.status-note {
   font-size: 0.75rem;
   color: #6b7280;
 }
 
-.statusLabel {
+.status-label {
   font-size: 0.875rem;
   color: #4b5563;
 }
 
-.infoContainer {
+.info-container {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.infoField {
+.info-field {
   background-color: #f9fafb;
   border-radius: 0.5rem;
   padding: 0.75rem;
   border: 1px solid #e5e7eb;
 }
 
-.infoText {
+.info-text {
   font-size: 0.875rem;
   font-weight: 500;
   color: #111827;
 }
 
-.infoSubtext {
+.info-subtext {
   font-size: 0.75rem;
   color: #4b5563;
   margin-top: 0.25rem;
 }
 
-.summaryContainer {
+.summary-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.rewardPoints {
+.reward-points {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -205,17 +207,17 @@
   color: #374151;
 }
 
-.rewardIcon {
+.reward-icon {
   width: 1rem;
   height: 1rem;
-  color: #f5a039;
+  color: $brand-orange;
 }
 
-.rewardText {
+.reward-text {
   font-weight: 600;
 }
 
-.financialBreakdown {
+.financial-breakdown {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -223,18 +225,18 @@
   border-top: 1px solid #e5e7eb;
 }
 
-.financialRow {
+.financial-row {
   display: flex;
   justify-content: space-between;
   font-size: 0.875rem;
   color: #374151;
 }
 
-.financialRowNegative {
+.financial-row-negative {
   color: #dc2626;
 }
 
-.financialTotal {
+.financial-total {
   display: flex;
   justify-content: space-between;
   font-size: 1rem;
@@ -244,7 +246,7 @@
   border-top: 1px solid #e5e7eb;
 }
 
-.paymentDetails {
+.payment-details {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -252,50 +254,50 @@
   border-top: 1px solid #e5e7eb;
 }
 
-.paymentSection {
+.payment-section {
   display: flex;
   flex-direction: column;
 }
 
-.paymentSectionInner {
+.payment-section-inner {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.paymentSectionInnerWithMargin {
+.payment-section-inner-with-margin {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   margin-bottom: 1rem;
 }
 
-.paymentLabel {
+.payment-label {
   font-size: 0.875rem;
   font-weight: 500;
   color: #111827;
   margin-bottom: 0.5rem;
 }
 
-.paymentSubLabel {
+.payment-sub-label {
   font-size: 0.75rem;
   color: #4b5563;
 }
 
-.paymentAmount {
+.payment-amount {
   font-size: 1.125rem;
   font-weight: 700;
   color: #111827;
 }
 
-.paymentDivider {
+.payment-divider {
   padding-top: 0.75rem;
   border-top: 1px solid #e5e7eb;
 }
 
-.payButton {
+.pay-button {
   width: 100%;
-  background-color: #f5a039;
+  background-color: $brand-orange;
   color: white;
   padding: 0.625rem;
   border-radius: 0.5rem;
@@ -311,27 +313,27 @@
   margin-top: 1rem;
 
   &:hover {
-    background-color: #e48109;
+    background-color: $brand-orange;
   }
 }
 
-.payButtonIcon {
+.pay-button-icon {
   width: 1rem;
   height: 1rem;
 }
 
-.tabsContainer {
+.tabs-container {
   background-color: white;
   border-radius: 1rem;
   border: 1px solid #e5e7eb;
 }
 
-.tabsHeader {
+.tabs-header {
   border-bottom: 1px solid #e5e7eb;
   display: flex;
 }
 
-.tabButton {
+.tab-button {
   flex: 1;
   padding: 0.75rem 1.5rem;
   font-size: 0.875rem;
@@ -347,22 +349,22 @@
   }
 }
 
-.tabButtonActive {
-  color: #f5a039;
-  border-bottom: 2px solid #f5a039;
+.tab-button-active {
+  color: $brand-orange;
+  border-bottom: 2px solid $brand-orange;
 }
 
-.tabContent {
+.tab-content {
   padding: 1.5rem;
 }
 
-.tabContentList {
+.tab-content-list {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.bookingItem {
+.booking-item {
   background-color: white;
   border-radius: 0.75rem;
   border: 1px solid #e5e7eb;
@@ -376,7 +378,7 @@
   }
 }
 
-.bookingImageContainer {
+.booking-image-container {
   width: 100%;
 
   @media (min-width: 1024px) {
@@ -385,7 +387,7 @@
   }
 }
 
-.bookingImage {
+.booking-image {
   position: relative;
   height: 12rem;
   border-radius: 0.5rem;
@@ -396,11 +398,11 @@
   }
 }
 
-.allInclusiveBadge {
+.all-inclusive-badge {
   position: absolute;
   bottom: 0.5rem;
   left: 0.5rem;
-  background-color: #f5a039;
+  background-color: $brand-orange;
   color: white;
   padding: 0.125rem 0.5rem;
   border-radius: 9999px;
@@ -408,20 +410,20 @@
   font-weight: 600;
 }
 
-.bookingDetails {
+.booking-details {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.bookingTitle {
+.booking-title {
   font-size: 1rem;
   font-weight: 600;
   color: #111827;
 }
 
-.bookingInfo {
+.booking-info {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -429,37 +431,37 @@
   color: #4b5563;
 }
 
-.bookingInfoIcon {
+.booking-info-icon {
   width: 1rem;
   height: 1rem;
 }
 
-.bookingDetailsList {
+.booking-details-list {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   font-size: 0.875rem;
 }
 
-.bookingDetailLabel {
+.booking-detail-label {
   color: #4b5563;
 }
 
-.bookingDetailValue {
+.booking-detail-value {
   color: #111827;
   font-weight: 500;
 }
 
-.bookingQuantity {
+.booking-quantity {
   font-size: 0.875rem;
   color: #4b5563;
 }
 
-.quantityText {
+.quantity-text {
   font-weight: 500;
 }
 
-.bookingPrice {
+.booking-price {
   width: 100%;
 
   @media (min-width: 1024px) {
@@ -473,7 +475,7 @@
   }
 }
 
-.priceText {
+.price-text {
   text-align: left;
   font-size: 1.125rem;
   font-weight: 700;
@@ -484,16 +486,16 @@
   }
 }
 
-.priceActions {
+.price-actions {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.addGuestButton {
+.add-guest-button {
   width: 100%;
-  background-color: #f5a039;
+  background-color: $brand-orange;
   color: white;
   padding: 0.5rem;
   border-radius: 0.5rem;
@@ -508,27 +510,27 @@
   cursor: pointer;
 
   &:hover {
-    background-color: #e48109;
+    background-color: $brand-orange;
   }
 }
 
-.addGuestIcon {
+.add-guest-icon {
   width: 1rem;
   height: 1rem;
 }
 
-.guestsAdded {
+.guests-added {
   font-size: 0.75rem;
   color: #4b5563;
   text-align: center;
 }
 
-.emptyTabContent {
+.empty-tab-content {
   text-align: center;
   padding: 3rem 0;
   color: #4b5563;
 }
 
-.emptyTabText {
+.empty-tab-text {
   font-size: 0.875rem;
 }

@@ -59,10 +59,10 @@ export default function BookingDetailsView({
     <div className={styles.container}>
       {/* Header - Outside main content */}
       <div className={styles.header}>
-        <p className={styles.bookingId}>Booking ID: #2145638</p>
-        <button onClick={onBack} className={styles.backButton}>
+        <p className={styles["booking-id"]}>Booking ID: #2145638</p>
+        <button onClick={onBack} className={styles["back-button"]}>
           <svg
-            className={styles.backButtonIcon}
+            className={styles["back-button-icon"]}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -79,21 +79,21 @@ export default function BookingDetailsView({
       </div>
 
       {/* Main Layout */}
-      <div className={styles.mainLayout}>
+      <div className={styles["main-layout"]}>
         <div className={styles.grid}>
           {/* Left Column - Booking Status & Info */}
-          <div className={styles.leftColumn}>
+          <div className={styles["left-column"]}>
             {/* Booking Status */}
             <div className={styles.card}>
-              <h3 className={styles.cardTitle}>Booking Status</h3>
-              <div className={styles.statusContainer}>
-                <div className={styles.statusItem}>
-                  <div className={styles.statusLeft}>
+              <h3 className={styles["card-title"]}>Booking Status</h3>
+              <div className={styles["status-container"]}>
+                <div className={styles["status-item"]}>
+                  <div className={styles["status-left"]}>
                     <div
-                      className={`${styles.statusIcon} ${styles.statusIconConfirmed}`}
+                      className={`${styles["status-icon"]} ${styles["status-icon-confirmed"]}`}
                     >
                       <svg
-                        className={styles.statusIconSvg}
+                        className={styles["status-icon-svg"]}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -106,53 +106,59 @@ export default function BookingDetailsView({
                         />
                       </svg>
                     </div>
-                    <div className={styles.statusTextContainer}>
-                      <span className={styles.statusText}>
+                    <div className={styles["status-text-container"]}>
+                      <span className={styles["status-text"]}>
                         Booking Confirmed
                       </span>
                     </div>
                   </div>
-                  <div className={styles.statusRight}>
-                    <p className={styles.statusDate}>Tuesday, Oct, 10 2025</p>
-                    <p className={styles.statusNote}>To be updated</p>
+                  <div className={styles["status-right"]}>
+                    <p className={styles["status-date"]}>
+                      Tuesday, Oct, 10 2025
+                    </p>
+                    <p className={styles["status-note"]}>To be updated</p>
                   </div>
                 </div>
-                <div className={styles.statusItem}>
+                <div className={styles["status-item"]}>
                   <div
-                    className={`${styles.statusIcon} ${styles.statusIconPending}`}
+                    className={`${styles["status-icon"]} ${styles["status-icon-pending"]}`}
                   >
-                    <div className={styles.statusIconInner}></div>
+                    <div className={styles["status-icon-inner"]}></div>
                   </div>
-                  <span className={styles.statusLabel}>Balance Due Paid</span>
+                  <span className={styles["status-label"]}>
+                    Balance Due Paid
+                  </span>
                 </div>
               </div>
             </div>
 
             {/* Booking Info */}
             <div className={styles.card}>
-              <h3 className={styles.cardTitle}>Booking Info</h3>
-              <div className={styles.infoContainer}>
-                <div className={styles.infoField}>
-                  <p className={styles.infoText}>Fri, Nov 7 - Tue, Nov 10</p>
-                  <p className={styles.infoSubtext}>3 Nights</p>
+              <h3 className={styles["card-title"]}>Booking Info</h3>
+              <div className={styles["info-container"]}>
+                <div className={styles["info-field"]}>
+                  <p className={styles["info-text"]}>
+                    Fri, Nov 7 - Tue, Nov 10
+                  </p>
+                  <p className={styles["info-subtext"]}>3 Nights</p>
                 </div>
-                <div className={styles.infoField}>
-                  <p className={styles.infoText}>For 16 Guests</p>
+                <div className={styles["info-field"]}>
+                  <p className={styles["info-text"]}>For 16 Guests</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Right Column - Booking Summary */}
-          <div className={styles.rightColumn}>
+          <div className={styles["right-column"]}>
             {/* Booking Summary */}
             <div className={styles.card}>
-              <h3 className={styles.cardTitle}>Booking Summary</h3>
-              <div className={styles.summaryContainer}>
+              <h3 className={styles["card-title"]}>Booking Summary</h3>
+              <div className={styles["summary-container"]}>
                 {/* Reward Points */}
-                <div className={styles.rewardPoints}>
+                <div className={styles["reward-points"]}>
                   <svg
-                    className={styles.rewardIcon}
+                    className={styles["reward-icon"]}
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
@@ -160,7 +166,7 @@ export default function BookingDetailsView({
                   </svg>
                   <span>
                     You have earned{" "}
-                    <span className={styles.rewardText}>
+                    <span className={styles["reward-text"]}>
                       1536.4 Reward points
                     </span>{" "}
                     on this booking.
@@ -168,50 +174,54 @@ export default function BookingDetailsView({
                 </div>
 
                 {/* Financial Breakdown */}
-                <div className={styles.financialBreakdown}>
-                  <div className={styles.financialRow}>
+                <div className={styles["financial-breakdown"]}>
+                  <div className={styles["financial-row"]}>
                     <span>Subtotal</span>
                     <span>$15,364.00</span>
                   </div>
                   <div
-                    className={`${styles.financialRow} ${styles.financialRowNegative}`}
+                    className={`${styles["financial-row"]} ${styles["financial-row-negative"]}`}
                   >
                     <span>Loyalty Points</span>
                     <span>-$32.00</span>
                   </div>
                   <div
-                    className={`${styles.financialRow} ${styles.financialRowNegative}`}
+                    className={`${styles["financial-row"]} ${styles["financial-row-negative"]}`}
                   >
                     <span>Promo Code Discount</span>
                     <span>-$100.00</span>
                   </div>
-                  <div className={styles.financialTotal}>
+                  <div className={styles["financial-total"]}>
                     <span>Total Amount</span>
                     <span>$15,232.00</span>
                   </div>
                 </div>
 
                 {/* Payment Details */}
-                <div className={styles.paymentDetails}>
-                  <div className={styles.paymentSection}>
-                    <p className={styles.paymentLabel}>You have paid</p>
-                    <div className={styles.paymentSectionInner}>
-                      <p className={styles.paymentSubLabel}>Deposit Amount</p>
-                      <p className={styles.paymentAmount}>$5,000.00</p>
+                <div className={styles["payment-details"]}>
+                  <div className={styles["payment-section"]}>
+                    <p className={styles["payment-label"]}>You have paid</p>
+                    <div className={styles["payment-section-inner"]}>
+                      <p className={styles["payment-sub-label"]}>
+                        Deposit Amount
+                      </p>
+                      <p className={styles["payment-amount"]}>$5,000.00</p>
                     </div>
                   </div>
                   <div
-                    className={`${styles.paymentSection} ${styles.paymentDivider}`}
+                    className={`${styles["payment-section"]} ${styles["payment-divider"]}`}
                   >
-                    <p className={styles.paymentLabel}>Remaining Balance</p>
-                    <div className={styles.paymentSectionInnerWithMargin}>
-                      <p className={styles.paymentSubLabel}>Balance Due</p>
-                      <p className={styles.paymentAmount}>$10,232.00</p>
+                    <p className={styles["payment-label"]}>Remaining Balance</p>
+                    <div
+                      className={styles["payment-section-inner-with-margin"]}
+                    >
+                      <p className={styles["payment-sub-label"]}>Balance Due</p>
+                      <p className={styles["payment-amount"]}>$10,232.00</p>
                     </div>
-                    <button className={styles.payButton}>
+                    <button className={styles["pay-button"]}>
                       Pay Balance Due
                       <svg
-                        className={styles.payButtonIcon}
+                        className={styles["pay-button-icon"]}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -232,51 +242,51 @@ export default function BookingDetailsView({
         </div>
 
         {/* Tabs - Full Width */}
-        <div className={styles.tabsContainer}>
-          <div className={styles.tabsHeader}>
+        <div className={styles["tabs-container"]}>
+          <div className={styles["tabs-header"]}>
             <button
               onClick={() => setActiveTab("stay")}
-              className={`${styles.tabButton} ${activeTab === "stay" ? styles.tabButtonActive : ""}`}
+              className={`${styles["tab-button"]} ${activeTab === "stay" ? styles["tab-button-active"] : ""}`}
             >
               Stay Summary
             </button>
             <button
               onClick={() => setActiveTab("things")}
-              className={`${styles.tabButton} ${activeTab === "things" ? styles.tabButtonActive : ""}`}
+              className={`${styles["tab-button"]} ${activeTab === "things" ? styles["tab-button-active"] : ""}`}
             >
               Things to Know
             </button>
           </div>
 
           {/* Tab Content */}
-          <div className={styles.tabContent}>
+          <div className={styles["tab-content"]}>
             {activeTab === "stay" && (
-              <div className={styles.tabContentList}>
+              <div className={styles["tab-content-list"]}>
                 {bookingItems.map((item) => (
-                  <div key={item.id} className={styles.bookingItem}>
+                  <div key={item.id} className={styles["booking-item"]}>
                     {/* Left: Image */}
-                    <div className={styles.bookingImageContainer}>
-                      <div className={styles.bookingImage}>
+                    <div className={styles["booking-image-container"]}>
+                      <div className={styles["booking-image"]}>
                         <Image
                           src={item.image}
                           alt={item.title}
                           fill
                           className="object-cover"
                         />
-                        <div className={styles.allInclusiveBadge}>
+                        <div className={styles["all-inclusive-badge"]}>
                           ALL INCLUSIVE
                         </div>
                       </div>
                     </div>
 
                     {/* Middle: Details */}
-                    <div className={styles.bookingDetails}>
-                      <h4 className={styles.bookingTitle}>{item.title}</h4>
+                    <div className={styles["booking-details"]}>
+                      <h4 className={styles["booking-title"]}>{item.title}</h4>
                       {item.guests ? (
                         <>
-                          <div className={styles.bookingInfo}>
+                          <div className={styles["booking-info"]}>
                             <svg
-                              className={styles.bookingInfoIcon}
+                              className={styles["booking-info-icon"]}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -290,9 +300,9 @@ export default function BookingDetailsView({
                             </svg>
                             <span>Booked for {item.guests} Guests</span>
                           </div>
-                          <div className={styles.bookingInfo}>
+                          <div className={styles["booking-info"]}>
                             <svg
-                              className={styles.bookingInfoIcon}
+                              className={styles["booking-info-icon"]}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -308,22 +318,22 @@ export default function BookingDetailsView({
                               {item.nights} NIGHTS {item.days} DAYS
                             </span>
                           </div>
-                          <div className={styles.bookingDetailsList}>
-                            <p className={styles.bookingDetailLabel}>
+                          <div className={styles["booking-details-list"]}>
+                            <p className={styles["booking-detail-label"]}>
                               CHECK IN:{" "}
-                              <span className={styles.bookingDetailValue}>
+                              <span className={styles["booking-detail-value"]}>
                                 {item.checkIn}
                               </span>
                             </p>
-                            <p className={styles.bookingDetailLabel}>
+                            <p className={styles["booking-detail-label"]}>
                               CHECK OUT:{" "}
-                              <span className={styles.bookingDetailValue}>
+                              <span className={styles["booking-detail-value"]}>
                                 {item.checkOut}
                               </span>
                             </p>
-                            <p className={styles.bookingDetailLabel}>
+                            <p className={styles["booking-detail-label"]}>
                               GUESTS:{" "}
-                              <span className={styles.bookingDetailValue}>
+                              <span className={styles["booking-detail-value"]}>
                                 {item.adults} Adult(s) | {item.children} Child
                               </span>
                             </p>
@@ -331,14 +341,14 @@ export default function BookingDetailsView({
                         </>
                       ) : (
                         <>
-                          <div className={styles.bookingQuantity}>
-                            <span className={styles.quantityText}>
+                          <div className={styles["booking-quantity"]}>
+                            <span className={styles["quantity-text"]}>
                               QTY: {item.quantity}
                             </span>
                           </div>
-                          <div className={styles.bookingInfo}>
+                          <div className={styles["booking-info"]}>
                             <svg
-                              className={styles.bookingInfoIcon}
+                              className={styles["booking-info-icon"]}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -360,14 +370,14 @@ export default function BookingDetailsView({
 
                     {/* Right: Price & Action */}
                     {item.price && (
-                      <div className={styles.bookingPrice}>
+                      <div className={styles["booking-price"]}>
                         <div>
-                          <p className={styles.priceText}>{item.price}</p>
+                          <p className={styles["price-text"]}>{item.price}</p>
                         </div>
-                        <div className={styles.priceActions}>
-                          <button className={styles.addGuestButton}>
+                        <div className={styles["price-actions"]}>
+                          <button className={styles["add-guest-button"]}>
                             <svg
-                              className={styles.addGuestIcon}
+                              className={styles["add-guest-icon"]}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -381,7 +391,7 @@ export default function BookingDetailsView({
                             </svg>
                             Add Guest Details
                           </button>
-                          <p className={styles.guestsAdded}>
+                          <p className={styles["guests-added"]}>
                             {item.guestsAdded}/{item.totalGuests} Guests Added
                           </p>
                         </div>
@@ -393,8 +403,8 @@ export default function BookingDetailsView({
             )}
 
             {activeTab === "things" && (
-              <div className={styles.emptyTabContent}>
-                <p className={styles.emptyTabText}>
+              <div className={styles["empty-tab-content"]}>
+                <p className={styles["empty-tab-text"]}>
                   Things to Know content will be displayed here
                 </p>
               </div>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { UserData } from "../../types/account";
+import EditIcon from "../icons/EditIcon";
 import styles from "./styles/YourDetailsView.module.scss";
 
 interface YourDetailsViewProps {
@@ -12,14 +13,16 @@ interface YourDetailsViewProps {
 
 const defaultUserData: UserData = {
   firstName: "Adrian",
-  lastName: "Smith",
-  email: "adrian.smith@example.com",
-  mobile: "+1 (555) 123-4567",
+  lastName: "Adrian",
+  email: "adriancapling@gmail.com",
+  mobile: "+1 512-670-3358",
   gender: "MALE",
-  dob: "1990-05-15",
-  profilePic: "",
+  dob: "1989-04-27",
+  profilePic: "/images/account/profile.png",
   rewardLevel: "Gold",
   rewardPoints: 34900,
+  address: "8700 Brodie Ln #1817\nAustin, Texas(TX), 78745, United States",
+  password: ".........",
 };
 
 export default function YourDetailsView({
@@ -43,11 +46,30 @@ export default function YourDetailsView({
     setIsEditing(false);
   };
 
+  const formatDateOfBirth = (dateString: string) => {
+    if (!dateString) return "Not set";
+    const date = new Date(dateString);
+    const month = date.toLocaleDateString("en-US", { month: "short" });
+    const day = date.getDate();
+    const year = date.getFullYear();
+    return `${month} ${day}, ${year}`;
+  };
+
   return (
     <div className={styles.container}>
-      {/* Row 1: Profile Picture */}
+      {/* Personal Information Section */}
       <div className={styles.card}>
-        <h3 className={styles.title}>Profile Picture</h3>
+        <div className={styles.cardHeader}>
+          <h3 className={styles.title}>Personal Information</h3>
+          <button
+            className={styles.editButton}
+            onClick={() => setIsEditing(!isEditing)}
+          >
+            <EditIcon width={16} height={16} />
+            Edit
+          </button>
+        </div>
+
         <div className={styles.profileContainer}>
           <div className={styles.profileImage}>
             {formData.profilePic ? (
@@ -74,45 +96,14 @@ export default function YourDetailsView({
               </svg>
             )}
           </div>
-          {isEditing && (
-            <button className={styles.changePhotoButton}>Change Photo</button>
-          )}
         </div>
-      </div>
 
-      {/* Row 2: Reward Information */}
-      <div className={styles.card}>
-        <h3 className={styles.title}>Reward Information</h3>
-        <div className={styles.rewardInfo}>
-          <div className={styles.rewardItem}>
-            <p className={styles.rewardLabel}>Reward Level</p>
-            <div className={styles.rewardLevel}>
-              <span className={styles.rewardLevelText}>
-                {formData.rewardLevel}
-              </span>
-              <svg
-                className={styles.rewardLevelIcon}
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-              </svg>
-            </div>
-          </div>
-          <div className={styles.rewardItem}>
-            <p className={styles.rewardLabel}>Reward Points</p>
-            <p className={styles.rewardPoints}>
-              {formData.rewardPoints.toLocaleString()}
-            </p>
-          </div>
+        {/* PERSONAL INFORMATION Sub-section */}
+        <div className={styles.sectionBanner}>
+          <span className={styles.bannerText}>PERSONAL INFORMATION</span>
         </div>
-      </div>
 
-      {/* Row 3: Personal Information Form */}
-      <div className={styles.card}>
-        <h3 className={styles.titleLarge}>Personal Information</h3>
         <div className={styles.formContainer}>
-          {/* First Name & Last Name */}
           <div className={styles.formGrid}>
             <div className={styles.formField}>
               <label className={styles.label}>First Name</label>
@@ -144,62 +135,6 @@ export default function YourDetailsView({
                 <p className={styles.displayText}>{formData.lastName}</p>
               )}
             </div>
-          </div>
-
-          {/* Email */}
-          <div className={styles.formField}>
-            <label className={styles.label}>Email Address</label>
-            {isEditing ? (
-              <input
-                type="email"
-                value={formData.email}
-                onChange={(e) => handleInputChange("email", e.target.value)}
-                className={styles.input}
-              />
-            ) : (
-              <p className={styles.displayText}>{formData.email}</p>
-            )}
-          </div>
-
-          {/* Mobile */}
-          <div className={styles.formField}>
-            <label className={styles.label}>Mobile Number</label>
-            {isEditing ? (
-              <input
-                type="tel"
-                value={formData.mobile}
-                onChange={(e) => handleInputChange("mobile", e.target.value)}
-                className={styles.input}
-              />
-            ) : (
-              <p className={styles.displayText}>{formData.mobile}</p>
-            )}
-          </div>
-
-          {/* Gender & Date of Birth */}
-          <div className={styles.formGrid}>
-            <div className={styles.formField}>
-              <label className={styles.label}>Gender</label>
-              {isEditing ? (
-                <select
-                  value={formData.gender}
-                  onChange={(e) => handleInputChange("gender", e.target.value)}
-                  className={styles.select}
-                >
-                  <option value="MALE">Male</option>
-                  <option value="FEMALE">Female</option>
-                  <option value="OTHER">Other</option>
-                </select>
-              ) : (
-                <p className={styles.displayText}>
-                  {formData.gender === "MALE"
-                    ? "Male"
-                    : formData.gender === "FEMALE"
-                      ? "Female"
-                      : "Other"}
-                </p>
-              )}
-            </div>
             <div className={styles.formField}>
               <label className={styles.label}>Date of Birth</label>
               {isEditing ? (
@@ -212,29 +147,145 @@ export default function YourDetailsView({
                 />
               ) : (
                 <p className={styles.displayText}>
-                  {formData.dob
-                    ? new Date(formData.dob).toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })
-                    : "Not set"}
+                  {formatDateOfBirth(formData.dob)}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Action Buttons */}
-          {isEditing && (
-            <div className={styles.actionButtons}>
-              <button onClick={handleSave} className={styles.saveButton}>
-                Save Changes
-              </button>
-              <button onClick={handleCancel} className={styles.cancelButton}>
-                Cancel
-              </button>
+          <div className={styles.formGrid}>
+            <div className={styles.formField}>
+              <label className={styles.label}>Phone Number</label>
+              {isEditing ? (
+                <input
+                  type="tel"
+                  value={formData.mobile}
+                  onChange={(e) => handleInputChange("mobile", e.target.value)}
+                  className={styles.input}
+                />
+              ) : (
+                <p className={styles.displayText}>{formData.mobile}</p>
+              )}
             </div>
-          )}
+
+            <div className={styles.formField}>
+              <label className={styles.label}>Email Address</label>
+              {isEditing ? (
+                <input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange("email", e.target.value)}
+                  className={styles.input}
+                />
+              ) : (
+                <p className={styles.displayText}>{formData.email}</p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* MAILING ADDRESS Sub-section */}
+        <div className={styles.sectionBanner}>
+          <span className={styles.bannerText}>MAILING ADDRESS</span>
+        </div>
+
+        <div className={styles.formContainer}>
+          <div className={styles.formField}>
+            <label className={styles.label}>Address</label>
+            {isEditing ? (
+              <textarea
+                value={formData.address || ""}
+                onChange={(e) => handleInputChange("address", e.target.value)}
+                className={styles.textarea}
+                rows={3}
+              />
+            ) : (
+              <p className={styles.displayText}>
+                {formData.address?.split("\n").map((line, index) => (
+                  <span key={index}>
+                    {line}
+                    {index < formData.address!.split("\n").length - 1 && <br />}
+                  </span>
+                )) || "Not set"}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        {isEditing && (
+          <div className={styles.actionButtons}>
+            <button onClick={handleSave} className={styles.saveButton}>
+              Save Changes
+            </button>
+            <button onClick={handleCancel} className={styles.cancelButton}>
+              Cancel
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Account Security Section */}
+      <div className={styles.card}>
+        <div className={styles.cardHeader}>
+          <h3 className={styles.title}>Account Security</h3>
+          <button
+            className={styles.editButton}
+            onClick={() => setIsEditing(!isEditing)}
+          >
+            <EditIcon width={16} height={16} />
+            Edit
+          </button>
+        </div>
+
+        {/* PASSWORD MANAGEMENT Sub-section */}
+        <div className={styles.sectionBanner}>
+          <span className={styles.bannerText}>PASSWORD MANAGEMENT</span>
+        </div>
+
+        <div className={styles.formContainer}>
+          <div className={styles.formField}>
+            <label className={styles.label}>Your Password</label>
+            {isEditing ? (
+              <input
+                type="password"
+                value={formData.password || ""}
+                onChange={(e) => handleInputChange("password", e.target.value)}
+                className={styles.input}
+                placeholder="Enter new password"
+              />
+            ) : (
+              <p className={styles.displayText}>
+                {formData.password || "........."}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        {isEditing && (
+          <div className={styles.actionButtons}>
+            <button onClick={handleSave} className={styles.saveButton}>
+              Save Changes
+            </button>
+            <button onClick={handleCancel} className={styles.cancelButton}>
+              Cancel
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Manage Account Section */}
+      <div className={styles.card}>
+        <h3 className={styles.title}>Manage Account</h3>
+
+        {/* DANGER ZONE Sub-section */}
+        <div className={styles.dangerBanner}>
+          <span className={styles.bannerText}>DANGER ZONE</span>
+        </div>
+
+        <div className={styles.formContainer}>
+          <button className={styles.deleteButton}>Delete Account</button>
         </div>
       </div>
     </div>
