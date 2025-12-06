@@ -1,0 +1,174 @@
+// --- Variables ---
+$color-gray-900: #111827; // fallback for bg-gray-900
+$color-gray-800: #1f2937; // gray-800
+$color-gray-400: #9ca3af; // gray-400
+$color-border: rgba(255, 255, 255, 0.05);
+
+$gap-sm: 0.5rem;
+$padding-md: 1rem;
+
+$radius-lg: 1rem;
+$radius-xl: 0.75rem;
+
+$transition-duration: 0.3s;
+
+// --- Keyframes ---
+
+/* Star / confetti bounce used in page.tsx */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(10deg);
+  }
+}
+
+/* Generic carousel scroll keyframes. */
+@keyframes carousel-scroll {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  90% {
+    transform: translateX(var(--carousel-mid, -100%));
+    opacity: 1;
+  }
+  99% {
+    transform: translateX(var(--carousel-mid, -100%));
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+// --- Utility Classes ---
+
+.animate-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* Social link transition helper (from page.tsx) */
+.social-link-hover {
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.center-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: $gap-sm;
+}
+
+.star {
+  position: absolute;
+  font-size: 1rem; /* text-lg */
+  pointer-events: none; /* decorative */
+}
+
+// --- Carousel / Scroller Base ---
+
+.carousel {
+  // Container around the track
+  &__infinite-scroller-container {
+    width: 100%;
+    height: 100%;
+  }
+
+  // Track wrapper that holds the entire animated content
+  &__infinite-scroller {
+    display: flex;
+    height: 100%;
+    /* width and animation properties are set inline by JS */
+  }
+
+  // Each slide inside the track
+  &__slide {
+    flex-shrink: 0;
+    height: 100%;
+    /* width set inline: style={{ width: unitWidth }} */
+  }
+}
+
+// --- Media Grid (one slide layout) ---
+
+/* Main grid for a slide: left large + right 2x2 smaller */
+.media-grid--main {
+  display: grid;
+  gap: $gap-sm;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  width: 100%;
+  height: 100%;
+  padding: $padding-md;
+  border-radius: $radius-lg;
+}
+
+/* Nested 2x2 grid on the right side of the slide */
+.media-grid--nested {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  height: 100%;
+  gap: $gap-sm;
+}
+
+/* Media item container (the card holding image or video) */
+.media-item {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  transition:
+    transform $transition-duration,
+    box-shadow $transition-duration;
+  background-color: $color-gray-900;
+  border: 2px solid $color-border;
+
+  // Hover scale & shadow
+  &:hover {
+    transform: scale(1.01);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  // Media content (img / video) style to keep object-fit behavior
+  & > img,
+  & > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform $transition-duration;
+  }
+
+  // Hover effect on image content
+  & > img:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Placeholder cell when fewer than 4 small items are present */
+.media-placeholder {
+  background-color: $color-gray-800;
+  border-radius: $radius-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-gray-400;
+  font-size: 0.875rem;
+}
+
+// --- Accessibility: reduce motion ---
+@media (prefers-reduced-motion: reduce) {
+  .animate-bounce,
+  .carousel__infinite-scroller {
+    animation: none !important;
+    transition: none !important;
+  }
+}
