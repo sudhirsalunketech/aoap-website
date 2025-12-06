@@ -31,10 +31,11 @@ const FaqHero = () => {
             </h2>
 
             <p className="max-w-[850px] text-base leading-relaxed">
-              Got Questions? We’ve Got Answers! Find everything you need to know
-              about your upcoming adventure. From bookings to activities, we're
-              here to help! Lorem ipsum dolor sit amet. Lorem ipsum dolor sit
-              amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet.
+              Got Questions? We&apos;ve Got Answers! Find everything you need to
+              know about your upcoming adventure. From bookings to activities,
+              we&apos;re here to help! Lorem ipsum dolor sit amet. Lorem ipsum
+              dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit
+              amet.
             </p>
           </div>
 
