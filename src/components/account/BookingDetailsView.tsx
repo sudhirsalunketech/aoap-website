@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import styles from "./styles/BookingDetailsView.module.scss";
 import GuestDetailsModal from "./GuestDetailsModal";
+import styles from "./styles/BookingDetailsView.module.scss";
 
 interface BookingDetailsViewProps {
   onBack: () => void;

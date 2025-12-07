@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./styles/MyTestimonialsView.module.scss";
 import AddReviewModal from "./AddReviewModal";
+import styles from "./styles/MyTestimonialsView.module.scss";
 
 export default function MyTestimonialsView() {
   const [isModalOpen, setIsModalOpen] = useState(false);

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import type { Guest } from "../../types/account";
 import Table, { type TableColumn } from "../common/Table";
-import styles from "./styles/SavedGuestsView.module.scss";
 import AddGuestModal from "./AddGuestModal";
+import styles from "./styles/SavedGuestsView.module.scss";
 
 const mockGuests: Guest[] = [
   {
