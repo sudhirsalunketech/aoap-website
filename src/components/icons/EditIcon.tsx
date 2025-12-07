@@ -9,8 +9,8 @@ type EditIconProps = {
 
 export default function EditIcon({
   className = "",
-  width = 24,
-  height = 24,
+  width = 16,
+  height = 16,
   style,
 }: EditIconProps) {
   return (
@@ -28,7 +28,13 @@ export default function EditIcon({
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={2}
-        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
       />
     </svg>
   );

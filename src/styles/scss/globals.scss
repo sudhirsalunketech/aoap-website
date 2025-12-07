@@ -873,7 +873,7 @@ a {
     color: $brand-black;
     font-family: Poppins;
     font-size: 0.875rem;
-    font-weight: $font-weight-medium;
+    font-weight: $font-weight-semibold;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
@@ -921,7 +921,7 @@ a {
   svg {
     g {
       path {
-        fill: #f5a039 !important;
+        fill: $brand-orange !important;
       }
     }
   }

@@ -22,18 +22,18 @@ export default function AccountHeader({
     <div className={styles.container}>
       {/* Navigation Links */}
       {navLinks && navLinks.length > 0 && (
-        <div className={styles.navLinks}>
+        <div className={styles["nav-links"]}>
           {navLinks.map((link, index) => (
-            <div key={index} className={styles.navLinkItem}>
+            <div key={index} className={styles["nav-link-item"]}>
               {link.onClick ? (
-                <button onClick={link.onClick} className={styles.navLink}>
+                <button onClick={link.onClick} className={styles["nav-link"]}>
                   {link.label}
                 </button>
               ) : (
-                <span className={styles.navLinkText}>{link.label}</span>
+                <span className={styles["nav-link-text"]}>{link.label}</span>
               )}
               {index < navLinks.length - 1 && (
-                <span className={styles.navSeparator}>/</span>
+                <span className={styles["nav-separator"]}>/</span>
               )}
             </div>
           ))}
@@ -42,15 +42,15 @@ export default function AccountHeader({
 
       {/* Header Content */}
       {actionButton ? (
-        <div className={styles.headerWithAction}>
-          <div className={styles.headerContent}>
+        <div className={styles["header-with-action"]}>
+          <div className={styles["header-content"]}>
             <h2 className={styles.title}>{title}</h2>
             {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           </div>
           {actionButton}
         </div>
       ) : (
-        <div className={styles.headerContent}>
+        <div className={styles["header-content"]}>
           <h2 className={styles.title}>{title}</h2>
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
         </div>

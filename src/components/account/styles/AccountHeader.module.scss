@@ -1,4 +1,10 @@
-.navLinks {
+@use "../../../styles/scss/variables" as *;
+
+.container {
+  margin-top: -1rem;
+}
+
+.nav-links {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -6,13 +12,13 @@
   flex-wrap: wrap;
 }
 
-.navLinkItem {
+.nav-link-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.navLink {
+.nav-link {
   font-size: 0.875rem;
   color: #4b5563;
   transition: color 0.2s;
@@ -22,36 +28,38 @@
   padding: 0;
 
   &:hover {
-    color: #f5a039;
+    color: $brand-orange;
   }
 }
 
-.navLinkText {
+.nav-link-text {
   font-size: 0.875rem;
   color: #111827;
   font-weight: 500;
 }
 
-.navSeparator {
+.nav-separator {
   font-size: 0.875rem;
   color: #9ca3af;
 }
 
-.headerWithAction {
+.header-with-action {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.headerContent {
+.header-content {
   display: flex;
   flex-direction: column;
 }
 
 .title {
-  font-size: 1rem;
-  font-weight: 1500;
+  font-size: 1.1rem;
+  font-weight: 900;
   color: #111827;
+  text-shadow: 0.5px 0 0 currentColor;
+  letter-spacing: -0.01em;
 }
 
 .subtitle {
