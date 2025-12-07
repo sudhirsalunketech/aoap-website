@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import CalendarSimpleIcon from "../icons/CalendarSimpleIcon";
 import CTAButton from "../ui/CTAButton";
