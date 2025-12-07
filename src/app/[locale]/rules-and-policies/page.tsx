@@ -1,6 +1,6 @@
 "use client";
-import HeroHeader from "@/components/common/HeroHeader";
 
+import HeroHeader from "@/components/common/HeroHeader";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 const sections = [
@@ -135,29 +135,27 @@ const sections = [
 
 export default function Policies() {
   return (
-    <div className="w-full bg-white py-16">
-        <HeroHeader/>
-      <div className="max-w-[820px] mx-auto bg-white">
-        {/* PAGE TITLE */}
-        <div className="py-10 text-center">
-          <h2 className="text-[20px] font-semibold text-[#333]">
-            Guidelines for a Safe & Enjoyable Experience
-          </h2>
-        </div>
+    <div className="w-full bg-white">
+      {/* ✅ HERO HEADER WITH RULES BG */}
+      <HeroHeader
+        bgImage="/Images/rules-and-policies-images/rules-and-policies-bg.png"
+        vectorText="Rules & Policies"
+        heading="Guidelines for a Safe & Enjoyable Experience"
+        description="Please review our rules and policies carefully to ensure a smooth, safe, and enjoyable stay at AOAP."
+      />
 
-        {/* SECTIONS */}
+      {/* ✅ CONTENT SECTION */}
+<div className="max-w-[900px] mx-auto bg-white py-20 px-4">
         {sections.map((section, index) => (
-          <div key={index} className="mb-12">
-            {/* SECTION BAR */}
-            <div className="bg-[#FFF3E6] rounded-sm py-2 text-center text-[#F7931E] text-[14px] font-semibold mb-6">
+<div key={index} className="mb-16">
+            <div className="bg-[#FFF3E6] rounded-lg py-3 px-4 text-center text-[#F7931E] text-[15px] font-semibold shadow-sm mb-8">
               {section.title}
             </div>
 
-            {/* CONTENT */}
-            <div className="space-y-5 text-[12px] leading-[1.7] text-[#555] px-4">
+<div className="space-y-6 text-[13px] leading-[1.8] text-[#555] px-2">
               {section.blocks.map((block, i) => (
                 <div key={i}>
-                  <p className="font-semibold text-[#000] text-[13px] mb-1">
+<p className="font-semibold text-[#222] text-[14px] mb-1.5">
                     {block.heading}
                   </p>
                   <div className="space-y-1">
@@ -172,10 +170,8 @@ export default function Policies() {
         ))}
       </div>
 
-      {/* FOOTER */}
-      <div className="mt-24">
-        <ScenicFooterBlock />
-      </div>
+      {/* ✅ FOOTER */}
+      <ScenicFooterBlock />
     </div>
   );
 }
