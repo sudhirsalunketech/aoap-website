@@ -1,4 +1,3 @@
-// AOAP ABOUT US PAGE COMPLETE
 "use client";
 import HeroHeader from "@/components/common/HeroHeader";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
@@ -8,13 +7,14 @@ import React from "react";
 export default function AOAPHero() {
   return (
     <>
-      <HeroHeader />
-      {/* ========================================================= */}
-      {/* ======================= HERO SECTION =================== */}
-      {/* ========================================================= */}
+      <HeroHeader
+        bgImage="/Images/contactus-page-images/about-back.png"
+        vectorText="About Us"
+        heading="Where Adventure Meets Unforgettable Experiences"
+        description="More than just a destination! We are a community built for thrill-seekers, nature lovers, and families looking for the perfect outdoor escape. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
+      />
 
       <section className="relative w-full h-[1080px] overflow-hidden">
-        {/* ================= MAIN BACKGROUND IMAGE ================= */}
         <div
           className="absolute inset-0 w-full bg-no-repeat bg-center"
           style={{
@@ -25,10 +25,8 @@ export default function AOAPHero() {
           }}
         />
 
-        {/* SUBTLE DARK OVERLAY */}
         <div className="absolute inset-0 bg-black/10 z-[1]" />
 
-        {/* ================= CLOUD BACKGROUND STRIP ================= */}
         <div
           className="absolute top-0 left-0 w-full h-[350px] bg-no-repeat bg-center z-[2]"
           style={{
@@ -38,67 +36,73 @@ export default function AOAPHero() {
           }}
         />
 
-        {/* ================= AOAP HEADING ================= */}
-        <div className="absolute top-[10px] left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins']">
-          <h1 className="whitespace-nowrap font-extrabold tracking-tight leading-[0.95] text-[#494745] text-[150px]">
+        <div className="absolute top-[40px] left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins']">
+          <h1 className="whitespace-nowrap font-extrabold tracking-tight text-[#494745] text-[172px] leading-[0.88]">
             This is <span>AO</span>
             <span className="text-[#F5A623]">A</span>
             <span>P</span>
           </h1>
 
-          <div className="relative mt-6 flex justify-center">
-            <p className="text-[30px] font-normal text-black">
+          <div className="relative mt-4 flex justify-center">
+            <p className="text-[28px] font-normal text-black tracking-wide">
               Race Tracks, Endless Trails, And Tons of Fun
             </p>
           </div>
         </div>
 
-        {/* ================= LEFT GLASS CARD ================= */}
-        <div className="absolute top-[32%] left-[11%] z-20 w-[260px] min-h-[240px] bg-[#1F1F1F]/75 backdrop-blur-xl rounded-[24px] p-6 text-white shadow-2xl flex flex-col justify-center">
+        <div
+          className="absolute top-[30%] left-[9%] z-20 
+        w-[300px] min-h-[270px] p-7 rounded-[28px]
+ bg-[#1F1F1F]/75 backdrop-blur-xl text-white shadow-2xl flex flex-col justify-center"
+        >
           <h3 className="text-[18px] font-semibold mb-4">
-            More than a Park, it is a Lifestyle.
+            More than a Park, it’s a Lifestyle.
           </h3>
-          <p className="text-[14px] leading-relaxed opacity-95">
+          <p className="text-[13.5px] leading-[1.8] opacity-90">
             AOAP is built for those who seek thrill, leisure, and connection.
-            Whether it is conquering muddy trails or celebrating with friends,
-            every visit becomes a story.
+            Whether it’s conquering muddy trails, roasting marshmallows by the
+            fire, or celebrating with friends, every visit writes a new story.
+            Adventure is in our DNA — and we’re here to share it with you.
           </p>
         </div>
 
-        {/* ================= RIGHT GLASS CARD ================= */}
-        <div className="absolute top-[35%] right-[10%] z-20 w-[260px] min-h-[240px] bg-[#1F1F1F]/75 backdrop-blur-xl rounded-[24px] p-6 text-white shadow-2xl flex flex-col justify-center">
+        <div
+          className="absolute top-[30%] right-[9%] z-20 
+        w-[300px] min-h-[270px]  rounded-[28px]
+ bg-[#1F1F1F]/75 backdrop-blur-xl p-7 text-white shadow-2xl flex flex-col justify-center"
+        >
           <h3 className="text-[18px] font-semibold mb-4">Our Mission</h3>
-          <p className="text-[14px] leading-relaxed opacity-95">
+          <p className="text-[13.5px] leading-[1.8] opacity-90">
             To create the ultimate outdoor adventure experience where fun,
-            relaxation, and exploration come together.
+            relaxation, and exploration come together. We’re dedicated to
+            providing top-quality activities, unmatched hospitality, and a place
+            where every guest feels at home in nature.
           </p>
         </div>
 
-        {/* ================= CENTER IMAGE ================= */}
-        <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 z-20 rounded-[16px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.30)]">
+        <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 z-20 rounded-[16px] overflow-hidden shadow-[0_40px_80px_rgba(0,0,0,0.35)]">
           <Image
             src="/Images/contactus-page-images/race-in-bg.png"
             alt="Off-road racing action"
-            width={450}
-            height={260}
-            className="w-[450px] h-[260px] object-cover rounded-[16px]"
+            width={480}
+            height={290}
+            className="w-[480px] h-[290px]
+object-cover rounded-[16px]"
             priority
           />
         </div>
 
-        {/* ================= FEATURE STRIP ================= */}
         <div className="absolute bottom-[-35px] left-0 w-full z-30">
           <div
             className="w-full bg-gradient-to-t
-      from-black/80 via-black/55 to-transparent
-      pt-20 pb-10"
+      from-black/90 via-black/65 to-transparent
+pt-28 pb-16"
           >
             <div
               className="mx-auto max-w-[1500px]
-        grid grid-cols-5 gap-12 px-14
+grid grid-cols-5 gap-16 px-20
         text-center text-white"
             >
-              {/* Feature 1 */}
               <div className="flex flex-col items-center">
                 <Image
                   src="/Images/about-us-icons/unparalleled-outdoor-experiences.png"
@@ -106,7 +110,7 @@ export default function AOAPHero() {
                   width={50}
                   height={50}
                 />
-                <h4 className="mt-5 text-[16px] font-semibold leading-snug">
+                <h4 className="mt-5 text-[17px] font-semibold leading-snug">
                   Unparalleled Outdoor Experiences
                 </h4>
                 <p className="mt-3 max-w-[210px] text-[13.5px] leading-[1.65] text-white/90">
@@ -115,7 +119,6 @@ export default function AOAPHero() {
                 </p>
               </div>
 
-              {/* Feature 2 */}
               <div className="flex flex-col items-center">
                 <Image
                   src="/Images/about-us-icons/luxury-meets-nature.png"
@@ -123,7 +126,7 @@ export default function AOAPHero() {
                   width={50}
                   height={50}
                 />
-                <h4 className="mt-5 text-[16px] font-semibold leading-snug">
+                <h4 className="mt-5 text-[17px] font-semibold leading-snug">
                   Luxury Meets Nature
                 </h4>
                 <p className="mt-3 max-w-[210px] text-[13.5px] leading-[1.65] text-white/90">
@@ -131,7 +134,6 @@ export default function AOAPHero() {
                 </p>
               </div>
 
-              {/* Feature 3 */}
               <div className="flex flex-col items-center">
                 <Image
                   src="/Images/about-us-icons/community-of-adventurers.png"
@@ -139,7 +141,7 @@ export default function AOAPHero() {
                   width={50}
                   height={50}
                 />
-                <h4 className="mt-5 text-[16px] font-semibold leading-snug">
+                <h4 className="mt-5 text-[17px] font-semibold leading-snug">
                   A Community of Adventurers
                 </h4>
                 <p className="mt-3 max-w-[210px] text-[13.5px] leading-[1.65] text-white/90">
@@ -147,7 +149,6 @@ export default function AOAPHero() {
                 </p>
               </div>
 
-              {/* Feature 4 */}
               <div className="flex flex-col items-center">
                 <Image
                   src="/Images/about-us-icons/something-for-everyone.png"
@@ -155,7 +156,7 @@ export default function AOAPHero() {
                   width={50}
                   height={50}
                 />
-                <h4 className="mt-5 text-[16px] font-semibold leading-snug">
+                <h4 className="mt-5 text-[17px] font-semibold leading-snug">
                   Something for Everyone
                 </h4>
                 <p className="mt-3 max-w-[210px] text-[13.5px] leading-[1.65] text-white/90">
@@ -164,7 +165,6 @@ export default function AOAPHero() {
                 </p>
               </div>
 
-              {/* Feature 5 */}
               <div className="flex flex-col items-center">
                 <Image
                   src="/Images/about-us-icons/rating 1.png"
@@ -172,7 +172,7 @@ export default function AOAPHero() {
                   width={50}
                   height={50}
                 />
-                <h4 className="mt-5 text-[16px] font-semibold leading-snug">
+                <h4 className="mt-5 text-[17px] font-semibold leading-snug">
                   5-Star Customer Service
                 </h4>
                 <p className="mt-3 max-w-[210px] text-[13.5px] leading-[1.65] text-white/90">
@@ -185,12 +185,7 @@ export default function AOAPHero() {
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* =================== PROMO CARD SECTION ================= */}
-      {/* ========================================================= */}
-
       <div className="mx-auto mt-32 max-w-[1100px] rounded-[28px] overflow-hidden">
-        {/* TOP BORDER */}
         <Image
           src="/Images/about-us-icons/top-border.png"
           alt="Top Border"
@@ -200,7 +195,6 @@ export default function AOAPHero() {
           priority
         />
 
-        {/* MAIN PROMO CARD */}
         <div className="flex h-[300px] items-center bg-[#4A4846] px-20">
           <div className="ml-28 flex w-full items-center gap-8">
             {/* LEFT IMAGE */}
@@ -213,7 +207,6 @@ export default function AOAPHero() {
               priority
             />
 
-            {/* RIGHT CONTENT */}
             <div className="flex-1 text-white">
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80">
                 Get Flat
@@ -250,7 +243,6 @@ export default function AOAPHero() {
           </div>
         </div>
 
-        {/* BOTTOM BORDER */}
         <Image
           src="/Images/about-us-icons/bottom-border.png"
           alt="Bottom Border"
