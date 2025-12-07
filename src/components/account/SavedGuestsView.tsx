@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import type { Guest } from "../../types/account";
 import Table, { type TableColumn } from "../common/Table";
 import styles from "./styles/SavedGuestsView.module.scss";
+import AddGuestModal from "./AddGuestModal";
 
 const mockGuests: Guest[] = [
   {
@@ -73,31 +77,58 @@ const columns: TableColumn<Guest>[] = [
 ];
 
 export default function SavedGuestsView() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleSubmit = (formData: {
+    firstName: string;
+    lastName: string;
+    phoneCode: string;
+    phoneNumber: string;
+    dateOfBirth: string;
+    emailAddress: string;
+  }) => {
+    // Handle form submission here
+    console.log("Form submitted:", formData);
+    setIsModalOpen(false);
+  };
+
   return (
-    <div className={styles.container}>
-      {/* Header with Add Button */}
-      <div className={styles.header}>
-        <h3 className={styles.headerTitle}>Guests List</h3>
-        <button className={styles.addButton}>
-          <svg
-            className={styles.addButtonIcon}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+    <>
+      <div className={styles.container}>
+        {/* Header with Add Button */}
+        <div className={styles.header}>
+          <h3 className={styles.headerTitle}>Guests List</h3>
+          <button
+            className={styles.addButton}
+            onClick={() => setIsModalOpen(true)}
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 4v16m8-8H4"
-            />
-          </svg>
-          Add New Guest
-        </button>
+            <svg
+              className={styles.addButtonIcon}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            Add New Guest
+          </button>
+        </div>
+
+        {/* Table */}
+        <Table columns={columns} data={mockGuests} />
       </div>
 
-      {/* Table */}
-      <Table columns={columns} data={mockGuests} />
-    </div>
+      {/* Add Guest Modal */}
+      <AddGuestModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleSubmit}
+      />
+    </>
   );
 }
