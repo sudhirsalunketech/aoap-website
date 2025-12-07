@@ -1,11 +1,11 @@
 "use client";
 
 import { useMobile } from "@/hooks/useMobile";
-import { ChevronRight } from "lucide-react";
+//import { ChevronRight } from "lucide-react";
 import React, { useState } from "react";
 import CTAButton from "./CTAButton";
 
-import Image from "next/image";
+//import Image from "next/image";
 
 function NewsletterBadge() {
   return (
@@ -155,19 +155,20 @@ function NewsletterBox() {
             />
           </div>
 
-          <button type="submit">
-            <CTAButton
-              isMobile={isMobile}
-              text="Submit"
-              bgColor="#F7931E"
-              textColor="#FFFFFF"
-              iconSrc="/Images/about-us-icons/button-bike.png"
-              iconAlt="Bike"
-              iconBackgroundColor="transparent"
-              iconWrapperClassName="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center"
-              className={isMobile ? "w-full px-5 py-3" : "px-5 py-2"}
-            />
-          </button>
+       <CTAButton
+  type="submit"
+  isMobile={isMobile}
+  text="Submit"
+  bgColor="#F7931E"
+  textColor="#FFFFFF"
+  iconSrc="/Images/about-us-icons/button-bike.png"
+  iconAlt="Bike"
+  iconBackgroundColor="transparent"
+  iconWrapperClassName="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center"
+  className={isMobile ? "w-full px-5 py-3" : "px-5 py-2"}
+/>
+
+
         </form>
       </div>
     </div>
