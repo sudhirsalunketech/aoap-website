@@ -67,18 +67,16 @@ const Page: React.FC = () => {
 
       <section className="px-4 max-w-5xl mx-auto">
         {/* HEADING */}
-        <div className="flex flex-col items-center text-center px-6 max-w-5xl mx-auto py-8">
-          <h1 className="text-[20px] md:text-[28px] lg:w-[800px] font-semibold leading-[1.4] text-[#1A1A1A]">
+        <div className="flex flex-col gap-4 items-center text-center px-6 max-w-5xl mx-auto py-8">
+          <h1 className="text-xl md:text-3xl lg:w-4xl font-semibold leading-[1.4] text-[#1A1A1A]">
             One of the Largest Outdoor Adventure Parks in the Nation Now has a
             New name - MidAmerica Outdoors is now America’s Outdoor Adventure
             Park (AOAP)
           </h1>
 
-          <div className="mt-8">
-            <p className="text-[11px] uppercase tracking-widest text-gray-500">
-              Nov 14, 2024 &nbsp; • &nbsp; 5 min read
-            </p>
-          </div>
+          <p className="text-[11px] uppercase tracking-widest text-gray-500">
+            Nov 14, 2024 &nbsp; • &nbsp; 5 min read
+          </p>
         </div>
 
         {/* IMAGE */}
