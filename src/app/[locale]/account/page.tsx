@@ -87,22 +87,7 @@ export default function AccountPage() {
       case "Overview":
         return <AccountHeader title={"Overview"} />;
       case "Your Details":
-        return (
-          <AccountHeader
-            title={t("yourDetails")}
-            actionButton={
-              !isEditingDetails && (
-                <button
-                  onClick={() => setIsEditingDetails(true)}
-                  className={styles.editButton}
-                >
-                  <EditIcon className={styles.editButtonIcon} />
-                  {t("editDetails")}
-                </button>
-              )
-            }
-          />
-        );
+        return <AccountHeader title={t("yourDetails")} />;
       case "Send Update Request":
         return <AccountHeader title={t("sendUpdateRequest")} />;
       case "Saved Guests":

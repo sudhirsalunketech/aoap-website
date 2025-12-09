@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import CalendarSimpleIcon from "../icons/CalendarSimpleIcon";
+import ClockIcon from "../icons/ClockIcon";
+import CTAButton from "../ui/CTAButton";
 import styles from "./styles/OverviewView.module.scss";
 
 interface OverviewViewProps {
@@ -24,91 +27,111 @@ export default function OverviewView({
       <div className={styles.adventureCard}>
         <div className={styles.cardHeader}>
           <h3 className={styles.cardTitle}>Your Next Adventure</h3>
-          <span className={styles.badge}>10 Days To Go</span>
+          <span className={styles.badge}>
+            <ClockIcon width={16} height={16} />
+            10 Days To Go
+          </span>
         </div>
 
-        {/* Image Collage */}
-        <div className={styles.imageCollage}>
-          <div className={styles.imageGrid}>
-            <div className={styles.imageItem}>
-              <Image
-                src="/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg"
-                alt="Cabins"
-                fill
-                className="object-cover"
-              />
+        <div className={styles.cardContent}>
+          {/* Image Collage */}
+          <div className={styles.imageCollage}>
+            <div className={styles.imageGrid}>
+              <div className={`${styles.imageItem} ${styles.imageItemFull}`}>
+                <Image
+                  src="/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg"
+                  alt="Cabins"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className={styles.imageItem}>
+                <Image
+                  src="/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg"
+                  alt="Blue Cabin"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className={styles.imageItem}>
+                <Image
+                  src="/images/2-seater-vehicle.png"
+                  alt="Polaris RZR"
+                  fill
+                  className="object-cover"
+                />
+              </div>
             </div>
-            <div className={styles.imageItem}>
-              <Image
-                src="/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg"
-                alt="Blue Cabin"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className={styles.imageItem}>
-              <Image
-                src="/images/2-seater-vehicle.png"
-                alt="Polaris RZR"
-                fill
-                className="object-cover"
-              />
-            </div>
+            <div className={styles.allInclusiveBadge}>ALL INCLUSIVE</div>
           </div>
-          <div className={styles.allInclusiveBadge}>ALL INCLUSIVE</div>
-        </div>
 
-        <div className={styles.contentSection}>
-          <h4 className={styles.title}>
-            Trackside Bunk House, Blue Duplex D Cabin - D3, Polaris RZR 4-Seater
-          </h4>
-          <p className={styles.subtitle}>3 NIGHTS 4 DAYS</p>
-          <div className={styles.checkInOut}>
-            <div className={styles.checkInOutItem}>
-              <p className={styles.checkInOutLabel}>Check-in</p>
-              <p className={styles.checkInOutValue}>
-                Fri, Nov 7, 2025 | 4:00 PM
-              </p>
+          <div className={styles.contentSection}>
+            <h4 className={styles.title}>
+              Trackside Bunk House, Blue Duplex D Cabin - D3, Polaris RZR
+              4-Seater
+            </h4>
+            <p className={styles.subtitle}>
+              <CalendarSimpleIcon width={16} height={16} />3 NIGHTS 4 DAYS
+            </p>
+            <div className={styles.checkInOut}>
+              <div className={styles.checkInOutItem}>
+                <span className={styles.checkInOutLabel}>CHECK IN</span>
+                <span className={styles.checkInOutValue}>
+                  Fri, Nov 7, 2025 | 4:00 PM
+                </span>
+              </div>
+              <div className={styles.checkInOutItem}>
+                <span className={styles.checkInOutLabel}>CHECK OUT</span>
+                <span className={styles.checkInOutValue}>
+                  Tue, Nov 10, 2025 | 11:00 AM
+                </span>
+              </div>
             </div>
-            <div className={styles.checkInOutItem}>
-              <p className={styles.checkInOutLabel}>Check-out</p>
-              <p className={styles.checkInOutValue}>
-                Tue, Nov 10, 2025 | 11:00 AM
-              </p>
+
+            {/* What's Included */}
+            <div className={styles.includedSection}>
+              <p className={styles.includedTitle}>What&apos;s included?</p>
+              <div className={styles.includedTags}>
+                {[
+                  "Food & Beverage",
+                  "Accomodation",
+                  "All Activities",
+                  "Transportation",
+                  "Adventure Planner",
+                  "24 hours Support",
+                ].map((item, index) => (
+                  <span key={index} className={styles.includedTag}>
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
+
+            <CTAButton
+              text="View Booking Details"
+              bgColor="white"
+              textColor="brand-orange"
+              isMobile={false}
+              onClick={() => {
+                if (onViewBookingDetails) {
+                  onViewBookingDetails();
+                }
+              }}
+              icon={
+                <Image
+                  src="/images/svg/book-your-section-image/arrow_forward.svg"
+                  alt="Arrow forward"
+                  width={50}
+                  height={12}
+                  className="w-3 h-3 booking-arrow-animation"
+                />
+              }
+              iconBackgroundColor="transparent"
+              iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 w-6 h-6`}
+              className={`my-2 ${styles.ctaButtonDesktop}`}
+            />
           </div>
         </div>
-
-        {/* What's Included */}
-        <div className={styles.includedSection}>
-          <p className={styles.includedTitle}>What&apos;s included?</p>
-          <div className={styles.includedTags}>
-            {[
-              "Food & Beverage",
-              "Accomodation",
-              "All Activities",
-              "Transportation",
-              "Adventure Planner",
-              "24 hours Support",
-            ].map((item, index) => (
-              <span key={index} className={styles.includedTag}>
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            onViewBookingDetails?.();
-          }}
-          className={styles.viewButton}
-        >
-          View Booking Details
-        </button>
       </div>
 
       {/* Your Pending Items Card */}
@@ -125,7 +148,24 @@ export default function OverviewView({
               <span className={styles.listText}>Download and Sign Waiver</span>
             </li>
           </ul>
-          <button className={styles.payButton}>Pay Balance Due</button>
+          <CTAButton
+            text="Pay Balance"
+            bgColor="#E48109"
+            textColor="white"
+            isMobile={false}
+            icon={
+              <Image
+                src="/images/svg/book-your-section-image/arrow_forward.svg"
+                alt="Arrow forward"
+                width={50}
+                height={12}
+                className="w-3 h-3 booking-arrow-animation"
+              />
+            }
+            iconBackgroundColor="transparent"
+            iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 w-6 h-6`}
+            className={`my-2 ${styles.ctaButtonDesktop}`}
+          />
         </div>
 
         {/* Your Next Steps Card */}
@@ -150,7 +190,7 @@ export default function OverviewView({
         <div className={styles.helpCenterGrid}>
           <a href="tel:+18886604620" className={styles.helpLink}>
             <svg
-              className={styles.helpLinkIcon}
+              className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -168,7 +208,7 @@ export default function OverviewView({
           </a>
           <a href="#" className={styles.helpLink}>
             <svg
-              className={styles.helpLinkIcon}
+              className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -184,7 +224,7 @@ export default function OverviewView({
           </a>
           <a href="#" className={styles.helpLink}>
             <svg
-              className={styles.helpLinkIcon}
+              className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -193,14 +233,14 @@ export default function OverviewView({
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
               />
             </svg>
             <span className={styles.helpLinkText}>Send an Update Request</span>
           </a>
           <a href="#" className={styles.helpLink}>
             <svg
-              className={styles.helpLinkIcon}
+              className={`${styles.helpLinkIcon} ${styles.iconGreen}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -218,7 +258,7 @@ export default function OverviewView({
           </a>
           <a href="#" className={styles.helpLink}>
             <svg
-              className={styles.helpLinkIcon}
+              className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

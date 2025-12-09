@@ -16,6 +16,8 @@ export type UserData = {
   profilePic: string;
   rewardLevel: string;
   rewardPoints: number;
+  address?: string;
+  password?: string;
 };
 
 export type Guest = {

@@ -22,8 +22,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+    profileImage: "/images/testimonial.png",
     variant: "dark",
   },
   {
@@ -34,8 +33,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+    profileImage: "/images/testimonial.png",
     variant: "dark",
   },
   {
@@ -46,8 +44,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+    profileImage: "/images/testimonial.png",
     variant: "dark",
   },
   {
@@ -58,8 +55,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+    profileImage: "/images/testimonial.png",
     variant: "warm",
   },
   {
@@ -70,8 +66,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+    profileImage: "/images/testimonial.png",
     variant: "dark",
   },
   {
@@ -82,8 +77,7 @@ const reviews: Review[] = [
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
       "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh.",
-    profileImage:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+    profileImage: "/images/testimonial.png",
     variant: "warm",
   },
 ];
@@ -257,6 +251,7 @@ function ReviewCard({
                 width={160}
                 height={115}
                 className="h-full w-full object-cover"
+                unoptimized
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-400 to-gray-500">
