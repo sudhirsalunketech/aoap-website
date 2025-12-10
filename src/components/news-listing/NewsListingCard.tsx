@@ -1,40 +1,47 @@
-import React from "react";
+// src/components/NewsListingCard.tsx
+import Image from "next/image";
+import ReadMoreLink from "./ReadMoreLink";
 
-type SortOption = {
-  label: string;
-  value: string;
-};
-
-interface NewsListingCardProps {
+export interface NewsListingCardProps {
+  image: string;
   title: string;
-  sortOptions: SortOption[];
-  selectedValue: string;
-  onSortChange: (value: string) => void;
+  description: string;
+  date: string;
+  readTime: string;
+  href?: string;
 }
 
-const NewsListingCard: React.FC<NewsListingCardProps> = ({
+export default function NewsListingCard({
+  image,
   title,
-  sortOptions,
-  selectedValue,
-  onSortChange,
-}) => {
+  description,
+  date,
+  readTime,
+  href = "#",
+}: NewsListingCardProps) {
   return (
-    <div className="flex items-center justify-between mb-10">
-      <h2 className="text-3xl font-semibold">{title}</h2>
+    <div>
+      <div className="rounded-xl overflow-hidden">
+        <Image
+          src={image}
+          alt={title}
+          width={900}
+          height={500}
+          className="w-full h-auto object-cover"
+        />
+      </div>
 
-      <select
-        value={selectedValue}
-        onChange={(e) => onSortChange(e.target.value)}
-        className="border rounded-md px-4 py-2 text-sm"
-      >
-        {sortOptions.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <div className="mt-6 flex flex-col gap-2">
+        <h3 className="text-lg font-semibold leading-tight mb-3">{title}</h3>
+
+        <p className="text-sm text-gray-600 mb-4">{description}</p>
+
+        <p className="text-xs text-gray-500 mb-2">
+          {date} &nbsp; • &nbsp; {readTime}
+        </p>
+
+        <ReadMoreLink href={href} />
+      </div>
     </div>
   );
-};
-
-export default NewsListingCard;
+}
