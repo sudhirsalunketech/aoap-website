@@ -61,15 +61,13 @@ export default function TermsAndConditionsPage() {
 
   return (
     <main className="relative w-full min-h-screen bg-white overflow-hidden">
-      {/* ================= HERO HEADER ================= */}
       <HeroHeader
-        bgImage="/Images/terms-and-condition-images/term-and-condition-bg.png"
+        bgImage="/images/terms-and-condition-images/term-and-condition-bg.png"
         vectorText="Terms Of Use"
         heading=""
         description=""
       />
 
-      {/* ================= INTRO CONTENT ================= */}
       <section className="mt-4 text-[13px] sm:text-[14.5px] text-gray-700 leading-[28px]">
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-[26px] sm:text-[34px] font-semibold mb-5">
@@ -77,7 +75,6 @@ export default function TermsAndConditionsPage() {
           </h2>
 
           <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] text-left mb-5">
-
             PLEASE READ THESE TERMS AND CONDITIONS CAREFULLY BEFORE USING THIS
             SITE. THIS IS A BINDING LEGAL AGREEMENT. BY ACCESSING AND CONTINUING
             TO USE THE SITE, YOU AGREE TO EACH AND EVERY ONE OF THESE TERMS AND
@@ -103,10 +100,8 @@ export default function TermsAndConditionsPage() {
             business-only purposes.
           </p>
 
-          {/* Divider */}
           <div className="w-full h-[1px] bg-[#F5A623] my-10"></div>
 
-          {/* Use of Site Heading */}
           <h3 className="text-left text-[16px] font-semibold mb-4">
             Use of Site
           </h3>
@@ -154,7 +149,6 @@ export default function TermsAndConditionsPage() {
         </div>
       </section>
 
-      {/* ================= ACCORDION SECTION ================= */}
       <section className="relative w-full bg-white py-10 sm:py-16">
         <div className="mx-auto max-w-[1030px] px-4 space-y-6">
           {TERMS_SECTIONS.map((item, index) => (
@@ -185,7 +179,6 @@ export default function TermsAndConditionsPage() {
         </div>
       </section>
 
-      {/* ================= FOOTER ================= */}
       <ScenicFooterBlock />
     </main>
   );
