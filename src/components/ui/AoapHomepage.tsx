@@ -273,26 +273,30 @@ export default function AoapHomepageCompressed() {
             isMobile ? "-mt-19" : "-mt-17"
           }`}
         >
-          {/* Video background - Desktop */}
-          <video
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 hidden md:block"
-            src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/995e6976-2490-451c-99c3-69c1284c26b4.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
+          {/* Video background - Desktop & Tablet */}
+          {!isMobile && (
+            <video
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+              src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/995e6976-2490-451c-99c3-69c1284c26b4.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden="true"
+            />
+          )}
           {/* Video background - Mobile */}
-          <video
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 block md:hidden"
-            src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
+          {isMobile && (
+            <video
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+              src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden="true"
+            />
+          )}
 
           {/* Navbar/Header over video */}
           <MainNavBar
