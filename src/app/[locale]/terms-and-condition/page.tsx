@@ -116,7 +116,7 @@ export default function TermsAndConditionsPage() {
             to make the travel reservations and purchases for either yourself or
             for another person for whom you are authorized to act. The sites are
             to be used by you for your personal use only. You agree that you
-            will not use the sites for chain letters, junk mail, "spamming ",
+            will not use the sites for chain letters, junk mail, spamming ,
             solicitations (commercial or non-commercial) or bulk communicati ons
             of any kind including but not limited to distribution lists to any
             person who has not given specific permission to be included in such
@@ -126,7 +126,7 @@ export default function TermsAndConditionsPage() {
             to pretend to be any other person or a representative of any entity,
             whether actual or fictitious, including an employee or agent of AOAP
             OPERATIONS LLC or any third party that provides services related to
-            the sites. "Chat Area" means any chat area, forum, message board, or
+            the sites. Chat Area means any chat area, forum, message board, or
             similar service offered in conjunction with the sites. If You
             participate in a Chat Area, you agree that, in addition to complying
             with the Terms and Conditions, you will not: defame, abuse, harass,
