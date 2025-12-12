@@ -1,31 +1,24 @@
 /* --- Layout Containers --- */
 
 .container {
-  max-width: 1200px;
+  padding: 0;
+  margin: 0;
 }
 
 .mainLayoutBackground {
   background-image: url("/images/background-image.png");
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
 }
 
 .header {
+  margin: 0;
+  padding: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 0;
+  padding: 0;
   border-bottom: 1px solid var(--border-color);
-  margin-bottom: 20px;
-
-  .awaLogo {
-    font-family: "Georgia", serif; /* Placeholder for a stylized logo font */
-    font-size: 24px;
-    font-weight: bold;
-    color: var(--primary-orange);
-    display: flex;
-    align-items: center;
-  }
 
   .logoSymbol {
     width: 15px;
@@ -52,9 +45,14 @@
   }
 
   .backLink {
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text-dark);
+    color: #000000;
+    font-family: "Syne", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0;
+
+    opacity: 1;
   }
 }
 
@@ -78,6 +76,79 @@
 .mainLayout {
   width: 100vw;
   padding-bottom: 50px;
+}
+
+.loginToggle {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+  border-radius: 8px;
+}
+
+.optionContainer {
+  display: flex;
+  align-items: flex-start; // Align top for text layout
+  cursor: pointer;
+  padding: 10px;
+  flex: 1; // Allow both to take equal space
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.radioVisual {
+  // Styles for the main outer circle
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #a0a0a0; // Light gray border for inactive state
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; // Prevent the visual element from shrinking
+}
+
+.optionContainerActive {
+  .radioVisual {
+    border-color: #926d5c; // Brown/active color for border
+  }
+}
+
+.dot {
+  // Styles for the inner colored dot when active
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #926d5c; // Brown/active color for the dot
+}
+
+.textGroup {
+  // Contains the heading and description
+  display: flex;
+  flex-direction: column;
+}
+
+.btnheading {
+  font-family: "Syne", sans-serif;
+  font-weight: 600;
+  font-size: 24px; // Correct size
+  line-height: 1.1;
+  margin: 0;
+  background-color: transparent;
+  color: #000000; // CRITICAL: White text for the dark background
+}
+
+.description {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px; // Correct size
+  font-weight: 500;
+  line-height: 1.2;
+  color: #c0c0c0; // Lighter gray for secondary text
+  margin: 5px 0 0 0;
 }
 
 .footer {
@@ -141,15 +212,25 @@
   padding: 25px;
   border: 1px solid #f0f0f0; /* Very subtle light border */
 }
+.container-class {
+  /* Replace with the appropriate class name for the wrapper */
+  /* Dimensions and Appearance */
+  width: 131px;
+  height: 60px;
+  opacity: 1;
 
+  /* Positioning (Requires a position value other than static) */
+  position: absolute;
+  top: 17px;
+  left: 897px;
+
+  /* The 'angle: 0 deg' is omitted as it implies no rotation (transform: rotate(0deg)) */
+}
 .sectionTitle {
-  font-size: 18px;
+  font-size: 42px;
   font-weight: 600;
   margin-bottom: 20px;
   color: var(--text-dark);
-  margin: 25px;
-  margin-bottom: 0;
-  font-size: 24px;
 }
 
 /* --- Checkout Steps --- */
@@ -204,39 +285,22 @@
 
 /* --- Form Styles --- */
 
-.formSectionHeader {
-  font-size: 16px;
+.SectionHeader {
+  font-family: "Syne";
   font-weight: 600;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0;
   margin-bottom: 15px;
   color: var(--text-dark);
 }
-
-.loginToggle {
-  display: flex;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  overflow: hidden;
-  margin-bottom: 25px;
-  width: fit-content;
-
-  .toggleButton {
-    padding: 8px 15px;
-    font-size: 13px;
-    cursor: pointer;
-    background-color: white;
-    color: var(--text-dark);
-    border: none;
-    transition: background-color 0.1s;
-
-    &:first-child {
-      border-right: 1px solid var(--border-color);
-    }
-  }
-
-  .toggleButtonActive {
-    background-color: #f7f7f7; /* Very light gray for active state */
-    font-weight: 600;
-  }
+.line {
+  width: 100%;
+  height: 0;
+  opacity: 1;
+  border-width: 1px;
+  border-top: 1px solid #e0e0e0;
+  margin: 15px 0;
 }
 
 .formGrid {
@@ -255,17 +319,22 @@
 .formGroup {
   display: flex;
   flex-direction: column;
-
+  width: 100%; // Adjusted to be responsive
+  height: auto; // Let content define height
+  margin-top: 15px;
+  opacity: 1;
   &.colSpan3 {
     grid-column: 1 / -1;
   }
 }
 
 .formLabel {
-  font-size: 12px;
-  color: var(--text-gray);
-  margin-bottom: 5px;
-
+  font-family: "Poppins";
+  font-weight: 500;
+  font-size: 18px;
+  padding: 3px;
+  margin-top: 10px;
+  margin-bottom: 2px;
   .required::after {
     content: "*";
     color: var(--primary-orange);
@@ -276,22 +345,30 @@
 .formInput,
 .formSelect {
   padding: 10px 12px;
-  border: 1px solid #d2d8e4;
-  border-radius: 4px;
   font-size: 14px;
+  height: 44px;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid #d2d8e4;
+  border-radius: 10px;
   color: var(--text-dark);
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
 
-  &:focus {
-    border-color: var(--focus-border);
-    box-shadow: 0 0 0 3px rgba(244, 128, 36, 0.1); /* Subtle focus ring */
-    outline: none;
-  }
+  /* Transitions for smoother focus effect */
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Focus State */
+.formInput:focus,
+.formSelect:focus {
+  /* Standard CSS conversion of the SCSS &::focus block */
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 3px rgba(244, 128, 36, 0.1); /* Subtle focus ring */
+  outline: none; /* Removes default browser outline */
 }
 
 .formSelect {
@@ -301,6 +378,49 @@
   background-repeat: no-repeat;
   background-position: right 10px center;
   padding-right: 30px;
+}
+.phoneWrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  background: #fff;
+  border: 1px solid #d2d8e4;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.countrySelect {
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  padding-right: 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: #d2d8e4;
+  margin: 0 12px;
+}
+
+.phoneInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.phoneInput::placeholder {
+  color: #a0a0a0;
+}
+
+.phoneIcon {
+  font-size: 18px;
+  color: #555;
+  margin-left: 8px;
 }
 
 .saveButton {
