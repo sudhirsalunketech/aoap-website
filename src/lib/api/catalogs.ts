@@ -56,6 +56,7 @@ export type ProductPricing = {
   originalPrice: number;
   discount: number;
   availability: number;
+  amenityCount?: number;
   tags: string[];
   allInclusive: boolean;
 };
@@ -79,12 +80,13 @@ export const mapApiResponseToProductPricing = (
     // Placeholder/default values until more mapping info is provided
     rating: 0,
     reviews: 0,
-    capacity: 0,
+    capacity: (item.catalogProduct.attributes?.people as number) || 0,
     features: "",
     price: item.totalMinPrice || 0,
     originalPrice: item.totalMinPrice || 0,
     discount: 0,
     availability: 0,
+    amenityCount: item.catalogProduct.amenityCount,
     tags: [],
     allInclusive: false,
   };

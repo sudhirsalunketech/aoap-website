@@ -55,11 +55,12 @@ export default function WhiteHeader({
   const [isBookingSearchExpanded, setIsBookingSearchExpanded] = useState(false);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
-  const [adults, setAdults] = useState(adultsProp ?? 14);
-  const [children, setChildren] = useState(childrenProp ?? 2);
+  const [adults, setAdults] = useState(adultsProp ?? 2);
+  const [children, setChildren] = useState(childrenProp ?? 0);
   const [pets, setPets] = useState(petsProp ?? 0);
   const headerInitialHeightRef = useRef<number>(0);
   const calendarRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   // Sync with props
   useEffect(() => {
@@ -164,6 +165,20 @@ export default function WhiteHeader({
   const displayNights = calculateNights();
   const displayDateRange = formatDateRange();
 
+  // Calculate total guest count
+  const totalGuests = adults + children;
+
+  // Format guest text for display
+  const getGuestText = () => {
+    if (isBookingSearchExpanded) {
+      return "Add Guests";
+    }
+    if (totalGuests === 1) {
+      return "1 Guest";
+    }
+    return `${totalGuests} Guests`;
+  };
+
   const handleBookingSearchClick = () => {
     if (!isBookingSearchExpanded) {
       setIsBookingSearchExpanded(true);
@@ -195,8 +210,29 @@ export default function WhiteHeader({
     };
   }, [isCalendarOpen]);
 
+  // Close booking search when clicking outside header
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setIsBookingSearchExpanded(false);
+      }
+    }
+
+    if (isBookingSearchExpanded) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isBookingSearchExpanded]);
+
   return (
     <header
+      ref={headerRef}
       className="white-header header-layout w-full"
       style={{ zIndex: 50, position: "relative" }}
     >
@@ -301,24 +337,34 @@ export default function WhiteHeader({
             <div
               className={cn(
                 "flex items-center justify-center gap-4 ml-8 transition-all duration-700 ease-in-out",
-                isBookingSearchExpanded ? "translate-y-0" : "-translate-y-2"
+                isBookingSearchExpanded ? "translate-y-0 " : "-translate-y-2"
               )}
             >
               <div
-                className="booking-search-bar py-2 flex w-fit px-2 relative"
+                className={cn(
+                  "booking-search-bar py-2 flex w-fit px-2 relative",
+                  isBookingSearchExpanded ? "rounded-[4rem]" : "rounded-[3rem]"
+                )}
                 style={{ zIndex: 10000 }}
               >
                 <div
-                  className="rounded-[2.5rem] flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4 booking-search-active-section cursor-pointer"
+                  className={cn(
+                    "rounded-[2.5rem] flex items-center gap-2 pt-1 pb-0.5 px-6 mr-4 cursor-pointer",
+                    isBookingSearchExpanded && "booking-search-active-section",
+                    isBookingSearchExpanded ? "items-start" : "items-center"
+                  )}
                   onClick={handleDateDivClick}
                 >
                   <div>
                     <CalendarIcon dark width={22} height={22} />
                   </div>
                   <div className="flex flex-col">
-                    <span className="booking-search-days-count">
-                      {displayNights} {displayNights === 1 ? "Night" : "Nights"}
-                    </span>
+                    {isBookingSearchExpanded && (
+                      <span className="booking-search-days-count">
+                        {displayNights}{" "}
+                        {displayNights === 1 ? "Night" : "Nights"}
+                      </span>
+                    )}
                     <span className="booking-search-date">
                       {displayDateRange}
                     </span>
@@ -337,6 +383,7 @@ export default function WhiteHeader({
                         onDateRangeChange?.(newDateRange);
                         if (newDateRange?.from && newDateRange?.to) {
                           setIsCalendarOpen(false);
+                          setIsBookingSearchExpanded(false);
                         }
                       }}
                     />
@@ -351,17 +398,26 @@ export default function WhiteHeader({
                   onPetsChange={handlePetsChange}
                 >
                   <div
-                    className="rounded-[2.5rem] flex items-start gap-2 pt-1 pb-0.5 px-6 mr-4 booking-search-active-section cursor-pointer"
+                    className={cn(
+                      "rounded-[2.5rem] flex items-center gap-2 pt-1 pb-0.5 px-6 mr-4 cursor-pointer",
+                      isBookingSearchExpanded &&
+                        "booking-search-active-section",
+                      isBookingSearchExpanded ? "items-start" : "items-center"
+                    )}
                     onClick={handleBookingSearchClick}
                   >
                     <div>
                       <UserGroupIcon dark width={22} height={22} />
                     </div>
                     <div className="flex flex-col">
-                      <span className="booking-search-days-count">
-                        No. of Guests
+                      {isBookingSearchExpanded && (
+                        <span className="booking-search-days-count">
+                          No. of Guests
+                        </span>
+                      )}
+                      <span className="booking-search-date">
+                        {getGuestText()}
                       </span>
-                      <span className="booking-search-date">Add Guests</span>
                     </div>
                     <div className="w-[80px]"></div>
                   </div>
@@ -378,15 +434,7 @@ export default function WhiteHeader({
                 </div>
               </div>
               <FiltersPopup>
-                <button
-                  type="button"
-                  className="filter-button w-fit"
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    cursor: "pointer",
-                  }}
-                >
+                <button type="button" className="filter-button w-fit">
                   <FilterIcon />
                   <span className="filter-text">Filters</span>
                 </button>

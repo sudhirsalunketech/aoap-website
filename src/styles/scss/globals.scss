@@ -56,7 +56,6 @@ select {
 }
 
 // 5. Avoid text overflow
-p,
 h1,
 h2,
 h3,
@@ -771,7 +770,7 @@ a {
 }
 
 .listings-left-section {
-  width: 70%;
+  width: 80%;
 
   .listings-scroll-container {
     height: 100%;
@@ -1256,4 +1255,8 @@ a {
   &:hover .arrow-rotate {
     transform: rotateY(360deg);
   }
+}
+
+.border-circular-pill {
+  border-radius: 0.875rem;
 }

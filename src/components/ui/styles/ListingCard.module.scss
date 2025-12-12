@@ -1,0 +1,77 @@
+@use "../../../styles/scss/variables" as *;
+
+.price {
+  color: #000;
+  font-family: $font-poppins;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.originalPrice {
+  color: #848484;
+  font-family: Poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.viewDetailsButton {
+  border-radius: 2.5rem;
+  background: $off-white;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  padding-right: 8px;
+  height: 2.625rem;
+
+  span {
+    color: $brand-black;
+    text-align: center;
+    font-family: $font-poppins;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+}
+
+.bookNowButton {
+  border-radius: 2.5rem;
+  background: $light-orange-200;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  padding-right: 8px;
+  height: 2.625rem;
+
+  span {
+    color: $brand-black;
+    text-align: center;
+    font-family: $font-poppins;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+}
+
+.locationsAvailable {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.25rem; /* 166.667% */
+}
+
+.catalogDescription {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.3125rem; /* 150% */
+}
