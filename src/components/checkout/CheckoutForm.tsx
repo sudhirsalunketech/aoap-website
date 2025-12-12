@@ -5,14 +5,20 @@ import ToggleOption from "@/components/common/ToggleOption";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
 import React, { useState } from "react";
-import { addressDetails, personalDetails } from "../data/checkoutFormConfig";
-import line from "../public/images/svg/line.svg";
+import {
+  addressDetails,
+  personalDetails,
+} from "../../../data/checkoutFormConfig";
+import line from "../../../public/images/svg/line.svg";
 
 // 1. Import RHF and Zod dependencies
 import CTAButton from "@/components/common/CTAButton";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { CheckoutFormValues, checkoutSchema } from "../data/checkoutSchema";
+import {
+  CheckoutFormValues,
+  checkoutSchema,
+} from "../../../data/checkoutSchema";
 
 const CheckoutForm: React.FC = () => {
   // --- NEW: Split fields for custom rendering ---

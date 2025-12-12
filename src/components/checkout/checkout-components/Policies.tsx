@@ -1,5 +1,5 @@
 import React from "react";
-import { policiesData } from "../../data/policiesData";
+import { policiesData } from "../../../../data/policiesData";
 import styles from "@/styles/scss/Checkout.module.scss";
 
 const Policies: React.FC = () => {
