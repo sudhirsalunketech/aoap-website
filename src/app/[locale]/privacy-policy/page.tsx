@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
             <p className="leading-[30px]">
               <strong>Website:</strong> <br />
               Website URL: https://aoapark.com <br />
-              Website Name: America's Outdoor Adventure Park
+              Website Name: America&apos;s Outdoor Adventure Park
             </p>
 
             <p className="leading-[30px]">
@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
               account number, credit card number, debit card number or other
               financial information, physical characteristics or description,
               e-mail address; account name, Social Security Number (SSN),
-              driver's license number or state identification card number,
+              driver&apos;s license number or state identification card number,
               passport number, or other similar identifiers.
             </p>
 
@@ -100,8 +100,9 @@ export default function PrivacyPolicyPage() {
 
             <p>
               <strong>Internet or Other Similar Network Activity.</strong>{" "}
-              Browsing history, search history, and information on a consumer's
-              interaction with a website, application, or advertisement.
+              Browsing history, search history, and information on a
+              consumer&apos;s interaction with a website, application, or
+              advertisement.
             </p>
 
             <p>

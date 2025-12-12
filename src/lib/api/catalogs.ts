@@ -111,3 +111,7 @@ export const fetchBulkProductPricing = async (
   // Axios interceptor unwraps response.data, so response is already BulkProductPricingResponse
   return response as unknown as BulkProductPricingResponse;
 };
+
+export const addItemsToCart = (payload: object) => {
+  return axiosAPI.post("/api/cart/add-item", payload);
+};
