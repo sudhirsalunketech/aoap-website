@@ -343,7 +343,9 @@ export default function WhiteHeader({
               <div
                 className={cn(
                   "booking-search-bar py-2 flex w-fit px-2 relative",
-                  isBookingSearchExpanded ? "rounded-[4rem]" : "rounded-[3rem]"
+                  isBookingSearchExpanded
+                    ? "rounded-[4rem] h-[4rem] py-2"
+                    : "rounded-[3rem] h-[3rem] py-1"
                 )}
                 style={{ zIndex: 10000 }}
               >
@@ -369,7 +371,7 @@ export default function WhiteHeader({
                       {displayDateRange}
                     </span>
                   </div>
-                  <div className="w-[80px]"></div>
+                  <div className="w-[30px]"></div>
                 </div>
                 {isCalendarOpen && (
                   <div
@@ -388,6 +390,9 @@ export default function WhiteHeader({
                       }}
                     />
                   </div>
+                )}
+                {!isBookingSearchExpanded && (
+                  <div className="h-8 w-px bg-gray-300 mx-2"></div>
                 )}
                 <GuestSelector
                   adults={adults}
@@ -422,8 +427,14 @@ export default function WhiteHeader({
                     <div className="w-[80px]"></div>
                   </div>
                 </GuestSelector>
-                <div className="flex items-start gap-2 pt-1 pb-0.5">
-                  <div style={{ marginTop: "0.1rem" }}>
+                <div
+                  className={`flex items-start gap-2 pb-0.5 ${isBookingSearchExpanded ? "pt-1" : "pt-[0.125rem]"}`}
+                >
+                  <div
+                    style={
+                      isBookingSearchExpanded ? { marginTop: "0.1rem" } : {}
+                    }
+                  >
                     <Image
                       src="/images/search-checkavailability.png"
                       alt="Check Availability"

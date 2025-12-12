@@ -701,7 +701,8 @@ a {
   border-radius: 2.5rem;
   border: 1px solid #e2e2e2;
   background: #fff;
-  height: 4rem;
+  display: flex;
+  align-items: center;
 }
 
 // Calendar Icon Color Variants
