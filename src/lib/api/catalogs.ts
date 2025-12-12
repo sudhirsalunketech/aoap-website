@@ -31,7 +31,7 @@ export type BulkProductPricingItem = {
   stayNight: number;
   currencyCode: string;
   source: string;
-  catalogProduct: CatalogProduct;
+  catalogProduct: CatalogProduct | null;
 };
 
 export type BulkProductPricingResponse = {
@@ -65,7 +65,12 @@ export type ProductPricing = {
  */
 export const mapApiResponseToProductPricing = (
   item: BulkProductPricingItem
-): ProductPricing => {
+): ProductPricing | null => {
+  // Skip items without catalogProduct data
+  if (!item.catalogProduct) {
+    return null;
+  }
+
   return {
     id: item.catalogProduct.productId,
     title: item.catalogProduct.name,
