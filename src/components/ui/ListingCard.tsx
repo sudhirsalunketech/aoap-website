@@ -44,6 +44,7 @@ export default function ListingCard({
   onBookNow,
 }: ListingCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isBookNowHovered, setIsBookNowHovered] = useState(false);
 
   // Auto-slide images every 5 seconds
   useEffect(() => {
@@ -74,7 +75,9 @@ export default function ListingCard({
   const shouldTruncate = description.length > 160;
 
   return (
-    <div className="bg-white border border-gray-200 overflow-hidden listing-card">
+    <div
+      className={`bg-white border border-gray-200 overflow-hidden listing-card ${isBookNowHovered ? "book-now-hovered" : ""}`}
+    >
       <div className="flex flex-col md:flex-row">
         {/* Image Slider Section */}
         <div className="relative w-full md:w-[20.625rem] flex-shrink-0">
@@ -129,7 +132,9 @@ export default function ListingCard({
           {/* ALL INCLUSIVE Badge - Bottom Left */}
           {true && (
             <div className="absolute bottom-0 left-0 z-10">
-              <div className="px-4 py-2 text-white text-xs font-semibold bg-brand-orange rounded-tr-[1.25rem]">
+              <div
+                className={`${styles.allInclusiveBadge} px-4 py-2 text-white text-xs font-semibold bg-brand-orange rounded-tr-[1.25rem]`}
+              >
                 <p className="mb-0 text-center">ALL</p>
                 <p className="mb-0 text-center">INCLUSIVE</p>
               </div>
@@ -311,7 +316,12 @@ export default function ListingCard({
                   unoptimized
                 />
               </button>
-              <button className={styles.bookNowButton} onClick={onBookNow}>
+              <button
+                className={styles.bookNowButton}
+                onClick={onBookNow}
+                onMouseEnter={() => setIsBookNowHovered(true)}
+                onMouseLeave={() => setIsBookNowHovered(false)}
+              >
                 <span className="mr-2">Book Now</span>
                 <Image
                   src="/icons/orange-circle-arrow.svg"
