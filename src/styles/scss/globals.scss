@@ -1243,3 +1243,17 @@ a {
     background: #e48109;
   }
 }
+
+// news listing read more link
+.read-more-link {
+  .arrow-rotate {
+    display: inline-block;
+    transition: transform 0.7s ease-in-out;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+  }
+
+  &:hover .arrow-rotate {
+    transform: rotateY(360deg);
+  }
+}
