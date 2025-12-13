@@ -3,7 +3,7 @@
 import { getGuestById, updateGuestProfile } from "@/lib/api/guests";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import EditIcon from "../icons/EditIcon";
+import EditIcon from "@/components/icons/EditIcon";
 import styles from "./styles/YourDetailsView.module.scss";
 
 interface YourDetailsViewProps {

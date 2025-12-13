@@ -65,17 +65,14 @@ export type UpdateGuestProfileResponse = {
 /**
  * Fetch guest by ID from the API
  * @param id - The guest ID
- * @param signal - Optional AbortSignal for request cancellation
  * @returns Promise resolving to the guest data
  * @throws Error with 404 status if guest not found
  */
 export const getGuestById = async (
-  id: string,
-  signal?: AbortSignal
+  id: string
 ): Promise<GetGuestByIdResponse> => {
   const response = await axiosAPI.get<GetGuestByIdResponse>(
-    `/master/guests/${id}`,
-    { signal }
+    `/master/guests/${id}`
   );
 
   // Axios interceptor unwraps response.data, so response is already GetGuestByIdResponse
@@ -86,17 +83,14 @@ export const getGuestById = async (
  * Update guest profile (authenticated user's profile)
  * Uses JWT token from localStorage (handled by axios interceptor)
  * @param payload - The profile data to update
- * @param signal - Optional AbortSignal for request cancellation
  * @returns Promise resolving to the updated guest data
  */
 export const updateGuestProfile = async (
-  payload: UpdateGuestProfilePayload,
-  signal?: AbortSignal
+  payload: UpdateGuestProfilePayload
 ): Promise<UpdateGuestProfileResponse> => {
   const response = await axiosAPI.put<UpdateGuestProfileResponse>(
     `/guest/profile`,
-    payload,
-    { signal }
+    payload
   );
 
   // Axios interceptor unwraps response.data, so response is already UpdateGuestProfileResponse
