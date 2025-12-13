@@ -19,11 +19,18 @@ import NewsletterSection from "@/components/ui/NewsletterSection";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import StickyNavBar from "@/components/ui/StickyNavBar";
 import { useMobile } from "@/hooks/useMobile";
-import { useRouter } from "@/i18n/navigation";
+import { useRouter, Link } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  startTransition,
+} from "react";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
+import Panorama2D from "../map/Panorama2D";
 /**
  * AOAP – Wireframe – Homepage – Compressed
  * Exact HTML + Tailwind-only implementation (no shadcn components).
@@ -144,8 +151,29 @@ export default function AoapHomepageCompressed() {
     };
   }, [isMobile]);
 
+  // Prefetch listings route when date range is complete for faster navigation
+  const prefetchUrl = useMemo(() => {
+    if (dateRange?.from && dateRange?.to) {
+      const startDate = format(dateRange.from, "yyyy-MM-dd");
+      const endDate = format(dateRange.to, "yyyy-MM-dd");
+      return `/listings?checkIn=${startDate}&checkOut=${endDate}`;
+    }
+    return null;
+  }, [dateRange]);
+
   return (
     <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
+      {/* Invisible Link for prefetching listings route when dates are selected */}
+      {prefetchUrl && (
+        <Link
+          href={prefetchUrl}
+          prefetch={true}
+          className="sr-only"
+          aria-hidden="true"
+        >
+          Prefetch listings
+        </Link>
+      )}
       {/* Top Announcement Bar - Full width, behind sidebar */}
       <AnnouncementBar isMobile={isMobile} activeMenu={activeMenu} />
 
@@ -252,12 +280,11 @@ export default function AoapHomepageCompressed() {
                     iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
                     className={`${isMobile ? "shrink-0" : "mr-2 my-2"} ${isMobile ? homepageStyles.ctaButtonMobile : homepageStyles.ctaButtonDesktop}`}
                     onClick={() => {
-                      if (dateRange?.from && dateRange?.to) {
-                        const startDate = format(dateRange.from, "yyyy-MM-dd");
-                        const endDate = format(dateRange.to, "yyyy-MM-dd");
-                        router.push(
-                          `/listings?checkIn=${startDate}&checkOut=${endDate}`
-                        );
+                      if (prefetchUrl) {
+                        // Use startTransition for non-blocking navigation
+                        startTransition(() => {
+                          router.push(prefetchUrl);
+                        });
                       }
                     }}
                   />
@@ -272,26 +299,30 @@ export default function AoapHomepageCompressed() {
             isMobile ? "-mt-19" : "-mt-17"
           }`}
         >
-          {/* Video background - Desktop */}
-          <video
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 hidden md:block"
-            src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/995e6976-2490-451c-99c3-69c1284c26b4.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
+          {/* Video background - Desktop & Tablet */}
+          {!isMobile && (
+            <video
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+              src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/995e6976-2490-451c-99c3-69c1284c26b4.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden="true"
+            />
+          )}
           {/* Video background - Mobile */}
-          <video
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 block md:hidden"
-            src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
+          {isMobile && (
+            <video
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+              src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden="true"
+            />
+          )}
 
           {/* Navbar/Header over video */}
           <MainNavBar
@@ -374,7 +405,8 @@ export default function AoapHomepageCompressed() {
         {<ReviewsSection />}
 
         {/* Interactive Map Tour Section */}
-        <InteractiveMapTour />
+        {/* <InteractiveMapTour /> */}
+        <Panorama2D />
 
         {/* Food Section */}
         <FoodSection />

@@ -1,6 +1,23 @@
+"use client";
+
+import { useState } from "react";
+import AddReviewModal from "./AddReviewModal";
 import styles from "./styles/MyTestimonialsView.module.scss";
 
 export default function MyTestimonialsView() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleSubmit = (formData: {
+    rating: number;
+    trip: string;
+    reviewTitle: string;
+    review: string;
+    photos: File[];
+  }) => {
+    // Handle form submission here
+    console.log("Form submitted:", formData);
+    setIsModalOpen(false);
+  };
   return (
     <div className={styles.container}>
       {/* Header */}
@@ -78,7 +95,10 @@ export default function MyTestimonialsView() {
         <p className={styles.message}>You have not reviewed any trip yet!</p>
 
         {/* Add New Review Button */}
-        <button className={styles.addButton}>
+        <button
+          className={styles.addButton}
+          onClick={() => setIsModalOpen(true)}
+        >
           Add New Review
           <svg
             className={styles.addButtonIcon}
@@ -95,6 +115,13 @@ export default function MyTestimonialsView() {
           </svg>
         </button>
       </div>
+
+      {/* Add Review Modal */}
+      <AddReviewModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleSubmit}
+      />
     </div>
   );
 }

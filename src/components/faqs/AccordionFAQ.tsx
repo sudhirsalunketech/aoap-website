@@ -1,0 +1,60 @@
+"use client";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+import Image from "next/image";
+import { FAQItem } from "./faq-data";
+
+interface AccordionFAQProps {
+  items: FAQItem[];
+}
+
+export default function AccordionFAQ({ items }: AccordionFAQProps) {
+  return (
+    <Accordion type="single" collapsible className="space-y-4 mt-10">
+      {items.map((item, index) => (
+        <AccordionItem
+          key={index}
+          value={`item-${index}`}
+          className="border-none rounded-xl bg-[#FFF6EF] px-5"
+        >
+          <AccordionTrigger className="group flex w-full items-center justify-between py-3 text-base font-medium hover:no-underline">
+            {/* LEFT ICON + TEXT */}
+            <div className="flex items-center gap-4">
+              <Image src="/icons/help.svg" alt="" width={26} height={26} />
+              <span className="text-base font-bold">{item.question}</span>
+            </div>
+
+            {/* RIGHT — PLUS / MINUS */}
+            <div className="relative h-6 w-6">
+              {/* PLUS ICON */}
+              <Image
+                src="/icons/add-circle.svg"
+                alt="plus"
+                fill
+                className="group-data-[state=open]:opacity-0 transition-opacity"
+              />
+
+              {/* MINUS ICON */}
+              <Image
+                src="/icons/minus-circle.svg"
+                alt="minus"
+                fill
+                className="opacity-0 group-data-[state=open]:opacity-100 transition-opacity"
+              />
+            </div>
+          </AccordionTrigger>
+
+          <AccordionContent className="pb-4 text-[14px] text-black">
+            {item.answer}
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+}

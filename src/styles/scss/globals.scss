@@ -56,7 +56,6 @@ select {
 }
 
 // 5. Avoid text overflow
-p,
 h1,
 h2,
 h3,
@@ -702,7 +701,8 @@ a {
   border-radius: 2.5rem;
   border: 1px solid #e2e2e2;
   background: #fff;
-  height: 4rem;
+  display: flex;
+  align-items: center;
 }
 
 // Calendar Icon Color Variants
@@ -771,7 +771,7 @@ a {
 }
 
 .listings-left-section {
-  width: 70%;
+  width: 80%;
 
   .listings-scroll-container {
     height: 100%;
@@ -873,7 +873,7 @@ a {
     color: $brand-black;
     font-family: Poppins;
     font-size: 0.875rem;
-    font-weight: $font-weight-medium;
+    font-weight: $font-weight-semibold;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
@@ -921,7 +921,7 @@ a {
   svg {
     g {
       path {
-        fill: #f5a039 !important;
+        fill: $brand-orange !important;
       }
     }
   }
@@ -1242,6 +1242,24 @@ a {
   &:hover {
     background: #e48109;
   }
+}
+
+// news listing read more link
+.read-more-link {
+  .arrow-rotate {
+    display: inline-block;
+    transition: transform 0.7s ease-in-out;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+  }
+
+  &:hover .arrow-rotate {
+    transform: rotateY(360deg);
+  }
+}
+
+.border-circular-pill {
+  border-radius: 0.875rem;
 }
 
 

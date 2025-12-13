@@ -1,0 +1,48 @@
+// /app/checkout/page.tsx
+import Footer from "@/components/common/checkout-footer/page";
+import Header from "@/components/common/checkout-header/page";
+import React from "react";
+import Amenities from "@/components/checkout/Amenities";
+import Policies from "@/components/checkout/checkout-components/Policies";
+import Terms from "@/components/checkout/checkout-components/Terms";
+import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
+import CheckoutForm from "@/components/checkout/CheckoutForm";
+import styles from "../../../styles/scss/Checkout.module.scss";
+
+const CheckoutPage: React.FC = () => {
+  return (
+    <>
+      {/* 1. FIX: Removed styles.mainLayout from the outermost div. */}
+      <div className={`${styles.container}`}>
+        {/* Header */}
+        <header className={`${styles.header}`}>
+          <Header />
+        </header>
+
+        <main className={`${styles.mainLayout} ${styles.mainLayoutBackground}`}>
+          <h1 className={styles.sectionTitle}>Checkout</h1>
+          <section className="max-w-5xl px-8">
+            <section>
+              <CheckoutForm />
+            </section>
+
+            {/* Lower Sections - Server Components */}
+            <div className="bg-yellow-50/100 p-5">
+              <ThingsToKnow />
+              <Amenities />
+              <Policies />
+              <Terms />
+            </div>
+          </section>
+        </main>
+      </div>
+
+      {/* Footer */}
+      <footer>
+        <Footer />
+      </footer>
+    </>
+  );
+};
+
+export default CheckoutPage;

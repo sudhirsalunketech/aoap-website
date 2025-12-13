@@ -12,14 +12,14 @@ export default function LogoutView() {
   return (
     <div className={styles.container}>
       {/* Question */}
-      <div className={styles.questionContainer}>
+      <div className={styles["question-container"]}>
         <p className={styles.question}>Are you sure you want to Logout?</p>
       </div>
 
       {/* Logout Button */}
-      <button onClick={handleLogout} className={styles.logoutButton}>
+      <button onClick={handleLogout} className={styles["logout-button"]}>
         Logout
-        <div className={styles.iconContainer}>
+        <div className={styles["icon-container"]}>
           <svg
             className={styles.icon}
             fill="none"

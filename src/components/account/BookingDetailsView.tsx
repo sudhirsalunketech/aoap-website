@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import GuestDetailsModal from "./GuestDetailsModal";
 import styles from "./styles/BookingDetailsView.module.scss";
 
 interface BookingDetailsViewProps {
@@ -12,6 +13,10 @@ export default function BookingDetailsView({
   onBack,
 }: BookingDetailsViewProps) {
   const [activeTab, setActiveTab] = useState<"stay" | "things">("stay");
+  const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
+  const [selectedBookingItem, setSelectedBookingItem] = useState<number | null>(
+    null
+  );
 
   const bookingItems = [
     {
@@ -59,10 +64,10 @@ export default function BookingDetailsView({
     <div className={styles.container}>
       {/* Header - Outside main content */}
       <div className={styles.header}>
-        <p className={styles.bookingId}>Booking ID: #2145638</p>
-        <button onClick={onBack} className={styles.backButton}>
+        <p className={styles["booking-id"]}>Booking ID: #2145638</p>
+        <button onClick={onBack} className={styles["back-button"]}>
           <svg
-            className={styles.backButtonIcon}
+            className={styles["back-button-icon"]}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -79,151 +84,175 @@ export default function BookingDetailsView({
       </div>
 
       {/* Main Layout */}
-      <div className={styles.mainLayout}>
-        <div className={styles.grid}>
-          {/* Left Column - Booking Status & Info */}
-          <div className={styles.leftColumn}>
-            {/* Booking Status */}
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>Booking Status</h3>
-              <div className={styles.statusContainer}>
-                <div className={styles.statusItem}>
-                  <div className={styles.statusLeft}>
+      <div className={styles["main-layout"]}>
+        <div className={styles["white-section"]}>
+          <div className={styles.grid}>
+            {/* Left Column - Booking Status & Info */}
+            <div className={styles["left-column"]}>
+              {/* Booking Status */}
+              <div className={styles["section-block"]}>
+                <h3 className={styles["card-title"]}>Booking Status</h3>
+                <div className={styles["status-container"]}>
+                  <div className={styles["status-item"]}>
+                    <div className={styles["status-left"]}>
+                      <div
+                        className={`${styles["status-icon"]} ${styles["status-icon-confirmed"]}`}
+                      >
+                        <svg
+                          className={styles["status-icon-svg"]}
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <div className={styles["status-text-container"]}>
+                        <span className={styles["status-text"]}>
+                          Booking Confirmed
+                        </span>
+                      </div>
+                    </div>
+                    <div className={styles["status-right"]}>
+                      <p className={styles["status-date"]}>
+                        Tuesday, Oct, 10 2025
+                      </p>
+                      <p className={styles["status-note"]}>To be updated</p>
+                    </div>
+                  </div>
+                  <div className={styles["status-item"]}>
                     <div
-                      className={`${styles.statusIcon} ${styles.statusIconConfirmed}`}
+                      className={`${styles["status-icon"]} ${styles["status-icon-pending"]}`}
                     >
-                      <svg
-                        className={styles.statusIconSvg}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
+                      <div className={styles["status-icon-inner"]}></div>
                     </div>
-                    <div className={styles.statusTextContainer}>
-                      <span className={styles.statusText}>
-                        Booking Confirmed
+                    <span className={styles["status-label"]}>
+                      Balance Due Paid
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Booking Info */}
+              <div className={styles["section-block"]}>
+                <h3 className={styles["card-title"]}>Booking Info</h3>
+                <div className={styles["info-container"]}>
+                  <div className={styles["info-field"]}>
+                    <p className={styles["info-text"]}>
+                      Fri, Nov 7 - Tue, Nov 10
+                    </p>
+                    <p className={styles["info-subtext"]}>3 Nights</p>
+                  </div>
+                  <div className={styles["info-field"]}>
+                    <p className={styles["info-text"]}>For 16 Guests</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column - Booking Summary */}
+            <div className={styles["right-column"]}>
+              {/* Booking Summary */}
+              <div className={styles["section-block"]}>
+                <h3 className={styles["card-title"]}>Booking Summary</h3>
+                <div className={styles["summary-container"]}>
+                  {/* Reward Points */}
+                  <div className={styles["reward-points"]}>
+                    <span>
+                      You have earned{" "}
+                      <span className={styles["reward-text"]}>
+                        1536.4 Reward points
+                      </span>{" "}
+                      on this booking.
+                    </span>
+                  </div>
+
+                  {/* Financial Breakdown */}
+                  <div className={styles["financial-breakdown"]}>
+                    <div className={styles["financial-row"]}>
+                      <span>Subtotal</span>
+                      <span>$15,364.00</span>
+                    </div>
+                    <div
+                      className={`${styles["financial-row"]} ${styles["financial-row-negative"]}`}
+                    >
+                      <span>Loyalty Points</span>
+                      <span>-$32.00</span>
+                    </div>
+                    <div
+                      className={`${styles["financial-row"]} ${styles["financial-row-negative"]}`}
+                    >
+                      <span className={styles["promo-row"]}>
+                        <svg
+                          className={styles["promo-icon"]}
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
+                          />
+                        </svg>
+                        Promo Code Discount
                       </span>
+                      <span>-$100.00</span>
+                    </div>
+                    <div className={styles["financial-total"]}>
+                      <span>Total Amount</span>
+                      <span>$15,232.00</span>
                     </div>
                   </div>
-                  <div className={styles.statusRight}>
-                    <p className={styles.statusDate}>Tuesday, Oct, 10 2025</p>
-                    <p className={styles.statusNote}>To be updated</p>
-                  </div>
-                </div>
-                <div className={styles.statusItem}>
-                  <div
-                    className={`${styles.statusIcon} ${styles.statusIconPending}`}
-                  >
-                    <div className={styles.statusIconInner}></div>
-                  </div>
-                  <span className={styles.statusLabel}>Balance Due Paid</span>
-                </div>
-              </div>
-            </div>
 
-            {/* Booking Info */}
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>Booking Info</h3>
-              <div className={styles.infoContainer}>
-                <div className={styles.infoField}>
-                  <p className={styles.infoText}>Fri, Nov 7 - Tue, Nov 10</p>
-                  <p className={styles.infoSubtext}>3 Nights</p>
-                </div>
-                <div className={styles.infoField}>
-                  <p className={styles.infoText}>For 16 Guests</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column - Booking Summary */}
-          <div className={styles.rightColumn}>
-            {/* Booking Summary */}
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>Booking Summary</h3>
-              <div className={styles.summaryContainer}>
-                {/* Reward Points */}
-                <div className={styles.rewardPoints}>
-                  <svg
-                    className={styles.rewardIcon}
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                  </svg>
-                  <span>
-                    You have earned{" "}
-                    <span className={styles.rewardText}>
-                      1536.4 Reward points
-                    </span>{" "}
-                    on this booking.
-                  </span>
-                </div>
-
-                {/* Financial Breakdown */}
-                <div className={styles.financialBreakdown}>
-                  <div className={styles.financialRow}>
-                    <span>Subtotal</span>
-                    <span>$15,364.00</span>
-                  </div>
-                  <div
-                    className={`${styles.financialRow} ${styles.financialRowNegative}`}
-                  >
-                    <span>Loyalty Points</span>
-                    <span>-$32.00</span>
-                  </div>
-                  <div
-                    className={`${styles.financialRow} ${styles.financialRowNegative}`}
-                  >
-                    <span>Promo Code Discount</span>
-                    <span>-$100.00</span>
-                  </div>
-                  <div className={styles.financialTotal}>
-                    <span>Total Amount</span>
-                    <span>$15,232.00</span>
-                  </div>
-                </div>
-
-                {/* Payment Details */}
-                <div className={styles.paymentDetails}>
-                  <div className={styles.paymentSection}>
-                    <p className={styles.paymentLabel}>You have paid</p>
-                    <div className={styles.paymentSectionInner}>
-                      <p className={styles.paymentSubLabel}>Deposit Amount</p>
-                      <p className={styles.paymentAmount}>$5,000.00</p>
+                  {/* Payment Details */}
+                  <div className={styles["payment-details"]}>
+                    <div className={styles["payment-section"]}>
+                      <p className={styles["payment-label"]}>You have paid</p>
+                      <div className={styles["payment-section-inner"]}>
+                        <p className={styles["payment-sub-label"]}>
+                          Deposit Amount
+                        </p>
+                        <p className={styles["payment-amount"]}>$5,000.00</p>
+                      </div>
                     </div>
-                  </div>
-                  <div
-                    className={`${styles.paymentSection} ${styles.paymentDivider}`}
-                  >
-                    <p className={styles.paymentLabel}>Remaining Balance</p>
-                    <div className={styles.paymentSectionInnerWithMargin}>
-                      <p className={styles.paymentSubLabel}>Balance Due</p>
-                      <p className={styles.paymentAmount}>$10,232.00</p>
-                    </div>
-                    <button className={styles.payButton}>
-                      Pay Balance Due
-                      <svg
-                        className={styles.payButtonIcon}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+                    <div
+                      className={`${styles["payment-section"]} ${styles["payment-divider"]}`}
+                    >
+                      <p className={styles["payment-label"]}>
+                        Remaining Balance
+                      </p>
+                      <div
+                        className={styles["payment-section-inner-with-margin"]}
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
-                    </button>
+                        <p className={styles["payment-sub-label"]}>
+                          Balance Due
+                        </p>
+                        <p className={styles["payment-amount"]}>$10,232.00</p>
+                      </div>
+                      <button className={styles["pay-button"]}>
+                        Pay Balance Due
+                        <svg
+                          className={styles["pay-button-icon"]}
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -232,51 +261,58 @@ export default function BookingDetailsView({
         </div>
 
         {/* Tabs - Full Width */}
-        <div className={styles.tabsContainer}>
-          <div className={styles.tabsHeader}>
+        <div className={styles["tabs-container"]}>
+          <div className={styles["tabs-header"]}>
             <button
               onClick={() => setActiveTab("stay")}
-              className={`${styles.tabButton} ${activeTab === "stay" ? styles.tabButtonActive : ""}`}
+              className={`${styles["tab-button"]} ${activeTab === "stay" ? styles["tab-button-active"] : ""}`}
             >
               Stay Summary
             </button>
             <button
               onClick={() => setActiveTab("things")}
-              className={`${styles.tabButton} ${activeTab === "things" ? styles.tabButtonActive : ""}`}
+              className={`${styles["tab-button"]} ${activeTab === "things" ? styles["tab-button-active"] : ""}`}
             >
               Things to Know
             </button>
           </div>
 
           {/* Tab Content */}
-          <div className={styles.tabContent}>
+          <div className={styles["tab-content"]}>
             {activeTab === "stay" && (
-              <div className={styles.tabContentList}>
+              <div className={styles["tab-content-list"]}>
                 {bookingItems.map((item) => (
-                  <div key={item.id} className={styles.bookingItem}>
+                  <div key={item.id} className={styles["booking-item"]}>
                     {/* Left: Image */}
-                    <div className={styles.bookingImageContainer}>
-                      <div className={styles.bookingImage}>
+                    <div className={styles["booking-image-container"]}>
+                      <div className={styles["booking-image"]}>
                         <Image
                           src={item.image}
                           alt={item.title}
                           fill
                           className="object-cover"
                         />
-                        <div className={styles.allInclusiveBadge}>
+                        <div className={styles["all-inclusive-badge"]}>
                           ALL INCLUSIVE
                         </div>
                       </div>
                     </div>
 
                     {/* Middle: Details */}
-                    <div className={styles.bookingDetails}>
-                      <h4 className={styles.bookingTitle}>{item.title}</h4>
+                    <div className={styles["booking-details"]}>
+                      <div className={styles["booking-title-row"]}>
+                        <h4 className={styles["booking-title"]}>
+                          {item.title}
+                        </h4>
+                        {item.price && (
+                          <p className={styles["price-text"]}>{item.price}</p>
+                        )}
+                      </div>
                       {item.guests ? (
                         <>
-                          <div className={styles.bookingInfo}>
+                          <div className={styles["booking-info"]}>
                             <svg
-                              className={styles.bookingInfoIcon}
+                              className={styles["booking-info-icon"]}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -290,9 +326,9 @@ export default function BookingDetailsView({
                             </svg>
                             <span>Booked for {item.guests} Guests</span>
                           </div>
-                          <div className={styles.bookingInfo}>
+                          <div className={styles["booking-info"]}>
                             <svg
-                              className={styles.bookingInfoIcon}
+                              className={styles["booking-info-icon"]}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -308,22 +344,22 @@ export default function BookingDetailsView({
                               {item.nights} NIGHTS {item.days} DAYS
                             </span>
                           </div>
-                          <div className={styles.bookingDetailsList}>
-                            <p className={styles.bookingDetailLabel}>
+                          <div className={styles["booking-details-list"]}>
+                            <p className={styles["booking-detail-label"]}>
                               CHECK IN:{" "}
-                              <span className={styles.bookingDetailValue}>
+                              <span className={styles["booking-detail-value"]}>
                                 {item.checkIn}
                               </span>
                             </p>
-                            <p className={styles.bookingDetailLabel}>
+                            <p className={styles["booking-detail-label"]}>
                               CHECK OUT:{" "}
-                              <span className={styles.bookingDetailValue}>
+                              <span className={styles["booking-detail-value"]}>
                                 {item.checkOut}
                               </span>
                             </p>
-                            <p className={styles.bookingDetailLabel}>
+                            <p className={styles["booking-detail-label"]}>
                               GUESTS:{" "}
-                              <span className={styles.bookingDetailValue}>
+                              <span className={styles["booking-detail-value"]}>
                                 {item.adults} Adult(s) | {item.children} Child
                               </span>
                             </p>
@@ -331,14 +367,14 @@ export default function BookingDetailsView({
                         </>
                       ) : (
                         <>
-                          <div className={styles.bookingQuantity}>
-                            <span className={styles.quantityText}>
+                          <div className={styles["booking-quantity"]}>
+                            <span className={styles["quantity-text"]}>
                               QTY: {item.quantity}
                             </span>
                           </div>
-                          <div className={styles.bookingInfo}>
+                          <div className={styles["booking-info"]}>
                             <svg
-                              className={styles.bookingInfoIcon}
+                              className={styles["booking-info-icon"]}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -358,16 +394,19 @@ export default function BookingDetailsView({
                       )}
                     </div>
 
-                    {/* Right: Price & Action */}
+                    {/* Right: Action */}
                     {item.price && (
-                      <div className={styles.bookingPrice}>
-                        <div>
-                          <p className={styles.priceText}>{item.price}</p>
-                        </div>
-                        <div className={styles.priceActions}>
-                          <button className={styles.addGuestButton}>
+                      <div className={styles["booking-price"]}>
+                        <div className={styles["price-actions"]}>
+                          <button
+                            className={styles["add-guest-button"]}
+                            onClick={() => {
+                              setSelectedBookingItem(item.id);
+                              setIsGuestModalOpen(true);
+                            }}
+                          >
                             <svg
-                              className={styles.addGuestIcon}
+                              className={styles["add-guest-icon"]}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -381,7 +420,7 @@ export default function BookingDetailsView({
                             </svg>
                             Add Guest Details
                           </button>
-                          <p className={styles.guestsAdded}>
+                          <p className={styles["guests-added"]}>
                             {item.guestsAdded}/{item.totalGuests} Guests Added
                           </p>
                         </div>
@@ -393,8 +432,8 @@ export default function BookingDetailsView({
             )}
 
             {activeTab === "things" && (
-              <div className={styles.emptyTabContent}>
-                <p className={styles.emptyTabText}>
+              <div className={styles["empty-tab-content"]}>
+                <p className={styles["empty-tab-text"]}>
                   Things to Know content will be displayed here
                 </p>
               </div>
@@ -402,6 +441,22 @@ export default function BookingDetailsView({
           </div>
         </div>
       </div>
+
+      {/* Guest Details Modal */}
+      {isGuestModalOpen && selectedBookingItem && (
+        <GuestDetailsModal
+          isOpen={isGuestModalOpen}
+          onClose={() => setIsGuestModalOpen(false)}
+          bookingTitle={
+            bookingItems.find((item) => item.id === selectedBookingItem)
+              ?.title || ""
+          }
+          guestsCount={
+            bookingItems.find((item) => item.id === selectedBookingItem)
+              ?.guests || 0
+          }
+        />
+      )}
     </div>
   );
 }
