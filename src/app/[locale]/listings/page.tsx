@@ -146,11 +146,11 @@ function ListingsPageContent() {
         page: 1,
         limit: 10,
       });
-
-      // Map API response to ProductPricing format
-      const mappedListings = (response.data || []).map(
-        mapApiResponseToProductPricing
-      );
+      // Map API response to ProductPricing format and filter out null values
+      const mappedListings = (response.data || [])
+        .map(mapApiResponseToProductPricing)
+        .filter((listing): listing is ProductPricing => listing !== null);
+      console.log(response.data);
       setListings(mappedListings);
     } catch (err) {
       console.error("Error fetching listings:", err);

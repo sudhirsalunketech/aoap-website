@@ -1,13 +1,13 @@
 // /app/checkout/page.tsx
+import Footer from "@/components/common/checkout-footer/page";
 import Header from "@/components/common/checkout-header/page";
 import React from "react";
-import Amenities from "../../../../checkout/Amenities";
-import Policies from "../../../../checkout/checkout-components/Policies";
-import Terms from "../../../../checkout/checkout-components/Terms";
-import ThingsToKnow from "../../../../checkout/checkout-components/ThingsToKnow";
-import CheckoutForm from "../../../../checkout/CheckoutForm";
+import Amenities from "@/components/checkout/Amenities";
+import Policies from "@/components/checkout/checkout-components/Policies";
+import Terms from "@/components/checkout/checkout-components/Terms";
+import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
+import CheckoutForm from "@/components/checkout/CheckoutForm";
 import styles from "../../../styles/scss/Checkout.module.scss";
-import Footer from "@/components/common/checkout-footer/page";
 
 const CheckoutPage: React.FC = () => {
   return (
@@ -21,7 +21,7 @@ const CheckoutPage: React.FC = () => {
 
         <main className={`${styles.mainLayout} ${styles.mainLayoutBackground}`}>
           <h1 className={styles.sectionTitle}>Checkout</h1>
-          <section className="max-w-4xl px-8">
+          <section className="max-w-5xl px-8">
             <section>
               <CheckoutForm />
             </section>
