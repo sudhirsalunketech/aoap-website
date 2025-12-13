@@ -12,7 +12,6 @@ import OverviewView from "@/components/account/OverviewView";
 import SavedGuestsView from "@/components/account/SavedGuestsView";
 import SendUpdateRequestView from "@/components/account/SendUpdateRequestView";
 import YourDetailsView from "@/components/account/YourDetailsView";
-import EditIcon from "@/components/icons/EditIcon";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import type { NavItem } from "@/types/account";
