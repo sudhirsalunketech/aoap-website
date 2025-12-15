@@ -39,6 +39,14 @@ export const personalDetails: FormField[] = [
     type: "date",
   },
   {
+    id: "countryCode",
+    label: "Country Code",
+    placeholder: "Code",
+    required: true,
+    type: "select",
+    options: ["+91", "+92", "+44", "+61"],
+  },
+  {
     id: "phone",
     label: "Phone No.",
     placeholder: "00-000-0000",
