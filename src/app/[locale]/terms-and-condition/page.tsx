@@ -116,8 +116,8 @@ export default function TermsAndConditionsPage() {
             to make the travel reservations and purchases for either yourself or
             for another person for whom you are authorized to act. The sites are
             to be used by you for your personal use only. You agree that you
-            will not use the sites for chain letters, junk mail, spamming ,
-            solicitations (commercial or non-commercial) or bulk communicati ons
+            will not use the sites for chain letters, junk mail, spamming,
+            solicitations (commercial or non-commercial) or bulk communications
             of any kind including but not limited to distribution lists to any
             person who has not given specific permission to be included in such
             a list. In addition, you agree not to create a hypertext link from

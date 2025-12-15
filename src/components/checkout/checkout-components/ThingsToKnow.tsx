@@ -1,6 +1,6 @@
 import React from "react";
-import { thingsToKnowData } from "../../data/thingsToKnowData";
-import { IconMap, PlaceholderImage } from "../../src/components/common/Icons";
+import { thingsToKnowData } from "../../../../data/thingsToKnowData";
+import { IconMap, PlaceholderImage } from "../../common/Icons";
 import styles from "@/styles/scss/Checkout.module.scss";
 
 const ThingsToKnow: React.FC = () => {
