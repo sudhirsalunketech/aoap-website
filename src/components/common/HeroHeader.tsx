@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Syne } from "next/font/google";
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
@@ -12,39 +12,25 @@ const syne = Syne({
   weight: ["600"],
 });
 
-export default function Page() {
+type HeroHeaderProps = {
+  bgImage: string;
+  vectorText: string;
+  heading: string;
+  description: string;
+};
+
+export default function HeroHeader({
+  bgImage,
+  vectorText,
+  heading,
+  description,
+}: HeroHeaderProps) {
   const isMobile = useMobile();
-  const [showNavbar, setShowNavbar] = useState(true);
-
-  useEffect(() => {
-    let lastY = 0;
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setShowNavbar(window.scrollY < lastY);
-          lastY = window.scrollY;
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
 
   return (
     <div className="relative w-full bg-white">
-      <div
-        className={`fixed left-0 right-0 top-0 z-[999] transition-transform duration-300 ${
-          showNavbar ? "translate-y-0" : "-translate-y-full"
-        }`}
-      >
+      {/* NAVBAR */}
+      <div className="fixed left-0 right-0 top-0 z-[999]">
         <MainNavBar
           isMobile={isMobile}
           bookingCTAConfig={{ text: "", bgColor: "" }}
@@ -52,17 +38,21 @@ export default function Page() {
         />
       </div>
 
-      <section className="relative mb-[180px] h-[70vh] min-h-[500px] w-full pt-[90px] md:h-[60vh]">
+      {/* HERO */}
+      <section className="relative mb-[220px] md:mb-[180px] h-[65vh] min-h-[480px] w-full pt-[90px] md:h-[90vh]">
+        {/* Dynamic background image */}
         <div
-          className="absolute inset-0 bg-[url('/Images/contactus-page-images/contact-bg.png')] bg-cover bg-center bg-no-repeat brightness-[1.15]"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${bgImage})` }}
           aria-hidden
         >
           <div className="absolute inset-0 bg-black/30" />
         </div>
 
-        <div className="absolute bottom-[-110px] left-1/2 z-10 w-[92%] max-w-[900px] -translate-x-1/2">
+        {/* Foreground content card */}
+        <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[92%] max-w-[900px] -translate-x-1/2">
           <Image
-            src="/Images/contactus-page-images/top-grunge-border.png"
+            src="/images/hero-header-images/top-grunge-border.png"
             alt="top border"
             width={1600}
             height={40}
@@ -72,34 +62,31 @@ export default function Page() {
           <div className="relative w-full bg-[#2E4A38] px-6 py-10 text-center">
             <div className="relative mx-auto mb-3 w-fit">
               <Image
-                src="/Images/contactus-page-images/Vector-bg.png"
+                src="/images/hero-header-images/vector.png"
                 alt="Brush"
                 width={660}
                 height={120}
-                className="w-[330px] object-contain"
+                className="w-[260px] sm:w-[300px] md:w-[330px] object-contain"
               />
 
               <span
-                className={`${syne.className} absolute inset-0 flex items-center justify-start pl-8 text-[30px] leading-[40px] text-white md:text-[36px]`}
+                className={`${syne.className} absolute inset-0 flex items-center justify-start pl-8 text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white`}
               >
-                Let’s Connect
+                {vectorText}
               </span>
             </div>
 
-            <h2 className="mb-4 mt-2 text-[22px] font-semibold text-white md:text-[26px]">
-              We’d Love to Hear From You
+            <h2 className="mb-4 mt-2 text-[20px] sm:text-[22px] md:text-[26px] font-semibold text-white">
+              {heading}
             </h2>
 
-            <p className="mx-auto max-w-[780px] text-[14px] leading-[1.7] text-white/85 md:text-[15px]">
-              Whether you are planning a visit, booking an event, or just need a
-              quick answer, we are here for you. Reach out any time! Schedule a
-              call to explore availability and to see if this adventure would be
-              appropriate for you and your team!
+            <p className="mx-auto max-w-[780px] text-[13px] sm:text-[14px] md:text-[15px] leading-[1.7] text-white/85">
+              {description}
             </p>
           </div>
 
           <Image
-            src="/Images/contactus-page-images/grunge-border-bottom.png"
+            src="/images/hero-header-images/grunge-border-bottom.png"
             alt="bottom border"
             width={1600}
             height={45}
