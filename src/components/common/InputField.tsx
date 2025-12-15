@@ -3,7 +3,6 @@
 import styles from "@/styles/scss/Checkout.module.scss";
 import React from "react";
 import { FormField } from "../../../data/checkoutFormConfig";
-import { CalendarIcon } from "./Icons";
 // Import RHF and Zod types
 import { FieldErrors, UseFormRegister } from "react-hook-form";
 import { CheckoutFormValues } from "../../../data/checkoutSchema";
@@ -12,15 +11,17 @@ interface InputFieldProps {
   field: FormField;
   register: UseFormRegister<CheckoutFormValues>; // RHF register function
   error: FieldErrors<CheckoutFormValues> | undefined; // RHF error object
+  allFields?: FormField[];
+  currentIndex?: number;
 }
 
-const InputField: React.FC<InputFieldProps> = ({ field, register, error }) => {
-  // Determine the column span class
-  const colClass = field.colSpan
-    ? field.colSpan === 3
-      ? styles.colSpan3
-      : ""
-    : "";
+const InputField: React.FC<InputFieldProps> = ({
+  field,
+  register,
+  error,
+  allFields,
+  currentIndex,
+}) => {
   const isSelect = field.type === "select";
   // RHF field name mapping: Maps the generic ID from config to the specific key in the Zod schema
   const fieldNameMap: { [key: string]: keyof CheckoutFormValues } = {
@@ -34,7 +35,8 @@ const InputField: React.FC<InputFieldProps> = ({ field, register, error }) => {
     city: "city",
     state: "stateProvince",
     country: "country",
-    dob: "dob", // Ensure 'dob' is in your Zod schema
+    dob: "dob",
+    countryCode: "countryCode",
   };
 
   const name = fieldNameMap[field.id];
@@ -46,14 +48,14 @@ const InputField: React.FC<InputFieldProps> = ({ field, register, error }) => {
 
   // Determine input type for RHF
   const inputType = field.type;
-
   return (
-    <div className={`${styles.formGroup} ${colClass}`}>
+    <div className={`${styles.formGroup}`}>
       <label
         htmlFor={field.id}
         className={`${styles.formLabel} ${field.required ? styles.required : ""}`}
       >
         {field.label}
+        <span className="text-red-600">*</span>
       </label>
       <div style={{ position: "relative" }}>
         {isSelect ? (
@@ -92,9 +94,13 @@ const InputField: React.FC<InputFieldProps> = ({ field, register, error }) => {
       </div>
       {/* Display Zod validation error */}
       {fieldError && (
-        <p className="text-xs" style={{ color: "#f00", marginTop: "5px" }}>
-          {fieldError.message as string}
-        </p>
+        <div style={{ minHeight: "1.2rem", marginTop: "5px" }}>
+          {fieldError && (
+            <p className="text-xs" style={{ color: "#f00" }}>
+              {fieldError.message as string}
+            </p>
+          )}
+        </div>
       )}
     </div>
   );

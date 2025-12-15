@@ -1,6 +1,6 @@
 import React from "react";
-import styles from "../../styles/scss/Checkout.module.css";
-import { bookingSummaryData } from "../data/bookingSummaryData";
+import styles from "@/styles/scss/Checkout.module.scss";
+import { bookingSummaryData } from "../../../data/bookingSummaryData";
 import { PlaceholderImage } from "@/components/common/Icons";
 
 const SummaryCard: React.FC = () => {

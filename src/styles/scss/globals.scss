@@ -56,7 +56,6 @@ select {
 }
 
 // 5. Avoid text overflow
-p,
 h1,
 h2,
 h3,
@@ -702,7 +701,8 @@ a {
   border-radius: 2.5rem;
   border: 1px solid #e2e2e2;
   background: #fff;
-  height: 4rem;
+  display: flex;
+  align-items: center;
 }
 
 // Calendar Icon Color Variants
@@ -771,7 +771,7 @@ a {
 }
 
 .listings-left-section {
-  width: 70%;
+  width: 80%;
 
   .listings-scroll-container {
     height: 100%;
@@ -1244,9 +1244,7 @@ a {
   }
 }
 
-
-
-//NEWSLETTER BADGE EFFECT
+// NEWSLETTER BADGE & SUBMIT BUTTON EFFECTS
 @keyframes spin-slow {
   from {
     transform: rotate(0deg);
@@ -1276,35 +1274,20 @@ a {
   animation: pulse-soft 2.5s ease-out infinite;
 }
 
-
-//SUBMIT BUTTON EFFECT
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
+// news listing read more link
+.read-more-link {
+  .arrow-rotate {
+    display: inline-block;
+    transition: transform 0.7s ease-in-out;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
   }
-  to {
-    transform: rotate(360deg);
-  }
-}
 
-.animate-spin-slow {
-  animation: spin-slow 14s linear infinite;
-}
-
-@keyframes pulse-soft {
-  0% {
-    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 14px rgba(76, 175, 80, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  &:hover .arrow-rotate {
+    transform: rotateY(360deg);
   }
 }
 
-.animate-pulse-soft {
-  animation: pulse-soft 2.5s ease-out infinite;
+.border-circular-pill {
+  border-radius: 0.875rem;
 }
-

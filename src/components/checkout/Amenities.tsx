@@ -1,6 +1,6 @@
 import React from "react";
-import { amenitiesData } from "../data/amenitiesData";
-import { CheckIcon, IconMap } from "../src/components/common/Icons";
+import { amenitiesData } from "../../../data/amenitiesData";
+import { CheckIcon, IconMap } from "../common/Icons";
 import styles from "@/styles/scss/Checkout.module.scss";
 
 const Amenities: React.FC = () => {

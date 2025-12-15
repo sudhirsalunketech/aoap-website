@@ -31,7 +31,7 @@ export type BulkProductPricingItem = {
   stayNight: number;
   currencyCode: string;
   source: string;
-  catalogProduct: CatalogProduct;
+  catalogProduct: CatalogProduct | null;
 };
 
 export type BulkProductPricingResponse = {
@@ -56,6 +56,7 @@ export type ProductPricing = {
   originalPrice: number;
   discount: number;
   availability: number;
+  amenityCount?: number;
   tags: string[];
   allInclusive: boolean;
 };
@@ -65,7 +66,12 @@ export type ProductPricing = {
  */
 export const mapApiResponseToProductPricing = (
   item: BulkProductPricingItem
-): ProductPricing => {
+): ProductPricing | null => {
+  // Skip items without catalogProduct data
+  if (!item.catalogProduct) {
+    return null;
+  }
+
   return {
     id: item.catalogProduct.productId,
     title: item.catalogProduct.name,
@@ -74,12 +80,13 @@ export const mapApiResponseToProductPricing = (
     // Placeholder/default values until more mapping info is provided
     rating: 0,
     reviews: 0,
-    capacity: 0,
+    capacity: (item.catalogProduct.attributes?.people as number) || 0,
     features: "",
     price: item.totalMinPrice || 0,
     originalPrice: item.totalMinPrice || 0,
     discount: 0,
     availability: 0,
+    amenityCount: item.catalogProduct.amenityCount,
     tags: [],
     allInclusive: false,
   };
@@ -105,4 +112,8 @@ export const fetchBulkProductPricing = async (
 
   // Axios interceptor unwraps response.data, so response is already BulkProductPricingResponse
   return response as unknown as BulkProductPricingResponse;
+};
+
+export const addItemsToCart = (payload: object) => {
+  return axiosAPI.post("/api/cart/add-item", payload);
 };

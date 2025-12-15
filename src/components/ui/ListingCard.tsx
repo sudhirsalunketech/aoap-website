@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import styles from "./styles/ListingCard.module.scss";
 
 type ListingCardProps = {
   id: number;
@@ -17,6 +18,7 @@ type ListingCardProps = {
   discount: number;
   nights: number;
   availability: number;
+  amenityCount?: number;
   tags?: string[]; // e.g., ["POPULAR", "GUEST'S FAVOURITE"]
   allInclusive?: boolean;
   onBookNow?: () => void;
@@ -36,11 +38,13 @@ export default function ListingCard({
   discount,
   nights,
   availability,
+  amenityCount,
   tags = [],
   allInclusive = false,
   onBookNow,
 }: ListingCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isBookNowHovered, setIsBookNowHovered] = useState(false);
 
   // Auto-slide images every 5 seconds
   useEffect(() => {
@@ -53,14 +57,30 @@ export default function ListingCard({
     return () => clearInterval(interval);
   }, [images.length]);
 
+  // Truncate description to approximately 2 lines (~150-180 characters)
+  const truncateDescription = (
+    text: string,
+    maxLength: number = 160
+  ): string => {
+    if (text.length <= maxLength) return text;
+
+    // Find the last space before maxLength to avoid cutting words
+    const truncated = text.substring(0, maxLength);
+    const lastSpace = truncated.lastIndexOf(" ");
+
+    return lastSpace > 0 ? truncated.substring(0, lastSpace) : truncated;
+  };
+
+  const truncatedDescription = truncateDescription(description);
+  const shouldTruncate = description.length > 160;
+
   return (
-    <div className="bg-white border border-gray-200 overflow-hidden listing-card">
+    <div
+      className={`bg-white border border-gray-200 overflow-hidden listing-card ${isBookNowHovered ? "book-now-hovered" : ""}`}
+    >
       <div className="flex flex-col md:flex-row">
         {/* Image Slider Section */}
-        <div
-          className="relative w-full md:w-[20.625rem] flex-shrink-0"
-          style={{ height: "20.625rem" }}
-        >
+        <div className="relative w-full md:w-[20.625rem] flex-shrink-0">
           {/* Main Image */}
           <Image
             src={images[currentImageIndex] || images[0]}
@@ -110,9 +130,11 @@ export default function ListingCard({
           )}
 
           {/* ALL INCLUSIVE Badge - Bottom Left */}
-          {allInclusive && (
+          {true && (
             <div className="absolute bottom-0 left-0 z-10">
-              <div className="px-4 py-2 text-white text-xs font-semibold bg-brand-orange rounded-tr-[1.25rem]">
+              <div
+                className={`${styles.allInclusiveBadge} px-4 py-2 text-white text-xs font-semibold bg-brand-orange rounded-tr-[1.25rem]`}
+              >
                 <p className="mb-0 text-center">ALL</p>
                 <p className="mb-0 text-center">INCLUSIVE</p>
               </div>
@@ -166,29 +188,29 @@ export default function ListingCard({
         </div>
 
         {/* Content Section */}
-        <div className="flex-1 p-6 flex flex-col justify-between">
+        <div className="flex-1 px-6 pt-3 pb-6 flex flex-col justify-between">
           {/* Top Section */}
           <div>
             {/* Title */}
-            <h3 className="text-xl font-semibold text-brand-black mb-2">
-              {title}
-            </h3>
+            <div className="flex justify-between items-center">
+              <h3 className="text-xl font-semibold text-brand-black mb-2">
+                {title}
+              </h3>
+              <p className={`${styles.locationsAvailable} flex mb-0`}>
+                <Image
+                  src="/icons/star-rate.svg"
+                  alt="Location"
+                  width={14}
+                  height={14}
+                  className="inline-block mr-1.5"
+                  unoptimized
+                />
+                4.9 (32)
+              </p>
+            </div>
 
             {/* Rating and Capacity */}
             <div className="flex items-center gap-4 mb-3">
-              <div className="flex items-center gap-1">
-                <Image
-                  src="/icons/star 1.svg"
-                  alt="Star"
-                  width={16}
-                  height={16}
-                  className="w-4 h-4"
-                  unoptimized
-                />
-                <span className="text-brand-black text-sm font-medium">
-                  {rating} ({reviews})
-                </span>
-              </div>
               <div className="flex items-center gap-1">
                 <Image
                   src="/icons/groups.svg"
@@ -205,16 +227,28 @@ export default function ListingCard({
             </div>
 
             {/* Description */}
-            <p className="text-gray-600 text-sm mb-3 line-clamp-2">
-              {description}
-              <a
-                href="#"
-                className="text-brand-orange ml-1 hover:underline font-medium"
-                style={{ color: "#F5A039" }}
-              >
-                Read More
-              </a>
+            <p className={`${styles.catalogDescription} mb-3`}>
+              {shouldTruncate ? (
+                <>
+                  {truncatedDescription}...{" "}
+                  <a
+                    href="#"
+                    className="text-brand-orange hover:underline font-medium"
+                  >
+                    <u>Read More</u>
+                  </a>
+                </>
+              ) : (
+                description
+              )}
             </p>
+
+            {/* Amenity Count */}
+            {amenityCount !== undefined && amenityCount > 0 && (
+              <p className="text-gray-600 text-sm mb-3">
+                {amenityCount > 10 ? "10+" : amenityCount} Amenities
+              </p>
+            )}
 
             {/* Features */}
             <p className="text-brand-black text-sm font-medium mb-4">
@@ -226,9 +260,9 @@ export default function ListingCard({
           <div>
             {/* Pricing */}
             <div className="mb-4">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span
-                  className="text-sm font-semibold px-2 py-1 rounded"
+                  className="text-sm font-semibold px-2 py-1 border-circular-pill"
                   style={{
                     backgroundColor: "#60A388",
                     color: "#FFFFFF",
@@ -236,57 +270,65 @@ export default function ListingCard({
                 >
                   FLAT {discount}% OFF
                 </span>
-                <span
-                  className="text-lg font-bold"
-                  style={{ color: "#F5A039" }}
-                >
+                <span className={styles.price}>
                   $
                   {price.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
                   })}
                 </span>
+                <span className={styles.originalPrice}>
+                  <span className="line-through">
+                    $
+                    {originalPrice.toLocaleString("en-US", {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
+                  </span>{" "}
+                  For {nights} Nights - All Inclusive
+                </span>
               </div>
-              <p className="text-gray-500 text-sm line-through">
-                $
-                {originalPrice.toLocaleString("en-US", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                })}{" "}
-                For {nights} Nights - All Inclusive
-              </p>
             </div>
 
             {/* Availability */}
-            <p className="text-brand-black text-sm font-medium mb-4">
+            <p className={`${styles.locationsAvailable} flex mb-4`}>
+              <Image
+                src="/icons/location.svg"
+                alt="Location"
+                width={14}
+                height={14}
+                className="inline-block mr-1.5"
+                unoptimized
+              />
               {availability} Locations Available
             </p>
 
             {/* Action Buttons */}
             <div className="flex gap-3">
-              <button className="px-6 py-2 border border-gray-300 text-brand-black text-sm font-medium rounded-full hover:bg-gray-50 flex items-center gap-2 transition-colors">
-                View Details
+              <button className={styles.viewDetailsButton}>
+                <span className="mr-2">View Details</span>
                 <Image
-                  src="/icons/arrow_forward.svg"
-                  alt="Arrow"
-                  width={16}
-                  height={16}
-                  className="w-4 h-4"
+                  src="/icons/orange-circle-arrow.svg"
+                  alt="Arrow in circle"
+                  width={28}
+                  height={28}
+                  className="w-7 h-7"
                   unoptimized
                 />
               </button>
               <button
-                className="px-6 py-2 text-white text-sm font-medium rounded-full hover:opacity-90 flex items-center gap-2 transition-opacity"
-                style={{ backgroundColor: "#F5A039" }}
+                className={styles.bookNowButton}
                 onClick={onBookNow}
+                onMouseEnter={() => setIsBookNowHovered(true)}
+                onMouseLeave={() => setIsBookNowHovered(false)}
               >
-                Book Now
+                <span className="mr-2">Book Now</span>
                 <Image
-                  src="/icons/arrow_forward.svg"
-                  alt="Arrow"
-                  width={16}
-                  height={16}
-                  className="w-4 h-4"
+                  src="/icons/orange-circle-arrow.svg"
+                  alt="Arrow in circle"
+                  width={28}
+                  height={28}
+                  className="w-7 h-7"
                   unoptimized
                 />
               </button>
