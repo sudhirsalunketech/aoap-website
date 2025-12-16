@@ -127,8 +127,8 @@ export default function OverviewView({
                 />
               }
               iconBackgroundColor="transparent"
-              iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 w-6 h-6`}
-              className={`my-2 ${styles.ctaButtonDesktop}`}
+              iconWrapperClassName={`border border-[#E48109] booking-icon-wrapper transition-all duration-300 w-6 h-6`}
+              className={`my-2 ${styles.ctaButtonViewBooking}`}
             />
           </div>
         </div>

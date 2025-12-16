@@ -3,7 +3,7 @@
 import EditIcon from "@/components/icons/EditIcon";
 import { getGuestById, updateGuestProfile } from "@/lib/api/guests";
 import { getErrorMessage } from "@/lib/utils";
-import { UpdateProfileSchema } from "@/schemas/auth";
+import { UpdateProfileSchema } from "@/schemas/profile";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import { useEffect, useState } from "react";
