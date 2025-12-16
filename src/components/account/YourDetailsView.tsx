@@ -2,6 +2,7 @@
 
 import EditIcon from "@/components/icons/EditIcon";
 import { getGuestById, updateGuestProfile } from "@/lib/api/guests";
+import { getErrorMessage } from "@/lib/utils";
 import { UpdateProfileSchema } from "@/schemas/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
@@ -173,15 +174,7 @@ export default function YourDetailsView({
         }
       } catch (err: unknown) {
         console.error("❌ Error fetching guest data:", err);
-        const error = err as {
-          response?: { status?: number; data?: { message?: string } };
-          message?: string;
-        };
-        setError(
-          error.response?.data?.message ||
-            error.message ||
-            "Failed to load profile data"
-        );
+        setError(getErrorMessage(err, "Failed to load profile data"));
       } finally {
         setIsLoading(false);
       }
@@ -243,15 +236,7 @@ export default function YourDetailsView({
       }
     } catch (err: unknown) {
       console.error("❌ Error saving profile:", err);
-      const error = err as {
-        response?: { data?: { message?: string } };
-        message?: string;
-      };
-      setError(
-        error.response?.data?.message ||
-          error.message ||
-          "Failed to save profile data"
-      );
+      setError(getErrorMessage(err, "Failed to save profile data"));
     }
   };
 

@@ -54,3 +54,18 @@ export const removeFromLocalStorage = (key: string): void => {
     console.error(`Error removing ${key} from localStorage:`, error);
   }
 };
+
+/**
+ * Extract error message from various error formats
+ */
+export const getErrorMessage = (
+  err: unknown,
+  fallbackMessage = "An error occurred"
+): string => {
+  const error = err as {
+    response?: { status?: number; data?: { message?: string } };
+    message?: string;
+  };
+
+  return error.response?.data?.message || error.message || fallbackMessage;
+};

@@ -7,6 +7,7 @@ import {
   hardDeleteGuest,
   updateGuest,
 } from "@/lib/api/guestsManagement";
+import { getErrorMessage } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import type { Guest } from "../../types/account";
 import Table, { type TableColumn } from "../common/Table";
@@ -87,11 +88,7 @@ export default function SavedGuestsView() {
             "Guests endpoint not found. Please ensure the GET /api/guests endpoint is implemented on the backend."
           );
         } else {
-          setError(
-            error.response?.data?.message ||
-              error.message ||
-              "Failed to load guests data"
-          );
+          setError(getErrorMessage(err, "Failed to load guests data"));
         }
       } finally {
         setIsLoading(false);
@@ -163,19 +160,14 @@ export default function SavedGuestsView() {
       }
     } catch (err: unknown) {
       const error = err as {
-        response?: { status?: number; data?: { message?: string } };
-        message?: string;
+        response?: { status?: number };
       };
       if (error.response?.status === 401) {
         setError(
           "Unauthorized. Please ensure you are logged in and have a valid authentication token."
         );
       } else {
-        setError(
-          error.response?.data?.message ||
-            error.message ||
-            "Failed to create guest"
-        );
+        setError(getErrorMessage(err, "Failed to create guest"));
       }
     } finally {
       setIsSubmitting(false);
@@ -239,19 +231,14 @@ export default function SavedGuestsView() {
       }
     } catch (err: unknown) {
       const error = err as {
-        response?: { status?: number; data?: { message?: string } };
-        message?: string;
+        response?: { status?: number };
       };
       if (error.response?.status === 401) {
         setError(
           "Unauthorized. Please ensure you are logged in and have a valid authentication token."
         );
       } else {
-        setError(
-          error.response?.data?.message ||
-            error.message ||
-            "Failed to update guest"
-        );
+        setError(getErrorMessage(err, "Failed to update guest"));
       }
     } finally {
       setIsSubmitting(false);
@@ -285,19 +272,14 @@ export default function SavedGuestsView() {
       }
     } catch (err: unknown) {
       const error = err as {
-        response?: { status?: number; data?: { message?: string } };
-        message?: string;
+        response?: { status?: number };
       };
       if (error.response?.status === 401) {
         setError(
           "Unauthorized. Please ensure you are logged in and have a valid authentication token."
         );
       } else {
-        setError(
-          error.response?.data?.message ||
-            error.message ||
-            "Failed to delete guest"
-        );
+        setError(getErrorMessage(err, "Failed to delete guest"));
       }
     } finally {
       setIsLoading(false);
@@ -321,15 +303,7 @@ export default function SavedGuestsView() {
         setError(response.message || "Failed to hard delete guest");
       }
     } catch (err: unknown) {
-      const error = err as {
-        response?: { status?: number; data?: { message?: string } };
-        message?: string;
-      };
-      setError(
-        error.response?.data?.message ||
-          error.message ||
-          "Failed to hard delete guest"
-      );
+      setError(getErrorMessage(err, "Failed to hard delete guest"));
     } finally {
       setIsLoading(false);
     }
