@@ -87,5 +87,8 @@
     "nextAdventureSubtitle": "Your next adventure begins soon. Let's get everything ready!",
     "yourDetailsSubtitle": "Manage your personal information and account settings",
     "editDetails": "Edit Details"
+  },
+  "AmenitiesFaqs": {
+    "title": "Resort Pool"
   }
 }

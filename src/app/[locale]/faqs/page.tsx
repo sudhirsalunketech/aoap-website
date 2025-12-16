@@ -6,7 +6,7 @@ import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import { faqCategories } from "@/components/faqs/faq-data";
+import { faqCategories } from "@/lib/constants/faq-data";
 import FaqSearch from "@/components/faqs/FaqSearch";
 import FaqSidebar from "@/components/faqs/FaqSidebar";
 

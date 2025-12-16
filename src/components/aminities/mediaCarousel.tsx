@@ -7,7 +7,7 @@ export type Media = {
   src: string;
   type: MediaType;
   alt: string;
-  title?: string; // ✅ NEW (caption text)
+  title?: string;
   thumbnailSrc?: string;
 };
 
@@ -65,7 +65,6 @@ export default function MediaCarousel({
   if (!mediaItems.length) return null;
 
   const goToNext = () => setCurrentIndex((i) => (i + 1) % mediaItems.length);
-
   const goToPrev = () =>
     setCurrentIndex((i) => (i - 1 + mediaItems.length) % mediaItems.length);
 
@@ -84,50 +83,47 @@ export default function MediaCarousel({
       )}
 
       {/* MAIN IMAGE CARD */}
-      <div className="relative w-full max-w-5xl">
-        {/* LEFT ARROW */}
-        <button
-          onClick={goToPrev}
-          className="absolute left-5 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
-          aria-label="Previous"
-        >
-          <img
-            src="/icons/back-arrow.svg"
-            alt="Previous"
-            className="w-3 h-3"
-            style={{
-              filter:
-                "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
-            }}
-          />
-        </button>
+      <div className="relative w-full max-w-5xl mt-15 md:mt-0">
+        <div className="relative rounded-2xl overflow-hidden w-full lg:h-[450px]">
+          <MediaContent mediaItem={currentMedia} />
 
-        {/* IMAGE */}
-        <div className="rounded-2xl overflow-hidden">
-          <div className="w-full h-[450px]">
-            <MediaContent mediaItem={currentMedia} />
-          </div>
+          {/* LEFT ARROW */}
+          <button
+            onClick={goToPrev}
+            className="absolute left-5 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
+            aria-label="Previous"
+          >
+            <img
+              src="/icons/back-arrow.svg"
+              alt="Previous"
+              className="w-3 h-3"
+              style={{
+                filter:
+                  "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
+              }}
+            />
+          </button>
+
+          {/* RIGHT ARROW */}
+          <button
+            onClick={goToNext}
+            className="absolute right-5 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
+            aria-label="Next"
+          >
+            <img
+              src="/icons/arrow-forward.svg"
+              alt="Next"
+              className="w-3 h-3"
+              style={{
+                filter:
+                  "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
+              }}
+            />
+          </button>
         </div>
-
-        {/* RIGHT ARROW */}
-        <button
-          onClick={goToNext}
-          className="absolute right-5 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
-          aria-label="Next"
-        >
-          <img
-            src="/icons/arrow-forward.svg"
-            alt="Next"
-            className="w-3 h-3"
-            style={{
-              filter:
-                "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
-            }}
-          />
-        </button>
       </div>
 
-      {/* ✅ DYNAMIC CAPTION */}
+      {/* CAPTION */}
       <p className="absolute bottom-30 text-xs text-white">
         {currentMedia.title || currentMedia.alt}
       </p>

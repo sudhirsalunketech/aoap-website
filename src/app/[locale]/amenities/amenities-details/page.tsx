@@ -7,40 +7,10 @@ import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import Footer from "@/components/ui/Footer";
+import { useTranslations } from "next-intl";
 
-/* =======================
-   TYPES
-======================= */
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-/* =======================
-   FAQ DATA (NO CATEGORY)
-======================= */
-const faqItems: FAQItem[] = [
-  {
-    question: "Is pool access included with my stay?",
-    answer:
-      "Yes, pool access is included for all overnight guests staying at the resort.",
-  },
-  {
-    question: "Can day-pass visitors use the pool?",
-    answer:
-      "Yes, day-pass visitors are welcome to use the pool during operating hours.",
-  },
-  {
-    question: "Are towels provided at the pool?",
-    answer:
-      "Yes, complimentary towels are available for all guests at the pool area.",
-  },
-  {
-    question: "Is the pool suitable for children?",
-    answer:
-      "Yes, the pool area includes a family pool and toddler-friendly sections.",
-  },
-];
+/* ✅ FAQ DATA IMPORT */
+import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 
 const Page = () => {
   const MEDIA_ITEMS_DATA: Media[] = [
@@ -64,6 +34,7 @@ const Page = () => {
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(true);
   const [initialMediaIndex, setInitialMediaIndex] = useState<number>(0);
   const isMobile = useMobile();
+  const t = useTranslations("AmenitiesFaqs");
 
   return (
     <>
@@ -80,10 +51,10 @@ const Page = () => {
       </div>
 
       {/* HERO + DETAILS */}
-      <section className="relative pt-2 w-full min-h-screen bg-[url('/images/aminities/aminities-details-bg.png')] bg-cover bg-center bg-no-repeat">
+      <section className="relative pt-2 w-full min-h-screen amenities-details-bg">
         <AccountBreadcrumb />
 
-        <div className="grid grid-cols-[2fr_1.2fr] items-start gap-5 w-[80%] mx-auto py-4">
+        <div className="grid md:grid-cols-[1fr_1fr] lg:grid-cols-[2fr_1.2fr] items-start gap-5 w-[90%] mx-auto py-4">
           <div>
             <MediaCarousel
               mediaItems={MEDIA_ITEMS_DATA}
@@ -96,7 +67,7 @@ const Page = () => {
 
           <div>
             <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
-              <h1 className="text-3xl font-semibold">Resort Pool</h1>
+              <h1 className="text-3xl font-semibold">{t("title")}</h1>
 
               <p className="text-sm font-medium text-black/70">
                 Perfect for a refreshing dip after an action-packed day &mdash;
@@ -152,10 +123,10 @@ const Page = () => {
                   beautifully too.
                 </p>
 
-                <div className="flex items-start gap-4 mt-4">
+                <div className="flex flex-wrap md:flex-nowrap items-start gap-4 mt-4">
                   <a
                     href=""
-                    className="bg-[#F4A340] hover:bg-[#4B4B4B] !text-white text-xs font-medium px-4 py-2 rounded-full flex items-center gap-2 transition-colors duration-300"
+                    className="bg-[#F4A340] hover:bg-[#4B4B4B] !text-white text-xs lg:text-sm font-medium px-4 py-2 rounded-full flex items-center gap-2 transition-colors duration-300"
                   >
                     Book your Experience
                     <span className="w-6 h-6 flex items-center justify-center border border-white rounded-full">
@@ -172,7 +143,7 @@ const Page = () => {
                   <div className="flex flex-col items-center">
                     <a
                       href=""
-                      className="border border-black/30 text-black/80 text-xs font-medium px-8 py-2 rounded-full hover:bg-black/5 transition"
+                      className="border border-black/30 text-black/80 text-xs lg:text-sm font-medium px-8 py-2 rounded-full hover:bg-black/5 transition"
                     >
                       Purchase Day Pass
                     </a>
@@ -201,6 +172,7 @@ const Page = () => {
               </div>
 
               <div className="border-t border-black/10 my-2"></div>
+
               <div className="flex items-start gap-3">
                 <img
                   src="/icons/arrow-orange.svg"
@@ -221,7 +193,7 @@ const Page = () => {
           </div>
         </div>
 
-        {/* FAQ SECTION (NO CATEGORY) */}
+        {/* FAQ SECTION */}
         <section className="w-[85%] mx-auto py-14">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-semibold">
@@ -233,10 +205,11 @@ const Page = () => {
           </div>
 
           <div className="max-w-4xl mx-auto">
-            <AccordionFAQ items={faqItems} />
+            <AccordionFAQ items={amenitiesFaqItems} />
           </div>
         </section>
       </section>
+
       <div className="mt-30">
         <Footer />
       </div>
