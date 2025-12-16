@@ -63,7 +63,7 @@ h4,
 h5,
 h6 {
   overflow-wrap: break-word;
-  margin: 0;
+  // Margin reset removed to allow Tailwind margin utilities (mt-*, mb-*, etc.) to work
 }
 
 // 6. Remove list styles
@@ -1152,7 +1152,7 @@ a {
 }
 
 .filter-counter-row {
-  padding: 0.5rem 0;
+  // padding: 0.5rem 0;
 }
 
 .filter-counter-label {
@@ -1224,7 +1224,7 @@ a {
 .filter-apply-button {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 0.5rem;
   width: 9rem;
   height: 2.5rem;
@@ -1237,10 +1237,66 @@ a {
   font-weight: 500;
   border: none;
   cursor: pointer;
-  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease;
+  padding: 0 0.75rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: $brand-black;
+    transition: left 0.3s ease;
+    z-index: 0;
+    border-radius: 2.5rem;
+  }
+
+  span {
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+  }
+
+  .filter-apply-button-icon {
+    position: relative;
+    z-index: 2;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      filter: brightness(0) invert(1);
+      transition: filter 0.3s ease;
+    }
+  }
 
   &:hover {
-    background: #e48109;
+    &::before {
+      left: 0;
+    }
+
+    span {
+      color: $white;
+    }
+
+    .filter-apply-button-icon {
+      background: $brand-orange;
+      border-color: $brand-orange;
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
   }
 }
 
@@ -1260,4 +1316,20 @@ a {
 
 .border-circular-pill {
   border-radius: 0.875rem;
+}
+
+.popup-hr {
+  border: 0.5px solid $pale-gray;
+}
+
+// Hide scrollbar utility class
+.scrollbar-hide {
+  // Firefox
+  scrollbar-width: none;
+  // IE and Edge
+  -ms-overflow-style: none;
+  // Chrome, Safari, Opera
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
