@@ -1267,10 +1267,14 @@ a {
     z-index: 2;
     width: 1.75rem;
     height: 1.75rem;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 25px;
+    transition: background 0.3s ease;
 
     img {
       width: 100%;
@@ -1291,7 +1295,6 @@ a {
 
     .filter-apply-button-icon {
       background: $brand-orange;
-      border-color: $brand-orange;
 
       img {
         filter: brightness(0) invert(1);
