@@ -1274,7 +1274,9 @@ a {
     flex-shrink: 0;
     overflow: hidden;
     border-radius: 25px;
+    background: $brand-orange;
     transition: background 0.3s ease;
+    margin-left: 3rem;
 
     img {
       width: 100%;
@@ -1294,10 +1296,21 @@ a {
     }
 
     .filter-apply-button-icon {
-      background: $brand-orange;
+      border-color: $brand-orange;
 
       img {
         filter: brightness(0) invert(1);
+        // Hide the outer circle stroke, show only the inner arrow
+        mask-image: radial-gradient(
+          circle at center,
+          $brand-orange 48%,
+          transparent 48%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at center,
+          $brand-orange 48%,
+          transparent 48%
+        );
       }
     }
   }
