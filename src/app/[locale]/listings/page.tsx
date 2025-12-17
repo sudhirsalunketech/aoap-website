@@ -300,12 +300,12 @@ function ListingsPageContent() {
                     {nights === 1 ? "night" : "nights"}
                   </span>
                 </p>
-                <Checkbox
+                {/* <Checkbox
                   checked={showAllInclusive}
                   onChange={setShowAllInclusive}
                   normalText="Showing with "
                   boldText="All Inclusive Package"
-                />
+                /> */}
               </div>
 
               {/* Listings Container */}
@@ -604,7 +604,9 @@ function ListingsPageContent() {
                 )}
               </div>
 
-              <WhatsIncludedSection items={whatsIncluded} />
+              {showAllInclusive && (
+                <WhatsIncludedSection items={whatsIncluded} />
+              )}
             </div>
           </div>
         </div>
