@@ -1,7 +1,11 @@
 "use client";
 
 import EditIcon from "@/components/icons/EditIcon";
-import { getGuestById, updateGuestProfile } from "@/lib/api/guests";
+import {
+  getGuestById,
+  updateGuestProfile,
+  type GuestData,
+} from "@/lib/api/guests";
 import { getErrorMessage } from "@/lib/utils";
 import { UpdateProfileSchema } from "@/schemas/profile";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,7 +28,7 @@ interface ExtendedFormData {
   profileId?: string;
   firstName: string;
   lastName: string;
-  gender: "MALE" | "FEMALE" | "OTHER" | ""; // Allow empty string for form state
+  gender: "MALE" | "FEMALE" | "OTHER" | undefined; // Match schema type
   dob: string;
   profilePicUrl: string;
   addressLine1: string;
@@ -41,17 +45,14 @@ interface ExtendedFormData {
   rewardPoints: number;
   address: string; // Formatted address string for display
   password: string;
-  // Alias for profilePicUrl to maintain compatibility
-  profilePic: string;
 }
 
 const defaultExtendedData: ExtendedFormData = {
   firstName: "",
   lastName: "",
-  gender: "",
+  gender: undefined,
   dob: "",
   profilePicUrl: "/images/account/profile.png",
-  profilePic: "/images/account/profile.png",
   addressLine1: "",
   addressLine2: "",
   city: "",
@@ -64,6 +65,66 @@ const defaultExtendedData: ExtendedFormData = {
   rewardPoints: 0,
   address: "",
   password: ".........",
+};
+
+// Helper function to format address string from address parts
+const formatAddressString = (
+  addressLine1: string,
+  addressLine2: string,
+  city: string,
+  state: string,
+  postalCode: string,
+  country: string
+): string => {
+  const addressParts = [
+    addressLine1,
+    addressLine2,
+    city,
+    state,
+    postalCode,
+    country,
+  ].filter(Boolean);
+  return addressParts.join("\n");
+};
+
+// Helper function to map API response to ExtendedFormData
+const mapGuestDataToFormData = (guestData: GuestData): ExtendedFormData => {
+  const profile = guestData.profile;
+  const profilePicUrl = profile?.profilePicUrl || "/images/account/profile.png";
+
+  const mappedData: ExtendedFormData = {
+    profileId: profile?.profileId,
+    firstName: profile?.firstName || guestData.email?.split("@")[0] || "",
+    lastName: profile?.lastName || "",
+    gender: profile?.gender || undefined,
+    dob: profile?.dob ? profile.dob.split("T")[0] : "", // Convert ISO date to YYYY-MM-DD
+    profilePicUrl: profilePicUrl,
+    preferences: profile?.preferences,
+    addressLine1: profile?.addressLine1 || "",
+    addressLine2: profile?.addressLine2 || "",
+    city: profile?.city || "",
+    state: profile?.state || "",
+    country: profile?.country || "",
+    postalCode: profile?.postalCode || "",
+    email: guestData.email || "",
+    mobile: guestData.mobile || "",
+    rewardLevel: "Gold", // Not in API response, keeping default
+    rewardPoints: 0, // Not in API response, keeping default
+    password: ".........", // Never expose password
+    address: "", // Will be set by caller
+  };
+
+  // Format address string for display
+  mappedData.address = formatAddressString(
+    mappedData.addressLine1,
+    mappedData.addressLine2,
+    mappedData.city,
+    mappedData.state,
+    mappedData.postalCode,
+    mappedData.country
+  );
+
+  return mappedData;
 };
 
 export default function YourDetailsView({
@@ -83,7 +144,7 @@ export default function YourDetailsView({
     defaultValues: {
       firstName: "",
       lastName: "",
-      gender: "",
+      gender: undefined,
       dob: "",
       profilePicUrl: "",
       addressLine1: "",
@@ -113,46 +174,7 @@ export default function YourDetailsView({
         const response = await getGuestById(guestId);
 
         if (response.success && response.data) {
-          const guestData = response.data;
-          const profile = guestData.profile;
-
-          // Map API response to ExtendedFormData format (based on GuestProfile)
-          const profilePicUrl =
-            profile?.profilePicUrl || "/images/account/profile.png";
-          const mappedData: ExtendedFormData = {
-            profileId: profile?.profileId,
-            firstName:
-              profile?.firstName || guestData.email?.split("@")[0] || "",
-            lastName: profile?.lastName || "",
-            gender: profile?.gender || "",
-            dob: profile?.dob ? profile.dob.split("T")[0] : "", // Convert ISO date to YYYY-MM-DD
-            profilePicUrl: profilePicUrl,
-            profilePic: profilePicUrl, // Alias for backward compatibility
-            preferences: profile?.preferences,
-            addressLine1: profile?.addressLine1 || "",
-            addressLine2: profile?.addressLine2 || "",
-            city: profile?.city || "",
-            state: profile?.state || "",
-            country: profile?.country || "",
-            postalCode: profile?.postalCode || "",
-            email: guestData.email || "",
-            mobile: guestData.mobile || "",
-            rewardLevel: "Gold", // Not in API response, keeping default
-            rewardPoints: 0, // Not in API response, keeping default
-            password: ".........", // Never expose password
-            address: "", // Will be set below
-          };
-
-          // Format address string for display
-          const addressParts = [
-            mappedData.addressLine1,
-            mappedData.addressLine2,
-            mappedData.city,
-            mappedData.state,
-            mappedData.postalCode,
-            mappedData.country,
-          ].filter(Boolean);
-          mappedData.address = addressParts.join("\n");
+          const mappedData = mapGuestDataToFormData(response.data);
 
           setFormData(mappedData);
           setOriginalData(mappedData); // Store original data for cancel
@@ -161,7 +183,7 @@ export default function YourDetailsView({
           reset({
             firstName: mappedData.firstName,
             lastName: mappedData.lastName,
-            gender: mappedData.gender || "",
+            gender: mappedData.gender,
             dob: mappedData.dob,
             profilePicUrl: mappedData.profilePicUrl,
             addressLine1: mappedData.addressLine1,
@@ -174,7 +196,8 @@ export default function YourDetailsView({
         }
       } catch (err: unknown) {
         console.error("❌ Error fetching guest data:", err);
-        setError(getErrorMessage(err, "Failed to load profile data"));
+        // Don't set error state - allow UI to render with default data
+        // setError(getErrorMessage(err, "Failed to load profile data"));
       } finally {
         setIsLoading(false);
       }
@@ -186,7 +209,7 @@ export default function YourDetailsView({
   // Reset image error when profile picture changes
   useEffect(() => {
     setImageError(false);
-  }, [formData.profilePicUrl, formData.profilePic]);
+  }, [formData.profilePicUrl]);
 
   const onSubmit = async (data: UpdateProfileFormData) => {
     try {
@@ -217,10 +240,9 @@ export default function YourDetailsView({
           ...formData,
           firstName: data.firstName,
           lastName: data.lastName,
-          gender: data.gender as "MALE" | "FEMALE" | "OTHER" | "",
+          gender: data.gender,
           dob: data.dob,
           profilePicUrl: data.profilePicUrl || "/images/account/profile.png",
-          profilePic: data.profilePicUrl || "/images/account/profile.png",
           addressLine1: data.addressLine1 || "",
           addressLine2: data.addressLine2 || "",
           city: data.city || "",
@@ -245,7 +267,7 @@ export default function YourDetailsView({
     reset({
       firstName: originalData.firstName,
       lastName: originalData.lastName,
-      gender: originalData.gender || "",
+      gender: originalData.gender,
       dob: originalData.dob,
       profilePicUrl: originalData.profilePicUrl,
       addressLine1: originalData.addressLine1,
@@ -289,6 +311,15 @@ export default function YourDetailsView({
     );
   }
 
+  // Calculate profile image source before rendering
+  const fallbackImage = "/images/account/profile.png";
+  const profilePic = formData.profilePicUrl;
+  const shouldUseFallback =
+    !profilePic || profilePic === fallbackImage || imageError;
+  const imageSrc = shouldUseFallback ? fallbackImage : profilePic;
+  const isExternalUrl =
+    imageSrc.startsWith("http://") || imageSrc.startsWith("https://");
+
   return (
     <div className={styles.container}>
       {/* Personal Information Section */}
@@ -306,36 +337,19 @@ export default function YourDetailsView({
 
         <div className={styles.profileContainer}>
           <div className={styles.profileImage}>
-            {(() => {
-              const fallbackImage = "/images/account/profile.png";
-              // Use profilePicUrl from GuestProfile, fallback to profilePic alias
-              const profilePic = formData.profilePicUrl || formData.profilePic;
-
-              // Use fallback if no profile pic, if it's already the fallback, or if image failed to load
-              const shouldUseFallback =
-                !profilePic || profilePic === fallbackImage || imageError;
-
-              const imageSrc = shouldUseFallback ? fallbackImage : profilePic;
-              const isExternalUrl =
-                imageSrc.startsWith("http://") ||
-                imageSrc.startsWith("https://");
-
-              return (
-                <Image
-                  src={imageSrc}
-                  alt="Profile"
-                  width={128}
-                  height={128}
-                  className="w-full h-full object-cover"
-                  unoptimized={isExternalUrl}
-                  onError={() => {
-                    if (!shouldUseFallback) {
-                      setImageError(true);
-                    }
-                  }}
-                />
-              );
-            })()}
+            <Image
+              src={imageSrc}
+              alt="Profile"
+              width={128}
+              height={128}
+              className="w-full h-full object-cover"
+              unoptimized={isExternalUrl}
+              onError={() => {
+                if (!shouldUseFallback) {
+                  setImageError(true);
+                }
+              }}
+            />
           </div>
         </div>
 

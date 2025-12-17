@@ -44,57 +44,44 @@ export default function SavedGuestsView() {
   const [editingGuest, setEditingGuest] = useState<GuestWithId | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Function to fetch guests data from API
+  const fetchGuestsData = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      // Temporarily using getGuestById with guest_id 2 (same as YourDetailsView)
+      const guestId = "2";
+      const response = await getGuestById(guestId);
+
+      if (response.success && response.data) {
+        const guestData = response.data;
+        const profile = guestData.profile;
+        const fullName = profile
+          ? `${profile.firstName} ${profile.lastName}`
+          : "Guest";
+        const age = profile?.dob ? calculateAge(profile.dob) : 0;
+
+        const mappedGuest: GuestWithId = {
+          id: guestData.guestId,
+          srNo: 1,
+          fullName: fullName,
+          age: age,
+          phoneNumber: guestData.mobile || "NA",
+          emailId: guestData.email || "NA",
+        };
+
+        setGuests([mappedGuest]);
+      }
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, "Failed to load guests data"));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   // Fetch guests data when component mounts
   useEffect(() => {
-    const fetchGuestsData = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-
-        // Temporarily using getGuestById with guest_id 2 (same as YourDetailsView)
-        const guestId = "2";
-        const response = await getGuestById(guestId);
-
-        if (response.success && response.data) {
-          const guestData = response.data;
-          const profile = guestData.profile;
-          const fullName = profile
-            ? `${profile.firstName} ${profile.lastName}`
-            : guestData.email?.split("@")[0] || "Guest";
-          const age = profile?.dob ? calculateAge(profile.dob) : 0;
-
-          const mappedGuest: GuestWithId = {
-            id: guestData.guestId,
-            srNo: 1,
-            fullName: fullName,
-            age: age,
-            phoneNumber: guestData.mobile || "NA",
-            emailId: guestData.email || "NA",
-          };
-
-          setGuests([mappedGuest]);
-        }
-      } catch (err: unknown) {
-        const error = err as {
-          response?: { status?: number; data?: { message?: string } };
-          message?: string;
-        };
-        if (error.response?.status === 401) {
-          setError(
-            "Unauthorized. Please ensure you are logged in and have a valid authentication token."
-          );
-        } else if (error.response?.status === 404) {
-          setError(
-            "Guests endpoint not found. Please ensure the GET /api/guests endpoint is implemented on the backend."
-          );
-        } else {
-          setError(getErrorMessage(err, "Failed to load guests data"));
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
     fetchGuestsData();
   }, []); // Empty dependency array - fetch once on mount
 
