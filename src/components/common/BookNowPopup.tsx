@@ -1,0 +1,351 @@
+"use client";
+
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { useState } from "react";
+import styles from "./styles/BookNowPopup.module.scss";
+
+type BookNowPopupProps = {
+  children: React.ReactNode;
+  title: string;
+  maxGuests?: number;
+  availableLocations?: string[];
+  locationName?: string;
+  onBook?: (bookingData: BookingData) => void;
+};
+
+export type BookingData = {
+  adults: number;
+  children: number;
+  pets: number;
+  selectedCabin: string | null;
+};
+
+const DEFAULT_MAX_GUESTS = 4;
+
+export default function BookNowPopup({
+  children,
+  title,
+  maxGuests = DEFAULT_MAX_GUESTS,
+  availableLocations = [],
+  locationName = "Trackside Bunk House",
+  onBook,
+}: BookNowPopupProps) {
+  const [open, setOpen] = useState(false);
+  const [adults, setAdults] = useState(2);
+  const [childrenCount, setChildrenCount] = useState(2);
+  const [pets, setPets] = useState(0);
+  const [selectedCabin, setSelectedCabin] = useState<string | null>(null);
+
+  const handleCounterChange = (
+    value: number,
+    setter: (value: number) => void,
+    currentAdults: number,
+    currentChildren: number,
+    currentPets: number
+  ) => {
+    const currentTotal = currentAdults + currentChildren + currentPets;
+    if (currentTotal < maxGuests) {
+      setter(value + 1);
+    }
+  };
+
+  const handleCounterDecrement = (
+    value: number,
+    setter: (value: number) => void
+  ) => {
+    if (value > 0) {
+      setter(value - 1);
+    }
+  };
+
+  const handleCabinSelect = (cabin: string) => {
+    setSelectedCabin(selectedCabin === cabin ? null : cabin);
+  };
+
+  const handleBook = () => {
+    const bookingData: BookingData = {
+      adults,
+      children: childrenCount,
+      pets,
+      selectedCabin,
+    };
+    onBook?.(bookingData);
+    setOpen(false);
+  };
+
+  const handleCancel = () => {
+    setOpen(false);
+    // Reset form
+    setAdults(2);
+    setChildrenCount(2);
+    setPets(0);
+    setSelectedCabin(null);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>{children}</DialogTrigger>
+      <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg [&>button]:hidden">
+        <div className="relative">
+          {/* Close Button - Top Right */}
+          <button
+            onClick={() => setOpen(false)}
+            className="absolute right-4 top-4 z-50 p-2 hover:opacity-70 transition-opacity"
+            aria-label="Close booking"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+            >
+              <mask
+                id="mask0_5702_111534"
+                style={{ maskType: "alpha" }}
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="28"
+                height="28"
+              >
+                <rect width="28" height="28" fill="#D9D9D9" />
+              </mask>
+              <g mask="url(#mask0_5702_111534)">
+                <path
+                  d="M8.39994 20.6536L7.34619 19.5998L12.9462 13.9998L7.34619 8.39982L8.39994 7.34607L13.9999 12.9461L19.5999 7.34607L20.6537 8.39982L15.0537 13.9998L20.6537 19.5998L19.5999 20.6536L13.9999 15.0536L8.39994 20.6536Z"
+                  fill="#5D5D5D"
+                />
+              </g>
+            </svg>
+          </button>
+          <div className="">
+            {/* Header */}
+            <div className="flex items-center justify-center py-2.5">
+              <div className="flex flex-col items-center">
+                <h2 className={styles.bookNowTitle}>Book {title}</h2>
+                <p className={styles.selectAccommodation}>
+                  Select Accommodation
+                </p>
+              </div>
+            </div>
+            <div className="space-y-4 min-h-[400px] max-h-[400px] overflow-y-auto px-6 pb-4 scrollbar-hide">
+              {/* Guest Selection */}
+              <div>
+                <div className={styles.guestHeader}>
+                  <span className={styles.guestHeaderText}>
+                    No. of Guests in this stay
+                  </span>
+                  <span className={styles.maxPeopleText}>
+                    (Max {maxGuests} People)
+                  </span>
+                </div>
+                <div className={styles.guestCounters}>
+                  <div className="flex items-center justify-between">
+                    <span className={styles.guestLabel}>Adults</span>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCounterDecrement(adults, setAdults)
+                        }
+                        className="filter-counter-button"
+                      >
+                        <Image
+                          src="/icons/minus.svg"
+                          alt="Decrease"
+                          width={12}
+                          height={2}
+                          unoptimized
+                        />
+                      </button>
+                      <span className={styles.guestValue}>{adults}</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCounterChange(
+                            adults,
+                            setAdults,
+                            adults,
+                            childrenCount,
+                            pets
+                          )
+                        }
+                        className="filter-counter-button"
+                      >
+                        <Image
+                          src="/icons/plus.svg"
+                          alt="Increase"
+                          width={14}
+                          height={14}
+                          unoptimized
+                        />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className={styles.guestLabel}>Children</span>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCounterDecrement(
+                            childrenCount,
+                            setChildrenCount
+                          )
+                        }
+                        className="filter-counter-button"
+                      >
+                        <Image
+                          src="/icons/minus.svg"
+                          alt="Decrease"
+                          width={12}
+                          height={2}
+                          unoptimized
+                        />
+                      </button>
+                      <span className={styles.guestValue}>{childrenCount}</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCounterChange(
+                            childrenCount,
+                            setChildrenCount,
+                            adults,
+                            childrenCount,
+                            pets
+                          )
+                        }
+                        className="filter-counter-button"
+                      >
+                        <Image
+                          src="/icons/plus.svg"
+                          alt="Increase"
+                          width={14}
+                          height={14}
+                          unoptimized
+                        />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className={styles.guestLabel}>Pets</span>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handleCounterDecrement(pets, setPets)}
+                        className="filter-counter-button"
+                      >
+                        <Image
+                          src="/icons/minus.svg"
+                          alt="Decrease"
+                          width={12}
+                          height={2}
+                          unoptimized
+                        />
+                      </button>
+                      <span className={styles.guestValue}>{pets}</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCounterChange(
+                            pets,
+                            setPets,
+                            adults,
+                            childrenCount,
+                            pets
+                          )
+                        }
+                        className="filter-counter-button"
+                      >
+                        <Image
+                          src="/icons/plus.svg"
+                          alt="Increase"
+                          width={14}
+                          height={14}
+                          unoptimized
+                        />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Location Map */}
+              <div>
+                <div className={styles.guestHeader}>
+                  <span className={styles.locationHeaderText}>
+                    Location of {locationName}
+                  </span>
+                </div>
+                <div className={styles.mapContainer}>
+                  <Image
+                    src="/images/green-bg-map.png"
+                    alt="Location Map"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* Available Locations */}
+              <div>
+                <h3 className={styles.availableLocationsTitle}>
+                  {availableLocations.length} Available Locations
+                </h3>
+                <div className={styles.cabinGrid}>
+                  {availableLocations.map((cabin) => {
+                    const isSelected = selectedCabin === cabin;
+                    return (
+                      <button
+                        key={cabin}
+                        type="button"
+                        onClick={() => handleCabinSelect(cabin)}
+                        className={cn(
+                          styles.cabinPill,
+                          isSelected && styles.cabinPillSelected
+                        )}
+                      >
+                        Cabin <br /> {cabin}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer Buttons */}
+          <div className="px-5 pb-4 pt-3 flex justify-between gap-3">
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="filter-clear-button"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleBook}
+              className="filter-apply-button"
+            >
+              <span>Book this cabin</span>
+              <div className="filter-apply-button-icon">
+                <Image
+                  src="/icons/orange-circle-arrow.svg"
+                  alt="Arrow in circle"
+                  width={28}
+                  height={28}
+                  className="w-7 h-7"
+                  unoptimized
+                />
+              </div>
+            </button>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

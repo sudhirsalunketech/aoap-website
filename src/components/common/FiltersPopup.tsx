@@ -54,6 +54,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
   const [beds, setBeds] = useState<number | null>(null);
   const [bathrooms, setBathrooms] = useState<number | null>(null);
   const [amenities, setAmenities] = useState<string[]>([]);
+  const [isApplyHovered, setIsApplyHovered] = useState(false);
 
   const handleStayTypeToggle = (type: string) => {
     setStayTypes((prev) =>
@@ -118,8 +119,8 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto overflow-y-auto p-0 bg-white rounded-[1.875rem] border-0 shadow-lg [&>button]:hidden">
-        <div className="px-5 pb-4">
+      <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg [&>button]:hidden">
+        <div className="">
           {/* Header */}
           <div className="relative flex items-center justify-center py-2.5">
             <h2 className="filter-popup-title">Filters</h2>
@@ -145,12 +146,12 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
               </svg>
             </button>
           </div>
-
-          <div className="space-y-4 pb-2">
+          <hr className="popup-hr" />
+          <div className="space-y-4 min-h-[400px] max-h-[500px] overflow-y-auto px-6 pb-4 scrollbar-hide">
             {/* Type of Stay */}
             <div>
-              <h3 className="filter-section-title">Type of Stay</h3>
-              <div className="flex flex-wrap gap-1.5 mt-1.5">
+              <h3 className="filter-section-title my-4">Type of Stay</h3>
+              <div className="flex flex-wrap gap-3 mt-1.5">
                 {STAY_TYPES.map((type) => {
                   const isSelected = stayTypes.includes(type);
                   return (
@@ -170,15 +171,16 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   );
                 })}
               </div>
+              <hr className="popup-hr my-6" />
             </div>
 
             {/* Price Range */}
             <div>
-              <h3 className="filter-section-title">Price Range</h3>
-              <p className="filter-price-subtitle">
+              <h3 className="filter-section-title mt-4 mt-2">Price Range</h3>
+              <p className="filter-price-subtitle mb-4">
                 Trip price, includes all fees
               </p>
-              <div className="mt-2">
+              <div className="mt-6">
                 <Range
                   values={priceRange}
                   step={STEP}
@@ -188,12 +190,13 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   renderTrack={({ props, children }) => (
                     <div
                       {...props}
-                      className="h-2 w-full rounded-full"
+                      className="w-full rounded-full"
                       style={{
                         ...props.style,
+                        height: "2px",
                         background: getTrackBackground({
                           values: priceRange,
-                          colors: ["#E2E2E2", "#F5A039", "#E2E2E2"],
+                          colors: ["#E2E2E2", "#E48109", "#E2E2E2"],
                           min: MIN_PRICE,
                           max: MAX_PRICE,
                         }),
@@ -205,15 +208,19 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   renderThumb={({ props }) => (
                     <div
                       {...props}
-                      className="h-5 w-5 rounded-full bg-white border-2 border-[#F5A039] shadow-md focus:outline-none focus:ring-2 focus:ring-[#F5A039] focus:ring-offset-2"
+                      className="rounded-full bg-white border border-[#E2E2E2] focus:outline-none focus:ring-2 focus:ring-[#E48109] focus:ring-offset-2"
                       style={{
                         ...props.style,
+                        width: "1.875rem",
+                        height: "1.875rem",
+                        aspectRatio: "1/1",
+                        filter: "drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16))",
                       }}
                     />
                   )}
                 />
-                <div className="flex justify-between mt-3 gap-3">
-                  <div className="flex-1">
+                <div className="flex justify-between mt-6 gap-3">
+                  <div className="w-[140px]">
                     <label className="filter-input-label">Minimum</label>
                     <div className="relative mt-1">
                       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600">
@@ -236,7 +243,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                       />
                     </div>
                   </div>
-                  <div className="flex-1">
+                  <div className="w-[140px]">
                     <label className="filter-input-label">Maximum</label>
                     <div className="relative mt-1">
                       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600">
@@ -261,12 +268,13 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   </div>
                 </div>
               </div>
+              <hr className="popup-hr my-6" />
             </div>
 
             {/* Stay and Beds */}
             <div>
-              <h3 className="filter-section-title">Stay and Beds</h3>
-              <div className="space-y-2.5 mt-1.5">
+              <h3 className="filter-section-title mb-5">Stay and Beds</h3>
+              <div className="space-y-2.5">
                 {[
                   {
                     label: "No. of Bedrooms",
@@ -319,6 +327,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   </div>
                 ))}
               </div>
+              <hr className="popup-hr my-6" />
             </div>
 
             {/* Amenities */}
@@ -354,6 +363,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
               </div>
             </div>
           </div>
+          <hr className="popup-hr mb-4" />
         </div>
 
         {/* Footer Buttons */}
@@ -369,23 +379,20 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
             type="button"
             onClick={handleApply}
             className="filter-apply-button"
+            onMouseEnter={() => setIsApplyHovered(true)}
+            onMouseLeave={() => setIsApplyHovered(false)}
           >
-            Apply
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M7.5 15L12.5 10L7.5 5"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+            <span>Apply</span>
+            <div className="filter-apply-button-icon">
+              <Image
+                src="/icons/orange-circle-arrow.svg"
+                alt="Arrow in circle"
+                width={28}
+                height={28}
+                className="w-7 h-7"
+                unoptimized
               />
-            </svg>
+            </div>
           </button>
         </div>
       </DialogContent>

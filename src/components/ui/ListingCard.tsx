@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import styles from "./styles/ListingCard.module.scss";
 
 type ListingCardProps = {
@@ -73,6 +74,15 @@ export default function ListingCard({
 
   const truncatedDescription = truncateDescription(description);
   const shouldTruncate = description.length > 160;
+
+  // Generate available cabin locations (D1, D2, D3, ..., D10)
+  const availableLocations = Array.from({ length: 10 }, (_, i) => `D${i + 1}`);
+
+  const handleBook = (bookingData: BookingData) => {
+    // Handle booking logic here
+    console.log("Booking data:", bookingData);
+    onBookNow?.();
+  };
 
   return (
     <div
@@ -316,22 +326,29 @@ export default function ListingCard({
                   unoptimized
                 />
               </button>
-              <button
-                className={styles.bookNowButton}
-                onClick={onBookNow}
-                onMouseEnter={() => setIsBookNowHovered(true)}
-                onMouseLeave={() => setIsBookNowHovered(false)}
+              <BookNowPopup
+                title={title}
+                maxGuests={capacity}
+                availableLocations={availableLocations}
+                locationName={title}
+                onBook={handleBook}
               >
-                <span className="mr-2">Book Now</span>
-                <Image
-                  src="/icons/orange-circle-arrow.svg"
-                  alt="Arrow in circle"
-                  width={28}
-                  height={28}
-                  className="w-7 h-7"
-                  unoptimized
-                />
-              </button>
+                <button
+                  className={styles.bookNowButton}
+                  onMouseEnter={() => setIsBookNowHovered(true)}
+                  onMouseLeave={() => setIsBookNowHovered(false)}
+                >
+                  <span className="mr-2">Book Now</span>
+                  <Image
+                    src="/icons/orange-circle-arrow.svg"
+                    alt="Arrow in circle"
+                    width={28}
+                    height={28}
+                    className="w-7 h-7"
+                    unoptimized
+                  />
+                </button>
+              </BookNowPopup>
             </div>
           </div>
         </div>

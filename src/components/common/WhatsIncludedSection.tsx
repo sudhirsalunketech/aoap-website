@@ -41,11 +41,23 @@ export default function WhatsIncludedSection({
       {isExpanded && (
         <div className="whats-included-section__content">
           <div className="whats-included-section__banner">
-            <span className="whats-included-section__star">★</span>
+            <Image
+              src="/icons/four-edge-star.svg"
+              alt="Star"
+              width={14}
+              height={14}
+              className="whats-included-section__star"
+            />
             <span className="whats-included-section__banner-text">
               {t("vipPackageIncludes")}
             </span>
-            <span className="whats-included-section__star">★</span>
+            <Image
+              src="/icons/four-edge-star.svg"
+              alt="Star"
+              width={14}
+              height={14}
+              className="whats-included-section__star"
+            />
           </div>
           <div className="whats-included-section__grid">
             {items.map((item, index) => (
