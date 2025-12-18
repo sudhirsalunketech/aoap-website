@@ -1,0 +1,22 @@
+@use "../../../styles/scss/variables" as *;
+
+.bookingSummaryGuestsSection {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+
+  .bookingSummaryGuestsSectionItem {
+    border-radius: 0.625rem 0.625rem 0 0;
+    border: 1px solid $pale-gray;
+    background: $white;
+  }
+
+  .bookingSummaryGuestsSectionGuestCount {
+    border-radius: 0 0 0.625rem 0.625rem;
+    border: 1px solid $pale-gray;
+    background: $white;
+    border-top: none;
+  }
+}

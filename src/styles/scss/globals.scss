@@ -326,7 +326,7 @@ a {
   }
 
   p {
-    font-size: $font-size-body;
+    // font-size: $font-size-body;
     line-height: $line-height-body;
     font-family: $font-poppins;
     font-weight: $font-weight-regular;
@@ -1387,5 +1387,54 @@ a {
   // Chrome, Safari, Opera
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+.share-cart-text {
+  color: $brand-black;
+  text-align: center;
+  font-family: $font-syne;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  transition: text-decoration 0.2s ease;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.share-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: $brand-orange;
+  padding: 0.5rem;
+
+  img {
+    filter: brightness(0) invert(1); // Makes the SVG white
+  }
+}
+
+.additional-accommodation-required-container {
+  border-radius: 0.625rem;
+  border: 1px solid #f3d88e;
+  background: #fffcce;
+}
+.additional-accommodation-required-text {
+  color: #333;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: normal;
+  text-transform: capitalize;
+
+  span {
+    font-weight: $font-weight-semibold;
   }
 }

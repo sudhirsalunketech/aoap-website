@@ -494,11 +494,8 @@ function AddonsPageContent() {
                     </button>
 
                     {/* Share Cart */}
-                    <div
-                      className="flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors mb-4"
-                      style={{ color: "#F5A039" }}
-                    >
-                      <span>Share this Cart</span>
+                    <div className="flex items-center justify-center gap-2 text-sm cursor-pointer mb-4">
+                      <span className="share-cart-text">Share this Cart</span>
                       <svg
                         width="18"
                         height="18"

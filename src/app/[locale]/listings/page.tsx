@@ -20,6 +20,8 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
+import styles from "./page.module.scss";
+
 type CartItem = {
   id: number;
   title: string;
@@ -372,22 +374,32 @@ function ListingsPageContent() {
                 ) : (
                   <div className="px-4 pb-4">
                     {/* Dates and Guests */}
-                    <div className="flex justify-between items-center mb-4">
-                      <div className="flex flex-col">
-                        <span className="text-sm text-gray-600">
-                          {formattedCheckIn} - {formattedCheckOut}
-                        </span>
-                        <span className="text-sm text-gray-600">
-                          {nights} {nights === 1 ? t("night") : t("nights")}
-                        </span>
+                    <div
+                      className={`${styles.bookingSummaryGuestsSection} flex justify-between items-center mb-4`}
+                    >
+                      <div className="flex flex-col flex-1">
+                        <p
+                          className={`${styles.bookingSummaryGuestsSectionItem} py-1 px-3 flex items-center justify-between`}
+                        >
+                          <span>
+                            <span>{formattedCheckIn}</span>
+                            {" - "}
+                            <span>{formattedCheckOut}</span>
+                          </span>
+                          <span>
+                            {nights} {nights === 1 ? "Night" : "Nights"}
+                          </span>
+                        </p>
+                        <div
+                          className={`${styles.bookingSummaryGuestsSectionGuestCount} text-center py-1 px-2 `}
+                        >
+                          <p className="">
+                            {guestCount === 1
+                              ? t("forGuest", { count: guestCount })
+                              : t("forGuests", { count: guestCount })}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="mb-4">
-                      <span className="text-sm font-medium text-gray-900">
-                        {guestCount === 1
-                          ? t("forGuest", { count: guestCount })
-                          : t("forGuests", { count: guestCount })}
-                      </span>
                     </div>
 
                     {/* Cart Items */}
@@ -484,7 +496,7 @@ function ListingsPageContent() {
 
                     {/* Warning Message */}
                     {remainingGuests > 0 && (
-                      <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg flex items-start gap-2">
+                      <div className="mb-4 p-3 additional-accommodation-required-container flex items-start gap-2">
                         <svg
                           width="20"
                           height="20"
@@ -508,17 +520,16 @@ function ListingsPageContent() {
                             strokeLinejoin="round"
                           />
                         </svg>
-                        <p className="text-sm text-gray-800">
-                          {t("additionalAccommodationRequired", {
-                            count: remainingGuests,
-                          })}
+                        <p className="text-sm text-gray-800 additional-accommodation-required-text">
+                          Additional Accommodation required for&nbsp;
+                          <span>{remainingGuests} Remaining guests.</span>
                         </p>
                       </div>
                     )}
 
                     {/* Checkbox for remaining guests */}
                     {remainingGuests > 0 && (
-                      <div className="mb-4 flex items-center gap-2">
+                      <div className="mb-4 flex items-start gap-2">
                         <input
                           type="checkbox"
                           id="skip-remaining"
@@ -562,43 +573,44 @@ function ListingsPageContent() {
                     </div>
 
                     {/* Proceed to Payment Button */}
-                    <button
-                      className="w-full py-3 px-4 rounded-lg text-white font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90 mb-4"
-                      style={{ backgroundColor: "#F5A039" }}
-                      onClick={() => {
-                        // Navigate to addons page with cart data
-                        const cartParams = new URLSearchParams();
-                        if (checkIn) cartParams.set("checkIn", checkIn);
-                        if (checkOut) cartParams.set("checkOut", checkOut);
-                        router.push(`/addons?${cartParams.toString()}`);
-                      }}
-                    >
-                      <span>{t("proceedToPayment")}</span>
-                      <ArrowCircleRight
-                        width={20}
-                        height={20}
-                        className="text-white"
-                      />
-                    </button>
+                    <div className="flex justify-center justify-center mb-5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          // Navigate to addons page with cart data
+                          const cartParams = new URLSearchParams();
+                          if (checkIn) cartParams.set("checkIn", checkIn);
+                          if (checkOut) cartParams.set("checkOut", checkOut);
+                          router.push(`/addons?${cartParams.toString()}`);
+                        }}
+                        className="filter-apply-button"
+                      >
+                        <span>Proceed to Payment</span>
+                        <div className="filter-apply-button-icon">
+                          <Image
+                            src="/icons/orange-circle-arrow.svg"
+                            alt="Arrow in circle"
+                            width={28}
+                            height={28}
+                            className="w-7 h-7"
+                            unoptimized
+                          />
+                        </div>
+                      </button>
+                    </div>
 
                     {/* Share Cart */}
-                    <div
-                      className="flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors"
-                      style={{ color: "#F5A039" }}
-                    >
-                      <span>{t("shareCart")}</span>
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 18 18"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M13.5 12.06C13.1475 12.06 12.825 12.18 12.5625 12.375L6.6825 8.5275C6.72 8.3475 6.75 8.1675 6.75 7.98C6.75 7.7925 6.72 7.6125 6.6825 7.4325L12.495 3.615C12.7725 3.825 13.1175 3.96 13.5 3.96C14.4975 3.96 15.3 3.1575 15.3 2.16C15.3 1.1625 14.4975 0.36 13.5 0.36C12.5025 0.36 11.7 1.1625 11.7 2.16C11.7 2.3475 11.73 2.5275 11.7675 2.7075L5.955 6.525C5.6775 6.315 5.3325 6.18 4.95 6.18C3.9525 6.18 3.15 6.9825 3.15 7.98C3.15 8.9775 3.9525 9.78 4.95 9.78C5.3325 9.78 5.6775 9.645 5.955 9.435L11.835 13.2825C11.7975 13.455 11.775 13.635 11.775 13.815C11.775 14.7825 12.5325 15.54 13.5 15.54C14.4675 15.54 15.225 14.7825 15.225 13.815C15.225 12.8475 14.4675 12.09 13.5 12.09V12.06Z"
-                          fill="currentColor"
+                    <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
+                      <span className="share-cart-text">{t("shareCart")}</span>
+                      <div className="share-icon-container">
+                        <Image
+                          src="/images/svg/share.svg"
+                          alt="Share Cart"
+                          width={18}
+                          height={18}
+                          className="w-4 h-4"
                         />
-                      </svg>
+                      </div>
                     </div>
                   </div>
                 )}
