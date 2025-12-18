@@ -131,7 +131,7 @@ export default function BookNowPopup({
                 </p>
               </div>
             </div>
-            <div className="space-y-4 min-h-[400px] max-h-[500px] overflow-y-auto px-6 pb-4 scrollbar-hide">
+            <div className="space-y-4 min-h-[400px] max-h-[400px] overflow-y-auto px-6 pb-4 scrollbar-hide">
               {/* Guest Selection */}
               <div>
                 <div className={styles.guestHeader}>
@@ -331,7 +331,7 @@ export default function BookNowPopup({
               onClick={handleBook}
               className="filter-apply-button"
             >
-              <span>Book this Cabin</span>
+              <span>Book this cabin</span>
               <div className="filter-apply-button-icon">
                 <Image
                   src="/icons/orange-circle-arrow.svg"

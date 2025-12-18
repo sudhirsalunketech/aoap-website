@@ -58,12 +58,12 @@ const DialogContent = React.forwardRef<
         <div
           className="absolute bottom-0 left-0 right-0 h-[28px] z-0"
           style={{
-            backgroundImage: "url(/images/svg/popup-edge-bottom.svg)",
-            backgroundSize: "cover",
-            backgroundPosition: "center top",
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            backgroundImage: "url(/images/grunge_white_background.png)",
+            transform: "rotate(180deg)",
+            backgroundSize: "100%",
             backgroundRepeat: "no-repeat",
             bottom: "0px",
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
           }}
         ></div>
       </div>
