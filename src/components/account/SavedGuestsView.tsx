@@ -1,11 +1,13 @@
 "use client";
 
 import {
-  createGuest,
-  deleteManagementGuest,
-  getManagementGuestById,
-  hardDeleteManagementGuest,
-  updateManagementGuest,
+  createGuestContact,
+  deleteGuestContact,
+  getGuestContactById,
+  hardDeleteGuestContact,
+  updateGuestContact,
+  type GuestContact,
+  getGuestContacts,
 } from "@/lib/api/guestsManagement";
 import { getErrorMessage } from "@/lib/utils";
 import { useEffect, useState } from "react";
@@ -36,6 +38,61 @@ const formatPhoneNumber = (phoneCode: string, phoneNumber: string): string => {
   return `${phoneCode} ${phoneNumber}`;
 };
 
+// Helper function to convert MM/DD/YYYY to YYYY-MM-DD (ISO 8601)
+const convertToISODate = (dateString: string): string => {
+  if (!dateString) return "";
+
+  // Trim whitespace
+  const trimmed = dateString.trim();
+
+  // Try to parse MM/DD/YYYY format
+  const parts = trimmed.split("/");
+  if (parts.length === 3) {
+    const month = parts[0].padStart(2, "0");
+    const day = parts[1].padStart(2, "0");
+    const year = parts[2];
+
+    // Validate the date is valid
+    const date = new Date(`${year}-${month}-${day}`);
+    if (!isNaN(date.getTime())) {
+      return `${year}-${month}-${day}`;
+    }
+  }
+
+  // If already in YYYY-MM-DD format, return as-is
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    return trimmed;
+  }
+
+  return ""; // Return empty string if format is invalid
+};
+
+// Helper function to extract guestId from JWT token
+const getGuestIdFromToken = (): string => {
+  const token = localStorage.getItem("token");
+  if (!token) return "2"; // Default fallback
+
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    return payload.sub || "2"; // 'sub' typically contains the user/guest ID
+  } catch {
+    return "2"; // Fallback if token parsing fails
+  }
+};
+
+// Helper function to convert YYYY-MM-DD back to MM/DD/YYYY for display
+const convertFromISODate = (isoDate: string): string => {
+  if (!isoDate) return "";
+
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) {
+    const [, year, month, day] = match;
+    return `${parseInt(month)}/${parseInt(day)}/${year}`;
+  }
+
+  return isoDate;
+};
+
 export default function SavedGuestsView() {
   const [guests, setGuests] = useState<GuestWithId[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -50,34 +107,24 @@ export default function SavedGuestsView() {
       setIsLoading(true);
       setError(null);
 
-      // Fetch guest by ID using the guest management API
-      const guestId = "3";
-      const response = await getManagementGuestById(guestId);
+      // Fetch all guest contacts
+      const response = await getGuestContacts();
 
-      if (response.success && response.data) {
-        const guestData = response.data as {
-          guestId: string;
-          email: string;
-          mobile: string;
-          profile?: {
-            firstName: string;
-            lastName: string;
-            dob: string;
-          } | null;
-        };
+      if (response.statusCode === 200 && response.data) {
+        const mappedGuests: GuestWithId[] = response.data.map(
+          (contact, index) => ({
+            id: contact.guestContactId,
+            srNo: index + 1,
+            fullName:
+              contact.displayName || `${contact.firstName} ${contact.lastName}`,
+            age: contact.dob ? calculateAge(contact.dob) : 0,
+            phoneNumber: contact.mobile || "NA",
+            emailId: contact.email || "NA",
+            dob: contact.dob, // Store the actual date of birth
+          })
+        );
 
-        const mappedGuest: GuestWithId = {
-          id: guestData.guestId,
-          srNo: 1,
-          fullName: guestData.profile
-            ? `${guestData.profile.firstName} ${guestData.profile.lastName}`
-            : "Guest",
-          age: guestData.profile?.dob ? calculateAge(guestData.profile.dob) : 0,
-          phoneNumber: guestData.mobile || "NA",
-          emailId: guestData.email || "NA",
-        };
-
-        setGuests([mappedGuest]);
+        setGuests(mappedGuests);
       }
     } catch (err: unknown) {
       setError(getErrorMessage(err, "Failed to load guests data"));
@@ -87,6 +134,19 @@ export default function SavedGuestsView() {
   };
 
   useEffect(() => {
+    // Extract token from URL query parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const tokenFromUrl = urlParams.get("token");
+
+    if (tokenFromUrl) {
+      // Store token in localStorage
+      localStorage.setItem("token", tokenFromUrl);
+
+      // Optional: Remove token from URL for security
+      const newUrl = window.location.pathname;
+      window.history.replaceState({}, "", newUrl);
+    }
+
     fetchGuestsData();
   }, []);
 
@@ -106,25 +166,44 @@ export default function SavedGuestsView() {
         formData.phoneCode,
         formData.phoneNumber
       );
+
+      const guestOwnerId = getGuestIdFromToken();
+      const isoDate = convertToISODate(formData.dateOfBirth);
+
+      // Debug logging
+      console.log("Original date:", formData.dateOfBirth);
+      console.log("Converted ISO date:", isoDate);
+
+      // Validate date conversion
+      if (!isoDate) {
+        setError("Invalid date format. Please use MM/DD/YYYY format.");
+        setIsSubmitting(false);
+        return;
+      }
+
       const payload = {
+        guestOwnerId,
+        firstName: formData.firstName,
+        lastName: formData.lastName,
         email: formData.emailAddress,
         mobile: mobile === "NA" ? "" : mobile,
-        isRegistered: true,
+        dob: isoDate,
+        displayName: `${formData.firstName} ${formData.lastName}`,
       };
 
-      try {
-        const response = await createGuest(payload);
+      console.log("Payload being sent:", payload);
 
-        if (response.success) {
+      try {
+        const response = await createGuestContact(payload);
+
+        if (response.statusCode === 200 && response.data) {
           const newGuest: GuestWithId = {
-            id:
-              (response.data as { guestId?: string })?.guestId ||
-              Date.now().toString(),
+            id: response.data.guestContactId,
             srNo: guests.length + 1,
-            fullName: `${formData.firstName} ${formData.lastName}`,
-            age: calculateAge(formData.dateOfBirth),
-            phoneNumber: mobile,
-            emailId: formData.emailAddress,
+            fullName: response.data.displayName,
+            age: calculateAge(response.data.dob),
+            phoneNumber: response.data.mobile,
+            emailId: response.data.email,
           };
 
           setGuests([...guests, newGuest]);
@@ -134,9 +213,8 @@ export default function SavedGuestsView() {
           setError(response.message || "Failed to create guest");
         }
       } catch (apiError) {
-        const randomId = `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
         const newGuest: GuestWithId = {
-          id: randomId,
+          id: Date.now().toString(),
           srNo: guests.length + 1,
           fullName: `${formData.firstName} ${formData.lastName}`,
           age: calculateAge(formData.dateOfBirth),
@@ -193,14 +271,18 @@ export default function SavedGuestsView() {
         formData.phoneNumber
       );
       const payload = {
+        firstName: formData.firstName,
+        lastName: formData.lastName,
         email: formData.emailAddress,
         mobile: mobile === "NA" ? "" : mobile,
+        dob: formData.dateOfBirth,
+        displayName: `${formData.firstName} ${formData.lastName}`,
         isActive: true,
       };
 
-      const response = await updateManagementGuest(guestId, payload);
+      const response = await updateGuestContact(guestId, payload);
 
-      if (response.success) {
+      if (response.statusCode === 200) {
         setGuests((prevGuests) =>
           prevGuests.map((guest) =>
             guest.id === guestId
@@ -249,9 +331,9 @@ export default function SavedGuestsView() {
         return;
       }
 
-      const response = await deleteManagementGuest(guest.id);
+      const response = await deleteGuestContact(guest.id);
 
-      if (response.success) {
+      if (response.statusCode === 200) {
         setGuests((prevGuests) =>
           prevGuests
             .filter((g) => g.id !== guest.id)
@@ -281,9 +363,9 @@ export default function SavedGuestsView() {
       setIsLoading(true);
       setError(null);
 
-      const response = await hardDeleteManagementGuest(guestId);
+      const response = await hardDeleteGuestContact(guestId);
 
-      if (response.success) {
+      if (response.statusCode === 200) {
         setGuests((prevGuests) =>
           prevGuests
             .filter((g) => g.id !== guestId)
@@ -430,6 +512,20 @@ export default function SavedGuestsView() {
         isOpen={isModalOpen}
         onClose={handleModalClose}
         onSubmit={handleModalSubmit}
+        initialData={
+          editingGuest
+            ? {
+                firstName: editingGuest.fullName.split(" ")[0] || "",
+                lastName:
+                  editingGuest.fullName.split(" ").slice(1).join(" ") || "",
+                phoneNumber: editingGuest.phoneNumber,
+                dateOfBirth: editingGuest.dob
+                  ? convertFromISODate(editingGuest.dob)
+                  : "",
+                emailAddress: editingGuest.emailId,
+              }
+            : null
+        }
       />
     </>
   );

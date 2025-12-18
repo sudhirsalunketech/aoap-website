@@ -26,6 +26,7 @@ export type Guest = {
   age: number;
   phoneNumber: string;
   emailId: string;
+  dob?: string; // Store actual date of birth for editing
 };
 
 export type UpdateRequest = {

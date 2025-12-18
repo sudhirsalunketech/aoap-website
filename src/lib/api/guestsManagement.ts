@@ -1,127 +1,167 @@
 import axiosAPI from "./axios";
 
 // API Request Types
-export type CreateGuestPayload = {
+export type CreateGuestContactPayload = {
+  guestOwnerId: string;
+  firstName: string;
+  lastName: string;
   email: string;
   mobile: string;
-  isRegistered?: boolean;
+  dob?: string;
+  gender?: "MALE" | "FEMALE" | "OTHER";
+  displayName?: string;
+  linkedGuestId?: number | null;
 };
 
-export type UpdateGuestPayload = {
+export type UpdateGuestContactPayload = {
+  firstName?: string;
+  lastName?: string;
   email?: string;
   mobile?: string;
-  isRegistered?: boolean;
+  dob?: string;
+  gender?: "MALE" | "FEMALE" | "OTHER";
+  displayName?: string;
   isActive?: boolean;
-  isEmailVerified?: boolean;
-  isMobileVerified?: boolean;
-  isPromotionsOptIn?: boolean;
-  isWhatsappOptIn?: boolean;
+  linkedGuestId?: number | null;
 };
 
 // API Response Types
-export type GuestManagementResponse = {
-  success: boolean;
+export type GuestOwner = {
+  guestId: string;
+  email: string;
+  mobile: string;
+};
+
+export type GuestContact = {
+  guestContactId: string;
+  guestOwner: GuestOwner;
+  guestOwnerId: string;
+  linkedGuest: unknown | null;
+  linkedGuestId: string | null;
+  firstName: string;
+  lastName: string;
+  displayName: string;
+  email: string;
+  mobile: string;
+  dob: string;
+  gender: "MALE" | "FEMALE" | "OTHER";
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type GuestContactResponse = {
+  statusCode: number;
   message: string;
-  data?: unknown;
+  data?: GuestContact;
 };
 
-export type GetGuestsResponse = {
-  success: boolean;
+export type GetGuestContactsResponse = {
+  statusCode: number;
   message: string;
-  data: Array<{
-    guestId: string;
-    email: string;
-    mobile: string;
-    isRegistered: boolean;
-    isActive: boolean;
-    profile?: {
-      firstName: string;
-      lastName: string;
-      dob: string;
-    } | null;
-  }>;
-};
-
-export const getManagementGuests = async (): Promise<GetGuestsResponse> => {
-  const response = await axiosAPI.get<GetGuestsResponse>(`/guests`);
-
-  // Axios interceptor unwraps response.data, so response is already GetGuestsResponse
-  return response as unknown as GetGuestsResponse;
-};
-
-export const getManagementGuestById = async (
-  id: string
-): Promise<GuestManagementResponse> => {
-  const response = await axiosAPI.get<GuestManagementResponse>(`/guests/${id}`);
-
-  // Axios interceptor unwraps response.data, so response is already GuestManagementResponse
-  return response as unknown as GuestManagementResponse;
+  data: GuestContact[];
+  total: number;
+  page: number;
+  limit: number;
 };
 
 /**
- * Create a new guest
- * @param payload - The guest data to create
+ * Get all guest contacts for a specific owner
+ * @param ownerId - The guest owner ID to fetch contacts for
+ * @returns Promise resolving to the list of guest contacts
+ */
+export const getGuestContacts = async (
+  ownerId?: string
+): Promise<GetGuestContactsResponse> => {
+  // If ownerId is provided, use it in the path, otherwise get all contacts
+  const url = ownerId ? `/guest-contacts/${ownerId}` : "/guest-contacts";
+
+  const response = await axiosAPI.get<GetGuestContactsResponse>(url);
+
+  // Axios interceptor unwraps response.data, so response is already GetGuestContactsResponse
+  return response as unknown as GetGuestContactsResponse;
+};
+
+/**
+ * Get a single guest contact by ID
+ * @param id - The guest contact ID
+ * @returns Promise resolving to the guest contact
+ */
+export const getGuestContactById = async (
+  id: string
+): Promise<GuestContactResponse> => {
+  const response = await axiosAPI.get<GuestContactResponse>(
+    `/guest-contacts/${id}`
+  );
+
+  // Axios interceptor unwraps response.data, so response is already GuestContactResponse
+  return response as unknown as GuestContactResponse;
+};
+
+/**
+ * Create a new guest contact
+ * @param payload - The guest contact data to create
  * @returns Promise resolving to the response
  */
-export const createGuest = async (
-  payload: CreateGuestPayload
-): Promise<GuestManagementResponse> => {
-  const response = await axiosAPI.post<GuestManagementResponse>(
-    `/guests`,
+export const createGuestContact = async (
+  payload: CreateGuestContactPayload
+): Promise<GuestContactResponse> => {
+  const response = await axiosAPI.post<GuestContactResponse>(
+    `/guest-contacts`,
     payload
   );
 
-  // Axios interceptor unwraps response.data, so response is already GuestManagementResponse
-  return response as unknown as GuestManagementResponse;
+  // Axios interceptor unwraps response.data, so response is already GuestContactResponse
+  return response as unknown as GuestContactResponse;
 };
 
 /**
- * Update an existing guest by ID
- * @param id - The guest ID
- * @param payload - The guest data to update
+ * Update an existing guest contact by ID
+ * @param id - The guest contact ID
+ * @param payload - The guest contact data to update
  * @returns Promise resolving to the response
  */
-export const updateManagementGuest = async (
+export const updateGuestContact = async (
   id: string,
-  payload: UpdateGuestPayload
-): Promise<GuestManagementResponse> => {
-  const response = await axiosAPI.put<GuestManagementResponse>(
-    `/guests/${id}`,
+  payload: UpdateGuestContactPayload
+): Promise<GuestContactResponse> => {
+  const response = await axiosAPI.put<GuestContactResponse>(
+    `/guest-contacts/${id}`,
     payload
   );
 
-  // Axios interceptor unwraps response.data, so response is already GuestManagementResponse
-  return response as unknown as GuestManagementResponse;
+  // Axios interceptor unwraps response.data, so response is already GuestContactResponse
+  return response as unknown as GuestContactResponse;
 };
 
 /**
- * Soft delete a guest by ID
- * @param id - The guest ID
+ * Soft delete a guest contact by ID
+ * @param id - The guest contact ID
  * @returns Promise resolving to the response
  */
-export const deleteManagementGuest = async (
+export const deleteGuestContact = async (
   id: string
-): Promise<GuestManagementResponse> => {
-  const response = await axiosAPI.delete<GuestManagementResponse>(
-    `/guests/${id}`
+): Promise<GuestContactResponse> => {
+  const response = await axiosAPI.delete<GuestContactResponse>(
+    `/guest-contacts/${id}`
   );
 
-  // Axios interceptor unwraps response.data, so response is already GuestManagementResponse
-  return response as unknown as GuestManagementResponse;
+  // Axios interceptor unwraps response.data, so response is already GuestContactResponse
+  return response as unknown as GuestContactResponse;
 };
 
 /**
- * Hard delete a guest by ID
- * @param id - The guest ID
+ * Hard delete a guest contact by ID
+ * @param id - The guest contact ID
  * @returns Promise resolving to the response
  */
-export const hardDeleteManagementGuest = async (
+export const hardDeleteGuestContact = async (
   id: string
-): Promise<GuestManagementResponse> => {
-  const response = await axiosAPI.delete<GuestManagementResponse>(
-    `/guests/${id}/hard`
+): Promise<GuestContactResponse> => {
+  const response = await axiosAPI.delete<GuestContactResponse>(
+    `/guest-contacts/${id}/hard`
   );
 
-  // Axios interceptor unwraps response.data, so response is already GuestManagementResponse
-  return response as unknown as GuestManagementResponse;
+  // Axios interceptor unwraps response.data, so response is already GuestContactResponse
+  return response as unknown as GuestContactResponse;
 };
