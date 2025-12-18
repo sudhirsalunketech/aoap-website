@@ -581,35 +581,7 @@ export default function InvestWithUsPage(): JSX.Element {
           </div>
         </div>
       </section>
-      <br />
-      <br />
-      <br />
-      <br />
-      {/* GREEN TEXTURE BOX WITH TOP/BOTTOM GRUNGE */}
-      <section className="relative w-full overflow-hidden">
-        {/* background green texture */}
-        <div className="absolute inset-0 bg-[#2E4A38]" />
-
-        {/* top grunge border */}
-        <Image
-          src="/images/hero-header-images/top-green-grunge.png"
-          alt="top border"
-          width={1600}
-          height={40}
-          priority
-          className="absolute top-0 left-0 block h-[40px] w-full object-cover z-[5]"
-        />
-
-        {/* bottom grunge border */}
-        <Image
-          src="/images/hero-header-images/bottom-green-grunge.png"
-          alt="bottom border"
-          width={1600}
-          height={45}
-          priority
-          className="absolute bottom-0 left-0 block h-[45px] w-full object-cover z-[5]"
-        />
-      </section>
+      
     </main>
   );
 }
