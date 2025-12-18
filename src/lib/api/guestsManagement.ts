@@ -42,15 +42,20 @@ export type GetGuestsResponse = {
   }>;
 };
 
-/**
- * Fetch all guests from the API
- * @returns Promise resolving to the guests list
- */
-export const getGuests = async (): Promise<GetGuestsResponse> => {
+export const getManagementGuests = async (): Promise<GetGuestsResponse> => {
   const response = await axiosAPI.get<GetGuestsResponse>(`/guests`);
 
   // Axios interceptor unwraps response.data, so response is already GetGuestsResponse
   return response as unknown as GetGuestsResponse;
+};
+
+export const getManagementGuestById = async (
+  id: string
+): Promise<GuestManagementResponse> => {
+  const response = await axiosAPI.get<GuestManagementResponse>(`/guests/${id}`);
+
+  // Axios interceptor unwraps response.data, so response is already GuestManagementResponse
+  return response as unknown as GuestManagementResponse;
 };
 
 /**
@@ -76,7 +81,7 @@ export const createGuest = async (
  * @param payload - The guest data to update
  * @returns Promise resolving to the response
  */
-export const updateGuest = async (
+export const updateManagementGuest = async (
   id: string,
   payload: UpdateGuestPayload
 ): Promise<GuestManagementResponse> => {
@@ -94,7 +99,7 @@ export const updateGuest = async (
  * @param id - The guest ID
  * @returns Promise resolving to the response
  */
-export const deleteGuest = async (
+export const deleteManagementGuest = async (
   id: string
 ): Promise<GuestManagementResponse> => {
   const response = await axiosAPI.delete<GuestManagementResponse>(
@@ -110,7 +115,7 @@ export const deleteGuest = async (
  * @param id - The guest ID
  * @returns Promise resolving to the response
  */
-export const hardDeleteGuest = async (
+export const hardDeleteManagementGuest = async (
   id: string
 ): Promise<GuestManagementResponse> => {
   const response = await axiosAPI.delete<GuestManagementResponse>(

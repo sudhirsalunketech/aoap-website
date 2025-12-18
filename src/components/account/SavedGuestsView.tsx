@@ -1,11 +1,11 @@
 "use client";
 
-import { getGuestById } from "@/lib/api/guests";
 import {
   createGuest,
-  deleteGuest,
-  hardDeleteGuest,
-  updateGuest,
+  deleteManagementGuest,
+  getManagementGuestById,
+  hardDeleteManagementGuest,
+  updateManagementGuest,
 } from "@/lib/api/guestsManagement";
 import { getErrorMessage } from "@/lib/utils";
 import { useEffect, useState } from "react";
@@ -50,23 +50,29 @@ export default function SavedGuestsView() {
       setIsLoading(true);
       setError(null);
 
-      // Temporarily using getGuestById with guest_id 2 (same as YourDetailsView)
-      const guestId = "2";
-      const response = await getGuestById(guestId);
+      // Fetch guest by ID using the guest management API
+      const guestId = "3";
+      const response = await getManagementGuestById(guestId);
 
       if (response.success && response.data) {
-        const guestData = response.data;
-        const profile = guestData.profile;
-        const fullName = profile
-          ? `${profile.firstName} ${profile.lastName}`
-          : "Guest";
-        const age = profile?.dob ? calculateAge(profile.dob) : 0;
+        const guestData = response.data as {
+          guestId: string;
+          email: string;
+          mobile: string;
+          profile?: {
+            firstName: string;
+            lastName: string;
+            dob: string;
+          } | null;
+        };
 
         const mappedGuest: GuestWithId = {
           id: guestData.guestId,
           srNo: 1,
-          fullName: fullName,
-          age: age,
+          fullName: guestData.profile
+            ? `${guestData.profile.firstName} ${guestData.profile.lastName}`
+            : "Guest",
+          age: guestData.profile?.dob ? calculateAge(guestData.profile.dob) : 0,
           phoneNumber: guestData.mobile || "NA",
           emailId: guestData.email || "NA",
         };
@@ -80,10 +86,9 @@ export default function SavedGuestsView() {
     }
   };
 
-  // Fetch guests data when component mounts
   useEffect(() => {
     fetchGuestsData();
-  }, []); // Empty dependency array - fetch once on mount
+  }, []);
 
   const handleCreateGuest = async (formData: {
     firstName: string;
@@ -107,7 +112,6 @@ export default function SavedGuestsView() {
         isRegistered: true,
       };
 
-      // Try to create guest via API
       try {
         const response = await createGuest(payload);
 
@@ -130,7 +134,6 @@ export default function SavedGuestsView() {
           setError(response.message || "Failed to create guest");
         }
       } catch (apiError) {
-        // If API call fails (e.g., 401), create guest locally with random ID
         const randomId = `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
         const newGuest: GuestWithId = {
           id: randomId,
@@ -195,7 +198,7 @@ export default function SavedGuestsView() {
         isActive: true,
       };
 
-      const response = await updateGuest(guestId, payload);
+      const response = await updateManagementGuest(guestId, payload);
 
       if (response.success) {
         setGuests((prevGuests) =>
@@ -246,7 +249,7 @@ export default function SavedGuestsView() {
         return;
       }
 
-      const response = await deleteGuest(guest.id);
+      const response = await deleteManagementGuest(guest.id);
 
       if (response.success) {
         setGuests((prevGuests) =>
@@ -278,7 +281,7 @@ export default function SavedGuestsView() {
       setIsLoading(true);
       setError(null);
 
-      const response = await hardDeleteGuest(guestId);
+      const response = await hardDeleteManagementGuest(guestId);
 
       if (response.success) {
         setGuests((prevGuests) =>
