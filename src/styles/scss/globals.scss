@@ -564,12 +564,7 @@ a {
 .text-sidebar-date {
   color: $white;
   text-align: center;
-  font-family: $font-poppins;
-  // font-size: 0.875rem;
-  font-style: normal;
-  font-weight: $font-weight-semibold;
-  line-height: 1.1875rem; // 135.714%
-  text-transform: uppercase;
+  font-size: 10px;
 }
 
 // Sidebar day text style (from Figma)
@@ -586,11 +581,8 @@ a {
 // Sidebar text style (for weather and navigation items)
 .text-sidebar {
   color: $white;
-  text-align: center;
-  font-family: $font-poppins;
-  font-size: 10px; // 10.5px (0.75 * 14px base) // 0.75rem;
+  font-size: 8px; // 10.5px (0.75 * 14px base) // 0.75rem;
   font-style: normal;
-  font-weight: $font-weight-regular;
   line-height: normal;
 }
 
@@ -600,8 +592,8 @@ a {
   height: 1px; // Minimum visible height (0.0625rem = ~0.875px on 14px base is too thin)
   align-self: stretch;
   min-height: 1px; // Ensure it's at least 1px
-  margin-bottom: 1.25rem;
-  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  margin-top: 0.5rem;
   margin-left: 0.9rem;
   margin-right: 0.9rem;
 }

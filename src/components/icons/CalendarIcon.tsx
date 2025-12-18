@@ -11,8 +11,8 @@ type CalendarIconProps = {
 
 export default function CalendarIcon({
   className = "",
-  width = 26,
-  height = 26,
+  width = 18,
+  height = 18,
   style,
   dark = false,
 }: CalendarIconProps) {
