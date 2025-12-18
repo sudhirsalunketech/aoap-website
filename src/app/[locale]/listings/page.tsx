@@ -405,92 +405,75 @@ function ListingsPageContent() {
                     {/* Cart Items */}
                     <div className="space-y-4 mb-4">
                       {cart.map((item) => (
-                        <div
-                          key={item.id}
-                          className="flex gap-3 p-3 border border-gray-200 rounded-lg"
-                        >
-                          <div className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden">
-                            <Image
-                              src={item.image}
-                              alt={item.title}
-                              fill
-                              className="object-cover"
-                            />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h4 className="text-sm font-semibold text-gray-900 mb-1 truncate">
-                              {item.title}
-                            </h4>
-                            <div className="flex items-center gap-1 mb-2">
+                        <React.Fragment key={item.id}>
+                          <div key={item.id} className={styles.cartItem}>
+                            <div className={styles.cartItemImage}>
                               <Image
-                                src="/icons/groups.svg"
-                                alt={t("capacity")}
-                                width={14}
-                                height={14}
-                                className="w-3.5 h-3.5"
-                                unoptimized
+                                src={item.image}
+                                alt={item.title}
+                                fill
+                                className="object-cover"
                               />
-                              <span className="text-xs text-gray-600">
-                                {item.capacity}
-                              </span>
                             </div>
-                            <div className="flex items-center justify-between">
-                              <span
-                                className="text-sm font-semibold"
-                                style={{ color: "#F5A039" }}
-                              >
-                                $
-                                {item.price.toLocaleString("en-US", {
-                                  minimumFractionDigits: 2,
-                                  maximumFractionDigits: 2,
-                                })}
-                              </span>
-                              <div className="flex items-center gap-2">
-                                <button
-                                  className="p-1 hover:bg-gray-100 rounded transition-colors"
-                                  aria-label={t("edit")}
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 16 16"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M11.3333 2.00001C11.5084 1.82491 11.7163 1.68601 11.9447 1.5913C12.1731 1.49659 12.4173 1.44775 12.6667 1.44775C12.916 1.44775 13.1602 1.49659 13.3886 1.5913C13.617 1.68601 13.8249 1.82491 14 2.00001C14.1751 2.1751 14.314 2.38305 14.4087 2.61143C14.5034 2.83981 14.5522 3.08403 14.5522 3.33334C14.5522 3.58265 14.5034 3.82687 14.4087 4.05525C14.314 4.28363 14.1751 4.49158 14 4.66668L5.00001 13.6667L1.33334 14.6667L2.33334 11L11.3333 2.00001Z"
-                                      stroke="currentColor"
-                                      strokeWidth="1.5"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </button>
-                                <button
-                                  className="p-1 hover:bg-gray-100 rounded transition-colors"
-                                  onClick={() => handleRemoveFromCart(item.id)}
-                                  aria-label={t("delete")}
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 16 16"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M2 4H14M12.6667 4V13.3333C12.6667 13.687 12.5262 14.0261 12.2761 14.2761C12.0261 14.5262 11.687 14.6667 11.3333 14.6667H4.66667C4.31305 14.6667 3.97391 14.5262 3.72386 14.2761C3.47381 14.0261 3.33334 13.687 3.33334 13.3333V4M5.33334 4V2.66667C5.33334 2.31305 5.47381 1.97391 5.72386 1.72386C5.97391 1.47381 6.31305 1.33334 6.66667 1.33334H9.33334C9.68696 1.33334 10.0261 1.47381 10.2761 1.72386C10.5262 1.97391 10.6667 2.31305 10.6667 2.66667V4"
-                                      stroke="currentColor"
-                                      strokeWidth="1.5"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </button>
+                            <div className={styles.cartItemContent}>
+                              <div className={styles.cartItemHeader}>
+                                <h4 className={styles.cartItemTitle}>
+                                  {item.title}
+                                </h4>
+                                <span className={styles.cartItemPrice}>
+                                  $
+                                  {item.price.toLocaleString("en-US", {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2,
+                                  })}
+                                </span>
+                              </div>
+                              <div className={styles.cartItemCapacity}>
+                                <Image
+                                  src="/icons/groups-cart.svg"
+                                  alt={t("capacity")}
+                                  width={20}
+                                  height={20}
+                                  className={styles.cartItemCapacityIcon}
+                                  unoptimized
+                                />
+                                <span className={styles.cartItemCapacityText}>
+                                  {item.capacity}
+                                </span>
                               </div>
                             </div>
                           </div>
-                        </div>
+                          <div className={styles.cartItemActions}>
+                            <button
+                              className={styles.cartItemActionButton}
+                              aria-label={t("edit")}
+                            >
+                              <Image
+                                src="/icons/edit-cart.svg"
+                                alt={t("edit")}
+                                width={16}
+                                height={16}
+                                className={styles.cartItemEditIcon}
+                                unoptimized
+                              />
+                            </button>
+                            <div className={styles.cartItemDivider}></div>
+                            <button
+                              className={styles.cartItemActionButton}
+                              onClick={() => handleRemoveFromCart(item.id)}
+                              aria-label={t("delete")}
+                            >
+                              <Image
+                                src="/icons/delete-cart.svg"
+                                alt={t("delete")}
+                                width={16}
+                                height={16}
+                                className={styles.cartItemDeleteIcon}
+                                unoptimized
+                              />
+                            </button>
+                          </div>
+                        </React.Fragment>
                       ))}
                     </div>
 
