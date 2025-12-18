@@ -94,7 +94,6 @@
 // //   );
 // // }
 
-
 // "use client";
 
 // import React from "react";
@@ -333,7 +332,6 @@
 //   );
 // }
 
-
 "use client";
 
 import React from "react";
@@ -350,240 +348,268 @@ export default function InvestWithUsPage(): JSX.Element {
         description={`Who Want to Keep More of What They Earn\nWe Are Currently In Phase 3 of Investing`}
       />
 
-       <section className="mx-auto mt-[110px] w-[1200px]">
-  <h2 className="mb-[56px] text-center text-[28px] font-semibold leading-[34px] tracking-[-0.2px] text-[#2A2A2A]">
-    Here’s How It Works in 3 Simple Steps
-  </h2>
-<br />
-<br />
-  <div className="flex justify-between gap-[30px]">
+      <section className="mx-auto mt-[110px] w-[1200px]">
+        <h2 className="mb-[56px] text-center text-[28px] font-semibold leading-[34px] tracking-[-0.2px] text-[#2A2A2A]">
+          Here’s How It Works in 3 Simple Steps
+        </h2>
+        <br />
+        <br />
+        <div className="flex justify-between gap-[30px]">
+          {/* STEP 1 */}
+          <div className="relative w-[380px]">
+            <span className="absolute -top-[76px] left-[2px] z-[30] text-[118px] leading-[90px] tracking-[-3px] font-bold text-[#FDE7C8]">
+              1
+            </span>
 
-    {/* STEP 1 */}
-    <div className="relative w-[380px]">
-      <span className="absolute -top-[76px] left-[2px] z-[30] text-[118px] leading-[90px] tracking-[-3px] font-bold text-[#FDE7C8]">
-        1
-      </span>
+            <div className="relative z-[20] h-[34px] w-full">
+              <Image
+                src="/images/invest-with-us-images/top-grunge-border.png"
+                alt=""
+                fill
+                priority
+                className="object-fill"
+              />
+              <span className="absolute left-[70px] top-[49%] -translate-y-[50%] text-[15px] font-semibold tracking-[0.12px] text-[#F59E0B] leading-[18px]">
+                Step 1
+              </span>
+            </div>
 
-      <div className="relative z-[20] h-[34px] w-full">
+            <div className="relative z-[10] h-[316px] rounded-b-[20px] bg-[#FFF1DC] px-[22px] pt-[22px] pb-[30px] flex flex-col">
+              <h3 className="mb-[14px] text-[17px] font-semibold text-[#2A2A2A] leading-[21px] tracking-[0.05px]">
+                Choose Your Cabin
+              </h3>
+
+              <div className="flex gap-[8px] mb-[10px] items-start">
+                <Image
+                  src="/images/invest-with-us-images/annousement-icon.png"
+                  alt=""
+                  width={25.73}
+                  height={26}
+                  className="w-[25.73px] h-[26px] mt-[2px]"
+                  priority
+                />
+                <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
+                  Select from our 3 new build cabin design, we will manage them
+                  and place them in our high-demand off-road adventure resort.
+                </p>
+              </div>
+
+              <div className="flex gap-[8px] items-start flex-1">
+                <Image
+                  src="/images/invest-with-us-images/annousement-icon.png"
+                  alt=""
+                  width={25.73}
+                  height={26}
+                  className="w-[25.73px] h-[26px] mt-[2px]"
+                  priority
+                />
+                <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
+                  You own the cabin outright. No shares. No REITs. Just direct
+                  ownership of a premium, income-producing asset.
+                </p>
+              </div>
+
+              <div className="absolute bottom-0 left-0 h-[32px] w-full">
+                <Image
+                  src="/images/invest-with-us-images/bottom-grunge-border.png"
+                  alt=""
+                  fill
+                  priority
+                  className="object-fill"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* STEP 2 */}
+          <div className="relative w-[380px]">
+            <span className="absolute -top-[76px] left-[2px] z-[30] text-[118px] leading-[90px] tracking-[-3px] font-bold text-[#FDE7C8]">
+              2
+            </span>
+
+            <div className="relative z-[20] h-[34px] w-full">
+              <Image
+                src="/images/invest-with-us-images/top-grunge-border.png"
+                alt=""
+                fill
+                priority
+                className="object-fill"
+              />
+              <span className="absolute left-[70px] top-[49%] -translate-y-[50%] text-[15px] font-semibold tracking-[0.12px] text-[#F59E0B] leading-[18px]">
+                Step 2
+              </span>
+            </div>
+
+            <div className="relative z-[10] h-[316px] rounded-b-[20px] bg-[#FFF1DC] px-[22px] pt-[22px] pb-[30px] flex flex-col">
+              <h3 className="mb-[14px] text-[17px] font-semibold text-[#2A2A2A] leading-[21px] tracking-[0.05px]">
+                Contracting — You Get the Income
+              </h3>
+
+              <div className="flex gap-[8px] mb-[8px] items-start">
+                <Image
+                  src="/images/invest-with-us-images/annousement-icon.png"
+                  alt=""
+                  width={25.73}
+                  height={26}
+                  className="w-[25.73px] h-[26px] mt-[1px]"
+                  priority
+                />
+                <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
+                  We sign a long term management agreement with you to manage
+                  the property for a revenue split and minimum payout.
+                </p>
+              </div>
+
+              <div className="flex gap-[8px] mb-[8px] items-start">
+                <Image
+                  src="/images/invest-with-us-images/annousement-icon.png"
+                  alt=""
+                  width={25.73}
+                  height={26}
+                  className="w-[25.73px] h-[26px] mt-[1px]"
+                  priority
+                />
+                <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
+                  Under our current structure, this includes a contractual
+                  minimum monthly payment of $1,700–$2,400 depending on the
+                  cabin and contract terms.
+                </p>
+              </div>
+
+              <div className="flex gap-[8px] items-start flex-1">
+                <Image
+                  src="/images/invest-with-us-images/annousement-icon.png"
+                  alt=""
+                  width={25.73}
+                  height={26}
+                  className="w-[25.73px] h-[26px] mt-[1px]"
+                  priority
+                />
+                <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
+                  This means you earn predictable monthly income — with none of
+                  the operational headaches.
+                </p>
+              </div>
+
+              <p className="mt-[6px] text-[11px] leading-[15px] tracking-[0.05px] text-[#666666] italic max-w-[300px]">
+                *Minimum income is subject to the terms of the executed
+                agreement. Actual figures depend on final contract selection and
+                investor accreditation verification.
+              </p>
+
+              <div className="absolute bottom-0 left-0 h-[32px] w-full">
+                <Image
+                  src="/images/invest-with-us-images/bottom-grunge-border.png"
+                  alt=""
+                  fill
+                  priority
+                  className="object-fill"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* STEP 3 */}
+          <div className="relative w-[380px]">
+            <span className="absolute -top-[76px] left-[2px] z-[30] text-[118px] leading-[90px] tracking-[-3px] font-bold text-[#FDE7C8]">
+              3
+            </span>
+
+            <div className="relative z-[20] h-[34px] w-full">
+              <Image
+                src="/images/invest-with-us-images/top-grunge-border.png"
+                alt=""
+                fill
+                priority
+                className="object-fill"
+              />
+              <span className="absolute left-[70px] top-[49%] -translate-y-[50%] text-[15px] font-semibold tracking-[0.12px] text-[#F59E0B] leading-[18px]">
+                Step 3
+              </span>
+            </div>
+
+            <div className="relative z-[10] h-[316px] rounded-b-[20px] bg-[#FFF1DC] px-[22px] pt-[22px] pb-[30px] flex flex-col">
+              <h3 className="mb-[14px] text-[17px] font-semibold text-[#2A2A2A] leading-[21px] tracking-[0.05px]">
+                Unlock Tax Advantages
+              </h3>
+
+              <div className="flex gap-[8px] mb-[10px] items-start">
+                <Image
+                  src="/images/invest-with-us-images/annousement-icon.png"
+                  alt=""
+                  width={25.73}
+                  height={26}
+                  className="w-[25.73px] h-[26px] mt-[1px]"
+                  priority
+                />
+                <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
+                  Because our tiny homes are fully movable and placed on
+                  RV-rated utility pedestals — not permanent foundations.
+                </p>
+              </div>
+
+              <div className="flex gap-[8px] items-start flex-1">
+                <Image
+                  src="/images/invest-with-us-images/annousement-icon.png"
+                  alt=""
+                  width={25.73}
+                  height={26}
+                  className="w-[25.73px] h-[26px] mt-[1px]"
+                  priority
+                />
+                <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
+                  When used in a qualifying active business they may be eligible
+                  for 100% bonus depreciation under the Big Beautiful Bill.
+                </p>
+              </div>
+
+              <p className="mt-[6px] text-[11px] leading-[15px] tracking-[0.05px] text-[#666666] italic max-w-[300px]">
+                *Please consult your CPA to determine how your participation and
+                income profile affect deductibility.
+              </p>
+
+              <div className="absolute bottom-0 left-0 h-[32px] w-full">
+                <Image
+                  src="/images/invest-with-us-images/bottom-grunge-border.png"
+                  alt=""
+                  fill
+                  priority
+                  className="object-fill"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <br />
+      <br />
+      <br />
+      <br />
+      {/* GREEN TEXTURE BOX WITH TOP/BOTTOM GRUNGE */}
+      <section className="relative w-full overflow-hidden">
+        {/* background green texture */}
+        <div className="absolute inset-0 bg-[#2E4A38]" />
+
+        {/* top grunge border */}
         <Image
-          src="/images/invest-with-us-images/top-grunge-border.png"
-          alt=""
-          fill
+          src="/images/hero-header-images/top-green-grunge.png"
+          alt="top border"
+          width={1600}
+          height={40}
           priority
-          className="object-fill"
+          className="absolute top-0 left-0 block h-[40px] w-full object-cover z-[5]"
         />
-        <span className="absolute left-[70px] top-[49%] -translate-y-[50%] text-[15px] font-semibold tracking-[0.12px] text-[#F59E0B] leading-[18px]">
-          Step 1
-        </span>
-      </div>
 
-      <div className="relative z-[10] h-[316px] rounded-b-[20px] bg-[#FFF1DC] px-[22px] pt-[22px] pb-[30px] flex flex-col">
-        <h3 className="mb-[14px] text-[17px] font-semibold text-[#2A2A2A] leading-[21px] tracking-[0.05px]">
-          Choose Your Cabin
-        </h3>
-
-        <div className="flex gap-[8px] mb-[10px] items-start">
-          <Image
-            src="/images/invest-with-us-images/annousement-icon.png"
-            alt=""
-            width={25.73}
-            height={26}
-            className="w-[25.73px] h-[26px] mt-[2px]"
-            priority
-          />
-          <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
-            Select from our 3 new build cabin design, we will manage them and place
-            them in our high-demand off-road adventure resort.
-          </p>
-        </div>
-
-        <div className="flex gap-[8px] items-start flex-1">
-          <Image
-            src="/images/invest-with-us-images/annousement-icon.png"
-            alt=""
-            width={25.73}
-            height={26}
-            className="w-[25.73px] h-[26px] mt-[2px]"
-            priority
-          />
-          <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
-            You own the cabin outright. No shares. No REITs. Just direct ownership
-            of a premium, income-producing asset.
-          </p>
-        </div>
-
-        <div className="absolute bottom-0 left-0 h-[32px] w-full">
-          <Image
-            src="/images/invest-with-us-images/bottom-grunge-border.png"
-            alt=""
-            fill
-            priority
-            className="object-fill"
-          />
-        </div>
-      </div>
-    </div>
-
-    {/* STEP 2 */}
-    <div className="relative w-[380px]">
-      <span className="absolute -top-[76px] left-[2px] z-[30] text-[118px] leading-[90px] tracking-[-3px] font-bold text-[#FDE7C8]">
-        2
-      </span>
-
-      <div className="relative z-[20] h-[34px] w-full">
+        {/* bottom grunge border */}
         <Image
-          src="/images/invest-with-us-images/top-grunge-border.png"
-          alt=""
-          fill
+          src="/images/hero-header-images/bottom-green-grunge.png"
+          alt="bottom border"
+          width={1600}
+          height={45}
           priority
-          className="object-fill"
+          className="absolute bottom-0 left-0 block h-[45px] w-full object-cover z-[5]"
         />
-        <span className="absolute left-[70px] top-[49%] -translate-y-[50%] text-[15px] font-semibold tracking-[0.12px] text-[#F59E0B] leading-[18px]">
-          Step 2
-        </span>
-      </div>
-
-      <div className="relative z-[10] h-[316px] rounded-b-[20px] bg-[#FFF1DC] px-[22px] pt-[22px] pb-[30px] flex flex-col">
-        <h3 className="mb-[14px] text-[17px] font-semibold text-[#2A2A2A] leading-[21px] tracking-[0.05px]">
-          Contracting — You Get the Income
-        </h3>
-
-        <div className="flex gap-[8px] mb-[8px] items-start">
-          <Image
-            src="/images/invest-with-us-images/annousement-icon.png"
-            alt=""
-            width={25.73}
-            height={26}
-            className="w-[25.73px] h-[26px] mt-[1px]"
-            priority
-          />
-          <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
-            We sign a long term management agreement with you to manage the
-            property for a revenue split and minimum payout.
-          </p>
-        </div>
-
-        <div className="flex gap-[8px] mb-[8px] items-start">
-          <Image
-            src="/images/invest-with-us-images/annousement-icon.png"
-            alt=""
-            width={25.73}
-            height={26}
-            className="w-[25.73px] h-[26px] mt-[1px]"
-            priority
-          />
-          <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
-            Under our current structure, this includes a contractual minimum
-            monthly payment of $1,700–$2,400 depending on the cabin and contract terms.
-          </p>
-        </div>
-
-        <div className="flex gap-[8px] items-start flex-1">
-          <Image
-            src="/images/invest-with-us-images/annousement-icon.png"
-            alt=""
-            width={25.73}
-            height={26}
-            className="w-[25.73px] h-[26px] mt-[1px]"
-            priority
-          />
-          <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
-            This means you earn predictable monthly income — with none of the
-            operational headaches.
-          </p>
-        </div>
-
-        <p className="mt-[6px] text-[11px] leading-[15px] tracking-[0.05px] text-[#666666] italic max-w-[300px]">
-          *Minimum income is subject to the terms of the executed agreement.
-          Actual figures depend on final contract selection and investor accreditation verification.
-        </p>
-
-        <div className="absolute bottom-0 left-0 h-[32px] w-full">
-          <Image
-            src="/images/invest-with-us-images/bottom-grunge-border.png"
-            alt=""
-            fill
-            priority
-            className="object-fill"
-          />
-        </div>
-      </div>
-    </div>
-
-    {/* STEP 3 */}
-    <div className="relative w-[380px]">
-      <span className="absolute -top-[76px] left-[2px] z-[30] text-[118px] leading-[90px] tracking-[-3px] font-bold text-[#FDE7C8]">
-        3
-      </span>
-
-      <div className="relative z-[20] h-[34px] w-full">
-        <Image
-          src="/images/invest-with-us-images/top-grunge-border.png"
-          alt=""
-          fill
-          priority
-          className="object-fill"
-        />
-        <span className="absolute left-[70px] top-[49%] -translate-y-[50%] text-[15px] font-semibold tracking-[0.12px] text-[#F59E0B] leading-[18px]">
-          Step 3
-        </span>
-      </div>
-
-      <div className="relative z-[10] h-[316px] rounded-b-[20px] bg-[#FFF1DC] px-[22px] pt-[22px] pb-[30px] flex flex-col">
-        <h3 className="mb-[14px] text-[17px] font-semibold text-[#2A2A2A] leading-[21px] tracking-[0.05px]">
-          Unlock Tax Advantages
-        </h3>
-
-        <div className="flex gap-[8px] mb-[10px] items-start">
-          <Image
-            src="/images/invest-with-us-images/annousement-icon.png"
-            alt=""
-            width={25.73}
-            height={26}
-            className="w-[25.73px] h-[26px] mt-[1px]"
-            priority
-          />
-          <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
-            Because our tiny homes are fully movable and placed on RV-rated utility
-            pedestals — not permanent foundations.
-          </p>
-        </div>
-
-        <div className="flex gap-[8px] items-start flex-1">
-          <Image
-            src="/images/invest-with-us-images/annousement-icon.png"
-            alt=""
-            width={25.73}
-            height={26}
-            className="w-[25.73px] h-[26px] mt-[1px]"
-            priority
-          />
-          <p className="text-[13.8px] leading-[20.4px] tracking-[0.12px] text-[#333333] max-w-[292px]">
-            When used in a qualifying active business they may be eligible
-            for 100% bonus depreciation under the Big Beautiful Bill.
-          </p>
-        </div>
-
-        <p className="mt-[6px] text-[11px] leading-[15px] tracking-[0.05px] text-[#666666] italic max-w-[300px]">
-          *Please consult your CPA to determine how your participation and income
-          profile affect deductibility.
-        </p>
-
-        <div className="absolute bottom-0 left-0 h-[32px] w-full">
-          <Image
-            src="/images/invest-with-us-images/bottom-grunge-border.png"
-            alt=""
-            fill
-            priority
-            className="object-fill"
-          />
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
+      </section>
     </main>
   );
 }
