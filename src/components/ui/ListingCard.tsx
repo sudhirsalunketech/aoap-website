@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
+import { ProductPricing } from "@/lib/api/catalogs";
 import styles from "./styles/ListingCard.module.scss";
 
 type ListingCardProps = {
@@ -22,7 +23,10 @@ type ListingCardProps = {
   amenityCount?: number;
   tags?: string[]; // e.g., ["POPULAR", "GUEST'S FAVOURITE"]
   allInclusive?: boolean;
-  onBookNow?: () => void;
+  onBookNow?: (data: {
+    listing: ProductPricing;
+    bookingData: BookingData;
+  }) => void;
 };
 
 export default function ListingCard({
@@ -79,9 +83,25 @@ export default function ListingCard({
   const availableLocations = Array.from({ length: 10 }, (_, i) => `D${i + 1}`);
 
   const handleBook = (bookingData: BookingData) => {
-    // Handle booking logic here
-    console.log("Booking data:", bookingData);
-    onBookNow?.();
+    // Pass listing and booking data to parent
+    const listing: ProductPricing = {
+      id,
+      title,
+      images,
+      rating,
+      reviews,
+      capacity,
+      description,
+      features,
+      price,
+      originalPrice,
+      discount,
+      availability,
+      amenityCount,
+      tags,
+      allInclusive: allInclusive || false,
+    };
+    onBookNow?.({ listing, bookingData });
   };
 
   return (
