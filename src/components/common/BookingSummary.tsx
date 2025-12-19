@@ -12,6 +12,7 @@ import {
 } from "@/store/features/cartSlice";
 import { format, parseISO } from "date-fns";
 import styles from "./styles/BookingSummary.module.scss";
+import PriceBreakdownPopover from "./PriceBreakdownPopover";
 
 type BookingSummaryProps = {
   checkIn?: string | null;
@@ -127,13 +128,19 @@ export default function BookingSummary({
                     <div className={styles.cartItemContent}>
                       <div className={styles.cartItemHeader}>
                         <h4 className={styles.cartItemTitle}>{productName}</h4>
-                        <span className={styles.cartItemPrice}>
-                          $
-                          {totalMinPrice.toLocaleString("en-US", {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </span>
+                        <PriceBreakdownPopover
+                          productName={productName}
+                          item={item}
+                          nights={nights}
+                        >
+                          <span className={styles.cartItemPrice}>
+                            $
+                            {totalMinPrice.toLocaleString("en-US", {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })}
+                          </span>
+                        </PriceBreakdownPopover>
                       </div>
                       <div className={styles.cartItemCapacity}>
                         <Image
