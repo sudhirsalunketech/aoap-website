@@ -10,10 +10,11 @@ import { getErrorMessage } from "@/lib/utils";
 import { UpdateProfileSchema } from "@/schemas/profile";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
 import styles from "./styles/YourDetailsView.module.scss";
+import { COLORS } from "@/constants/colors";
 
 type UpdateProfileFormData = z.infer<typeof UpdateProfileSchema>;
 
@@ -163,84 +164,98 @@ export default function YourDetailsView({
     formState: { errors, isSubmitting },
   } = form;
 
+  // Helper function to update form with mapped data
+  const updateFormWithData = useCallback(
+    (data: ExtendedFormData) => {
+      reset({
+        firstName: data.firstName,
+        lastName: data.lastName,
+        gender: data.gender,
+        dob: data.dob,
+        profilePicUrl: data.profilePicUrl,
+        addressLine1: data.addressLine1,
+        addressLine2: data.addressLine2,
+        city: data.city,
+        state: data.state,
+        country: data.country,
+        postalCode: data.postalCode,
+      });
+    },
+    [reset]
+  );
+
+  // Helper function to build updated form data
+  const buildUpdatedFormData = useCallback(
+    (data: UpdateProfileFormData): ExtendedFormData => ({
+      ...formData,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      gender: data.gender,
+      dob: data.dob,
+      profilePicUrl: data.profilePicUrl || "/images/account/profile.png",
+      addressLine1: data.addressLine1 || "",
+      addressLine2: data.addressLine2 || "",
+      city: data.city || "",
+      state: data.state || "",
+      country: data.country || "",
+      postalCode: data.postalCode || "",
+    }),
+    [formData]
+  );
+
+  // Helper function to load guest profile data
+  const loadGuestProfile = useCallback(
+    async (guestId: string): Promise<ExtendedFormData | null> => {
+      const response = await getGuestById(guestId);
+
+      if (response.success && response.data) {
+        return mapGuestDataToFormData(response.data);
+      }
+
+      return null;
+    },
+    []
+  );
+
   // Fetch guest data when component mounts
   useEffect(() => {
-    const fetchGuestData = async () => {
+    const initializeProfile = async () => {
       try {
         setIsLoading(true);
         setError(null);
 
         const guestId = "2";
-        const response = await getGuestById(guestId);
+        const profileData = await loadGuestProfile(guestId);
 
-        if (response.success && response.data) {
-          const mappedData = mapGuestDataToFormData(response.data);
-
-          setFormData(mappedData);
-          setOriginalData(mappedData); // Store original data for cancel
-
-          // Reset form with fetched data
-          reset({
-            firstName: mappedData.firstName,
-            lastName: mappedData.lastName,
-            gender: mappedData.gender,
-            dob: mappedData.dob,
-            profilePicUrl: mappedData.profilePicUrl,
-            addressLine1: mappedData.addressLine1,
-            addressLine2: mappedData.addressLine2,
-            city: mappedData.city,
-            state: mappedData.state,
-            country: mappedData.country,
-            postalCode: mappedData.postalCode,
-          });
+        if (profileData) {
+          setFormData(profileData);
+          setOriginalData(profileData);
+          updateFormWithData(profileData);
         }
       } catch (err: unknown) {
-        console.error("❌ Error fetching guest data:", err);
         // Don't set error state - allow UI to render with default data
-        // setError(getErrorMessage(err, "Failed to load profile data"));
       } finally {
         setIsLoading(false);
       }
     };
 
-    fetchGuestData();
-  }, []); // Empty dependency array - fetch once on mount
+    initializeProfile();
+  }, [loadGuestProfile, updateFormWithData]);
 
   // Reset image error when profile picture changes
   useEffect(() => {
     setImageError(false);
   }, [formData.profilePicUrl]);
 
-  const onSubmit = async (data: UpdateProfileFormData) => {
-    try {
-      setError(null);
+  const onSubmit = useCallback(
+    async (data: UpdateProfileFormData) => {
+      try {
+        setError(null);
 
-      // Map form data to API payload format (using GuestProfile structure)
-      const payload = {
-        firstName: data.firstName,
-        lastName: data.lastName,
-        gender: data.gender as "MALE" | "FEMALE" | "OTHER",
-        dob: data.dob, // Already in YYYY-MM-DD format
-        profilePicUrl: data.profilePicUrl || "/images/account/profile.png",
-        addressLine1: data.addressLine1 || "",
-        addressLine2: data.addressLine2 || "",
-        city: data.city || "",
-        state: data.state || "",
-        country: data.country || "",
-        postalCode: data.postalCode || "",
-        preferences: formData.preferences || {},
-      };
-
-      // Uses JWT token from localStorage (handled by axios interceptor)
-      const response = await updateGuestProfile(payload);
-
-      if (response.success) {
-        // Update formData and originalData
-        const updatedData: ExtendedFormData = {
-          ...formData,
+        const payload = {
           firstName: data.firstName,
           lastName: data.lastName,
-          gender: data.gender,
+          gender: data.gender as "MALE" | "FEMALE" | "OTHER",
           dob: data.dob,
           profilePicUrl: data.profilePicUrl || "/images/account/profile.png",
           addressLine1: data.addressLine1 || "",
@@ -249,45 +264,53 @@ export default function YourDetailsView({
           state: data.state || "",
           country: data.country || "",
           postalCode: data.postalCode || "",
+          preferences: formData.preferences || {},
         };
-        setFormData(updatedData);
-        setOriginalData(updatedData);
-        setIsEditing(false);
-      } else {
-        setError(response.message || "Failed to save profile");
+
+        const response = await updateGuestProfile(payload);
+
+        if (response.success) {
+          const updatedData = buildUpdatedFormData(data);
+          setFormData(updatedData);
+          setOriginalData(updatedData);
+          setIsEditing(false);
+        } else {
+          setError(response.message || "Failed to save profile");
+        }
+      } catch (err: unknown) {
+        setError(getErrorMessage(err, "Failed to save profile data"));
       }
-    } catch (err: unknown) {
-      console.error("❌ Error saving profile:", err);
-      setError(getErrorMessage(err, "Failed to save profile data"));
-    }
-  };
+    },
+    [formData.preferences, buildUpdatedFormData, setIsEditing]
+  );
 
-  const handleCancel = () => {
-    setFormData(originalData); // Reset to original fetched data
-    reset({
-      firstName: originalData.firstName,
-      lastName: originalData.lastName,
-      gender: originalData.gender,
-      dob: originalData.dob,
-      profilePicUrl: originalData.profilePicUrl,
-      addressLine1: originalData.addressLine1,
-      addressLine2: originalData.addressLine2,
-      city: originalData.city,
-      state: originalData.state,
-      country: originalData.country,
-      postalCode: originalData.postalCode,
-    });
+  const handleCancel = useCallback(() => {
+    setFormData(originalData);
+    updateFormWithData(originalData);
     setIsEditing(false);
-  };
+  }, [originalData, updateFormWithData, setIsEditing]);
 
-  const formatDateOfBirth = (dateString: string) => {
+  const formatDateOfBirth = useCallback((dateString: string) => {
     if (!dateString) return "Not set";
     const date = new Date(dateString);
     const month = date.toLocaleDateString("en-US", { month: "short" });
     const day = date.getDate();
     const year = date.getFullYear();
     return `${month} ${day}, ${year}`;
-  };
+  }, []);
+
+  // Calculate profile image source (must be before conditional returns)
+  const imageConfig = useMemo(() => {
+    const fallbackImage = "/images/account/profile.png";
+    const profilePic = formData.profilePicUrl;
+    const shouldUseFallback =
+      !profilePic || profilePic === fallbackImage || imageError;
+    const imageSrc = shouldUseFallback ? fallbackImage : profilePic;
+    const isExternalUrl =
+      imageSrc.startsWith("http://") || imageSrc.startsWith("https://");
+
+    return { imageSrc, isExternalUrl, shouldUseFallback };
+  }, [formData.profilePicUrl, imageError]);
 
   // Show loading state
   if (isLoading) {
@@ -305,20 +328,11 @@ export default function YourDetailsView({
     return (
       <div className={styles.container}>
         <div className={styles.card}>
-          <p style={{ color: "red" }}>Error: {error}</p>
+          <p style={{ color: COLORS.errorRed }}>Error: {error}</p>
         </div>
       </div>
     );
   }
-
-  // Calculate profile image source before rendering
-  const fallbackImage = "/images/account/profile.png";
-  const profilePic = formData.profilePicUrl;
-  const shouldUseFallback =
-    !profilePic || profilePic === fallbackImage || imageError;
-  const imageSrc = shouldUseFallback ? fallbackImage : profilePic;
-  const isExternalUrl =
-    imageSrc.startsWith("http://") || imageSrc.startsWith("https://");
 
   return (
     <div className={styles.container}>
@@ -338,14 +352,14 @@ export default function YourDetailsView({
         <div className={styles.profileContainer}>
           <div className={styles.profileImage}>
             <Image
-              src={imageSrc}
+              src={imageConfig.imageSrc}
               alt="Profile"
               width={128}
               height={128}
               className="w-full h-full object-cover"
-              unoptimized={isExternalUrl}
+              unoptimized={imageConfig.isExternalUrl}
               onError={() => {
-                if (!shouldUseFallback) {
+                if (!imageConfig.shouldUseFallback) {
                   setImageError(true);
                 }
               }}

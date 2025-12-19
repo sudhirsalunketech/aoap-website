@@ -3,18 +3,21 @@
 import {
   createGuestContact,
   deleteGuestContact,
-  getGuestContactById,
-  hardDeleteGuestContact,
   updateGuestContact,
-  type GuestContact,
   getGuestContacts,
-} from "@/lib/api/guestsManagement";
-import { getErrorMessage } from "@/lib/utils";
-import { useEffect, useState } from "react";
+} from "@/lib/api/guestsContactManagement";
+import {
+  getErrorMessage,
+  convertToISODate,
+  convertFromISODate,
+} from "@/lib/utils";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import type { Guest } from "../../types/account";
 import Table, { type TableColumn } from "../common/Table";
+import CTAButton from "../common/CTAButton";
 import AddGuestModal from "./AddGuestModal";
 import styles from "./styles/SavedGuestsView.module.scss";
+import { COLORS } from "@/constants/colors";
 
 // Extended Guest type with ID for API operations
 type GuestWithId = Guest & {
@@ -38,59 +41,31 @@ const formatPhoneNumber = (phoneCode: string, phoneNumber: string): string => {
   return `${phoneCode} ${phoneNumber}`;
 };
 
-// Helper function to convert MM/DD/YYYY to YYYY-MM-DD (ISO 8601)
-const convertToISODate = (dateString: string): string => {
-  if (!dateString) return "";
-
-  // Trim whitespace
-  const trimmed = dateString.trim();
-
-  // Try to parse MM/DD/YYYY format
-  const parts = trimmed.split("/");
-  if (parts.length === 3) {
-    const month = parts[0].padStart(2, "0");
-    const day = parts[1].padStart(2, "0");
-    const year = parts[2];
-
-    // Validate the date is valid
-    const date = new Date(`${year}-${month}-${day}`);
-    if (!isNaN(date.getTime())) {
-      return `${year}-${month}-${day}`;
-    }
-  }
-
-  // If already in YYYY-MM-DD format, return as-is
-  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-    return trimmed;
-  }
-
-  return ""; // Return empty string if format is invalid
-};
-
 // Helper function to extract guestId from JWT token
 const getGuestIdFromToken = (): string => {
   const token = localStorage.getItem("token");
-  if (!token) return "2"; // Default fallback
+  if (!token) return "2";
 
   try {
     const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload.sub || "2"; // 'sub' typically contains the user/guest ID
+    return payload.sub || "2";
   } catch {
-    return "2"; // Fallback if token parsing fails
+    return "2";
   }
 };
 
-// Helper function to convert YYYY-MM-DD back to MM/DD/YYYY for display
-const convertFromISODate = (isoDate: string): string => {
-  if (!isoDate) return "";
+// Helper function to check if token exists
+const hasValidToken = (): boolean => {
+  return typeof window !== "undefined" && !!localStorage.getItem("token");
+};
 
-  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (match) {
-    const [, year, month, day] = match;
-    return `${parseInt(month)}/${parseInt(day)}/${year}`;
+// Helper function to handle authentication errors
+const handleAuthError = (err: unknown, fallbackMessage: string): string => {
+  const error = err as { response?: { status?: number } };
+  if (error.response?.status === 401) {
+    return "Unauthorized. Please ensure you are logged in and have a valid authentication token.";
   }
-
-  return isoDate;
+  return getErrorMessage(err, fallbackMessage);
 };
 
 export default function SavedGuestsView() {
@@ -170,11 +145,6 @@ export default function SavedGuestsView() {
       const guestOwnerId = getGuestIdFromToken();
       const isoDate = convertToISODate(formData.dateOfBirth);
 
-      // Debug logging
-      console.log("Original date:", formData.dateOfBirth);
-      console.log("Converted ISO date:", isoDate);
-
-      // Validate date conversion
       if (!isoDate) {
         setError("Invalid date format. Please use MM/DD/YYYY format.");
         setIsSubmitting(false);
@@ -190,8 +160,6 @@ export default function SavedGuestsView() {
         dob: isoDate,
         displayName: `${formData.firstName} ${formData.lastName}`,
       };
-
-      console.log("Payload being sent:", payload);
 
       try {
         const response = await createGuestContact(payload);
@@ -227,16 +195,7 @@ export default function SavedGuestsView() {
         setEditingGuest(null);
       }
     } catch (err: unknown) {
-      const error = err as {
-        response?: { status?: number };
-      };
-      if (error.response?.status === 401) {
-        setError(
-          "Unauthorized. Please ensure you are logged in and have a valid authentication token."
-        );
-      } else {
-        setError(getErrorMessage(err, "Failed to create guest"));
-      }
+      setError(handleAuthError(err, "Failed to create guest"));
     } finally {
       setIsSubmitting(false);
     }
@@ -257,10 +216,7 @@ export default function SavedGuestsView() {
       setIsSubmitting(true);
       setError(null);
 
-      // Check if token exists before making API call
-      const token =
-        typeof window !== "undefined" ? localStorage.getItem("token") : null;
-      if (!token) {
+      if (!hasValidToken()) {
         setError("Please log in to update a guest.");
         setIsSubmitting(false);
         return;
@@ -302,16 +258,7 @@ export default function SavedGuestsView() {
         setError(response.message || "Failed to update guest");
       }
     } catch (err: unknown) {
-      const error = err as {
-        response?: { status?: number };
-      };
-      if (error.response?.status === 401) {
-        setError(
-          "Unauthorized. Please ensure you are logged in and have a valid authentication token."
-        );
-      } else {
-        setError(getErrorMessage(err, "Failed to update guest"));
-      }
+      setError(handleAuthError(err, "Failed to update guest"));
     } finally {
       setIsSubmitting(false);
     }
@@ -322,10 +269,7 @@ export default function SavedGuestsView() {
       setIsLoading(true);
       setError(null);
 
-      // Check if token exists before making API call
-      const token =
-        typeof window !== "undefined" ? localStorage.getItem("token") : null;
-      if (!token) {
+      if (!hasValidToken()) {
         setError("Please log in to delete a guest.");
         setIsLoading(false);
         return;
@@ -343,54 +287,22 @@ export default function SavedGuestsView() {
         setError(response.message || "Failed to delete guest");
       }
     } catch (err: unknown) {
-      const error = err as {
-        response?: { status?: number };
-      };
-      if (error.response?.status === 401) {
-        setError(
-          "Unauthorized. Please ensure you are logged in and have a valid authentication token."
-        );
-      } else {
-        setError(getErrorMessage(err, "Failed to delete guest"));
-      }
+      setError(handleAuthError(err, "Failed to delete guest"));
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleHardDelete = async (guestId: string) => {
-    try {
-      setIsLoading(true);
-      setError(null);
-
-      const response = await hardDeleteGuestContact(guestId);
-
-      if (response.statusCode === 200) {
-        setGuests((prevGuests) =>
-          prevGuests
-            .filter((g) => g.id !== guestId)
-            .map((g, index) => ({ ...g, srNo: index + 1 }))
-        );
-      } else {
-        setError(response.message || "Failed to hard delete guest");
-      }
-    } catch (err: unknown) {
-      setError(getErrorMessage(err, "Failed to hard delete guest"));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleEdit = (guest: GuestWithId) => {
+  const handleEdit = useCallback((guest: GuestWithId) => {
     setEditingGuest(guest);
     setIsModalOpen(true);
-  };
+  }, []);
 
-  const handleModalClose = () => {
+  const handleModalClose = useCallback(() => {
     setIsModalOpen(false);
     setEditingGuest(null);
     setError(null);
-  };
+  }, []);
 
   const handleModalSubmit = (formData: {
     firstName: string;
@@ -407,59 +319,62 @@ export default function SavedGuestsView() {
     }
   };
 
-  const columns: TableColumn<GuestWithId>[] = [
-    { key: "srNo", label: "SR. NO." },
-    { key: "fullName", label: "FULL NAME" },
-    { key: "age", label: "AGE" },
-    { key: "phoneNumber", label: "PHONE NUMBER" },
-    { key: "emailId", label: "EMAIL ID" },
-    {
-      key: "actions",
-      label: "ACTIONS",
-      render: (_value: unknown, row: GuestWithId) => (
-        <div className={styles.actionsContainer}>
-          <button
-            className={styles.actionButton}
-            onClick={() => handleEdit(row)}
-            disabled={isLoading || isSubmitting}
-          >
-            <svg
-              className={styles.actionButtonIcon}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+  const columns: TableColumn<GuestWithId>[] = useMemo(
+    () => [
+      { key: "srNo", label: "SR. NO." },
+      { key: "fullName", label: "FULL NAME" },
+      { key: "age", label: "AGE" },
+      { key: "phoneNumber", label: "PHONE NUMBER" },
+      { key: "emailId", label: "EMAIL ID" },
+      {
+        key: "actions",
+        label: "ACTIONS",
+        render: (_value: unknown, row: GuestWithId) => (
+          <div className={styles.actionsContainer}>
+            <button
+              className={styles.actionButton}
+              onClick={() => handleEdit(row)}
+              disabled={isLoading || isSubmitting}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-              />
-            </svg>
-          </button>
-          <button
-            className={styles.actionButton}
-            onClick={() => handleDelete(row)}
-            disabled={isLoading || isSubmitting}
-          >
-            <svg
-              className={styles.actionButtonIcon}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                className={styles.actionButtonIcon}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
+              </svg>
+            </button>
+            <button
+              className={styles.actionButton}
+              onClick={() => handleDelete(row)}
+              disabled={isLoading || isSubmitting}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-              />
-            </svg>
-          </button>
-        </div>
-      ),
-    },
-  ];
+              <svg
+                className={styles.actionButtonIcon}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                />
+              </svg>
+            </button>
+          </div>
+        ),
+      },
+    ],
+    [isLoading, isSubmitting, handleEdit, handleDelete, styles]
+  );
 
   if (isLoading && guests.length === 0) {
     return (
@@ -473,7 +388,7 @@ export default function SavedGuestsView() {
     <>
       <div className={styles.container}>
         {error && (
-          <div style={{ color: "red", marginBottom: "1rem" }}>
+          <div style={{ color: COLORS.errorRed, marginBottom: "1rem" }}>
             Error: {error}
           </div>
         )}
@@ -481,26 +396,32 @@ export default function SavedGuestsView() {
         {/* Header with Add Button */}
         <div className={styles.header}>
           <h3 className={styles.headerTitle}>Guests List</h3>
-          <button
-            className={styles.addButton}
+          <CTAButton
+            text="Add New Guest"
+            bgColor={COLORS.brandOrange}
+            textColor={COLORS.white}
+            iconBackgroundColor={COLORS.white}
+            isMobile={false}
             onClick={() => setIsModalOpen(true)}
-            disabled={isLoading || isSubmitting}
-          >
-            <svg
-              className={styles.addButtonIcon}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
+            icon={
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke={COLORS.brandOrange}
+                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
-            Add New Guest
-          </button>
+              >
+                <path d="M12 4v16m8-8H4" />
+              </svg>
+            }
+            style={{
+              opacity: isLoading || isSubmitting ? 0.6 : 1,
+              pointerEvents: isLoading || isSubmitting ? "none" : "auto",
+            }}
+          />
         </div>
 
         {/* Table */}

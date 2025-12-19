@@ -69,3 +69,53 @@ export const getErrorMessage = (
 
   return error.response?.data?.message || error.message || fallbackMessage;
 };
+
+/**
+ * Convert MM/DD/YYYY to YYYY-MM-DD (ISO 8601) format
+ * @param dateString - Date string in MM/DD/YYYY format or YYYY-MM-DD format
+ * @returns ISO 8601 formatted date string (YYYY-MM-DD) or empty string if invalid
+ */
+export const convertToISODate = (dateString: string): string => {
+  if (!dateString) return "";
+
+  // Trim whitespace
+  const trimmed = dateString.trim();
+
+  // Try to parse MM/DD/YYYY format
+  const parts = trimmed.split("/");
+  if (parts.length === 3) {
+    const month = parts[0].padStart(2, "0");
+    const day = parts[1].padStart(2, "0");
+    const year = parts[2];
+
+    // Validate the date is valid
+    const date = new Date(`${year}-${month}-${day}`);
+    if (!isNaN(date.getTime())) {
+      return `${year}-${month}-${day}`;
+    }
+  }
+
+  // If already in YYYY-MM-DD format, return as-is
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    return trimmed;
+  }
+
+  return ""; // Return empty string if format is invalid
+};
+
+/**
+ * Convert YYYY-MM-DD (ISO 8601) to MM/DD/YYYY format for display
+ * @param isoDate - Date string in YYYY-MM-DD format
+ * @returns Date string in MM/DD/YYYY format or original string if invalid
+ */
+export const convertFromISODate = (isoDate: string): string => {
+  if (!isoDate) return "";
+
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) {
+    const [, year, month, day] = match;
+    return `${parseInt(month)}/${parseInt(day)}/${year}`;
+  }
+
+  return isoDate;
+};

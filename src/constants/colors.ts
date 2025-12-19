@@ -1,0 +1,40 @@
+// Color constants matching SCSS variables
+// These should be kept in sync with src/styles/scss/_variables.scss
+
+export const COLORS = {
+  // Brand colors
+  brandOrange: "#F5A039",
+  brandBlack: "#494745",
+  brandOrange200: "#E48109",
+
+  // Basic colors
+  white: "#FFFFFF",
+  black: "#000000",
+
+  // Gray scale
+  gray900: "#111827",
+  gray700: "#4B5563",
+  gray300: "#D1D5DB",
+  gray200: "#E5E7EB",
+  gray100: "#F3F4F6",
+
+  // Accent colors
+  accent2: "#8C6B57",
+  accentGreen: "#2D4937",
+  accentDark: "#585C60",
+
+  // Light colors
+  lightOrange100: "#FFF5EA",
+  lightOrange200: "#FFEBD2",
+  surfaceBg1: "#FEFFF6",
+  paleGray: "#E2E2E2",
+
+  // Table colors
+  tableHeaderBg: "#F5EBDD",
+
+  // Status/Error colors
+  errorRed: "#DC2626",
+  successGreen: "#16A34A",
+} as const;
+
+export type ColorKey = keyof typeof COLORS;
