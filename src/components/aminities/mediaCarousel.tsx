@@ -123,7 +123,7 @@ export default function MediaCarousel({
           </button>
 
           {/* CAPTION (MOBILE SAFE) */}
-          <p className="absolute bottom-3 md:bottom-30 left-1/2 -translate-x-1/2 text-xs text-white">
+          <p className="absolute bottom-3 md:bottom-15 lg:bottom-20 left-1/2 -translate-x-1/2 text-xs text-white">
             {currentMedia.title || currentMedia.alt}
           </p>
         </div>
