@@ -24,17 +24,6 @@ export default function FiltersDialog({
         pb-[28px]      /* BOTTOM SVG SPACE */
       "
       >
-        {/* TOP DECORATION */}
-        <div className="pointer-events-none absolute top-0 left-0 right-0 h-[28px] z-0">
-          <Image
-            src="/images/svg/popup-edge-top.svg"
-            alt=""
-            fill
-            priority
-            className="object-cover"
-          />
-        </div>
-
         <BaseDialog.Header title="Filters" />
 
         <BaseDialog.Body>
@@ -49,16 +38,6 @@ export default function FiltersDialog({
             </button>
           </div>
         </BaseDialog.Footer>
-
-        {/* BOTTOM DECORATION */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[28px] z-0">
-          <Image
-            src="/images/svg/popup-edge-bottom.svg"
-            alt=""
-            fill
-            className="object-cover"
-          />
-        </div>
       </BaseDialog.Content>
     </BaseDialog>
   );

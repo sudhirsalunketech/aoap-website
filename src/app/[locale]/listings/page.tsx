@@ -20,6 +20,8 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
+import styles from "./page.module.scss";
+
 type CartItem = {
   id: number;
   title: string;
@@ -300,12 +302,12 @@ function ListingsPageContent() {
                     {nights === 1 ? "night" : "nights"}
                   </span>
                 </p>
-                <Checkbox
+                {/* <Checkbox
                   checked={showAllInclusive}
                   onChange={setShowAllInclusive}
                   normalText="Showing with "
                   boldText="All Inclusive Package"
-                />
+                /> */}
               </div>
 
               {/* Listings Container */}
@@ -372,119 +374,112 @@ function ListingsPageContent() {
                 ) : (
                   <div className="px-4 pb-4">
                     {/* Dates and Guests */}
-                    <div className="flex justify-between items-center mb-4">
-                      <div className="flex flex-col">
-                        <span className="text-sm text-gray-600">
-                          {formattedCheckIn} - {formattedCheckOut}
-                        </span>
-                        <span className="text-sm text-gray-600">
-                          {nights} {nights === 1 ? t("night") : t("nights")}
-                        </span>
+                    <div
+                      className={`${styles.bookingSummaryGuestsSection} flex justify-between items-center mb-4`}
+                    >
+                      <div className="flex flex-col flex-1">
+                        <p
+                          className={`${styles.bookingSummaryGuestsSectionItem} py-1 px-3 flex items-center justify-between`}
+                        >
+                          <span>
+                            <span>{formattedCheckIn}</span>
+                            {" - "}
+                            <span>{formattedCheckOut}</span>
+                          </span>
+                          <span>
+                            {nights} {nights === 1 ? "Night" : "Nights"}
+                          </span>
+                        </p>
+                        <div
+                          className={`${styles.bookingSummaryGuestsSectionGuestCount} text-center py-1 px-2 `}
+                        >
+                          <p className="">
+                            {guestCount === 1
+                              ? t("forGuest", { count: guestCount })
+                              : t("forGuests", { count: guestCount })}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="mb-4">
-                      <span className="text-sm font-medium text-gray-900">
-                        {guestCount === 1
-                          ? t("forGuest", { count: guestCount })
-                          : t("forGuests", { count: guestCount })}
-                      </span>
                     </div>
 
                     {/* Cart Items */}
                     <div className="space-y-4 mb-4">
                       {cart.map((item) => (
-                        <div
-                          key={item.id}
-                          className="flex gap-3 p-3 border border-gray-200 rounded-lg"
-                        >
-                          <div className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden">
-                            <Image
-                              src={item.image}
-                              alt={item.title}
-                              fill
-                              className="object-cover"
-                            />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h4 className="text-sm font-semibold text-gray-900 mb-1 truncate">
-                              {item.title}
-                            </h4>
-                            <div className="flex items-center gap-1 mb-2">
+                        <React.Fragment key={item.id}>
+                          <div key={item.id} className={styles.cartItem}>
+                            <div className={styles.cartItemImage}>
                               <Image
-                                src="/icons/groups.svg"
-                                alt={t("capacity")}
-                                width={14}
-                                height={14}
-                                className="w-3.5 h-3.5"
-                                unoptimized
+                                src={item.image}
+                                alt={item.title}
+                                fill
+                                className="object-cover"
                               />
-                              <span className="text-xs text-gray-600">
-                                {item.capacity}
-                              </span>
                             </div>
-                            <div className="flex items-center justify-between">
-                              <span
-                                className="text-sm font-semibold"
-                                style={{ color: "#F5A039" }}
-                              >
-                                $
-                                {item.price.toLocaleString("en-US", {
-                                  minimumFractionDigits: 2,
-                                  maximumFractionDigits: 2,
-                                })}
-                              </span>
-                              <div className="flex items-center gap-2">
-                                <button
-                                  className="p-1 hover:bg-gray-100 rounded transition-colors"
-                                  aria-label={t("edit")}
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 16 16"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M11.3333 2.00001C11.5084 1.82491 11.7163 1.68601 11.9447 1.5913C12.1731 1.49659 12.4173 1.44775 12.6667 1.44775C12.916 1.44775 13.1602 1.49659 13.3886 1.5913C13.617 1.68601 13.8249 1.82491 14 2.00001C14.1751 2.1751 14.314 2.38305 14.4087 2.61143C14.5034 2.83981 14.5522 3.08403 14.5522 3.33334C14.5522 3.58265 14.5034 3.82687 14.4087 4.05525C14.314 4.28363 14.1751 4.49158 14 4.66668L5.00001 13.6667L1.33334 14.6667L2.33334 11L11.3333 2.00001Z"
-                                      stroke="currentColor"
-                                      strokeWidth="1.5"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </button>
-                                <button
-                                  className="p-1 hover:bg-gray-100 rounded transition-colors"
-                                  onClick={() => handleRemoveFromCart(item.id)}
-                                  aria-label={t("delete")}
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 16 16"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M2 4H14M12.6667 4V13.3333C12.6667 13.687 12.5262 14.0261 12.2761 14.2761C12.0261 14.5262 11.687 14.6667 11.3333 14.6667H4.66667C4.31305 14.6667 3.97391 14.5262 3.72386 14.2761C3.47381 14.0261 3.33334 13.687 3.33334 13.3333V4M5.33334 4V2.66667C5.33334 2.31305 5.47381 1.97391 5.72386 1.72386C5.97391 1.47381 6.31305 1.33334 6.66667 1.33334H9.33334C9.68696 1.33334 10.0261 1.47381 10.2761 1.72386C10.5262 1.97391 10.6667 2.31305 10.6667 2.66667V4"
-                                      stroke="currentColor"
-                                      strokeWidth="1.5"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  </svg>
-                                </button>
+                            <div className={styles.cartItemContent}>
+                              <div className={styles.cartItemHeader}>
+                                <h4 className={styles.cartItemTitle}>
+                                  {item.title}
+                                </h4>
+                                <span className={styles.cartItemPrice}>
+                                  $
+                                  {item.price.toLocaleString("en-US", {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2,
+                                  })}
+                                </span>
+                              </div>
+                              <div className={styles.cartItemCapacity}>
+                                <Image
+                                  src="/icons/groups-cart.svg"
+                                  alt={t("capacity")}
+                                  width={20}
+                                  height={20}
+                                  className={styles.cartItemCapacityIcon}
+                                  unoptimized
+                                />
+                                <span className={styles.cartItemCapacityText}>
+                                  {item.capacity}
+                                </span>
                               </div>
                             </div>
                           </div>
-                        </div>
+                          <div className={styles.cartItemActions}>
+                            <button
+                              className={styles.cartItemActionButton}
+                              aria-label={t("edit")}
+                            >
+                              <Image
+                                src="/icons/edit-cart.svg"
+                                alt={t("edit")}
+                                width={16}
+                                height={16}
+                                className={styles.cartItemEditIcon}
+                                unoptimized
+                              />
+                            </button>
+                            <div className={styles.cartItemDivider}></div>
+                            <button
+                              className={styles.cartItemActionButton}
+                              onClick={() => handleRemoveFromCart(item.id)}
+                              aria-label={t("delete")}
+                            >
+                              <Image
+                                src="/icons/delete-cart.svg"
+                                alt={t("delete")}
+                                width={16}
+                                height={16}
+                                className={styles.cartItemDeleteIcon}
+                                unoptimized
+                              />
+                            </button>
+                          </div>
+                        </React.Fragment>
                       ))}
                     </div>
 
                     {/* Warning Message */}
                     {remainingGuests > 0 && (
-                      <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg flex items-start gap-2">
+                      <div className="mb-4 p-3 additional-accommodation-required-container flex items-start gap-2">
                         <svg
                           width="20"
                           height="20"
@@ -508,17 +503,16 @@ function ListingsPageContent() {
                             strokeLinejoin="round"
                           />
                         </svg>
-                        <p className="text-sm text-gray-800">
-                          {t("additionalAccommodationRequired", {
-                            count: remainingGuests,
-                          })}
+                        <p className="text-sm text-gray-800 additional-accommodation-required-text">
+                          Additional Accommodation required for&nbsp;
+                          <span>{remainingGuests} Remaining guests.</span>
                         </p>
                       </div>
                     )}
 
                     {/* Checkbox for remaining guests */}
                     {remainingGuests > 0 && (
-                      <div className="mb-4 flex items-center gap-2">
+                      <div className="mb-4 flex items-start gap-2">
                         <input
                           type="checkbox"
                           id="skip-remaining"
@@ -562,49 +556,52 @@ function ListingsPageContent() {
                     </div>
 
                     {/* Proceed to Payment Button */}
-                    <button
-                      className="w-full py-3 px-4 rounded-lg text-white font-medium flex items-center justify-center gap-2 transition-opacity hover:opacity-90 mb-4"
-                      style={{ backgroundColor: "#F5A039" }}
-                      onClick={() => {
-                        // Navigate to addons page with cart data
-                        const cartParams = new URLSearchParams();
-                        if (checkIn) cartParams.set("checkIn", checkIn);
-                        if (checkOut) cartParams.set("checkOut", checkOut);
-                        router.push(`/addons?${cartParams.toString()}`);
-                      }}
-                    >
-                      <span>{t("proceedToPayment")}</span>
-                      <ArrowCircleRight
-                        width={20}
-                        height={20}
-                        className="text-white"
-                      />
-                    </button>
+                    <div className="flex justify-center justify-center mb-5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          // Navigate to addons page with cart data
+                          const cartParams = new URLSearchParams();
+                          if (checkIn) cartParams.set("checkIn", checkIn);
+                          if (checkOut) cartParams.set("checkOut", checkOut);
+                          router.push(`/addons?${cartParams.toString()}`);
+                        }}
+                        className="filter-apply-button"
+                      >
+                        <span>Proceed to Payment</span>
+                        <div className="filter-apply-button-icon">
+                          <Image
+                            src="/icons/orange-circle-arrow.svg"
+                            alt="Arrow in circle"
+                            width={28}
+                            height={28}
+                            className="w-7 h-7"
+                            unoptimized
+                          />
+                        </div>
+                      </button>
+                    </div>
 
                     {/* Share Cart */}
-                    <div
-                      className="flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors"
-                      style={{ color: "#F5A039" }}
-                    >
-                      <span>{t("shareCart")}</span>
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 18 18"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M13.5 12.06C13.1475 12.06 12.825 12.18 12.5625 12.375L6.6825 8.5275C6.72 8.3475 6.75 8.1675 6.75 7.98C6.75 7.7925 6.72 7.6125 6.6825 7.4325L12.495 3.615C12.7725 3.825 13.1175 3.96 13.5 3.96C14.4975 3.96 15.3 3.1575 15.3 2.16C15.3 1.1625 14.4975 0.36 13.5 0.36C12.5025 0.36 11.7 1.1625 11.7 2.16C11.7 2.3475 11.73 2.5275 11.7675 2.7075L5.955 6.525C5.6775 6.315 5.3325 6.18 4.95 6.18C3.9525 6.18 3.15 6.9825 3.15 7.98C3.15 8.9775 3.9525 9.78 4.95 9.78C5.3325 9.78 5.6775 9.645 5.955 9.435L11.835 13.2825C11.7975 13.455 11.775 13.635 11.775 13.815C11.775 14.7825 12.5325 15.54 13.5 15.54C14.4675 15.54 15.225 14.7825 15.225 13.815C15.225 12.8475 14.4675 12.09 13.5 12.09V12.06Z"
-                          fill="currentColor"
+                    <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
+                      <span className="share-cart-text">{t("shareCart")}</span>
+                      <div className="share-icon-container">
+                        <Image
+                          src="/images/svg/share.svg"
+                          alt="Share Cart"
+                          width={18}
+                          height={18}
+                          className="w-4 h-4"
                         />
-                      </svg>
+                      </div>
                     </div>
                   </div>
                 )}
               </div>
 
-              <WhatsIncludedSection items={whatsIncluded} />
+              {showAllInclusive && (
+                <WhatsIncludedSection items={whatsIncluded} />
+              )}
             </div>
           </div>
         </div>
