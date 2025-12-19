@@ -302,10 +302,10 @@ export default function YourDetailsView({
   // Calculate profile image source (must be before conditional returns)
   const imageConfig = useMemo(() => {
     const fallbackImage = "/images/account/profile.png";
-    const profilePic = formData.profilePicUrl;
+    const profilePicUrl = formData.profilePicUrl;
     const shouldUseFallback =
-      !profilePic || profilePic === fallbackImage || imageError;
-    const imageSrc = shouldUseFallback ? fallbackImage : profilePic;
+      !profilePicUrl || profilePicUrl === fallbackImage || imageError;
+    const imageSrc = shouldUseFallback ? fallbackImage : profilePicUrl;
     const isExternalUrl =
       imageSrc.startsWith("http://") || imageSrc.startsWith("https://");
 

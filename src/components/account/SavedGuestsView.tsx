@@ -13,6 +13,7 @@ import {
 } from "@/lib/utils";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import type { Guest } from "../../types/account";
+import type { ApiError } from "@/types/error";
 import Table, { type TableColumn } from "../common/Table";
 import CTAButton from "../common/CTAButton";
 import AddGuestModal from "./AddGuestModal";
@@ -61,7 +62,7 @@ const hasValidToken = (): boolean => {
 
 // Helper function to handle authentication errors
 const handleAuthError = (err: unknown, fallbackMessage: string): string => {
-  const error = err as { response?: { status?: number } };
+  const error = err as ApiError;
   if (error.response?.status === 401) {
     return "Unauthorized. Please ensure you are logged in and have a valid authentication token.";
   }
