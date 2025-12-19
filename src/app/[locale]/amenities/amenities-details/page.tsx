@@ -54,7 +54,7 @@ const Page = () => {
       <section className="relative pt-2 w-full min-h-screen amenities-details-bg">
         <AccountBreadcrumb />
 
-        <div className="grid md:grid-cols-[1fr_1fr] lg:grid-cols-[2fr_1.2fr] items-start gap-5 w-[90%] mx-auto py-4">
+        <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 w-[90%] mx-auto py-4">
           <div>
             <MediaCarousel
               mediaItems={MEDIA_ITEMS_DATA}
@@ -126,7 +126,7 @@ const Page = () => {
                 <div className="flex flex-wrap md:flex-nowrap items-start gap-4 mt-4">
                   <a
                     href=""
-                    className="bg-[#F4A340] hover:bg-[#4B4B4B] !text-white text-xs lg:text-sm font-medium px-4 py-2 rounded-full flex items-center gap-2 transition-colors duration-300"
+                    className="bg-[#F4A340] hover:bg-[#4B4B4B] !text-white text-xs font-medium px-6 h-[40px] rounded-full flex items-center justify-center gap-2 transition-colors duration-300 min-w-[190px] whitespace-nowrap"
                   >
                     Book your Experience
                     <span className="w-6 h-6 flex items-center justify-center border border-white rounded-full">
@@ -143,11 +143,12 @@ const Page = () => {
                   <div className="flex flex-col items-center">
                     <a
                       href=""
-                      className="border border-black/30 text-black/80 text-xs lg:text-sm font-medium px-8 py-2 rounded-full hover:bg-black/5 transition"
+                      className="border border-black/30 text-black/80 text-xs font-medium px-6 h-[40px] rounded-full hover:bg-black/5 transition flex items-center justify-center min-w-[190px] whitespace-nowrap"
                     >
                       Purchase Day Pass
                     </a>
-                    <p className="text-xs text-black/50 mt-1">
+
+                    <p className="amenities-text-muted italic">
                       Limited Passes Available
                     </p>
                   </div>
@@ -167,7 +168,7 @@ const Page = () => {
                   <h3 className="font-semibold text-lg leading-tight">
                     Age Requirement
                   </h3>
-                  <p className="text-black/70 text-sm mt-1">All ages</p>
+                  <p className="amenities-text-muted">All ages</p>
                 </div>
               </div>
 
@@ -184,9 +185,7 @@ const Page = () => {
                   <h3 className="font-semibold text-lg leading-tight">
                     Hours of Operation
                   </h3>
-                  <p className="text-black/70 text-sm mt-1">
-                    Open from 9 AM to 5 PM
-                  </p>
+                  <p className="amenities-text-muted">Open from 9 AM to 5 PM</p>
                 </div>
               </div>
             </div>
@@ -195,7 +194,7 @@ const Page = () => {
 
         {/* FAQ SECTION */}
         <section className="w-[85%] mx-auto py-14">
-          <div className="text-center mb-10">
+          <div className="md:text-center mb-10">
             <h2 className="text-3xl font-semibold">
               Frequently Asked Questions
             </h2>

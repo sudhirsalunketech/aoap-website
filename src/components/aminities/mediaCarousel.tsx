@@ -34,7 +34,7 @@ const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
       <video
         src={mediaItem.src}
         controls
-        className="w-full h-[450px] object-cover rounded-xl"
+        className="w-full h-full object-cover rounded-xl"
       />
     );
   }
@@ -84,13 +84,14 @@ export default function MediaCarousel({
 
       {/* MAIN IMAGE CARD */}
       <div className="relative w-full max-w-5xl mt-15 md:mt-0">
-        <div className="relative rounded-2xl overflow-hidden w-full lg:h-[450px]">
+        {/* FIXED HEIGHT CONTAINER */}
+        <div className="relative w-full h-[260px] md:h-[380px] lg:h-[450px] rounded-2xl overflow-hidden">
           <MediaContent mediaItem={currentMedia} />
 
           {/* LEFT ARROW */}
           <button
             onClick={goToPrev}
-            className="absolute left-5 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
+            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200 w-5 h-5 rounded-full flex items-center justify-center"
             aria-label="Previous"
           >
             <img
@@ -107,7 +108,7 @@ export default function MediaCarousel({
           {/* RIGHT ARROW */}
           <button
             onClick={goToNext}
-            className="absolute right-5 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
+            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200 w-5 h-5 rounded-full flex items-center justify-center"
             aria-label="Next"
           >
             <img
@@ -120,16 +121,16 @@ export default function MediaCarousel({
               }}
             />
           </button>
+
+          {/* CAPTION (MOBILE SAFE) */}
+          <p className="absolute bottom-3 md:bottom-30 left-1/2 -translate-x-1/2 text-xs text-white">
+            {currentMedia.title || currentMedia.alt}
+          </p>
         </div>
       </div>
 
-      {/* CAPTION */}
-      <p className="absolute bottom-30 text-xs text-white">
-        {currentMedia.title || currentMedia.alt}
-      </p>
-
       {/* THUMBNAILS */}
-      <div className="rounded-xl px-4 py-3 flex gap-3 overflow-x-auto">
+      <div className="rounded-xl px-4 py-2 md:py-3 flex gap-3 overflow-x-auto">
         {mediaItems.map((media, index) => (
           <button
             key={index}
