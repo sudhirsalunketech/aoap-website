@@ -8,7 +8,7 @@ import {
   selectCartItems,
   selectCartTotalPrice,
   selectCartLoading,
-  removeFromCart,
+  deleteCartItemThunk,
 } from "@/store/features/cartSlice";
 import { format, parseISO } from "date-fns";
 import styles from "./styles/BookingSummary.module.scss";
@@ -34,8 +34,8 @@ export default function BookingSummary({
   const totalPrice = useAppSelector(selectCartTotalPrice);
   const loading = useAppSelector(selectCartLoading);
 
-  const handleRemoveFromCart = (id: number) => {
-    dispatch(removeFromCart(id));
+  const handleRemoveFromCart = (cartItemId: string) => {
+    dispatch(deleteCartItemThunk(cartItemId));
   };
 
   // Format dates for display
@@ -47,7 +47,10 @@ export default function BookingSummary({
     : "Tue, Nov 10";
 
   // Calculate remaining guests
-  const totalCapacity = cartItems.reduce((sum, item) => sum + item.capacity, 0);
+  const totalCapacity = cartItems.reduce((sum, item) => {
+    const capacity = (item.guestsCount as number) || 0;
+    return sum + capacity;
+  }, 0);
   const remainingGuests = Math.max(0, guestCount - totalCapacity);
 
   return (
@@ -103,75 +106,83 @@ export default function BookingSummary({
 
           {/* Cart Items */}
           <div className="space-y-4 mb-4">
-            {cartItems.map((item) => (
-              <React.Fragment key={item.id}>
-                <div className={styles.cartItem}>
-                  <div className={styles.cartItemImage}>
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className={styles.cartItemContent}>
-                    <div className={styles.cartItemHeader}>
-                      <h4 className={styles.cartItemTitle}>{item.title}</h4>
-                      <span className={styles.cartItemPrice}>
-                        $
-                        {item.price.toLocaleString("en-US", {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        })}
-                      </span>
-                    </div>
-                    <div className={styles.cartItemCapacity}>
+            {cartItems.map((item) => {
+              const cartItemId = item.cartItemId as string;
+              const productName = item.productName as string;
+              const productImage = item.productImage as string;
+              const totalMinPrice = (item.totalMinPrice as number) || 0;
+              const guestsCount = (item.guestsCount as number) || 0;
+
+              return (
+                <React.Fragment key={cartItemId}>
+                  <div className={styles.cartItem}>
+                    <div className={styles.cartItemImage}>
                       <Image
-                        src="/icons/groups-cart.svg"
-                        alt={t("capacity")}
-                        width={20}
-                        height={20}
-                        className={styles.cartItemCapacityIcon}
+                        src={productImage}
+                        alt={productName}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className={styles.cartItemContent}>
+                      <div className={styles.cartItemHeader}>
+                        <h4 className={styles.cartItemTitle}>{productName}</h4>
+                        <span className={styles.cartItemPrice}>
+                          $
+                          {totalMinPrice.toLocaleString("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </span>
+                      </div>
+                      <div className={styles.cartItemCapacity}>
+                        <Image
+                          src="/icons/groups-cart.svg"
+                          alt={t("capacity")}
+                          width={20}
+                          height={20}
+                          className={styles.cartItemCapacityIcon}
+                          unoptimized
+                        />
+                        <span className={styles.cartItemCapacityText}>
+                          {guestsCount}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={styles.cartItemActions}>
+                    <button
+                      className={styles.cartItemActionButton}
+                      aria-label={t("edit")}
+                    >
+                      <Image
+                        src="/icons/edit-cart.svg"
+                        alt={t("edit")}
+                        width={16}
+                        height={16}
+                        className={styles.cartItemEditIcon}
                         unoptimized
                       />
-                      <span className={styles.cartItemCapacityText}>
-                        {item.capacity}
-                      </span>
-                    </div>
+                    </button>
+                    <div className={styles.cartItemDivider}></div>
+                    <button
+                      className={styles.cartItemActionButton}
+                      onClick={() => handleRemoveFromCart(cartItemId)}
+                      aria-label={t("delete")}
+                    >
+                      <Image
+                        src="/icons/delete-cart.svg"
+                        alt={t("delete")}
+                        width={16}
+                        height={16}
+                        className={styles.cartItemDeleteIcon}
+                        unoptimized
+                      />
+                    </button>
                   </div>
-                </div>
-                <div className={styles.cartItemActions}>
-                  <button
-                    className={styles.cartItemActionButton}
-                    aria-label={t("edit")}
-                  >
-                    <Image
-                      src="/icons/edit-cart.svg"
-                      alt={t("edit")}
-                      width={16}
-                      height={16}
-                      className={styles.cartItemEditIcon}
-                      unoptimized
-                    />
-                  </button>
-                  <div className={styles.cartItemDivider}></div>
-                  <button
-                    className={styles.cartItemActionButton}
-                    onClick={() => handleRemoveFromCart(item.id)}
-                    aria-label={t("delete")}
-                  >
-                    <Image
-                      src="/icons/delete-cart.svg"
-                      alt={t("delete")}
-                      width={16}
-                      height={16}
-                      className={styles.cartItemDeleteIcon}
-                      unoptimized
-                    />
-                  </button>
-                </div>
-              </React.Fragment>
-            ))}
+                </React.Fragment>
+              );
+            })}
           </div>
 
           {/* Warning Message */}
