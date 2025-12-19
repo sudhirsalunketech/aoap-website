@@ -18,6 +18,7 @@ import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
 import NewsletterSection from "@/components/ui/NewsletterSection";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import StickyNavBar from "@/components/ui/StickyNavBar";
+import GuestSelector from "@/components/common/GuestSelector";
 import { useMobile } from "@/hooks/useMobile";
 import { useRouter, Link } from "@/i18n/navigation";
 import { format } from "date-fns";
@@ -45,6 +46,9 @@ export default function AoapHomepageCompressed() {
   const [isScrolledPastGearhead, setIsScrolledPastGearhead] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const gearheadRef = useRef<HTMLDivElement>(null);
+  const [adults, setAdults] = useState(0);
+  const [children, setChildren] = useState(0);
+  const [pets, setPets] = useState(0);
 
   const bookingCTAConfig = useMemo(
     () => ({
@@ -153,13 +157,13 @@ export default function AoapHomepageCompressed() {
 
   // Prefetch listings route when date range is complete for faster navigation
   const prefetchUrl = useMemo(() => {
-    if (dateRange?.from && dateRange?.to) {
+    if (dateRange?.from && dateRange?.to && adults + children + pets > 0) {
       const startDate = format(dateRange.from, "yyyy-MM-dd");
       const endDate = format(dateRange.to, "yyyy-MM-dd");
-      return `/listings?checkIn=${startDate}&checkOut=${endDate}`;
+      return `/listings?checkIn=${startDate}&checkOut=${endDate}&adults=${adults}&children=${children}&pets=${pets}`;
     }
     return null;
-  }, [dateRange]);
+  }, [dateRange, adults, children, pets]);
 
   return (
     <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
@@ -230,35 +234,50 @@ export default function AoapHomepageCompressed() {
                 {!isMobile && <div className="h-10 w-px bg-gray-300 ml-4" />}
 
                 {/* Guests */}
-                <div
-                  className={`flex items-center ${isMobile ? "gap-1.5 px-1" : "gap-3 px-6 py-3"} ${isMobile ? "shrink-0" : "flex-1"}`}
+                <GuestSelector
+                  adults={adults}
+                  childrenCount={children}
+                  pets={pets}
+                  onAdultsChange={setAdults}
+                  onChildrenChange={setChildren}
+                  onPetsChange={setPets}
                 >
-                  <svg
-                    className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 shrink-0`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                  <div
+                    className={`flex items-center ${isMobile ? "gap-1.5 px-1" : "gap-3 px-6 py-3"} ${isMobile ? "shrink-0" : "flex-1"} cursor-pointer`}
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z"
-                    />
-                  </svg>
-                  <div className={`flex ${isMobile ? "flex-col" : "flex-col"}`}>
-                    <span
-                      className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : ""} ${!isMobile ? homepageStyles.guestsLabelDesktop : ""}`}
+                    <svg
+                      className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 shrink-0`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
                     >
-                      No. of Guests
-                    </span>
-                    <span
-                      className={`text-gray-500 ${isMobile ? "text-[9px]" : ""} ${!isMobile ? homepageStyles.guestsValueDesktop : ""}`}
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z"
+                      />
+                    </svg>
+                    <div
+                      className={`flex ${isMobile ? "flex-col" : "flex-col"}`}
                     >
-                      Add Guests
-                    </span>
+                      <span
+                        className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : ""} ${!isMobile ? homepageStyles.guestsLabelDesktop : ""}`}
+                      >
+                        No. of Guests
+                      </span>
+                      <span
+                        className={`text-gray-500 ${isMobile ? "text-[9px]" : ""} ${!isMobile ? homepageStyles.guestsValueDesktop : ""}`}
+                      >
+                        {adults + children + pets === 0
+                          ? "Add Guests"
+                          : adults + children + pets === 1
+                            ? "1 Guest"
+                            : `${adults + children + pets} Guests`}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </GuestSelector>
 
                 {/* CTA */}
                 {!isMobile && (
@@ -279,8 +298,9 @@ export default function AoapHomepageCompressed() {
                     iconBackgroundColor="transparent"
                     iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
                     className={`${isMobile ? "shrink-0" : "mr-2 my-2"} ${isMobile ? homepageStyles.ctaButtonMobile : homepageStyles.ctaButtonDesktop}`}
+                    disabled={adults + children + pets === 0}
                     onClick={() => {
-                      if (prefetchUrl) {
+                      if (prefetchUrl && adults + children + pets > 0) {
                         // Use startTransition for non-blocking navigation
                         startTransition(() => {
                           router.push(prefetchUrl);

@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { format as formatDate, parseISO } from "date-fns";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 type WhiteHeaderProps = {
   checkIn?: string | null;
@@ -52,20 +53,85 @@ export default function WhiteHeader({
   onChildrenChange,
   onPetsChange,
 }: WhiteHeaderProps) {
+  const searchParams = useSearchParams();
+
+  // Read adults, children, pets from URL query parameters
+  const adultsFromUrl = searchParams.get("adults");
+  const childrenFromUrl = searchParams.get("children");
+  const petsFromUrl = searchParams.get("pets");
+
+  // Initialize from URL if available, otherwise use prop or default
+  const initialAdults = adultsFromUrl
+    ? parseInt(adultsFromUrl, 10) || (adultsProp ?? 2)
+    : (adultsProp ?? 2);
+  const initialChildren = childrenFromUrl
+    ? parseInt(childrenFromUrl, 10) || (childrenProp ?? 0)
+    : (childrenProp ?? 0);
+  const initialPets = petsFromUrl
+    ? parseInt(petsFromUrl, 10) || (petsProp ?? 0)
+    : (petsProp ?? 0);
+
   const [isBookingSearchExpanded, setIsBookingSearchExpanded] = useState(false);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
-  const [adults, setAdults] = useState(adultsProp ?? 2);
-  const [children, setChildren] = useState(childrenProp ?? 0);
-  const [pets, setPets] = useState(petsProp ?? 0);
+  const [adults, setAdults] = useState(initialAdults);
+  const [children, setChildren] = useState(initialChildren);
+  const [pets, setPets] = useState(initialPets);
   const headerInitialHeightRef = useRef<number>(0);
   const calendarRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const lastUrlParamsRef = useRef<string>("");
 
-  // Sync with props
+  // Sync with URL parameters or props (without calling callbacks to prevent infinite loops)
   useEffect(() => {
-    if (adultsProp !== undefined) setAdults(adultsProp);
-  }, [adultsProp]);
+    const urlAdults = searchParams.get("adults");
+    const urlChildren = searchParams.get("children");
+    const urlPets = searchParams.get("pets");
+
+    // Create a stable string representation of URL params
+    const currentUrlParams = `${urlAdults || ""}-${urlChildren || ""}-${urlPets || ""}`;
+
+    // Skip if URL params haven't changed
+    if (currentUrlParams === lastUrlParamsRef.current) {
+      return;
+    }
+
+    lastUrlParamsRef.current = currentUrlParams;
+
+    // Only update if URL value is different from current state
+    // Don't call callbacks here to prevent infinite loops
+    if (urlAdults) {
+      const adultsCount = parseInt(urlAdults, 10);
+      if (!isNaN(adultsCount) && adultsCount >= 0 && adultsCount !== adults) {
+        setAdults(adultsCount);
+      }
+    } else if (adultsProp !== undefined && adultsProp !== adults) {
+      setAdults(adultsProp);
+    }
+
+    if (urlChildren) {
+      const childrenCount = parseInt(urlChildren, 10);
+      if (
+        !isNaN(childrenCount) &&
+        childrenCount >= 0 &&
+        childrenCount !== children
+      ) {
+        setChildren(childrenCount);
+      }
+    } else if (childrenProp !== undefined && childrenProp !== children) {
+      setChildren(childrenProp);
+    }
+
+    if (urlPets) {
+      const petsCount = parseInt(urlPets, 10);
+      if (!isNaN(petsCount) && petsCount >= 0 && petsCount !== pets) {
+        setPets(petsCount);
+      }
+    } else if (petsProp !== undefined && petsProp !== pets) {
+      setPets(petsProp);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams.toString(), adultsProp, childrenProp, petsProp]);
 
   useEffect(() => {
     if (childrenProp !== undefined) setChildren(childrenProp);
