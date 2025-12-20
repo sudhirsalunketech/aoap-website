@@ -8,9 +8,8 @@ import { useMobile } from "@/hooks/useMobile";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import Footer from "@/components/ui/Footer";
 import { useTranslations } from "next-intl";
-
-/* ✅ FAQ DATA IMPORT */
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
+import Link from "next/link";
 
 const Page = () => {
   const MEDIA_ITEMS_DATA: Media[] = [
@@ -32,7 +31,7 @@ const Page = () => {
   ];
 
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(true);
-  const [initialMediaIndex, setInitialMediaIndex] = useState<number>(0);
+  const [initialMediaIndex] = useState<number>(0);
   const isMobile = useMobile();
   const t = useTranslations("AmenitiesFaqs");
 
@@ -69,7 +68,7 @@ const Page = () => {
             <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
               <h1 className="text-3xl font-semibold">{t("title")}</h1>
 
-              <p className="text-sm font-medium text-black/70">
+              <p className="resort-pool text-md font-medium text-black/70">
                 Perfect for a refreshing dip after an action-packed day &mdash;
                 it&apos;s part of the experience.
               </p>
@@ -130,7 +129,7 @@ const Page = () => {
                 </p>
 
                 <div className="flex flex-wrap md:flex-nowrap items-start gap-4 mt-4">
-                  <a
+                  <Link
                     href=""
                     className="bg-[#F4A340] hover:bg-[#4B4B4B] !text-white text-xs font-medium px-6 h-[40px] rounded-full flex items-center justify-center gap-2 transition-colors duration-300 min-w-[190px] whitespace-nowrap"
                   >
@@ -144,15 +143,15 @@ const Page = () => {
                         className="w-[7px] h-[7px] brightness-0 invert font-semibold"
                       />
                     </span>
-                  </a>
+                  </Link>
 
                   <div className="flex flex-col items-center">
-                    <a
+                    <Link
                       href=""
                       className="border border-black/30 text-black/80 text-xs font-medium px-6 h-[40px] rounded-full hover:bg-black/5 transition flex items-center justify-center min-w-[190px] whitespace-nowrap"
                     >
                       Purchase Day Pass
-                    </a>
+                    </Link>
 
                     <p className="amenities-text-muted italic">
                       Limited Passes Available
@@ -205,7 +204,7 @@ const Page = () => {
         {/* FAQ SECTION */}
         <section className="w-[85%] mx-auto py-14">
           <div className="md:text-center mb-10">
-            <h2 className="text-3xl font-semibold">
+            <h2 className="text-3xl font-semibold resort-pool">
               Frequently Asked Questions
             </h2>
             <p className="text-black/70 mt-2">
