@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, useEffect } from "react";
 
 interface AddGuestModalProps {
   isOpen: boolean;
@@ -13,12 +13,20 @@ interface AddGuestModalProps {
     dateOfBirth: string;
     emailAddress: string;
   }) => void;
+  initialData?: {
+    firstName: string;
+    lastName: string;
+    phoneNumber: string;
+    dateOfBirth: string;
+    emailAddress: string;
+  } | null;
 }
 
 export default function AddGuestModal({
   isOpen,
   onClose,
   onSubmit,
+  initialData,
 }: AddGuestModalProps) {
   const [formData, setFormData] = useState({
     firstName: "",
@@ -28,6 +36,35 @@ export default function AddGuestModal({
     dateOfBirth: "",
     emailAddress: "",
   });
+
+  // Auto-populate form when editing
+  useEffect(() => {
+    if (initialData) {
+      // Parse phone number to extract code and number
+      const phoneMatch = initialData.phoneNumber.match(/^(\+\d+)\s*(.+)$/);
+      const phoneCode = phoneMatch ? phoneMatch[1] : "+1";
+      const phoneNumber = phoneMatch ? phoneMatch[2] : initialData.phoneNumber;
+
+      setFormData({
+        firstName: initialData.firstName,
+        lastName: initialData.lastName,
+        phoneCode,
+        phoneNumber,
+        dateOfBirth: initialData.dateOfBirth,
+        emailAddress: initialData.emailAddress,
+      });
+    } else {
+      // Reset form when adding new guest
+      setFormData({
+        firstName: "",
+        lastName: "",
+        phoneCode: "+1",
+        phoneNumber: "",
+        dateOfBirth: "",
+        emailAddress: "",
+      });
+    }
+  }, [initialData, isOpen]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
