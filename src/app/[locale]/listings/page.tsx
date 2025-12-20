@@ -304,12 +304,12 @@ function ListingsPageContent() {
                     {nights === 1 ? "night" : "nights"}
                   </span>
                 </p>
-                {/* <Checkbox
+                <Checkbox
                   checked={showAllInclusive}
                   onChange={setShowAllInclusive}
                   normalText="Showing with "
                   boldText="All Inclusive Package"
-                /> */}
+                />
               </div>
 
               {/* Listings Container */}

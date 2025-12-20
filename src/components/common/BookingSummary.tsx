@@ -3,6 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useRouter } from "@/i18n/navigation";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import {
   selectCartItems,
@@ -31,12 +32,22 @@ export default function BookingSummary({
 }: BookingSummaryProps) {
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const cartItems = useAppSelector(selectCartItems);
   const totalPrice = useAppSelector(selectCartTotalPrice);
   const loading = useAppSelector(selectCartLoading);
 
   const handleRemoveFromCart = (cartItemId: string) => {
     dispatch(deleteCartItemThunk(cartItemId));
+  };
+
+  const handleProceedToPayment = () => {
+    router.push(`/checkout-page`);
+    // if (onProceedToPayment) {
+    //   onProceedToPayment();
+    // } else {
+
+    // }
   };
 
   // Format dates for display
@@ -269,27 +280,25 @@ export default function BookingSummary({
           </div>
 
           {/* Proceed to Payment Button */}
-          {onProceedToPayment && (
-            <div className="flex justify-center mb-5">
-              <button
-                type="button"
-                onClick={onProceedToPayment}
-                className="filter-apply-button"
-              >
-                <span>Proceed to Payment</span>
-                <div className="filter-apply-button-icon">
-                  <Image
-                    src="/icons/orange-circle-arrow.svg"
-                    alt="Arrow in circle"
-                    width={28}
-                    height={28}
-                    className="w-7 h-7"
-                    unoptimized
-                  />
-                </div>
-              </button>
-            </div>
-          )}
+          <div className="flex justify-center mb-5">
+            <button
+              type="button"
+              onClick={handleProceedToPayment}
+              className="filter-apply-button"
+            >
+              <span>Proceed to Payment</span>
+              <div className="filter-apply-button-icon">
+                <Image
+                  src="/icons/orange-circle-arrow.svg"
+                  alt="Arrow in circle"
+                  width={28}
+                  height={28}
+                  className="w-7 h-7"
+                  unoptimized
+                />
+              </div>
+            </button>
+          </div>
 
           {/* Share Cart */}
           <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">

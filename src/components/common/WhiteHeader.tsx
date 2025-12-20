@@ -24,6 +24,7 @@ import { format as formatDate, parseISO } from "date-fns";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Link } from "@/i18n/navigation";
 
 type WhiteHeaderProps = {
   checkIn?: string | null;
@@ -304,7 +305,9 @@ export default function WhiteHeader({
     >
       <div className="flex items-start gap-6 justify-between w-full">
         <div className="flex items-start">
-          <Logo variant="dark" width={115} height={53} className="mr-16" />
+          <Link href="/" aria-label="Go to homepage">
+            <Logo variant="dark" width={115} height={53} className="mr-16" />
+          </Link>
           <div className="flex flex-col mt-3">
             <nav
               className={cn(
