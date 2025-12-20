@@ -9,9 +9,7 @@ export default function AOAPHero() {
   return (
     <>
       <HeroHeader />
-      {/* ========================================================= */}
-      {/* ======================= HERO SECTION =================== */}
-      {/* ========================================================= */}
+     
 
       <section className="relative w-full h-[1080px] overflow-hidden">
         {/* ================= MAIN BACKGROUND IMAGE ================= */}
