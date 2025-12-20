@@ -1,3 +1,5 @@
+"use client";
+
 import { Play, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -45,8 +47,8 @@ const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
       src={mediaItem.src}
       alt={mediaItem.alt}
       className="w-full h-full object-cover rounded-xl"
-      width="900"
-      height="800"
+      width={900}
+      height={800}
     />
   );
 };
@@ -60,14 +62,16 @@ export default function MediaCarousel({
 }: MediaCarouselLightboxProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);
 
+  // ✅ FIX: isOpen dependency removed (embedded mode issue)
   useEffect(() => {
     setCurrentIndex(initialIndex);
-  }, [initialIndex, isOpen]);
+  }, [initialIndex]);
 
   if (!isEmbedded && !isOpen) return null;
   if (!mediaItems.length) return null;
 
   const goToNext = () => setCurrentIndex((i) => (i + 1) % mediaItems.length);
+
   const goToPrev = () =>
     setCurrentIndex((i) => (i - 1 + mediaItems.length) % mediaItems.length);
 
@@ -85,24 +89,21 @@ export default function MediaCarousel({
         </button>
       )}
 
-      {/* MAIN IMAGE CARD */}
+      {/* MAIN IMAGE */}
       <div className="relative w-full max-w-5xl mt-15 md:mt-0">
-        {/* FIXED HEIGHT CONTAINER */}
         <div className="relative w-full h-[260px] md:h-[380px] lg:h-[450px] rounded-2xl overflow-hidden">
           <MediaContent mediaItem={currentMedia} />
 
-          {/* LEFT ARROW */}
+          {/* PREV */}
           <button
             onClick={goToPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200 w-5 h-5 rounded-full flex items-center justify-center"
-            aria-label="Previous"
+            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
           >
             <Image
               src="/icons/back-arrow.svg"
               alt="Previous"
-              className="w-3 h-3"
-              width="100"
-              height="100"
+              width={12}
+              height={12}
               style={{
                 filter:
                   "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
@@ -110,29 +111,18 @@ export default function MediaCarousel({
             />
           </button>
 
-          {/* RIGHT ARROW */}
+          {/* NEXT */}
           <button
             onClick={goToNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200 w-5 h-5 rounded-full flex items-center justify-center"
-            aria-label="Next"
+            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
           >
             <Image
               src="/icons/arrow-forward.svg"
               alt="Next"
-              className="w-3 h-3"
-              width="5"
-              height="5"
-              style={{
-                filter:
-                  "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
-              }}
+              width={12}
+              height={12}
             />
           </button>
-
-          {/* CAPTION (MOBILE SAFE) */}
-          <p className="absolute bottom-3 md:bottom-15 lg:bottom-20 left-1/2 -translate-x-1/2 text-xs text-white">
-            {currentMedia.title || currentMedia.alt}
-          </p>
         </div>
       </div>
 
@@ -145,15 +135,15 @@ export default function MediaCarousel({
             className={`relative w-16 h-12 rounded-md overflow-hidden border-2 shrink-0 ${
               index === currentIndex
                 ? "border-orange-500"
-                : "border-transparent opacity-70 hover:opacity-100"
+                : "border-transparent opacity-70"
             }`}
           >
             <Image
               src={media.thumbnailSrc || media.src}
               alt={media.alt}
               className="w-full h-full object-cover"
-              width="500"
-              height="400"
+              width={160}
+              height={120}
             />
 
             {media.type === "video" && (

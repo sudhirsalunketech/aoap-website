@@ -23,7 +23,7 @@ const AmenitiesSidebar: React.FC<AmenitiesSidebarProps> = ({
     <aside className="relative w-full h-[450px] md:w-[280px] md:h-[450px] md:sticky md:top-10 bg-white overflow-hidden">
       {/* Background Image */}
       <Image
-        src="/images/aminities/sidebar-bg.png"
+        src="/images/amenities/sidebar-bg.png"
         alt="Sidebar Background"
         fill
         className="object-contain z-0"

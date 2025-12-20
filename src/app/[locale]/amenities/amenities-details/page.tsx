@@ -14,7 +14,7 @@ import Link from "next/link";
 const Page = () => {
   const MEDIA_ITEMS_DATA: Media[] = [
     {
-      src: "/images/aminities/resort-pool.png",
+      src: "/images/amenities/resort-pool.png",
       type: "image",
       alt: "Resort Pool",
     },
@@ -85,11 +85,11 @@ const Page = () => {
               <div>
                 <div className="flex items-center gap-2">
                   <Image
-                    src="/images/aminities/check-orange.png"
+                    src="/images/amenities/check-orange.png"
                     alt="check"
                     className="w-10 h-10"
-                    width="10"
-                    height="10"
+                    width="50"
+                    height="50"
                   />
                   <span className="font-medium text-sm">
                     Family pool/Toddler Pool
@@ -98,11 +98,11 @@ const Page = () => {
 
                 <div className="flex items-center gap-2">
                   <Image
-                    src="/images/aminities/check-orange.png"
+                    src="/images/amenities/check-orange.png"
                     alt="check"
                     className="w-10 h-10"
-                    width="10"
-                    height="10"
+                    width="50"
+                    height="50"
                   />
                   <span className="font-medium text-sm">Lazy River</span>
                 </div>
