@@ -64,21 +64,17 @@ export default function HeroHeader({
         />
       </div>
 
-      {/* ================= HERO ================= */}
+      {/* HERO SECTION */}
       <section className="relative mb-[220px] md:mb-[180px] h-[65vh] min-h-[480px] w-full pt-[90px] md:h-[90vh]">
-        {/* Dynamic background image */}
+        {/* Background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${bgImage})` }}
-          aria-hidden
-></div>
-          <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${bgImage})` }} >
+        >
           <div className="absolute inset-0 bg-black/30" />
         </div>
 
-
+        {/* Content */}
         <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[92%] max-w-[900px] -translate-x-1/2">
           <Image
             src="/images/hero-header-images/top-grunge-border.png"
@@ -93,8 +89,8 @@ export default function HeroHeader({
             <div className="relative mx-auto mb-3 w-fit">
               <Image
                 src="/images/hero-header-images/vector.png"
-                alt="Brush"
-                width={660}
+                alt="brush stroke"
+                width={330}
                 height={120}
                 className="w-[260px] sm:w-[300px] md:w-[330px] object-contain"
               />

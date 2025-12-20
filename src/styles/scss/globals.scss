@@ -1501,3 +1501,20 @@ a {
 .animate-pulse-soft {
   animation: pulse-soft 2.5s ease-out infinite;
 }
+// news listing read more link
+.read-more-link {
+  .arrow-rotate {
+    display: inline-block;
+    transition: transform 0.7s ease-in-out;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+  }
+
+  &:hover .arrow-rotate {
+    transform: rotateY(360deg);
+  }
+}
+
+.border-circular-pill {
+  border-radius: 0.875rem;
+}
