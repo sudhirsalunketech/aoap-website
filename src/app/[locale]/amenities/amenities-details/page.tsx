@@ -2,7 +2,7 @@
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import React, { useState } from "react";
 import Image from "next/image";
-import MediaCarousel, { Media } from "@/components/aminities/mediaCarousel";
+import MediaCarousel, { Media } from "@/components/amenities/mediaCarousel";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
@@ -85,10 +85,12 @@ const Page = () => {
 
               <div>
                 <div className="flex items-center gap-2">
-                  <img
+                  <Image
                     src="/images/aminities/check-orange.png"
                     alt="check"
                     className="w-10 h-10"
+                    width="10"
+                    height="10"
                   />
                   <span className="font-medium text-sm">
                     Family pool/Toddler Pool
@@ -96,10 +98,12 @@ const Page = () => {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <img
+                  <Image
                     src="/images/aminities/check-orange.png"
                     alt="check"
                     className="w-10 h-10"
+                    width="10"
+                    height="10"
                   />
                   <span className="font-medium text-sm">Lazy River</span>
                 </div>
@@ -109,10 +113,12 @@ const Page = () => {
 
               <div className="flex flex-col gap-1">
                 <h3 className="font-semibold flex items-center gap-2 text-base">
-                  <img
+                  <Image
                     src="/icons/arrow-orange.svg"
                     alt="arrow"
                     className="w-4 h-4"
+                    width="10"
+                    height="10"
                   />
                   Included with your stay
                 </h3>
@@ -158,10 +164,12 @@ const Page = () => {
               <div className="border-t border-black/10 my-2"></div>
 
               <div className="flex items-start gap-3">
-                <img
+                <Image
                   src="/icons/arrow-orange.svg"
                   alt="arrow"
                   className="w-4 h-4 mt-[2px]"
+                  width="10"
+                  height="10"
                 />
 
                 <div className="flex flex-col">
@@ -175,10 +183,12 @@ const Page = () => {
               <div className="border-t border-black/10 my-2"></div>
 
               <div className="flex items-start gap-3">
-                <img
+                <Image
                   src="/icons/arrow-orange.svg"
                   alt="arrow"
                   className="w-4 h-4 mt-[2px]"
+                  width="5"
+                  height="5"
                 />
 
                 <div className="flex flex-col">

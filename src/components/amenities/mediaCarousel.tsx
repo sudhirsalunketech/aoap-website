@@ -1,4 +1,5 @@
 import { Play, X } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export type MediaType = "image" | "video";
@@ -40,10 +41,12 @@ const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
   }
 
   return (
-    <img
+    <Image
       src={mediaItem.src}
       alt={mediaItem.alt}
       className="w-full h-full object-cover rounded-xl"
+      width="900"
+      height="800"
     />
   );
 };
@@ -94,10 +97,12 @@ export default function MediaCarousel({
             className="absolute left-4 top-1/2 -translate-y-1/2 bg-white shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200 w-5 h-5 rounded-full flex items-center justify-center"
             aria-label="Previous"
           >
-            <img
+            <Image
               src="/icons/back-arrow.svg"
               alt="Previous"
               className="w-3 h-3"
+              width="100"
+              height="100"
               style={{
                 filter:
                   "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
@@ -111,10 +116,12 @@ export default function MediaCarousel({
             className="absolute right-4 top-1/2 -translate-y-1/2 bg-white shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200 w-5 h-5 rounded-full flex items-center justify-center"
             aria-label="Next"
           >
-            <img
+            <Image
               src="/icons/arrow-forward.svg"
               alt="Next"
               className="w-3 h-3"
+              width="5"
+              height="5"
               style={{
                 filter:
                   "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
@@ -141,10 +148,12 @@ export default function MediaCarousel({
                 : "border-transparent opacity-70 hover:opacity-100"
             }`}
           >
-            <img
+            <Image
               src={media.thumbnailSrc || media.src}
               alt={media.alt}
               className="w-full h-full object-cover"
+              width="500"
+              height="400"
             />
 
             {media.type === "video" && (

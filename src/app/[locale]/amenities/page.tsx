@@ -3,8 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useMobile } from "@/hooks/useMobile";
 import MainNavBar from "@/components/ui/MainNavBar";
-import AmenitiesSidebar from "@/components/aminities/AmenitiesSidebar";
-import AmenitiesSections from "@/components/aminities/AmenitiesSections";
+import AmenitiesSidebar from "@/components/amenities/AmenitiesSidebar";
+import AmenitiesSections from "@/components/amenities/AmenitiesSections";
 import Footer from "@/components/ui/Footer";
 
 const Page: React.FC = () => {
