@@ -12,7 +12,7 @@ const BLOGS = [
     title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
     description:
       "Discover why outdoor adventure could deliver better mental health results than traditional vacations. They combine nature, movement, and bonding.",
-    image: "/images/blog-page-images/family-trip.png",
+    image: "/images/blog-page-images/blog-box-image.png",
   },
   {
     category: "Family Trips",
@@ -22,7 +22,7 @@ const BLOGS = [
       "Best All-Inclusive Family Vacations for Outdoor Adventure: A Stress-Free Guide",
     description:
       "A guide to getting the best all-inclusive family vacation with outdoor adventure. From resorts to mountain parks, it's all here.",
-    image: "/images/blog-page-images/blog-box-image.png",
+    image: "/images/blog-page-images/family-trip.png",
   },
   {
     category: "Family Trips",
