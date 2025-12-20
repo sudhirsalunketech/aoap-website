@@ -3,6 +3,10 @@
 import Image from "next/image";
 import { Syne } from "next/font/google";
 import React from "react";
+<<<<<<< HEAD
+
+=======
+>>>>>>> origin/feat/aoap-webportal-1.1
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 
@@ -39,15 +43,27 @@ export default function HeroHeader({
 
       {/* HERO */}
       <section className="relative mb-[220px] md:mb-[180px] h-[65vh] min-h-[480px] w-full pt-[90px] md:h-[90vh]">
+<<<<<<< HEAD
+        {/* Dynamic background image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${bgImage})` }}
+          aria-hidden
+=======
         {/* ✅ Dynamic Background */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${bgImage})` }}
+>>>>>>> origin/feat/aoap-webportal-1.1
         >
           <div className="absolute inset-0 bg-black/30" />
         </div>
 
+<<<<<<< HEAD
+        {/* Foreground content card */}
+=======
         {/* CONTENT */}
+>>>>>>> origin/feat/aoap-webportal-1.1
         <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[92%] max-w-[900px] -translate-x-1/2">
           <Image
             src="/images/hero-header-images/top-grunge-border.png"

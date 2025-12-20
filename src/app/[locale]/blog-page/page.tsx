@@ -1,0 +1,233 @@
+"use client";
+import { useState } from "react";
+import HeroHeader from "@/components/common/HeroHeader";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import Image from "next/image";
+
+const BLOGS = [
+  {
+    category: "Family Trips",
+    date: "Nov 3, 2023",
+    author: "Marcus Wiesner",
+    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
+    description:
+      "Discover why outdoor adventure could deliver better mental health results than traditional vacations. They combine nature, movement, and bonding.",
+    image: "/images/blog-page-images/family-trip.png",
+  },
+  {
+    category: "Family Trips",
+    date: "Nov 7, 2023",
+    author: "Marcus Wiesner",
+    title:
+      "Best All-Inclusive Family Vacations for Outdoor Adventure: A Stress-Free Guide",
+    description:
+      "A guide to getting the best all-inclusive family vacation with outdoor adventure. From resorts to mountain parks, it's all here.",
+    image: "/images/blog-page-images/blog-box-image.png",
+  },
+  {
+    category: "Family Trips",
+    date: "Nov 13, 2023",
+    author: "Marcus Wiesner",
+    title:
+      "What All-Inclusive Resort Experience Really Means on an Adventure Park",
+    description:
+      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
+    image: "/images/blog-page-images/park-view.png",
+  },
+  {
+    category: "Family Trips",
+    date: "Nov 3, 2023",
+    author: "Marcus Wiesner",
+    title:
+      "One of the Largest Outdoor Adventure Parks in the Nation Now Has a New Name – MidAmerica Outdoors",
+    description:
+      "MidAmerica Adventure Park (AOAP) Outdoor Adventure Destination: a family outdoor adventure resort for people of all ages.",
+    image: "/images/blog-page-images/swimming-pool-blog.png",
+  },
+  {
+    category: "Family Trips",
+    date: "Nov 3, 2023",
+    author: "Marcus Wiesner",
+    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
+    description:
+      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
+    image: "/images/blog-page-images/blog-box-image.png",
+  },
+  {
+    category: "Family Trips",
+    date: "Nov 3, 2023",
+    author: "Marcus Wiesner",
+    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
+    description:
+      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
+    image: "/images/blog-page-images/blog-box-image.png",
+  },
+  {
+    category: "Family Trips",
+    date: "Nov 3, 2023",
+    author: "Marcus Wiesner",
+    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
+    description:
+      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
+    image: "/images/blog-page-images/blog-box-image.png",
+  },
+  {
+    category: "Family Trips",
+    date: "Nov 3, 2023",
+    author: "Marcus Wiesner",
+    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
+    description:
+      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
+    image: "/images/blog-page-images/blog-box-image.png",
+  },
+];
+export default function BlogListingPage() {
+  const [open, setOpen] = useState(false);
+  const [sort, setSort] = useState("Newest First");
+
+  return (
+    <main className="relative w-full min-h-screen bg-white overflow-hidden">
+      <HeroHeader
+        bgImage="/images/blog-page-images/blog-hero-bg.png"
+        vectorText="Blogs"
+        heading="We are inspiring, challenging and uniting adventures."
+        description="Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
+      />
+
+      <section className="py-32 px-4">
+        <div className="mx-auto max-w-[1080px]">
+          <div className="mb-16 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="text-[24px] sm:text-[32px] font-bold">
+              Insights for Every Adventurer
+            </h2>
+            <div className="relative w-[220px]">
+              <button
+                onClick={() => setOpen(!open)}
+                className="w-full flex items-center justify-between border border-[#E5E5E5]
+               rounded-md px-5 py-2.5 text-[13px] bg-white"
+              >
+                <span className="text-[#111]">
+                  <span className="font-normal opacity-70">Sort By:</span>{" "}
+                  <span className="font-semibold">{sort}</span>
+                </span>
+
+                <svg
+                  className={`w-4 h-4 transition-transform ${
+                    open ? "rotate-180" : ""
+                  }`}
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                  />
+                </svg>
+              </button>
+
+              {open && (
+                <div
+                  className="absolute top-full mt-2 w-full rounded-md border border-[#E5E5E5]
+                    bg-white shadow-md z-20 overflow-hidden"
+                >
+                  {["Newest First", "Oldest"].map((item) => (
+                    <button
+                      key={item}
+                      onClick={() => {
+                        setSort(item);
+                        setOpen(false);
+                      }}
+                      className={`w-full text-left px-5 py-2.5 text-[13px] hover:bg-[#F5F5F5]
+${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Blog Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+            {BLOGS.map((blog, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-2xl overflow-hidden hover:shadow-md transition-all duration-300 
+                flex flex-col h-full"
+              >
+                {/* IMAGE */}
+                <Image
+                  src={blog.image}
+                  alt="blog"
+                  width={400}
+                  height={260}
+                  className="w-full h-[200px] object-cover rounded-t-2xl"
+                />
+
+                <div className="px-4 py-5 flex flex-col flex-1">
+                  {/* CATEGORY */}
+                  <span className="inline-block bg-[#FFF1E1] text-[#F5A623] text-[12px] font-semibold px-3 py-[3px] rounded-full w-fit">
+                    {blog.category}
+                  </span>
+
+                  {/* DATE + AUTHOR */}
+                  <p className="mt-2 text-[#8A8A8A] text-[11px] tracking-wide uppercase">
+                    {blog.date} | MARCUS WIESNER
+                  </p>
+
+                  {/* TITLE */}
+                  <h3
+                    className="text-[15px] font-semibold leading-[22px] mt-2 text-[#222]
+               line-clamp-2"
+                  >
+                    {blog.title}
+                  </h3>
+
+                  <p
+                    className="text-[13px] text-[#5A5A5A] leading-[22px] mt-2
+              line-clamp-3"
+                  >
+                    {blog.description}
+                  </p>
+
+                  <div className="mt-auto pt-4">
+                    <button
+                      className="group flex items-center gap-2 text-[#E48109]
+               text-[13px] font-semibold uppercase tracking-wide"
+                    >
+                      READ MORE
+                      <span
+                        className="w-[22px] h-[22px] rounded-full border border-[#E48109]
+                 flex items-center justify-center transition-all duration-300
+                 group-hover:bg-[#E48109]]"
+                      >
+                        <svg
+                          width="11"
+                          height="11"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-[#E48109] transition-colors duration-300
+                   group-hover:text-white"
+                        >
+                          <path d="M5 12h14" />
+                          <path d="M13 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ScenicFooterBlock />
+    </main>
+  );
+}
