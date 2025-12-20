@@ -137,7 +137,7 @@ export default function Footer() {
             {/* Social icons */}
             <div className="col-span-2 md:col-span-2 flex items-center gap-7">
               <a
-                href="https://www.facebook.com/americasoutdooradventurepark/"
+                href="https://www.facebook.com/aoapark/"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Facebook"

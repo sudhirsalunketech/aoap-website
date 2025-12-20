@@ -19,26 +19,27 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  addToCartThunk,
+  fetchCartItemsThunk,
+  selectCartId,
+} from "@/store/features/cartSlice";
+import { BookingData } from "@/components/common/BookNowPopup";
+import BookingSummary from "@/components/common/BookingSummary";
 
 import styles from "./page.module.scss";
-
-type CartItem = {
-  id: number;
-  title: string;
-  image: string;
-  capacity: number;
-  price: number;
-};
 
 function ListingsPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const t = useTranslations("Listings");
+  const dispatch = useAppDispatch();
+  const cartId = useAppSelector(selectCartId);
 
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
-  const [cart, setCart] = useState<CartItem[]>([]);
   const [guestCount] = useState(16); // Default guest count
   const [showAllInclusive, setShowAllInclusive] = useState(false);
   const [adults, setAdults] = useState(14);
@@ -47,6 +48,14 @@ function ListingsPageContent() {
   const [listings, setListings] = useState<ProductPricing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Hydrate cart from localStorage on mount
+  useEffect(() => {
+    if (cartId) {
+      dispatch(fetchCartItemsThunk(cartId));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run on mount
 
   // Initialize date range from query params
   useEffect(() => {
@@ -200,34 +209,27 @@ function ListingsPageContent() {
     }
   }
 
-  // Format dates for display
-  const formattedCheckIn = checkIn
-    ? format(parseISO(checkIn), "EEE, MMM d")
-    : "Fri, Nov 7";
-  const formattedCheckOut = checkOut
-    ? format(parseISO(checkOut), "EEE, MMM d")
-    : "Tue, Nov 10";
-
   // Cart handlers
-  const handleBookNow = (listing: (typeof listings)[0]) => {
-    const cartItem: CartItem = {
-      id: listing.id,
-      title: listing.title,
-      image: listing.images[0],
-      capacity: listing.capacity,
-      price: listing.price,
-    };
-    setCart((prev) => [...prev, cartItem]);
-  };
+  const handleBookNow = async (data: {
+    listing: ProductPricing;
+    bookingData: BookingData;
+  }) => {
+    if (!checkIn || !checkOut) {
+      // Show error or return early
+      console.error("Check-in and check-out dates are required");
+      return;
+    }
 
-  const handleRemoveFromCart = (id: number) => {
-    setCart((prev) => prev.filter((item) => item.id !== id));
+    await dispatch(
+      addToCartThunk({
+        listing: data.listing,
+        bookingData: data.bookingData,
+        checkIn,
+        checkOut,
+      })
+    );
+    // Cart will automatically update via Redux
   };
-
-  // Calculate total capacity and remaining guests
-  const totalCapacity = cart.reduce((sum, item) => sum + item.capacity, 0);
-  const remainingGuests = Math.max(0, guestCount - totalCapacity);
-  const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
 
   const whatsIncluded = [
     {
@@ -302,12 +304,12 @@ function ListingsPageContent() {
                     {nights === 1 ? "night" : "nights"}
                   </span>
                 </p>
-                {/* <Checkbox
+                <Checkbox
                   checked={showAllInclusive}
                   onChange={setShowAllInclusive}
                   normalText="Showing with "
                   boldText="All Inclusive Package"
-                /> */}
+                />
               </div>
 
               {/* Listings Container */}
@@ -342,7 +344,7 @@ function ListingsPageContent() {
                       key={listing.id}
                       {...listing}
                       nights={nights}
-                      onBookNow={() => handleBookNow(listing)}
+                      onBookNow={handleBookNow}
                     />
                   ))}
                 </div>
@@ -354,250 +356,18 @@ function ListingsPageContent() {
           <div className="listings-right-section ml-50 mt-12">
             <div className="space-y-6">
               {/* Booking Summary Card */}
-              <div className="booking-summary-card">
-                <p className="booking-summary-card__title">
-                  {t("bookingSummary")}
-                </p>
-                {cart.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-8">
-                    <Image
-                      src="/images/svg/empty-cart.svg"
-                      alt="No Content"
-                      width={55}
-                      height={49}
-                      style={{ width: "3.4375rem", height: "3.0625rem" }}
-                    />
-                    <p className="booking-summary-card__no-content-text">
-                      {t("noAccommodationsAdded")}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="px-4 pb-4">
-                    {/* Dates and Guests */}
-                    <div
-                      className={`${styles.bookingSummaryGuestsSection} flex justify-between items-center mb-4`}
-                    >
-                      <div className="flex flex-col flex-1">
-                        <p
-                          className={`${styles.bookingSummaryGuestsSectionItem} py-1 px-3 flex items-center justify-between`}
-                        >
-                          <span>
-                            <span>{formattedCheckIn}</span>
-                            {" - "}
-                            <span>{formattedCheckOut}</span>
-                          </span>
-                          <span>
-                            {nights} {nights === 1 ? "Night" : "Nights"}
-                          </span>
-                        </p>
-                        <div
-                          className={`${styles.bookingSummaryGuestsSectionGuestCount} text-center py-1 px-2 `}
-                        >
-                          <p className="">
-                            {guestCount === 1
-                              ? t("forGuest", { count: guestCount })
-                              : t("forGuests", { count: guestCount })}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Cart Items */}
-                    <div className="space-y-4 mb-4">
-                      {cart.map((item) => (
-                        <React.Fragment key={item.id}>
-                          <div key={item.id} className={styles.cartItem}>
-                            <div className={styles.cartItemImage}>
-                              <Image
-                                src={item.image}
-                                alt={item.title}
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className={styles.cartItemContent}>
-                              <div className={styles.cartItemHeader}>
-                                <h4 className={styles.cartItemTitle}>
-                                  {item.title}
-                                </h4>
-                                <span className={styles.cartItemPrice}>
-                                  $
-                                  {item.price.toLocaleString("en-US", {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2,
-                                  })}
-                                </span>
-                              </div>
-                              <div className={styles.cartItemCapacity}>
-                                <Image
-                                  src="/icons/groups-cart.svg"
-                                  alt={t("capacity")}
-                                  width={20}
-                                  height={20}
-                                  className={styles.cartItemCapacityIcon}
-                                  unoptimized
-                                />
-                                <span className={styles.cartItemCapacityText}>
-                                  {item.capacity}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className={styles.cartItemActions}>
-                            <button
-                              className={styles.cartItemActionButton}
-                              aria-label={t("edit")}
-                            >
-                              <Image
-                                src="/icons/edit-cart.svg"
-                                alt={t("edit")}
-                                width={16}
-                                height={16}
-                                className={styles.cartItemEditIcon}
-                                unoptimized
-                              />
-                            </button>
-                            <div className={styles.cartItemDivider}></div>
-                            <button
-                              className={styles.cartItemActionButton}
-                              onClick={() => handleRemoveFromCart(item.id)}
-                              aria-label={t("delete")}
-                            >
-                              <Image
-                                src="/icons/delete-cart.svg"
-                                alt={t("delete")}
-                                width={16}
-                                height={16}
-                                className={styles.cartItemDeleteIcon}
-                                unoptimized
-                              />
-                            </button>
-                          </div>
-                        </React.Fragment>
-                      ))}
-                    </div>
-
-                    {/* Warning Message */}
-                    {remainingGuests > 0 && (
-                      <div className="mb-4 p-3 additional-accommodation-required-container flex items-start gap-2">
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="flex-shrink-0 mt-0.5"
-                        >
-                          <path
-                            d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
-                            stroke="#EF4444"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                          <path
-                            d="M10 6.66667V10M10 13.3333H10.0083"
-                            stroke="#EF4444"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                        <p className="text-sm text-gray-800 additional-accommodation-required-text">
-                          Additional Accommodation required for&nbsp;
-                          <span>{remainingGuests} Remaining guests.</span>
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Checkbox for remaining guests */}
-                    {remainingGuests > 0 && (
-                      <div className="mb-4 flex items-start gap-2">
-                        <input
-                          type="checkbox"
-                          id="skip-remaining"
-                          className="w-4 h-4 rounded border-gray-300"
-                        />
-                        <label
-                          htmlFor="skip-remaining"
-                          className="text-sm text-gray-700 cursor-pointer"
-                        >
-                          {t("skipRemainingGuests", { count: remainingGuests })}
-                        </label>
-                      </div>
-                    )}
-
-                    {/* Financial Summary */}
-                    <div className="border-t border-gray-200 pt-4 mb-4 space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-gray-600">
-                          {t("subtotal")}
-                        </span>
-                        <span className="text-sm font-semibold text-gray-900">
-                          $
-                          {totalPrice.toLocaleString("en-US", {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-base font-semibold text-gray-900">
-                          {t("totalAmount")}
-                        </span>
-                        <span className="text-base font-semibold text-gray-900">
-                          $
-                          {totalPrice.toLocaleString("en-US", {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Proceed to Payment Button */}
-                    <div className="flex justify-center justify-center mb-5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          // Navigate to addons page with cart data
-                          const cartParams = new URLSearchParams();
-                          if (checkIn) cartParams.set("checkIn", checkIn);
-                          if (checkOut) cartParams.set("checkOut", checkOut);
-                          router.push(`/addons?${cartParams.toString()}`);
-                        }}
-                        className="filter-apply-button"
-                      >
-                        <span>Proceed to Payment</span>
-                        <div className="filter-apply-button-icon">
-                          <Image
-                            src="/icons/orange-circle-arrow.svg"
-                            alt="Arrow in circle"
-                            width={28}
-                            height={28}
-                            className="w-7 h-7"
-                            unoptimized
-                          />
-                        </div>
-                      </button>
-                    </div>
-
-                    {/* Share Cart */}
-                    <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
-                      <span className="share-cart-text">{t("shareCart")}</span>
-                      <div className="share-icon-container">
-                        <Image
-                          src="/images/svg/share.svg"
-                          alt="Share Cart"
-                          width={18}
-                          height={18}
-                          className="w-4 h-4"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <BookingSummary
+                checkIn={checkIn}
+                checkOut={checkOut}
+                nights={nights}
+                guestCount={adults + children + pets}
+                onProceedToPayment={() => {
+                  const cartParams = new URLSearchParams();
+                  if (checkIn) cartParams.set("checkIn", checkIn);
+                  if (checkOut) cartParams.set("checkOut", checkOut);
+                  router.push(`/addons?${cartParams.toString()}`);
+                }}
+              />
 
               {showAllInclusive && (
                 <WhatsIncludedSection items={whatsIncluded} />

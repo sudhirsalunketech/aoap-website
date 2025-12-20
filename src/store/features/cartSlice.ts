@@ -1,0 +1,246 @@
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import {
+  addItemsToCart,
+  getCartItems,
+  deleteCartItem,
+} from "@/lib/api/catalogs";
+import { BookingData } from "@/components/common/BookNowPopup";
+import { ProductPricing } from "@/lib/api/catalogs";
+import { CART_ID } from "@/lib/constants/common";
+import {
+  getFromLocalStorage,
+  setToLocalStorage,
+  removeFromLocalStorage,
+} from "@/lib/utils";
+
+/** ---------------- Types ---------------- */
+
+export type AddToCartPayload = {
+  listing: ProductPricing;
+  bookingData: BookingData;
+  checkIn: string;
+  checkOut: string;
+};
+
+type CartState = {
+  cartData: Record<string, unknown> | null; // Store full cart response as-is
+  loading: boolean;
+  error: string | null;
+  lastUpdated: string | null;
+};
+
+/** ---------------- Initial state ---------------- */
+
+const initialState: CartState = {
+  cartData: null,
+  loading: false,
+  error: null,
+  lastUpdated: null,
+};
+
+/** ---------------- Thunks ---------------- */
+
+export const addToCartThunk = createAsyncThunk<
+  { cartData: Record<string, unknown> },
+  AddToCartPayload,
+  { rejectValue: string; state: { cart: CartState } }
+>("cart/addToCart", async (payload, { rejectWithValue, getState }) => {
+  try {
+    const state = getState();
+    const existingCartId = (state.cart.cartData?.cartId as string) || null;
+
+    const guestsCount =
+      payload.bookingData.adults +
+      payload.bookingData.children +
+      payload.bookingData.pets;
+
+    const apiPayload = {
+      productId: payload.listing.id.toString(),
+      unitId: payload.bookingData.selectedCabin || "1",
+      quantity: 1,
+      durationUnit: "day",
+      startDate: payload.checkIn,
+      endDate: payload.checkOut,
+      guestsCount: guestsCount,
+      specialRequests: "",
+      ...(existingCartId && { cartId: existingCartId }),
+    };
+
+    const response = (await addItemsToCart(apiPayload)) as unknown as Record<
+      string,
+      unknown
+    >;
+
+    // Store response.cart as-is, or fallback to response itself
+    const cartData =
+      (response?.cart as Record<string, unknown>) || response || {};
+
+    const cartId = (cartData?.cartId as string) || "";
+    if (cartId) {
+      setToLocalStorage(CART_ID, cartId);
+    }
+
+    return { cartData };
+  } catch (error) {
+    const errorMessage =
+      error instanceof Error ? error.message : "Failed to add item to cart.";
+    return rejectWithValue(errorMessage);
+  }
+});
+
+export const fetchCartItemsThunk = createAsyncThunk<
+  { cartData: Record<string, unknown> },
+  string, // cartId
+  { rejectValue: string }
+>("cart/fetchCartItems", async (cartId, { rejectWithValue }) => {
+  try {
+    const response = (await getCartItems(cartId)) as unknown as Record<
+      string,
+      unknown
+    >;
+    // Store response as-is
+    return { cartData: response };
+  } catch (error) {
+    const errorMessage =
+      error instanceof Error ? error.message : "Failed to fetch cart items.";
+    return rejectWithValue(errorMessage);
+  }
+});
+
+export const deleteCartItemThunk = createAsyncThunk<
+  { cartData: Record<string, unknown> },
+  string, // cartItemId
+  { rejectValue: string; state: { cart: CartState } }
+>("cart/deleteCartItem", async (cartItemId, { rejectWithValue, getState }) => {
+  try {
+    const state = getState();
+    const cartData = state.cart.cartData;
+    const cartId = (cartData?.cartId as string) || null;
+
+    if (!cartId) {
+      return rejectWithValue("No cart ID available");
+    }
+
+    await deleteCartItem({ cartItemId });
+
+    // Fetch updated cart
+    const response = (await getCartItems(cartId)) as unknown as Record<
+      string,
+      unknown
+    >;
+
+    return { cartData: response };
+  } catch (error) {
+    const errorMessage =
+      error instanceof Error ? error.message : "Failed to delete cart item.";
+    return rejectWithValue(errorMessage);
+  }
+});
+
+/** ---------------- Slice ---------------- */
+
+const cartSlice = createSlice({
+  name: "cart",
+  initialState,
+  reducers: {
+    clearCart(state) {
+      state.cartData = null;
+      state.error = null;
+      state.lastUpdated = new Date().toISOString();
+      removeFromLocalStorage(CART_ID);
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(addToCartThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(addToCartThunk.fulfilled, (state, { payload }) => {
+        state.loading = false;
+        state.cartData = payload.cartData;
+        state.error = null;
+        state.lastUpdated = new Date().toISOString();
+        const cartId = payload.cartData?.cartId as string;
+        if (cartId) {
+          setToLocalStorage(CART_ID, cartId);
+        }
+      })
+      .addCase(addToCartThunk.rejected, (state, { payload }) => {
+        state.loading = false;
+        state.error = payload || "Failed to add item to cart.";
+      })
+      .addCase(fetchCartItemsThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchCartItemsThunk.fulfilled, (state, { payload }) => {
+        state.loading = false;
+        state.cartData = payload.cartData;
+        state.error = null;
+        state.lastUpdated = new Date().toISOString();
+      })
+      .addCase(fetchCartItemsThunk.rejected, (state, { payload }) => {
+        state.loading = false;
+        state.error = payload || "Failed to fetch cart items.";
+        state.cartData = null;
+        removeFromLocalStorage(CART_ID);
+      })
+      .addCase(deleteCartItemThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(deleteCartItemThunk.fulfilled, (state, { payload }) => {
+        state.loading = false;
+        state.cartData = payload.cartData;
+        state.error = null;
+        state.lastUpdated = new Date().toISOString();
+        const items = (payload.cartData?.items as unknown[]) || [];
+        if (items.length === 0) {
+          state.cartData = null;
+          removeFromLocalStorage(CART_ID);
+        }
+      })
+      .addCase(deleteCartItemThunk.rejected, (state, { payload }) => {
+        state.loading = false;
+        state.error = payload || "Failed to delete cart item.";
+      });
+  },
+});
+
+export const { clearCart } = cartSlice.actions;
+export default cartSlice.reducer;
+
+/** ---------------- Selectors ---------------- */
+
+export const selectCart = (state: { cart: CartState }) => state.cart;
+export const selectCartData = (state: { cart: CartState }) =>
+  state.cart.cartData;
+export const selectCartItems = (state: { cart: CartState }) => {
+  const cartData = state.cart.cartData;
+  return ((cartData?.items as Record<string, unknown>[]) || []) as Record<
+    string,
+    unknown
+  >[];
+};
+export const selectCartId = (state: { cart: CartState }) => {
+  const cartData = state.cart.cartData;
+  return (cartData?.cartId as string) || getFromLocalStorage<string>(CART_ID);
+};
+export const selectCartTotalPrice = (state: { cart: CartState }) => {
+  const items = selectCartItems(state);
+  return items.reduce((sum, item) => {
+    const price = (item.totalMinPrice as number) || 0;
+    return sum + price;
+  }, 0);
+};
+export const selectCartTotalCapacity = (state: { cart: CartState }) => {
+  const items = selectCartItems(state);
+  return items.reduce((sum, item) => {
+    const capacity = (item.guestsCount as number) || 0;
+    return sum + capacity;
+  }, 0);
+};
+export const selectCartLoading = (state: { cart: CartState }) =>
+  state.cart.loading;
+export const selectCartError = (state: { cart: CartState }) => state.cart.error;

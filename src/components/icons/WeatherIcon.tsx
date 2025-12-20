@@ -9,8 +9,8 @@ type WeatherIconProps = {
 
 export default function WeatherIcon({
   className = "",
-  width = 31,
-  height = 24,
+  width = 20,
+  height = 18,
   style,
 }: WeatherIconProps) {
   return (

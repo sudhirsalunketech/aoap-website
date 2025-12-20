@@ -4,127 +4,121 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Pin2D from "./Pin2D";
 
-export default function Panorama2D() {
-  const [zoom, setZoom] = useState(1);
+interface Pin {
+  label: string;
+  left: string;
+  top: string;
+  images: string[];
+}
 
-  // ALL PINS
-  const pins = [
+export default function Panorama2D() {
+  const [zoom, setZoom] = useState<number>(1);
+
+  const pins: Pin[] = [
     {
       label: "ENTRANCE",
-      left: "12%",
+      left: "20%",
       top: "86%",
-      images: ["/images/map/my-360-image.jpg"],
-    },
-    {
-      label: "RV SITES",
-      left: "22%",
-      top: "70%",
-      images: ["/images/map/my-360-image1.jpg"],
+      images: ["/images/map/entrance.png"],
     },
     {
       label: "PAVILION",
-      left: "31%",
-      top: "60%",
-      images: ["/images/map/my-360-image.jpg"],
+      left: "24%",
+      top: "38%",
+      images: ["/images/map/pavilion.png"],
     },
     {
       label: "COMMON AREA",
-      left: "44%",
-      top: "76%",
-      images: ["/images/map/my-360-image1.jpg"],
+      left: "41%",
+      top: "68%",
+      images: ["/images/map/common-area.png"],
     },
     {
       label: "CABINS",
-      left: "43%",
-      top: "35%",
-      images: ["/images/map/my-360-image.jpg"],
+      left: "34%",
+      top: "25%",
+      images: ["/images/map/cabins.png"],
     },
     {
       label: "POOL",
-      left: "55%",
-      top: "50%",
-      images: ["/images/map/my-360-image1.jpg"],
+      left: "40%",
+      top: "33%",
+      images: ["/images/map/pool.png"],
     },
     {
       label: "TRAILS",
-      left: "63%",
-      top: "41%",
-      images: ["/images/map/my-360-image.jpg"],
-    },
-    {
-      label: "TRAILS",
-      left: "68%",
-      top: "40%",
-      images: ["/images/map/my-360-image1.jpg"],
+      left: "57%",
+      top: "25%",
+      images: ["/images/map/trails.png"],
     },
     {
       label: "TRACK",
-      left: "74%",
-      top: "62%",
-      images: ["/images/map/my-360-image.jpg"],
-    },
-    {
-      label: "DRY CAMPING",
-      left: "82%",
-      top: "48%",
-      images: ["/images/map/my-360-image1.jpg"],
+      left: "65%",
+      top: "45%",
+      images: ["/images/map/track.png"],
     },
   ];
 
-  // PRELOAD all images for fast loading
   useEffect(() => {
-    pins.forEach((pin) => {
+    pins.forEach((pin) =>
       pin.images.forEach((src) => {
         const img = new window.Image();
         img.src = src;
-      });
-    });
+      })
+    );
   }, []);
 
-  //   const handleWheel = (e: React.WheelEvent) => {
-  //     e.preventDefault();
-  //     let newZoom = zoom + (e.deltaY < 0 ? 0.1 : -0.1);
-  //     newZoom = Math.min(3, Math.max(1, newZoom));
-  //     setZoom(newZoom);
-  //   };
-
   return (
-    <>
-      <section>
-        <h3 className="text-center">Take the 3D Walkthrough Tour</h3>
-        <div
-          className="mt-8 relative w-full flex justify-center overflow-hidden"
-          //   onWheel={handleWheel}
-        >
-          <div
-            style={{
-              transform: `scale(${zoom})`,
-              transformOrigin: "center center",
-              transition: "transform 0.15s ease-out",
-            }}
-            className="relative lg:w-[100%]"
-          >
-            {/* <Image
-              alt="AOA Park Map"
-              className=""
-              src="/images/map/map-top-edge.png"
-              width={2000}
-              height={900}
-            /> */}
-            <Image
-              src="/images/map/panoroma-img.jpg"
-              width={2000}
-              height={900}
-              alt="AOA Park Map 3D Walkthrough"
-              className="w-full h-auto pointer-events-none"
-            />
+    <section>
+      <h3 className="text-center">Take a walkthrough of the space</h3>
 
-            {pins.map((p, i) => (
-              <Pin2D key={i} {...p} allPins={pins} />
-            ))}
+      {/* 🔴 FIX HERE: overflow-visible */}
+      <div className="mt-8 relative w-full flex justify-center overflow-visible">
+        <div
+          style={{
+            transform: `scale(${zoom})`,
+            transformOrigin: "center center",
+            transition: "transform 0.15s ease-out",
+          }}
+          className="relative lg:w-[100%]"
+        >
+          {/* IMAGE stays contain */}
+          <Image
+            src="/images/map/panoroma-img.jpg"
+            width={2000}
+            height={900}
+            alt="AOA Park Map 3D Walkthrough"
+            className="w-full h-[400px] md:h-auto pointer-events-none object-contain"
+          />
+
+          {/* PINS */}
+          {pins.map((p, i) => (
+            <Pin2D key={i} {...p} allPins={pins} />
+          ))}
+
+          {/* ALL SPOTS BUTTON */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20">
+            <button
+              onClick={() => {
+                window.dispatchEvent(new CustomEvent("OPEN_ALL_SPOTS"));
+              }}
+              className="flex items-center gap-2 md:gap-3 bg-white/90 px-2 py-1 sm:px-4 sm:py-2 rounded-t-lg"
+            >
+              {/* ICON */}
+              <div className="relative w-[16px] h-[16px] sm:w-[20px] sm:h-[20px]">
+                <Image
+                  src="/icons/all-category.svg"
+                  alt="All Spots"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+
+              <span className="text-sm font-medium">All Spots</span>
+            </button>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

@@ -15,3 +15,42 @@ export const deepClone = <T>(obj: T): T => {
   }
   return obj;
 };
+
+/**
+ * Get data from localStorage
+ */
+export const getFromLocalStorage = <T>(key: string): T | null => {
+  if (typeof window === "undefined") return null;
+  try {
+    const item = localStorage.getItem(key);
+    if (item === null) return null;
+    return JSON.parse(item) as T;
+  } catch (error) {
+    console.error(`Error getting ${key} from localStorage:`, error);
+    return null;
+  }
+};
+
+/**
+ * Set data to localStorage
+ */
+export const setToLocalStorage = <T>(key: string, value: T): void => {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.error(`Error setting ${key} to localStorage:`, error);
+  }
+};
+
+/**
+ * Remove data from localStorage
+ */
+export const removeFromLocalStorage = (key: string): void => {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem(key);
+  } catch (error) {
+    console.error(`Error removing ${key} from localStorage:`, error);
+  }
+};

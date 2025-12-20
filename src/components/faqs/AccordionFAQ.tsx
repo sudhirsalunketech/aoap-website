@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/accordion";
 
 import Image from "next/image";
-import { FAQItem } from "./faq-data";
+import { FAQItem } from "../../lib/constants/faq-data";
 
 interface AccordionFAQProps {
   items: FAQItem[];

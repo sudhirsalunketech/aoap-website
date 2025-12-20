@@ -1,0 +1,159 @@
+import { Play, X } from "lucide-react";
+import { useEffect, useState } from "react";
+
+export type MediaType = "image" | "video";
+
+export type Media = {
+  src: string;
+  type: MediaType;
+  alt: string;
+  title?: string;
+  thumbnailSrc?: string;
+};
+
+type LightboxProps = {
+  isEmbedded?: false;
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+type EmbeddedProps = {
+  isEmbedded: true;
+  isOpen?: boolean;
+  onClose?: () => void;
+};
+
+export type MediaCarouselLightboxProps = {
+  mediaItems: Media[];
+  initialIndex?: number;
+} & (LightboxProps | EmbeddedProps);
+
+const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
+  if (mediaItem.type === "video") {
+    return (
+      <video
+        src={mediaItem.src}
+        controls
+        className="w-full h-[450px] object-cover rounded-xl"
+      />
+    );
+  }
+
+  return (
+    <img
+      src={mediaItem.src}
+      alt={mediaItem.alt}
+      className="w-full h-full object-cover rounded-xl"
+    />
+  );
+};
+
+export default function MediaCarousel({
+  mediaItems,
+  isOpen,
+  onClose,
+  initialIndex = 0,
+  isEmbedded = false,
+}: MediaCarouselLightboxProps) {
+  const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);
+
+  useEffect(() => {
+    setCurrentIndex(initialIndex);
+  }, [initialIndex, isOpen]);
+
+  if (!isEmbedded && !isOpen) return null;
+  if (!mediaItems.length) return null;
+
+  const goToNext = () => setCurrentIndex((i) => (i + 1) % mediaItems.length);
+  const goToPrev = () =>
+    setCurrentIndex((i) => (i - 1 + mediaItems.length) % mediaItems.length);
+
+  const currentMedia = mediaItems[currentIndex];
+
+  return (
+    <div className="relative w-full flex flex-col items-center">
+      {/* CLOSE BUTTON */}
+      {!isEmbedded && onClose && (
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-20 bg-black/50 text-white p-2 rounded-full"
+        >
+          <X className="size-6" />
+        </button>
+      )}
+
+      {/* MAIN IMAGE CARD */}
+      <div className="relative w-full max-w-5xl mt-15 md:mt-0">
+        <div className="relative rounded-2xl overflow-hidden w-full lg:h-[450px]">
+          <MediaContent mediaItem={currentMedia} />
+
+          {/* LEFT ARROW */}
+          <button
+            onClick={goToPrev}
+            className="absolute left-5 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
+            aria-label="Previous"
+          >
+            <img
+              src="/icons/back-arrow.svg"
+              alt="Previous"
+              className="w-3 h-3"
+              style={{
+                filter:
+                  "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
+              }}
+            />
+          </button>
+
+          {/* RIGHT ARROW */}
+          <button
+            onClick={goToNext}
+            className="absolute right-5 top-1/2 -translate-y-1/2 bg-white shadow-md w-5 h-5 rounded-full flex items-center justify-center"
+            aria-label="Next"
+          >
+            <img
+              src="/icons/arrow-forward.svg"
+              alt="Next"
+              className="w-3 h-3"
+              style={{
+                filter:
+                  "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
+              }}
+            />
+          </button>
+        </div>
+      </div>
+
+      {/* CAPTION */}
+      <p className="absolute bottom-30 text-xs text-white">
+        {currentMedia.title || currentMedia.alt}
+      </p>
+
+      {/* THUMBNAILS */}
+      <div className="rounded-xl px-4 py-3 flex gap-3 overflow-x-auto">
+        {mediaItems.map((media, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentIndex(index)}
+            className={`relative w-16 h-12 rounded-md overflow-hidden border-2 shrink-0 ${
+              index === currentIndex
+                ? "border-orange-500"
+                : "border-transparent opacity-70 hover:opacity-100"
+            }`}
+          >
+            <img
+              src={media.thumbnailSrc || media.src}
+              alt={media.alt}
+              className="w-full h-full object-cover"
+            />
+
+            {media.type === "video" && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                <Play className="size-4 text-white" fill="white" />
+              </div>
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

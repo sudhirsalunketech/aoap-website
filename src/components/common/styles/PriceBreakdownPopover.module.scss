@@ -1,0 +1,108 @@
+@use "../../../styles/scss/variables" as *;
+
+.priceBreakdownContent {
+  width: 16rem;
+  max-width: 90vw;
+  padding: 1rem 0.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.12);
+  z-index: 10001;
+}
+
+.priceBreakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.productTitle {
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  color: #000;
+  margin: 0 0 0.5rem 0;
+}
+
+.breakdownSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.allInclusiveSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.allInclusiveTitle {
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  color: #000;
+  margin: 0;
+}
+
+.breakdownRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.breakdownLabel {
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 0.8125rem;
+  color: #000;
+}
+
+.breakdownValue {
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 0.8125rem;
+  color: #000;
+}
+
+.discountValue {
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 0.8125rem;
+  color: #f70909;
+}
+
+.totalSection {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 0.0625rem solid $brand-black;
+}
+
+.totalLabel {
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  color: #000;
+}
+
+.totalValue {
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  color: #000;
+}

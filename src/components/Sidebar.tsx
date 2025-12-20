@@ -7,6 +7,7 @@ import WeatherIcon from "@/components/icons/WeatherIcon";
 import Image from "next/image";
 import React from "react";
 import styles from "./Sidebar.module.scss";
+import Link from "next/link";
 
 type SidebarProps = {
   className?: string;
@@ -15,22 +16,29 @@ type SidebarProps = {
 };
 
 export default function Sidebar({ className, style, children }: SidebarProps) {
+  const navItemClass =
+    "flex flex-col items-center justify-center cursor-pointer px-1 min-w-[42px] py-1 hover:bg-[#875350] hover:rounded-sm transition-colors";
+
   return (
     <aside
-      className={`sticky top-0 z-50 flex flex-col items-center py-6 ${styles.sidebar} ${className}`}
+      className={`sticky top-0 z-50 flex flex-col items-center pt-4 ${styles.sidebar} ${className}`}
       style={style}
     >
       {/* Date and Day */}
-      <div className="text-center text-white mb-3">
-        <div className="text-sidebar-date">OCT 15th</div>
-        <div className="text-sidebar-day">WED</div>
+      <div className="text-center text-white">
+        <div className="text-sidebar-date text-sidebar">
+          <div className="font-semibold">
+            OCT 15<sup className="ml-[1px]">th</sup>
+          </div>
+          <div className="text-uppercase">THURS</div>
+        </div>
       </div>
 
       {/* Divider */}
       <div className="divider-sidebar"></div>
 
       {/* Weather Information */}
-      <div className="text-center text-white mb-3">
+      <div className="text-center text-white">
         <div className="text-sidebar">82°F</div>
         <div className="text-sidebar">Partial</div>
         <div className="text-sidebar">Clouds</div>
@@ -43,64 +51,107 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       <div className="divider-sidebar"></div>
 
       {/* Main Navigation Items */}
-      <div className="flex flex-col items-center space-y-6 mb-7">
-        {/* Events */}
-        <div className="mt-3 flex flex-col items-center cursor-pointer">
+      <div className="flex text-[8px] flex-col items-center gap-2">
+        <Link href="/en/events" className={navItemClass}>
           <CalendarIcon />
-          <span className="text-sidebar">EVENTS &apos;25</span>
-        </div>
+          <span className="text-white">EVENTS &apos;25</span>
+        </Link>
 
-        {/* Waiver */}
-        <div className="flex flex-col items-center cursor-pointer">
+        <Link href="/en/waiver" className={navItemClass}>
           <WaiverIcon />
-          <span className="text-sidebar">WAIVER</span>
-        </div>
+          <span className="text-white">WAIVER</span>
+        </Link>
 
-        {/* Maps */}
-        <div className="flex flex-col items-center cursor-pointer">
-          <MapsIcon className={`mb-1.5 ${styles.icon}`} />
-          <span className="text-sidebar">MAPS</span>
-        </div>
+        <Link href="/en/maps" className={navItemClass}>
+          <MapsIcon className={styles.icon} />
+          <span className="text-white">MAPS</span>
+        </Link>
 
-        {/* Contact */}
-        <div className="flex flex-col items-center cursor-pointer">
-          <ContactIcon className={`mb-1.5 ${styles.icon}`} />
-          <span className="text-sidebar">CONTACT</span>
-        </div>
+        <Link href="/en/contact-us" className={navItemClass}>
+          <ContactIcon className={styles.icon} />
+          <span className="text-white">CONTACT</span>
+        </Link>
 
-        {/* FAQs */}
-        <div className="flex flex-col items-center cursor-pointer">
-          <FAQsIcon className={`mb-1.5 ${styles.icon}`} />
-          <span className="text-sidebar">FAQS</span>
-        </div>
+        <Link href="/en/faqs" className={navItemClass}>
+          <FAQsIcon className={styles.icon} />
+          <span className="text-white">FAQS</span>
+        </Link>
       </div>
 
       {/* Divider */}
       <div className="divider-sidebar"></div>
 
       {/* Social Media Links */}
-      <div className="flex flex-col items-center space-y-7 mb-8">
-        <div className="cursor-pointer">
-          <svg className={styles.socialIcon} fill="white" viewBox="0 0 24 24">
-            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-          </svg>
-        </div>
-        <div className="cursor-pointer">
-          <svg className={styles.socialIcon} fill="white" viewBox="0 0 24 24">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-          </svg>
-        </div>
-        <div className="cursor-pointer">
-          <svg className={styles.socialIcon} fill="white" viewBox="0 0 24 24">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-          </svg>
-        </div>
-        <div className="cursor-pointer">
+      <div className="flex flex-col items-center space-y-3">
+        {/* Facebook */}
+        <a
+          href="https://www.facebook.com/americasoutdooradventurepark/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cursor-pointer"
+        >
+          <Image
+            src="/icons/sidebar-facebook.svg"
+            alt="Facebook"
+            width={10}
+            height={10}
+            className="w-[8px] h-[6px]"
+          />
+        </a>
+
+        {/* Instagram */}
+        <a
+          href="https://www.instagram.com/aoapoffroad2/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cursor-pointer"
+        >
+          <Image
+            src="/icons/sidebar-instagram.svg"
+            alt="Instagram"
+            width={15}
+            height={10}
+            className="w-[13px] h-[5px]"
+          />
+        </a>
+
+        {/* X */}
+        <a
+          href="https://x.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cursor-pointer"
+        >
+          <Image
+            src="/icons/sidebar-x.svg"
+            alt="Twitter"
+            width={10}
+            height={10}
+            className="w-[12px] h-[12px]"
+          />
+        </a>
+        <a
+          href="https://www.youtube.com/@midamericaoutdoors"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cursor-pointer"
+        >
+          <Image
+            src="/icons/sidebar-youtube.svg"
+            alt="Youtube"
+            width={10}
+            height={10}
+            className="w-[15px] h-[15px]"
+          />
+        </a>
+
+        {/* Accessibility */}
+        <div className="cursor-pointer rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
           <Image
             src="/images/accessibility.svg"
             alt="Accessibility"
-            width={25}
-            height={25}
+            width={40}
+            height={40}
             className={styles.accessibilityIcon}
           />
         </div>
