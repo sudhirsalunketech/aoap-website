@@ -66,7 +66,7 @@ export default function AddonCard({
           {/* Rating */}
           <div className="flex items-center gap-1 mb-3">
             <Image
-              src="/icons/star 1.svg"
+              src="/icons/star-1.svg"
               alt="Star"
               width={16}
               height={16}
