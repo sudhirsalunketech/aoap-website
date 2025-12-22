@@ -32,15 +32,12 @@ export const getBookings = async (
   page?: number,
   limit?: number
 ): Promise<GetBookingsResponse> => {
-  const params = new URLSearchParams();
-  if (guestId) params.append("guestId", guestId);
-  if (page !== undefined) params.append("page", page.toString());
-  if (limit !== undefined) params.append("limit", limit.toString());
-
-  const url = params.toString()
-    ? `/bookings?${params.toString()}`
-    : "/bookings";
-
-  const response = await api.get<GetBookingsResponse>(url);
+  const response = await api.get<GetBookingsResponse>("/bookings", {
+    params: {
+      guestId,
+      page,
+      limit,
+    },
+  });
   return response as unknown as GetBookingsResponse;
 };

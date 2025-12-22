@@ -1,40 +1,27 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback } from "react";
+
+// Types
 import type { UpdateRequest } from "../../types/account";
+
+// Components
 import Table, { type TableColumn } from "../common/Table";
+import CTAButton from "../common/CTAButton";
 import Pagination from "@/components/common/pagination";
-import styles from "./styles/SendUpdateRequestView.module.scss";
+
+// API
 import {
   getBookingRequests,
   createBookingRequest,
   type BookingRequest,
 } from "@/lib/api/bookingRequests";
-import { getErrorMessage } from "@/lib/utils";
-import { COLORS } from "@/constants/colors";
-import CTAButton from "../common/CTAButton";
-// Helper function to extract guestId from JWT token
-const getGuestIdFromToken = (): string => {
-  const token = localStorage.getItem("token");
-  if (!token) return "";
 
-  try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload.sub || "";
-  } catch {
-    return "";
-  }
-};
+// Utils
+import { getErrorMessage, formatDate, getGuestIdFromToken } from "@/lib/utils";
 
-// Helper function to format date
-const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-};
+// Styles
+import styles from "./styles/SendUpdateRequestView.module.scss";
 
 // Helper function to map API status to display status
 const mapStatus = (status: string): { label: string; className: string } => {
@@ -63,12 +50,9 @@ const getStatusClass = (status: string) => {
   const normalizedStatus = status.toUpperCase();
 
   if (normalizedStatus === "SUBMITTED") return styles.statusSubmitted;
-  if (normalizedStatus === "IN PROGRESS" || normalizedStatus === "IN_PROGRESS")
-    return styles.statusInProgress;
+  if (normalizedStatus === "IN_PROGRESS") return styles.statusInProgress;
   if (normalizedStatus === "COMPLETED") return styles.statusCompleted;
-  if (normalizedStatus === "REJECTED" || normalizedStatus === "CANCELLED")
-    return styles.statusRejected;
-
+  if (normalizedStatus === "REJECTED") return styles.statusRejected;
   return styles.statusSubmitted;
 };
 
@@ -280,18 +264,18 @@ export default function SendUpdateRequestView() {
           <h3 className={styles.headerTitle}>Request Status</h3>
           <CTAButton
             text="Create New Request"
-            bgColor={COLORS.brandOrange}
-            textColor={COLORS.white}
-            iconBackgroundColor={COLORS.white}
+            bgColor={styles.brandOrange}
+            textColor={styles.white}
+            iconBackgroundColor={styles.white}
             isMobile={false}
             onClick={() => setIsModalOpen(true)}
             icon={
               <svg
+                className={styles.brandOrangeStroke}
                 width="14"
                 height="14"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke={COLORS.brandOrange}
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -467,18 +451,18 @@ export default function SendUpdateRequestView() {
               <div className="flex justify-center pt-4">
                 <CTAButton
                   text="Submit Request"
-                  bgColor={COLORS.brandOrange}
-                  textColor={COLORS.white}
-                  iconBackgroundColor={COLORS.white}
+                  bgColor={styles.brandOrange}
+                  textColor={styles.white}
+                  iconBackgroundColor={styles.white}
                   isMobile={false}
                   onClick={() => setIsModalOpen(true)}
                   icon={
                     <svg
+                      className={styles.brandOrangeStroke}
                       width="14"
                       height="14"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke={COLORS.brandOrange}
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"

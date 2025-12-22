@@ -68,17 +68,16 @@ export const getBookingRequests = async (
   page?: number,
   limit?: number
 ): Promise<GetBookingRequestsResponse> => {
-  // Build query parameters
-  const params = new URLSearchParams();
-  if (guestId) params.append("guestId", guestId);
-  if (page !== undefined) params.append("page", page.toString());
-  if (limit !== undefined) params.append("limit", limit.toString());
-
-  const url = params.toString()
-    ? `/booking-requests?${params.toString()}`
-    : "/booking-requests";
-
-  const response = await axiosAPI.get<GetBookingRequestsResponse>(url);
+  const response = await axiosAPI.get<GetBookingRequestsResponse>(
+    "/booking-requests",
+    {
+      params: {
+        guestId,
+        page,
+        limit,
+      },
+    }
+  );
 
   // Axios interceptor unwraps response.data, so response is already GetBookingRequestsResponse
   return response as unknown as GetBookingRequestsResponse;

@@ -1,5 +1,10 @@
 @use "../../../styles/scss/variables" as *;
 
+:export {
+  brandOrange: $brand-orange;
+  white: $white;
+}
+
 .container {
   display: flex;
   flex-direction: column;
@@ -45,7 +50,7 @@
 
 .statusBadge {
   padding: 0.25rem 0.75rem;
-  border-radius: 9999px; // Pill shape
+  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
   text-align: center;
@@ -57,33 +62,33 @@
 }
 
 .statusSubmitted {
-  background-color: #dcfce7; // Light green
-  color: #166534; // Dark green
+  background-color: #dcfce7;
+  color: #166534;
 }
 
 .statusInProgress {
-  background-color: #ffedd5; // Light orange/peach
-  color: #9a3412; // Dark orange/brown
+  background-color: #ffedd5;
+  color: #9a3412;
 }
 
 .statusCompleted {
-  background-color: #e0f2fe; // Light blue
-  color: #1e40af; // Dark blue
+  background-color: #e0f2fe;
+  color: #1e40af;
 }
 
 .statusRejected {
-  background-color: #fee2e2; // Light red
-  color: #991b1b; // Dark red
+  background-color: #fee2e2;
+  color: #991b1b;
 }
 
 .successMessage {
-  color: #10b981; // Green
+  color: #10b981;
   margin-bottom: 1rem;
   font-weight: 500;
 }
 
 .errorMessage {
-  color: #dc2626; // Red
+  color: #dc2626;
   margin-bottom: 1rem;
 }
 
@@ -118,4 +123,8 @@
       transform: translateX(0);
     }
   }
+}
+
+.brandOrangeStroke {
+  stroke: $brand-orange;
 }

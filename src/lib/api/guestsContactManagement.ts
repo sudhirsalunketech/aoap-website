@@ -77,16 +77,14 @@ export const getGuestContacts = async (
   page?: number,
   limit?: number
 ): Promise<GetGuestContactsResponse> => {
-  // Build query parameters
-  const params = new URLSearchParams();
-  if (page !== undefined) params.append("page", page.toString());
-  if (limit !== undefined) params.append("limit", limit.toString());
-
-  // If ownerId is provided, use it in the path, otherwise get all contacts
   const baseUrl = ownerId ? `/guest-contacts/${ownerId}` : "/guest-contacts";
-  const url = params.toString() ? `${baseUrl}?${params.toString()}` : baseUrl;
 
-  const response = await axiosAPI.get<GetGuestContactsResponse>(url);
+  const response = await axiosAPI.get<GetGuestContactsResponse>(baseUrl, {
+    params: {
+      page,
+      limit,
+    },
+  });
 
   // Axios interceptor unwraps response.data, so response is already GetGuestContactsResponse
   return response as unknown as GetGuestContactsResponse;

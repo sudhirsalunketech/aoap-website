@@ -2,7 +2,7 @@
 
 import { useState, FormEvent, useEffect } from "react";
 import CTAButton from "../common/CTAButton";
-import { COLORS } from "@/constants/colors";
+import styles from "./styles/AddGuestModal.module.scss";
 
 interface AddGuestModalProps {
   isOpen: boolean;
@@ -89,27 +89,17 @@ export default function AddGuestModal({
   return (
     <>
       {/* Modal Overlay */}
-      <div
-        className="fixed inset-0 bg-black/50 flex justify-end animate-[fadeIn_0.3s_ease-out]"
-        style={{ zIndex: 9999999 }}
-        onClick={onClose}
-      >
+      <div className={styles.overlay} onClick={onClose}>
         {/* Modal Content */}
-        <div
-          className="w-[40%] h-full bg-white flex flex-col shadow-xl animate-[slideInRight_0.3s_ease-out] overflow-y-auto"
-          onClick={(e) => e.stopPropagation()}
-        >
+        <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
           {/* Header */}
-          <div className="flex justify-between items-center px-4 py-3 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">
+          <div className={styles.header}>
+            <h2 className={styles.title}>
               {initialData ? "Edit" : "Add"} Guest&apos;s Details
             </h2>
-            <button
-              onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-            >
+            <button onClick={onClose} className={styles.closeButton}>
               <svg
-                className="w-5 h-5 text-gray-600"
+                className={styles.closeIcon}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -125,15 +115,15 @@ export default function AddGuestModal({
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="flex-1 flex flex-col p-4">
+          <form onSubmit={handleSubmit} className={styles.form}>
             {/* Two Column Layout */}
-            <div className="grid grid-cols-2 gap-4 mb-4">
+            <div className={styles.grid}>
               {/* Left Column */}
-              <div className="space-y-3">
+              <div className={styles.column}>
                 {/* First Name */}
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">
-                    First Name <span className="text-red-500">*</span>
+                <div className={styles.formGroup}>
+                  <label className={styles.label}>
+                    First Name <span className={styles.required}>*</span>
                   </label>
                   <input
                     type="text"
@@ -145,17 +135,17 @@ export default function AddGuestModal({
                       })
                     }
                     required
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent"
+                    className={styles.input}
                   />
                 </div>
 
                 {/* Phone No. */}
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">
-                    Phone No. <span className="text-red-500">*</span>
+                <div className={styles.formGroup}>
+                  <label className={styles.label}>
+                    Phone No. <span className={styles.required}>*</span>
                   </label>
-                  <div className="flex gap-2">
-                    <div className="relative w-24">
+                  <div className={styles.phoneGroup}>
+                    <div className={styles.phoneSelectWrapper}>
                       <select
                         value={formData.phoneCode}
                         onChange={(e) =>
@@ -164,15 +154,15 @@ export default function AddGuestModal({
                             phoneCode: e.target.value,
                           })
                         }
-                        className="w-full px-2 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent appearance-none bg-white pr-6"
+                        className={styles.select}
                       >
                         <option value="+1">+1</option>
                         <option value="+44">+44</option>
                         <option value="+91">+91</option>
                       </select>
-                      <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                      <div className={styles.selectIconWrapper}>
                         <svg
-                          className="w-4 h-4 text-gray-400"
+                          className={styles.selectIcon}
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -197,17 +187,17 @@ export default function AddGuestModal({
                       }
                       required
                       placeholder="512-670-3352"
-                      className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent"
+                      className={styles.input}
                     />
                   </div>
                 </div>
 
                 {/* Date of Birth */}
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">
-                    Date of Birth <span className="text-red-500">*</span>
+                <div className={styles.formGroup}>
+                  <label className={styles.label}>
+                    Date of Birth <span className={styles.required}>*</span>
                   </label>
-                  <div className="relative">
+                  <div className={styles.dateInputWrapper}>
                     <input
                       type="text"
                       value={formData.dateOfBirth}
@@ -219,11 +209,11 @@ export default function AddGuestModal({
                       }
                       required
                       placeholder="10/24/1967"
-                      className="w-full px-3 py-2 text-sm pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent"
+                      className={`${styles.input} pr-10`}
                     />
-                    <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                    <div className={styles.dateIconWrapper}>
                       <svg
-                        className="w-5 h-5 text-gray-400"
+                        className={styles.dateIcon}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -241,11 +231,11 @@ export default function AddGuestModal({
               </div>
 
               {/* Right Column */}
-              <div className="space-y-3">
+              <div className={styles.column}>
                 {/* Last Name */}
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">
-                    Last Name <span className="text-red-500">*</span>
+                <div className={styles.formGroup}>
+                  <label className={styles.label}>
+                    Last Name <span className={styles.required}>*</span>
                   </label>
                   <input
                     type="text"
@@ -254,14 +244,14 @@ export default function AddGuestModal({
                       setFormData({ ...formData, lastName: e.target.value })
                     }
                     required
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent"
+                    className={styles.input}
                   />
                 </div>
 
                 {/* Email Address */}
-                <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">
-                    Email Address <span className="text-red-500">*</span>
+                <div className={styles.formGroup}>
+                  <label className={styles.label}>
+                    Email Address <span className={styles.required}>*</span>
                   </label>
                   <input
                     type="email"
@@ -273,27 +263,27 @@ export default function AddGuestModal({
                       })
                     }
                     required
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent"
+                    className={styles.input}
                   />
                 </div>
               </div>
             </div>
 
             {/* Submit Button */}
-            <div className="flex justify-center mt-auto pt-6">
+            <div className={styles.footer}>
               <CTAButton
                 text="Save Guest Details"
-                bgColor={COLORS.brandOrange}
-                textColor={COLORS.white}
-                iconBackgroundColor={COLORS.white}
+                bgColor={styles.brandOrange}
+                textColor={styles.white}
+                iconBackgroundColor={styles.white}
                 isMobile={false}
                 icon={
                   <svg
+                    className={styles.brandOrangeStroke}
                     width="14"
                     height="14"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke={COLORS.brandOrange}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -306,27 +296,6 @@ export default function AddGuestModal({
           </form>
         </div>
       </div>
-
-      {/* Add Tailwind animations */}
-      <style jsx global>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-
-        @keyframes slideInRight {
-          from {
-            transform: translateX(100%);
-          }
-          to {
-            transform: translateX(0);
-          }
-        }
-      `}</style>
     </>
   );
 }

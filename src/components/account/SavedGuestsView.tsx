@@ -1,26 +1,37 @@
 "use client";
 
+import { useEffect, useState, useMemo, useCallback } from "react";
+
+// Types
+import type { Guest } from "../../types/account";
+import type { ApiError } from "@/types/error";
+
+// Components
+import Table, { type TableColumn } from "../common/Table";
+import CTAButton from "../common/CTAButton";
+import Pagination from "@/components/common/pagination";
+import AddGuestModal from "./AddGuestModal";
+import ConfirmationModal from "../common/ConfirmationModal";
+
+// API
 import {
   createGuestContact,
   deleteGuestContact,
   updateGuestContact,
   getGuestContacts,
 } from "@/lib/api/guestsContactManagement";
+
+// Utils
 import {
   getErrorMessage,
   convertToISODate,
   convertFromISODate,
+  getGuestIdFromToken,
+  setToLocalStorage,
 } from "@/lib/utils";
-import { useEffect, useState, useMemo, useCallback } from "react";
-import type { Guest } from "../../types/account";
-import type { ApiError } from "@/types/error";
-import Table, { type TableColumn } from "../common/Table";
-import CTAButton from "../common/CTAButton";
-import AddGuestModal from "./AddGuestModal";
-import Pagination from "@/components/common/pagination";
-import ConfirmationModal from "../common/ConfirmationModal";
+
+// Styles
 import styles from "./styles/SavedGuestsView.module.scss";
-import { COLORS } from "@/constants/colors";
 
 // Extended Guest type with ID for API operations
 type GuestWithId = Guest & {
@@ -42,19 +53,6 @@ const calculateAge = (dateOfBirth: string): number => {
 const formatPhoneNumber = (phoneCode: string, phoneNumber: string): string => {
   if (!phoneNumber || phoneNumber === "NA") return "NA";
   return `${phoneCode} ${phoneNumber}`;
-};
-
-// Helper function to extract guestId from JWT token
-const getGuestIdFromToken = (): string => {
-  const token = localStorage.getItem("token");
-  if (!token) return "2";
-
-  try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload.sub || "2";
-  } catch {
-    return "2";
-  }
 };
 
 // Helper function to check if token exists
@@ -124,7 +122,7 @@ export default function SavedGuestsView() {
 
     if (tokenFromUrl) {
       // Store token in localStorage
-      localStorage.setItem("token", tokenFromUrl);
+      setToLocalStorage("token", tokenFromUrl);
 
       // Optional: Remove token from URL for security
       const newUrl = window.location.pathname;
@@ -436,34 +434,30 @@ export default function SavedGuestsView() {
     <>
       <div className={styles.container}>
         {successMessage && (
-          <div style={{ color: COLORS.successGreen, marginBottom: "1rem" }}>
-            <span style={{ marginRight: "0.5rem" }}>✓</span>
+          <div className={styles.textSuccess}>
+            <span className={styles.successIcon}>✓</span>
             {successMessage}
           </div>
         )}
-        {error && (
-          <div style={{ color: COLORS.errorRed, marginBottom: "1rem" }}>
-            Error: {error}
-          </div>
-        )}
+        {error && <div className={styles.textError}>Error: {error}</div>}
 
         {/* Header with Add Button */}
         <div className={styles.header}>
           <h3 className={styles.headerTitle}>Guests List</h3>
           <CTAButton
             text="Add New Guest"
-            bgColor={COLORS.brandOrange}
-            textColor={COLORS.white}
-            iconBackgroundColor={COLORS.white}
+            bgColor={styles.brandOrange}
+            textColor={styles.white}
+            iconBackgroundColor={styles.white}
             isMobile={false}
             onClick={() => setIsModalOpen(true)}
             icon={
               <svg
+                className={styles.brandOrangeStroke}
                 width="14"
                 height="14"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke={COLORS.brandOrange}
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
