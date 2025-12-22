@@ -239,15 +239,25 @@ export default function SavedGuestsView() {
         formData.phoneCode,
         formData.phoneNumber
       );
+      const isoDate = convertToISODate(formData.dateOfBirth);
+
+      if (!isoDate) {
+        setError("Invalid date format. Please use MM/DD/YYYY format.");
+        setIsSubmitting(false);
+        return;
+      }
+
       const payload = {
         firstName: formData.firstName,
         lastName: formData.lastName,
         email: formData.emailAddress,
         mobile: mobile === "NA" ? "" : mobile,
-        dob: convertToISODate(formData.dateOfBirth),
+        dob: isoDate,
         displayName: `${formData.firstName} ${formData.lastName}`,
         isActive: true,
       };
+
+      console.log("Update Guest Payload:", payload);
 
       const response = await updateGuestContact(guestId, payload);
 
