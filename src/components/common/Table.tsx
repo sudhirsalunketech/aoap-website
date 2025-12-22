@@ -4,6 +4,7 @@ import styles from "./styles/Table.module.scss";
 export interface TableColumn<T = Record<string, unknown>> {
   key: string;
   label: string;
+  minWidth?: string;
   render?: (value: unknown, row: T, index: number) => React.ReactNode;
 }
 
@@ -40,7 +41,11 @@ export default function Table<T = Record<string, unknown>>({
         <thead>
           <tr className={styles.tableHeader}>
             {columns.map((column) => (
-              <th key={column.key} className={styles.tableHeaderCell}>
+              <th
+                key={column.key}
+                className={styles.tableHeaderCell}
+                style={{ minWidth: column.minWidth }}
+              >
                 {column.label}
               </th>
             ))}
@@ -54,7 +59,11 @@ export default function Table<T = Record<string, unknown>>({
                 {columns.map((column) => {
                   const cellValue = rowRecord[column.key];
                   return (
-                    <td key={column.key} className={styles.tableCell}>
+                    <td
+                      key={column.key}
+                      className={styles.tableCell}
+                      style={{ minWidth: column.minWidth }}
+                    >
                       {column.render
                         ? column.render(cellValue, row, rowIndex)
                         : renderCellValue(cellValue)}

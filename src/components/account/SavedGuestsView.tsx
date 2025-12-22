@@ -17,6 +17,8 @@ import type { ApiError } from "@/types/error";
 import Table, { type TableColumn } from "../common/Table";
 import CTAButton from "../common/CTAButton";
 import AddGuestModal from "./AddGuestModal";
+import Pagination from "@/components/common/pagination";
+import ConfirmationModal from "../common/ConfirmationModal";
 import styles from "./styles/SavedGuestsView.module.scss";
 import { COLORS } from "@/constants/colors";
 
@@ -73,9 +75,14 @@ export default function SavedGuestsView() {
   const [guests, setGuests] = useState<GuestWithId[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingGuest, setEditingGuest] = useState<GuestWithId | null>(null);
+  const [deleteGuest, setDeleteGuest] = useState<GuestWithId | null>(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage] = useState(10);
 
   // Function to fetch guests data from API
   const fetchGuestsData = async () => {
@@ -83,8 +90,9 @@ export default function SavedGuestsView() {
       setIsLoading(true);
       setError(null);
 
-      // Fetch all guest contacts
-      const response = await getGuestContacts();
+      // Fetch all guest contacts with a large limit to get all records for client-side pagination
+      // The API returns paginated data, so we request a large limit to get all guests at once
+      const response = await getGuestContacts(undefined, 1, 1000);
 
       if (response.statusCode === 200 && response.data) {
         const mappedGuests: GuestWithId[] = response.data.map(
@@ -137,6 +145,7 @@ export default function SavedGuestsView() {
     try {
       setIsSubmitting(true);
       setError(null);
+      setSuccessMessage(null);
 
       const mobile = formatPhoneNumber(
         formData.phoneCode,
@@ -178,6 +187,8 @@ export default function SavedGuestsView() {
           setGuests([...guests, newGuest]);
           setIsModalOpen(false);
           setEditingGuest(null);
+          setSuccessMessage("Guest created successfully!");
+          setTimeout(() => setSuccessMessage(null), 3000);
         } else {
           setError(response.message || "Failed to create guest");
         }
@@ -216,6 +227,7 @@ export default function SavedGuestsView() {
     try {
       setIsSubmitting(true);
       setError(null);
+      setSuccessMessage(null);
 
       if (!hasValidToken()) {
         setError("Please log in to update a guest.");
@@ -232,7 +244,7 @@ export default function SavedGuestsView() {
         lastName: formData.lastName,
         email: formData.emailAddress,
         mobile: mobile === "NA" ? "" : mobile,
-        dob: formData.dateOfBirth,
+        dob: convertToISODate(formData.dateOfBirth),
         displayName: `${formData.firstName} ${formData.lastName}`,
         isActive: true,
       };
@@ -255,6 +267,8 @@ export default function SavedGuestsView() {
         );
         setIsModalOpen(false);
         setEditingGuest(null);
+        setSuccessMessage("Guest updated successfully!");
+        setTimeout(() => setSuccessMessage(null), 3000);
       } else {
         setError(response.message || "Failed to update guest");
       }
@@ -265,25 +279,38 @@ export default function SavedGuestsView() {
     }
   };
 
-  const handleDelete = async (guest: GuestWithId) => {
+  const handleDeleteClick = useCallback((guest: GuestWithId) => {
+    setDeleteGuest(guest);
+    setIsDeleteModalOpen(true);
+  }, []);
+
+  const handleConfirmDelete = async () => {
+    if (!deleteGuest) return;
+
     try {
       setIsLoading(true);
       setError(null);
+      setSuccessMessage(null);
 
       if (!hasValidToken()) {
         setError("Please log in to delete a guest.");
         setIsLoading(false);
+        setIsDeleteModalOpen(false);
         return;
       }
 
-      const response = await deleteGuestContact(guest.id);
+      const response = await deleteGuestContact(deleteGuest.id);
 
       if (response.statusCode === 200) {
         setGuests((prevGuests) =>
           prevGuests
-            .filter((g) => g.id !== guest.id)
+            .filter((g) => g.id !== deleteGuest.id)
             .map((g, index) => ({ ...g, srNo: index + 1 }))
         );
+        setIsDeleteModalOpen(false);
+        setDeleteGuest(null);
+        setSuccessMessage("Guest deleted successfully!");
+        setTimeout(() => setSuccessMessage(null), 3000);
       } else {
         setError(response.message || "Failed to delete guest");
       }
@@ -353,7 +380,7 @@ export default function SavedGuestsView() {
             </button>
             <button
               className={styles.actionButton}
-              onClick={() => handleDelete(row)}
+              onClick={() => handleDeleteClick(row)}
               disabled={isLoading || isSubmitting}
             >
               <svg
@@ -374,8 +401,18 @@ export default function SavedGuestsView() {
         ),
       },
     ],
-    [isLoading, isSubmitting, handleEdit, handleDelete, styles]
+    [isLoading, isSubmitting, handleEdit, handleDeleteClick, styles]
   );
+
+  // Client-side pagination: slice guests array for current page
+  const paginatedGuests = useMemo(() => {
+    const startIndex = (currentPage - 1) * perPage;
+    const endIndex = startIndex + perPage;
+    return guests.slice(startIndex, endIndex).map((guest, index) => ({
+      ...guest,
+      srNo: startIndex + index + 1, // Recalculate serial number for display
+    }));
+  }, [guests, currentPage, perPage]);
 
   if (isLoading && guests.length === 0) {
     return (
@@ -388,6 +425,12 @@ export default function SavedGuestsView() {
   return (
     <>
       <div className={styles.container}>
+        {successMessage && (
+          <div style={{ color: COLORS.successGreen, marginBottom: "1rem" }}>
+            <span style={{ marginRight: "0.5rem" }}>✓</span>
+            {successMessage}
+          </div>
+        )}
         {error && (
           <div style={{ color: COLORS.errorRed, marginBottom: "1rem" }}>
             Error: {error}
@@ -426,7 +469,15 @@ export default function SavedGuestsView() {
         </div>
 
         {/* Table */}
-        <Table columns={columns} data={guests} />
+        <Table columns={columns} data={paginatedGuests} />
+
+        {/* Pagination */}
+        <Pagination
+          page={currentPage}
+          setPage={setCurrentPage}
+          total={guests.length}
+          perPage={perPage}
+        />
       </div>
 
       {/* Add Guest Modal */}
@@ -448,6 +499,16 @@ export default function SavedGuestsView() {
               }
             : null
         }
+      />
+
+      <ConfirmationModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+        title="Delete Guest"
+        message={`Are you sure you want to delete ${deleteGuest?.fullName}? This action cannot be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
       />
     </>
   );

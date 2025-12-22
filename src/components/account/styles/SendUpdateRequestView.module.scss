@@ -44,21 +44,78 @@
 }
 
 .statusBadge {
-  color: white;
   padding: 0.25rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: 9999px; // Pill shape
   font-size: 0.75rem;
   font-weight: 600;
+  text-align: center;
+}
+
+.statusBadgeContainer {
+  white-space: nowrap;
+  overflow: visible;
 }
 
 .statusSubmitted {
-  background-color: #10b981;
+  background-color: #dcfce7; // Light green
+  color: #166534; // Dark green
 }
 
 .statusInProgress {
-  background-color: $brand-orange;
+  background-color: #ffedd5; // Light orange/peach
+  color: #9a3412; // Dark orange/brown
 }
 
 .statusCompleted {
-  background-color: #60a5fa;
+  background-color: #e0f2fe; // Light blue
+  color: #1e40af; // Dark blue
+}
+
+.statusRejected {
+  background-color: #fee2e2; // Light red
+  color: #991b1b; // Dark red
+}
+
+.successMessage {
+  color: #10b981; // Green
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.errorMessage {
+  color: #dc2626; // Red
+  margin-bottom: 1rem;
+}
+
+.modalOverlay {
+  z-index: 9999999;
+}
+
+.ctaButton {
+  transition: opacity 0.2s;
+}
+
+.ctaButtonDisabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+:global {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
 }
