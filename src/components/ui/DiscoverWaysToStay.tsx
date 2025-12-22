@@ -427,7 +427,7 @@ export default function DiscoverWaysToStay() {
 
         <div className="grid grid-cols-1 gap-0 lg:grid-cols-[1fr_1.8fr_1.5fr] lg:items-center">
           {/* LEFT COLUMN */}
-          <div className="bg-[#F1F2E4] rounded-3xl h-[350px] w-full relative overflow-visible">
+          <div className="bg-[var(--surface-light)] rounded-3xl h-[350px] w-full relative overflow-visible">
             <nav className="flex flex-col h-full relative">
               {accommodations.map((acc, index) => {
                 const isSelected = acc.id === selectedId;
@@ -444,7 +444,7 @@ export default function DiscoverWaysToStay() {
                       }}
                       className={`relative w-full h-full flex items-center px-6 ${
                         isSelected
-                          ? "bg-[#F7A840] pointer-events-none"
+                          ? "bg-[var(--brand-orange)] pointer-events-none"
                           : "bg-[#F5F5ED] hover:bg-[#EDEDDC]"
                       }`}
                     >
@@ -463,7 +463,7 @@ export default function DiscoverWaysToStay() {
                         className="absolute -right-6 top-1/2 -translate-y-1/2 z-30 pointer-events-none"
                         aria-hidden
                       >
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F7A840] transition-none">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-orange)] transition-none">
                           <Image
                             src="/images/svg/book-your-section-image/arrow_forward.svg"
                             alt="Arrow forward"
@@ -531,7 +531,7 @@ export default function DiscoverWaysToStay() {
               GUESTS: {selected.guests}
             </p>
 
-            <p className="text-[10px] text-[#4D4D4D] leading-relaxed line-clamp-5">
+            <p className="text-[10px] text-[var(--text-muted-dark)] leading-relaxed line-clamp-5">
               {selected.description}
             </p>
 
@@ -555,7 +555,7 @@ export default function DiscoverWaysToStay() {
             </div>
 
             <div className="rounded-md bg-[#EDE3CA] px-2 w-fit text-center mx-auto">
-              <span className="text-[10px] font-semibold text-[#4D4D4D]">
+              <span className="text-[10px] font-semibold text-[var(--text-muted-dark)]">
                 INCLUDES: 20+ Amenities
               </span>
             </div>
@@ -564,7 +564,7 @@ export default function DiscoverWaysToStay() {
               <ReadMoreLink
                 href="#"
                 label="VIEW DETAILS"
-                labelClassName="text-[#F5A039] text-[10px] font-medium"
+                labelClassName="text-[var(--brand-orange)] text-[10px] font-medium"
               />
             </div>
           </div>

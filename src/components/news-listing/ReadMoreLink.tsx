@@ -1,9 +1,13 @@
+import Link, { type LinkProps } from "next/link";
 import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 
-interface ReadMoreLinkProps {
-  href?: string;
+type AnchorPropsWithoutHref = Omit<
+  React.AnchorHTMLAttributes<HTMLAnchorElement>,
+  "href"
+>;
+
+interface ReadMoreLinkProps extends AnchorPropsWithoutHref {
+  href?: LinkProps["href"];
   label?: string;
   iconSrc?: string;
 
@@ -11,6 +15,7 @@ interface ReadMoreLinkProps {
   labelClassName?: string;
   arrowWrapperClassName?: string;
   arrowClassName?: string;
+  openInNewTab?: boolean;
 }
 
 const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
@@ -22,38 +27,50 @@ const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
   labelClassName = "",
   arrowWrapperClassName = "",
   arrowClassName = "",
+
+  openInNewTab,
+  ...anchorProps
 }) => {
+  const hrefStr = typeof href === "string" ? href : "";
+  const isExternal = /^(https?:|mailto:|tel:)/.test(hrefStr);
+
+  const shouldOpenNewTab = openInNewTab ?? isExternal;
+
   return (
     <Link
       href={href}
-      className={`group flex items-center gap-2 text-xs text-[#E48109] ${className}`}
+      target={shouldOpenNewTab ? "_blank" : undefined}
+      rel={shouldOpenNewTab ? "noopener noreferrer" : undefined}
+      className={`group flex items-center gap-2 text-xs text-[var(--brand-orange-cta)] ${className}`}
+      {...anchorProps}
     >
-      {/* LABEL */}
       <span
         className={`group-hover:underline underline-offset-4 transition-all duration-300 ${labelClassName}`}
       >
         {label}
       </span>
 
-      {/* ARROW WRAPPER */}
       <span
-        className={`relative w-6 h-6 overflow-hidden border border-[#E48109] rounded-full flex items-center justify-center ${arrowWrapperClassName}`}
+        className={`relative w-6 h-6 overflow-hidden border border-[#F5A039] rounded-full flex items-center justify-center ${arrowWrapperClassName}`}
+        aria-hidden="true"
       >
-        {/* Arrow going out */}
-        <Image
+        <img
           src={iconSrc}
-          alt="arrow"
+          alt=""
           width={10}
           height={10}
+          loading="lazy"
+          aria-hidden="true"
           className={`absolute transition-all duration-300 group-hover:translate-x-6 group-hover:opacity-0 ${arrowClassName}`}
         />
 
-        {/* Arrow coming in */}
-        <Image
+        <img
           src={iconSrc}
-          alt="arrow"
+          alt=""
           width={10}
           height={10}
+          loading="lazy"
+          aria-hidden="true"
           className={`absolute -translate-x-6 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 ${arrowClassName}`}
         />
       </span>
@@ -61,4 +78,4 @@ const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
   );
 };
 
-export default ReadMoreLink;
+export default React.memo(ReadMoreLink);
