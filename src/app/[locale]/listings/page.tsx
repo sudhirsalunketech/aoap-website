@@ -259,7 +259,7 @@ function ListingsPageContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-white font-syne">
+    <div className="min-h-screen bg-white">
       {/* Header */}
       <WhiteHeader
         checkIn={checkIn}
