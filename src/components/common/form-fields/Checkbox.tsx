@@ -52,7 +52,7 @@ export default function Checkbox({
       />
       <label
         htmlFor={checkboxId}
-        className={cn("checkbox-label cursor-pointer", labelClassName)}
+        className={cn(" cursor-pointer", labelClassName)}
       >
         {label ? (
           label

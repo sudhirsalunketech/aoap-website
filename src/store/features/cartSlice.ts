@@ -56,13 +56,12 @@ export const addToCartThunk = createAsyncThunk<
 
     const apiPayload = {
       productId: payload.listing.id.toString(),
-      unitId: payload.bookingData.selectedCabin || "1",
+      unitId: payload.bookingData.unitId || "",
       quantity: 1,
       durationUnit: "day",
       startDate: payload.checkIn,
       endDate: payload.checkOut,
       guestsCount: guestsCount,
-      specialRequests: "",
       ...(existingCartId && { cartId: existingCartId }),
     };
 

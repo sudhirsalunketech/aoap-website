@@ -9,6 +9,16 @@ export type BulkProductPricingParams = {
 };
 
 // API Response Types
+export type Unit = {
+  unitId: string;
+  unitCode: string;
+  name: string;
+  status: string;
+  location: Record<string, unknown>;
+  isActive: boolean;
+  booked: boolean;
+};
+
 export type CatalogProduct = {
   productId: number;
   name: string;
@@ -18,6 +28,7 @@ export type CatalogProduct = {
   images: string[];
   attributes: Record<string, unknown>;
   amenityCount: number;
+  units?: Unit[];
 };
 
 export type BulkProductPricingItem = {
@@ -59,6 +70,7 @@ export type ProductPricing = {
   amenityCount?: number;
   tags: string[];
   allInclusive: boolean;
+  units?: Unit[];
 };
 
 /**
@@ -71,6 +83,12 @@ export const mapApiResponseToProductPricing = (
   if (!item.catalogProduct) {
     return null;
   }
+
+  // Extract units array from catalogProduct
+  const units = item.catalogProduct.units || [];
+  // Filter to only active, non-booked units
+  const availableUnits = units.filter((unit) => unit.isActive && !unit.booked);
+  const availability = availableUnits.length;
 
   return {
     id: item.catalogProduct.productId,
@@ -85,10 +103,11 @@ export const mapApiResponseToProductPricing = (
     price: item.totalMinPrice || 0,
     originalPrice: item.totalMinPrice || 0,
     discount: 0,
-    availability: 0,
+    availability: availability,
     amenityCount: item.catalogProduct.amenityCount,
     tags: [],
     allInclusive: false,
+    units: availableUnits,
   };
 };
 
