@@ -68,15 +68,23 @@ export type GetGuestContactsResponse = {
 /**
  * Get all guest contacts for a specific owner
  * @param ownerId - The guest owner ID to fetch contacts for
+ * @param page - Page number for pagination (optional)
+ * @param limit - Number of items per page (optional)
  * @returns Promise resolving to the list of guest contacts
  */
 export const getGuestContacts = async (
-  ownerId?: string
+  ownerId?: string,
+  page?: number,
+  limit?: number
 ): Promise<GetGuestContactsResponse> => {
-  // If ownerId is provided, use it in the path, otherwise get all contacts
-  const url = ownerId ? `/guest-contacts/${ownerId}` : "/guest-contacts";
+  const baseUrl = ownerId ? `/guest-contacts/${ownerId}` : "/guest-contacts";
 
-  const response = await axiosAPI.get<GetGuestContactsResponse>(url);
+  const response = await axiosAPI.get<GetGuestContactsResponse>(baseUrl, {
+    params: {
+      page,
+      limit,
+    },
+  });
 
   // Axios interceptor unwraps response.data, so response is already GetGuestContactsResponse
   return response as unknown as GetGuestContactsResponse;

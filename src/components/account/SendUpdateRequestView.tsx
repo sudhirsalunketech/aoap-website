@@ -1,122 +1,310 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
+
+// Types
 import type { UpdateRequest } from "../../types/account";
+
+// Components
 import Table, { type TableColumn } from "../common/Table";
+import CTAButton from "../common/CTAButton";
+import Pagination from "@/components/common/pagination";
+
+// API
+import {
+  getBookingRequests,
+  createBookingRequest,
+  type BookingRequest,
+} from "@/lib/api/bookingRequests";
+
+// Utils
+import { getErrorMessage, formatDate, getGuestIdFromToken } from "@/lib/utils";
+
+// Styles
 import styles from "./styles/SendUpdateRequestView.module.scss";
 
-const mockRequests: UpdateRequest[] = [
-  {
-    srNo: 1,
-    bookingId: "#2145638",
-    requestedDate: "04 Aug 2024",
-    subject: "Date change request",
-    message: "I would like to change the dates from Nov 7,...",
-    status: "Submitted",
-    statusColor: "bg-green-500",
-  },
-  {
-    srNo: 2,
-    bookingId: "#2145638",
-    requestedDate: "04 Aug 2024",
-    subject: "Date change request",
-    message: "Lorem ipsum dolor sit amet consectetur...",
-    status: "In Progress",
-    statusColor: "bg-[#F5A039]",
-  },
-  {
-    srNo: 3,
-    bookingId: "#2145638",
-    requestedDate: "04 Aug 2024",
-    subject: "Date change request",
-    message: "Lorem ipsum dolor sit amet consectetur...",
-    status: "Completed",
-    statusColor: "bg-blue-400",
-  },
-];
+// Helper function to map API status to display status
+const mapStatus = (status: string): { label: string; className: string } => {
+  const upperStatus = status.toUpperCase();
+  switch (upperStatus) {
+    case "SUBMITTED":
+      return { label: "Submitted", className: "statusSubmitted" };
+    case "IN_PROGRESS":
+    case "INPROGRESS":
+      return { label: "In Progress", className: "statusInProgress" };
+    case "COMPLETED":
+      return { label: "Completed", className: "statusCompleted" };
+    case "CANCELLED":
+    case "REJECTED":
+      // Capitalize first letter, rest lowercase
+      const formatted =
+        status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+      return { label: formatted, className: "statusRejected" };
+    default:
+      return { label: status, className: "statusSubmitted" };
+  }
+};
 
 const getStatusClass = (status: string) => {
-  switch (status) {
-    case "Submitted":
-      return styles.statusSubmitted;
-    case "In Progress":
-      return styles.statusInProgress;
-    case "Completed":
-      return styles.statusCompleted;
-    default:
-      return styles.statusSubmitted;
-  }
+  if (!status) return styles.statusSubmitted;
+  const normalizedStatus = status.toUpperCase();
+
+  if (normalizedStatus === "SUBMITTED") return styles.statusSubmitted;
+  if (normalizedStatus === "IN_PROGRESS") return styles.statusInProgress;
+  if (normalizedStatus === "COMPLETED") return styles.statusCompleted;
+  if (normalizedStatus === "REJECTED") return styles.statusRejected;
+  return styles.statusSubmitted;
 };
 
 const columns: TableColumn<UpdateRequest>[] = [
   { key: "srNo", label: "SR. NO." },
   { key: "bookingId", label: "BOOKING ID" },
+  { key: "bookingDate", label: "BOOKING DATE" },
   { key: "requestedDate", label: "REQUESTED DATE" },
   { key: "subject", label: "SUBJECT" },
   { key: "message", label: "MESSAGE" },
   {
     key: "status",
     label: "ACTIONS",
+    minWidth: "120px",
     render: (status: unknown) => (
-      <span
-        className={`${styles.statusBadge} ${getStatusClass(status as string)}`}
-      >
-        {status as string}
-      </span>
+      <div className={styles.statusBadgeContainer}>
+        <span
+          className={`${styles.statusBadge} ${getStatusClass(status as string)}`}
+        >
+          {status as string}
+        </span>
+      </div>
     ),
   },
 ];
 
+type UpdateRequestWithId = UpdateRequest & {
+  id: string;
+  bookingDate?: string; // Store formatted booking dates
+};
+
 export default function SendUpdateRequestView() {
+  const [requests, setRequests] = useState<UpdateRequestWithId[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage] = useState(10);
   const [formData, setFormData] = useState({
     bookingId: "",
     subject: "",
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
-    setIsModalOpen(false);
+  // Fetch booking requests from API
+  const fetchBookingRequests = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      const guestId = getGuestIdFromToken();
+      if (!guestId) {
+        setError("Please log in to view booking requests.");
+        setIsLoading(false);
+        return;
+      }
+
+      // Fetch all booking requests with a large limit for client-side pagination
+      const response = await getBookingRequests(guestId, 1, 100);
+      console.log("Booking Requests API Response:", response);
+
+      // Axios interceptor unwraps response.data, so response is the data object directly
+      if (response && response.data) {
+        const mappedRequests: UpdateRequestWithId[] = response.data.map(
+          (request, index) => {
+            // Format booking dates if available
+            let bookingDate = "";
+            if (request.booking) {
+              const checkIn = formatDate(request.booking.checkInDate);
+              const checkOut = formatDate(request.booking.checkOutDate);
+              bookingDate = `${checkIn} - ${checkOut}`;
+            }
+
+            return {
+              id: request.bookingRequestId,
+              srNo: index + 1,
+              bookingId: request.bookingId,
+              bookingDate,
+              requestedDate: formatDate(
+                request.bookingRequestDate || request.createdAt
+              ),
+              subject: request.bookingRequestSubject,
+              message: request.bookingRequestMessage,
+              status: mapStatus(request.bookingRequestStatus).label,
+              statusColor: "",
+            };
+          }
+        );
+
+        console.log("Mapped Requests:", mappedRequests);
+        setRequests(mappedRequests);
+      }
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, "Failed to load booking requests"));
+    } finally {
+      setIsLoading(false);
+    }
   };
+
+  useEffect(() => {
+    fetchBookingRequests();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Close dropdown when clicking outside
+  const handleClickOutside = useCallback((event: MouseEvent) => {
+    const dropdown = document.getElementById("booking-dropdown");
+    const trigger = event.target as HTMLElement;
+    if (
+      dropdown &&
+      !dropdown.contains(trigger) &&
+      !trigger.closest("[data-dropdown-trigger]")
+    ) {
+      dropdown.classList.add("hidden");
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, [handleClickOutside]);
+
+  // Extract unique booking IDs with their dates from requests for the dropdown
+  const bookingOptions = useMemo(() => {
+    const bookingMap = new Map<string, string>();
+    requests.forEach((request) => {
+      if (request.bookingId && !bookingMap.has(request.bookingId)) {
+        bookingMap.set(request.bookingId, request.bookingDate || "");
+      }
+    });
+    return Array.from(bookingMap.entries()).map(([id, date]) => ({
+      id,
+      date,
+    }));
+  }, [requests]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      setIsSubmitting(true);
+      setError(null);
+
+      const payload = {
+        bookingId: formData.bookingId,
+        bookingRequestSubject: formData.subject,
+        bookingRequestMessage: formData.message,
+      };
+
+      const response = await createBookingRequest(payload);
+
+      console.log("Create Booking Request Response:", response);
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        // Success - refresh the list and close modal
+        setSuccessMessage(
+          response.message || "Booking request created successfully"
+        );
+        await fetchBookingRequests();
+        setIsModalOpen(false);
+        setFormData({
+          bookingId: "",
+          subject: "",
+          message: "",
+        });
+        // Clear success message after 3 seconds
+        setTimeout(() => setSuccessMessage(null), 3000);
+      } else {
+        setError(response.message || "Failed to create booking request");
+      }
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, "Failed to create booking request"));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Client-side pagination
+  const paginatedRequests = useMemo(() => {
+    const startIndex = (currentPage - 1) * perPage;
+    const endIndex = startIndex + perPage;
+    return requests.slice(startIndex, endIndex).map((request, index) => ({
+      ...request,
+      srNo: startIndex + index + 1,
+    }));
+  }, [requests, currentPage, perPage]);
+
+  if (isLoading && requests.length === 0) {
+    return (
+      <div className={styles.container}>
+        <p>Loading booking requests...</p>
+      </div>
+    );
+  }
 
   return (
     <>
       <div className={styles.container}>
+        {successMessage && (
+          <div className={styles.successMessage}>✓ {successMessage}</div>
+        )}
+
+        {error && <div className={styles.errorMessage}>Error: {error}</div>}
+
         {/* Header with Create Button */}
         <div className={styles.header}>
           <h3 className={styles.headerTitle}>Request Status</h3>
-          <button
-            className={styles.createButton}
+          <CTAButton
+            text="Create New Request"
+            bgColor={styles.brandOrange}
+            textColor={styles.white}
+            iconBackgroundColor={styles.white}
+            isMobile={false}
             onClick={() => setIsModalOpen(true)}
-          >
-            <svg
-              className={styles.createButtonIcon}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
+            icon={
+              <svg
+                className={styles.brandOrangeStroke}
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
-            Create New Request
-          </button>
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            }
+            className={`${styles.ctaButton} ${
+              isLoading || isSubmitting ? styles.ctaButtonDisabled : ""
+            }`}
+          />
         </div>
 
         {/* Table */}
-        <Table columns={columns} data={mockRequests} />
+        <Table columns={columns} data={paginatedRequests} />
+
+        {/* Pagination */}
+        <Pagination
+          page={currentPage}
+          setPage={setCurrentPage}
+          total={requests.length}
+          perPage={perPage}
+        />
       </div>
 
       {/* Modal Overlay */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-[1000] flex justify-end animate-[fadeIn_0.3s_ease-out]"
+          className={`fixed inset-0 bg-black/50 flex justify-end animate-[fadeIn_0.3s_ease-out] ${styles.modalOverlay}`}
           onClick={() => setIsModalOpen(false)}
         >
           {/* Modal Content */}
@@ -125,8 +313,8 @@ export default function SendUpdateRequestView() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex justify-between items-center px-6 py-4 border-b border-gray-200">
-              <h2 className="text-xl font-bold text-gray-900">
+            <div className="flex justify-between items-center px-4 py-3 border-b border-gray-200">
+              <h2 className="text-lg font-bold text-gray-900">
                 Create New Request
               </h2>
               <button
@@ -152,28 +340,34 @@ export default function SendUpdateRequestView() {
             {/* Form */}
             <form
               onSubmit={handleSubmit}
-              className="flex-1 flex flex-col p-6 space-y-6"
+              className="flex-1 flex flex-col p-4 space-y-4"
             >
               {/* Booking ID Dropdown */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs font-medium text-gray-700 mb-1">
                   Booking ID <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
-                  <select
-                    value={formData.bookingId}
-                    onChange={(e) =>
-                      setFormData({ ...formData, bookingId: e.target.value })
-                    }
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent appearance-none bg-white pr-10"
+                  <div
+                    data-dropdown-trigger
+                    onClick={() => {
+                      const dropdown =
+                        document.getElementById("booking-dropdown");
+                      if (dropdown) {
+                        dropdown.classList.toggle("hidden");
+                      }
+                    }}
+                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent bg-white cursor-pointer flex justify-between items-center"
                   >
-                    <option value="">Select Booking ID</option>
-                    <option value="#2145638">#2145638</option>
-                    <option value="#2145639">#2145639</option>
-                    <option value="#2145640">#2145640</option>
-                  </select>
-                  <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                    <span
+                      className={
+                        formData.bookingId ? "text-gray-900" : "text-gray-400"
+                      }
+                    >
+                      {formData.bookingId
+                        ? `#${formData.bookingId}${bookingOptions.find((b) => b.id === formData.bookingId)?.date ? ` (${bookingOptions.find((b) => b.id === formData.bookingId)?.date})` : ""}`
+                        : "Select Booking ID"}
+                    </span>
                     <svg
                       className="w-5 h-5 text-gray-400"
                       fill="none"
@@ -188,12 +382,40 @@ export default function SendUpdateRequestView() {
                       />
                     </svg>
                   </div>
+
+                  {/* Dropdown Options */}
+                  <div
+                    id="booking-dropdown"
+                    className="hidden absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-48 overflow-y-auto"
+                  >
+                    {bookingOptions.map((booking) => (
+                      <div
+                        key={booking.id}
+                        onClick={() => {
+                          setFormData({ ...formData, bookingId: booking.id });
+                          document
+                            .getElementById("booking-dropdown")
+                            ?.classList.add("hidden");
+                        }}
+                        className="px-3 py-1.5 hover:bg-gray-100 cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-medium">#{booking.id}</span>
+                          {booking.date && (
+                            <span className="text-xs text-gray-500">
+                              ({booking.date})
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
               {/* Subject Input */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs font-medium text-gray-700 mb-1">
                   Subject <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -204,13 +426,13 @@ export default function SendUpdateRequestView() {
                   }
                   required
                   placeholder="Enter the Subject for your Request"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent"
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent"
                 />
               </div>
 
               {/* Message Textarea */}
               <div className="flex-1 flex flex-col">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs font-medium text-gray-700 mb-1">
                   Message <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -220,58 +442,43 @@ export default function SendUpdateRequestView() {
                   }
                   required
                   placeholder="Enter the Message for your Request"
-                  rows={8}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent resize-none"
+                  rows={6}
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent resize-none"
                 />
               </div>
 
               {/* Submit Button */}
               <div className="flex justify-center pt-4">
-                <button
-                  type="submit"
-                  className="bg-brand-orange text-white px-6 py-3 rounded-lg font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity"
-                >
-                  Submit Request
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
+                <CTAButton
+                  text="Submit Request"
+                  bgColor={styles.brandOrange}
+                  textColor={styles.white}
+                  iconBackgroundColor={styles.white}
+                  isMobile={false}
+                  onClick={() => setIsModalOpen(true)}
+                  icon={
+                    <svg
+                      className={styles.brandOrangeStroke}
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </button>
+                    >
+                      <path d="M12 4v16m8-8H4" />
+                    </svg>
+                  }
+                  className={`${styles.ctaButton} ${
+                    isLoading || isSubmitting ? styles.ctaButtonDisabled : ""
+                  }`}
+                />
               </div>
             </form>
           </div>
         </div>
       )}
-
-      {/* Add Tailwind animations */}
-      <style jsx global>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-
-        @keyframes slideInRight {
-          from {
-            transform: translateX(100%);
-          }
-          to {
-            transform: translateX(0);
-          }
-        }
-      `}</style>
     </>
   );
 }

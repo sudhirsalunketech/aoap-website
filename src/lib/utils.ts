@@ -117,3 +117,26 @@ export const convertFromISODate = (isoDate: string): string => {
 
   return isoDate;
 };
+
+// Helper function to format date
+export const formatDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("en-US", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+// Helper function to extract guestId from JWT token
+export const getGuestIdFromToken = (): string => {
+  const token = getFromLocalStorage<string>("token");
+  if (!token) return "";
+
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    return payload.sub || "";
+  } catch {
+    return "";
+  }
+};
