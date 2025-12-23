@@ -3,7 +3,7 @@ import React from "react";
 import styles from "./styles/CTAButton.module.scss";
 
 type CTAButtonProps = {
-  text: string;
+  text?: string;
   bgColor?: string;
   textColor?: string;
   isMobile: boolean;
