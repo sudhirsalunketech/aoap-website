@@ -1,39 +1,81 @@
+import Link, { type LinkProps } from "next/link";
 import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 
-interface ReadMoreLinkProps {
-  href?: string;
+type AnchorPropsWithoutHref = Omit<
+  React.AnchorHTMLAttributes<HTMLAnchorElement>,
+  "href"
+>;
+
+interface ReadMoreLinkProps extends AnchorPropsWithoutHref {
+  href?: LinkProps["href"];
   label?: string;
   iconSrc?: string;
+
+  className?: string;
+  labelClassName?: string;
+  arrowWrapperClassName?: string;
+  arrowClassName?: string;
+  openInNewTab?: boolean;
 }
 
 const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
   href = "#",
   label = "Read More",
   iconSrc = "/icons/arrow_forward.svg",
+
+  className = "",
+  labelClassName = "",
+  arrowWrapperClassName = "",
+  arrowClassName = "",
+
+  openInNewTab,
+  ...anchorProps
 }) => {
+  const hrefStr = typeof href === "string" ? href : "";
+  const isExternal = /^(https?:|mailto:|tel:)/.test(hrefStr);
+
+  const shouldOpenNewTab = openInNewTab ?? isExternal;
+
   return (
     <Link
       href={href}
-      className="group read-more-link text-xs text-[#E48109] flex items-center gap-1"
+      target={shouldOpenNewTab ? "_blank" : undefined}
+      rel={shouldOpenNewTab ? "noopener noreferrer" : undefined}
+      className={`group flex items-center gap-2 text-xs text-[var(--brand-orange-cta)] ${className}`}
+      {...anchorProps}
     >
-      <span className="text-[#E48109] group-hover:underline underline-offset-4 transition-all duration-300">
+      <span
+        className={`group-hover:underline underline-offset-4 transition-all duration-300 ${labelClassName}`}
+      >
         {label}
       </span>
 
-      {/* ✅ THIS SPAN WILL ROTATE */}
-      <span className="w-5 h-5 flex items-center justify-center border border-[#E48109] rounded-full">
-        <Image
+      <span
+        className={`relative w-6 h-6 overflow-hidden border border-[var(--brand-orange)] rounded-full flex items-center justify-center ${arrowWrapperClassName}`}
+        aria-hidden="true"
+      >
+        <img
           src={iconSrc}
-          alt={label}
+          alt=""
           width={10}
           height={10}
-          className="arrow-rotate object-cover w-[10px] h-[10px]"
+          loading="lazy"
+          aria-hidden="true"
+          className={`absolute transition-all duration-300 group-hover:translate-x-6 group-hover:opacity-0 ${arrowClassName}`}
+        />
+
+        <img
+          src={iconSrc}
+          alt=""
+          width={10}
+          height={10}
+          loading="lazy"
+          aria-hidden="true"
+          className={`absolute -translate-x-6 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 ${arrowClassName}`}
         />
       </span>
     </Link>
   );
 };
 
-export default ReadMoreLink;
+export default React.memo(ReadMoreLink);

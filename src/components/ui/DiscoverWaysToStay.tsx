@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import ReadMoreLink from "../news-listing/ReadMoreLink";
 
 type AccommodationType = {
   id: string;
@@ -68,9 +69,9 @@ const accommodations: AccommodationType[] = [
   },
   {
     id: "bunkhouse",
-    name: "Bunkhouse Cabins",
+    name: "Family Cabins",
     subtitle: "Group-Friendly Accommodations",
-    title: "Bunkhouse Cabin",
+    title: "Family Cabins",
     guests: "8 to 12",
     description:
       "Perfect for larger groups, our Bunkhouse Cabins provide comfortable shared accommodations with multiple bunk beds. Ideal for families, scout troops, or groups of friends looking for an affordable and fun stay.",
@@ -206,9 +207,9 @@ const accommodations: AccommodationType[] = [
   },
   {
     id: "modern",
-    name: "Modern Cabins",
+    name: "Lakehouse Cabin",
     subtitle: "Contemporary Comfort",
-    title: "Modern Cabin",
+    title: "Lakehouse Cabin",
     guests: "4 to 6",
     description:
       "Our Modern Cabins combine contemporary design with natural surroundings. Featuring sleek interiors, large windows, and modern amenities, these cabins offer a luxurious retreat in the heart of nature.",
@@ -272,9 +273,9 @@ const accommodations: AccommodationType[] = [
   },
   {
     id: "rv",
-    name: "RV Site",
+    name: "Trackside Cabins",
     subtitle: "Home on Wheels",
-    title: "RV Site",
+    title: "Trackside Cabins",
     guests: "2 to 8",
     description:
       "Bring your home on wheels to our spacious RV sites. Each site includes full hookups, level pads, and easy access to all park amenities. Perfect for RV enthusiasts looking for a comfortable base camp.",
@@ -338,9 +339,9 @@ const accommodations: AccommodationType[] = [
   },
   {
     id: "camping",
-    name: "Camping",
+    name: "Luxury One Bedroom",
     subtitle: "Under the Stars",
-    title: "Camping",
+    title: "Luxury One Bedroom",
     guests: "2 to 6",
     description:
       "Experience the great outdoors with our scenic camping sites. Whether you prefer tent camping or need space for your camper, our sites offer beautiful views and easy access to trails and activities.",
@@ -420,57 +421,55 @@ export default function DiscoverWaysToStay() {
   return (
     <section className="w-full bg-white py-24 px-0 sm:px-0 lg:px-0">
       <div className="mx-auto max-w-[1800px]">
-        <h2 className="mb-12 text-center text-3xl font-semibold text-gray-800">
+        <h2 className="mb-12 text-center pb-6 text-3xl font-semibold text-gray-800">
           Discover Ways to Stay
         </h2>
 
-        <div className="grid grid-cols-1 gap-0 lg:grid-cols-[312px_1.2fr_0.9fr]">
-          {/* LEFT COLUMN - updated */}
-          <div
-            className="bg-[#F5F5ED] rounded-3xl h-[350px] w-full mt-9 relative overflow-visible"
-            aria-hidden={false}
-          >
-            {/* make the immediate container relative + overflow-visible */}
-            <nav className="flex flex-col h-full justify-between relative overflow-visible">
+        <div className="grid grid-cols-1 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] md:items-center">
+          {/* LEFT COLUMN */}
+          <div className="bg-[var(--surface-light)] rounded-3xl md:h-[300px] lg:h-[350px] w-full relative overflow-visible">
+            <nav className="flex flex-col h-full relative">
               {accommodations.map((acc, index) => {
                 const isSelected = acc.id === selectedId;
+
                 return (
                   <div
                     key={acc.id}
                     className="flex-1 flex flex-col relative overflow-visible"
                   >
-                    {/* button stays normal (no arrow inside) */}
                     <button
                       onClick={() => {
                         setSelectedId(acc.id);
                         setCurrentImageIndex(0);
                       }}
-                      className={`group relative w-full h-full px-6 py-3 text-center text-lg font-semibold transition-colors flex items-center ${
+                      className={`relative w-full h-full flex items-center px-6 ${
                         isSelected
-                          ? "bg-[#F7A840] text-white"
-                          : "bg-[#F5F5ED] text-gray-800"
-                      } hover:bg-[#F7A840] hover:text-white`}
+                          ? "bg-[var(--brand-orange)] pointer-events-none"
+                          : "bg-[#F5F5ED] hover:bg-[#EDEDDC]"
+                      }`}
                     >
-                      <div className="flex items-center justify-between w-full pr-4">
-                        <span className="flex-1 text-lg font-semibold group-hover:text-white">
-                          {acc.name}
-                        </span>
-                      </div>
+                      <span
+                        className={`flex-1 text-md text-left left-label font-semibold lg:pl-3 ${
+                          isSelected ? "text-white" : "text-gray-800"
+                        }`}
+                      >
+                        {acc.name}
+                      </span>
                     </button>
 
-                    {/* arrow is a SIBLING of the button and absolutely positioned relative to this parent */}
+                    {/* Arrow for selected */}
                     {isSelected && (
                       <div
                         className="absolute -right-6 top-1/2 -translate-y-1/2 z-30 pointer-events-none"
                         aria-hidden
                       >
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F7A840]">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-orange)] transition-none">
                           <Image
                             src="/images/svg/book-your-section-image/arrow_forward.svg"
                             alt="Arrow forward"
                             width={15}
                             height={15}
-                            className="w-5 h-5 booking-arrow-animation"
+                            className="w-5 h-5 booking-arrow-animation transition-none"
                           />
                         </div>
                       </div>
@@ -485,9 +484,9 @@ export default function DiscoverWaysToStay() {
             </nav>
           </div>
 
-          {/* MIDDLE and RIGHT columns unchanged */}
+          {/* MIDDLE COLUMN (IMAGE) */}
           <div className="relative">
-            <div className="relative h-[413px] w-full overflow-hidden rounded-3xl">
+            <div className="relative h-[400px] w-full overflow-hidden rounded-3xl">
               <Image
                 src={selected.image}
                 alt={selected.title}
@@ -496,79 +495,78 @@ export default function DiscoverWaysToStay() {
                 sizes="(min-width: 1024px) 60vw, 100vw"
               />
             </div>
-            <div className="mt-4 flex justify-center gap-2">
-              {[0, 1, 2, 3, 4].map((index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentImageIndex(index)}
-                  className={`h-2 w-2 rounded-full transition-colors ${
-                    index === currentImageIndex
-                      ? "bg-gray-800"
-                      : "border border-gray-300 bg-transparent"
-                  }`}
-                  aria-label={`Go to image ${index + 1}`}
-                />
-              ))}
+
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+              {accommodations.map((acc) => {
+                const isActive = acc.id === selectedId;
+
+                return (
+                  <button
+                    key={acc.id}
+                    onClick={() => {
+                      setSelectedId(acc.id);
+                      setCurrentImageIndex(0);
+                    }}
+                    className={`h-2 w-2 rounded-full transition-all ${
+                      isActive
+                        ? "bg-black scale-110"
+                        : "bg-white hover:bg-white"
+                    }`}
+                    aria-label={acc.name}
+                  />
+                );
+              })}
             </div>
           </div>
 
-          <div className="bg-[#F5F5ED] p-6 rounded-3xl flex flex-col justify-start h-[350px] overflow-auto w-full mt-9">
-            <p className="mb-1 text-sm font-semibold text-gray-600">
-              {selected.subtitle}
-            </p>
-            <h3 className="mb-2 text-2xl font-bold text-gray-800">
+          {/* RIGHT COLUMN */}
+          <div className="bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-3 justify-between md:h-[300px] lg:h-[350px] overflow-auto w-full items-start text-left">
+            <p className="text-xs">{selected.subtitle}</p>
+
+            <h3 className="text-3xl !font-thin tracking-wider">
               {selected.title}
             </h3>
-            <p className="mb-3 text-sm font-bold text-gray-800">
+
+            <p className="text-[10px] font-bold text-gray-800">
               GUESTS: {selected.guests}
             </p>
-            <p className="mb-4 text-sm leading-relaxed text-gray-700 line-clamp-4 font-medium">
+
+            <p className="text-[10px] text-[var(--text-muted-dark)] leading-relaxed md:line-clamp-3 lg:line-clamp-5">
               {selected.description}
             </p>
 
-            <div className="mb-3 flex items-center gap-9">
+            <div className="grid grid-cols-3 items-center md:gap-3 lg:gap-0">
               {selected.amenities.map((amenity, index) => (
-                <div key={index} className="flex items-center">
-                  <div className="flex flex-col items-center">
-                    <div className="mb-1 scale-90">{amenity.icon}</div>
-                    <span className="text-xs font-semibold text-[#A08D6B] text-center leading-tight">
-                      {amenity.label}
-                    </span>
+                <div
+                  key={index}
+                  className={`flex flex-col lg:px-3 items-center justify-center text-center ${
+                    index !== 0 ? "border-l border-gray-300" : ""
+                  }`}
+                >
+                  <div className="mb-2 flex md:h-6 md:w-6 lg:h-8 lg:w-8 items-center justify-center">
+                    {amenity.icon}
                   </div>
-                  {index < selected.amenities.length - 1 && (
-                    <div className="h-12 w-px bg-gray-300 mx-4" />
-                  )}
+
+                  <span className="text-[10px] md:text-[8px] lg:text-[10px] whitespace-nowrap">
+                    {amenity.label}
+                  </span>
                 </div>
               ))}
             </div>
 
-            <div className="mb-4 rounded-md bg-[#E0D7C0] px-4 py-2 text-center">
-              <span className="text-xs font-semibold text-gray-800">
+            <div className="rounded-md bg-[#EDE3CA] px-2 w-fit text-center mx-auto">
+              <span className="text-[10px] font-semibold text-[var(--text-muted-dark)]">
                 INCLUDES: 20+ Amenities
               </span>
             </div>
 
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-gray-800 transition-colors hover:text-[#F7A840]"
-            >
-              <span>VIEW DETAILS</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-gray-800">
-                <svg
-                  className="h-3 w-3"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
-              </span>
-            </a>
+            <div className="text-center mx-auto">
+              <ReadMoreLink
+                href="#"
+                label="VIEW DETAILS"
+                labelClassName="text-[var(--brand-orange)] text-[10px] font-medium"
+              />
+            </div>
           </div>
         </div>
       </div>
