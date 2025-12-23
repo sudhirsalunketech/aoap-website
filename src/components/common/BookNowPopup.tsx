@@ -2,16 +2,18 @@
 
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { Unit } from "@/lib/api/catalogs";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./styles/BookNowPopup.module.scss";
 
 type BookNowPopupProps = {
   children: React.ReactNode;
   title: string;
   maxGuests?: number;
-  availableLocations?: string[];
+  units?: Unit[];
   locationName?: string;
+  initialUnitId?: string | null;
   onBook?: (bookingData: BookingData) => void;
 };
 
@@ -19,7 +21,7 @@ export type BookingData = {
   adults: number;
   children: number;
   pets: number;
-  selectedCabin: string | null;
+  unitId: string | null;
 };
 
 const DEFAULT_MAX_GUESTS = 4;
@@ -28,15 +30,28 @@ export default function BookNowPopup({
   children,
   title,
   maxGuests = DEFAULT_MAX_GUESTS,
-  availableLocations = [],
+  units = [],
   locationName = "Trackside Bunk House",
+  initialUnitId = null,
   onBook,
 }: BookNowPopupProps) {
   const [open, setOpen] = useState(false);
   const [adults, setAdults] = useState(2);
   const [childrenCount, setChildrenCount] = useState(2);
   const [pets, setPets] = useState(0);
-  const [selectedCabin, setSelectedCabin] = useState<string | null>(null);
+  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(
+    initialUnitId
+  );
+
+  // Update selectedUnitId when dialog opens and initialUnitId is provided
+  useEffect(() => {
+    if (open && initialUnitId) {
+      setSelectedUnitId(initialUnitId);
+    } else if (!open) {
+      // Reset when dialog closes
+      setSelectedUnitId(initialUnitId || null);
+    }
+  }, [open, initialUnitId]);
 
   const handleCounterChange = (
     value: number,
@@ -60,16 +75,19 @@ export default function BookNowPopup({
     }
   };
 
-  const handleCabinSelect = (cabin: string) => {
-    setSelectedCabin(selectedCabin === cabin ? null : cabin);
+  const handleUnitSelect = (unitId: string) => {
+    setSelectedUnitId(selectedUnitId === unitId ? null : unitId);
   };
 
   const handleBook = () => {
+    if (!selectedUnitId) {
+      return; // Don't allow booking without selecting a unit
+    }
     const bookingData: BookingData = {
       adults,
       children: childrenCount,
       pets,
-      selectedCabin,
+      unitId: selectedUnitId,
     };
     onBook?.(bookingData);
     setOpen(false);
@@ -81,7 +99,7 @@ export default function BookNowPopup({
     setAdults(2);
     setChildrenCount(2);
     setPets(0);
-    setSelectedCabin(null);
+    setSelectedUnitId(null);
   };
 
   return (
@@ -293,22 +311,22 @@ export default function BookNowPopup({
               {/* Available Locations */}
               <div>
                 <h3 className={styles.availableLocationsTitle}>
-                  {availableLocations.length} Available Locations
+                  {units.length} Available Locations
                 </h3>
                 <div className={styles.cabinGrid}>
-                  {availableLocations.map((cabin) => {
-                    const isSelected = selectedCabin === cabin;
+                  {units.map((unit) => {
+                    const isSelected = selectedUnitId === unit.unitId;
                     return (
                       <button
-                        key={cabin}
+                        key={unit.unitId}
                         type="button"
-                        onClick={() => handleCabinSelect(cabin)}
+                        onClick={() => handleUnitSelect(unit.unitId)}
                         className={cn(
                           styles.cabinPill,
                           isSelected && styles.cabinPillSelected
                         )}
                       >
-                        Cabin <br /> {cabin}
+                        Cabin <br /> {unit.name}
                       </button>
                     );
                   })}
@@ -329,7 +347,11 @@ export default function BookNowPopup({
             <button
               type="button"
               onClick={handleBook}
-              className="filter-apply-button"
+              disabled={!selectedUnitId}
+              className={cn(
+                "filter-apply-button",
+                !selectedUnitId && "opacity-50 cursor-not-allowed"
+              )}
             >
               <span>Book this cabin</span>
               <div className="filter-apply-button-icon">

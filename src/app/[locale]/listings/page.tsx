@@ -41,7 +41,7 @@ function ListingsPageContent() {
   const checkOut = searchParams.get("checkOut");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [guestCount] = useState(16); // Default guest count
-  const [showAllInclusive, setShowAllInclusive] = useState(false);
+  const [showAllInclusive, setShowAllInclusive] = useState(true);
   const [adults, setAdults] = useState(14);
   const [children, setChildren] = useState(2);
   const [pets, setPets] = useState(0);
@@ -304,12 +304,12 @@ function ListingsPageContent() {
                     {nights === 1 ? "night" : "nights"}
                   </span>
                 </p>
-                <Checkbox
+                {/* <Checkbox
                   checked={showAllInclusive}
                   onChange={setShowAllInclusive}
                   normalText="Showing with "
                   boldText="All Inclusive Package"
-                />
+                /> */}
               </div>
 
               {/* Listings Container */}
@@ -361,6 +361,12 @@ function ListingsPageContent() {
                 checkOut={checkOut}
                 nights={nights}
                 guestCount={adults + children + pets}
+                listings={listings.map((listing) => ({
+                  id: listing.id,
+                  title: listing.title,
+                  capacity: listing.capacity,
+                  units: listing.units,
+                }))}
                 onProceedToPayment={() => {
                   const cartParams = new URLSearchParams();
                   if (checkIn) cartParams.set("checkIn", checkIn);
