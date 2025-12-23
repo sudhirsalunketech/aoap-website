@@ -1,13 +1,16 @@
 "use client";
 
 import { useMobile } from "@/hooks/useMobile";
-import { ChevronRight } from "lucide-react";
+//import { ChevronRight } from "lucide-react";
 import React, { useState } from "react";
+import CTAButton from "./CTAButton";
+
+//import Image from "next/image";
 
 function NewsletterBadge() {
   return (
-    <div className="relative w-20 h-20">
-      <div className="absolute inset-0 rounded-full bg-[#4CAF50] flex items-center justify-center">
+    <div className="relative w-20 h-20 group">
+      <div className="absolute inset-0 rounded-full bg-[#4CAF50] flex items-center justify-center animate-pulse-soft transition-transform duration-300 group-hover:scale-105">
         <svg
           className="w-8 h-8 text-white"
           fill="none"
@@ -23,7 +26,10 @@ function NewsletterBadge() {
         </svg>
       </div>
       {/* Newsletter text around circle */}
-      <svg className="absolute inset-0 w-20 h-20" viewBox="0 0 80 80">
+      <svg
+        className="absolute inset-0 w-20 h-20 animate-spin-slow"
+        viewBox="0 0 80 80"
+      >
         <defs>
           <path
             id="circle-path"
@@ -149,19 +155,20 @@ function NewsletterBox() {
             />
           </div>
 
-          <button
-            type="submit"
-            className={
-              isMobile
-                ? "w-full px-5 py-3 rounded-lg bg-[#F7931E] text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#e6841a] transition-colors"
-                : "px-5 py-2 rounded-lg bg-[#F7931E] text-white text-sm font-medium flex items-center gap-2 hover:bg-[#e6841a] transition-colors whitespace-nowrap"
-            }
-          >
-            <span>Submit</span>
-            <div className="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center">
-              <ChevronRight className="w-3 h-3" />
-            </div>
-          </button>
+       <CTAButton
+  type="submit"
+  isMobile={isMobile}
+  text="Submit"
+  bgColor="#F7931E"
+  textColor="#FFFFFF"
+  iconSrc="/Images/about-us-icons/button-bike.png"
+  iconAlt="Bike"
+  iconBackgroundColor="transparent"
+  iconWrapperClassName="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center"
+  className={isMobile ? "w-full px-5 py-3" : "px-5 py-2"}
+/>
+
+
         </form>
       </div>
     </div>

@@ -43,7 +43,7 @@ export default function Footer() {
   const isMobile = useMobile();
 
   return (
-    <footer className="bg-[#494745]/95 text-white pt-12 relative -mt-24 backdrop-blur-sm">
+    <footer className="bg-[#494745]/95 text-white pt-8 relative  backdrop-blur-sm">
       {/* Social + Contact row */}
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-6">
         {isMobile ? (
