@@ -4,9 +4,9 @@ import MediaCarousel, { Media } from "@/components/common/MediaCarousel";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import Image from "next/image";
 import { useState } from "react";
-import { cabinDetailsData } from "../../../../data/cabinDetailsData/cabinDetailsData";
-import heartIcon from "../../../../public/icons/heart-icon.png";
-import shareIcon from "../../../../public/icons/share-icon.png";
+import heartIcon from "../../../../public/images/svg/heart-icon.svg";
+import shareIcon from "../../../../public/images/svg/share-icon.svg";
+import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
 
 const CabinGallery = () => {
   const [openModal, setOpenModal] = useState(false);

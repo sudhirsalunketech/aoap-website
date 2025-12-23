@@ -1,6 +1,6 @@
 import { AMENITY_ICON_MAP, AmenityCode } from "@/config/amenityIconMap";
 import styles from "@/styles/scss/cabindetails.module.scss";
-import { cabinDetailsData } from "../../../../../data/cabinDetailsData/cabinDetailsData";
+import { cabinDetailsData } from "../../../../data/cabinDetailsData/cabinDetailsData";
 const AmenitiesSection = () => {
   const { description, essentials, specials } = cabinDetailsData.amenities;
 

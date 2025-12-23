@@ -1,7 +1,7 @@
 import styles from "@/styles/scss/cabindetails.module.scss";
 import { StarIcon } from "lucide-react";
 import Image from "next/image";
-import { cabinDetailsData } from "../../../../data/cabinDetailsData/cabinDetailsData";
+import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
 
 const GuestFavouriteCard = () => {
   const { rating } = cabinDetailsData;
