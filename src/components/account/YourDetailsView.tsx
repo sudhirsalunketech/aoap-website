@@ -1,59 +1,338 @@
 "use client";
 
+import EditIcon from "@/components/icons/EditIcon";
+import {
+  getGuestById,
+  updateGuestProfile,
+  type GuestData,
+} from "@/lib/api/guests";
+import { getErrorMessage } from "@/lib/utils";
+import { UpdateProfileSchema } from "@/schemas/profile";
+import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
-import { useState } from "react";
-import type { UserData } from "../../types/account";
-import EditIcon from "../icons/EditIcon";
+import { useEffect, useState, useCallback, useMemo } from "react";
+import { useForm } from "react-hook-form";
+import type { z } from "zod";
 import styles from "./styles/YourDetailsView.module.scss";
+import { COLORS } from "@/constants/colors";
+
+type UpdateProfileFormData = z.infer<typeof UpdateProfileSchema>;
 
 interface YourDetailsViewProps {
   isEditing: boolean;
   setIsEditing: (value: boolean) => void;
 }
 
-const defaultUserData: UserData = {
-  firstName: "Adrian",
-  lastName: "Adrian",
-  email: "adriancapling@gmail.com",
-  mobile: "+1 512-670-3358",
-  gender: "MALE",
-  dob: "1989-04-27",
-  profilePic: "/images/account/profile.png",
+// Extended form data based on GuestProfile with additional UI fields
+interface ExtendedFormData {
+  // GuestProfile fields
+  profileId?: string;
+  firstName: string;
+  lastName: string;
+  gender: "MALE" | "FEMALE" | "OTHER" | undefined; // Match schema type
+  dob: string;
+  profilePicUrl: string;
+  addressLine1: string;
+  addressLine2: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+  preferences?: Record<string, unknown>;
+  // Additional fields for UI (not in GuestProfile)
+  email: string;
+  mobile: string;
+  rewardLevel: string;
+  rewardPoints: number;
+  address: string; // Formatted address string for display
+  password: string;
+}
+
+const defaultExtendedData: ExtendedFormData = {
+  firstName: "",
+  lastName: "",
+  gender: undefined,
+  dob: "",
+  profilePicUrl: "/images/account/profile.png",
+  addressLine1: "",
+  addressLine2: "",
+  city: "",
+  state: "",
+  country: "",
+  postalCode: "",
+  email: "",
+  mobile: "",
   rewardLevel: "Gold",
-  rewardPoints: 34900,
-  address: "8700 Brodie Ln #1817\nAustin, Texas(TX), 78745, United States",
+  rewardPoints: 0,
+  address: "",
   password: ".........",
+};
+
+// Helper function to format address string from address parts
+const formatAddressString = (
+  addressLine1: string,
+  addressLine2: string,
+  city: string,
+  state: string,
+  postalCode: string,
+  country: string
+): string => {
+  const addressParts = [
+    addressLine1,
+    addressLine2,
+    city,
+    state,
+    postalCode,
+    country,
+  ].filter(Boolean);
+  return addressParts.join("\n");
+};
+
+// Helper function to map API response to ExtendedFormData
+const mapGuestDataToFormData = (guestData: GuestData): ExtendedFormData => {
+  const profile = guestData.profile;
+  const profilePicUrl = profile?.profilePicUrl || "/images/account/profile.png";
+
+  const mappedData: ExtendedFormData = {
+    profileId: profile?.profileId,
+    firstName: profile?.firstName || guestData.email?.split("@")[0] || "",
+    lastName: profile?.lastName || "",
+    gender: profile?.gender || undefined,
+    dob: profile?.dob ? profile.dob.split("T")[0] : "", // Convert ISO date to YYYY-MM-DD
+    profilePicUrl: profilePicUrl,
+    preferences: profile?.preferences,
+    addressLine1: profile?.addressLine1 || "",
+    addressLine2: profile?.addressLine2 || "",
+    city: profile?.city || "",
+    state: profile?.state || "",
+    country: profile?.country || "",
+    postalCode: profile?.postalCode || "",
+    email: guestData.email || "",
+    mobile: guestData.mobile || "",
+    rewardLevel: "Gold", // Not in API response, keeping default
+    rewardPoints: 0, // Not in API response, keeping default
+    password: ".........", // Never expose password
+    address: "", // Will be set by caller
+  };
+
+  // Format address string for display
+  mappedData.address = formatAddressString(
+    mappedData.addressLine1,
+    mappedData.addressLine2,
+    mappedData.city,
+    mappedData.state,
+    mappedData.postalCode,
+    mappedData.country
+  );
+
+  return mappedData;
 };
 
 export default function YourDetailsView({
   isEditing,
   setIsEditing,
 }: YourDetailsViewProps) {
-  const [formData, setFormData] = useState<UserData>(defaultUserData);
+  const [formData, setFormData] =
+    useState<ExtendedFormData>(defaultExtendedData);
+  const [originalData, setOriginalData] =
+    useState<ExtendedFormData>(defaultExtendedData);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [imageError, setImageError] = useState(false);
 
-  const handleInputChange = (field: keyof UserData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-  };
+  const form = useForm<UpdateProfileFormData>({
+    resolver: zodResolver(UpdateProfileSchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      gender: undefined,
+      dob: "",
+      profilePicUrl: "",
+      addressLine1: "",
+      addressLine2: "",
+      city: "",
+      state: "",
+      country: "",
+      postalCode: "",
+    },
+  });
 
-  const handleSave = () => {
-    // TODO: Implement save functionality
-    console.log("Saving:", formData);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = form;
+
+  // Helper function to update form with mapped data
+  const updateFormWithData = useCallback(
+    (data: ExtendedFormData) => {
+      reset({
+        firstName: data.firstName,
+        lastName: data.lastName,
+        gender: data.gender,
+        dob: data.dob,
+        profilePicUrl: data.profilePicUrl,
+        addressLine1: data.addressLine1,
+        addressLine2: data.addressLine2,
+        city: data.city,
+        state: data.state,
+        country: data.country,
+        postalCode: data.postalCode,
+      });
+    },
+    [reset]
+  );
+
+  // Helper function to build updated form data
+  const buildUpdatedFormData = useCallback(
+    (data: UpdateProfileFormData): ExtendedFormData => ({
+      ...formData,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      gender: data.gender,
+      dob: data.dob,
+      profilePicUrl: data.profilePicUrl || "/images/account/profile.png",
+      addressLine1: data.addressLine1 || "",
+      addressLine2: data.addressLine2 || "",
+      city: data.city || "",
+      state: data.state || "",
+      country: data.country || "",
+      postalCode: data.postalCode || "",
+    }),
+    [formData]
+  );
+
+  // Helper function to load guest profile data
+  const loadGuestProfile = useCallback(
+    async (guestId: string): Promise<ExtendedFormData | null> => {
+      const response = await getGuestById(guestId);
+
+      if (response.success && response.data) {
+        return mapGuestDataToFormData(response.data);
+      }
+
+      return null;
+    },
+    []
+  );
+
+  // Fetch guest data when component mounts
+  useEffect(() => {
+    const initializeProfile = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+
+        const guestId = "2";
+        const profileData = await loadGuestProfile(guestId);
+
+        if (profileData) {
+          setFormData(profileData);
+          setOriginalData(profileData);
+          updateFormWithData(profileData);
+        }
+      } catch (err: unknown) {
+        // Don't set error state - allow UI to render with default data
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    initializeProfile();
+  }, [loadGuestProfile, updateFormWithData]);
+
+  // Reset image error when profile picture changes
+  useEffect(() => {
+    setImageError(false);
+  }, [formData.profilePicUrl]);
+
+  const onSubmit = useCallback(
+    async (data: UpdateProfileFormData) => {
+      try {
+        setError(null);
+
+        const payload = {
+          firstName: data.firstName,
+          lastName: data.lastName,
+          gender: data.gender as "MALE" | "FEMALE" | "OTHER",
+          dob: data.dob,
+          profilePicUrl: data.profilePicUrl || "/images/account/profile.png",
+          addressLine1: data.addressLine1 || "",
+          addressLine2: data.addressLine2 || "",
+          city: data.city || "",
+          state: data.state || "",
+          country: data.country || "",
+          postalCode: data.postalCode || "",
+          preferences: formData.preferences || {},
+        };
+
+        const response = await updateGuestProfile(payload);
+
+        if (response.success) {
+          const updatedData = buildUpdatedFormData(data);
+          setFormData(updatedData);
+          setOriginalData(updatedData);
+          setIsEditing(false);
+        } else {
+          setError(response.message || "Failed to save profile");
+        }
+      } catch (err: unknown) {
+        setError(getErrorMessage(err, "Failed to save profile data"));
+      }
+    },
+    [formData.preferences, buildUpdatedFormData, setIsEditing]
+  );
+
+  const handleCancel = useCallback(() => {
+    setFormData(originalData);
+    updateFormWithData(originalData);
     setIsEditing(false);
-  };
+  }, [originalData, updateFormWithData, setIsEditing]);
 
-  const handleCancel = () => {
-    setFormData(defaultUserData);
-    setIsEditing(false);
-  };
-
-  const formatDateOfBirth = (dateString: string) => {
+  const formatDateOfBirth = useCallback((dateString: string) => {
     if (!dateString) return "Not set";
     const date = new Date(dateString);
     const month = date.toLocaleDateString("en-US", { month: "short" });
     const day = date.getDate();
     const year = date.getFullYear();
     return `${month} ${day}, ${year}`;
-  };
+  }, []);
+
+  // Calculate profile image source (must be before conditional returns)
+  const imageConfig = useMemo(() => {
+    const fallbackImage = "/images/account/profile.png";
+    const profilePicUrl = formData.profilePicUrl;
+    const shouldUseFallback =
+      !profilePicUrl || profilePicUrl === fallbackImage || imageError;
+    const imageSrc = shouldUseFallback ? fallbackImage : profilePicUrl;
+    const isExternalUrl =
+      imageSrc.startsWith("http://") || imageSrc.startsWith("https://");
+
+    return { imageSrc, isExternalUrl, shouldUseFallback };
+  }, [formData.profilePicUrl, imageError]);
+
+  // Show loading state
+  if (isLoading) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.card}>
+          <p>Loading profile data...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state
+  if (error) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.card}>
+          <p style={{ color: COLORS.errorRed }}>Error: {error}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>
@@ -72,29 +351,19 @@ export default function YourDetailsView({
 
         <div className={styles.profileContainer}>
           <div className={styles.profileImage}>
-            {formData.profilePic ? (
-              <Image
-                src={formData.profilePic}
-                alt="Profile"
-                width={128}
-                height={128}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <svg
-                className={styles.profileImageIcon}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                />
-              </svg>
-            )}
+            <Image
+              src={imageConfig.imageSrc}
+              alt="Profile"
+              width={128}
+              height={128}
+              className="w-full h-full object-cover"
+              unoptimized={imageConfig.isExternalUrl}
+              onError={() => {
+                if (!imageConfig.shouldUseFallback) {
+                  setImageError(true);
+                }
+              }}
+            />
           </div>
         </div>
 
@@ -108,14 +377,18 @@ export default function YourDetailsView({
             <div className={styles.formField}>
               <label className={styles.label}>First Name</label>
               {isEditing ? (
-                <input
-                  type="text"
-                  value={formData.firstName}
-                  onChange={(e) =>
-                    handleInputChange("firstName", e.target.value)
-                  }
-                  className={styles.input}
-                />
+                <>
+                  <input
+                    type="text"
+                    {...register("firstName")}
+                    className={styles.input}
+                  />
+                  {errors.firstName && (
+                    <p className={styles.errorText}>
+                      {errors.firstName.message}
+                    </p>
+                  )}
+                </>
               ) : (
                 <p className={styles.displayText}>{formData.firstName}</p>
               )}
@@ -123,14 +396,18 @@ export default function YourDetailsView({
             <div className={styles.formField}>
               <label className={styles.label}>Last Name</label>
               {isEditing ? (
-                <input
-                  type="text"
-                  value={formData.lastName}
-                  onChange={(e) =>
-                    handleInputChange("lastName", e.target.value)
-                  }
-                  className={styles.input}
-                />
+                <>
+                  <input
+                    type="text"
+                    {...register("lastName")}
+                    className={styles.input}
+                  />
+                  {errors.lastName && (
+                    <p className={styles.errorText}>
+                      {errors.lastName.message}
+                    </p>
+                  )}
+                </>
               ) : (
                 <p className={styles.displayText}>{formData.lastName}</p>
               )}
@@ -138,16 +415,40 @@ export default function YourDetailsView({
             <div className={styles.formField}>
               <label className={styles.label}>Date of Birth</label>
               {isEditing ? (
-                <input
-                  type="date"
-                  value={formData.dob}
-                  onChange={(e) => handleInputChange("dob", e.target.value)}
-                  max={new Date().toISOString().slice(0, 10)}
-                  className={styles.input}
-                />
+                <>
+                  <input
+                    type="date"
+                    {...register("dob")}
+                    max={new Date().toISOString().slice(0, 10)}
+                    className={styles.input}
+                  />
+                  {errors.dob && (
+                    <p className={styles.errorText}>{errors.dob.message}</p>
+                  )}
+                </>
               ) : (
                 <p className={styles.displayText}>
                   {formatDateOfBirth(formData.dob)}
+                </p>
+              )}
+            </div>
+            <div className={styles.formField}>
+              <label className={styles.label}>Gender</label>
+              {isEditing ? (
+                <>
+                  <select {...register("gender")} className={styles.input}>
+                    <option value="">Select Gender</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                  {errors.gender && (
+                    <p className={styles.errorText}>{errors.gender.message}</p>
+                  )}
+                </>
+              ) : (
+                <p className={styles.displayText}>
+                  {formData.gender || "Not set"}
                 </p>
               )}
             </div>
@@ -156,30 +457,12 @@ export default function YourDetailsView({
           <div className={styles.formGrid}>
             <div className={styles.formField}>
               <label className={styles.label}>Phone Number</label>
-              {isEditing ? (
-                <input
-                  type="tel"
-                  value={formData.mobile}
-                  onChange={(e) => handleInputChange("mobile", e.target.value)}
-                  className={styles.input}
-                />
-              ) : (
-                <p className={styles.displayText}>{formData.mobile}</p>
-              )}
+              <p className={styles.displayText}>{formData.mobile}</p>
             </div>
 
             <div className={styles.formField}>
               <label className={styles.label}>Email Address</label>
-              {isEditing ? (
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => handleInputChange("email", e.target.value)}
-                  className={styles.input}
-                />
-              ) : (
-                <p className={styles.displayText}>{formData.email}</p>
-              )}
+              <p className={styles.displayText}>{formData.email}</p>
             </div>
           </div>
         </div>
@@ -189,40 +472,117 @@ export default function YourDetailsView({
           <span className={styles.bannerText}>MAILING ADDRESS</span>
         </div>
 
-        <div className={styles.formContainer}>
-          <div className={styles.formField}>
-            <label className={styles.label}>Address</label>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <div className={styles.formContainer}>
             {isEditing ? (
-              <textarea
-                value={formData.address || ""}
-                onChange={(e) => handleInputChange("address", e.target.value)}
-                className={styles.textarea}
-                rows={3}
-              />
+              <>
+                <div className={styles.formField}>
+                  <label className={styles.label}>Address Line 1</label>
+                  <input
+                    type="text"
+                    {...register("addressLine1")}
+                    className={styles.input}
+                    placeholder="Street address"
+                  />
+                </div>
+                <div className={styles.formField}>
+                  <label className={styles.label}>Address Line 2</label>
+                  <input
+                    type="text"
+                    {...register("addressLine2")}
+                    className={styles.input}
+                    placeholder="Apartment, suite, etc."
+                  />
+                </div>
+                <div className={styles.formGrid}>
+                  <div className={styles.formField}>
+                    <label className={styles.label}>City</label>
+                    <input
+                      type="text"
+                      {...register("city")}
+                      className={styles.input}
+                    />
+                  </div>
+                  <div className={styles.formField}>
+                    <label className={styles.label}>State</label>
+                    <input
+                      type="text"
+                      {...register("state")}
+                      className={styles.input}
+                    />
+                  </div>
+                </div>
+                <div className={styles.formGrid}>
+                  <div className={styles.formField}>
+                    <label className={styles.label}>Country</label>
+                    <input
+                      type="text"
+                      {...register("country")}
+                      className={styles.input}
+                    />
+                  </div>
+                  <div className={styles.formField}>
+                    <label className={styles.label}>Postal Code</label>
+                    <input
+                      type="text"
+                      {...register("postalCode")}
+                      className={styles.input}
+                    />
+                  </div>
+                </div>
+                <div className={styles.formField}>
+                  <label className={styles.label}>Profile Picture URL</label>
+                  <input
+                    type="url"
+                    {...register("profilePicUrl")}
+                    className={styles.input}
+                    placeholder="https://example.com/profile.jpg"
+                  />
+                  {errors.profilePicUrl && (
+                    <p className={styles.errorText}>
+                      {errors.profilePicUrl.message}
+                    </p>
+                  )}
+                </div>
+              </>
             ) : (
-              <p className={styles.displayText}>
-                {formData.address?.split("\n").map((line, index) => (
-                  <span key={index}>
-                    {line}
-                    {index < formData.address!.split("\n").length - 1 && <br />}
-                  </span>
-                )) || "Not set"}
-              </p>
+              <div className={styles.formField}>
+                <label className={styles.label}>Address</label>
+                <p className={styles.displayText}>
+                  {formData.address?.split("\n").map((line, index) => (
+                    <span key={index}>
+                      {line}
+                      {index < formData.address!.split("\n").length - 1 && (
+                        <br />
+                      )}
+                    </span>
+                  )) || "Not set"}
+                </p>
+              </div>
             )}
           </div>
-        </div>
 
-        {/* Action Buttons */}
-        {isEditing && (
-          <div className={styles.actionButtons}>
-            <button onClick={handleSave} className={styles.saveButton}>
-              Save Changes
-            </button>
-            <button onClick={handleCancel} className={styles.cancelButton}>
-              Cancel
-            </button>
-          </div>
-        )}
+          {/* Action Buttons */}
+          {isEditing && (
+            <div className={styles.actionButtons}>
+              <button
+                type="submit"
+                className={styles.saveButton}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Saving..." : "Save Changes"}
+              </button>
+              <button
+                type="button"
+                onClick={handleCancel}
+                className={styles.cancelButton}
+                disabled={isSubmitting}
+              >
+                Cancel
+              </button>
+            </div>
+          )}
+        </form>
       </div>
 
       {/* Account Security Section */}
@@ -246,29 +606,20 @@ export default function YourDetailsView({
         <div className={styles.formContainer}>
           <div className={styles.formField}>
             <label className={styles.label}>Your Password</label>
-            {isEditing ? (
-              <input
-                type="password"
-                value={formData.password || ""}
-                onChange={(e) => handleInputChange("password", e.target.value)}
-                className={styles.input}
-                placeholder="Enter new password"
-              />
-            ) : (
-              <p className={styles.displayText}>
-                {formData.password || "........."}
-              </p>
-            )}
+            <p className={styles.displayText}>
+              {formData.password || "........."}
+            </p>
           </div>
         </div>
 
         {/* Action Buttons */}
         {isEditing && (
           <div className={styles.actionButtons}>
-            <button onClick={handleSave} className={styles.saveButton}>
-              Save Changes
-            </button>
-            <button onClick={handleCancel} className={styles.cancelButton}>
+            <button
+              type="button"
+              onClick={handleCancel}
+              className={styles.cancelButton}
+            >
               Cancel
             </button>
           </div>

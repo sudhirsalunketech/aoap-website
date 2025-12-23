@@ -117,3 +117,11 @@ export const fetchBulkProductPricing = async (
 export const addItemsToCart = (payload: object) => {
   return axiosAPI.post("/api/cart/add-item", payload);
 };
+
+export const getCartItems = (cartId: string) => {
+  return axiosAPI.get(`/api/cart/${cartId}`);
+};
+
+export const deleteCartItem = (payload: { cartItemId: string }) => {
+  return axiosAPI.delete("/api/cart/item", { data: payload });
+};

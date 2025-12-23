@@ -312,9 +312,8 @@
 }
 
 .helpCenter {
-  background-color: #f3f4f6;
+  background-color: #f6f6f6;
   border-radius: 1rem;
-  border: 1px solid #e5e7eb;
   padding: 1rem;
 
   @media (min-width: 1024px) {
@@ -339,7 +338,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: #f3f4f6;
+  background-color: #f6f6f6;
   border: 0.7px solid #c9cbce;
   border-radius: 2rem;
   padding: 0.3rem 0.75rem;
@@ -377,4 +376,18 @@
 
 .ctaButtonDesktop {
   width: 100%;
+}
+
+.ctaButtonViewBooking {
+  width: fit-content;
+  border: 1px solid $brand-orange;
+
+  :global(.booking-arrow-animation) {
+    filter: brightness(0) saturate(100%) invert(56%) sepia(89%) saturate(1044%)
+      hue-rotate(359deg) brightness(97%) contrast(95%);
+  }
+}
+
+.bookingIconWrapper {
+  border: 1px solid $brand-orange;
 }

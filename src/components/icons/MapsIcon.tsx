@@ -9,8 +9,8 @@ type MapsIconProps = {
 
 export default function MapsIcon({
   className = "",
-  width = 22,
-  height = 22,
+  width = 15,
+  height = 15,
   style,
 }: MapsIconProps) {
   return (

@@ -18,6 +18,7 @@ type CTAButtonProps = {
   style?: React.CSSProperties;
   iconWrapperClassName?: string;
   onClick?: () => void;
+  disabled?: boolean;
 };
 
 export default function CTAButton({
@@ -36,6 +37,7 @@ export default function CTAButton({
   style,
   iconWrapperClassName = "",
   onClick,
+  disabled = false,
 }: CTAButtonProps) {
   const normalize = (color?: string) => (color || "").trim().toLowerCase();
 
@@ -83,7 +85,8 @@ export default function CTAButton({
   return (
     <button
       onClick={onClick}
-      className={`group ${styles.button} ${isMobile ? styles.mobile : ""} ${className}`}
+      disabled={disabled}
+      className={`group ${styles.button} ${isMobile ? styles.mobile : ""} ${className} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
       style={
         {
           "--cta-bg-color": bgColor,

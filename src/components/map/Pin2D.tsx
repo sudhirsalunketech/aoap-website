@@ -2,6 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
+let allSpotsOpen = false; // ✅ ONLY ADDITION
+
+interface GlobalSlide {
+  src: string;
+  label?: string;
+}
+
 interface PinProps {
   left: string;
   top: string;
@@ -15,23 +22,43 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [index, setIndex] = useState(0);
 
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Build GLOBAL carousel list (ALL IMAGES from ALL pins)
-  const globalSlides = allPins.flatMap((p) =>
-    p.images.map((src) => ({ src, label: p.label }))
+  const globalSlides: GlobalSlide[] = allPins.flatMap((p) =>
+    p.images.map((src) => ({
+      src,
+      label: p.label,
+    }))
   );
 
-  // ZOOM circle
+  // 🔹 OPEN FROM "ALL SPOTS"
+  useEffect(() => {
+    const openAllHandler = () => {
+      if (allSpotsOpen) return; // ✅ IMPORTANT FIX
+
+      allSpotsOpen = true;
+      setIndex(0);
+      setModalOpen(true);
+    };
+
+    window.addEventListener("OPEN_ALL_SPOTS", openAllHandler);
+    return () => {
+      window.removeEventListener("OPEN_ALL_SPOTS", openAllHandler);
+    };
+  }, []);
+
+  // 🔹 Zoom circle canvas
   useEffect(() => {
     const img = new Image();
-
-    // ⭐ FIXED PATH (only this line changed)
     img.src = "/images/map/panoroma-img.jpg";
 
     img.onload = () => {
-      const canvas = canvasRef.current!;
-      const ctx = canvas.getContext("2d")!;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
       const fullW = img.width;
       const fullH = img.height;
 
@@ -39,10 +66,10 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
       const cropY = (parseFloat(top) / 100) * fullH;
 
       const zoomArea = 400;
-      const outputInternal = 300;
+      const outputSize = 300;
 
-      canvas.width = outputInternal;
-      canvas.height = outputInternal;
+      canvas.width = outputSize;
+      canvas.height = outputSize;
 
       ctx.drawImage(
         img,
@@ -52,8 +79,8 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
         zoomArea,
         0,
         0,
-        outputInternal,
-        outputInternal
+        outputSize,
+        outputSize
       );
     };
   }, [left, top]);
@@ -70,7 +97,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
 
   return (
     <>
-      {/* PIN BUTTON */}
+      {/* PIN */}
       <div
         className="absolute"
         style={{
@@ -84,15 +111,17 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
         onMouseLeave={() => setHover(false)}
         onClick={() => {
           const firstImage = images[0];
+
           const slideIndex = globalSlides.findIndex(
-            (s) => s.src === firstImage
+            (s) => s.src === firstImage && s.label === label
           );
-          setIndex(slideIndex >= 0 ? slideIndex : 0);
+
+          allSpotsOpen = false; // ✅ reset when pin click
+          setIndex(slideIndex !== -1 ? slideIndex : 0);
           setModalOpen(true);
         }}
       >
         <div style={{ position: "relative", width: 0, height: 0 }}>
-          {/* LABEL ABOVE PIN */}
           {hover && label && (
             <div
               style={{
@@ -135,7 +164,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
 
           {/* LINE */}
           <div
-            className="top-[-18px] lg:top-0 h-7 md:h-10 lg:h-14"
+            className="top-[-23px] lg:top-[-1px] h-7 md:h-10 lg:h-14"
             style={{
               position: "absolute",
               left: "50%",
@@ -148,16 +177,13 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
         </div>
       </div>
 
-      {/* MODAL CAROUSEL */}
+      {/* MODAL */}
       {modalOpen && (
         <div
           onClick={() => setModalOpen(false)}
           style={{
             position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
+            inset: 0,
             background: "rgba(0,0,0,0.75)",
             display: "flex",
             flexDirection: "column",
@@ -167,38 +193,28 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
             padding: "20px",
           }}
         >
-          {/* CLOSE */}
+          {/* ❌ CLOSE */}
           <button
             onClick={(e) => {
               e.stopPropagation();
+              allSpotsOpen = false; // ✅ KEY FIX
               setModalOpen(false);
             }}
             style={{
               position: "absolute",
               top: "20px",
               right: "13px",
-              padding: "0px 6px",
               background: "white",
-              color: "black",
               borderRadius: "6px",
               fontWeight: "bold",
               fontSize: "14px",
-              cursor: "pointer",
+              padding: "0px 6px",
             }}
           >
             ✕
           </button>
 
-          {/* IMAGE WRAPPER */}
-          <div
-            style={{
-              position: "relative",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            {/* PREV */}
+          <div style={{ position: "relative" }}>
             <button
               onClick={prev}
               style={{
@@ -206,31 +222,26 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
                 left: "-50px",
                 top: "50%",
                 transform: "translateY(-50%)",
-                color: "white",
                 fontSize: "40px",
-                fontWeight: "bold",
-                cursor: "pointer",
+                color: "white",
                 background: "transparent",
                 border: "none",
-                zIndex: 100000,
               }}
             >
               ‹
             </button>
 
-            {/* IMAGE */}
             <img
               src={globalSlides[index].src}
+              className="!max-h-[130px] sm:!max-h-[50vh]"
               style={{
                 width: "56vw",
                 maxHeight: "50vh",
                 objectFit: "contain",
                 borderRadius: "8px",
-                display: "block",
               }}
             />
 
-            {/* NEXT */}
             <button
               onClick={next}
               style={{
@@ -238,10 +249,8 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
                 right: "-50px",
                 top: "50%",
                 transform: "translateY(-50%)",
-                color: "white",
                 fontSize: "40px",
-                fontWeight: "bold",
-                cursor: "pointer",
+                color: "white",
                 background: "transparent",
                 border: "none",
               }}
@@ -250,14 +259,12 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
             </button>
           </div>
 
-          {/* LABEL */}
           <div
-            className="text-xs md:text-base"
+            className="text-xs sm:text-sm"
             style={{
               marginTop: "15px",
               background: "white",
               padding: "6px 14px",
-              color: "black",
               fontWeight: "bold",
               borderRadius: "6px",
             }}
