@@ -51,7 +51,7 @@ const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
       </span>
 
       <span
-        className={`relative w-6 h-6 overflow-hidden border border-[#F5A039] rounded-full flex items-center justify-center ${arrowWrapperClassName}`}
+        className={`relative w-6 h-6 overflow-hidden border border-[var(--brand-orange)] rounded-full flex items-center justify-center ${arrowWrapperClassName}`}
         aria-hidden="true"
       >
         <img

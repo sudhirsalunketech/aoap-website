@@ -425,9 +425,9 @@ export default function DiscoverWaysToStay() {
           Discover Ways to Stay
         </h2>
 
-        <div className="grid grid-cols-1 gap-0 lg:grid-cols-[1fr_1.8fr_1.5fr] lg:items-center">
+        <div className="grid grid-cols-1 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] md:items-center">
           {/* LEFT COLUMN */}
-          <div className="bg-[var(--surface-light)] rounded-3xl h-[350px] w-full relative overflow-visible">
+          <div className="bg-[var(--surface-light)] rounded-3xl md:h-[300px] lg:h-[350px] w-full relative overflow-visible">
             <nav className="flex flex-col h-full relative">
               {accommodations.map((acc, index) => {
                 const isSelected = acc.id === selectedId;
@@ -520,7 +520,7 @@ export default function DiscoverWaysToStay() {
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="bg-[#F1F2E4] px-6 py-5 flex flex-col gap-3 justify-between h-[350px] overflow-auto w-full items-start text-left">
+          <div className="bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-3 justify-between md:h-[300px] lg:h-[350px] overflow-auto w-full items-start text-left">
             <p className="text-xs">{selected.subtitle}</p>
 
             <h3 className="text-3xl !font-thin tracking-wider">
@@ -531,23 +531,23 @@ export default function DiscoverWaysToStay() {
               GUESTS: {selected.guests}
             </p>
 
-            <p className="text-[10px] text-[var(--text-muted-dark)] leading-relaxed line-clamp-5">
+            <p className="text-[10px] text-[var(--text-muted-dark)] leading-relaxed md:line-clamp-3 lg:line-clamp-5">
               {selected.description}
             </p>
 
-            <div className="grid grid-cols-3 items-center">
+            <div className="grid grid-cols-3 items-center md:gap-3 lg:gap-0">
               {selected.amenities.map((amenity, index) => (
                 <div
                   key={index}
-                  className={`flex flex-col px-3 items-center justify-center text-center ${
+                  className={`flex flex-col lg:px-3 items-center justify-center text-center ${
                     index !== 0 ? "border-l border-gray-300" : ""
                   }`}
                 >
-                  <div className="mb-2 flex h-8 w-8 items-center justify-center">
+                  <div className="mb-2 flex md:h-6 md:w-6 lg:h-8 lg:w-8 items-center justify-center">
                     {amenity.icon}
                   </div>
 
-                  <span className="text-[10px] whitespace-nowrap">
+                  <span className="text-[10px] md:text-[8px] lg:text-[10px] whitespace-nowrap">
                     {amenity.label}
                   </span>
                 </div>
