@@ -16,7 +16,7 @@ const AmenitiesSection = () => {
   return (
     <section className="space-y-16 mt-8">
       {/* Highlights */}
-      <div className=" bg-white rounded-lg bg-white shadow-sm p-4">
+      <div className=" bg-white rounded-lg shadow-sm p-4">
         <h2 className="text-2xl font-semibold pb-8" id="highlights">
           Highlights
         </h2>
