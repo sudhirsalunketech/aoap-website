@@ -1,5 +1,10 @@
 @use "../../../styles/scss/variables" as *;
 
+:export {
+  brandOrange: $brand-orange;
+  white: $white;
+}
+
 .container {
   display: flex;
   flex-direction: column;
@@ -44,21 +49,82 @@
 }
 
 .statusBadge {
-  color: white;
   padding: 0.25rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
+  text-align: center;
+}
+
+.statusBadgeContainer {
+  white-space: nowrap;
+  overflow: visible;
 }
 
 .statusSubmitted {
-  background-color: #10b981;
+  background-color: #dcfce7;
+  color: #166534;
 }
 
 .statusInProgress {
-  background-color: $brand-orange;
+  background-color: #ffedd5;
+  color: #9a3412;
 }
 
 .statusCompleted {
-  background-color: #60a5fa;
+  background-color: #e0f2fe;
+  color: #1e40af;
+}
+
+.statusRejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.successMessage {
+  color: #10b981;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.errorMessage {
+  color: #dc2626;
+  margin-bottom: 1rem;
+}
+
+.modalOverlay {
+  z-index: 9999999;
+}
+
+.ctaButton {
+  transition: opacity 0.2s;
+}
+
+.ctaButtonDisabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+:global {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+.brandOrangeStroke {
+  stroke: $brand-orange;
 }

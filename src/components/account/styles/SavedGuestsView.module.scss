@@ -1,5 +1,10 @@
 @use "../../../styles/scss/variables" as *;
 
+:export {
+  brandOrange: $brand-orange;
+  white: $white;
+}
+
 .container {
   display: flex;
   flex-direction: column;
@@ -70,4 +75,22 @@
   width: 1rem;
   height: 1rem;
   color: $gray-700;
+}
+
+.textSuccess {
+  color: $success-green;
+  margin-bottom: 1rem;
+}
+
+.textError {
+  color: $error-red;
+  margin-bottom: 1rem;
+}
+
+.successIcon {
+  margin-right: 0.5rem;
+}
+
+.brandOrangeStroke {
+  stroke: $brand-orange;
 }

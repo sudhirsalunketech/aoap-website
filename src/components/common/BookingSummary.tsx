@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "@/i18n/navigation";
@@ -14,6 +14,9 @@ import {
 import { format, parseISO } from "date-fns";
 import styles from "./styles/BookingSummary.module.scss";
 import PriceBreakdownPopover from "./PriceBreakdownPopover";
+import Checkbox from "./form-fields/Checkbox";
+import BookNowPopup from "./BookNowPopup";
+import { Unit } from "@/lib/api/catalogs";
 
 type BookingSummaryProps = {
   checkIn?: string | null;
@@ -21,6 +24,12 @@ type BookingSummaryProps = {
   nights: number;
   guestCount: number;
   onProceedToPayment?: () => void;
+  listings?: Array<{
+    id: number;
+    title: string;
+    capacity: number;
+    units?: Unit[];
+  }>;
 };
 
 export default function BookingSummary({
@@ -29,6 +38,7 @@ export default function BookingSummary({
   nights,
   guestCount,
   onProceedToPayment,
+  listings = [],
 }: BookingSummaryProps) {
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
@@ -36,9 +46,16 @@ export default function BookingSummary({
   const cartItems = useAppSelector(selectCartItems);
   const totalPrice = useAppSelector(selectCartTotalPrice);
   const loading = useAppSelector(selectCartLoading);
+  const [skipRemainingGuests, setSkipRemainingGuests] = useState(false);
+  const prevRemainingGuestsRef = useRef(0);
 
   const handleRemoveFromCart = (cartItemId: string) => {
     dispatch(deleteCartItemThunk(cartItemId));
+  };
+
+  const handleEditBook = () => {
+    // Handle edit booking logic here
+    // For now, the popup will close automatically
   };
 
   const handleProceedToPayment = () => {
@@ -64,6 +81,16 @@ export default function BookingSummary({
     return sum + capacity;
   }, 0);
   const remainingGuests = Math.max(0, guestCount - totalCapacity);
+
+  // Reset skipRemainingGuests when remainingGuests increases (guestCount increased beyond totalCapacity)
+  useEffect(() => {
+    const prevRemainingGuests = prevRemainingGuestsRef.current;
+    // If remainingGuests increased (meaning guestCount increased beyond totalCapacity), reset the checkbox
+    if (remainingGuests > prevRemainingGuests && skipRemainingGuests) {
+      setSkipRemainingGuests(false);
+    }
+    prevRemainingGuestsRef.current = remainingGuests;
+  }, [remainingGuests, skipRemainingGuests]);
 
   return (
     <div className="booking-summary-card">
@@ -169,19 +196,42 @@ export default function BookingSummary({
                     </div>
                   </div>
                   <div className={styles.cartItemActions}>
-                    <button
-                      className={styles.cartItemActionButton}
-                      aria-label={t("edit")}
+                    <BookNowPopup
+                      title={productName}
+                      maxGuests={guestsCount}
+                      units={(() => {
+                        const productId = parseInt(
+                          (item.productId as string) ||
+                            (item.productId as number)?.toString() ||
+                            "0",
+                          10
+                        );
+                        const listing = listings.find(
+                          (l) => l.id === productId
+                        );
+                        return listing?.units || [];
+                      })()}
+                      locationName={productName}
+                      initialUnitId={(item.unitId as string) || null}
+                      onBook={handleEditBook}
                     >
-                      <Image
-                        src="/icons/edit-cart.svg"
-                        alt={t("edit")}
-                        width={16}
-                        height={16}
-                        className={styles.cartItemEditIcon}
-                        unoptimized
-                      />
-                    </button>
+                      <button
+                        className={styles.cartItemActionButton}
+                        aria-label={t("edit")}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                        }}
+                      >
+                        <Image
+                          src="/icons/edit-cart.svg"
+                          alt={t("edit")}
+                          width={16}
+                          height={16}
+                          className={styles.cartItemEditIcon}
+                          unoptimized
+                        />
+                      </button>
+                    </BookNowPopup>
                     <div className={styles.cartItemDivider}></div>
                     <button
                       className={styles.cartItemActionButton}
@@ -204,7 +254,7 @@ export default function BookingSummary({
           </div>
 
           {/* Warning Message */}
-          {remainingGuests > 0 && (
+          {remainingGuests > 0 && !skipRemainingGuests && (
             <div className="mb-4 p-3 additional-accommodation-required-container flex items-start gap-2">
               <svg
                 width="20"
@@ -239,17 +289,14 @@ export default function BookingSummary({
           {/* Checkbox for remaining guests */}
           {remainingGuests > 0 && (
             <div className="mb-4 flex items-start gap-2">
-              <input
-                type="checkbox"
+              <Checkbox
+                checked={skipRemainingGuests}
+                onChange={setSkipRemainingGuests}
+                label={t("skipRemainingGuests", { count: remainingGuests })}
+                className="mb-4 flex items-start gap-2"
+                labelClassName="text-sm text-gray-700 cursor-pointer"
                 id="skip-remaining"
-                className="w-4 h-4 rounded border-gray-300"
               />
-              <label
-                htmlFor="skip-remaining"
-                className="text-sm text-gray-700 cursor-pointer"
-              >
-                {t("skipRemainingGuests", { count: remainingGuests })}
-              </label>
             </div>
           )}
 

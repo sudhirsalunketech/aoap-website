@@ -1,7 +1,8 @@
 // /app/checkout/page.tsx
+import WhiteHeader from "@/components/common/WhiteHeader";
 import Footer from "@/components/common/checkout-footer/page";
 import Header from "@/components/common/checkout-header/page";
-import React from "react";
+import React, { Suspense } from "react";
 import Amenities from "@/components/checkout/Amenities";
 import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
@@ -12,12 +13,10 @@ import styles from "../../../styles/scss/Checkout.module.scss";
 const CheckoutPage: React.FC = () => {
   return (
     <>
-      {/* 1. FIX: Removed styles.mainLayout from the outermost div. */}
-      <div className={`${styles.container}`}>
-        {/* Header */}
-        <header className={`${styles.header}`}>
-          <Header />
-        </header>
+      <div className={`min-h-screen bg-white`}>
+        <Suspense fallback={<div className="h-20" />}>
+          <WhiteHeader showNavigationSearch={false} />
+        </Suspense>
 
         <main className={`${styles.mainLayout} ${styles.mainLayoutBackground}`}>
           <h1 className={styles.sectionTitle}>Checkout</h1>
@@ -27,12 +26,12 @@ const CheckoutPage: React.FC = () => {
             </section>
 
             {/* Lower Sections - Server Components */}
-            <div className="bg-yellow-50/100 p-5">
+            {/* <div className="bg-yellow-50/100 p-5">
               <ThingsToKnow />
               <Amenities />
               <Policies />
               <Terms />
-            </div>
+            </div> */}
           </section>
         </main>
       </div>
