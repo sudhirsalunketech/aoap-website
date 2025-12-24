@@ -30,6 +30,7 @@ type BookingSummaryProps = {
     capacity: number;
     units?: Unit[];
   }>;
+  showActions?: boolean;
 };
 
 export default function BookingSummary({
@@ -39,6 +40,7 @@ export default function BookingSummary({
   guestCount,
   onProceedToPayment,
   listings = [],
+  showActions = true,
 }: BookingSummaryProps) {
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
@@ -195,59 +197,61 @@ export default function BookingSummary({
                       </div>
                     </div>
                   </div>
-                  <div className={styles.cartItemActions}>
-                    <BookNowPopup
-                      title={productName}
-                      maxGuests={guestsCount}
-                      units={(() => {
-                        const productId = parseInt(
-                          (item.productId as string) ||
-                            (item.productId as number)?.toString() ||
-                            "0",
-                          10
-                        );
-                        const listing = listings.find(
-                          (l) => l.id === productId
-                        );
-                        return listing?.units || [];
-                      })()}
-                      locationName={productName}
-                      initialUnitId={(item.unitId as string) || null}
-                      onBook={handleEditBook}
-                    >
+                  {showActions && (
+                    <div className={styles.cartItemActions}>
+                      <BookNowPopup
+                        title={productName}
+                        maxGuests={guestsCount}
+                        units={(() => {
+                          const productId = parseInt(
+                            (item.productId as string) ||
+                              (item.productId as number)?.toString() ||
+                              "0",
+                            10
+                          );
+                          const listing = listings.find(
+                            (l) => l.id === productId
+                          );
+                          return listing?.units || [];
+                        })()}
+                        locationName={productName}
+                        initialUnitId={(item.unitId as string) || null}
+                        onBook={handleEditBook}
+                      >
+                        <button
+                          className={styles.cartItemActionButton}
+                          aria-label={t("edit")}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                          }}
+                        >
+                          <Image
+                            src="/icons/edit-cart.svg"
+                            alt={t("edit")}
+                            width={16}
+                            height={16}
+                            className={styles.cartItemEditIcon}
+                            unoptimized
+                          />
+                        </button>
+                      </BookNowPopup>
+                      <div className={styles.cartItemDivider}></div>
                       <button
                         className={styles.cartItemActionButton}
-                        aria-label={t("edit")}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                        }}
+                        onClick={() => handleRemoveFromCart(cartItemId)}
+                        aria-label={t("delete")}
                       >
                         <Image
-                          src="/icons/edit-cart.svg"
-                          alt={t("edit")}
+                          src="/icons/delete-cart.svg"
+                          alt={t("delete")}
                           width={16}
                           height={16}
-                          className={styles.cartItemEditIcon}
+                          className={styles.cartItemDeleteIcon}
                           unoptimized
                         />
                       </button>
-                    </BookNowPopup>
-                    <div className={styles.cartItemDivider}></div>
-                    <button
-                      className={styles.cartItemActionButton}
-                      onClick={() => handleRemoveFromCart(cartItemId)}
-                      aria-label={t("delete")}
-                    >
-                      <Image
-                        src="/icons/delete-cart.svg"
-                        alt={t("delete")}
-                        width={16}
-                        height={16}
-                        className={styles.cartItemDeleteIcon}
-                        unoptimized
-                      />
-                    </button>
-                  </div>
+                    </div>
+                  )}
                 </React.Fragment>
               );
             })}
