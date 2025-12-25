@@ -25,17 +25,17 @@ const CheckoutPage: React.FC = () => {
           <section className={`${styles.leftSection}`}>
             <h1 className={styles.sectionTitle}>Checkout</h1>
             <CheckoutForm />
-          </section>
-          <section className={`${styles.rightSection} mt-12 ml-40 `}>
-            <BookingSummary nights={0} guestCount={0} showActions={false} />
-          </section>
-          {/* Lower Sections - Server Components */}
-          {/* <div className="bg-yellow-50/100 p-5">
+            {/* Lower Sections - Server Components */}
+            <div className={styles.checkoutDetailsWrapper}>
               <ThingsToKnow />
               <Amenities />
               <Policies />
               <Terms />
-            </div> */}
+            </div>
+          </section>
+          <section className={`${styles.rightSection} mt-12 ml-40 `}>
+            <BookingSummary nights={0} guestCount={0} showActions={false} />
+          </section>
         </main>
       </div>
 
