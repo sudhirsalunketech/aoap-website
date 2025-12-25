@@ -1328,7 +1328,36 @@ a {
   border-radius: 0.875rem;
 }
 
-/* Amenities details page background */
+.popup-hr {
+  border: 0.5px solid $pale-gray;
+}
+
+// Hide scrollbar utility class
+.scrollbar-hide {
+  // Firefox
+  scrollbar-width: none;
+  // IE and Edge
+  -ms-overflow-style: none;
+  // Chrome, Safari, Opera
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+//invest-with-us-effet
+@keyframes logo-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-logo-scroll {
+  animation: logo-scroll 30s linear infinite;
+}
+
 .amenities-details-bg {
   background-image: url("/images/amenities/aminities-details-bg.png");
   background-size: cover;
