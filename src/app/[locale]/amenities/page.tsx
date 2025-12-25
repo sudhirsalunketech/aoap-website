@@ -3,8 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useMobile } from "@/hooks/useMobile";
 import MainNavBar from "@/components/ui/MainNavBar";
-import AmenitiesSidebar from "@/components/aminities/AmenitiesSidebar";
-import AmenitiesSections from "@/components/aminities/AmenitiesSections";
+import AmenitiesSidebar from "@/components/amenities/AmenitiesSidebar";
+import AmenitiesSections from "@/components/amenities/AmenitiesSections";
 import Footer from "@/components/ui/Footer";
 
 const Page: React.FC = () => {
@@ -90,7 +90,7 @@ const Page: React.FC = () => {
           <h1 className="text-white text-3xl md:text-4xl font-semibold">
             Our Top{" "}
             <span className="relative inline-block px-4 py-1">
-              <span className="absolute inset-0 bg-[url('/images/aminities/heading-bg.png')] bg-no-repeat bg-contain bg-center"></span>
+              <span className="absolute inset-0 bg-[url('/images/amenities/heading-bg.png')] bg-no-repeat bg-contain bg-center"></span>
               <span className="relative z-10 text-white">Amenities</span>
             </span>{" "}
             at a Glance
