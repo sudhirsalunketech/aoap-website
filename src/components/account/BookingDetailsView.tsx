@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import GuestDetailsModal from "./GuestDetailsModal";
 import styles from "./styles/BookingDetailsView.module.scss";
+import { bookingService, FormattedBooking } from "@/services/bookingService";
+import CTAButton from "@/components/ui/CTAButton";
+import { useMobile } from "@/hooks/useMobile";
 
 interface BookingDetailsViewProps {
   onBack: () => void;
@@ -17,54 +20,44 @@ export default function BookingDetailsView({
   const [selectedBookingItem, setSelectedBookingItem] = useState<number | null>(
     null
   );
+  const [bookings, setBookings] = useState<FormattedBooking[]>([]);
+  const [loading, setLoading] = useState(true);
+  const isMobile = useMobile();
 
-  const bookingItems = [
-    {
-      id: 1,
-      title: "Trackside Bunk House",
-      image: "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
-      guests: 12,
-      nights: 3,
-      days: 4,
-      checkIn: "Fri, Nov 7, 2025 | 4:00 PM",
-      checkOut: "Tue, Nov 10, 2025 | 11:00 AM",
-      adults: 12,
-      children: 0,
-      price: "$6,669.00",
-      guestsAdded: 0,
-      totalGuests: 12,
-    },
-    {
-      id: 2,
-      title: "Trackside Bunk House",
-      image: "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-      guests: 12,
-      nights: 3,
-      days: 4,
-      checkIn: "Fri, Nov 7, 2025 | 4:00 PM",
-      checkOut: "Tue, Nov 10, 2025 | 11:00 AM",
-      adults: 12,
-      children: 0,
-      price: "$6,669.00",
-      guestsAdded: 0,
-      totalGuests: 12,
-    },
-    {
-      id: 3,
-      title: "Polaris RZR 4-Seater",
-      image: "/images/2-seater-vehicle.png",
-      quantity: 4,
-      nights: 3,
-      days: 4,
-      price: null,
-    },
-  ];
+  useEffect(() => {
+    const fetchBookings = async () => {
+      setLoading(true);
+      try {
+        // Assuming we show the first active booking details.
+        // In the future, this might need an ID pass or similar.
+        const formattedBookings =
+          await bookingService.getFormattedBookings("active");
+        setBookings(formattedBookings);
+      } catch (error) {
+        console.error("Failed to fetch bookings:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBookings();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>; // Or a proper loading spinner
+  }
+
+  const bookingItems = bookings; // Directly use formatted items
+
+  // ... rest of the component largely remains the same, but using the dynamic bookingItems
+  // Note: The structure below assumes bookingItems is now populated from API
 
   return (
     <div className={styles.container}>
       {/* Header - Outside main content */}
       <div className={styles.header}>
-        <p className={styles["booking-id"]}>Booking ID: #2145638</p>
+        {/* Using the first booking's ID for display, or generic */}
+        <p className={styles["booking-id"]}>Booking ID: #{bookings[0]?.id}</p>
         <button onClick={onBack} className={styles["back-button"]}>
           <svg
             className={styles["back-button-icon"]}
@@ -120,9 +113,9 @@ export default function BookingDetailsView({
                     </div>
                     <div className={styles["status-right"]}>
                       <p className={styles["status-date"]}>
+                        {/* Use dynamic date if available, or current date */}
                         Tuesday, Oct, 10 2025
                       </p>
-                      <p className={styles["status-note"]}>To be updated</p>
                     </div>
                   </div>
                   <div className={styles["status-item"]}>
@@ -132,7 +125,7 @@ export default function BookingDetailsView({
                       <div className={styles["status-icon-inner"]}></div>
                     </div>
                     <span className={styles["status-label"]}>
-                      Balance Due Paid
+                      To be updated
                     </span>
                   </div>
                 </div>
@@ -144,12 +137,15 @@ export default function BookingDetailsView({
                 <div className={styles["info-container"]}>
                   <div className={styles["info-field"]}>
                     <p className={styles["info-text"]}>
+                      {/* Dynamic dates would go here */}
                       Fri, Nov 7 - Tue, Nov 10
                     </p>
                     <p className={styles["info-subtext"]}>3 Nights</p>
                   </div>
                   <div className={styles["info-field"]}>
-                    <p className={styles["info-text"]}>For 16 Guests</p>
+                    <p className={styles["info-text-guests"]}>
+                      For {bookings[0]?.totalGuests || 0} Guests
+                    </p>
                   </div>
                 </div>
               </div>
@@ -236,22 +232,34 @@ export default function BookingDetailsView({
                         </p>
                         <p className={styles["payment-amount"]}>$10,232.00</p>
                       </div>
-                      <button className={styles["pay-button"]}>
-                        Pay Balance Due
-                        <svg
-                          className={styles["pay-button-icon"]}
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 5l7 7-7 7"
-                          />
-                        </svg>
-                      </button>
+                      <CTAButton
+                        text="Pay Balance Due"
+                        bgColor="#F5A039"
+                        textColor="#FFFFFF"
+                        isMobile={isMobile}
+                        icon={
+                          <svg
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            className={`w-3.5 h-3.5 ${styles["pay-arrow-animation"]} transition-colors duration-300`}
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M5 12h14M12 5l7 7-7 7"
+                            />
+                          </svg>
+                        }
+                        iconBackgroundColor="transparent"
+                        iconWrapperClassName={`border ${
+                          styles["pay-icon-wrapper"]
+                        } rounded-full transition-all duration-300 ${
+                          isMobile ? "w-4 h-4" : "w-6 h-6"
+                        } flex items-center justify-center`}
+                        className={styles["pay-button"]}
+                      />
                     </div>
                   </div>
                 </div>
@@ -281,153 +289,167 @@ export default function BookingDetailsView({
           <div className={styles["tab-content"]}>
             {activeTab === "stay" && (
               <div className={styles["tab-content-list"]}>
-                {bookingItems.map((item) => (
-                  <div key={item.id} className={styles["booking-item"]}>
-                    {/* Left: Image */}
-                    <div className={styles["booking-image-container"]}>
-                      <div className={styles["booking-image"]}>
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          className="object-cover"
-                        />
-                        <div className={styles["all-inclusive-badge"]}>
-                          ALL INCLUSIVE
+                {bookingItems.length > 0 ? (
+                  bookingItems.map((item, index) => (
+                    <div key={item.id} className={styles["booking-item"]}>
+                      {/* Left: Image */}
+                      <div className={styles["booking-image-container"]}>
+                        <div className={styles["booking-image"]}>
+                          <Image
+                            src={item.image}
+                            alt={item.title}
+                            fill
+                            className="object-cover"
+                          />
+                          <div className={styles["all-inclusive-badge"]}>
+                            ALL INCLUSIVE
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    {/* Middle: Details */}
-                    <div className={styles["booking-details"]}>
-                      <div className={styles["booking-title-row"]}>
-                        <h4 className={styles["booking-title"]}>
-                          {item.title}
-                        </h4>
-                        {item.price && (
-                          <p className={styles["price-text"]}>{item.price}</p>
+                      {/* Middle: Details */}
+                      <div className={styles["booking-details"]}>
+                        <div className={styles["booking-title-row"]}>
+                          <h4 className={styles["booking-title"]}>
+                            {item.title}
+                          </h4>
+                          {item.price && (
+                            <p className={styles["price-text"]}>{item.price}</p>
+                          )}
+                        </div>
+                        {item.guests ? (
+                          <>
+                            <div className={styles["booking-info"]}>
+                              <svg
+                                className={styles["booking-info-icon"]}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                                />
+                              </svg>
+                              <span>Booked for {item.guests} Guests</span>
+                            </div>
+                            <div className={styles["booking-info"]}>
+                              <svg
+                                className={styles["booking-info-icon"]}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                />
+                              </svg>
+                              <span>
+                                {item.nights} NIGHTS {item.days} DAYS
+                              </span>
+                            </div>
+                            <div className={styles["booking-details-list"]}>
+                              <p className={styles["booking-detail-label"]}>
+                                CHECK IN:{" "}
+                                <span
+                                  className={styles["booking-detail-value"]}
+                                >
+                                  {item.checkIn}
+                                </span>
+                              </p>
+                              <p className={styles["booking-detail-label"]}>
+                                CHECK OUT:{" "}
+                                <span
+                                  className={styles["booking-detail-value"]}
+                                >
+                                  {item.checkOut}
+                                </span>
+                              </p>
+                              <p className={styles["booking-detail-label"]}>
+                                GUESTS:{" "}
+                                <span
+                                  className={styles["booking-detail-value"]}
+                                >
+                                  {item.adults} Adult(s) | {item.children} Child
+                                </span>
+                              </p>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className={styles["booking-quantity"]}>
+                              <span className={styles["quantity-text"]}>
+                                QTY: {item.quantity}
+                              </span>
+                            </div>
+                            <div className={styles["booking-info"]}>
+                              <svg
+                                className={styles["booking-info-icon"]}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                />
+                              </svg>
+                              <span>
+                                {item.nights} NIGHTS {item.days} DAYS
+                              </span>
+                            </div>
+                          </>
                         )}
                       </div>
-                      {item.guests ? (
-                        <>
-                          <div className={styles["booking-info"]}>
-                            <svg
-                              className={styles["booking-info-icon"]}
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
+
+                      {/* Right: Action */}
+                      {item.price && (
+                        <div className={styles["booking-price"]}>
+                          <div className={styles["price-actions"]}>
+                            <button
+                              className={styles["add-guest-button"]}
+                              onClick={() => {
+                                setSelectedBookingItem(index);
+                                setIsGuestModalOpen(true);
+                              }}
                             >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                              />
-                            </svg>
-                            <span>Booked for {item.guests} Guests</span>
-                          </div>
-                          <div className={styles["booking-info"]}>
-                            <svg
-                              className={styles["booking-info-icon"]}
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                              />
-                            </svg>
-                            <span>
-                              {item.nights} NIGHTS {item.days} DAYS
-                            </span>
-                          </div>
-                          <div className={styles["booking-details-list"]}>
-                            <p className={styles["booking-detail-label"]}>
-                              CHECK IN:{" "}
-                              <span className={styles["booking-detail-value"]}>
-                                {item.checkIn}
-                              </span>
-                            </p>
-                            <p className={styles["booking-detail-label"]}>
-                              CHECK OUT:{" "}
-                              <span className={styles["booking-detail-value"]}>
-                                {item.checkOut}
-                              </span>
-                            </p>
-                            <p className={styles["booking-detail-label"]}>
-                              GUESTS:{" "}
-                              <span className={styles["booking-detail-value"]}>
-                                {item.adults} Adult(s) | {item.children} Child
-                              </span>
+                              <svg
+                                className={styles["add-guest-icon"]}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M12 4v16m8-8H4"
+                                />
+                              </svg>
+                              Add Guest Details
+                            </button>
+                            <p className={styles["guests-added"]}>
+                              {item.guestsAdded}/{item.totalGuests} Guests Added
                             </p>
                           </div>
-                        </>
-                      ) : (
-                        <>
-                          <div className={styles["booking-quantity"]}>
-                            <span className={styles["quantity-text"]}>
-                              QTY: {item.quantity}
-                            </span>
-                          </div>
-                          <div className={styles["booking-info"]}>
-                            <svg
-                              className={styles["booking-info-icon"]}
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                              />
-                            </svg>
-                            <span>
-                              {item.nights} NIGHTS {item.days} DAYS
-                            </span>
-                          </div>
-                        </>
+                        </div>
                       )}
                     </div>
-
-                    {/* Right: Action */}
-                    {item.price && (
-                      <div className={styles["booking-price"]}>
-                        <div className={styles["price-actions"]}>
-                          <button
-                            className={styles["add-guest-button"]}
-                            onClick={() => {
-                              setSelectedBookingItem(item.id);
-                              setIsGuestModalOpen(true);
-                            }}
-                          >
-                            <svg
-                              className={styles["add-guest-icon"]}
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M12 4v16m8-8H4"
-                              />
-                            </svg>
-                            Add Guest Details
-                          </button>
-                          <p className={styles["guests-added"]}>
-                            {item.guestsAdded}/{item.totalGuests} Guests Added
-                          </p>
-                        </div>
-                      </div>
-                    )}
+                  ))
+                ) : (
+                  <div className={styles["empty-tab-content"]}>
+                    <p className={styles["empty-tab-text"]}>
+                      No bookings found.
+                    </p>
                   </div>
-                ))}
+                )}
               </div>
             )}
 

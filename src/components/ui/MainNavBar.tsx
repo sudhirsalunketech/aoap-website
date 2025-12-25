@@ -257,7 +257,7 @@ export default function MainNavBar({
 
   if (isMobile) {
     return (
-      <header className="absolute inset-x-0 top-3 z-[60] text-white">
+      <header className="absolute inset-x-0 z-[60] text-white">
         <div className="bg-black/35 backdrop-blur-sm">
           <div
             className={`mx-auto flex h-20 max-w-[1300px] items-center ${styles.mobileContainer}`}

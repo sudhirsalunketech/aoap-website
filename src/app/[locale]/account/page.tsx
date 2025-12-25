@@ -82,6 +82,10 @@ export default function AccountPage() {
       return <AccountHeader title={t("activeBookings")} />;
     }
 
+    if (activeSubSection === "Past Bookings") {
+      return <AccountHeader title="Past Bookings" />;
+    }
+
     switch (activeSection) {
       case "Overview":
         return <AccountHeader title={"Overview"} />;
@@ -106,7 +110,11 @@ export default function AccountPage() {
     }
 
     if (activeSubSection === "Active Bookings") {
-      return <ActiveBookingsView />;
+      return <ActiveBookingsView type="active" />;
+    }
+
+    if (activeSubSection === "Past Bookings") {
+      return <ActiveBookingsView type="past" />;
     }
 
     if (!activeSubSection && activeSection === "Overview") {
@@ -191,7 +199,14 @@ export default function AccountPage() {
               {showBookingDetails ? (
                 <div className={styles.contentArea}>{renderContent()}</div>
               ) : (
-                <main className={styles.mainContentArea}>
+                <main
+                  className={
+                    activeSubSection === "Active Bookings" ||
+                    activeSubSection === "Past Bookings"
+                      ? styles.mainContentAreaActiveBookings
+                      : styles.mainContentArea
+                  }
+                >
                   {renderContent()}
                 </main>
               )}
