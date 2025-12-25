@@ -1,11 +1,15 @@
 export interface IncludedItem {
   text: string;
   iconKey:
-    | "UtensilsIcon"
-    | "WifiIcon"
-    | "CheckInIcon"
-    | "BellIcon"
-    | "ClockIcon";
+    | "AllYouCanEat"
+    | "GuidedExcursion"
+    | "PrivateCabana"
+    | "RCRental"
+    | "CharcuterieBoard"
+    | "CigarLounge"
+    | "PhotoSession"
+    | "MerchPackage"
+    | "ConciergeService";
 }
 
 export interface AddressData {
@@ -24,16 +28,23 @@ export interface ThingsToKnowData {
 export const thingsToKnowData: ThingsToKnowData = {
   includedItems: [
     {
-      text: "Complimentary Breakfast: Cereal, Milk, Coffee",
-      iconKey: "UtensilsIcon",
+      text: "All-you-can-eat (BREAKFAST, LUNCH, DINNER)",
+      iconKey: "AllYouCanEat",
     },
-    { text: "Free guided tour & Hike", iconKey: "WifiIcon" }, // Icon is stylized map/tour in image, using wifi as placeholder
-    { text: "Health Cabins", iconKey: "CheckInIcon" },
-    { text: "Full Cottage Access", iconKey: "BellIcon" },
-    { text: "Housekeeping & Laundry (extra charge)", iconKey: "BellIcon" },
-    { text: "Baggage Storage (from 9:00 - 20:00)", iconKey: "ClockIcon" },
-    { text: "Free Holy Service on your holy day", iconKey: "UtensilsIcon" },
-    { text: "Full catering service for your entire day", iconKey: "ClockIcon" },
+    { text: "One guided excursion ticket", iconKey: "GuidedExcursion" },
+    { text: "Private Cabana", iconKey: "PrivateCabana" },
+    { text: "Charcuterie Board", iconKey: "CharcuterieBoard" },
+    { text: "1-hour photo session", iconKey: "PhotoSession" },
+    {
+      text: "Full concierge service for your entire stay",
+      iconKey: "ConciergeService",
+    },
+    { text: "RC Rental", iconKey: "RCRental" },
+    {
+      text: "Cigar Lounge Access (first cigar & drink on us, opening 2026)",
+      iconKey: "CigarLounge",
+    },
+    { text: "Limited edition merch package", iconKey: "MerchPackage" },
   ],
   address: {
     addressLine1: "503 S 884-099, Lake Ave",

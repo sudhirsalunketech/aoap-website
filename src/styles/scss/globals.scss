@@ -1357,3 +1357,19 @@ a {
 .animate-logo-scroll {
   animation: logo-scroll 30s linear infinite;
 }
+
+.amenities-details-bg {
+  background-image: url("/images/amenities/aminities-details-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.amenities-text-muted {
+  color: #333333; // equivalent of text-black/70
+  font-size: 10px; // same as text-sm
+}
+
+.resort-pool {
+  font-family: $font-syne;
+}

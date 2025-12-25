@@ -1,8 +1,7 @@
-/* --- Layout Containers --- */
+@use "./variables" as *;
 
-.container {
-  padding: 0;
-  margin: 0;
+.checkoutContainer {
+  padding: 1.0625rem 8.75rem 1rem 6rem;
 }
 
 .mainLayoutBackground {
@@ -76,6 +75,7 @@
 .mainLayout {
   width: 100vw;
   padding-bottom: 50px;
+  display: flex;
 }
 
 .loginToggle {
@@ -133,22 +133,38 @@
 }
 
 .btnheading {
-  font-family: "Syne", sans-serif;
-  font-weight: 600;
-  font-size: 24px; // Correct size
-  line-height: 1.1;
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 1.5rem; /* 150% */
   margin: 0;
   background-color: transparent;
-  color: #000000; // CRITICAL: White text for the dark background
 }
 
 .description {
-  font-family: "Poppins", sans-serif;
-  font-size: 14px; // Correct size
-  font-weight: 500;
-  line-height: 1.2;
-  color: #c0c0c0; // Lighter gray for secondary text
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: normal;
   margin: 5px 0 0 0;
+}
+
+// Inactive state for payment options
+.optionContainer:not(.optionContainerActive) {
+  .btnheading,
+  .description {
+    color: $medium-gray;
+  }
+}
+
+.paymentOptions:has(.optionContainer:not(.optionContainerActive)) {
+  .paymentOptionPrice {
+    color: $medium-gray;
+  }
 }
 
 .footer {
@@ -227,10 +243,12 @@
   /* The 'angle: 0 deg' is omitted as it implies no rotation (transform: rotate(0deg)) */
 }
 .sectionTitle {
-  font-size: 42px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  color: var(--text-dark);
+  color: $brand-black;
+  font-family: $font-syne;
+  font-size: 2.625rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
 }
 
 /* --- Checkout Steps --- */
@@ -281,6 +299,224 @@
     background-color: var(--border-color);
     color: var(--text-gray);
   }
+
+  .step {
+    cursor: pointer;
+  }
+}
+
+/* Payment Details Styles */
+.paymentDetails {
+  padding: 1rem 0;
+}
+
+.paymentOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.paymentOptionPrice {
+  color: $gray-333;
+  text-align: right;
+  font-family: $font-poppins;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: 1.5rem; /* 133.333% */
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.paymentOptionPriceInactive {
+  color: $medium-gray;
+}
+
+.paymentDivider {
+  background: $border-gray;
+  border: none;
+  height: 1px;
+  margin: 0;
+}
+
+.customAmountInput {
+  width: 200px;
+  flex-shrink: 0;
+  margin-left: 1rem;
+
+  input {
+    width: 100%;
+  }
+}
+
+/* Loyalty Points Section */
+.loyaltyPointsSection {
+  border-radius: 0.625rem;
+  border: 1px solid $border-gray;
+  background: $white;
+  padding: 1rem;
+  margin: 1.5rem 0;
+}
+
+.loyaltyPointsContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.loyaltyPointsLabel {
+  color: $black;
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 1.5rem; /* 171.429% */
+  text-transform: capitalize;
+}
+
+.loyaltyPointsAmount {
+  color: $black;
+  text-align: right;
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 1.125rem; /* 128.571% */
+  text-transform: capitalize;
+}
+
+.loyaltyDiscount {
+  font-weight: $font-weight-semibold;
+}
+
+/* Promo Code Section */
+.promoCodeSection {
+  border-radius: 0.625rem;
+  border: 1px solid $border-gray;
+  background: $white;
+  padding: 1rem;
+  margin: 1.5rem 0;
+}
+
+.promoCodeContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.promoCodeLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.promoCodeLabel {
+  color: $black;
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 150%; /* 1.3125rem */
+}
+
+.promoCodeRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.promoCodeInput {
+  width: 200px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.625rem;
+  border: 1px solid #d2d8e4;
+  background: $white;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+
+  &::placeholder {
+    color: $medium-gray;
+  }
+}
+
+.promoCodeApply {
+  color: $brand-black;
+  text-align: right;
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: 1.125rem; /* 128.571% */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+/* Policies Section */
+.policiesSection {
+  margin: 2rem 0;
+}
+
+.policySection {
+  margin-bottom: 1.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.policyTitle {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: normal;
+  margin-bottom: 0.5rem;
+}
+
+.policyText {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 150%; /* 1.125rem */
+}
+
+/* Agreements Section */
+.agreementsSection {
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.agreementLabel {
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 1.125rem; /* 150% */
 }
 
 /* --- Form Styles --- */
@@ -329,9 +565,12 @@
 }
 
 .formLabel {
-  font-family: "Poppins";
-  font-weight: 500;
-  font-size: 18px;
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: normal;
   padding: 3px;
   margin-top: 10px;
   margin-bottom: 2px;
@@ -344,17 +583,31 @@
 
 .formInput,
 .formSelect {
-  padding: 10px 12px;
-  font-size: 14px;
-  height: 44px;
   width: 100%;
-  padding: 20px;
+  padding: 10px 12px;
+  height: 44px;
+  border-radius: 0.625rem;
   border: 1px solid #d2d8e4;
-  border-radius: 10px;
-  color: var(--text-dark);
+  background: #fff;
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: normal;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
+
+  /* Placeholder styles */
+  &::placeholder {
+    color: $medium-gray;
+    font-family: $font-poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: normal;
+  }
 
   /* Transitions for smoother focus effect */
   transition:
@@ -365,19 +618,24 @@
 /* Focus State */
 .formInput:focus,
 .formSelect:focus {
-  /* Standard CSS conversion of the SCSS &::focus block */
   border-color: var(--focus-border);
-  box-shadow: 0 0 0 3px rgba(244, 128, 36, 0.1); /* Subtle focus ring */
-  outline: none; /* Removes default browser outline */
+  box-shadow: 0 0 0 3px rgba(244, 128, 36, 0.1);
+  outline: none;
 }
 
 .formSelect {
   background-color: white;
+  color: $black;
   /* Adding a custom down arrow */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
   padding-right: 30px;
+
+  option {
+    color: $black;
+    background-color: white;
+  }
 }
 .phoneWrapper {
   display: flex;
@@ -393,10 +651,18 @@
 .countrySelect {
   border: none;
   background: transparent;
-  font-size: 15px;
+  font-size: 1rem;
   padding-right: 8px;
   outline: none;
   cursor: pointer;
+  color: $black;
+  font-family: $font-poppins;
+  font-weight: $font-weight-regular;
+
+  option {
+    color: $black;
+    background-color: white;
+  }
 }
 
 .divider {
@@ -408,6 +674,17 @@
 
 .phoneInput {
   flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-weight: $font-weight-regular;
+
+  &::placeholder {
+    color: $medium-gray;
+  }
   border: none;
   outline: none;
   font-size: 15px;
@@ -772,4 +1049,319 @@
   cursor: pointer;
   margin-top: 5px;
   display: inline-block;
+}
+
+.leftSection {
+  width: 70%;
+}
+
+.rightSection {
+  width: 30%;
+}
+
+/* --- Checkout Details Section Wrapper --- */
+.checkoutDetailsWrapper {
+  border-radius: 1.25rem;
+  border: 1px solid $border-gray;
+  background: $surface-bg-1;
+  padding: 2.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+/* --- Things to Know Title --- */
+.thingsToKnowTitle {
+  color: $gray-333;
+  font-family: $font-syne;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  margin-bottom: 1rem;
+}
+
+.thingsToKnowDivider {
+  background: $border-gray;
+  border: none;
+  height: 1px;
+  margin: 0 0 1.5rem 0;
+}
+
+/* --- Section Titles with Icon --- */
+.sectionTitleWithIcon {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $gray-333;
+  font-family: $font-syne;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: 1.75rem; /* 140% */
+  margin-bottom: 1rem;
+}
+
+/* --- What's Included Section --- */
+.includedItemsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.includedItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 132%; /* 1.155rem */
+}
+
+.includedItemIcon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* --- Section Divider --- */
+.sectionDivider {
+  background: $border-gray;
+  border: none;
+  height: 1px;
+  margin: 1.5rem 0;
+}
+
+/* --- Address and How to Reach Section --- */
+.addressSection {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.mapImageContainer {
+  width: 250px;
+  height: 150px;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: url("/images/map-grey.png") lightgray 50% / cover no-repeat;
+  position: relative;
+}
+
+.addressDetails {
+  flex: 1;
+}
+
+.addressItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 1.375rem; /* 157.143% */
+}
+
+.addressItemIcon {
+  width: 14px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.emailIcon {
+  width: 17px;
+  height: 14px;
+}
+
+.phoneIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.addressDescription {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 1.3125rem; /* 150% */
+  margin-top: 0.625rem;
+}
+
+/* --- Amenities Tabs --- */
+.amenitiesTabsContainer {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 2.5rem;
+  background: $very-light-gray;
+  padding: 0.25rem;
+}
+
+.amenitiesTab {
+  flex: 1;
+  padding: 0.625rem 1rem;
+  border-radius: 2.5rem;
+  background: transparent;
+  color: $dark-gray-1;
+  text-align: center;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: normal;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.amenitiesTabActive {
+  background: $white;
+  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
+  color: $brand-black;
+  font-weight: $font-weight-semibold;
+}
+
+/* --- Amenity Categories --- */
+.amenityCategoryTitle {
+  color: $gray-333;
+  font-family: $font-syne;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.amenityCategoryIcon {
+  width: 30px;
+  height: 30px;
+}
+
+.amenitiesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.amenityItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $gray-333;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: normal;
+}
+
+.amenityItemIcon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* --- Check-In/Out Policies --- */
+.checkInOutList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checkInOutItem {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 1.3125rem; /* 150% */
+  margin-bottom: 0.5rem;
+}
+
+/* --- Cancellation Policies --- */
+.cancellationPolicySection {
+  margin-bottom: 1rem;
+}
+
+.cancellationPolicyTitle {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 1.3125rem; /* 150% */
+  margin-bottom: 0.5rem;
+}
+
+.cancellationPolicyContent {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 1.3125rem; /* 150% */
+  margin-bottom: 0.75rem;
+}
+
+.cancellationNote {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 1.3125rem; /* 150% */
+  margin-top: 0.75rem;
+}
+
+.cancellationNoteContent {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 1.3125rem; /* 150% */
+}
+
+/* --- Terms Section --- */
+.termsContent {
+  color: $gray-333;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 1.3125rem; /* 150% */
+  margin-bottom: 1rem;
+}
+
+.termsReadMoreButton {
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: normal;
+  border-radius: 1.875rem;
+  border: 1px solid $border-gray;
+  background: $white;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-block;
+
+  &:hover {
+    background: $very-light-gray;
+  }
 }
