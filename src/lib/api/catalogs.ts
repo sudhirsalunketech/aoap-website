@@ -144,3 +144,7 @@ export const getCartItems = (cartId: string) => {
 export const deleteCartItem = (payload: { cartItemId: string }) => {
   return axiosAPI.delete("/api/cart/item", { data: payload });
 };
+
+export const saveGuestDetails = (payload: object) => {
+  return axiosAPI.post("/api/guest/guest-info", payload);
+};

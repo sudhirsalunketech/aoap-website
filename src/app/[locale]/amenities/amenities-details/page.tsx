@@ -2,20 +2,19 @@
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import React, { useState } from "react";
 import Image from "next/image";
-import MediaCarousel, { Media } from "@/components/aminities/mediaCarousel";
+import MediaCarousel, { Media } from "@/components/amenities/mediaCarousel";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import Footer from "@/components/ui/Footer";
 import { useTranslations } from "next-intl";
-
-/* ✅ FAQ DATA IMPORT */
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
+import Link from "next/link";
 
 const Page = () => {
   const MEDIA_ITEMS_DATA: Media[] = [
     {
-      src: "/images/aminities/resort-pool.png",
+      src: "/images/amenities/resort-pool.png",
       type: "image",
       alt: "Resort Pool",
     },
@@ -32,7 +31,7 @@ const Page = () => {
   ];
 
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(true);
-  const [initialMediaIndex, setInitialMediaIndex] = useState<number>(0);
+  const [initialMediaIndex] = useState<number>(0);
   const isMobile = useMobile();
   const t = useTranslations("AmenitiesFaqs");
 
@@ -54,7 +53,7 @@ const Page = () => {
       <section className="relative pt-2 w-full min-h-screen amenities-details-bg">
         <AccountBreadcrumb />
 
-        <div className="grid md:grid-cols-[1fr_1fr] lg:grid-cols-[2fr_1.2fr] items-start gap-5 w-[90%] mx-auto py-4">
+        <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 w-[90%] mx-auto py-4">
           <div>
             <MediaCarousel
               mediaItems={MEDIA_ITEMS_DATA}
@@ -69,7 +68,7 @@ const Page = () => {
             <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
               <h1 className="text-3xl font-semibold">{t("title")}</h1>
 
-              <p className="text-sm font-medium text-black/70">
+              <p className="resort-pool text-md font-medium text-black/70">
                 Perfect for a refreshing dip after an action-packed day &mdash;
                 it&apos;s part of the experience.
               </p>
@@ -85,10 +84,12 @@ const Page = () => {
 
               <div>
                 <div className="flex items-center gap-2">
-                  <img
-                    src="/images/aminities/check-orange.png"
+                  <Image
+                    src="/images/amenities/check-orange.png"
                     alt="check"
                     className="w-10 h-10"
+                    width="50"
+                    height="50"
                   />
                   <span className="font-medium text-sm">
                     Family pool/Toddler Pool
@@ -96,10 +97,12 @@ const Page = () => {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <img
-                    src="/images/aminities/check-orange.png"
+                  <Image
+                    src="/images/amenities/check-orange.png"
                     alt="check"
                     className="w-10 h-10"
+                    width="50"
+                    height="50"
                   />
                   <span className="font-medium text-sm">Lazy River</span>
                 </div>
@@ -109,10 +112,12 @@ const Page = () => {
 
               <div className="flex flex-col gap-1">
                 <h3 className="font-semibold flex items-center gap-2 text-base">
-                  <img
+                  <Image
                     src="/icons/arrow-orange.svg"
                     alt="arrow"
                     className="w-4 h-4"
+                    width="10"
+                    height="10"
                   />
                   Included with your stay
                 </h3>
@@ -124,9 +129,9 @@ const Page = () => {
                 </p>
 
                 <div className="flex flex-wrap md:flex-nowrap items-start gap-4 mt-4">
-                  <a
+                  <Link
                     href=""
-                    className="bg-[#F4A340] hover:bg-[#4B4B4B] !text-white text-xs lg:text-sm font-medium px-4 py-2 rounded-full flex items-center gap-2 transition-colors duration-300"
+                    className="bg-[#F4A340] hover:bg-[#4B4B4B] !text-white text-xs font-medium px-6 h-[40px] rounded-full flex items-center justify-center gap-2 transition-colors duration-300 min-w-[190px] whitespace-nowrap"
                   >
                     Book your Experience
                     <span className="w-6 h-6 flex items-center justify-center border border-white rounded-full">
@@ -138,16 +143,17 @@ const Page = () => {
                         className="w-[7px] h-[7px] brightness-0 invert font-semibold"
                       />
                     </span>
-                  </a>
+                  </Link>
 
                   <div className="flex flex-col items-center">
-                    <a
+                    <Link
                       href=""
-                      className="border border-black/30 text-black/80 text-xs lg:text-sm font-medium px-8 py-2 rounded-full hover:bg-black/5 transition"
+                      className="border border-black/30 text-black/80 text-xs font-medium px-6 h-[40px] rounded-full hover:bg-black/5 transition flex items-center justify-center min-w-[190px] whitespace-nowrap"
                     >
                       Purchase Day Pass
-                    </a>
-                    <p className="text-xs text-black/50 mt-1">
+                    </Link>
+
+                    <p className="amenities-text-muted italic">
                       Limited Passes Available
                     </p>
                   </div>
@@ -157,36 +163,38 @@ const Page = () => {
               <div className="border-t border-black/10 my-2"></div>
 
               <div className="flex items-start gap-3">
-                <img
+                <Image
                   src="/icons/arrow-orange.svg"
                   alt="arrow"
                   className="w-4 h-4 mt-[2px]"
+                  width="10"
+                  height="10"
                 />
 
                 <div className="flex flex-col">
                   <h3 className="font-semibold text-lg leading-tight">
                     Age Requirement
                   </h3>
-                  <p className="text-black/70 text-sm mt-1">All ages</p>
+                  <p className="amenities-text-muted">All ages</p>
                 </div>
               </div>
 
               <div className="border-t border-black/10 my-2"></div>
 
               <div className="flex items-start gap-3">
-                <img
+                <Image
                   src="/icons/arrow-orange.svg"
                   alt="arrow"
                   className="w-4 h-4 mt-[2px]"
+                  width="5"
+                  height="5"
                 />
 
                 <div className="flex flex-col">
                   <h3 className="font-semibold text-lg leading-tight">
                     Hours of Operation
                   </h3>
-                  <p className="text-black/70 text-sm mt-1">
-                    Open from 9 AM to 5 PM
-                  </p>
+                  <p className="amenities-text-muted">Open from 9 AM to 5 PM</p>
                 </div>
               </div>
             </div>
@@ -195,8 +203,8 @@ const Page = () => {
 
         {/* FAQ SECTION */}
         <section className="w-[85%] mx-auto py-14">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-semibold">
+          <div className="md:text-center mb-10">
+            <h2 className="text-3xl font-semibold resort-pool">
               Frequently Asked Questions
             </h2>
             <p className="text-black/70 mt-2">

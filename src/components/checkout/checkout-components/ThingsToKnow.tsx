@@ -1,64 +1,103 @@
 import React from "react";
 import { thingsToKnowData } from "../../../../data/thingsToKnowData";
-import { IconMap, PlaceholderImage } from "../../common/Icons";
+import { SectionChevronIcon } from "@/components/icons/SectionChevronIcon";
+import {
+  AllYouCanEatIcon,
+  GuidedExcursionIcon,
+  PrivateCabanaIcon,
+  RCRentalIcon,
+  CharcuterieBoardIcon,
+  CigarLoungeIcon,
+  PhotoSessionIcon,
+  MerchPackageIcon,
+  ConciergeServiceIcon,
+} from "@/components/icons/included-items";
+import { MapPinIcon } from "@/components/icons/MapPinIcon";
+import { EmailIcon } from "@/components/icons/EmailIcon";
+import { PhoneIcon } from "@/components/icons/PhoneIcon";
 import styles from "@/styles/scss/Checkout.module.scss";
+
+// Type for icon components
+type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
+
+// Icon mapping for included items
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const includedItemIconMap: Record<string, IconComponent> = {
+  AllYouCanEat: AllYouCanEatIcon,
+  GuidedExcursion: GuidedExcursionIcon,
+  PrivateCabana: PrivateCabanaIcon,
+  RCRental: RCRentalIcon,
+  CharcuterieBoard: CharcuterieBoardIcon,
+  CigarLounge: CigarLoungeIcon,
+  PhotoSession: PhotoSessionIcon,
+  MerchPackage: MerchPackageIcon,
+  ConciergeService: ConciergeServiceIcon,
+};
 
 const ThingsToKnow: React.FC = () => {
   const { includedItems, address } = thingsToKnowData;
 
   return (
-    <div className={styles.thingsToKnowSection}>
-      <h2 className={styles.sectionTitle} style={{ marginTop: "0" }}>
-        Things to Know
-      </h2>
+    <>
+      <h2 className={styles.thingsToKnowTitle}>Things to Know</h2>
+      <hr className={styles.thingsToKnowDivider} />
 
       {/* What's Included */}
-      <div style={{ marginBottom: "30px" }}>
-        <div className={styles.policyTitle}>What&apos;s included?</div>
-        <div className={styles.listGrid}>
+      <div>
+        <div className={styles.sectionTitleWithIcon}>
+          <SectionChevronIcon />
+          <span>What&apos;s included?</span>
+        </div>
+        <div className={styles.includedItemsGrid}>
           {includedItems.map((item, index) => {
-            const ItemIcon = IconMap[item.iconKey];
+            const ItemIcon = includedItemIconMap[item.iconKey] || null;
             return (
-              <div key={index} className={styles.listItem}>
-                {ItemIcon && <ItemIcon className={styles.listItemIcon} />}
-                {item.text}
+              <div key={index} className={styles.includedItem}>
+                {ItemIcon && <ItemIcon className={styles.includedItemIcon} />}
+                <span>{item.text}</span>
               </div>
             );
           })}
         </div>
       </div>
 
+      <hr className={styles.sectionDivider} />
+
       {/* Address and How to Reach */}
-      <div style={{ marginBottom: "30px" }}>
-        <div className={styles.policyTitle}>Address and How to reach?</div>
-        <div className={styles.mapSection}>
-          <div className={styles.mapContainer}>
-            <PlaceholderImage
-              src="/images/map-static.jpg"
-              alt="Map Location"
-              className={`${styles.mapContainer} "w-full h-full"`}
-            />
-            <div className={styles.mapMarker}></div>
-          </div>
+      <div>
+        <div className={styles.sectionTitleWithIcon}>
+          <SectionChevronIcon />
+          <span>Address and How to reach?</span>
+        </div>
+        <div className={styles.addressSection}>
+          <div className={styles.mapImageContainer}></div>
           <div className={styles.addressDetails}>
-            <p style={{ fontWeight: 600, color: "var(--text-dark)" }}>
-              {address.addressLine1}
-            </p>
-            <p>
-              {address.addressLine1}, <br />
-              {address.cityStateZip}
-            </p>
-            <p>
-              <strong>Phone:</strong> {address.phone} <br />
-              <strong>Email:</strong> {address.email}
-            </p>
-            <p className="text-xs" style={{ marginTop: "10px" }}>
-              **Disclaimer:** {address.disclaimer}
+            <div className={styles.addressItem}>
+              <MapPinIcon className={styles.addressItemIcon} />
+              <span>42162 OK-127, Jay, OK 74346</span>
+            </div>
+            <div className={styles.addressItem}>
+              <EmailIcon
+                className={`${styles.addressItemIcon} ${styles.emailIcon}`}
+              />
+              <span>Info@aoapark.com</span>
+            </div>
+            <div className={styles.addressItem}>
+              <PhoneIcon
+                className={`${styles.addressItemIcon} ${styles.phoneIcon}`}
+              />
+              <span>+1 (888) 660-4620</span>
+            </div>
+            <p className={styles.addressDescription}>
+              Lorem ipsum dolor sit amet consectetur. Mauris facilisis vitae sit
+              imperdiet. Enim vehicula sed arcu vulputate urna proin. Aliquet
+              est nec sagittis nisl maecenas consequat convallis. Lacinia sed id
+              imperdiet ultricies sit pellentesque tortor mauris.
             </p>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
