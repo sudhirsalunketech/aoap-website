@@ -1,4 +1,4 @@
-import api, { bookingAPI } from "./axios";
+import api from "./axios";
 import { getGuestIdFromToken } from "@/lib/utils";
 
 export type Booking = {
@@ -30,10 +30,8 @@ export const getBookingById = (id: string) => {
 
 export const getMyBookings = () => {
   const guestId = getGuestIdFromToken();
-  console.log("Guest ID for header:", guestId);
-  console.log("Guest ID type:", typeof guestId);
 
-  return bookingAPI.get(`/booking/my-bookings`, {
+  return api.get(`/booking/my-bookings`, {
     headers: {
       "X-AOAP-SUB": guestId,
     },
