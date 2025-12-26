@@ -81,14 +81,19 @@ export default function ReviewsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const centerRef = useRef<HTMLDivElement>(null);
   const parentColRef = useRef<HTMLDivElement>(null);
-  const [stickyStyle, setStickyStyle] = useState<React.CSSProperties>({});
+
+  // FIX: Initialize with sticky properties so it's visible on refresh
+  const [stickyStyle, setStickyStyle] = useState<React.CSSProperties>({
+    position: "sticky",
+    top: "150px",
+    width: "100%",
+  });
 
   const leftColumnReviews = reviews.filter((_, i) => i % 2 === 0);
   const rightColumnReviews = reviews.filter((_, i) => i % 2 !== 0);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Disable sticky logic for mobile (md and below)
       if (window.innerWidth < 768) {
         setStickyStyle({ position: "relative", width: "100%", top: "0" });
         return;
@@ -113,7 +118,6 @@ export default function ReviewsSection() {
       const sectionBottom = sectionTop + sectionHeight;
       const centerHeight = center.offsetHeight;
 
-      // Logic to lock text at the top and bottom of the section
       if (scrollY + stickyOffset < sectionTop + padding) {
         setStickyStyle({
           position: "absolute",
@@ -157,9 +161,7 @@ export default function ReviewsSection() {
       className="bg-white py-24 relative overflow-visible"
     >
       <div className="mx-auto max-w-[1400px] px-6">
-        {/* Main Grid: Flex-column on mobile, 3-column on desktop */}
         <div className="flex flex-col md:grid md:grid-cols-[1fr_300px_1fr] lg:grid-cols-[1fr_350px_1fr] gap-8 xl:gap-12 items-start">
-          {/* 1. TEXT CONTENT (Middle Column on Desktop, Top on Mobile) */}
           <div
             ref={parentColRef}
             className="order-first md:order-2 w-full h-auto md:h-full md:min-h-[500px] flex justify-center relative mb-16 md:mb-0"
@@ -183,11 +185,8 @@ export default function ReviewsSection() {
             </div>
           </div>
 
-          {/* 2. REVIEWS CONTAINER (Below text on Mobile) */}
           <div className="w-full order-last md:contents">
-            {/* Grid of 2 cards side-by-side on sm/md, becomes grid columns on md+ */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:contents gap-y-12 gap-x-6">
-              {/* Left Column cards */}
               <div className="flex flex-col gap-12 items-center md:order-1">
                 {leftColumnReviews.map((review) => (
                   <div
@@ -199,7 +198,6 @@ export default function ReviewsSection() {
                 ))}
               </div>
 
-              {/* Right Column cards */}
               <div className="flex flex-col gap-12 items-center md:order-3">
                 {rightColumnReviews.map((review) => (
                   <div
