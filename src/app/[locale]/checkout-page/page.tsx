@@ -9,6 +9,7 @@ import Terms from "@/components/checkout/checkout-components/Terms";
 import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import styles from "../../../styles/scss/Checkout.module.scss";
+import BookingSummary from "@/components/common/BookingSummary";
 
 const CheckoutPage: React.FC = () => {
   return (
@@ -18,20 +19,22 @@ const CheckoutPage: React.FC = () => {
           <WhiteHeader showNavigationSearch={false} />
         </Suspense>
 
-        <main className={`${styles.mainLayout} ${styles.mainLayoutBackground}`}>
-          <h1 className={styles.sectionTitle}>Checkout</h1>
-          <section className="max-w-5xl px-8">
-            <section>
-              <CheckoutForm />
-            </section>
-
+        <main
+          className={`${styles.mainLayout} ${styles.mainLayoutBackground} ${styles.checkoutContainer}`}
+        >
+          <section className={`${styles.leftSection}`}>
+            <h1 className={styles.sectionTitle}>Checkout</h1>
+            <CheckoutForm />
             {/* Lower Sections - Server Components */}
-            {/* <div className="bg-yellow-50/100 p-5">
+            <div className={styles.checkoutDetailsWrapper}>
               <ThingsToKnow />
               <Amenities />
               <Policies />
               <Terms />
-            </div> */}
+            </div>
+          </section>
+          <section className={`${styles.rightSection} mt-12 ml-40 `}>
+            <BookingSummary nights={0} guestCount={0} showActions={false} />
           </section>
         </main>
       </div>

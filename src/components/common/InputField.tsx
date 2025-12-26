@@ -5,7 +5,7 @@ import React from "react";
 import { FormField } from "../../../data/checkoutFormConfig";
 // Import RHF and Zod types
 import { FieldErrors, UseFormRegister } from "react-hook-form";
-import { CheckoutFormValues } from "../../../data/checkoutSchema";
+import { CheckoutFormValues } from "@/components/checkout/CheckoutForm";
 
 interface InputFieldProps {
   field: FormField;
@@ -66,7 +66,7 @@ const InputField: React.FC<InputFieldProps> = ({
             defaultValue=""
             {...(name && register(name))} // Apply RHF registration
             style={{
-              borderColor: fieldError ? "#f00" : "var(--border-color)",
+              borderColor: fieldError ? "#f00" : "#d2d8e4",
             }}
           >
             <option value="" disabled>
@@ -87,7 +87,7 @@ const InputField: React.FC<InputFieldProps> = ({
             required={field.required}
             {...(name && register(name))} // Apply RHF registration
             style={{
-              borderColor: fieldError ? "#f00" : "var(--border-color)", // Highlight field on error
+              borderColor: fieldError ? "#f00" : "#d2d8e4", // Highlight field on error
             }}
           />
         )}
