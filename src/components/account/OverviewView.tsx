@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import CalendarDaysIcon from "../icons/CalendarDaysIcon";
-import ClockIcon from "../icons/ClockIcon";
-import WhatsAppIcon from "../icons/WhatsAppIcon";
-import CTAButton from "../ui/CTAButton";
+import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
+import ClockIcon from "@/components/icons/ClockIcon";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import CTAButton from "@/components/ui/CTAButton";
+import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 import styles from "./styles/OverviewView.module.scss";
 
 interface OverviewViewProps {
@@ -93,14 +94,7 @@ export default function OverviewView({
             <div className={styles.includedSection}>
               <p className={styles.includedTitle}>What&apos;s included?</p>
               <div className={styles.includedTags}>
-                {[
-                  "Food & Beverage",
-                  "Accomodation",
-                  "All Activities",
-                  "Transportation",
-                  "Adventure Planner",
-                  "24 hours Support",
-                ].map((item, index) => (
+                {WHATS_INCLUDED_ITEMS.map((item, index) => (
                   <span key={index} className={styles.includedTag}>
                     {item}
                   </span>

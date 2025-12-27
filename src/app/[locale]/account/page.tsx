@@ -15,6 +15,7 @@ import YourDetailsView from "@/components/account/YourDetailsView";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import type { NavItem } from "@/types/account";
+import { AccountSection, BookingSubSection } from "@/types/accountSections";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import styles from "./page.module.scss";
@@ -27,8 +28,11 @@ export default function AccountPage() {
   const isMobile = useMobile();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [expandedBookings, setExpandedBookings] = useState(true);
-  const [activeSection, setActiveSection] = useState<string>("Overview");
-  const [activeSubSection, setActiveSubSection] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<AccountSection>(
+    AccountSection.OVERVIEW
+  );
+  const [activeSubSection, setActiveSubSection] =
+    useState<BookingSubSection | null>(null);
   const [isEditingDetails, setIsEditingDetails] = useState(false);
   const [showBookingDetails, setShowBookingDetails] = useState(false);
 
@@ -47,15 +51,15 @@ export default function AccountPage() {
 
     if (item.isSubItem) {
       // Handle sub-items (Active Bookings, Past Bookings) as regular sections
-      setActiveSection("Bookings");
-      setActiveSubSection(item.label);
+      setActiveSection(AccountSection.BOOKINGS);
+      setActiveSubSection(item.label as BookingSubSection);
     } else if (item.subItems) {
       setExpandedBookings(!expandedBookings);
       if (!expandedBookings && activeSubSection) {
         return;
       }
     } else {
-      setActiveSection(item.label);
+      setActiveSection(item.label as AccountSection);
       setActiveSubSection(null);
     }
   };
@@ -66,8 +70,8 @@ export default function AccountPage() {
       setShowBookingDetails(false);
     }
 
-    setActiveSubSection(subItem);
-    setActiveSection("Bookings");
+    setActiveSubSection(subItem as BookingSubSection);
+    setActiveSection(AccountSection.BOOKINGS);
     if (!expandedBookings) {
       setExpandedBookings(true);
     }
@@ -78,26 +82,26 @@ export default function AccountPage() {
       return null; // Booking details has its own header
     }
 
-    if (activeSubSection === "Active Bookings") {
+    if (activeSubSection === BookingSubSection.ACTIVE_BOOKINGS) {
       return <AccountHeader title={t("activeBookings")} />;
     }
 
-    if (activeSubSection === "Past Bookings") {
+    if (activeSubSection === BookingSubSection.PAST_BOOKINGS) {
       return <AccountHeader title="Past Bookings" />;
     }
 
     switch (activeSection) {
-      case "Overview":
+      case AccountSection.OVERVIEW:
         return <AccountHeader title={"Overview"} />;
-      case "Your Details":
+      case AccountSection.YOUR_DETAILS:
         return <AccountHeader title={t("yourDetails")} />;
-      case "Send Update Request":
+      case AccountSection.SEND_UPDATE_REQUEST:
         return <AccountHeader title={t("sendUpdateRequest")} />;
-      case "Saved Guests":
+      case AccountSection.SAVED_GUESTS:
         return <AccountHeader title={t("savedGuests")} />;
-      case "My Testimonials":
+      case AccountSection.MY_TESTIMONIALS:
         return <AccountHeader title={t("myTestimonials")} />;
-      case "Logout":
+      case AccountSection.LOGOUT:
         return <AccountHeader title={t("logout")} />;
       default:
         return null;
@@ -109,15 +113,15 @@ export default function AccountPage() {
       return <BookingDetailsView onBack={() => setShowBookingDetails(false)} />;
     }
 
-    if (activeSubSection === "Active Bookings") {
+    if (activeSubSection === BookingSubSection.ACTIVE_BOOKINGS) {
       return <ActiveBookingsView type="active" />;
     }
 
-    if (activeSubSection === "Past Bookings") {
+    if (activeSubSection === BookingSubSection.PAST_BOOKINGS) {
       return <ActiveBookingsView type="past" />;
     }
 
-    if (!activeSubSection && activeSection === "Overview") {
+    if (!activeSubSection && activeSection === AccountSection.OVERVIEW) {
       return (
         <OverviewView
           onViewBookingDetails={() => {
@@ -127,7 +131,7 @@ export default function AccountPage() {
       );
     }
 
-    if (!activeSubSection && activeSection === "Your Details") {
+    if (!activeSubSection && activeSection === AccountSection.YOUR_DETAILS) {
       return (
         <YourDetailsView
           isEditing={isEditingDetails}
@@ -136,19 +140,19 @@ export default function AccountPage() {
       );
     }
 
-    if (activeSection === "Send Update Request") {
+    if (activeSection === AccountSection.SEND_UPDATE_REQUEST) {
       return <SendUpdateRequestView />;
     }
 
-    if (activeSection === "Saved Guests") {
+    if (activeSection === AccountSection.SAVED_GUESTS) {
       return <SavedGuestsView />;
     }
 
-    if (activeSection === "My Testimonials") {
+    if (activeSection === AccountSection.MY_TESTIMONIALS) {
       return <MyTestimonialsView />;
     }
 
-    if (activeSection === "Logout") {
+    if (activeSection === AccountSection.LOGOUT) {
       return <LogoutView />;
     }
 
@@ -201,8 +205,8 @@ export default function AccountPage() {
               ) : (
                 <main
                   className={
-                    activeSubSection === "Active Bookings" ||
-                    activeSubSection === "Past Bookings"
+                    activeSubSection === BookingSubSection.ACTIVE_BOOKINGS ||
+                    activeSubSection === BookingSubSection.PAST_BOOKINGS
                       ? styles.mainContentAreaActiveBookings
                       : styles.mainContentArea
                   }

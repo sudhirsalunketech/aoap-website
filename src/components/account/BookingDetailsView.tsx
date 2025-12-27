@@ -7,6 +7,7 @@ import styles from "./styles/BookingDetailsView.module.scss";
 import { bookingService, FormattedBooking } from "@/services/bookingService";
 import CTAButton from "@/components/ui/CTAButton";
 import { useMobile } from "@/hooks/useMobile";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 interface BookingDetailsViewProps {
   onBack: () => void;
@@ -24,27 +25,28 @@ export default function BookingDetailsView({
   const [loading, setLoading] = useState(true);
   const isMobile = useMobile();
 
-  useEffect(() => {
-    const fetchBookings = async () => {
-      setLoading(true);
-      try {
-        // Assuming we show the first active booking details.
-        // In the future, this might need an ID pass or similar.
-        const formattedBookings =
-          await bookingService.getFormattedBookings("active");
-        setBookings(formattedBookings);
-      } catch (error) {
-        console.error("Failed to fetch bookings:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const fetchBookings = async () => {
+    setLoading(true);
+    try {
+      // Assuming we show the first active booking details.
+      // In the future, this might need an ID pass or similar.
+      const formattedBookings =
+        await bookingService.getFormattedBookings("active");
+      setBookings(formattedBookings);
+    } catch (error) {
+      console.error("Failed to fetch bookings:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  useEffect(() => {
     fetchBookings();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (loading) {
-    return <div>Loading...</div>; // Or a proper loading spinner
+    return <LoadingSpinner message="Loading booking details..." />;
   }
 
   const bookingItems = bookings; // Directly use formatted items

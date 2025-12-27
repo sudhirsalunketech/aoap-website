@@ -6,7 +6,9 @@ import styles from "./styles/ActiveBookingsView.module.scss";
 import CTAButton from "@/components/ui/CTAButton";
 import { useMobile } from "@/hooks/useMobile";
 import { useActiveBookings } from "@/hooks/useActiveBookings";
-import CalendarDaysIcon from "../icons/CalendarDaysIcon";
+import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 
 interface ActiveBookingsViewProps {
   type?: "active" | "past";
@@ -19,7 +21,11 @@ export default function ActiveBookingsView({
   const isMobile = useMobile();
 
   if (loading) {
-    return <div>Loading...</div>;
+    return (
+      <LoadingSpinner
+        message={`Loading ${type === "active" ? "active" : "past"} bookings...`}
+      />
+    );
   }
 
   if (bookings.length === 0) {
@@ -120,14 +126,7 @@ export default function ActiveBookingsView({
                         What&apos;s included?
                       </p>
                       <div className={styles["included-tags"]}>
-                        {[
-                          "Food & Beverage",
-                          "Accomodation",
-                          "All Activities",
-                          "Transportation",
-                          "Adventure Planner",
-                          "24 hours Support",
-                        ].map((item, index) => (
+                        {WHATS_INCLUDED_ITEMS.map((item, index) => (
                           <span key={index} className={styles["included-tag"]}>
                             {item}
                           </span>
