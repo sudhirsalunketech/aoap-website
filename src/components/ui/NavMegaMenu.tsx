@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CTAButton from "./CTAButton";
-import FAQSection from "./FAQSection";
+import NavLinkItem from "./FAQSection";
 import styles from "./styles/NavMegaMenu.module.scss";
 
 type MegaMenuItem = {
@@ -167,18 +167,18 @@ export default function NavMegaMenu({
           {/* Dropdown content */}
           <div
             /* IMPORTANT: removed vertical padding here so the dropdown top/bottom aligns */
-            className={`fixed left-0 right-0 top-29 z-30 bg-[#F5EBDD] px-3 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl ${styles.dropdown}`}
+            className={`fixed left-0 right-0 top-29 z-30 bg-[#FAF6EE] px-3 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl ${styles.dropdown}`}
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={(e) => e.stopPropagation()}
           >
             {/* Grid container: removed inner padding and made children stretch */}
             <div
-              className={`mx-auto w-full max-w-full border-br-3xl border-bl-3xl grid gap-4 p-0 min-h-[360px] items-stretch bg-[#FAF6EE] ${
+              className={`mx-auto w-full max-w-full rounded-bl-3xl rounded-br-3xl grid gap-4 p-0 min-h-[360px] items-stretch bg-[#FAF6EE] ${
                 !feature &&
                 cards &&
                 (cards.length === 5 || (cards.length === 4 && simpleList))
-                  ? "grid-cols-[2.8fr_1fr]"
-                  : "grid-cols-[1.4fr_1.4fr_1fr]"
+                  ? "grid-cols-[1fr_310px]"
+                  : "grid-cols-[0.7fr_1fr_310px]"
               }`}
             >
               {!feature &&
@@ -268,20 +268,13 @@ export default function NavMegaMenu({
                   <div className="flex flex-col justify-between  border-bottom-right-radius-3xl bg-[#F1EDE6] px-6 py-2 h-full">
                     {linksColumn && (
                       <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
-                        {linksColumn.map((item) =>
-                          item.label === "FAQs" ? (
-                            <FAQSection key={item.label} />
-                          ) : (
-                            <li key={item.label}>
-                              <a
-                                href={item.href ?? "#"}
-                                className="transition-colors hover:text-[#F5A039]"
-                              >
-                                {item.label}
-                              </a>
-                            </li>
-                          )
-                        )}
+                        {linksColumn.map((item) => (
+                          <NavLinkItem
+                            key={item.label}
+                            label={item.label}
+                            href={item.href}
+                          />
+                        ))}
                       </ul>
                     )}
 
@@ -297,12 +290,12 @@ export default function NavMegaMenu({
                           </svg>
                         </span>
                         <div>
-                          <p className="font-medium text-gray-900">
+                          <p className="text-sm" style={{ color: "#727272" }}>
                             {contact.question}
                           </p>
                           <a
                             href={`tel:${contact.phone}`}
-                            className="mt-1 flex items-center gap-2 font-semibold text-gray-900"
+                            className="mt-1 flex items-center gap-2 font-semibold text-black"
                           >
                             <svg
                               className="h-4 w-4"
@@ -321,7 +314,7 @@ export default function NavMegaMenu({
               ) : (
                 <>
                   {feature ? (
-                    <div className="flex flex-col justify-between bg-[#FAF6EE] rounded-3xl  px-6 py-4 h-full">
+                    <div className="flex flex-col justify-between bg-[#FAF6EE] rounded-3xl pl-4 py-3 h-full">
                       <div className="relative h-full overflow-hidden rounded-bl-3xl ">
                         {feature.video ? (
                           <video
@@ -376,12 +369,12 @@ export default function NavMegaMenu({
                   )}
 
                   {amenitiesList ? (
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-2 h-full content-start py-3">
+                    <div className="grid grid-cols-2 gap-x-8 gap-y-2 h-full content-start py-3 px-4">
                       {amenitiesList.map((item, index) => (
                         <a
                           key={index}
                           href="#"
-                          className={`flex items-center justify-between py-2 text-sm font-medium transition-colors ${
+                          className={`flex items-center justify-between py-2 pr-8 text-sm font-medium transition-colors ${
                             item.highlighted
                               ? "bg-[#F5A039] text-white px-3 rounded"
                               : "text-gray-900 hover:text-[#F5A039]"
@@ -407,9 +400,9 @@ export default function NavMegaMenu({
                       ))}
                     </div>
                   ) : cards ? (
-                    <div className="flex gap-3 h-full py-3">
+                    <div className="flex gap-3 h-full py-3 pl-4 pr-8">
                       <div
-                        className={`grid gap-3 h-full content-start auto-rows-fr ${
+                        className={`grid gap-6 h-full content-start auto-rows-fr ${
                           cards.length === 5
                             ? "grid-cols-5"
                             : simpleList
@@ -470,23 +463,16 @@ export default function NavMegaMenu({
                     </div>
                   ) : null}
 
-                  <div className="flex flex-col justify-between bg-[#F1EDE6] px-6 py-0 h-full">
+                  <div className="flex flex-col justify-between bg-[#F1EDE6] px-10 py-3 h-full">
                     {linksColumn && (
                       <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
-                        {linksColumn.map((item) =>
-                          item.label === "FAQs" ? (
-                            <FAQSection key={item.label} />
-                          ) : (
-                            <li key={item.label}>
-                              <a
-                                href={item.href ?? "#"}
-                                className="transition-colors hover:text-[#F5A039]"
-                              >
-                                {item.label}
-                              </a>
-                            </li>
-                          )
-                        )}
+                        {linksColumn.map((item) => (
+                          <NavLinkItem
+                            key={item.label}
+                            label={item.label}
+                            href={item.href}
+                          />
+                        ))}
                       </ul>
                     )}
 
@@ -502,12 +488,12 @@ export default function NavMegaMenu({
                           </svg>
                         </span>
                         <div>
-                          <p className="font-medium text-gray-900">
+                          <p className="text-sm" style={{ color: "#727272" }}>
                             {contact.question}
                           </p>
                           <a
                             href={`tel:${contact.phone}`}
-                            className="mt-1 flex items-center gap-2 font-semibold text-gray-900"
+                            className="mt-1 flex items-center gap-2 font-semibold text-black"
                           >
                             <svg
                               className="h-4 w-4"

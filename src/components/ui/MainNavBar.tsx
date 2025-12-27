@@ -84,7 +84,6 @@ export default function MainNavBar({
           { label: "FAQs" },
           { label: "Maps and Directions" },
           { label: "Report a Concern" },
-          { label: "Reservation Policies" },
         ],
         contact: {
           question: "Need to contact us but don’t know who to call?",
@@ -118,10 +117,8 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs" },
-          { label: "All Amenities" },
-          { label: "Dining Experiences" },
-          { label: "Spa Menu" },
-          { label: "Guest Services" },
+          { label: "Maps and Directions" },
+          { label: "Report a Concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -155,10 +152,8 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs" },
-          { label: "Adventure Overview" },
-          { label: "Group Activities" },
-          { label: "Safety Briefing" },
-          { label: "Waiver & Policies" },
+          { label: "Maps and Directions" },
+          { label: "Report a Concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -196,10 +191,8 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs" },
-          { label: "Group Packages" },
-          { label: "Event Planning" },
-          { label: "Catering Options" },
-          { label: "Book a Tour" },
+          { label: "Maps and Directions" },
+          { label: "Report a Concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -237,10 +230,8 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs" },
-          { label: "About AOAP" },
-          { label: "Careers" },
-          { label: "Press & Media" },
-          { label: "Contact Us" },
+          { label: "Maps and Directions" },
+          { label: "Report a Concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -257,7 +248,7 @@ export default function MainNavBar({
 
   if (isMobile) {
     return (
-      <header className="absolute inset-x-0 top-3 z-[60] text-white">
+      <header className="absolute inset-x-0 z-[60] text-white">
         <div className="bg-black/35 backdrop-blur-sm">
           <div
             className={`mx-auto flex h-20 max-w-[1300px] items-center ${styles.mobileContainer}`}
@@ -334,7 +325,7 @@ export default function MainNavBar({
 
   return (
     <header
-      className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-6" : ""} ${styles.header}`}
+      className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-9" : ""} ${styles.header}`}
     >
       <div
         className={`transition-colors duration-200 ${
@@ -347,11 +338,14 @@ export default function MainNavBar({
           className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-8 lg:ml-[10px]"}`}
         >
           {/* moved right by ml-8; removed negative margins */}
-          <a href="#" className="flex items-center gap-9 ml-8 shrink-0">
+          <a
+            href="#"
+            className={`flex items-center top-[10px] gap-9 ml-8 shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
+          >
             <Logo
               variant={isLightNav ? "dark" : "light"}
-              width={100}
-              height={50}
+              width={115}
+              height={60}
             />
             <span className="sr-only">AOAP Home</span>
           </a>
