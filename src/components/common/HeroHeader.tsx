@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { Syne } from "next/font/google";
-import React, { useEffect, useState } from "react";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
+import { Syne } from "next/font/google";
+import Image from "next/image";
+import React, { useEffect, useState } from "react";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -96,7 +96,7 @@ export default function HeroHeader({
               />
 
               <span
-                className={`${syne.className} absolute inset-0 flex items-center justify-start pl-8 text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white`}
+                className={`${syne.className} absolute inset-0 flex items-center justify-start pl-8 text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white whitespace-nowrap`}
               >
                 {vectorText}
               </span>
