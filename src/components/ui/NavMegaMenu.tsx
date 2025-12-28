@@ -173,20 +173,24 @@ export default function NavMegaMenu({
           >
             {/* Grid container: removed inner padding and made children stretch */}
             <div
-              className={`mx-auto w-full max-w-full rounded-bl-3xl rounded-br-3xl grid gap-12 p-0 min-h-[368px] items-stretch bg-[#FAF6EE] ${
+              className={`mx-auto w-full max-w-full rounded-bl-3xl rounded-br-3xl grid gap-0 p-0 min-h-[368px] items-stretch bg-[#FAF6EE] ${
                 !feature &&
                 cards &&
-                (cards.length === 5 || (cards.length === 4 && simpleList))
+                (cards.length === 5 ||
+                  (cards.length === 4 && simpleList) ||
+                  (cards.length === 3 && simpleList))
                   ? "grid-cols-[1fr_310px]"
                   : "grid-cols-[0.7fr_1fr_310px]"
               }`}
             >
               {!feature &&
               cards &&
-              (cards.length === 5 || (cards.length === 4 && simpleList)) ? (
+              (cards.length === 5 ||
+                (cards.length === 4 && simpleList) ||
+                (cards.length === 3 && simpleList)) ? (
                 <>
                   {cards.length === 5 ? (
-                    <div className="grid gap-8 h-full content-start auto-rows-fr grid-cols-5 pl-7 py-7">
+                    <div className="grid gap-8 h-full content-start auto-rows-fr grid-cols-5 px-7 py-7">
                       {cards.map((card) => (
                         <a
                           key={card.title}
@@ -208,8 +212,10 @@ export default function NavMegaMenu({
                       ))}
                     </div>
                   ) : (
-                    <div className="flex gap-3 h-full py-3">
-                      <div className="grid gap-3 h-full content-start auto-rows-fr grid-cols-4 flex-1">
+                    <div className="flex px-7 gap-3 h-full py-7">
+                      <div
+                        className={`grid gap-7 h-full content-start auto-rows-fr ${cards.length === 3 ? "grid-cols-3" : "grid-cols-4"} flex-1`}
+                      >
                         {cards.map((card) => (
                           <a
                             key={card.title}
@@ -233,17 +239,17 @@ export default function NavMegaMenu({
 
                       {/* FAQ / simple list column: use full height and remove vertical inner gaps */}
                       {simpleList && (
-                        <div className="flex flex-col bg-white rounded-3xl px-6 py-0 min-w-[360px] h-full">
+                        <div className="flex flex-col rounded-3xl px-6 py-0 min-w-[200px] h-full">
                           <ul className="flex-1 overflow-auto">
                             {simpleList.map((item, index) => (
                               <li key={item.label || index}>
                                 <a
                                   href={item.href ?? "#"}
-                                  className="flex items-center justify-between py-3 text-sm font-medium text-gray-900 hover:text-[#F5A039] transition-colors border-b border-gray-200 last:border-b-0"
+                                  className="flex items-center justify-between py-3 pr-8 px-3 text-sm font-medium transition-all duration-200 border-b border-[#E5E5E5] text-gray-900 hover:bg-[#F5A039] hover:text-white hover:border-transparent hover:rounded-lg group/simple"
                                 >
                                   <span>{item.label}</span>
                                   <svg
-                                    className="w-4 h-4 shrink-0 text-gray-400"
+                                    className="w-4 h-4 shrink-0 text-gray-400 transition-colors group-hover/simple:text-white"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
@@ -394,7 +400,7 @@ export default function NavMegaMenu({
                       ))}
                     </div>
                   ) : cards ? (
-                    <div className="flex gap-3 max-h-full py-7 pl-2 pr-8">
+                    <div className="flex gap-3 max-h-full py-7 pl-8 pr-8">
                       <div
                         className={`grid gap-5.5 content-start auto-rows-fr ${
                           cards.length === 5
