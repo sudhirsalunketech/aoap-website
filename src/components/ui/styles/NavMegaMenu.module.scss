@@ -10,6 +10,13 @@
   left: 6px;
 }
 
+.dropdown {
+  height: 368px !important;
+  min-height: 368px !important;
+  max-height: 368px !important;
+  overflow: hidden;
+}
+
 .video {
   object-fit: cover;
   width: 100%;
@@ -17,4 +24,14 @@
   transform: scale(2.2);
   min-width: 100%;
   min-height: 100%;
+}
+
+.contactQuestion {
+  font-size: 0.9rem;
+  color: #727272;
+}
+
+.contactPhone {
+  color: #000000 !important;
+  font-weight: 600;
 }

@@ -210,10 +210,7 @@ export default function MainNavBar({
             title: "Contact Us",
             image: "/images/dropdown-section-images/more/contact-us.png",
           },
-          {
-            title: "Upcoming Events",
-            image: "/images/dropdown-section-images/more/Event.png",
-          },
+
           {
             title: "Newsroom & Announcement",
             image:
