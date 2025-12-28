@@ -1,4 +1,7 @@
 // Reusable mixins (like clearfix, text-truncate, etc.)
+
+@use "./variables" as *;
+
 @mixin flex-center {
   display: flex;
   align-items: center;
@@ -9,4 +12,10 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+
+@mixin default-font($weight: 500) {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-weight: $weight;
 }
