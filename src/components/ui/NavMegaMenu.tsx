@@ -167,7 +167,7 @@ export default function NavMegaMenu({
           {/* Dropdown content */}
           <div
             /* IMPORTANT: removed vertical padding here so the dropdown top/bottom aligns */
-            className={`fixed left-0 right-0 top-29 z-30 bg-[#FAF6EE] px-3 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl ${styles.dropdown}`}
+            className={`fixed left-0 right-0 top-29 z-30 bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl ${styles.dropdown}`}
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={(e) => e.stopPropagation()}
           >
@@ -314,7 +314,7 @@ export default function NavMegaMenu({
               ) : (
                 <>
                   {feature ? (
-                    <div className="flex flex-col justify-between bg-[#FAF6EE] rounded-3xl pl-4 py-3 h-full">
+                    <div className="flex flex-col justify-between bg-[#FAF6EE] rounded-3xl py-6.5 pl-6.5 pr-0 h-full">
                       <div className="relative h-full overflow-hidden rounded-bl-3xl ">
                         {feature.video ? (
                           <video
@@ -400,7 +400,7 @@ export default function NavMegaMenu({
                       ))}
                     </div>
                   ) : cards ? (
-                    <div className="flex gap-3 h-full py-3 pl-4 pr-8">
+                    <div className="flex gap-3 max-h-full py-6.5 pl-4 pr-8">
                       <div
                         className={`grid gap-6 h-full content-start auto-rows-fr ${
                           cards.length === 5
@@ -463,7 +463,7 @@ export default function NavMegaMenu({
                     </div>
                   ) : null}
 
-                  <div className="flex flex-col justify-between bg-[#F1EDE6] px-10 py-3 h-full">
+                  <div className="flex flex-col justify-between bg-[#F1EDE6] px-10 py-10 h-full">
                     {linksColumn && (
                       <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
                         {linksColumn.map((item) => (
