@@ -167,7 +167,7 @@ export default function NavMegaMenu({
           {/* Dropdown content */}
           <div
             /* IMPORTANT: removed vertical padding here so the dropdown top/bottom aligns */
-            className={`fixed left-0 right-0 top-29 z-30 bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl ${styles.dropdown}`}
+            className={`fixed left-0 right-0 top-29 z-30 bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl font-syne ${styles.dropdown}`}
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={(e) => e.stopPropagation()}
           >
@@ -205,9 +205,26 @@ export default function NavMegaMenu({
                             sizes="300px"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                          <span className="absolute bottom-3 left-3 text-sm font-medium text-white">
-                            {card.title}
-                          </span>
+                          <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
+                            <span className="text-center text-sm font-medium text-white mb-1">
+                              {card.title}
+                            </span>
+                            <div className="opacity-0 group-hover:opacity-100 scale-0 -translate-x-12 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                              <svg
+                                className="w-4 h-4 text-white"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                                />
+                              </svg>
+                            </div>
+                          </div>
                         </a>
                       ))}
                     </div>
@@ -230,9 +247,26 @@ export default function NavMegaMenu({
                               sizes="300px"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                            <span className="absolute bottom-3 left-3 text-sm font-medium text-white">
-                              {card.title}
-                            </span>
+                            <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
+                              <span className="text-center text-sm font-medium text-white mb-1">
+                                {card.title}
+                              </span>
+                              <div className="opacity-0 group-hover:opacity-100 scale-0 -translate-x-12 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                                <svg
+                                  className="w-4 h-4 text-white"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
                           </a>
                         ))}
                       </div>
@@ -340,9 +374,9 @@ export default function NavMegaMenu({
                             sizes="(min-width: 768px) 35vw, 90vw"
                           />
                         ) : null}
-                        <div className="relative z-10 flex h-full flex-col justify-between bg-black/40 p-5 text-white">
+                        <div className="relative z-10 flex h-full flex-col justify-between px-8 py-5 text-white">
                           <div>
-                            <p className="text-lg font-semibold leading-tight">
+                            <p className="text-3xl px-16 font-medium leading-tight">
                               {feature.heading}
                             </p>
                             {feature.description && (
@@ -351,12 +385,13 @@ export default function NavMegaMenu({
                               </p>
                             )}
                           </div>
-                          <div className="mt-4">
+                          <div className="flex justify-end py-1">
                             <CTAButton
                               text={feature.ctaLabel}
                               bgColor="#FFFFFF"
                               textColor="#1F1F1F"
                               isMobile={false}
+                              iconSrc="/images/svg/car.svg"
                               iconBackgroundColor="#FFFFFF"
                               iconWrapperClassName="border-1 border-[#F5A039]"
                               onClick={() => {
@@ -367,7 +402,7 @@ export default function NavMegaMenu({
                             />
                           </div>
                         </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-black/20" />
                       </div>
                     </div>
                   ) : (
@@ -424,9 +459,26 @@ export default function NavMegaMenu({
                               sizes="300px"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                            <span className="absolute bottom-3 left-3 text-sm font-medium text-white">
-                              {card.title}
-                            </span>
+                            <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
+                              <span className="text-center text-sm font-medium text-white mb-1">
+                                {card.title}
+                              </span>
+                              <div className="opacity-0 group-hover:opacity-100 scale-0 -translate-x-12 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                                <svg
+                                  className="w-4 h-4 text-white"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
                           </a>
                         ))}
                       </div>
