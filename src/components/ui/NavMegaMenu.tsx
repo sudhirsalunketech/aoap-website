@@ -376,7 +376,7 @@ export default function NavMegaMenu({
                         ) : null}
                         <div className="relative z-10 flex h-full flex-col justify-between px-8 py-5 text-white">
                           <div>
-                            <p className="text-3xl px-16 font-medium leading-tight">
+                            <p className="text-[1.5rem] px-16 font-medium leading-tight whitespace-pre-line">
                               {feature.heading}
                             </p>
                             {feature.description && (
@@ -386,20 +386,23 @@ export default function NavMegaMenu({
                             )}
                           </div>
                           <div className="flex justify-end py-1">
-                            <CTAButton
-                              text={feature.ctaLabel}
-                              bgColor="#FFFFFF"
-                              textColor="#1F1F1F"
-                              isMobile={false}
-                              iconSrc="/images/svg/car.svg"
-                              iconBackgroundColor="#FFFFFF"
-                              iconWrapperClassName="border-1 border-[#F5A039]"
-                              onClick={() => {
-                                if (feature.ctaHref) {
-                                  window.location.href = feature.ctaHref;
-                                }
-                              }}
-                            />
+                            <div className="h-9">
+                              <CTAButton
+                                text={feature.ctaLabel}
+                                bgColor="#FFFFFF"
+                                textColor="#1F1F1F"
+                                isMobile={false}
+                                iconSrc="/images/svg/car.svg"
+                                iconBackgroundColor="#FFFFFF"
+                                iconWrapperClassName="border-1 border-[#F5A039]"
+                                className="h-full"
+                                onClick={() => {
+                                  if (feature.ctaHref) {
+                                    window.location.href = feature.ctaHref;
+                                  }
+                                }}
+                              />
+                            </div>
                           </div>
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-black/20" />

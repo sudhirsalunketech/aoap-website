@@ -93,7 +93,7 @@ export default function MainNavBar({
       {
         label: "Amenities",
         feature: {
-          heading: "Discover All Amenities at AOAP",
+          heading: "Explore all the\nAmenities",
           ctaLabel: "View all Amenities",
           image: "/images/dropdown-section-images/amenities-pool.png",
         },
