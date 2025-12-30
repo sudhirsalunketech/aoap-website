@@ -53,40 +53,47 @@ export default function MainNavBar({
           heading: "Discover Ways to Stay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
+          ctaHref: "/listings",
         },
         cards: [
           {
             title: "Duplex Cabins",
             image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+            href: "/listings?type=duplex",
           },
           {
             title: "Dry Cabins",
             image: "/images/dropdown-section-images/stay/dry-cabin.png",
+            href: "/listings?type=dry",
           },
           {
             title: "Modern Cabins",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
+            href: "/listings?type=modern",
           },
           {
             title: "Bunkhouse Cabin",
             image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
+            href: "/listings?type=bunkhouse",
           },
           {
             title: "RV Site",
             image: "/images/dropdown-section-images/stay/rv-site.png",
+            href: "/listings?type=rv",
           },
           {
             title: "Camping",
             image: "/images/dropdown-section-images/stay/camping.png",
+            href: "/listings?type=camping",
           },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "Maps and Directions" },
-          { label: "Report a Concern" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
-          question: "Need to contact us but don’t know who to call?",
+          question: "Need to contact us but don't know who to call?",
           phone: "+1 (888) 660-4620",
         },
       },
@@ -96,29 +103,94 @@ export default function MainNavBar({
           heading: "Explore all the\nAmenities",
           ctaLabel: "View all Amenities",
           image: "/images/dropdown-section-images/amenities-pool.png",
+          ctaHref: "/amenities",
         },
         amenitiesList: [
-          { label: "Resort Pool", highlighted: false },
-          { label: "Exclusive Cabanas", highlighted: false },
-          { label: "Cigar and VIP Lounge", highlighted: false },
-          { label: "Playground", highlighted: true },
-          { label: "Trail Accessible Creeks & Springs", highlighted: false },
-          { label: "ATV / UTV Trails", highlighted: false },
-          { label: "All Level Race Tracks", highlighted: false },
-          { label: "Drag Strip", highlighted: false },
-          { label: "Custom RC Track", highlighted: false },
-          { label: "ATV/UTV Washbay", highlighted: false },
-          { label: "Public Bathhouse", highlighted: false },
-          { label: "Lodge Restaurant & Bar", highlighted: false },
-          { label: "Food Truck Court", highlighted: false },
-          { label: "Pavilion Venue and Gardens", highlighted: false },
-          { label: "General Store and Coffee Shop", highlighted: false },
-          { label: "Pool Side Bar", highlighted: false },
+          {
+            label: "Resort Pool",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=pool",
+          },
+          {
+            label: "Exclusive Cabanas",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=cabanas",
+          },
+          {
+            label: "Cigar and VIP Lounge",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=lounge",
+          },
+          {
+            label: "Playground",
+            highlighted: true,
+            href: "/amenities/amenities-details?amenity=playground",
+          },
+          {
+            label: "Trail Accessible Creeks & Springs",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=trails",
+          },
+          {
+            label: "ATV / UTV Trails",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=atv-trails",
+          },
+          {
+            label: "All Level Race Tracks",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=race-tracks",
+          },
+          {
+            label: "Drag Strip",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=drag-strip",
+          },
+          {
+            label: "Custom RC Track",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=rc-track",
+          },
+          {
+            label: "ATV/UTV Washbay",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=washbay",
+          },
+          {
+            label: "Public Bathhouse",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=bathhouse",
+          },
+          {
+            label: "Lodge Restaurant & Bar",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=restaurant",
+          },
+          {
+            label: "Food Truck Court",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=food-truck",
+          },
+          {
+            label: "Pavilion Venue and Gardens",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=pavilion",
+          },
+          {
+            label: "General Store and Coffee Shop",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=store",
+          },
+          {
+            label: "Pool Side Bar",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=poolside-bar",
+          },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "Maps and Directions" },
-          { label: "Report a Concern" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -128,32 +200,34 @@ export default function MainNavBar({
       {
         label: "Adventure",
         feature: {
-          heading: "Discover All Adventures at AOAP",
-          description:
-            "Thrilling trails, guided tours, and exciting activities for every adventure seeker.",
+          heading: "Adventure awaits at AOAP",
           ctaLabel: "View all Adventures",
           video: "/images/dropdown-section-images/adventure/hero-section.mp4",
+          ctaHref: "/amenities",
         },
         cards: [
           {
             title: "All Inclusive Activities",
             image:
               "/images/dropdown-section-images/adventure/all-inclusive-activities.png",
+            href: "/amenities",
           },
           {
             title: "Food! All you can eat Meals!",
             image: "/images/dropdown-section-images/adventure/food.png",
+            href: "/amenities",
           },
           {
             title: "Example Itineraries",
             image:
               "/images/dropdown-section-images/adventure/example-Itineraries.png",
+            href: "/amenities",
           },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "Maps and Directions" },
-          { label: "Report a Concern" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -167,32 +241,37 @@ export default function MainNavBar({
             title: "Corporate Events",
             image:
               "/images/dropdown-section-images/group-bookings/corporate-events.png",
+            href: "/contact-us",
           },
           {
             title: "Weddings",
             image:
               "/images/dropdown-section-images/group-bookings/weddings.png",
+            href: "/contact-us",
           },
           {
             title: "Business Retreats",
             image:
               "/images/dropdown-section-images/group-bookings/business-retreats.png",
+            href: "/contact-us",
           },
           {
             title: "Family Retreats",
             image:
               "/images/dropdown-section-images/group-bookings/family-retreats.png",
+            href: "/contact-us",
           },
           {
             title: "Event Venues",
             image:
               "/images/dropdown-section-images/group-bookings/event-venues.png",
+            href: "/contact-us",
           },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "Maps and Directions" },
-          { label: "Report a Concern" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -205,30 +284,33 @@ export default function MainNavBar({
           {
             title: "About Us",
             image: "/images/dropdown-section-images/more/about-us.png",
+            href: "/about-us",
           },
           {
             title: "Contact Us",
             image: "/images/dropdown-section-images/more/contact-us.png",
+            href: "/contact-us",
           },
 
           {
-            title: "Newsroom & Announcement",
+            title: "AOAP Blogs",
             image:
               "/images/dropdown-section-images/more/newsroom-&-announcement.png",
+            href: "/blog-page",
           },
         ],
         simpleList: [
-          { label: "Hours of Operation" },
-          { label: "Invest with us" },
-          { label: "Blogs" },
-          { label: "Careers" },
-          { label: "Terms & Conditions" },
-          { label: "Privacy Policy" },
+          { label: "Hours of Operation", href: "/about-us#hours" },
+          { label: "Invest with us", href: "/invest-with-us" },
+          { label: "Blogs", href: "/blog-page" },
+          { label: "Careers", href: "/about-us#careers" },
+          { label: "Terms & Conditions", href: "/terms-and-condition" },
+          { label: "Privacy Policy", href: "/privacy-policy" },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "Maps and Directions" },
-          { label: "Report a Concern" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",

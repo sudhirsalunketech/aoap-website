@@ -1,6 +1,7 @@
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import ArrowDropDown from "@/components/icons/ArrowDropDown";
 import { cn } from "@/lib/utils";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import CTAButton from "./CTAButton";
@@ -15,11 +16,13 @@ type MegaMenuItem = {
 type StaysCard = {
   title: string;
   image: string;
+  href?: string;
 };
 
 type AmenityItem = {
   label: string;
   highlighted?: boolean;
+  href?: string;
 };
 
 export type NavMegaMenuProps = {
@@ -192,9 +195,9 @@ export default function NavMegaMenu({
                   {cards.length === 5 ? (
                     <div className="grid gap-8 h-full content-start auto-rows-fr grid-cols-5 px-7 py-7">
                       {cards.map((card) => (
-                        <a
+                        <Link
                           key={card.title}
-                          href="#"
+                          href={card.href || "#"}
                           className="group relative overflow-hidden rounded-2xl h-full min-h-[160px]"
                         >
                           <Image
@@ -225,7 +228,7 @@ export default function NavMegaMenu({
                               </svg>
                             </div>
                           </div>
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   ) : (
@@ -234,9 +237,9 @@ export default function NavMegaMenu({
                         className={`grid gap-7 h-full content-start auto-rows-fr ${cards.length === 3 ? "grid-cols-3" : "grid-cols-4"} flex-1`}
                       >
                         {cards.map((card) => (
-                          <a
+                          <Link
                             key={card.title}
-                            href="#"
+                            href={card.href || "#"}
                             className="group relative overflow-hidden rounded-2xl h-full min-h-[160px]"
                           >
                             <Image
@@ -267,7 +270,7 @@ export default function NavMegaMenu({
                                 </svg>
                               </div>
                             </div>
-                          </a>
+                          </Link>
                         ))}
                       </div>
 
@@ -277,7 +280,7 @@ export default function NavMegaMenu({
                           <ul className="flex-1 overflow-auto">
                             {simpleList.map((item, index) => (
                               <li key={item.label || index}>
-                                <a
+                                <Link
                                   href={item.href ?? "#"}
                                   className="flex items-center justify-between py-3 pr-8 px-3 text-sm font-medium transition-all duration-200 border-b border-[#E5E5E5] text-gray-900 hover:bg-[#F5A039] hover:text-white hover:border-transparent hover:rounded-lg group/simple"
                                 >
@@ -295,7 +298,7 @@ export default function NavMegaMenu({
                                       d="M9 5l7 7-7 7"
                                     />
                                   </svg>
-                                </a>
+                                </Link>
                               </li>
                             ))}
                           </ul>
@@ -333,7 +336,7 @@ export default function NavMegaMenu({
                           <p className={styles.contactQuestion}>
                             {contact.question}
                           </p>
-                          <a
+                          <Link
                             href={`tel:${contact.phone}`}
                             className={`mt-1 flex items-center gap-2 ${styles.contactPhone}`}
                           >
@@ -345,7 +348,7 @@ export default function NavMegaMenu({
                               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                             </svg>
                             {contact.phone}
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     )}
@@ -415,7 +418,7 @@ export default function NavMegaMenu({
                   {amenitiesList ? (
                     <div className="grid grid-cols-2 gap-x-8  h-full content-start py-7 px-4">
                       {amenitiesList.map((item, index) => (
-                        <a
+                        <Link
                           key={index}
                           href="#"
                           className="flex items-center justify-between py-3 pr-8 px-3 text-sm font-medium transition-all duration-200 border-b border-[#E5E5E5] text-gray-900 hover:bg-[#F5A039] hover:text-white hover:border-transparent hover:rounded-lg group/amenity"
@@ -434,7 +437,7 @@ export default function NavMegaMenu({
                               d="M9 5l7 7-7 7"
                             />
                           </svg>
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   ) : cards ? (
@@ -449,7 +452,7 @@ export default function NavMegaMenu({
                         } flex-1`}
                       >
                         {cards.map((card) => (
-                          <a
+                          <Link
                             key={card.title}
                             href="#"
                             className="group relative overflow-hidden rounded-2xl h-full min-h-[125px]"
@@ -482,7 +485,7 @@ export default function NavMegaMenu({
                                 </svg>
                               </div>
                             </div>
-                          </a>
+                          </Link>
                         ))}
                       </div>
 
@@ -491,7 +494,7 @@ export default function NavMegaMenu({
                           <ul className="space-y-0 flex-1 overflow-auto">
                             {simpleList.map((item, index) => (
                               <li key={item.label || index}>
-                                <a
+                                <Link
                                   href={item.href ?? "#"}
                                   className="flex items-center justify-between py-3 text-sm font-medium text-gray-900 hover:text-[#F5A039] transition-colors border-b border-gray-200 last:border-b-0"
                                 >
@@ -509,7 +512,7 @@ export default function NavMegaMenu({
                                       d="M9 5l7 7-7 7"
                                     />
                                   </svg>
-                                </a>
+                                </Link>
                               </li>
                             ))}
                           </ul>
@@ -546,7 +549,7 @@ export default function NavMegaMenu({
                           <p className={styles.contactQuestion}>
                             {contact.question}
                           </p>
-                          <a
+                          <Link
                             href={`tel:${contact.phone}`}
                             className={`mt-1 flex items-center gap-2 ${styles.contactPhone}`}
                           >
@@ -558,7 +561,7 @@ export default function NavMegaMenu({
                               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                             </svg>
                             {contact.phone}
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     )}
