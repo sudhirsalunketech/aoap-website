@@ -2,76 +2,81 @@
 import styles from "@/styles/scss/carousel.module.scss"; // MODULE IMPORT
 
 import Image from "next/image";
+import Link from "next/link"; // IMPORT LINK
 import React from "react";
 import StyledDiv from "./Styled-div";
 
 export default function InstagramGallery() {
-  const stars = [
-    { top: "-8px", left: "10%", delay: "0s", color: "text-orange-500" },
-    { top: "-12px", left: "25%", delay: "0.2s", color: "text-blue-500" },
-    { top: "-6px", left: "40%", delay: "0.4s", color: "text-pink-500" },
-    { top: "-10px", left: "55%", delay: "0.6s", color: "text-orange-500" },
-    { top: "-8px", left: "70%", delay: "0.8s", color: "text-blue-500" },
-    { top: "-12px", left: "85%", delay: "1s", color: "text-pink-500" },
-    { top: "100%", left: "15%", delay: "0.3s", color: "text-orange-500" },
-    { top: "100%", left: "35%", delay: "0.5s", color: "text-blue-500" },
-    { top: "100%", left: "60%", delay: "0.7s", color: "text-pink-500" },
-    { top: "100%", left: "80%", delay: "0.9s", color: "text-orange-500" },
-  ];
-
   return (
     <section className="w-full py-12 bg-white z-50">
       <div className="mx-auto max-w-[95%] px-4 z-50">
         {/* Header */}
-        <div className="relative text-center mb-6">
-          <h3 className="text-3xl font-medium text-gray-700 relative inline-block">
+        <div className="relative flex gap-10 justify-center items-center text-center mb-2">
+          <Image
+            src="/images/join-community-right.gif"
+            alt="Instagram Icon"
+            width={60}
+            height={60}
+            className=""
+          />
+          <h3 className="text-3xl font-semibold text-gray-700 relative inline-block">
             Join our Community!
-            {stars.map((star, i) => (
-              <span
-                key={i}
-                className={`${styles.star} animate-bounce ${star.color}`}
-                style={{
-                  top: star.top,
-                  left: star.left,
-                  animationDelay: star.delay,
-                }}
-              >
-                ✨
-              </span>
-            ))}
           </h3>
+          <Image
+            src="/images/join-community-right.gif"
+            alt="Instagram Icon"
+            width={60}
+            height={60}
+            className=""
+          />
         </div>
 
         {/* Social icons */}
-        <div className="flex items-center justify-center gap-6 mb-8">
-          <a
-            href="#"
-            className={`${styles["social-link-hover"]} !flex !flex-row !gap-2 !justify-center !items-center`}
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex items-center justify-center sm:gap-10 mb-4">
+          {/* Instagram Link - Switched to Link component */}
+          <Link
+            href="https://www.instagram.com/aoapoffroad2/"
+            target="_blank" // Opens in new tab
+            rel="noopener noreferrer" // Security best practice
+            className={`${styles["social-link-hover"]} flex items-center gap-2 group`}
           >
-            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-pink-500 rounded-lg flex flex-cols items-center justify-center">
+            {/* Icon Container */}
+            <div className="w-6 h-6 bg-gradient-to-br from-orange-500 to-pink-500 rounded-lg flex items-center justify-center shrink-0">
               <Image
                 src="/images/svg/instagram.svg"
                 alt="Instagram Icon"
-                width={20}
-                height={20}
+                width={15}
+                height={15}
               />
             </div>
-            <span className="text-gray-700 font-medium">@aoapoffroad</span>
-          </a>
 
-          <a
-            href="#"
-            className={`${styles["social-link-hover"]} !flex !flex-row !gap-2 !justify-center !item-center`}
+            <span className="text-black text-md sm:text-xl font-normal underline decoration-1 underline-offset-4 [text-decoration-skip-ink:auto]">
+              @aoapoffroad
+            </span>
+          </Link>
+
+          {/* Facebook Link - Switched to Link component */}
+          <Link
+            href="https://www.facebook.com/americasoutdooradventurepark/"
+            target="_blank" // Opens in new tab
+            rel="noopener noreferrer" // Security best practice
+            className={`${styles["social-link-hover"]} flex items-center gap-2 group`}
           >
-            <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-sm">f</span>
+            <div className="w-8 h-8 shrink-0 flex items-center justify-center">
+              <Image
+                src="/icons/facebook-white.svg"
+                alt="Facebook"
+                width={20}
+                height={20}
+                className="object-contain"
+              />
             </div>
-            <span className="text-gray-700 font-medium mt-1">
+
+            <span className="text-black text-md sm:text-xl font-normal underline decoration-1 underline-offset-4 [text-decoration-skip-ink:auto]">
               America&apos;s Outdoor Adventure Park
             </span>
-          </a>
+          </Link>
         </div>
-
         {/* Slider */}
         <StyledDiv />
       </div>
