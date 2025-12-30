@@ -142,8 +142,14 @@ export default function NavMegaMenu({
       <button
         onClick={handleToggle}
         className={cn(
-          "flex items-center transition-colors text-nav-label",
-          buttonIsLight ? "!text-[#1F1F1F]" : "",
+          "flex items-center transition-colors text-nav-label group",
+          buttonIsLight
+            ? isOpen
+              ? "!text-[var(--brand-orange)]"
+              : "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
+            : isOpen
+              ? "!text-[var(--brand-orange)]"
+              : "hover:!text-[var(--brand-orange)]",
           styles.menuButton
         )}
         aria-haspopup="true"

@@ -210,7 +210,7 @@ export default function AoapHomepageCompressed() {
 
         {/* Booking Widget - centered below navbar - hidden on desktop when scrolled past GearheadExperience */}
         <section
-          className={`sticky ${isMobile ? "top-18" : "top-22"} z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
+          className={`sticky ${isMobile ? "top-18" : "top-25"} z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
         >
           <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
             {/* Mobile-only Booking Widget */}
