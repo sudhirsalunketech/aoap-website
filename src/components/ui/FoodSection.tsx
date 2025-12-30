@@ -32,25 +32,25 @@ export default function FoodSection() {
           </h2>
           <p className="text-base md:text-sm text-gray-600 max-w-2xl leading-relaxed">
             Because every adventure deserves great food. From hearty breakfasts
-            to <br />
+            to <br className="hidden md:block" />
             Sunset Dinners, We&apos;ve Got You Covered.
           </p>
         </div>
 
         {/* Food Images Scrolling Container */}
         <div className="relative overflow-hidden mb-12">
-          <div className="flex animate-scroll-slow">
+          <div className="flex animate-scroll-fast">
             {duplicatedImages.map((image, index) => (
               <div
                 key={index}
-                className="relative flex-shrink-0 w-[420px] h-[300px] mx-4 overflow-hidden rounded-lg"
+                className="relative flex-shrink-0 w-[300px] md:w-[420px] h-[220px] md:h-[300px] mx-2 md:mx-4 overflow-hidden rounded-lg"
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
                   className="object-cover"
-                  sizes="450px"
+                  sizes="(max-width: 768px) 300px, 450px"
                 />
               </div>
             ))}
@@ -85,8 +85,12 @@ export default function FoodSection() {
             transform: translateX(-33.333%);
           }
         }
-        .animate-scroll-slow {
-          animation: scroll 60s linear infinite;
+        .animate-scroll-fast {
+          animation: scroll 6s linear infinite;
+        }
+        /* Pause on hover for better UX */
+        .animate-scroll-fast:hover {
+          animation-play-state: paused;
         }
       `}</style>
     </section>

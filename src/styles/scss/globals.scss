@@ -1373,3 +1373,158 @@ a {
 .resort-pool {
   font-family: $font-syne;
 }
+
+.defaultFontWrapper {
+  font-size: 10px;
+  box-sizing: border-box;
+   background-image: url("/images/amenities/aminities-details-bg.png");
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  min-width: 14.4em;
+  padding: 0.9em 1.6em;
+  background-color: $brand-orange;
+  border-radius: 4em;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  &.ctaBtnFull {
+    width: 100%;
+
+    .ctaText {
+      width: 100%;
+    }
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        #2b2b2b 0%,
+        #141414 45%,
+        #000000 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    pointer-events: none;
+    background-size: 120% 100%;
+    background-position: left;
+  }
+
+  .ctaText {
+    font-size: 1.6em;
+    color: $white;
+
+    width: 80%;
+    display: flex;
+    justify-content: center;
+
+    position: relative;
+    z-index: 2;
+  }
+
+  .ctaIconWrapper {
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    width: 2.8em;
+    height: 2.8em;
+    border-radius: 50%;
+    border: 1px solid $white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: $white;
+    overflow: hidden;
+    z-index: 3;
+
+    .ctIcon {
+      position: relative;
+      font-size: 1.8em;
+
+      &::after {
+        content: "\e5c8";
+        position: absolute;
+        font-family: 'Material Symbols Outlined';
+        font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24;
+        font-size: 1em;
+        left: -120%;
+        opacity: 0;
+      }
+    }
+  }
+
+  &:hover {
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .ctaIconWrapper {
+      background-color: $brand-orange;
+
+      .ctIcon {
+        animation: arrow-out 0.5s ease;
+        transform: translateX(0%);
+
+        // opacity: 1;
+        &::after {
+          animation: arrow-in 0.8s ease 0.15s;
+          animation-delay: 0.12s;
+        }
+      }
+    }
+  }
+
+  &.withOutIcon {
+    .ctaText {
+      width: 100%;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-black;
+    outline-offset: 4px;
+  }
+}
+
+@keyframes arrow-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes arrow-in {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+.ctaBtn>* {
+  position: relative;
+  z-index: 1;
+}
+
+
