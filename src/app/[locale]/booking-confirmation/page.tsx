@@ -1,13 +1,15 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import WhiteHeader from "@/components/common/WhiteHeader";
 import Footer from "@/components/ui/Footer";
 import styles from "./page.module.scss";
 import Checkbox from "@/components/common/form-fields/Checkbox";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 
-const BookingConfirmation = () => {
+const BookingConfirmationContent = () => {
   const [earlyArrivalReq, setEarlyArrivalRequest] = useState(true);
   const [specialOccassionReq, setSpecialOccassionRequest] = useState(true);
   const [dietaryReq, setDietaryRequest] = useState(true);
@@ -464,4 +466,18 @@ const BookingConfirmation = () => {
   );
 };
 
-export default BookingConfirmation;
+export default function BookingConfirmation() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white defaultFontWrapper">
+          <div className="flex items-center justify-center h-screen">
+            Loading...
+          </div>
+        </div>
+      }
+    >
+      <BookingConfirmationContent />
+    </Suspense>
+  );
+}
