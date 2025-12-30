@@ -1,11 +1,9 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./styles/EventsSection.module.scss";
 import CTAButton from "../common/CTAButton";
-
-const bgTexture = ""; // optional background texture
-const posterSample = ""; // optional poster image
 
 type Bullet = {
   text: string;
@@ -80,52 +78,166 @@ const events: Event[] = [
 ];
 
 export default function EventsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const asideRef = useRef<HTMLDivElement>(null);
+  const asideColRef = useRef<HTMLDivElement>(null);
+  const rightContentRef = useRef<HTMLDivElement>(null);
+
+  const [stickyStyle, setStickyStyle] = useState<React.CSSProperties>({
+    position: "relative",
+  });
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (
+        !sectionRef.current ||
+        !asideRef.current ||
+        !asideColRef.current ||
+        !rightContentRef.current
+      )
+        return;
+
+      // Only apply sticky on large screens
+      if (window.innerWidth < 1024) {
+        setStickyStyle({
+          position: "relative",
+        });
+        return;
+      }
+
+      const section = sectionRef.current;
+      const aside = asideRef.current;
+      const col = asideColRef.current;
+      const rightContent = rightContentRef.current;
+
+      const scrollY = window.scrollY;
+      const offset = 80; // top offset for sticky
+      const padding = 24;
+
+      const sectionTop = section.offsetTop;
+      const sectionBottom = sectionTop + section.offsetHeight;
+      const asideHeight = aside.offsetHeight;
+      const colRect = col.getBoundingClientRect();
+
+      // Calculate when sticky should stop (when aside bottom would exceed section bottom)
+      const currentScrollPosition = scrollY + offset;
+      const stickyStopPoint = sectionBottom - asideHeight;
+
+      if (currentScrollPosition < sectionTop + padding) {
+        // BEFORE SECTION - normal position at top
+        setStickyStyle({
+          position: "absolute",
+          top: `${padding}px`,
+          width: `${colRect.width}px`,
+        });
+      } else if (currentScrollPosition >= stickyStopPoint) {
+        // SECTION END - keep aside visible at bottom of section, don't overlap next section
+        // Calculate position relative to the column container
+        const colTop = col.offsetTop;
+        const sectionBottomRelativeToCol = sectionBottom - colTop;
+        // Position so aside bottom aligns with section bottom
+        const topPosition = sectionBottomRelativeToCol - asideHeight;
+
+        setStickyStyle({
+          position: "absolute",
+          top: `${Math.max(padding, topPosition)}px`,
+          width: `${colRect.width}px`,
+          zIndex: 20,
+        });
+      } else {
+        // STICKY - in the middle of section
+        setStickyStyle({
+          position: "fixed",
+          top: `${offset}px`,
+          left: `${colRect.left}px`,
+          width: `${colRect.width}px`,
+          zIndex: 20,
+        });
+      }
+    };
+
+    // Use requestAnimationFrame for smooth updates
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          handleScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
+
   return (
-    <section className={styles.section}>
-      {/* Background texture */}
-      {bgTexture && (
-        <div
-          className={styles.backgroundTexture}
-          style={
-            { "--bg-texture-url": `url(${bgTexture})` } as React.CSSProperties
-          }
+    <section ref={sectionRef} className={styles.section}>
+      {/* Top Border Image - At the very edge */}
+      <div
+        className="absolute top-0 left-0 right-0 w-full h-auto z-30"
+        style={{ margin: 0, padding: 0 }}
+      >
+        <Image
+          src="/images/what-happen-border-top.png"
+          alt=""
+          width={1920}
+          height={100}
+          className="w-full object-contain"
+          priority
         />
-      )}
+      </div>
 
       <div className="relative mx-auto max-w-[1200px] px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-8">
-          {/* Left column */}
-          <aside className="pt-6">
-            <h3 className="text-4xl leading-tight text-white font-semibold mb-4">
-              What’s Happening
-              <br />
-              at AOAP
-            </h3>
-
-            <p className="text-sm text-gray-200 mb-6 max-w-[280px]">
-              Stay up to date with all the excitement happening in your favorite
-              green spaces! Discover unmissable events and unforgettable
-              experiences.
-            </p>
-
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 font-semibold"
+        <div className="relative grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-8 items-start overflow-visible">
+          {/* LEFT STICKY COLUMN */}
+          <div ref={asideColRef} className="relative w-full">
+            <aside
+              ref={asideRef}
+              style={{
+                ...stickyStyle,
+                top: "80px", // increased top offset for sticky
+              }}
+              className="pb-12" // added padding top and bottom
             >
-              <Image
-                src="/icons/see-full-calendar.svg"
-                alt=""
-                width={20}
-                height={20}
-              />
-              <span className="text-[var(--brand-orange)] underline">
-                See Full Calendar
-              </span>
-            </a>
-          </aside>
+              <h3 className="text-4xl leading-tight text-white font-semibold mb-4">
+                What’s Happening
+                <br />
+                at AOAP
+              </h3>
 
-          {/* Events list */}
-          <div className="space-y-10 py-6">
+              <p className="text-sm text-gray-200 mb-6 max-w-[280px]">
+                Stay up to date with all the excitement happening in your
+                favorite green spaces! Discover unmissable events and
+                unforgettable experiences.
+              </p>
+
+              <a
+                href="#"
+                className="inline-flex items-center gap-2 font-semibold"
+              >
+                <Image
+                  src="/icons/see-full-calendar.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                />
+                <span className="text-[var(--brand-orange)] underline">
+                  See Full Calendar
+                </span>
+              </a>
+            </aside>
+          </div>
+
+          {/* RIGHT SCROLLING CONTENT */}
+          <div ref={rightContentRef} className="space-y-10 py-6">
             {events.map((ev) => (
               <div key={ev.id} className="relative">
                 {/* Date badge */}
@@ -165,7 +277,6 @@ export default function EventsSection() {
 
                     {/* Content */}
                     <div className="flex flex-col gap-3">
-                      {/* Bullet list */}
                       <ul className="text-sm text-gray-600 space-y-2">
                         {ev.bullets.map((b, i) => (
                           <li key={i} className="flex items-start gap-2">
@@ -194,7 +305,6 @@ export default function EventsSection() {
               </div>
             ))}
 
-            {/* Load more */}
             <CTAButton
               text={"Load More Events"}
               isMobile={false}
@@ -205,6 +315,20 @@ export default function EventsSection() {
             />
           </div>
         </div>
+      </div>
+
+      {/* Bottom Border Image - At the very edge */}
+      <div
+        className="absolute bottom-0 left-0 right-0 w-full h-auto z-30"
+        style={{ margin: 0, padding: 0 }}
+      >
+        <Image
+          src="/images/what-happen-border-bottom.png"
+          alt=""
+          width={1920}
+          height={100}
+          className="w-full object-contain"
+        />
       </div>
     </section>
   );
