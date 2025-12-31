@@ -1,23 +1,27 @@
+/* The container that holds the brown color and the wave shape */
+.fullWidthShape {
+  position: relative;
+  width: 100%;
+  background-color: #8c6b57;
+  overflow: hidden;
+
+  /* This mask creates the wave shape across the full screen */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='1920' height='600' viewBox='0 0 1920 600' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120C300 20 600 220 960 220C1320 220 1620 20 1920 120V480C1620 580 1320 380 960 380C600 380 300 580 0 480V120Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg width='1920' height='600' viewBox='0 0 1920 600' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120C300 20 600 220 960 220C1320 220 1620 20 1920 120V480C1620 580 1320 380 960 380C600 380 300 580 0 480V120Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
 .polkaDotPattern {
   position: absolute;
   inset: 0;
-  opacity: 0.15;
+  opacity: 0.2; /* Slightly increased for visibility */
   pointer-events: none;
   background-image: radial-gradient(
-    rgba(255, 255, 255, 0.3) 1px,
-    transparent 1px
+    rgba(0, 0, 0, 1) 1px,
+    /* CHANGED TO BLACK */ transparent 1px
   );
-  background-size: 10px 10px;
-}
-
-.cardBackdrop {
-  background-image: url("/images/image.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.innerCard {
-  background-color: rgba(122, 94, 77, 0.95);
-  position: relative;
+  background-size: 12px 12px;
 }
