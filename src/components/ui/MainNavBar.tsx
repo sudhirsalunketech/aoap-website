@@ -50,7 +50,7 @@ export default function MainNavBar({
       {
         label: "Stays",
         feature: {
-          heading: "Discover Ways to Stay at AOAP",
+          heading: "Discover Ways to Stay /n at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
           ctaHref: "/listings",
