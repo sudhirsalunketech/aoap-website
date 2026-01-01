@@ -218,7 +218,7 @@ export default function NavMegaMenu({
                             <span className="text-center text-sm font-medium text-white mb-1">
                               {card.title}
                             </span>
-                            <div className="opacity-0 group-hover:opacity-100 scale-0 -translate-x-12 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                            <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
                               <svg
                                 className="w-4 h-4 text-white"
                                 fill="none"
@@ -256,11 +256,11 @@ export default function NavMegaMenu({
                               sizes="300px"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                            <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
+                            <div className="absolute bottom-[-29px] left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
                               <span className="text-center text-sm font-medium text-white mb-1">
                                 {card.title}
                               </span>
-                              <div className="opacity-0 group-hover:opacity-100 scale-0 -translate-x-12 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                              <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
                                 <svg
                                   className="w-4 h-4 text-white"
                                   fill="none"
@@ -385,7 +385,9 @@ export default function NavMegaMenu({
                         ) : null}
                         <div className="relative z-10 flex h-full flex-col justify-between px-8 py-5 text-white">
                           <div>
-                            <p className="text-[1.5rem] px-16 font-medium leading-tight whitespace-pre-line">
+                            <p
+                              className={`text-[2rem] px-16 font-medium leading-tight whitespace-pre-line ${styles.featureHeading}`}
+                            >
                               {feature.heading}
                             </p>
                             {feature.description && (
@@ -475,7 +477,7 @@ export default function NavMegaMenu({
                               <span className="text-center text-sm font-medium text-white mb-1">
                                 {card.title}
                               </span>
-                              <div className="opacity-0 group-hover:opacity-100 scale-0 -translate-x-12 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                              <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
                                 <svg
                                   className="w-4 h-4 text-white"
                                   fill="none"

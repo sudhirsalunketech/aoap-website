@@ -50,41 +50,41 @@ export default function MainNavBar({
       {
         label: "Stays",
         feature: {
-          heading: "Discover Ways to Stay /n at AOAP",
+          heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
-          ctaHref: "/listings",
+          // ctaHref: "/placeholder",
         },
         cards: [
           {
             title: "Duplex Cabins",
             image: "/images/dropdown-section-images/stay/duplex-cabin.png",
-            href: "/listings?type=duplex",
+            // href: "/placeholder?type=duplex",
           },
           {
             title: "Dry Cabins",
             image: "/images/dropdown-section-images/stay/dry-cabin.png",
-            href: "/listings?type=dry",
+            // href: "/placeholder?type=dry",
           },
           {
             title: "Modern Cabins",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
-            href: "/listings?type=modern",
+            // href: "/placeholder?type=modern",
           },
           {
             title: "Bunkhouse Cabin",
             image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
-            href: "/listings?type=bunkhouse",
+            // href: "/placeholder?type=bunkhouse",
           },
           {
             title: "RV Site",
             image: "/images/dropdown-section-images/stay/rv-site.png",
-            href: "/listings?type=rv",
+            // href: "/placeholder?type=rv",
           },
           {
             title: "Camping",
             image: "/images/dropdown-section-images/stay/camping.png",
-            href: "/listings?type=camping",
+            // href: "/placeholder?type=camping",
           },
         ],
         linksColumn: [
@@ -411,10 +411,10 @@ export default function MainNavBar({
           isLightNav
             ? "bg-white shadow-md text-[#1F1F1F]"
             : "bg-transparent text-white"
-        }`}
+        } relative`}
       >
         <div
-          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-8 lg:ml-[10px]"}`}
+          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
         >
           {/* moved right by ml-8; removed negative margins */}
           <a
@@ -459,54 +459,45 @@ export default function MainNavBar({
               ))}
             </nav>
           )}
-
-          {/* Right side: Booking Widget (when scrolled past) or Login/CTA/EN */}
-          <div
-            className={`flex items-center gap-4 shrink-0 ${bookingWidget ? "ml-auto mr-8" : ""}`}
-          >
-            {/* NOTE: render login/CTA only when bookingWidget is NOT present */}
-            {!bookingWidget ? (
-              <>
-                <button
-                  className={`flex items-center gap-2 ${
-                    isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  } ${styles.loginButton}`}
-                >
-                  <Image
-                    src="/images/svg/person.svg"
-                    alt="Login icon"
-                    width={20}
-                    height={20}
-                    className="h-5 w-5"
-                    unoptimized
-                  />
-                  <span className={styles.loginText}>LOGIN</span>
-                </button>
-
-                <CTAButton
-                  text={bookingCTAConfig.text}
-                  bgColor={bookingCTAConfig.bgColor}
-                  isMobile={false}
-                />
-
-                <button
-                  className={`flex items-center gap-1 ${
-                    isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  } ${styles.languageButton}`}
-                >
-                  <span>EN</span>
-                  <svg
-                    className="h-3 w-3"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M7 10l5 5 5-5z" />
-                  </svg>
-                </button>
-              </>
-            ) : null}
-          </div>
         </div>
+
+        {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
+        {!bookingWidget && (
+          <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
+            <button
+              className={`flex items-center gap-2 ${
+                isLightNav ? "text-[#1F1F1F]" : "text-white"
+              } ${styles.loginButton}`}
+            >
+              <Image
+                src="/images/svg/person.svg"
+                alt="Login icon"
+                width={20}
+                height={20}
+                className="h-5 w-5"
+                unoptimized
+              />
+              <span className={styles.loginText}>LOGIN</span>
+            </button>
+
+            <CTAButton
+              text={bookingCTAConfig.text}
+              bgColor={bookingCTAConfig.bgColor}
+              isMobile={false}
+            />
+
+            <button
+              className={`flex items-center gap-1 ${
+                isLightNav ? "text-[#1F1F1F]" : "text-white"
+              } ${styles.languageButton}`}
+            >
+              <span>EN</span>
+              <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M7 10l5 5 5-5z" />
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );
