@@ -8,6 +8,16 @@
   margin-left: 12px;
 }
 
+// Desktop logo container
+.logoContainer {
+  margin-left: 3rem; // Shift logo to the right
+}
+
+// Desktop logo container for light nav (white header)
+.logoContainerLight {
+  margin-left: 6.599rem; // Shift logo more to the right when light nav is active
+}
+
 // Desktop header
 .header {
   overflow-x: visible;

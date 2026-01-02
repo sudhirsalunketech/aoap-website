@@ -50,78 +50,147 @@ export default function MainNavBar({
       {
         label: "Stays",
         feature: {
-          heading: "Discover Ways to Stay at AOAP",
+          heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
+          // ctaHref: "/placeholder",
         },
         cards: [
           {
             title: "Duplex Cabins",
             image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+            // href: "/placeholder?type=duplex",
           },
           {
             title: "Dry Cabins",
             image: "/images/dropdown-section-images/stay/dry-cabin.png",
+            // href: "/placeholder?type=dry",
           },
           {
             title: "Modern Cabins",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
+            // href: "/placeholder?type=modern",
           },
           {
             title: "Bunkhouse Cabin",
             image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
+            // href: "/placeholder?type=bunkhouse",
           },
           {
             title: "RV Site",
             image: "/images/dropdown-section-images/stay/rv-site.png",
+            // href: "/placeholder?type=rv",
           },
           {
             title: "Camping",
             image: "/images/dropdown-section-images/stay/camping.png",
+            // href: "/placeholder?type=camping",
           },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "Maps and Directions" },
-          { label: "Report a Concern" },
-          { label: "Reservation Policies" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
-          question: "Need to contact us but don’t know who to call?",
+          question: "Need to contact us but don't know who to call?",
           phone: "+1 (888) 660-4620",
         },
       },
       {
         label: "Amenities",
         feature: {
-          heading: "Discover All Amenities at AOAP",
+          heading: "Explore all the\nAmenities",
           ctaLabel: "View all Amenities",
           image: "/images/dropdown-section-images/amenities-pool.png",
+          ctaHref: "/amenities",
         },
         amenitiesList: [
-          { label: "Resort Pool", highlighted: false },
-          { label: "Exclusive Cabanas", highlighted: false },
-          { label: "Cigar and VIP Lounge", highlighted: false },
-          { label: "Playground", highlighted: true },
-          { label: "Trail Accessible Creeks & Springs", highlighted: false },
-          { label: "ATV / UTV Trails", highlighted: false },
-          { label: "All Level Race Tracks", highlighted: false },
-          { label: "Drag Strip", highlighted: false },
-          { label: "Custom RC Track", highlighted: false },
-          { label: "ATV/UTV Washbay", highlighted: false },
-          { label: "Public Bathhouse", highlighted: false },
-          { label: "Lodge Restaurant & Bar", highlighted: false },
-          { label: "Food Truck Court", highlighted: false },
-          { label: "Pavilion Venue and Gardens", highlighted: false },
-          { label: "General Store and Coffee Shop", highlighted: false },
-          { label: "Pool Side Bar", highlighted: false },
+          {
+            label: "Resort Pool",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=pool",
+          },
+          {
+            label: "Exclusive Cabanas",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=cabanas",
+          },
+          {
+            label: "Cigar and VIP Lounge",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=lounge",
+          },
+          {
+            label: "Playground",
+            highlighted: true,
+            href: "/amenities/amenities-details?amenity=playground",
+          },
+          {
+            label: "Trail Accessible Creeks & Springs",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=trails",
+          },
+          {
+            label: "ATV / UTV Trails",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=atv-trails",
+          },
+          {
+            label: "All Level Race Tracks",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=race-tracks",
+          },
+          {
+            label: "Drag Strip",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=drag-strip",
+          },
+          {
+            label: "Custom RC Track",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=rc-track",
+          },
+          {
+            label: "ATV/UTV Washbay",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=washbay",
+          },
+          {
+            label: "Public Bathhouse",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=bathhouse",
+          },
+          {
+            label: "Lodge Restaurant & Bar",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=restaurant",
+          },
+          {
+            label: "Food Truck Court",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=food-truck",
+          },
+          {
+            label: "Pavilion Venue and Gardens",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=pavilion",
+          },
+          {
+            label: "General Store and Coffee Shop",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=store",
+          },
+          {
+            label: "Pool Side Bar",
+            highlighted: false,
+            href: "/amenities/amenities-details?amenity=poolside-bar",
+          },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "All Amenities" },
-          { label: "Dining Experiences" },
-          { label: "Spa Menu" },
-          { label: "Guest Services" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -131,34 +200,34 @@ export default function MainNavBar({
       {
         label: "Adventure",
         feature: {
-          heading: "Discover All Adventures at AOAP",
-          description:
-            "Thrilling trails, guided tours, and exciting activities for every adventure seeker.",
+          heading: "Adventure awaits at AOAP",
           ctaLabel: "View all Adventures",
           video: "/images/dropdown-section-images/adventure/hero-section.mp4",
+          ctaHref: "/amenities",
         },
         cards: [
           {
             title: "All Inclusive Activities",
             image:
               "/images/dropdown-section-images/adventure/all-inclusive-activities.png",
+            href: "/amenities",
           },
           {
             title: "Food! All you can eat Meals!",
             image: "/images/dropdown-section-images/adventure/food.png",
+            href: "/amenities",
           },
           {
             title: "Example Itineraries",
             image:
               "/images/dropdown-section-images/adventure/example-Itineraries.png",
+            href: "/amenities",
           },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "Adventure Overview" },
-          { label: "Group Activities" },
-          { label: "Safety Briefing" },
-          { label: "Waiver & Policies" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -172,34 +241,37 @@ export default function MainNavBar({
             title: "Corporate Events",
             image:
               "/images/dropdown-section-images/group-bookings/corporate-events.png",
+            href: "/contact-us",
           },
           {
             title: "Weddings",
             image:
               "/images/dropdown-section-images/group-bookings/weddings.png",
+            href: "/contact-us",
           },
           {
             title: "Business Retreats",
             image:
               "/images/dropdown-section-images/group-bookings/business-retreats.png",
+            href: "/contact-us",
           },
           {
             title: "Family Retreats",
             image:
               "/images/dropdown-section-images/group-bookings/family-retreats.png",
+            href: "/contact-us",
           },
           {
             title: "Event Venues",
             image:
               "/images/dropdown-section-images/group-bookings/event-venues.png",
+            href: "/contact-us",
           },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "Group Packages" },
-          { label: "Event Planning" },
-          { label: "Catering Options" },
-          { label: "Book a Tour" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -212,35 +284,33 @@ export default function MainNavBar({
           {
             title: "About Us",
             image: "/images/dropdown-section-images/more/about-us.png",
+            href: "/about-us",
           },
           {
             title: "Contact Us",
             image: "/images/dropdown-section-images/more/contact-us.png",
+            href: "/contact-us",
           },
+
           {
-            title: "Upcoming Events",
-            image: "/images/dropdown-section-images/more/Event.png",
-          },
-          {
-            title: "Newsroom & Announcement",
+            title: "AOAP Blogs",
             image:
               "/images/dropdown-section-images/more/newsroom-&-announcement.png",
+            href: "/blog-page",
           },
         ],
         simpleList: [
-          { label: "Hours of Operation" },
-          { label: "Invest with us" },
-          { label: "Blogs" },
-          { label: "Careers" },
-          { label: "Terms & Conditions" },
-          { label: "Privacy Policy" },
+          { label: "Hours of Operation", href: "/about-us#hours" },
+          { label: "Invest with us", href: "/invest-with-us" },
+          { label: "Blogs", href: "/blog-page" },
+          { label: "Careers", href: "/about-us#careers" },
+          { label: "Terms & Conditions", href: "/terms-and-condition" },
+          { label: "Privacy Policy", href: "/privacy-policy" },
         ],
         linksColumn: [
-          { label: "FAQs" },
-          { label: "About AOAP" },
-          { label: "Careers" },
-          { label: "Press & Media" },
-          { label: "Contact Us" },
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -334,24 +404,27 @@ export default function MainNavBar({
 
   return (
     <header
-      className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-6" : ""} ${styles.header}`}
+      className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-9" : ""} ${styles.header}`}
     >
       <div
         className={`transition-colors duration-200 ${
           isLightNav
             ? "bg-white shadow-md text-[#1F1F1F]"
             : "bg-transparent text-white"
-        }`}
+        } relative`}
       >
         <div
-          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-8 lg:ml-[10px]"}`}
+          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
         >
           {/* moved right by ml-8; removed negative margins */}
-          <a href="#" className="flex items-center gap-9 ml-8 shrink-0">
+          <a
+            href="#"
+            className={`flex items-center top-[10px] gap-9 ml-8 shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
+          >
             <Logo
               variant={isLightNav ? "dark" : "light"}
-              width={100}
-              height={50}
+              width={115}
+              height={60}
             />
             <span className="sr-only">AOAP Home</span>
           </a>
@@ -386,54 +459,45 @@ export default function MainNavBar({
               ))}
             </nav>
           )}
-
-          {/* Right side: Booking Widget (when scrolled past) or Login/CTA/EN */}
-          <div
-            className={`flex items-center gap-4 shrink-0 ${bookingWidget ? "ml-auto mr-8" : ""}`}
-          >
-            {/* NOTE: render login/CTA only when bookingWidget is NOT present */}
-            {!bookingWidget ? (
-              <>
-                <button
-                  className={`flex items-center gap-2 ${
-                    isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  } ${styles.loginButton}`}
-                >
-                  <Image
-                    src="/images/svg/person.svg"
-                    alt="Login icon"
-                    width={20}
-                    height={20}
-                    className="h-5 w-5"
-                    unoptimized
-                  />
-                  <span className={styles.loginText}>LOGIN</span>
-                </button>
-
-                <CTAButton
-                  text={bookingCTAConfig.text}
-                  bgColor={bookingCTAConfig.bgColor}
-                  isMobile={false}
-                />
-
-                <button
-                  className={`flex items-center gap-1 ${
-                    isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  } ${styles.languageButton}`}
-                >
-                  <span>EN</span>
-                  <svg
-                    className="h-3 w-3"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M7 10l5 5 5-5z" />
-                  </svg>
-                </button>
-              </>
-            ) : null}
-          </div>
         </div>
+
+        {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
+        {!bookingWidget && (
+          <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
+            <button
+              className={`flex items-center gap-2 ${
+                isLightNav ? "text-[#1F1F1F]" : "text-white"
+              } ${styles.loginButton}`}
+            >
+              <Image
+                src="/images/svg/person.svg"
+                alt="Login icon"
+                width={20}
+                height={20}
+                className="h-5 w-5"
+                unoptimized
+              />
+              <span className={styles.loginText}>LOGIN</span>
+            </button>
+
+            <CTAButton
+              text={bookingCTAConfig.text}
+              bgColor={bookingCTAConfig.bgColor}
+              isMobile={false}
+            />
+
+            <button
+              className={`flex items-center gap-1 ${
+                isLightNav ? "text-[#1F1F1F]" : "text-white"
+              } ${styles.languageButton}`}
+            >
+              <span>EN</span>
+              <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M7 10l5 5 5-5z" />
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );
