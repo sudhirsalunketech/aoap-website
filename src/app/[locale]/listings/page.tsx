@@ -235,26 +235,56 @@ function ListingsPageContent() {
     {
       title: "Food and Beverage",
       image: "/images/food-and-baverages.png",
+      details: {
+        title: "All-You-Can-Eat Dining",
+        description:
+          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
+      },
     },
     {
       title: "Accommodation",
       image: "/images/accomodation.png",
+      details: {
+        title: "All-You-Can-Eat Dining",
+        description:
+          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
+      },
     },
     {
       title: "Transportation",
       image: "/images/transportation.png",
+      details: {
+        title: "All-You-Can-Eat Dining",
+        description:
+          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
+      },
     },
     {
       title: "Adventure Planner",
       image: "/images/adventure-planner.png",
+      details: {
+        title: "All-You-Can-Eat Dining",
+        description:
+          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
+      },
     },
     {
       title: "All Activities",
       image: "/images/all-activities.png",
+      details: {
+        title: "All-You-Can-Eat Dining",
+        description:
+          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
+      },
     },
     {
       title: "24 hours Support",
       image: "/images/24-hrs-support.png",
+      details: {
+        title: "All-You-Can-Eat Dining",
+        description:
+          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
+      },
     },
   ];
 

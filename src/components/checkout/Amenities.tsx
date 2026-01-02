@@ -10,12 +10,12 @@ import {
   ElectricityIcon,
   WifiIcon,
   OneKingBedIcon,
-  PrivateBathroomIcon,
   MicrowaveIcon,
   TVIcon,
   PrivateShowerIcon,
   MiniFridgeIcon,
   CableIcon,
+  PrivateBathroomIcon,
 } from "@/components/icons/amenities";
 import styles from "@/styles/scss/Checkout.module.scss";
 
@@ -65,42 +65,34 @@ const Amenities: React.FC = () => {
         ))}
       </div>
 
-      {activeCabin?.categories.map((category, index) => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const categoryIconMap: Record<string, IconComponent> = {
-          Essentials: AirConditioningIcon,
-          Specials: PrivateBathroomIcon,
-        };
-        const CategoryIcon = categoryIconMap[category.categoryName] || null;
-
-        return (
-          <div key={index} style={{ marginBottom: "1.5rem" }}>
-            <div className={styles.amenityCategoryTitle}>
-              {CategoryIcon && (
-                <CategoryIcon className={styles.amenityCategoryIcon} />
-              )}
-              <span>{category.categoryName}</span>
+      <div className={styles.amenitiesCategoriesContainer}>
+        {activeCabin?.categories.map((category, index) => {
+          return (
+            <div key={index} className={styles.amenityCategoryColumn}>
+              <div className={styles.amenityCategoryTitle}>
+                <span>{category.categoryName}</span>
+              </div>
+              <div className={styles.amenitiesList}>
+                {category.amenities.map((amenity, i) => {
+                  const AmenityIcon = amenity.iconKey
+                    ? amenityIconMap[amenity.iconKey] || null
+                    : null;
+                  return (
+                    <div key={i} className={styles.amenityItem}>
+                      {AmenityIcon ? (
+                        <AmenityIcon className={styles.amenityItemIcon} />
+                      ) : (
+                        <div className={styles.amenityItemIcon}></div>
+                      )}
+                      <span>{amenity.name}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-            <div className={styles.amenitiesList}>
-              {category.amenities.map((amenity, i) => {
-                const AmenityIcon = amenity.iconKey
-                  ? amenityIconMap[amenity.iconKey] || null
-                  : null;
-                return (
-                  <div key={i} className={styles.amenityItem}>
-                    {AmenityIcon ? (
-                      <AmenityIcon className={styles.amenityItemIcon} />
-                    ) : (
-                      <div className={styles.amenityItemIcon}></div>
-                    )}
-                    <span>{amenity.name}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </>
   );
 };

@@ -255,6 +255,8 @@
 
 .steps {
   display: flex;
+  justify-content: center;
+  align-items: center;
   font-size: 13px;
   color: var(--text-gray);
   margin-bottom: 15px;
@@ -271,43 +273,56 @@
     margin-right: 20px;
     display: flex;
     align-items: center;
+    cursor: pointer;
+  }
+
+  .stepSeparator {
+    width: 2.4375rem;
+    height: 0.0625rem;
+    background: #737d88;
+    border: none;
+    margin: 0;
+    flex-shrink: 0;
+    margin-right: 20px;
   }
 
   .stepNumber {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 12px;
     font-weight: bold;
     margin-right: 5px;
+    flex-shrink: 0;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
   }
 
   .stepActive {
-    color: var(--text-dark);
+    color: #f5a039;
     font-weight: 600;
 
     .stepNumber {
-      background-color: var(--primary-orange);
-      color: white;
+      color: #f5a039;
     }
   }
 
   .stepInactive .stepNumber {
-    background-color: var(--border-color);
     color: var(--text-gray);
-  }
-
-  .step {
-    cursor: pointer;
   }
 }
 
 /* Payment Details Styles */
-.paymentDetails {
-  padding: 1rem 0;
+.formSectionHeader {
+  color: #333;
+  font-family: $font-syne;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
 }
 
 .paymentOptions {
@@ -557,7 +572,7 @@
   flex-direction: column;
   width: 100%; // Adjusted to be responsive
   height: auto; // Let content define height
-  margin-top: 15px;
+  // margin-top: 15px;
   opacity: 1;
   &.colSpan3 {
     grid-column: 1 / -1;
@@ -572,7 +587,7 @@
   font-weight: $font-weight-medium;
   line-height: normal;
   padding: 3px;
-  margin-top: 10px;
+  // margin-top: 10px;
   margin-bottom: 2px;
   .required::after {
     content: "*";
@@ -1107,6 +1122,7 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem 1.875rem;
   margin-bottom: 1.5rem;
+  margin-left: 1.6rem;
 }
 
 .includedItem {
@@ -1231,6 +1247,18 @@
 }
 
 /* --- Amenity Categories --- */
+.amenitiesCategoriesContainer {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.amenityCategoryColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .amenityCategoryTitle {
   color: $gray-333;
   font-family: $font-syne;
@@ -1241,7 +1269,6 @@
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
 }
 
 .amenityCategoryIcon {
@@ -1250,10 +1277,9 @@
 }
 
 .amenitiesList {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
-  margin-bottom: 1.5rem;
 }
 
 .amenityItem {
@@ -1355,7 +1381,7 @@
   line-height: normal;
   border-radius: 1.875rem;
   border: 1px solid $border-gray;
-  background: $white;
+  // background: $white;
   padding: 0.5rem 1.25rem;
   cursor: pointer;
   transition: all 0.2s;
@@ -1364,4 +1390,156 @@
   &:hover {
     background: $very-light-gray;
   }
+}
+
+/* --- Login/Signup Form Styles --- */
+.loginSignupForm {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.loginLeftSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.phoneInfoText {
+  color: #000;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1rem; /* 133.333% */
+  margin: 0;
+}
+
+.privacyLink {
+  color: #000;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1rem;
+  text-decoration-line: underline;
+}
+
+.loginContinueButton {
+  display: flex;
+  margin-top: 0.5rem;
+  width: 100%;
+
+  .filter-apply-button {
+    width: 100%;
+  }
+}
+
+.termsText {
+  color: #4e4e4e;
+  text-align: center;
+  font-family: "Figtree", sans-serif;
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.21875rem; /* 177.273% */
+  margin: 0;
+  margin-top: 1rem;
+}
+
+.termsLink {
+  color: #e97737;
+  text-decoration: none;
+}
+
+.loginDivider {
+  background: #d2d8e4;
+  width: 0.0625rem;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.loginRightSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-left: 2rem;
+}
+
+.orContinueText {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  margin: 0;
+}
+
+.socialButtons {
+  display: flex;
+  gap: 0.625rem;
+  justify-content: center;
+}
+
+.socialButton {
+  border-radius: 2.5rem;
+  border: 1px solid #d2d8e4;
+  background: #fff;
+  display: flex;
+  width: 6.875rem;
+  height: 2.75rem;
+  padding: 0.6875rem 1.625rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: $very-light-gray;
+  }
+}
+
+.socialButtonText {
+  font-size: 1.25rem;
+  font-weight: $font-weight-semibold;
+  color: $brand-black;
+}
+
+.emailButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1.875rem;
+  border: 1px solid $pale-gray;
+  background: $white;
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all 0.2s;
+  justify-content: center;
+
+  &:hover {
+    background: $very-light-gray;
+  }
+}
+
+.signUpText {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  margin: 0;
+}
+
+.signUpLink {
+  color: $brand-orange;
+  text-decoration: underline;
+  font-weight: $font-weight-medium;
 }

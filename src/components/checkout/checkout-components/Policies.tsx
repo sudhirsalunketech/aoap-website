@@ -48,9 +48,9 @@ const Policies: React.FC = () => {
           Cancel greater than 14 days before arrival for a full refund. No
           refunds or credits for cancellations within 14 days of arrival.
         </div>
-        <div className={styles.cancellationNote}>Note:</div>
         <div className={styles.cancellationNoteContent}>
-          For any refunds issued, we retain a 3.5% processing fee.
+          <span className={styles.cancellationPolicyTitle}>Note:</span> For any
+          refunds issued, we retain a 3.5% processing fee.
         </div>
       </div>
     </>

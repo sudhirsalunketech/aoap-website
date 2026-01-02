@@ -8,6 +8,10 @@ import { useState } from "react";
 type WhatsIncludedItem = {
   title: string;
   image: string;
+  details: {
+    title: string;
+    description: string;
+  };
 };
 
 type WhatsIncludedSectionProps = {
@@ -62,17 +66,34 @@ export default function WhatsIncludedSection({
           <div className="whats-included-section__grid">
             {items.map((item, index) => (
               <div key={index} className="whats-included-section__card">
-                <div className="whats-included-section__card-image">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover"
-                  />
+                <div className="whats-included-section__card-inner">
+                  <div className="whats-included-section__card-front">
+                    <div className="whats-included-section__card-image">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <p className="whats-included-section__card-text">
+                      {item.title}
+                    </p>
+                  </div>
+                  <div className="whats-included-section__card-back">
+                    <div className="whats-included-section__card-back-content">
+                      <h3 className="whats-included-section__card-back-title">
+                        {item.details.title}:{" "}
+                        <span className="whats-included-section__card-back-description">
+                          {item.details.description}
+                        </span>
+                      </h3>
+                    </div>
+                    <p className="whats-included-section__card-text">
+                      {item.title}
+                    </p>
+                  </div>
                 </div>
-                <p className="whats-included-section__card-text">
-                  {item.title}
-                </p>
               </div>
             ))}
           </div>

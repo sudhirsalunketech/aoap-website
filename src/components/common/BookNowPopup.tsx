@@ -15,6 +15,17 @@ type BookNowPopupProps = {
   locationName?: string;
   initialUnitId?: string | null;
   onBook?: (bookingData: BookingData) => void;
+  // Edit mode props
+  isEditMode?: boolean;
+  cartItemId?: string;
+  cartId?: string;
+  productId?: string;
+  checkIn?: string;
+  checkOut?: string;
+  onUpdate?: (bookingData: BookingData) => void;
+  initialAdults?: number;
+  initialChildren?: number;
+  initialPets?: number;
 };
 
 export type BookingData = {
@@ -34,24 +45,54 @@ export default function BookNowPopup({
   locationName = "Trackside Bunk House",
   initialUnitId = null,
   onBook,
+  isEditMode = false,
+  cartItemId,
+  cartId,
+  productId,
+  checkIn,
+  checkOut,
+  onUpdate,
+  initialAdults,
+  initialChildren,
+  initialPets,
 }: BookNowPopupProps) {
   const [open, setOpen] = useState(false);
-  const [adults, setAdults] = useState(2);
-  const [childrenCount, setChildrenCount] = useState(2);
-  const [pets, setPets] = useState(0);
+  const [adults, setAdults] = useState(initialAdults ?? 2);
+  const [childrenCount, setChildrenCount] = useState(initialChildren ?? 2);
+  const [pets, setPets] = useState(initialPets ?? 0);
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(
     initialUnitId
   );
 
-  // Update selectedUnitId when dialog opens and initialUnitId is provided
+  // Update selectedUnitId and guest counts when dialog opens
   useEffect(() => {
-    if (open && initialUnitId) {
-      setSelectedUnitId(initialUnitId);
-    } else if (!open) {
+    if (open) {
+      if (initialUnitId) {
+        setSelectedUnitId(initialUnitId);
+      }
+      if (isEditMode) {
+        // Initialize guest counts for edit mode
+        if (initialAdults !== undefined) setAdults(initialAdults);
+        if (initialChildren !== undefined) setChildrenCount(initialChildren);
+        if (initialPets !== undefined) setPets(initialPets);
+      }
+    } else {
       // Reset when dialog closes
       setSelectedUnitId(initialUnitId || null);
+      if (!isEditMode) {
+        setAdults(2);
+        setChildrenCount(2);
+        setPets(0);
+      }
     }
-  }, [open, initialUnitId]);
+  }, [
+    open,
+    initialUnitId,
+    isEditMode,
+    initialAdults,
+    initialChildren,
+    initialPets,
+  ]);
 
   const handleCounterChange = (
     value: number,
@@ -89,7 +130,12 @@ export default function BookNowPopup({
       pets,
       unitId: selectedUnitId,
     };
-    onBook?.(bookingData);
+
+    if (isEditMode && onUpdate) {
+      onUpdate(bookingData);
+    } else {
+      onBook?.(bookingData);
+    }
     setOpen(false);
   };
 
@@ -353,7 +399,9 @@ export default function BookNowPopup({
                 !selectedUnitId && "opacity-50 cursor-not-allowed"
               )}
             >
-              <span>Book this cabin</span>
+              <span>
+                {isEditMode ? "Update this cabin" : "Book this cabin"}
+              </span>
               <div className="filter-apply-button-icon">
                 <Image
                   src="/icons/orange-circle-arrow.svg"

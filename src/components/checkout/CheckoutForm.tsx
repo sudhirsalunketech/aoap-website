@@ -401,7 +401,7 @@ const CheckoutForm: React.FC = () => {
   };
 
   return (
-    <div className={`${styles.card} !bg-white`}>
+    <div className={`${styles.card} !bg-white mt-4`}>
       {/* Checkout Steps - Tabs */}
       <div className={styles.steps}>
         <div
@@ -409,9 +409,27 @@ const CheckoutForm: React.FC = () => {
           onClick={() => setActiveTab("info")}
           style={{ cursor: "pointer" }}
         >
-          <span className={styles.stepNumber}>1</span>
+          <span className={styles.stepNumber}>
+            {activeTab === "payment" ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="17"
+                height="17"
+                viewBox="0 0 17 17"
+                fill="none"
+              >
+                <path
+                  d="M7.16667 12.1667L13.0417 6.29167L11.875 5.125L7.16667 9.83333L4.79167 7.45833L3.625 8.625L7.16667 12.1667ZM8.33333 16.6667C7.18055 16.6667 6.09722 16.4479 5.08333 16.0104C4.06944 15.5729 3.1875 14.9792 2.4375 14.2292C1.6875 13.4792 1.09375 12.5972 0.65625 11.5833C0.21875 10.5694 0 9.48611 0 8.33333C0 7.18055 0.21875 6.09722 0.65625 5.08333C1.09375 4.06944 1.6875 3.1875 2.4375 2.4375C3.1875 1.6875 4.06944 1.09375 5.08333 0.65625C6.09722 0.21875 7.18055 0 8.33333 0C9.48611 0 10.5694 0.21875 11.5833 0.65625C12.5972 1.09375 13.4792 1.6875 14.2292 2.4375C14.9792 3.1875 15.5729 4.06944 16.0104 5.08333C16.4479 6.09722 16.6667 7.18055 16.6667 8.33333C16.6667 9.48611 16.4479 10.5694 16.0104 11.5833C15.5729 12.5972 14.9792 13.4792 14.2292 14.2292C13.4792 14.9792 12.5972 15.5729 11.5833 16.0104C10.5694 16.4479 9.48611 16.6667 8.33333 16.6667Z"
+                  fill="white"
+                />
+              </svg>
+            ) : (
+              "1"
+            )}
+          </span>
           Your Information
         </div>
+        <hr className={styles.stepSeparator} />
         <div
           className={`${styles.step} ${activeTab === "payment" ? styles.stepActive : styles.stepInactive}`}
           onClick={() => setActiveTab("payment")}
@@ -452,96 +470,259 @@ const CheckoutForm: React.FC = () => {
               onClick={() => setIsGuest(false)}
             />
           </div>
-          {/* 4. Use RHF's handleSubmit to wrap the form submission */}
-          <form onSubmit={handleSubmit(onSubmit)}>
-            {/* Personal Details Section */}
-            <div className={`${styles.formSectionHeader} ${styles.heading}`}>
-              Personal Details
-            </div>
-            <div className={`${styles.formGrid} ${styles.cols3}`}>
-              {/* 1. Render all fields BEFORE phone */}
-              {fieldsBeforePhone.map((field) => (
-                <InputField
-                  key={field.id}
-                  field={field}
-                  register={register}
-                  error={errors}
-                />
-              ))}
 
-              {/* Phone Field */}
-              <PhoneField
-                register={register}
-                errors={errors}
-                countryCodeOptions={countryCodeOptions}
-              />
+          {/* Login/Signup Form - Show when isGuest is false */}
+          {!isGuest && (
+            <div className={styles.loginSignupForm}>
+              {/* Left Section - Phone Verification */}
+              <div className={styles.loginLeftSection}>
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>
+                    Phone No.<span className="text-red-600">*</span>
+                  </label>
+                  <div className={styles.phoneWrapper}>
+                    <select className={styles.countrySelect} defaultValue="+1">
+                      <option value="+1">+1</option>
+                      {countryCodeOptions.map((code) => (
+                        <option key={code} value={code}>
+                          {code}
+                        </option>
+                      ))}
+                    </select>
+                    <div className={styles.divider}></div>
+                    <input
+                      type="text"
+                      placeholder="512-670-3358"
+                      className={styles.phoneInput}
+                    />
+                  </div>
+                </div>
 
-              {/* 3. Render all fields AFTER phone */}
-              {fieldsAfterPhone.map((field) => (
-                <InputField
-                  key={field.id}
-                  field={field}
-                  register={register}
-                  error={errors}
-                />
-              ))}
-            </div>
+                <p className={styles.phoneInfoText}>
+                  We&apos;ll call or text you to confirm your number. Standard
+                  message and data rates apply.{" "}
+                  <a href="#" className={styles.privacyLink}>
+                    Privacy Policy
+                  </a>
+                </p>
 
-            {/* Address Details Section */}
-            <div className={`${styles.formSectionHeader} ${styles.heading}`}>
-              Address Details
-            </div>
-            <div className={`${styles.formGrid} ${styles.cols2}`}>
-              {addressDetails.slice(0, 2).map((field) => (
-                <InputField
-                  key={field.id}
-                  field={field}
-                  register={register}
-                  error={errors}
-                />
-              ))}
-            </div>
+                <div className={styles.loginContinueButton}>
+                  <button
+                    type="button"
+                    className="filter-apply-button w-full"
+                    style={{ justifyContent: "center", position: "relative" }}
+                  >
+                    <span style={{ position: "relative", zIndex: 1 }}>
+                      Continue
+                    </span>
+                    <div
+                      className="filter-apply-button-icon"
+                      style={{ position: "absolute", right: "0.75rem" }}
+                    >
+                      <Image
+                        src="/icons/orange-circle-arrow.svg"
+                        alt="Arrow in circle"
+                        width={28}
+                        height={28}
+                        className="w-7 h-7"
+                        unoptimized
+                      />
+                    </div>
+                  </button>
+                </div>
 
-            <div className={`${styles.formGrid} ${styles.cols3}`}>
-              {addressDetails.slice(2).map((field) => (
-                <InputField
-                  key={field.id}
-                  field={field}
-                  register={register}
-                  error={errors}
-                />
-              ))}
-            </div>
+                <p className={styles.termsText}>
+                  By verifying, you accept the{" "}
+                  <a href="#" className={styles.termsLink}>
+                    Terms & Conditions
+                  </a>{" "}
+                  and{" "}
+                  <a href="#" className={styles.termsLink}>
+                    Privacy Policy
+                  </a>
+                  .
+                </p>
+              </div>
 
-            {/* Button is disabled if the form is invalid */}
-            <div className="flex justify-center">
-              <CTAButton
-                text={isSubmitting ? "Saving..." : "Save and Proceed"}
-                isMobile={false}
-                className={styles.saveButton}
-                style={{
-                  opacity: isValid && !isSubmitting ? 1 : 0.6,
-                  cursor: isValid && !isSubmitting ? "pointer" : "not-allowed",
-                }}
-                // --- FUNCTIONAL PROPS ---
-                onClick={!isSubmitting ? handleSubmit(onSubmit) : undefined}
-                icon={
-                  !isSubmitting && (
+              {/* Vertical Divider */}
+              <div className={styles.loginDivider}></div>
+
+              {/* Right Section - Social Login */}
+              <div className={styles.loginRightSection}>
+                <p className={styles.orContinueText}>Or Continue with</p>
+
+                <div className={styles.socialButtons}>
+                  <button type="button" className={styles.socialButton}>
                     <Image
-                      src="/icons/arrow_forward.svg"
-                      alt="arrow"
-                      width={16}
-                      height={16}
+                      src="/images/svg/google.svg"
+                      alt="Google"
+                      width={24}
+                      height={24}
                       unoptimized
                     />
-                  )
-                }
-              />
+                  </button>
+                  <button type="button" className={styles.socialButton}>
+                    <Image
+                      src="/images/svg/facebook.svg"
+                      alt="Facebook"
+                      width={24}
+                      height={24}
+                      unoptimized
+                    />
+                  </button>
+                  <button type="button" className={styles.socialButton}>
+                    <Image
+                      src="/images/svg/apple.svg"
+                      alt="Apple"
+                      width={24}
+                      height={24}
+                      unoptimized
+                    />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className={`${styles.emailButton} w-full`}
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span>Continue with Email</span>
+                </button>
+
+                <p className={styles.signUpText}>
+                  Don&apos;t have an account?{" "}
+                  <a href="#" className={styles.signUpLink}>
+                    Sign Up
+                  </a>
+                </p>
+              </div>
             </div>
-          </form>
+          )}
+
+          {/* Guest Form - Show when isGuest is true */}
+          {isGuest && (
+            <form onSubmit={handleSubmit(onSubmit)}>
+              {/* Personal Details Section */}
+              <div
+                className={`${styles.formSectionHeader} ${styles.heading} mb-4`}
+              >
+                Personal Details
+              </div>
+              <div className={`${styles.formGrid} ${styles.cols3}`}>
+                {/* 1. Render all fields BEFORE phone */}
+                {fieldsBeforePhone.map((field) => (
+                  <InputField
+                    key={field.id}
+                    field={field}
+                    register={register}
+                    error={errors}
+                  />
+                ))}
+
+                {/* Phone Field */}
+                <PhoneField
+                  register={register}
+                  errors={errors}
+                  countryCodeOptions={countryCodeOptions}
+                />
+
+                {/* 3. Render all fields AFTER phone */}
+                {fieldsAfterPhone.map((field) => (
+                  <InputField
+                    key={field.id}
+                    field={field}
+                    register={register}
+                    error={errors}
+                  />
+                ))}
+              </div>
+
+              {/* Address Details Section */}
+              <div
+                className={`${styles.formSectionHeader} ${styles.heading} mb-4`}
+              >
+                Address Details
+              </div>
+              <div className={`${styles.formGrid} ${styles.cols2}`}>
+                {addressDetails.slice(0, 2).map((field) => (
+                  <InputField
+                    key={field.id}
+                    field={field}
+                    register={register}
+                    error={errors}
+                  />
+                ))}
+              </div>
+
+              <div className={`${styles.formGrid} ${styles.cols3}`}>
+                {addressDetails.slice(2).map((field) => (
+                  <InputField
+                    key={field.id}
+                    field={field}
+                    register={register}
+                    error={errors}
+                  />
+                ))}
+              </div>
+
+              {/* Button is disabled if the form is invalid */}
+              <div className="flex justify-center">
+                <CTAButton
+                  text={isSubmitting ? "Saving..." : "Save and Proceed"}
+                  isMobile={false}
+                  className={styles.saveButton}
+                  style={{
+                    opacity: isValid && !isSubmitting ? 1 : 0.6,
+                    cursor:
+                      isValid && !isSubmitting ? "pointer" : "not-allowed",
+                  }}
+                  // --- FUNCTIONAL PROPS ---
+                  onClick={!isSubmitting ? handleSubmit(onSubmit) : undefined}
+                  icon={
+                    !isSubmitting && (
+                      <Image
+                        src="/icons/arrow_forward.svg"
+                        alt="arrow"
+                        width={16}
+                        height={16}
+                        unoptimized
+                      />
+                    )
+                  }
+                />
+              </div>
+            </form>
+          )}
         </>
       ) : (
-        <PaymentDetails totalPrice={totalPrice} />
+        <>
+          <div>
+            <p className={styles.formSectionHeader}> Payment Details </p>
+            <Image
+              src={line}
+              alt="line-svg"
+              width={4}
+              height={2}
+              className={styles.line}
+              style={{ marginBottom: "0" }}
+            />
+          </div>
+          <PaymentDetails totalPrice={totalPrice} />
+        </>
       )}
     </div>
   );

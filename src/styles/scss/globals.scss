@@ -865,17 +865,19 @@ a {
     gap: 0.5rem;
     padding: 1rem 0;
     background: $light-orange-100;
-    border-radius: 0.5rem;
+    border-radius: 1.25rem;
     margin-bottom: 1.5rem;
   }
 
   &__banner-text {
     color: $brand-black;
-    font-family: Poppins;
-    font-size: 0.875rem;
-    font-weight: $font-weight-semibold;
+    text-align: center;
+    font-family: $font-poppins;
+    font-size: 0.625rem;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 132%; /* 0.825rem */
     text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
 
   &__star {
@@ -890,29 +892,106 @@ a {
   }
 
   &__card {
+    width: 9.375rem;
+    height: 11.75rem;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+
+  &__card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+
+  &__card:hover &__card-inner {
+    transform: rotateY(180deg);
+  }
+
+  &__card-front,
+  &__card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 0.75rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: $light-orange-100;
-    border-radius: 0.75rem;
-    padding: 1rem;
+    justify-content: space-between;
+  }
+
+  &__card-front {
+    background: $light-orange-200;
+  }
+
+  &__card-back {
+    background: $light-orange-200;
+    transform: rotateY(180deg);
   }
 
   &__card-image {
     position: relative;
     width: 100%;
-    height: 5rem;
-    border-radius: 0.5rem;
+    height: 8.5rem;
+    flex-shrink: 0;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
     overflow: hidden;
-    margin-bottom: 0.75rem;
+  }
+
+  &__card-back-content {
+    width: 100%;
+    height: 8.5rem;
+    flex-shrink: 0;
+    background: #8c6b57;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+    box-sizing: border-box;
+    color: #fff;
   }
 
   &__card-text {
     color: $brand-black;
-    font-family: Poppins;
-    font-size: 0.75rem;
-    font-weight: $font-weight-medium;
     text-align: center;
+    font-family: $font-syne;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: 1.25rem; /* 125% */
+    height: 3.25rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
+    margin: 0;
+  }
+
+  &__card-back-title {
+    color: #fff;
+    font-family: $font-syne;
+    font-size: 0.875rem;
+    font-weight: $font-weight-semibold;
+    line-height: 1.125rem;
+    margin-bottom: 0.5rem;
+    text-align: left;
+  }
+
+  &__card-back-description {
+    color: #fff;
+    font-family: $font-poppins;
+    font-size: 0.75rem;
+    font-weight: $font-weight-regular;
+    line-height: 1.2;
+    text-align: left;
   }
 }
 
@@ -1224,9 +1303,8 @@ a {
 .filter-apply-button {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 0.5rem;
-  width: 9rem;
   height: 2.5rem;
   flex-shrink: 0;
   border-radius: 2.5rem;
@@ -1237,10 +1315,79 @@ a {
   font-weight: 500;
   border: none;
   cursor: pointer;
-  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease;
+  padding: 0 0.75rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: $brand-black;
+    transition: left 0.3s ease;
+    z-index: 0;
+    border-radius: 2.5rem;
+  }
+
+  span {
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+  }
+
+  .filter-apply-button-icon {
+    position: relative;
+    z-index: 2;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      filter: brightness(0) invert(1);
+      transition: filter 0.3s ease;
+    }
+  }
 
   &:hover {
-    background: #e48109;
+    &::before {
+      left: 0;
+    }
+
+    span {
+      color: $white;
+    }
+
+    .filter-apply-button-icon {
+      background: $brand-orange;
+      border-color: $brand-orange;
+      border-radius: 50%;
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
+
+    .ctIcon {
+      animation: arrow-out 0.5s ease;
+      transform: translateX(0%);
+
+      // opacity: 1;
+      &::after {
+        animation: arrow-in 0.8s ease 0.15s;
+        animation-delay: 0.12s;
+      }
+    }
   }
 }
 

@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import { ProductPricing, Unit } from "@/lib/api/catalogs";
 import styles from "./styles/ListingCard.module.scss";
+import { useAppSelector } from "@/store/hooks";
+import { selectIsProductInCart } from "@/store/features/cartSlice";
 
 type ListingCardProps = {
   id: number;
@@ -52,6 +54,9 @@ export default function ListingCard({
 }: ListingCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isBookNowHovered, setIsBookNowHovered] = useState(false);
+
+  // Check if this product is in the cart
+  const isInCart = useAppSelector(selectIsProductInCart(id));
 
   // Auto-slide images every 5 seconds
   useEffect(() => {
@@ -291,15 +296,17 @@ export default function ListingCard({
             {/* Pricing */}
             <div className="mb-4">
               <div className="flex items-center gap-2 flex-wrap">
-                <span
-                  className="text-sm font-semibold px-2 py-1 border-circular-pill"
-                  style={{
-                    backgroundColor: "#60A388",
-                    color: "#FFFFFF",
-                  }}
-                >
-                  FLAT {discount}% OFF
-                </span>
+                {discount > 0 && (
+                  <span
+                    className="text-sm font-semibold px-2 py-1 border-circular-pill"
+                    style={{
+                      backgroundColor: "#60A388",
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    FLAT {discount}% OFF
+                  </span>
+                )}
                 <span className={styles.price}>
                   $
                   {price.toLocaleString("en-US", {
@@ -346,19 +353,13 @@ export default function ListingCard({
                   unoptimized
                 />
               </button>
-              <BookNowPopup
-                title={title}
-                maxGuests={capacity}
-                units={units}
-                locationName={title}
-                onBook={handleBook}
-              >
+              {isInCart ? (
                 <button
                   className={styles.bookNowButton}
-                  onMouseEnter={() => setIsBookNowHovered(true)}
-                  onMouseLeave={() => setIsBookNowHovered(false)}
+                  disabled
+                  style={{ opacity: 0.6, cursor: "not-allowed" }}
                 >
-                  <span className="mr-2">Book Now</span>
+                  <span className="mr-2">In your Cart</span>
                   <Image
                     src="/icons/orange-circle-arrow.svg"
                     alt="Arrow in circle"
@@ -368,7 +369,31 @@ export default function ListingCard({
                     unoptimized
                   />
                 </button>
-              </BookNowPopup>
+              ) : (
+                <BookNowPopup
+                  title={title}
+                  maxGuests={capacity}
+                  units={units}
+                  locationName={title}
+                  onBook={handleBook}
+                >
+                  <button
+                    className={styles.bookNowButton}
+                    onMouseEnter={() => setIsBookNowHovered(true)}
+                    onMouseLeave={() => setIsBookNowHovered(false)}
+                  >
+                    <span className="mr-2">Book Now</span>
+                    <Image
+                      src="/icons/orange-circle-arrow.svg"
+                      alt="Arrow in circle"
+                      width={28}
+                      height={28}
+                      className="w-7 h-7"
+                      unoptimized
+                    />
+                  </button>
+                </BookNowPopup>
+              )}
             </div>
           </div>
         </div>

@@ -1,8 +1,10 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, type Dispatch } from "@reduxjs/toolkit";
+import type { AppDispatch } from "../index";
 import {
   addItemsToCart,
   getCartItems,
   deleteCartItem,
+  updateCartItem,
 } from "@/lib/api/catalogs";
 import { BookingData } from "@/components/common/BookNowPopup";
 import { ProductPricing } from "@/lib/api/catalogs";
@@ -109,21 +111,76 @@ export const fetchCartItemsThunk = createAsyncThunk<
 export const deleteCartItemThunk = createAsyncThunk<
   { cartData: Record<string, unknown> },
   string, // cartItemId
-  { rejectValue: string; state: { cart: CartState } }
->("cart/deleteCartItem", async (cartItemId, { rejectWithValue, getState }) => {
-  try {
-    const state = getState();
-    const cartData = state.cart.cartData;
-    const cartId = (cartData?.cartId as string) || null;
+  { rejectValue: string; state: { cart: CartState }; dispatch: AppDispatch }
+>(
+  "cart/deleteCartItem",
+  async (cartItemId, { rejectWithValue, getState, dispatch }) => {
+    try {
+      const state = getState();
+      const cartData = state.cart.cartData;
+      const cartId = (cartData?.cartId as string) || null;
 
-    if (!cartId) {
-      return rejectWithValue("No cart ID available");
+      if (!cartId) {
+        return rejectWithValue("No cart ID available");
+      }
+
+      await deleteCartItem({ cartItemId });
+
+      // Fetch updated cart
+      const response = (await getCartItems(cartId)) as unknown as Record<
+        string,
+        unknown
+      >;
+
+      return { cartData: response };
+    } catch (error: unknown) {
+      // Check if error is "Cart is no more" (400 status with specific message)
+      const axiosError = error as {
+        response?: {
+          status?: number;
+          data?: {
+            statusCode?: number;
+            message?: string;
+          };
+        };
+      };
+      const errorData = axiosError?.response?.data;
+      const statusCode = axiosError?.response?.status || errorData?.statusCode;
+      const errorMessage = errorData?.message;
+
+      if (statusCode === 400 && errorMessage === "Cart is no more") {
+        // Clear cart and localStorage
+        dispatch(clearCart());
+        return rejectWithValue("Cart is no longer available");
+      }
+
+      const defaultErrorMessage =
+        error instanceof Error ? error.message : "Failed to delete cart item.";
+      return rejectWithValue(defaultErrorMessage);
     }
+  }
+);
 
-    await deleteCartItem({ cartItemId });
+export const updateCartItemThunk = createAsyncThunk<
+  { cartData: Record<string, unknown> },
+  {
+    cartItemId: string;
+    cartId: string;
+    productId: string;
+    unitId: string;
+    quantity: number;
+    durationUnit: string;
+    startDate: string;
+    endDate: string;
+    guestsCount: number;
+  },
+  { rejectValue: string }
+>("cart/updateCartItem", async (payload, { rejectWithValue }) => {
+  try {
+    await updateCartItem(payload);
 
     // Fetch updated cart
-    const response = (await getCartItems(cartId)) as unknown as Record<
+    const response = (await getCartItems(payload.cartId)) as unknown as Record<
       string,
       unknown
     >;
@@ -131,7 +188,7 @@ export const deleteCartItemThunk = createAsyncThunk<
     return { cartData: response };
   } catch (error) {
     const errorMessage =
-      error instanceof Error ? error.message : "Failed to delete cart item.";
+      error instanceof Error ? error.message : "Failed to update cart item.";
     return rejectWithValue(errorMessage);
   }
 });
@@ -203,6 +260,20 @@ const cartSlice = createSlice({
       .addCase(deleteCartItemThunk.rejected, (state, { payload }) => {
         state.loading = false;
         state.error = payload || "Failed to delete cart item.";
+      })
+      .addCase(updateCartItemThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateCartItemThunk.fulfilled, (state, { payload }) => {
+        state.loading = false;
+        state.cartData = payload.cartData;
+        state.error = null;
+        state.lastUpdated = new Date().toISOString();
+      })
+      .addCase(updateCartItemThunk.rejected, (state, { payload }) => {
+        state.loading = false;
+        state.error = payload || "Failed to update cart item.";
       });
   },
 });
@@ -243,3 +314,22 @@ export const selectCartTotalCapacity = (state: { cart: CartState }) => {
 export const selectCartLoading = (state: { cart: CartState }) =>
   state.cart.loading;
 export const selectCartError = (state: { cart: CartState }) => state.cart.error;
+
+export const selectIsProductInCart =
+  (productId: number | string) =>
+  (state: { cart: CartState }): boolean => {
+    const items = selectCartItems(state);
+    const productIdStr = productId.toString();
+    return items.some((item) => {
+      // Check both productId and catalogProduct.productId
+      const itemProductId = item.productId as string | number;
+      const catalogProduct = item.catalogProduct as {
+        productId?: number;
+      } | null;
+
+      return (
+        itemProductId?.toString() === productIdStr ||
+        catalogProduct?.productId?.toString() === productIdStr
+      );
+    });
+  };

@@ -9,7 +9,9 @@ import {
   selectCartItems,
   selectCartTotalPrice,
   selectCartLoading,
+  selectCartId,
   deleteCartItemThunk,
+  updateCartItemThunk,
 } from "@/store/features/cartSlice";
 import { format, parseISO } from "date-fns";
 import styles from "./styles/BookingSummary.module.scss";
@@ -48,6 +50,7 @@ export default function BookingSummary({
   const cartItems = useAppSelector(selectCartItems);
   const totalPrice = useAppSelector(selectCartTotalPrice);
   const loading = useAppSelector(selectCartLoading);
+  const cartId = useAppSelector(selectCartId);
   const [skipRemainingGuests, setSkipRemainingGuests] = useState(false);
   const prevRemainingGuestsRef = useRef(0);
 
@@ -55,9 +58,36 @@ export default function BookingSummary({
     dispatch(deleteCartItemThunk(cartItemId));
   };
 
-  const handleEditBook = () => {
-    // Handle edit booking logic here
-    // For now, the popup will close automatically
+  const handleUpdateBook = (
+    cartItemId: string,
+    productId: string,
+    bookingData: {
+      adults: number;
+      children: number;
+      pets: number;
+      unitId: string | null;
+    }
+  ) => {
+    if (!cartId || !checkIn || !checkOut || !bookingData.unitId) {
+      return;
+    }
+
+    const guestsCount =
+      bookingData.adults + bookingData.children + bookingData.pets;
+
+    dispatch(
+      updateCartItemThunk({
+        cartItemId,
+        cartId,
+        productId,
+        unitId: bookingData.unitId,
+        quantity: 1,
+        durationUnit: "day",
+        startDate: checkIn,
+        endDate: checkOut,
+        guestsCount,
+      })
+    );
   };
 
   const handleProceedToPayment = () => {
@@ -216,7 +246,25 @@ export default function BookingSummary({
                         })()}
                         locationName={productName}
                         initialUnitId={(item.unitId as string) || null}
-                        onBook={handleEditBook}
+                        isEditMode={true}
+                        cartItemId={cartItemId}
+                        cartId={cartId || undefined}
+                        productId={
+                          ((item.productId as string) ||
+                            (item.productId as number)?.toString() ||
+                            "") as string
+                        }
+                        checkIn={checkIn || undefined}
+                        checkOut={checkOut || undefined}
+                        onUpdate={(bookingData) =>
+                          handleUpdateBook(
+                            cartItemId,
+                            ((item.productId as string) ||
+                              (item.productId as number)?.toString() ||
+                              "") as string,
+                            bookingData
+                          )
+                        }
                       >
                         <button
                           className={styles.cartItemActionButton}
@@ -335,16 +383,22 @@ export default function BookingSummary({
             <button
               type="button"
               onClick={handleProceedToPayment}
-              className="filter-apply-button"
+              className="filter-apply-button w-full"
+              style={{ justifyContent: "center", position: "relative" }}
             >
-              <span>Proceed to Payment</span>
-              <div className="filter-apply-button-icon">
+              <span style={{ position: "relative", zIndex: 1 }}>
+                Proceed to Payment
+              </span>
+              <div
+                className="filter-apply-button-icon"
+                style={{ position: "absolute", right: "0.75rem" }}
+              >
                 <Image
                   src="/icons/orange-circle-arrow.svg"
                   alt="Arrow in circle"
                   width={28}
                   height={28}
-                  className="w-7 h-7"
+                  className="w-7 h-7 ctIcon"
                   unoptimized
                 />
               </div>
