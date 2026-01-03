@@ -1,151 +1,77 @@
 "use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import CTAButton from "@/components/common/CTAButton";
+import { useEffect, useRef, useState } from "react";
 import styles from "./styles/EventsSection.module.scss";
-import CTAButton from "../common/CTAButton";
+import { eventsList } from "@/data/events";
 
-type Bullet = {
-  text: string;
-  icon: string;
-};
-
-type Event = {
-  id: string;
-  month: string;
-  days: string;
-  title: string;
-  poster: string;
-  bullets: Bullet[];
-  description: string;
-};
-
-const events: Event[] = [
-  {
-    id: "e1",
-    month: "Oct",
-    days: "24-25",
-    title: "Battle of The Bouncers 2025",
-    poster: "/images/battle-of-boundry.png",
-    bullets: [
-      { text: "All Weekend", icon: "/icons/clock.svg" },
-      {
-        text: "42162 OK-127, Jay, OK 74346, United States",
-        icon: "/icons/home-location.svg",
-      },
-      { text: "Promoter: Robbie Bryant", icon: "/icons/profile.svg" },
-      { text: "Tickets: Starting at $20", icon: "/icons/tickets.svg" },
-    ],
-    description:
-      "Battle of the Bouncers hits America's Outdoor Adventure Park Oct 24–25 in Jay, OK. Watch UTVs, rock bouncers, and even Barbie Jeep downhill racers face off head-to-head for $30,000 in prize money. Two vehicles, one course, chaos guaranteed.",
-  },
-  {
-    id: "e2",
-    month: "Dec",
-    days: "4-7",
-    title: "Traction",
-    poster: "/images/battle-of-boundry.png",
-    bullets: [
-      { text: "All Weekend", icon: "/icons/clock.svg" },
-      {
-        text: "42162 OK-127, Jay, OK 74346, United States",
-        icon: "/icons/home-location.svg",
-      },
-      { text: "Promoter: Robbie Bryant", icon: "/icons/profile.svg" },
-      { text: "Tickets: Starting at $20", icon: "/icons/tickets.svg" },
-    ],
-    description:
-      "Traction is the season finale, December 4–7 at America's Outdoor Adventure Park in Jay, Oklahoma, combining the NORES 'World's Toughest 12 Hour' endurance race and the Outlaw Short Course Racing Series into one unified event.",
-  },
-  {
-    id: "e3",
-    month: "Oct",
-    days: "24-25",
-    title: "Battle of The Bouncers 2025",
-    poster: "/images/battle-of-boundry.png",
-    bullets: [
-      { text: "All Weekend", icon: "/icons/clock.svg" },
-      {
-        text: "42162 OK-127, Jay, OK 74346, United States",
-        icon: "/icons/home-location.svg",
-      },
-      { text: "Promoter: Robbie Bryant", icon: "/icons/profile.svg" },
-      { text: "Tickets: Starting at $20", icon: "/icons/tickets.svg" },
-    ],
-    description:
-      "Battle of the Bouncers hits America's Outdoor Adventure Park Oct 24–25 in Jay, OK. Watch UTVs, rock bouncers, and even Barbie Jeep downhill racers face off head-to-head for $30,000 in prize money.",
-  },
-];
+// Utility to check if current screen is at least md
+const isMdUp = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(min-width: 768px)").matches;
 
 export default function EventsSection() {
+  const params = useParams();
+  const locale = (params?.locale as string) || "en";
   const sectionRef = useRef<HTMLElement>(null);
-  const asideRef = useRef<HTMLDivElement>(null);
+  const asideRef = useRef<HTMLElement>(null);
   const asideColRef = useRef<HTMLDivElement>(null);
-  const rightContentRef = useRef<HTMLDivElement>(null);
 
   const [stickyStyle, setStickyStyle] = useState<React.CSSProperties>({
     position: "relative",
   });
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (
-        !sectionRef.current ||
-        !asideRef.current ||
-        !asideColRef.current ||
-        !rightContentRef.current
-      )
-        return;
-
-      // Only apply sticky on large screens
-      if (window.innerWidth < 1024) {
+    function updateStickyState() {
+      // If < md, always relative and no sticky - aside should be on top
+      if (!isMdUp()) {
         setStickyStyle({
           position: "relative",
+          top: "0",
+          left: undefined,
+          width: "100%",
+          zIndex: undefined,
+          bottom: undefined,
         });
         return;
       }
 
+      // Only run sticky logic on md and above
+      if (!sectionRef.current || !asideRef.current || !asideColRef.current)
+        return;
+
       const section = sectionRef.current;
       const aside = asideRef.current;
       const col = asideColRef.current;
-      const rightContent = rightContentRef.current;
 
       const scrollY = window.scrollY;
-      const offset = 80; // top offset for sticky
-      const padding = 24;
+      const offset = 100; // top offset for sticky
+      const stopBefore = 50; // stop 50px before section ends
 
       const sectionTop = section.offsetTop;
       const sectionBottom = sectionTop + section.offsetHeight;
       const asideHeight = aside.offsetHeight;
       const colRect = col.getBoundingClientRect();
 
-      // Calculate when sticky should stop (when aside bottom would exceed section bottom)
-      const currentScrollPosition = scrollY + offset;
-      const stickyStopPoint = sectionBottom - asideHeight;
-
-      if (currentScrollPosition < sectionTop + padding) {
-        // BEFORE SECTION - normal position at top
+      // When at the very top (initial load), use relative positioning to align with right side
+      if (scrollY + offset <= sectionTop) {
         setStickyStyle({
-          position: "absolute",
-          top: `${padding}px`,
-          width: `${colRect.width}px`,
+          position: "relative",
+          top: "0",
+          width: "100%",
         });
-      } else if (currentScrollPosition >= stickyStopPoint) {
-        // SECTION END - keep aside visible at bottom of section, don't overlap next section
-        // Calculate position relative to the column container
-        const colTop = col.offsetTop;
-        const sectionBottomRelativeToCol = sectionBottom - colTop;
-        // Position so aside bottom aligns with section bottom
-        const topPosition = sectionBottomRelativeToCol - asideHeight;
-
+      } else if (scrollY + offset + asideHeight > sectionBottom - stopBefore) {
+        // NEAR SECTION END
         setStickyStyle({
           position: "absolute",
-          top: `${Math.max(padding, topPosition)}px`,
+          bottom: `${stopBefore}px`,
+          top: "auto",
           width: `${colRect.width}px`,
-          zIndex: 20,
         });
       } else {
-        // STICKY - in the middle of section
+        // STICKY
         setStickyStyle({
           position: "fixed",
           top: `${offset}px`,
@@ -154,37 +80,38 @@ export default function EventsSection() {
           zIndex: 20,
         });
       }
-    };
+    }
 
-    // Use requestAnimationFrame for smooth updates
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
+    // Only add event listeners if md and above
+    if (isMdUp()) {
+      window.addEventListener("scroll", updateStickyState);
+      window.addEventListener("resize", updateStickyState);
+    }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-    handleScroll();
+    // Always run once on mount to set initial state
+    updateStickyState();
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("scroll", updateStickyState);
+      window.removeEventListener("resize", updateStickyState);
     };
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section}>
-      {/* Top Border Image - At the very edge */}
-      <div
-        className="absolute top-0 left-0 right-0 w-full h-auto z-30"
-        style={{ margin: 0, padding: 0 }}
-      >
+    <section
+      ref={sectionRef}
+      className="relative"
+      style={{
+        backgroundColor: "#4b4947",
+        backgroundImage: "url('/images/what-happining-bg.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundBlendMode: "multiply",
+        overflow: "visible",
+      }}
+    >
+      {/* Top Border */}
+      <div className="absolute left-0 w-full z-20 top-[-5px] sm:top-[-10px] md:top-[-15px] lg:top-[-25px] xl:top-[-35px] pointer-events-none">
         <Image
           src="/images/what-happen-border-top.png"
           alt=""
@@ -195,30 +122,34 @@ export default function EventsSection() {
         />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 lg:px-8">
-        <div className="relative grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-8 items-start overflow-visible">
-          {/* LEFT STICKY COLUMN */}
+      <div
+        className="events-sticky-wrapper relative mx-auto w-[95%] lg:max-w-[90%] px-6 lg:px-8 py-14 z-10"
+        style={{ overflow: "visible" }}
+      >
+        {/* Force items-start and ensure the grid container doesn't have overflow hidden */}
+        {/* Below md: single column (aside on top, cards below). Above md: two columns with sticky */}
+        <div
+          className="events-sticky-wrapper grid grid-cols-1 md:grid-cols-[250px_2fr] lg:grid-cols-[320px_2fr] gap-10 md:gap-20 items-start"
+          style={{ overflow: "visible" }}
+        >
+          {/* LEFT SIDE - STICKY FIX */}
           <div ref={asideColRef} className="relative w-full">
             <aside
               ref={asideRef}
-              style={{
-                ...stickyStyle,
-                top: "80px", // increased top offset for sticky
-              }}
-              className="pb-12" // added padding top and bottom
+              className="events-sticky-aside self-start space-y-6 h-fit"
+              style={stickyStyle}
             >
-              <h3 className="text-4xl leading-tight text-white font-semibold mb-4">
-                What’s Happening
+              <h3 className="text-3xl leading-tight text-white font-semibold">
+                What&apos;s Happening
                 <br />
                 at AOAP
               </h3>
-
-              <p className="text-sm text-gray-200 mb-6 max-w-[280px]">
+              <p className="text-sm text-gray-200">
                 Stay up to date with all the excitement happening in your
-                favorite green spaces! Discover unmissable events and
-                unforgettable experiences.
+                favorite green spaces! With us, you&apos;re just a click away
+                from discovering the unmissable events and unforgettable
+                experiences.
               </p>
-
               <a
                 href="#"
                 className="inline-flex items-center gap-2 font-semibold"
@@ -228,100 +159,91 @@ export default function EventsSection() {
                   alt=""
                   width={20}
                   height={20}
+                  className="w-[8] h-[8] object-contain"
                 />
-                <span className="text-[var(--brand-orange)] underline">
+                <span className="text-[#f39200] underline">
                   See Full Calendar
                 </span>
               </a>
             </aside>
           </div>
 
-          {/* RIGHT SCROLLING CONTENT */}
-          <div ref={rightContentRef} className="space-y-10 py-6">
-            {events.map((ev) => (
-              <div key={ev.id} className="relative">
-                {/* Date badge */}
-                <div className="bg-white rounded-lg shadow-md">
-                  <div className="flex gap-3 items-center">
-                    <div className="w-[80px] py-2 bg-[#a07d64] -ml-[20px] text-white text-center rounded-l-md rounded-b-md text-sm shadow">
-                      <div className="text-sm">{ev.month}</div>
-                      <div className="mt-1 text-md font-semibold">
-                        {ev.days}
-                      </div>
+          {/* RIGHT SIDE (Cards) */}
+          <div className="space-y-10">
+            {eventsList.map((ev) => (
+              <Link
+                key={ev.id}
+                href={`/${locale}/events/${ev.slug}`}
+                className="block bg-white rounded-lg shadow-md overflow-visible hover:shadow-lg transition-shadow"
+              >
+                <div className="flex gap-3 items-center pb-4">
+                  <div className="w-[80px] py-2 bg-[#a07d64] -ml-[28px] text-white text-center rounded-l-lg rounded-b-lg shadow-lg z-10">
+                    <div className="text-xs uppercase opacity-80">
+                      {ev.month}
                     </div>
-                    <h4 className="text-lg font-semibold text-gray-800 ">
-                      {ev.title}
-                    </h4>
+                    <div className="text-lg font-bold">{ev.days}</div>
                   </div>
-                  <div className="flex flex-col gap-2 sm:grid grid-cols-[160px_1fr] gap-6 items-center px-2 py-2">
-                    {/* Poster */}
-                    <div className="w-[160px]">
-                      <div className="rounded-md overflow-hidden border">
-                        {ev.poster ? (
+                  <h4 className="text-xl font-bold text-gray-800 ml-2">
+                    {ev.title}
+                  </h4>
+                </div>
+
+                <div className="flex flex-col items-center md:flex-row md:flex gap-6 items-start p-4 pt-0">
+                  <div className="w-[160px] md:w-[120px] lg:w-[160px] aspect-[3/4] relative rounded-md overflow-hidden border border-gray-100 shadow-sm shrink-0">
+                    <Image
+                      src={ev.poster}
+                      alt={ev.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-5">
+                    <ul className="text-sm text-gray-600 space-y-1">
+                      {ev.bullets.map((b, i) => (
+                        <li key={i} className="flex items-start gap-2">
                           <Image
-                            src={ev.poster}
-                            alt={ev.title}
-                            width={160}
-                            height={220}
-                            className="object-cover"
+                            src={b.icon}
+                            alt=""
+                            width={10}
+                            height={10}
+                            className="shrink-0 mt-1"
                           />
-                        ) : (
-                          <div className="w-[160px] h-[220px] bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center">
-                            <span className="text-xs text-gray-600 text-center px-2">
-                              Poster Placeholder
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex flex-col gap-3">
-                      <ul className="text-sm text-gray-600 space-y-2">
-                        {ev.bullets.map((b, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <Image
-                              src={b.icon}
-                              alt=""
-                              width={10}
-                              height={10}
-                              className="shrink-0 mt-[2px]"
-                            />
-                            <span>{b.text}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <p className="text-sm text-gray-700">{ev.description}</p>
-
-                      <CTAButton
-                        text={"Book Your Event Ticket"}
-                        isMobile={false}
-                        className="w-fit"
-                      />
-                    </div>
+                          <span>{b.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-xs text-gray-700 leading-relaxed">
+                      {ev.description}
+                    </p>
+                    <CTAButton
+                      text={"Book Your Event Ticket"}
+                      isMobile={false}
+                      className="w-fit"
+                    />
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
 
-            <CTAButton
-              text={"Load More Events"}
-              isMobile={false}
-              bgColor="#FFFFFF"
-              textColor="#000000"
-              iconBackgroundColor="transparent"
-              iconWrapperClassName="border border-[var(--brand-orange)]"
-            />
+            {/* Load More Events Button */}
+            <div className={`flex justify-start pt-4 ${styles.loadMoreButton}`}>
+              <CTAButton
+                text={"Load More Events"}
+                isMobile={false}
+                bgColor="#FFFFFF"
+                textColor="#494745"
+                iconSrc="/images/svg/car.svg"
+                iconBackgroundColor="transparent"
+                iconWrapperClassName="border-2 border-[#F5A039] group-hover:border-white transition-colors"
+                className="w-fit"
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Border Image - At the very edge */}
-      <div
-        className="absolute bottom-0 left-0 right-0 w-full h-auto z-30"
-        style={{ margin: 0, padding: 0 }}
-      >
+      {/* Bottom Border */}
+      <div className="absolute left-0 w-full z-30 bottom-[-5px] sm:bottom-[-10px] md:bottom-[-15px] lg:bottom-[-25px] xl:bottom-[-35px] pointer-events-none">
         <Image
           src="/images/what-happen-border-bottom.png"
           alt=""

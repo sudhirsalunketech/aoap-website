@@ -1,5 +1,6 @@
 "use client";
 import styles from "@/styles/scss/carousel.module.scss"; // MODULE IMPORT
+import instagramStyles from "./InstagramGallery.module.scss"; // Component-specific styles
 
 import Image from "next/image";
 import Link from "next/link"; // IMPORT LINK
@@ -8,7 +9,9 @@ import StyledDiv from "./Styled-div";
 
 export default function InstagramGallery() {
   return (
-    <section className="w-full py-12 bg-white z-50">
+    <section
+      className={`w-full py-12 bg-white z-50 ${instagramStyles["instagram-gallery"]}`}
+    >
       <div className="mx-auto max-w-[95%] px-4 z-50">
         {/* Header */}
         <div className="relative flex gap-10 justify-center items-center text-center mb-2">

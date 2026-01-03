@@ -1,0 +1,30 @@
+// Component-specific overrides for InstagramGallery
+// This file only affects the InstagramGallery component and doesn't disturb other pages
+// All styles are scoped to .instagram-gallery class to avoid affecting other components
+
+.instagram-gallery {
+  // Target media-item using attribute selector or class name
+  // This ensures we only override styles within this component
+  [class*="media-item"] {
+    // Remove border if it exists
+    border: none !important;
+
+    // Remove transitions and hover effects to prevent slider from stopping
+    transition: none !important;
+
+    &:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    // Remove hover effect on image content
+    & > img,
+    & > video {
+      transition: none !important;
+
+      &:hover {
+        transform: none !important;
+      }
+    }
+  }
+}

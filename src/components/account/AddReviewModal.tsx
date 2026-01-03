@@ -3,6 +3,9 @@
 import { useState, useEffect, FormEvent, DragEvent, ChangeEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { Booking } from "@/lib/api/bookings";
+import { BookingTestimonial } from "@/lib/api/testimonials";
+import { formatDate } from "@/lib/utils";
 import CTAButton from "../ui/CTAButton";
 
 interface AddReviewModalProps {
@@ -15,6 +18,8 @@ interface AddReviewModalProps {
     review: string;
     photos: File[];
   }) => void;
+  bookings: Booking[];
+  editingTestimonial?: BookingTestimonial | null;
 }
 
 const getRatingButtonStyles = (num: number, selectedRating: number) => {
@@ -74,6 +79,8 @@ export default function AddReviewModal({
   isOpen,
   onClose,
   onSubmit,
+  bookings,
+  editingTestimonial,
 }: AddReviewModalProps) {
   const [mounted, setMounted] = useState(false);
   const [formData, setFormData] = useState({
@@ -88,6 +95,28 @@ export default function AddReviewModal({
     setMounted(true);
     return () => setMounted(false);
   }, []);
+
+  // Pre-fill form when editing
+  useEffect(() => {
+    if (editingTestimonial) {
+      setFormData({
+        rating: editingTestimonial.rating,
+        trip: editingTestimonial.bookingId,
+        reviewTitle: editingTestimonial.reviewTitle,
+        review: editingTestimonial.reviewText,
+        photos: [],
+      });
+    } else if (!isOpen) {
+      // Reset form when modal closes
+      setFormData({
+        rating: 5,
+        trip: "",
+        reviewTitle: "",
+        review: "",
+        photos: [],
+      });
+    }
+  }, [editingTestimonial, isOpen]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -141,7 +170,9 @@ export default function AddReviewModal({
         >
           {/* Header */}
           <div className="flex justify-between items-center px-5 py-3 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">Add New Review</h2>
+            <h2 className="text-lg font-bold text-gray-900">
+              {editingTestimonial ? "Edit Review" : "Add New Review"}
+            </h2>
             <button
               onClick={onClose}
               className="p-2 hover:bg-gray-100 rounded-full transition-colors"
@@ -216,14 +247,33 @@ export default function AddReviewModal({
                     setFormData({ ...formData, trip: e.target.value })
                   }
                   required
-                  className="w-full px-2.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent appearance-none bg-white pr-8 text-[10px]"
+                  disabled={!!editingTestimonial}
+                  className="w-full px-2.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent appearance-none bg-white pr-8 text-[10px] disabled:bg-gray-100 disabled:cursor-not-allowed"
                 >
                   <option value="">Select your trip</option>
-                  <option value="trip1">
-                    Fri, Nov 7 - Tue, Nov 10 | Trackside Bunk House, Blue Duplex
-                    D Cabin - D3, Polaris RZR 4-Seater
-                  </option>
-                  <option value="trip2">Another Trip Option</option>
+                  {bookings.map((booking) => {
+                    const checkIn = new Date(
+                      booking.checkInDate
+                    ).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    });
+                    const checkOut = new Date(
+                      booking.checkOutDate
+                    ).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    });
+
+                    return (
+                      <option key={booking.bookingId} value={booking.bookingId}>
+                        {checkIn} - {checkOut} | {booking.status} | Booking #
+                        {booking.bookingId}
+                      </option>
+                    );
+                  })}
                 </select>
                 <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                   <svg

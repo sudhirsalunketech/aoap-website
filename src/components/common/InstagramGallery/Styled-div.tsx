@@ -1,4 +1,5 @@
 import styles from "@/styles/scss/carousel.module.scss"; // MODULE IMPORT
+import instagramStyles from "./InstagramGallery.module.scss"; // Component-specific styles
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 import { FALLBACK_MEDIA } from "./fallback-media";
@@ -96,10 +97,12 @@ const StyledDiv: React.FC<StyledDivProps> = ({ media }) => {
   const totalSlideCount = slides.length * 2;
   const scrollAmount = `${slides.length * (100 / totalSlideCount)}%`;
   const totalContentWidth = `${totalSlideCount * 100}%`;
-  const animationDuration = `${slides.length * 100}s`;
+  const animationDuration = `${slides.length * 18}s`;
 
   return (
-    <div className="h-full w-full text-white font-sans flex flex-col relative">
+    <div
+      className={`h-full w-full text-white font-sans flex flex-col relative ${instagramStyles["instagram-gallery"]}`}
+    >
       <div className="w-full h-full rounded-3xl overflow-hidden">
         <div className={styles["carousel__infinite-scroller-container"]}>
           <div
