@@ -161,7 +161,7 @@ function NewsletterBox() {
             text="Submit"
             bgColor="#F7931E"
             textColor="#FFFFFF"
-            iconSrc="/Images/about-us-icons/button-bike.png"
+            iconSrc="/images/about-us-icons/button-bike.png"
             iconAlt="Bike"
             iconBackgroundColor="transparent"
             iconWrapperClassName="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center"
