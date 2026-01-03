@@ -2,17 +2,44 @@ import api from "./axios";
 import { getGuestIdFromToken } from "@/lib/utils";
 
 export type Booking = {
-  bookingId: string;
-  guestId: string;
+  bookingId: number;
   status: string;
   checkInDate: string;
   checkOutDate: string;
-  totalAmount: string;
   totalGuests: number;
-  specialRequests?: string;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
+  nights: number;
+  days: number;
+  isBalancePaid: boolean;
+  financials: {
+    subtotal: number;
+    taxAmount: number;
+    serviceFee: number;
+    discountAmount: number;
+    loyaltyPoints: number;
+    totalAmount: number;
+    paidAmount: number;
+    balanceDue: number;
+    currency: string;
+  };
+  rewardPointsEarned: number;
+  items: {
+    title: string;
+    imageUrl: string;
+    guestsCount: number;
+    nights: number;
+    days: number;
+    checkIn: string;
+    checkOut: string;
+    adultsCount: number;
+    childrenCount: number;
+    price: string;
+    quantity: number;
+  }[];
+};
+
+export type MyBookingsResponse = {
+  active: Booking[];
+  past: Booking[];
 };
 
 export type GetBookingsResponse = {

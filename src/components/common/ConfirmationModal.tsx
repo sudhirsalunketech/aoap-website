@@ -12,6 +12,7 @@ interface ConfirmationModalProps {
   message: string;
   confirmLabel?: string;
   cancelLabel?: string;
+  icon?: React.ReactNode;
 }
 
 export default function ConfirmationModal({
@@ -22,6 +23,7 @@ export default function ConfirmationModal({
   message,
   confirmLabel = "Delete",
   cancelLabel = "Cancel",
+  icon,
 }: ConfirmationModalProps) {
   if (!isOpen) return null;
 
@@ -42,6 +44,8 @@ export default function ConfirmationModal({
             isMobile={false}
             onClick={onConfirm}
             className={styles.ctaButtonOverride}
+            icon={icon}
+            iconBackgroundColor="white"
           />
         </div>
       </div>
