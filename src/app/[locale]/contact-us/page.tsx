@@ -40,12 +40,12 @@ const CONTACT_CARDS = [
     ],
   },
   {
-    icon: "/Images/contactus-page-images/collab-icon.png",
+    icon: "/images/contactus-page-images/collab-icon.png",
     label: "For Collaboration",
     lines: ["collaboration@aoappark.com"],
   },
   {
-    icon: "/Images/contactus-page-images/livechat-icon.png",
+    icon: "/images/contactus-page-images/livechat-icon.png",
     label: "Live Chat",
     lines: ["WhatsApp/Snapchat"],
   },
@@ -79,7 +79,7 @@ export default function ContactMidSection() {
   return (
     <>
       <HeroHeader
-        bgImage="/Images/contactus-page-images/contact-bg.png"
+        bgImage="/images/contactus-page-images/contact-bg.png"
         vectorText="Contact Us"
         heading="We’d Love to Hear From You"
         description="Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!"
@@ -259,7 +259,7 @@ export default function ContactMidSection() {
                 text="Submit"
                 bgColor="#E6A243"
                 textColor="#FFFFFF"
-                iconSrc="/Images/contactus-page-images/submit-button-arrow.png"
+                iconSrc="/images/contactus-page-images/submit-button-arrow.png"
                 iconAlt="Arrow Icon"
                 iconBackgroundColor="transparent"
                 iconWrapperClassName="w-[28px] h-[28px] rounded-full border border-white flex items-center justify-center"
@@ -278,7 +278,7 @@ export default function ContactMidSection() {
         <div className="flex justify-center w-full">
           <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow">
             <Image
-              src="/Images/contactus-page-images/contact-map.png"
+              src="/images/contactus-page-images/contact-map.png"
               alt="Big Map"
               width={1200}
               height={480}

@@ -8,7 +8,7 @@ export default function AOAPHero() {
   return (
     <>
       <HeroHeader
-        bgImage="/Images/contactus-page-images/about-back.png"
+        bgImage="/images/contactus-page-images/about-back.png"
         vectorText="About Us"
         heading="Where Adventure Meets Unforgettable Experiences"
         description="More than just a destination! We are a community built for thrill-seekers, nature lovers, and families looking for the perfect outdoor escape. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
@@ -19,7 +19,7 @@ export default function AOAPHero() {
           className="absolute inset-0 w-full bg-no-repeat bg-center"
           style={{
             backgroundImage:
-              "url('/Images/contactus-page-images/about-back.png')",
+              "url('/images/contactus-page-images/about-back.png')",
             backgroundSize: "100% auto",
             backgroundPosition: "center 50px",
           }}
@@ -31,7 +31,7 @@ export default function AOAPHero() {
           className="absolute top-0 left-0 w-full h-[350px] bg-no-repeat bg-center z-[2]"
           style={{
             backgroundImage:
-              "url('/Images/contactus-page-images/clouds-background.png')",
+              "url('/images/contactus-page-images/clouds-background.png')",
             backgroundSize: "cover",
           }}
         />
@@ -82,7 +82,7 @@ export default function AOAPHero() {
 
         <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 z-20 rounded-[16px] overflow-hidden shadow-[0_40px_80px_rgba(0,0,0,0.35)]">
           <Image
-            src="/Images/contactus-page-images/race-in-bg.png"
+            src="/images/contactus-page-images/race-in-bg.png"
             alt="Off-road racing action"
             width={480}
             height={290}
@@ -105,7 +105,7 @@ grid grid-cols-5 gap-16 px-20
             >
               <div className="flex flex-col items-center">
                 <Image
-                  src="/Images/about-us-icons/unparalleled-outdoor-experiences.png"
+                  src="/images/about-us-icons/unparalleled-outdoor-experiences.png"
                   alt="Outdoor Experiences"
                   width={50}
                   height={50}
@@ -121,7 +121,7 @@ grid grid-cols-5 gap-16 px-20
 
               <div className="flex flex-col items-center">
                 <Image
-                  src="/Images/about-us-icons/luxury-meets-nature.png"
+                  src="/images/about-us-icons/luxury-meets-nature.png"
                   alt="Luxury Meets Nature"
                   width={50}
                   height={50}
@@ -136,7 +136,7 @@ grid grid-cols-5 gap-16 px-20
 
               <div className="flex flex-col items-center">
                 <Image
-                  src="/Images/about-us-icons/community-of-adventurers.png"
+                  src="/images/about-us-icons/community-of-adventurers.png"
                   alt="Community"
                   width={50}
                   height={50}
@@ -151,7 +151,7 @@ grid grid-cols-5 gap-16 px-20
 
               <div className="flex flex-col items-center">
                 <Image
-                  src="/Images/about-us-icons/something-for-everyone.png"
+                  src="/images/about-us-icons/something-for-everyone.png"
                   alt="Something For Everyone"
                   width={50}
                   height={50}
@@ -167,7 +167,7 @@ grid grid-cols-5 gap-16 px-20
 
               <div className="flex flex-col items-center">
                 <Image
-                  src="/Images/about-us-icons/rating 1.png"
+                  src="/images/about-us-icons/rating 1.png"
                   alt="5 Star Service"
                   width={50}
                   height={50}
@@ -187,7 +187,7 @@ grid grid-cols-5 gap-16 px-20
 
       <div className="mx-auto mt-32 max-w-[1100px] rounded-[28px] overflow-hidden">
         <Image
-          src="/Images/about-us-icons/top-border.png"
+          src="/images/about-us-icons/top-border.png"
           alt="Top Border"
           width={1100}
           height={32}
@@ -199,7 +199,7 @@ grid grid-cols-5 gap-16 px-20
           <div className="ml-28 flex w-full items-center gap-8">
             {/* LEFT IMAGE */}
             <Image
-              src="/Images/about-us-icons/room.png"
+              src="/images/about-us-icons/room.png"
               alt="Cabin Room"
               width={320}
               height={210}
@@ -244,7 +244,7 @@ grid grid-cols-5 gap-16 px-20
         </div>
 
         <Image
-          src="/Images/about-us-icons/bottom-border.png"
+          src="/images/about-us-icons/bottom-border.png"
           alt="Bottom Border"
           width={1100}
           height={32}

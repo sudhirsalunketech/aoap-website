@@ -13,7 +13,7 @@ export default function Hero({ className = "" }: { className?: string }) {
     >
       {/* BACKGROUND */}
       <div
-        className="absolute inset-0 bg-[url('/Images/contactus-page-images/contact-bg.png')] bg-cover bg-center bg-no-repeat brightness-[1.15]"
+        className="absolute inset-0 bg-[url('/images/contactus-page-images/contact-bg.png')] bg-cover bg-center bg-no-repeat brightness-[1.15]"
         aria-hidden
       >
         <div className="absolute inset-0 bg-black/30" />
@@ -21,7 +21,7 @@ export default function Hero({ className = "" }: { className?: string }) {
 
       <div className="absolute left-1/2 -translate-x-1/2 bottom-[-110px] w-[92%] max-w-[900px] z-10">
         <Image
-          src="/Images/contactus-page-images/top-grunge-border.png"
+          src="/images/contactus-page-images/top-grunge-border.png"
           alt="top border"
           width={1600}
           height={40}
@@ -31,7 +31,7 @@ export default function Hero({ className = "" }: { className?: string }) {
         <div className="bg-[#2E4A38] w-full text-center py-10 px-6 relative">
           <div className="relative w-fit mx-auto mb-3">
             <Image
-              src="/Images/contactus-page-images/Vector-bg.png"
+              src="/images/contactus-page-images/Vector-bg.png"
               alt="Brush"
               width={660}
               height={120}
@@ -58,7 +58,7 @@ export default function Hero({ className = "" }: { className?: string }) {
         </div>
 
         <Image
-          src="/Images/contactus-page-images/grunge-border-bottom.png"
+          src="/images/contactus-page-images/grunge-border-bottom.png"
           alt="bottom border"
           width={1600}
           height={45}

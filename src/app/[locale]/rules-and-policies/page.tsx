@@ -138,7 +138,7 @@ export default function Policies() {
     <div className="w-full bg-white">
       {/* ✅ HERO HEADER WITH RULES BG */}
       <HeroHeader
-        bgImage="/Images/rules-and-policies-images/rules-and-policies-bg.png"
+        bgImage="/images/rules-and-policies-images/rules-and-policies-bg.png"
         vectorText="Rules & Policies"
         heading="Guidelines for a Safe & Enjoyable Experience"
         description="Please review our rules and policies carefully to ensure a smooth, safe, and enjoyable stay at AOAP."
