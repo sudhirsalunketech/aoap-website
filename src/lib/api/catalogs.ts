@@ -170,8 +170,19 @@ export type CreateCheckoutSessionPayload = {
   cancelUrl: string;
 };
 
-export const createCheckoutSession = (
+export type CreateCheckoutSessionResponse = {
+  checkoutUrl: string;
+  sessionId: string;
+  cartId: string;
+};
+
+export const createCheckoutSession = async (
   payload: CreateCheckoutSessionPayload
-) => {
-  return axiosAPI.post("/api/payment/create-checkout-session", payload);
+): Promise<CreateCheckoutSessionResponse> => {
+  const response = await axiosAPI.post<CreateCheckoutSessionResponse>(
+    "/api/payment/create-checkout-session",
+    payload
+  );
+  // Axios interceptor unwraps response.data, so response is already CreateCheckoutSessionResponse
+  return response as unknown as CreateCheckoutSessionResponse;
 };

@@ -170,10 +170,9 @@ const PaymentDetails: React.FC<{
       const response = await createCheckoutSession(payload);
       console.log("✅ Checkout session created successfully:", response);
 
-      // If response contains a redirect URL, navigate to it
-      // Otherwise, handle the response as needed
-      if (response && typeof response === "object" && "url" in response) {
-        window.location.href = (response as { url: string }).url;
+      // Redirect to checkout URL from the response
+      if (response?.checkoutUrl) {
+        window.location.href = response.checkoutUrl;
       }
     } catch (error) {
       console.error("❌ Error creating checkout session:", error);
