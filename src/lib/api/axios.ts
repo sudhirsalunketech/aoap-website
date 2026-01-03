@@ -1,8 +1,7 @@
 import axios from "axios";
 
 const axiosAPI = axios.create({
-  baseURL:
-    process.env.NEXT_PUBLIC_API_BASE_URL + "/api" || "http://localhost:9292",
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9292",
   timeout: 10000, // 10s timeout
 });
 

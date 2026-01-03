@@ -169,16 +169,29 @@ const PaymentDetails: React.FC<{
 
       const response = await createCheckoutSession(payload);
       console.log("✅ Checkout session created successfully:", response);
+      console.log("🔍 Response type:", typeof response);
+      console.log("🔍 Response keys:", Object.keys(response || {}));
+      console.log("🔍 Response checkoutUrl:", response?.checkoutUrl);
+      console.log(
+        "🔍 Response.checkoutUrl exists?",
+        "checkoutUrl" in (response || {})
+      );
 
       // Redirect to checkout URL from the response
       if (response?.checkoutUrl) {
-        window.location.href = response.checkoutUrl;
+        console.log("🔄 Redirecting to:", response.checkoutUrl);
+        // Use replace instead of href to avoid back button issues
+        // Don't set state after redirect as it won't execute
+        window.location.replace(response.checkoutUrl);
+        return; // Exit early to prevent state updates
+      } else {
+        console.error("❌ No checkoutUrl found in response:", response);
+        setIsProcessingPayment(false);
       }
     } catch (error) {
       console.error("❌ Error creating checkout session:", error);
-      // TODO: Show error message to user
-    } finally {
       setIsProcessingPayment(false);
+      // TODO: Show error message to user
     }
   };
 
