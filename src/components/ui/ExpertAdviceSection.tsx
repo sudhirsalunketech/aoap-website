@@ -2,163 +2,212 @@
 
 import Image from "next/image";
 import styles from "./styles/ExpertAdviceSection.module.scss";
+import CTAButton from "../common/CTAButton";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+
+// Data moved outside to prevent re-creation on every render
+const HELP_CARDS = [
+  {
+    title: "Sponsor an event at AOAP",
+    linkText: "Get in Touch",
+    icon: "/icons/get-in-touch.svg",
+  },
+  {
+    title: "Download and fill the online Waiver form ",
+    linkText: "Sign Now",
+    icon: "/icons/sign-now.svg",
+  },
+  {
+    title: "Online Payments and Discounts",
+    linkText: "Make a Payment",
+    icon: "/icons/make-payment.svg",
+  },
+  {
+    title: "Work with us - Careers at AOAP",
+    linkText: "Join us",
+    icon: "/icons/join-us.svg",
+  },
+];
 
 export default function ExpertAdviceSection() {
-  return (
-    <section className="relative py-24 overflow-hidden bg-[#f9f4ee]">
-      {/* Background gradient and fade effect */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#f6eee6] via-[#f9f4ee] to-[#fff] opacity-90 pointer-events-none" />
+  const params = useParams();
+  const locale = params?.locale || "en";
 
-      <div className="relative max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between px-6 gap-8">
-        {/* Left Panel - Form Section */}
+  return (
+    <section>
+      {/* Top Background Section */}
+      <div
+        className="relative overflow-hidden py-10 lg:py-30 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/call-to-action-bg.png')" }}
+      >
         <div
-          className="text-white rounded-xl p-10 w-full lg:w-2/3 relative overflow-hidden shadow-lg"
-          style={{
-            backgroundImage: "url('/images/image.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
+          className="relative w-[90%] mx-auto flex flex-col justify-center py-10 md:py-0 items-center md:h-[380px] bg-cover bg-center bg-multiply"
+          style={{ backgroundImage: "url('/images/image.png')" }}
         >
-          {/* Polka dot pattern overlay */}
           <div className={styles.polkaDotPattern} />
 
-          <div className="relative z-10">
-            <h2 className="text-3xl font-semibold mb-2 flex items-center gap-3">
-              <span role="img" aria-label="headphones">
-                🎧
-              </span>{" "}
-              Not sure where to start?
-            </h2>
-            <p className="text-base mb-6 opacity-90">
-              We have Expert Advice to Get you started
-            </p>
+          <div className="relative z-10 mx-auto px-10 flex flex-col md:flex-row gap-10 items-center">
+            <div className="text-white w-full lg:w-2/3 lg:flex-1 flex flex-col justify-center">
+              <h2 className="text-3xl font-semibold mb-2 flex items-center gap-3">
+                <Image
+                  src="/images/customer-support.gif"
+                  alt=""
+                  width={40}
+                  height={40}
+                />
+                Not sure where to start?
+              </h2>
+              <p className="text-base mb-6 opacity-90">
+                We have Expert Advice to Get you started
+              </p>
 
-            <form className="space-y-4">
-              <div className="flex items-center gap-3 text-[#333] bg-white rounded-md p-2">
-                <span className="text-sm shrink-0">We are a group of</span>
-                <select className="flex-1 rounded-md border-none outline-none bg-transparent text-sm">
-                  <option value="">Select</option>
-                  <option value="2">2</option>
-                  <option value="4">4</option>
-                  <option value="6">6</option>
-                </select>
-                <span className="text-sm">people. This trip is more of a</span>
-                <select className="flex-1 rounded-md border-none outline-none bg-transparent text-sm">
-                  <option value="">Select</option>
-                  <option value="Adventure">Adventure</option>
-                  <option value="Family">Family</option>
-                  <option value="Relaxation">Relaxation</option>
-                </select>
-              </div>
+              <form className="space-y-5 bg-[#82614D] p-5 rounded-md">
+                <div className="flex items-center gap-3 text-white text-sm flex-wrap">
+                  <span className="shrink-0">We are a group of</span>
+                  <SelectBox options={["2", "4", "6"]} minWidth="80px" />
+                  <span>people. This trip is more of a</span>
+                  <SelectBox
+                    options={["Adventure", "Family", "Relaxation"]}
+                    minWidth="100px"
+                  />
+                </div>
 
-              <div className="flex items-center gap-3 text-[#333] bg-white rounded-md p-2">
-                <span className="text-sm shrink-0">
-                  When it comes to Side-by-Sides (SxS), we&apos;re
-                </span>
-                <select className="flex-1 rounded-md border-none outline-none bg-transparent text-sm">
-                  <option value="">Select</option>
-                  <option value="Newbies">Newbies</option>
-                  <option value="Intermediate">Intermediate</option>
-                  <option value="Pros">Pros</option>
-                </select>
-              </div>
+                <div className="flex items-center gap-3 text-white text-sm flex-wrap">
+                  <span className="shrink-0">
+                    When it comes to Side-by-Sides (SxS), we&apos;re
+                  </span>
+                  <SelectBox
+                    options={["Newbies", "Intermediate", "Pros"]}
+                    minWidth="100px"
+                  />
+                </div>
 
-              <div className="flex items-center gap-3 text-[#333] bg-white rounded-md p-2">
-                <span className="text-sm shrink-0">
-                  What matters most to us is
-                </span>
-                <select className="flex-1 rounded-md border-none outline-none bg-transparent text-sm">
-                  <option value="">Select</option>
-                  <option value="Safety">Safety</option>
-                  <option value="Thrill">Thrill</option>
-                  <option value="Comfort">Comfort</option>
-                </select>
-              </div>
+                <div className="flex items-center gap-3 text-white text-sm flex-wrap">
+                  <span className="shrink-0">What matters most to us is</span>
+                  <SelectBox
+                    options={["Safety", "Thrill", "Comfort"]}
+                    minWidth="100px"
+                  />
+                </div>
+              </form>
 
               <div className="flex items-center gap-3 mt-8">
-                <button
-                  type="button"
-                  className="flex items-center gap-3 bg-white text-[#333] font-medium rounded-full px-5 py-2 shadow-md hover:bg-[#f4ede4] transition"
-                >
-                  <span>Book your Call</span>
-                  <span role="img" aria-label="emoji">
-                    📞
-                  </span>
-                </button>
-                <p className="text-sm italic">We will call you!</p>
+                <CTAButton
+                  text="Get in Touch"
+                  isMobile={false}
+                  bgColor="#FFFFFF"
+                  textColor="#000000"
+                  iconBackgroundColor="transparent"
+                  iconWrapperClassName="border border-[var(--brand-orange)]"
+                />
+                <p className="text-white text-sm">We will call you!</p>
               </div>
-            </form>
-          </div>
-        </div>
+            </div>
 
-        {/* Right Side Image */}
-        <div className="w-full lg:w-1/2">
-          <div className="rounded-2xl overflow-hidden shadow-md">
-            <div className="w-full h-[500px] bg-gradient-to-br from-[#b19175] to-[#8b6f4f] rounded-2xl flex items-center justify-center">
-              <span className="text-white text-lg opacity-70">
-                Image Placeholder
-              </span>
+            <div className="flex items-center overflow-hidden rounded-[10px]">
+              <Image
+                src="/images/call-to-action.png"
+                alt="Call to action"
+                width={400}
+                height={900}
+                className="w-full h-auto lg:!h-[450px] object-cover"
+              />
             </div>
           </div>
         </div>
       </div>
 
       {/* Help Center Section */}
-      <div className="relative mt-24 max-w-[1100px] mx-auto text-center px-4">
-        <h3 className="text-2xl font-semibold text-gray-700 mb-8">
-          Help Center
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <HelpCard title="Sponsor an event at AOAP" linkText="Get in Touch" />
-          <HelpCard
-            title="Download and fill the online Waiver form"
-            linkText="Sign Now"
-          />
-          <HelpCard
-            title="Online Payments and Discounts"
-            linkText="Make a Payment"
-          />
-          <HelpCard title="Work with us – Careers at AOAP" linkText="Join us" />
+      <div className="relative py-10 flex flex-col justify-center px-10 max-w-[1000px] mx-auto text-center">
+        <div className="mb-14">
+          <h3 className="text-2xl font-semibold text-gray-700">Help Center</h3>
         </div>
-        <button className="flex items-center gap-3 bg-[#F7A840] text-white rounded-full px-6 py-2 text-sm mx-auto shadow-md">
-          <span>View All FAQs</span>
-          <span role="img" aria-label="emoji">
-            🚗
-          </span>
-        </button>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-15 mb-8">
+          {HELP_CARDS.map((card, index) => (
+            <HelpCard key={index} {...card} />
+          ))}
+        </div>
+
+        <Link href={`/${locale}/faqs`} className="w-fit mx-auto">
+          <CTAButton text="View all FAQs" isMobile={false} />
+        </Link>
       </div>
     </section>
   );
 }
 
-function HelpCard({ title, linkText }: { title: string; linkText: string }) {
+// Sub-component for Cleaner Select Inputs
+function SelectBox({
+  options,
+  minWidth,
+}: {
+  options: string[];
+  minWidth: string;
+}) {
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6 text-center border border-gray-100 hover:shadow-md transition">
-      <div className="flex justify-center mb-3">
-        <div className="bg-gray-200 rounded-lg p-3">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-6 h-6 text-gray-700"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 002-2V7H3v12a2 2 0 002 2z"
-            />
-          </svg>
-        </div>
+    <select
+      className="border-b border-white bg-transparent text-white outline-none cursor-pointer"
+      style={{ minWidth }}
+      defaultValue=""
+    >
+      <option value="" disabled hidden />
+      {options.map((opt) => (
+        <option key={opt} value={opt} className="text-[#333]">
+          {opt}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function HelpCard({
+  title,
+  linkText,
+  icon,
+}: {
+  title: string;
+  linkText: string;
+  icon: string;
+}) {
+  return (
+    <div className="relative bg-white rounded-lg shadow-sm px-4 py-2 pt-10 text-left border border-gray-100 hover:shadow-md transition flex flex-col justify-between">
+      <div className="absolute -top-4 -left-5 bg-[#4A4441] rounded-t-sm rounded-bl-sm p-2 flex items-center justify-center shadow-sm">
+        <Image
+          src={icon}
+          alt="icon"
+          width={32}
+          height={32}
+          className="object-contain"
+        />
       </div>
-      <h4 className="text-sm font-medium text-gray-800 mb-2">{title}</h4>
+
+      <div className="mt-2">
+        <h4 className="text-md text-[#2D3F33] leading-tight mb-4">{title}</h4>
+      </div>
+
       <a
         href="#"
-        className="text-[#2a7c6f] font-semibold text-sm hover:underline"
+        className="text-[#2D3F33] mt-2 font-bold text-sm flex items-center gap-2 group"
       >
-        {linkText}
+        <span className="underline underline-offset-2 group-hover:text-opacity-80 transition-all">
+          {linkText}
+        </span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={2}
+          stroke="currentColor"
+          className="w-5 h-5 border rounded-full p-1 border-black shrink-0"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+          />
+        </svg>
       </a>
     </div>
   );
