@@ -1022,6 +1022,11 @@ a {
   font-size: 1.125rem;
 }
 
+// Utility class for font-size 0.9rem
+.text-0\.9 {
+  font-size: 0.9rem;
+}
+
 // Utility class for search results text style
 .text-search-results {
   color: #000;
@@ -1185,6 +1190,15 @@ a {
   font-size: 1.125rem;
   font-style: normal;
   font-weight: 600;
+  line-height: normal;
+}
+
+.filter-section-title-small {
+  color: #000;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
   line-height: normal;
 }
 
@@ -1729,4 +1743,13 @@ a {
   span {
     font-weight: $font-weight-semibold;
   }
+}
+
+.agreement-label {
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: 1.125rem; /* 150% */
 }

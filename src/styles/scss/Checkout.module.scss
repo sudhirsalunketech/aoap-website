@@ -214,6 +214,13 @@
   padding: 5px;
   padding-left: 10px;
   background-color: #fff5ea;
+  color: #585c60;
+  font-family: $font-poppins;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
 }
 /* --- Card and Sections --- */
 
@@ -716,8 +723,10 @@
 }
 
 .saveButton {
+  min-width: 20rem;
+  width: auto;
   margin-top: 25px;
-  padding: 12px 20px;
+  padding: 16px 20px;
   background-color: var(--primary-orange);
   color: white;
   border: none;
@@ -728,6 +737,7 @@
   width: fit-content;
   display: flex;
   align-items: center;
+  justify-content: center;
   transition: background-color 0.2s;
 
   &:hover {
@@ -1239,6 +1249,11 @@
   border: none;
 }
 
+.amenitiesTabSingle {
+  flex: 0 1 auto;
+  width: auto;
+}
+
 .amenitiesTabActive {
   background: $white;
   box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
@@ -1542,4 +1557,17 @@
   color: $brand-orange;
   text-decoration: underline;
   font-weight: $font-weight-medium;
+}
+
+.signUpLinkButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: $brand-orange;
+  text-decoration: underline;
+  font-weight: $font-weight-medium;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }

@@ -18,6 +18,8 @@ import {
   PrivateBathroomIcon,
 } from "@/components/icons/amenities";
 import styles from "@/styles/scss/Checkout.module.scss";
+import { useAppSelector } from "@/store/hooks";
+import { selectCartItems } from "@/store/features/cartSlice";
 
 // Type for icon components
 type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
@@ -40,8 +42,17 @@ const amenityIconMap: Record<string, IconComponent> = {
 };
 
 const Amenities: React.FC = () => {
+  const cartItems = useAppSelector(selectCartItems);
   const [activeTab, setActiveTab] = useState(0);
+
+  // Use cart items if available, otherwise fall back to static data
+  const itemsToDisplay = cartItems.length > 0 ? cartItems : [];
   const activeCabin = amenitiesData[activeTab] || amenitiesData[0];
+
+  // Don't render if there are no cart items
+  if (itemsToDisplay.length === 0) {
+    return null;
+  }
 
   return (
     <>
@@ -51,18 +62,26 @@ const Amenities: React.FC = () => {
         <span>Amenities at your Cabins</span>
       </div>
 
-      <div className={styles.amenitiesTabsContainer}>
-        {amenitiesData.map((cabin, index) => (
-          <button
-            key={index}
-            className={`${styles.amenitiesTab} ${
-              index === activeTab ? styles.amenitiesTabActive : ""
-            }`}
-            onClick={() => setActiveTab(index)}
-          >
-            {cabin.cabinName}
-          </button>
-        ))}
+      <div
+        className={`${styles.amenitiesTabsContainer} ${
+          itemsToDisplay.length === 1 ? styles.amenitiesTabsContainerSingle : ""
+        }`}
+      >
+        {itemsToDisplay.map((item, index) => {
+          const productName = (item.productName as string) || "";
+          const cartItemId = (item.cartItemId as string) || `item-${index}`;
+          return (
+            <button
+              key={cartItemId}
+              className={`${styles.amenitiesTab} ${
+                index === activeTab ? styles.amenitiesTabActive : ""
+              } ${itemsToDisplay.length === 1 ? styles.amenitiesTabSingle : ""}`}
+              onClick={() => setActiveTab(index)}
+            >
+              {productName}
+            </button>
+          );
+        })}
       </div>
 
       <div className={styles.amenitiesCategoriesContainer}>

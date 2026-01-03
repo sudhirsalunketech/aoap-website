@@ -311,6 +311,45 @@ export const selectCartTotalCapacity = (state: { cart: CartState }) => {
     return sum + capacity;
   }, 0);
 };
+
+// Get checkIn date from first cart item
+export const selectCartCheckIn = (state: {
+  cart: CartState;
+}): string | null => {
+  const items = selectCartItems(state);
+  if (items.length === 0) return null;
+  const firstItem = items[0];
+  return (firstItem.startDate as string) || null;
+};
+
+// Get checkOut date from first cart item
+export const selectCartCheckOut = (state: {
+  cart: CartState;
+}): string | null => {
+  const items = selectCartItems(state);
+  if (items.length === 0) return null;
+  const firstItem = items[0];
+  return (firstItem.endDate as string) || null;
+};
+
+// Calculate nights from cart items' dates
+export const selectCartNights = (state: { cart: CartState }): number => {
+  const checkIn = selectCartCheckIn(state);
+  const checkOut = selectCartCheckOut(state);
+
+  if (!checkIn || !checkOut) return 0;
+
+  try {
+    const checkInDate = new Date(checkIn);
+    const checkOutDate = new Date(checkOut);
+    const diffTime = Math.abs(checkOutDate.getTime() - checkInDate.getTime());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+  } catch {
+    return 0;
+  }
+};
+
 export const selectCartLoading = (state: { cart: CartState }) =>
   state.cart.loading;
 export const selectCartError = (state: { cart: CartState }) => state.cart.error;

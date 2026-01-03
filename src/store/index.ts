@@ -3,12 +3,14 @@ import { configureStore } from "@reduxjs/toolkit";
 import counterReducer from "./features/counter/counterSlice";
 import authReducer from "./features/authSlice";
 import cartReducer from "./features/cartSlice";
+import guestReducer from "./features/guestSlice";
 
 export const store = configureStore({
   reducer: {
     counter: counterReducer,
     auth: authReducer,
     cart: cartReducer,
+    guest: guestReducer,
   },
   devTools: process.env.NODE_ENV !== "production",
 });

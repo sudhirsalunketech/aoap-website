@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useState } from "react";
 import { Range, getTrackBackground } from "react-range";
+import Checkbox from "./form-fields/Checkbox";
 
 type FiltersPopupProps = {
   children: React.ReactNode;
@@ -42,6 +43,12 @@ const AMENITIES = [
   { id: "king-size-bed", label: "King Size Bed", icon: "/icons/bed.svg" },
 ];
 
+const CABIN_VIEWS = [
+  { id: "track-side", label: "Track Side" },
+  { id: "lake-view", label: "Lake View" },
+  { id: "trail-view", label: "Trail View" },
+];
+
 const MIN_PRICE = 0;
 const MAX_PRICE = 10000;
 const STEP = 100;
@@ -54,7 +61,11 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
   const [beds, setBeds] = useState<number | null>(null);
   const [bathrooms, setBathrooms] = useState<number | null>(null);
   const [amenities, setAmenities] = useState<string[]>([]);
+  const [cabinViews, setCabinViews] = useState<string[]>([]);
   const [isApplyHovered, setIsApplyHovered] = useState(false);
+  const [stepFreeAccess, setStepFreeAccess] = useState(false);
+  const [disabilityParking, setDisabilityParking] = useState(false);
+  const [wideEntrance, setWideEntrance] = useState(false);
 
   const handleStayTypeToggle = (type: string) => {
     setStayTypes((prev) =>
@@ -68,6 +79,30 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
         ? prev.filter((a) => a !== amenityId)
         : [...prev, amenityId]
     );
+  };
+
+  const handleCabinViewToggle = (viewId: string) => {
+    setCabinViews((prev) =>
+      prev.includes(viewId)
+        ? prev.filter((a) => a !== viewId)
+        : [...prev, viewId]
+    );
+  };
+
+  const handleAccessibilityToggle = (
+    feature: "stepFreeAccess" | "disabilityParking" | "wideEntrance"
+  ) => {
+    switch (feature) {
+      case "stepFreeAccess":
+        setStepFreeAccess((prev) => !prev);
+        break;
+      case "disabilityParking":
+        setDisabilityParking((prev) => !prev);
+        break;
+      case "wideEntrance":
+        setWideEntrance((prev) => !prev);
+        break;
+    }
   };
 
   const handleCounterChange = (
@@ -101,6 +136,9 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
     setBeds(null);
     setBathrooms(null);
     setAmenities([]);
+    setStepFreeAccess(false);
+    setDisabilityParking(false);
+    setWideEntrance(false);
   };
 
   const handleApply = () => {
@@ -333,7 +371,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
             {/* Amenities */}
             <div>
               <h3 className="filter-section-title">Amenities</h3>
-              <div className="flex flex-wrap gap-1.5 mt-1.5">
+              <div className="flex flex-wrap gap-1.5 mt-2.5">
                 {AMENITIES.map((amenity) => {
                   const isSelected = amenities.includes(amenity.id);
                   return (
@@ -360,6 +398,61 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                     </button>
                   );
                 })}
+              </div>
+              <hr className="popup-hr my-6" />
+            </div>
+
+            <div>
+              <h3 className="filter-section-title">Cabin Viiew</h3>
+              <div className="flex flex-wrap gap-1.5 mt-2.5">
+                {CABIN_VIEWS.map((view) => {
+                  const isSelected = cabinViews.includes(view.id);
+                  return (
+                    <button
+                      key={view.id}
+                      type="button"
+                      onClick={() => handleCabinViewToggle(view.id)}
+                      className={cn(
+                        "filter-pill filter-pill-with-icon",
+                        isSelected
+                          ? "filter-pill-selected"
+                          : "filter-pill-unselected"
+                      )}
+                    >
+                      <span>{view.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <hr className="popup-hr my-6" />
+            </div>
+
+            <div>
+              <h3 className="filter-section-title-small">
+                Accessibility Features
+              </h3>
+              <p className="mt-2 text-0.9">Guest Entrance and Parking</p>
+              <div className="mt-2.5 flex flex-col gap-2">
+                <Checkbox
+                  checked={stepFreeAccess}
+                  onChange={() => handleAccessibilityToggle("stepFreeAccess")}
+                  label="Step-free access"
+                  labelClassName="agreement-label"
+                />
+                <Checkbox
+                  checked={disabilityParking}
+                  onChange={() =>
+                    handleAccessibilityToggle("disabilityParking")
+                  }
+                  label="Disability parking spot"
+                  labelClassName="agreement-label"
+                />
+                <Checkbox
+                  checked={wideEntrance}
+                  onChange={() => handleAccessibilityToggle("wideEntrance")}
+                  label="Guest entrance wider than 32 inches(81 cm)"
+                  labelClassName="agreement-label"
+                />
               </div>
             </div>
           </div>

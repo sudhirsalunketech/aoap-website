@@ -3,6 +3,7 @@
 import InputField from "@/components/common/InputField";
 import ToggleOption from "@/components/common/ToggleOption";
 import Checkbox from "@/components/common/form-fields/Checkbox";
+import SignUpPopup from "@/components/common/SignUpPopup";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
 import React, { useState } from "react";
@@ -13,13 +14,21 @@ import {
 import line from "../../../public/images/svg/line.svg";
 
 // 1. Import RHF and Zod dependencies
-import CTAButton from "@/components/common/CTAButton";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, UseFormRegister, FieldErrors } from "react-hook-form";
 import { z } from "zod";
-import { useAppSelector } from "@/store/hooks";
+import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import { selectCartId, selectCartTotalPrice } from "@/store/features/cartSlice";
-import { saveGuestDetails } from "@/lib/api/catalogs";
+import {
+  setGuestDetails,
+  setGuestRequestPayload,
+  setGuestLoading,
+  setGuestError,
+  type GuestDetails,
+} from "@/store/features/guestSlice";
+import { saveGuestDetails, createCheckoutSession } from "@/lib/api/catalogs";
+import { generateSessionToken, getBaseUrl } from "@/lib/utils";
+import { useLocale } from "next-intl";
 
 // Define schema inline
 const MIN_AGE = 18;
@@ -116,6 +125,8 @@ const PhoneField: React.FC<{
 const PaymentDetails: React.FC<{
   totalPrice: number;
 }> = ({ totalPrice }) => {
+  const cartId = useAppSelector(selectCartId);
+  const locale = useLocale();
   const [paymentOption, setPaymentOption] = useState<
     "full" | "deposit" | "custom"
   >("full");
@@ -124,10 +135,53 @@ const PaymentDetails: React.FC<{
   const [promoCode, setPromoCode] = useState("");
   const [agreeToTerms, setAgreeToTerms] = useState(true);
   const [emailUpdates, setEmailUpdates] = useState(true);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
   const depositAmount = 5000;
   const loyaltyDiscount = 32;
   const loyaltyPoints = 3200;
+
+  const handlePayNow = async () => {
+    if (!cartId) {
+      console.error("Cart ID is not available");
+      return;
+    }
+
+    if (!agreeToTerms) {
+      // TODO: Show error message that user must agree to terms
+      return;
+    }
+
+    setIsProcessingPayment(true);
+
+    try {
+      const sessionToken = generateSessionToken();
+      const baseUrl = getBaseUrl();
+      const successUrl = `${baseUrl}/${locale}/booking-confirmation`;
+      const cancelUrl = baseUrl;
+
+      const payload = {
+        cartId,
+        sessionToken,
+        successUrl,
+        cancelUrl,
+      };
+
+      const response = await createCheckoutSession(payload);
+      console.log("✅ Checkout session created successfully:", response);
+
+      // If response contains a redirect URL, navigate to it
+      // Otherwise, handle the response as needed
+      if (response && typeof response === "object" && "url" in response) {
+        window.location.href = (response as { url: string }).url;
+      }
+    } catch (error) {
+      console.error("❌ Error creating checkout session:", error);
+      // TODO: Show error message to user
+    } finally {
+      setIsProcessingPayment(false);
+    }
+  };
 
   const formatPrice = (amount: number) => {
     return `$${amount.toLocaleString("en-US", {
@@ -281,20 +335,46 @@ const PaymentDetails: React.FC<{
 
       {/* Pay Now Button */}
       <div className="flex justify-center mt-6">
-        <CTAButton
-          text="Pay Now"
-          isMobile={false}
-          className={styles.saveButton}
-          icon={
-            <Image
-              src="/icons/arrow_forward.svg"
-              alt="arrow"
-              width={16}
-              height={16}
-              unoptimized
-            />
+        <button
+          type="button"
+          className="filter-apply-button w-64"
+          style={{
+            justifyContent: "center",
+            position: "relative",
+            opacity: !isProcessingPayment && agreeToTerms ? 1 : 0.6,
+            cursor:
+              !isProcessingPayment && agreeToTerms ? "pointer" : "not-allowed",
+          }}
+          onClick={
+            !isProcessingPayment && agreeToTerms
+              ? () => {
+                  handlePayNow().catch((error) => {
+                    console.error("Payment error:", error);
+                  });
+                }
+              : undefined
           }
-        />
+          disabled={isProcessingPayment || !agreeToTerms}
+        >
+          <span style={{ position: "relative", zIndex: 1 }}>
+            {isProcessingPayment ? "Processing..." : "Pay Now"}
+          </span>
+          {!isProcessingPayment && (
+            <div
+              className="filter-apply-button-icon"
+              style={{ position: "absolute", right: "0.75rem" }}
+            >
+              <Image
+                src="/icons/orange-circle-arrow.svg"
+                alt="Arrow in circle"
+                width={28}
+                height={28}
+                className="w-7 h-7"
+                unoptimized
+              />
+            </div>
+          )}
+        </button>
       </div>
     </div>
   );
@@ -304,6 +384,7 @@ const CheckoutForm: React.FC = () => {
   // Get cartId and totalPrice from Redux
   const cartId = useAppSelector(selectCartId);
   const totalPrice = useAppSelector(selectCartTotalPrice);
+  const dispatch = useAppDispatch();
 
   // Tab state
   const [activeTab, setActiveTab] = useState<"info" | "payment">("info");
@@ -353,6 +434,8 @@ const CheckoutForm: React.FC = () => {
     }
 
     setIsSubmitting(true);
+    dispatch(setGuestLoading(true));
+    dispatch(setGuestError(null));
 
     try {
       // Format phone number: combine countryCode + phone
@@ -366,7 +449,7 @@ const CheckoutForm: React.FC = () => {
       }
 
       // Map form data to API payload structure
-      const apiPayload = {
+      const apiPayload: GuestDetails & { cart_guest_info_id?: number } = {
         cartId: cartId,
         firstName: data.firstName,
         lastName: data.lastName,
@@ -385,18 +468,51 @@ const CheckoutForm: React.FC = () => {
         preferences: {
           newsletter: false,
         },
+        // cart_guest_info_id: 1, // Temporary field, will be removed later
       };
+
+      // Store request payload in redux (in case response doesn't have full details)
+      dispatch(setGuestRequestPayload(apiPayload));
 
       const response = await saveGuestDetails(apiPayload);
       console.log("✅ Guest details saved successfully:", response);
+
+      // Check if response has full guest details
+      const responseData = response as unknown as
+        | GuestDetails
+        | Record<string, unknown>;
+
+      // If response has all required fields, use it; otherwise keep the request payload
+      if (
+        responseData &&
+        typeof responseData === "object" &&
+        "firstName" in responseData &&
+        "lastName" in responseData &&
+        "email" in responseData
+      ) {
+        // Response has full details, store it
+        dispatch(setGuestDetails(responseData as GuestDetails));
+      } else {
+        // Response doesn't have full details, request payload is already stored
+        // Use request payload as guest details
+        dispatch(setGuestDetails(apiPayload));
+      }
+
+      dispatch(setGuestLoading(false));
 
       // Switch to Payment Details tab after successful submission
       setActiveTab("payment");
     } catch (error) {
       console.error("❌ Error saving guest details:", error);
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Failed to save guest details.";
+      dispatch(setGuestError(errorMessage));
       // TODO: Show error message to user
     } finally {
       setIsSubmitting(false);
+      dispatch(setGuestLoading(false));
     }
   };
 
@@ -605,9 +721,11 @@ const CheckoutForm: React.FC = () => {
 
                 <p className={styles.signUpText}>
                   Don&apos;t have an account?{" "}
-                  <a href="#" className={styles.signUpLink}>
-                    Sign Up
-                  </a>
+                  <SignUpPopup countryCodeOptions={countryCodeOptions}>
+                    <button type="button" className={styles.signUpLinkButton}>
+                      Sign Up
+                    </button>
+                  </SignUpPopup>
                 </p>
               </div>
             </div>
@@ -617,10 +735,8 @@ const CheckoutForm: React.FC = () => {
           {isGuest && (
             <form onSubmit={handleSubmit(onSubmit)}>
               {/* Personal Details Section */}
-              <div
-                className={`${styles.formSectionHeader} ${styles.heading} mb-4`}
-              >
-                Personal Details
+              <div className={`${styles.heading} mb-4`}>
+                PERSONAL INFORMATION
               </div>
               <div className={`${styles.formGrid} ${styles.cols3}`}>
                 {/* 1. Render all fields BEFORE phone */}
@@ -652,12 +768,8 @@ const CheckoutForm: React.FC = () => {
               </div>
 
               {/* Address Details Section */}
-              <div
-                className={`${styles.formSectionHeader} ${styles.heading} mb-4`}
-              >
-                Address Details
-              </div>
-              <div className={`${styles.formGrid} ${styles.cols2}`}>
+              <div className={`${styles.heading} mb-4`}>Mailing Address</div>
+              <div className={`${styles.formGrid} ${styles.cols2} mb-5`}>
                 {addressDetails.slice(0, 2).map((field) => (
                   <InputField
                     key={field.id}
@@ -668,7 +780,7 @@ const CheckoutForm: React.FC = () => {
                 ))}
               </div>
 
-              <div className={`${styles.formGrid} ${styles.cols3}`}>
+              <div className={`${styles.formGrid} ${styles.cols3} mb-4`}>
                 {addressDetails.slice(2).map((field) => (
                   <InputField
                     key={field.id}
@@ -681,29 +793,38 @@ const CheckoutForm: React.FC = () => {
 
               {/* Button is disabled if the form is invalid */}
               <div className="flex justify-center">
-                <CTAButton
-                  text={isSubmitting ? "Saving..." : "Save and Proceed"}
-                  isMobile={false}
-                  className={styles.saveButton}
+                <button
+                  type="button"
+                  className="filter-apply-button w-64"
                   style={{
+                    justifyContent: "center",
+                    position: "relative",
                     opacity: isValid && !isSubmitting ? 1 : 0.6,
                     cursor:
                       isValid && !isSubmitting ? "pointer" : "not-allowed",
                   }}
-                  // --- FUNCTIONAL PROPS ---
                   onClick={!isSubmitting ? handleSubmit(onSubmit) : undefined}
-                  icon={
-                    !isSubmitting && (
+                  disabled={!isValid || isSubmitting}
+                >
+                  <span style={{ position: "relative", zIndex: 1 }}>
+                    {isSubmitting ? "Saving..." : "Save and Proceed"}
+                  </span>
+                  {!isSubmitting && (
+                    <div
+                      className="filter-apply-button-icon"
+                      style={{ position: "absolute", right: "0.75rem" }}
+                    >
                       <Image
-                        src="/icons/arrow_forward.svg"
-                        alt="arrow"
-                        width={16}
-                        height={16}
+                        src="/icons/orange-circle-arrow.svg"
+                        alt="Arrow in circle"
+                        width={28}
+                        height={28}
+                        className="w-7 h-7"
                         unoptimized
                       />
-                    )
-                  }
-                />
+                    </div>
+                  )}
+                </button>
               </div>
             </form>
           )}

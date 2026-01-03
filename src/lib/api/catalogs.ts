@@ -160,5 +160,18 @@ export const updateCartItem = (payload: {
 };
 
 export const saveGuestDetails = (payload: object) => {
-  return axiosAPI.post("/api/guest/guest-info", payload);
+  return axiosAPI.post("/api/cart/guest-info", payload);
+};
+
+export type CreateCheckoutSessionPayload = {
+  cartId: string;
+  sessionToken: string;
+  successUrl: string;
+  cancelUrl: string;
+};
+
+export const createCheckoutSession = (
+  payload: CreateCheckoutSessionPayload
+) => {
+  return axiosAPI.post("/api/payment/create-checkout-session", payload);
 };

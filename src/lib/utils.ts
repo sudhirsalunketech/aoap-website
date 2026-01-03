@@ -140,3 +140,28 @@ export const getGuestIdFromToken = (): string => {
     return "";
   }
 };
+
+/**
+ * Generate a UUID v4 session token
+ * @returns A UUID v4 string
+ */
+export const generateSessionToken = (): string => {
+  // UUID v4 format: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+};
+
+/**
+ * Get the base URL (origin) dynamically from the current window location
+ * @returns The base URL (e.g., "http://localhost:3000" or "https://example.com")
+ */
+export const getBaseUrl = (): string => {
+  if (typeof window === "undefined") {
+    // Server-side fallback
+    return process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  }
+  return window.location.origin;
+};

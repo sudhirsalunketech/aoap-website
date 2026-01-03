@@ -1,8 +1,10 @@
 // /app/checkout/page.tsx
+"use client";
+
 import WhiteHeader from "@/components/common/WhiteHeader";
 import Footer from "@/components/common/checkout-footer/page";
 import Header from "@/components/common/checkout-header/page";
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect } from "react";
 import Amenities from "@/components/checkout/Amenities";
 import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
@@ -10,8 +12,35 @@ import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import styles from "../../../styles/scss/Checkout.module.scss";
 import BookingSummary from "@/components/common/BookingSummary";
+import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import {
+  selectCartData,
+  selectCartId,
+  fetchCartItemsThunk,
+} from "@/store/features/cartSlice";
+import { getFromLocalStorage } from "@/lib/utils";
+import { CART_ID } from "@/lib/constants/common";
 
-const CheckoutPage: React.FC = () => {
+const CheckoutPageContent: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const cartData = useAppSelector(selectCartData);
+  const cartId = useAppSelector(selectCartId);
+
+  // Hydrate cart from localStorage on mount if Redux doesn't have cart data
+  useEffect(() => {
+    // Check if Redux doesn't have cart data
+    if (!cartData) {
+      // Get cartId from localStorage
+      const localStorageCartId = getFromLocalStorage<string>(CART_ID);
+      // If we have a cartId (either from Redux selector or localStorage), fetch cart items
+      const idToUse = cartId || localStorageCartId;
+      if (idToUse) {
+        dispatch(fetchCartItemsThunk(idToUse));
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run on mount
+
   return (
     <>
       <div className={`min-h-screen bg-white`}>
@@ -34,7 +63,7 @@ const CheckoutPage: React.FC = () => {
             </div>
           </section>
           <section className={`${styles.rightSection} mt-12 ml-40 `}>
-            <BookingSummary nights={0} guestCount={0} showActions={false} />
+            <BookingSummary showActions={false} />
           </section>
         </main>
       </div>
@@ -47,4 +76,6 @@ const CheckoutPage: React.FC = () => {
   );
 };
 
-export default CheckoutPage;
+export default function CheckoutPage() {
+  return <CheckoutPageContent />;
+}

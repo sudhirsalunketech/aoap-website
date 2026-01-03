@@ -10,6 +10,10 @@ import {
   selectCartTotalPrice,
   selectCartLoading,
   selectCartId,
+  selectCartCheckIn,
+  selectCartCheckOut,
+  selectCartNights,
+  selectCartTotalCapacity,
   deleteCartItemThunk,
   updateCartItemThunk,
 } from "@/store/features/cartSlice";
@@ -23,8 +27,8 @@ import { Unit } from "@/lib/api/catalogs";
 type BookingSummaryProps = {
   checkIn?: string | null;
   checkOut?: string | null;
-  nights: number;
-  guestCount: number;
+  nights?: number; // Optional - will be calculated from cart if not provided
+  guestCount?: number; // Optional - will be calculated from cart if not provided
   onProceedToPayment?: () => void;
   listings?: Array<{
     id: number;
@@ -36,10 +40,10 @@ type BookingSummaryProps = {
 };
 
 export default function BookingSummary({
-  checkIn,
-  checkOut,
-  nights,
-  guestCount,
+  checkIn: checkInProp,
+  checkOut: checkOutProp,
+  nights: nightsProp,
+  guestCount: guestCountProp,
   onProceedToPayment,
   listings = [],
   showActions = true,
@@ -51,6 +55,19 @@ export default function BookingSummary({
   const totalPrice = useAppSelector(selectCartTotalPrice);
   const loading = useAppSelector(selectCartLoading);
   const cartId = useAppSelector(selectCartId);
+
+  // Get dates and counts from Redux if not provided as props
+  const cartCheckIn = useAppSelector(selectCartCheckIn);
+  const cartCheckOut = useAppSelector(selectCartCheckOut);
+  const cartNights = useAppSelector(selectCartNights);
+  const cartGuestCount = useAppSelector(selectCartTotalCapacity);
+
+  // Use props if provided, otherwise fall back to Redux values
+  const checkIn = checkInProp ?? cartCheckIn;
+  const checkOut = checkOutProp ?? cartCheckOut;
+  const nights = nightsProp ?? cartNights;
+  const guestCount = guestCountProp ?? cartGuestCount;
+
   const [skipRemainingGuests, setSkipRemainingGuests] = useState(false);
   const prevRemainingGuestsRef = useRef(0);
 
@@ -379,45 +396,49 @@ export default function BookingSummary({
           </div>
 
           {/* Proceed to Payment Button */}
-          <div className="flex justify-center mb-5">
-            <button
-              type="button"
-              onClick={handleProceedToPayment}
-              className="filter-apply-button w-full"
-              style={{ justifyContent: "center", position: "relative" }}
-            >
-              <span style={{ position: "relative", zIndex: 1 }}>
-                Proceed to Payment
-              </span>
-              <div
-                className="filter-apply-button-icon"
-                style={{ position: "absolute", right: "0.75rem" }}
+          {showActions && (
+            <div className="flex justify-center mb-5">
+              <button
+                type="button"
+                onClick={handleProceedToPayment}
+                className="filter-apply-button w-full"
+                style={{ justifyContent: "center", position: "relative" }}
               >
-                <Image
-                  src="/icons/orange-circle-arrow.svg"
-                  alt="Arrow in circle"
-                  width={28}
-                  height={28}
-                  className="w-7 h-7 ctIcon"
-                  unoptimized
-                />
-              </div>
-            </button>
-          </div>
+                <span style={{ position: "relative", zIndex: 1 }}>
+                  Proceed to Payment
+                </span>
+                <div
+                  className="filter-apply-button-icon"
+                  style={{ position: "absolute", right: "0.75rem" }}
+                >
+                  <Image
+                    src="/icons/orange-circle-arrow.svg"
+                    alt="Arrow in circle"
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 ctIcon"
+                    unoptimized
+                  />
+                </div>
+              </button>
+            </div>
+          )}
 
           {/* Share Cart */}
-          <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
-            <span className="share-cart-text">{t("shareCart")}</span>
-            <div className="share-icon-container">
-              <Image
-                src="/images/svg/share.svg"
-                alt="Share Cart"
-                width={18}
-                height={18}
-                className="w-4 h-4"
-              />
+          {showActions && (
+            <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
+              <span className="share-cart-text">{t("shareCart")}</span>
+              <div className="share-icon-container">
+                <Image
+                  src="/images/svg/share.svg"
+                  alt="Share Cart"
+                  width={18}
+                  height={18}
+                  className="w-4 h-4"
+                />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       )}
     </div>

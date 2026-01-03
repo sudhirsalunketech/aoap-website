@@ -8,13 +8,22 @@ import Footer from "@/components/ui/Footer";
 import styles from "./page.module.scss";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import { useState, Suspense } from "react";
+import { useAppSelector } from "@/store/hooks";
+import { selectGuestInfo } from "@/store/features/guestSlice";
 
 const BookingConfirmationContent = () => {
+  const guestInfo = useAppSelector(selectGuestInfo);
   const [earlyArrivalReq, setEarlyArrivalRequest] = useState(true);
   const [specialOccassionReq, setSpecialOccassionRequest] = useState(true);
   const [dietaryReq, setDietaryRequest] = useState(true);
   const isActive = true;
   const [allterms, checkAllTerms] = useState(true);
+
+  // Get guest name and email from Redux
+  const guestName = guestInfo
+    ? `${guestInfo.firstName} ${guestInfo.lastName}`.trim()
+    : "Guest";
+  const guestEmail = guestInfo?.email || "";
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
       <WhiteHeader showNavigationSearch={false} />
@@ -28,12 +37,12 @@ const BookingConfirmationContent = () => {
               <p className={styles.bookingDescription}>
                 Thank you
                 <span className={`${styles.userDetails} font-bold`}>
-                  &nbsp;Adrian Capling,
+                  &nbsp;{guestName},
                 </span>{" "}
                 for booking with us! A confirmation
                 <br /> email has been sent to
                 <span className={`${styles.userDetails} font-bold`}>
-                  &nbsp;adriancapling@gmail.com
+                  &nbsp;{guestEmail}
                 </span>
               </p>
               <div className={styles.bookingId}>
