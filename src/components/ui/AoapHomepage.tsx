@@ -32,6 +32,7 @@ import React, {
 } from "react";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
 import Panorama2D from "../map/Panorama2D";
+import ScenicFooterBlock from "../common/ScenicFooterBlock";
 /**
  * AOAP – Wireframe – Homepage – Compressed
  * Exact HTML + Tailwind-only implementation (no shadcn components).
@@ -458,9 +459,11 @@ export default function AoapHomepageCompressed() {
         {/* Top amenities */}
 
         {/* Newsletter Section */}
-        <NewsletterSection />
+        {/* <NewsletterSection /> */}
         {/* Footer */}
-        <Footer />
+        <ScenicFooterBlock />
+
+        {/* <Footer /> */}
       </main>
       <style jsx global>{`
         @keyframes arrow-slide {

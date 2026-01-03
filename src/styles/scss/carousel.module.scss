@@ -125,17 +125,7 @@ $transition-duration: 0.3s;
   position: relative;
   overflow: hidden;
   border-radius: $radius-xl;
-  transition:
-    transform $transition-duration,
-    box-shadow $transition-duration;
   background-color: $color-gray-900;
-  border: 2px solid $color-border;
-
-  // Hover scale & shadow
-  &:hover {
-    transform: scale(1.01);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  }
 
   // Media content (img / video) style to keep object-fit behavior
   & > img,
@@ -144,12 +134,6 @@ $transition-duration: 0.3s;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform $transition-duration;
-  }
-
-  // Hover effect on image content
-  & > img:hover {
-    transform: scale(1.05);
   }
 }
 
