@@ -360,15 +360,35 @@ export default function AoapHomepageCompressed() {
             className={`absolute ${
               isMobile
                 ? "left-1/2 top-1/2 w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
+<<<<<<< HEAD
+                : "left-6 top-6 sm:left-10 sm:top-50 max-w-[520px]"
+            } text-white z-10`}
+          >
+            <p
+              className={`${isMobile ? "text-sm" : "text-sm"} opacity-90 font-syne`}
+=======
                 : "left-6 top-6  sm:left-10 sm:top-60 max-w-[520px]"
             } text-white z-10`}
           >
             <p
               className={`${isMobile ? "text-sm" : "text-lg"} opacity-90 resort-pool pb-2`}
+>>>>>>> origin/feat/aoap-webportal-1.1
             >
               Adventure Awaits. All-Inclusive. All Fun.
             </p>
             <h1
+<<<<<<< HEAD
+              className={`mt-3 ${
+                isMobile ? "text-3xl leading-tight" : "text-2xl sm:text-4xl"
+              } font-semibold font-syne`}
+            >
+              Stay 2 Nights, Get <br />
+              <span className="inline-block">the 3rd Night FREE</span>
+            </h1>
+            <p
+              className={`mt-3 ${
+                isMobile ? "text-sm" : "text-sm sm:text-base"
+=======
               className={` ${
                 isMobile ? "text-3xl leading-snug" : "text-2xl sm:text-4xl"
               } font-bold`}
@@ -391,6 +411,7 @@ export default function AoapHomepageCompressed() {
             <p
               className={`mt-3 mb-3${
                 isMobile ? "text-sm" : "text-sm sm:text-sm"
+>>>>>>> origin/feat/aoap-webportal-1.1
               } opacity-90 font-syne`}
             >
               {"Limited-time offer, don't miss your chance to book."}
@@ -408,9 +429,13 @@ export default function AoapHomepageCompressed() {
               }
               leftIconBackgroundColor="#F5A039"
               isMobile={isMobile}
+<<<<<<< HEAD
+              className={`${isMobile ? "mt-4 px-5! py-1!" : ""} ${isMobile ? homepageStyles.heroCtaButtonMobile : ""}`}
+=======
               className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
                 isMobile ? homepageStyles.heroCtaButtonMobile : ""
               }`}
+>>>>>>> origin/feat/aoap-webportal-1.1
             />
           </div>
 
