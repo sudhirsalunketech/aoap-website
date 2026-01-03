@@ -5,6 +5,7 @@ import { Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
 import Logo from "./Logo";
+import Link from "next/link";
 
 type FooterLink = {
   label: string;
@@ -12,40 +13,42 @@ type FooterLink = {
 };
 
 const quickLinks: FooterLink[] = [
-  { label: "About us", href: "#" },
-  { label: "Upcoming Events", href: "#" },
-  { label: "Directions & Maps", href: "#" },
-  { label: "Amenities", href: "#" },
+  { label: "About us", href: "/en/about-us" },
+  { label: "Upcoming Events", href: "/en/events" },
+  { label: "Directions & Maps", href: "/en/maps-and-directions" },
+  { label: "Amenities", href: "/en/checkout" },
 ];
 
 const accommodations: FooterLink[] = [
-  { label: "Cabins", href: "#" },
-  { label: "RV Sites", href: "#" },
-  { label: "Camping", href: "#" },
+  { label: "Cabins", href: "/en/CabinDetails" },
+  { label: "RV Sites", href: "/en/rv-sites" },
+  { label: "Camping", href: "/en/camping" },
 ];
 
 const resources: FooterLink[] = [
-  { label: "Park Facilities and Hours", href: "#" },
-  { label: "Gift Cards", href: "#" },
-  { label: "News & Announcements", href: "#" },
-  { label: "Lost and Found", href: "#" },
-  { label: "Customer Service", href: "#" },
+  { label: "Park Facilities and Hours", href: "/en/hours-of-operation" },
+  { label: "Gift Cards", href: "/en/gift-cards" },
+  { label: "News & Announcements", href: "/en/news" },
+  { label: "Lost and Found", href: "/en/lost-and-found" },
+  { label: "Customer Service", href: "/en/support" },
 ];
 
 const legal: FooterLink[] = [
-  { label: "Privacy Policy", href: "#" },
-  { label: "Accessibility", href: "#" },
-  { label: "Terms & Conditions", href: "#" },
-  { label: "Disclaimer", href: "#" },
+  { label: "Privacy Policy", href: "/en/privacy-policy-page" },
+  { label: "Accessibility", href: "/en/accessibility" },
+  { label: "Terms & Conditions", href: "/en/terms-and-condition" },
+  { label: "Disclaimer", href: "/en/disclaimer" },
 ];
 
 export default function Footer() {
   const isMobile = useMobile();
 
   return (
-    <footer className="bg-[#494745]/95 text-white pt-8 relative  backdrop-blur-sm">
+    // <footer className="bg-[#494745]/95 text-white pt-8 relative  backdrop-blur-sm">
+    <footer className="bg-[#494745]/95 text-white pt-4 relative backdrop-blur-sm">
       {/* Social + Contact row */}
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-6">
+      {/* <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-6"> */}
+      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-4">
         {isMobile ? (
           /* Mobile Layout: Stacked and centered */
           <div className="flex flex-col items-center gap-4">
@@ -195,13 +198,15 @@ export default function Footer() {
             </div>
 
             {/* Address */}
-            <div className="hidden md:flex items-center gap-3">
-              <MapPin className="w-5 h-5" />
-              <div className="text-[11px] leading-tight opacity-90">
-                <div>42162 OK-127, Jay, OK</div>
-                <div>74346</div>
-              </div>
-            </div>
+            <a
+              href="https://maps.google.com/?q=42162 OK-127, Jay, OK 74346"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] leading-tight opacity-90 hover:underline"
+            >
+              <div>42162 OK-127, Jay, OK</div>
+              <div>74346</div>
+            </a>
 
             {/* Email */}
             <div className="hidden lg:flex items-center gap-3">
@@ -229,16 +234,20 @@ export default function Footer() {
       </div>
 
       {/* Divider */}
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-2">
         <div className="h-px w-full bg-white/10" />
       </div>
-
-      {/* Link columns */}
-      <div className="mx-auto w-full max-w-[1280px] px-2 lg:px-5 py-5">
+      {/* 
+     <div className="mx-auto w-full max-w-[1280px] px-2 lg:px-5 py-5">
         <div className="grid gap-6 md:gap-8 lg:gap-10 grid-cols-1 md:grid-cols-5">
+
+           */}
+      <div className="mx-auto w-full max-w-[1280px] px-2 lg:px-5 py-4">
+        <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-5">
           {/* Brand + blurb */}
+
           <div
-            className={`space-y-3 max-w-sm ${isMobile ? "mx-auto text-center" : ""}`}
+            className={`space-y-2 max-w-sm ${isMobile ? "mx-auto text-center" : ""}`}
           >
             <div className={`relative ${isMobile ? "mx-auto" : ""}`}>
               <Logo variant="light" width={100} height={32} />
@@ -263,7 +272,7 @@ export default function Footer() {
       </div>
 
       {/* Copyright */}
-      <div className="py-2">
+      <div className="py-1">
         <p className="text-center text-white/70 text-[11px]">
           Copyright 2025. AOAP. All Rights Reserved.
         </p>
@@ -305,15 +314,15 @@ function FooterColumn({ title, links }: FooterColumnProps) {
         )}
         <h4 className="text-sm font-semibold">{title}</h4>
       </button>
-      <ul className={`space-y-2 ${isMobile && !isExpanded ? "hidden" : ""}`}>
+      <ul className={`space-y-1.5 ${isMobile && !isExpanded ? "hidden" : ""}`}>
         {links.map((link) => (
           <li key={link.label}>
-            <a
+            <Link
               href={link.href}
               className="text-[11px] text-white/85 hover:text-white transition-colors"
             >
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
