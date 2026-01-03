@@ -5,6 +5,16 @@
 
 .menuButton {
   gap: 0.75rem;
+  position: relative;
+  top: 0px;
+  left: 6px;
+}
+
+.dropdown {
+  height: 368px !important;
+  min-height: 368px !important;
+  max-height: 368px !important;
+  overflow: hidden;
 }
 
 .video {
@@ -14,4 +24,18 @@
   transform: scale(2.2);
   min-width: 100%;
   min-height: 100%;
+}
+
+.contactQuestion {
+  font-size: 0.9rem;
+  color: #727272;
+}
+
+.contactPhone {
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+.featureHeading {
+  font-family: var(--font-syne), sans-serif !important;
 }

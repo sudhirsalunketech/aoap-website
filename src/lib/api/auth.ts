@@ -12,5 +12,5 @@ export const loginUser = (payload: object) => {
 };
 
 export const fetchUserProfile = () => {
-  return axiosAPI.get("/guest/getProfile");
+  return axiosAPI.get("/guest/profile");
 };

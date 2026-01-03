@@ -307,9 +307,14 @@ export default function WhiteHeader({
     >
       {showNavigationSearch ? (
         <div className="flex items-start gap-6 justify-between w-full">
-          <div className="flex items-start">
-            <Link href="/" aria-label="Go to homepage">
-              <Logo variant="dark" width={115} height={53} className="mr-16" />
+          <div
+            className={cn(
+              "flex items-start transition-all duration-700 ease-in-out",
+              isBookingSearchExpanded && "ml-[100px]"
+            )}
+          >
+            <Link href="/" aria-label="Go to homepage" className="ml-22">
+              <Logo variant="dark" width={115} height={60} className="mr-16" />
             </Link>
             <div className="flex flex-col mt-3">
               <nav
@@ -575,7 +580,7 @@ export default function WhiteHeader({
             <span className="">Back</span>
           </Link>
           <Link href="/" aria-label="Go to homepage">
-            <Logo variant="dark" width={115} height={53} className="ml-8" />
+            <Logo variant="dark" width={115} height={60} className="ml-8" />
           </Link>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-2">

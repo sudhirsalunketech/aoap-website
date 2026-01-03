@@ -4,18 +4,27 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  font-family: $font-poppins;
 }
 
 .header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.75rem;
 }
 
 .booking-id {
-  font-size: 0.875rem;
-  color: #4b5563;
+  font-size: 0.75rem;
+  color: $gray-medium-dark;
+}
+
+.booking-id-number {
+  font-size: 0.75rem;
+  color: black;
+  font-weight: 550;
 }
 
 .progress-indicator {
@@ -25,7 +34,7 @@
 }
 
 .progress-text {
-  font-size: 0.875rem;
+  font-size: 0.65rem;
   font-weight: 600;
   color: #10b981;
 }
@@ -37,7 +46,7 @@
 }
 
 .progress-text-secondary {
-  font-size: 0.875rem;
+  font-size: 0.65rem;
   color: #6b7280;
 }
 
@@ -55,7 +64,6 @@
 .booking-card {
   background-color: white;
   border-radius: 1rem;
-  border: 1px solid #e5e7eb;
   padding: 1rem;
   flex: 1;
 
@@ -126,14 +134,13 @@
   flex-direction: column;
   gap: 0.25rem;
   flex: 1;
-  justify-content: space-between;
 }
 
 .title {
   font-size: 0.875rem;
   font-weight: 700;
   color: #111827;
-  line-height: 1.2;
+  line-height: 1.15;
   margin: 0;
 }
 
@@ -141,14 +148,14 @@
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  color: #111827;
+  font-size: 0.634rem;
+  font-weight: 600;
+  color: $medium-gray;
   margin: 0;
 
   svg {
     width: 12px;
-    height: 12px;
+    height: 14px;
     color: #111827;
   }
 }
@@ -156,24 +163,25 @@
 .check-in-out {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  width: 100%;
 }
 
 .check-in-out-item {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.5rem;
+  width: 100%;
 }
 
 .check-in-out-label {
-  font-size: 0.5625rem;
-  font-weight: 600;
-  color: #111827;
+  font-size: 0.6625rem;
+  font-weight: 400;
+  color: $gray-medium-dark;
   text-transform: uppercase;
   letter-spacing: 0.025em;
-  margin: 0;
   white-space: nowrap;
+  width: 6rem;
+  flex-shrink: 0;
 }
 
 .check-in-out-value {
@@ -205,10 +213,9 @@
 .included-tag {
   background-color: #fff5ea;
   color: black;
-  padding: 0.1775rem 0.375rem;
+  padding: 0rem 0.5rem;
   border-radius: 3.25rem;
-  font-size: 0.5625rem;
-  font-weight: 500;
+  font-size: 0.65rem;
 }
 
 .cta-button-desktop {
@@ -217,7 +224,7 @@
 
 .payment-column {
   @media (min-width: 1024px) {
-    flex: 1;
+    flex: 0.9;
   }
 }
 
@@ -225,13 +232,19 @@
   background-color: #f5ebdd;
   border-radius: 0.75rem;
   padding: 0.875rem;
-  height: 100%;
+  height: auto;
+
+  @media (min-width: 1024px) {
+    height: 100%;
+  }
 }
 
 .payment-content {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
+  height: 100%;
+  justify-content: center;
 }
 
 .payment-section {
@@ -240,27 +253,43 @@
 }
 
 .payment-title {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 500;
   color: #111827;
-  margin-bottom: 0.375rem;
+  font-family: $font-syne;
 }
 
 .payment-details {
   display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .payment-label {
-  font-size: 0.625rem;
-  color: #4b5563;
+  font-size: 0.7rem;
+
+  font-family: $font-poppins;
+}
+
+.payment-label-deposit {
+  font-size: 0.7rem;
+  color: black;
+  font-weight: 600;
+  font-family: $font-poppins;
 }
 
 .payment-amount {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #111827;
+  color: #000000;
+}
+
+.payment-amount-deposit {
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .payment-divider {
@@ -270,30 +299,50 @@
 
 .payment-details-with-margin {
   display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .pay-button {
   width: 90%;
-  background-color: $brand-orange;
-  color: white;
-  padding: 0.5rem;
-  border-radius: 6rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  transition: background-color 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  border: none;
-  cursor: pointer;
+  // background-color: $brand-orange; // Handled by CTAButton prop + override
+  // color: white;
+  padding: 0; // Reset padding as CTAButton handles it? No, CTAButton has padding.
+  // ...
+  // Keep layout props.
+  margin: 0.5rem auto 0; // Add spacing and center horizontally
+
+  // Ensure CTA override works
+  background-color: $brand-orange !important;
+  color: white !important; // Static
 
   &:hover {
-    background-color: $brand-orange;
+    background-color: $brand-black !important;
+
+    // Target passed class names (I will add them in TSX)
+    .pay-icon-wrapper {
+      background-color: $brand-orange !important;
+      border-color: $brand-orange !important;
+    }
+
+    .pay-arrow-animation {
+      animation: arrow-slide 0.6s ease-in-out forwards;
+      color: white !important;
+    }
   }
+}
+
+.pay-icon-wrapper {
+  border-color: white !important;
+  background-color: transparent;
+}
+
+.pay-arrow-animation {
+  color: white;
 }
 
 .pay-button-icon {
@@ -304,9 +353,39 @@
 .footer {
   display: flex;
   justify-content: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+@keyframes arrow-slide {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+  51% {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.icon-wrapper {
+  border-color: $brand-orange !important;
+}
+
+.arrow-animation {
+  color: $brand-orange;
 }
 
 .view-button {
+  margin-top: 12px;
   border: 1px solid $brand-orange;
   color: $brand-orange;
   padding: 0.3rem 1rem;
@@ -321,12 +400,24 @@
   cursor: pointer;
 
   &:hover {
-    background-color: $brand-orange;
-    color: white;
+    background-color: $brand-orange !important;
+    span {
+      color: white !important;
+    }
+
+    .icon-wrapper {
+      background-color: $white !important;
+      border-color: $brand-orange !important;
+    }
+
+    .arrow-animation {
+      animation: arrow-slide 0.6s ease-in-out forwards;
+      color: $brand-orange !important;
+    }
   }
 }
 
 .view-button-icon {
-  width: 1rem;
-  height: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }

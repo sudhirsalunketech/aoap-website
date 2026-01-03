@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import CalendarSimpleIcon from "../icons/CalendarSimpleIcon";
-import ClockIcon from "../icons/ClockIcon";
-import CTAButton from "../ui/CTAButton";
+import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
+import ClockIcon from "@/components/icons/ClockIcon";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import CTAButton from "@/components/ui/CTAButton";
+import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 import styles from "./styles/OverviewView.module.scss";
 
 interface OverviewViewProps {
@@ -71,7 +73,7 @@ export default function OverviewView({
               4-Seater
             </h4>
             <p className={styles.subtitle}>
-              <CalendarSimpleIcon width={16} height={16} />3 NIGHTS 4 DAYS
+              <CalendarDaysIcon width={9} height={9} />3 NIGHTS 4 DAYS
             </p>
             <div className={styles.checkInOut}>
               <div className={styles.checkInOutItem}>
@@ -92,14 +94,7 @@ export default function OverviewView({
             <div className={styles.includedSection}>
               <p className={styles.includedTitle}>What&apos;s included?</p>
               <div className={styles.includedTags}>
-                {[
-                  "Food & Beverage",
-                  "Accomodation",
-                  "All Activities",
-                  "Transportation",
-                  "Adventure Planner",
-                  "24 hours Support",
-                ].map((item, index) => (
+                {WHATS_INCLUDED_ITEMS.map((item, index) => (
                   <span key={index} className={styles.includedTag}>
                     {item}
                   </span>
@@ -110,7 +105,7 @@ export default function OverviewView({
             <CTAButton
               text="View Booking Details"
               bgColor="white"
-              textColor="brand-orange"
+              textColor="var(--brand-orange)"
               isMobile={false}
               onClick={() => {
                 if (onViewBookingDetails) {
@@ -142,22 +137,47 @@ export default function OverviewView({
             <li className={styles.listItem}>
               <span className={styles.listNumber}>1.</span>
               <span className={styles.listText}>Make Final Payment</span>
+              <svg
+                className={styles.listArrow}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 12h14M12 5l7 7-7 7"
+                />
+              </svg>
             </li>
             <li className={styles.listItem}>
               <span className={styles.listNumber}>2.</span>
               <span className={styles.listText}>Download and Sign Waiver</span>
+              <svg
+                className={styles.listArrow}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 12h14M12 5l7 7-7 7"
+                />
+              </svg>
             </li>
           </ul>
           <CTAButton
             text="Pay Balance"
-            bgColor="#E48109"
             textColor="white"
             isMobile={false}
             icon={
               <Image
                 src="/images/svg/book-your-section-image/arrow_forward.svg"
                 alt="Arrow forward"
-                width={50}
+                width={40}
                 height={12}
                 className="w-3 h-3 booking-arrow-animation"
               />
@@ -175,10 +195,36 @@ export default function OverviewView({
             <li className={styles.listItem}>
               <span className={styles.listNumber}>1.</span>
               <span className={styles.listText}>Update Guest Info</span>
+              <svg
+                className={styles.listArrow}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 12h14M12 5l7 7-7 7"
+                />
+              </svg>
             </li>
             <li className={styles.listItem}>
               <span className={styles.listNumber}>2.</span>
               <span className={styles.listText}>Download Booking Receipt</span>
+              <svg
+                className={styles.listArrow}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 12h14M12 5l7 7-7 7"
+                />
+              </svg>
             </li>
           </ul>
         </div>
@@ -239,19 +285,9 @@ export default function OverviewView({
             <span className={styles.helpLinkText}>Send an Update Request</span>
           </a>
           <a href="#" className={styles.helpLink}>
-            <svg
+            <WhatsAppIcon
               className={`${styles.helpLinkIcon} ${styles.iconGreen}`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-              />
-            </svg>
+            />
             <span className={styles.helpLinkText}>
               Chat with us on WhatsApp
             </span>
