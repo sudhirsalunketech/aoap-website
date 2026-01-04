@@ -17,15 +17,20 @@ import { useMobile } from "@/hooks/useMobile";
 import type { NavItem } from "@/types/account";
 import { AccountSection, BookingSubSection } from "@/types/accountSections";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { useAppDispatch } from "@/store/hooks";
+import { setTokenFromCallback } from "@/store/features/authSlice";
 import styles from "./page.module.scss";
 
 // Brand orange color from SCSS variables - matches $brand-orange
 const BRAND_ORANGE = "#f5a039";
 
-export default function AccountPage() {
+function AccountPageContent() {
   const t = useTranslations("Account");
   const isMobile = useMobile();
+  const searchParams = useSearchParams();
+  const dispatch = useAppDispatch();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [expandedBookings, setExpandedBookings] = useState(true);
   const [activeSection, setActiveSection] = useState<AccountSection>(
@@ -35,6 +40,18 @@ export default function AccountPage() {
     useState<BookingSubSection | null>(null);
   const [isEditingDetails, setIsEditingDetails] = useState(false);
   const [showBookingDetails, setShowBookingDetails] = useState(false);
+
+  useEffect(() => {
+    const token = searchParams.get("token");
+    if (token) {
+      localStorage.setItem("token", token);
+      dispatch(setTokenFromCallback(token));
+
+      const url = new URL(window.location.href);
+      url.searchParams.delete("token");
+      window.history.replaceState({}, "", url.toString());
+    }
+  }, [searchParams, dispatch]);
 
   const bookingCTAConfig = {
     text: isMobile ? t("book") : t("bookMyExperience"),
@@ -219,5 +236,13 @@ export default function AccountPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AccountPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AccountPageContent />
+    </Suspense>
   );
 }

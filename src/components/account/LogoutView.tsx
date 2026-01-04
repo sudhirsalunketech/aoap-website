@@ -1,40 +1,131 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
+import { useRouter } from "@/i18n/navigation";
+import { useAppDispatch } from "@/store/hooks";
+import { logout as logoutAction } from "@/store/features/authSlice";
+import { logoutUser } from "@/lib/api/auth";
 import styles from "./styles/LogoutView.module.scss";
 
 export default function LogoutView() {
-  const handleLogout = () => {
-    // TODO: Implement logout functionality
-    console.log("Logging out...");
-    // You can add your logout logic here, e.g., clear tokens, redirect, etc.
+  const [showModal, setShowModal] = useState(false);
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+
+  const handleLogout = async () => {
+    try {
+      const refreshToken = localStorage.getItem("refreshToken");
+
+      if (refreshToken) {
+        await logoutUser(refreshToken);
+      }
+    } catch (error) {
+      console.error("Logout API error:", error);
+    } finally {
+      dispatch(logoutAction());
+      setShowModal(false);
+      router.push("/");
+    }
+  };
+
+  const handleOpenModal = () => {
+    setShowModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowModal(false);
   };
 
   return (
-    <div className={styles.container}>
-      {/* Question */}
-      <div className={styles["question-container"]}>
+    <>
+      <div className={styles.container}>
+        {/* Question */}
         <p className={styles.question}>Are you sure you want to Logout?</p>
+
+        {/* Trigger Button */}
+        <button onClick={handleOpenModal} className={styles["logout-button"]}>
+          <span className={styles["logout-text"]}>Logout</span>
+          <div className={styles["icon-container"]}>
+            <Image
+              src="/icons/logout-icon.svg"
+              alt="Logout"
+              width={24}
+              height={24}
+              className={styles.icon}
+            />
+          </div>
+        </button>
       </div>
 
-      {/* Logout Button */}
-      <button onClick={handleLogout} className={styles["logout-button"]}>
-        Logout
-        <div className={styles["icon-container"]}>
-          <svg
-            className={styles.icon}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+      {/* Logout Confirmation Modal */}
+      {showModal && (
+        <div className={styles.modalOverlay} onClick={handleCloseModal}>
+          <div
+            className={styles.modalContent}
+            onClick={(e) => e.stopPropagation()}
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-            />
-          </svg>
+            {/* Close Button */}
+            <button
+              onClick={handleCloseModal}
+              className={styles.closeButton}
+              aria-label="Close"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+
+            {/* Logout Image */}
+            <div className={styles.imageContainer}>
+              <Image
+                src="/icons/logout-image.svg"
+                alt="Logout confirmation"
+                width={200}
+                height={200}
+                className={styles.logoutImage}
+              />
+            </div>
+
+            {/* Question */}
+            <p className={styles.modalQuestion}>
+              Are you sure you want to Logout?
+            </p>
+
+            {/* Action Buttons */}
+            <div className={styles.modalActions}>
+              <button
+                onClick={handleCloseModal}
+                className={styles.cancelButton}
+              >
+                No, I&apos;m staying
+              </button>
+              <button onClick={handleLogout} className={styles.confirmButton}>
+                <span className={styles["logout-text"]}>Yes, Logout</span>
+                <div className={styles["modal-icon-container"]}>
+                  <Image
+                    src="/icons/logout-icon.svg"
+                    alt="Logout"
+                    width={20}
+                    height={20}
+                    className={styles.modalIcon}
+                  />
+                </div>
+              </button>
+            </div>
+          </div>
         </div>
-      </button>
-    </div>
+      )}
+    </>
   );
 }

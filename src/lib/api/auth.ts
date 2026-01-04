@@ -14,3 +14,9 @@ export const loginUser = (payload: object) => {
 export const fetchUserProfile = () => {
   return axiosAPI.get("/guest/profile");
 };
+
+export const logoutUser = (refreshToken: string) => {
+  return axiosAPI.post("/guest/logout", {
+    refreshToken,
+  });
+};
