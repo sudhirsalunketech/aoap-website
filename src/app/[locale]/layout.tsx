@@ -19,8 +19,8 @@ export function generateStaticParams() {
 
 // Helper to get base URL (adjust based on your deployment)
 function getBaseUrl() {
-  if (process.env.NEXT_PUBLIC_BASE_URL) {
-    return process.env.NEXT_PUBLIC_BASE_URL;
+  if (process.env.NEXT_PUBLIC_HOST_NAME) {
+    return process.env.NEXT_PUBLIC_HOST_NAME;
   }
   // Fallback for development - in production, this should be your actual domain
   if (process.env.VERCEL_URL) {

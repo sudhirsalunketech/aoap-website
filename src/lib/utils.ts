@@ -161,7 +161,7 @@ export const generateSessionToken = (): string => {
 export const getBaseUrl = (): string => {
   if (typeof window === "undefined") {
     // Server-side fallback
-    return process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    return process.env.NEXT_PUBLIC_HOST_NAME || "http://localhost:3000";
   }
   return window.location.origin;
 };
