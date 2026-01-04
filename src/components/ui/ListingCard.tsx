@@ -122,6 +122,7 @@ export default function ListingCard({
             alt={title}
             fill
             className="object-cover"
+            unoptimized
           />
 
           {/* Tags - Top Left */}

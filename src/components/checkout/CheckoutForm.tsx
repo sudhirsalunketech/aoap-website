@@ -27,7 +27,11 @@ import {
   type GuestDetails,
 } from "@/store/features/guestSlice";
 import { saveGuestDetails, createCheckoutSession } from "@/lib/api/catalogs";
-import { generateSessionToken, getBaseUrl } from "@/lib/utils";
+import {
+  generateSessionToken,
+  getBaseUrl,
+  setToLocalStorage,
+} from "@/lib/utils";
 import { useLocale } from "next-intl";
 
 // Define schema inline
@@ -166,6 +170,10 @@ const PaymentDetails: React.FC<{
         successUrl,
         cancelUrl,
       };
+
+      // Store sessionToken and totalPrice in localStorage for webhook call on confirmation page
+      setToLocalStorage("checkoutSessionToken", sessionToken);
+      setToLocalStorage("checkoutAmountTotal", totalPrice);
 
       const response = await createCheckoutSession(payload);
       console.log("✅ Checkout session created successfully:", response);

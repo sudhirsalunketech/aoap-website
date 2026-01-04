@@ -159,6 +159,7 @@ export const generateSessionToken = (): string => {
  * @returns The base URL (e.g., "http://localhost:3000" or "https://example.com")
  */
 export const getBaseUrl = (): string => {
+  console.log(process.env.NEXT_PUBLIC_HOST_NAME || "http://localhost:3000");
   if (typeof window === "undefined") {
     // Server-side fallback
     return process.env.NEXT_PUBLIC_HOST_NAME || "http://localhost:3000";
