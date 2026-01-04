@@ -177,13 +177,13 @@ export default function InvestWithUsPage() {
       name: "Michael Hyams",
       title: "Co-Founder",
       img: "/images/invest-with-us-images/michael-pic.png",
-      desc: "Michael brings over 30 years...",
+      desc: "Michael has been a fixture in the resort business for decades. He has purchased, developed, operated, and sold 12 resorts and 6 casinos, and has received countless awards with national and international recognition. This isn’t his first rodeo!",
     },
     {
       name: "Lorenzo Ayres",
       title: "Co-Founder",
       img: "/images/invest-with-us-images/lorenzo-pic.png",
-      desc: "Lorenzo specializes...",
+      desc: "Lorenzo has experience raising millions of dollars in investments in the unique toy space, as well as founding and consulting multiple companies that have scaled to millions of dollars through strong direct-response style digital advertising.",
     },
     {
       name: "Jonathan Strong",
@@ -195,13 +195,13 @@ export default function InvestWithUsPage() {
       name: "Jessica Kanemann",
       title: "Finance Director",
       img: "/images/invest-with-us-images/jessica.png",
-      desc: "Leads capital structure...",
+      desc: "FP&A",
     },
     {
       name: "Bryan Dutson",
       title: "Investor Relations Advocate",
       img: "/images/invest-with-us-images/bryan.png",
-      desc: "Dedicated to investor relations.",
+      desc: "Investor Relations Advocate",
     },
   ];
 
@@ -385,7 +385,6 @@ export default function InvestWithUsPage() {
               <div className="mt-6 flex flex-col items-center md:items-start">
                 <div className="relative w-[300px] h-[48px]">
                   <CTAButton
-                    text="Book A Call"
                     bgColor="#FFFDF7"
                     textColor="#000000"
                     isMobile={false}
@@ -582,7 +581,7 @@ export default function InvestWithUsPage() {
               <div className="flex flex-row items-center gap-3 flex-nowrap">
                 <div className="relative w-[300px] h-[48px]">
                   <CTAButton
-                    text="Book A Call"
+                    text=""
                     bgColor="#FFFFFF"
                     textColor="#000000"
                     isMobile={false}
@@ -717,7 +716,7 @@ export default function InvestWithUsPage() {
           ))}
         </div>
       </section>
-      lets place our content like this figma
+
       <section
         className="w-full mt-5 py-20 px-6 bg-center bg-cover bg-no-repeat"
         style={{
@@ -962,7 +961,7 @@ export default function InvestWithUsPage() {
                   Due Diligence Sent After Booking
                 </span>
               </div>
-            </div>{" "}
+            </div>
           </div>
 
           <p className="mt-2 text-[11px] text-[#403B37] opacity-80 leading-snug">
@@ -1191,8 +1190,7 @@ export default function InvestWithUsPage() {
           className="
           relative 
           px-6 py-16
-          bg-[#2E4A38]   /* bg color from screenshot */
-        "
+          bg-[#2E4A38]"
         >
           {/* --- TEAM SECTION CONTENT INSIDE GREEN CONTAINER --- */}
 
@@ -1224,7 +1222,7 @@ export default function InvestWithUsPage() {
             </div>
           </div>
         </div>
-        {/* bottom border */}{" "}
+        {/* bottom border */}
         <Image
           src="/images/invest-with-us-images/bottom-green-grunge.png"
           width={1100}
