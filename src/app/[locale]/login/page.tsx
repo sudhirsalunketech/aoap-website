@@ -45,7 +45,9 @@ export default function LoginPage() {
   const onGoogleSignIn = () => {
     // Use locale-aware callback URL
     const callbackUrl = `http://localhost:3000/${locale}/callback`;
-    window.location.href = `http://localhost:9191/api/auth/google/callback?url=${encodeURIComponent(callbackUrl)}`;
+    const apiBaseUrl =
+      process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090/api";
+    window.location.href = `${apiBaseUrl}/auth/google/callback?url=${encodeURIComponent(callbackUrl)}`;
   };
 
   const {

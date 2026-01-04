@@ -126,7 +126,7 @@ export const fetchBulkProductPricing = async (
   });
 
   const response = await axiosAPI.get<BulkProductPricingResponse>(
-    `/api/pricing/bulk-product-pricing?${queryParams.toString()}`
+    `/pricing/bulk-product-pricing?${queryParams.toString()}`
   );
 
   // Axios interceptor unwraps response.data, so response is already BulkProductPricingResponse
@@ -134,15 +134,15 @@ export const fetchBulkProductPricing = async (
 };
 
 export const addItemsToCart = (payload: object) => {
-  return axiosAPI.post("/api/cart/add-item", payload);
+  return axiosAPI.post("/cart/add-item", payload);
 };
 
 export const getCartItems = (cartId: string) => {
-  return axiosAPI.get(`/api/cart/${cartId}`);
+  return axiosAPI.get(`/cart/${cartId}`);
 };
 
 export const deleteCartItem = (payload: { cartItemId: string }) => {
-  return axiosAPI.delete("/api/cart/item", { data: payload });
+  return axiosAPI.delete("/cart/item", { data: payload });
 };
 
 export const updateCartItem = (payload: {
@@ -156,11 +156,11 @@ export const updateCartItem = (payload: {
   endDate: string;
   guestsCount: number;
 }) => {
-  return axiosAPI.put("/api/cart/item", payload);
+  return axiosAPI.put("/cart/item", payload);
 };
 
 export const saveGuestDetails = (payload: object) => {
-  return axiosAPI.post("/api/cart/guest-info", payload);
+  return axiosAPI.post("/cart/guest-info", payload);
 };
 
 export type CreateCheckoutSessionPayload = {
@@ -180,7 +180,7 @@ export const createCheckoutSession = async (
   payload: CreateCheckoutSessionPayload
 ): Promise<CreateCheckoutSessionResponse> => {
   const response = await axiosAPI.post<CreateCheckoutSessionResponse>(
-    "/api/payment/create-checkout-session",
+    "/payment/create-checkout-session",
     payload
   );
   // Axios interceptor unwraps response.data, so response is already CreateCheckoutSessionResponse

@@ -7,9 +7,11 @@ import WhiteHeader from "@/components/common/WhiteHeader";
 import Footer from "@/components/ui/Footer";
 import styles from "./page.module.scss";
 import Checkbox from "@/components/common/form-fields/Checkbox";
-import { useState, Suspense } from "react";
+import { useState, Suspense, useEffect, useRef } from "react";
 import { useAppSelector } from "@/store/hooks";
 import { selectGuestInfo } from "@/store/features/guestSlice";
+import { getFromLocalStorage, removeFromLocalStorage } from "@/lib/utils";
+import axiosAPI from "@/lib/api/axios";
 
 const BookingConfirmationContent = () => {
   const guestInfo = useAppSelector(selectGuestInfo);
@@ -18,6 +20,52 @@ const BookingConfirmationContent = () => {
   const [dietaryReq, setDietaryRequest] = useState(true);
   const isActive = true;
   const [allterms, checkAllTerms] = useState(true);
+  const webhookCalledRef = useRef(false);
+
+  // Call payment webhook on page load
+  useEffect(() => {
+    const callPaymentWebhook = async () => {
+      // Prevent duplicate calls
+      if (webhookCalledRef.current) return;
+
+      const cartId = getFromLocalStorage<string>("cartId");
+      const sessionId = getFromLocalStorage<string>("checkoutSessionToken");
+      const amountTotal = getFromLocalStorage<number>("checkoutAmountTotal");
+
+      if (!cartId || !sessionId) {
+        console.warn("Missing cartId or sessionId for webhook call");
+        return;
+      }
+
+      webhookCalledRef.current = true;
+
+      try {
+        const payload = {
+          eventType: "checkout.session.completed",
+          cartId,
+          sessionId,
+          paymentIntentId: "pi_mock_12345",
+          paymentStatus: "succeeded",
+          amountTotal: amountTotal || 0,
+          currency: "USD",
+        };
+
+        console.log("📤 Calling payment webhook with payload:", payload);
+        await axiosAPI.post("/payment/webhook", payload);
+        console.log("✅ Payment webhook called successfully");
+
+        // Clean up localStorage after successful webhook call
+        removeFromLocalStorage("checkoutSessionToken");
+        removeFromLocalStorage("checkoutAmountTotal");
+      } catch (error) {
+        console.error("❌ Error calling payment webhook:", error);
+        // Reset flag to allow retry on error
+        webhookCalledRef.current = false;
+      }
+    };
+
+    callPaymentWebhook();
+  }, []);
 
   // Get guest name and email from Redux
   const guestName = guestInfo

@@ -57,8 +57,8 @@ export default function BookNowPopup({
   initialPets,
 }: BookNowPopupProps) {
   const [open, setOpen] = useState(false);
-  const [adults, setAdults] = useState(initialAdults ?? 2);
-  const [childrenCount, setChildrenCount] = useState(initialChildren ?? 2);
+  const [adults, setAdults] = useState(initialAdults ?? 0);
+  const [childrenCount, setChildrenCount] = useState(initialChildren ?? 0);
   const [pets, setPets] = useState(initialPets ?? 0);
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(
     initialUnitId
@@ -80,8 +80,8 @@ export default function BookNowPopup({
       // Reset when dialog closes
       setSelectedUnitId(initialUnitId || null);
       if (!isEditMode) {
-        setAdults(2);
-        setChildrenCount(2);
+        setAdults(0);
+        setChildrenCount(0);
         setPets(0);
       }
     }
@@ -142,8 +142,8 @@ export default function BookNowPopup({
   const handleCancel = () => {
     setOpen(false);
     // Reset form
-    setAdults(2);
-    setChildrenCount(2);
+    setAdults(0);
+    setChildrenCount(0);
     setPets(0);
     setSelectedUnitId(null);
   };
