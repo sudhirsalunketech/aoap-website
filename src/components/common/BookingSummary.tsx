@@ -210,6 +210,7 @@ export default function BookingSummary({
                         alt={productName}
                         fill
                         className="object-cover"
+                        unoptimized
                       />
                     </div>
                     <div className={styles.cartItemContent}>
