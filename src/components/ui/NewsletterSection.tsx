@@ -182,7 +182,7 @@ export default function NewsletterSection() {
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
-        minHeight: "600px",
+        minHeight: "550px",
       }}
     >
       <NewsletterBox />

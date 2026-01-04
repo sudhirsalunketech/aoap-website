@@ -52,17 +52,17 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
 
       {/* Main Navigation Items */}
       <div className="flex text-[8px] flex-col items-center gap-2">
-        <Link href="/en/events" className={navItemClass}>
+        <Link href="#" className={navItemClass}>
           <CalendarIcon />
           <span className="text-white">EVENTS &apos;25</span>
         </Link>
 
-        <Link href="/en/waiver" className={navItemClass}>
+        <Link href="#" className={navItemClass}>
           <WaiverIcon />
           <span className="text-white">WAIVER</span>
         </Link>
 
-        <Link href="/en/maps" className={navItemClass}>
+        <Link href="/en/maps-and-directions" className={navItemClass}>
           <MapsIcon className={styles.icon} />
           <span className="text-white">MAPS</span>
         </Link>

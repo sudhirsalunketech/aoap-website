@@ -16,28 +16,28 @@ const quickLinks: FooterLink[] = [
   { label: "About us", href: "/en/about-us" },
   { label: "Upcoming Events", href: "/en/events" },
   { label: "Directions & Maps", href: "/en/maps-and-directions" },
-  { label: "Amenities", href: "/en/checkout" },
+  { label: "Amenities", href: "/en/amenities" },
 ];
 
 const accommodations: FooterLink[] = [
   { label: "Cabins", href: "/en/CabinDetails" },
-  { label: "RV Sites", href: "/en/rv-sites" },
-  { label: "Camping", href: "/en/camping" },
+  { label: "RV Sites", href: "#" },
+  { label: "Camping", href: "#" },
 ];
 
 const resources: FooterLink[] = [
   { label: "Park Facilities and Hours", href: "/en/hours-of-operation" },
-  { label: "Gift Cards", href: "/en/gift-cards" },
-  { label: "News & Announcements", href: "/en/news" },
-  { label: "Lost and Found", href: "/en/lost-and-found" },
-  { label: "Customer Service", href: "/en/support" },
+  { label: "Gift Cards", href: "#" },
+  { label: "News & Announcements", href: "#" },
+  { label: "Lost and Found", href: "#" },
+  { label: "Customer Service", href: "#" },
 ];
 
 const legal: FooterLink[] = [
-  { label: "Privacy Policy", href: "/en/privacy-policy-page" },
-  { label: "Accessibility", href: "/en/accessibility" },
+  { label: "Privacy Policy", href: "/en/privacy-policy" },
+  { label: "Accessibility", href: "#" },
   { label: "Terms & Conditions", href: "/en/terms-and-condition" },
-  { label: "Disclaimer", href: "/en/disclaimer" },
+  { label: "Disclaimer", href: "#" },
 ];
 
 export default function Footer() {
