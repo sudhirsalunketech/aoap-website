@@ -29,7 +29,7 @@
 }
 
 .contentWrapper {
-  padding-top: 0.5rem;
+  padding-top: 1.5rem;
   position: relative;
   z-index: 1;
 }
@@ -112,6 +112,9 @@
 // Booking CTA Wrapper - for conditional styling based on device
 .bookingCTAWrapper {
   --booking-cta-bg-color: #{$brand-orange};
+  position: relative;
+  z-index: 50;
+  background-color: white;
 }
 
 .editButtonIcon {

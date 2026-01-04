@@ -23,6 +23,7 @@ import { useMobile } from "@/hooks/useMobile";
 import { useRouter, Link } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
+import smokeAnimation from "../../../public/icons/smoke.json";
 import React, {
   useEffect,
   useMemo,
@@ -50,7 +51,6 @@ export default function AoapHomepageCompressed() {
   const [adults, setAdults] = useState(0);
   const [children, setChildren] = useState(0);
   const [pets, setPets] = useState(0);
-
   const bookingCTAConfig = useMemo(
     () => ({
       text: isMobile ? "Book" : "Book My Experience",
@@ -409,6 +409,9 @@ export default function AoapHomepageCompressed() {
               }
               leftIconBackgroundColor="#F5A039"
               isMobile={isMobile}
+              smokeAnimation={smokeAnimation}
+              showSmokeOnHover={true}
+              hoverColor={homepageStyles.brandBlack}
               className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
                 isMobile ? homepageStyles.heroCtaButtonMobile : ""
               }`}

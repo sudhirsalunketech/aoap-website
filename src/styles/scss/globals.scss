@@ -87,7 +87,7 @@ a {
 }
 
 // Tailwind CSS imports
-// Note: @import is deprecated but required for Tailwind CSS currently
+// Note: @import is required by Tailwind CSS - deprecation warning is safe to ignore
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 

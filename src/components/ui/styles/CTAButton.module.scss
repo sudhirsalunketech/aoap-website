@@ -7,18 +7,19 @@
   border-radius: 9999px;
   font-family: "Poppins", sans-serif;
   font-weight: 500;
+
   // Dynamic values via CSS variables
   background-color: var(--cta-bg-color, #f5a039);
   color: var(--cta-text-color, #ffffff);
 
   &.mobile {
     font-size: 9px;
-    padding: 3px 3px 3px 5px;
+    padding: 5px 5px 5px 7px;
   }
 
   &:not(.mobile) {
     font-size: 11px;
-    padding: 3px 3px 3px 5px;
+    padding: 5px 5px 5px 7px;
   }
 }
 
@@ -34,6 +35,17 @@
   :global(.group:hover) & {
     transform: translateX(0);
   }
+}
+
+.smokeOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5; // Between hoverOverlay (0) and content (10)
+  border-radius: 9999px;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.4;
+  transform: scaleX(-1); // Flip horizontally
 }
 
 .contentWrapper {
@@ -69,6 +81,27 @@
   padding-left: 4px;
   padding-right: 4px;
   color: var(--cta-text-color, #ffffff);
+  transition: color 0.3s ease-out;
+
+  :global(.group:hover) & {
+    color: #ffffff;
+  }
+}
+
+// Car drive-through animation
+@keyframes carDrive {
+  0% {
+    transform: translateX(0);
+  }
+  40% {
+    transform: translateX(40px); // Exit right
+  }
+  41% {
+    transform: translateX(-40px); // Jump to left (invisible)
+  }
+  100% {
+    transform: translateX(0); // Re-enter from left
+  }
 }
 
 .iconWrapper {
@@ -78,14 +111,24 @@
   border-radius: 9999px;
   margin-left: auto;
   background-color: var(--cta-icon-bg, #ffffff);
+  overflow: hidden;
+
+  // Animate the image inside, not the wrapper
+  img {
+    transition: none; // Disable transition for animation
+  }
+
+  :global(.group:hover) & img {
+    animation: carDrive 1.5s ease-in-out infinite;
+  }
 
   &.mobile {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 3rem;
+    height: 3rem;
   }
 
   &:not(.mobile) {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 2rem;
+    height: 2rem;
   }
 }

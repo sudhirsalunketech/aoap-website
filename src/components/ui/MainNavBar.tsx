@@ -404,7 +404,15 @@ export default function MainNavBar({
 
   return (
     <header
-      className={`z-[60] ${isDropdownActive ? "fixed top-9 left-0 right-0 w-full" : isScrolledPastGearhead ? "relative" : "relative"} ${isHomepage && !isLightNav ? "mt-9" : ""} ${styles.header}`}
+      className={`z-[60] ${
+        isScrolledPastGearhead
+          ? "relative"
+          : isDropdownActive
+            ? isHomepage
+              ? "fixed top-9 left-0 right-0 w-full"
+              : "fixed top-0 left-0 right-0 w-full"
+            : "relative"
+      } ${isHomepage && !isLightNav && !isDropdownActive ? "mt-9" : ""} ${styles.header}`}
     >
       <div
         className={`transition-colors duration-200 ${
@@ -452,6 +460,7 @@ export default function MainNavBar({
                   linksColumn={item.linksColumn}
                   contact={item.contact}
                   isLight={isLightNav}
+                  isHomepage={isHomepage}
                   onOpenChange={(open, label) =>
                     setActiveMenu(open ? label : null)
                   }

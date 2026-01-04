@@ -1,3 +1,5 @@
+import { Link } from "@/i18n/navigation";
+
 type NavLinkItemProps = {
   label: string;
   href?: string;
@@ -6,9 +8,9 @@ type NavLinkItemProps = {
 export default function NavLinkItem({ label, href = "#" }: NavLinkItemProps) {
   return (
     <li>
-      <a href={href} className="transition-colors hover:text-[#F5A039]">
+      <Link href={href} className="transition-colors hover:text-[#F5A039]">
         {label}
-      </a>
+      </Link>
     </li>
   );
 }
