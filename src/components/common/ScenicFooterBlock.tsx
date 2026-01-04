@@ -46,7 +46,7 @@ export default function ScenicFooterBlock() {
         <div
           className="
             absolute 
-            z-[999] 
+            z-[999]
             top-55
             [&>section]:!bg-none 
             [&>section]:!bg-transparent
