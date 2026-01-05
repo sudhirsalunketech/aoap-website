@@ -121,6 +121,25 @@ $table-header-bg: #f5ebdd;
 $error-red: #dc2626;
 $success-green: #16a34a;
 
+// Toast Colors
+// Success Toast
+$toast-success-bg: #ebfbee;
+$toast-success-shadow: #c2e1c8;
+$toast-success-border: #207d33;
+$toast-success-text: #207d33;
+
+// Error Toast
+$toast-error-bg: #fff5f5;
+$toast-error-shadow: rgba(204, 54, 54, 0.5);
+$toast-error-border: #cc3636;
+$toast-error-text: #cc3636;
+
+// Warning Toast
+$toast-warning-bg: #ffebd2; // Same as $light-orange-200
+$toast-warning-shadow: rgba(66, 20, 14, 0.2);
+$toast-warning-border: #8c6b57; // Same as $accent-2
+$toast-warning-text: #494745; // Same as $brand-black
+
 // Legacy color variables (keeping for backward compatibility)
 $primary: #1d4ed8;
 $secondary: #9333ea;

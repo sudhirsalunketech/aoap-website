@@ -5,6 +5,10 @@ export const dynamic = "force-dynamic";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import WhiteHeader from "@/components/common/WhiteHeader";
 import Footer from "@/components/ui/Footer";
+import { showToast } from "@/lib/toast";
+import Lottie from "lottie-react";
+import checkmarkAnimation from "@/assets/lottie/90904-check.json";
+import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
 import styles from "./page.module.scss";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import { useState, Suspense, useEffect, useRef } from "react";
@@ -196,6 +200,26 @@ const BookingConfirmationContent = () => {
     callPaymentWebhook();
   }, []);
 
+  // TODO: Remove this test useEffect - just for testing toast styles
+  // Added this for demo purpose for other devs to use...
+  useEffect(() => {
+    // Stagger the toasts so they appear one after another
+    // const timer1 = setTimeout(() => {
+    //   showToast.success("Success!", "Your Phone number is updated.");
+    // }, 500);
+    // const timer2 = setTimeout(() => {
+    //   showToast.error("Error!", "Item can not be added to cart");
+    // }, 1000);
+    // const timer3 = setTimeout(() => {
+    //   showToast.warning("Demo Message", "Your Phone number is updated.");
+    // }, 1500);
+    // return () => {
+    //   clearTimeout(timer1);
+    //   clearTimeout(timer2);
+    //   clearTimeout(timer3);
+    // };
+  }, []);
+
   // Extract guest info from cart data (guestInfo is an array, get first guest)
   const guestInfo = cartData?.guestInfo?.[0];
   const guestName = guestInfo
@@ -233,6 +257,19 @@ const BookingConfirmationContent = () => {
         <div className={styles.bodyContainer}>
           <div className={styles.bookingParentWrapper}>
             <div className={styles.bookingHeaderWrapper}>
+              {/* Lottie Animation - Checkmark with Starfall */}
+              <div className="relative flex items-center justify-center w-[120px] h-[120px] mx-auto mb-4">
+                <Lottie
+                  animationData={starfallAnimation}
+                  loop={true}
+                  className="absolute inset-0 w-full h-full"
+                />
+                <Lottie
+                  animationData={checkmarkAnimation}
+                  loop={false}
+                  className="relative w-[80px] h-[80px]"
+                />
+              </div>
               <span className={`${styles.headerText} font-bold`}>
                 Booking Confirmed!
               </span>

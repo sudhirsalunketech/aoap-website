@@ -55,7 +55,7 @@ const InputField: React.FC<InputFieldProps> = ({
         className={`${styles.formLabel} ${field.required ? styles.required : ""}`}
       >
         {field.label}
-        <span className="text-red-600">*</span>
+        {field.required !== false && <span className="text-red-600">*</span>}
       </label>
       <div style={{ position: "relative" }}>
         {isSelect ? (

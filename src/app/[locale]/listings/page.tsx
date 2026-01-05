@@ -27,6 +27,7 @@ import {
 } from "@/store/features/cartSlice";
 import { BookingData } from "@/components/common/BookNowPopup";
 import BookingSummary from "@/components/common/BookingSummary";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 import styles from "./page.module.scss";
 
@@ -412,34 +413,8 @@ function ListingsPageContent() {
           </div>
         </div>
 
-        {/* Additional Sections Below - These scroll normally */}
-        <div className="relative">
-          {/* Promotional Banner */}
-          {/* <section className="relative w-full h-96 my-12">
-            <div className="relative w-full h-full">
-              <Image
-                src="/images/let-the-adventure-begin.png"
-                alt="Let The Adventure Begin!"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <h2
-                  className="text-6xl font-bold text-white"
-                  style={{ fontFamily: "cursive" }}
-                >
-                  Let The Adventure Begin!
-                </h2>
-              </div>
-            </div>
-          </section> */}
-
-          {/* Newsletter Section */}
-          {/* <NewsletterSection /> */}
-
-          {/* Footer */}
-          {/* <Footer /> */}
-        </div>
+        {/* Scenic Footer Block - Newsletter & Footer */}
+        <ScenicFooterBlock />
       </main>
     </div>
   );

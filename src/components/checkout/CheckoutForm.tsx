@@ -33,6 +33,7 @@ import {
   setToLocalStorage,
 } from "@/lib/utils";
 import { useLocale } from "next-intl";
+import { showToast } from "@/lib/toast";
 
 // Define schema inline
 const MIN_AGE = 18;
@@ -522,14 +523,21 @@ const CheckoutForm: React.FC = () => {
 
       // Switch to Payment Details tab after successful submission
       setActiveTab("payment");
-    } catch (error) {
-      console.error("❌ Error saving guest details:", error);
+    } catch (error: unknown) {
+      const axiosError = error as {
+        response?: { data?: { message?: string } };
+      };
+      console.error(
+        "❌ Error saving guest details:",
+        axiosError?.response?.data?.message
+      );
       const errorMessage =
-        error instanceof Error
+        axiosError?.response?.data?.message ||
+        (error instanceof Error
           ? error.message
-          : "Failed to save guest details.";
+          : "Failed to save guest details.");
       dispatch(setGuestError(errorMessage));
-      // TODO: Show error message to user
+      showToast.error("Error!", errorMessage);
     } finally {
       setIsSubmitting(false);
       dispatch(setGuestLoading(false));

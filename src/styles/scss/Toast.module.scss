@@ -1,0 +1,147 @@
+@use "variables" as *;
+
+// Toast Container
+.toastWrapper {
+  display: flex;
+  align-items: stretch;
+  min-width: 320px;
+  max-width: 420px;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  font-family: $font-poppins;
+}
+
+// Left Border Accent
+.toastBorder {
+  width: 6px;
+  flex-shrink: 0;
+  border-radius: 0.25rem 0 0 0.25rem;
+}
+
+// Toast Content Area
+.toastContent {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  gap: 1rem;
+}
+
+// Text Content
+.toastTextContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+// Toast Title
+.toastTitle {
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  margin: 0;
+}
+
+// Toast Message
+.toastMessage {
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+  margin: 0;
+}
+
+// Close Button
+.toastCloseButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// ========================================
+// Toast Variants
+// ========================================
+
+// Success Toast
+.success {
+  background: $toast-success-bg;
+  box-shadow: 0 4px 4px 0 $toast-success-shadow;
+
+  .toastBorder {
+    background: $toast-success-border;
+  }
+
+  .toastTitle {
+    color: $toast-success-text;
+  }
+
+  .toastMessage {
+    color: $toast-success-text;
+  }
+
+  .toastCloseButton svg path {
+    stroke: $black;
+  }
+}
+
+// Error Toast
+.error {
+  background: $toast-error-bg;
+  box-shadow: 0 4px 4px 0 $toast-error-shadow;
+
+  .toastBorder {
+    background: $toast-error-border;
+  }
+
+  .toastTitle {
+    color: $toast-error-text;
+  }
+
+  .toastMessage {
+    color: $toast-error-text;
+  }
+
+  .toastCloseButton svg path {
+    stroke: $toast-error-text;
+  }
+}
+
+// Warning Toast
+.warning {
+  background: $toast-warning-bg;
+  box-shadow: 0 4px 7.2px 0 $toast-warning-shadow;
+
+  .toastBorder {
+    background: $toast-warning-border;
+  }
+
+  .toastTitle {
+    color: $toast-warning-text;
+  }
+
+  .toastMessage {
+    color: $toast-warning-text;
+  }
+
+  .toastCloseButton svg path {
+    stroke: $black;
+  }
+}
