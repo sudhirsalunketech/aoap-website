@@ -24,7 +24,7 @@ import { format as formatDate, parseISO } from "date-fns";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 
 type WhiteHeaderProps = {
   checkIn?: string | null;
@@ -59,6 +59,7 @@ export default function WhiteHeader({
   const searchParams = useSearchParams();
 
   // Read adults, children, pets from URL query parameters
+  const router = useRouter();
   const adultsFromUrl = searchParams.get("adults");
   const childrenFromUrl = searchParams.get("children");
   const petsFromUrl = searchParams.get("pets");
@@ -564,8 +565,9 @@ export default function WhiteHeader({
         </div>
       ) : (
         <div className="flex items-center justify-between w-full">
-          <Link
-            href="/"
+          <button
+            type="button"
+            onClick={() => router.back()}
             aria-label="Go back"
             className="flex items-center gap-2"
           >
@@ -578,7 +580,7 @@ export default function WhiteHeader({
               unoptimized
             />
             <span className="">Back</span>
-          </Link>
+          </button>
           <Link href="/" aria-label="Go to homepage">
             <Logo variant="dark" width={115} height={60} className="ml-8" />
           </Link>
