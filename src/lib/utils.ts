@@ -19,13 +19,21 @@ export const deepClone = <T>(obj: T): T => {
 
 /**
  * Get data from localStorage
+ * Handles both JSON stringified values and plain strings
  */
 export const getFromLocalStorage = <T>(key: string): T | null => {
   if (typeof window === "undefined") return null;
   try {
     const item = localStorage.getItem(key);
     if (item === null) return null;
-    return JSON.parse(item) as T;
+
+    // Try to parse as JSON, if it fails return the raw string
+    try {
+      return JSON.parse(item) as T;
+    } catch {
+      // Not valid JSON, return as plain string
+      return item as T;
+    }
   } catch (error) {
     console.error(`Error getting ${key} from localStorage:`, error);
     return null;

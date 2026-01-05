@@ -6,6 +6,8 @@ import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
+import styles from "./dialog.module.scss";
+
 const Dialog = DialogPrimitive.Root;
 
 const DialogTrigger = DialogPrimitive.Trigger;
@@ -45,26 +47,12 @@ const DialogContent = React.forwardRef<
     >
       <div className="relative flex flex-col flex-1 min-h-0">
         <div
-          className="absolute top-0 left-0 right-0 h-[28px] z-0"
-          style={{
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
-            backgroundImage: "url(/images/grunge_white_background.png)",
-            backgroundSize: "100%",
-            backgroundRepeat: "no-repeat",
-            top: "0px",
-          }}
+          className={`${styles.borderBackground} ${styles.topBorder} ${styles.withBackgroundForm}`}
         ></div>
-        <div className="pt-8 pb-8">{children}</div>
+        <div>{children}</div>
+        {/* add padding className="pt-8 pb-8" */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-[28px] z-0"
-          style={{
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
-            backgroundImage: "url(/images/grunge_white_background.png)",
-            transform: "rotate(180deg)",
-            backgroundSize: "100%",
-            backgroundRepeat: "no-repeat",
-            bottom: "0px",
-          }}
+          className={`${styles.borderBackground} ${styles.bottomBorder} ${styles.withBackgroundForm}`}
         ></div>
       </div>
       <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">

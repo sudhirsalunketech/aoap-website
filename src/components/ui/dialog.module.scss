@@ -1,0 +1,21 @@
+.borderBackground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 25px;
+  background-color: rgba(0, 0, 0, 0.5);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-image: url("/images/grunge_white_background.png");
+}
+.withBackgroundForm {
+  left: 45%;
+}
+.topBorder {
+  top: 0px;
+}
+
+.bottomBorder {
+  bottom: 0px;
+  transform: rotate(180deg);
+}

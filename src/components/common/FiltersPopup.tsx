@@ -185,7 +185,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
             </button>
           </div>
           <hr className="popup-hr" />
-          <div className="space-y-4 min-h-[400px] max-h-[500px] overflow-y-auto px-6 pb-4 scrollbar-hide">
+          <div className="space-y-4 min-h-[30vh] max-h-[60vh] overflow-y-auto px-6 pb-4 scrollbar-hide">
             {/* Type of Stay */}
             <div>
               <h3 className="filter-section-title my-4">Type of Stay</h3>

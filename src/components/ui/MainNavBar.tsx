@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
 import NavMegaMenu from "./NavMegaMenu";
+import SignUpPopup from "@/components/common/SignUpPopup";
 import styles from "./styles/MainNavBar.module.scss";
 
 type BookingCTAConfig = {
@@ -376,19 +377,21 @@ export default function MainNavBar({
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                 </svg>
               </a>
-              <button
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
-                aria-label="User account"
-              >
-                <Image
-                  src="/images/svg/person.svg"
-                  alt="Login icon"
-                  width={20}
-                  height={20}
-                  className="h-5 w-5"
-                  unoptimized
-                />
-              </button>
+              <SignUpPopup>
+                <button
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
+                  aria-label="User account"
+                >
+                  <Image
+                    src="/images/svg/person.svg"
+                    alt="Login icon"
+                    width={20}
+                    height={20}
+                    className="h-5 w-5"
+                    unoptimized
+                  />
+                </button>
+              </SignUpPopup>
             </div>
           </div>
         </div>
@@ -473,21 +476,23 @@ export default function MainNavBar({
         {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
         {!bookingWidget && (
           <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-            <button
-              className={`flex items-center gap-2 ${
-                isLightNav ? "text-[#1F1F1F]" : "text-white"
-              } ${styles.loginButton}`}
-            >
-              <Image
-                src="/images/svg/person.svg"
-                alt="Login icon"
-                width={20}
-                height={20}
-                className="h-5 w-5"
-                unoptimized
-              />
-              <span className={styles.loginText}>LOGIN</span>
-            </button>
+            <SignUpPopup>
+              <button
+                className={`flex items-center gap-2 ${
+                  isLightNav ? "text-[#1F1F1F]" : "text-white"
+                } ${styles.loginButton}`}
+              >
+                <Image
+                  src="/images/svg/person.svg"
+                  alt="Login icon"
+                  width={20}
+                  height={20}
+                  className="h-5 w-5"
+                  unoptimized
+                />
+                <span className={styles.loginText}>LOGIN</span>
+              </button>
+            </SignUpPopup>
 
             <CTAButton
               text={bookingCTAConfig.text}

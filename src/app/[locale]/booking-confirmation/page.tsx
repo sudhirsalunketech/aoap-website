@@ -8,19 +8,148 @@ import Footer from "@/components/ui/Footer";
 import styles from "./page.module.scss";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import { useState, Suspense, useEffect, useRef } from "react";
-import { useAppSelector } from "@/store/hooks";
-import { selectGuestInfo } from "@/store/features/guestSlice";
+import { format, parseISO } from "date-fns";
 import { getFromLocalStorage, removeFromLocalStorage } from "@/lib/utils";
+import { CART_ID } from "@/lib/constants/common";
+import { getCartItems } from "@/lib/api/catalogs";
 import axiosAPI from "@/lib/api/axios";
 
+// Helper function to format date for display (e.g., "Sat, Jan 4")
+const formatShortDate = (dateString?: string): string => {
+  if (!dateString) return "";
+  try {
+    return format(parseISO(dateString), "EEE, MMM d");
+  } catch {
+    return dateString;
+  }
+};
+
+// Helper function to format full date (e.g., "Sat, Jan 4, 2026")
+const formatFullDate = (dateString?: string): string => {
+  if (!dateString) return "";
+  try {
+    return format(parseISO(dateString), "EEE, MMM d, yyyy");
+  } catch {
+    return dateString;
+  }
+};
+
+// Type for guest info from cart API response (guestInfo is an array)
+type CartGuestInfo = {
+  cartGuestInfoId?: string;
+  cartId?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  type?: string;
+  isActive?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+  createdBy?: string;
+  updatedBy?: string;
+};
+
+// Type for cart item
+type CartItem = {
+  cartItemId?: string;
+  cartId?: string;
+  productId?: string;
+  productName?: string;
+  productCode?: string;
+  productDescription?: string;
+  productImage?: string;
+  unitId?: string;
+  quantity?: string;
+  durationUnit?: string;
+  startDate?: string;
+  endDate?: string;
+  guestsCount?: number;
+  stayNights?: number;
+  totalMinPrice?: number;
+  currencyCode?: string;
+  amenities?: Array<{
+    amenityId: number;
+    amenityName: string;
+    propertyAmenityCode: string;
+  }>;
+  isActive?: boolean;
+};
+
+// Type for cart pricing
+type CartPricing = {
+  cartPricingId?: string;
+  cartId?: string;
+  subtotal?: string;
+  taxAmount?: string;
+  serviceFee?: string;
+  discountAmount?: string;
+  totalAmount?: string;
+  currency?: string;
+  pricingBreakdown?: Array<{
+    cartItemId: string;
+    productId: string;
+    unitId: string;
+    unitPrice: number;
+    quantity: string;
+    itemTotal: number;
+  }>;
+};
+
+// Type for cart data from API
+type CartData = {
+  cartId?: string;
+  sessionToken?: string;
+  guestId?: string;
+  status?: string;
+  expiresAt?: string;
+  checkoutType?: string;
+  guestInfo?: CartGuestInfo[]; // Note: guestInfo is an array
+  items?: CartItem[];
+  pricing?: CartPricing[];
+  sharing?: unknown[];
+};
+
 const BookingConfirmationContent = () => {
-  const guestInfo = useAppSelector(selectGuestInfo);
+  const [cartData, setCartData] = useState<CartData | null>(null);
+  const [loading, setLoading] = useState(true);
   const [earlyArrivalReq, setEarlyArrivalRequest] = useState(true);
   const [specialOccassionReq, setSpecialOccassionRequest] = useState(true);
   const [dietaryReq, setDietaryRequest] = useState(true);
   const isActive = true;
   const [allterms, checkAllTerms] = useState(true);
   const webhookCalledRef = useRef(false);
+  const cartFetchedRef = useRef(false);
+
+  // Fetch cart data on page load
+  useEffect(() => {
+    const fetchCartData = async () => {
+      if (cartFetchedRef.current) return;
+
+      const cartId = getFromLocalStorage<string>(CART_ID);
+      if (!cartId) {
+        console.warn("No cartId found in localStorage");
+        setLoading(false);
+        return;
+      }
+
+      cartFetchedRef.current = true;
+
+      try {
+        console.log("📥 Fetching cart data for cartId:", cartId);
+        const response = (await getCartItems(cartId)) as unknown as CartData;
+        console.log("✅ Cart data fetched:", response);
+        setCartData(response);
+      } catch (error) {
+        console.error("❌ Error fetching cart data:", error);
+        cartFetchedRef.current = false;
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCartData();
+  }, []);
 
   // Call payment webhook on page load
   useEffect(() => {
@@ -28,7 +157,7 @@ const BookingConfirmationContent = () => {
       // Prevent duplicate calls
       if (webhookCalledRef.current) return;
 
-      const cartId = getFromLocalStorage<string>("cartId");
+      const cartId = getFromLocalStorage<string>(CART_ID);
       const sessionId = getFromLocalStorage<string>("checkoutSessionToken");
       const amountTotal = getFromLocalStorage<number>("checkoutAmountTotal");
 
@@ -67,11 +196,36 @@ const BookingConfirmationContent = () => {
     callPaymentWebhook();
   }, []);
 
-  // Get guest name and email from Redux
+  // Extract guest info from cart data (guestInfo is an array, get first guest)
+  const guestInfo = cartData?.guestInfo?.[0];
   const guestName = guestInfo
-    ? `${guestInfo.firstName} ${guestInfo.lastName}`.trim()
+    ? `${guestInfo.firstName || ""} ${guestInfo.lastName || ""}`.trim()
     : "Guest";
   const guestEmail = guestInfo?.email || "";
+
+  // Extract pricing info (pricing is an array, get first pricing entry)
+  const pricing = cartData?.pricing?.[0];
+  const totalAmount = pricing?.totalAmount
+    ? parseFloat(pricing.totalAmount)
+    : 0;
+  const subtotal = pricing?.subtotal ? parseFloat(pricing.subtotal) : 0;
+  const taxAmount = pricing?.taxAmount ? parseFloat(pricing.taxAmount) : 0;
+  const currency = pricing?.currency || "USD";
+
+  // Extract cart items
+  const cartItems = cartData?.items || [];
+
+  // Get dates from first cart item
+  const firstItem = cartItems[0];
+  const checkInDate = firstItem?.startDate;
+  const checkOutDate = firstItem?.endDate;
+  const stayNights = firstItem?.stayNights || 0;
+
+  // Calculate total guests across all items
+  const totalGuests = cartItems.reduce(
+    (sum, item) => sum + (item.guestsCount || 0),
+    0
+  );
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
       <WhiteHeader showNavigationSearch={false} />
@@ -261,156 +415,100 @@ const BookingConfirmationContent = () => {
                   <div className={styles.stayDetailsWrapper}>
                     <div className={styles.stayDatesWrapper}>
                       <div className={styles.stayDetails}>
-                        Fri, Nov 7 - Tue, Nov 10
+                        {checkInDate && checkOutDate
+                          ? `${formatShortDate(checkInDate)} - ${formatShortDate(checkOutDate)}`
+                          : "—"}
                       </div>
-                      <div className={styles.stayDetails}>3 Nights</div>
+                      <div className={styles.stayDetails}>
+                        {stayNights} {stayNights === 1 ? "Night" : "Nights"}
+                      </div>
                     </div>
                     <div className={styles.guestCounts}>
-                      <div className={styles.countText}>For 16 Guests</div>
+                      <div className={styles.countText}>
+                        For {totalGuests}{" "}
+                        {totalGuests === 1 ? "Guest" : "Guests"}
+                      </div>
                     </div>
                   </div>
 
-                  <div className={styles.guestAccomadationWrapper}>
-                    <div className={styles.accomadationImage}>
-                      <div className={styles.allInclusive}>
-                        <div className={styles.inclusiveTxt}>
-                          All <br /> Inclusive
+                  {cartItems.map((item) => (
+                    <div
+                      key={item.cartItemId}
+                      className={styles.guestAccomadationWrapper}
+                    >
+                      <div
+                        className={styles.accomadationImage}
+                        style={{
+                          backgroundImage: item.productImage
+                            ? `url(${item.productImage})`
+                            : undefined,
+                          backgroundSize: "cover",
+                          backgroundPosition: "center",
+                        }}
+                      >
+                        <div className={styles.allInclusive}>
+                          <div className={styles.inclusiveTxt}>
+                            All <br /> Inclusive
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div className={styles.accomadationDetails}>
-                      <div className={styles.detailHeader}>
-                        Trackside Bunk House
-                      </div>
-                      <div className={styles.groupWrapper}>
-                        <span
-                          className={`${styles.actionBtnIcon} material-symbols-outlined`}
-                        >
-                          groups_2
-                        </span>
-                        <span className={styles.guestTxt}>
-                          Booked for 12 Guests
-                        </span>
-                      </div>
-                      <div className={styles.durationWrapper}>
-                        <span
-                          className={`${styles.calendarIcon} material-symbols-outlined`}
-                        >
-                          calendar_month
-                        </span>
-                        <span className={styles.durationText}>
-                          3 Nights 4 Days
-                        </span>
-                      </div>
-
-                      <div className={styles.checkInDetailsWrapper}>
-                        <div className={styles.checkInDetails}>
-                          <span className={styles.checkInLabel}>Check IN</span>
-                          <span className={styles.checkInAppliedText}>
-                            Fri, Nov 7, 2025 | 4:00 PM
-                          </span>
+                      <div className={styles.accomadationDetails}>
+                        <div className={styles.detailHeader}>
+                          {item.productName || "Accommodation"}
                         </div>
-                        <div className={styles.checkInDetails}>
-                          <span className={styles.checkInLabel}>Check out</span>
-                          <span className={styles.checkInAppliedText}>
-                            Tue, Nov 10, 2025 | 11:00 AM
-                          </span>
-                        </div>
-                        <div className={styles.checkInDetails}>
-                          <span className={styles.checkInLabel}>GUESTS</span>
+                        <div className={styles.groupWrapper}>
                           <span
-                            className={`${styles.checkInAppliedText} ${styles.greyText} `}
+                            className={`${styles.actionBtnIcon} material-symbols-outlined`}
                           >
-                            12 Adult(s) | 0 Child
+                            groups_2
+                          </span>
+                          <span className={styles.guestTxt}>
+                            Booked for {item.guestsCount || 0}{" "}
+                            {(item.guestsCount || 0) === 1 ? "Guest" : "Guests"}
                           </span>
                         </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className={styles.guestAccomadationWrapper}>
-                    <div className={styles.accomadationImage}>
-                      <div className={styles.allInclusive}>
-                        <div className={styles.inclusiveTxt}>
-                          All <br /> Inclusive
-                        </div>
-                      </div>
-                    </div>
-                    <div className={styles.accomadationDetails}>
-                      <div className={styles.detailHeader}>
-                        Blue Duplex D Cabin - D3
-                      </div>
-                      <div className={styles.groupWrapper}>
-                        <span
-                          className={`${styles.actionBtnIcon} material-symbols-outlined`}
-                        >
-                          groups_2
-                        </span>
-                        <span className={styles.guestTxt}>
-                          Booked for 12 Guests
-                        </span>
-                      </div>
-                      <div className={styles.durationWrapper}>
-                        <span
-                          className={`${styles.calendarIcon} material-symbols-outlined`}
-                        >
-                          calendar_month
-                        </span>
-                        <span className={styles.durationText}>
-                          3 Nights 4 Days
-                        </span>
-                      </div>
-
-                      <div className={styles.checkInDetailsWrapper}>
-                        <div className={styles.checkInDetails}>
-                          <span className={styles.checkInLabel}>Check IN</span>
-                          <span className={styles.checkInAppliedText}>
-                            Fri, Nov 7, 2025 | 4:00 PM
-                          </span>
-                        </div>
-                        <div className={styles.checkInDetails}>
-                          <span className={styles.checkInLabel}>Check out</span>
-                          <span className={styles.checkInAppliedText}>
-                            Tue, Nov 10, 2025 | 11:00 AM
-                          </span>
-                        </div>
-                        <div className={styles.checkInDetails}>
-                          <span className={styles.checkInLabel}>GUESTS</span>
+                        <div className={styles.durationWrapper}>
                           <span
-                            className={`${styles.checkInAppliedText} ${styles.greyText} `}
+                            className={`${styles.calendarIcon} material-symbols-outlined`}
                           >
-                            12 Adult(s) | 0 Child
+                            calendar_month
+                          </span>
+                          <span className={styles.durationText}>
+                            {item.stayNights || 0}{" "}
+                            {(item.stayNights || 0) === 1 ? "Night" : "Nights"}{" "}
+                            {(item.stayNights || 0) + 1} Days
                           </span>
                         </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className={styles.guestAccomadationWrapper}>
-                    <div className={styles.accomadationImage}>
-                      <div className={styles.allInclusive}>
-                        <div className={styles.inclusiveTxt}>
-                          All <br /> Inclusive
+
+                        <div className={styles.checkInDetailsWrapper}>
+                          <div className={styles.checkInDetails}>
+                            <span className={styles.checkInLabel}>
+                              Check IN
+                            </span>
+                            <span className={styles.checkInAppliedText}>
+                              {formatFullDate(item.startDate)} | 4:00 PM
+                            </span>
+                          </div>
+                          <div className={styles.checkInDetails}>
+                            <span className={styles.checkInLabel}>
+                              Check out
+                            </span>
+                            <span className={styles.checkInAppliedText}>
+                              {formatFullDate(item.endDate)} | 11:00 AM
+                            </span>
+                          </div>
+                          <div className={styles.checkInDetails}>
+                            <span className={styles.checkInLabel}>GUESTS</span>
+                            <span
+                              className={`${styles.checkInAppliedText} ${styles.greyText} `}
+                            >
+                              {item.guestsCount || 0} Adult(s) | 0 Child
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                    <div className={styles.accomadationDetails}>
-                      <div className={styles.detailHeader}>
-                        Polaris RZR 4-Seater
-                      </div>
-                      <div className={styles.checkInDetails}>
-                        <span className={styles.qtyText}>QTY : 4</span>
-                      </div>
-                      <div className={styles.durationWrapper}>
-                        <span
-                          className={`${styles.calendarIcon} material-symbols-outlined`}
-                        >
-                          calendar_month
-                        </span>
-                        <span className={styles.durationText}>
-                          3 Nights 4 Days
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
 
                 <div className={styles.noteWrapper}>
@@ -435,7 +533,13 @@ const BookingConfirmationContent = () => {
 
                   <div className={styles.amountWraper}>
                     <div className={styles.depositeLabel}>Deposit Amount</div>
-                    <div className={styles.depositeLabel}>$5,000.00</div>
+                    <div className={styles.depositeLabel}>
+                      $
+                      {totalAmount.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </div>
                   </div>
                 </div>
                 <div className={styles.deafultCard}>
@@ -445,7 +549,13 @@ const BookingConfirmationContent = () => {
 
                   <div className={styles.amountWraper}>
                     <div className={styles.depositeLabel}>Full Amount</div>
-                    <div className={styles.depositeLabel}>$15,232.00</div>
+                    <div className={styles.depositeLabel}>
+                      $
+                      {totalAmount.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </div>
                   </div>
 
                   <div
@@ -459,7 +569,11 @@ const BookingConfirmationContent = () => {
                     <div
                       className={`${styles.depositeLabel} ${styles.recievedAmountTxt}`}
                     >
-                      - $5,000.00
+                      - $
+                      {totalAmount.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
                     </div>
                   </div>
 
@@ -474,7 +588,7 @@ const BookingConfirmationContent = () => {
                     <div
                       className={`${styles.depositeLabel} ${styles.recievedAmountTxt}`}
                     >
-                      $10,232.00
+                      $0.00
                     </div>
                   </div>
                 </div>

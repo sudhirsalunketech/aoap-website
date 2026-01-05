@@ -6,12 +6,13 @@
   max-height: 85vh;
   height: auto;
   padding: 0;
-  background: white;
-  box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
+  // background: white;
+  // box-shadow:
+  //   0 10px 15px -3px rgba(0, 0, 0, 0.1),
+  //   0 4px 6px -2px rgba(0, 0, 0, 0.05);
   overflow: hidden;
-
+  background-color: transparent;
   :global(> button) {
     display: none;
   }
@@ -26,15 +27,9 @@
   width: 45%;
   position: relative;
   overflow: hidden;
-  border-top-left-radius: 25%;
-  border-bottom-right-radius: 25%;
+  border-radius: 20px 0 0 20px;
   background: url("/images/signup-form-poster.png") lightgray 50% / cover
     no-repeat;
-
-  :global(img) {
-    border-top-left-radius: 25%;
-    border-bottom-right-radius: 25%;
-  }
 }
 
 .formContent {
@@ -91,19 +86,200 @@
   flex: 1;
 }
 
-.separatorText {
-  padding: 0 1rem;
-  white-space: nowrap;
-  color: #000;
-  text-align: center;
-  font-family: "Poppins", sans-serif;
-  font-size: 0.6875rem;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 1.21875rem; /* 177.273% */
-}
-
 .continueButton {
   justify-content: center;
   position: relative;
+}
+
+.contentWrapper {
+  display: flex;
+  font-size: 10px;
+  font-family: var(--font-syne), sans-serif;
+
+  & .modalImageWapper {
+    width: 45%;
+    border-radius: 20px 0 0 20px;
+    background: url("/images/signup-form-poster.png") lightgray 50% / cover
+      no-repeat;
+  }
+  & .modalContentContainer {
+    background-color: #fff;
+    width: 55%;
+  }
+
+  & .modalContentContainer {
+    font-size: 1em;
+    padding: 2em 4.9em 2em 6em;
+
+    & .accountWrapper {
+      display: none;
+    }
+    & .modalHeading {
+      font-weight: 600;
+      text-align: center;
+      line-height: 2.4em;
+      padding-bottom: 2.6em;
+      padding-top: 3em;
+      & .headingText {
+        display: inline-block;
+        font-size: 2.4em;
+      }
+    }
+
+    & .phoneInfoText {
+      padding-top: 1.2em;
+      line-height: 1.2em;
+      font-weight: 400;
+      font-size: 1.2em;
+      & .privacyLink {
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+    & .btnWrapper {
+      padding: 2em 0;
+    }
+
+    & .termsText {
+      font-size: 1.1em;
+      text-align: center;
+      & .termsLink {
+        color: $brand-orange-200;
+        font-weight: 500;
+        font-family: $font-poppins;
+      }
+    }
+
+    & .separatorText {
+      padding: 0 1rem;
+      white-space: nowrap;
+      color: #000;
+      text-align: center;
+      font-weight: 600;
+      font-family: $font-poppins;
+      font-size: 1.1em;
+    }
+
+    & .socialBtnWrapper {
+      display: flex;
+      align-items: center;
+      padding: 0 3em;
+      justify-content: space-between;
+    }
+
+    & .emailFullWidth {
+      padding: 1.6em 3em 3em;
+    }
+
+    & .signUpTextWrapper {
+      text-align: center;
+      padding-bottom: 3em;
+
+      & .signUpText {
+        font-size: 1.3em;
+        font-weight: 500;
+        font-family: $font-poppins;
+
+        & .signUpLink {
+          color: $brand-orange-200;
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+    }
+
+    & .otpVerficationWrapper {
+      padding-bottom: 8em;
+      display: none;
+      & .otpTextWrapper {
+        text-align: center;
+
+        & .otpText {
+          font-size: 1.4em;
+          font-weight: 400;
+          & .otpNumber {
+            font-weight: 600;
+            font-family: $font-poppins;
+          }
+        }
+      }
+      & .otpInputBoxWrapper {
+        background-color: $light-orange;
+        padding: 2.4em 3em;
+        border-radius: 0.6em;
+        margin: 1em 0 4em 0;
+        & .otpTxt {
+          font-size: 1.4em;
+        }
+
+        & .otpInputWrapper {
+          display: flex;
+          padding-top: 0.8em;
+          justify-content: space-between;
+          & .otpInput {
+            input[type="text"] {
+              border-radius: 0.6em;
+              width: 2.5em;
+              height: 2.5em;
+              border: 1px solid $gray-medium-dark;
+              font-size: 2em;
+              text-align: center;
+              &:focus,
+              &:active,
+              &.otpActive {
+                border: 1px solid $brand-orange !important;
+              }
+            }
+          }
+        }
+      }
+      & .resendWrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1.8em;
+
+        & .counterTxtWrapper {
+          display: flex;
+          align-items: center;
+
+          & .clockIcon {
+            font-size: 1.4em;
+          }
+        }
+        & .counterTxt {
+          font-size: 1.4em;
+        }
+        & .resendTxt {
+          font-size: 1.4em;
+          color: $brand-orange;
+          font-weight: 600;
+          font-family: $font-poppins;
+        }
+      }
+
+      & .btnWrapper {
+        padding: 0 2em 2em;
+      }
+    }
+
+    & .formGroup {
+      padding-bottom: 1.6em;
+    }
+
+    & .cbLabel {
+      font-size: 1.3em;
+      color: #000;
+      font-weight: 400;
+      margin: 0.8em 0;
+    }
+
+    & .createAccountWrapper {
+      & .termsText {
+        text-align: left;
+        font-size: 1.1em;
+      }
+    }
+  }
 }
