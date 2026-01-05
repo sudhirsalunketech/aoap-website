@@ -34,7 +34,7 @@ export default function CTAButton({
   textColor = "#FFFFFF",
   isMobile,
   iconSrc = "/images/svg/car.svg",
-  iconAlt = "CTA icon",
+  iconAlt = "",
   icon,
   iconBackgroundColor = "#FFFFFF",
   leftIconSrc,
@@ -77,7 +77,8 @@ export default function CTAButton({
     (iconSrc ? (
       <Image
         src={iconSrc}
-        alt={iconAlt}
+        alt=""
+        aria-hidden="true"
         width={isMobile ? 32 : 24}
         height={isMobile ? 32 : 24}
         className={isMobile ? "w-8 h-8" : "w-6 h-6"}

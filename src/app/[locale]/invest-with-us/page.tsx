@@ -385,27 +385,22 @@ export default function InvestWithUsPage() {
               <div className="mt-6 flex flex-col items-center md:items-start">
                 <div className="relative w-[300px] h-[48px]">
                   <CTAButton
-                    bgColor="#FFFDF7"
+                    text=" "
+                    bgColor="#FFFFFF"
                     textColor="#000000"
                     isMobile={false}
                     iconBackgroundColor="transparent"
-                    iconSrc="/images/invest-with-us-images/arrow-for-button.png"
-                    className="
-                    !rounded-full
-                    !w-[300px]
-                    !h-[48px]
-                    shadow-md
-                    flex
-                    items-center
-                    justify-between
-                    px-6
-                  "
+                    iconSrc="/images/invest-with-us-images/arrow-white.png"
+                    className="!rounded-full !w-[300px] !h-[48px] shadow-md flex items-center justify-between px-6"
                   />
 
-                  {/* CENTERED BUTTON TEXT */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                     <span className="text-[14px] font-semibold text-black">
                       Book a Call
+                    </span>
+
+                    <span className="text-[10px] font-normal opacity-70 text-black leading-tight">
+                      Due Diligence Sent After Booking
                     </span>
                   </div>
                 </div>
@@ -590,7 +585,6 @@ export default function InvestWithUsPage() {
                     className="!rounded-[40px] !w-[300px] !h-[48px] shadow-md flex items-center justify-between px-5"
                   />
 
-                  {/* overlay text */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                     <span className="text-[14px] font-semibold text-black">
                       Book a Call
@@ -814,20 +808,19 @@ export default function InvestWithUsPage() {
           <div className="flex justify-center mt-12">
             <div className="relative w-[300px] h-[48px]">
               <CTAButton
-                text="Book A Call"
+                text=""
                 bgColor="#FFFFFF"
                 textColor="#000000"
                 isMobile={false}
                 iconBackgroundColor="transparent"
-                iconSrc="/images/invest-with-us-images/arrow-for-button.png"
-                className="!rounded-full !w-[300px] !h-[48px] shadow-md flex items-center justify-between px-6"
+                iconSrc="/images/invest-with-us-images/arrow-for-btn.png"
+                className="!rounded-[40px] !w-[300px] !h-[48px] shadow-md flex items-center justify-between px-5"
               />
-
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="font-semibold text-[15px] text-black">
+                <span className="text-[14px] font-semibold text-black">
                   Book a Call
                 </span>
-                <span className="text-[10px] opacity-70 leading-none text-black">
+                <span className="text-[10px] font-normal opacity-70 text-black leading-tight">
                   Due Diligence Sent After Booking
                 </span>
               </div>
@@ -1166,10 +1159,10 @@ export default function InvestWithUsPage() {
                   Due Diligence Sent After Booking
                 </span>
               </div>
-              <p className="text-gray-500 mt-4 text-xs leading-relaxed">
-                *Return and risk metrics shown are estimates only. Consult your
-                financial advisor. <br />
-                **Tax treatment varies by personal situation. Consult your CPA.
+
+              <p className="mt-3 text-[11px] leading-tight text-center text-[#6b6b6b] max-w-full break-words whitespace-normal">
+                For W2 earners with $400K+ income & $200K+ capital. We’ll walk
+                you through how the strategy works, step-by-step.
               </p>
             </div>
           </div>
