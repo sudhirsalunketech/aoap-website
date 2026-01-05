@@ -117,6 +117,7 @@ type CartData = {
 const BookingConfirmationContent = () => {
   const [cartData, setCartData] = useState<CartData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [webhookDone, setWebhookDone] = useState(false);
   const [earlyArrivalReq, setEarlyArrivalRequest] = useState(true);
   const [specialOccassionReq, setSpecialOccassionRequest] = useState(true);
   const [dietaryReq, setDietaryRequest] = useState(true);
@@ -167,6 +168,7 @@ const BookingConfirmationContent = () => {
 
       if (!cartId || !sessionId) {
         console.warn("Missing cartId or sessionId for webhook call");
+        setWebhookDone(true); // Mark as done even if skipped
         return;
       }
 
@@ -194,31 +196,29 @@ const BookingConfirmationContent = () => {
         console.error("❌ Error calling payment webhook:", error);
         // Reset flag to allow retry on error
         webhookCalledRef.current = false;
+      } finally {
+        setWebhookDone(true);
       }
     };
 
     callPaymentWebhook();
   }, []);
 
-  // TODO: Remove this test useEffect - just for testing toast styles
-  // Added this for demo purpose for other devs to use...
+  // Clear localStorage 5 seconds after all API calls are done
+  // This prevents the old cart ID from being picked up when user goes back to home page
   useEffect(() => {
-    // Stagger the toasts so they appear one after another
-    // const timer1 = setTimeout(() => {
-    //   showToast.success("Success!", "Your Phone number is updated.");
-    // }, 500);
-    // const timer2 = setTimeout(() => {
-    //   showToast.error("Error!", "Item can not be added to cart");
-    // }, 1000);
-    // const timer3 = setTimeout(() => {
-    //   showToast.warning("Demo Message", "Your Phone number is updated.");
-    // }, 1500);
-    // return () => {
-    //   clearTimeout(timer1);
-    //   clearTimeout(timer2);
-    //   clearTimeout(timer3);
-    // };
-  }, []);
+    if (!loading && webhookDone) {
+      const clearTimer = setTimeout(() => {
+        console.log("🧹 Clearing cart-related localStorage items...");
+        removeFromLocalStorage(CART_ID);
+        removeFromLocalStorage("checkoutSessionToken");
+        removeFromLocalStorage("checkoutAmountTotal");
+        console.log("✅ localStorage cleared successfully");
+      }, 5000);
+
+      return () => clearTimeout(clearTimer);
+    }
+  }, [loading, webhookDone]);
 
   // Extract guest info from cart data (guestInfo is an array, get first guest)
   const guestInfo = cartData?.guestInfo?.[0];

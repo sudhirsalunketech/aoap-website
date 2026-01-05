@@ -29,7 +29,7 @@ export default function SignUpPopup({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className={styles.dialogContent}>
+      <DialogContent className={styles.dialogContent} popupWithImage>
         <div className={styles.contentWrapper}>
           <div className={styles.modalImageWapper}></div>
           <div className={styles.modalContentContainer}>

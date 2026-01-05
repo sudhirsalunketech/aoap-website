@@ -25,6 +25,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
+import SignUpPopup from "@/components/common/SignUpPopup";
 
 type WhiteHeaderProps = {
   checkIn?: string | null;
@@ -534,10 +535,12 @@ export default function WhiteHeader({
           </div>
           <div className="flex items-center gap-6 mt-3">
             <TelephoneIcon width={12} height={12} />
-            <div className="flex items-center gap-2">
-              <PersonIcon width={14} height={14} />
-              <span className="header-action-text">Login</span>
-            </div>
+            <SignUpPopup>
+              <div className="flex items-center gap-2 cursor-pointer">
+                <PersonIcon width={14} height={14} />
+                <span className="header-action-text">Login</span>
+              </div>
+            </SignUpPopup>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <span className="flex items-center gap-2">
