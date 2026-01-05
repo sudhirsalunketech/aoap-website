@@ -55,6 +55,7 @@ export default function ExpertAdviceSection() {
                   alt=""
                   width={40}
                   height={40}
+                  unoptimized
                 />
                 Not sure where to start?
               </h2>

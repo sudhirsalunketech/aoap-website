@@ -9,8 +9,8 @@ type ContactIconProps = {
 
 export default function ContactIcon({
   className = "",
-  width = 15,
-  height = 15,
+  width = 18,
+  height = 18,
   style,
 }: ContactIconProps) {
   return (

@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import Image from "next/image";
 import React from "react";
 import styles from "./styles/StickyNavBar.module.scss";
+import AddGuests from "./AddGuests";
 
 type StickyNavBarProps = {
   isMobile: boolean;
@@ -50,7 +51,7 @@ export default function StickyNavBar({
           onActiveMenuChange={onActiveMenuChange}
           bookingWidget={
             <div
-              className={`shadow-lg flex items-center justify-between ${styles.bookingWidget}`}
+              className={`shadow-lg flex items-center gap-4 px-4 ${styles.bookingWidget}`}
             >
               {/* Left block: nights + date range */}
               <BookingCalendar
@@ -59,63 +60,42 @@ export default function StickyNavBar({
               />
 
               {/* Divider */}
-              <div className="h-10 w-px bg-gray-300 ml-4" />
+              <div className="h-10 w-px bg-gray-300 flex-shrink-0" />
 
               {/* Guests */}
-              <div className={`flex items-center gap-3 px-6 py-3 flex-1`}>
-                <svg
-                  className={`w-4 h-4 text-gray-800 shrink-0`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z"
-                  />
-                </svg>
-                <div className={`flex flex-col`}>
-                  <span
-                    className={`uppercase tracking-wide text-gray-700 ${styles.guestsLabel}`}
-                  >
-                    No. of Guests
-                  </span>
-                  <span className={`text-gray-500 ${styles.guestsValue}`}>
-                    Add Guests
-                  </span>
-                </div>
-              </div>
+
+              <AddGuests />
 
               {/* CTA */}
-              <CTAButton
-                text="Check Availbility"
-                bgColor="#2D2C2A"
-                textColor="#FFFFFF"
-                isMobile={isMobile}
-                icon={
-                  <Image
-                    src="/images/svg/book-your-section-image/arrow_forward.svg"
-                    alt="Arrow forward"
-                    width={12}
-                    height={12}
-                    className="w-3 h-3 booking-arrow-animation"
-                  />
-                }
-                iconBackgroundColor="transparent"
-                iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
-                className={`${isMobile ? "mr-2" : "mr-2"} ${isMobile ? styles.ctaButtonMobile : styles.ctaButton}`}
-                onClick={() => {
-                  if (dateRange?.from && dateRange?.to) {
-                    const startDate = format(dateRange.from, "yyyy-MM-dd");
-                    const endDate = format(dateRange.to, "yyyy-MM-dd");
-                    router.push(
-                      `/listings?checkIn=${startDate}&checkOut=${endDate}`
-                    );
+              <div className="ml-auto flex-shrink-0">
+                <CTAButton
+                  text="Check Availbility"
+                  bgColor="#494745"
+                  textColor="#FFFFFF"
+                  isMobile={isMobile}
+                  icon={
+                    <Image
+                      src="/images/svg/book-your-section-image/arrow_forward.svg"
+                      alt="Arrow forward"
+                      width={12}
+                      height={12}
+                      className="w-3 h-3 booking-arrow-animation"
+                    />
                   }
-                }}
-              />
+                  iconBackgroundColor="transparent"
+                  iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
+                  className={`${isMobile ? styles.ctaButtonMobile : styles.ctaButton}`}
+                  onClick={() => {
+                    if (dateRange?.from && dateRange?.to) {
+                      const startDate = format(dateRange.from, "yyyy-MM-dd");
+                      const endDate = format(dateRange.to, "yyyy-MM-dd");
+                      router.push(
+                        `/listings?checkIn=${startDate}&checkOut=${endDate}`
+                      );
+                    }
+                  }}
+                />
+              </div>
             </div>
           }
         />

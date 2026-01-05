@@ -51,16 +51,16 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       <div className="divider-sidebar"></div>
 
       {/* Main Navigation Items */}
-      <div className="flex text-[8px] flex-col items-center gap-2">
+      <div className="flex text-[8px] flex-col items-center gap-3">
         <Link href="#" className={navItemClass}>
           <CalendarIcon />
           <span className="text-white">EVENTS &apos;25</span>
         </Link>
 
-        <Link href="#" className={navItemClass}>
+        {/* <Link href="#" className={navItemClass}>
           <WaiverIcon />
           <span className="text-white">WAIVER</span>
-        </Link>
+        </Link> */}
 
         <Link href="/en/maps-and-directions" className={navItemClass}>
           <MapsIcon className={styles.icon} />
@@ -116,7 +116,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         </a>
 
         {/* X */}
-        <a
+        {/* <a
           href="https://x.com/"
           target="_blank"
           rel="noopener noreferrer"
@@ -129,7 +129,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
             height={10}
             className="w-[12px] h-[12px]"
           />
-        </a>
+        </a> */}
         <a
           href="https://www.youtube.com/@midamericaoutdoors"
           target="_blank"

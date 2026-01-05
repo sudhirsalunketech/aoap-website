@@ -50,7 +50,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
   // 🔹 Zoom circle canvas
   useEffect(() => {
     const img = new Image();
-    img.src = "/images/map/panoroma-img.jpg";
+    img.src = images[0] || "/images/map/panoroma-img.jpg";
 
     img.onload = () => {
       const canvas = canvasRef.current;
@@ -59,31 +59,35 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const fullW = img.width;
-      const fullH = img.height;
-
-      const cropX = (parseFloat(left) / 100) * fullW;
-      const cropY = (parseFloat(top) / 100) * fullH;
-
-      const zoomArea = 400;
       const outputSize = 300;
 
       canvas.width = outputSize;
       canvas.height = outputSize;
 
-      ctx.drawImage(
-        img,
-        cropX - zoomArea / 2,
-        cropY - zoomArea / 2,
-        zoomArea,
-        zoomArea,
-        0,
-        0,
-        outputSize,
-        outputSize
-      );
+      // Calculate aspect ratio and draw image to fill circle
+      const imgAspect = img.width / img.height;
+      const canvasAspect = 1;
+
+      let drawWidth = outputSize;
+      let drawHeight = outputSize;
+      let drawX = 0;
+      let drawY = 0;
+
+      if (imgAspect > canvasAspect) {
+        // Image is wider
+        drawHeight = outputSize;
+        drawWidth = outputSize * imgAspect;
+        drawX = (outputSize - drawWidth) / 2;
+      } else {
+        // Image is taller
+        drawWidth = outputSize;
+        drawHeight = outputSize / imgAspect;
+        drawY = (outputSize - drawHeight) / 2;
+      }
+
+      ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
     };
-  }, [left, top]);
+  }, [images, left, top]);
 
   const next = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
@@ -164,7 +168,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
 
           {/* LINE */}
           <div
-            className="top-[-23px] lg:top-[-1px] h-7 md:h-10 lg:h-14"
+            className="top-[-23px] lg:top-[-1px] h-7 md:h-10 lg:h-12"
             style={{
               position: "absolute",
               left: "50%",

@@ -2,6 +2,7 @@
 
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
+import AddGuests from "@/components/ui/AddGuests";
 import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
@@ -211,9 +212,9 @@ export default function AoapHomepageCompressed() {
 
         {/* Booking Widget - centered below navbar - hidden on desktop when scrolled past GearheadExperience */}
         <section
-          className={`sticky ${isMobile ? "top-18" : "top-25"} z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
+          className={`sticky ${isMobile ? "top-18" : "top-25"}  z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
         >
-          <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto">
             {/* Mobile-only Booking Widget */}
             {isMobile && (
               <div className="mt-1">
@@ -223,7 +224,7 @@ export default function AoapHomepageCompressed() {
 
             {!isMobile && (
               <div
-                className={`mt-1 shadow flex items-center justify-between mx-auto ${homepageStyles.bookingWidgetContainer} ${homepageStyles.bookingWidgetContainerDesktop}`}
+                className={`mt-1 shadow flex items-center justify-between mx-auto px-5 ${homepageStyles.bookingWidgetContainer} ${homepageStyles.bookingWidgetContainerDesktop}`}
               >
                 {/* Left block: nights + date range */}
                 <BookingCalendar
@@ -243,41 +244,7 @@ export default function AoapHomepageCompressed() {
                   onChildrenChange={setChildren}
                   onPetsChange={setPets}
                 >
-                  <div
-                    className={`flex items-center ${isMobile ? "gap-1.5 px-1" : "gap-3 px-6 py-3"} ${isMobile ? "shrink-0" : "flex-1"} cursor-pointer`}
-                  >
-                    <svg
-                      className={`${isMobile ? "w-3 h-3" : "w-4 h-4"} text-gray-800 shrink-0`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1.5}
-                        d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 7c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4Z"
-                      />
-                    </svg>
-                    <div
-                      className={`flex ${isMobile ? "flex-col" : "flex-col"}`}
-                    >
-                      <span
-                        className={`uppercase tracking-wide text-gray-700 ${isMobile ? "text-[8px]" : ""} ${!isMobile ? homepageStyles.guestsLabelDesktop : ""}`}
-                      >
-                        No. of Guests
-                      </span>
-                      <span
-                        className={`text-gray-500 ${isMobile ? "text-[9px]" : ""} ${!isMobile ? homepageStyles.guestsValueDesktop : ""}`}
-                      >
-                        {adults + children + pets === 0
-                          ? "Add Guests"
-                          : adults + children + pets === 1
-                            ? "1 Guest"
-                            : `${adults + children + pets} Guests`}
-                      </span>
-                    </div>
-                  </div>
+                  <AddGuests />
                 </GuestSelector>
 
                 {/* CTA */}

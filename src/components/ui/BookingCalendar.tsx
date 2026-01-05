@@ -4,6 +4,7 @@ import { addDays, format, startOfToday } from "date-fns";
 import React, { useEffect, useRef, useState } from "react";
 import { DateRange, DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
+import Image from "next/image";
 import styles from "./styles/BookingCalendar.module.scss";
 
 export type { DateRange };
@@ -13,10 +14,10 @@ interface BookingCalendarProps {
   onDateRangeChange?: (dateRange: DateRange | undefined) => void;
 }
 
-export default function BookingCalendar({
+const BookingCalendar = ({
   isMobile = false,
   onDateRangeChange,
-}: BookingCalendarProps) {
+}: BookingCalendarProps) => {
   const today = startOfToday();
   const tomorrow = addDays(today, 1);
 
@@ -123,30 +124,23 @@ export default function BookingCalendar({
       {/* Compact Date Display - Clickable */}
       <div
         onClick={() => (isOpen ? setIsOpen(false) : handleCalendarOpen())}
-        className={`${styles.dateDisplay} ${isMobile ? styles.mobile : ""}`}
+        className="flex flex-col gap-1"
       >
-        <svg
-          className={`${styles.calendarIcon} ${isMobile ? styles.mobile : ""}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M8 7V3m8 4V3M4 11h16M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"
+        <div className="flex items-center gap-3 flex-shrink-0">
+          <Image
+            src="/icons/calendar-month.svg"
+            width="16"
+            height="16"
+            alt="calendar"
           />
-        </svg>
-        <div className={styles.dateInfo}>
-          <span
-            className={`${styles.nightsLabel} ${isMobile ? styles.mobile : ""}`}
-          >
-            {nights} {nights === 1 ? "Night" : "Nights"}
-          </span>
-          <span
-            className={`${styles.dateRange} ${isMobile ? styles.mobile : ""}`}
-          >
+          <div className={`flex flex-col`}>
+            <span className={`uppercase text-sm`}>
+              {nights} {nights === 1 ? "night" : "nights"}
+            </span>
+          </div>
+        </div>
+        <div className="flex justify-end">
+          <span className="font-medium text-[13px] !ml-8">
             {formatDateRange()}
           </span>
         </div>
@@ -204,4 +198,6 @@ export default function BookingCalendar({
       )}
     </div>
   );
-}
+};
+
+export default BookingCalendar;

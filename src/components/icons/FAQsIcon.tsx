@@ -9,8 +9,8 @@ type FAQsIconProps = {
 
 export default function FAQsIcon({
   className = "",
-  width = 18,
-  height = 18,
+  width = 20,
+  height = 20,
   style,
 }: FAQsIconProps) {
   return (

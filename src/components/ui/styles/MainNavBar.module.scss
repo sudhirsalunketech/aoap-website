@@ -23,9 +23,9 @@
   overflow-x: visible;
 }
 
-// Booking widget transform
+// Booking widget container - centered
 .bookingWidgetContainer {
-  transform: translateX(75px);
+  // Removed transform to center the widget
 }
 
 // Login button styles

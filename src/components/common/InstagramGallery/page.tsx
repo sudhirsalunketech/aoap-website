@@ -21,6 +21,7 @@ export default function InstagramGallery() {
             width={60}
             height={60}
             className=""
+            unoptimized
           />
           <h3 className="text-3xl font-semibold text-gray-700 relative inline-block">
             Join our Community!
@@ -31,6 +32,7 @@ export default function InstagramGallery() {
             width={60}
             height={60}
             className=""
+            unoptimized
           />
         </div>
 

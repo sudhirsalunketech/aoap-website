@@ -27,7 +27,7 @@ const accommodations: AccommodationType[] = [
     guests: "6 to 8",
     description:
       "Our Duplex F Cabins offer a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers seeking a cozy getaway. Each cabin features comfortable furnishings and essential amenities, allowing you to relax, recharge, and enjoy the serenity of the great outdoors.",
-    image: "/images/discover-ways-to-stay.jpg",
+    image: "/images/cabin-images/cabin-image-5.png",
     amenities: [
       {
         icon: (
@@ -75,7 +75,7 @@ const accommodations: AccommodationType[] = [
     guests: "8 to 12",
     description:
       "Perfect for larger groups, our Bunkhouse Cabins provide comfortable shared accommodations with multiple bunk beds. Ideal for families, scout troops, or groups of friends looking for an affordable and fun stay.",
-    image: "/images/discover-ways-to-stay.jpg",
+    image: "/images/family-cabin.png",
     amenities: [
       {
         icon: (
@@ -141,7 +141,7 @@ const accommodations: AccommodationType[] = [
     guests: "4 to 6",
     description:
       "Experience authentic cabin living with our Dry Cabins. These cozy accommodations offer the essentials for a comfortable stay while maintaining that rustic charm. Perfect for those who want to disconnect and enjoy nature.",
-    image: "/images/discover-ways-to-stay.jpg",
+    image: "/images/dry-cabins.png",
     amenities: [
       {
         icon: (
@@ -213,7 +213,7 @@ const accommodations: AccommodationType[] = [
     guests: "4 to 6",
     description:
       "Our Modern Cabins combine contemporary design with natural surroundings. Featuring sleek interiors, large windows, and modern amenities, these cabins offer a luxurious retreat in the heart of nature.",
-    image: "/images/discover-ways-to-stay.jpg",
+    image: "/images/lakehouse-cabin.png",
     amenities: [
       {
         icon: (
@@ -279,7 +279,7 @@ const accommodations: AccommodationType[] = [
     guests: "2 to 8",
     description:
       "Bring your home on wheels to our spacious RV sites. Each site includes full hookups, level pads, and easy access to all park amenities. Perfect for RV enthusiasts looking for a comfortable base camp.",
-    image: "/images/discover-ways-to-stay.jpg",
+    image: "/images/trackside-cabins.png",
     amenities: [
       {
         icon: (
@@ -345,7 +345,7 @@ const accommodations: AccommodationType[] = [
     guests: "2 to 6",
     description:
       "Experience the great outdoors with our scenic camping sites. Whether you prefer tent camping or need space for your camper, our sites offer beautiful views and easy access to trails and activities.",
-    image: "/images/discover-ways-to-stay.jpg",
+    image: "/images/luxury-one-bedroom.png",
     amenities: [
       {
         icon: (

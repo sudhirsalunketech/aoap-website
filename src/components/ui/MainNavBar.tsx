@@ -90,7 +90,7 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
           { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
@@ -190,7 +190,7 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
           { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
@@ -227,7 +227,7 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
           { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
@@ -271,7 +271,7 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/contact-us#maps" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
           { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
@@ -304,14 +304,14 @@ export default function MainNavBar({
           { label: "Hours of Operation", href: "/about-us#hours" },
           { label: "Invest with us", href: "/invest-with-us" },
           { label: "Blogs", href: "/blog-page" },
-          { label: "Careers", href: "/about-us#careers" },
+          { label: "Careers", href: "#" },
           { label: "Terms & Conditions", href: "/terms-and-condition" },
           { label: "Privacy Policy", href: "/privacy-policy" },
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/contact-us#maps" },
-          { label: "Report a Concern", href: "/contact-us#concern" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
+          { label: "Report a Concern", href: "#" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -425,12 +425,12 @@ export default function MainNavBar({
         } relative`}
       >
         <div
-          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center justify-between gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
+          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center ${bookingWidget ? "justify-center relative" : "justify-between"} gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
         >
           {/* moved right by ml-8; removed negative margins */}
           <a
             href="#"
-            className={`flex items-center top-[10px] gap-9 ml-8 shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
+            className={`flex items-center top-[10px] gap-9 ${bookingWidget ? "absolute left-8" : "ml-8"} shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
           >
             <Logo
               variant={isLightNav ? "dark" : "light"}
@@ -440,10 +440,10 @@ export default function MainNavBar({
             <span className="sr-only">AOAP Home</span>
           </a>
 
-          {/* bookingWidget now sits right of logo (also nudged by ml-4) */}
+          {/* bookingWidget centered when present */}
           {bookingWidget && (
             <div
-              className={`hidden md:flex items-center ml-12 ${styles.bookingWidgetContainer}`}
+              className={`hidden md:flex items-center justify-center ${styles.bookingWidgetContainer}`}
             >
               {bookingWidget}
             </div>

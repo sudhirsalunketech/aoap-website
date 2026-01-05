@@ -25,7 +25,7 @@ import { selectCartItems } from "@/store/features/cartSlice";
 type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
 // Icon mapping for amenities
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 const amenityIconMap: Record<string, IconComponent> = {
   AirConditioning: AirConditioningIcon,
   Heat: HeatIcon,

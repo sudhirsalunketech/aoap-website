@@ -45,7 +45,7 @@ export const eventsList: EventData[] = [
     month: "Dec",
     days: "4-7",
     title: "Traction",
-    poster: "/images/battle-of-boundry.png",
+    poster: "/images/traction.png",
     bullets: [
       { text: "All Weekend", icon: "/icons/clock.svg" },
       {

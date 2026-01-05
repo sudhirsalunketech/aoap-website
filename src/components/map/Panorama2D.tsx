@@ -17,44 +17,62 @@ export default function Panorama2D() {
   const pins: Pin[] = [
     {
       label: "ENTRANCE",
-      left: "20%",
-      top: "86%",
-      images: ["/images/map/entrance.png"],
-    },
-    {
-      label: "PAVILION",
-      left: "24%",
-      top: "38%",
-      images: ["/images/map/pavilion.png"],
+      left: "9%",
+      top: "34%",
+      images: ["/images/map/entrance.jpg"],
     },
     {
       label: "COMMON AREA",
-      left: "41%",
-      top: "68%",
-      images: ["/images/map/common-area.png"],
+      left: "20%",
+      top: "32%",
+      images: ["/images/map/common-area.jpg"],
+    },
+    {
+      label: "PAVILION",
+      left: "30%",
+      top: "41%",
+      images: ["/images/map/pavilion.jpg"],
     },
     {
       label: "CABINS",
-      left: "34%",
-      top: "25%",
+      left: "35%",
+      top: "28%",
       images: ["/images/map/cabins.png"],
     },
     {
       label: "POOL",
       left: "40%",
-      top: "33%",
-      images: ["/images/map/pool.png"],
+      top: "36%",
+      images: ["/images/map/pool.jpg"],
     },
     {
       label: "TRAILS",
-      left: "57%",
-      top: "25%",
-      images: ["/images/map/trails.png"],
+      left: "50%",
+      top: "28%",
+      images: ["/images/map/trails.jpg"],
     },
     {
-      label: "TRACK",
-      left: "65%",
+      label: "Figure 8 Course",
+      left: "50%",
       top: "45%",
+      images: ["/images/map/track.png"],
+    },
+    {
+      label: "Short Course",
+      left: "65%",
+      top: "38%",
+      images: ["/images/map/track.png"],
+    },
+    {
+      label: "Dante’s Oval",
+      left: "62%",
+      top: "55%",
+      images: ["/images/map/track.png"],
+    },
+    {
+      label: "boulder alley",
+      left: "83%",
+      top: "75%",
       images: ["/images/map/track.png"],
     },
   ];
@@ -70,7 +88,7 @@ export default function Panorama2D() {
 
   return (
     <section>
-      <h3 className="text-center">Take a walkthrough of the space</h3>
+      <h3 className="text-center">Explore our Park!</h3>
 
       {/* 🔴 FIX HERE: overflow-visible */}
       <div className="mt-8 relative w-full flex justify-center overflow-visible">

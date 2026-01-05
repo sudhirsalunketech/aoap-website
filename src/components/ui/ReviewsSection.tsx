@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import CTAButton from "../common/CTAButton";
 import ReadMoreLink from "../news-listing/ReadMoreLink";
+import styles from "./styles/ReviewsSection.module.scss";
 
 type Review = {
   id: string;
@@ -22,7 +23,7 @@ const reviews: Review[] = [
     headline:
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna.",
+      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
     profileImage: "/images/testimonial.png",
   },
   {
@@ -32,7 +33,7 @@ const reviews: Review[] = [
     headline:
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna.",
+      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
     profileImage: "/images/testimonial.png",
   },
   {
@@ -42,7 +43,7 @@ const reviews: Review[] = [
     headline:
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna.",
+      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
     profileImage: "/images/testimonial.png",
   },
   {
@@ -52,7 +53,7 @@ const reviews: Review[] = [
     headline:
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna.",
+      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
     profileImage: "/images/testimonial.png",
   },
   {
@@ -62,7 +63,7 @@ const reviews: Review[] = [
     headline:
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna.",
+      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
     profileImage: "/images/testimonial.png",
   },
   {
@@ -72,7 +73,7 @@ const reviews: Review[] = [
     headline:
       "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
     placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna.",
+      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
     profileImage: "/images/testimonial.png",
   },
 ];
@@ -219,15 +220,19 @@ export default function ReviewsSection() {
 function ReviewCard({ review }: { review: Review }) {
   return (
     <div
-      className="relative pt-28 w-full flex justify-center"
+      className={`${styles.reviewCardGroup} relative pt-28 w-full flex justify-center`}
       style={{ maxWidth: "286px" }}
     >
-      <div className="bg-brand-black hover:bg-accent-2 transition-colors duration-300 rounded-[12px] pt-30 pb-6 px-5 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)] w-full">
-        <p className="text-xs font-medium mb-2">{review.headline}</p>
+      <div
+        className={`${styles.reviewCardBg} bg-brand-black transition-colors duration-300 rounded-[12px] pt-30 pb-6 px-5 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)] w-full`}
+      >
+        <p className="text-xs md:text-sm font-medium mb-2">{review.headline}</p>
         <p className="text-xs text-white/75 mb-4">{review.placeholder}</p>
         <ReadMoreLink
           label="READ FULL STORY"
-          labelClassName="text-[var(--brand-orange)] no-underline"
+          className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
+          labelClassName="no-underline"
+          arrowWrapperClassName={`${styles.reviewCardCtaArrow} transition-colors duration-300`}
         />
       </div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] pointer-events-none">
@@ -240,7 +245,12 @@ function ReviewCard({ review }: { review: Review }) {
             className="rounded-md object-cover"
             unoptimized
           />
-          <h4 className="text-center text-2xl text-[#1F1F1F]">{review.name}</h4>
+          <h4
+            className="text-center text-2xl text-[#1F1F1F]"
+            style={{ fontFamily: "cursive" }}
+          >
+            {review.name}
+          </h4>
           <span className="block mx-auto mt-1 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit">
             {review.date}
           </span>

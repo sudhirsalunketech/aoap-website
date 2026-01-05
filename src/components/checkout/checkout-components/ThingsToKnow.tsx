@@ -21,7 +21,7 @@ import styles from "@/styles/scss/Checkout.module.scss";
 type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
 // Icon mapping for included items
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 const includedItemIconMap: Record<string, IconComponent> = {
   AllYouCanEat: AllYouCanEatIcon,
   GuidedExcursion: GuidedExcursionIcon,

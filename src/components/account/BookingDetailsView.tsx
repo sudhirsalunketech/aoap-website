@@ -42,7 +42,6 @@ export default function BookingDetailsView({
 
   useEffect(() => {
     fetchBookings();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (loading) {

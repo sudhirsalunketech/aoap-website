@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 
 //import clsx from "clsx";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock"
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 
@@ -53,7 +53,7 @@ const FAQS: FAQ[] = [
     a: "Absolutely. All-abilities guidance means instructors adapt to your skill level, graded terrain ensures you start at appropriate difficulty and progress naturally.",
   },
   {
-    q:"What activities actually stimulate kids' bodies and minds?",
+    q: "What activities actually stimulate kids' bodies and minds?",
     a: "Side-by-side rides, ropes courses, RC track racing, scenic loops, and pool play provide movement + coordination + social interaction.",
   },
   {
@@ -152,12 +152,12 @@ export default function BlogArticlePage() {
               className="mb-6 flex items-center justify-center gap-2 text-[12px] text-[#9CA3AF]"
             >
               <Image
-  src="/images/blog-details-images/arrow-back.png"
-  alt=""
-  width={14}
-  height={14}
-  className="w-[14px] h-[14px]"
-/>
+                src="/images/blog-details-images/arrow-back.png"
+                alt=""
+                width={14}
+                height={14}
+                className="w-[14px] h-[14px]"
+              />
 
               <span>Back</span>
               <span className="opacity-40">|</span>
@@ -197,14 +197,13 @@ export default function BlogArticlePage() {
                   key={icon}
                   className="w-[36px] h-[36px] rounded-full border border-[#E5E7EB] bg-white flex items-center justify-center shadow-sm hover:shadow-md transition"
                 >
-<Image
-  src={`/images/blog-details-images/${icon}`}
-  alt="social icon"
-  width={14}
-  height={14}
-  className="w-[14px]"
-/>
-
+                  <Image
+                    src={`/images/blog-details-images/${icon}`}
+                    alt="social icon"
+                    width={14}
+                    height={14}
+                    className="w-[14px]"
+                  />
                 </div>
               ))}
             </div>
@@ -268,13 +267,13 @@ export default function BlogArticlePage() {
             {/* ------------------ INSERTED FIGMA SECTION (image + text) ------------------ */}
             <section id="intro" className="max-w-[750px] mx-auto ">
               {/* TOP IMAGE */}
-             <Image
-  src="/images/blog-details-images/race-car.png"
-  alt="race-car-vehicle"
-  width={920}
-  height={460}
-  className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
-/>
+              <Image
+                src="/images/blog-details-images/race-car.png"
+                alt="race-car-vehicle"
+                width={920}
+                height={460}
+                className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
+              />
 
               <div className="h-[6px]" />
 
@@ -421,12 +420,12 @@ export default function BlogArticlePage() {
 
             <section id="gearheads" className="max-w-[760px] mx-auto mt-[56px]">
               <Image
-  src="/images/blog-details-images/family-in-pool.png"
-  alt="family-in-pool"
-  width={920}
-  height={460}
-  className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
-/>
+                src="/images/blog-details-images/family-in-pool.png"
+                alt="family-in-pool"
+                width={920}
+                height={460}
+                className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
+              />
 
               {/* SECTION TITLE */}
               <h2 className="font-sans text-[22px] font-bold leading-[1.3] text-[#1C1C1C] max-w-[640px] mb-[28px]">
@@ -509,13 +508,13 @@ export default function BlogArticlePage() {
               id="why-popular"
               className="max-w-[760px] mx-auto font-sans text-[#2A2A2A]"
             >
-            <Image
-  src="/images/blog-details-images/family-car.png"
-  alt="family-car"
-  width={920}
-  height={460}
-  className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
-/>
+              <Image
+                src="/images/blog-details-images/family-car.png"
+                alt="family-car"
+                width={920}
+                height={460}
+                className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
+              />
 
               {/* MAIN TITLE */}
               <h2 className="text-[22px] leading-[1.35] font-bold mb-[18px]">
@@ -786,8 +785,8 @@ export default function BlogArticlePage() {
                 </p>
 
                 <p>
-                  It's not therapy — you don't need a couch or a diagnosis.
-                  It's a practical, repeatable reset that modern families can
+                  It's not therapy — you don't need a couch or a diagnosis. It's
+                  a practical, repeatable reset that modern families can
                   actually use. When parents tell us their kids are calmer and
                   more focused for weeks after their visit, or that they
                   reconnected with their teenager for the first time in months
@@ -847,9 +846,9 @@ export default function BlogArticlePage() {
                 <p>
                   The best all inclusive resorts for families understand:
                   <br />
-                  The future of family travel isn't about escapism — it's
-                  about growth, connection, and health delivered in ways that
-                  feel fun rather than effortful.
+                  The future of family travel isn't about escapism — it's about
+                  growth, connection, and health delivered in ways that feel fun
+                  rather than effortful.
                 </p>
                 <div className="h-[2px]" />
 
@@ -886,13 +885,12 @@ export default function BlogArticlePage() {
                         {/* Image */}
                         <div className="mb-4 overflow-hidden rounded-[14px]">
                           <Image
-  src={blog.image}
-  alt={blog.title}
-  width={340}
-  height={170}
-  className="w-full h-[170px] object-cover transition-transform duration-500 group-hover:scale-105"
-/>
-
+                            src={blog.image}
+                            alt={blog.title}
+                            width={340}
+                            height={170}
+                            className="w-full h-[170px] object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
                         </div>
 
                         {/* Category pill */}
@@ -923,13 +921,12 @@ export default function BlogArticlePage() {
 
                           <span className="flex h-[20px] w-[20px] items-center justify-center">
                             <Image
-  src="/images/blog-details-images/arrow-forward.png"
-  alt="arrow"
-  width={10}
-  height={10}
-  className="w-[10px] h-[10px]"
-/>
-
+                              src="/images/blog-details-images/arrow-forward.png"
+                              alt="arrow"
+                              width={10}
+                              height={10}
+                              className="w-[10px] h-[10px]"
+                            />
                           </span>
                         </a>
                       </div>
@@ -959,14 +956,13 @@ function FAQSection({ id, faqs }: { id: string; faqs: FAQ[] }) {
         {faqs.map((f, i) => (
           <div key={i} className="flex items-start gap-3">
             {/* Icon */}
-           <Image
-  src="/images/blog-details-images/help-question.png"
-  alt="FAQ"
-  width={18}
-  height={18}
-  className="w-[18px] h-[18px] mt-[4px] flex-shrink-0"
-/>
-
+            <Image
+              src="/images/blog-details-images/help-question.png"
+              alt="FAQ"
+              width={18}
+              height={18}
+              className="w-[18px] h-[18px] mt-[4px] flex-shrink-0"
+            />
 
             {/* Content */}
             <div>
@@ -1001,13 +997,12 @@ function AuthorCard({
         {/* LEFT — Author */}
         <div className="flex items-center gap-4">
           <Image
-  src={avatar}
-  alt={name}
-  width={48}
-  height={48}
-  className="w-[48px] h-[48px] rounded-full object-cover"
-/>
-
+            src={avatar}
+            alt={name}
+            width={48}
+            height={48}
+            className="w-[48px] h-[48px] rounded-full object-cover"
+          />
 
           <div>
             <div className="text-[14px] font-semibold text-[#1C1C1C]">
@@ -1023,13 +1018,12 @@ function AuthorCard({
           className="flex items-center gap-2 bg-[#FFF3E5] text-[#F7931E] text-[13px] font-semibold px-5 py-2 rounded-full hover:bg-[#FFE6CC] transition"
         >
           <Image
-  src="/images/blog-details-images/arrow-up.png"
-  alt="Back to top"
-  width={14}
-  height={14}
-  className="w-[14px] h-[14px]"
-/>
-
+            src="/images/blog-details-images/arrow-up.png"
+            alt="Back to top"
+            width={14}
+            height={14}
+            className="w-[14px] h-[14px]"
+          />
           Back to Top
         </button>
       </div>
@@ -1040,13 +1034,13 @@ function AuthorCard({
           href="blog-page"
           className="flex items-center gap-2 text-[12px] text-[#7A7A7A] hover:text-[#1C1C1C]"
         >
-<Image
-  src="/images/blog-details-images/arrow-back.png"
-  alt="Back"
-  width={14}
-  height={14}
-  className="w-[14px] h-[14px]"
-/>
+          <Image
+            src="/images/blog-details-images/arrow-back.png"
+            alt="Back"
+            width={14}
+            height={14}
+            className="w-[14px] h-[14px]"
+          />
 
           <span>BACK TO ALL BLOGS</span>
         </a>
