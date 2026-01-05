@@ -74,7 +74,8 @@ function NewsletterBox() {
 
   return (
     <div
-      className={`relative z-20 mx-auto mt-16 ${isMobile ? "w-full px-6 py-10" : "max-w-lg px-6 py-8"} flex flex-col items-center text-center ${isMobile ? "gap-6" : "gap-4"} ${!isMobile ? "-mb-16" : ""} rounded-2xl !shadow-none`}
+      className={`relative  z-[1]  mx-auto mt-16 ${isMobile ? "w-full px-6 py-10" : "max-w-lg px-6 py-8"} flex flex-col items-center text-center ${isMobile ? "gap-6" : "gap-4"} ${!isMobile ? "mb-0" : ""}
+ rounded-2xl !shadow-none`}
       style={{
         backgroundColor: "rgba(122, 94, 77, 0.95)",
         backgroundImage: `repeating-linear-gradient(
@@ -176,13 +177,13 @@ function NewsletterBox() {
 export default function NewsletterSection() {
   return (
     <section
-      className="relative w-full overflow-visible py-24 pb-0"
+      className="relative w-full overflow-hidden py-24 pb-24 z-0"
       style={{
         backgroundImage: "url('/images/adventure-bg-image.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
-        minHeight: "550px",
+        minHeight: "300px",
       }}
     >
       <NewsletterBox />
