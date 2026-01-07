@@ -9,8 +9,8 @@ type WaiverIconProps = {
 
 export default function WaiverIcon({
   className = "",
-  width = 15,
-  height = 15,
+  width = 18,
+  height = 18,
   style,
 }: WaiverIconProps) {
   return (

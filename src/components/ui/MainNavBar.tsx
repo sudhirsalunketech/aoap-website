@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
 import NavMegaMenu from "./NavMegaMenu";
@@ -9,6 +11,7 @@ import styles from "./styles/MainNavBar.module.scss";
 type BookingCTAConfig = {
   text: string;
   bgColor: string;
+  onClick?: () => void;
 };
 
 type MainNavBarProps = {
@@ -37,6 +40,7 @@ export default function MainNavBar({
   );
   const activeMenu =
     externalActiveMenu !== undefined ? externalActiveMenu : internalActiveMenu;
+  const locale = useLocale();
 
   const setActiveMenu = (menu: string | null) => {
     if (onActiveMenuChange) {
@@ -58,39 +62,82 @@ export default function MainNavBar({
         },
         cards: [
           {
-            title: "Duplex Cabins",
+            title: "Luxury One Bedroom",
             image: "/images/dropdown-section-images/stay/duplex-cabin.png",
             // href: "/placeholder?type=duplex",
           },
           {
-            title: "Dry Cabins",
-            image: "/images/dropdown-section-images/stay/dry-cabin.png",
-            // href: "/placeholder?type=dry",
-          },
-          {
-            title: "Modern Cabins",
+            title: "Lakehouse Cabin",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
             // href: "/placeholder?type=modern",
           },
           {
-            title: "Bunkhouse Cabin",
+            title: "Family Cabins",
             image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
             // href: "/placeholder?type=bunkhouse",
           },
           {
-            title: "RV Site",
-            image: "/images/dropdown-section-images/stay/rv-site.png",
-            // href: "/placeholder?type=rv",
+            title: "Trackside Cabins",
+            image: "/images/dropdown-section-images/stay/dry-cabin.png",
+            // href: "/placeholder?type=dry",
+          },
+          // {
+          //   title: "RV Site",
+          //   image: "/images/dropdown-section-images/stay/rv-site.png",
+          //   // href: "/placeholder?type=rv",
+          // },
+          // {
+          //   title: "Camping",
+          //   image: "/images/dropdown-section-images/stay/camping.png",
+          //   // href: "/placeholder?type=camping",
+          // },
+        ],
+        linksColumn: [
+          { label: "FAQs", href: "/faqs" },
+          {
+            label: "Maps and Directions",
+            href: "/maps-and-directions",
+          },
+          { label: "Report a Concern", href: "/contact-us#concern" },
+        ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
+      },
+      {
+        label: "Adventure",
+        feature: {
+          heading: "Adventure awaits at AOAP",
+          ctaLabel: "View all Adventures",
+          video: "/images/dropdown-section-images/adventure/hero-section.mp4",
+          ctaHref: `/${locale}/amenities`,
+        },
+        cards: [
+          {
+            title: "All Inclusive Activities",
+            image:
+              "/images/dropdown-section-images/adventure/all-inclusive-activities.png",
+            href: "/amenities",
           },
           {
-            title: "Camping",
-            image: "/images/dropdown-section-images/stay/camping.png",
-            // href: "/placeholder?type=camping",
+            title: "Food! All you can eat Meals!",
+            image: "/images/dropdown-section-images/adventure/food.png",
+            href: "/amenities",
+          },
+          {
+            title: "Example Itineraries",
+            image:
+              "/images/dropdown-section-images/adventure/example-Itineraries.png",
+            href: "/amenities",
           },
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/maps-and-directions" },
+          {
+            label: "Maps and Directions",
+            href: "/maps-and-directions",
+          },
           { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
@@ -104,7 +151,7 @@ export default function MainNavBar({
           heading: "Explore all the\nAmenities",
           ctaLabel: "View all Amenities",
           image: "/images/dropdown-section-images/amenities-pool.png",
-          ctaHref: "/amenities",
+          ctaHref: `/${locale}/amenities`,
         },
         amenitiesList: [
           {
@@ -190,44 +237,10 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/maps-and-directions" },
-          { label: "Report a Concern", href: "/contact-us#concern" },
-        ],
-        contact: {
-          question: "Need to contact us but don't know who to call?",
-          phone: "+1 (888) 660-4620",
-        },
-      },
-      {
-        label: "Adventure",
-        feature: {
-          heading: "Adventure awaits at AOAP",
-          ctaLabel: "View all Adventures",
-          video: "/images/dropdown-section-images/adventure/hero-section.mp4",
-          ctaHref: "/amenities",
-        },
-        cards: [
           {
-            title: "All Inclusive Activities",
-            image:
-              "/images/dropdown-section-images/adventure/all-inclusive-activities.png",
-            href: "/amenities",
+            label: "Maps and Directions",
+            href: "/maps-and-directions",
           },
-          {
-            title: "Food! All you can eat Meals!",
-            image: "/images/dropdown-section-images/adventure/food.png",
-            href: "/amenities",
-          },
-          {
-            title: "Example Itineraries",
-            image:
-              "/images/dropdown-section-images/adventure/example-Itineraries.png",
-            href: "/amenities",
-          },
-        ],
-        linksColumn: [
-          { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/maps-and-directions" },
           { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
@@ -271,7 +284,10 @@ export default function MainNavBar({
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/maps-and-directions" },
+          {
+            label: "Maps and Directions",
+            href: "/maps-and-directions",
+          },
           { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
@@ -301,16 +317,25 @@ export default function MainNavBar({
           },
         ],
         simpleList: [
-          { label: "Hours of Operation", href: "/about-us#hours" },
+          {
+            label: "Hours of Operation",
+            href: "/hours-of-operation",
+          },
           { label: "Invest with us", href: "/invest-with-us" },
           { label: "Blogs", href: "/blog-page" },
           { label: "Careers", href: "#" },
-          { label: "Terms & Conditions", href: "/terms-and-condition" },
+          {
+            label: "Terms & Conditions",
+            href: "/terms-and-condition",
+          },
           { label: "Privacy Policy", href: "/privacy-policy" },
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
-          { label: "Maps and Directions", href: "/maps-and-directions" },
+          {
+            label: "Maps and Directions",
+            href: "/maps-and-directions",
+          },
           { label: "Report a Concern", href: "#" },
         ],
         contact: {
@@ -319,7 +344,7 @@ export default function MainNavBar({
         },
       },
     ],
-    []
+    [locale]
   );
 
   const isLightNav =
@@ -356,10 +381,13 @@ export default function MainNavBar({
                 </svg>
               </button>
 
-              <a href="#" className="flex items-center gap-3">
-                <Logo variant="light" width={100} height={50} />
-                <span className="sr-only">AOAP Home</span>
-              </a>
+              <Logo
+                variant="light"
+                width={100}
+                height={50}
+                className="flex items-center gap-3"
+              />
+              <span className="sr-only">AOAP Home</span>
             </div>
 
             <div className="flex items-center gap-3 ml-auto">
@@ -428,17 +456,13 @@ export default function MainNavBar({
           className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center ${bookingWidget ? "justify-center relative" : "justify-between"} gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
         >
           {/* moved right by ml-8; removed negative margins */}
-          <a
-            href="#"
+          <Logo
+            variant={isLightNav ? "dark" : "light"}
+            width={115}
+            height={60}
             className={`flex items-center top-[10px] gap-9 ${bookingWidget ? "absolute left-8" : "ml-8"} shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
-          >
-            <Logo
-              variant={isLightNav ? "dark" : "light"}
-              width={115}
-              height={60}
-            />
-            <span className="sr-only">AOAP Home</span>
-          </a>
+          />
+          <span className="sr-only">AOAP Home</span>
 
           {/* bookingWidget centered when present */}
           {bookingWidget && (
@@ -498,6 +522,7 @@ export default function MainNavBar({
               text={bookingCTAConfig.text}
               bgColor={bookingCTAConfig.bgColor}
               isMobile={false}
+              onClick={bookingCTAConfig.onClick}
             />
 
             <button

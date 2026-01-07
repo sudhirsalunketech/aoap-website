@@ -228,12 +228,12 @@ function ReviewCard({ review }: { review: Review }) {
       >
         <p className="text-xs md:text-sm font-medium mb-2">{review.headline}</p>
         <p className="text-xs text-white/75 mb-4">{review.placeholder}</p>
-        <ReadMoreLink
+        {/* <ReadMoreLink
           label="READ FULL STORY"
           className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
           labelClassName="no-underline"
           arrowWrapperClassName={`${styles.reviewCardCtaArrow} transition-colors duration-300`}
-        />
+        /> */}
       </div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] pointer-events-none">
         <div className="bg-white p-2 rounded-md shadow-lg">

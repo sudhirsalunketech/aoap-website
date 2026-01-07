@@ -150,8 +150,8 @@ export default function EventsSection() {
                 from discovering the unmissable events and unforgettable
                 experiences.
               </p>
-              <a
-                href="#"
+              <Link
+                href={`/${locale}/events`}
                 className="inline-flex items-center gap-2 font-semibold"
               >
                 <Image
@@ -164,7 +164,7 @@ export default function EventsSection() {
                 <span className="text-[#f39200] underline">
                   See Full Calendar
                 </span>
-              </a>
+              </Link>
             </aside>
           </div>
 

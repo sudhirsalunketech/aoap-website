@@ -187,6 +187,13 @@ export default function GearheadExperience() {
                 type="button"
                 className="lg:hidden absolute top-[50%] -translate-y-1/2 -right-[66px] z-20 w-[130px] h-[130px] flex flex-col items-center justify-center cursor-pointer group overflow-visible"
                 aria-label="Book Your Ultimate Experience"
+                onClick={() => {
+                  window.open(
+                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
+                    "_blank",
+                    "noopener,noreferrer"
+                  );
+                }}
               >
                 {/* Glow SVG - positioned with utilities */}
                 <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -382,11 +389,18 @@ export default function GearheadExperience() {
 
             <button
               type="button"
-              className="absolute top-[50%] -translate-y-1/2 -right-[66px] z-20 w-[120px] h-[120px] flex flex-col items-center justify-center cursor-pointer group overflow-visible"
+              className="absolute top-[50%] -translate-y-1/2 hidden lg:flex lg:right-0 xl:-right-6 z-20 w-[120px] h-[120px] flex-col items-center justify-center cursor-pointer group overflow-visible"
               aria-label="Book Your Ultimate Experience"
+              onClick={() => {
+                window.open(
+                  "https://www.campspot.com/book/americas-outdoor-adventure-park",
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+              }}
             >
               {/* Glow SVG */}
-              <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div className="absolute pointer-events-none z-0 w-[160px] h-[160px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <Image
                   src="/images/gearhead-section-images/glow.svg"
                   alt="Glow effect"
@@ -398,7 +412,7 @@ export default function GearheadExperience() {
               </div>
 
               {/* Orange circle background */}
-              <div className="absolute inset-0 z-10 flex items-center justify-center">
+              <div className="absolute inset-0 flex items-center justify-center">
                 <Image
                   src="/images/svg/book-your-section-image/Ellipse-6307.svg"
                   alt="Orange circle background"
@@ -412,13 +426,45 @@ export default function GearheadExperience() {
                 <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[rgba(45,73,55,1)]" />
               </div>
 
-              {/* Text content */}
-              <div className="relative z-10 text-white text-xs font-semibold leading-tight text-center px-3 mb-2">
-                Book Your <br /> Ultimate <br /> Experience
+              {/* Circular text inside the circle */}
+              <div className="absolute inset-0 w-[120px] h-[120px] pointer-events-none flex items-center justify-center">
+                <svg
+                  className="circular-text-svg"
+                  width="120"
+                  height="120"
+                  viewBox="0 0 120 120"
+                  xmlns="http://www.w3.org/2000/svg"
+                  style={{
+                    position: "absolute",
+                    left: "50%",
+                    top: "50%",
+                    transform: "translate(-50%, -50%)",
+                  }}
+                >
+                  <defs>
+                    <path
+                      id="circular-path-book"
+                      d="M 60, 10 A 50, 50 0 1, 1 59.9, 10"
+                      fill="none"
+                    />
+                  </defs>
+                  <text
+                    fill="white"
+                    fontSize="8"
+                    fontWeight="700"
+                    letterSpacing="0.8px"
+                    fontFamily="Poppins, sans-serif"
+                  >
+                    <textPath href="#circular-path-book" startOffset="0%">
+                      BOOK YOUR ULTIMATE EXPERIENCE • BOOK YOUR ULTIMATE
+                      EXPERIENCE •
+                    </textPath>
+                  </text>
+                </svg>
               </div>
 
-              {/* White circle with arrow */}
-              <div className="relative z-10 flex items-center justify-center mt-1">
+              {/* White circle with arrow - centered */}
+              <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
                 <div className="relative w-[28px] h-[28px] flex items-center justify-center">
                   <Image
                     src="/images/svg/book-your-section-image/Ellipse-6304.svg"
@@ -480,6 +526,23 @@ export default function GearheadExperience() {
 
         .group:hover .arrow-slide-animation {
           animation: arrow-slide 0.6s ease-in-out forwards;
+        }
+
+        @keyframes rotate-circular-text {
+          from {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+          to {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
+        }
+
+        .circular-text-svg {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          animation: rotate-circular-text 15s linear infinite;
+          transform-origin: 60px 60px;
         }
       `}</style>
     </div>
