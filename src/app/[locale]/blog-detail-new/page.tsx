@@ -134,14 +134,14 @@ export default function BlogArticlePage() {
             <nav
               aria-label="Breadcrumb"
               className="
-    -mt-[6px]
-    mb-[18px]
-    flex items-center
-    gap-[10px]
-    text-[12px]
-    tracking-[0.02em]
-    text-[#9CA3AF]
-  "
+                -mt-[6px]
+                mb-[18px]
+                flex items-center
+                gap-[10px]
+                text-[12px]
+                tracking-[0.02em]
+                text-[#9CA3AF]
+              "
             >
               <Link href="/en/blogs" className="flex items-center gap-[6px]">
                 <Image
@@ -194,16 +194,16 @@ export default function BlogArticlePage() {
               >
                 <span
                   className="
-      inline-flex items-center justify-center
-      rounded-full
-      bg-[#FFF3E5]
-      px-[18px]
-      py-[8px]
-      text-[13px]
-      font-semibold
-      leading-none
-      text-[#F7931E]
-    "
+                    inline-flex items-center justify-center
+                    rounded-full
+                    bg-[#FFF3E5]
+                    px-[18px]
+                    py-[8px]
+                    text-[13px]
+                    font-semibold
+                    leading-none
+                    text-[#F7931E]
+                  "
                 >
                   Family Trips
                 </span>
