@@ -133,15 +133,7 @@ export default function BlogArticlePage() {
           <div className="w-full max-w-4xl px-4 md:px-5 lg:px-6 pt-4 md:pt-5 lg:pt-6 pb-8 md:pb-10 lg:pb-12 text-left">
             <nav
               aria-label="Breadcrumb"
-              className="
-    -mt-1.5
-    mb-4 md:mb-8 lg:mb-20
-    flex items-center
-    gap-1.5 md:gap-2 lg:gap-2.5
-    text-xs
-    tracking-tight
-    text-gray-400
-  "
+              className="-mt-1.5 mb-4 md:mb-8 lg:mb-20 flex items-center gap-1.5 md:gap-2 lg:gap-2.5 text-xs tracking-tight text-gray-400"
             >
               <Link href="/en/blogs" className="flex items-center gap-1.5">
                 <Image
@@ -192,19 +184,7 @@ export default function BlogArticlePage() {
                 href="/en/blog-page?category=family-trips"
                 className="no-underline text-inherit"
               >
-                <span
-                  className="
-      inline-flex items-center justify-center
-      rounded-full
-      bg-blog-orange-light
-      px-3 md:px-4 lg:px-5
-      py-1.5 md:py-2 lg:py-8
-      text-xs md:text-sm
-      font-semibold
-      leading-none
-      text-blog-orange
-    "
-                >
+                <span className="inline-flex items-center justify-center rounded-full bg-blog-orange-light px-3 md:px-4 lg:px-5 py-1.5 md:py-2 lg:py-8 text-xs md:text-sm font-semibold leading-none text-blog-orange">
                   Family Trips
                 </span>
               </Link>
