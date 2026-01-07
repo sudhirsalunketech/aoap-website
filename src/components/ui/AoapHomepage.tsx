@@ -56,6 +56,17 @@ export default function AoapHomepageCompressed() {
     () => ({
       text: isMobile ? "Book" : "Book My Experience",
       bgColor: "#F5A039",
+      onClick: () => {
+        if (typeof window !== "undefined") {
+          window.open(
+            "https://www.campspot.com/book/americas-outdoor-adventure-park",
+            "_blank",
+            "noopener,noreferrer"
+          );
+        }
+      },
+      smokeAnimation: smokeAnimation,
+      showSmokeOnHover: true,
     }),
     [isMobile]
   );
@@ -382,6 +393,15 @@ export default function AoapHomepageCompressed() {
               className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
                 isMobile ? homepageStyles.heroCtaButtonMobile : ""
               }`}
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  window.open(
+                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
+                    "_blank",
+                    "noopener,noreferrer"
+                  );
+                }
+              }}
             />
           </div>
 
@@ -417,7 +437,7 @@ export default function AoapHomepageCompressed() {
         <FoodSection />
 
         {/* Events Section */}
-        <EventsSection />
+        {/* <EventsSection /> */}
 
         {/* Instagram Gallery Section */}
         <InstagramGallery />
