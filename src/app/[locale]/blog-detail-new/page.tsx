@@ -184,7 +184,23 @@ export default function BlogArticlePage() {
                 href="/en/blog-page?category=family-trips"
                 className="no-underline text-inherit"
               >
-                <span className="inline-flex items-center justify-center rounded-full bg-blog-orange-light px-3 md:px-4 lg:px-5 py-1.5 md:py-2 lg:py-8 text-xs md:text-sm font-semibold leading-none text-blog-orange">
+                {/* <span className="inline-flex items-center justify-center bg-[#FFF3E5] rounded-full px-3 md:px-4 lg:px-5 py-1.5 md:py-2 lg:py-8 text-xs md:text-sm font-semibold leading-none text-[#F7931E]"> */}
+                <span
+                  className="
+  inline-flex
+  items-center
+  justify-center
+  bg-[#FFF3E5]
+  rounded-full
+  px-4 md:px-5
+  py-2
+  text-sm
+  font-semibold
+  leading-none
+  text-[#F7931E]
+"
+                >
+                  {" "}
                   Family Trips
                 </span>
               </Link>
@@ -327,26 +343,23 @@ export default function BlogArticlePage() {
               <div className="h-2 md:h-3 lg:h-1.5" />
 
               <div className="max-w-full px-0">
-                <div className="text-sm text-gray-text-secondary leading-relaxed">
+                <div className="text-sm text-gray-text-secondary leading-[1.55]">
                   <p>
-                    <span className="font-semibold">Did you know?</span>{" "}
+                    <span className="font-semibold">Did you know?</span>
                     Families who spend regular time outdoors report 30% lower
                     stress levels and higher life satisfaction than those who
                     don't, according to Stanford's Nature &amp; Health Research.
                   </p>
 
-                  <div className="h-6 md:h-10 lg:h-28" />
+                  <div className="h-3 md:h-0.5" />
 
                   <p>
                     Here's the thing though – most people think adventure
                     resorts are just about adrenaline rushes and extreme sports.
                   </p>
-
-                  <div className="h-6 md:h-10 lg:h-28" />
-
                   <p>That completely misses the point.</p>
 
-                  <div className="h-6 md:h-10 lg:h-28" />
+                  <div className="h-5 md:h-0.5" />
 
                   <p>
                     The best all inclusive resorts for families are actually
@@ -354,7 +367,7 @@ export default function BlogArticlePage() {
                     that works for real life.
                   </p>
 
-                  <div className="h-6 md:h-10 lg:h-28" />
+                  <div className="h-1 md:h-0.5" />
 
                   <p>
                     They're becoming a healthier, more mentally engaging
@@ -364,7 +377,7 @@ export default function BlogArticlePage() {
                     systems, sharper minds, and deeper family bonds…
                   </p>
 
-                  <div className="h-6 md:h-10 lg:h-28" />
+                  <div className="h-1 md:h-0.5" />
 
                   <p>
                     Without the gear headaches or logistics stress that usually
