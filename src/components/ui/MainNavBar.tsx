@@ -331,6 +331,7 @@ export default function MainNavBar({
             href: "/terms-and-condition",
           },
           { label: "Privacy Policy", href: "/privacy-policy" },
+          { label: "Rules & Policies", href: "/rules-and-policies" },
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },

@@ -12,6 +12,8 @@ export default function AOAPHero() {
         vectorText="About Us"
         heading="Where Adventure Meets Unforgettable Experiences"
         description="More than just a destination! We are a community built for thrill-seekers, nature lovers, and families looking for the perfect outdoor escape. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
+        bookingCTAText="Book My Experience"
+        bookingCTALink="https://www.campspot.com/book/americas-outdoor-adventure-park"
       />
 
       <section className="relative w-full h-[1080px] overflow-hidden">
@@ -36,15 +38,15 @@ export default function AOAPHero() {
           }}
         />
 
-        <div className="absolute top-[40px] left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins']">
-          <h1 className="whitespace-nowrap font-extrabold tracking-tight text-[#494745] text-[172px] leading-[0.88]">
+        <div className="absolute  left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins']">
+          <h1 className="whitespace-nowrap font-extrabold tracking-tight text-[#494745] text-[150px] leading-[0.88]">
             This is <span>AO</span>
             <span className="text-[#F5A623]">A</span>
             <span>P</span>
           </h1>
 
           <div className="relative mt-4 flex justify-center">
-            <p className="text-[28px] font-normal text-black tracking-wide">
+            <p className="text-[28px] font-normal tracking-wide">
               Race Tracks, Endless Trails, And Tons of Fun
             </p>
           </div>
@@ -233,12 +235,17 @@ grid grid-cols-5 gap-16 px-20
                 something new to discover.
               </p>
 
-              <button className="flex w-fit items-center gap-3 rounded-full bg-[#F5A623] px-5 py-[7px] text-[11px] font-semibold text-black shadow-md hover:brightness-110 transition">
+              <a
+                href="https://www.campspot.com/book/americas-outdoor-adventure-park"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-fit items-center gap-3 rounded-full bg-[#F5A623] px-5 py-[7px] text-[11px] font-semibold text-black shadow-md hover:brightness-110 transition"
+              >
                 Book My Experience
                 <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-white text-black text-[10px]">
                   →
                 </span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
