@@ -7,6 +7,7 @@ import React, { useEffect, useState } from "react";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
+import Link from "next/link";
 
 type FAQ = { q: string; a: string };
 
@@ -72,7 +73,7 @@ const toc = [
 ];
 
 export default function BlogArticlePage() {
-  const isMobile = useMobile() ?? false; // ⭐ PREVENT undefined
+  const isMobile = useMobile() ?? false;
   const [showNavbar, setShowNavbar] = useState(true);
 
   useEffect(() => {
@@ -104,133 +105,181 @@ export default function BlogArticlePage() {
 
   return (
     <div className="min-h-screen bg-white text-gray-800 relative">
-      {/* ⭐ NAVBAR ALWAYS ON TOP */}
       <div
-        className={`fixed top-0 left-0 right-0 z-[99999] transition-transform duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ${
           showNavbar ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        {/* Full-width strip */}
-        <div className="w-full bg-white border-b border-[#E5E5E5] shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
-          {/* Inner content box */}
-          <div
-            className="
-    max-w-[1600px]
-    mx-auto
-    h-[75px]
-    flex justify-between items-center   /* ⭐ THIS PUSHES RIGHT SIDE */
-    px-8 lg:px-16
-    rounded-b-[6px]
-    [&_*]:!text-black
-    [&_img]:brightness-0
-    [&_svg]:!text-black
-  "
-          >
+        <div className="relative w-full bg-white shadow-none rounded-xl">
+          <div className="absolute bottom-0 left-4 right-4 bg-gray-border-light rounded-xl" />
+
+          <div className="w-full h-16 md:h-20 lg:h-24 [&_*]:!text-black">
             <MainNavBar
               isMobile={isMobile}
+              isScrolledPastGearhead={true}
               bookingCTAConfig={{
                 text: "Book My Experience",
-                bgColor: "#F7931E",
+                bgColor: "var(--blog-orange)",
               }}
               onOpenMobileMenu={() => {}}
             />
           </div>
         </div>
       </div>
-      {/* ================= BLOG HERO HEADER ================= */}
-      <div className="h-[80px]" />
-      {/* ================= BLOG HERO HEADER (FULL WIDTH) ================= */}
-      <section className="w-full bg-white border-b border-[#E5E5E5]">
-        <div className="w-full flex justify-center">
-          <div className="w-full max-w-[920px] px-6 pt-10 pb-12 text-center">
-            {/* Breadcrumb */}
 
-            {/* Breadcrumb */}
+      <div className="h-16 md:h-20 lg:h-24" />
+      <section className="w-full bg-white border-b-0">
+        <div className="w-full flex justify-center">
+          <div className="w-full max-w-4xl px-4 md:px-5 lg:px-6 pt-4 md:pt-5 lg:pt-6 pb-8 md:pb-10 lg:pb-12 text-left">
             <nav
               aria-label="Breadcrumb"
-              className="mb-6 flex items-center justify-center gap-2 text-[12px] text-[#9CA3AF]"
+              className="-mt-1.5 mb-4 md:mb-8 lg:mb-20 flex items-center gap-1.5 md:gap-2 lg:gap-2.5 text-xs tracking-tight text-gray-400"
             >
-              <Image
-                src="/images/blog-details-images/arrow-back.png"
-                alt=""
-                width={14}
-                height={14}
-                className="w-[14px] h-[14px]"
-              />
+              <Link href="/en/blogs" className="flex items-center gap-1.5">
+                <Image
+                  src="/images/blog-details-images/arrow-back.png"
+                  alt="Back"
+                  width={14}
+                  height={14}
+                  className="w-3.5 h-3.5"
+                />
+                <span className="hover:text-gray-500 cursor-pointer">Back</span>
+              </Link>
 
-              <span>Back</span>
-              <span className="opacity-40">|</span>
-              <span>Home</span>
-              <span className="opacity-40">›</span>
-              <span>Blogs</span>
-              <span className="opacity-40">›</span>
-              <span className="text-[#1C1C1C] font-medium">Blog Detail</span>
+              <span className="text-gray-300">›</span>
+
+              <Link href="/en" className="hover:text-gray-500 cursor-pointer">
+                Home
+              </Link>
+
+              <span className="text-gray-300">›</span>
+
+              <Link
+                href="/en/blogs"
+                className="hover:text-gray-500 cursor-pointer"
+              >
+                Blogs
+              </Link>
+
+              <span className="text-gray-300">›</span>
+
+              <span className="text-gray-text-dark font-medium">
+                Blog Detail
+              </span>
             </nav>
 
-            {/* Title */}
-            <h1 className="mx-auto text-center text-[38px] leading-[1.25] font-semibold text-[#2A2A2A]">
-              Why Outdoor Adventures for Families Could Work Better Than Therapy
+            <h1 className="mx-auto max-w-4xl text-center text-xl md:text-2xl lg:text-3xl leading-tight font-semibold text-gray-text-secondary mt-4 md:mt-5 lg:mt-6">
+              Why Outdoor Adventures for Families Could Work
+              <br />
+              Better Than Therapy
             </h1>
 
-            {/* Meta */}
-            <div className="mt-4 flex justify-center items-center gap-3 text-[12px] text-[#9CA3AF]">
+            <div className="mt-3 md:mt-4 flex justify-center items-center gap-2 md:gap-3 text-xs text-gray-400">
               <span>NOV 14, 2025</span>
               <span>•</span>
               <span>9 MIN READ</span>
+              <span>•</span>
 
-              <span className="ml-2 rounded-full bg-[#FFF3E5] px-3 py-[4px] text-[11px] font-semibold text-[#F7931E]">
-                Family Trips
-              </span>
+              <Link
+                href="/en/blog-page?category=family-trips"
+                className="no-underline text-inherit"
+              >
+                <span className="inline-flex items-center justify-center rounded-full bg-blog-orange-light px-3 md:px-4 lg:px-5 py-1.5 md:py-2 lg:py-8 text-xs md:text-sm font-semibold leading-none text-blog-orange">
+                  Family Trips
+                </span>
+              </Link>
             </div>
 
-            {/* Social Icons */}
-            <div className="mt-6 flex justify-center gap-3 ">
-              {[
-                "twitter-icon.png",
-                "linkedin-icon.png",
-                "facebook-icon.png",
-                "instagram-icon.png",
-                "link-icon.png",
-              ].map((icon) => (
-                <div
-                  key={icon}
-                  className="w-[36px] h-[36px] rounded-full border border-[#E5E7EB] bg-white flex items-center justify-center shadow-sm hover:shadow-md transition"
-                >
-                  <Image
-                    src={`/images/blog-details-images/${icon}`}
-                    alt="social icon"
-                    width={14}
-                    height={14}
-                    className="w-[14px]"
-                  />
-                </div>
-              ))}
+            <div className="mt-4 md:mt-5 lg:mt-6 flex justify-center gap-2 md:gap-3">
+              <a
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
+              >
+                <Image
+                  src="/images/blog-details-images/twitter-icon.png"
+                  alt="X"
+                  width={14}
+                  height={14}
+                />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
+              >
+                <Image
+                  src="/images/blog-details-images/linkedin-icon.png"
+                  alt="LinkedIn"
+                  width={14}
+                  height={14}
+                />
+              </a>
+
+              <a
+                href="https://www.facebook.com/aoapark/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
+              >
+                <Image
+                  src="/images/blog-details-images/facebook-icon.png"
+                  alt="Facebook"
+                  width={14}
+                  height={14}
+                />
+              </a>
+
+              <a
+                href="https://www.instagram.com/aoapoffroad2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
+              >
+                <Image
+                  src="/images/blog-details-images/instagram-icon.png"
+                  alt="Instagram"
+                  width={14}
+                  height={14}
+                />
+              </a>
+
+              <button
+                onClick={() =>
+                  navigator.clipboard.writeText(window.location.href)
+                }
+                className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
+                aria-label="Copy link"
+              >
+                <Image
+                  src="/images/blog-details-images/link-icon.png"
+                  alt="Copy link"
+                  width={14}
+                  height={14}
+                />
+              </button>
             </div>
           </div>
         </div>
-
-        {/* Orange divider (centered, not full width) */}
-        <div className="flex justify-center">
-          <div className="w-full max-w-[920px] h-[1px] bg-[#F7931E]/40" />
+        <div className="flex justify-center px-4 md:px-0">
+          <div className="w-full max-w-4xl h-0.5 bg-blog-orange/40" />
         </div>
       </section>
 
-      {/* Add spacing because navbar is fixed */}
-      <div className="h-[40px]" />
-
-      {/* ---------------- ARTICLE LAYOUT ---------------- */}
-      <main className="max-w-[1200px] mx-auto px-4 lg:px-8 py-12">
-        <article className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* LEFT SIDEBAR - TOC (Figma exact) */}
+      <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6 md:py-8 lg:py-12">
+        <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-10">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-36 w-[260px] font-inter">
-              <h2 className="text-[18px] font-semibold text-gray-900 mb-4">
+            <div className="sticky top-24 md:top-32 lg:top-36 w-full lg:w-64 font-inter">
+              <h2 className="text-lg font-semibold text-gray-900 mb-4">
                 Table of Contents
               </h2>
 
               <div className="space-y-4">
                 {toc.map((item, index) => {
-                  const isActive = false; // later we can add scroll spy
+                  const isActive = false;
 
                   return (
                     <a
@@ -239,19 +288,20 @@ export default function BlogArticlePage() {
                       className="group block"
                     >
                       <div className="flex items-start gap-3">
-                        {/* Orange left bar */}
                         <div
-                          className={`h-[18px] w-[3px] rounded-full ${
-                            isActive ? "bg-[#FF8A00]" : "bg-transparent"
+                          className={`h-4 w-0.5 rounded-full ${
+                            isActive
+                              ? "bg-blog-orange-accent"
+                              : "bg-transparent"
                           }`}
                         />
 
                         <div className="flex flex-col w-full">
-                          <p className="text-[14.5px] leading-[20px] text-gray-700 group-hover:text-[#FF8A00]">
+                          <p className="text-sm leading-5 text-gray-700 group-hover:text-blog-orange-accent">
                             {index + 1}. {item.label}
                           </p>
 
-                          <div className="mt-3 h-[1px] w-full bg-[#E5E7EB]" />
+                          <div className="mt-3 h-0.5 w-full bg-gray-200" />
                         </div>
                       </div>
                     </a>
@@ -261,24 +311,23 @@ export default function BlogArticlePage() {
             </div>
           </aside>
 
-          {/* ---------------- MAIN CONTENT ---------------- */}
-          <section className="lg:col-span-6 space-y-10">
-            {/* ------------------ INSERTED FIGMA SECTION (image + text) ------------------ */}
-            <section id="intro" className="max-w-[750px] mx-auto ">
-              {/* TOP IMAGE */}
+          <section className="lg:col-span-6 space-y-6 md:space-y-8 lg:space-y-10">
+            <section
+              id="intro"
+              className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-0"
+            >
               <Image
                 src="/images/blog-details-images/race-car.png"
                 alt="race-car-vehicle"
                 width={920}
                 height={460}
-                className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
+                className="w-full max-w-full md:max-w-3xl lg:max-w-4xl aspect-[2/1] object-cover rounded-xl md:rounded-2xl mx-auto"
               />
 
-              <div className="h-[6px]" />
+              <div className="h-2 md:h-3 lg:h-1.5" />
 
-              {/* TEXT BLOCK */}
-              <div className="max-w-[760px] px-0">
-                <div className="text-[15px] text-[#2A2A2A] leading-[1.8]">
+              <div className="max-w-full px-0">
+                <div className="text-sm text-gray-text-secondary leading-relaxed">
                   <p>
                     <span className="font-semibold">Did you know?</span>{" "}
                     Families who spend regular time outdoors report 30% lower
@@ -286,19 +335,18 @@ export default function BlogArticlePage() {
                     don't, according to Stanford's Nature &amp; Health Research.
                   </p>
 
-                  {/* Figma gap */}
-                  <div className="h-[28px]" />
+                  <div className="h-6 md:h-10 lg:h-28" />
 
                   <p>
                     Here's the thing though – most people think adventure
                     resorts are just about adrenaline rushes and extreme sports.
                   </p>
 
-                  <div className="h-[28px]" />
+                  <div className="h-6 md:h-10 lg:h-28" />
 
                   <p>That completely misses the point.</p>
 
-                  <div className="h-[28px]" />
+                  <div className="h-6 md:h-10 lg:h-28" />
 
                   <p>
                     The best all inclusive resorts for families are actually
@@ -306,7 +354,7 @@ export default function BlogArticlePage() {
                     that works for real life.
                   </p>
 
-                  <div className="h-[28px]" />
+                  <div className="h-6 md:h-10 lg:h-28" />
 
                   <p>
                     They're becoming a healthier, more mentally engaging
@@ -316,7 +364,7 @@ export default function BlogArticlePage() {
                     systems, sharper minds, and deeper family bonds…
                   </p>
 
-                  <div className="h-[28px]" />
+                  <div className="h-6 md:h-10 lg:h-28" />
 
                   <p>
                     Without the gear headaches or logistics stress that usually
@@ -328,20 +376,20 @@ export default function BlogArticlePage() {
 
             <section
               id="resorts"
-              className="max-w-[760px] mx-auto space-y-6 text-[#2A2A2A]"
+              className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-0 space-y-4 md:space-y-5 lg:space-y-6 text-gray-text-secondary"
             >
-              <h2 className="text-[26px] sm:text-[30px] font-semibold leading-[1.3]">
+              <h2 className="text-lg md:text-xl lg:text-2xl xl:text-3xl font-semibold leading-snug">
                 The Best All Inclusive Resorts for Families Do More Than
                 <br />
                 Entertain
               </h2>
 
-              <h3 className="text-[20px] font-semibold text-[#F7931E] leading-[1.4]">
+              <h3 className="text-base md:text-lg lg:text-xl font-semibold text-blog-orange leading-snug">
                 Outdoor Adventure Resorts Are More Than Just Thrills
               </h3>
-              <div className="h-[2px]" />
+              <div className="h-1 md:h-0.5" />
 
-              <p className="text-[15px] leading-[1.78]">
+              <p className="text-sm leading-relaxed">
                 Today's adventure resorts have evolved way beyond the rugged
                 camping experiences of the past. Modern luxury family all
                 inclusive resorts combine guided outdoor activities, genuine
@@ -350,19 +398,19 @@ export default function BlogArticlePage() {
                 usually makes these trips exhausting.
               </p>
 
-              <p className="text-[15px] leading-[1.78]">
+              <p className="text-sm leading-relaxed">
                 Think of it as the wellness retreat you'd actually want to
                 attend, minus the meditation sessions that make your kids
                 squirm.
               </p>
-              <div className="h-[2px]" />
+              <div className="h-1 md:h-0.5" />
 
-              <h4 className="text-[16px] font-semibold text-[#F7931E]">
+              <h4 className="text-sm md:text-base font-semibold text-blog-orange">
                 The brain benefits here are real and backed by science:
               </h4>
-              <div className="h-[2px]" />
+              <div className="h-1 md:h-0.5" />
 
-              <ul className="list-disc pl-5 space-y-2 text-[15px] leading-[1.75]">
+              <ul className="list-disc pl-5 space-y-2 text-sm leading-relaxed">
                 <li>
                   Outdoor movement naturally boosts mood through endorphin
                   release and vitamin D absorption.
@@ -379,18 +427,20 @@ export default function BlogArticlePage() {
                   trust and cooperation.
                 </li>
               </ul>
-              <div className="h-[2px]" />
+              <div className="h-1 md:h-0.5" />
 
-              <h4 className="text-[16px] font-semibold text-[#F7931E]">PLUS</h4>
-              <div className="h-[2px]" />
+              <h4 className="text-sm md:text-base font-semibold text-blog-orange">
+                PLUS
+              </h4>
+              <div className="h-1 md:h-0.5" />
 
-              <p className="text-[15px] leading-[1.78]">
+              <p className="text-sm leading-relaxed">
                 The sensory richness of outdoor environments (wind, sun, dirt,
                 engine sounds) provides the kind of stimulation that helps
                 anxious brains settle down.
               </p>
 
-              <p className="text-[15px] leading-[1.78]">
+              <p className="text-sm leading-relaxed">
                 Family-friendly design makes this accessible for everyone.
                 Graded trails mean beginners aren't thrown into the deep end,
                 all-abilities guidance ensures nobody gets left behind or feels
@@ -398,49 +448,50 @@ export default function BlogArticlePage() {
                 of mind.
               </p>
 
-              <p className="text-[15px] leading-[1.78]">
+              <p className="text-sm leading-relaxed">
                 Built-in recovery amenities like pools, lazy rivers, and cabanas
                 prevent burnout when you push too hard. At America's Outdoor
                 Adventure Park in Jay, Oklahoma, this plays out across 400+
                 acres so every family member finds their challenge sweet spot.
               </p>
 
-              <p className="text-[15px] leading-[1.78]">
+              <p className="text-sm leading-relaxed">
                 The key insight? Your brain processes novelty and achievement
                 differently than passive relaxation. Conquering a new trail
                 creates lasting confidence.
               </p>
 
-              <p className="text-[15px] leading-[1.78]">
+              <p className="text-sm leading-relaxed">
                 Lounging on a beach for a week just makes you temporarily less
                 stressed. One sticks with you; the other fades fast.
               </p>
             </section>
 
-            <section id="gearheads" className="max-w-[760px] mx-auto mt-[56px]">
+            <section
+              id="gearheads"
+              className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto mt-6 md:mt-10 lg:mt-14 px-4 md:px-0"
+            >
               <Image
                 src="/images/blog-details-images/family-in-pool.png"
                 alt="family-in-pool"
                 width={920}
                 height={460}
-                className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
+                className="w-full max-w-full md:max-w-3xl lg:max-w-4xl aspect-[2/1] object-cover rounded-xl md:rounded-2xl mx-auto"
               />
 
-              {/* SECTION TITLE */}
-              <h2 className="font-sans text-[22px] font-bold leading-[1.3] text-[#1C1C1C] max-w-[640px] mb-[28px]">
+              <h2 className="font-sans text-lg md:text-xl font-bold leading-snug text-gray-text-dark max-w-full md:max-w-xl lg:max-w-2xl mb-4 md:mb-6 lg:mb-7">
                 Even More Reasons Adventure Resorts Are Perfect for <br />
                 Gearheads And Families Alike
               </h2>
-              <div className="h-[2px]" />
+              <div className="h-1 md:h-0.5" />
 
-              {/* BODY */}
-              <div className="text-[14.5px] leading-[1.75] text-[#4B4B4B]">
+              <div className="text-sm leading-relaxed text-gray-text-medium max-w-full">
                 <p>
                   Here's what cognitive scientists know: cognitive engagement
                   beats couch time every single time.
                 </p>
 
-                <div className="h-[12px]" />
+                <div className="h-2 md:h-2.5 lg:h-3" />
 
                 <p>
                   Route-finding, throttle control, reading terrain changes —
@@ -449,15 +500,14 @@ export default function BlogArticlePage() {
                   shows or scrolling social media.
                 </p>
 
-                <div className="h-[14px]" />
+                <div className="h-2 md:h-2.5 lg:h-3" />
 
-                {/* ORANGE CALLOUT */}
-                <p className="text-[#F7931E] font-medium">
+                <p className="text-blog-orange font-medium">
                   Your brain is actually working in healthy ways, not just
                   consuming content.
                 </p>
 
-                <div className="h-[14px]" />
+                <div className="h-2 md:h-2.5 lg:h-3" />
 
                 <p>
                   Activities with measurable progress are incredibly motivating,
@@ -465,7 +515,7 @@ export default function BlogArticlePage() {
                   getting better at things.
                 </p>
 
-                <div className="h-[14px]" />
+                <div className="h-2 md:h-2.5 lg:h-3" />
 
                 <p>
                   Polaris side-by-side rides across scenic loops, RC track
@@ -476,13 +526,13 @@ export default function BlogArticlePage() {
                   hit from video game achievements.
                 </p>
 
-                <div className="h-[18px]" />
+                <div className="h-3 md:h-4 lg:h-5" />
 
-                <p className="font-medium text-[#1C1C1C]">
+                <p className="font-medium text-gray-text-dark">
                   The nervous system balance matters too.
                 </p>
 
-                <div className="h-[12px]" />
+                <div className="h-2 md:h-2.5 lg:h-3" />
 
                 <p>
                   Go-hard mornings with intense trail rides or track sessions,
@@ -491,7 +541,7 @@ export default function BlogArticlePage() {
                   “active recovery.”
                 </p>
 
-                <div className="h-[14px]" />
+                <div className="h-2 md:h-2.5 lg:h-3" />
 
                 <p>
                   You're avoiding the overstimulation trap where you push so
@@ -505,30 +555,27 @@ export default function BlogArticlePage() {
 
             <section
               id="why-popular"
-              className="max-w-[760px] mx-auto font-sans text-[#2A2A2A]"
+              className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-0 font-sans text-gray-text-secondary"
             >
               <Image
                 src="/images/blog-details-images/family-car.png"
                 alt="family-car"
                 width={920}
                 height={460}
-                className="w-full max-w-[920px] aspect-[2/1] object-cover rounded-[20px] mx-auto"
+                className="w-full max-w-full md:max-w-3xl lg:max-w-4xl aspect-[2/1] object-cover rounded-xl md:rounded-2xl mx-auto"
               />
 
-              {/* MAIN TITLE */}
-              <h2 className="text-[22px] leading-[1.35] font-bold mb-[18px]">
+              <h2 className="text-lg md:text-xl leading-snug font-bold mb-4 md:mb-4.5 lg:mb-5">
                 Why Family Adventure Outdoor Resorts Are Becoming So Popular
               </h2>
-              <div className="h-[2px]" />
+              <div className="h-1 md:h-0.5" />
 
-              {/* ORANGE SUBTITLE */}
-              <h3 className="text-[14px] font-semibold text-[#F7931E] uppercase tracking-[0.02em] mb-[14px]">
+              <h3 className="text-xs md:text-sm font-semibold text-blog-orange uppercase tracking-tight mb-3 md:mb-3.5 lg:mb-4">
                 The Reasons Why Parents Are Choosing A Different Kind Of
                 Vacation
               </h3>
 
-              {/* BODY */}
-              <div className="text-[15px] leading-[1.75] space-y-[14px]">
+              <div className="text-sm leading-relaxed space-y-3 md:space-y-3.5 lg:space-y-4">
                 <p>
                   Bonding through shared novelty and teamwork creates memories
                   that last way longer than souvenirs, and it produces kids who
@@ -546,13 +593,12 @@ export default function BlogArticlePage() {
                   Beach vacations rarely create these milestone moments;
                   adventure vacations are basically built from them.
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
-                {/* ORANGE MICRO HEADING */}
-                <p className="text-[#F7931E] font-semibold pt-[6px]">
+                <p className="text-blog-orange font-semibold pt-1.5">
                   There's also the attention reset factor.
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
                 <p>
                   Green outdoor settings and hands-on tasks dramatically reduce
@@ -575,13 +621,12 @@ export default function BlogArticlePage() {
                   Your family is not just resting — you're actually recharging
                   in a meaningful way.
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
-                {/* ORANGE SECTION TITLE */}
-                <p className="text-[#F7931E] font-semibold pt-[10px]">
+                <p className="text-blog-orange font-semibold pt-2.5">
                   Safe but Exciting — How Resorts Balance Fun and Comfort
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
                 <p>
                   The safety infrastructure acts as a net for your nervous
@@ -595,15 +640,15 @@ export default function BlogArticlePage() {
                   to teach (not just supervise), and properly fitted safety
                   equipment like helmets create challenge without chaos.
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
-                <p className="text-[#F7931E] font-semibold">
+                <p className="text-blog-orange font-semibold">
                   Your amygdala (fear center) stays calm enough that your
                   prefrontal cortex (learning center) can actually engage.
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
-                <ul className="list-disc pl-[22px] space-y-[8px]">
+                <ul className="list-disc pl-5 space-y-2">
                   <li>
                     RC tracks let younger kids experience racing thrills at
                     appropriate speeds
@@ -635,20 +680,18 @@ export default function BlogArticlePage() {
 
             <section
               id="amenities"
-              className="max-w-[760px] mx-auto font-sans text-[#2A2A2A]"
+              className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-0 font-sans text-gray-text-secondary"
             >
-              {/* MAIN HEADING */}
-              <h2 className="text-[22px] leading-[1.35] font-bold mb-[18px]">
+              <h2 className="text-lg md:text-xl leading-snug font-bold mb-4 md:mb-4.5 lg:mb-5">
                 Resort Amenities Catering To Both Thrill-Seekers and Those Who
                 Simply Want To “Chill”
               </h2>
 
-              <div className="text-[15px] leading-[1.75] space-y-[14px]">
-                {/* SUBSECTION 1 */}
-                <p className="text-[#F7931E] font-semibold">
+              <div className="text-sm leading-relaxed space-y-3 md:space-y-3.5 lg:space-y-4">
+                <p className="text-blog-orange font-semibold">
                   Luxury Lodging and Comfortable Cabins
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
                 <p>
                   Sleep quality directly impacts recovery — both physical and
@@ -670,12 +713,11 @@ export default function BlogArticlePage() {
                   the day more.
                 </p>
 
-                <div className="h-[2px]" />
-                {/* SUBSECTION 2 */}
-                <p className="text-[#F7931E] font-semibold pt-[6px]">
+                <div className="h-1 md:h-0.5" />
+                <p className="text-blog-orange font-semibold pt-1.5">
                   On-Site Dining and Refreshment Options
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
                 <p>
                   Proper fuel matters for both performance and mood stability.
@@ -699,20 +741,19 @@ export default function BlogArticlePage() {
                   This isn't about gourmet experiences — it's about removing
                   food stress from the equation so you can focus on connection.
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
-                {/* SUBSECTION 3 */}
-                <p className="text-[#F7931E] font-semibold pt-[6px]">
+                <p className="text-blog-orange font-semibold pt-1.5">
                   Recreational Facilities for All Ages
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
                 <p>
                   Movement, play, and intentional rest create the rhythm that
                   makes adventure sustainable.
                 </p>
 
-                <ul className="list-disc pl-[22px] space-y-[8px]">
+                <ul className="list-disc pl-5 space-y-2">
                   <li>
                     The Resort Pool and Lazy River provides cooling relief and
                     low-impact movement
@@ -755,16 +796,15 @@ export default function BlogArticlePage() {
 
             <section
               id="expert"
-              className="max-w-[760px] mx-auto font-sans text-[#2A2A2A]"
+              className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-0 font-sans text-gray-text-secondary"
             >
-              {/* EXPERT HEADING */}
-              <h2 className="text-[22px] leading-[1.35] font-bold mb-[18px]">
+              <h2 className="text-lg md:text-xl leading-snug font-bold mb-4 md:mb-4.5 lg:mb-5">
                 Expert Insight: Why Outdoor Adventure Is the Smarter Family
                 Getaway
               </h2>
-              <div className="h-[2px]" />
+              <div className="h-1 md:h-0.5" />
 
-              <div className="text-[15px] leading-[1.75] space-y-[14px]">
+              <div className="text-sm leading-relaxed space-y-3 md:space-y-3.5 lg:space-y-4">
                 <p>
                   “Families don't just need time off — they need time that
                   actually restores them,” explains Michael Hyams, co-owner of
@@ -808,20 +848,20 @@ export default function BlogArticlePage() {
                   something that passive vacations simply can't match.
                 </p>
               </div>
-              <div className="h-[28px]" />
+              <div className="h-4 md:h-5 lg:h-7" />
 
-              <h3 className="text-[16px] font-bold text-[#F7931E] leading-[1.3]">
+              <h3 className="text-sm md:text-base font-bold text-blog-orange leading-snug">
                 Final Words — So… Should You Take Your Family To An Outdoor
                 Adventure Resort This Year?
               </h3>
 
-              <div className="h-[16px]" />
+              <div className="h-3 md:h-3.5 lg:h-4" />
 
-              <div className="text-[15px] leading-[1.75] space-y-[14px]">
+              <div className="text-sm leading-relaxed space-y-3 md:space-y-3.5 lg:space-y-4">
                 <p>Depends. Do you want to…?</p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
-                <ul className="list-disc pl-[22px] space-y-[6px]">
+                <ul className="list-disc pl-4 md:pl-5 space-y-1 md:space-y-1.5">
                   <li>Trade passive downtime for energizing play</li>
                   <li>Replace stress with shared accomplishment</li>
                   <li>Handle stress better when you return home</li>
@@ -829,7 +869,7 @@ export default function BlogArticlePage() {
                   <li>Learn you're more capable than you thought</li>
                   <li>Your family learns how to work well together</li>
                 </ul>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
                 <p>
                   Listen: regular resorts give you temporary relief from
@@ -849,7 +889,7 @@ export default function BlogArticlePage() {
                   growth, connection, and health delivered in ways that feel fun
                   rather than effortful.
                 </p>
-                <div className="h-[2px]" />
+                <div className="h-1 md:h-0.5" />
 
                 <p className="font-semibold">
                   Experience outdoor luxury that actually makes you feel good.
@@ -867,70 +907,60 @@ export default function BlogArticlePage() {
             />
           </section>
 
-          <aside className="lg:col-span-3">
-            <div className="sticky top-[110px] h-[calc(100vh-130px)]">
-              {/* SCROLLABLE CONTAINER */}
-              <div className="h-full overflow-y-auto rounded-[18px] bg-white p-4 [scrollbar-width:none] [-ms-overflow-style:none]">
-                {/* Hide WebKit scrollbar */}
+          <aside className="hidden lg:block lg:col-span-3">
+            <div className="sticky top-28 h-screen overflow-y-auto rounded-2xl bg-white p-4 [scrollbar-width:none] [-ms-overflow-style:none]">
+              <div className="no-scrollbar h-full">
+                <h3 className="mb-6 text-base font-semibold text-gray-500">
+                  Related Blogs
+                </h3>
 
-                <div className="no-scrollbar h-full">
-                  <h3 className="mb-6 text-[16px] font-semibold text-[#6B7280]">
-                    Related Blogs
-                  </h3>
-
-                  <div className="space-y-10">
-                    {relatedBlogs.map((blog) => (
-                      <div key={blog.id} className="group">
-                        {/* Image */}
-                        <div className="mb-4 overflow-hidden rounded-[14px]">
-                          <Image
-                            src={blog.image}
-                            alt={blog.title}
-                            width={340}
-                            height={170}
-                            className="w-full h-[170px] object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-
-                        {/* Category pill */}
-                        <span className="mb-2 inline-block rounded-full bg-[#FFF3E5] px-3 py-[4px] text-[11px] font-semibold text-[#F7931E]">
-                          {blog.category}
-                        </span>
-
-                        {/* Meta */}
-                        <div className="mb-3 text-[11px] uppercase tracking-wide text-[#9CA3AF]">
-                          NOV 7, 2025 | MARCUS WIESNER
-                        </div>
-
-                        {/* Title */}
-                        <h4 className="mb-3 text-[15px] font-semibold leading-[1.4] text-[#111827]">
-                          {blog.title}
-                        </h4>
-
-                        {/* Description */}
-                        <p className="mb-4 text-[13px] leading-[1.7] text-[#4B5563]">
-                          {blog.description}
-                        </p>
-
-                        <a
-                          href={blog.link}
-                          className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wide text-[#F7931E] transition-all hover:gap-3"
-                        >
-                          <span className="text-[#F7931E]">READ MORE</span>
-
-                          <span className="flex h-[20px] w-[20px] items-center justify-center">
-                            <Image
-                              src="/images/blog-details-images/arrow-forward.png"
-                              alt="arrow"
-                              width={10}
-                              height={10}
-                              className="w-[10px] h-[10px]"
-                            />
-                          </span>
-                        </a>
+                <div className="space-y-6 md:space-y-8 lg:space-y-10">
+                  {relatedBlogs.map((blog) => (
+                    <div key={blog.id} className="group">
+                      <div className="mb-4 overflow-hidden rounded-xl">
+                        <Image
+                          src={blog.image}
+                          alt={blog.title}
+                          width={340}
+                          height={170}
+                          className="w-full h-32 md:h-36 lg:h-40 object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
                       </div>
-                    ))}
-                  </div>
+
+                      <span className="mb-2 inline-block rounded-full bg-blog-orange-light px-3 py-1 text-xs font-semibold text-blog-orange">
+                        {blog.category}
+                      </span>
+
+                      <div className="mb-3 text-xs uppercase tracking-wide text-gray-400">
+                        NOV 7, 2025 | MARCUS WIESNER
+                      </div>
+
+                      <h4 className="mb-3 text-sm font-semibold leading-snug text-gray-900">
+                        {blog.title}
+                      </h4>
+
+                      <p className="mb-4 text-xs leading-relaxed text-gray-600">
+                        {blog.description}
+                      </p>
+
+                      <a
+                        href={blog.link}
+                        className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-blog-orange transition-all hover:gap-3"
+                      >
+                        <span className="text-blog-orange">READ MORE</span>
+
+                        <span className="flex h-6 w-6 items-center justify-center">
+                          <Image
+                            src="/images/blog-details-images/arrow-forward.png"
+                            alt="arrow"
+                            width={10}
+                            height={10}
+                            className="w-3 h-3"
+                          />
+                        </span>
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -943,35 +973,32 @@ export default function BlogArticlePage() {
 }
 function FAQSection({ id, faqs }: { id: string; faqs: FAQ[] }) {
   return (
-    <section id={id} className="max-w-[760px] mx-auto mt-[72px] text-[#2A2A2A]">
-      {/* Heading */}
-      <h2 className="text-[22px] font-bold leading-[1.35] mb-[28px]">
+    <section
+      id={id}
+      className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-0 mt-8 md:mt-12 lg:mt-20 text-gray-text-secondary"
+    >
+      <h2 className="text-lg md:text-xl font-bold leading-snug mb-4 md:mb-6 lg:mb-7">
         Frequently Asked Questions (FAQs)
       </h2>
-      <div className="h-[2px]" />
+      <div className="h-0.5" />
 
-      {/* FAQ list */}
-      <div className="space-y-[26px]">
+      <div className="space-y-5 md:space-y-6 lg:space-y-7">
         {faqs.map((f, i) => (
           <div key={i} className="flex items-start gap-3">
-            {/* Icon */}
             <Image
               src="/images/blog-details-images/help-question.png"
               alt="FAQ"
               width={18}
               height={18}
-              className="w-[18px] h-[18px] mt-[4px] flex-shrink-0"
+              className="w-4 h-4 mt-1 flex-shrink-0"
             />
 
-            {/* Content */}
             <div>
-              <p className="text-[14.5px] font-semibold leading-[1.6] mb-[6px]">
+              <p className="text-sm font-semibold leading-relaxed mb-1.5">
                 {f.q}
               </p>
 
-              <p className="text-[14.5px] leading-[1.7] text-[#4B5563]">
-                {f.a}
-              </p>
+              <p className="text-sm leading-relaxed text-gray-600">{f.a}</p>
             </div>
           </div>
         ))}
@@ -990,55 +1017,51 @@ function AuthorCard({
   avatar: string;
 }) {
   return (
-    <div className="mt-16 max-w-[920px] mx-auto">
-      {/* Top divider */}
-      <div className="border-t border-[#E5E5E5] pt-8 flex items-center justify-between">
-        {/* LEFT — Author */}
+    <div className="mt-8 md:mt-12 lg:mt-16 max-w-full md:max-w-3xl lg:max-w-4xl mx-auto px-4 md:px-0">
+      <div className="border-t border-gray-border-light pt-6 md:pt-7 lg:pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0">
         <div className="flex items-center gap-4">
           <Image
             src={avatar}
             alt={name}
             width={48}
             height={48}
-            className="w-[48px] h-[48px] rounded-full object-cover"
+            className="w-12 h-12 rounded-full object-cover"
           />
 
           <div>
-            <div className="text-[14px] font-semibold text-[#1C1C1C]">
+            <div className="text-sm font-semibold text-gray-text-dark">
               {name}
             </div>
-            <div className="text-[12px] text-[#6E6E6E]">{role}</div>
+            <div className="text-xs text-gray-text-light">{role}</div>
           </div>
         </div>
 
-        {/* RIGHT — Back to Top */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-2 bg-[#FFF3E5] text-[#F7931E] text-[13px] font-semibold px-5 py-2 rounded-full hover:bg-[#FFE6CC] transition"
+          className="flex items-center gap-2 bg-blog-orange-light text-blog-orange text-xs md:text-sm font-semibold px-4 md:px-5 py-1.5 md:py-2 rounded-full hover:bg-blog-orange-hover transition"
         >
           <Image
             src="/images/blog-details-images/arrow-up.png"
             alt="Back to top"
             width={14}
             height={14}
-            className="w-[14px] h-[14px]"
+            className="w-3.5 h-3.5"
           />
           Back to Top
         </button>
       </div>
 
-      {/* Bottom divider */}
-      <div className="mt-6 border-t border-[#E5E5E5] pt-6">
+      <div className="mt-4 md:mt-5 lg:mt-6 border-t border-gray-border-light pt-4 md:pt-5 lg:pt-6">
         <a
           href="blog-page"
-          className="flex items-center gap-2 text-[12px] text-[#7A7A7A] hover:text-[#1C1C1C]"
+          className="flex items-center gap-2 text-xs text-gray-text-muted hover:text-gray-text-dark"
         >
           <Image
             src="/images/blog-details-images/arrow-back.png"
             alt="Back"
             width={14}
             height={14}
-            className="w-[14px] h-[14px]"
+            className="w-3.5 h-3.5"
           />
 
           <span>BACK TO ALL BLOGS</span>
