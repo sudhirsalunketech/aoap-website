@@ -12,27 +12,36 @@ const HELP_CARDS = [
     title: "Sponsor an event at AOAP",
     linkText: "Get in Touch",
     icon: "/icons/get-in-touch.svg",
+    href: "/contact-us",
   },
   {
     title: "Download and fill the online Waiver form ",
     linkText: "Sign Now",
     icon: "/icons/sign-now.svg",
+    href: "/login",
   },
   {
     title: "Online Payments and Discounts",
     linkText: "Make a Payment",
     icon: "/icons/make-payment.svg",
+    href: "/faqs",
   },
   {
     title: "Work with us - Careers at AOAP",
     linkText: "Join us",
     icon: "/icons/join-us.svg",
+    href: "/careers",
   },
 ];
 
 export default function ExpertAdviceSection() {
   const params = useParams();
-  const locale = params?.locale || "en";
+  const locale =
+    (typeof params?.locale === "string"
+      ? params.locale
+      : Array.isArray(params?.locale)
+        ? params.locale[0]
+        : params?.locale) || "en";
 
   return (
     <section>
@@ -127,7 +136,7 @@ export default function ExpertAdviceSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-15 mb-8">
           {HELP_CARDS.map((card, index) => (
-            <HelpCard key={index} {...card} />
+            <HelpCard key={index} {...card} locale={locale} />
           ))}
         </div>
 
@@ -167,10 +176,14 @@ function HelpCard({
   title,
   linkText,
   icon,
+  href,
+  locale,
 }: {
   title: string;
   linkText: string;
   icon: string;
+  href: string;
+  locale: string | string[];
 }) {
   return (
     <div className="relative bg-white rounded-lg shadow-sm px-4 py-2 pt-10 text-left border border-gray-100 hover:shadow-md transition flex flex-col justify-between">
@@ -188,8 +201,8 @@ function HelpCard({
         <h4 className="text-md text-[#2D3F33] leading-tight mb-4">{title}</h4>
       </div>
 
-      <a
-        href="#"
+      <Link
+        href={`/${locale}${href}`}
         className="text-[#2D3F33] mt-2 font-bold text-sm flex items-center gap-2 group"
       >
         <span className="underline underline-offset-2 group-hover:text-opacity-80 transition-all">
@@ -209,7 +222,7 @@ function HelpCard({
             d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
           />
         </svg>
-      </a>
+      </Link>
     </div>
   );
 }

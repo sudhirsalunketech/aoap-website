@@ -16,6 +16,7 @@ type StickyNavBarProps = {
   bookingCTAConfig: {
     text: string;
     bgColor: string;
+    onClick?: () => void;
   };
   dateRange: DateRange | undefined;
   onDateRangeChange: (range: DateRange | undefined) => void;

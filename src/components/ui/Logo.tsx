@@ -1,4 +1,6 @@
 import React from "react";
+import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import styles from "./styles/Logo.module.scss";
 
 type LogoVariant = "light" | "dark" | "black";
@@ -10,6 +12,7 @@ type LogoProps = {
   className?: string;
   style?: React.CSSProperties;
   priority?: boolean;
+  wrapInLink?: boolean;
 };
 
 export default function Logo({
@@ -19,6 +22,7 @@ export default function Logo({
   className = "",
   style,
   priority = false,
+  wrapInLink = true,
 }: LogoProps) {
   const getLogoSrc = () => {
     switch (variant) {
@@ -32,25 +36,41 @@ export default function Logo({
     }
   };
 
-  const widthValue = typeof width === "number" ? `${width}px` : width;
-  const heightValue = typeof height === "number" ? `${height}px` : height;
+  const widthValue = typeof width === "number" ? width : parseInt(width) || 240;
+  const heightValue =
+    typeof height === "number" ? height : parseInt(height) || 64;
+
+  const widthValueStr = typeof width === "number" ? `${width}px` : width;
+  const heightValueStr = typeof height === "number" ? `${height}px` : height;
 
   const dynamicStyle: React.CSSProperties = {
-    "--logo-width": widthValue,
-    "--logo-height": heightValue,
+    "--logo-width": widthValueStr,
+    "--logo-height": heightValueStr,
     ...style,
   } as React.CSSProperties & {
     "--logo-width"?: string;
     "--logo-height"?: string;
   };
 
-  return (
-    <img
+  const imageElement = (
+    <Image
       src={getLogoSrc()}
       alt="AOAP Logo"
-      className={`${styles.logo} ${className}`}
+      width={widthValue}
+      height={heightValue}
+      className={styles.logo}
       style={dynamicStyle}
-      loading={priority ? "eager" : "lazy"}
+      priority={priority}
     />
   );
+
+  if (wrapInLink) {
+    return (
+      <Link href="/" className={className}>
+        {imageElement}
+      </Link>
+    );
+  }
+
+  return <div className={className}>{imageElement}</div>;
 }

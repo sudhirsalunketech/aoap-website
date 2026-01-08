@@ -20,50 +20,74 @@ type AccommodationType = {
 
 const accommodations: AccommodationType[] = [
   {
-    id: "duplex",
-    name: "Duplex Cabins",
-    subtitle: "Cozy Comfort Meets Rustic Charm",
-    title: "Duplex Cabin",
-    guests: "6 to 8",
+    id: "camping",
+    name: "Luxury One Bedroom",
+    subtitle: "Under the Stars",
+    title: "Luxury One Bedroom",
+    guests: "2 to 6",
     description:
-      "Our Duplex F Cabins offer a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers seeking a cozy getaway. Each cabin features comfortable furnishings and essential amenities, allowing you to relax, recharge, and enjoy the serenity of the great outdoors.",
-    image: "/images/cabin-images/cabin-image-5.png",
+      "Experience the great outdoors with our scenic camping sites. Whether you prefer tent camping or need space for your camper, our sites offer beautiful views and easy access to trails and activities.",
+    image: "/images/luxury-one-bedroom.png",
     amenities: [
       {
         icon: (
-          <Image
-            src="/images/svg/bathtub.svg"
-            alt="Private Bathroom"
-            width={32}
-            height={32}
+          <svg
             className="h-8 w-8"
-          />
+            fill="none"
+            stroke="#A08D6B"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"
+            />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"
+            />
+          </svg>
         ),
-        label: "PRIVATE BATHROOM",
+        label: "FIRE RINGS",
       },
       {
         icon: (
-          <Image
-            src="/images/svg/fridge.svg"
-            alt="Mini Fridge"
-            width={32}
-            height={32}
+          <svg
             className="h-8 w-8"
-          />
+            fill="none"
+            stroke="#A08D6B"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+            />
+          </svg>
         ),
-        label: "MINI FRIDGE",
+        label: "PICNIC TABLES",
       },
       {
         icon: (
-          <Image
-            src="/images/svg/microwave.svg"
-            alt="Microwave"
-            width={32}
-            height={32}
+          <svg
             className="h-8 w-8"
-          />
+            fill="none"
+            stroke="#A08D6B"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"
+            />
+          </svg>
         ),
-        label: "MICROWAVE",
+        label: "NEARBY RESTROOMS",
       },
     ],
   },
@@ -130,78 +154,6 @@ const accommodations: AccommodationType[] = [
           </svg>
         ),
         label: "COMMON AREA",
-      },
-    ],
-  },
-  {
-    id: "dry",
-    name: "Dry Cabins",
-    subtitle: "Rustic Simplicity",
-    title: "Dry Cabin",
-    guests: "4 to 6",
-    description:
-      "Experience authentic cabin living with our Dry Cabins. These cozy accommodations offer the essentials for a comfortable stay while maintaining that rustic charm. Perfect for those who want to disconnect and enjoy nature.",
-    image: "/images/dry-cabins.png",
-    amenities: [
-      {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"
-            />
-          </svg>
-        ),
-        label: "WOOD STOVE",
-      },
-      {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
-            />
-          </svg>
-        ),
-        label: "WATER ACCESS",
-      },
-      {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-            />
-          </svg>
-        ),
-        label: "COZY BEDS",
       },
     ],
   },
@@ -337,82 +289,10 @@ const accommodations: AccommodationType[] = [
       },
     ],
   },
-  {
-    id: "camping",
-    name: "Luxury One Bedroom",
-    subtitle: "Under the Stars",
-    title: "Luxury One Bedroom",
-    guests: "2 to 6",
-    description:
-      "Experience the great outdoors with our scenic camping sites. Whether you prefer tent camping or need space for your camper, our sites offer beautiful views and easy access to trails and activities.",
-    image: "/images/luxury-one-bedroom.png",
-    amenities: [
-      {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"
-            />
-          </svg>
-        ),
-        label: "FIRE RINGS",
-      },
-      {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-            />
-          </svg>
-        ),
-        label: "PICNIC TABLES",
-      },
-      {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"
-            />
-          </svg>
-        ),
-        label: "NEARBY RESTROOMS",
-      },
-    ],
-  },
 ];
 
 export default function DiscoverWaysToStay() {
-  const [selectedId, setSelectedId] = useState("duplex");
+  const [selectedId, setSelectedId] = useState("camping");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const selected =
@@ -425,9 +305,9 @@ export default function DiscoverWaysToStay() {
           Discover Ways to Stay
         </h2>
 
-        <div className="grid grid-cols-1 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] md:items-center">
+        <div className="grid grid-cols-1 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] items-center">
           {/* LEFT COLUMN */}
-          <div className="bg-[var(--surface-light)] rounded-3xl md:h-[300px] lg:h-[350px] w-full relative overflow-visible">
+          <div className="bg-[var(--surface-light)] rounded-3xl w-full relative overflow-visible self-center">
             <nav className="flex flex-col h-full relative">
               {accommodations.map((acc, index) => {
                 const isSelected = acc.id === selectedId;
@@ -449,7 +329,7 @@ export default function DiscoverWaysToStay() {
                       }`}
                     >
                       <span
-                        className={`flex-1 text-md text-left left-label font-semibold lg:pl-3 ${
+                        className={`flex-1 text-md text-left left-label py-6 font-semibold lg:pl-3 ${
                           isSelected ? "text-white" : "text-gray-800"
                         }`}
                       >
@@ -520,7 +400,7 @@ export default function DiscoverWaysToStay() {
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-3 justify-between md:h-[300px] lg:h-[350px] overflow-auto w-full items-start text-left">
+          <div className="bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-3 justify-between md:h-[300px] lg:h-[350px] overflow-auto w-full items-start text-left self-center">
             <p className="text-xs">{selected.subtitle}</p>
 
             <h3 className="text-3xl !font-thin tracking-wider">
