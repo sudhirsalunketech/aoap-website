@@ -16,6 +16,8 @@ type HeroHeaderProps = {
   vectorText: string;
   heading: string;
   description: string;
+  bookingCTAText?: string;
+  bookingCTALink?: string;
 };
 
 export default function HeroHeader({
@@ -23,6 +25,8 @@ export default function HeroHeader({
   vectorText,
   heading,
   description,
+  bookingCTAText,
+  bookingCTALink,
 }: HeroHeaderProps) {
   const isMobile = useMobile();
   const [showNavbar, setShowNavbar] = useState(true);
@@ -56,7 +60,15 @@ export default function HeroHeader({
       >
         <MainNavBar
           isMobile={isMobile}
-          bookingCTAConfig={{ text: "", bgColor: "" }}
+          bookingCTAConfig={{
+            text: bookingCTAText || "",
+            bgColor: "",
+            onClick: bookingCTALink
+              ? () => {
+                  window.open(bookingCTALink, "_blank", "noopener,noreferrer");
+                }
+              : undefined,
+          }}
           onOpenMobileMenu={() => {}}
         />
       </div>
@@ -81,7 +93,10 @@ export default function HeroHeader({
             className="block h-[40px] w-full object-cover"
           />
 
-          <div className="relative w-full bg-[#2E4A38] px-6 py-10 text-center">
+          <div
+            className="relative w-full bg-[#2E4A38]/100 px-6 py-10 text-center bg-cover  bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(/images/about-us-bg.png)` }}
+          >
             {/* Vector Heading */}
             <div className="relative mx-auto mb-3 w-fit">
               <Image
@@ -100,12 +115,10 @@ export default function HeroHeader({
             </div>
 
             {/* Heading */}
-            <h2 className="mb-4 mt-2 text-[20px] sm:text-[22px] md:text-[26px] font-semibold text-white">
-              {heading}
-            </h2>
+            <p className="mb-4 mt-2 text-2xl text-white">{heading}</p>
 
             {/* Description */}
-            <p className="mx-auto max-w-[780px] text-[13px] sm:text-[14px] md:text-[15px] leading-[1.7] text-white/85">
+            <p className="mx-auto max-w-[600px] text-sm text-white/85">
               {description}
             </p>
           </div>
