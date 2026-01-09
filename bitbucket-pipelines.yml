@@ -1,0 +1,108 @@
+image: node:22-alpine
+
+definitions:
+  caches:
+    node: node_modules
+    nextcache: .next/cache
+
+  services:
+    docker:
+      memory: 2048
+
+  steps:
+    - step: &install
+        name: Install Dependencies
+        caches:
+          - node
+        script:
+          - npm install
+        artifacts:
+          - node_modules/**
+
+    - step: &format
+        name: Format Check
+        script:
+          - npm run format:check
+
+    - step: &lint
+        name: Lint
+        script:
+          - npm run lint
+
+    - step: &build
+        name: Build
+        caches:
+          - nextcache
+        script:
+          - npm run build
+        artifacts:
+          - .next/**
+
+    - step: &build-and-push-docker
+        name: Build and Push Docker Image
+        services:
+          - docker
+        script:
+          # Create .env file from Bitbucket variables
+          - echo "NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL" > .env
+          - echo "NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL" >> .env
+          - echo "Created .env file with build-time variables"
+
+          # Login to Docker Hub
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
+
+          # Build and push with tags (matching Makefile convention)
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
+          - export FULL_TAG=$IMAGE_NAME:aoap-webportal-$IMAGE_TAG
+          - export LATEST_TAG=$IMAGE_NAME:aoap-webportal-latest
+          - docker build -t $FULL_TAG -t $LATEST_TAG .
+          - docker push $FULL_TAG
+          - docker push $LATEST_TAG
+          - echo "✓ Pushed $FULL_TAG and $LATEST_TAG"
+
+pipelines:
+  # Default pipeline for all branches
+  default:
+    - step: *install
+    - parallel:
+        - step: *format
+        - step: *lint
+    - step: *build
+
+  # Pull requests - run checks and build only
+  pull-requests:
+    "**":
+      - step: *install
+      - parallel:
+          - step: *format
+          - step: *lint
+      - step: *build
+
+  # Branch-specific pipelines
+  branches:
+    # Main branch - build and push Docker image
+    main:
+      - step: *install
+      - parallel:
+          - step: *format
+          - step: *lint
+      - step: *build
+      - step: *build-and-push-docker
+
+    # Feature branches - build and push Docker image
+    "feat/aoap-webportal*":
+      - step: *install
+      - parallel:
+          - step: *format
+          - step: *lint
+      - step: *build
+      - step: *build-and-push-docker
+
+    # Dev branches - checks and build only (no Docker push)
+    "feat/*":
+      - step: *install
+      - parallel:
+          - step: *format
+          - step: *lint
+      - step: *build
