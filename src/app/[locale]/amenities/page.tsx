@@ -67,8 +67,6 @@ const Page: React.FC = () => {
           bookingCTAConfig={{ text: "", bgColor: "" }}
           onOpenMobileMenu={() => {}}
           isScrolledPastGearhead={false}
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
         />
       </div>
 
