@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useLocale } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
 import NavMegaMenu from "./NavMegaMenu";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import styles from "./styles/MainNavBar.module.scss";
+import { Phone } from "lucide-react";
 
 type BookingCTAConfig = {
   text: string;
@@ -158,83 +158,67 @@ export default function MainNavBar({
         amenitiesList: [
           {
             label: "Resort Pool",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=pool",
+            href: "/amenities/amenities-details/resort-pool",
           },
           {
             label: "Exclusive Cabanas",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=cabanas",
+            href: "/amenities/amenities-details/exclusive-cabanas",
           },
           {
             label: "Cigar and VIP Lounge",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=lounge",
+            href: "/amenities/amenities-details/cigar-and-vip-lounge",
           },
           {
             label: "Playground",
-            highlighted: true,
-            href: "/amenities/amenities-details?amenity=playground",
+            href: "/amenities/amenities-details/playground",
           },
           {
             label: "Trail Accessible Creeks & Springs",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=trails",
+            href: "/amenities/amenities-details/trails",
           },
           {
             label: "ATV / UTV Trails",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=atv-trails",
+            href: "/amenities/amenities-details/atv-utv-trails",
           },
           {
             label: "All Level Race Tracks",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=race-tracks",
+            href: "/amenities/amenities-details/race-tracks",
           },
           {
             label: "Drag Strip",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=drag-strip",
+            href: "/amenities/amenities-details/drag-strip",
           },
           {
             label: "Custom RC Track",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=rc-track",
+            href: "/amenities/amenities-details/rc-track",
           },
           {
             label: "ATV/UTV Washbay",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=washbay",
+            href: "/amenities/amenities-details/washbay",
           },
           {
             label: "Public Bathhouse",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=bathhouse",
+            href: "/amenities/amenities-details/bathhouse",
           },
           {
             label: "Lodge Restaurant & Bar",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=restaurant",
+            href: "/amenities/amenities-details/restaurant",
           },
           {
             label: "Food Truck Court",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=food-truck",
+            href: "/amenities/amenities-details/food-truck-court",
           },
           {
             label: "Pavilion Venue and Gardens",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=pavilion",
+            href: "/amenities/amenities-details/pavilion",
           },
           {
             label: "General Store and Coffee Shop",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=store",
+            href: "/amenities/amenities-details/store",
           },
           {
             label: "Pool Side Bar",
-            highlighted: false,
-            href: "/amenities/amenities-details?amenity=poolside-bar",
+            href: "/amenities/amenities-details/pool-side-bar",
           },
         ],
         linksColumn: [
@@ -414,12 +398,12 @@ export default function MainNavBar({
                   aria-label="User account"
                 >
                   <Image
-                    src="/images/svg/person.svg"
-                    alt="Login icon"
+                    src="/images/svg/person.png"
+                    alt="Login"
                     width={20}
                     height={20}
                     className="h-5 w-5"
-                    unoptimized
+                    priority
                   />
                 </button>
               </SignUpPopup>
@@ -502,7 +486,18 @@ export default function MainNavBar({
 
         {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
         {!bookingWidget && (
-          <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
+          <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-5 shrink-0">
+            <a
+              href="tel:+18886604620"
+              aria-label="Call AOAP"
+              className={`flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 transition ${
+                isLightNav ? "text-[#1F1F1F]" : "text-white"
+              }`}
+            >
+              <Phone size={18} strokeWidth={2} />
+            </a>
+
+            {/* Login */}
             <SignUpPopup>
               <button
                 className={`flex items-center gap-2 ${
@@ -510,17 +505,23 @@ export default function MainNavBar({
                 } ${styles.loginButton}`}
               >
                 <Image
-                  src="/images/svg/person.svg"
-                  alt="Login icon"
+                  src={
+                    isLightNav
+                      ? "/images/svg/person-dark.png"
+                      : "/images/svg/person-light.png"
+                  }
+                  alt="Login"
                   width={20}
                   height={20}
                   className="h-5 w-5"
-                  unoptimized
+                  priority
                 />
+
                 <span className={styles.loginText}>LOGIN</span>
               </button>
             </SignUpPopup>
 
+            {/* CTA Button */}
             <CTAButton
               text={bookingCTAConfig.text}
               bgColor={bookingCTAConfig.bgColor}
@@ -528,8 +529,11 @@ export default function MainNavBar({
               onClick={bookingCTAConfig.onClick}
               smokeAnimation={bookingCTAConfig.smokeAnimation}
               showSmokeOnHover={bookingCTAConfig.showSmokeOnHover}
+              className="!h-[42px] !px-[20px]"
+              iconWrapperClassName="!w-[30px] !h-[30px]"
             />
 
+            {/* Language */}
             <button
               className={`flex items-center gap-1 ${
                 isLightNav ? "text-[#1F1F1F]" : "text-white"

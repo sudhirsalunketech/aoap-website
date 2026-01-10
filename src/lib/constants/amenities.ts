@@ -1,0 +1,290 @@
+import { Media } from "@/components/amenities/mediaCarousel";
+
+export const AMENITY_DATA = {
+  resortPool: {
+    slug: "resort-pool",
+    title: "Resort Pool",
+    subtitle: "Perfect for a refreshing dip after an action-packed day.",
+    description:
+      "Soak in the stunning views as you relax by our resort pool. Whether it's sunrise reflections or sunset serenity, every moment feels like a getaway.",
+    age: "All ages",
+    hours: "Open from 9 AM to 5 PM",
+    features: ["Family pool", "Toddler pool", "Lazy river"],
+    media: [
+      {
+        src: "/images/amenities/resort-pool.png",
+        type: "image" as const,
+        alt: "Resort Pool",
+      },
+    ] as Media[],
+  },
+
+  cigarVip: {
+    slug: "cigar-and-vip-lounge",
+    title: "Cigar & VIP Lounge",
+    subtitle: "A premium space to relax, unwind and indulge.",
+    description:
+      "Enjoy handcrafted cigars, premium spirits, and a luxurious lounge experience away from the action.",
+    age: "21+ only",
+    hours: "Open from 12 PM to 11 PM",
+    features: ["Premium cigars", "VIP seating", "Private bar"],
+    media: [
+      {
+        src: "/images/amenities/cigar-lounge.png",
+        type: "image" as const,
+        alt: "Cigar Lounge",
+      },
+    ] as Media[],
+  },
+
+  exclusiveCabanas: {
+    slug: "exclusive-cabanas",
+    title: "Exclusive Cabanas",
+    subtitle: "Your own private slice of paradise.",
+    description:
+      "Relax in luxury with private cabanas offering shade, comfort, and personalized service.",
+    age: "All ages",
+    hours: "Open from 9 AM to 6 PM",
+    features: ["Private seating", "Food service", "Shade & comfort"],
+    media: [
+      {
+        src: "/images/amenities/exclusive-cabanas.png",
+        type: "image" as const,
+        alt: "Exclusive Cabanas",
+      },
+    ] as Media[],
+  },
+  atvTrails: {
+    slug: "atv-utv-trails",
+    title: "ATV & UTV Trails",
+    subtitle: "Ride through miles of rugged off-road adventure.",
+    description:
+      "Explore our professionally designed ATV and UTV trail system built for both beginners and experienced riders. From scenic forest paths to adrenaline-pumping terrain, it’s an unforgettable ride.",
+    age: "16+ (with valid license)",
+    hours: "Open from 8 AM to 6 PM",
+    features: ["Guided trails", "Safety gear", "Multiple track levels"],
+    media: [
+      {
+        src: "/images/amenities/atv-trails.png",
+        type: "image" as const,
+        alt: "ATV Trails",
+      },
+    ] as Media[],
+  },
+
+  foodCourt: {
+    slug: "food-truck-court",
+    title: "Food Truck Court",
+    subtitle: "Refuel with delicious eats from local vendors.",
+    description:
+      "Grab burgers, tacos, cold drinks and more from our rotating lineup of food trucks. The perfect stop between adventures.",
+    age: "All ages",
+    hours: "Open from 11 AM to 9 PM",
+    features: ["Multiple cuisines", "Outdoor seating", "Kid friendly"],
+    media: [
+      {
+        src: "/images/amenities/food-trucks.png",
+        type: "image" as const,
+        alt: "Food Truck Court",
+      },
+    ] as Media[],
+  },
+  playground: {
+    slug: "playground",
+    title: "Playground",
+    subtitle: "A safe and fun space for kids to explore.",
+    description:
+      "Our playground is designed for kids of all ages with slides, swings, and adventure structures for endless fun.",
+    age: "All ages",
+    hours: "Open from 9 AM to 6 PM",
+    features: ["Slides", "Swings", "Soft play area"],
+    media: [
+      {
+        src: "/images/amenities/playground.png",
+        type: "image" as const,
+        alt: "Playground",
+      },
+    ] as Media[],
+  },
+
+  trails: {
+    slug: "trails",
+    title: "Trail Accessible Creeks & Springs",
+    subtitle: "Nature at its purest.",
+    description:
+      "Explore scenic trails leading to crystal clear creeks and natural springs — perfect for relaxing or light adventure.",
+    age: "All ages",
+    hours: "Open all day",
+    features: ["Nature trails", "Creeks", "Scenic views"],
+    media: [
+      {
+        src: "/images/amenities/trails.png",
+        type: "image" as const,
+        alt: "Trails",
+      },
+    ] as Media[],
+  },
+
+  raceTracks: {
+    slug: "race-tracks",
+    title: "All Level Race Tracks",
+    subtitle: "Tracks designed for beginners to pros.",
+    description:
+      "Our race tracks offer multiple difficulty levels for every rider, from casual to competitive.",
+    age: "16+",
+    hours: "Open from 8 AM to 8 PM",
+    features: ["Beginner tracks", "Pro tracks", "Safety barriers"],
+    media: [
+      {
+        src: "/images/amenities/race-track.png",
+        type: "image" as const,
+        alt: "Race Tracks",
+      },
+    ],
+  },
+
+  dragStrip: {
+    slug: "drag-strip",
+    title: "Drag Strip",
+    subtitle: "Feel the rush of high-speed action.",
+    description:
+      "Experience straight-line racing on our professionally built drag strip.",
+    age: "18+",
+    hours: "Open from 10 AM to 9 PM",
+    features: ["Timing system", "Safety crew", "High-speed lanes"],
+    media: [
+      {
+        src: "/images/amenities/drag-strip.png",
+        type: "image" as const,
+        alt: "Drag Strip",
+      },
+    ],
+  },
+
+  rcTrack: {
+    slug: "rc-track",
+    title: "Custom RC Track",
+    subtitle: "Remote control racing fun.",
+    description:
+      "Bring your RC cars and race on our custom-built RC tracks designed for speed and precision.",
+    age: "All ages",
+    hours: "Open from 9 AM to 7 PM",
+    features: ["RC jumps", "Obstacle tracks", "Timed laps"],
+    media: [
+      {
+        src: "/images/amenities/rc-track.png",
+        type: "image" as const,
+        alt: "RC Track",
+      },
+    ],
+  },
+
+  washbay: {
+    slug: "washbay",
+    title: "ATV / UTV Washbay",
+    subtitle: "Clean up after the ride.",
+    description:
+      "Fully equipped wash bays to clean your ATVs and UTVs after a muddy adventure.",
+    age: "All ages",
+    hours: "Open from 8 AM to 7 PM",
+    features: ["High pressure wash", "Drainage", "Eco friendly"],
+    media: [
+      {
+        src: "/images/amenities/washbay.png",
+        type: "image" as const,
+        alt: "Washbay",
+      },
+    ],
+  },
+
+  bathhouse: {
+    slug: "bathhouse",
+    title: "Public Bathhouse",
+    subtitle: "Freshen up and relax.",
+    description:
+      "Clean and modern bathhouse facilities for guests after a day of adventure.",
+    age: "All ages",
+    hours: "Open 24 hours",
+    features: ["Hot showers", "Changing rooms", "Restrooms"],
+    media: [
+      {
+        src: "/images/amenities/bathhouse.png",
+        type: "image" as const,
+        alt: "Bathhouse",
+      },
+    ],
+  },
+
+  restaurant: {
+    slug: "restaurant",
+    title: "Lodge Restaurant & Bar",
+    subtitle: "Dine in style.",
+    description: "Enjoy delicious meals, drinks, and a cozy lodge atmosphere.",
+    age: "All ages",
+    hours: "Open from 11 AM to 10 PM",
+    features: ["Full menu", "Bar", "Indoor seating"],
+    media: [
+      {
+        src: "/images/amenities/restaurant.png",
+        type: "image" as const,
+        alt: "Restaurant",
+      },
+    ],
+  },
+
+  pavilion: {
+    slug: "pavilion",
+    title: "Pavilion Venue & Gardens",
+    subtitle: "Perfect for events and gatherings.",
+    description:
+      "A beautiful venue surrounded by gardens — ideal for weddings, parties, and events.",
+    age: "All ages",
+    hours: "Open by booking",
+    features: ["Event space", "Gardens", "Stage area"],
+    media: [
+      {
+        src: "/images/amenities/pavilion.png",
+        type: "image" as const,
+        alt: "Pavilion",
+      },
+    ],
+  },
+
+  store: {
+    slug: "store",
+    title: "General Store & Coffee Shop",
+    subtitle: "Grab essentials and refreshments.",
+    description:
+      "Pick up snacks, gear, souvenirs and enjoy freshly brewed coffee.",
+    age: "All ages",
+    hours: "Open from 8 AM to 8 PM",
+    features: ["Snacks", "Merchandise", "Coffee"],
+    media: [
+      {
+        src: "/images/amenities/store.png",
+        type: "image" as const,
+        alt: "Store",
+      },
+    ],
+  },
+
+  poolsideBar: {
+    slug: "poolside-bar",
+    title: "Pool Side Bar",
+    subtitle: "Drinks by the pool.",
+    description: "Sip refreshing drinks while enjoying the poolside vibe.",
+    age: "21+",
+    hours: "Open from 11 AM to 8 PM",
+    features: ["Cocktails", "Pool view", "Bar seating"],
+    media: [
+      {
+        src: "/images/amenities/poolside-bar.png",
+        type: "image" as const,
+        alt: "Poolside Bar",
+      },
+    ],
+  },
+};
+
+export const BOOK_EXPERIENCE_URL = "/en/booking";
+export const DAY_PASS_URL = "/en/day-pass";

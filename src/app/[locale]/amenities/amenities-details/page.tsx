@@ -6,10 +6,12 @@ import MediaCarousel, { Media } from "@/components/amenities/mediaCarousel";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import Footer from "@/components/ui/Footer";
 import { useTranslations } from "next-intl";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
-import Link from "next/link";
+import CarButton from "@/components/common/CarButton";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { Link } from "@/i18n/navigation";
+import AnnouncementBar from "@/components/ui/AnnouncementBar";
 
 const Page = () => {
   const MEDIA_ITEMS_DATA: Media[] = [
@@ -19,14 +21,19 @@ const Page = () => {
       alt: "Resort Pool",
     },
     {
-      src: "https://picsum.photos/id/1040/800/600",
+      src: "/images/resort-pool-images/swim-one.png",
       type: "image",
-      alt: "Dark beach with dramatic clouds",
+      alt: "Resort pool fun",
     },
     {
-      src: "https://picsum.photos/id/1014/800/600?grayscale",
+      src: "/images/resort-pool-images/swim-two.png",
       type: "image",
-      alt: "A city skyline in monochrome",
+      alt: "Guests enjoying the pool",
+    },
+    {
+      src: "/images/resort-pool-images/swim-three.png",
+      type: "image",
+      alt: "Pool party view",
     },
   ];
 
@@ -37,23 +44,24 @@ const Page = () => {
 
   return (
     <>
-      {/* NAVBAR */}
-      <div className="relative top-0 w-full z-50">
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{ text: "", bgColor: "" }}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={false}
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
-        />
+      <div className="sticky top-0 z-[60]">
+        <AnnouncementBar isMobile={isMobile} activeMenu={null} />
+        <div className="relative w-full shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+          <MainNavBar
+            isMobile={isMobile}
+            bookingCTAConfig={{ text: "Book My Experience", bgColor: "" }}
+            onOpenMobileMenu={() => {}}
+            isScrolledPastGearhead={true}
+            activeMenu={null}
+            onActiveMenuChange={() => {}}
+          />
+        </div>
       </div>
 
-      {/* HERO + DETAILS */}
-      <section className="relative pt-2 w-full min-h-screen amenities-details-bg">
+      <section className="relative pt-2 w-full amenities-details-bg">
         <AccountBreadcrumb />
 
-        <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 w-[90%] mx-auto py-4">
+        <div className="grid md:grid-cols-1 lg:grid-cols-[2fr_1fr] items-start gap-5 w-[90%] mx-auto py-10 min-h-screen">
           <div>
             <MediaCarousel
               mediaItems={MEDIA_ITEMS_DATA}
@@ -68,8 +76,8 @@ const Page = () => {
             <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
               <h1 className="text-3xl font-semibold">{t("title")}</h1>
 
-              <p className="resort-pool text-md font-medium text-black/70">
-                Perfect for a refreshing dip after an action-packed day &mdash;
+              <p className="resort-pool text-[15px] font-semibold leading-[22px] tracking-[0.01em] text-black/70">
+                Perfect for a refreshing dip after an action-packed day —
                 it&apos;s part of the experience.
               </p>
 
@@ -128,35 +136,12 @@ const Page = () => {
                   beautifully too.
                 </p>
 
-                <div className="flex flex-wrap md:flex-nowrap items-start gap-4 mt-4">
-                  <Link
-                    href=""
-                    className="bg-[#F4A340] hover:bg-[#4B4B4B] !text-white text-xs font-medium px-6 h-[40px] rounded-full flex items-center justify-center gap-2 transition-colors duration-300 min-w-[190px] whitespace-nowrap"
-                  >
-                    Book your Experience
-                    <span className="w-6 h-6 flex items-center justify-center border border-white rounded-full">
-                      <Image
-                        src="/icons/arrow_forward.svg"
-                        alt=""
-                        width={10}
-                        height={10}
-                        className="w-[7px] h-[7px] brightness-0 invert font-semibold"
-                      />
-                    </span>
-                  </Link>
-
-                  <div className="flex flex-col items-center">
-                    <Link
-                      href=""
-                      className="border border-black/30 text-black/80 text-xs font-medium px-6 h-[40px] rounded-full hover:bg-black/5 transition flex items-center justify-center min-w-[190px] whitespace-nowrap"
-                    >
-                      Purchase Day Pass
-                    </Link>
-
-                    <p className="amenities-text-muted italic">
-                      Limited Passes Available
-                    </p>
-                  </div>
+                <div className="flex items-start gap-4 mt-4">
+                  <CarButton
+                    text="Book your Experience"
+                    iconSrc="/images/svg/car.svg"
+                    href="https://www.campspot.com/book/americas-outdoor-adventure-park"
+                  />
                 </div>
               </div>
 
@@ -191,9 +176,12 @@ const Page = () => {
                 />
 
                 <div className="flex flex-col">
-                  <h3 className="font-semibold text-lg leading-tight">
-                    Hours of Operation
-                  </h3>
+                  <Link href="/hours-of-operation">
+                    <h3 className="font-semibold text-lg leading-tight hover:underline cursor-pointer">
+                      Hours of Operation
+                    </h3>
+                  </Link>
+
                   <p className="amenities-text-muted">Open from 9 AM to 5 PM</p>
                 </div>
               </div>
@@ -201,9 +189,60 @@ const Page = () => {
           </div>
         </div>
 
-        {/* FAQ SECTION */}
-        <section className="w-[85%] mx-auto py-14">
-          <div className="md:text-center mb-10">
+        <section className="relative w-full py-24 overflow-hidden bg-[#f3f3f3]">
+          <div className="pointer-events-none absolute left-0 top-0 h-full w-32 z-10 bg-gradient-to-r from-[#f3f3f3] to-transparent" />
+          <div className="pointer-events-none absolute right-0 top-0 h-full w-32 z-10 bg-gradient-to-l from-[#f3f3f3] to-transparent" />
+
+          <button
+            onClick={() => {
+              document
+                .getElementById("pool-strip")
+                ?.scrollBy({ left: -600, behavior: "smooth" });
+            }}
+            className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-105 transition"
+          >
+            <span className="text-2xl text-black/60">‹</span>
+          </button>
+
+          <button
+            onClick={() => {
+              document
+                .getElementById("pool-strip")
+                ?.scrollBy({ left: 600, behavior: "smooth" });
+            }}
+            className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-105 transition"
+          >
+            <span className="text-2xl text-black/60">›</span>
+          </button>
+
+          <div
+            id="pool-strip"
+            className="flex gap-8 overflow-x-auto px-32 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden"
+          >
+            {MEDIA_ITEMS_DATA.map((item, i) => (
+              <div
+                key={i}
+                className="relative min-w-[600px] h-[400px] rounded-[28px] overflow-hidden shrink-0 snap-center shadow-xl bg-black/5"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="flex justify-center gap-2 mt-8">
+            {MEDIA_ITEMS_DATA.map((_, i) => (
+              <span key={i} className="w-2 h-2 rounded-full bg-black/30" />
+            ))}
+          </div>
+        </section>
+
+        <section className="w-[85%] mx-auto py-24 min-h-[600px]">
+          <div className="md:text-center mb-16">
             <h2 className="text-3xl font-semibold resort-pool">
               Frequently Asked Questions
             </h2>
@@ -212,14 +251,14 @@ const Page = () => {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto space-y-4 [&>*]:!min-h-[72px] [&>*]:!py-6">
             <AccordionFAQ items={amenitiesFaqItems} />
           </div>
         </section>
       </section>
 
       <div className="mt-30">
-        <Footer />
+        <ScenicFooterBlock />
       </div>
     </>
   );

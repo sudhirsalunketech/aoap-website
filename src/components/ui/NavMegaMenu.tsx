@@ -436,7 +436,7 @@ export default function NavMegaMenu({
                       {amenitiesList.map((item, index) => (
                         <Link
                           key={index}
-                          href="#"
+                          href={item.href || "#"}
                           className="flex items-center justify-between py-3 pr-8 px-3 text-sm font-medium transition-all duration-200 border-b border-[#E5E5E5] text-gray-900 hover:bg-[#F5A039] hover:text-white hover:border-transparent hover:rounded-lg group/amenity"
                         >
                           <span>{item.label}</span>

@@ -1,45 +1,63 @@
 @use "../../../styles/scss/variables" as *;
 
 .container {
-  background-color: transparent;
+  width: 100%;
+  padding: 18px 0 8px;
 }
 
 .inner {
-  @media (min-width: 640px) {
-    padding-left: 8.5rem;
-    padding-right: 0.5rem;
-  }
-
-  @media (min-width: 1024px) {
-    padding-left: 8.5rem;
-    padding-right: 0.5rem;
-  }
-}
-
-.link {
-  font-size: 0.65rem;
-  color: #4b5563;
-  transition: color 0.2s;
+  width: 90%;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 16px;
+  color: #5f5f5f;
+  font-size: 14px;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: #2d2d2d;
   text-decoration: none;
 
   &:hover {
-    color: $brand-orange;
+    text-decoration: underline;
   }
 }
 
 .icon {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 16px;
+  height: 16px;
 }
 
-.separator {
-  color: #9ca3af;
+.divider {
+  color: #c5c5c5;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  span {
+    color: #c5c5c5;
+  }
+}
+
+.link {
+  color: #7a7a7a;
+  text-decoration: none;
+
+  &:hover {
+    color: #000;
+    text-decoration: underline;
+  }
 }
 
 .current {
-  color: #111827;
-  font-weight: 400;
+  color: #0000;
+  font-weight: 500;
 }
