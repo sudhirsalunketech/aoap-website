@@ -1,28 +1,82 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 import styles from "./styles/AccountBreadcrumb.module.scss";
 
-export default function AccountBreadcrumb() {
+type AccountBreadcrumbProps = {
+  currentPage?: string;
+  items?: Array<{ label: string; href?: string }>;
+};
+
+export default function AccountBreadcrumb({
+  currentPage = "My Account",
+  items,
+}: AccountBreadcrumbProps) {
+  const router = useRouter();
+
+  // If items array is provided, use it; otherwise use default structure for account page
+  const breadcrumbItems = items || [
+    { label: "Home", href: "/" },
+    { label: currentPage },
+  ];
+
   return (
-    <div className={styles.container}>
-      <div className={styles.inner}>
-        <Link href="/" className={styles.link}>
-          <svg
-            className={styles.icon}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+    <div>
+      <div>
+        <div className={`${styles.link} flex items-center gap-2`}>
+          <button
+            onClick={() => router.back()}
+            className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
+            <Image
+              src="/icons/back-arrow.svg"
+              alt="back arrow"
+              width={9}
+              height={9}
             />
-          </svg>
-          <span>Back Home</span>
-          <span className={styles.separator}>/</span>
-          <span className={styles.current}>My Account</span>
-        </Link>
+            <span>Back</span>
+          </button>
+          <span className={styles.separator}>|</span>
+          {breadcrumbItems.map((item, index) => (
+            <span key={index} className="flex items-center">
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span
+                  className={
+                    index === breadcrumbItems.length - 1
+                      ? styles.current
+                      : "text-gray-400"
+                  }
+                >
+                  {item.label}
+                </span>
+              )}
+              {index < breadcrumbItems.length - 1 && (
+                <svg
+                  className="w-3 h-3 mx-1 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              )}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );
