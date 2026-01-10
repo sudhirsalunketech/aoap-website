@@ -1,0 +1,160 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { ConfigState, NormalizedConfig } from "@/types/config";
+import type { ConfigKeyValue } from "@/constants/configKeys";
+import { DEFAULT_CONFIG_VALUES } from "@/constants/configKeys";
+
+/** ---------------- Initial State ---------------- */
+
+const initialState: ConfigState = {
+  config: {},
+  isLoaded: false,
+  isLoading: false,
+  error: null,
+};
+
+/** ---------------- Slice ---------------- */
+
+const configSlice = createSlice({
+  name: "config",
+  initialState,
+  reducers: {
+    /**
+     * Set loading state when fetching config
+     */
+    setConfigLoading(state) {
+      state.isLoading = true;
+      state.error = null;
+    },
+
+    /**
+     * Hydrate config from server-side fetch
+     * This is called once on app initialization
+     */
+    hydrateConfig(state, action: PayloadAction<NormalizedConfig>) {
+      state.config = action.payload;
+      state.isLoaded = true;
+      state.isLoading = false;
+      state.error = null;
+    },
+
+    /**
+     * Set error state when config fetch fails
+     * Also sets default config values (fail open strategy)
+     */
+    setConfigError(state, action: PayloadAction<string>) {
+      state.config = { ...DEFAULT_CONFIG_VALUES };
+      state.isLoaded = true;
+      state.isLoading = false;
+      state.error = action.payload;
+    },
+
+    /**
+     * Update a single config value
+     * Useful for real-time updates if needed
+     */
+    updateConfigValue(
+      state,
+      action: PayloadAction<{ key: string; value: boolean | string | number }>
+    ) {
+      state.config[action.payload.key] = action.payload.value;
+    },
+
+    /**
+     * Reset config to initial state
+     */
+    resetConfig(state) {
+      state.config = {};
+      state.isLoaded = false;
+      state.isLoading = false;
+      state.error = null;
+    },
+  },
+});
+
+/** ---------------- Actions ---------------- */
+
+export const {
+  setConfigLoading,
+  hydrateConfig,
+  setConfigError,
+  updateConfigValue,
+  resetConfig,
+} = configSlice.actions;
+
+/** ---------------- Selectors ---------------- */
+
+/**
+ * Select entire config state
+ */
+export const selectConfigState = (state: { config: ConfigState }) =>
+  state.config;
+
+/**
+ * Select normalized config object
+ */
+export const selectConfig = (state: { config: ConfigState }) =>
+  state.config.config;
+
+/**
+ * Select whether config has been loaded
+ */
+export const selectConfigLoaded = (state: { config: ConfigState }) =>
+  state.config.isLoaded;
+
+/**
+ * Select whether config is currently loading
+ */
+export const selectConfigLoading = (state: { config: ConfigState }) =>
+  state.config.isLoading;
+
+/**
+ * Select config error if any
+ */
+export const selectConfigError = (state: { config: ConfigState }) =>
+  state.config.error;
+
+/**
+ * Select a specific config value by key
+ * Returns the default value if not found
+ *
+ * Usage: selectConfigValue(state, CONFIG_KEYS.SHOW_LOGIN_BUTTON)
+ */
+export const selectConfigValue = (
+  state: { config: ConfigState },
+  key: ConfigKeyValue
+): boolean | string | number => {
+  const value = state.config.config[key];
+
+  // Return value if it exists
+  if (value !== undefined) {
+    return value;
+  }
+
+  // Return default value if available
+  if (key in DEFAULT_CONFIG_VALUES) {
+    return DEFAULT_CONFIG_VALUES[key as keyof typeof DEFAULT_CONFIG_VALUES];
+  }
+
+  // Fallback to true for boolean flags (fail open)
+  return true;
+};
+
+/**
+ * Create a selector for a specific boolean flag
+ * Returns true if the flag is enabled, false otherwise
+ * Defaults to true if not found (fail open strategy)
+ *
+ * Usage:
+ * const showLoginButton = useAppSelector(state =>
+ *   selectConfigFlag(state, CONFIG_KEYS.SHOW_LOGIN_BUTTON)
+ * );
+ */
+export const selectConfigFlag = (
+  state: { config: ConfigState },
+  key: ConfigKeyValue
+): boolean => {
+  const value = selectConfigValue(state, key);
+  return Boolean(value);
+};
+
+export default configSlice.reducer;

@@ -7,6 +7,8 @@ import type { Metadata } from "next";
 import LangAttributeSetter from "@/components/LangAttributeSetter";
 import LocaleProvider from "./locale-provider";
 import AuthBootstrap from "./AuthBootstrap";
+import { ConfigProvider } from "@/components/common/ConfigProvider";
+import { getServerConfig } from "@/lib/getServerConfig";
 
 type Props = {
   children: ReactNode;
@@ -65,13 +67,19 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  // Fetch messages and config in parallel for better performance
+  const [messages, { config, error }] = await Promise.all([
+    getMessages(),
+    getServerConfig(),
+  ]);
 
   return (
     <LocaleProvider locale={locale} messages={messages}>
       <LangAttributeSetter />
       <AuthBootstrap />
-      {children}
+      <ConfigProvider initialConfig={config} error={error}>
+        {children}
+      </ConfigProvider>
     </LocaleProvider>
   );
 }

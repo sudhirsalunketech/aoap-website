@@ -26,6 +26,8 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
 import SignUpPopup from "@/components/common/SignUpPopup";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { CONFIG_KEYS } from "@/constants/configKeys";
 
 type WhiteHeaderProps = {
   checkIn?: string | null;
@@ -58,6 +60,7 @@ export default function WhiteHeader({
   showNavigationSearch = true,
 }: WhiteHeaderProps) {
   const searchParams = useSearchParams();
+  const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
 
   // Read adults, children, pets from URL query parameters
   const router = useRouter();
@@ -535,12 +538,15 @@ export default function WhiteHeader({
           </div>
           <div className="flex items-center gap-6 mt-3">
             <TelephoneIcon width={12} height={12} />
-            <SignUpPopup>
-              <div className="flex items-center gap-2 cursor-pointer">
-                <PersonIcon width={14} height={14} />
-                <span className="header-action-text">Login</span>
-              </div>
-            </SignUpPopup>
+            {/* Login - conditionally rendered based on SHOW_LOGIN_BUTTON config */}
+            {showLoginButton && (
+              <SignUpPopup>
+                <div className="flex items-center gap-2 cursor-pointer">
+                  <PersonIcon width={14} height={14} />
+                  <span className="header-action-text">Login</span>
+                </div>
+              </SignUpPopup>
+            )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <span className="flex items-center gap-2">

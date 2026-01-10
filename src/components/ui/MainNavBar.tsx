@@ -7,6 +7,8 @@ import NavMegaMenu from "./NavMegaMenu";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import styles from "./styles/MainNavBar.module.scss";
 import { Phone } from "lucide-react";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { CONFIG_KEYS } from "@/constants/configKeys";
 
 type BookingCTAConfig = {
   text: string;
@@ -43,6 +45,7 @@ export default function MainNavBar({
   const activeMenu =
     externalActiveMenu !== undefined ? externalActiveMenu : internalActiveMenu;
   const locale = useLocale();
+  const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
 
   const setActiveMenu = (menu: string | null) => {
     if (onActiveMenuChange) {
@@ -392,7 +395,7 @@ export default function MainNavBar({
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                 </svg>
               </a>
-              <SignUpPopup>
+              {/* <SignUpPopup>
                 <button
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
                   aria-label="User account"
@@ -406,7 +409,7 @@ export default function MainNavBar({
                     priority
                   />
                 </button>
-              </SignUpPopup>
+              </SignUpPopup> */}
             </div>
           </div>
         </div>
@@ -497,29 +500,31 @@ export default function MainNavBar({
               <Phone size={18} strokeWidth={2} />
             </a>
 
-            {/* Login */}
-            <SignUpPopup>
-              <button
-                className={`flex items-center gap-2 ${
-                  isLightNav ? "text-[#1F1F1F]" : "text-white"
-                } ${styles.loginButton}`}
-              >
-                <Image
-                  src={
-                    isLightNav
-                      ? "/images/svg/person-dark.png"
-                      : "/images/svg/person-light.png"
-                  }
-                  alt="Login"
-                  width={20}
-                  height={20}
-                  className="h-5 w-5"
-                  priority
-                />
+            {/* Login - conditionally rendered based on SHOW_LOGIN_BUTTON config */}
+            {showLoginButton && (
+              <SignUpPopup>
+                <button
+                  className={`flex items-center gap-2 ${
+                    isLightNav ? "text-[#1F1F1F]" : "text-white"
+                  } ${styles.loginButton}`}
+                >
+                  <Image
+                    src={
+                      isLightNav
+                        ? "/images/svg/person-dark.png"
+                        : "/images/svg/person-light.png"
+                    }
+                    alt="Login"
+                    width={20}
+                    height={20}
+                    className="h-5 w-5"
+                    priority
+                  />
 
-                <span className={styles.loginText}>LOGIN</span>
-              </button>
-            </SignUpPopup>
+                  <span className={styles.loginText}>LOGIN</span>
+                </button>
+              </SignUpPopup>
+            )}
 
             {/* CTA Button */}
             <CTAButton

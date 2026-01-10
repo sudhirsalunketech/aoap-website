@@ -21,6 +21,8 @@ import ReviewsSection from "@/components/ui/ReviewsSection";
 import StickyNavBar from "@/components/ui/StickyNavBar";
 import GuestSelector from "@/components/common/GuestSelector";
 import { useMobile } from "@/hooks/useMobile";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useRouter, Link } from "@/i18n/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
@@ -44,6 +46,7 @@ import ScenicFooterBlock from "../common/ScenicFooterBlock";
 export default function AoapHomepageCompressed() {
   const isMobile = useMobile();
   const router = useRouter();
+  const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [isScrolledPastGearhead, setIsScrolledPastGearhead] = useState(false);
@@ -178,6 +181,28 @@ export default function AoapHomepageCompressed() {
     return null;
   }, [dateRange, adults, children, pets]);
 
+  // Handle check availability button click
+  const handleCheckAvailability = () => {
+    if (adults + children + pets === 0) return;
+
+    if (enableBookingEngine) {
+      // Internal navigation to listings page
+      if (prefetchUrl) {
+        startTransition(() => {
+          router.push(prefetchUrl);
+        });
+      }
+    } else {
+      // External redirect to Campspot
+      const startDate = dateRange?.from
+        ? format(dateRange.from, "yyyy-MM-dd")
+        : "";
+      const endDate = dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "";
+      const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
+      window.open(campspotUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
       {/* Invisible Link for prefetching listings route when dates are selected */}
@@ -278,14 +303,7 @@ export default function AoapHomepageCompressed() {
                     iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
                     className={`${isMobile ? "shrink-0" : "mr-2 my-2"} ${isMobile ? homepageStyles.ctaButtonMobile : homepageStyles.ctaButtonDesktop}`}
                     disabled={adults + children + pets === 0}
-                    onClick={() => {
-                      if (prefetchUrl && adults + children + pets > 0) {
-                        // Use startTransition for non-blocking navigation
-                        startTransition(() => {
-                          router.push(prefetchUrl);
-                        });
-                      }
-                    }}
+                    onClick={handleCheckAvailability}
                   />
                 )}
               </div>
