@@ -32,5 +32,141 @@ export default function Page() {
 
   if (!data) return notFound();
 
-  return <>{/* NAVBAR */}</>;
+  return (
+    <>
+      {/* NAVBAR */}
+      <div className="sticky top-0 z-[60]">
+        <AnnouncementBar isMobile={isMobile} activeMenu={null} />
+        <div className="relative w-full shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+          <MainNavBar
+            isMobile={isMobile}
+            bookingCTAConfig={{ text: "Book My Experience", bgColor: "" }}
+            onOpenMobileMenu={() => {}}
+            isScrolledPastGearhead={true}
+            activeMenu={null}
+            onActiveMenuChange={() => {}}
+          />
+        </div>
+      </div>
+
+      <section className="relative pt-2 w-full amenities-details-bg">
+        <AccountBreadcrumb />
+
+        <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 w-[90%] mx-auto py-10 min-h-screen">
+          {/* LEFT MEDIA */}
+          <div>
+            <MediaCarousel
+              mediaItems={data.media}
+              isOpen={isGalleryOpen}
+              onClose={() => setIsGalleryOpen(false)}
+              initialIndex={initialMediaIndex}
+              isEmbedded
+            />
+          </div>
+
+          {/* RIGHT CONTENT */}
+          <div>
+            <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
+              <h1 className="text-3xl font-semibold">{data.title}</h1>
+
+              <p className="resort-pool text-[15px] font-semibold leading-[22px] tracking-[0.01em] text-black/70">
+                {data.subtitle}
+              </p>
+
+              <p className="text-black/70 text-xs leading-relaxed">
+                {data.description}
+              </p>
+
+              <div>
+                {data.features.map((feature) => (
+                  <div key={feature} className="flex items-center gap-2">
+                    <Image
+                      src="/images/amenities/check-orange.png"
+                      alt="check"
+                      width={40}
+                      height={40}
+                    />
+                    <span className="font-medium text-sm">{feature}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="border-t border-black/10 my-1"></div>
+
+              <div className="flex flex-col gap-1">
+                <h3 className="font-semibold flex items-center gap-2 text-base">
+                  <Image
+                    src="/icons/arrow-orange.svg"
+                    alt=""
+                    width={10}
+                    height={10}
+                  />
+                  Included with your stay
+                </h3>
+
+                <p className="text-black/70 text-xs">
+                  Your all-inclusive escape isn&apos;t just in the trails and
+                  tracks — at AOAP&apos;s {data.title}, the fun continues too.
+                </p>
+
+                <div className="flex items-start gap-4 mt-4">
+                  <CarButton
+                    text="Book your Experience"
+                    iconSrc="/images/svg/car.svg"
+                    href="https://www.campspot.com/book/americas-outdoor-adventure-park"
+                  />
+                </div>
+              </div>
+
+              <div className="border-t border-black/10 my-2"></div>
+
+              <div className="flex items-start gap-3">
+                <Image
+                  src="/icons/arrow-orange.svg"
+                  alt=""
+                  width={10}
+                  height={10}
+                />
+                <div>
+                  <h3 className="font-semibold text-lg">Age Requirement</h3>
+                  <p className="amenities-text-muted">{data.age}</p>
+                </div>
+              </div>
+
+              <div className="border-t border-black/10 my-2"></div>
+
+              <div className="flex items-start gap-3">
+                <Image
+                  src="/icons/arrow-orange.svg"
+                  alt=""
+                  width={10}
+                  height={10}
+                />
+                <div>
+                  <h3 className="font-semibold text-lg">Hours of Operation</h3>
+                  <p className="amenities-text-muted">{data.hours}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* FAQ */}
+        <section className="w-[85%] mx-auto py-24">
+          <div className="md:text-center mb-16">
+            <h2 className="text-3xl font-semibold resort-pool">{t("title")}</h2>
+            <p className="text-black/70 mt-2">
+              Here are the details to ensure your experience goes off smoothly.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto space-y-4">
+            <AccordionFAQ items={amenitiesFaqItems} />
+          </div>
+        </section>
+      </section>
+
+      <ScenicFooterBlock />
+    </>
+  );
 }

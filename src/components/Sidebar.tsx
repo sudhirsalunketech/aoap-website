@@ -57,7 +57,12 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
           <span className="text-white">EVENTS &apos;25</span>
         </Link> */}
 
-        <Link href="#" className={navItemClass}>
+        <Link
+          href="https://waiver.smartwaiver.com/w/qoje9cocba28nabtjzgt6e/web/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={navItemClass}
+        >
           <WaiverIcon />
           <span className="text-white">WAIVER</span>
         </Link>
