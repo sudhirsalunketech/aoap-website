@@ -1,10 +1,10 @@
 "use client";
 
+import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
-import AddGuests from "@/components/ui/AddGuests";
 import AnnouncementBar from "@/components/ui/AnnouncementBar";
-import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
+import { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
 import ExpertAdviceSection from "@/components/ui/ExpertAdviceSection";
@@ -15,24 +15,13 @@ import MainNavBar from "@/components/ui/MainNavBar";
 import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import StickyNavBar from "@/components/ui/StickyNavBar";
-import GuestSelector from "@/components/common/GuestSelector";
 import { useMobile } from "@/hooks/useMobile";
-import { useConfigFlag } from "@/hooks/useConfigFlag";
-import { CONFIG_KEYS } from "@/constants/configKeys";
-import { useRouter, Link } from "@/i18n/navigation";
-import { format } from "date-fns";
 import Image from "next/image";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
-import React, {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  startTransition,
-} from "react";
-import homepageStyles from "./styles/AoapHomepage.module.scss";
-import Panorama2D from "../map/Panorama2D";
 import ScenicFooterBlock from "../common/ScenicFooterBlock";
+import Panorama2D from "../map/Panorama2D";
+import homepageStyles from "./styles/AoapHomepage.module.scss";
 /**
  * AOAP – Wireframe – Homepage – Compressed
  * Exact HTML + Tailwind-only implementation (no shadcn components).
@@ -41,16 +30,11 @@ import ScenicFooterBlock from "../common/ScenicFooterBlock";
 
 export default function AoapHomepageCompressed() {
   const isMobile = useMobile();
-  const router = useRouter();
-  const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [isScrolledPastGearhead, setIsScrolledPastGearhead] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const gearheadRef = useRef<HTMLDivElement>(null);
-  const [adults, setAdults] = useState(0);
-  const [children, setChildren] = useState(0);
-  const [pets, setPets] = useState(0);
   const bookingCTAConfig = useMemo(
     () => ({
       text: isMobile ? "Book" : "Book My Experience",
@@ -167,51 +151,8 @@ export default function AoapHomepageCompressed() {
     };
   }, [isMobile]);
 
-  // Prefetch listings route when date range is complete for faster navigation
-  const prefetchUrl = useMemo(() => {
-    if (dateRange?.from && dateRange?.to && adults + children + pets > 0) {
-      const startDate = format(dateRange.from, "yyyy-MM-dd");
-      const endDate = format(dateRange.to, "yyyy-MM-dd");
-      return `/listings?checkIn=${startDate}&checkOut=${endDate}&adults=${adults}&children=${children}&pets=${pets}`;
-    }
-    return null;
-  }, [dateRange, adults, children, pets]);
-
-  // Handle check availability button click
-  const handleCheckAvailability = () => {
-    if (adults + children + pets === 0) return;
-
-    if (enableBookingEngine) {
-      // Internal navigation to listings page
-      if (prefetchUrl) {
-        startTransition(() => {
-          router.push(prefetchUrl);
-        });
-      }
-    } else {
-      // External redirect to Campspot
-      const startDate = dateRange?.from
-        ? format(dateRange.from, "yyyy-MM-dd")
-        : "";
-      const endDate = dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "";
-      const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
-      window.open(campspotUrl, "_blank", "noopener,noreferrer");
-    }
-  };
-
   return (
     <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
-      {/* Invisible Link for prefetching listings route when dates are selected */}
-      {prefetchUrl && (
-        <Link
-          href={prefetchUrl}
-          prefetch={true}
-          className="sr-only"
-          aria-hidden="true"
-        >
-          Prefetch listings
-        </Link>
-      )}
       {/* Top Announcement Bar - Full width, behind sidebar */}
       <AnnouncementBar isMobile={isMobile} activeMenu={activeMenu} />
 
@@ -244,7 +185,7 @@ export default function AoapHomepageCompressed() {
 
         {/* Booking Widget - centered below navbar - hidden on desktop when scrolled past GearheadExperience */}
         <section
-          className={`sticky ${isMobile ? "top-18" : "top-25"}  z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
+          className={`sticky ${isMobile ? "top-18" : "top-25"} z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
         >
           <div className="mx-auto">
             {/* Mobile-only Booking Widget */}
@@ -258,50 +199,7 @@ export default function AoapHomepageCompressed() {
               <div
                 className={`mt-1 shadow flex items-center justify-between mx-auto px-5 ${homepageStyles.bookingWidgetContainer} ${homepageStyles.bookingWidgetContainerDesktop}`}
               >
-                {/* Left block: nights + date range */}
-                <BookingCalendar
-                  isMobile={isMobile}
-                  onDateRangeChange={setDateRange}
-                />
-
-                {/* Divider - hidden on mobile */}
-                {!isMobile && <div className="h-10 w-px bg-gray-300 ml-4" />}
-
-                {/* Guests */}
-                <GuestSelector
-                  adults={adults}
-                  childrenCount={children}
-                  pets={pets}
-                  onAdultsChange={setAdults}
-                  onChildrenChange={setChildren}
-                  onPetsChange={setPets}
-                >
-                  <AddGuests />
-                </GuestSelector>
-
-                {/* CTA */}
-                {!isMobile && (
-                  <CTAButton
-                    text="Check Availability"
-                    bgColor="#2D2C2A"
-                    textColor="#FFFFFF"
-                    isMobile={isMobile}
-                    icon={
-                      <Image
-                        src="/images/svg/book-your-section-image/arrow_forward.svg"
-                        alt="Arrow forward"
-                        width={12}
-                        height={12}
-                        className="w-3 h-3 booking-arrow-animation"
-                      />
-                    }
-                    iconBackgroundColor="transparent"
-                    iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 ${isMobile ? "w-4 h-4" : "w-6 h-6"}`}
-                    className={`${isMobile ? "shrink-0" : "mr-2 my-2"} ${isMobile ? homepageStyles.ctaButtonMobile : homepageStyles.ctaButtonDesktop}`}
-                    disabled={adults + children + pets === 0}
-                    onClick={handleCheckAvailability}
-                  />
-                )}
+                <BookingAvailabilityWidget isMobile={isMobile} />
               </div>
             )}
           </div>
