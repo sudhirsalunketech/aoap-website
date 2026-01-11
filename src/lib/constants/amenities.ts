@@ -30,7 +30,7 @@ export const AMENITY_DATA = {
     features: ["Premium cigars", "VIP seating", "Private bar"],
     media: [
       {
-        src: "/images/amenities/cigar-lounge.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Cigar Lounge",
       },
@@ -48,7 +48,7 @@ export const AMENITY_DATA = {
     features: ["Private seating", "Food service", "Shade & comfort"],
     media: [
       {
-        src: "/images/amenities/exclusive-cabanas.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Exclusive Cabanas",
       },
@@ -65,7 +65,7 @@ export const AMENITY_DATA = {
     features: ["Guided trails", "Safety gear", "Multiple track levels"],
     media: [
       {
-        src: "/images/amenities/atv-trails.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "ATV Trails",
       },
@@ -83,7 +83,7 @@ export const AMENITY_DATA = {
     features: ["Multiple cuisines", "Outdoor seating", "Kid friendly"],
     media: [
       {
-        src: "/images/amenities/food-trucks.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Food Truck Court",
       },
@@ -100,7 +100,7 @@ export const AMENITY_DATA = {
     features: ["Slides", "Swings", "Soft play area"],
     media: [
       {
-        src: "/images/amenities/playground.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Playground",
       },
@@ -118,7 +118,7 @@ export const AMENITY_DATA = {
     features: ["Nature trails", "Creeks", "Scenic views"],
     media: [
       {
-        src: "/images/amenities/trails.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Trails",
       },
@@ -136,7 +136,7 @@ export const AMENITY_DATA = {
     features: ["Beginner tracks", "Pro tracks", "Safety barriers"],
     media: [
       {
-        src: "/images/amenities/race-track.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Race Tracks",
       },
@@ -154,7 +154,7 @@ export const AMENITY_DATA = {
     features: ["Timing system", "Safety crew", "High-speed lanes"],
     media: [
       {
-        src: "/images/amenities/drag-strip.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Drag Strip",
       },
@@ -172,7 +172,7 @@ export const AMENITY_DATA = {
     features: ["RC jumps", "Obstacle tracks", "Timed laps"],
     media: [
       {
-        src: "/images/amenities/rc-track.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "RC Track",
       },
@@ -190,7 +190,7 @@ export const AMENITY_DATA = {
     features: ["High pressure wash", "Drainage", "Eco friendly"],
     media: [
       {
-        src: "/images/amenities/washbay.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Washbay",
       },
@@ -208,7 +208,7 @@ export const AMENITY_DATA = {
     features: ["Hot showers", "Changing rooms", "Restrooms"],
     media: [
       {
-        src: "/images/amenities/bathhouse.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Bathhouse",
       },
@@ -225,7 +225,7 @@ export const AMENITY_DATA = {
     features: ["Full menu", "Bar", "Indoor seating"],
     media: [
       {
-        src: "/images/amenities/restaurant.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Restaurant",
       },
@@ -243,7 +243,7 @@ export const AMENITY_DATA = {
     features: ["Event space", "Gardens", "Stage area"],
     media: [
       {
-        src: "/images/amenities/pavilion.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Pavilion",
       },
@@ -261,7 +261,7 @@ export const AMENITY_DATA = {
     features: ["Snacks", "Merchandise", "Coffee"],
     media: [
       {
-        src: "/images/amenities/store.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Store",
       },
@@ -278,7 +278,7 @@ export const AMENITY_DATA = {
     features: ["Cocktails", "Pool view", "Bar seating"],
     media: [
       {
-        src: "/images/amenities/poolside-bar.png",
+        src: "/images/amenities/resort-pool.png",
         type: "image" as const,
         alt: "Poolside Bar",
       },

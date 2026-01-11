@@ -64,12 +64,10 @@ const Page = () => {
             items={[
               { label: "Home", href: "/" },
               { label: "Amenities", href: "/amenities" },
-              {
-                label: "Amenities Details",
-                href: "/amenities/amenities-details",
-              },
+              { label: "Amenities Details", href: "#" },
             ]}
           />
+
           <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 py-10 min-h-screen mx-auto">
             <div>
               <MediaCarousel

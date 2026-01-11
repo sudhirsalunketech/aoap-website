@@ -1,4 +1,3 @@
-import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import ArrowDropDown from "@/components/icons/ArrowDropDown";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";

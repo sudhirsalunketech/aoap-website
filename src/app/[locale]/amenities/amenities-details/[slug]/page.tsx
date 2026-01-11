@@ -50,7 +50,13 @@ export default function Page() {
       </div>
 
       <section className="relative pt-2 w-full amenities-details-bg">
-        <AccountBreadcrumb />
+        <AccountBreadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Amenities", href: "/amenities" },
+            { label: "Amenities Details", href: "#" },
+          ]}
+        />
 
         <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 w-[90%] mx-auto py-10 min-h-screen">
           {/* LEFT MEDIA */}
