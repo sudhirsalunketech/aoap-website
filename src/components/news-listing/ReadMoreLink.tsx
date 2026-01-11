@@ -1,5 +1,7 @@
-import Link, { type LinkProps } from "next/link";
 import React from "react";
+import { Link } from "@/i18n/navigation";
+import NextLink from "next/link";
+import { type LinkProps as NextLinkProps } from "next/link";
 
 type AnchorPropsWithoutHref = Omit<
   React.AnchorHTMLAttributes<HTMLAnchorElement>,
@@ -7,7 +9,7 @@ type AnchorPropsWithoutHref = Omit<
 >;
 
 interface ReadMoreLinkProps extends AnchorPropsWithoutHref {
-  href?: LinkProps["href"];
+  href?: NextLinkProps["href"];
   label?: string;
   iconSrc?: string;
 
@@ -36,8 +38,11 @@ const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
 
   const shouldOpenNewTab = openInNewTab ?? isExternal;
 
+  // Use Next.js Link for external links, i18n Link for internal links
+  const LinkComponent = isExternal ? NextLink : Link;
+
   return (
-    <Link
+    <LinkComponent
       href={href}
       target={shouldOpenNewTab ? "_blank" : undefined}
       rel={shouldOpenNewTab ? "noopener noreferrer" : undefined}
@@ -74,7 +79,7 @@ const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
           className={`absolute -translate-x-6 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 ${arrowClassName}`}
         />
       </span>
-    </Link>
+    </LinkComponent>
   );
 };
 
