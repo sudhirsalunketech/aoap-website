@@ -1,11 +1,9 @@
 "use client";
-
 import { useParams, notFound } from "next/navigation";
 import React, { useState } from "react";
 import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
-import { useTranslations } from "next-intl";
-
+// import { useTranslations } from "next-intl";
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import MediaCarousel from "@/components/amenities/mediaCarousel";
 import MainNavBar from "@/components/ui/MainNavBar";
@@ -13,22 +11,21 @@ import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CarButton from "@/components/common/CarButton";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AnnouncementBar from "@/components/ui/AnnouncementBar";
-import { Link } from "@/i18n/navigation";
-
-import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
+import { AMENITY_FAQS, amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
 
 export default function Page() {
-  const params = useParams();
+  const params = useParams<{ slug: string }>();
+
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+
+  const data = Object.values(AMENITY_DATA).find((item) => item.slug === slug);
   const isMobile = useMobile();
-  const t = useTranslations("AmenitiesFaqs");
+
+  // const t = useTranslations("AmenitiesFaqs");
 
   const [isGalleryOpen, setIsGalleryOpen] = useState(true);
   const [initialMediaIndex] = useState(0);
-
-  const data = Object.values(AMENITY_DATA).find(
-    (item) => item.slug === params.slug
-  );
 
   if (!data) return notFound();
 
@@ -54,7 +51,7 @@ export default function Page() {
           items={[
             { label: "Home", href: "/" },
             { label: "Amenities", href: "/amenities" },
-            { label: "Amenities Details", href: "#" },
+            { label: data.title, href: "#" },
           ]}
         />
 
@@ -157,17 +154,69 @@ export default function Page() {
           </div>
         </div>
 
+        {/* === ADD THIS HERE === */}
+        <section className="relative w-full py-24 overflow-hidden">
+          <button
+            onClick={() => {
+              document
+                .getElementById("pool-strip")
+                ?.scrollBy({ left: -600, behavior: "smooth" });
+            }}
+            className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-105 transition"
+          >
+            <span className="text-2xl text-black/60">‹</span>
+          </button>
+
+          <button
+            onClick={() => {
+              document
+                .getElementById("pool-strip")
+                ?.scrollBy({ left: 600, behavior: "smooth" });
+            }}
+            className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-105 transition"
+          >
+            <span className="text-2xl text-black/60">›</span>
+          </button>
+
+          <div
+            id="pool-strip"
+            className="flex gap-8 overflow-x-auto px-32 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden"
+          >
+            {data.media.map((item, i) => (
+              <div
+                key={i}
+                className="relative min-w-[600px] h-[400px] rounded-[28px] overflow-hidden shrink-0 snap-center shadow-xl bg-black/5"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="flex justify-center gap-2 mt-8">
+            {data.media.map((_, i) => (
+              <span key={i} className="w-2 h-2 rounded-full bg-black/30" />
+            ))}
+          </div>
+        </section>
         {/* FAQ */}
         <section className="w-[85%] mx-auto py-24">
           <div className="md:text-center mb-16">
-            <h2 className="text-3xl font-semibold resort-pool">{t("title")}</h2>
+            <h2 className="text-3xl font-semibold">{data.title}</h2>
             <p className="text-black/70 mt-2">
-              Here are the details to ensure your experience goes off smoothly.
+              Everything you need to know about {data.title.toLowerCase()} at
+              AOAP.
             </p>
           </div>
 
           <div className="max-w-4xl mx-auto space-y-4">
-            <AccordionFAQ items={amenitiesFaqItems} />
+            <AccordionFAQ
+              items={AMENITY_FAQS[params.slug as string] || amenitiesFaqItems}
+            />
           </div>
         </section>
       </section>
