@@ -46,6 +46,7 @@ definitions:
           # Create .env file from Bitbucket variables
           - echo "NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL" > .env
           - echo "NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL" >> .env
+          - echo "NEXT_PUBLIC_CAMPSPOT_URL=$NEXT_PUBLIC_CAMPSPOT_URL" >> .env
           - echo "Created .env file with build-time variables"
 
           # Login to Docker Hub
