@@ -63,28 +63,28 @@ export default function MainNavBar({
           heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
-          // ctaHref: "/placeholder",
+          ctaHref: `/${locale}/stays`,
         },
         cards: [
           {
             title: "Luxury One Bedroom",
             image: "/images/dropdown-section-images/stay/duplex-cabin.png",
-            // href: "/placeholder?type=duplex",
+            href: "/stays/luxury-one-bedrooms",
           },
           {
             title: "Lakehouse Cabin",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
-            // href: "/placeholder?type=modern",
+            href: "/stays/lakehouse-cabin",
           },
           {
             title: "Family Cabins",
             image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
-            // href: "/placeholder?type=bunkhouse",
+            href: "/stays/family-cabins",
           },
           {
             title: "Trackside Cabins",
             image: "/images/dropdown-section-images/stay/dry-cabin.png",
-            // href: "/placeholder?type=dry",
+            href: "/stays/trackside-cabin",
           },
           // {
           //   title: "RV Site",
