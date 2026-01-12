@@ -55,14 +55,17 @@ export default function CareersPage() {
           className="absolute left-1/2 bottom-[-98px] z-30 -translate-x-1/2 scale-[0.8]
 "
         >
-          <CarButton
-            text="See Open Positions"
+          <div
             onClick={() => {
               document.getElementById("open-roles")?.scrollIntoView({
                 behavior: "smooth",
+                block: "start",
               });
             }}
-          />
+            className="cursor-pointer"
+          >
+            <CarButton text="See Open Positions" />
+          </div>
         </div>
       </div>
 
@@ -322,7 +325,7 @@ gap-6"
           </div>
         </div>
       </section>
-      <section className="w-full bg-white py-20">
+      <section id="open-roles" className=" w-full bg-white py-20">
         <div className="max-w-[1100px] mx-auto px-6">
           {/* Heading */}
           <h2 className="text-center text-[32px] font-semibold text-[#2E2E2E] mb-10">
