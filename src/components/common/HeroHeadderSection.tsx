@@ -36,7 +36,7 @@ const HeroHeadderSection = ({
       <div className="fixed top-[40px] left-0 right-0 z-[100]">
         <MainNavBar
           isMobile={isMobile}
-          bookingCTAConfig={{ text: "", bgColor: "" }}
+          bookingCTAConfig={{ text: "Book MY Experience", bgColor: "" }}
           onOpenMobileMenu={() => {}}
         />
       </div>
