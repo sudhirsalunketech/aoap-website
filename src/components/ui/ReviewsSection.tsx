@@ -4,79 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import CTAButton from "../common/CTAButton";
 import ReadMoreLink from "../news-listing/ReadMoreLink";
+import { Dialog, DialogContent } from "./dialog";
+import { reviews, type Review } from "../../lib/constants/reviewsData";
 import styles from "./styles/ReviewsSection.module.scss";
-
-type Review = {
-  id: string;
-  name: string;
-  date: string;
-  headline: string;
-  placeholder: string;
-  profileImage: string;
-};
-
-const reviews: Review[] = [
-  {
-    id: "1",
-    name: "Mylene Biddle",
-    date: "October 2025",
-    headline:
-      "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
-    placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
-    profileImage: "/images/testimonial.png",
-  },
-  {
-    id: "2",
-    name: "Mylene Biddle",
-    date: "October 2025",
-    headline:
-      "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
-    placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
-    profileImage: "/images/testimonial.png",
-  },
-  {
-    id: "3",
-    name: "Mylene Biddle",
-    date: "October 2025",
-    headline:
-      "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
-    placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
-    profileImage: "/images/testimonial.png",
-  },
-  {
-    id: "4",
-    name: "Mylene Biddle",
-    date: "October 2025",
-    headline:
-      "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
-    placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
-    profileImage: "/images/testimonial.png",
-  },
-  {
-    id: "5",
-    name: "Mylene Biddle",
-    date: "October 2025",
-    headline:
-      "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
-    placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
-    profileImage: "/images/testimonial.png",
-  },
-  {
-    id: "6",
-    name: "Mylene Biddle",
-    date: "October 2025",
-    headline:
-      "Cannot say enough good things about this place. The facilities are top notch and every year they expand and build it even bigger and better.",
-    placeholder:
-      "Lorem ipsum dolor sit amet consectetur. Cursus fermentum non tincidunt urna. Eget mi est scelerisque mattis id varius nibh..",
-    profileImage: "/images/testimonial.png",
-  },
-];
 
 export default function ReviewsSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -159,10 +89,10 @@ export default function ReviewsSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-white py-24 relative overflow-visible"
+      className="bg-white pb-14 lg:pb-24 relative overflow-visible"
     >
       <div className="mx-auto max-w-[1400px] px-6">
-        <div className="flex flex-col md:grid md:grid-cols-[1fr_300px_1fr] lg:grid-cols-[1fr_350px_1fr] gap-8 xl:gap-12 items-start">
+        <div className="flex flex-col md:grid md:grid-cols-[1fr_200px_1fr] lg:grid-cols-[1fr_350px_1fr] md:gap-4 lg:gap-8 xl:gap-12 items-start">
           <div
             ref={parentColRef}
             className="order-first md:order-2 w-full h-auto md:h-full md:min-h-[500px] flex justify-center relative mb-16 md:mb-0"
@@ -172,17 +102,18 @@ export default function ReviewsSection() {
               style={stickyStyle}
               className="flex flex-col items-center justify-center text-center px-4"
             >
-              <h2 className="text-3xl lg:text-3xl font-semibold text-[#2E2E2E] mb-4">
-                Real Stories.
+              <h2 className="text-3xl md:text-2xl lg:text-3xl font-semibold text-[#2E2E2E] mb-4">
+                Don&apos;t Just
                 <br />
-                Happy Adventures!
+                Take Our Word For It
               </h2>
               <p className="text-base md:text-xs text-gray-500 leading-relaxed mb-6 max-w-[450px] md:max-w-[280px]">
-                Every adventure tells a story — and our guests tell the best
-                ones. From first-time explorers to returning adventurers, hear
-                what people love most about their all-inclusive escape.
+                Families love not having to plan every detail. Adventure seekers
+                love the thrill of the racing clinic. Everyone loves knowing the
+                price they see is the price they pay. See what else our guests
+                have to say about AOAP.
               </p>
-              <CTAButton text="Load More Reviews" isMobile={false} />
+              {/* <CTAButton text="Load More Reviews" isMobile={false} /> */}
             </div>
           </div>
 
@@ -218,22 +149,125 @@ export default function ReviewsSection() {
 }
 
 function ReviewCard({ review }: { review: Review }) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [needsTruncation, setNeedsTruncation] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const hiddenRef = useRef<HTMLDivElement>(null);
+
+  const headline = review.headline || "";
+  const fullText = review.placeholder || "";
+  const combinedText = `${headline} ${fullText}`.trim();
+
+  useEffect(() => {
+    const checkTruncation = () => {
+      if (contentRef.current && hiddenRef.current && combinedText) {
+        const visibleElement = contentRef.current;
+        const hiddenElement = hiddenRef.current;
+
+        // Get computed styles from visible element
+        const computedStyle = window.getComputedStyle(visibleElement);
+        const parentElement = visibleElement.parentElement;
+        const parentWidth = parentElement
+          ? parentElement.clientWidth - 40
+          : 256;
+
+        // Set up hidden element with same styles (including font-medium for bold)
+        hiddenElement.style.position = "absolute";
+        hiddenElement.style.visibility = "hidden";
+        hiddenElement.style.width = `${parentWidth}px`;
+        hiddenElement.style.fontSize = computedStyle.fontSize;
+        hiddenElement.style.lineHeight = computedStyle.lineHeight;
+        hiddenElement.style.fontFamily = computedStyle.fontFamily;
+        hiddenElement.style.fontWeight = "500"; // font-medium equivalent
+        hiddenElement.style.letterSpacing = computedStyle.letterSpacing;
+        hiddenElement.style.padding = "0";
+        hiddenElement.style.margin = "0";
+        hiddenElement.style.whiteSpace = "normal";
+        hiddenElement.style.wordWrap = "break-word";
+
+        // Force reflow
+        void hiddenElement.offsetHeight;
+
+        // Measure full height (without line-clamp)
+        const fullHeight = hiddenElement.scrollHeight;
+
+        // Measure clamped height (with line-clamp-3)
+        const lineHeight = parseFloat(computedStyle.lineHeight) || 16;
+        const maxClampedHeight = lineHeight * 3;
+
+        // Also check character count as a fallback
+        const charCountCheck = combinedText.length > 150;
+
+        setNeedsTruncation(fullHeight > maxClampedHeight || charCountCheck);
+      }
+    };
+
+    // Check after a delay to ensure layout is complete
+    const timeoutId = setTimeout(checkTruncation, 250);
+    window.addEventListener("resize", checkTruncation);
+
+    return () => {
+      clearTimeout(timeoutId);
+      window.removeEventListener("resize", checkTruncation);
+    };
+  }, [combinedText]);
+
+  const handleReadMore = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsModalOpen(true);
+  };
+
   return (
     <div
       className={`${styles.reviewCardGroup} relative pt-28 w-full flex justify-center`}
       style={{ maxWidth: "286px" }}
     >
       <div
-        className={`${styles.reviewCardBg} bg-brand-black transition-colors duration-300 rounded-[12px] pt-30 pb-6 px-5 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)] w-full`}
+        className={`${styles.reviewCardBg} bg-brand-black transition-colors duration-300 rounded-[12px] pt-30 pb-6 px-4 lg:px-5 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)] w-full`}
       >
-        <p className="text-xs md:text-sm font-medium mb-2">{review.headline}</p>
-        <p className="text-xs text-white/75 mb-4">{review.placeholder}</p>
-        {/* <ReadMoreLink
-          label="READ FULL STORY"
-          className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
-          labelClassName="no-underline"
-          arrowWrapperClassName={`${styles.reviewCardCtaArrow} transition-colors duration-300`}
-        /> */}
+        {combinedText && (
+          <>
+            {/* Hidden element for measurement */}
+            <div
+              ref={hiddenRef}
+              className="text-xs md:text-sm font-medium text-white/75"
+              style={{
+                position: "absolute",
+                visibility: "hidden",
+                opacity: 0,
+                pointerEvents: "none",
+                top: 0,
+                left: "1.25rem",
+                width: "calc(100% - 2.5rem)",
+                maxWidth: "256px",
+                zIndex: -1,
+              }}
+            >
+              {combinedText}
+            </div>
+            {/* Visible content with conditional truncation */}
+            <div
+              ref={contentRef}
+              className={`text-xs md:text-sm mb-4 text-white/75 ${
+                needsTruncation ? "line-clamp-3 font-medium" : "font-medium"
+              }`}
+            >
+              <span className="font-medium">
+                {headline} {fullText}
+              </span>
+            </div>
+            {needsTruncation && (
+              <ReadMoreLink
+                href="#"
+                onClick={handleReadMore}
+                label="READ MORE"
+                className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
+                labelClassName="no-underline"
+                arrowWrapperClassName="hidden"
+              />
+            )}
+          </>
+        )}
       </div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] pointer-events-none">
         <div className="bg-white p-2 rounded-md shadow-lg">
@@ -242,11 +276,11 @@ function ReviewCard({ review }: { review: Review }) {
             alt={review.name}
             width={160}
             height={115}
-            className="rounded-md object-cover"
+            className="rounded-md object-cover w-full !h-[115px] object-top"
             unoptimized
           />
           <h4
-            className="text-center text-2xl text-[#1F1F1F]"
+            className="text-center text-xl text-[#1F1F1F]"
             style={{ fontFamily: "cursive" }}
           >
             {review.name}
@@ -256,6 +290,46 @@ function ReviewCard({ review }: { review: Review }) {
           </span>
         </div>
       </div>
+
+      {/* Review Modal */}
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <DialogContent className="max-w-[310px] md:max-w-[520px] bg-white p-0 rounded-2xl [&>div]:overflow-hidden [&>div]:max-h-[85vh] [&>div]:min-h-0 [&>div>div:nth-child(2)]:overflow-y-auto [&>div>div:nth-child(2)]:max-h-[85vh] [&>div>div:nth-child(2)]:md:max-h-[calc(85vh-50px)] [&>div>div:first-child]:hidden [&>div>div:first-child]:md:!block [&>div>div:last-child]:hidden [&>div>div:last-child]:md:!block">
+          <div className="p-4 sm:p-6">
+            {/* Profile Section */}
+            <div className="flex flex-col items-center mb-6">
+              <div className="w-[160px] mb-4">
+                <Image
+                  src={review.profileImage}
+                  alt={review.name}
+                  width={160}
+                  height={115}
+                  className="rounded-md object-cover w-full !h-[115px] object-top"
+                  unoptimized
+                />
+              </div>
+              <h4
+                className="text-center text-xl text-[#1F1F1F] mb-2"
+                style={{ fontFamily: "cursive" }}
+              >
+                {review.name}
+              </h4>
+              <span className="block mx-auto bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit">
+                {review.date}
+              </span>
+            </div>
+
+            {/* Review Content */}
+            <div className="text-sm text-[#1F1F1F] space-y-2">
+              <p className="font-medium text-base">{headline}</p>
+              {fullText && (
+                <p className="font-normal text-sm text-gray-700 leading-relaxed">
+                  {fullText}
+                </p>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
