@@ -8,11 +8,13 @@ import styles from "./styles/AnnouncementBar.module.scss";
 type AnnouncementBarProps = {
   isMobile: boolean;
   activeMenu?: string | null;
+  isSticky?: boolean;
 };
 
 export default function AnnouncementBar({
   isMobile,
   activeMenu,
+  isSticky = true,
 }: AnnouncementBarProps) {
   if (isMobile) {
     return null;
@@ -20,13 +22,15 @@ export default function AnnouncementBar({
 
   const isDropdownActive = Boolean(activeMenu);
 
+  const positionClasses = isSticky
+    ? isDropdownActive
+      ? "fixed top-0 left-0 right-0 w-full z-[60]"
+      : "fixed top-0 left-0 right-0 w-full z-40"
+    : "relative w-full z-40";
+
   return (
     <div
-      className={`text-white ${styles.announcementBarContainer} ${
-        isDropdownActive
-          ? "fixed top-0 left-0 right-0 w-full z-[60]"
-          : "fixed top-0 left-0 right-0 w-full z-40"
-      } rounded-bl-2xl rounded-br-2xl`}
+      className={`text-white ${styles.announcementBarContainer} ${positionClasses} rounded-bl-2xl rounded-br-2xl`}
     >
       <div
         className={`px-4 sm:px-6 lg:px-8 flex items-center justify-center gap-4 h-9 ${styles.announcementBarInner}`}

@@ -1,0 +1,744 @@
+@use "../../../styles/scss/variables" as *;
+@use "../../../styles/scss/_mixins.scss" as *;
+
+// Page Container
+.itinerariesPage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-color: transparent;
+  color: $gray-900;
+  font-family: $font-syne;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+// Desktop Sidebar
+.desktopSidebar {
+  background-color: transparent;
+}
+
+// Booking Widget Section
+.bookingWidgetSection {
+  z-index: 30;
+}
+
+.bookingWidgetContainer {
+  flex-shrink: 0;
+  border-radius: 40px;
+  background: #ffffff;
+  font-size: 9px;
+  position: relative;
+  z-index: 10;
+}
+
+.bookingWidgetContainerDesktop {
+  padding-left: 30px;
+  padding-right: 10px;
+  width: fit-content;
+  display: flex;
+  gap: 30px;
+  height: 56px;
+}
+
+// Hero Section
+.heroSection {
+  position: relative;
+  width: 100%;
+  min-height: 700px;
+  height: 100vh;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    min-height: 500px;
+    height: 100vh;
+  }
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.heroTitle {
+  font-family: $font-syne;
+  font-size: 2.875rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 3.625rem;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+
+  @media (max-width: 768px) {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    white-space: normal;
+  }
+}
+
+.heroTitleHighlight {
+  position: relative;
+  display: inline;
+}
+
+.heroTitleItalic {
+  font-style: italic;
+}
+
+.heroSketchEffect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 105%;
+  height: auto;
+  pointer-events: none;
+  z-index: -1;
+
+  @media (max-width: 768px) {
+    width: 110%;
+  }
+}
+
+// Grunge Border
+.grungeBorder {
+  pointer-events: none;
+  height: 80px;
+  background-image: url("/images/svg/itineraries/grunge-border.svg");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+
+  @media (max-width: 768px) {
+    height: 40px;
+  }
+}
+
+// Introduction Section
+.introSection {
+  background-color: #fff;
+  padding: 20px 20px 80px;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    padding: 40px 16px 60px;
+  }
+}
+
+.introContent {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.introTitle {
+  font-family: $font-syne;
+  font-size: 2.625rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 3.125rem;
+  color: #494745;
+  margin: 0 0 24px;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+}
+
+.introTitleHighlight {
+  color: #e48109;
+}
+
+.introDescription {
+  font-family: $font-poppins;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  color: #494745;
+  margin: 0;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+  }
+}
+
+// Itinerary Section
+.itinerarySection {
+  position: relative;
+  background-color: $accent-green;
+  padding-inline: clamp(2em, 6vw, 16em);
+  margin: 0 auto;
+  min-height: 400px;
+  overflow: visible;
+
+  @media (max-width: 768px) {
+    padding: 60px 16px;
+  }
+}
+
+.itineraryWaves {
+  position: absolute;
+  top: -56px;
+  bottom: -56px;
+  left: 0;
+  right: 0;
+  background-image: url("/images/svg/itineraries/lines.svg");
+  background-repeat: repeat;
+  background-size: auto;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+
+  @media (max-width: 768px) {
+    top: -30px;
+    bottom: -30px;
+  }
+}
+
+.itineraryBorderTop {
+  position: absolute;
+  top: -54px;
+  left: 0;
+  right: 0;
+  height: 58px;
+  background-image: url("/images/svg/itineraries/green-border.svg");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% auto;
+  pointer-events: none;
+  z-index: 2;
+
+  @media (max-width: 768px) {
+    top: -28px;
+    height: 32px;
+  }
+}
+
+.itineraryBorderBottom {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  right: 0;
+  height: 58px;
+  background-image: url("/images/svg/itineraries/green-border.svg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+  pointer-events: none;
+  transform: rotate(180deg);
+  z-index: 2;
+
+  @media (max-width: 768px) {
+    bottom: -26px;
+    height: 32px;
+  }
+}
+
+.itineraryContent {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.itinerarySampleTitle {
+  font-family: $font-syne;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: $white;
+  text-align: center;
+  margin: 0;
+}
+
+// Category Tabs
+.categoryTabsWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  position: relative;
+  z-index: 3;
+  margin-top: 2em;
+  // margin-bottom: -1px; // Overlap with card below
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.categoryTab {
+  display: flex;
+  width: 21.25rem; // 340px
+  height: 4.0625rem; // 65px
+  padding: 0.9375rem 3.8125rem; // 15px 61px
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.625rem; // 10px
+  flex-shrink: 0;
+  border-radius: 1.25rem 1.25rem 0 0; // 20px 20px 0 0
+  background: $light-orange-100; // #FFF5EA
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  @media (max-width: 900px) {
+    width: 100%;
+    max-width: 21.25rem;
+    border-radius: 1.25rem;
+  }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    height: auto;
+  }
+}
+
+.categoryTabText {
+  font-family: $font-syne;
+  font-size: 1.25rem; // 20px
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  color: $brand-black; // #494745
+  text-align: center;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+
+  @media (max-width: 480px) {
+    font-size: 1rem;
+  }
+}
+
+.categoryTabIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: $brand-orange-200; // #E48109 - default icon color
+  transition: color 0.2s ease;
+}
+
+// Active tab state
+.categoryTabActive {
+  background: $brand-orange; // #F5A039
+
+  .categoryTabText {
+    color: #fff;
+  }
+
+  .categoryTabIcon {
+    color: #fff;
+  }
+}
+
+// Hover state for inactive tabs
+.categoryTab:not(.categoryTabActive):hover {
+  background: $brand-orange;
+
+  .categoryTabText {
+    color: #fff;
+  }
+
+  .categoryTabIcon {
+    color: #fff;
+  }
+}
+
+// Duration Tabs Header
+.durationTabsHeader {
+  border-radius: 2em 2em 0 0; // Match parent wrapper top corners
+  border: 1px solid $border-gray; // #E2E2E2
+  border-bottom: none; // Remove bottom border since content continues
+  background: $white;
+  box-shadow: 0 0.25rem 0.375rem 0 rgba(0, 0, 0, 0.16); // 0 4px 6px
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @media (max-width: 600px) {
+    padding: 0.75rem 1rem;
+  }
+}
+
+.durationTabsWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  @media (max-width: 600px) {
+    gap: 0.25rem;
+  }
+}
+
+.durationTab {
+  padding: 0.625rem 1.5rem; // ~10px 24px
+  font-family: $font-poppins;
+  font-size: 1rem; // 16px
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: capitalize;
+  color: $accent-dark; // #585C60
+  background: transparent;
+  border: none;
+  border-radius: 0.625rem; // 10px
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    font-weight 0.2s ease;
+  white-space: nowrap;
+
+  @media (max-width: 600px) {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+.durationTabActive {
+  width: 10.625rem; // 170px
+  height: 2.75rem; // 44px
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.625rem; // 10px
+  background: $brand-black; // #494745
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.5rem; // 24px
+
+  @media (max-width: 600px) {
+    width: auto;
+    height: auto;
+    padding: 0.5rem 1rem;
+  }
+}
+
+// Itinerary Title Row
+.itineraryTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem clamp(2em, 4vw, 4em); // Match itineraryContainer horizontal padding
+  gap: 1rem;
+  position: relative;
+
+  // Border that respects padding
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: clamp(2em, 4vw, 4em);
+    right: clamp(2em, 4vw, 4em);
+    height: 1px;
+    background-color: $brand-orange;
+  }
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+
+    &::after {
+      left: 1.5rem;
+      right: 1.5rem;
+    }
+  }
+}
+
+.itineraryTitle {
+  color: $brand-black; // #494745
+  font-family: $font-syne;
+  font-size: 1.875rem; // 30px
+  font-style: normal;
+  font-weight: 600;
+  line-height: 3.125rem; // 50px
+  margin: 0;
+
+  @media (max-width: 768px) {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+.itineraryActions {
+  display: flex;
+  padding: 0.625rem 1.25rem; // 10px 20px
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.25rem; // 20px
+  background: $very-light-gray; // Light gray background
+  border-radius: 30px;
+
+  @media (max-width: 900px) {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  @media (max-width: 480px) {
+    gap: 0.5rem;
+  }
+}
+
+.itineraryActionBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  span {
+    color: #000;
+    font-family: $font-poppins;
+    font-size: 0.875rem; // 14px
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    transition:
+      font-weight 0.2s ease,
+      text-decoration 0.2s ease;
+  }
+
+  &:hover span {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    span {
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.itineraryActionIcon {
+  width: 1.25rem; // 20px
+  height: 1.25rem;
+  flex-shrink: 0;
+
+  @media (max-width: 480px) {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+// CTA Buttons Row
+.ctaButtonsRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem; // 20px
+  padding: 1.25rem clamp(2em, 4vw, 4em) 0.75rem; // Reduced bottom padding
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 1.5rem 0.5rem;
+  }
+}
+
+.pagerWrapper {
+  @include default-font;
+  width: 100%;
+
+  & .bodyContainer {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: clamp(2em, 6vw, 16em);
+  }
+}
+
+.itineraryParentWrapper {
+  font-size: inherit;
+  background-color: $white;
+  border-radius: 2em; // All corners rounded
+  margin: 0 auto 4.5em;
+  padding: 0;
+  overflow: hidden; // Clips content to rounded corners
+}
+
+.itineraryContainer {
+  display: flex;
+  gap: 2.5rem; // 40px
+  align-items: flex-start;
+  padding: 1.5rem clamp(2em, 4vw, 4em) clamp(2em, 4vw, 4em); // Reduced top padding
+
+  & .itineraryDetails {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}
+
+.itinerrayHeader {
+  display: flex;
+  width: 100%;
+  gap: 2em;
+}
+
+.dayContainer {
+  text-transform: uppercase;
+  color: $brand-orange;
+  background-color: $light-orange;
+  padding: 0.8em 1em;
+  font-weight: 700;
+  position: relative;
+  width: 8em;
+  &::after {
+    content: "";
+    position: absolute;
+    right: -1.5em;
+    width: 0;
+    height: 0;
+    top: -0.1em;
+    border-top: 1.7em solid transparent;
+    border-bottom: 1.7em solid transparent;
+    border-left: 1.7em solid $light-orange;
+  }
+}
+
+.headerTxt {
+  color: #000;
+  font-weight: 600;
+  font-family: 2em;
+  background-color: $light-orange;
+  width: 100%;
+  border-radius: 1em;
+  align-items: center;
+  padding: 1em 1em;
+}
+
+.dayDetailsWrapper {
+  display: flex;
+}
+
+.timeWrapper {
+  background-color: $light-orange;
+  border-radius: 1em;
+  padding: 1.2em 0 0 1.2em;
+  margin-top: 1em;
+
+  & .timeContainer {
+    padding-bottom: 0.9em;
+
+    & .timeText {
+      display: inline-block;
+      padding: 0 0.4em;
+    }
+  }
+  .timeIcon {
+    font-size: 1.4em;
+    color: $brand-orange;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .timeText {
+    @include default-font(600);
+  }
+}
+
+.detailsText {
+  margin-top: 1em;
+  padding: 1.2em 0;
+  min-width: 35em;
+  & .divider {
+    width: 90%;
+  }
+  & .sidePadding {
+    padding-left: 2em;
+  }
+  & .paddingTop {
+    padding-top: 0.9em;
+  }
+}
+
+.divider {
+  display: block;
+  width: 100%;
+  margin-top: 0.9em;
+  background-color: $pale-gray;
+  border-width: 0.1em;
+  &.dividerMaxHeight {
+    margin-top: 17.1em;
+  }
+}
+
+.commonList {
+  list-style: disc;
+  font-weight: 600;
+  &.activityList {
+    padding-top: 1.2em;
+  }
+  &.sidePadding {
+    padding-left: 3.5rem;
+  }
+}
+
+.activityImageWrapper {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6em;
+  margin-top: 2em;
+  align-items: flex-start;
+  align-self: baseline;
+  max-width: 40em;
+  img {
+    width: calc(50% - 0.8em);
+    height: 10em;
+    object-fit: cover;
+    border-radius: 1.2em;
+  }
+}

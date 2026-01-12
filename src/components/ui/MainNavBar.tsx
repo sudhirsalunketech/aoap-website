@@ -27,6 +27,7 @@ type MainNavBarProps = {
   activeMenu?: string | null;
   onActiveMenuChange?: (menu: string | null) => void;
   isHomepage?: boolean;
+  className?: string;
 };
 
 export default function MainNavBar({
@@ -38,6 +39,7 @@ export default function MainNavBar({
   activeMenu: externalActiveMenu,
   onActiveMenuChange,
   isHomepage = false,
+  className = "",
 }: MainNavBarProps) {
   const [internalActiveMenu, setInternalActiveMenu] = useState<string | null>(
     null
@@ -134,7 +136,7 @@ export default function MainNavBar({
             title: "Example Itineraries",
             image:
               "/images/dropdown-section-images/adventure/example-Itineraries.png",
-            href: "/amenities",
+            href: "/itineraries",
           },
         ],
         linksColumn: [
@@ -343,7 +345,7 @@ export default function MainNavBar({
 
   if (isMobile) {
     return (
-      <header className="absolute inset-x-0 z-[60] text-white">
+      <header className={`absolute inset-x-0 z-[60] text-white ${className}`}>
         <div className="bg-black/35 backdrop-blur-sm">
           <div
             className={`mx-auto flex h-20 max-w-[1300px] items-center ${styles.mobileContainer}`}
@@ -433,7 +435,7 @@ export default function MainNavBar({
               ? "fixed top-9 left-0 right-0 w-full"
               : "fixed top-0 left-0 right-0 w-full"
             : "relative"
-      } ${isHomepage && !isLightNav && !isDropdownActive ? "mt-9" : ""} ${styles.header}`}
+      } ${isHomepage && !isLightNav && !isDropdownActive ? "mt-9" : ""} ${styles.header} ${className}`}
     >
       <div
         className={`transition-colors duration-200 ${
