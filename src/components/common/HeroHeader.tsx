@@ -61,7 +61,7 @@ export default function HeroHeader({
         <MainNavBar
           isMobile={isMobile}
           bookingCTAConfig={{
-            text: bookingCTAText || "",
+            text: bookingCTAText || "Book My Experience",
             bgColor: "",
             onClick: bookingCTALink
               ? () => {
