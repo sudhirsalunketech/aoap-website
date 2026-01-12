@@ -3,20 +3,40 @@ import { Media } from "@/components/amenities/mediaCarousel";
 export const AMENITY_DATA = {
   resortPool: {
     slug: "resort-pool",
-    title: "Resort Pool",
-    subtitle: "Perfect for a refreshing dip after an action-packed day.",
+    title: "Resort Pool Complex",
+    subtitle: "Your Post-Adventure Oasis",
     description:
-      "Soak in the stunning views as you relax by our resort pool. Whether it's sunrise reflections or sunset serenity, every moment feels like a getaway.",
+      "Take a break from the trails, tracks, and outdoor thrills, the pool complex at AOAP is the perfect place to lounge, cool off, and show off your cannonball skills. Our pool complex features two adult pools, a dedicated kids' section, and a lazy river where you can float your way to total relaxation. Whether you're splashing with the family or catching some sun poolside, you'll find everything you need to recharge before your next adventure. Grab a drink from the poolside bar, take a dip, and enjoy your private cabana that includes food delivery service. Trained lifeguards are on duty during all operating hours, so parents can relax knowing everyone's safe.",
     age: "All ages",
-    hours: "Open from 9 AM to 5 PM",
-    features: ["Family pool", "Toddler pool", "Lazy river"],
+    hours:
+      "Open seasonally from 9 AM to 5 PM daily. Pool access is included for all overnight guests. Pool access is not available to non-staying visitors.",
+    features: [
+      "Two adult pools plus a kid-friendly splash zone with shallow depths",
+      "Poolside bar, snacks, and food delivery to cabanas",
+      "Life Guards always on duty",
+    ],
     media: [
       {
         src: "/images/amenities/resort-pool.png",
         type: "image" as const,
-        alt: "Resort Pool",
+        alt: "Resort Pool Complex",
       },
-    ] as Media[],
+      {
+        src: "/images/resort-pool-images/swim-one.png",
+        type: "image" as const,
+        alt: "Resort pool fun",
+      },
+      {
+        src: "/images/resort-pool-images/swim-two.png",
+        type: "image" as const,
+        alt: "Guests enjoying the pool",
+      },
+      {
+        src: "/images/resort-pool-images/swim-three.png",
+        type: "image" as const,
+        alt: "Pool complex view",
+      },
+    ],
   },
 
   cigarVip: {
@@ -30,7 +50,7 @@ export const AMENITY_DATA = {
     features: ["Premium cigars", "VIP seating", "Private bar"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/vip-launge.png",
         type: "image" as const,
         alt: "Cigar Lounge",
       },
@@ -65,7 +85,7 @@ export const AMENITY_DATA = {
     features: ["Guided trails", "Safety gear", "Multiple track levels"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/atv-utv-trails.png",
         type: "image" as const,
         alt: "ATV Trails",
       },
@@ -100,7 +120,7 @@ export const AMENITY_DATA = {
     features: ["Slides", "Swings", "Soft play area"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/children-sliding.png",
         type: "image" as const,
         alt: "Playground",
       },
@@ -118,7 +138,7 @@ export const AMENITY_DATA = {
     features: ["Nature trails", "Creeks", "Scenic views"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/map/trails.jpg",
         type: "image" as const,
         alt: "Trails",
       },
@@ -136,7 +156,7 @@ export const AMENITY_DATA = {
     features: ["Beginner tracks", "Pro tracks", "Safety barriers"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/all-race-tracks.png",
         type: "image" as const,
         alt: "Race Tracks",
       },
@@ -154,7 +174,7 @@ export const AMENITY_DATA = {
     features: ["Timing system", "Safety crew", "High-speed lanes"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/drag-strip.png",
         type: "image" as const,
         alt: "Drag Strip",
       },
@@ -172,7 +192,7 @@ export const AMENITY_DATA = {
     features: ["RC jumps", "Obstacle tracks", "Timed laps"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/all-race-tracks.png",
         type: "image" as const,
         alt: "RC Track",
       },
@@ -190,7 +210,7 @@ export const AMENITY_DATA = {
     features: ["High pressure wash", "Drainage", "Eco friendly"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/utv-washbay.png",
         type: "image" as const,
         alt: "Washbay",
       },
@@ -208,7 +228,7 @@ export const AMENITY_DATA = {
     features: ["Hot showers", "Changing rooms", "Restrooms"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/amenities/bathhouse.png",
         type: "image" as const,
         alt: "Bathhouse",
       },
@@ -225,7 +245,7 @@ export const AMENITY_DATA = {
     features: ["Full menu", "Bar", "Indoor seating"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/lodge-restaurant.png",
         type: "image" as const,
         alt: "Restaurant",
       },
@@ -243,7 +263,7 @@ export const AMENITY_DATA = {
     features: ["Event space", "Gardens", "Stage area"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/pavillion-and-garden.png",
         type: "image" as const,
         alt: "Pavilion",
       },
@@ -261,30 +281,36 @@ export const AMENITY_DATA = {
     features: ["Snacks", "Merchandise", "Coffee"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/invest-with-us-images/general-store.png",
         type: "image" as const,
         alt: "Store",
       },
     ],
   },
 
-  poolsideBar: {
-    slug: "poolside-bar",
-    title: "Pool Side Bar",
-    subtitle: "Drinks by the pool.",
-    description: "Sip refreshing drinks while enjoying the poolside vibe.",
-    age: "21+",
-    hours: "Open from 11 AM to 8 PM",
-    features: ["Cocktails", "Pool view", "Bar seating"],
+  poolsideCabanas: {
+    slug: "pool-side-bar",
+    title: "Poolside Cabanas",
+    subtitle: "Private VIP Cabanas For Your Whole Crew",
+    description:
+      "Sometimes the best part of a big adventure day is having a spot to call your own. Our poolside cabanas give you a private, shaded retreat right next to the action so you can kick back, cool off, and regroup before heading out for round two. When the kids want to dart between the playground and the pool, our cabanas are the perfect spot for parents who want a quieter spot away from the splash zone. Each cabana is designed for comfort with comfortable seating, cooling fans, and space to spread out. Food and drinks can be delivered right to you, so there's no need to get up. It's the easy way to make a full day at AOAP feel a little more relaxed.",
+    age: "All ages",
+    hours: "Included with your stay (availability varies)",
+    features: [
+      "Private shaded space with plush seating and cooling fans",
+      "Food and beverage delivery directly to your cabana",
+      "Steps away from the resort pool and all the action",
+    ],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/resort-pool-images/swim-three.png",
         type: "image" as const,
-        alt: "Poolside Bar",
+        alt: "Poolside Cabanas",
       },
     ],
   },
 };
 
-export const BOOK_EXPERIENCE_URL = "/en/booking";
+export const BOOK_EXPERIENCE_URL =
+  "https://www.campspot.com/book/americas-outdoor-adventure-park";
 export const DAY_PASS_URL = "/en/day-pass";
