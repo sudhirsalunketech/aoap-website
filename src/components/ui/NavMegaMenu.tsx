@@ -469,7 +469,7 @@ export default function NavMegaMenu({
                         {cards.map((card) => (
                           <Link
                             key={card.title}
-                            href="#"
+                            href={card.href || "#"}
                             className="group relative overflow-hidden rounded-2xl h-full min-h-[125px]"
                           >
                             <Image

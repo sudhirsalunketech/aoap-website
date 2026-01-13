@@ -1,5 +1,8 @@
 "use client";
 import BackButton from "@/components/common/BackButton";
+import HeaderBookingSection from "@/components/common/HeaderBookingSection";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import MainNavBar from "@/components/ui/MainNavBar";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import Image from "next/image";
 import footerImage from "../../../../public/images/cabin-images/cabin-details-footer.png";
@@ -16,14 +19,7 @@ const CabinDetailsPage = () => {
   return (
     <>
       {/* Header */}
-      <header>
-        <Image
-          src={headerImage}
-          width={1920}
-          height={94}
-          alt="cab-details-header"
-        />
-      </header>
+      <HeaderBookingSection isMobile={false} />
 
       {/* Main Content */}
       <main className={`${styles.mainLayoutBackground} p-4`}>
@@ -45,12 +41,7 @@ const CabinDetailsPage = () => {
 
       {/* Footer */}
       <footer>
-        <Image
-          src={footerImage}
-          width={1313}
-          height={1920}
-          alt="cab-details-footer"
-        />
+        <ScenicFooterBlock />
       </footer>
     </>
   );

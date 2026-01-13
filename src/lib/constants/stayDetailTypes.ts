@@ -1,0 +1,43 @@
+import { type Media } from "@/components/amenities/mediaCarousel";
+
+export interface AmenityItem {
+  icon: string;
+  text: string;
+}
+
+export interface StayDetailInfo {
+  checkIn: string;
+  checkOut: string;
+  cabinSize: string;
+  occupancy: string;
+  bedType: string;
+}
+
+export interface DiscountInfo {
+  percentage: number;
+  description: string;
+  deadline?: string;
+  additionalText?: string;
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface StayDetailData {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  description?: string | string[];
+  mediaItems?: Media[];
+  tabs?: string[];
+  info?: StayDetailInfo;
+  discount?: DiscountInfo;
+  essentials?: AmenityItem[];
+  specials?: AmenityItem[];
+  mapImage?: string;
+  mapAlt?: string;
+  faqItems?: Array<{ question: string; answer: string }>;
+  breadcrumbs?: BreadcrumbItem[];
+}

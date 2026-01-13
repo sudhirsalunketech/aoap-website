@@ -38,12 +38,6 @@ export default function CareersPage() {
       className="flex-shrink-0"
     />
   );
-  const LocationBlock = ({ text }: { text: string }) => (
-    <div className="flex items-center gap-2 min-w-[140px] text-[12px] text-[#6B6B6B]">
-      <Image src="/icons/location.svg" alt="location" width={14} height={14} />
-      <span>{text}</span>
-    </div>
-  );
 
   return (
     <>
@@ -378,8 +372,15 @@ gap-6"
 
                   {/* Right info */}
                   <div className="flex items-center gap-8">
-                    <LocationBlock text="Jay, Oklahoma" />
-
+                    <div className="flex items-center gap-2 text-[12px] text-[#6B6B6B]">
+                      <Image
+                        src="/images/icons/location.svg"
+                        alt=""
+                        width={14}
+                        height={14}
+                      />
+                      Jay, Oklahoma
+                    </div>
                     <div className="flex items-center gap-2 text-[12px] text-[#6B6B6B]">
                       <StarIcon />
                       <span>2–3 years of Experience Preferred</span>
@@ -442,7 +443,15 @@ gap-6"
                   </span>
 
                   <div className="flex items-center gap-6">
-                    <LocationBlock text="Remote" />
+                    <div className="flex items-center gap-2 text-[12px] text-[#2E2E2E]">
+                      <Image
+                        src="/images/icons/location.svg"
+                        alt=""
+                        width={14}
+                        height={14}
+                      />
+                      Jay, Oklahoma
+                    </div>
 
                     <div className="flex items-center gap-2 text-[12px] text-[#2E2E2E]">
                       <StarIcon />

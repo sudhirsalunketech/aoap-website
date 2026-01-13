@@ -5,7 +5,8 @@ import { useMobile } from "@/hooks/useMobile";
 import MainNavBar from "@/components/ui/MainNavBar";
 import AmenitiesSidebar from "@/components/amenities/AmenitiesSidebar";
 import AmenitiesSections from "@/components/amenities/AmenitiesSections";
-import Footer from "@/components/ui/Footer";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import Image from "next/image";
 
 const Page: React.FC = () => {
   const isMobile = useMobile();
@@ -77,7 +78,7 @@ const Page: React.FC = () => {
 
         {/* Bottom Border Image */}
         {/* Bottom SVG Border */}
-        <img
+        <Image
           src="/icons/spikes-border-bottom-white.svg"
           alt="border"
           className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none"
@@ -120,7 +121,7 @@ const Page: React.FC = () => {
         <AmenitiesSections refsMap={refMap} />
       </section>
       <div className="mt-40">
-        <Footer />
+        <ScenicFooterBlock />
       </div>
     </>
   );

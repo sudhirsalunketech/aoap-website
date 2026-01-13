@@ -12,8 +12,9 @@ type AccommodationType = {
   guests: string;
   description: string;
   image: string;
+  href: string;
   amenities: {
-    icon: React.ReactNode;
+    icon: string;
     label: string;
   }[];
 };
@@ -28,131 +29,43 @@ const accommodations: AccommodationType[] = [
     description:
       "Experience the great outdoors with our scenic camping sites. Whether you prefer tent camping or need space for your camper, our sites offer beautiful views and easy access to trails and activities.",
     image: "/images/luxury-one-bedroom.png",
+    href: "/stays/luxury-one-bedrooms",
     amenities: [
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"
-            />
-          </svg>
-        ),
-        label: "FIRE RINGS",
+        icon: "/icons/private-bathroom.svg",
+        label: "SHARED BATHROOM",
       },
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-            />
-          </svg>
-        ),
-        label: "PICNIC TABLES",
+        icon: "/icons/bed.svg",
+        label: "BUNK BEDS",
       },
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"
-            />
-          </svg>
-        ),
-        label: "NEARBY RESTROOMS",
+        icon: "/icons/power-cable.svg",
+        label: "COMMON AREA",
       },
     ],
   },
   {
     id: "bunkhouse",
     name: "Family Cabins",
-    subtitle: "Group-Friendly Accommodations",
+    subtitle: "BRAND NEW!",
     title: "Family Cabins",
-    guests: "8 to 12",
+    guests: "Maximum 2",
     description:
-      "Perfect for larger groups, our Bunkhouse Cabins provide comfortable shared accommodations with multiple bunk beds. Ideal for families, scout troops, or groups of friends looking for an affordable and fun stay.",
+      "Unwind in elevated comfort in our brand new Luxury 1-Bedroom Cabin, thoughtfully designed for guests who value both space and style. This private retreat features two beautifully appointed bedrooms and a modern, spa-inspired bathroom, offering the perfect blend of relaxation, functionality, and sophistication.",
     image: "/images/family-cabin.png",
+    href: "/stays/family-cabins",
     amenities: [
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"
-            />
-          </svg>
-        ),
+        icon: "/icons/private-bathroom.svg",
         label: "SHARED BATHROOM",
       },
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-            />
-          </svg>
-        ),
+        icon: "/icons/bed.svg",
         label: "BUNK BEDS",
       },
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-            />
-          </svg>
-        ),
+        icon: "/icons/power-cable.svg",
         label: "COMMON AREA",
       },
     ],
@@ -160,132 +73,50 @@ const accommodations: AccommodationType[] = [
   {
     id: "modern",
     name: "Lakehouse Cabin",
-    subtitle: "Contemporary Comfort",
+    subtitle: "Simple, Rustic, & Serence",
     title: "Lakehouse Cabin",
-    guests: "4 to 6",
+    guests: "Maximum 2",
     description:
-      "Our Modern Cabins combine contemporary design with natural surroundings. Featuring sleek interiors, large windows, and modern amenities, these cabins offer a luxurious retreat in the heart of nature.",
+      "Discover the perfect blend of relaxation and convenience in our Lakehouse. Ideal for couples, each unit offers a cozy retreat with all the essentials. Enjoy peaceful surroundings, comfortable accommodations, and a true home-away-from-home.",
     image: "/images/lakehouse-cabin.png",
+    href: "/stays/lakehouse-cabin",
     amenities: [
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"
-            />
-          </svg>
-        ),
-        label: "FULL BATHROOM",
+        icon: "/icons/private-bathroom.svg",
+        label: "SHARED BATHROOM",
       },
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
-            />
-          </svg>
-        ),
-        label: "KITCHENETTE",
+        icon: "/icons/bed.svg",
+        label: "BUNK BEDS",
       },
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-            />
-          </svg>
-        ),
-        label: "TV & WIFI",
+        icon: "/icons/power-cable.svg",
+        label: "COMMON AREA",
       },
     ],
   },
   {
     id: "rv",
     name: "Trackside Cabins",
-    subtitle: "Home on Wheels",
+    subtitle: "Simple, Rustic, & Serence",
     title: "Trackside Cabins",
-    guests: "2 to 8",
+    guests: "Maximum 4",
     description:
-      "Bring your home on wheels to our spacious RV sites. Each site includes full hookups, level pads, and easy access to all park amenities. Perfect for RV enthusiasts looking for a comfortable base camp.",
+      "Cabin A7 offers a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers, it&apos;s equipped with cozy furnishings and essential amenities for a comfortable stay. Relax, recharge, and enjoy the serenity that Cabin A7 provides.",
     image: "/images/trackside-cabins.png",
+    href: "/stays/trackside-cabin",
     amenities: [
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M13 10V3L4 14h7v7l9-11h-7z"
-            />
-          </svg>
-        ),
-        label: "FULL HOOKUPS",
+        icon: "/icons/private-bathroom.svg",
+        label: "SHARED BATHROOM",
       },
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
-            />
-          </svg>
-        ),
-        label: "LEVEL PADS",
+        icon: "/icons/bed.svg",
+        label: "BUNK BEDS",
       },
       {
-        icon: (
-          <svg
-            className="h-8 w-8"
-            fill="none"
-            stroke="#A08D6B"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-            />
-          </svg>
-        ),
-        label: "SHADED SITES",
+        icon: "/icons/power-cable.svg",
+        label: "COMMON AREA",
       },
     ],
   },
@@ -424,7 +255,20 @@ export default function DiscoverWaysToStay() {
                   }`}
                 >
                   <div className="mb-2 flex md:h-6 md:w-6 lg:h-8 lg:w-8 items-center justify-center">
-                    {amenity.icon}
+                    <div
+                      className="md:h-6 md:w-6 lg:h-8 lg:w-8"
+                      style={{
+                        backgroundColor: "#AC8D56",
+                        maskImage: `url(${amenity.icon})`,
+                        WebkitMaskImage: `url(${amenity.icon})`,
+                        maskSize: "contain",
+                        WebkitMaskSize: "contain",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskPosition: "center",
+                        WebkitMaskPosition: "center",
+                      }}
+                    />
                   </div>
 
                   <span className="text-[10px] md:text-[8px] lg:text-[10px] whitespace-nowrap">
@@ -442,7 +286,7 @@ export default function DiscoverWaysToStay() {
 
             <div className="text-center mx-auto">
               <ReadMoreLink
-                href="#"
+                href={selected.href}
                 label="VIEW DETAILS"
                 labelClassName="text-[var(--brand-orange)] text-[10px] font-medium"
               />

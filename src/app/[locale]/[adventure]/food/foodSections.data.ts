@@ -1,0 +1,85 @@
+export const foodSections = [
+  {
+    title: "Continental Breakfast",
+    subtitle: "Start your day the AOAP way.",
+    description:
+      "Wake up, fuel up, and head out. Our continental breakfast is designed for easy mornings — fresh favorites, light options, and grab-and-go staples to power your first adventure of the day.",
+    hilightsTitle: "What You'll Find",
+    highlights: [
+      "Fresh pastries, bagels, and breads",
+      "Fruit, yogurt, and seasonal options",
+      "Coffee, tea, and juices",
+      "Satisfying starters",
+    ],
+    images: [
+      "/images/adventure-food-images/continental-1.png",
+      "/images/adventure-food-images/continental-2.png",
+      "/images/adventure-food-images/continental-3.png",
+      "/images/adventure-food-images/continental-breakfast.png",
+    ],
+    carouselPosition: "left" as const,
+    autoScroll: true,
+  },
+  {
+    title: "To-Go Lunches",
+    subtitle: "Made for days that don't slow down.",
+    description:
+      "Adventure doesn't pause for lunch — and neither do we. Our to-go lunches are packed fresh daily, whether you're heading out on the river, trail, or exploring the park.",
+    hilightsTitle: "Lunch Includes",
+    highlights: [
+      "Fresh sandwiches, wraps, and bowls",
+      "Snack packs and quick bites",
+      "Fruit and hydration-friendly add-ons",
+      "Easy packaging for travel",
+    ],
+    images: [
+      "/images/adventure-food-images/to-go-lunch-1.png",
+      "/images/adventure-food-images/to-go-lunch-2.png",
+      "/images/adventure-food-images/to-go-lunch-3.png",
+      "/images/adventure-food-images/to-go-lunches.png",
+    ],
+    carouselPosition: "right" as const,
+    autoScroll: true,
+  },
+  {
+    title: "Sit-Down Dinner (Rotating Menu)",
+    subtitle: "Where adventure stories get shared.",
+    description:
+      "After a full day of adventure, unwind with a hearty, chef-inspired dinner. Our rotating menu highlights comfort classics, seasonal flavors, and locally inspired dishes in a relaxed, welcoming atmosphere.",
+    hilightsTitle: "What to Expect",
+    highlights: [
+      "Rotating menu with fresh options",
+      "Vegetarian-friendly choices available",
+      "Family-style comfort and premium touches",
+      "A warm space to unwind after the thrill",
+    ],
+    images: [
+      "/images/adventure-food-images/to-go-dinner-1.png",
+      "/images/adventure-food-images/to-go-dinner-2.png",
+      "/images/adventure-food-images/sit--down-dinner.png",
+    ],
+    carouselPosition: "left" as const,
+    autoScroll: true,
+  },
+];
+
+export interface foodSectionTypes {
+  imageUrl: string;
+  title: string;
+}
+const FoodSectionData = [
+  {
+    imageUrl: "/images/adventure-food-images/continental-breakfast.png",
+    title: "Continental Breakfast",
+  },
+  {
+    imageUrl: "/images/adventure-food-images/to-go-lunches.png",
+    title: "To-Go Lunches",
+  },
+  {
+    imageUrl: "/images/adventure-food-images/sit--down-dinner.png",
+    title: "sit Down Dinner",
+  },
+];
+
+export default FoodSectionData;

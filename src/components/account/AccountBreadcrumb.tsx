@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import styles from "./styles/AccountBreadcrumb.module.scss";
@@ -25,10 +25,10 @@ export default function AccountBreadcrumb({
   return (
     <div>
       <div>
-        <div className={`${styles.link} flex items-center gap-2`}>
+        <div className={`${styles.link} flex items-center gap-2 text-sm`}>
           <button
             onClick={() => router.back()}
-            className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors"
+            className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm"
           >
             <Image
               src="/icons/back-arrow.svg"
@@ -44,7 +44,7 @@ export default function AccountBreadcrumb({
               {item.href ? (
                 <Link
                   href={item.href}
-                  className="text-gray-400 hover:text-gray-600 transition-colors"
+                  className="text-gray-400 hover:text-gray-600 transition-colors text-sm"
                 >
                   {item.label}
                 </Link>
@@ -52,8 +52,8 @@ export default function AccountBreadcrumb({
                 <span
                   className={
                     index === breadcrumbItems.length - 1
-                      ? styles.current
-                      : "text-gray-400"
+                      ? "text-black font-semibold text-sm"
+                      : "text-gray-400 text-sm"
                   }
                 >
                   {item.label}
