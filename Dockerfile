@@ -3,6 +3,8 @@ FROM node:22.19.0-alpine AS build
 
 WORKDIR /usr/src/app
 
+RUN apk add --no-cache libc6-compat
+
 # Copy only necessary files to reduce context
 COPY package*.json ./
 
@@ -18,14 +20,19 @@ FROM node:22.19.0-alpine AS production
 
 WORKDIR /usr/src/app
 
+RUN apk add --no-cache libc6-compat
+
 # Set environment for production
 ENV NODE_ENV=production
+
+# Install only production dependencies
+COPY --chown=node:node package*.json ./
+
+RUN npm install --omit=dev --ignore-scripts
 
 # Copy build output and required node_modules from build stage
 COPY --chown=node:node --from=build /usr/src/app/.next ./.next
 COPY --chown=node:node --from=build /usr/src/app/public ./public
-COPY --chown=node:node --from=build /usr/src/app/node_modules ./node_modules
-COPY --chown=node:node --from=build /usr/src/app/package.json ./package.json
 
 USER node
 
