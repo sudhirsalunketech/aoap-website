@@ -312,7 +312,8 @@ export default function MainNavBar({
           },
           { label: "Invest with us", href: "/invest-with-us" },
           { label: "Blogs", href: "/blog-page" },
-          { label: "Careers", href: "#" },
+          { label: "Careers", href: "/career-page" },
+
           {
             label: "Terms & Conditions",
             href: "/terms-and-condition",
