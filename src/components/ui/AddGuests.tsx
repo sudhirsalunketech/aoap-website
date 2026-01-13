@@ -5,10 +5,16 @@ import Image from "next/image";
 
 interface AddGuestsProps extends React.HTMLAttributes<HTMLDivElement> {
   isMobile?: boolean;
+  guestCount?: number;
 }
 
 const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
-  function AddGuests({ isMobile = false, ...props }, ref) {
+  function AddGuests({ isMobile = false, guestCount = 0, ...props }, ref) {
+    const displayText =
+      guestCount > 0
+        ? `${guestCount} Guest${guestCount > 1 ? "s" : ""}`
+        : "Add Guests";
+
     return (
       <div ref={ref} className="flex flex-col gap-1 cursor-pointer" {...props}>
         <div className="flex items-center gap-3 flex-shrink-0">
@@ -23,7 +29,11 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
           </div>
         </div>
         <div className="flex">
-          <span className="text-gray-500 text-[13px] !ml-8">Add Guests</span>
+          <span
+            className={`text-[13px] !ml-8 ${guestCount > 0 ? "font-medium" : "text-gray-500"}`}
+          >
+            {displayText}
+          </span>
         </div>
       </div>
     );
