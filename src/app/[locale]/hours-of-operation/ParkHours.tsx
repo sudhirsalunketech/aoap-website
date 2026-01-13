@@ -24,8 +24,8 @@ export default function ParkHours() {
               <Clock size={18} /> General Park Hours
             </div>
             <ul className="list-disc list-inside space-y-1 pl-4 text-sm font-medium">
-              <li>Monday&hyphen;Thursday: 9 AM &hyphen; 6 PM</li>
-              <li>Friday&hyphen;Sunday: 8 AM &hyphen; 8 PM</li>
+              <li>Monday &#8209;Thursday: 9 AM &#8209; 6 PM</li>
+              <li>Friday &#8209;Sunday: 8 AM &#8209; 8 PM</li>
             </ul>
           </div>
         </section>
@@ -50,7 +50,7 @@ export default function ParkHours() {
                 <Clock size={18} /> Pool Complex
               </div>
               <ul className="list-disc list-inside text-sm space-y-1 pl-2">
-                <li>8 AM &hyphen; 10 PM (Daily)</li>
+                <li>8 AM &#8209; 10 PM (Daily)</li>
                 <li>Lifeguards on duty during posted active swim hours.</li>
               </ul>
             </div>
@@ -62,9 +62,9 @@ export default function ParkHours() {
                 <Clock size={18} /> Restaurant
               </div>
               <ul className="list-disc list-inside text-sm space-y-1 pl-2">
-                <li>Breakfast: 7 AM &hyphen; 10 AM</li>
-                <li>Lunch: 12 PM &hyphen; 3 PM</li>
-                <li>Dinner: 5 PM &hyphen; 9 PM</li>
+                <li>Breakfast: 7 AM &#8209; 10 AM</li>
+                <li>Lunch: 12 PM &#8209; 3 PM</li>
+                <li>Dinner: 5 PM &#8209; 9 PM</li>
               </ul>
             </div>
 
@@ -75,7 +75,7 @@ export default function ParkHours() {
                 <Clock size={18} /> RC Rentals
               </div>
               <ul className="list-disc list-inside text-sm pl-2">
-                <li>10 AM &hyphen; 6 PM</li>
+                <li>10 AM &#8209; 6 PM</li>
               </ul>
             </div>
 
@@ -86,7 +86,7 @@ export default function ParkHours() {
                 <Clock size={18} /> Private Cabanas
               </div>
               <ul className="list-disc list-inside text-sm pl-2">
-                <li>Available 9 AM &hyphen; 7 PM</li>
+                <li>Available 9 AM &#8209; 7 PM</li>
               </ul>
             </div>
           </div>
@@ -116,9 +116,6 @@ export default function ParkHours() {
           your stay, or dive deeper into the experiences waiting for you at
           AOAP.
         </p>
-        {/* <button className="bg-[#f5a63f] hover:bg-[#e09534] text-white px-6 py-3 rounded-full font-bold flex items-center gap-3 transition-colors">
-          Book My Experience 🚜
-        </button> */}
         <div>
           <CTAButton text="Book my experience" isMobile={false} />
         </div>
