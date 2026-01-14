@@ -461,9 +461,11 @@ export default function NavMegaMenu({
                         className={`grid gap-5.5 content-start auto-rows-fr ${
                           cards.length === 5
                             ? "grid-cols-5"
-                            : simpleList
+                            : cards.length === 4
                               ? "grid-cols-2"
-                              : "grid-cols-3"
+                              : simpleList
+                                ? "grid-cols-2"
+                                : "grid-cols-3"
                         } flex-1`}
                       >
                         {cards.map((card) => (

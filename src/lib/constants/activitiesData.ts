@@ -1,0 +1,268 @@
+export interface CardData {
+  image: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  cta?: string;
+  details?: {
+    time?: string;
+    sessionTimes?: string;
+    driversAge?: string;
+    passengerAge?: string;
+  };
+  comingSoonImage?: string;
+  hideSubtitleAndCTA?: boolean;
+  href?: string;
+}
+
+export interface ActivitySection {
+  id: string;
+  title: string;
+  cards: CardData[];
+}
+
+export const activitiesSections: ActivitySection[] = [
+  {
+    id: "all-inclusive-adventures",
+    title: "Racing Clinic",
+    cards: [
+      {
+        image: "/images/activities/racing-clinic.png",
+        title: "Racing Clinic",
+        subtitle: "Feel the Rush, Own the Track",
+        description:
+          "Push your limits on our racetracks, crafted for all skill levels. Whether you’re a casual rider or a speed enthusiast, there’s a track ready to deliver excitement and fun for everyone.",
+        details: {
+          time: "~4 Hours",
+          sessionTimes: "AM/NOON",
+          driversAge: "21+ or Permit with 21+ Guardian",
+          passengerAge: "12+",
+        },
+      },
+      {
+        image: "/images/itineraries/itineraries-hero.png",
+        title: "Guided Trail Rides",
+        subtitle: "Discover Nature’s Hidden Gems",
+        description:
+          "Enjoy all-inclusive, guided trail rides through some of Oklahoma&apos;s most scenic creeks — an adventure designed for all experience levels and perfect for anyone looking to cool off and explore.",
+        details: {
+          time: " 2-3 hours",
+          sessionTimes: "AM/NOON",
+          driversAge: "21+ or Permit with 21+ Guardian",
+          passengerAge: "5+ (Booster seats available)",
+        },
+      },
+      {
+        image: "/images/activities/guided-night-rides.png",
+        title: "Guided Night Rides",
+        subtitle: "Ride Into the Night",
+        description:
+          "Venture into the unknown on our nighttime UTV trails, where darkness heightens every sound, shadow, and turn. With limited visibility and pure adrenaline, this after-dark ride delivers a thrilling experience for both first-timers and seasoned riders alike.",
+        details: {
+          time: "2-3 Hours",
+          sessionTimes: "PM",
+          driversAge: "21+ Or Permit With 21+ Guardian",
+          passengerAge: "5+ (Booster Seats Available)",
+        },
+      },
+      {
+        image: "/images/activities/excursion-to-disney.png",
+        title: "Excursion to Disney, Oklahoma",
+        subtitle: "For Trail and Off-Roading Enthusiasts",
+        description:
+          "Push your limits on our racetracks, crafted for all skill levels. Whether you&apos;re a casual rider or a speed enthusiast, there&apos;s a track ready to deliver excitement and fun for everyone.",
+        details: {
+          time: "~4 Hours",
+          sessionTimes: "AM/NOON",
+          driversAge: "21+ Or Permit With 21+ Guardian",
+          passengerAge: "12+",
+        },
+      },
+      {
+        image: "/images/activities/dirt-bike-clinic.png",
+        title: "Dirt Bike Clinic",
+        subtitle: "Feel the Rush, Own the Track",
+        description:
+          "Push your limits on our racetracks, crafted for all skill levels. Whether you&apos;re a casual rider or a speed enthusiast, there&apos;s a track ready to deliver excitement and fun for everyone.",
+        comingSoonImage: "/images/activities/coming-soon.png",
+      },
+    ],
+  },
+  {
+    id: "premium",
+    title: "All-Inclusive Activities",
+    cards: [
+      {
+        image: "/images/activities/mountain-biking.png",
+        title: "Mountain Biking",
+        subtitle: "Trail Adventure",
+        description:
+          "Tackle scenic trails with varying difficulty levels for an adrenaline-filled ride.",
+        hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/archery-course.png",
+        title: "Archery Course",
+        subtitle: "Aim for Excellence",
+        description: "Practice your aim on our safe, supervised archery range.",
+        hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/disc-golf.png",
+        title: "Disc Golf",
+        subtitle: "Outdoor Fun",
+        description:
+          "Enjoy a fun and relaxing round of disc golf set in a beautiful outdoor setting.",
+        hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/gardening.png",
+        title: "Gardening 101",
+        subtitle: "Learn and Grow",
+        description:
+          "Learn the basics of planting, harvesting, and caring for your own garden.",
+        hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/homesteading.png",
+        title: "Homesteading",
+        subtitle: "Sustainable Living",
+        description:
+          "Experience hands-on lessons in sustainable living and self-sufficiency.",
+        hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/bushcraft.png",
+        title: "Bushcraft / Survival Skills",
+        subtitle: "Wilderness Mastery",
+        description:
+          "Master essential wilderness skills, from fire-making to shelter building.",
+        hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/hiking.png",
+        title: "Hiking",
+        subtitle: "Explore Nature",
+        description:
+          "Explore scenic trails at your own pace and enjoy the natural beauty of the park.",
+        hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/geocaching.png",
+        title: "Geocaching",
+        subtitle: "Treasure Hunt",
+        description:
+          "Embark on a modern-day treasure hunt across the park and discover hidden gems along the trails.",
+        hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/pond-fishing.png",
+        title: "Pond Fishing",
+        subtitle: "Relaxing Waters",
+        description:
+          "Relax and unwind while casting a line in our stocked pond.",
+        hideSubtitleAndCTA: true,
+      },
+    ],
+  },
+  {
+    id: "all-inclusive-amenities",
+    title: "All-Inclusive Amenities",
+    cards: [
+      {
+        image: "/images/amenities/resort-pool.png",
+        title: "Resort Pool (Seasonal)",
+        subtitle: "Make a Splash in Our Resort Pool!",
+        description:
+          "Take a refreshing dip or wade your way through our lazy river. Our resort pool complex is the perfect place to relax, recharge, and soak up the fun all day long.",
+        href: "/en/amenities/amenities-details/resort-pool",
+      },
+      {
+        image: "/images/activities/cabanas.png",
+        title: "Cabanas",
+        subtitle: "Your Private Oasis Awaits",
+        description:
+          "Lounge in luxury on our cabanas, offering shaded comfort for the whole family. Perfect for unwinding poolside with privacy and style.",
+        href: "/en/amenities/amenities-details/exclusive-cabanas",
+      },
+      {
+        image: "/images/activities/playground.png",
+        title: "Playground",
+        subtitle: "Endless Fun for Kids of All Ages",
+        description:
+          "Let the little ones run wild at the playground or cool off at the splash pad. It&apos;s the ultimate spot for water-filled fun!",
+        href: "/en/amenities/amenities-details/playground",
+      },
+      {
+        image: "/images/activities/custom-rc-track.png",
+        title: "Custom RC Track",
+        subtitle: "Big Fun in Miniature Size",
+        description:
+          "Take control on our CUSTOM RC TRACK, designed for all RC enthusiasts. Whether you&apos;re a hobbyist or a pro, experience fast-paced fun with twists, turns, and exciting challenges.",
+        href: "/en/amenities/amenities-details/rc-track",
+      },
+      {
+        image: "/images/activities/speakeasy.png",
+        title: "Speakeasy (Coming April 2026)",
+        subtitle: "Luxury, Comfort, and Relaxation",
+        description:
+          "Unwind in style at the Speakeasy/VIP LOUNGE. Enjoy premium cigars and top-shelf drinks in an elegant, private setting.",
+        href: "/en/amenities/amenities-details/cigar-and-vip-lounge",
+      },
+      {
+        image: "/images/activities/laundromat.png",
+        title: "Laundromat",
+        subtitle: "Fresh and Clean, Anytime You Need",
+        description:
+          "Our on-site Laundromat offers convenient, easy-to-use machines to keep your clothes fresh throughout your stay.",
+      },
+      {
+        image: "/images/activities/bonfire-and-smore.png",
+        title: "Bonfire and Smore's",
+        subtitle: "Evening Gatherings",
+        description:
+          "Gather around a cozy fire, roast marshmallows, and enjoy classic s&apos;mores under the stars.",
+      },
+      {
+        image: "/images/activities/animal-encounter.png",
+        title: "Animal Encounter",
+        subtitle: "Meet Our Animals",
+        description:
+          "Meet the newest members of the AOAP Fam, and get those much needed highland cow snuggles!",
+      },
+      {
+        image: "/images/activities/go-karts.png",
+        title: "Go Karts",
+        subtitle: "Race to Victory",
+        description:
+          "Feel the thrill of speed on our fun and family-friendly go-kart track.",
+      },
+      {
+        image: "/images/activities/jumbo-lawn-games.png",
+        title: "Jumbo Lawn Games",
+        subtitle: "Oversized Fun for All",
+        description:
+          "Challenge friends and family with oversized games perfect for all ages.",
+      },
+      {
+        image: "/images/activities/outdoor-movie-nights.png",
+        title: "Outdoor Movie Nights",
+        subtitle: "Cinema Under the Stars",
+        description:
+          "Enjoy movies under the night sky in a comfortable, outdoor setting.",
+      },
+      {
+        image: "/images/activities/board-games-room.png",
+        title: "Board Game Room",
+        subtitle: "Strategy and Socializing",
+        description:
+          "Cozy up indoors with a wide selection of classic and modern board games.",
+      },
+    ],
+  },
+  {
+    id: "family",
+    title: "ADD ONS ($)",
+    cards: [],
+  },
+];
