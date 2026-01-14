@@ -45,7 +45,6 @@ The pipeline runs on:
 - ✅ Push to `main` branch → Format + Lint + Build + Docker Push
 - ✅ Push to `feat/aoap-webportal*` branches → Format + Lint + Build + Docker Push
 - ✅ Other `feat/*` branches → Format + Lint + Build only (no Docker push)
-- ✅ Pull requests → Format + Lint + Build only (no Docker push)
 - ✅ All other branches → Format + Lint + Build only (via default pipeline)
 
 ### Pipeline Steps

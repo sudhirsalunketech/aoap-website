@@ -71,15 +71,6 @@ pipelines:
         - step: *lint
     - step: *build
 
-  # Pull requests - run checks and build only
-  pull-requests:
-    "**":
-      - step: *install
-      - parallel:
-          - step: *format
-          - step: *lint
-      - step: *build
-
   # Branch-specific pipelines
   branches:
     # Main branch - build and push Docker image
