@@ -46,7 +46,7 @@ export default function AnnouncementBar({
         />
 
         {/* All ATV Trails Open */}
-        <span className="text-announcement">All ATV Trails Open</span>
+        {/* <span className="text-announcement">All ATV Trails Open</span> */}
 
         {/* Right arrow icon */}
         <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />

@@ -34,14 +34,6 @@ const luxuryOneBedroomData: StayDetailData = {
       alt: "Blue Duplex D Cabins Entrance",
     },
   ],
-  tabs: [
-    "Cabin Exteriors",
-    "Cabin Interiors",
-    "Amenities",
-    "Floor Plan",
-    "Bathroom",
-    "Bed",
-  ],
   info: {
     checkIn: "15:00",
     checkOut: "12:00",
@@ -110,6 +102,22 @@ const luxuryOneBedroomData: StayDetailData = {
   ],
   mapImage: "/images/green-bg-map.png",
   mapAlt: "Map",
+  highlights: [
+    {
+      title: "All-Inclusive Adventure Getaway",
+      description: "Everything you see is included in the price",
+    },
+    {
+      title: "Polaris UTV Reservations",
+      description:
+        "Easy check-out, safety test, and you&apos;re good to drive!",
+    },
+    {
+      title: "Walk-To-Everything",
+      description:
+        "Dining, pool (seasonal), trails & tracks just a stroll away",
+    },
+  ],
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Stays", href: "/stays" },

@@ -1,14 +1,12 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
 import NavMegaMenu from "./NavMegaMenu";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import styles from "./styles/MainNavBar.module.scss";
-import { Phone } from "lucide-react";
-import { useConfigFlag } from "@/hooks/useConfigFlag";
-import { CONFIG_KEYS } from "@/constants/configKeys";
 
 type BookingCTAConfig = {
   text: string;
@@ -46,8 +44,7 @@ export default function MainNavBar({
   );
   const activeMenu =
     externalActiveMenu !== undefined ? externalActiveMenu : internalActiveMenu;
-  const locale = useLocale();
-  const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
+  const locale = useLocale(); // eslint-disable-line @typescript-eslint/no-unused-vars
 
   const setActiveMenu = (menu: string | null) => {
     if (onActiveMenuChange) {
@@ -65,14 +62,15 @@ export default function MainNavBar({
           heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
-          ctaHref: `/${locale}/stays`,
+          // ctaHref: "/placeholder",
         },
         cards: [
           {
             title: "Luxury One Bedroom",
-            image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+            image: "/images/stays/luxury-one-bedroom.png",
             href: "/stays/luxury-one-bedrooms",
           },
+
           {
             title: "Lakehouse Cabin",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
@@ -87,6 +85,11 @@ export default function MainNavBar({
             title: "Trackside Cabins",
             image: "/images/dropdown-section-images/stay/dry-cabin.png",
             href: "/stays/trackside-cabin",
+          },
+          {
+            title: "Duplex One Bedrooms",
+            image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+            href: "/stays/duplex-one-bedrooms",
           },
           // {
           //   title: "RV Site",
@@ -105,7 +108,7 @@ export default function MainNavBar({
             label: "Maps and Directions",
             href: "/maps-and-directions",
           },
-          { label: "Report a Concern", href: "/contact-us#concern" },
+          // { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -113,29 +116,32 @@ export default function MainNavBar({
         },
       },
       {
-        label: "Adventure",
+        label: "The All-Inclusive Experience",
         feature: {
-          heading: "Adventure awaits at AOAP",
-          ctaLabel: "View all Adventures",
-          video: "/images/dropdown-section-images/adventure/hero-section.mp4",
-          ctaHref: `/${locale}/amenities`,
+          heading: "Adventure awaits at\nAOAP!",
+          ctaLabel: "View all Activities",
+          image: "/images/dropdown-section-images/stay/main-img.png",
+          ctaHref: "/en/activities",
         },
         cards: [
           {
-            title: "All Inclusive Activities",
-            image:
-              "/images/dropdown-section-images/adventure/all-inclusive-activities.png",
-            href: "/amenities",
+            title: "All Inclusive Adventures",
+            image: "/images/itineraries/itinerary-2.png",
+            href: "/activities#all-inclusive-adventures",
           },
           {
-            title: "Food! All you can eat Meals!",
-            image: "/images/dropdown-section-images/adventure/food.png",
-            href: "/amenities",
+            title: "All Inclusive Amenities",
+            image: "/images/blog-details-images/swimming-pool.png",
+            href: "/activities#all-inclusive-amenities",
+          },
+          {
+            title: "Food & Dining",
+            image: "/images/activities/food-and-dining.png",
+            href: "/foods-and-dining",
           },
           {
             title: "Example Itineraries",
-            image:
-              "/images/dropdown-section-images/adventure/example-Itineraries.png",
+            image: "/images/activities/example-itineraries.png",
             href: "/itineraries",
           },
         ],
@@ -145,7 +151,6 @@ export default function MainNavBar({
             label: "Maps and Directions",
             href: "/maps-and-directions",
           },
-          { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -153,92 +158,152 @@ export default function MainNavBar({
         },
       },
       {
-        label: "Amenities",
-        feature: {
-          heading: "Explore all the\nAmenities",
-          ctaLabel: "View all Amenities",
-          image: "/images/dropdown-section-images/amenities-pool.png",
-          ctaHref: `/${locale}/amenities`,
-        },
-        amenitiesList: [
-          {
-            label: "Resort Pool",
-            href: "/amenities/amenities-details/resort-pool",
-          },
-          {
-            label: "Exclusive Cabanas",
-            href: "/amenities/amenities-details/exclusive-cabanas",
-          },
-          {
-            label: "Cigar and VIP Lounge",
-            href: "/amenities/amenities-details/cigar-and-vip-lounge",
-          },
-          {
-            label: "Playground",
-            href: "/amenities/amenities-details/playground",
-          },
-          {
-            label: "Trail Accessible Creeks & Springs",
-            href: "/amenities/amenities-details/trails",
-          },
-          {
-            label: "ATV / UTV Trails",
-            href: "/amenities/amenities-details/atv-utv-trails",
-          },
-          {
-            label: "All Level Race Tracks",
-            href: "/amenities/amenities-details/race-tracks",
-          },
-          {
-            label: "Drag Strip",
-            href: "/amenities/amenities-details/drag-strip",
-          },
-          {
-            label: "Custom RC Track",
-            href: "/amenities/amenities-details/rc-track",
-          },
-          {
-            label: "ATV/UTV Washbay",
-            href: "/amenities/amenities-details/washbay",
-          },
-          {
-            label: "Public Bathhouse",
-            href: "/amenities/amenities-details/bathhouse",
-          },
-          {
-            label: "Lodge Restaurant & Bar",
-            href: "/amenities/amenities-details/restaurant",
-          },
-          {
-            label: "Food Truck Court",
-            href: "/amenities/amenities-details/food-truck-court",
-          },
-          {
-            label: "Pavilion Venue and Gardens",
-            href: "/amenities/amenities-details/pavilion",
-          },
-          {
-            label: "General Store and Coffee Shop",
-            href: "/amenities/amenities-details/store",
-          },
-          {
-            label: "Pool Side Bar",
-            href: "/amenities/amenities-details/pool-side-bar",
-          },
-        ],
-        linksColumn: [
-          { label: "FAQs", href: "/faqs" },
-          {
-            label: "Maps and Directions",
-            href: "/maps-and-directions",
-          },
-          { label: "Report a Concern", href: "/contact-us#concern" },
-        ],
-        contact: {
-          question: "Need to contact us but don't know who to call?",
-          phone: "+1 (888) 660-4620",
-        },
+        label: "Food & Dining",
+        href: "/foods-and-dining",
       },
+      // {
+      //   label: "Adventure",
+      //   feature: {
+      //     heading: "Adventure awaits at AOAP",
+      //     ctaLabel: "View all Adventures",
+      //     video: "/images/dropdown-section-images/adventure/hero-section.mp4",
+      //     ctaHref: `/${locale}/amenities`,
+      //   },
+      //   cards: [
+      //     {
+      //       title: "All Inclusive Activities",
+      //       image:
+      //         "/images/dropdown-section-images/adventure/all-inclusive-activities.png",
+      //       href: "/amenities",
+      //     },
+      //     {
+      //       title: "Food! All you can eat Meals!",
+      //       image: "/images/dropdown-section-images/adventure/food.png",
+      //       href: "/amenities",
+      //     },
+      //     {
+      //       title: "Example Itineraries",
+      //       image:
+      //         "/images/dropdown-section-images/adventure/example-Itineraries.png",
+      //       href: "/amenities",
+      //     },
+      //   ],
+      //   linksColumn: [
+      //     { label: "FAQs", href: "/faqs" },
+      //     {
+      //       label: "Maps and Directions",
+      //       href: "/maps-and-directions",
+      //     },
+      //     { label: "Report a Concern", href: "/contact-us#concern" },
+      //   ],
+      //   contact: {
+      //     question: "Need to contact us but don't know who to call?",
+      //     phone: "+1 (888) 660-4620",
+      //   },
+      // },
+      // {
+      //   label: "Amenities",
+      //   feature: {
+      //     heading: "Explore all the\nAmenities",
+      //     ctaLabel: "View all Amenities",
+      //     image: "/images/dropdown-section-images/amenities-pool.png",
+      //     ctaHref: `/${locale}/amenities`,
+      //   },
+      //   amenitiesList: [
+      //     {
+      //       label: "Resort Pool",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=pool",
+      //     },
+      //     {
+      //       label: "Exclusive Cabanas",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=cabanas",
+      //     },
+      //     {
+      //       label: "Cigar and VIP Lounge",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=lounge",
+      //     },
+      //     {
+      //       label: "Playground",
+      //       highlighted: true,
+      //       href: "/amenities/amenities-details?amenity=playground",
+      //     },
+      //     {
+      //       label: "Trail Accessible Creeks & Springs",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=trails",
+      //     },
+      //     {
+      //       label: "ATV / UTV Trails",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=atv-trails",
+      //     },
+      //     {
+      //       label: "All Level Race Tracks",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=race-tracks",
+      //     },
+      //     {
+      //       label: "Drag Strip",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=drag-strip",
+      //     },
+      //     {
+      //       label: "Custom RC Track",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=rc-track",
+      //     },
+      //     {
+      //       label: "ATV/UTV Washbay",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=washbay",
+      //     },
+      //     {
+      //       label: "Public Bathhouse",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=bathhouse",
+      //     },
+      //     {
+      //       label: "Lodge Restaurant & Bar",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=restaurant",
+      //     },
+      //     {
+      //       label: "Food Truck Court",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=food-truck",
+      //     },
+      //     {
+      //       label: "Pavilion Venue and Gardens",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=pavilion",
+      //     },
+      //     {
+      //       label: "General Store and Coffee Shop",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=store",
+      //     },
+      //     {
+      //       label: "Pool Side Bar",
+      //       highlighted: false,
+      //       href: "/amenities/amenities-details?amenity=poolside-bar",
+      //     },
+      //   ],
+      //   linksColumn: [
+      //     { label: "FAQs", href: "/faqs" },
+      //     {
+      //       label: "Maps and Directions",
+      //       href: "/maps-and-directions",
+      //     },
+      //     { label: "Report a Concern", href: "/contact-us#concern" },
+      //   ],
+      //   contact: {
+      //     question: "Need to contact us but don't know who to call?",
+      //     phone: "+1 (888) 660-4620",
+      //   },
+      // },
       {
         label: "Group Bookings",
         cards: [
@@ -279,7 +344,7 @@ export default function MainNavBar({
             label: "Maps and Directions",
             href: "/maps-and-directions",
           },
-          { label: "Report a Concern", href: "/contact-us#concern" },
+          // { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -321,7 +386,6 @@ export default function MainNavBar({
             href: "/terms-and-condition",
           },
           { label: "Privacy Policy", href: "/privacy-policy" },
-          { label: "Rules & Policies", href: "/rules-and-policies" },
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
@@ -329,7 +393,7 @@ export default function MainNavBar({
             label: "Maps and Directions",
             href: "/maps-and-directions",
           },
-          { label: "Report a Concern", href: "#" },
+          // { label: "Report a Concern", href: "#" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -337,7 +401,7 @@ export default function MainNavBar({
         },
       },
     ],
-    [locale]
+    []
   );
 
   const isLightNav =
@@ -398,21 +462,21 @@ export default function MainNavBar({
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                 </svg>
               </a>
-              {/* <SignUpPopup>
+              <SignUpPopup>
                 <button
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
                   aria-label="User account"
                 >
                   <Image
-                    src="/images/svg/person.png"
-                    alt="Login"
+                    src="/images/svg/person.svg"
+                    alt="Login icon"
                     width={20}
                     height={20}
                     className="h-5 w-5"
-                    priority
+                    unoptimized
                   />
                 </button>
-              </SignUpPopup> */}
+              </SignUpPopup>
             </div>
           </div>
         </div>
@@ -469,67 +533,88 @@ export default function MainNavBar({
           {/* Navigation - hidden when booking widget is shown */}
           {!bookingWidget && (
             <nav className="hidden items-center gap-[40px] md:flex flex-1">
-              {navItems.map((item) => (
-                <NavMegaMenu
-                  key={item.label}
-                  label={item.label}
-                  feature={item.feature}
-                  cards={item.cards}
-                  amenitiesList={item.amenitiesList}
-                  simpleList={item.simpleList}
-                  linksColumn={item.linksColumn}
-                  contact={item.contact}
-                  isLight={isLightNav}
-                  isHomepage={isHomepage}
-                  onOpenChange={(open, label) =>
-                    setActiveMenu(open ? label : null)
-                  }
-                />
-              ))}
+              {navItems.map((item) => {
+                const itemAny = item as {
+                  href?: string;
+                  label: string;
+                  [key: string]: unknown;
+                };
+                if (itemAny.href) {
+                  // Simple link (no dropdown)
+                  return (
+                    <Link
+                      key={item.label}
+                      href={itemAny.href}
+                      className={`flex items-center transition-colors text-nav-label ${
+                        isLightNav
+                          ? "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
+                          : "text-white hover:!text-[var(--brand-orange)]"
+                      } ${styles.menuButton}`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+                // Dropdown menu
+                return (
+                  <NavMegaMenu
+                    key={item.label}
+                    label={item.label}
+                    feature={item.feature}
+                    cards={item.cards}
+                    amenitiesList={
+                      (
+                        item as {
+                          amenitiesList?: Array<{
+                            label: string;
+                            highlighted?: boolean;
+                            href?: string;
+                          }>;
+                        }
+                      ).amenitiesList as
+                        | Array<{
+                            label: string;
+                            highlighted?: boolean;
+                            href?: string;
+                          }>
+                        | undefined
+                    }
+                    simpleList={item.simpleList}
+                    linksColumn={item.linksColumn}
+                    contact={item.contact}
+                    isLight={isLightNav}
+                    isHomepage={isHomepage}
+                    onOpenChange={(open, label) =>
+                      setActiveMenu(open ? label : null)
+                    }
+                  />
+                );
+              })}
             </nav>
           )}
         </div>
 
         {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
         {!bookingWidget && (
-          <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-5 shrink-0">
-            <a
-              href="tel:+18886604620"
-              aria-label="Call AOAP"
-              className={`flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 transition ${
-                isLightNav ? "text-[#1F1F1F]" : "text-white"
-              }`}
-            >
-              <Phone size={18} strokeWidth={2} />
-            </a>
+          <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
+            <SignUpPopup>
+              <button
+                className={`flex items-center gap-2 ${
+                  isLightNav ? "text-[#1F1F1F]" : "text-white"
+                } ${styles.loginButton}`}
+              >
+                <Image
+                  src="/images/svg/person.svg"
+                  alt="Login icon"
+                  width={20}
+                  height={20}
+                  className="h-5 w-5"
+                  unoptimized
+                />
+                <span className={styles.loginText}>LOGIN</span>
+              </button>
+            </SignUpPopup>
 
-            {/* Login - conditionally rendered based on SHOW_LOGIN_BUTTON config */}
-            {showLoginButton && (
-              <SignUpPopup>
-                <button
-                  className={`flex items-center gap-2 ${
-                    isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  } ${styles.loginButton}`}
-                >
-                  <Image
-                    src={
-                      isLightNav
-                        ? "/images/svg/person-dark.png"
-                        : "/images/svg/person-light.png"
-                    }
-                    alt="Login"
-                    width={20}
-                    height={20}
-                    className="h-5 w-5"
-                    priority
-                  />
-
-                  <span className={styles.loginText}>LOGIN</span>
-                </button>
-              </SignUpPopup>
-            )}
-
-            {/* CTA Button */}
             <CTAButton
               text={bookingCTAConfig.text}
               bgColor={bookingCTAConfig.bgColor}
@@ -537,12 +622,9 @@ export default function MainNavBar({
               onClick={bookingCTAConfig.onClick}
               smokeAnimation={bookingCTAConfig.smokeAnimation}
               showSmokeOnHover={bookingCTAConfig.showSmokeOnHover}
-              className="!h-[42px] !px-[20px]"
-              iconWrapperClassName="!w-[30px] !h-[30px]"
             />
 
-            {/* Language */}
-            <button
+            {/* <button
               className={`flex items-center gap-1 ${
                 isLightNav ? "text-[#1F1F1F]" : "text-white"
               } ${styles.languageButton}`}
@@ -551,7 +633,7 @@ export default function MainNavBar({
               <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M7 10l5 5 5-5z" />
               </svg>
-            </button>
+            </button> */}
           </div>
         )}
       </div>

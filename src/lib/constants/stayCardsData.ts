@@ -137,4 +137,38 @@ export const stayCards: StayCardData[] = [
     link: "/stays/trackside-cabin",
     layout: "image-right",
   },
+  {
+    id: "5",
+    image: "/images/stays/duplex-one-bedroom.png",
+    imageAlt: "Duplex One Bedrooms",
+    subtitle: "Your Secluded Escape Awaits",
+    title: "Duplex One Bedrooms",
+    guests: "6 to 8",
+    description:
+      "Duplex F Cabins offers a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers, it&apos;s equipped with cozy furnishings and essential amenities for a comfortable stay. Relax, recharge, and enjoy the serenity that F Cabins provides.",
+    amenities: [
+      {
+        imagePath: "/images/svg/bathtub.svg",
+        imageAlt: "Private Bathroom",
+        label: "Private Bathroom",
+      },
+      {
+        imagePath: "/images/svg/fridge.svg",
+        imageAlt: "Mini Fridge",
+        label: "Mini Fridge",
+      },
+      {
+        imagePath: "/images/svg/microwave.svg",
+        imageAlt: "Microwave",
+        label: "Microwave",
+      },
+      {
+        imagePath: "/icons/bed.svg",
+        imageAlt: "King Size Bed",
+        label: "King Size Bed",
+      },
+    ],
+    link: "/stays/duplex-one-bedrooms",
+    layout: "image-left",
+  },
 ];

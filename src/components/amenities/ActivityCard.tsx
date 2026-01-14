@@ -1,13 +1,23 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import CTAButton from "../common/CTAButton";
 
 interface ActivityCardProps {
   image: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   description: string;
   cta?: string;
+  details?: {
+    time?: string;
+    sessionTimes?: string;
+    driversAge?: string;
+    passengerAge?: string;
+  };
+  comingSoonImage?: string;
+  hideSubtitleAndCTA?: boolean;
+  href?: string;
 }
 
 const ActivityCard: React.FC<ActivityCardProps> = ({
@@ -16,11 +26,15 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
   subtitle,
   description,
   cta = "View Details",
+  details,
+  comingSoonImage,
+  hideSubtitleAndCTA = false,
+  href,
 }) => {
-  return (
-    <div className="relative rounded-2xl overflow-visible group">
+  const cardContent = (
+    <>
       {/* Top Image */}
-      <div className="relative w-full h-[300px] rounded-2xl overflow-hidden">
+      <div className="relative w-full h-[250px] rounded-2xl overflow-hidden">
         <Image
           src={image}
           alt={title}
@@ -31,19 +45,88 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
       </div>
 
       {/* Overlapping white card */}
-      <div className="relative flex flex-col items-center gap-2 -mt-40 mx-6 bg-white rounded-xl p-6 text-center z-10 shadow-md">
+      <div className="relative flex flex-col items-center gap-2 -mt-20 mx-10 bg-white rounded-xl p-4 text-center z-10 shadow-md">
         <p className="text-lg font-bold text-[color:var(--brand-black)]">
           {title}
         </p>
 
-        <h4 className="text-sm">{subtitle}</h4>
+        {!comingSoonImage && !hideSubtitleAndCTA && subtitle && (
+          <h4 className="text-sm text-[var(--brand-orange)] font-medium">
+            {subtitle}
+          </h4>
+        )}
 
-        <p className="mt-2 text-sm text-[color:var(--medium-gray)] leading-relaxed">
-          {description}
-        </p>
+        {/* Coming Soon Image */}
+        {comingSoonImage && (
+          <div className="w-full flex justify-center my-2">
+            <Image
+              src={comingSoonImage}
+              alt="Coming Soon"
+              width={200}
+              height={200}
+              className="w-[60%] h-auto"
+            />
+          </div>
+        )}
 
-        <CTAButton text={cta} className="w-fit mt-2" isMobile={false} />
+        {/* Yellow Details Section */}
+        {details && (
+          <div className="w-full bg-[#FFEBD2] rounded-lg py-2 px-4 mt-2">
+            <div className="space-y-1">
+              {details.time && (
+                <div className="flex justify-between items-center border-b border-gray-300 pb-2">
+                  <span className="text-xs">TIME</span>
+                  <span className="text-xs font-bold text-black">
+                    {details.time}
+                  </span>
+                </div>
+              )}
+              {details.sessionTimes && (
+                <div className="flex justify-between items-center border-b border-gray-300 pb-2">
+                  <span className="text-xs">SESSION TIMES</span>
+                  <span className="text-xs font-bold text-black">
+                    {details.sessionTimes}
+                  </span>
+                </div>
+              )}
+              {details.driversAge && (
+                <div className="flex justify-between items-center border-b border-gray-300 pb-2">
+                  <span className="text-xs">DRIVERS AGE:</span>
+                  <span className="text-xs font-bold text-black">
+                    {details.driversAge}
+                  </span>
+                </div>
+              )}
+              {details.passengerAge && (
+                <div className="flex justify-between items-center">
+                  <span className="text-xs">PASSENGER AGE:</span>
+                  <span className="text-xs font-bold text-black">
+                    {details.passengerAge}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        <p className="mt-1 text-xs leading-relaxed">{description}</p>
+
+        {!comingSoonImage && !hideSubtitleAndCTA && (
+          <CTAButton text={cta} className="w-fit mt-2" isMobile={false} />
+        )}
       </div>
+    </>
+  );
+
+  return (
+    <div className="relative rounded-2xl overflow-visible group">
+      {href ? (
+        <Link href={href} className="block">
+          {cardContent}
+        </Link>
+      ) : (
+        cardContent
+      )}
     </div>
   );
 };

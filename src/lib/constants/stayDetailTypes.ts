@@ -5,6 +5,11 @@ export interface AmenityItem {
   text: string;
 }
 
+export interface HighlightItem {
+  title: string;
+  description: string;
+}
+
 export interface StayDetailInfo {
   checkIn: string;
   checkOut: string;
@@ -40,4 +45,5 @@ export interface StayDetailData {
   mapAlt?: string;
   faqItems?: Array<{ question: string; answer: string }>;
   breadcrumbs?: BreadcrumbItem[];
+  highlights?: HighlightItem[];
 }

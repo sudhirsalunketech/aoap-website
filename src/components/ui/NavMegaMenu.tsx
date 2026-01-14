@@ -241,7 +241,17 @@ export default function NavMegaMenu({
                   ) : (
                     <div className="flex px-7 gap-3 h-full py-7">
                       <div
-                        className={`grid gap-7 h-full content-start auto-rows-fr ${cards.length === 3 ? "grid-cols-3" : "grid-cols-4"} flex-1`}
+                        className={`grid gap-7 h-full content-start auto-rows-fr ${
+                          label === "Stays"
+                            ? "grid-cols-3"
+                            : cards.length === 4
+                              ? "grid-cols-2"
+                              : cards.length === 3
+                                ? "grid-cols-3"
+                                : cards.length === 5
+                                  ? "grid-cols-3"
+                                  : "grid-cols-4"
+                        } flex-1`}
                       >
                         {cards.map((card) => (
                           <Link
@@ -459,11 +469,15 @@ export default function NavMegaMenu({
                     <div className="flex gap-3 max-h-full py-7 pl-8 pr-8">
                       <div
                         className={`grid gap-5.5 content-start auto-rows-fr ${
-                          cards.length === 5
-                            ? "grid-cols-5"
-                            : simpleList
-                              ? "grid-cols-2"
-                              : "grid-cols-3"
+                          label === "Stays"
+                            ? "grid-cols-3"
+                            : cards.length === 5
+                              ? "grid-cols-5"
+                              : cards.length === 4
+                                ? "grid-cols-2"
+                                : simpleList
+                                  ? "grid-cols-2"
+                                  : "grid-cols-3"
                         } flex-1`}
                       >
                         {cards.map((card) => (
