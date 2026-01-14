@@ -5,6 +5,8 @@ import { Syne } from "next/font/google";
 import React, { useEffect, useState } from "react";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
+import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
+import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -76,12 +78,43 @@ export default function HeroHeader({
       {/* HERO SECTION */}
       <section className="relative mb-[220px] md:mb-[180px] h-[65vh] min-h-[480px] w-full pt-[90px] md:h-[90vh]">
         {/* Background image */}
+
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${bgImage})` }}
         >
           <div className="absolute inset-0 bg-black/30" />
         </div>
+        {/* ===== Floating Booking Widget (Homepage Style) ===== */}
+        {!isMobile && (
+          <div
+            className="
+    absolute
+    left-1/2
+    -translate-x-1/2
+    top-[65px] md:top-[80px]
+    z-30
+
+    bg-white
+    rounded-[999px]
+    shadow-2xl
+
+    flex items-center justify-between
+
+pl-10 pr-4
+    h-[64px]
+    w-[85%]
+    max-w-[700px]
+  "
+          >
+            <BookingAvailabilityWidget isMobile={false} />
+          </div>
+        )}
+        {isMobile && (
+          <div className="absolute left-1/2 -translate-x-1/2 top-[65%] z-30 w-[95%]">
+            <MobileBookingWidget />
+          </div>
+        )}
 
         {/* Content */}
         <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[92%] max-w-[900px] -translate-x-1/2">

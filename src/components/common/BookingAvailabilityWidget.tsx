@@ -5,10 +5,9 @@ import { startTransition, useMemo, useState } from "react";
 import GuestSelector from "@/components/common/GuestSelector";
 import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
-import CTAButton from "@/components/ui/CTAButton";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { CONFIG_KEYS } from "@/constants/configKeys";
-import Image from "next/image";
 
 type Props = {
   isMobile: boolean;
@@ -80,27 +79,15 @@ export default function BookingAvailabilityWidget({ isMobile }: Props) {
         onChildrenChange={setChildren}
         onPetsChange={setPets}
       >
-        <AddGuests />
+        <AddGuests guestCount={adults + children} />
       </GuestSelector>
 
-      <CTAButton
+      <CTAButtonV2
         text="Check Availability"
-        bgColor="#000000"
-        textColor="#FFFFFF"
+        variant="dark"
         disabled={adults + children + pets === 0}
-        icon={
-          <Image
-            src="/images/svg/book-your-section-image/arrow_forward.svg"
-            alt="Arrow"
-            width={14}
-            height={14}
-            className="booking-arrow-animation"
-          />
-        }
-        iconBackgroundColor="transparent"
-        iconWrapperClassName="border border-white/40"
+        iconSrc="/images/svg/arrow-forward-white.svg"
         onClick={handleCheckAvailability}
-        isMobile={false}
       />
     </>
   );

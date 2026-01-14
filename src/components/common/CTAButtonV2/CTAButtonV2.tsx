@@ -7,7 +7,7 @@ import styles from "./CTAButtonV2.module.scss";
 
 type CTAButtonV2Props = {
   text: string;
-  variant?: "orange" | "white";
+  variant?: "orange" | "white" | "dark";
   onClick?: () => void;
   className?: string;
   iconSrc?: string;
