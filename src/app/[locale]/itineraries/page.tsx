@@ -1,26 +1,26 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
 import Image from "next/image";
+import React, { useMemo, useState } from "react";
 
-import { useMobile } from "@/hooks/useMobile";
-
-import AnnouncementBar from "@/components/ui/AnnouncementBar";
-import MainNavBar from "@/components/ui/MainNavBar";
 import MobileSidebar from "@/components/MobileSidebar";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
+import AnnouncementBar from "@/components/ui/AnnouncementBar";
+import MainNavBar from "@/components/ui/MainNavBar";
+import { useMobile } from "@/hooks/useMobile";
+import { ITINERARY_DATA } from "./itineraries.data";
 
 // Itinerary Icons
-import ThrillSeekerIcon from "@/components/icons/itineraries/ThrillSeekerIcon";
-import FamilyIcon from "@/components/icons/itineraries/FamilyIcon";
 import CouplesIcon from "@/components/icons/itineraries/CouplesIcon";
+import FamilyIcon from "@/components/icons/itineraries/FamilyIcon";
+import ThrillSeekerIcon from "@/components/icons/itineraries/ThrillSeekerIcon";
 
 // CTA Button
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 
-import styles from "./itineraries.module.scss";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import styles from "./itineraries.module.scss";
 
 // Category tab types
 type CategoryType = "thrill-seekers" | "family" | "couples";
@@ -34,6 +34,10 @@ export default function ItinerariesPage() {
   const [activeCategory, setActiveCategory] =
     useState<CategoryType>("thrill-seekers");
   const [activeDuration, setActiveDuration] = useState<DurationType>("3-day");
+
+  const activeItinerary = useMemo(() => {
+    return ITINERARY_DATA[activeCategory]?.[activeDuration];
+  }, [activeCategory, activeDuration]);
 
   const bookingCTAConfig = useMemo(
     () => ({
@@ -164,7 +168,7 @@ export default function ItinerariesPage() {
           <div className={styles.itineraryBorderTop} />
 
           {/* Bottom border (rotated) */}
-          <div className={styles.itineraryBorderBottom} />
+          <div className={`${styles.itineraryBorderBottom} !md:mt-[-1px]`} />
 
           {/* Category Tabs */}
           <div className={styles.categoryTabsWrapper}>
@@ -251,7 +255,7 @@ export default function ItinerariesPage() {
             {/* Itinerary Title Row */}
             <div className={styles.itineraryTitleRow}>
               <h2 className={styles.itineraryTitle}>
-                3-Day Thrill Seekers Retreat
+                {activeItinerary?.title}
               </h2>
               <div className={styles.itineraryActions}>
                 <button type="button" className={styles.itineraryActionBtn}>
@@ -320,421 +324,87 @@ export default function ItinerariesPage() {
             </div>
 
             {/* Itinerary Content */}
-            <div className={styles.itineraryContainer}>
-              <div className={styles.dayContainer}>Day 1</div>
-              <div className={styles.itineraryDetails}>
-                <div className={styles.headerTxt}>Arrival & Kickoff</div>
-                <div className={styles.dayDetailsWrapper}>
-                  <div className={styles.timeWrapper}>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>8:00–10:00 AM</span>
-                      <hr className={styles.divider} />
+            {activeItinerary?.days.map((day, index) => (
+              <div key={index} className={styles.itineraryContainer}>
+                {/* Day label */}
+                <div className={styles.dayContainer}>{day.num}</div>
+
+                <div className={styles.itineraryDetails}>
+                  {/* Header */}
+                  <div className={styles.headerTxt}>{day.header}</div>
+
+                  <div className={styles.dayDetailsWrapper}>
+                    {/* LEFT – TIME */}
+                    <div className={styles.timeWrapper}>
+                      {day.times.map((time: string, idx: number) => (
+                        <div key={idx} className={styles.timeContainer}>
+                          <span
+                            className={`${styles.timeIcon} material-symbols-outlined`}
+                          >
+                            schedule
+                          </span>
+                          <span className={styles.timeText}>{time}</span>
+                          <hr className={styles.divider} />
+                        </div>
+                      ))}
                     </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>
-                        11:00 AM – 2:00 PM{" "}
-                      </span>
-                      <hr
-                        className={`${styles.divider} ${styles.dividerMaxHeight} `}
+
+                    {/* MIDDLE – TEXT */}
+                    <div className={styles.detailsText}>
+                      {day.descriptions.map((desc, idx) => (
+                        <div key={idx}>
+                          <p
+                            className={`${styles.infoText} ${styles.sidePadding}`}
+                          >
+                            {desc.text}
+                          </p>
+
+                          {desc.list && (
+                            <ul
+                              className={`${styles.activityList} ${styles.commonList} ${styles.sidePadding}`}
+                            >
+                              {desc.list.map((activity: string, i: number) => (
+                                <li key={i}>{activity}</li>
+                              ))}
+                            </ul>
+                          )}
+
+                          <hr className={styles.divider} />
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* RIGHT – IMAGES */}
+                    <div className={`${styles.activityImageWrapper}`}>
+                      <img
+                        src="/images/itineraries/itinerary-1.png"
+                        alt="Activity"
+                      />
+                      <img
+                        src="/images/itineraries/itinerary-2.png"
+                        alt="Activity"
+                      />
+                      <img
+                        src="/images/itineraries/itinerary-2.png"
+                        alt="Activity"
+                      />
+                      <img
+                        src="/images/itineraries/itinerary-4.png"
+                        alt="Activity"
+                      />
+                      <img
+                        src="/images/itineraries/itinerary-1.png"
+                        alt="Activity"
+                      />
+                      <img
+                        src="/images/itineraries/itinerary-5.png"
+                        alt="Activity"
                       />
                     </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>2:00 – 4:00 PM </span>
-                      <hr className={styles.divider} />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>6:00 – 9:00 PM</span>
-                      <hr className={styles.divider} />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>7:00 – 10:00 PM</span>
-                    </div>
-                  </div>
-                  <div className={`${styles.detailsText}`}>
-                    <p className={`${styles.infoText} ${styles.sidePadding} `}>
-                      Breakfast & grab-and-go lunch
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Choose 2, unless Racing Clinic, Shooting Range, or
-                      Dirtbike clinic. <br /> As those will fill the entire
-                      activity block.
-                    </p>
-                    <ul
-                      className={`${styles.activityList} ${styles.commonList} ${styles.sidePadding}`}
-                    >
-                      <li>Racing Clinic</li>
-                      <li>Shooting range</li>
-                      <li>Dirt bike Clinic</li>
-                      <li>Archery</li>
-                      <li>Axe Throwing </li>
-                      <li>Geocaching</li>
-                      <li>Nature hike</li>
-                      <li>Bushcraft</li>
-                      <li>Mountain biking </li>
-                    </ul>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Enjoy Park Amenities
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Dinner
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p className={`${styles.infoText} ${styles.paddingTop}`}>
-                      <ul
-                        className={`${styles.commonList} ${styles.sidePadding}`}
-                      >
-                        <li>Bow Fishing Night Adventure</li>
-                        <li>Gigging</li>
-                        <li>Guided night ride </li>
-                        <li>Bonfire</li>
-                      </ul>
-                    </p>
-                  </div>
-                  <div className={`${styles.activityImageWrapper}`}>
-                    <img
-                      src="/images/itineraries/itinerary-1.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-2.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-2.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-4.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-1.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-5.png"
-                      alt="Activity"
-                    />
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* 2 nd Day Itinerary Content */}
-            <div className={styles.itineraryContainer}>
-              <div className={styles.dayContainer}>Day 2</div>
-              <div className={styles.itineraryDetails}>
-                <div className={styles.headerTxt}>Arrival & Kickoff</div>
-                <div className={styles.dayDetailsWrapper}>
-                  <div className={styles.timeWrapper}>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>8:00–10:00 AM</span>
-                      <hr className={styles.divider} />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>
-                        11:00 AM – 2:00 PM{" "}
-                      </span>
-                      <hr
-                        className={`${styles.divider} ${styles.dividerMaxHeight} `}
-                      />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>2:00 – 4:00 PM </span>
-                      <hr className={styles.divider} />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>6:00 – 9:00 PM</span>
-                      <hr className={styles.divider} />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>7:00 – 10:00 PM</span>
-                    </div>
-                  </div>
-                  <div className={`${styles.detailsText}`}>
-                    <p className={`${styles.infoText} ${styles.sidePadding} `}>
-                      Breakfast & grab-and-go lunch
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Choose 2, unless Racing Clinic, Shooting Range, or
-                      Dirtbike clinic. <br /> As those will fill the entire
-                      activity block.
-                    </p>
-                    <ul
-                      className={`${styles.activityList} ${styles.commonList} ${styles.sidePadding}`}
-                    >
-                      <li>Racing Clinic</li>
-                      <li>Shooting range</li>
-                      <li>Dirt bike Clinic</li>
-                      <li>Archery</li>
-                      <li>Axe Throwing </li>
-                      <li>Geocaching</li>
-                      <li>Nature hike</li>
-                      <li>Bushcraft</li>
-                      <li>Mountain biking </li>
-                    </ul>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Enjoy Park Amenities
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Dinner
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p className={`${styles.infoText} ${styles.paddingTop}`}>
-                      <ul
-                        className={`${styles.commonList} ${styles.sidePadding}`}
-                      >
-                        <li>Bow Fishing Night Adventure</li>
-                        <li>Gigging</li>
-                        <li>Guided night ride </li>
-                        <li>Bonfire</li>
-                      </ul>
-                    </p>
-                  </div>
-                  <div className={`${styles.activityImageWrapper}`}>
-                    <img
-                      src="/images/itineraries/itinerary-1.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-2.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-2.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-4.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-1.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-5.png"
-                      alt="Activity"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 3 nd Day Itinerary Content */}
-            <div className={styles.itineraryContainer}>
-              <div className={styles.dayContainer}>Day 3</div>
-              <div className={styles.itineraryDetails}>
-                <div className={styles.headerTxt}>Arrival & Kickoff</div>
-                <div className={styles.dayDetailsWrapper}>
-                  <div className={styles.timeWrapper}>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>8:00–10:00 AM</span>
-                      <hr className={styles.divider} />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>
-                        11:00 AM – 2:00 PM{" "}
-                      </span>
-                      <hr
-                        className={`${styles.divider} ${styles.dividerMaxHeight} `}
-                      />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>2:00 – 4:00 PM </span>
-                      <hr className={styles.divider} />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>6:00 – 9:00 PM</span>
-                      <hr className={styles.divider} />
-                    </div>
-                    <div className={styles.timeContainer}>
-                      <span
-                        className={`${styles.timeIcon} material-symbols-outlined`}
-                      >
-                        schedule
-                      </span>
-                      <span className={styles.timeText}>7:00 – 10:00 PM</span>
-                    </div>
-                  </div>
-                  <div className={`${styles.detailsText}`}>
-                    <p className={`${styles.infoText} ${styles.sidePadding} `}>
-                      Breakfast & grab-and-go lunch
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Choose 2, unless Racing Clinic, Shooting Range, or
-                      Dirtbike clinic. <br /> As those will fill the entire
-                      activity block.
-                    </p>
-                    <ul
-                      className={`${styles.activityList} ${styles.commonList} ${styles.sidePadding}`}
-                    >
-                      <li>Racing Clinic</li>
-                      <li>Shooting range</li>
-                      <li>Dirt bike Clinic</li>
-                      <li>Archery</li>
-                      <li>Axe Throwing </li>
-                      <li>Geocaching</li>
-                      <li>Nature hike</li>
-                      <li>Bushcraft</li>
-                      <li>Mountain biking </li>
-                    </ul>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Enjoy Park Amenities
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p
-                      className={`${styles.infoText} ${styles.sidePadding} ${styles.paddingTop}`}
-                    >
-                      Dinner
-                    </p>
-                    <hr className={styles.divider} />
-
-                    <p className={`${styles.infoText} ${styles.paddingTop}`}>
-                      <ul
-                        className={`${styles.commonList} ${styles.sidePadding}`}
-                      >
-                        <li>Bow Fishing Night Adventure</li>
-                        <li>Gigging</li>
-                        <li>Guided night ride </li>
-                        <li>Bonfire</li>
-                      </ul>
-                    </p>
-                  </div>
-                  <div className={`${styles.activityImageWrapper}`}>
-                    <img
-                      src="/images/itineraries/itinerary-1.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-2.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-2.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-4.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-1.png"
-                      alt="Activity"
-                    />
-                    <img
-                      src="/images/itineraries/itinerary-5.png"
-                      alt="Activity"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 

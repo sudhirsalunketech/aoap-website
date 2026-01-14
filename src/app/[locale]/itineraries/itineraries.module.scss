@@ -249,7 +249,7 @@
 
 .itineraryBorderBottom {
   position: absolute;
-  bottom: -40px;
+  bottom: -35px;
   left: 0;
   right: 0;
   height: 58px;
@@ -660,7 +660,10 @@
 }
 
 .dayDetailsWrapper {
-  display: flex;
+  display: grid;
+  grid-template-columns: 140px 1fr 260px;
+  gap: 24px;
+  align-items: start;
 }
 
 .timeWrapper {
@@ -692,15 +695,15 @@
 .detailsText {
   margin-top: 1em;
   padding: 1.2em 0;
-  min-width: 35em;
+  min-width: 0; // 🔥 IMPORTANT
+  max-width: 100%;
+
   & .divider {
     width: 90%;
   }
+
   & .sidePadding {
     padding-left: 2em;
-  }
-  & .paddingTop {
-    padding-top: 0.9em;
   }
 }
 
@@ -727,18 +730,27 @@
 }
 
 .activityImageWrapper {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.6em;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1em;
   margin-top: 2em;
-  align-items: flex-start;
-  align-self: baseline;
-  max-width: 40em;
+  max-width: 280px;
+
   img {
-    width: calc(50% - 0.8em);
-    height: 10em;
+    width: 100%;
+    height: 9em;
     object-fit: cover;
     border-radius: 1.2em;
+  }
+}
+
+@media (max-width: 768px) {
+  .dayDetailsWrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .activityImageWrapper {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 100%;
   }
 }

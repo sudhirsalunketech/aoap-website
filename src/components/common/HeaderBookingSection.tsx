@@ -20,7 +20,7 @@ export default function HeaderBookingSection({ isMobile }: Props) {
 
   return (
     <header className="px-[80px] w-full bg-white border-b border-gray-200 h-[94px]">
-      <div className="mx-auto max-w-[1440px] px-6 py-4 flex items-center gap-20">
+      <div className="mx-auto max-w-[1440px] px-6 py-4 flex justify-between gap-20">
         {/* LOGO */}
         <div className="pl-5">
           <Image
