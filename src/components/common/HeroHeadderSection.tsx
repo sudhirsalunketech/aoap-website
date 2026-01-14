@@ -57,17 +57,18 @@ const HeroHeadderSection = ({
 
         {/* ================= FLOATING BOOKING BAR ================= */}
         {!isMobile && (
-          <div className="absolute top-[28vh] left-1/2 -translate-x-1/2 z-20 w-full px-4 z-40">
+          <div className="absolute top-[28vh] left-0 right-0 flex justify-center px-6 z-50">
+            {/* Added z-50 above to ensure calendar popups stay on top */}
             <div
               className={`
-                ${homepageStyles.bookingWidgetContainer}
-                ${homepageStyles.bookingWidgetContainerDesktop}
-                mx-auto max-w-6xl
-                bg-white rounded-full
-                shadow-[0_20px_60px_rgba(0,0,0,0.35)]
-                flex items-center
-                px-6 py-4
-              `}
+        ${homepageStyles.bookingWidgetContainer}
+        ${homepageStyles.bookingWidgetContainerDesktop}
+        mx-auto max-w-6xl
+        bg-white rounded-full
+        shadow-[0_20px_60px_rgba(0,0,0,0.35)]
+        flex items-center
+        px-6 py-4
+      `}
             >
               <BookingAvailabilityWidget isMobile={isMobile} />
             </div>

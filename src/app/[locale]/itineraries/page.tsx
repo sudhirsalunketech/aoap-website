@@ -19,6 +19,7 @@ import ThrillSeekerIcon from "@/components/icons/itineraries/ThrillSeekerIcon";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 
+import HeroHeadderSection from "@/components/common/HeroHeadderSection";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import styles from "./itineraries.module.scss";
 
@@ -74,90 +75,29 @@ export default function ItinerariesPage() {
 
   return (
     <div className={`${styles.itinerariesPage} ${styles.pagerWrapper}`}>
-      {/* Top Announcement Bar - Full width */}
-      <AnnouncementBar
-        isMobile={isMobile}
-        activeMenu={activeMenu}
-        isSticky={false}
-      />
-      <main
-        className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden overflow-y-hidden"
-        style={{ marginTop: "-1em" }}
-      >
-        {/* Hero Banner — image with navbar inside */}
-        <section className="relative h-screen min-h-[700px] w-full overflow-hidden">
-          {/* Hero Background Image */}
-          <Image
-            src="/images/itineraries/itineraries-hero.png"
-            alt="Example Itineraries for Every Kind of Explorer"
-            fill
-            priority
-            className={styles.heroImage}
-          />
-
-          {/* Dark Overlay */}
-          <div className={styles.heroOverlay} />
-
-          {/* Navbar/Header over image */}
-          <MainNavBar
-            isMobile={isMobile}
-            bookingCTAConfig={bookingCTAConfig}
-            onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-            isScrolledPastGearhead={false}
-            activeMenu={activeMenu}
-            onActiveMenuChange={setActiveMenu}
-            isHomepage={false}
-            className="mt-4"
-          />
-
-          {/* Booking Widget - positioned over hero */}
-          {!isMobile && (
-            <div
-              className={`mt-1 shadow flex items-center justify-between mx-auto px-5 ${styles.bookingWidgetContainer} ${styles.bookingWidgetContainerDesktop}`}
-            >
-              <BookingAvailabilityWidget isMobile={isMobile} />
+      <main>
+        <HeroHeadderSection
+          bgImage="/images/itineraries/itineraries-hero.png"
+          heading="Example Itineraries for Every Kind of Explorer"
+        >
+          {/* Optional: Add the specific orange sketch effect if HeroHeadderSection supports children */}
+          <div className={styles.introSection}>
+            <div className={styles.introContent}>
+              <h2 className={styles.introTitle}>
+                Your Adventure,{" "}
+                <span className={styles.introTitleHighlight}>Planned.</span>
+              </h2>
+              <p className={styles.introDescription}>
+                Not sure how to plan your stay? We&apos;ve mapped out sample
+                itineraries to help you make the most of AOAP — whether
+                you&apos;re chasing adrenaline, planning a romantic escape, or
+                traveling with the whole crew. Choose your style, pick your trip
+                length, and get ready for an all-inclusive experience built for
+                unforgettable days (and even better nights).
+              </p>
             </div>
-          )}
-
-          {/* Hero Title - centered in the middle of hero */}
-          <div className={styles.heroContent}>
-            <h1 className={styles.heroTitle}>
-              <span className={styles.heroTitleHighlight}>
-                Example Itineraries
-                <img
-                  src="/images/svg/itineraries/orange-sketch-effect.svg"
-                  alt=""
-                  className={styles.heroSketchEffect}
-                  aria-hidden="true"
-                />
-              </span>{" "}
-              <span>for Every Kind of Explorer.</span>
-            </h1>
           </div>
-
-          {/* Grunge border at bottom of hero section */}
-          <div
-            className={`absolute bottom-0 left-0 right-0 z-20 ${styles.grungeBorder}`}
-          />
-        </section>
-
-        {/* Introduction Section */}
-        <section className={styles.introSection}>
-          <div className={styles.introContent}>
-            <h2 className={styles.introTitle}>
-              Your Adventure,{" "}
-              <span className={styles.introTitleHighlight}>Planned.</span>
-            </h2>
-            <p className={styles.introDescription}>
-              Not sure how to plan your stay? We&apos;ve mapped out sample
-              itineraries to help you make the most of AOAP — whether
-              you&apos;re chasing adrenaline, planning a romantic escape, or
-              traveling with the whole crew. Choose your style, pick your trip
-              length, and get ready for an all-inclusive experience built for
-              unforgettable days (and even better nights).
-            </p>
-          </div>
-        </section>
+        </HeroHeadderSection>
 
         {/* Itinerary Section - Green Background */}
         <section className={styles.itinerarySection}>
