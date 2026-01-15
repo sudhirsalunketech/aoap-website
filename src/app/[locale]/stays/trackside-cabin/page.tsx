@@ -3,120 +3,73 @@ import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 
 const tracksideCabinData: StayDetailData = {
   id: "trackside-cabin",
-  title: "Trackside Cabins",
-  subtitle: "Closest to track+Accessible",
+  title: "Trackside Standard Cabin",
+  subtitle: "Steps From The Start Lines",
   description:
-    "Cabin A7 offers a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers, it&apos;s equipped with cozy furnishings and essential amenities for a comfortable stay. Relax, recharge, and enjoy the serenity that Cabin A7 provides.",
+    "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks—just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort.",
   mediaItems: [
     {
       src: "/images/stays/trackside-cabin-1.jpg",
       type: "image",
-      alt: "Trackside Cabins Exterior",
+      alt: "Trackside cabin exterior near track",
     },
     {
       src: "/images/stays/trackside-cabin-2.jpg",
       type: "image",
-      alt: "Trackside Cabins Interior",
+      alt: "Trackside cabin interior",
     },
     {
       src: "/images/stays/trackside-cabin-3.png",
       type: "image",
-      alt: "Trackside Cabins Living Area",
+      alt: "Trackside cabin living area",
     },
     {
       src: "/images/stays/trackside-cabin-4.jpg",
       type: "image",
-      alt: "Trackside Cabins Bedroom",
+      alt: "Trackside cabin bedroom",
     },
   ],
   info: {
-    checkIn: "15:00",
-    checkOut: "12:00",
-    cabinSize: "950 sq.Ft.",
-    occupancy: "Maximum 4",
-    bedType: "King Size",
-  },
-  discount: {
-    percentage: 10,
-    description: "Save 10% on All Cabin Stays – Book online before",
-    deadline: "Sept 30th",
-    additionalText:
-      "We can't wait to welcome you to an adventure like no other. Whether it's your first visit or your tenth, there's always something new to discover.",
+    checkIn: "Coordinated pre-arrival",
+    checkOut: "Coordinated pre-arrival",
+    cabinSize: "Spacious layout",
+    occupancy: "Up to 4 guests",
+    bedType: "2 King-Sized Beds",
   },
   essentials: [
-    {
-      icon: "/icons/air-conditioning.svg",
-      text: "Air Conditioning",
-    },
-    {
-      icon: "/icons/power-cable.svg",
-      text: "Electricity",
-    },
-    {
-      icon: "/icons/thermometer.svg",
-      text: "Heat",
-    },
-    {
-      icon: "/icons/wifi-rounded-border.svg",
-      text: "Wifi",
-    },
-    {
-      icon: "/icons/fan.svg",
-      text: "Fan",
-    },
-    {
-      icon: "/icons/bed.svg",
-      text: "King Size Bed",
-    },
+    { icon: "/icons/air-conditioning.svg", text: "Air Conditioning" },
+    { icon: "/icons/thermometer.svg", text: "Heat" },
+    { icon: "/icons/wifi-rounded-border.svg", text: "Wi-Fi" },
+    { icon: "/icons/power-cable.svg", text: "Electricity" },
   ],
   specials: [
-    {
-      icon: "/icons/private-bathroom.svg",
-      text: "Private Bathroom",
-    },
-    {
-      icon: "/images/svg/bathtub.svg",
-      text: "Private Shower",
-    },
-    {
-      icon: "/images/svg/microwave.svg",
-      text: "Microwave",
-    },
-    {
-      icon: "/images/svg/fridge.svg",
-      text: "Mini Fridge",
-    },
-    {
-      icon: "/icons/monitor.svg",
-      text: "TV",
-    },
-    {
-      icon: "/icons/cables.svg",
-      text: "Cable",
-    },
+    { icon: "/icons/private-bathroom.svg", text: "Private Bathroom" },
+    { icon: "/images/svg/fridge.svg", text: "Mini Fridge" },
+    { icon: "/images/svg/microwave.svg", text: "Microwave" },
+    { icon: "/icons/cables.svg", text: "Cable" },
+    { icon: "/images/svg/linens.svg", text: "Linens Provided" },
   ],
   mapImage: "/images/green-bg-map.png",
-  mapAlt: "Map",
+  mapAlt: "Located right next to the dirt race tracks",
   highlights: [
     {
-      title: "All-Inclusive Adventure Getaway",
-      description: "Everything you see is included in the price",
+      title: "All-Inclusive Pricing",
+      description:
+        "One price covers all food, excursions, activities, and luxuries",
     },
     {
-      title: "Polaris UTV Reservations",
-      description:
-        "Easy check-out, safety test, and you&apos;re good to drive!",
+      title: "Reserve Your Polaris UTV",
+      description: "Book a time and ride to your heart’s content!",
     },
     {
-      title: "Walk-To-Everything",
-      description:
-        "Dining, pool (seasonal), trails & tracks just a stroll away",
+      title: "Steps From The Start Lines",
+      description: "Wake up and ride; steps from the start lines",
     },
   ],
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Stays", href: "/stays" },
-    { label: "Trackside Cabins" },
+    { label: "Trackside Standard Cabin" },
   ],
 };
 

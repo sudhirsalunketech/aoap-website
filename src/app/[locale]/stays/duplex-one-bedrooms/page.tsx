@@ -1,107 +1,61 @@
 import StayDetailPage from "@/components/stays/StayDetailPage";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 
-const duplexOneBedroomData: StayDetailData = {
-  id: "duplex-one-bedrooms",
-  title: "Duplex One Bedrooms",
-  subtitle: "Your Secluded Escape Awaits",
+const duplexCabinData: StayDetailData = {
+  id: "duplex-cabins",
+  title: "Duplex Cabins",
+  subtitle: "All-Inclusive Adventure Getaway",
   description:
-    "Duplex F Cabins offers a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers, it&apos;s equipped with cozy furnishings and essential amenities for a comfortable stay. Relax, recharge, and enjoy the serenity that F Cabins provides.",
+    "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters.",
   mediaItems: [
     {
       src: "/images/stays/duplex-one-bedroom.png",
       type: "image",
-      alt: "Duplex One Bedrooms Exterior",
+      alt: "Duplex One Bedroom exterior view",
     },
     {
       src: "/images/stays/duplex-one-bedroom-1.jpg",
       type: "image",
-      alt: "Duplex One Bedrooms Interior",
+      alt: "Duplex One Bedroom interior",
     },
     {
       src: "/images/stays/duplex-one-bedroom-2.jpg",
       type: "image",
-      alt: "Duplex One Bedrooms Living Area",
+      alt: "Duplex One Bedroom living area",
     },
     {
       src: "/images/stays/duplex-one-bedroom-3.jpg",
       type: "image",
-      alt: "Duplex One Bedrooms Bedroom",
+      alt: "Duplex One Bedroom bedroom",
     },
     {
       src: "/images/stays/duplex-one-bedroom-4.jpg",
       type: "image",
-      alt: "Duplex One Bedrooms Cabin View",
+      alt: "Duplex One Bedroom cabin surroundings",
     },
   ],
   info: {
-    checkIn: "15:00",
-    checkOut: "12:00",
-    cabinSize: "800 sq.Ft.",
-    occupancy: "6 to 8",
-    bedType: "King Size",
-  },
-  discount: {
-    percentage: 10,
-    description: "Save 10% on All Cabin Stays – Book online before",
-    deadline: "Sept 30th",
-    additionalText:
-      "We can&apos;t wait to welcome you to an adventure like no other. Whether it&apos;s your first visit or your tenth, there&apos;s always something new to discover.",
+    checkIn: "Coordinated pre-arrival",
+    checkOut: "Coordinated pre-arrival",
+    cabinSize: "Single-room layout",
+    occupancy: "Maximum 2 guests",
+    bedType: "1 King-sized bed",
   },
   essentials: [
-    {
-      icon: "/icons/air-conditioning.svg",
-      text: "Air Conditioning",
-    },
-    {
-      icon: "/icons/power-cable.svg",
-      text: "Electricity",
-    },
-    {
-      icon: "/icons/thermometer.svg",
-      text: "Heat",
-    },
-    {
-      icon: "/icons/wifi-rounded-border.svg",
-      text: "Wifi",
-    },
-    {
-      icon: "/icons/fan.svg",
-      text: "Fan",
-    },
-    {
-      icon: "/icons/bed.svg",
-      text: "One king bed",
-    },
+    { icon: "/icons/air-conditioning.svg", text: "Air Conditioning" },
+    { icon: "/icons/thermometer.svg", text: "Heat" },
+    { icon: "/icons/wifi-rounded-border.svg", text: "Wi-Fi" },
+    { icon: "/icons/power-cable.svg", text: "Electricity" },
   ],
   specials: [
-    {
-      icon: "/icons/private-bathroom.svg",
-      text: "Private Bathroom",
-    },
-    {
-      icon: "/images/svg/bathtub.svg",
-      text: "Private Shower",
-    },
-    {
-      icon: "/images/svg/microwave.svg",
-      text: "Microwave",
-    },
-    {
-      icon: "/images/svg/fridge.svg",
-      text: "Mini Fridge",
-    },
-    {
-      icon: "/icons/monitor.svg",
-      text: "TV",
-    },
-    {
-      icon: "/icons/cables.svg",
-      text: "Cable",
-    },
+    { icon: "/icons/private-bathroom.svg", text: "Private Bathroom" },
+    { icon: "/images/svg/fridge.svg", text: "Mini Fridge" },
+    { icon: "/images/svg/microwave.svg", text: "Microwave" },
+    { icon: "/icons/cables.svg", text: "Cable" },
+    { icon: "/images/svg/linens.svg", text: "Linens Provided" },
   ],
   mapImage: "/images/green-bg-map.png",
-  mapAlt: "Map",
+  mapAlt: "Located near the restaurant and tracks",
   highlights: [
     {
       title: "All-Inclusive Adventure Getaway",
@@ -109,8 +63,7 @@ const duplexOneBedroomData: StayDetailData = {
     },
     {
       title: "Polaris UTV Reservations",
-      description:
-        "Easy check-out, safety test, and you&apos;re good to drive!",
+      description: "Easy check-out, safety test, and you’re good to drive!",
     },
     {
       title: "Walk-To-Everything",
@@ -121,12 +74,12 @@ const duplexOneBedroomData: StayDetailData = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Stays", href: "/stays" },
-    { label: "Duplex One Bedrooms" },
+    { label: "Duplex Cabins" },
   ],
 };
 
 const Page = () => {
-  return <StayDetailPage data={duplexOneBedroomData} />;
+  return <StayDetailPage data={duplexCabinData} />;
 };
 
 export default Page;
