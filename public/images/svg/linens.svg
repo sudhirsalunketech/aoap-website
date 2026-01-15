@@ -1,0 +1,40 @@
+<svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <!-- Bottom folded towel -->
+  <rect
+    x="4"
+    y="13"
+    width="16"
+    height="5"
+    rx="1.5"
+    stroke="currentColor"
+    stroke-width="1.5"
+  />
+
+  <!-- Middle folded towel -->
+  <rect
+    x="5.5"
+    y="9"
+    width="13"
+    height="4.5"
+    rx="1.5"
+    stroke="currentColor"
+    stroke-width="1.5"
+  />
+
+  <!-- Top folded towel -->
+  <rect
+    x="7"
+    y="6"
+    width="10"
+    height="3.5"
+    rx="1.5"
+    stroke="currentColor"
+    stroke-width="1.5"
+  />
+</svg>
