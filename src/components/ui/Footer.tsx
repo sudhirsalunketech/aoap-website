@@ -69,7 +69,7 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://www.linkedin.com/"
+                href="https://www.linkedin.com/company/americas-outdoor-adventure-park"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="LinkedIn"
@@ -83,7 +83,7 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://www.instagram.com/aoapoffroad2/"
+                href="https://www.instagram.com/americasoutdooradventurepark/"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Instagram"
@@ -97,7 +97,7 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://www.youtube.com/@midamericaoutdoors"
+                href="https://www.youtube.com/channel/UCyAVBQovExQg6ygS6r03MUA"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="YouTube"
@@ -140,7 +140,7 @@ export default function Footer() {
             {/* Social icons */}
             <div className="col-span-2 md:col-span-2 flex items-center gap-7">
               <a
-                href="https://www.facebook.com/aoapark/"
+                href="https://www.facebook.com/americasoutdooradventurepark/"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Facebook"
@@ -154,7 +154,7 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://www.linkedin.com/"
+                href="https://www.linkedin.com/company/americas-outdoor-adventure-park"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="LinkedIn"
@@ -168,7 +168,7 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://www.instagram.com/aoapoffroad2/"
+                href="https://www.instagram.com/americasoutdooradventurepark/"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Instagram"
@@ -182,7 +182,7 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://www.youtube.com/@midamericaoutdoors"
+                href="https://www.youtube.com/channel/UCyAVBQovExQg6ygS6r03MUA"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="YouTube"

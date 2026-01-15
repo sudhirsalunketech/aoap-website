@@ -4,6 +4,7 @@ import HeroHeader from "@/components/common/HeroHeader";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButton from "@/components/ui/CTAButton";
 import { useMobile } from "@/hooks/useMobile";
+import { submitContactForm } from "@/lib/api/contactUs";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import React from "react";
@@ -69,12 +70,40 @@ export default function ContactMidSection() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<FormValues>({ resolver: zodResolver(formSchema) });
 
-  const onSubmit = (data: FormValues) => {
-    console.log("FORM DATA:", data);
+  const onSubmit = async (data: FormValues) => {
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
+    try {
+      const payload = {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        phoneNo: `+1${data.phone}`, // adjust if country code becomes dynamic later
+        email: data.email,
+        message: data.message,
+        smsConsent: Boolean(data.agreeSms),
+        privacyConsent: Boolean(data.agreeTerms),
+      };
+
+      await submitContactForm(payload);
+
+      setSubmitStatus("success");
+      reset();
+    } catch (error) {
+      console.error("Contact form submission failed", error);
+      setSubmitStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [submitStatus, setSubmitStatus] = React.useState<
+    "idle" | "success" | "error"
+  >("idle");
 
   return (
     <>
@@ -134,6 +163,18 @@ export default function ContactMidSection() {
             <h2 className="text-center text-[18px] font-semibold mb-5">
               Drop Us a Line
             </h2>
+            {submitStatus === "success" && (
+              <div className="mb-4 text-center text-[13px] text-green-600 font-medium">
+                ✅ Thank you! We’ve received your message and will get back to
+                you shortly.
+              </div>
+            )}
+
+            {submitStatus === "error" && (
+              <div className="mb-4 text-center text-[13px] text-red-600 font-medium">
+                ❌ Something went wrong. Please try again later.
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex flex-col">
@@ -256,7 +297,8 @@ export default function ContactMidSection() {
               <CTAButton
                 isMobile={isMobile}
                 type="submit"
-                text="Submit"
+                text={isSubmitting ? "Submitting..." : "Submit"}
+                disabled={isSubmitting}
                 bgColor="#E6A243"
                 textColor="#FFFFFF"
                 iconSrc="/images/contactus-page-images/submit-button-arrow.png"

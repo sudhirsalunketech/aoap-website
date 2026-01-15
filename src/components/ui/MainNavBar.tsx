@@ -62,28 +62,34 @@ export default function MainNavBar({
           heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
-          // ctaHref: "/placeholder",
+          ctaHref: `/${locale}/stays`,
         },
         cards: [
           {
             title: "Luxury One Bedroom",
-            image: "/images/dropdown-section-images/stay/duplex-cabin.png",
-            // href: "/placeholder?type=duplex",
+            image: "/images/stays/luxury-one-bedroom.png",
+            href: "/stays/luxury-one-bedrooms",
           },
+
           {
             title: "Lakehouse Cabin",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
-            // href: "/placeholder?type=modern",
+            href: "/stays/lakehouse-cabin",
           },
           {
             title: "Family Cabins",
             image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
-            // href: "/placeholder?type=bunkhouse",
+            href: "/stays/family-cabins",
           },
           {
             title: "Trackside Cabins",
             image: "/images/dropdown-section-images/stay/dry-cabin.png",
-            // href: "/placeholder?type=dry",
+            href: "/stays/trackside-cabin",
+          },
+          {
+            title: "Duplex One Bedrooms",
+            image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+            href: "/stays/duplex-one-bedrooms",
           },
           // {
           //   title: "RV Site",
@@ -102,7 +108,7 @@ export default function MainNavBar({
             label: "Maps and Directions",
             href: "/maps-and-directions",
           },
-          { label: "Report a Concern", href: "/contact-us#concern" },
+          // { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -338,7 +344,7 @@ export default function MainNavBar({
             label: "Maps and Directions",
             href: "/maps-and-directions",
           },
-          { label: "Report a Concern", href: "/contact-us#concern" },
+          // { label: "Report a Concern", href: "/contact-us#concern" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",
@@ -387,7 +393,7 @@ export default function MainNavBar({
             label: "Maps and Directions",
             href: "/maps-and-directions",
           },
-          { label: "Report a Concern", href: "#" },
+          // { label: "Report a Concern", href: "#" },
         ],
         contact: {
           question: "Need to contact us but don't know who to call?",

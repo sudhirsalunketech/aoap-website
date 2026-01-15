@@ -2,7 +2,8 @@
 
 import { useMobile } from "@/hooks/useMobile";
 //import { ChevronRight } from "lucide-react";
-import React, { useState } from "react";
+import { subscribeToNewsletter } from "@/lib/api/newsLetter";
+import React, { useEffect, useState } from "react";
 import CTAButton from "./CTAButton";
 
 //import Image from "next/image";
@@ -64,13 +65,66 @@ function NewsletterBadge() {
 function NewsletterBox() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+
   const isMobile = useMobile();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle newsletter subscription
-    console.log("Newsletter subscription:", { name, email });
+
+    setSuccessMessage("");
+    setErrorMessage("");
+
+    if (!name.trim() || !email.trim()) {
+      setErrorMessage("Please enter your name and email.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const res = await subscribeToNewsletter({ name, email });
+
+      setSuccessMessage(
+        res?.message ||
+          "Subscription successful! Stay tuned for exciting updates from AOAP."
+      );
+
+      setName("");
+      setEmail("");
+    } catch (err) {
+      if (
+        typeof err === "object" &&
+        err !== null &&
+        "response" in err &&
+        typeof (err as { response?: { data?: { message?: string } } }).response
+          ?.data?.message === "string"
+      ) {
+        setErrorMessage(
+          (err as { response: { data: { message: string } } }).response.data
+            .message
+        );
+      } else {
+        setErrorMessage("Something went wrong. Please try again.");
+      }
+    } finally {
+      setLoading(false); // ✅ THIS WAS MISSING
+    }
   };
+
+  useEffect(() => {
+    if (successMessage || errorMessage) {
+      const timer = setTimeout(() => {
+        setSuccessMessage("");
+        setErrorMessage("");
+      }, 4000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [successMessage, errorMessage]);
 
   return (
     <div
@@ -126,6 +180,19 @@ function NewsletterBox() {
           Subscribe to our newsletter and be the first to learn about new
           collaborations, exclusive events, and everything happening at AOAP.
         </p>
+        {(successMessage || errorMessage) && (
+          <div
+            className={`mb-5 w-full max-w-md mx-auto rounded-xl px-4 py-3 text-sm font-medium text-center transition-all duration-300
+      ${
+        successMessage
+          ? "bg-green-500/15 text-green-100 border border-green-400/30"
+          : "bg-red-500/15 text-red-100 border border-red-400/30"
+      }
+    `}
+          >
+            {successMessage || errorMessage}
+          </div>
+        )}
 
         {/* Form */}
         <form
@@ -159,9 +226,10 @@ function NewsletterBox() {
           <CTAButton
             type="submit"
             isMobile={isMobile}
-            text="Submit"
+            text={loading ? "Submitting..." : "Submit"}
             bgColor="#F7931E"
             textColor="#FFFFFF"
+            disabled={loading}
             iconSrc="/images/about-us-icons/button-bike.png"
             iconAlt="Bike"
             iconBackgroundColor="transparent"

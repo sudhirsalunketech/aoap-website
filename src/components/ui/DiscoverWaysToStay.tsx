@@ -120,6 +120,31 @@ const accommodations: AccommodationType[] = [
       },
     ],
   },
+  {
+    id: "duplex-one-bedrooms",
+    name: "Duplex One Bedrooms",
+    subtitle: "Cozy Comfort Meets Rustic Charm",
+    title: "Duplex One Bedrooms",
+    guests: "6 to 8",
+    description:
+      "Duplex F Cabins offers a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers, it&apos;s equipped with cozy furnishings and essential amenities for a comfortable stay. Relax, recharge, and enjoy the serenity that F Cabins provides.",
+    image: "/images/stays/duplex-one-bedroom.png",
+    href: "/stays/duplex-one-bedrooms",
+    amenities: [
+      {
+        icon: "/images/svg/bathtub.svg",
+        label: "PRIVATE BATHROOM",
+      },
+      {
+        icon: "/images/svg/fridge.svg",
+        label: "MINI FRIDGE",
+      },
+      {
+        icon: "/images/svg/microwave.svg",
+        label: "MICROWAVE",
+      },
+    ],
+  },
 ];
 
 export default function DiscoverWaysToStay() {

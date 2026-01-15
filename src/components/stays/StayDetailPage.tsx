@@ -20,7 +20,11 @@ interface StayDetailPageProps {
 export default function StayDetailPage({ data }: StayDetailPageProps) {
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(true);
   const [initialMediaIndex] = useState<number>(0);
-  const [activeTab, setActiveTab] = useState<string>(data.tabs?.[0] || "");
+  const [activeTab, setActiveTab] = useState<string>(
+    data.tabs && data.tabs.length > 0 ? data.tabs[0] : ""
+  );
+  const [isDescriptionExpanded, setIsDescriptionExpanded] =
+    useState<boolean>(false);
   const isMobile = useMobile();
 
   const handleBookClick = () => {
@@ -62,24 +66,26 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
           <div className="grid md: lg:grid-cols-[2fr_1fr] k items-start gap-5 py-4">
             {data.mediaItems && data.mediaItems.length > 0 && (
               <div className="lg:sticky top-4 self-start">
-                {/* Tab Section */}
-                {data.tabs && data.tabs.length > 0 && (
-                  <div className="flex flex-wrap justify-center gap-2 mb-4">
-                    {data.tabs.map((tab) => (
-                      <button
-                        key={tab}
-                        onClick={() => setActiveTab(tab)}
-                        className={`px-4 py-2 !text-xs font-medium transition-colors rounded-full ${
-                          activeTab === tab
-                            ? "bg-[var(--accent-2)] !text-white"
-                            : "bg-white text-gray-800 border-1 border-[var(--accent-2)]  hover:bg-gray-50"
-                        }`}
-                      >
-                        {tab}
-                      </button>
-                    ))}
-                  </div>
-                )}
+                {/* Tab Section - Optional */}
+                {data.tabs &&
+                  Array.isArray(data.tabs) &&
+                  data.tabs.length > 0 && (
+                    <div className="flex flex-wrap justify-center gap-2 mb-4">
+                      {data.tabs.map((tab) => (
+                        <button
+                          key={tab}
+                          onClick={() => setActiveTab(tab)}
+                          className={`px-4 py-2 !text-xs font-medium transition-colors rounded-full ${
+                            activeTab === tab
+                              ? "bg-[var(--accent-2)] !text-white"
+                              : "bg-white text-gray-800 border-1 border-[var(--accent-2)]  hover:bg-gray-50"
+                          }`}
+                        >
+                          {tab}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                 <MediaCarousel
                   mediaItems={data.mediaItems}
@@ -107,14 +113,58 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                   <>
                     {Array.isArray(data.description) ? (
                       <div className="flex flex-col gap-2">
-                        {data.description.map((paragraph, index) => (
-                          <p
-                            key={index}
-                            className="text-black/70 text-xs leading-relaxed"
-                          >
-                            {paragraph}
-                          </p>
-                        ))}
+                        {data.description.length > 1 ? (
+                          <>
+                            <p className="text-black/70 text-xs leading-relaxed">
+                              {data.description[0]}
+                            </p>
+                            {isDescriptionExpanded ? (
+                              <>
+                                {data.description
+                                  .slice(1)
+                                  .map((paragraph, index) => (
+                                    <p
+                                      key={index + 1}
+                                      className="text-black/70 text-xs leading-relaxed"
+                                    >
+                                      {paragraph}
+                                    </p>
+                                  ))}
+                                <button
+                                  onClick={() =>
+                                    setIsDescriptionExpanded(false)
+                                  }
+                                  className="text-left !text-[var(--brand-orange)] !text-[10px] font-medium mt-1 hover:opacity-80 transition-opacity cursor-pointer"
+                                >
+                                  READ LESS
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <p className="text-black/70 text-xs leading-relaxed">
+                                  {data.description[1].length > 150
+                                    ? `${data.description[1].substring(0, 150)}...`
+                                    : data.description[1]}
+                                </p>
+                                <button
+                                  onClick={() => setIsDescriptionExpanded(true)}
+                                  className="text-left !text-[var(--brand-orange)] !text-[10px] font-medium hover:opacity-80 transition-opacity cursor-pointer"
+                                >
+                                  READ MORE
+                                </button>
+                              </>
+                            )}
+                          </>
+                        ) : (
+                          data.description.map((paragraph, index) => (
+                            <p
+                              key={index}
+                              className="text-black/70 text-xs leading-relaxed"
+                            >
+                              {paragraph}
+                            </p>
+                          ))
+                        )}
                       </div>
                     ) : (
                       <p className="text-black/70 text-xs leading-relaxed">
@@ -124,8 +174,37 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                   </>
                 )}
 
+                {data.highlights && data.highlights.length > 0 && (
+                  <div className="mt-4">
+                    <h2 className="text-lg font-semibold">Highlights</h2>
+                    <div className="flex flex-col gap-4 mt-3">
+                      {data.highlights.map((highlight, index) => (
+                        <div key={index} className="flex items-start">
+                          <div className="flex-shrink-0 w-10 h-10 relative">
+                            <Image
+                              src="/images/amenities/check-orange.png"
+                              alt="Check"
+                              width={24}
+                              height={24}
+                              className="w-10 h-10"
+                            />
+                          </div>
+                          <div className="flex-1">
+                            <span className="!text-[14px] font-medium text-black">
+                              {highlight.title}
+                            </span>
+                            <p className="text-xs text-black/70">
+                              {highlight.description}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {data.info && (
-                  <div className="bg-[#FFEBD2] border border-black/10 rounded-lg my-3 py-2 px-4">
+                  <div className="bg-[#FFEBD2] border border-black/10 rounded-lg my-4 py-2 px-4">
                     {data.info.checkIn && (
                       <div className="flex justify-between border-b border-[#ECCEBB] py-2">
                         <span className="text-sm">Check-in</span>
