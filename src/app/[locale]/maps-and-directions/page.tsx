@@ -3,6 +3,131 @@ import HeroHeader from "@/components/common/HeroHeader";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import { useState } from "react";
+import Link from "next/link";
+
+type Pin = {
+  label: string;
+  left: string;
+  top: string;
+  slug: string;
+  image: string;
+  category: string;
+};
+const pins: Pin[] = [
+  {
+    label: "Go Carts",
+    category: "Go Carts",
+    left: "24%",
+    top: "12%",
+    slug: "go-carts",
+    image: "/images/amenities/go-karts.png",
+  },
+  {
+    label: "Trails",
+    category: "Trails",
+    left: "19%",
+    top: "36%",
+    slug: "trails",
+    image: "/images/invest-with-us-images/atv-utv-trails.png",
+  },
+  {
+    label: "RC Track",
+    category: "RC Track",
+    left: "32%",
+    top: "46%",
+    slug: "rc-track",
+    image: "/images/invest-with-us-images/custom-rc-tracks.png",
+  },
+  {
+    label: "Short Course",
+    category: "Short Course",
+    left: "42%",
+    top: "30%",
+    slug: "short-course",
+    image: "/images/invest-with-us-images/all-race-tracks.png",
+  },
+  {
+    label: "Pool Complex",
+    category: "Pool Complex",
+    left: "29%",
+    top: "58%",
+    slug: "pool-complex",
+    image: "/images/amenities/resort-pool.png",
+  },
+  {
+    label: "Cabin Area",
+    category: "Cabin Area",
+    left: "22%",
+    top: "60%",
+    slug: "cabin-area",
+    image: "/images/invest-with-us-images/tiny-home.png",
+  },
+  {
+    label: "Figure 8 Course",
+    category: "Figure 8 Course",
+    left: "44%",
+    top: "56%",
+    slug: "figure-8-course",
+    image: "/images/invest-with-us-images/all-race-tracks.png",
+  },
+  {
+    label: "Orion’s Belt",
+    category: "Orion’s Belt",
+    left: "50%",
+    top: "40%",
+    slug: "orions-belt",
+    image: "/images/career-page-images/off-road-racing-buggy.png",
+  },
+
+  {
+    label: "Boulder Alley",
+    category: "Boulder Alley",
+    left: "70%",
+    top: "38%",
+    slug: "boulder-alley",
+    image: "/images/invest-with-us-images/drag-strip.png",
+  },
+  {
+    label: "Drag Strip",
+    category: "Drag Strip",
+    left: "58%",
+    top: "64%",
+    slug: "drag-strip",
+    image: "/images/invest-with-us-images/drag-strip.png",
+  },
+  {
+    label: "Pavilion",
+    category: "Pavilion",
+    left: "30%",
+    top: "70%",
+    slug: "pavilion",
+    image: "/images/invest-with-us-images/pavillion-and-garden.png",
+  },
+  {
+    label: "The Lodge",
+    category: "The Lodge",
+    left: "24%",
+    top: "73%",
+    slug: "lodge",
+    image: "/images/invest-with-us-images/lodge-restaurant.png",
+  },
+  {
+    label: "The Lake House",
+    category: "The Lake House",
+    left: "82%",
+    top: "58%",
+    slug: "lake-house",
+    image: "/images/invest-with-us-images/creeks-and-springs.png",
+  },
+  {
+    label: "Entrance",
+    category: "Entrance",
+    left: "18%",
+    top: "80%",
+    slug: "entrance",
+    image: "/images/maps-and-directions-images/entrance.jpg",
+  },
+];
 
 type FAQ = { q: string; a: string };
 const FAQS: FAQ[] = [
@@ -93,8 +218,85 @@ function FAQSection({ id, faqs }: { id: string; faqs: FAQ[] }) {
     </section>
   );
 }
-
+const CATEGORY_COLORS: Record<string, string> = {
+  "Go Carts": "#F97316", // orange
+  Trails: "#22C55E", // green
+  "RC Track": "#EF4444", // red
+  "Short Course": "#EAB308", // yellow
+  "Pool Complex": "#3B82F6", // blue
+  "Cabin Area": "#8B5CF6", // purple
+  "Figure 8 Course": "#F43F5E",
+  "Orion’s Belt": "#EC4899",
+  "Boulder Alley": "#F59E0B",
+  "Drag Strip": "#DC2626",
+  Pavilion: "#0EA5E9",
+  "The Lodge": "#A16207",
+  "The Lake House": "#0284C7",
+  Entrance: "#16A34A",
+};
 export default function MapsPage() {
+  const [activePin, setActivePin] = useState<Pin | null>(null);
+  const [activeFilter, setActiveFilter] = useState<string>("All");
+  const filters = [
+    { label: "All", icon: "/images/svg/grid-view.svg" },
+    {
+      label: "Go Carts",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Trails",
+      icon: "/images/maps-and-directions-images/trails-icon.png",
+    },
+    {
+      label: "RC Track",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Short Course",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Pool Complex",
+      icon: "/images/maps-and-directions-images/pool-icon.png",
+    },
+    {
+      label: "Cabin Area",
+      icon: "/images/maps-and-directions-images/duplex-trackside-dry-cabins.png",
+    },
+    {
+      label: "Figure 8 Course",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Orion’s Belt",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Boulder Alley",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Drag Strip",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Pavilion",
+      icon: "/images/maps-and-directions-images/pavillion-icon.png",
+    },
+    {
+      label: "The Lodge",
+      icon: "/images/maps-and-directions-images/lakehouse-icon.png",
+    },
+    {
+      label: "The Lake House",
+      icon: "/images/maps-and-directions-images/lakehouse-icon.png",
+    },
+    {
+      label: "Entrance",
+      icon: "/images/maps-and-directions-images/park-icon.png",
+    },
+  ];
+
   return (
     <main>
       <HeroHeader
@@ -104,9 +306,6 @@ export default function MapsPage() {
         description="Get a glimpse of everything our resort has to offer with our detailed map. Discover nearby attractions, dining spots, and key amenities to plan your perfect adventure. Whether you’re finding your way or picking the ideal spot to stay, we’ve got you covered!"
       />
 
-      {/* maps content here */}
-      {/* ================= MAP EXPLORER ================= */}
-      {/* <section className="relative w-full pt-[260px] pb-[120px] -mt-[220px] overflow-hidden"> */}
       <section
         className="relative w-full pt-[120px] pb-[50px] -mt-[120px] overflow-hidden px-6 md:px-10 lg:px-16"
         style={{
@@ -117,7 +316,6 @@ export default function MapsPage() {
           backgroundPosition: "center",
         }}
       >
-        {/* <div className="relative max-w-[1400px] mx-auto px-8"> */}
         <div className="relative max-w-[1300px] mx-auto px-4 md:px-6">
           {/* Title */}
           <h2 className="text-center text-[36px] font-semibold text-[#2A2A2A] mb-10">
@@ -131,58 +329,27 @@ export default function MapsPage() {
                 Filters
               </p>
 
-              {[
-                ["Pool Complex", "pool-icon.png"],
-                ["Track", "race-track-icon.png"],
-                ["Trails", "trails-icon.png"],
-                ["Food Court", "food-court-icon.png"],
-                ["Bar", "bar-icon.png"],
-                ["Bathhouse", "bathhouse-icon.png"],
-                ["Duplex Cabins", "duplex-trackside-dry-cabins.png"],
-                ["Trackside Cabins", "duplex-trackside-dry-cabins.png"],
-                ["Lakehouse", "lakehouse-icon.png"],
-                ["Dry Cabins", "duplex-trackside-dry-cabins.png"],
-                ["Pavillion", "pavillion-icon.png"],
-                ["Park Entrance", "park-icon.png"],
-              ].map(([label, icon], i) => {
-                const active = i === 0;
+              {filters.map(({ label, icon }) => {
+                const active = activeFilter === label;
 
                 return (
                   <button
                     key={label}
-                    className={`
-          group
-          w-full flex items-center gap-3
-          px-3 py-[7px]
-          rounded-[10px]
-          text-[13px]
-          font-medium
-          transition
-          border
-          ${
-            active
-              ? "bg-[#2D7FF9] border-[#2D7FF9] text-white shadow-md"
-              : "bg-white border-[#E5E7EB] text-[#1F2937] hover:bg-[#F9FAFB]"
-          }
-        `}
+                    onClick={() => setActiveFilter(label)}
+                    className={`w-full flex items-center gap-2 px-3 py-[5px] rounded-[8px] text-[12px] border transition
+        ${
+          active
+            ? "bg-[#2D7FF9] border-[#2D7FF9] text-white shadow-sm"
+            : "bg-white border-[#E5E7EB] text-[#1F2937] hover:bg-[#F9FAFB]"
+        }
+      `}
                   >
-                    {/* icon box */}
                     <span
-                      className={`
-            w-6 h-6 flex items-center justify-center rounded-[6px]
-            ${active ? "bg-white/20" : "bg-[#F3F4F6]"}
-          `}
+                      className={`w-5 h-5 flex items-center justify-center rounded-[5px] ${active ? "bg-white/20" : "bg-[#F3F4F6]"}`}
                     >
-                      <Image
-                        src={`/images/maps-and-directions-images/${icon}`}
-                        alt={label}
-                        width={14}
-                        height={14}
-                        className="w-3.5 h-3.5 object-contain"
-                      />
+                      <Image src={icon} alt={label} width={14} height={14} />
                     </span>
-
-                    <span className="truncate">{label}</span>
+                    {label}
                   </button>
                 );
               })}
@@ -191,107 +358,150 @@ export default function MapsPage() {
             {/* MAP AREA */}
             <div className="relative flex-1">
               {/* <div className="relative flex-1  overflow-hidden shadow-xl"> */}
-              <div className="relative flex-1 overflow-hidden shadow-xl">
+              <div className="relative flex-1 overflow-visible ">
                 {/* REQUIRED height wrapper for next/image fill */}
-                <div className="relative w-full h-[720px]">
-                  {/* Top map border */}
+                <div className="relative w-full h-[800px] overflow-hidden bg-transparent">
                   <Image
                     src="/images/maps-and-directions-images/bottom-map-border.png"
                     alt=""
-                    fill
-                    className="object-contain z-20 pointer-events-none"
+                    width={1400}
+                    height={120}
+                    className="absolute top-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
                   />
+
+                  {/* Background Map */}
                   <Image
-                    src="/images/maps-and-directions-images/map-and-parking.png"
-                    alt="AOAP Map"
+                    src="/images/maps-and-directions-images/Final-map.png"
+                    alt="AOAP Resort Map"
                     fill
                     className="object-cover"
                     priority
                   />
 
                   <Image
-                    src="/images/maps-and-directions-images/bottom-map-border.png"
+                    src="/images/maps-and-directions-images/top-map-border.png"
                     alt=""
-                    fill
-                    className="object-contain z-20 pointer-events-none"
-                  />
-                  {/* POOL COMPLEX SIGN */}
-                  <div
-                    className="absolute z-30"
-                    style={{
-                      left: "46%",
-                      top: "50%",
-                      transform: "translate(-50%, -50%)",
-                    }}
-                  >
-                    {" "}
-                    <Image
-                      src="/images/maps-and-directions-images/pool-sign.png"
-                      alt="Pool Complex"
-                      width={140}
-                      height={60}
-                    />
-                  </div>
-
-                  {/* Trails label */}
-                  <div className="absolute top-[240px] left-[220px] bg-[#F59A23] text-black px-5 py-2 rounded-[6px] text-sm font-semibold z-30">
-                    Trails
-                  </div>
-
-                  {/* Pool pin */}
-                  <div
-                    className="absolute z-30"
-                    style={{
-                      left: "48%",
-                      top: "52%",
-                      transform: "translate(-50%, -50%)",
-                    }}
-                  >
-                    <Image
-                      src="/images/maps-and-directions-images/pool-icon.png"
-                      alt="Pool"
-                      width={40}
-                      height={40}
-                    />{" "}
-                    <span className="block mt-1 bg-[#2D7FF9] text-white text-xs px-3 py-1 rounded-full text-center">
-                      POOL COMPLEX
-                    </span>
-                  </div>
-                </div>
-                {/* Pool Card */}
-                <div
-                  className="absolute w-[360px] bg-white rounded-[18px] shadow-xl overflow-hidden z-30"
-                  style={{
-                    left: "52%",
-                    top: "44%",
-                    transform: "translate(-50%, -50%)",
-                  }}
-                >
-                  {/* header */}
-                  <div className="flex items-center justify-between px-4 py-3 border-b">
-                    <p className="font-semibold text-[16px]">Pool Complex</p>
-                    <span className="text-gray-400 text-xl">×</span>
-                  </div>
-
-                  <Image
-                    src="/images/maps-and-directions-images/peoples-in-pool.png"
-                    alt=""
-                    width={360}
-                    height={180}
-                    className="object-cover w-full"
+                    width={1400}
+                    height={20}
+                    className="absolute bottom-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
                   />
 
-                  <div className="px-4 py-4">
-                    <p className="text-[12px] font-semibold text-[#6B7280] mb-2">
-                      AMENITIES
-                    </p>
-                    <ul className="space-y-2 text-[14px]">
-                      <li>• Private Pool Cabanas</li>
-                      <li>• Pool side Bar</li>
-                      <li>• Family pool / Toddler Pool</li>
-                      <li>• Lazy River Access</li>
-                    </ul>
-                  </div>
+                  {/* Map Pins */}
+                  {pins
+                    .filter(
+                      (pin) =>
+                        activeFilter === "All" || pin.category === activeFilter
+                    )
+                    .map((pin, i) => {
+                      const isBottom = parseFloat(pin.top) > 60;
+                      const isActive = activePin?.label === pin.label;
+                      const color = CATEGORY_COLORS[pin.category] || "#000";
+                      const isRight = parseFloat(pin.left) > 70; // 70% = near right side
+
+                      return (
+                        <div
+                          key={i}
+                          className={`absolute ${isActive ? "z-[9999]" : "z-10"}`}
+                          style={{
+                            left: pin.left,
+                            top: pin.top,
+                            transform: "translate(-50%, -100%)",
+                          }}
+                        >
+                          <div className="relative flex flex-col items-center">
+                            {/* Pin */}
+                            <div
+                              className="relative w-10 h-10 flex items-center justify-center cursor-pointer"
+                              onClick={() =>
+                                setActivePin(isActive ? null : pin)
+                              }
+                            >
+                              <div
+                                className="absolute w-12 h-12 rounded-full blur-2xl"
+                                style={{ backgroundColor: `${color}66` }}
+                              />
+
+                              <div className="absolute w-10 h-10 rounded-full border-2 border-[#2EE6A6]/60 animate-ping" />
+                              <Image
+                                src="/icons/location.svg"
+                                alt={pin.label}
+                                width={26}
+                                height={26}
+                                className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
+                              />
+                            </div>
+
+                            <div
+                              onClick={() =>
+                                setActivePin(isActive ? null : pin)
+                              }
+                              className={`mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition
+  ${isActive ? "opacity-0" : "opacity-100"}`}
+                              style={{
+                                backgroundColor: color,
+                                boxShadow: `0 10px 25px ${color}55`,
+                              }}
+                            >
+                              {pin.label}
+                            </div>
+
+                            {/* Smart popup */}
+                            {isActive && (
+                              <div
+                                className={`absolute w-[280px]
+  ${isBottom ? "bottom-[6px]" : "top-[6px]"}
+  ${isRight ? "right-[75px]" : "left-[75px]"}
+  bg-[#0B0F14]/85 backdrop-blur-xl
+  border border-white/10 rounded-[16px]
+  shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+  z-[99999] overflow-hidden`}
+                              >
+                                <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
+                                  <p className="text-sm font-semibold text-white">
+                                    {pin.label}
+                                  </p>
+                                  <button
+                                    onClick={() => setActivePin(null)}
+                                    className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-white/10 transition"
+                                  >
+                                    <Image
+                                      src="/images/maps-and-directions-images/close.png"
+                                      alt="Close"
+                                      width={24}
+                                      height={24}
+                                      className="brightness-0 invert opacity-90 hover:opacity-100 transition"
+                                    />
+                                  </button>
+                                </div>
+
+                                <Image
+                                  src={pin.image}
+                                  alt={pin.label}
+                                  width={280}
+                                  height={140}
+                                  className="w-full h-[140px] object-cover border-b border-white/10"
+                                />
+
+                                <div className="p-3">
+                                  <p className="text-[11px] text-white/60 font-semibold mb-1">
+                                    AMENITIES
+                                  </p>
+                                  <p className="text-sm text-white/80 mb-3">
+                                    Explore {pin.label} inside the park.
+                                  </p>
+                                  <Link
+                                    href={`/amenities/${pin.slug}`}
+                                    className="text-[#3FA9FF] text-sm font-semibold hover:text-white transition"
+                                  >
+                                    View Details →
+                                  </Link>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
             </div>
