@@ -185,7 +185,7 @@ export default function DiscoverWaysToStay() {
                       }`}
                     >
                       <span
-                        className={`flex-1 text-md text-left left-label py-6 font-semibold lg:pl-3 ${
+                        className={`flex-1 text-md lg:text-lg text-left left-label py-6 font-semibold lg:pl-3 ${
                           isSelected ? "text-white" : "text-gray-800"
                         }`}
                       >
