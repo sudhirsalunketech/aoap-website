@@ -1,11 +1,11 @@
+import SignUpPopup from "@/components/common/SignUpPopup";
+import { Link } from "@/i18n/navigation";
+import { useLocale } from "next-intl";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { useLocale } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
 import NavMegaMenu from "./NavMegaMenu";
-import SignUpPopup from "@/components/common/SignUpPopup";
 import styles from "./styles/MainNavBar.module.scss";
 
 type BookingCTAConfig = {
@@ -311,7 +311,7 @@ export default function MainNavBar({
             title: "Corporate Events",
             image:
               "/images/dropdown-section-images/group-bookings/corporate-events.png",
-            href: "/contact-us",
+            href: "/group-booking",
           },
           {
             title: "Weddings",
