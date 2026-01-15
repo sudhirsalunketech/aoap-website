@@ -10,6 +10,7 @@ import Image from "next/image";
 import React from "react";
 import styles from "./Sidebar.module.scss";
 import Link from "next/link";
+import { WAIVER_URL } from "@/lib/constants/common";
 
 type SidebarProps = {
   className?: string;
@@ -104,7 +105,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
         </Link> */}
 
         <Link
-          href="https://waiver.smartwaiver.com/w/qoje9cocba28nabtjzgt6e/web/"
+          href={WAIVER_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={navItemClass}

@@ -6,7 +6,10 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import CTAButton from "../common/CTAButton";
+import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 import styles from "./styles/ExpertAdviceSection.module.scss";
+import { WAIVER_URL } from "@/lib/constants/common";
+import smokeAnimation from "../../../public/icons/smoke.json";
 
 /* ====================== STATIC DATA ====================== */
 
@@ -21,19 +24,19 @@ const HELP_CARDS = [
     title: "Download and fill the online Waiver form",
     linkText: "Sign Now",
     icon: "/icons/sign-now.svg",
-    href: "/login",
+    href: WAIVER_URL,
   },
-  {
-    title: "Online Payments and Discounts",
-    linkText: "Make a Payment",
-    icon: "/icons/make-payment.svg",
-    href: "/faqs",
-  },
+  // {
+  //   title: "Online Payments and Discounts",
+  //   linkText: "Make a Payment",
+  //   icon: "/icons/make-payment.svg",
+  //   href: "/faqs",
+  // },
   {
     title: "Work with us - Careers at AOAP",
     linkText: "Join us",
     icon: "/icons/join-us.svg",
-    href: "/careers",
+    href: "/career-page",
   },
 ];
 
@@ -246,14 +249,18 @@ export default function ExpertAdviceSection() {
         <div className="mb-14">
           <h3 className="text-2xl font-semibold text-gray-700">Help Center</h3>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-15 mb-8">
+        <div className="flex flex-wrap justify-center gap-15 mb-8">
           {HELP_CARDS.map((card, i) => (
             <HelpCard key={i} {...card} locale={locale} />
           ))}
         </div>
 
         <Link href={`/${locale}/faqs`} className="mt-8 inline-block">
-          <CTAButton text="View all FAQs" isMobile={false} />
+          <CTAButtonV2
+            text="View All FAQs"
+            hoverAnimation={smokeAnimation}
+            showAnimation
+          />
         </Link>
       </div>
     </section>
@@ -344,7 +351,7 @@ function HelpCard({
   locale: string | string[];
 }) {
   return (
-    <div className="relative bg-white rounded-lg shadow-sm px-4 py-2 pt-10 text-left border border-gray-100 hover:shadow-md transition flex flex-col justify-between">
+    <div className="relative bg-white rounded-lg shadow-sm px-4 py-2 pt-10 text-left border border-gray-100 hover:shadow-md transition flex flex-col justify-between w-[220px]">
       <div className="absolute -top-4 -left-5 bg-[#4A4441] rounded-t-sm rounded-bl-sm p-2">
         <Image src={icon} alt="" width={32} height={32} />
       </div>
@@ -352,8 +359,12 @@ function HelpCard({
       <h4 className="text-md text-[#2D3F33] mb-4">{title}</h4>
 
       <Link
-        href={`/${locale}${href}`}
+        href={href.startsWith("http") ? href : `/${locale}${href}`}
         className="text-[#2D3F33] font-bold text-sm"
+        {...(href.startsWith("http") && {
+          target: "_blank",
+          rel: "noopener noreferrer",
+        })}
       >
         <span className="underline underline-offset-2">{linkText}</span>
       </Link>

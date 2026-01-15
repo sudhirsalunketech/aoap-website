@@ -378,7 +378,7 @@ export default function MainNavBar({
             href: "/hours-of-operation",
           },
           { label: "Invest with us", href: "/invest-with-us" },
-          { label: "Blogs", href: "/blog-page" },
+          // { label: "Blogs", href: "/blog-page" },
           { label: "Careers", href: "/career-page" },
 
           {
