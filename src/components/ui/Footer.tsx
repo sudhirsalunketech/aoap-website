@@ -276,7 +276,7 @@ export default function Footer() {
       {/* Copyright */}
       <div className="py-1">
         <p className="text-center text-white/70 text-[11px]">
-          Copyright 2025. AOAP. All Rights Reserved.
+          Copyright {new Date().getFullYear()}. AOAP. All Rights Reserved.
         </p>
       </div>
     </footer>

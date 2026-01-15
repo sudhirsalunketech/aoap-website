@@ -10,7 +10,11 @@ const footer = () => {
   return (
     <>
       <section className="flex justify-between gap-4 p-4">
-        <div> &copy; Copyright 2025. AOAP. All Rights Reserved. </div>
+        <div>
+          {" "}
+          &copy; Copyright {new Date().getFullYear()}. AOAP. All Rights
+          Reserved.{" "}
+        </div>
         <div>
           Need help ?<Link href={"/contact-us"}> Contact Us</Link>{" "}
         </div>
