@@ -3,9 +3,12 @@
 import CTAButton from "@/components/ui/CTAButton";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function FoodSection() {
   const isMobile = useMobile();
+  const router = useRouter();
+
   const foodImages = [
     { src: "/images/food-section-images/image-1.jpg", alt: "Salad Bar" },
     {
@@ -60,7 +63,7 @@ export default function FoodSection() {
         {/* CTA Button */}
         <div className="flex justify-center">
           <CTAButton
-            text="Explore Buffet Menu"
+            text="Go to Food & Dining"
             bgColor="#F5A039"
             textColor="#FFFFFF"
             iconSrc="/images/svg/car.svg"
@@ -72,6 +75,7 @@ export default function FoodSection() {
             }
             leftIconBackgroundColor="#FFFFFF"
             isMobile={isMobile}
+            onClick={() => router.push("/en/foods-and-dining")}
           />
         </div>
       </div>

@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
 import styles from "./styles/GearheadExperience.module.scss";
+import { useRouter } from "next/navigation";
 
 type Feature = {
   title: string;
@@ -14,125 +15,107 @@ type Feature = {
 
 const FEATURES: Feature[] = [
   {
-    title: "All–You–Can–Eat Dining",
+    title: "Food & Dining",
     desc: "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
     active: true,
     imageUrl: "/images/gearhead-section-images/accordion-1.png",
     icon: (
       <Image
         src="/images/svg/svg4089.svg"
-        alt="Dining icon"
+        alt="Dining"
         width={24}
         height={24}
-        className="w-6 h-6 brightness-0"
       />
     ),
   },
   {
-    title: "Guided Excursion Pass",
-    desc: "One unforgettable guided adventure is included with every stay.",
+    title: "Custom Cabins",
+    desc: "Relax and recharge in comfort while staying close to all the adventure with all the amenities.",
     imageUrl: "/images/gearhead-section-images/accordion-2.png",
     icon: (
       <Image
         src="/images/svg/camping-tent-1.svg"
-        alt="Guided excursion icon"
+        alt="Cabins"
         width={24}
         height={24}
-        className="w-6 h-6"
       />
     ),
   },
   {
-    title: "Private Cabana Escape",
-    desc: "Your shaded lakeside lounge for rest, recharge, and connection.",
+    title: "An Adventure of Your Choice",
+    desc: "From adrenaline-packed thrills to scenic explorations we’ve got this and more.",
     imageUrl: "/images/gearhead-section-images/accordion-3.png",
-
     icon: (
       <Image
         src="/images/svg/beach-cabana-1.svg"
-        alt="Cabana icon"
+        alt="Adventure"
         width={24}
         height={24}
-        className="w-6 h-6"
       />
     ),
   },
   {
-    title: "RC Adventure Rental",
-    desc: "Take the controls with a complimentary RC boat or car rental.",
+    title: "Activities",
+    desc: "Access a wide range of included activities designed for fun, exploration, and all energy levels.",
     imageUrl: "/images/gearhead-section-images/accordion-4.png",
     icon: (
       <Image
         src="/images/svg/track-1.svg"
-        alt="Track icon"
+        alt="Activities"
         width={24}
         height={24}
-        className="w-6 h-6"
       />
     ),
   },
   {
-    title: "Gourmet Charcuterie Board",
-    desc: "Share a chef-curated spread of artisanal bites and local flavor.",
+    title: "Amenities",
+    desc: "Top-notch amenities in the resort make every moment feel effortless and comfortable.",
     imageUrl: "/images/gearhead-section-images/accordion-5.png",
     icon: (
       <Image
         src="/images/svg/charcuterie-1.svg"
-        alt="Charcuterie icon"
+        alt="Amenities"
         width={24}
         height={24}
-        className="w-6 h-6"
       />
     ),
   },
   {
-    title: "Cigar Lounge Access (2026)",
-    desc: "Enjoy your first cigar and drink on us when the lounge opens.",
+    title: "Add ons",
+    desc: "Enhance your getaway with optional premium experiences and unforgettable upgrade opportunities.",
     imageUrl: "/images/gearhead-section-images/accordion-6.png",
     icon: (
-      <span className="inline-flex items-center gap-0">
-        <Image
-          src="/images/svg/Mask-group.svg"
-          alt="Lounge icon"
-          width={20}
-          height={20}
-          className="w-[18px] h-[18px]"
-        />
-        <Image
-          src="/images/svg/cigar-1.svg"
-          alt="Cigar icon"
-          width={10}
-          height={20}
-          className="w-[10px] h-[14px]"
-        />
-      </span>
+      <Image
+        src="/images/svg/Mask-group.svg"
+        alt="Add ons"
+        width={20}
+        height={20}
+      />
     ),
   },
   {
-    title: "1-Hour Pro Photo Session",
-    desc: "Capture your adventure with a professional on-site shoot.",
+    title: "Speakeasy",
+    desc: "A VIP lounge offering premium cigars and top-shelf drinks in an elegant, private setting.",
     imageUrl: "/images/gearhead-section-images/accordion-7.png",
     icon: (
       <Image
-        src="/images/svg/video-camera-1.svg"
-        alt="Video camera icon"
+        src="/images/svg/cigar-1.svg"
+        alt="Speakeasy"
         width={24}
         height={24}
-        className="w-6 h-6"
       />
     ),
   },
   {
-    title: "Limited-Edition Merch Pack",
-    desc: "Take home exclusive AOAP gear made for our guests only.",
+    title: "Pool Complex",
+    desc: "Relax and recharge at our scenic pool complex, perfect for mid-day breaks and sunsets.",
     imageUrl: "/images/gearhead-section-images/accordion-8.png",
     icon: (
       <Image
         src="/images/svg/merchandising-1.svg"
-        alt="Merchandising icon"
+        alt="Pool"
         width={24}
         height={24}
-        className="w-6 h-6"
       />
     ),
   },
@@ -143,10 +126,9 @@ const FEATURES: Feature[] = [
     icon: (
       <Image
         src="/images/svg/employee-1.svg"
-        alt="Concierge icon"
+        alt="Concierge"
         width={24}
         height={24}
-        className="w-6 h-6"
       />
     ),
   },
@@ -158,6 +140,7 @@ const DEFAULT_FEATURE_IMAGE_URL =
 
 export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const router = useRouter();
 
   return (
     <div className="relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full">
@@ -167,13 +150,12 @@ export default function GearheadExperience() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
         <div className="text-center mb-4 flex flex-col items-center">
           <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
-            Gearhead Getaway: All-Inclusive Experience
+            The Ultimate All-Inclusive Adventure Getaway
           </h1>
           <p className="text-sm text-white/90 max-w-2xl mx-auto">
             Hit the trails, splash in the water, unwind by the fire, and do it
-            all again tomorrow.
-            <br className="hidden lg:inline" />
-            AOAP is your go-to escape, whether it&apos;s for a day or a weekend.
+            all again tomorrow. AOAP is your go-to escape, whether it’s for a
+            day or a weekend.
           </p>
         </div>
 
@@ -311,6 +293,7 @@ export default function GearheadExperience() {
                   type="button"
                   className="relative group cursor-pointer mx-auto lg:mx-0"
                   aria-label="View Details"
+                  onClick={() => router.push("/en/activities")}
                 >
                   {/* Wooden Post */}
                   <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px] h-[60px]">

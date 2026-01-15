@@ -20,7 +20,7 @@ const pins: Pin[] = [
     left: "24%",
     top: "12%",
     slug: "go-carts",
-    image: "/images/amenities/go-karts.png",
+    image: "/images/dropdown-section-images/stay/dry-cabin.png",
   },
   {
     label: "Trails",
@@ -60,7 +60,7 @@ const pins: Pin[] = [
     left: "22%",
     top: "60%",
     slug: "cabin-area",
-    image: "/images/invest-with-us-images/tiny-home.png",
+    image: "/images/dropdown-section-images/stay/dry-cabin.png",
   },
   {
     label: "Figure 8 Course",
@@ -78,7 +78,6 @@ const pins: Pin[] = [
     slug: "orions-belt",
     image: "/images/career-page-images/off-road-racing-buggy.png",
   },
-
   {
     label: "Boulder Alley",
     category: "Boulder Alley",
@@ -122,10 +121,10 @@ const pins: Pin[] = [
   {
     label: "Entrance",
     category: "Entrance",
-    left: "18%",
-    top: "80%",
+    left: "8%",
+    top: "90%",
     slug: "entrance",
-    image: "/images/maps-and-directions-images/entrance.jpg",
+    image: "/images/map/entrance.jpg",
   },
 ];
 
@@ -241,7 +240,7 @@ export default function MapsPage() {
     { label: "All", icon: "/images/svg/grid-view.svg" },
     {
       label: "Go Carts",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      icon: "/images/maps-and-directions-images/duplex-trackside-dry-cabins.png",
     },
     {
       label: "Trails",
