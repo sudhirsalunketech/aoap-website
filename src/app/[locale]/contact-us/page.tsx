@@ -17,11 +17,11 @@ const CONTACT_CARDS = [
     label: "Call Our Crew",
     lines: ["+1 (888) 660-4620", "Monday to Saturday (8:00 am to 7:00 pm)"],
   },
-  {
-    icon: "/images/contactus-page-images/queries-icon.png",
-    label: "For all other Queries",
-    lines: ["+1 (888) 660-1234", "Monday to Friday (8:00 am to 6:00 pm)"],
-  },
+  // {
+  //   icon: "/images/contactus-page-images/queries-icon.png",
+  //   label: "For all other Queries",
+  //   lines: ["+1 (888) 660-1234", "Monday to Friday (8:00 am to 6:00 pm)"],
+  // },
   {
     icon: "/images/contactus-page-images/location-icon.png",
     label: "Location",
@@ -29,27 +29,27 @@ const CONTACT_CARDS = [
   },
   {
     icon: "/images/contactus-page-images/mail-icon.png",
-    label: "Write to us",
+    label: "E-Mail us",
     lines: ["info@aoapark.com"],
   },
-  {
-    icon: "/images/contactus-page-images/partnership-icon.png",
-    label: "Partner With AOAP",
-    lines: [
-      "Interested in a potential partnership?",
-      "Click here to Fill the Details",
-    ],
-  },
-  {
-    icon: "/images/contactus-page-images/collab-icon.png",
-    label: "For Collaboration",
-    lines: ["collaboration@aoappark.com"],
-  },
-  {
-    icon: "/images/contactus-page-images/livechat-icon.png",
-    label: "Live Chat",
-    lines: ["WhatsApp/Snapchat"],
-  },
+  // {
+  //   icon: "/images/contactus-page-images/partnership-icon.png",
+  //   label: "Partner With AOAP",
+  //   lines: [
+  //     "Interested in a potential partnership?",
+  //     "Click here to Fill the Details",
+  //   ],
+  // },
+  // {
+  //   icon: "/images/contactus-page-images/collab-icon.png",
+  //   label: "For Collaboration",
+  //   lines: ["collaboration@aoappark.com"],
+  // },
+  // {
+  //   icon: "/images/contactus-page-images/livechat-icon.png",
+  //   label: "Live Chat",
+  //   lines: ["WhatsApp/Snapchat"],
+  // },
 ];
 
 const formSchema = z.object({
@@ -185,7 +185,7 @@ export default function ContactMidSection() {
                 <input
                   {...register("firstName")}
                   className="h-[36px] border rounded-md px-2 text-sm"
-                  placeholder="Enter First Name"
+                  placeholder="First Name"
                 />
 
                 {errors.firstName && (
@@ -203,7 +203,7 @@ export default function ContactMidSection() {
                 <input
                   {...register("lastName")}
                   className="h-[36px] border rounded-md px-2 text-sm"
-                  placeholder="Enter Last Name"
+                  placeholder="Last Name"
                 />
 
                 {errors.lastName && (
@@ -225,7 +225,7 @@ export default function ContactMidSection() {
                   <input
                     {...register("phone")}
                     className="flex-1 px-2 text-sm"
-                    placeholder="Enter Phone Number"
+                    placeholder="Phone Number"
                   />
 
                   {errors.phone && (
@@ -244,7 +244,7 @@ export default function ContactMidSection() {
                 <input
                   {...register("email")}
                   className="h-[36px] border rounded-md px-2 text-sm"
-                  placeholder="Enter Email Address"
+                  placeholder="Email Address"
                 />
 
                 {errors.email && (
@@ -262,7 +262,7 @@ export default function ContactMidSection() {
                 <textarea
                   {...register("message")}
                   className="h-[90px] border rounded-md p-2 text-sm resize-none"
-                  placeholder="Enter your message"
+                  placeholder="Your message"
                 />
 
                 {errors.message && (

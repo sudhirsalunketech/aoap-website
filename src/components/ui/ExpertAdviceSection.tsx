@@ -1,6 +1,12 @@
 "use client";
 
 import { createExpertAdviceRequest } from "@/lib/api/expertAdvice";
+import {
+  EXPERIENCE_LEVEL_OPTIONS,
+  GROUP_SIZE_OPTIONS,
+  PRIORITY_OPTIONS,
+  TRIP_TYPE_OPTIONS,
+} from "@/lib/constants/expertAdviceOptions";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -10,6 +16,10 @@ import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 import styles from "./styles/ExpertAdviceSection.module.scss";
 import { WAIVER_URL } from "@/lib/constants/common";
 import smokeAnimation from "../../../public/icons/smoke.json";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import { z } from "zod";
 
 /* ====================== STATIC DATA ====================== */
 
@@ -40,6 +50,19 @@ const HELP_CARDS = [
   },
 ];
 
+/* ====================== ZOD SCHEMA ====================== */
+
+const expertAdviceSchema = z.object({
+  groupSize: z.string().min(1),
+  tripType: z.string().min(1),
+  experienceLevel: z.string().min(1),
+  priority: z.string().min(1),
+  name: z.string().min(1),
+  contact: z.string().min(1),
+});
+
+type ExpertAdviceFormValues = z.infer<typeof expertAdviceSchema>;
+
 /* ====================== MAIN COMPONENT ====================== */
 
 export default function ExpertAdviceSection() {
@@ -51,64 +74,68 @@ export default function ExpertAdviceSection() {
         ? params.locale[0]
         : params?.locale) || "en";
 
-  const [formData, setFormData] = useState({
-    groupSize: "",
-    tripType: "",
-    experienceLevel: "",
-    priority: "",
-    name: "",
-    contact: "",
-  });
-
-  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
-  const handleSubmit = async () => {
-    try {
-      setLoading(true);
-      setSuccess(false);
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<ExpertAdviceFormValues>({
+    resolver: zodResolver(expertAdviceSchema),
+    defaultValues: {
+      groupSize: "",
+      tripType: "",
+      experienceLevel: "",
+      priority: "",
+      name: "",
+      contact: "",
+    },
+  });
+  const onSubmit = (data: ExpertAdviceFormValues) => {
+    setSubmitError(false);
+    setSuccess(false);
 
-      await createExpertAdviceRequest({
-        groupSize: formData.groupSize,
-        tripType: formData.tripType,
-        sxsExperience: formData.experienceLevel, // ✅ FIX
-        priority: formData.priority,
-        name: formData.name,
-        contact: formData.contact,
+    return createExpertAdviceRequest({
+      groupSize: data.groupSize,
+      tripType: data.tripType,
+      sxsExperience: data.experienceLevel,
+      priority: data.priority,
+      name: data.name,
+      contact: data.contact,
+    })
+      .then(() => {
+        setSuccess(true);
+        reset();
+      })
+      .catch((err) => {
+        console.error(err);
+        setSubmitError(true);
       });
-
-      setSuccess(true);
-      setFormData({
-        groupSize: "",
-        tripType: "",
-        experienceLevel: "",
-        priority: "",
-        name: "",
-        contact: "",
-      });
-    } catch (err) {
-      console.error(err);
-      alert("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
   };
 
   return (
     <section>
       {/* ====================== TOP SECTION ====================== */}
       <div
-        className="relative overflow-hidden py-10 lg:py-30 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/call-to-action-bg.png')" }}
+        className="relative py-10 lg:py-30 bg-cover bg-center"
+        style={{
+          backgroundImage: "url('/images/call-to-action-bg.png')",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
+        }}
       >
         <div
-          className="relative w-[90%] mx-auto flex flex-col justify-center py-10 md:py-0 items-center md:h-[380px] bg-cover bg-center"
+          className="relative w-[90%] mx-auto flex flex-col justify-center py-8 items-center md:h-[348px] bg-cover bg-center"
           style={{ backgroundImage: "url('/images/image.png')" }}
         >
           <div className={styles.polkaDotPattern} />
 
-          <div className="relative z-10 mx-auto px-10 flex flex-col md:flex-row gap-10 items-center">
-            <div className="text-white w-full lg:w-2/3 flex flex-col">
+          <div className="relative md:mr-12 px-4 md:px-10 flex flex-col md:flex-row gap-10 items-center">
+            <div className="text-white w-full max-w-[537px] flex flex-col">
               <h2 className="text-3xl font-semibold mb-2 flex items-center gap-3">
                 <Image
                   src="/images/customer-support.gif"
@@ -125,121 +152,145 @@ export default function ExpertAdviceSection() {
               </p>
 
               {/* ====================== FORM ====================== */}
-              <div className="space-y-5 bg-[#82614D] p-5 rounded-md">
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                id="expert-advice-form"
+                className="space-y-5 bg-[#82614D] p-5 rounded-md"
+              >
                 <div className="flex gap-3 text-white text-sm flex-wrap">
                   <span>We are a group of</span>
-                  <SelectBox
-                    options={["2", "4", "6", "8", "10", "12+"]}
-                    minWidth="40px"
-                    value={formData.groupSize}
-                    onChange={(v) => setFormData({ ...formData, groupSize: v })}
+                  <Controller
+                    name="groupSize"
+                    control={control}
+                    render={({ field }) => (
+                      <SelectBox
+                        options={GROUP_SIZE_OPTIONS}
+                        minWidth="40px"
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
+                    )}
                   />
                   <span>people. This trip is more of a</span>
-                  <SelectBox
-                    options={[
-                      "Bro-cation",
-                      "Family Trip",
-                      "Bachelor/bachelorette Party",
-                      "Couples Gateway",
-                      "Other",
-                    ]}
-                    minWidth="120px"
-                    value={formData.tripType}
-                    onChange={(v) => setFormData({ ...formData, tripType: v })}
+                  <Controller
+                    name="tripType"
+                    control={control}
+                    render={({ field }) => (
+                      <SelectBox
+                        options={TRIP_TYPE_OPTIONS}
+                        minWidth="120px"
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
+                    )}
                   />
                 </div>
 
                 <div className="flex gap-3 text-white text-sm flex-wrap">
                   <span>When it comes to Side-by-Sides (SxS), we&apos;re</span>
-                  <SelectBox
-                    options={["Newbies", "Intermediate", "Pros"]}
-                    minWidth="100px"
-                    value={formData.experienceLevel}
-                    onChange={(v) =>
-                      setFormData({
-                        ...formData,
-                        experienceLevel: v,
-                      })
-                    }
+                  <Controller
+                    name="experienceLevel"
+                    control={control}
+                    render={({ field }) => (
+                      <SelectBox
+                        options={EXPERIENCE_LEVEL_OPTIONS}
+                        minWidth="100px"
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
+                    )}
                   />
                 </div>
 
                 <div className="flex gap-3 text-white text-sm flex-wrap">
                   <span>What matters most to us is</span>
-                  <SelectBox
-                    options={["Safety", "Thrill", "Comfort"]}
-                    minWidth="100px"
-                    value={formData.priority}
-                    onChange={(v) => setFormData({ ...formData, priority: v })}
+                  <Controller
+                    name="priority"
+                    control={control}
+                    render={({ field }) => (
+                      <SelectBox
+                        options={PRIORITY_OPTIONS}
+                        minWidth="100px"
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
+                    )}
                   />
                 </div>
 
                 <div className="flex gap-3 text-white text-sm flex-wrap">
                   <span>My name is</span>
-                  <input
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        name: e.target.value,
-                      })
-                    }
-                    className="bg-transparent border-b border-white outline-none min-w-[130px]"
+                  <Controller
+                    name="name"
+                    control={control}
+                    render={({ field }) => (
+                      <input
+                        {...field}
+                        className="bg-transparent border-b border-white outline-none min-w-[130px]"
+                      />
+                    )}
                   />
                   <span>You can reach</span>
-                  <input
-                    value={formData.contact}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        contact: e.target.value,
-                      })
-                    }
-                    className="bg-transparent border-b border-white outline-none min-w-[120px]"
+                  <Controller
+                    name="contact"
+                    control={control}
+                    render={({ field }) => (
+                      <input
+                        {...field}
+                        className="bg-transparent border-b border-white outline-none min-w-[120px]"
+                      />
+                    )}
                   />
                 </div>
-              </div>
 
-              {/* ====================== CTA ====================== */}
-              <div className="flex items-center gap-3 mt-8">
-                <button onClick={handleSubmit} disabled={loading}>
+                {/* Validation Error */}
+                {Object.keys(errors).length > 0 && (
+                  <p className="text-red-200 text-sm">
+                    Please fill in all the required fields.
+                  </p>
+                )}
+
+                {/* API Error */}
+                {submitError && (
+                  <p className="text-red-200 text-sm">
+                    ❌ Something went wrong. Please try again.
+                  </p>
+                )}
+              </form>
+
+              {/* CTA */}
+              <div className="flex items-center gap-3 mt-4">
+                <button
+                  type="submit"
+                  form="expert-advice-form"
+                  disabled={isSubmitting}
+                >
                   <CTAButton
-                    text={loading ? "Submitting..." : "Get in Touch"}
+                    text={isSubmitting ? "Submitting..." : "Get in Touch"}
                     isMobile={false}
                     bgColor="#FFFFFF"
                     textColor="#000000"
-                    iconBackgroundColor="transparent"
-                    iconWrapperClassName="border border-[var(--brand-orange)]"
                   />
                 </button>
 
-                {/* <p className="text-white text-sm">We will call you!</p> */}
-                <div className="relative group">
-                  <p
-                    className={`text-sm flex items-center gap-2 transition-colors ${
-                      success ? "text-green-300" : "text-white"
-                    }`}
-                  >
-                    {success && <span>✔</span>}
-                    We will call you!
-                  </p>
-
-                  {success && (
-                    <div className="absolute left-0 -bottom-8 opacity-0 group-hover:opacity-100 transition bg-black text-white text-xs px-3 py-1 rounded-md whitespace-nowrap">
-                      Your request has been received by our team
-                    </div>
-                  )}
-                </div>
+                <p
+                  className={`text-sm ${
+                    success ? "text-green-300" : "text-white"
+                  }`}
+                >
+                  {success && "✔ "}We will call you!
+                </p>
               </div>
             </div>
 
-            <Image
-              src="/images/call-to-action.png"
-              alt=""
-              width={400}
-              height={900}
-              className="rounded-lg"
-            />
+            <div className="relative h-[280px] md:h-[405px] w-[260px] md:w-[397px]">
+              <Image
+                src="/images/call-to-action.png"
+                alt=""
+                fill
+                className="object-cover rounded-lg"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -267,7 +318,7 @@ export default function ExpertAdviceSection() {
   );
 }
 
-/* ====================== CUSTOM SELECT ====================== */
+/* ====================== SELECT BOX ====================== */
 
 function SelectBox({
   options,
@@ -307,11 +358,7 @@ function SelectBox({
           strokeWidth="2"
           viewBox="0 0 24 24"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M19 9l-7 7-7-7"
-          />
+          <path d="M19 9l-7 7-7-7" />
         </svg>
       </div>
 
@@ -324,7 +371,7 @@ function SelectBox({
                 onChange(opt);
                 setOpen(false);
               }}
-              className="px-4 py-2 text-sm text-[#333] rounded-xl hover:bg-gray-100 cursor-pointer"
+              className="px-4 py-2 text-sm text-[#333] hover:bg-gray-100 cursor-pointer"
             >
               {opt}
             </div>
@@ -356,17 +403,17 @@ function HelpCard({
         <Image src={icon} alt="" width={32} height={32} />
       </div>
 
-      <h4 className="text-md text-[#2D3F33] mb-4">{title}</h4>
+      <h4 className="text-md text-[#2D3F33] mb-4 mt-4">{title}</h4>
 
       <Link
         href={href.startsWith("http") ? href : `/${locale}${href}`}
-        className="text-[#2D3F33] font-bold text-sm"
+        className="text-[#2D3F33] font-bold text-sm underline"
         {...(href.startsWith("http") && {
           target: "_blank",
           rel: "noopener noreferrer",
         })}
       >
-        <span className="underline underline-offset-2">{linkText}</span>
+        {linkText}
       </Link>
     </div>
   );
