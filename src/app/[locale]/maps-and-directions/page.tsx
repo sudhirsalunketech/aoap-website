@@ -17,8 +17,8 @@ const pins: Pin[] = [
   {
     label: "Go Carts",
     category: "Go Carts",
-    left: "24%",
-    top: "12%",
+    left: "26%",
+    top: "17%",
     slug: "go-carts",
     image: "/images/dropdown-section-images/stay/dry-cabin.png",
   },
@@ -33,16 +33,16 @@ const pins: Pin[] = [
   {
     label: "RC Track",
     category: "RC Track",
-    left: "32%",
-    top: "46%",
+    left: "35%",
+    top: "50%",
     slug: "rc-track",
     image: "/images/invest-with-us-images/custom-rc-tracks.png",
   },
   {
     label: "Short Course",
     category: "Short Course",
-    left: "42%",
-    top: "30%",
+    left: "50%",
+    top: "40%",
     slug: "short-course",
     image: "/images/invest-with-us-images/all-race-tracks.png",
   },
@@ -50,31 +50,31 @@ const pins: Pin[] = [
     label: "Pool Complex",
     category: "Pool Complex",
     left: "29%",
-    top: "58%",
+    top: "61%",
     slug: "pool-complex",
     image: "/images/amenities/resort-pool.png",
   },
   {
     label: "Cabin Area",
     category: "Cabin Area",
-    left: "22%",
-    top: "60%",
+    left: "17%",
+    top: "70%",
     slug: "cabin-area",
     image: "/images/dropdown-section-images/stay/dry-cabin.png",
   },
   {
     label: "Figure 8 Course",
     category: "Figure 8 Course",
-    left: "44%",
-    top: "56%",
+    left: "38%",
+    top: "70%",
     slug: "figure-8-course",
     image: "/images/invest-with-us-images/all-race-tracks.png",
   },
   {
     label: "Orion’s Belt",
     category: "Orion’s Belt",
-    left: "50%",
-    top: "40%",
+    left: "58%",
+    top: "64%",
     slug: "orions-belt",
     image: "/images/career-page-images/off-road-racing-buggy.png",
   },
@@ -82,15 +82,15 @@ const pins: Pin[] = [
     label: "Boulder Alley",
     category: "Boulder Alley",
     left: "70%",
-    top: "38%",
+    top: "75%",
     slug: "boulder-alley",
     image: "/images/invest-with-us-images/drag-strip.png",
   },
   {
     label: "Drag Strip",
     category: "Drag Strip",
-    left: "58%",
-    top: "64%",
+    left: "65%",
+    top: "88%",
     slug: "drag-strip",
     image: "/images/invest-with-us-images/drag-strip.png",
   },
@@ -98,15 +98,15 @@ const pins: Pin[] = [
     label: "Pavilion",
     category: "Pavilion",
     left: "30%",
-    top: "70%",
+    top: "78%",
     slug: "pavilion",
     image: "/images/invest-with-us-images/pavillion-and-garden.png",
   },
   {
     label: "The Lodge",
     category: "The Lodge",
-    left: "24%",
-    top: "73%",
+    left: "20%",
+    top: "85%",
     slug: "lodge",
     image: "/images/invest-with-us-images/lodge-restaurant.png",
   },
@@ -114,15 +114,15 @@ const pins: Pin[] = [
     label: "The Lake House",
     category: "The Lake House",
     left: "82%",
-    top: "58%",
+    top: "80%",
     slug: "lake-house",
     image: "/images/invest-with-us-images/creeks-and-springs.png",
   },
   {
     label: "Entrance",
     category: "Entrance",
-    left: "8%",
-    top: "90%",
+    left: "5%",
+    top: "95%",
     slug: "entrance",
     image: "/images/map/entrance.jpg",
   },
@@ -218,21 +218,22 @@ function FAQSection({ id, faqs }: { id: string; faqs: FAQ[] }) {
   );
 }
 const CATEGORY_COLORS: Record<string, string> = {
-  "Go Carts": "#F97316", // orange
-  Trails: "#22C55E", // green
-  "RC Track": "#EF4444", // red
-  "Short Course": "#EAB308", // yellow
-  "Pool Complex": "#3B82F6", // blue
-  "Cabin Area": "#8B5CF6", // purple
-  "Figure 8 Course": "#F43F5E",
-  "Orion’s Belt": "#EC4899",
-  "Boulder Alley": "#F59E0B",
-  "Drag Strip": "#DC2626",
-  Pavilion: "#0EA5E9",
-  "The Lodge": "#A16207",
-  "The Lake House": "#0284C7",
-  Entrance: "#16A34A",
+  "Go Carts": "#2F4FA8",
+  Trails: "#6B8E4E",
+  "RC Track": "#B23A2E",
+  "Short Course": "#000000",
+  "Pool Complex": "#2E86C1",
+  "Cabin Area": "#F1C40F",
+  "Figure 8 Course": "#000000",
+  "Orion’s Belt": "#000000",
+  "Boulder Alley": "#000000",
+  "Drag Strip": "#000000",
+  Pavilion: "#5B3FA3",
+  "The Lodge": "#C0392B",
+  "The Lake House": "#6BB7E8",
+  Entrance: "#2E7D32",
 };
+
 export default function MapsPage() {
   const [activePin, setActivePin] = useState<Pin | null>(null);
   const [activeFilter, setActiveFilter] = useState<string>("All");
@@ -370,10 +371,10 @@ export default function MapsPage() {
 
                   {/* Background Map */}
                   <Image
-                    src="/images/maps-and-directions-images/Final-map.png"
+                    src="/images/maps-and-directions-images/final-map.png"
                     alt="AOAP Resort Map"
                     fill
-                    className="object-cover"
+                    className="object"
                     priority
                   />
 

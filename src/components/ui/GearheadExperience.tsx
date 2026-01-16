@@ -31,7 +31,7 @@ const FEATURES: Feature[] = [
   {
     title: "Custom Cabins",
     desc: "Relax and recharge in comfort while staying close to all the adventure with all the amenities.",
-    imageUrl: "/images/gearhead-section-images/accordion-2.png",
+    imageUrl: "/images/map/cabins.png",
     icon: (
       <Image
         src="/images/svg/camping-tent-1.svg"
@@ -44,7 +44,7 @@ const FEATURES: Feature[] = [
   {
     title: "An Adventure of Your Choice",
     desc: "From adrenaline-packed thrills to scenic explorations we’ve got this and more.",
-    imageUrl: "/images/gearhead-section-images/accordion-3.png",
+    imageUrl: "images/invest-with-us-images/all-race-tracks.png",
     icon: (
       <Image
         src="/images/svg/beach-cabana-1.svg"
@@ -57,10 +57,10 @@ const FEATURES: Feature[] = [
   {
     title: "Activities",
     desc: "Access a wide range of included activities designed for fun, exploration, and all energy levels.",
-    imageUrl: "/images/gearhead-section-images/accordion-4.png",
+    imageUrl: "/images/activities/mountain-biking.png",
     icon: (
       <Image
-        src="/images/svg/track-1.svg"
+        src="/images/gearhead-section-images/mountain-bike.png"
         alt="Activities"
         width={24}
         height={24}
@@ -73,7 +73,8 @@ const FEATURES: Feature[] = [
     imageUrl: "/images/gearhead-section-images/accordion-5.png",
     icon: (
       <Image
-        src="/images/svg/charcuterie-1.svg"
+        src="/images/gearhead-section-images/mountain-bike.png"
+        // src="/images/svg/charcuterie-1.svg"
         alt="Amenities"
         width={24}
         height={24}
@@ -86,7 +87,7 @@ const FEATURES: Feature[] = [
     imageUrl: "/images/gearhead-section-images/accordion-6.png",
     icon: (
       <Image
-        src="/images/svg/Mask-group.svg"
+        src="/images/gearhead-section-images/add-ons.png"
         alt="Add ons"
         width={20}
         height={20}
@@ -96,10 +97,11 @@ const FEATURES: Feature[] = [
   {
     title: "Speakeasy",
     desc: "A VIP lounge offering premium cigars and top-shelf drinks in an elegant, private setting.",
-    imageUrl: "/images/gearhead-section-images/accordion-7.png",
+    imageUrl: "/images/svg/cigar-1.svg",
+
     icon: (
       <Image
-        src="/images/svg/cigar-1.svg"
+        src="/images/svg/Mask-group.svg"
         alt="Speakeasy"
         width={24}
         height={24}
@@ -109,10 +111,11 @@ const FEATURES: Feature[] = [
   {
     title: "Pool Complex",
     desc: "Relax and recharge at our scenic pool complex, perfect for mid-day breaks and sunsets.",
-    imageUrl: "/images/gearhead-section-images/accordion-8.png",
+    imageUrl: "/images/amenities/resort-pool.png",
+
     icon: (
       <Image
-        src="/images/svg/merchandising-1.svg"
+        src="/images/gearhead-section-images/pool-complex.png"
         alt="Pool"
         width={24}
         height={24}
