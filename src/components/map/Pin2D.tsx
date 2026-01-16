@@ -126,27 +126,6 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
         }}
       >
         <div style={{ position: "relative", width: 0, height: 0 }}>
-          {hover && label && (
-            <div
-              style={{
-                position: "absolute",
-                bottom: "95px",
-                left: "50%",
-                transform: "translateX(-50%)",
-                background: "white",
-                color: "black",
-                padding: "4px 10px",
-                fontSize: "12px",
-                borderRadius: "6px",
-                whiteSpace: "nowrap",
-                fontWeight: "bold",
-                zIndex: 999,
-              }}
-            >
-              {label}
-            </div>
-          )}
-
           {/* ZOOM CIRCLE */}
           <div
             className="w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16"
@@ -166,18 +145,42 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
             <canvas ref={canvasRef} style={{ width: "100%", height: "100%" }} />
           </div>
 
-          {/* LINE */}
+          {/* LINE - always visible, extends to label */}
           <div
-            className="top-[-23px] lg:top-[-1px] h-7 md:h-10 lg:h-12"
             style={{
               position: "absolute",
+              top: "-23px",
               left: "50%",
               transform: "translateX(-50%)",
               width: 2,
+              height: "40px",
               background: "white",
               zIndex: 5,
             }}
           />
+
+          {/* LABEL - always visible */}
+          {label && (
+            <div
+              style={{
+                position: "absolute",
+                top: "10px",
+                left: "50%",
+                transform: "translateX(-50%)",
+                background: "black",
+                color: "white",
+                padding: "0px 4px",
+                fontSize: "9px",
+                borderRadius: "8px",
+                whiteSpace: "nowrap",
+                textTransform: "uppercase",
+                zIndex: 999,
+                boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+              }}
+            >
+              {label}
+            </div>
+          )}
         </div>
       </div>
 
@@ -197,28 +200,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
             padding: "20px",
           }}
         >
-          {/* ❌ CLOSE */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              allSpotsOpen = false; // ✅ KEY FIX
-              setModalOpen(false);
-            }}
-            style={{
-              position: "absolute",
-              top: "20px",
-              right: "13px",
-              background: "white",
-              borderRadius: "6px",
-              fontWeight: "bold",
-              fontSize: "14px",
-              padding: "0px 6px",
-            }}
-          >
-            ✕
-          </button>
-
-          <div style={{ position: "relative" }}>
+          <div style={{ position: "relative", display: "inline-block" }}>
             <button
               onClick={prev}
               style={{
@@ -230,21 +212,65 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
                 color: "white",
                 background: "transparent",
                 border: "none",
+                cursor: "pointer",
+                zIndex: 5,
               }}
             >
               ‹
             </button>
 
-            <img
-              src={globalSlides[index].src}
-              className="!max-h-[130px] sm:!max-h-[50vh]"
-              style={{
-                width: "56vw",
-                maxHeight: "50vh",
-                objectFit: "contain",
-                borderRadius: "8px",
-              }}
-            />
+            <div style={{ position: "relative", display: "inline-block" }}>
+              {/* ❌ CLOSE - positioned at top right corner of image */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  allSpotsOpen = false; // ✅ KEY FIX
+                  setModalOpen(false);
+                }}
+                style={{
+                  position: "absolute",
+                  top: "4px",
+                  right: "4px",
+                  background: "rgba(0,0,0,0.7)",
+                  color: "white",
+                  borderRadius: "50%",
+                  width: "28px",
+                  height: "28px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: "bold",
+                  fontSize: "16px",
+                  border: "2px solid white",
+                  cursor: "pointer",
+                  zIndex: 20,
+                  transition: "background 0.2s ease, transform 0.2s ease",
+                  boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "rgba(0,0,0,0.9)";
+                  e.currentTarget.style.transform = "scale(1.1)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "rgba(0,0,0,0.7)";
+                  e.currentTarget.style.transform = "scale(1)";
+                }}
+              >
+                ✕
+              </button>
+
+              <img
+                src={globalSlides[index].src}
+                className="!max-h-[130px] sm:!max-h-[50vh]"
+                style={{
+                  width: "56vw",
+                  maxHeight: "50vh",
+                  objectFit: "contain",
+                  borderRadius: "8px",
+                  display: "block",
+                }}
+              />
+            </div>
 
             <button
               onClick={next}

@@ -16,64 +16,76 @@ export default function Panorama2D() {
 
   const pins: Pin[] = [
     {
-      label: "ENTRANCE",
-      left: "9%",
-      top: "34%",
+      label: "entrance",
+      left: "73%",
+      top: "87%",
       images: ["/images/map/entrance.jpg"],
     },
     {
-      label: "COMMON AREA",
-      left: "20%",
-      top: "32%",
+      label: "LODGE",
+      left: "44%",
+      top: "64%",
       images: ["/images/map/common-area.jpg"],
     },
     {
-      label: "PAVILION",
-      left: "30%",
-      top: "41%",
-      images: ["/images/map/pavilion.jpg"],
+      label: "GO CARTS",
+      left: "15%",
+      top: "25%",
+      images: ["/images/activities/go-karts.png"],
     },
     {
       label: "CABINS",
-      left: "35%",
-      top: "28%",
+      left: "27%",
+      top: "39%",
       images: ["/images/map/cabins.png"],
     },
     {
+      label: "RC TRACK",
+      left: "35%",
+      top: "27%",
+      images: ["/images/map/rc-track.png"],
+    },
+    {
       label: "POOL",
-      left: "40%",
-      top: "36%",
+      left: "45%",
+      top: "35%",
       images: ["/images/map/pool.jpg"],
     },
     {
+      label: "SHORT COURSE",
+      left: "44%",
+      top: "22%",
+      images: ["/images/map/track.png"],
+    },
+    {
+      label: "PAVILION",
+      left: "50%",
+      top: "42%",
+      images: ["/images/map/pavilion.jpg"],
+    },
+    {
+      label: "FIGURE 8 COURSE",
+      left: "55%",
+      top: "30%",
+      images: ["/images/map/figure-8-course.png"],
+    },
+    {
+      label: "ORION'S BELT",
+      left: "64%",
+      top: "23%",
+      images: ["/images/map/orions-belt.png"],
+    },
+    {
+      label: "DRAG STRIP",
+      left: "80%",
+      top: "20%",
+      images: ["/images/map/drag-strip.png"],
+    },
+    {
       label: "TRAILS",
-      left: "50%",
-      top: "28%",
+      left: "80%",
+      top: "36%",
       images: ["/images/map/trails.jpg"],
-    },
-    {
-      label: "Figure 8 Course",
-      left: "50%",
-      top: "45%",
-      images: ["/images/map/track.png"],
-    },
-    {
-      label: "Short Course",
-      left: "65%",
-      top: "38%",
-      images: ["/images/map/track.png"],
-    },
-    {
-      label: "Dante’s Oval",
-      left: "62%",
-      top: "55%",
-      images: ["/images/map/track.png"],
-    },
-    {
-      label: "boulder alley",
-      left: "83%",
-      top: "75%",
-      images: ["/images/map/track.png"],
     },
   ];
 
@@ -87,9 +99,10 @@ export default function Panorama2D() {
   }, []);
 
   return (
-    <section>
-      <h3 className="text-center">Explore our Park!</h3>
-
+    <section className="relative">
+      <h3 className="text-center z-10 absolute top-10 left-1/2 -translate-x-1/2">
+        Explore our Park!
+      </h3>
       {/* 🔴 FIX HERE: overflow-visible */}
       <div className="mt-8 relative w-full flex justify-center overflow-visible">
         <div
@@ -100,13 +113,12 @@ export default function Panorama2D() {
           }}
           className="relative lg:w-[100%]"
         >
-          {/* IMAGE stays contain */}
           <Image
-            src="/images/map/panoroma-img.jpg"
+            src="/images/map/park-map.jpg"
             width={2000}
             height={900}
             alt="AOA Park Map 3D Walkthrough"
-            className="w-full h-[400px] md:h-auto pointer-events-none object-contain"
+            className="w-full h-[400px] md:h-auto pointer-events-none object-contain relative"
           />
 
           {/* PINS */}

@@ -116,10 +116,10 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <Mail className="w-5 h-5" />
               <a
-                href="mailto:Info@aoapark.com"
+                href="mailto:reservations@aoapark.com"
                 className="text-[11px] leading-tight opacity-90 hover:underline"
               >
-                Info@aoapark.com
+                reservations@aoapark.com
               </a>
             </div>
 
@@ -210,12 +210,18 @@ export default function Footer() {
 
             {/* Email */}
             <div className="hidden lg:flex items-center gap-3">
-              <Mail className="w-5 h-5" />
+              {/* <Mail className="w-5 h-5" /> */}
+              <Image
+                src="/icons/email.svg"
+                alt="Email"
+                width={20}
+                height={20}
+              />
               <a
-                href="mailto:Info@aoapark.com"
+                href="mailto:reservations@aoapark.com"
                 className="text-[11px] leading-tight opacity-90 hover:underline"
               >
-                Info@aoapark.com
+                reservations@aoapark.com
               </a>
             </div>
 
