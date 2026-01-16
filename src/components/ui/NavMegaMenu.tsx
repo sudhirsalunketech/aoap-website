@@ -267,13 +267,15 @@ export default function NavMegaMenu({
                               sizes="300px"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                            <div className="absolute bottom-[-29px] left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
-                              <span className="text-center text-sm font-medium text-white mb-1">
+                            <div className="absolute bottom-[-10px] left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
+                              <span
+                                className={`text-center mb-1 ${styles.cardTitle}`}
+                              >
                                 {card.title}
                               </span>
-                              <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                              <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center overflow-hidden">
                                 <svg
-                                  className="w-4 h-4 text-white"
+                                  className={`w-4 h-4 text-white ${styles.cardArrowIcon}`}
                                   fill="none"
                                   stroke="currentColor"
                                   viewBox="0 0 24 24"
@@ -293,28 +295,20 @@ export default function NavMegaMenu({
 
                       {/* FAQ / simple list column: use full height and remove vertical inner gaps */}
                       {simpleList && (
-                        <div className="flex flex-col rounded-3xl px-6 py-0 min-w-[200px] h-full">
+                        <div className="flex flex-col rounded-3xl px-6 py-0 min-w-[250px] h-full">
                           <ul className="flex-1 overflow-auto">
                             {simpleList.map((item, index) => (
                               <li key={item.label || index}>
                                 <Link
                                   href={item.href ?? "#"}
-                                  className="flex items-center justify-between py-3 pr-8 px-3 text-sm font-medium transition-all duration-200 border-b border-[#E5E5E5] text-gray-900 hover:bg-[#F5A039] hover:text-white hover:border-transparent hover:rounded-lg group/simple"
+                                  className={styles.simpleListLink}
                                 >
                                   <span>{item.label}</span>
-                                  <svg
-                                    className="w-4 h-4 shrink-0 text-gray-400 transition-colors group-hover/simple:text-white"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
+                                  <span
+                                    className={`material-symbols-outlined ${styles.simpleListIcon}`}
                                   >
-                                    <path
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth={2}
-                                      d="M9 5l7 7-7 7"
-                                    />
-                                  </svg>
+                                    chevron_forward
+                                  </span>
                                 </Link>
                               </li>
                             ))}
@@ -325,7 +319,7 @@ export default function NavMegaMenu({
                   )}
 
                   {/* Links + contact column: made h-full and removed extra vertical padding */}
-                  <div className="flex flex-col justify-between  border-bottom-right-radius-3xl bg-[#F1EDE6] p-8 h-full">
+                  <div className="flex flex-col rounded-br-3xl bg-[#F1EDE6] p-8 h-full">
                     {linksColumn && (
                       <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
                         {linksColumn.map((item) => (
@@ -340,18 +334,18 @@ export default function NavMegaMenu({
 
                     {/* Divider line */}
                     {linksColumn && contact && (
-                      <div className="w-full h-px bg-gray-300 mt-8 mb-12"></div>
+                      <div className="w-full h-px bg-gray-300 mt-8"></div>
                     )}
 
                     {contact && (
-                      <div className="mt-auto space-y-3 text-sm text-gray-600 py-4">
+                      <div className="text-sm text-gray-600 pt-10">
                         <span className="inline-flex items-center justify-center">
                           <Image
                             src="/icons/customer-support.gif"
                             alt="Customer Support"
                             width={80}
                             height={80}
-                            className="h-24 w-24"
+                            className="h-16 w-16"
                             unoptimized
                           />
                         </span>

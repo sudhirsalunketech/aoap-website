@@ -2,6 +2,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import { startTransition, useMemo, useState } from "react";
 
+import styles from "./styles/BookingAvailabilityWidget.module.scss";
 import GuestSelector from "@/components/common/GuestSelector";
 import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
@@ -69,7 +70,7 @@ export default function BookingAvailabilityWidget({ isMobile }: Props) {
 
       <BookingCalendar isMobile={isMobile} onDateRangeChange={setDateRange} />
 
-      {!isMobile && <div className="h-8 w-px bg-gray-300 mx-4" />}
+      {!isMobile && <div className={`h-12 w-px mx-4 ${styles.dividerColor}`} />}
 
       <GuestSelector
         adults={adults}
@@ -82,13 +83,15 @@ export default function BookingAvailabilityWidget({ isMobile }: Props) {
         <AddGuests guestCount={adults + children} />
       </GuestSelector>
 
-      <CTAButtonV2
-        text="Check Availability"
-        variant="dark"
-        disabled={adults + children + pets === 0}
-        iconSrc="/images/svg/arrow-forward-white.svg"
-        onClick={handleCheckAvailability}
-      />
+      <div className="ml-16">
+        <CTAButtonV2
+          text="Check Availability"
+          variant="dark"
+          disabled={adults + children + pets === 0}
+          iconSrc="/images/svg/arrow-forward-white.svg"
+          onClick={handleCheckAvailability}
+        />
+      </div>
     </>
   );
 }

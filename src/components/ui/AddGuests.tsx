@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import styles from "@/components/ui/styles/AddGuests.module.scss";
 
 interface AddGuestsProps extends React.HTMLAttributes<HTMLDivElement> {
   isMobile?: boolean;
@@ -16,14 +17,21 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
         : "Add Guests";
 
     return (
-      <div ref={ref} className="flex flex-col gap-1 cursor-pointer" {...props}>
+      <div
+        ref={ref}
+        className={`flex flex-col gap-1 cursor-pointer ${styles.container}`}
+        {...props}
+      >
         <div className="flex items-center gap-3 flex-shrink-0">
-          <Image
+          <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
+            group
+          </span>
+          {/* <Image
             src="/icons/add-guest.svg"
             width="18"
             height="18"
             alt="calendar"
-          />
+          /> */}
           <div className={`flex flex-col`}>
             <span className={`uppercase text-sm`}>No. of Guests</span>
           </div>
