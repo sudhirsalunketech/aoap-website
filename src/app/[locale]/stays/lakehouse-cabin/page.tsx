@@ -32,7 +32,6 @@ const lakeCabinData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "11:00",
-    cabinSize: "800 sqft.",
     occupancy: "Std. 2 | Max 2",
     bedType: "1 King",
   },

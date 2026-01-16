@@ -13,7 +13,7 @@ export interface HighlightItem {
 export interface StayDetailInfo {
   checkIn: string;
   checkOut: string;
-  cabinSize: string;
+  cabinSize?: string;
   occupancy: string;
   bedType: string;
 }
