@@ -62,7 +62,7 @@ export default function MainNavBar({
           heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
-          // ctaHref: "/placeholder",
+          ctaHref: "/en/stays",
         },
         cards: [
           {

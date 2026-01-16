@@ -1,6 +1,11 @@
 "use client";
 
 import { useMobile } from "@/hooks/useMobile";
+import {
+  CONTACT_INFO,
+  getEmailHref,
+  getPhoneHref,
+} from "@/lib/constants/contact";
 import { Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
@@ -116,10 +121,10 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <Mail className="w-5 h-5" />
               <a
-                href="mailto:Info@aoapark.com"
+                href={getEmailHref()}
                 className="text-[11px] leading-tight opacity-90 hover:underline"
               >
-                Info@aoapark.com
+                {CONTACT_INFO.email}
               </a>
             </div>
 
@@ -127,10 +132,10 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <Phone className="w-5 h-5" />
               <a
-                href="tel:+18886604620"
+                href={getPhoneHref()}
                 className="text-[11px] leading-tight opacity-90 hover:underline"
               >
-                +1 (888) 660-4620
+                {CONTACT_INFO.phone.display}
               </a>
             </div>
           </div>
@@ -199,23 +204,29 @@ export default function Footer() {
 
             {/* Address */}
             <a
-              href="https://maps.google.com/?q=42162 OK-127, Jay, OK 74346"
+              href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address.full)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[11px] leading-tight opacity-90 hover:underline"
             >
-              <div>42162 OK-127, Jay, OK</div>
-              <div>74346</div>
+              <div>{CONTACT_INFO.address.line1}</div>
+              <div>{CONTACT_INFO.address.line2}</div>
             </a>
 
             {/* Email */}
             <div className="hidden lg:flex items-center gap-3">
-              <Mail className="w-5 h-5" />
+              {/* <Mail className="w-5 h-5" /> */}
+              <Image
+                src="/icons/email.svg"
+                alt="Email"
+                width={20}
+                height={20}
+              />
               <a
-                href="mailto:Info@aoapark.com"
+                href={getEmailHref()}
                 className="text-[11px] leading-tight opacity-90 hover:underline"
               >
-                Info@aoapark.com
+                {CONTACT_INFO.email}
               </a>
             </div>
 
@@ -223,10 +234,10 @@ export default function Footer() {
             <div className="hidden lg:flex items-center gap-3 justify-end">
               <Phone className="w-5 h-5" />
               <a
-                href="tel:+18886604620"
+                href={getPhoneHref()}
                 className="text-[11px] leading-tight opacity-90 hover:underline"
               >
-                +1 (888) 660-4620
+                {CONTACT_INFO.phone.display}
               </a>
             </div>
           </div>

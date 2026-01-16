@@ -85,20 +85,20 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       <div className="divider-sidebar"></div>
 
       {/* Weather Information */}
-      <div className="text-center text-white">
+      {/* <div className="text-center text-white">
         <div className="text-sidebar">82°F</div>
         <div className="text-sidebar">Partial</div>
         <div className="text-sidebar">Clouds</div>
         <div className="mt-0">
           <WeatherIcon className={`mx-auto ${styles.icon}`} />
         </div>
-      </div>
+      </div> */}
 
       {/* Divider */}
-      <div className="divider-sidebar"></div>
+      {/* <div className="divider-sidebar"></div> */}
 
       {/* Main Navigation Items */}
-      <div className="flex text-[8px] flex-col items-center gap-3">
+      <div className="flex text-[8px] flex-col items-center gap-4">
         {/* <Link href="#" className={navItemClass}>
           <CalendarIcon />
           <span className="text-white">EVENTS &apos;25</span>
@@ -134,7 +134,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       <div className="divider-sidebar"></div>
 
       {/* Social Media Links */}
-      <div className="flex flex-col items-center space-y-3">
+      <div className="flex flex-col items-center space-y-5">
         {/* Facebook */}
         <a
           href="https://www.facebook.com/americasoutdooradventurepark/"
