@@ -1,17 +1,17 @@
 "use client";
 
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
-import React, { useState } from "react";
-import Image from "next/image";
 import MediaCarousel from "@/components/amenities/mediaCarousel";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import CTAButton from "@/components/ui/CTAButton";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
-import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
-import CTAButton from "@/components/ui/CTAButton";
-import smokeAnimation from "../../../public/icons/smoke.json";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
+import Image from "next/image";
+import React, { useState } from "react";
+import smokeAnimation from "../../../public/icons/smoke.json";
 
 interface StayDetailPageProps {
   data: StayDetailData;
@@ -110,68 +110,58 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                 )}
 
                 {data.description && (
-                  <>
-                    {Array.isArray(data.description) ? (
-                      <div className="flex flex-col gap-2">
-                        {data.description.length > 1 ? (
-                          <>
-                            <p className="text-black/70 text-xs leading-relaxed">
-                              {data.description[0]}
-                            </p>
-                            {isDescriptionExpanded ? (
-                              <>
-                                {data.description
-                                  .slice(1)
-                                  .map((paragraph, index) => (
-                                    <p
-                                      key={index + 1}
-                                      className="text-black/70 text-xs leading-relaxed"
-                                    >
-                                      {paragraph}
-                                    </p>
-                                  ))}
-                                <button
-                                  onClick={() =>
-                                    setIsDescriptionExpanded(false)
-                                  }
-                                  className="text-left !text-[var(--brand-orange)] !text-[10px] font-medium mt-1 hover:opacity-80 transition-opacity cursor-pointer"
+                  <div className="flex flex-col gap-2">
+                    {(() => {
+                      // 1. Normalize: Force into an array of paragraphs
+                      const paragraphs = Array.isArray(data.description)
+                        ? data.description
+                        : data.description.split(/\n+/).filter(Boolean);
+
+                      const hasMore =
+                        paragraphs.length > 1 || paragraphs[0].length > 150;
+
+                      return (
+                        <div className="flex flex-col gap-2">
+                          {isDescriptionExpanded ? (
+                            <>
+                              {/* Expanded State: Show all paragraphs in full */}
+                              {paragraphs.map((p, i) => (
+                                <p
+                                  key={i}
+                                  className="text-black/70 text-xs leading-relaxed"
                                 >
-                                  READ LESS
-                                </button>
-                              </>
-                            ) : (
-                              <>
-                                <p className="text-black/70 text-xs leading-relaxed">
-                                  {data.description[1].length > 150
-                                    ? `${data.description[1].substring(0, 150)}...`
-                                    : data.description[1]}
+                                  {p}
                                 </p>
-                                <button
-                                  onClick={() => setIsDescriptionExpanded(true)}
-                                  className="text-left !text-[var(--brand-orange)] !text-[10px] font-medium hover:opacity-80 transition-opacity cursor-pointer"
-                                >
-                                  READ MORE
-                                </button>
-                              </>
-                            )}
-                          </>
-                        ) : (
-                          data.description.map((paragraph, index) => (
-                            <p
-                              key={index}
-                              className="text-black/70 text-xs leading-relaxed"
+                              ))}
+                            </>
+                          ) : (
+                            <>
+                              {/* Collapsed State: Show only first paragraph (truncated if needed) */}
+                              <p className="text-black/70 text-xs leading-relaxed">
+                                {paragraphs[0].length > 150
+                                  ? `${paragraphs[0].substring(0, 300)}...`
+                                  : paragraphs[0]}
+                              </p>
+                            </>
+                          )}
+
+                          {/* Toggle Button: Only show if there's more to read */}
+                          {hasMore && (
+                            <button
+                              onClick={() =>
+                                setIsDescriptionExpanded(!isDescriptionExpanded)
+                              }
+                              className="text-left !text-[var(--brand-orange)] !text-[10px] font-bold uppercase cursor-pointer hover:opacity-80 transition-opacity"
                             >
-                              {paragraph}
-                            </p>
-                          ))
-                        )}
-                      </div>
-                    ) : (
-                      <p className="text-black/70 text-xs leading-relaxed">
-                        {data.description}
-                      </p>
-                    )}
-                  </>
+                              {isDescriptionExpanded
+                                ? "READ LESS"
+                                : "READ MORE"}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })()}
+                  </div>
                 )}
 
                 {data.highlights && data.highlights.length > 0 && (

@@ -37,7 +37,6 @@ const luxuryOneBedroomData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "12:00",
-    cabinSize: "800 sq.Ft.",
     occupancy: "Std. 2 | Maximum 4",
     bedType: "King Size",
   },
