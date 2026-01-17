@@ -21,7 +21,7 @@ const FEATURES: Feature[] = [
     imageUrl: "/images/gearhead-section-images/accordion-1.png",
     icon: (
       <Image
-        src="/images/svg/svg4089.svg"
+        src="/images/gearhead-section-images/food-icon.png"
         alt="Dining"
         width={24}
         height={24}
@@ -31,7 +31,7 @@ const FEATURES: Feature[] = [
   {
     title: "Custom Cabins",
     desc: "Relax and recharge in comfort while staying close to all the adventure with all the amenities.",
-    imageUrl: "/images/map/cabins.png",
+    imageUrl: "/images/gearhead-section-images/cabin-gearhead.png",
     icon: (
       <Image
         src="/images/svg/camping-tent-1.svg"
@@ -44,7 +44,7 @@ const FEATURES: Feature[] = [
   {
     title: "An Adventure of Your Choice",
     desc: "From adrenaline-packed thrills to scenic explorations we’ve got this and more.",
-    imageUrl: "images/invest-with-us-images/all-race-tracks.png",
+    imageUrl: "/images/gearhead-section-images/water-atv-gearhead.png",
     icon: (
       <Image
         src="/images/svg/beach-cabana-1.svg"
@@ -70,7 +70,7 @@ const FEATURES: Feature[] = [
   {
     title: "Amenities",
     desc: "Top-notch amenities in the resort make every moment feel effortless and comfortable.",
-    imageUrl: "/images/gearhead-section-images/accordion-5.png",
+    imageUrl: "/images/activities/custom-rc-track.png",
     icon: (
       <Image
         src="/images/gearhead-section-images/mountain-bike.png"
@@ -84,7 +84,7 @@ const FEATURES: Feature[] = [
   {
     title: "Add ons",
     desc: "Enhance your getaway with optional premium experiences and unforgettable upgrade opportunities.",
-    imageUrl: "/images/gearhead-section-images/accordion-6.png",
+    imageUrl: "/images/gearhead-section-images/drink-gearhead.png",
     icon: (
       <Image
         src="/images/gearhead-section-images/add-ons.png"
@@ -97,7 +97,7 @@ const FEATURES: Feature[] = [
   {
     title: "Speakeasy",
     desc: "A VIP lounge offering premium cigars and top-shelf drinks in an elegant, private setting.",
-    imageUrl: "/images/svg/cigar-1.svg",
+    imageUrl: "/images/activities/speakeasy.png",
 
     icon: (
       <Image
@@ -148,17 +148,21 @@ export default function GearheadExperience() {
   return (
     <div className="relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full">
       {/* background via CSS class to avoid inline styles */}
-      <div className="absolute inset-0 z-0 hero-bg" aria-hidden={true} />
+      <div className="absolute inset-0 z-0 hero-bg" aria-hidden />
+
+      {/* TOPO OVERLAY — FIGMA STYLE */}
+      <div className="absolute inset-0 z-[1] bg-[url('/images/topo-lines.png')] bg-repeat bg-[length:20px_auto] opacity-[0.12] pointer-events-none  mix-blend-overlay " />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
         <div className="text-center mb-4 flex flex-col items-center">
-          <h1 className="text-3xl lg:text-4xl font-bold text-white mb-3">
+          <h1 className="text-2xl lg:text-4xl font-bold text-white mb-3">
             The Ultimate All-Inclusive Adventure Getaway
           </h1>
-          <p className="text-sm text-white/90 max-w-2xl mx-auto">
+          <p className="text-[11px] text-white/90 max-w-[520px] mt-3 mx-auto text-center translate-x-[15px]">
             Hit the trails, splash in the water, unwind by the fire, and do it
-            all again tomorrow. AOAP is your go-to escape, whether it’s for a
-            day or a weekend.
+            all again tomorrow.
+            <br />
+            AOAP is your go-to escape, whether it’s for a day or a weekend.
           </p>
         </div>
 
@@ -236,8 +240,9 @@ export default function GearheadExperience() {
               </button>
 
               {/* Feature Section Heading - aligned to left edge of the card */}
-              <h2 className="text-white text-base font-semibold mb-4 text-center lg:text-left w-full self-center lg:self-start">
-                {"What's Included During"} <br className="hidden lg:block" />{" "}
+              <h2 className="text-white text-[18px] font-semibold leading-tight mb-6 text-center lg:text-left lg:pl-3">
+                What’s Included During
+                <br />
                 Your Stay:
               </h2>
 
@@ -270,12 +275,12 @@ export default function GearheadExperience() {
                         </div>
                         <div className="flex-1 text-left min-w-0">
                           <span
-                            className={`font-semibold text-[11px] ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
+                            className={`font-semibold text-[9px]  ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
                           >
                             {f.title}
                           </span>
                           <span
-                            className={`text-[11px] ml-1 leading-[9px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
+                            className={`text-[11px] ml-1 leading-[14px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
                           >
                             {f.desc}
                           </span>
@@ -294,9 +299,9 @@ export default function GearheadExperience() {
               <div className="mt-4 w-full flex lg:block">
                 <button
                   type="button"
-                  className="relative group cursor-pointer mx-auto lg:mx-0"
+                  className="relative group cursor-pointer mx-auto lg:mx-2"
                   aria-label="View Details"
-                  onClick={() => router.push("/en/activities")}
+                  onClick={() => router.push("/en/all-inclusive-experience")}
                 >
                   {/* Wooden Post */}
                   <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px] h-[60px]">
