@@ -109,7 +109,9 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
           </div>
         )}
 
-        <p className="mt-1 text-xs leading-relaxed">{description}</p>
+        <p className="mt-1 text-xs leading-relaxed md:line-clamp-3 lg:line-clamp-4">
+          {description}
+        </p>
 
         {!comingSoonImage && !hideSubtitleAndCTA && (
           <CTAButton text={cta} className="w-fit mt-2" isMobile={false} />

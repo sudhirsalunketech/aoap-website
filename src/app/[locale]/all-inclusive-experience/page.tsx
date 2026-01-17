@@ -260,7 +260,7 @@ const Page = () => {
             </div>
           </section>
           <section className="py-8 w-full flex flex-col gap-3 items-center text-center px-4 bg-background">
-            <h2 className="text-foreground text-4xl">
+            <h2 className="text-foreground text-2xl">
               <span className="text-[color:var(--brand-orange)]">
                 All-Inclusive
               </span>{" "}

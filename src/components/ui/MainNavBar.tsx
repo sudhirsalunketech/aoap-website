@@ -134,18 +134,18 @@ export default function MainNavBar({
           heading: "Adventure awaits at\nAOAP!",
           ctaLabel: "View all Activities",
           image: "/images/dropdown-section-images/stay/main-img.png",
-          ctaHref: "/en/activities",
+          ctaHref: "/en/all-inclusive-experience",
         },
         cards: [
           {
             title: "All Inclusive Adventures",
             image: "/images/itineraries/itinerary-2.png",
-            href: "/activities#all-inclusive-adventures",
+            href: "/all-inclusive-experience#all-inclusive-adventures",
           },
           {
             title: "All Inclusive Amenities",
             image: "/images/blog-details-images/swimming-pool.png",
-            href: "/activities#all-inclusive-amenities",
+            href: "/all-inclusive-experience#all-inclusive-amenities",
           },
           {
             title: "Food & Dining",
