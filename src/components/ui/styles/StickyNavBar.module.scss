@@ -1,3 +1,5 @@
+@use "@/styles/scss/variables" as *;
+
 .bookingWidget {
   border-radius: 40px;
   font-size: 9px;
@@ -8,6 +10,7 @@
   display: flex;
   gap: 30px;
   height: 56px;
+  background-color: $white;
 }
 
 .guestsLabel {

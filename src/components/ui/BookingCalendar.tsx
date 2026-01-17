@@ -4,7 +4,6 @@ import { addDays, format, startOfToday } from "date-fns";
 import React, { useEffect, useRef, useState } from "react";
 import { DateRange, DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
-import Image from "next/image";
 import styles from "./styles/BookingCalendar.module.scss";
 
 export type { DateRange };
@@ -127,14 +126,17 @@ const BookingCalendar = ({
         className="flex flex-col gap-1"
       >
         <div className="flex items-center gap-3 flex-shrink-0">
-          <Image
+          <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
+            calendar_month
+          </span>
+          {/* <Image
             src="/icons/calendar-month.svg"
-            width="16"
-            height="16"
+            width="12"
+            height="12"
             alt="calendar"
-          />
+          /> */}
           <div className={`flex flex-col`}>
-            <span className={`uppercase text-sm`}>
+            <span className={`${styles.nightsPlaceholderText}`}>
               {nights} {nights === 1 ? "night" : "nights"}
             </span>
           </div>

@@ -500,12 +500,12 @@ export default function MainNavBar({
               ? "fixed top-9 left-0 right-0 w-full"
               : "fixed top-0 left-0 right-0 w-full"
             : "relative"
-      } ${isHomepage && !isLightNav && !isDropdownActive ? "mt-9" : ""} ${styles.header} ${className}`}
+      } ${isHomepage && !isLightNav && !isDropdownActive ? "mt-9" : ""} ${styles.header} ${isScrolledPastGearhead ? styles.stickySlideDown : ""} ${className}`}
     >
       <div
         className={`transition-colors duration-200 ${
           isLightNav
-            ? "bg-white shadow-md text-[#1F1F1F]"
+            ? `shadow-md text-[#1F1F1F] ${styles.bgStickyHeader}`
             : "bg-transparent text-white"
         } relative`}
       >

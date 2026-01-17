@@ -1,5 +1,12 @@
+@use "@/styles/scss/variables" as *;
+
 .container {
   position: relative;
+
+  .bookingIcon {
+    color: $brand-black;
+    font-size: 2em;
+  }
 }
 
 .dateDisplay {
@@ -114,4 +121,14 @@
       mix-blend-mode: multiply;
     }
   }
+}
+
+.nightsPlaceholderText {
+  font-family: $font-poppins;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 16px; /* 133.333% */
+  text-transform: uppercase;
+  color: $brand-black;
 }
