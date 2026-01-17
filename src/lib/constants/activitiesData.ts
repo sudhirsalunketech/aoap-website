@@ -175,7 +175,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Make a Splash in Our Resort Pool!",
         description:
           "Take a refreshing dip or wade your way through our lazy river. Our resort pool complex is the perfect place to relax, recharge, and soak up the fun all day long.",
-        href: "/en/amenities/amenities-details/resort-pool",
+        href: "/en/activities/resort-pool",
       },
       {
         image: "/images/activities/cabanas.png",
@@ -183,7 +183,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Your Private Oasis Awaits",
         description:
           "Lounge in luxury on our cabanas, offering shaded comfort for the whole family. Perfect for unwinding poolside with privacy and style.",
-        href: "/en/amenities/amenities-details/exclusive-cabanas",
+        href: "/en/activities/exclusive-cabanas",
       },
       {
         image: "/images/activities/playground.png",
@@ -191,7 +191,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Endless Fun for Kids of All Ages",
         description:
           "Let the little ones run wild at the playground or cool off at the splash pad. It&apos;s the ultimate spot for water-filled fun!",
-        href: "/en/amenities/amenities-details/playground",
+        href: "/en/activities/playground",
       },
       {
         image: "/images/activities/custom-rc-track.png",
@@ -199,7 +199,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Big Fun in Miniature Size",
         description:
           "Take control on our CUSTOM RC TRACK, designed for all RC enthusiasts. Whether you&apos;re a hobbyist or a pro, experience fast-paced fun with twists, turns, and exciting challenges.",
-        href: "/en/amenities/amenities-details/rc-track",
+        href: "/en/activities/rc-track",
       },
       {
         image: "/images/activities/speakeasy.png",
@@ -207,7 +207,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Luxury, Comfort, and Relaxation",
         description:
           "Unwind in style at the Speakeasy/VIP LOUNGE. Enjoy premium cigars and top-shelf drinks in an elegant, private setting.",
-        href: "/en/amenities/amenities-details/cigar-and-vip-lounge",
+        href: "/en/activities/cigar-and-vip-lounge",
       },
       {
         image: "/images/activities/laundromat.png",

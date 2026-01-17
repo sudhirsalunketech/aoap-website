@@ -3,23 +3,23 @@ import { type StayCardData } from "../../components/stays/StayCard";
 export const stayCards: StayCardData[] = [
   {
     id: "1",
-    image: "/images/cabin-images/cabin-image-1.png",
+    image: "/images/cabin-images/cabin-image-4.png",
     imageAlt: "Luxury One Bedrooms",
     subtitle: "Cozy Comfort Meets Rustic Charm",
     title: "Luxury One Bedrooms",
-    guests: "6 to 8",
+    guests: "Std. 2 | Maximum 4",
     description:
       "Discover the perfect blend of relaxation and convenience in our Duplex Cabins. Ideal for families or groups, each unit offers a cozy retreat with all the essentials. Enjoy peaceful surroundings, comfortable accommodations, and a true home-away-from-home experience.",
     amenities: [
       {
-        imagePath: "/images/svg/bathtub.svg",
+        imagePath: "/icons/private-bathroom.svg",
         imageAlt: "Private Bathroom",
         label: "Private Bathroom",
       },
       {
-        imagePath: "/images/svg/fridge.svg",
-        imageAlt: "Mini Fridge",
-        label: "Mini Fridge",
+        imagePath: "/images/svg/bathtub.svg",
+        imageAlt: "Private Shower",
+        label: "Private Shower",
       },
       {
         imagePath: "/images/svg/microwave.svg",
@@ -27,9 +27,9 @@ export const stayCards: StayCardData[] = [
         label: "Microwave",
       },
       {
-        imagePath: "/icons/bed.svg",
-        imageAlt: "King Size Bed",
-        label: "King Size Bed",
+        imagePath: "/images/svg/fridge.svg",
+        imageAlt: "Mini Fridge",
+        label: "Mini Fridge",
       },
     ],
     link: "/stays/luxury-one-bedrooms",
@@ -37,33 +37,33 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "2",
-    image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
+    image: "/images/stays/family-cabin-1.jpg",
     imageAlt: "Family Cabins",
-    subtitle: "BRAND NEW!",
-    title: "Family Cabins",
-    guests: "Maximum 2",
+    subtitle: "All-Inclusive Family Getaway",
+    title: "Family Cabin",
+    guests: "Up to 4 guests",
     description:
-      "Unwind in elevated comfort in our brand new Luxury 1-Bedroom Cabin, thoughtfully designed for guests who value both space and style. This private retreat features two beautifully appointed bedrooms and a modern, spa-inspired bathroom, offering the perfect blend of relaxation, functionality, and sophistication.",
+      "Nowhere else delivers an all-inclusive off-road resort experience built to thrill the whole family. This is your home base for shared adventure: a warm log-and-wood retreat designed for time together, with space to regroup between rides, meals, and activities.",
     amenities: [
       {
-        imagePath: "/images/svg/bathtub.svg",
+        imagePath: "/icons/private-bathroom.svg",
         imageAlt: "Private Bathroom",
         label: "Private Bathroom",
       },
       {
         imagePath: "/images/svg/fridge.svg",
-        imageAlt: "Mini Fridge",
-        label: "Mini Fridge",
+        imageAlt: "Full-Size Refrigerator",
+        label: "Full-Size Refrigerator",
+      },
+      {
+        imagePath: "/images/svg/kitchen.svg",
+        imageAlt: "Kitchen / Kitchenette",
+        label: "Kitchen / Kitchenette",
       },
       {
         imagePath: "/images/svg/microwave.svg",
         imageAlt: "Microwave",
         label: "Microwave",
-      },
-      {
-        imagePath: "/icons/bed.svg",
-        imageAlt: "King Size Bed",
-        label: "King Size Bed",
       },
     ],
     link: "/stays/family-cabins",
@@ -73,21 +73,21 @@ export const stayCards: StayCardData[] = [
     id: "3",
     image: "/images/lakehouse-cabin.png",
     imageAlt: "Lakehouse Cabin",
-    subtitle: "Simple, Rustic, & Serence",
-    title: "Lakehouse Cabin",
-    guests: "Maximum 2",
+    subtitle: "Private Deck Over the Water",
+    title: "Lake Cabin",
+    guests: "Inquire for details",
     description:
-      "Discover the perfect blend of relaxation and convenience in our Lakehouse. Ideal for couples, each unit offers a cozy retreat with all the essentials. Enjoy peaceful surroundings, comfortable accommodations, and a true home-away-from-home.",
+      "Begin your day on a private deck overlooking the water as the sun rises across the lake. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
     amenities: [
       {
-        imagePath: "/images/svg/bathtub.svg",
+        imagePath: "/icons/private-bathroom.svg",
         imageAlt: "Private Bathroom",
         label: "Private Bathroom",
       },
       {
-        imagePath: "/images/svg/fridge.svg",
-        imageAlt: "Mini Fridge",
-        label: "Mini Fridge",
+        imagePath: "/images/svg/kitchen.svg",
+        imageAlt: "Kitchenette",
+        label: "Kitchenette",
       },
       {
         imagePath: "/images/svg/microwave.svg",
@@ -95,9 +95,9 @@ export const stayCards: StayCardData[] = [
         label: "Microwave",
       },
       {
-        imagePath: "/icons/bed.svg",
-        imageAlt: "King Size Bed",
-        label: "King Size Bed",
+        imagePath: "/icons/monitor.svg",
+        imageAlt: "TV",
+        label: "TV",
       },
     ],
     link: "/stays/lakehouse-cabin",
@@ -105,16 +105,16 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "4",
-    image: "/images/trackside-cabin-1.png",
-    imageAlt: "Trackside Cabins",
-    subtitle: "Closest to track+Accessible",
-    title: "Trackside Cabins",
-    guests: "Maximum 4",
+    image: "/images/stays/trackside-cabin-1.jpg",
+    imageAlt: "Trackside Standard Cabin",
+    subtitle: "Steps From The Start Lines",
+    title: "Trackside Standard Cabin",
+    guests: "Up to 4 guests",
     description:
-      "Cabin A7 offers a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers, it&apos;s equipped with cozy furnishings and essential amenities for a comfortable stay. Relax, recharge, and enjoy the serenity that Cabin A7 provides.",
+      "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks—just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort.",
     amenities: [
       {
-        imagePath: "/images/svg/bathtub.svg",
+        imagePath: "/icons/private-bathroom.svg",
         imageAlt: "Private Bathroom",
         label: "Private Bathroom",
       },
@@ -129,9 +129,9 @@ export const stayCards: StayCardData[] = [
         label: "Microwave",
       },
       {
-        imagePath: "/icons/bed.svg",
-        imageAlt: "King Size Bed",
-        label: "King Size Bed",
+        imagePath: "/icons/cables.svg",
+        imageAlt: "Cable",
+        label: "Cable",
       },
     ],
     link: "/stays/trackside-cabin",
@@ -140,15 +140,15 @@ export const stayCards: StayCardData[] = [
   {
     id: "5",
     image: "/images/stays/duplex-one-bedroom.png",
-    imageAlt: "Duplex One Bedrooms",
-    subtitle: "Your Secluded Escape Awaits",
-    title: "Duplex One Bedrooms",
-    guests: "6 to 8",
+    imageAlt: "Duplex Cabins",
+    subtitle: "All-Inclusive Adventure Getaway",
+    title: "Duplex Cabins",
+    guests: "Maximum 2 guests",
     description:
-      "Duplex F Cabins offers a peaceful and private retreat surrounded by nature. Perfect for couples or solo travelers, it&apos;s equipped with cozy furnishings and essential amenities for a comfortable stay. Relax, recharge, and enjoy the serenity that F Cabins provides.",
+      "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters.",
     amenities: [
       {
-        imagePath: "/images/svg/bathtub.svg",
+        imagePath: "/icons/private-bathroom.svg",
         imageAlt: "Private Bathroom",
         label: "Private Bathroom",
       },
@@ -163,9 +163,9 @@ export const stayCards: StayCardData[] = [
         label: "Microwave",
       },
       {
-        imagePath: "/icons/bed.svg",
-        imageAlt: "King Size Bed",
-        label: "King Size Bed",
+        imagePath: "/icons/cables.svg",
+        imageAlt: "Cable",
+        label: "Cable",
       },
     ],
     link: "/stays/duplex-one-bedrooms",
