@@ -1,4 +1,6 @@
 import SignUpPopup from "@/components/common/SignUpPopup";
+import { CONFIG_KEYS } from "@/constants/configKeys";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import Image from "next/image";
@@ -45,6 +47,7 @@ export default function MainNavBar({
   const activeMenu =
     externalActiveMenu !== undefined ? externalActiveMenu : internalActiveMenu;
   const locale = useLocale(); // eslint-disable-line @typescript-eslint/no-unused-vars
+  const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
 
   const setActiveMenu = (menu: string | null) => {
     if (onActiveMenuChange) {
@@ -597,23 +600,25 @@ export default function MainNavBar({
         {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
         {!bookingWidget && (
           <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-            <SignUpPopup>
-              <button
-                className={`flex items-center gap-2 ${
-                  isLightNav ? "text-[#1F1F1F]" : "text-white"
-                } ${styles.loginButton}`}
-              >
-                <Image
-                  src="/images/svg/person.svg"
-                  alt="Login icon"
-                  width={20}
-                  height={20}
-                  className="h-5 w-5"
-                  unoptimized
-                />
-                <span className={styles.loginText}>LOGIN</span>
-              </button>
-            </SignUpPopup>
+            {showLoginButton && (
+              <SignUpPopup>
+                <button
+                  className={`flex items-center gap-2 ${
+                    isLightNav ? "text-[#1F1F1F]" : "text-white"
+                  } ${styles.loginButton}`}
+                >
+                  <Image
+                    src="/images/svg/person.svg"
+                    alt="Login icon"
+                    width={20}
+                    height={20}
+                    className="h-5 w-5"
+                    unoptimized
+                  />
+                  <span className={styles.loginText}>LOGIN</span>
+                </button>
+              </SignUpPopup>
+            )}
 
             <CTAButton
               text={bookingCTAConfig.text}

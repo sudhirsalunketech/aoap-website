@@ -25,6 +25,6 @@ export type ConfigKeyName = keyof typeof CONFIG_KEYS;
  * Following "fail open" strategy - show everything by default
  */
 export const DEFAULT_CONFIG_VALUES: Record<ConfigKeyValue, boolean> = {
-  [CONFIG_KEYS.SHOW_LOGIN_BUTTON]: true,
-  [CONFIG_KEYS.ENABLE_BOOKING_ENGINE]: true,
+  [CONFIG_KEYS.SHOW_LOGIN_BUTTON]: false,
+  [CONFIG_KEYS.ENABLE_BOOKING_ENGINE]: false,
 };
