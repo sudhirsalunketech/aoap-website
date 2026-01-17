@@ -544,7 +544,7 @@ export default function NavMegaMenu({
                     </div>
                   ) : null}
 
-                  <div className="flex flex-col justify-between bg-[#F1EDE6] px-10 py-10 h-full">
+                  <div className="flex flex-col justify-between bg-[#F1EDE6] px-10 py-10 h-full rounded-br-3xl">
                     {linksColumn && (
                       <ul className="space-y-3 text-sm font-medium text-gray-800 py-4">
                         {linksColumn.map((item) => (
