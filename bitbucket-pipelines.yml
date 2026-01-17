@@ -96,16 +96,15 @@ pipelines:
       - step: *build
       - step: *build-and-push-docker-prod
 
-    # Release Feature branch - build and push Docker images (DEV + PROD in parallel)
+    # Release Feature branch - build and push Docker images (DEV then PROD)
     "feat/aoap-webportal*":
       - step: *install
       - parallel:
           - step: *format
           - step: *lint
       - step: *build
-      - parallel:
-          - step: *build-and-push-docker-dev
-          - step: *build-and-push-docker-prod
+      - step: *build-and-push-docker-dev
+      - step: *build-and-push-docker-prod
 
     # Dev branches - checks and build only (no Docker push)
     "feat/*":

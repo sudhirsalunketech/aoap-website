@@ -228,5 +228,3 @@ docker pull aoap/aoap:aoap-webportal-prod-latest
 ✅ Pull environment-specific Docker images from Docker Hub
 
 The pipeline will automatically format, lint, build with the correct environment variables, and publish your frontend application with environment-specific tags!
-
-<!-- testing -->
