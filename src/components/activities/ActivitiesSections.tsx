@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import ActivityCard from "@/components/amenities/ActivityCard";
@@ -13,6 +13,7 @@ interface ActivitiesSectionsProps {
 
 const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
   const router = useRouter();
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const handleContactClick = () => {
     router.push("/en/contact-us");
@@ -148,20 +149,46 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
         <div className="grid lg:grid-cols-2 gap-x-10 gap-y-6">
           {activitiesSections
             .find((section) => section.id === "all-inclusive-adventures")
-            ?.cards.map((card, index) => (
-              <ActivityCard
-                key={index}
-                image={card.image}
-                title={card.title}
-                subtitle={card.subtitle}
-                description={card.description}
-                cta={card.cta}
-                details={card.details}
-                comingSoonImage={card.comingSoonImage}
-                hideSubtitleAndCTA={card.hideSubtitleAndCTA}
-                href={card.href}
-              />
-            ))}
+            ?.cards.map((card, index) => {
+              const cardId = `all-inclusive-adventures-${index}`;
+              return (
+                <div
+                  key={index}
+                  onMouseEnter={() => setHoveredId(cardId)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  className="relative group"
+                >
+                  {/* ===== SMOKE BACKGROUND ===== */}
+                  <div
+                    className={`absolute left-1/2 top-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2 bg-no-repeat bg-center bg-cover transition-all duration-300 ease-out pointer-events-none
+                    ${
+                      hoveredId === cardId
+                        ? "opacity-100 scale-100"
+                        : "opacity-0 scale-95"
+                    }`}
+                    style={{
+                      backgroundImage: `url('/images/amenities/smoke-bg.png')`,
+                      zIndex: 0,
+                    }}
+                  />
+
+                  {/* ===== CARD SCALE LAYER ===== */}
+                  <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                    <ActivityCard
+                      image={card.image}
+                      title={card.title}
+                      subtitle={card.subtitle}
+                      description={card.description}
+                      cta={card.cta}
+                      details={card.details}
+                      comingSoonImage={card.comingSoonImage}
+                      hideSubtitleAndCTA={card.hideSubtitleAndCTA}
+                      href={card.href}
+                    />
+                  </div>
+                </div>
+              );
+            })}
         </div>
       </div>
 
@@ -181,9 +208,17 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                 <h3 className="text-2xl font-bold uppercase">
                   {section.title}
                 </h3>
-                <div className="relative rounded-2xl overflow-hidden bg-[#8B6F47] p-7">
+                <div
+                  className="relative rounded-2xl overflow-hidden bg-[#8c6b57] p-7"
+                  style={{
+                    backgroundImage: `url('/images/activity-add-on-bg.png')`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    backgroundRepeat: "no-repeat",
+                  }}
+                >
                   {/* Brown container with pattern */}
-                  <div className="bg-[#FEFBF6] rounded-xl px-15 py-6">
+                  <div className="bg-[#fefff5] rounded-xl py-6">
                     {/* Contact Information */}
                     <p className="text-center text-xs text-gray-600 mb-6">
                       If you have any questions about pricing please call or
@@ -195,15 +230,15 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                         (888)-660-4620
                       </a>
                     </p>
-                    <div className="h-[1px] my-4 bg-gray-300"></div>
+                    <div className="h-[1px] my-4 bg-gray-300 px-10 md:mx-15"></div>
                     {/* Two Column Layout */}
-                    <div className="grid md:grid-cols-2 gap-8 mb-6">
+                    <div className="grid md:grid-cols-2 gap-8 mb-6  px-15 md:px-25 ">
                       {/* Onsite Column */}
                       <div>
-                        <h4 className="text-sm font-bold text-gray-700 mb-4">
+                        <h4 className="text-sm font-bold text-gray-700">
                           Onsite
                         </h4>
-                        <div className="space-y-2">
+                        <div className="space-y-2 mt-2">
                           {[
                             "Supervised Kids Club",
                             "Wine Tasting",
@@ -233,10 +268,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
 
                       {/* Offsite Column */}
                       <div>
-                        <h4 className="text-sm font-bold text-gray-700 mb-4">
+                        <h4 className="text-sm font-bold text-gray-700">
                           Offsite
                         </h4>
-                        <div className="space-y-2">
+                        <div className="space-y-2 mt-2">
                           {[
                             "Gigging Charter",
                             "Bowfishing Charter",
@@ -278,20 +313,46 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
               <>
                 <h3 className="text-2xl font-bold">{section.title}</h3>
                 <div className="grid lg:grid-cols-2 gap-x-10 gap-y-6">
-                  {section.cards.map((card, index) => (
-                    <ActivityCard
-                      key={index}
-                      image={card.image}
-                      title={card.title}
-                      subtitle={card.subtitle}
-                      description={card.description}
-                      cta={card.cta}
-                      details={card.details}
-                      comingSoonImage={card.comingSoonImage}
-                      hideSubtitleAndCTA={card.hideSubtitleAndCTA}
-                      href={card.href}
-                    />
-                  ))}
+                  {section.cards.map((card, index) => {
+                    const cardId = `${section.id}-${index}`;
+                    return (
+                      <div
+                        key={index}
+                        onMouseEnter={() => setHoveredId(cardId)}
+                        onMouseLeave={() => setHoveredId(null)}
+                        className="relative group"
+                      >
+                        {/* ===== SMOKE BACKGROUND ===== */}
+                        <div
+                          className={`absolute left-1/2 top-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2 bg-no-repeat bg-center bg-cover transition-all duration-300 ease-out pointer-events-none
+                          ${
+                            hoveredId === cardId
+                              ? "opacity-100 scale-100"
+                              : "opacity-0 scale-95"
+                          }`}
+                          style={{
+                            backgroundImage: `url('/images/amenities/smoke-bg.png')`,
+                            zIndex: 0,
+                          }}
+                        />
+
+                        {/* ===== CARD SCALE LAYER ===== */}
+                        <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                          <ActivityCard
+                            image={card.image}
+                            title={card.title}
+                            subtitle={card.subtitle}
+                            description={card.description}
+                            cta={card.cta}
+                            details={card.details}
+                            comingSoonImage={card.comingSoonImage}
+                            hideSubtitleAndCTA={card.hideSubtitleAndCTA}
+                            href={card.href}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </>
             )}

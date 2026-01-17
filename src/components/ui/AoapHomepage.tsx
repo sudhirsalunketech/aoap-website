@@ -176,6 +176,8 @@ export default function AoapHomepageCompressed() {
           isMobile={isMobile}
           isScrolledPastGearhead={isScrolledPastGearhead}
           bookingCTAConfig={bookingCTAConfig}
+          dateRange={dateRange}
+          onDateRangeChange={setDateRange}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           activeMenu={activeMenu}
           onActiveMenuChange={setActiveMenu}
