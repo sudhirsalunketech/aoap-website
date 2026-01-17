@@ -43,17 +43,12 @@ definitions:
         services:
           - docker
         script:
-          # Create .env file from Bitbucket variables (DEV environment)
-          - echo "NEXT_PUBLIC_API_BASE_URL=$DEV_NEXT_PUBLIC_API_BASE_URL" > .env
+          - echo "NEXT_PUBLIC_API_BASE_URL=$DEV_NEXT_PUBLIC_API_BASE_URL" > .env # Create .env file from Bitbucket variables (DEV environment)
           - echo "NEXT_PUBLIC_BASE_URL=$DEV_NEXT_PUBLIC_BASE_URL" >> .env
           - echo "NEXT_PUBLIC_CAMPSPOT_URL=$DEV_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
           - echo "Created .env file with DEV build-time variables"
-
-          # Login to Docker Hub
-          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
-
-          # Build and push with DEV tags
-          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin # Login to Docker Hub
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7} # Build and push with DEV tags
           - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
           - export FULL_TAG=$IMAGE_NAME:aoap-webportal-dev-$IMAGE_TAG
           - export LATEST_TAG=$IMAGE_NAME:aoap-webportal-dev-latest
@@ -67,17 +62,12 @@ definitions:
         services:
           - docker
         script:
-          # Create .env file from Bitbucket variables (PROD environment)
-          - echo "NEXT_PUBLIC_API_BASE_URL=$PROD_NEXT_PUBLIC_API_BASE_URL" > .env
+          - echo "NEXT_PUBLIC_API_BASE_URL=$PROD_NEXT_PUBLIC_API_BASE_URL" > .env # Create .env file from Bitbucket variables (PROD environment)
           - echo "NEXT_PUBLIC_BASE_URL=$PROD_NEXT_PUBLIC_BASE_URL" >> .env
           - echo "NEXT_PUBLIC_CAMPSPOT_URL=$PROD_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
           - echo "Created .env file with PROD build-time variables"
-
-          # Login to Docker Hub
-          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
-
-          # Build and push with PROD tags
-          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin # Login to Docker Hub
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7} # Build and push with PROD tags
           - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
           - export FULL_TAG=$IMAGE_NAME:aoap-webportal-prod-$IMAGE_TAG
           - export LATEST_TAG=$IMAGE_NAME:aoap-webportal-prod-latest
