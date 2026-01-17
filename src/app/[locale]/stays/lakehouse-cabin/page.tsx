@@ -14,7 +14,7 @@ const lakeCabinData: StayDetailData = {
       alt: "Lakehouse cabin exterior",
     },
     {
-      src: "/images/stays/lakehouse-cabin-1.jpg",
+      src: "/images/stays/lake-cabin-image.png",
       type: "image",
       alt: "Lakehouse cabin interior",
     },
@@ -35,7 +35,7 @@ const lakeCabinData: StayDetailData = {
     occupancy: "Std. 2 | Max 2",
     bedType: "1 King",
   },
-  essentials: [
+  amenities: [
     { icon: "/icons/air-conditioning.svg", text: "Central Air Conditioning" },
     { icon: "/icons/thermometer.svg", text: "Central Heat" },
     {

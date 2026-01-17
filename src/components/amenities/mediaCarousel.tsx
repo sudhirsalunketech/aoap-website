@@ -58,6 +58,7 @@ export default function MediaCarousel({
   isOpen,
   onClose,
   initialIndex = 0,
+
   isEmbedded = false,
 }: MediaCarouselLightboxProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);

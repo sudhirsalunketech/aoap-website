@@ -151,7 +151,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                               onClick={() =>
                                 setIsDescriptionExpanded(!isDescriptionExpanded)
                               }
-                              className="text-left !text-[var(--brand-orange)] !text-[10px] font-bold uppercase cursor-pointer hover:opacity-80 transition-opacity"
+                              className="text-left !text-[#E48109] !text-[14px] font-bold uppercase cursor-pointer hover:opacity-80 transition-opacity"
                             >
                               {isDescriptionExpanded
                                 ? "READ LESS"
@@ -167,12 +167,12 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                 {data.highlights && data.highlights.length > 0 && (
                   <div className="mt-4">
                     <h2 className="text-lg font-semibold">Highlights</h2>
-                    <div className="flex flex-col gap-4 mt-3">
+                    <div className="flex flex-col gap-4 mt-3 -ml-2">
                       {data.highlights.map((highlight, index) => (
                         <div key={index} className="flex items-start">
-                          <div className="flex-shrink-0 w-10 h-10 relative">
+                          <div className="flex-shrink-0 w-10 h-10 relative mr-2">
                             <Image
-                              src="/images/amenities/check-orange.png"
+                              src="/icons/orange-tick.svg"
                               alt="Check"
                               width={24}
                               height={24}
@@ -237,8 +237,6 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                     )}
                   </div>
                 )}
-                <div className="border-b border-black/10 py-2"></div>
-
                 {data.discount && (
                   <>
                     <div className="flex items-center pt-2">
@@ -282,7 +280,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                   </>
                 )}
 
-                <div>
+                <div className="py-4">
                   <CTAButton
                     text="Book My Experience"
                     bgColor="#F5A039"
@@ -296,6 +294,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                 <div className="border-t border-black/10 my-1"></div>
 
                 {(data.essentials && data.essentials.length > 0) ||
+                (data.amenities && data.amenities.length > 0) ||
                 (data.specials && data.specials.length > 0) ? (
                   <div className="flex flex-col gap-1">
                     <h2 className="font-semibold flex items-center gap-2 text-lg">
@@ -308,19 +307,13 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                       />
                       Amenities included
                     </h2>
-                    {data.essentials && data.essentials.length > 0 && (
+                    {data.amenities && data.amenities.length > 0 && (
                       <>
-                        <h3 className="text-lg font-medium py-3 ">
-                          Essentials
-                        </h3>
-                        <div className="grid grid-cols-2 items-center gap-3">
-                          {data.essentials?.map((item, index) => (
-                            <div
-                              key={index}
-                              className="flex items-center gap-3"
-                            >
+                        <div className="mt-2 grid grid-cols-2 items-center gap-3">
+                          {data.amenities?.map((item, index) => (
+                            <div key={index} className="flex items-start gap-3">
                               <div
-                                className="w-7 h-7"
+                                className="w-7 h-7 flex-shrink-0"
                                 style={{
                                   maskImage: `url(${item.icon})`,
                                   WebkitMaskImage: `url(${item.icon})`,
@@ -331,7 +324,36 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                                   maskPosition: "center",
                                   WebkitMaskPosition: "center",
                                   backgroundColor: "#AC8D56",
-                                  fontWeight: "bold",
+                                }}
+                              />
+                              <div className="text-sm text-black font-medium">
+                                {item.text}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                    {data.essentials && data.essentials.length > 0 && (
+                      <>
+                        <h3 className="text-lg font-medium py-3 ">
+                          Essentials
+                        </h3>
+                        <div className="grid grid-cols-2 items-center gap-3">
+                          {data.essentials?.map((item, index) => (
+                            <div key={index} className="flex items-start gap-3">
+                              <div
+                                className="w-7 h-7 flex-shrink-0"
+                                style={{
+                                  maskImage: `url(${item.icon})`,
+                                  WebkitMaskImage: `url(${item.icon})`,
+                                  maskSize: "contain",
+                                  WebkitMaskSize: "contain",
+                                  maskRepeat: "no-repeat",
+                                  WebkitMaskRepeat: "no-repeat",
+                                  maskPosition: "center",
+                                  WebkitMaskPosition: "center",
+                                  backgroundColor: "#AC8D56",
                                 }}
                               />
                               <div className="text-sm text-black font-medium">
@@ -348,12 +370,9 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                         <h3 className="text-lg font-medium py-3">Specials</h3>
                         <div className="grid grid-cols-2 items-center gap-3">
                           {data.specials?.map((item, index) => (
-                            <div
-                              key={index}
-                              className="flex items-center gap-3"
-                            >
+                            <div key={index} className="flex items-start gap-3">
                               <div
-                                className="w-7 h-7"
+                                className="w-7 h-7 flex-shrink-0"
                                 style={{
                                   maskImage: `url(${item.icon})`,
                                   WebkitMaskImage: `url(${item.icon})`,
@@ -364,7 +383,6 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                                   maskPosition: "center",
                                   WebkitMaskPosition: "center",
                                   backgroundColor: "#AC8D56",
-                                  fontWeight: "bold",
                                 }}
                               />
                               <div className="text-sm text-black font-medium">
@@ -382,16 +400,20 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
           </div>
 
           {data.mapImage && (
-            <div className="mx-auto text-center flex flex-col items-center gap-4 py-10">
-              <h2 className="text-2xl font-semibold">See this Stay on Map</h2>
+            <div className="mx-auto text-center  py-10 w-full max-w-[1126px]">
+              <h2 className="text-2xl font-semibold pb-6">
+                See this Stay on Map
+              </h2>
 
-              <Image
-                src={data.mapImage}
-                alt={data.mapAlt || "Map"}
-                width={1000}
-                height={1000}
-                className="rounded-lg"
-              />
+              {/* Parent must be relative and have a height for 'fill' to work */}
+              <div className="relative w-full h-[500px] -mx-2">
+                <Image
+                  src={data.mapImage}
+                  alt={data.mapAlt || "Map"}
+                  fill
+                  className="rounded-lg object-cover"
+                />
+              </div>
             </div>
           )}
 

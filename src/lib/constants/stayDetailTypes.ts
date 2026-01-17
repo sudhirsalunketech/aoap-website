@@ -39,6 +39,7 @@ export interface StayDetailData {
   tabs?: string[];
   info?: StayDetailInfo;
   discount?: DiscountInfo;
+  amenities?: AmenityItem[];
   essentials?: AmenityItem[];
   specials?: AmenityItem[];
   mapImage?: string;
