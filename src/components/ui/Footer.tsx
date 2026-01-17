@@ -19,30 +19,30 @@ type FooterLink = {
 
 const quickLinks: FooterLink[] = [
   { label: "About us", href: "/en/about-us" },
-  { label: "Upcoming Events", href: "/en/events" },
+  { label: "Contact us", href: "/en/contact-us" },
+  { label: "All-Inclusive Experience", href: "/en/all-inclusive-experience" },
+  { label: "FAQs", href: "/en/faqs" },
   { label: "Directions & Maps", href: "/en/maps-and-directions" },
-  { label: "Amenities", href: "/en/amenities" },
 ];
 
 const accommodations: FooterLink[] = [
-  { label: "Cabins", href: "/en/CabinDetails" },
-  { label: "RV Sites", href: "#" },
-  { label: "Camping", href: "#" },
+  { label: "Luxury One Bedrooms", href: "/en/stays/luxury-one-bedrooms" },
+  { label: "Lakehouse Cabins", href: "/en/stays/lakehouse-cabin" },
+  { label: "Family Cabins", href: "/en/stays/family-cabins" },
+  { label: "Trackside Cabins", href: "/en/stays/trackside-cabin" },
+  { label: "Duplex One Bedrooms", href: "/en/stays/duplex-one-bedrooms" },
 ];
 
 const resources: FooterLink[] = [
   { label: "Park Facilities and Hours", href: "/en/hours-of-operation" },
-  { label: "Gift Cards", href: "#" },
-  { label: "News & Announcements", href: "#" },
-  { label: "Lost and Found", href: "#" },
-  { label: "Customer Service", href: "#" },
+  { label: "Job Opportunities", href: "/en/career-page" },
+  { label: "Invest in AOAP", href: "/en/invest-with-us" },
 ];
 
 const legal: FooterLink[] = [
   { label: "Privacy Policy", href: "/en/privacy-policy" },
-  { label: "Accessibility", href: "#" },
   { label: "Terms & Conditions", href: "/en/terms-and-condition" },
-  { label: "Disclaimer", href: "#" },
+  { label: "Rules & Policies", href: "" },
 ];
 
 export default function Footer() {
@@ -203,15 +203,23 @@ export default function Footer() {
             </div>
 
             {/* Address */}
-            <a
-              href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address.full)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[11px] leading-tight opacity-90 hover:underline"
-            >
-              <div>{CONTACT_INFO.address.line1}</div>
-              <div>{CONTACT_INFO.address.line2}</div>
-            </a>
+            <div className="flex items-start gap-2">
+              <Image
+                src="/icons/location-pin.svg"
+                alt="Location"
+                width={10}
+                height={10}
+              />
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address.full)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] leading-tight opacity-90 hover:underline ml-1"
+              >
+                <div>{CONTACT_INFO.address.line1}</div>
+                <div>{CONTACT_INFO.address.line2}</div>
+              </a>
+            </div>
 
             {/* Email */}
             <div className="hidden lg:flex items-center gap-3">

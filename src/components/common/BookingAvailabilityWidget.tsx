@@ -111,6 +111,7 @@ export default function BookingAvailabilityWidget({
           disabled={adults + children + pets === 0}
           iconSrc="/images/svg/arrow-forward-white.svg"
           onClick={handleCheckAvailability}
+          className={styles.checkAvailabilityButton}
         />
       )}
     </>

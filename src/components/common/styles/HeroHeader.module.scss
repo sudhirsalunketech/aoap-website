@@ -1,0 +1,16 @@
+@use "@/styles/scss/variables" as *;
+
+// Booking widget container - matches homepage styling
+.bookingWidgetContainer {
+  flex-shrink: 0;
+  border-radius: 40px;
+  background: #fff;
+  font-size: 9px;
+  padding-left: 30px;
+  padding-right: 10px;
+  width: fit-content;
+  display: flex;
+  gap: 30px;
+  height: 56px;
+  align-items: center;
+}

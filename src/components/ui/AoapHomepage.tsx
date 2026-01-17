@@ -34,7 +34,7 @@ export default function AoapHomepageCompressed() {
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [isScrolledPastGearhead, setIsScrolledPastGearhead] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const gearheadRef = useRef<HTMLDivElement>(null);
+  const heroSectionRef = useRef<HTMLElement>(null);
   const bookingCTAConfig = useMemo(
     () => ({
       text: isMobile ? "Book" : "Book My Experience",
@@ -70,21 +70,21 @@ export default function AoapHomepageCompressed() {
     };
   }, [isMobileMenuOpen, isMobile]);
 
-  // Scroll detection for GearheadExperience section
+  // Scroll detection for Hero section - trigger sticky header when hero is about to go away
   useEffect(() => {
     // Ensure we're in the browser
     if (typeof window === "undefined" || isMobile) return;
 
     const handleScroll = () => {
-      if (!gearheadRef.current) {
+      if (!heroSectionRef.current) {
         return;
       }
 
-      const rect = gearheadRef.current.getBoundingClientRect();
-      // Check if we've scrolled past the GearheadExperience section
-      // Trigger when the bottom of the section has passed the top of the viewport
-      // This means we've scrolled past the entire section
-      const hasScrolledPast = rect.bottom <= 0;
+      const rect = heroSectionRef.current.getBoundingClientRect();
+      // Check if the hero section is about to disappear
+      // Trigger when the bottom of the hero section is near the top of the viewport
+      // Using a small offset (100px) so sticky header appears just before hero fully disappears
+      const hasScrolledPast = rect.bottom <= 100;
       setIsScrolledPastGearhead(hasScrolledPast);
     };
 
@@ -110,7 +110,7 @@ export default function AoapHomepageCompressed() {
     window.addEventListener("resize", handleResize, { passive: true });
 
     // Check immediately if ref is available
-    if (gearheadRef.current) {
+    if (heroSectionRef.current) {
       handleScroll();
     }
 
@@ -121,7 +121,7 @@ export default function AoapHomepageCompressed() {
 
     checkInterval = setInterval(() => {
       checkCount++;
-      if (gearheadRef.current) {
+      if (heroSectionRef.current) {
         handleScroll();
         if (checkInterval) {
           clearInterval(checkInterval);
@@ -206,6 +206,7 @@ export default function AoapHomepageCompressed() {
         </section>
         {/* Hero Banner — video with navbar inside */}
         <section
+          ref={heroSectionRef}
           className={`relative h-screen min-h-[700px] w-full overflow-hidden ${
             isMobile ? "-mt-19" : "-mt-17"
           }`}
@@ -214,7 +215,7 @@ export default function AoapHomepageCompressed() {
           {!isMobile && (
             <video
               className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
-              src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/995e6976-2490-451c-99c3-69c1284c26b4.mp4"
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/995e6976-2490-451c-99c3-69c1284c26b4.mp4`}
               autoPlay
               muted
               loop
@@ -226,7 +227,7 @@ export default function AoapHomepageCompressed() {
           {isMobile && (
             <video
               className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
-              src="https://aoap-dev.s3.us-east-2.amazonaws.com/public/www/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4"
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4`}
               autoPlay
               muted
               loop
@@ -324,10 +325,7 @@ export default function AoapHomepageCompressed() {
         </section>
 
         {/* Gearhead Experience Section */}
-        <div
-          ref={gearheadRef}
-          className="relative z-50 w-full overflow-visible"
-        >
+        <div className="relative z-50 w-full overflow-visible">
           <GearheadExperience />
           {/* Jagged border overlay at bottom - overlaps without adding space */}
           <div

@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import { Syne } from "next/font/google";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import MainNavBar from "@/components/ui/MainNavBar";
+import AnnouncementBar from "@/components/ui/AnnouncementBar";
+import StickyNavBar from "@/components/ui/StickyNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
+import styles from "./styles/HeroHeader.module.scss";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -32,7 +35,10 @@ export default function HeroHeader({
 }: HeroHeaderProps) {
   const isMobile = useMobile();
   const [showNavbar, setShowNavbar] = useState(true);
+  const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
+  const heroSectionRef = useRef<HTMLElement>(null);
 
+  // Scroll detection for hiding/showing navbar on scroll direction
   useEffect(() => {
     let lastY = 0;
     let ticking = false;
@@ -40,7 +46,7 @@ export default function HeroHeader({
     const onScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setShowNavbar(window.scrollY < lastY);
+          setShowNavbar(window.scrollY < lastY || window.scrollY < 100);
           lastY = window.scrollY;
           ticking = false;
         });
@@ -52,19 +58,62 @@ export default function HeroHeader({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Scroll detection for sticky header - trigger when hero section is about to disappear
+  useEffect(() => {
+    if (typeof window === "undefined" || isMobile) return;
+
+    const handleScroll = () => {
+      if (!heroSectionRef.current) return;
+
+      const rect = heroSectionRef.current.getBoundingClientRect();
+      // Trigger sticky header when hero section bottom is near the top of viewport
+      const hasScrolledPast = rect.bottom <= 100;
+      setIsScrolledPastHero(hasScrolledPast);
+    };
+
+    let ticking = false;
+    const throttledHandleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          handleScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", throttledHandleScroll, { passive: true });
+    handleScroll(); // Check immediately
+
+    return () => window.removeEventListener("scroll", throttledHandleScroll);
+  }, [isMobile]);
+
   return (
     <div className="relative w-full bg-white">
+      {/* ================= ANNOUNCEMENT BAR ================= */}
+      <div
+        className={`fixed left-0 right-0 top-0 z-[1000] transition-transform duration-300 ${
+          showNavbar || isScrolledPastHero
+            ? "translate-y-0"
+            : "-translate-y-full"
+        }`}
+      >
+        <AnnouncementBar isMobile={isMobile} />
+      </div>
+
       {/* ================= NAVBAR ================= */}
       <div
-        className={`fixed left-0 right-0 top-0 z-[999] transition-transform duration-300 ${
-          showNavbar ? "translate-y-0" : "-translate-y-full"
+        className={`fixed left-0 right-0 top-9 z-[999] transition-transform duration-300 ${
+          showNavbar || isScrolledPastHero
+            ? "translate-y-0"
+            : "-translate-y-full"
         }`}
       >
         <MainNavBar
           isMobile={isMobile}
           bookingCTAConfig={{
             text: bookingCTAText || "Book My Experience",
-            bgColor: "",
+            bgColor: "#F5A039",
             onClick: bookingCTALink
               ? () => {
                   window.open(bookingCTALink, "_blank", "noopener,noreferrer");
@@ -72,11 +121,16 @@ export default function HeroHeader({
               : undefined,
           }}
           onOpenMobileMenu={() => {}}
+          isScrolledPastGearhead={isScrolledPastHero}
+          showBookingWidget={isScrolledPastHero}
         />
       </div>
 
       {/* HERO SECTION */}
-      <section className="relative mb-[220px] md:mb-[180px] h-[65vh] min-h-[480px] w-full pt-[90px] md:h-[90vh]">
+      <section
+        ref={heroSectionRef}
+        className="relative mb-[220px] md:mb-[180px] h-[65vh] min-h-[480px] w-full pt-[90px] md:h-[90vh]"
+      >
         {/* Background image */}
 
         <div
@@ -85,27 +139,10 @@ export default function HeroHeader({
         >
           <div className="absolute inset-0 bg-black/30" />
         </div>
-        {/* ===== Floating Booking Widget (Homepage Style) ===== */}
-        {!isMobile && (
+        {/* ===== Floating Booking Widget (Homepage Style) - hidden when sticky header is active ===== */}
+        {!isMobile && !isScrolledPastHero && (
           <div
-            className="
-    absolute
-    left-1/2
-    -translate-x-1/2
-    top-[65px] md:top-[80px]
-    z-30
-
-    bg-white
-    rounded-[999px]
-    shadow-2xl
-
-    flex items-center justify-between
-
-pl-10 pr-4
-    h-[64px]
-    w-[85%]
-    max-w-[700px]
-  "
+            className={`absolute left-1/2 -translate-x-1/2 top-[85px] md:top-[92px] z-30 shadow-2xl ${styles.bookingWidgetContainer}`}
           >
             <BookingAvailabilityWidget isMobile={false} />
           </div>

@@ -1,6 +1,9 @@
 @use "variables" as *;
 @use "mixins" as *;
 
+// Material Symbols - Self-hosted (prevents FOUT - Flash of Unstyled Text)
+@import "material-symbols/outlined.css";
+
 // ============================================
 // CSS Reset / Normalize
 // ============================================

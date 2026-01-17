@@ -133,7 +133,7 @@ export default function MainNavBar({
         feature: {
           heading: "Adventure awaits at\nAOAP!",
           ctaLabel: "View all Activities",
-          image: "/images/dropdown-section-images/stay/main-img.png",
+          video: `${process.env.NEXT_PUBLIC_S3_BASE_URL}/adventure-video-square.mp4`,
           ctaHref: "/en/all-inclusive-experience",
         },
         cards: [
@@ -523,7 +523,7 @@ export default function MainNavBar({
         } relative`}
       >
         <div
-          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center ${showBookingWidget || bookingWidget ? "justify-center relative" : "justify-between"} gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
+          className={`${isDropdownActive || showBookingWidget ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center ${showBookingWidget || bookingWidget ? "justify-center relative" : "justify-between"} gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
         >
           {/* moved right by ml-8; removed negative margins */}
           <Logo
