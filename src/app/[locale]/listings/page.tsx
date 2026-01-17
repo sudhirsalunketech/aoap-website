@@ -4,7 +4,7 @@ import Checkbox from "@/components/common/form-fields/Checkbox";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import NoRecordsFound from "@/components/common/NoRecordsFound";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
-import WhiteHeader from "@/components/common/WhiteHeader";
+import MainNavBar from "@/components/ui/MainNavBar";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
@@ -292,20 +292,19 @@ function ListingsPageContent() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <WhiteHeader
-        checkIn={checkIn}
-        checkOut={checkOut}
-        guestCount={guestCount}
-        nights={nights}
-        dateRange={dateRange}
-        adults={adults}
-        childrenCount={children}
-        pets={pets}
-        onDateRangeChange={handleDateRangeChange}
-        onAdultsChange={handleAdultsChange}
-        onChildrenChange={handleChildrenChange}
-        onPetsChange={handlePetsChange}
-      />
+      <div className="bg-white shadow-sm">
+        <MainNavBar
+          isMobile={false}
+          bookingCTAConfig={{
+            text: "Book My Experience",
+            bgColor: "#F5A039",
+          }}
+          onOpenMobileMenu={() => {}}
+          showBookingWidget={true}
+          showFiltersButton={true}
+          isScrolledPastGearhead={true}
+        />
+      </div>
       {/* Main Content - 70-30 Split Layout */}
       <main className="relative w-full">
         {/* Background Texture */}

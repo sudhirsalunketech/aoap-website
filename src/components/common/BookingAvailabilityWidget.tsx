@@ -1,5 +1,6 @@
 import { Link, useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
+import Image from "next/image";
 import { startTransition, useMemo, useState } from "react";
 
 import styles from "./styles/BookingAvailabilityWidget.module.scss";
@@ -12,9 +13,14 @@ import { CONFIG_KEYS } from "@/constants/configKeys";
 
 type Props = {
   isMobile: boolean;
+  /** When true, shows a compact circular search button instead of the full CTA button */
+  compact?: boolean;
 };
 
-export default function BookingAvailabilityWidget({ isMobile }: Props) {
+export default function BookingAvailabilityWidget({
+  isMobile,
+  compact = false,
+}: Props) {
   const router = useRouter();
   const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
 
@@ -83,7 +89,22 @@ export default function BookingAvailabilityWidget({ isMobile }: Props) {
         <AddGuests guestCount={adults + children} />
       </GuestSelector>
 
-      <div className="ml-16">
+      {compact ? (
+        <button
+          type="button"
+          onClick={handleCheckAvailability}
+          disabled={adults + children + pets === 0}
+          className={styles.searchButton}
+          aria-label="Check Availability"
+        >
+          <Image
+            src="/images/search-checkavailability.png"
+            alt="Search"
+            width={30}
+            height={30}
+          />
+        </button>
+      ) : (
         <CTAButtonV2
           text="Check Availability"
           variant="dark"
@@ -91,7 +112,7 @@ export default function BookingAvailabilityWidget({ isMobile }: Props) {
           iconSrc="/images/svg/arrow-forward-white.svg"
           onClick={handleCheckAvailability}
         />
-      </div>
+      )}
     </>
   );
 }

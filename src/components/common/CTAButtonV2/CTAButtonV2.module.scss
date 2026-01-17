@@ -18,8 +18,8 @@
   min-height: 2.75rem; // 44px
 
   &.disabled {
-    opacity: 0.5;
     cursor: not-allowed;
+    // Keep original colors - no opacity change
   }
 }
 

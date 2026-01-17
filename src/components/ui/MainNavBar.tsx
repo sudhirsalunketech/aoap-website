@@ -1,4 +1,7 @@
+import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
+import FiltersPopup from "@/components/common/FiltersPopup";
 import SignUpPopup from "@/components/common/SignUpPopup";
+import FilterIcon from "@/components/icons/FilterIcon";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { Link } from "@/i18n/navigation";
@@ -23,7 +26,12 @@ type MainNavBarProps = {
   bookingCTAConfig: BookingCTAConfig;
   onOpenMobileMenu: () => void;
   isScrolledPastGearhead?: boolean;
+  /** @deprecated Use showBookingWidget instead */
   bookingWidget?: React.ReactNode;
+  /** When true, shows the integrated BookingAvailabilityWidget in the navbar */
+  showBookingWidget?: boolean;
+  /** When true, shows the Filters button next to the booking widget (for listings page) */
+  showFiltersButton?: boolean;
   activeMenu?: string | null;
   onActiveMenuChange?: (menu: string | null) => void;
   isHomepage?: boolean;
@@ -36,6 +44,8 @@ export default function MainNavBar({
   onOpenMobileMenu,
   isScrolledPastGearhead = false,
   bookingWidget,
+  showBookingWidget = false,
+  showFiltersButton = false,
   activeMenu: externalActiveMenu,
   onActiveMenuChange,
   isHomepage = false,
@@ -513,19 +523,44 @@ export default function MainNavBar({
         } relative`}
       >
         <div
-          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center ${bookingWidget ? "justify-center relative" : "justify-between"} gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
+          className={`${isDropdownActive ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center ${showBookingWidget || bookingWidget ? "justify-center relative" : "justify-between"} gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
         >
           {/* moved right by ml-8; removed negative margins */}
           <Logo
             variant={isLightNav ? "dark" : "light"}
             width={115}
             height={60}
-            className={`flex items-center top-[10px] gap-9 ${bookingWidget ? "absolute left-8" : "ml-8"} shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
+            className={`flex items-center top-[10px] gap-9 ${showBookingWidget || bookingWidget ? "absolute left-0" : "ml-8"} shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
           />
           <span className="sr-only">AOAP Home</span>
 
-          {/* bookingWidget centered when present */}
-          {bookingWidget && (
+          {/* Integrated BookingAvailabilityWidget - centered */}
+          {showBookingWidget && !isMobile && (
+            <>
+              {/* Centered booking widget */}
+              <div
+                className={`hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 ${styles.bookingWidgetContainer}`}
+              >
+                <div className={styles.bookingWidgetInner}>
+                  <BookingAvailabilityWidget isMobile={false} compact={true} />
+                </div>
+              </div>
+              {/* Filters button - positioned after the centered widget */}
+              {showFiltersButton && (
+                <div className="absolute right-[200px] flex items-center">
+                  <FiltersPopup>
+                    <button type="button" className="filter-button w-fit">
+                      <FilterIcon />
+                      <span className="filter-text">Filters</span>
+                    </button>
+                  </FiltersPopup>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Legacy: bookingWidget prop (deprecated) */}
+          {!showBookingWidget && bookingWidget && (
             <div
               className={`hidden md:flex items-center justify-center ${styles.bookingWidgetContainer}`}
             >
@@ -534,7 +569,7 @@ export default function MainNavBar({
           )}
 
           {/* Navigation - hidden when booking widget is shown */}
-          {!bookingWidget && (
+          {!showBookingWidget && !bookingWidget && (
             <nav className="hidden items-center gap-[40px] md:flex flex-1">
               {navItems.map((item) => {
                 const itemAny = item as {
@@ -598,7 +633,7 @@ export default function MainNavBar({
         </div>
 
         {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
-        {!bookingWidget && (
+        {!showBookingWidget && !bookingWidget && (
           <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
             {showLoginButton && (
               <SignUpPopup>

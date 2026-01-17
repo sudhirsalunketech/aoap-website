@@ -25,9 +25,25 @@
   overflow-x: visible;
 }
 
-// Booking widget container - centered
+// Booking widget container - styled pill with border
 .bookingWidgetContainer {
-  // Removed transform to center the widget
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+// Inner booking widget with rounded border
+.bookingWidgetInner {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-radius: 40px;
+  border: 1px solid #e0e0e0;
+  padding-left: 30px;
+  padding-right: 10px;
+  height: 56px;
+  background-color: $white;
+  font-size: 9px;
 }
 
 // Login button styles
