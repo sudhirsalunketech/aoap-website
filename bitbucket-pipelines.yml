@@ -38,29 +38,53 @@ definitions:
         artifacts:
           - .next/**
 
-    - step: &build-and-push-docker
-        name: Build and Push Docker Image
+    - step: &build-and-push-docker-dev
+        name: Build and Push Docker Image (Dev)
         services:
           - docker
         script:
-          # Create .env file from Bitbucket variables
-          - echo "NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL" > .env
-          - echo "NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL" >> .env
-          - echo "NEXT_PUBLIC_CAMPSPOT_URL=$NEXT_PUBLIC_CAMPSPOT_URL" >> .env
-          - echo "Created .env file with build-time variables"
+          # Create .env file from Bitbucket variables (DEV environment)
+          - echo "NEXT_PUBLIC_API_BASE_URL=$DEV_NEXT_PUBLIC_API_BASE_URL" > .env
+          - echo "NEXT_PUBLIC_BASE_URL=$DEV_NEXT_PUBLIC_BASE_URL" >> .env
+          - echo "NEXT_PUBLIC_CAMPSPOT_URL=$DEV_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+          - echo "Created .env file with DEV build-time variables"
 
           # Login to Docker Hub
           - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
 
-          # Build and push with tags (matching Makefile convention)
+          # Build and push with DEV tags
           - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
           - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
-          - export FULL_TAG=$IMAGE_NAME:aoap-webportal-$IMAGE_TAG
-          - export LATEST_TAG=$IMAGE_NAME:aoap-webportal-latest
+          - export FULL_TAG=$IMAGE_NAME:aoap-webportal-dev-$IMAGE_TAG
+          - export LATEST_TAG=$IMAGE_NAME:aoap-webportal-dev-latest
           - docker build -t $FULL_TAG -t $LATEST_TAG .
           - docker push $FULL_TAG
           - docker push $LATEST_TAG
-          - echo "✓ Pushed $FULL_TAG and $LATEST_TAG"
+          - echo "✓ Pushed DEV images: $FULL_TAG and $LATEST_TAG"
+
+    - step: &build-and-push-docker-prod
+        name: Build and Push Docker Image (Prod)
+        services:
+          - docker
+        script:
+          # Create .env file from Bitbucket variables (PROD environment)
+          - echo "NEXT_PUBLIC_API_BASE_URL=$PROD_NEXT_PUBLIC_API_BASE_URL" > .env
+          - echo "NEXT_PUBLIC_BASE_URL=$PROD_NEXT_PUBLIC_BASE_URL" >> .env
+          - echo "NEXT_PUBLIC_CAMPSPOT_URL=$PROD_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+          - echo "Created .env file with PROD build-time variables"
+
+          # Login to Docker Hub
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
+
+          # Build and push with PROD tags
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
+          - export FULL_TAG=$IMAGE_NAME:aoap-webportal-prod-$IMAGE_TAG
+          - export LATEST_TAG=$IMAGE_NAME:aoap-webportal-prod-latest
+          - docker build -t $FULL_TAG -t $LATEST_TAG .
+          - docker push $FULL_TAG
+          - docker push $LATEST_TAG
+          - echo "✓ Pushed PROD images: $FULL_TAG and $LATEST_TAG"
 
 pipelines:
   # Default pipeline for all branches
@@ -80,16 +104,18 @@ pipelines:
           - step: *format
           - step: *lint
       - step: *build
-      - step: *build-and-push-docker
+      - step: *build-and-push-docker-prod
 
-    # Feature branches - build and push Docker image
+    # Release Feature branch - build and push Docker images (DEV + PROD in parallel)
     "feat/aoap-webportal*":
       - step: *install
       - parallel:
           - step: *format
           - step: *lint
       - step: *build
-      - step: *build-and-push-docker
+      - parallel:
+          - step: *build-and-push-docker-dev
+          - step: *build-and-push-docker-prod
 
     # Dev branches - checks and build only (no Docker push)
     "feat/*":

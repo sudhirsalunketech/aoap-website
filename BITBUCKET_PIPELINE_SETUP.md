@@ -2,7 +2,10 @@
 
 ## Overview
 
-This pipeline automatically builds the `aoap-webportal` Next.js frontend application and publishes Docker images to Docker Hub on `main` and `feat/aoap-webportal*` branches.
+This pipeline automatically builds the `aoap-webportal` Next.js frontend application and publishes Docker images to Docker Hub:
+
+- **Production** builds on `main` branch (uses prod environment variables)
+- **Development** builds on `feat/aoap-webportal*` branches (uses dev environment variables)
 
 ---
 
@@ -22,17 +25,28 @@ This pipeline automatically builds the `aoap-webportal` Next.js frontend applica
 
    ### Next.js Build-Time Environment Variables
 
-   | Variable Name              | Value                                             | Secured |
-   | -------------------------- | ------------------------------------------------- | ------- |
-   | `NEXT_PUBLIC_API_BASE_URL` | Your API base URL (e.g., `https://api.aoap.com`)  | No      |
-   | `NEXT_PUBLIC_BASE_URL`     | Your frontend base URL (e.g., `https://aoap.com`) | No      |
-   | `NEXT_PUBLIC_CAMPSPOT_URL` | Campspot integration URL                          | No      |
+   #### Development Environment
+
+   | Variable Name                  | Value                                                     | Secured |
+   | ------------------------------ | --------------------------------------------------------- | ------- |
+   | `DEV_NEXT_PUBLIC_API_BASE_URL` | Your DEV API base URL (e.g., `https://dev-api.aoap.com`)  | No      |
+   | `DEV_NEXT_PUBLIC_BASE_URL`     | Your DEV frontend base URL (e.g., `https://dev.aoap.com`) | No      |
+   | `DEV_NEXT_PUBLIC_CAMPSPOT_URL` | DEV Campspot integration URL                              | No      |
+
+   #### Production Environment
+
+   | Variable Name                   | Value                                                  | Secured |
+   | ------------------------------- | ------------------------------------------------------ | ------- |
+   | `PROD_NEXT_PUBLIC_API_BASE_URL` | Your PROD API base URL (e.g., `https://api.aoap.com`)  | No      |
+   | `PROD_NEXT_PUBLIC_BASE_URL`     | Your PROD frontend base URL (e.g., `https://aoap.com`) | No      |
+   | `PROD_NEXT_PUBLIC_CAMPSPOT_URL` | PROD Campspot integration URL                          | No      |
 
    **Important:**
    - Mark `DOCKER_PASSWORD` as **Secured**
    - `NEXT_PUBLIC_*` variables are embedded into the build at build-time (not runtime)
    - These variables will be visible in the browser, so don't put secrets here
    - The pipeline creates a `.env` file from these variables during Docker build
+   - Use `DEV_` prefix for development variables and `PROD_` prefix for production variables
 
 ---
 
@@ -42,8 +56,8 @@ This pipeline automatically builds the `aoap-webportal` Next.js frontend applica
 
 The pipeline runs on:
 
-- ✅ Push to `main` branch → Format + Lint + Build + Docker Push
-- ✅ Push to `feat/aoap-webportal*` branches → Format + Lint + Build + Docker Push
+- ✅ Push to `main` branch → Format + Lint + Build + Docker Push (**PROD** environment)
+- ✅ Push to `feat/aoap-webportal*` branches → Format + Lint + Build + Docker Push (**DEV** environment)
 - ✅ Other `feat/*` branches → Format + Lint + Build only (no Docker push)
 - ✅ All other branches → Format + Lint + Build only (via default pipeline)
 
@@ -58,11 +72,18 @@ The pipeline runs on:
 4. **Build** - `npm run build`
 
 5. **Build and Push Docker** (main/feature branches only):
-   - Creates `.env` file with `NEXT_PUBLIC_*` variables
-   - Builds Docker image with tags:
-     - `aoap/aoap:aoap-webportal-{commit-hash}`
-     - `aoap/aoap:aoap-webportal-latest`
-   - Pushes both tags to Docker Hub
+   - **For `main` branch (PROD)**:
+     - Creates `.env` file with `PROD_NEXT_PUBLIC_*` variables
+     - Builds Docker image with tags:
+       - `aoap/aoap:aoap-webportal-prod-{commit-hash}`
+       - `aoap/aoap:aoap-webportal-prod-latest`
+     - Pushes both tags to Docker Hub
+   - **For `feat/aoap-webportal*` branches (DEV)**:
+     - Creates `.env` file with `DEV_NEXT_PUBLIC_*` variables
+     - Builds Docker image with tags:
+       - `aoap/aoap:aoap-webportal-dev-{commit-hash}`
+       - `aoap/aoap:aoap-webportal-dev-latest`
+     - Pushes both tags to Docker Hub
 
 ---
 
@@ -88,10 +109,20 @@ The pipeline runs on:
 
 The pipeline creates a `.env` file during the Docker build step:
 
+**For DEV builds** (`feat/aoap-webportal*` branches):
+
 ```bash
-echo "NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL" > .env
-echo "NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL" >> .env
-echo "NEXT_PUBLIC_CAMPSPOT_URL=$NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+echo "NEXT_PUBLIC_API_BASE_URL=$DEV_NEXT_PUBLIC_API_BASE_URL" > .env
+echo "NEXT_PUBLIC_BASE_URL=$DEV_NEXT_PUBLIC_BASE_URL" >> .env
+echo "NEXT_PUBLIC_CAMPSPOT_URL=$DEV_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+```
+
+**For PROD builds** (`main` branch):
+
+```bash
+echo "NEXT_PUBLIC_API_BASE_URL=$PROD_NEXT_PUBLIC_API_BASE_URL" > .env
+echo "NEXT_PUBLIC_BASE_URL=$PROD_NEXT_PUBLIC_BASE_URL" >> .env
+echo "NEXT_PUBLIC_CAMPSPOT_URL=$PROD_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
 ```
 
 This `.env` file is then used by Next.js during the Docker build process.
@@ -159,16 +190,30 @@ This `.env` file is then used by Next.js during the Docker build process.
 
 After successful pipeline run, images are available at:
 
+**Development images** (from `feat/aoap-webportal*` branches):
+
+```bash
+docker pull aoap/aoap:aoap-webportal-dev-latest
+docker pull aoap/aoap:aoap-webportal-dev-{commit-hash}
 ```
-docker pull aoap/aoap:aoap-webportal-latest
-docker pull aoap/aoap:aoap-webportal-{commit-hash}
+
+**Production images** (from `main` branch):
+
+```bash
+docker pull aoap/aoap:aoap-webportal-prod-latest
+docker pull aoap/aoap:aoap-webportal-prod-{commit-hash}
 ```
 
 Example:
 
 ```bash
-docker pull aoap/aoap:aoap-webportal-920e4c2
-docker pull aoap/aoap:aoap-webportal-latest
+# Development
+docker pull aoap/aoap:aoap-webportal-dev-920e4c2
+docker pull aoap/aoap:aoap-webportal-dev-latest
+
+# Production
+docker pull aoap/aoap:aoap-webportal-prod-920e4c2
+docker pull aoap/aoap:aoap-webportal-prod-latest
 ```
 
 ---
@@ -176,8 +221,10 @@ docker pull aoap/aoap:aoap-webportal-latest
 ## Summary
 
 ✅ Add Docker Hub credentials to repository variables  
-✅ Add `NEXT_PUBLIC_*` environment variables for build-time configuration  
-✅ Push to `main` or `feat/aoap-webportal*` to trigger Docker publish  
-✅ Pull Docker images from Docker Hub
+✅ Add **DEV** environment variables: `DEV_NEXT_PUBLIC_API_BASE_URL`, `DEV_NEXT_PUBLIC_BASE_URL`, `DEV_NEXT_PUBLIC_CAMPSPOT_URL`  
+✅ Add **PROD** environment variables: `PROD_NEXT_PUBLIC_API_BASE_URL`, `PROD_NEXT_PUBLIC_BASE_URL`, `PROD_NEXT_PUBLIC_CAMPSPOT_URL`  
+✅ Push to `main` to trigger **PROD** Docker publish (tags: `aoap-webportal-prod-*`)  
+✅ Push to `feat/aoap-webportal*` to trigger **DEV** Docker publish (tags: `aoap-webportal-dev-*`)  
+✅ Pull environment-specific Docker images from Docker Hub
 
-The pipeline will automatically format, lint, build with environment variables, and publish your frontend application!
+The pipeline will automatically format, lint, build with the correct environment variables, and publish your frontend application with environment-specific tags!
