@@ -47,6 +47,7 @@ definitions:
           - echo "NEXT_PUBLIC_API_BASE_URL=$DEV_NEXT_PUBLIC_API_BASE_URL" > .env
           - echo "NEXT_PUBLIC_BASE_URL=$DEV_NEXT_PUBLIC_BASE_URL" >> .env
           - echo "NEXT_PUBLIC_CAMPSPOT_URL=$DEV_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+          - echo "NEXT_PUBLIC_S3_BASE_URL=$DEV_NEXT_PUBLIC_S3_BASE_URL" >> .env
           - echo "Created .env file with DEV build-time variables"
 
           # Login to Docker Hub
@@ -71,6 +72,7 @@ definitions:
           - echo "NEXT_PUBLIC_API_BASE_URL=$PROD_NEXT_PUBLIC_API_BASE_URL" > .env
           - echo "NEXT_PUBLIC_BASE_URL=$PROD_NEXT_PUBLIC_BASE_URL" >> .env
           - echo "NEXT_PUBLIC_CAMPSPOT_URL=$PROD_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+          - echo "NEXT_PUBLIC_S3_BASE_URL=$PROD_NEXT_PUBLIC_S3_BASE_URL" >> .env
           - echo "Created .env file with PROD build-time variables"
 
           # Login to Docker Hub

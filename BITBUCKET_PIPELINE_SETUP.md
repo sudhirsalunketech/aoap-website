@@ -32,6 +32,7 @@ This pipeline automatically builds the `aoap-webportal` Next.js frontend applica
    | `DEV_NEXT_PUBLIC_API_BASE_URL` | Your DEV API base URL (e.g., `https://dev-api.aoap.com`)  | No      |
    | `DEV_NEXT_PUBLIC_BASE_URL`     | Your DEV frontend base URL (e.g., `https://dev.aoap.com`) | No      |
    | `DEV_NEXT_PUBLIC_CAMPSPOT_URL` | DEV Campspot integration URL                              | No      |
+   | `DEV_NEXT_PUBLIC_S3_BASE_URL`  | DEV S3 base URL                                           | No      |
 
    #### Production Environment
 
@@ -40,6 +41,7 @@ This pipeline automatically builds the `aoap-webportal` Next.js frontend applica
    | `PROD_NEXT_PUBLIC_API_BASE_URL` | Your PROD API base URL (e.g., `https://api.aoap.com`)  | No      |
    | `PROD_NEXT_PUBLIC_BASE_URL`     | Your PROD frontend base URL (e.g., `https://aoap.com`) | No      |
    | `PROD_NEXT_PUBLIC_CAMPSPOT_URL` | PROD Campspot integration URL                          | No      |
+   | `PROD_NEXT_PUBLIC_S3_BASE_URL`  | PROD S3 base URL                                       | No      |
 
    **Important:**
    - Mark `DOCKER_PASSWORD` as **Secured**
@@ -115,6 +117,7 @@ The pipeline creates a `.env` file during the Docker build step:
 echo "NEXT_PUBLIC_API_BASE_URL=$DEV_NEXT_PUBLIC_API_BASE_URL" > .env
 echo "NEXT_PUBLIC_BASE_URL=$DEV_NEXT_PUBLIC_BASE_URL" >> .env
 echo "NEXT_PUBLIC_CAMPSPOT_URL=$DEV_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+echo "NEXT_PUBLIC_S3_BASE_URL=$DEV_NEXT_PUBLIC_S3_BASE_URL" >> .env
 ```
 
 **For PROD builds** (`main` branch):
@@ -123,6 +126,7 @@ echo "NEXT_PUBLIC_CAMPSPOT_URL=$DEV_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
 echo "NEXT_PUBLIC_API_BASE_URL=$PROD_NEXT_PUBLIC_API_BASE_URL" > .env
 echo "NEXT_PUBLIC_BASE_URL=$PROD_NEXT_PUBLIC_BASE_URL" >> .env
 echo "NEXT_PUBLIC_CAMPSPOT_URL=$PROD_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+echo "NEXT_PUBLIC_S3_BASE_URL=$PROD_NEXT_PUBLIC_S3_BASE_URL" >> .env
 ```
 
 This `.env` file is then used by Next.js during the Docker build process.
@@ -221,8 +225,8 @@ docker pull aoap/aoap:aoap-webportal-prod-latest
 ## Summary
 
 ✅ Add Docker Hub credentials to repository variables  
-✅ Add **DEV** environment variables: `DEV_NEXT_PUBLIC_API_BASE_URL`, `DEV_NEXT_PUBLIC_BASE_URL`, `DEV_NEXT_PUBLIC_CAMPSPOT_URL`  
-✅ Add **PROD** environment variables: `PROD_NEXT_PUBLIC_API_BASE_URL`, `PROD_NEXT_PUBLIC_BASE_URL`, `PROD_NEXT_PUBLIC_CAMPSPOT_URL`  
+✅ Add **DEV** environment variables: `DEV_NEXT_PUBLIC_API_BASE_URL`, `DEV_NEXT_PUBLIC_BASE_URL`, `DEV_NEXT_PUBLIC_CAMPSPOT_URL`, `DEV_NEXT_PUBLIC_S3_BASE_URL`  
+✅ Add **PROD** environment variables: `PROD_NEXT_PUBLIC_API_BASE_URL`, `PROD_NEXT_PUBLIC_BASE_URL`, `PROD_NEXT_PUBLIC_CAMPSPOT_URL`, `PROD_NEXT_PUBLIC_S3_BASE_URL`  
 ✅ Push to `main` to trigger **PROD** Docker publish (tags: `aoap-webportal-prod-*`)  
 ✅ Push to `feat/aoap-webportal*` to trigger **DEV** Docker publish (tags: `aoap-webportal-dev-*`)  
 ✅ Pull environment-specific Docker images from Docker Hub
