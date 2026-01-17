@@ -275,12 +275,12 @@ export default function GearheadExperience() {
                         </div>
                         <div className="flex-1 text-left min-w-0">
                           <span
-                            className={`font-semibold text-[11px] ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
+                            className={`font-semibold text-[9px]  ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
                           >
                             {f.title}
                           </span>
                           <span
-                            className={`text-[11px] ml-1 leading-[9px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
+                            className={`text-[11px] ml-1 leading-[14px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
                           >
                             {f.desc}
                           </span>
