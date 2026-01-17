@@ -9,12 +9,12 @@ const duplexCabinData: StayDetailData = {
     "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. As morning light filters through the trees, the sound of warm-up laps sets the tone for the day. Coffee, a hot all-you-can-eat breakfast, and within minutes you’re geared up—visor down, gloves tight, and launching your first jump in a Polaris RZR. Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters. Dining, trails, tracks, and the seasonal pool complex are all within easy walking distance, making it effortless to move from ride time to relaxation and back again. Before you arrive, our pre-arrival team customizes your schedule—coordinating Polaris reservations, guided clinics, trail excursions, and meals so your days stay simple and your throttle time stays high. Ride freestyle across the property, sharpen your skills on the track, explore the rolling terrain of Oklahoma’s “Green Country,” or join a glow-whip night ride beneath a clear night sky. It’s all included—and always within reach. The Duplex Cabin is part of AOA Park’s fully all-inclusive experience, which includes cabin lodging, meals, guided rides and excursions, Polaris RZR riding time with fuel and insurance included, and access to resort amenities. Guests choose the Duplex Cabin for its single-room simplicity, close proximity to dining and activities, and efficient layout, especially couples or solo guests who want everything within arm’s reach.",
   mediaItems: [
     {
-      src: "/images/stays/duplex-one-bedroom.png",
+      src: "/images/stays/details-image-1.png",
       type: "image",
       alt: "Duplex One Bedroom exterior view",
     },
     {
-      src: "/images/stays/duplex-one-bedroom-1.jpg",
+      src: "/images/stays/details-image-2.png",
       type: "image",
       alt: "Duplex One Bedroom interior",
     },
@@ -24,14 +24,9 @@ const duplexCabinData: StayDetailData = {
       alt: "Duplex One Bedroom living area",
     },
     {
-      src: "/images/stays/duplex-one-bedroom-3.jpg",
+      src: "/images/stays/details-image-3.jpg",
       type: "image",
       alt: "Duplex One Bedroom bedroom",
-    },
-    {
-      src: "/images/stays/duplex-one-bedroom-4.jpg",
-      type: "image",
-      alt: "Duplex One Bedroom cabin surroundings",
     },
   ],
   info: {
@@ -40,13 +35,11 @@ const duplexCabinData: StayDetailData = {
     occupancy: "Std. 2 | Max 2",
     bedType: "1 King",
   },
-  essentials: [
+  amenities: [
     { icon: "/icons/air-conditioning.svg", text: "Efficient air conditioning" },
     { icon: "/icons/thermometer.svg", text: "Efficient heat" },
     { icon: "/icons/wifi-rounded-border.svg", text: "Strong Wi-Fi" },
     { icon: "/icons/power-cable.svg", text: "Electricity" },
-  ],
-  specials: [
     {
       icon: "/icons/private-bathroom.svg",
       text: "Private bathroom with a shower",

@@ -13,21 +13,6 @@ const familyCabinData: StayDetailData = {
       type: "image",
       alt: "Family cabin exterior",
     },
-    {
-      src: "/images/stays/family-cabin-2.jpg",
-      type: "image",
-      alt: "Family cabin interior",
-    },
-    {
-      src: "/images/cabin-images/cabin-image-2.png",
-      type: "image",
-      alt: "Family cabin living area",
-    },
-    {
-      src: "/images/cabin-images/cabin-image-3.png",
-      type: "image",
-      alt: "Family cabin bedroom",
-    },
   ],
   info: {
     checkIn: "15:00",
@@ -35,13 +20,11 @@ const familyCabinData: StayDetailData = {
     occupancy: "Std. 4 | Max 4",
     bedType: "2 King",
   },
-  essentials: [
+  amenities: [
     { icon: "/icons/air-conditioning.svg", text: "Air Conditioning" },
     { icon: "/icons/power-cable.svg", text: "Electricity" },
     { icon: "/icons/thermometer.svg", text: "Heat" },
     { icon: "/icons/wifi-rounded-border.svg", text: "Wi-Fi" },
-  ],
-  specials: [
     {
       icon: "/icons/private-bathroom.svg",
       text: "Full bathroom with private shower and a generous vanity",
