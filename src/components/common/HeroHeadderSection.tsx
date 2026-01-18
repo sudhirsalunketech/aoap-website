@@ -1,13 +1,11 @@
 import { useMobile } from "@/hooks/useMobile";
 import { Syne } from "next/font/google";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import BookingAvailabilityWidget from "../common/BookingAvailabilityWidget";
-import AnnouncementBar from "../ui/AnnouncementBar";
 import MainNavBar from "../ui/MainNavBar";
-
-import homepageStyles from "../ui/styles/AoapHomepage.module.scss";
+import styles from "../ui/styles/MainNavBar.module.scss";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -26,23 +24,84 @@ const HeroHeadderSection = ({
   children,
 }: HeroHeaderProps) => {
   const isMobile = useMobile();
+  const [showNavbar, setShowNavbar] = useState(true);
+  const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
+  const heroSectionRef = useRef<HTMLElement>(null);
+
+  // Scroll detection for hiding/showing navbar on scroll direction
+  useEffect(() => {
+    let lastY = 0;
+    let ticking = false;
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setShowNavbar(window.scrollY < lastY || window.scrollY < 100);
+          lastY = window.scrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll detection for sticky header - trigger when hero section is about to disappear
+  useEffect(() => {
+    if (typeof window === "undefined" || isMobile) return;
+
+    const handleScroll = () => {
+      if (!heroSectionRef.current) return;
+
+      const rect = heroSectionRef.current.getBoundingClientRect();
+      // Trigger sticky header when hero section bottom is near the top of viewport
+      const hasScrolledPast = rect.bottom <= 100;
+      setIsScrolledPastHero(hasScrolledPast);
+    };
+
+    let ticking = false;
+    const throttledHandleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          handleScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", throttledHandleScroll, { passive: true });
+    handleScroll(); // Check immediately
+
+    return () => window.removeEventListener("scroll", throttledHandleScroll);
+  }, [isMobile]);
 
   return (
     <>
-      {/* ================= UTILITY BAR ================= */}
-      <AnnouncementBar isMobile={false} />
-
-      {/* ================= NAVBAR ================= */}
-      <div className="fixed top-[40px] left-0 right-0 z-[100]">
+      {/* ================= NAVBAR (includes AnnouncementBar) ================= */}
+      <div
+        className={`fixed left-0 right-0 top-0 z-[100] transition-transform duration-300 ${
+          showNavbar || isScrolledPastHero
+            ? "translate-y-0"
+            : "-translate-y-full"
+        }`}
+      >
         <MainNavBar
           isMobile={isMobile}
-          bookingCTAConfig={{ text: "Book MY Experience", bgColor: "" }}
+          bookingCTAConfig={{ text: "Book My Experience", bgColor: "#F5A039" }}
           onOpenMobileMenu={() => {}}
+          isScrolledPastGearhead={isScrolledPastHero}
+          showBookingWidget={true}
         />
       </div>
 
       {/* ================= HERO ================= */}
-      <section className="relative w-full min-h-[90vh] overflow-hidden">
+      <section
+        ref={heroSectionRef}
+        className="relative w-full min-h-[90vh] overflow-hidden z-10"
+      >
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -55,28 +114,21 @@ const HeroHeadderSection = ({
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/85" />
         </div>
 
-        {/* ================= FLOATING BOOKING BAR ================= */}
+        {/* ================= FLOATING BOOKING WIDGET (inside hero, scrolls with it) ================= */}
         {!isMobile && (
-          <div className="absolute top-[28vh] left-0 right-0 flex justify-center px-6 z-50">
-            {/* Added z-50 above to ensure calendar popups stay on top */}
+          <div className="absolute top-[100px] left-0 right-0 flex justify-center z-20">
             <div
-              className={`
-        ${homepageStyles.bookingWidgetContainer}
-        ${homepageStyles.bookingWidgetContainerDesktop}
-        mx-auto max-w-6xl
-        bg-white rounded-full
-        shadow-[0_20px_60px_rgba(0,0,0,0.35)]
-        flex items-center
-        px-6 py-4
-      `}
+              className={`shadow-2xl flex items-center justify-between ${styles.floatingBookingWidget}`}
             >
-              <BookingAvailabilityWidget isMobile={isMobile} />
+              <BookingAvailabilityWidget isMobile={false} />
             </div>
           </div>
         )}
 
         {/* ================= HERO HEADLINE ================= */}
-        <div className="absolute top-[55vh] left-1/2 -translate-x-1/2 z-20 text-center px-6">
+        <div
+          className={`absolute ${children ? "top-[38vh]" : "top-[35vh]"} left-1/2 -translate-x-1/2 z-20 text-center px-6`}
+        >
           <Image
             src="/icons/home-heading-bg.svg"
             alt="brush stroke"

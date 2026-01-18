@@ -146,7 +146,7 @@ export default function GearheadExperience() {
   const router = useRouter();
 
   return (
-    <div className="relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full">
+    <div className="pl-90 relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full">
       {/* background via CSS class to avoid inline styles */}
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden />
 

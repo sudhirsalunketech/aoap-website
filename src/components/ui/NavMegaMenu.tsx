@@ -58,7 +58,7 @@ export default function NavMegaMenu({
   contact,
   className,
   isLight = false,
-  isHomepage = false,
+  isHomepage = true,
   onOpenChange,
 }: NavMegaMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -168,16 +168,17 @@ export default function NavMegaMenu({
 
       {isOpen && (
         <>
-          {/* Backdrop overlay - blocks interaction with content behind */}
+          {/* Backdrop overlay - only covers content below dropdown, not header */}
           <div
             className={styles.backdrop}
+            style={{ top: isHomepage ? "500px" : "460px" }}
             onClick={handleBackdropClick}
             aria-hidden="true"
           />
           {/* Dropdown content */}
           <div
             /* IMPORTANT: removed vertical padding here so the dropdown top/bottom aligns */
-            className={`fixed left-0 right-0 ${isHomepage ? "top-29" : "top-20"} z-30 bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl font-syne ${styles.dropdown}`}
+            className={`fixed left-0 right-0 ${isHomepage ? "top-29" : "top-20"} z-[1100] bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl font-syne ${styles.dropdown}`}
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={(e) => e.stopPropagation()}
           >
@@ -215,11 +216,15 @@ export default function NavMegaMenu({
                             sizes="300px"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                          <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
-                            <span className="text-center text-sm font-medium text-white mb-1">
+                          {/* Title - positioned at bottom */}
+                          <div className="absolute bottom-4 left-0 right-0 flex justify-center transition-all duration-300 group-hover:bottom-12">
+                            <span className={styles.cardTitle}>
                               {card.title}
                             </span>
-                            <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                          </div>
+                          {/* Hover button - separate absolute positioning */}
+                          <div className="absolute bottom-3 left-0 right-0 flex justify-center opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-500">
+                            <div className="w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
                               <svg
                                 className="w-4 h-4 text-white"
                                 fill="none"
@@ -257,13 +262,13 @@ export default function NavMegaMenu({
                           <Link
                             key={card.title}
                             href={card.href || "#"}
-                            className="group relative overflow-hidden rounded-2xl h-full min-h-[160px]"
+                            className="imageHover group relative overflow-hidden rounded-2xl h-full min-h-[160px]"
                           >
                             <Image
                               src={card.image}
                               alt={card.title}
                               fill
-                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              className=" object-cover object-top transition-transform duration-300 group-hover:scale-105"
                               sizes="300px"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
@@ -273,7 +278,16 @@ export default function NavMegaMenu({
                               >
                                 {card.title}
                               </span>
-                              <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center overflow-hidden">
+                              <div className={styles.btnWrapper}>
+                                {/* <div className="btnContainer"> */}
+                                <span className="ctaIconButtonWrapper">
+                                  <span className="material-symbols-outlined ctIcon">
+                                    arrow_forward
+                                  </span>
+                                </span>
+                                {/* </div> */}
+                              </div>                              
+                              {/* <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center overflow-hidden">
                                 <svg
                                   className={`w-4 h-4 text-white ${styles.cardArrowIcon}`}
                                   fill="none"
@@ -287,7 +301,7 @@ export default function NavMegaMenu({
                                     d="M14 5l7 7m0 0l-7 7m7-7H3"
                                   />
                                 </svg>
-                              </div>
+                              </div> */}
                             </div>
                           </Link>
                         ))}
@@ -303,7 +317,9 @@ export default function NavMegaMenu({
                                   href={item.href ?? "#"}
                                   className={styles.simpleListLink}
                                 >
-                                  <span>{item.label}</span>
+                                  <span className={styles.simpleListLabel}>
+                                    {item.label}
+                                  </span>
                                   <span
                                     className={`material-symbols-outlined ${styles.simpleListIcon}`}
                                   >
@@ -488,11 +504,15 @@ export default function NavMegaMenu({
                               sizes="300px"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                            <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center transition-all duration-300 group-hover:bottom-3">
-                              <span className="text-center text-sm font-medium text-white mb-1">
+                            {/* Title - positioned at bottom */}
+                            <div className="absolute bottom-4 left-0 right-0 flex justify-center transition-all duration-300 group-hover:bottom-12">
+                              <span className={styles.cardTitle}>
                                 {card.title}
                               </span>
-                              <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                            </div>
+                            {/* Hover button - separate absolute positioning */}
+                            <div className="absolute bottom-3 left-0 right-0 flex justify-center opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-500">
+                              <div className="w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
                                 <svg
                                   className="w-4 h-4 text-white"
                                   fill="none"

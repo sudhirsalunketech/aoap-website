@@ -155,7 +155,7 @@ export default function DiscoverWaysToStay() {
     accommodations.find((acc) => acc.id === selectedId) || accommodations[0];
 
   return (
-    <section className="w-full bg-white py-24 px-0 sm:px-0 lg:px-0">
+    <section className="pl-60 w-full bg-white py-24 px-0 sm:px-0 lg:px-0">
       <div className="mx-auto max-w-[1800px]">
         <h2 className="mb-12 text-center pb-6 text-3xl font-semibold text-gray-800">
           Discover Ways to Stay
@@ -185,7 +185,7 @@ export default function DiscoverWaysToStay() {
                       }`}
                     >
                       <span
-                        className={`flex-1 text-md lg:text-lg text-left left-label py-6 font-semibold lg:pl-3 ${
+                        className={`pl-8 flex-1 text-md lg:text-lg text-left left-label py-6 font-semibold lg:pl-3 ${
                           isSelected ? "text-white" : "text-gray-800"
                         }`}
                       >

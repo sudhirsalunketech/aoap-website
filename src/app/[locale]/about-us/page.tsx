@@ -1,5 +1,6 @@
 "use client";
 import HeroHeader from "@/components/common/HeroHeader";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import React from "react";
@@ -7,7 +8,7 @@ import React from "react";
 export default function AOAPHero() {
   return (
     <>
-      <HeroHeader
+      <HeroHeaderV2
         bgImage="/images/contactus-page-images/about-back.png"
         vectorText="About Us"
         heading="Where Adventure Meets Unforgettable Experiences"

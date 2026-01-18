@@ -9,11 +9,12 @@ import FoodSectionData, {
   foodSections,
   foodSectionTypes,
 } from "./foodSections.data";
+import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 
 const FoodSection = () => {
   return (
     <>
-      <HeroHeadderSection
+      <HeroHeaderSectionV2
         bgImage="/images/adventure-food.png"
         heading="All Activities That Turn Up the Thrill & Fun"
       >
@@ -30,7 +31,7 @@ const FoodSection = () => {
             mornings to sit-down dinners worth savoring.
           </p>
         </div>
-      </HeroHeadderSection>
+      </HeroHeaderSectionV2>
       <section
         className="grid grid-cols-2 justify-between items-center bg-cover bg-center bg-no-repeat h-[396px] p-4 mx-16"
         style={{

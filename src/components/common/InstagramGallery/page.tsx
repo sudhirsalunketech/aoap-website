@@ -12,7 +12,7 @@ export default function InstagramGallery() {
     <section
       className={`w-full py-12 bg-white z-50 ${instagramStyles["instagram-gallery"]}`}
     >
-      <div className="mx-auto max-w-[95%] px-4 z-50">
+      <div className="mx-auto z-50">
         {/* Header */}
         <div className="relative flex gap-10 justify-center items-center text-center mb-2">
           <Image

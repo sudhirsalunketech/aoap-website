@@ -1,0 +1,161 @@
+@use "@/styles/scss/variables" as *;
+
+// ========================================
+// ANNOUNCEMENT BAR STYLES
+// ========================================
+.announcementBar {
+  background-color: #494745;
+}
+
+.announcementText {
+  font-size: 9px;
+}
+
+// ========================================
+// HEADER CONTAINER STYLES
+// ========================================
+.header {
+  overflow-x: visible;
+}
+
+.headerBg {
+  background-color: $sticky-header-bg-color;
+}
+
+// Sticky header slide-down animation
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.stickySlideDown {
+  animation: slideDown 0.3s ease-out forwards;
+}
+
+// ========================================
+// LOGO STYLES
+// ========================================
+// Consistent logo positioning - no margin shifts on state change
+.logoContainer {
+  margin-left: 0;
+}
+
+.logoContainerLight {
+  margin-left: 0;
+}
+
+// ========================================
+// NAVIGATION STYLES
+// ========================================
+.menuButton {
+  font-family: $font-poppins;
+  font-size: $font-size-nav-label;
+  font-weight: $font-weight-medium;
+  transition: color 0.2s ease;
+}
+
+// ========================================
+// BOOKING WIDGET STYLES
+// ========================================
+
+// Floating widget container (non-sticky mode)
+.floatingWidgetContainer {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-radius: 40px;
+  background-color: $white;
+  padding-left: 30px;
+  padding-right: 10px;
+  height: 56px;
+  font-size: 9px;
+  width: fit-content;
+  flex-shrink: 0;
+}
+
+// Compact widget container (sticky mode)
+.compactWidgetContainer {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-radius: 40px;
+  border: 1px solid #e0e0e0;
+  background-color: $white;
+  padding-left: 30px;
+  padding-right: 10px;
+  height: 56px;
+  font-size: 9px;
+}
+
+// Divider line between calendar and guests
+.divider {
+  background-color: $light-grey-1;
+}
+
+// Search button (compact mode)
+.searchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  transition: opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    opacity: 0.8;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Check availability button (floating widget)
+.checkAvailabilityButton {
+  margin-left: 4em;
+}
+
+// Check availability button (compact/sticky widget)
+.checkAvailabilityButtonCompact {
+  margin-left: 2em;
+}
+
+// ========================================
+// LOGIN & CTA BUTTON STYLES
+// ========================================
+.loginButton {
+  font-family: $font-poppins;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.loginText {
+  font-weight: 400;
+}
+
+// ========================================
+// MOBILE STYLES
+// ========================================
+.mobileContainer {
+  padding-left: 0;
+  padding-right: 8px;
+}
+
+.mobileLogoContainer {
+  margin-left: 12px;
+}
+
+.headerPositionFixed {
+  position: absolute;
+  background-color: $sticky-header-bg-color;
+  z-index: 90;
+}

@@ -67,7 +67,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
 
   return (
     <aside
-      className={`sticky top-0 z-50 flex flex-col items-center pt-4 ${styles.sidebar} ${className}`}
+      className={`sticky top-0 flex flex-col items-center pt-4 ${styles.sidebar} ${className}`}
       style={style}
     >
       {/* Date and Day */}

@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
-import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import MainNavBar from "@/components/ui/MainNavBar";
 import MobileSidebar from "@/components/MobileSidebar";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
@@ -191,15 +190,6 @@ const Page = () => {
             className="object-cover object-center"
             priority
             unoptimized
-          />
-        </div>
-
-        {/* Top Announcement Bar - Full width positioned before navbar */}
-        <div className="relative z-10">
-          <AnnouncementBar
-            isMobile={isMobile}
-            activeMenu={activeMenu}
-            isSticky={false}
           />
         </div>
 

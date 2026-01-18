@@ -21,6 +21,16 @@
   overflow: visible;
 }
 
+// Dark overlay backdrop when dropdown is open - only covers content below dropdown
+.backdrop {
+  // position: fixed;
+  // left: 0;
+  // right: 0;
+  // bottom: 0;
+  // background-color: rgba(0, 0, 0, 0.5);
+  // z-index: 1050; // Above sidebar (999) but below dropdown (1100)
+}
+
 .video {
   object-fit: cover;
   width: 100%;
@@ -76,14 +86,22 @@
   transition: color 0.3s ease;
 }
 
+.simpleListLabel {
+  font-family: $font-poppins;
+  font-size: 12px;
+  font-weight: 500;
+  color: inherit;
+}
+
 .cardTitle {
   color: $white;
   text-align: center;
   font-family: $font-poppins;
-  font-size: 14px;
+  font-size: 12px;
   font-style: normal;
   font-weight: $font-weight-semibold;
   line-height: normal;
+  white-space: pre-line;
 }
 
 // Card arrow animation - continuous left to right loop

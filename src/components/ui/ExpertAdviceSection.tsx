@@ -119,7 +119,7 @@ export default function ExpertAdviceSection() {
     <section>
       {/* ====================== TOP SECTION ====================== */}
       <div
-        className="relative py-10 lg:py-30 bg-cover bg-center"
+        className="pl-90 relative py-10 lg:py-30 bg-cover bg-center"
         style={{
           backgroundImage: "url('/images/call-to-action-bg.png')",
           WebkitMaskImage:

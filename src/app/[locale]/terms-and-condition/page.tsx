@@ -1,6 +1,7 @@
 "use client";
 
 import HeroHeader from "@/components/common/HeroHeader";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { useState } from "react";
 
@@ -61,7 +62,7 @@ export default function TermsAndConditionsPage() {
 
   return (
     <main className="relative w-full min-h-screen bg-white overflow-hidden">
-      <HeroHeader
+      <HeroHeaderV2
         bgImage="/images/terms-and-condition-images/term-and-condition-bg.png"
         vectorText="Terms Of Use"
         heading=""

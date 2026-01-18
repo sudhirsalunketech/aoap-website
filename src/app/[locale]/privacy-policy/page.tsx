@@ -1,12 +1,12 @@
 "use client";
 
-import HeroHeader from "@/components/common/HeroHeader";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 export default function PrivacyPolicyPage() {
   return (
     <main className="relative w-full min-h-screen bg-white overflow-hidden">
-      <HeroHeader
+      <HeroHeaderV2
         bgImage="/images/privacy-policy-images/privacy-policy-bg.png"
         vectorText="Privacy Policy"
         heading=""

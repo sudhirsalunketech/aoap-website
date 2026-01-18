@@ -13,6 +13,8 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
+
 export default function InvestWithUsPage() {
   const steps = [
     {
@@ -306,7 +308,7 @@ export default function InvestWithUsPage() {
 
   return (
     <main className="relative w-full bg-white">
-      <HeroHeader
+      <HeroHeaderV2
         bgImage="/images/invest-with-us-images/invest-with-us-bg.png"
         vectorText="Invest in AOAP"
         heading="For W2 Earners Making $400K+"

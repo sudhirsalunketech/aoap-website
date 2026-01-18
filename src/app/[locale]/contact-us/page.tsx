@@ -1,6 +1,7 @@
 "use client";
 
 import HeroHeader from "@/components/common/HeroHeader";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButton from "@/components/ui/CTAButton";
 import { useMobile } from "@/hooks/useMobile";
@@ -107,7 +108,7 @@ export default function ContactMidSection() {
 
   return (
     <>
-      <HeroHeader
+      <HeroHeaderV2
         bgImage="/images/contactus-page-images/contact-bg.png"
         vectorText="Contact Us"
         heading="We’d Love to Hear From You"

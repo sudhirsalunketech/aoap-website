@@ -3,7 +3,6 @@
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
-import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
@@ -152,10 +151,7 @@ export default function AoapHomepageCompressed() {
   }, [isMobile]);
 
   return (
-    <div className="flex min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
-      {/* Top Announcement Bar - Full width, behind sidebar */}
-      <AnnouncementBar isMobile={isMobile} activeMenu={activeMenu} />
-
+    <div className="min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
@@ -165,7 +161,7 @@ export default function AoapHomepageCompressed() {
       {/* Desktop Sidebar - hidden on mobile */}
       {!isMobile && (
         <div
-          className={`flex flex-col ${homepageStyles.desktopSidebar} relative z-50`}
+          className={`h-[100%] ${homepageStyles.desktopSidebar} fixed z-[61]`}
         >
           <Sidebar />
         </div>
@@ -207,7 +203,7 @@ export default function AoapHomepageCompressed() {
         {/* Hero Banner — video with navbar inside */}
         <section
           ref={heroSectionRef}
-          className={`relative h-screen min-h-[700px] w-full overflow-hidden ${
+          className={`pl-90 relative h-screen min-h-[700px] w-full overflow-hidden ${
             isMobile ? "-mt-19" : "-mt-17"
           }`}
         >
@@ -249,7 +245,7 @@ export default function AoapHomepageCompressed() {
 
           {/* Copy, positioned over the video */}
           <div
-            className={`absolute ${
+            className={`absolute pl-90 ${
               isMobile
                 ? "left-1/2 top-1/2 w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
                 : "left-6 top-6  sm:left-10 sm:top-60 max-w-[520px]"
@@ -334,7 +330,7 @@ export default function AoapHomepageCompressed() {
         </div>
 
         {/* Discover Ways to Stay Section - Desktop Only */}
-        {<DiscoverWaysToStay />}
+        <DiscoverWaysToStay />
 
         {/* Reviews Section - Desktop Only */}
         {<ReviewsSection />}

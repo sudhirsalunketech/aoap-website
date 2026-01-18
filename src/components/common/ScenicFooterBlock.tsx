@@ -12,7 +12,7 @@ export default function ScenicFooterBlock() {
           relative w-full overflow-visible
           h-[380px] sm:h-[450px] md:h-[520px]
           mt-[60px] sm:mt-[70px] md:mt-[80px]
-          flex items-center justify-center
+          flex items-center justify-center pl-90
         "
       >
         <Image
@@ -66,7 +66,7 @@ export default function ScenicFooterBlock() {
         />
       </div>
 
-      <div className="relative z-[10] bg-[#494745] pt-24 md:pt-32">
+      <div className="relative z-[10] bg-[#494745] pt-24 md:pt-32 pl-90">
         <Footer />
       </div>
     </>

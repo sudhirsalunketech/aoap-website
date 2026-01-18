@@ -84,3 +84,19 @@
 .stickySlideDown {
   animation: slideDown 0.3s ease-out forwards;
 }
+
+// Floating booking widget (shown in hero section before sticky mode)
+// Matches homepage styling for consistency across all pages
+.floatingBookingWidget {
+  flex-shrink: 0;
+  border-radius: 40px;
+  background-color: $white;
+  font-size: 9px;
+  padding-left: 30px;
+  padding-right: 10px;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  height: 56px;
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import HeroHeader from "@/components/common/HeroHeader";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import CarButton from "@/components/common/CarButton";
@@ -42,7 +43,7 @@ export default function CareersPage() {
   return (
     <>
       <div className="relative">
-        <HeroHeader
+        <HeroHeaderV2
           bgImage="/images/privacy-policy-images/privacy-policy-bg.png"
           vectorText="Careers at AOAP"
           heading="Join the Adventure Crew"
@@ -79,10 +80,7 @@ export default function CareersPage() {
           </p>
         </div>
 
-        <div
-          className="grid h-[520px]  mt-[60px] grid-cols-[380px_380px_380px]
-gap-6"
-        >
+        <div className="grid h-[520px]  mt-[60px] grid-cols-[380px_380px_380px] gap-6">
           {/* LEFT COLUMN */}
           <div className="flex flex-col gap-6 pt-[80px]">
             <div className="relative h-[260px] ml-auto w-[300px] overflow-hidden rounded-[24px]">
