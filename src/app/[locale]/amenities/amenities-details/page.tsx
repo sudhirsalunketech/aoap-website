@@ -198,7 +198,7 @@ const Page = () => {
               </div>
             </div>
           </div>
-
+          {/* 
           <section className="relative w-full py-24 overflow-hidden">
             <button
               onClick={() => {
@@ -246,7 +246,7 @@ const Page = () => {
                 <span key={i} className="w-2 h-2 rounded-full bg-black/30" />
               ))}
             </div>
-          </section>
+          </section> */}
 
           <section className="w-[85%] mx-auto py-24 min-h-[600px]">
             <div className="md:text-center mb-16">
