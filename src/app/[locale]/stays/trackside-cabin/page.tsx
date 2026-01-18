@@ -5,8 +5,10 @@ const tracksideCabinData: StayDetailData = {
   id: "trackside-cabin",
   title: "Trackside Standard Cabin",
   subtitle: "Steps From The Start Lines",
-  description:
-    "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks—just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort. Step outside, gear up, and roll straight onto the track before most resorts have finished brewing coffee. Your stay is fully all-inclusive, blending immersive off-road adventure with curated resort luxury. Before you arrive, our pre-arrival team plans your entire experience around your preferences—coordinating meals, guided trail rides, racing clinics, night rides, and reserved Polaris UTV time so every day flows effortlessly. From freestyle riding across the property to exploring the legendary “Green Country” terrain near Grand Lake, this cabin delivers an experience that’s built around motion, freedom, and adrenaline—without sacrificing ease or service. This cabin is part of AOA Park’s fully all-inclusive experience, which includes cabin lodging, all meals, guided trail rides, racing clinics, night rides, resort amenities, and Polaris RZR riding time with gas, gear, and insurance included.",
+  description: [
+    "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks—just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort. Step outside, gear up, and roll straight onto the track before most resorts have finished brewing coffee.",
+    "Your stay is fully all-inclusive, blending immersive off-road adventure with curated resort luxury. Before you arrive, our pre-arrival team plans your entire experience around your preferences—coordinating meals, guided trail rides, racing clinics, night rides, and reserved Polaris UTV time so every day flows effortlessly. From freestyle riding across the property to exploring the legendary “Green Country” terrain near Grand Lake, this cabin delivers an experience that’s built around motion, freedom, and adrenaline—without sacrificing ease or service.",
+  ],
   mediaItems: [
     {
       src: "/images/stays/track-cabin-1.png",
@@ -42,7 +44,7 @@ const tracksideCabinData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "11:00",
-    occupancy: "Std. 2 | Max 2-4",
+    occupancy: "Max 4",
     bedType: "1-2 King",
   },
   amenities: [
