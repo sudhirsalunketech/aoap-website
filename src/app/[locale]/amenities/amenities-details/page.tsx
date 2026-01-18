@@ -11,7 +11,6 @@ import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import CarButton from "@/components/common/CarButton";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Link } from "@/i18n/navigation";
-import AnnouncementBar from "@/components/ui/AnnouncementBar";
 
 const Page = () => {
   const MEDIA_ITEMS_DATA: Media[] = [
@@ -45,7 +44,6 @@ const Page = () => {
   return (
     <>
       <div className="sticky top-0 z-[60]">
-        <AnnouncementBar isMobile={isMobile} activeMenu={null} />
         <div className="relative w-full shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
           <MainNavBar
             isMobile={isMobile}

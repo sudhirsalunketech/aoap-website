@@ -10,7 +10,6 @@ import MainNavBar from "@/components/ui/MainNavBar";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CarButton from "@/components/common/CarButton";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import { AMENITY_FAQS, amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
 
@@ -33,7 +32,6 @@ export default function Page() {
     <>
       {/* NAVBAR */}
       <div className="sticky top-0 z-[60]">
-        <AnnouncementBar isMobile={isMobile} activeMenu={null} />
         <div className="relative w-full shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
           <MainNavBar
             isMobile={isMobile}

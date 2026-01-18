@@ -11,6 +11,7 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import { useMobile } from "@/hooks/useMobile";
 import { getEventBySlug } from "@/data/events";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 export default function EventDetailPage() {
   const params = useParams();
@@ -23,14 +24,7 @@ export default function EventDetailPage() {
     return (
       <>
         <div className="relative top-0 w-full z-50">
-          <MainNavBar
-            isMobile={isMobile}
-            bookingCTAConfig={{ text: "", bgColor: "" }}
-            onOpenMobileMenu={() => {}}
-            isScrolledPastGearhead={false}
-            activeMenu={null}
-            onActiveMenuChange={() => {}}
-          />
+          <MainNavbarV2 />
         </div>
         <div className="flex flex-col items-center justify-center min-h-screen px-4">
           <h1 className="text-2xl font-semibold text-gray-800 mb-4">

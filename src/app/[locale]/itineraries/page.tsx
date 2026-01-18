@@ -5,7 +5,6 @@ import React, { useMemo, useState } from "react";
 
 import MobileSidebar from "@/components/MobileSidebar";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
-import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import { ITINERARY_DATA } from "./itineraries.data";
@@ -22,6 +21,7 @@ import smokeAnimation from "../../../../public/icons/smoke.json";
 import HeroHeadderSection from "@/components/common/HeroHeadderSection";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import styles from "./itineraries.module.scss";
+import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 
 // Category tab types
 type CategoryType = "thrill-seekers" | "family" | "couples";
@@ -76,7 +76,7 @@ export default function ItinerariesPage() {
   return (
     <div className={`${styles.itinerariesPage} ${styles.pagerWrapper}`}>
       <main>
-        <HeroHeadderSection
+        <HeroHeaderSectionV2
           bgImage="/images/itineraries/itineraries-hero.png"
           heading="Example Itineraries for Every Kind of Explorer"
         >
@@ -97,7 +97,7 @@ export default function ItinerariesPage() {
               </p>
             </div>
           </div>
-        </HeroHeadderSection>
+        </HeroHeaderSectionV2>
 
         {/* Itinerary Section - Green Background */}
         <section className={styles.itinerarySection}>

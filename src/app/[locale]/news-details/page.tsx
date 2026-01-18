@@ -6,6 +6,7 @@ import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import Footer from "@/components/ui/Footer";
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 /* =========================
    TYPES
@@ -52,14 +53,7 @@ const Page: React.FC = () => {
     <>
       {/* NAVBAR */}
       <div className="relative top-0 w-full z-50">
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{ text: "", bgColor: "" }}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={false}
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
-        />
+        <MainNavbarV2 />
       </div>
 
       {/* BREADCRUMB */}

@@ -4,6 +4,7 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 
 type Pin = {
   label: string;
@@ -299,7 +300,7 @@ export default function MapsPage() {
 
   return (
     <main>
-      <HeroHeader
+      <HeroHeaderV2
         bgImage="/images/maps-and-directions-images/hero-bg.png"
         vectorText="Maps & Directions"
         heading="Navigate Your Adventure with Ease!"

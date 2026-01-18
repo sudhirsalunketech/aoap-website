@@ -1756,3 +1756,83 @@ a {
   font-weight: $font-weight-regular;
   line-height: 1.125rem; /* 150% */
 }
+
+.pl-90 {
+  padding-left: 6.43em;
+}
+
+.pl-60 {
+  padding-left: 4em;
+}
+
+.header-bg-color {
+  background-color: $sticky-header-bg-color;
+}
+
+.pl-8em {
+  padding-left: 8.85em;
+}
+
+.imageHover {
+  &:hover {
+    .ctaIconButtonWrapper {
+      opacity: 1;
+      .ctIcon {
+        animation: arrow-out 0.9s ease;
+        transform: translateX(0%);
+        background-color: $brand-orange;
+        // opacity: 1;
+        &::after {
+          animation: arrow-in 1s ease 0.15s;
+          animation-delay: 0.25s;
+        }
+      }
+    }
+  }
+}
+
+.ctaIconButtonWrapper {
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  border: 1px solid $white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $brand-orange;
+  color: $white;
+  overflow: hidden;
+  z-index: 3;
+  opacity: 0;
+
+  .ctIcon {
+    position: relative;
+    font-size: 1.4em;
+
+    &::after {
+      content: "\e5c8";
+      position: absolute;
+      font-family: "Material Symbols Outlined";
+      font-variation-settings:
+        "FILL" 0,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+      font-size: 1em;
+      left: -120%;
+      opacity: 0;
+    }
+  }
+}
+
+.gradientOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.35)
+  );
+  z-index: 2;
+  pointer-events: none;
+}

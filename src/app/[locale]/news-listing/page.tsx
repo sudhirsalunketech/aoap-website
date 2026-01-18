@@ -10,6 +10,7 @@ import ReadMoreLink from "@/components/news-listing/ReadMoreLink";
 import NewsListingCard from "@/components/news-listing/NewsListingCard";
 import Footer from "@/components/ui/Footer";
 import Pagination from "@/components/common/pagination";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 /* =========================
    TYPES
@@ -77,14 +78,7 @@ const Page: React.FC = () => {
     <>
       {/* NAVBAR */}
       <div className="fixed top-0 left-0 right-0 z-[999] transition-transform duration-300">
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{ text: "", bgColor: "" }}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={false}
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
-        />
+        <MainNavbarV2 />
       </div>
 
       {/* HERO */}

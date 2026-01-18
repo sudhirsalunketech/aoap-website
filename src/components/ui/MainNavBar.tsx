@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import AnnouncementBar from "./AnnouncementBar";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
 import NavMegaMenu from "./NavMegaMenu";
@@ -327,27 +328,27 @@ export default function MainNavBar({
             href: "/group-booking",
           },
           {
-            title: "Weddings",
-            image:
-              "/images/dropdown-section-images/group-bookings/weddings.png",
-            href: "/contact-us",
-          },
-          {
             title: "Business Retreats",
             image:
               "/images/dropdown-section-images/group-bookings/business-retreats.png",
             href: "/contact-us",
           },
           {
-            title: "Family Retreats",
+            title: "Friends & Family\nGatherings",
             image:
               "/images/dropdown-section-images/group-bookings/family-retreats.png",
             href: "/contact-us",
           },
           {
-            title: "Event Venues",
+            title: "Bro and Couple Groups",
             image:
-              "/images/dropdown-section-images/group-bookings/event-venues.png",
+              "/images/dropdown-section-images/group-bookings/bro-group.png",
+            href: "/contact-us",
+          },
+          {
+            title: "Batchelor Parties",
+            image:
+              "/images/dropdown-section-images/group-bookings/bachelor-party.png",
             href: "/contact-us",
           },
         ],
@@ -368,37 +369,32 @@ export default function MainNavBar({
         label: "More",
         cards: [
           {
-            title: "About Us",
+            title: "About us",
             image: "/images/dropdown-section-images/more/about-us.png",
             href: "/about-us",
           },
           {
-            title: "Contact Us",
+            title: "Contact us",
             image: "/images/dropdown-section-images/more/contact-us.png",
             href: "/contact-us",
           },
 
           {
-            title: "AOAP Blogs",
+            title: "Hours of Operation",
             image:
               "/images/dropdown-section-images/more/newsroom-&-announcement.png",
-            href: "/blog-page",
+            href: "/hours-of-operation",
           },
         ],
         simpleList: [
-          {
-            label: "Hours of Operation",
-            href: "/hours-of-operation",
-          },
           { label: "Invest with us", href: "/invest-with-us" },
-          // { label: "Blogs", href: "/blog-page" },
           { label: "Careers", href: "/career-page" },
-
           {
             label: "Terms & Conditions",
             href: "/terms-and-condition",
           },
           { label: "Privacy Policy", href: "/privacy-policy" },
+          { label: "Rules & Policy", href: "/rules-and-policies" },
         ],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
@@ -504,167 +500,175 @@ export default function MainNavBar({
   // When not scrolled: relative positioning
 
   return (
-    <header
-      className={`z-[60] ${
-        isScrolledPastGearhead
-          ? "relative"
-          : isDropdownActive
-            ? isHomepage
+    <>
+      {/* Announcement Bar - hidden when sticky header is active */}
+      {!isScrolledPastGearhead && (
+        <AnnouncementBar isMobile={isMobile} activeMenu={activeMenu} />
+      )}
+      <header
+        className={`z-[70] ${
+          isScrolledPastGearhead
+            ? "relative"
+            : isDropdownActive
               ? "fixed top-9 left-0 right-0 w-full"
-              : "fixed top-0 left-0 right-0 w-full"
-            : "relative"
-      } ${isHomepage && !isLightNav && !isDropdownActive ? "mt-9" : ""} ${styles.header} ${isScrolledPastGearhead ? styles.stickySlideDown : ""} ${className}`}
-    >
-      <div
-        className={`transition-colors duration-200 ${
-          isLightNav
-            ? `shadow-md text-[#1F1F1F] ${styles.bgStickyHeader}`
-            : "bg-transparent text-white"
-        } relative`}
+              : "relative"
+        } ${!isScrolledPastGearhead && !isDropdownActive ? "mt-9" : ""} ${styles.header} ${isScrolledPastGearhead ? styles.stickySlideDown : ""} ${className}`}
       >
         <div
-          className={`${isDropdownActive || showBookingWidget ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center ${showBookingWidget || bookingWidget ? "justify-center relative" : "justify-between"} gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
+          className={`transition-colors duration-200 ${
+            isLightNav
+              ? `shadow-md text-[#1F1F1F] ${styles.bgStickyHeader}`
+              : "bg-transparent text-white"
+          } relative`}
         >
-          {/* moved right by ml-8; removed negative margins */}
-          <Logo
-            variant={isLightNav ? "dark" : "light"}
-            width={115}
-            height={60}
-            className={`flex items-center top-[10px] gap-9 ${showBookingWidget || bookingWidget ? "absolute left-0" : "ml-8"} shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
-          />
-          <span className="sr-only">AOAP Home</span>
+          <div
+            className={`${isDropdownActive || (showBookingWidget && isScrolledPastGearhead) ? "w-full mx-auto max-w-full px-8" : "mx-auto max-w-[1200px]"} flex h-20 items-center ${(showBookingWidget && isScrolledPastGearhead) || bookingWidget ? "justify-center relative" : "justify-between"} gap-15 ${isDropdownActive ? "pl-8 pr-8" : "pl-0 pr-7 sm:pl-0 sm:pr-6 lg:pl-0 lg:pr-0 lg:ml-[7px]"}`}
+          >
+            {/* moved right by ml-8; removed negative margins */}
+            <Logo
+              variant={isLightNav ? "dark" : "light"}
+              width={115}
+              height={60}
+              className={`flex items-center top-[10px] gap-9 ${(showBookingWidget && isScrolledPastGearhead) || bookingWidget ? "absolute left-0" : "ml-8"} shrink-0 ${isLightNav ? styles.logoContainerLight : styles.logoContainer}`}
+            />
+            <span className="sr-only">AOAP Home</span>
 
-          {/* Integrated BookingAvailabilityWidget - centered */}
-          {showBookingWidget && !isMobile && (
-            <>
-              {/* Centered booking widget */}
-              <div
-                className={`hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 ${styles.bookingWidgetContainer}`}
-              >
-                <div className={styles.bookingWidgetInner}>
-                  <BookingAvailabilityWidget isMobile={false} compact={true} />
-                </div>
-              </div>
-              {/* Filters button - positioned after the centered widget */}
-              {showFiltersButton && (
-                <div className="absolute right-[200px] flex items-center">
-                  <FiltersPopup>
-                    <button type="button" className="filter-button w-fit">
-                      <FilterIcon />
-                      <span className="filter-text">Filters</span>
-                    </button>
-                  </FiltersPopup>
-                </div>
-              )}
-            </>
-          )}
-
-          {/* Legacy: bookingWidget prop (deprecated) */}
-          {!showBookingWidget && bookingWidget && (
-            <div
-              className={`hidden md:flex items-center justify-center ${styles.bookingWidgetContainer}`}
-            >
-              {bookingWidget}
-            </div>
-          )}
-
-          {/* Navigation - hidden when booking widget is shown */}
-          {!showBookingWidget && !bookingWidget && (
-            <nav className="hidden items-center gap-[40px] md:flex flex-1">
-              {navItems.map((item) => {
-                const itemAny = item as {
-                  href?: string;
-                  label: string;
-                  [key: string]: unknown;
-                };
-                if (itemAny.href) {
-                  // Simple link (no dropdown)
-                  return (
-                    <Link
-                      key={item.label}
-                      href={itemAny.href}
-                      className={`flex items-center transition-colors text-nav-label ${
-                        isLightNav
-                          ? "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
-                          : "text-white hover:!text-[var(--brand-orange)]"
-                      } ${styles.menuButton}`}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                }
-                // Dropdown menu
-                return (
-                  <NavMegaMenu
-                    key={item.label}
-                    label={item.label}
-                    feature={item.feature}
-                    cards={item.cards}
-                    amenitiesList={
-                      (
-                        item as {
-                          amenitiesList?: Array<{
-                            label: string;
-                            highlighted?: boolean;
-                            href?: string;
-                          }>;
-                        }
-                      ).amenitiesList as
-                        | Array<{
-                            label: string;
-                            highlighted?: boolean;
-                            href?: string;
-                          }>
-                        | undefined
-                    }
-                    simpleList={item.simpleList}
-                    linksColumn={item.linksColumn}
-                    contact={item.contact}
-                    isLight={isLightNav}
-                    isHomepage={isHomepage}
-                    onOpenChange={(open, label) =>
-                      setActiveMenu(open ? label : null)
-                    }
-                  />
-                );
-              })}
-            </nav>
-          )}
-        </div>
-
-        {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
-        {!showBookingWidget && !bookingWidget && (
-          <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-            {showLoginButton && (
-              <SignUpPopup>
-                <button
-                  className={`flex items-center gap-2 ${
-                    isLightNav ? "text-[#1F1F1F]" : "text-white"
-                  } ${styles.loginButton}`}
+            {/* Integrated BookingAvailabilityWidget - centered (only in sticky mode) */}
+            {showBookingWidget && isScrolledPastGearhead && !isMobile && (
+              <>
+                {/* Centered booking widget - compact version for sticky header */}
+                <div
+                  className={`hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 ${styles.bookingWidgetContainer}`}
                 >
-                  <Image
-                    src="/images/svg/person.svg"
-                    alt="Login icon"
-                    width={20}
-                    height={20}
-                    className="h-5 w-5"
-                    unoptimized
-                  />
-                  <span className={styles.loginText}>LOGIN</span>
-                </button>
-              </SignUpPopup>
+                  <div className={styles.bookingWidgetInner}>
+                    <BookingAvailabilityWidget
+                      isMobile={false}
+                      compact={true}
+                    />
+                  </div>
+                </div>
+                {/* Filters button - positioned after the centered widget */}
+                {showFiltersButton && (
+                  <div className="absolute right-[200px] flex items-center">
+                    <FiltersPopup>
+                      <button type="button" className="filter-button w-fit">
+                        <FilterIcon />
+                        <span className="filter-text">Filters</span>
+                      </button>
+                    </FiltersPopup>
+                  </div>
+                )}
+              </>
             )}
 
-            <CTAButton
-              text={bookingCTAConfig.text}
-              bgColor={bookingCTAConfig.bgColor}
-              isMobile={false}
-              onClick={bookingCTAConfig.onClick}
-              smokeAnimation={bookingCTAConfig.smokeAnimation}
-              showSmokeOnHover={bookingCTAConfig.showSmokeOnHover}
-            />
+            {/* Legacy: bookingWidget prop (deprecated) */}
+            {!showBookingWidget && bookingWidget && (
+              <div
+                className={`hidden md:flex items-center justify-center ${styles.bookingWidgetContainer}`}
+              >
+                {bookingWidget}
+              </div>
+            )}
 
-            {/* <button
+            {/* Navigation - hidden only when compact booking widget is shown in sticky header */}
+            {(!showBookingWidget || !isScrolledPastGearhead) &&
+              !bookingWidget && (
+                <nav className="hidden items-center gap-[40px] md:flex flex-1">
+                  {navItems.map((item) => {
+                    const itemAny = item as {
+                      href?: string;
+                      label: string;
+                      [key: string]: unknown;
+                    };
+                    if (itemAny.href) {
+                      // Simple link (no dropdown)
+                      return (
+                        <Link
+                          key={item.label}
+                          href={itemAny.href}
+                          className={`flex items-center transition-colors text-nav-label ${
+                            isLightNav
+                              ? "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
+                              : "text-white hover:!text-[var(--brand-orange)]"
+                          } ${styles.menuButton}`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    }
+                    // Dropdown menu
+                    return (
+                      <NavMegaMenu
+                        key={item.label}
+                        label={item.label}
+                        feature={item.feature}
+                        cards={item.cards}
+                        amenitiesList={
+                          (
+                            item as {
+                              amenitiesList?: Array<{
+                                label: string;
+                                highlighted?: boolean;
+                                href?: string;
+                              }>;
+                            }
+                          ).amenitiesList as
+                            | Array<{
+                                label: string;
+                                highlighted?: boolean;
+                                href?: string;
+                              }>
+                            | undefined
+                        }
+                        simpleList={item.simpleList}
+                        linksColumn={item.linksColumn}
+                        contact={item.contact}
+                        isLight={isLightNav}
+                        isHomepage={isHomepage}
+                        onOpenChange={(open, label) =>
+                          setActiveMenu(open ? label : null)
+                        }
+                      />
+                    );
+                  })}
+                </nav>
+              )}
+          </div>
+
+          {/* Right side: Login/CTA/EN - Positioned absolutely to the right of the screen */}
+          {(!showBookingWidget || !isScrolledPastGearhead) &&
+            !bookingWidget && (
+              <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
+                {showLoginButton && (
+                  <SignUpPopup>
+                    <button
+                      className={`flex items-center gap-2 ${
+                        isLightNav ? "text-[#1F1F1F]" : "text-white"
+                      } ${styles.loginButton}`}
+                    >
+                      <Image
+                        src="/images/svg/person.svg"
+                        alt="Login icon"
+                        width={20}
+                        height={20}
+                        className="h-5 w-5"
+                        unoptimized
+                      />
+                      <span className={styles.loginText}>LOGIN</span>
+                    </button>
+                  </SignUpPopup>
+                )}
+
+                <CTAButton
+                  text={bookingCTAConfig.text}
+                  bgColor={bookingCTAConfig.bgColor}
+                  isMobile={false}
+                  onClick={bookingCTAConfig.onClick}
+                  smokeAnimation={bookingCTAConfig.smokeAnimation}
+                  showSmokeOnHover={bookingCTAConfig.showSmokeOnHover}
+                />
+
+                {/* <button
               className={`flex items-center gap-1 ${
                 isLightNav ? "text-[#1F1F1F]" : "text-white"
               } ${styles.languageButton}`}
@@ -674,9 +678,13 @@ export default function MainNavBar({
                 <path d="M7 10l5 5 5-5z" />
               </svg>
             </button> */}
-          </div>
-        )}
-      </div>
-    </header>
+              </div>
+            )}
+        </div>
+      </header>
+
+      {/* NOTE: Floating booking widget is now rendered by HeroHeader/HeroHeadderSection
+         so it scrolls with the hero content. MainNavBar only handles the compact sticky widget. */}
+    </>
   );
 }

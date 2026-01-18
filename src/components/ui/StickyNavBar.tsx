@@ -33,7 +33,7 @@ export default function StickyNavBar({
     const isDropdownActive = Boolean(activeMenu);
     return (
       <div
-        className={`fixed top-0 ${isDropdownActive ? "left-0 right-0 w-full" : "left-[68px] right-0"} z-50`}
+        className={`fixed top-0 ${isDropdownActive ? "left-0 right-0 w-full" : "left-[30px] right-0"} z-50`}
       >
         <MainNavBar
           isMobile={isMobile}

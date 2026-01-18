@@ -29,7 +29,7 @@ export default function FoodSection() {
 
   return (
     <section className="w-full bg-white py-16 px-0 overflow-hidden">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto">
         {/* Header - centered */}
         <div className="flex flex-col items-center text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-semibold text-gray-800 mb-4">

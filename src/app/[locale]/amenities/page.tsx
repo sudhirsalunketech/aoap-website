@@ -7,6 +7,7 @@ import AmenitiesSidebar from "@/components/amenities/AmenitiesSidebar";
 import AmenitiesSections from "@/components/amenities/AmenitiesSections";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 const Page: React.FC = () => {
   const isMobile = useMobile();
@@ -63,12 +64,7 @@ const Page: React.FC = () => {
     <>
       {/* NAVBAR */}
       <div className="fixed top-0 left-0 right-0 z-[999]">
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{ text: "", bgColor: "" }}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={false}
-        />
+        <MainNavbarV2 />
       </div>
 
       {/* HERO SECTION */}
@@ -78,7 +74,7 @@ const Page: React.FC = () => {
 
         {/* Bottom Border Image */}
         {/* Bottom SVG Border */}
-        <Image
+        <img
           src="/icons/spikes-border-bottom-white.svg"
           alt="border"
           className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none"

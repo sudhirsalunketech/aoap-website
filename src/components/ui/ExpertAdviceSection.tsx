@@ -1,6 +1,7 @@
 "use client";
 
 import { createExpertAdviceRequest } from "@/lib/api/expertAdvice";
+import { WAIVER_URL } from "@/lib/constants/common";
 import {
   EXPERIENCE_LEVEL_OPTIONS,
   GROUP_SIZE_OPTIONS,
@@ -11,23 +12,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import smokeAnimation from "../../../public/icons/smoke.json";
 import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 import styles from "./styles/ExpertAdviceSection.module.scss";
-import { WAIVER_URL } from "@/lib/constants/common";
-import smokeAnimation from "../../../public/icons/smoke.json";
 
-import { zodResolver } from "@hookform/resolvers/zod";
+// import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { z } from "zod";
+// import { z } from "zod";
 
 /* ====================== STATIC DATA ====================== */
 
 const HELP_CARDS = [
   {
-    title: "Sponsor an event at AOAP",
-    linkText: "Get in Touch",
-    icon: "/icons/get-in-touch.svg",
+    title: "What’s included in my All-Inclusive Experience?",
+    linkText: "Get Details",
+    icon: "/icons/checklist.png",
     href: "/contact-us",
   },
   {
@@ -36,12 +36,12 @@ const HELP_CARDS = [
     icon: "/icons/sign-now.svg",
     href: WAIVER_URL,
   },
-  // {
-  //   title: "Online Payments and Discounts",
-  //   linkText: "Make a Payment",
-  //   icon: "/icons/make-payment.svg",
-  //   href: "/faqs",
-  // },
+  {
+    title: "Looking for partnerships with AOAP?",
+    linkText: "Connect with us",
+    icon: "/icons/get-in-touch.svg",
+    href: "/faqs",
+  },
   {
     title: "Work with us - Careers at AOAP",
     linkText: "Join us",
@@ -50,18 +50,19 @@ const HELP_CARDS = [
   },
 ];
 
-/* ====================== ZOD SCHEMA ====================== */
+/* ====================== TYPES ====================== */
 
-const expertAdviceSchema = z.object({
-  groupSize: z.string().min(1),
-  tripType: z.string().min(1),
-  experienceLevel: z.string().min(1),
-  priority: z.string().min(1),
-  name: z.string().min(1),
-  contact: z.string().min(1),
-});
-
-type ExpertAdviceFormValues = z.infer<typeof expertAdviceSchema>;
+type ExpertAdviceFormValues = {
+  groupSize: string;
+  tripType: string;
+  experienceLevel: string;
+  priority: string;
+  name: string;
+  email: string;
+  phone: string;
+  smsConsent: boolean;
+  privacyConsent: boolean;
+};
 
 /* ====================== MAIN COMPONENT ====================== */
 
@@ -74,8 +75,11 @@ export default function ExpertAdviceSection() {
         ? params.locale[0]
         : params?.locale) || "en";
 
+  const formRef = useRef<HTMLFormElement>(null);
   const [success, setSuccess] = useState(false);
-  const [submitError, setSubmitError] = useState(false);
+  // const [submitError, setSubmitError] = useState(false);
+  const [contactError, setContactError] = useState(false);
+  const [apiError, setApiError] = useState(false);
 
   const {
     control,
@@ -83,43 +87,98 @@ export default function ExpertAdviceSection() {
     reset,
     formState: { errors, isSubmitting },
   } = useForm<ExpertAdviceFormValues>({
-    resolver: zodResolver(expertAdviceSchema),
     defaultValues: {
       groupSize: "",
       tripType: "",
       experienceLevel: "",
       priority: "",
       name: "",
-      contact: "",
+      email: "",
+      phone: "",
+      smsConsent: false,
+      privacyConsent: false,
     },
   });
   const onSubmit = (data: ExpertAdviceFormValues) => {
-    setSubmitError(false);
+    const form = formRef.current;
+
+    const emailInput = form?.querySelector<HTMLInputElement>(
+      'input[type="email"]'
+    );
+
+    // ❗ Email & Phone dono empty
+    if (!data.email && !data.phone) {
+      setContactError(true);
+      setApiError(false);
+      setSuccess(false);
+
+      emailInput?.setAttribute("required", "true");
+      emailInput?.reportValidity();
+      return;
+    }
+
+    // reset states
+    setContactError(false);
+    setApiError(false);
     setSuccess(false);
 
-    return createExpertAdviceRequest({
+    // ✅ CLEAN PAYLOAD (no empty strings)
+    const payload = {
       groupSize: data.groupSize,
       tripType: data.tripType,
       sxsExperience: data.experienceLevel,
       priority: data.priority,
       name: data.name,
-      contact: data.contact,
-    })
+      smsConsent: data.smsConsent,
+      privacyConsent: data.privacyConsent,
+      ...(data.email ? { email: data.email } : {}),
+      ...(data.phone ? { phone: data.phone } : {}),
+    };
+
+    return createExpertAdviceRequest(payload)
       .then(() => {
         setSuccess(true);
         reset();
       })
-      .catch((err) => {
-        console.error(err);
-        setSubmitError(true);
+      .catch(() => {
+        setApiError(true);
       });
   };
+
+  // const onSubmit = (data: ExpertAdviceFormValues) => {
+  //   if (!data.email && !data.phone) {
+  //     setSubmitError(true);
+  //     return;
+  //   }
+
+  //   setSubmitError(false);
+  //   setSuccess(false);
+
+  //   return createExpertAdviceRequest({
+  //     groupSize: data.groupSize,
+  //     tripType: data.tripType,
+  //     sxsExperience: data.experienceLevel,
+  //     priority: data.priority,
+  //     name: data.name,
+  //     email: data.email,
+  //     phone: data.phone,
+  //     smsConsent: data.smsConsent,
+  //     privacyConsent: data.privacyConsent,
+  //   })
+  //     .then(() => {
+  //       setSuccess(true);
+  //       reset();
+  //     })
+  //     .catch(() => {
+  //       setSubmitError(true);
+  //     });
+  // };
 
   return (
     <section>
       {/* ====================== TOP SECTION ====================== */}
       <div
-        className="relative py-10 lg:py-30 bg-cover bg-center"
+        className="pl-90 relative py-10 lg:py-30 bg-cover bg-center"
         style={{
           backgroundImage: "url('/images/call-to-action-bg.png')",
           WebkitMaskImage:
@@ -129,14 +188,18 @@ export default function ExpertAdviceSection() {
         }}
       >
         <div
-          className="relative w-[90%] mx-auto flex flex-col justify-center py-8 items-center md:h-[348px] bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/image.png')" }}
+          className="relative w-[90%] mx-auto max-h-[420.5px] lg:mr-24"
+          style={{
+            backgroundImage: "url('/images/image.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
         >
           <div className={styles.polkaDotPattern} />
 
-          <div className="relative md:mr-12 px-4 md:px-10 flex flex-col md:flex-row gap-10 items-center">
+          <div className="relative px-4 md:px-10 flex flex-col md:flex-row gap-[5rem] items-center">
             <div className="text-white w-full max-w-[537px] flex flex-col">
-              <h2 className="text-3xl font-semibold mb-2 flex items-center gap-3">
+              <h2 className="text-3xl font-semibold flex items-center gap-3">
                 <Image
                   src="/images/customer-support.gif"
                   alt=""
@@ -147,38 +210,47 @@ export default function ExpertAdviceSection() {
                 Not sure where to start?
               </h2>
 
-              <p className="text-base mb-6 opacity-90">
+              <p className="text-base mb-4 opacity-90">
                 We have Expert Advice to get you started
               </p>
 
               {/* ====================== FORM ====================== */}
               <form
+                ref={formRef}
                 onSubmit={handleSubmit(onSubmit)}
                 id="expert-advice-form"
-                className="space-y-5 bg-[#82614D] p-5 rounded-md"
+                className="space-y-4 w-[536px] h-[265px] bg-[#82614D] p-5 rounded-md font-normal text-[9.8px]"
               >
-                <div className="flex gap-3 text-white text-sm flex-wrap">
+                {/* Line 1 */}
+                <div className="flex flex-wrap gap-3 items-center">
                   <span>We are a group of</span>
+
                   <Controller
                     name="groupSize"
                     control={control}
+                    rules={{ required: true }}
                     render={({ field }) => (
                       <SelectBox
                         options={GROUP_SIZE_OPTIONS}
-                        minWidth="40px"
+                        required
+                        minWidth="43px"
                         value={field.value}
                         onChange={field.onChange}
                       />
                     )}
                   />
+
                   <span>people. This trip is more of a</span>
+
                   <Controller
                     name="tripType"
                     control={control}
+                    rules={{ required: true }}
                     render={({ field }) => (
                       <SelectBox
                         options={TRIP_TYPE_OPTIONS}
-                        minWidth="120px"
+                        required
+                        minWidth="140px"
                         value={field.value}
                         onChange={field.onChange}
                       />
@@ -186,15 +258,18 @@ export default function ExpertAdviceSection() {
                   />
                 </div>
 
-                <div className="flex gap-3 text-white text-sm flex-wrap">
+                {/* Line 2 */}
+                <div className="flex flex-wrap gap-3 items-center">
                   <span>When it comes to Side-by-Sides (SxS), we&apos;re</span>
+
                   <Controller
                     name="experienceLevel"
                     control={control}
                     render={({ field }) => (
                       <SelectBox
                         options={EXPERIENCE_LEVEL_OPTIONS}
-                        minWidth="100px"
+                        required
+                        minWidth="130px"
                         value={field.value}
                         onChange={field.onChange}
                       />
@@ -202,15 +277,18 @@ export default function ExpertAdviceSection() {
                   />
                 </div>
 
-                <div className="flex gap-3 text-white text-sm flex-wrap">
+                {/* Line 3 */}
+                <div className="flex flex-wrap gap-3 items-center">
                   <span>What matters most to us is</span>
+
                   <Controller
                     name="priority"
                     control={control}
                     render={({ field }) => (
                       <SelectBox
                         options={PRIORITY_OPTIONS}
-                        minWidth="100px"
+                        required
+                        minWidth="123px"
                         value={field.value}
                         onChange={field.onChange}
                       />
@@ -218,44 +296,123 @@ export default function ExpertAdviceSection() {
                   />
                 </div>
 
-                <div className="flex gap-3 text-white text-sm flex-wrap">
+                {/* Line 4 */}
+                <div className="flex flex-wrap gap-3 items-center">
                   <span>My name is</span>
+
                   <Controller
                     name="name"
                     control={control}
+                    rules={{ required: "Name is required" }}
                     render={({ field }) => (
                       <input
                         {...field}
-                        className="bg-transparent border-b border-white outline-none min-w-[130px]"
-                      />
-                    )}
-                  />
-                  <span>You can reach</span>
-                  <Controller
-                    name="contact"
-                    control={control}
-                    render={({ field }) => (
-                      <input
-                        {...field}
-                        className="bg-transparent border-b border-white outline-none min-w-[120px]"
+                        required
+                        className="bg-transparent border-b border-white/80 outline-none w-[416px]"
                       />
                     )}
                   />
                 </div>
 
-                {/* Validation Error */}
-                {Object.keys(errors).length > 0 && (
-                  <p className="text-red-200 text-sm">
-                    Please fill in all the required fields.
+                {/* Line 5 */}
+                <div className="flex flex-wrap gap-4 items-center">
+                  <span>You can reach me at</span>
+
+                  <Controller
+                    name="email"
+                    control={control}
+                    // rules={{ required: "Email is required" }}
+                    render={({ field }) => (
+                      <input
+                        {...field}
+                        // required
+                        type="email"
+                        placeholder="E-mail address"
+                        className="bg-transparent border-b border-white/50 outline-none w-[165px] placeholder-white/50"
+                      />
+                    )}
+                  />
+
+                  <span>or</span>
+
+                  <Controller
+                    name="phone"
+                    control={control}
+                    render={({ field }) => (
+                      <input
+                        {...field}
+                        // required
+                        type="tel"
+                        placeholder="(888) 660-4620"
+                        // pattern="\(\d{3}\) \d{3}-\d{4}"
+                        title="Phone number must be in the format (888) 660-4620"
+                        className="bg-transparent border-b border-white/50 outline-none w-[163px] placeholder-white/50"
+                      />
+                    )}
+                  />
+                </div>
+                {/* {submitError && (
+                  <p className="text-red-200 text-xs mt-1">
+                    ⚠ Please enter either an Email address or a Phone number.
                   </p>
-                )}
+                )} */}
+
+                <div className="flex flex-col space-y-[10px] text-[8px] font-light text-white leading-snug">
+                  {/* Checkbox 1 */}
+                  <Controller
+                    name="smsConsent"
+                    control={control}
+                    rules={{ required: "You must accept Terms & Conditions" }}
+                    render={({ field }) => (
+                      <label className="flex gap-2 items-start">
+                        <input
+                          type="checkbox"
+                          required
+                          checked={field.value}
+                          onChange={(e) => field.onChange(e.target.checked)}
+                          className="mt-[2px] accent-white w-3 h-3"
+                        />
+                        <span>
+                          I Consent to Receive SMS Notifications, Alerts &
+                          Occasional Marketing Communication from company.
+                          Message frequency varies. Message & data rates may
+                          apply. Text HELP to (888) 660-4620 for assistance. You
+                          can reply STOP to unsubscribe at any time.
+                        </span>
+                      </label>
+                    )}
+                  />
+
+                  {/* Checkbox 2 */}
+                  <Controller
+                    name="privacyConsent"
+                    control={control}
+                    // rules={{ required: "You must accept Terms & Conditions" }}
+                    rules={{ required: true }}
+                    render={({ field }) => (
+                      <label className="flex gap-2 items-start">
+                        <input
+                          type="checkbox"
+                          required
+                          checked={field.value}
+                          onChange={(e) => field.onChange(e.target.checked)}
+                          className="mt-[2px] accent-white w-3 h-3"
+                        />
+                        <span>
+                          I have understood and agree to the Privacy Policy |
+                          Terms & Conditions
+                        </span>
+                      </label>
+                    )}
+                  />
+                </div>
 
                 {/* API Error */}
-                {submitError && (
+                {/* {submitError && (
                   <p className="text-red-200 text-sm">
                     ❌ Something went wrong. Please try again.
                   </p>
-                )}
+                )} */}
               </form>
 
               {/* CTA */}
@@ -269,21 +426,31 @@ export default function ExpertAdviceSection() {
                     text={isSubmitting ? "Submitting..." : "Get in Touch"}
                     isMobile={false}
                     bgColor="#FFFFFF"
-                    textColor="#000000"
+                    textColor="#494745"
                   />
                 </button>
 
                 <p
-                  className={`text-sm ${
-                    success ? "text-green-300" : "text-white"
+                  className={`text-sm font-normal italic ${
+                    contactError || apiError
+                      ? "text-red-300"
+                      : success
+                        ? "text-green-300"
+                        : "text-[#FFFFFF]"
                   }`}
                 >
-                  {success && "✔ "}We will call you!
+                  {contactError
+                    ? "⚠ Please enter either an Email address or a Phone number."
+                    : apiError
+                      ? "❌ Something went wrong. Please try again."
+                      : success
+                        ? "✔ We will call you!"
+                        : "We will call you!"}
                 </p>
               </div>
             </div>
 
-            <div className="relative h-[280px] md:h-[405px] w-[260px] md:w-[397px]">
+            <div className="relative h-[280px] md:h-[421px] w-[260px] md:w-[377px] bottom-5">
               <Image
                 src="/images/call-to-action.png"
                 alt=""
@@ -296,11 +463,11 @@ export default function ExpertAdviceSection() {
       </div>
 
       {/* ====================== HELP CENTER ====================== */}
-      <div className="relative py-10 px-10 max-w-[1000px] mx-auto text-center">
+      <div className="relative py-8 px-10 max-w-[1000px] mx-auto text-center">
         <div className="mb-14">
           <h3 className="text-2xl font-semibold text-gray-700">Help Center</h3>
         </div>
-        <div className="flex flex-wrap justify-center gap-15 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-15 mb-8">
           {HELP_CARDS.map((card, i) => (
             <HelpCard key={i} {...card} locale={locale} />
           ))}
@@ -325,11 +492,13 @@ function SelectBox({
   minWidth,
   value,
   onChange,
+  required,
 }: {
   options: string[];
   minWidth: string;
   value: string;
   onChange: (val: string) => void;
+  required?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -346,6 +515,20 @@ function SelectBox({
 
   return (
     <div ref={ref} className="relative inline-block" style={{ minWidth }}>
+      <select
+        required={required}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        tabIndex={-1}
+        className="absolute inset-0 opacity-0 pointer-events-none"
+      >
+        <option value=""></option>
+        {options.map((opt) => (
+          <option key={opt} value={opt}>
+            {opt}
+          </option>
+        ))}
+      </select>
       <div
         onClick={() => setOpen(!open)}
         className="border-b border-white text-white text-sm flex items-center justify-between px-1 cursor-pointer"
@@ -364,14 +547,23 @@ function SelectBox({
 
       {open && (
         <div className="absolute z-[999] mt-2 bg-white rounded-2xl shadow-xl py-2 min-w-full">
-          {options.map((opt) => (
+          {options.map((opt, idx) => (
             <div
               key={opt}
               onClick={() => {
                 onChange(opt);
                 setOpen(false);
               }}
-              className="px-4 py-2 text-sm text-[#333] hover:bg-gray-100 cursor-pointer"
+              className={`
+      px-4 py-2 text-sm cursor-pointer
+      ${
+        value === opt
+          ? "bg-[#9B7B66] text-white font-medium"
+          : "text-[#333] hover:bg-[#82614D]/15"
+      }
+      ${idx === 0 ? "rounded-t-2xl" : ""}
+      ${idx === options.length - 1 ? "rounded-b-2xl" : ""}
+    `}
             >
               {opt}
             </div>
@@ -404,16 +596,30 @@ function HelpCard({
       </div>
 
       <h4 className="text-md text-[#2D3F33] mb-4 mt-4">{title}</h4>
-
       <Link
         href={href.startsWith("http") ? href : `/${locale}${href}`}
-        className="text-[#2D3F33] font-bold text-sm underline"
+        className=" mt-2 text-[#2D3F33] font-bold text-sm underline inline-flex items-center"
         {...(href.startsWith("http") && {
           target: "_blank",
           rel: "noopener noreferrer",
         })}
       >
-        {linkText}
+        <span className="mr-1">{linkText}</span>
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <line x1="8.5" y1="12" x2="14" y2="12" />
+          <polyline points="12 10 15 12 12 14" />
+        </svg>
       </Link>
     </div>
   );

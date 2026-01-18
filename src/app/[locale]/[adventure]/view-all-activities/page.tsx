@@ -8,6 +8,11 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import SectionNav from "@/components/common/SectionNav";
 
 import {
+  MainNavbarV2,
+  HeroHeaderSectionV2,
+} from "@/components/common/MainNavbarV2";
+
+import {
   allOtherActivitiesData,
   allOtherActivitiesType,
 } from "./allOtherActivitiesData";
@@ -23,12 +28,20 @@ const ViewAllActivities = () => {
 
   return (
     <>
-      {/* ================= HERO ================= */}
-      <HeroHeadderSection
+      {/* ========================================
+          MainNavbarV2 - Self-contained navbar
+          ======================================== */}
+      {/* <MainNavbarV2 /> */}
+
+      {/* ========================================
+          HeroHeaderSectionV2 - Clean hero section
+          ======================================== */}
+      <HeroHeaderSectionV2
         bgImage="/images/activities-header-bg.png"
         heading="All Activities That Turn Up the Thrill & Fun"
       >
-        <div className="max-w-4xl mx-auto text-center bg-white p-8 rounded-t-[40px]">
+        {/* Children: White card overlapping the hero bottom */}
+        <div className="max-w-4xl mx-auto text-center bg-white p-8 ">
           <h2 className="text-4xl md:text-5xl font-bold text-[#333] mb-4">
             Curated <span className="text-[#f2a94a]">Adventures</span> for Every
             Escape
@@ -38,9 +51,11 @@ const ViewAllActivities = () => {
             one-size-fits-all — it&apos;s a menu of unforgettable experiences.
           </p>
         </div>
-      </HeroHeadderSection>
+      </HeroHeaderSectionV2>
 
-      {/* ================= SECTION NAV ================= */}
+      {/* ========================================
+          SECTION NAV
+          ======================================== */}
       <section className="w-full flex justify-center my-12">
         <div
           className="relative w-full max-w-[900px] h-[120px] flex items-center justify-center bg-cover bg-center bg-no-repeat"
@@ -59,7 +74,9 @@ const ViewAllActivities = () => {
         </div>
       </section>
 
-      {/* ================= INCLUDED ACTIVITIES ================= */}
+      {/* ========================================
+          INCLUDED ACTIVITIES
+          ======================================== */}
       <section
         className="py-16 px-4 max-w-7xl mx-auto"
         id="included-activities"
@@ -76,21 +93,20 @@ const ViewAllActivities = () => {
               onMouseLeave={() => setHoveredId(null)}
               className="relative group"
             >
-              {/* ===== SMOKE BACKGROUND ===== */}
+              {/* Smoke Background */}
               <div
-                className={` absolute left-1/2  top-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2  bg-no-repeat  bg-center bg-cover transition-all duration-300 ease-out pointer-events-none
-                ${
+                className={`absolute left-1/2 top-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2 bg-no-repeat bg-center bg-cover transition-all duration-300 ease-out pointer-events-none ${
                   hoveredId === item.id
                     ? "opacity-100 scale-100"
                     : "opacity-0 scale-95"
-                } `}
+                }`}
                 style={{
                   backgroundImage: `url('/images/amenities/smoke-bg.png')`,
                   zIndex: 0,
                 }}
               />
 
-              {/* ===== CARD SCALE LAYER ===== */}
+              {/* Card */}
               <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
                 <ActivityCard
                   image={item.image}
@@ -104,7 +120,9 @@ const ViewAllActivities = () => {
         </div>
       </section>
 
-      {/* ================= ALL OTHER ACTIVITIES ================= */}
+      {/* ========================================
+          ALL OTHER ACTIVITIES
+          ======================================== */}
       <section
         className="py-16 px-4 max-w-7xl mx-auto bg-cover bg-center"
         id="all-other-activities"
@@ -124,21 +142,20 @@ const ViewAllActivities = () => {
               onMouseLeave={() => setHoveredId(null)}
               className="relative group"
             >
-              {/* ===== SMOKE BACKGROUND ===== */}
+              {/* Smoke Background */}
               <div
-                className={` absolute left-1/2  top-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2  bg-no-repeat  bg-center bg-cover transition-all duration-300 ease-out pointer-events-none
-                ${
+                className={`absolute left-1/2 top-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2 bg-no-repeat bg-center bg-cover transition-all duration-300 ease-out pointer-events-none ${
                   hoveredId === item.id
                     ? "opacity-100 scale-100"
                     : "opacity-0 scale-95"
-                } `}
+                }`}
                 style={{
                   backgroundImage: `url('/images/amenities/smoke-bg.png')`,
                   zIndex: 0,
                 }}
               />
 
-              {/* ===== CARD SCALE LAYER ===== */}
+              {/* Card */}
               <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
                 <ActivityCard
                   image={item.image}
@@ -152,7 +169,7 @@ const ViewAllActivities = () => {
         </div>
       </section>
 
-      {/* ================= FOOTER ================= */}
+      {/* Footer */}
       <ScenicFooterBlock />
     </>
   );

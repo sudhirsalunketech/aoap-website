@@ -3,6 +3,7 @@ import { useState } from "react";
 import HeroHeader from "@/components/common/HeroHeader";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 
 const BLOGS = [
   {
@@ -87,7 +88,7 @@ export default function BlogListingPage() {
 
   return (
     <main className="relative w-full min-h-screen bg-white overflow-hidden">
-      <HeroHeader
+      <HeroHeaderV2
         bgImage="/images/blog-page-images/blog-hero-bg.png"
         vectorText="Blogs"
         heading="We are inspiring, challenging and uniting adventures."

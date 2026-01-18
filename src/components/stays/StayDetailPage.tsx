@@ -12,6 +12,7 @@ import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import Image from "next/image";
 import React, { useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
+import { MainNavbarV2 } from "../common/MainNavbarV2";
 
 interface StayDetailPageProps {
   data: StayDetailData;
@@ -41,18 +42,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
     <>
       {/* NAVBAR */}
       <div className="relative top-0 w-full z-50">
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{
-            text: "Book My Experience",
-            bgColor: "",
-            onClick: handleBookClick,
-          }}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={true}
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
-        />
+        <MainNavbarV2 />
       </div>
 
       {/* HERO + DETAILS */}

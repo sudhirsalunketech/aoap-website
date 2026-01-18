@@ -5,6 +5,7 @@ import authReducer from "./features/authSlice";
 import cartReducer from "./features/cartSlice";
 import guestReducer from "./features/guestSlice";
 import configReducer from "./features/configSlice";
+import bookingReducer from "./features/bookingSlice";
 
 export const store = configureStore({
   reducer: {
@@ -13,6 +14,7 @@ export const store = configureStore({
     cart: cartReducer,
     guest: guestReducer,
     config: configReducer,
+    booking: bookingReducer,
   },
   devTools: process.env.NODE_ENV !== "production",
 });

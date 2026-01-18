@@ -6,11 +6,12 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import React from "react";
 import { FeatureCard, featureData } from "./data";
+import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 
 const GroupBooking = () => {
   return (
     <>
-      <HeroHeadderSection
+      <HeroHeaderSectionV2
         bgImage="/images/group-booking-image.png"
         heading="Corporate Retreats with Unforgettable Moments"
       >
@@ -32,7 +33,7 @@ const GroupBooking = () => {
             <CTAButtonV2 text={"Book MY Experience"} />
           </div>
         </div>
-      </HeroHeadderSection>
+      </HeroHeaderSectionV2>
       <section
         className="relative min-h-screen bg-cover bg-no-repeat w-full bg-[#2D4739] my-10 p-6 w-[1920]"
         style={{

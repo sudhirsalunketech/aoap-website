@@ -1,4 +1,5 @@
 import HeroHeader from "@/components/common/HeroHeader";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import React from "react";
 
@@ -9,7 +10,7 @@ const HoursOfOperation = () => {
       <main>
         {/* headder section */}
         <section>
-          <HeroHeader
+          <HeroHeaderV2
             bgImage="/images/hours-of-work-bg-imange.png"
             heading="Plan your adventure with ease."
             vectorText="Hours of Operation"

@@ -1,0 +1,608 @@
+"use client";
+
+import FiltersPopup from "@/components/common/FiltersPopup";
+import SignUpPopup from "@/components/common/SignUpPopup";
+import FilterIcon from "@/components/icons/FilterIcon";
+import { CONFIG_KEYS } from "@/constants/configKeys";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { useMobile } from "@/hooks/useMobile";
+import { Link } from "@/i18n/navigation";
+import Image from "next/image";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import CTAButton from "@/components/ui/CTAButton";
+import Logo from "@/components/ui/Logo";
+import NavMegaMenu from "@/components/ui/NavMegaMenu";
+import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
+
+import AnnouncementBarV2 from "./AnnouncementBarV2";
+import BookingWidgetV2 from "./BookingWidgetV2";
+import styles from "./MainNavbarV2.module.scss";
+
+type BookingCTAConfig = {
+  text: string;
+  bgColor: string;
+  onClick?: () => void;
+  smokeAnimation?: Record<string, unknown>;
+  showSmokeOnHover?: boolean;
+};
+
+type MainNavbarV2Props = {
+  /** Custom CTA button configuration */
+  bookingCTAConfig?: BookingCTAConfig;
+  /** Callback when mobile menu button is clicked */
+  onOpenMobileMenu?: () => void;
+  /** When true, shows the Filters button next to the booking widget (for listings page) */
+  showFiltersButton?: boolean;
+  /** Whether this is the homepage (affects positioning) */
+  isHomepage?: boolean;
+  /** Additional CSS classes */
+  className?: string;
+};
+
+/**
+ * MainNavbarV2 - "SuperMan" Navbar Component
+ *
+ * A self-contained navbar that handles ALL header-related logic:
+ * - AnnouncementBar (hidden when sticky)
+ * - Main navigation with mega menus
+ * - Floating booking widget (visible when at top, scrolls with page)
+ * - Compact booking widget in sticky header (visible after scroll)
+ * - Sticky header behavior (triggers on simple scroll, not section-based)
+ *
+ * IMPORTANT: Both sticky and non-sticky layouts are always rendered.
+ * We use CSS visibility/opacity to toggle between them to avoid layout shifts.
+ */
+export default function MainNavbarV2({
+  bookingCTAConfig,
+  onOpenMobileMenu,
+  showFiltersButton = false,
+  isHomepage = true,
+  className = "",
+}: MainNavbarV2Props) {
+  const isMobile = useMobile();
+  const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
+
+  // Simple scroll-based sticky detection
+  const [isSticky, setIsSticky] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+
+  // Ref to prevent scroll loop
+  const lastScrollY = useRef(0);
+
+  // Default CTA config
+  const ctaConfig = useMemo(
+    () =>
+      bookingCTAConfig ?? {
+        text: isMobile ? "Book" : "Book My Experience",
+        bgColor: "#F5A039",
+        onClick: () => {
+          if (typeof window !== "undefined") {
+            window.open(
+              "https://www.campspot.com/book/americas-outdoor-adventure-park",
+              "_blank",
+              "noopener,noreferrer"
+            );
+          }
+        },
+      },
+    [bookingCTAConfig, isMobile]
+  );
+
+  // Simple scroll detection - just scroll a little and become sticky
+  useEffect(() => {
+    if (typeof window === "undefined" || isMobile) return;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // Only update if scroll position changed significantly (prevents micro-updates)
+      if (Math.abs(currentScrollY - lastScrollY.current) < 5) return;
+      lastScrollY.current = currentScrollY;
+
+      // Trigger sticky after scrolling just 100px
+      const scrollThreshold = 100;
+      const shouldBeSticky = currentScrollY > scrollThreshold;
+
+      // Only update state if it actually changed
+      setIsSticky((prev) => {
+        if (prev !== shouldBeSticky) {
+          return shouldBeSticky;
+        }
+        return prev;
+      });
+    };
+
+    // Use passive listener for performance
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    // Check initial position after a small delay to ensure DOM is ready
+    const timeoutId = setTimeout(() => {
+      handleScroll();
+    }, 100);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(timeoutId);
+    };
+  }, [isMobile]);
+
+  const isDropdownActive = Boolean(activeMenu);
+
+  // Navigation items
+  const navItems = useMemo(
+    () => [
+      {
+        label: "Stays",
+        feature: {
+          heading: "Discover Ways to\nStay at AOAP",
+          ctaLabel: "View all Stay Options",
+          image: "/images/dropdown-section-images/stay/main-img.png",
+          ctaHref: "/en/stays",
+        },
+        cards: [
+          {
+            title: "Luxury One Bedroom",
+            image: "/images/stays/luxury-one-bedroom.png",
+            href: "/stays/luxury-one-bedrooms",
+          },
+          {
+            title: "Lakehouse Cabin",
+            image: "/images/dropdown-section-images/stay/modern-cabins.png",
+            href: "/stays/lakehouse-cabin",
+          },
+          {
+            title: "Family Cabins",
+            image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
+            href: "/stays/family-cabins",
+          },
+          {
+            title: "Trackside Cabins",
+            image: "/images/dropdown-section-images/stay/dry-cabin.png",
+            href: "/stays/trackside-cabin",
+          },
+          {
+            title: "Duplex One Bedrooms",
+            image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+            href: "/stays/duplex-one-bedrooms",
+          },
+        ],
+        linksColumn: [
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
+        ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
+      },
+      {
+        label: "The All-Inclusive Experience",
+        feature: {
+          heading: "Adventure awaits at\nAOAP!",
+          ctaLabel: "View all Activities",
+          video: `${process.env.NEXT_PUBLIC_S3_BASE_URL}/adventure-video-square.mp4`,
+          ctaHref: "/en/all-inclusive-experience",
+        },
+        cards: [
+          {
+            title: "All Inclusive Adventures",
+            image: "/images/itineraries/itinerary-2.png",
+            href: "/all-inclusive-experience#all-inclusive-adventures",
+          },
+          {
+            title: "All Inclusive Amenities",
+            image: "/images/blog-details-images/swimming-pool.png",
+            href: "/all-inclusive-experience#all-inclusive-amenities",
+          },
+          {
+            title: "Food & Dining",
+            image: "/images/activities/food-and-dining.png",
+            href: "/foods-and-dining",
+          },
+          {
+            title: "Example Itineraries",
+            image: "/images/activities/example-itineraries.png",
+            href: "/itineraries",
+          },
+        ],
+        linksColumn: [
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
+        ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
+      },
+      {
+        label: "Food & Dining",
+        href: "/foods-and-dining",
+      },
+      {
+        label: "Group Bookings",
+        cards: [
+          {
+            title: "Corporate Events",
+            image:
+              "/images/dropdown-section-images/group-bookings/corporate-events.png",
+            href: "/group-booking",
+          },
+          {
+            title: "Business Retreats",
+            image:
+              "/images/dropdown-section-images/group-bookings/business-retreats.png",
+            href: "/contact-us",
+          },
+          {
+            title: "Friends & Family\nGatherings",
+            image:
+              "/images/dropdown-section-images/group-bookings/family-retreats.png",
+            href: "/contact-us",
+          },
+          {
+            title: "Bro and Couple Groups",
+            image:
+              "/images/dropdown-section-images/group-bookings/bro-group.png",
+            href: "/contact-us",
+          },
+          {
+            title: "Batchelor Parties",
+            image:
+              "/images/dropdown-section-images/group-bookings/bachelor-party.png",
+            href: "/contact-us",
+          },
+        ],
+        linksColumn: [
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
+        ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
+      },
+      {
+        label: "More",
+        cards: [
+          {
+            title: "About us",
+            image: "/images/dropdown-section-images/more/about-us.png",
+            href: "/about-us",
+          },
+          {
+            title: "Contact us",
+            image: "/images/dropdown-section-images/more/contact-us.png",
+            href: "/contact-us",
+          },
+          {
+            title: "Hours of Operation",
+            image:
+              "/images/dropdown-section-images/more/newsroom-&-announcement.png",
+            href: "/hours-of-operation",
+          },
+        ],
+        simpleList: [
+          { label: "Invest with us", href: "/invest-with-us" },
+          { label: "Careers", href: "/career-page" },
+          { label: "Terms & Conditions", href: "/terms-and-condition" },
+          { label: "Privacy Policy", href: "/privacy-policy" },
+          { label: "Rules & Policy", href: "/rules-and-policies" },
+        ],
+        linksColumn: [
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/maps-and-directions" },
+        ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
+      },
+    ],
+    []
+  );
+
+  // ========================================
+  // MOBILE LAYOUT
+  // ========================================
+  if (isMobile) {
+    return (
+      <div className={`w-full ${className}`}>
+        {/* Mobile Header */}
+        <header className="fixed inset-x-0 top-0 z-[100] text-white">
+          <div className="bg-black/35 backdrop-blur-sm">
+            <div
+              className={`mx-auto flex h-20 max-w-[1300px] items-center ${styles.mobileContainer}`}
+            >
+              <div
+                className={`flex items-center gap-3 ${styles.mobileLogoContainer}`}
+              >
+                <button
+                  onClick={onOpenMobileMenu}
+                  className="text-white"
+                  aria-label="Open menu"
+                >
+                  <svg
+                    className="h-6 w-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  </svg>
+                </button>
+
+                <Logo
+                  variant="light"
+                  width={100}
+                  height={50}
+                  className="flex items-center gap-3"
+                />
+                <span className="sr-only">AOAP Home</span>
+              </div>
+
+              <div className="flex items-center gap-3 ml-auto">
+                <a
+                  href="tel:+18886604620"
+                  className="text-white"
+                  aria-label="Call AOAP"
+                >
+                  <svg
+                    className="h-6 w-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
+                  </svg>
+                </a>
+                <SignUpPopup>
+                  <button
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
+                    aria-label="User account"
+                  >
+                    <Image
+                      src="/images/svg/person.svg"
+                      alt="Login icon"
+                      width={20}
+                      height={20}
+                      className="h-5 w-5"
+                      unoptimized
+                    />
+                  </button>
+                </SignUpPopup>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Mobile Booking Widget - positioned below header */}
+        <div className="fixed top-20 left-0 right-0 z-[90] px-2">
+          <MobileBookingWidget />
+        </div>
+      </div>
+    );
+  }
+
+  // ========================================
+  // DESKTOP LAYOUT
+  // Both sticky and non-sticky are always rendered
+  // We use CSS to show/hide them to prevent layout shifts
+  // ========================================
+  return (
+    <div className={`w-full ${className}`}>
+      {/* ========================================
+          FIXED ANNOUNCEMENT BAR (at very top, scrolls away)
+          ======================================== */}
+      <div
+        className={`announcement-bar-wrapper top-0 left-0 right-0  transition-opacity duration-300 ${
+          isSticky ? "opacity-0 pointer-events-none" : "opacity-100"
+        } ${isDropdownActive ? styles.headerPositionFixed : "absolute z-[50]"}`}
+      >
+        <AnnouncementBarV2 />
+      </div>
+
+      {/* ========================================
+          TRANSPARENT HEADER (below announcement bar, scrolls away)
+          Visible when NOT sticky
+          ======================================== */}
+      <div
+        className={`fixed top-9 left-0 right-0 z-[70] transition-opacity duration-300 ${
+          isSticky ? "opacity-0 pointer-events-none" : "opacity-100"
+        }`}
+      >
+        <header className={`${styles.header}`}>
+          <div
+            className={`transition-colors duration-200 ${
+              isDropdownActive
+                ? `shadow-md text-[#1F1F1F] ${styles.headerBg}`
+                : "bg-transparent text-white"
+            } relative`}
+          >
+            {/* Use consistent layout - no width/padding changes on dropdown */}
+            <div className="w-full mx-auto max-w-full pr-8 flex h-20 items-center justify-between gap-15 pl-8em">
+              {/* Logo */}
+              <Logo
+                variant={isDropdownActive ? "dark" : "light"}
+                width={115}
+                height={60}
+                className={`flex items-center gap-9 shrink-0 ${styles.logoContainer}`}
+              />
+              <span className="sr-only">AOAP Home</span>
+
+              {/* Navigation */}
+              <nav className="hidden items-center gap-[40px] md:flex flex-1">
+                {navItems.map((item) => {
+                  const itemAny = item as {
+                    href?: string;
+                    label: string;
+                    [key: string]: unknown;
+                  };
+                  if (itemAny.href) {
+                    return (
+                      <Link
+                        key={item.label}
+                        href={itemAny.href}
+                        className={`flex items-center transition-colors text-nav-label ${
+                          isDropdownActive
+                            ? "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
+                            : "text-white hover:!text-[var(--brand-orange)]"
+                        } ${styles.menuButton}`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  }
+                  return (
+                    <NavMegaMenu
+                      key={item.label}
+                      label={item.label}
+                      feature={item.feature}
+                      cards={item.cards}
+                      simpleList={item.simpleList}
+                      linksColumn={item.linksColumn}
+                      contact={item.contact}
+                      isLight={isDropdownActive}
+                      isHomepage={isHomepage}
+                      onOpenChange={(open, label) =>
+                        setActiveMenu(open ? label : null)
+                      }
+                    />
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Right side: Login/CTA */}
+            <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
+              {showLoginButton && (
+                <SignUpPopup>
+                  <button
+                    className={`flex items-center gap-2 ${
+                      isDropdownActive ? "text-[#1F1F1F]" : "text-white"
+                    } ${styles.loginButton}`}
+                  >
+                    <Image
+                      src="/images/svg/person.svg"
+                      alt="Login icon"
+                      width={20}
+                      height={20}
+                      className="h-5 w-5"
+                      unoptimized
+                    />
+                    <span className={styles.loginText}>LOGIN</span>
+                  </button>
+                </SignUpPopup>
+              )}
+
+              <CTAButton
+                text={ctaConfig.text}
+                bgColor={ctaConfig.bgColor}
+                isMobile={false}
+                onClick={ctaConfig.onClick}
+                smokeAnimation={ctaConfig.smokeAnimation}
+                showSmokeOnHover={ctaConfig.showSmokeOnHover}
+              />
+            </div>
+          </div>
+        </header>
+      </div>
+
+      {/* ========================================
+          FLOATING BOOKING WIDGET (below header, scrolls away)
+          Visible when NOT sticky
+          ======================================== */}
+      <div
+        className={`fixed top-[100px] left-0 right-0 z-[60] flex justify-center transition-opacity duration-300 ${
+          isSticky ? "opacity-0 pointer-events-none" : "opacity-100"
+        }`}
+      >
+        <div className={`shadow-2xl ${styles.floatingWidgetContainer}`}>
+          <BookingWidgetV2 compact={false} />
+        </div>
+      </div>
+
+      {/* ========================================
+          STICKY HEADER (fixed at top when scrolled)
+          Visible when IS sticky
+          ======================================== */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
+          isSticky
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 -translate-y-full pointer-events-none"
+        } ${styles.header}`}
+      >
+        <div className={`shadow-md text-[#1F1F1F] ${styles.headerBg} relative`}>
+          <div className="w-full mx-auto max-w-full px-8 flex h-20 items-center justify-center relative">
+            {/* Logo - absolute left */}
+            <Logo
+              variant="dark"
+              width={115}
+              height={60}
+              className={`absolute left-[8em] flex items-center gap-9 shrink-0 ${styles.logoContainerLight}`}
+            />
+            <span className="sr-only">AOAP Home</span>
+
+            {/* Centered Compact Booking Widget */}
+            <div className="flex items-center justify-center">
+              <div className={styles.compactWidgetContainer}>
+                <BookingWidgetV2 compact={true} />
+              </div>
+            </div>
+
+            {/* Filters button - if enabled */}
+            {showFiltersButton && (
+              <div className="absolute right-[200px] flex items-center">
+                <FiltersPopup>
+                  <button type="button" className="filter-button w-fit">
+                    <FilterIcon />
+                    <span className="filter-text">Filters</span>
+                  </button>
+                </FiltersPopup>
+              </div>
+            )}
+
+            {/* Right side: Login/CTA - absolute right */}
+            <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
+              {showLoginButton && (
+                <SignUpPopup>
+                  <button
+                    className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
+                  >
+                    <Image
+                      src="/images/svg/person.svg"
+                      alt="Login icon"
+                      width={20}
+                      height={20}
+                      className="h-5 w-5"
+                      unoptimized
+                    />
+                    <span className={styles.loginText}>LOGIN</span>
+                  </button>
+                </SignUpPopup>
+              )}
+
+              <CTAButton
+                text={ctaConfig.text}
+                bgColor={ctaConfig.bgColor}
+                isMobile={false}
+                onClick={ctaConfig.onClick}
+                smokeAnimation={ctaConfig.smokeAnimation}
+                showSmokeOnHover={ctaConfig.showSmokeOnHover}
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Spacer to prevent content from going under fixed elements */}
+      <div className="h-[180px]" />
+    </div>
+  );
+}

@@ -9,6 +9,7 @@ import CTAButton from "@/components/ui/CTAButton";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 import StayCard from "../../../components/stays/StayCard";
 import { stayCards } from "../../../lib/constants/stayCardsData";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -28,24 +29,7 @@ const Page = () => {
     <>
       {/* NAVBAR */}
       <div className="fixed top-0 w-full z-50">
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{
-            text: "Book My Experience",
-            bgColor: "",
-            onClick: () => {
-              window.open(
-                "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                "_blank",
-                "noopener,noreferrer"
-              );
-            },
-          }}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={isScrolled}
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
-        />
+        <MainNavbarV2 />
       </div>
 
       <section className="relative w-full h-[300px] md:h-[500px] flex items-center justify-center bg-[url('/images/lakehouse-cabin.png')] bg-cover bg-center">

@@ -12,6 +12,7 @@ import FaqSidebar from "@/components/faqs/FaqSidebar";
 
 import Footer from "@/components/ui/Footer";
 import { useEffect, useRef, useState } from "react";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 export default function FAQPage() {
   const isMobile = useMobile();
@@ -61,14 +62,7 @@ export default function FAQPage() {
     <>
       {/* NAVBAR FIXED */}
       <div className="fixed top-0 left-0 right-0 z-[999] transition-transform duration-300">
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{ text: "", bgColor: "" }}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={false}
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
-        />
+        <MainNavbarV2 />
       </div>
 
       {/* HERO SECTION */}
