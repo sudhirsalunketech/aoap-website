@@ -5,8 +5,13 @@ export const AMENITY_DATA = {
     slug: "resort-pool",
     title: "Resort Pool Complex",
     subtitle: "Your Post-Adventure Oasis",
-    description:
-      "Take a break from the trails, tracks, and outdoor thrills, the pool complex at AOAP is the perfect place to lounge, cool off, and show off your cannonball skills. Our pool complex features two adult pools, a dedicated kids' section, and a lazy river where you can float your way to total relaxation. Whether you're splashing with the family or catching some sun poolside, you'll find everything you need to recharge before your next adventure. Grab a drink from the poolside bar, take a dip, and enjoy your private cabana that includes food delivery service. Trained lifeguards are on duty during all operating hours, so parents can relax knowing everyone's safe.",
+    description: `Take a break from the trails, tracks, and outdoor thrills, the pool complex at AOAP is the perfect place to lounge, cool off, and show off your cannonball skills.
+
+Our pool complex features two adult pools, a dedicated kids' section, and a lazy river where you can float your way to total relaxation.Whether you're splashing with the family or catching some sun poolside, you'll find everything you need to recharge before your next adventure.
+
+Grab a drink from the poolside bar, take a dip, and enjoy your private cabana that includes food delivery service.
+Trained lifeguards are on duty during all operating hours, so parents can relax knowing everyone's safe.`,
+
     age: "All ages",
     hours:
       "Open seasonally from 9 AM to 5 PM daily. Pool access is included for all overnight guests. Pool access is not available to non-staying visitors.",
