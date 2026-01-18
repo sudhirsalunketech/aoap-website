@@ -343,7 +343,7 @@ export default function AoapHomepageCompressed() {
         {/* <EventsSection /> */}
 
         {/* Instagram Gallery Section */}
-        <InstagramGallery />
+        {/* <InstagramGallery /> */}
 
         {/* Expert Advice Section */}
         <ExpertAdviceSection />

@@ -307,8 +307,8 @@ function ReviewCard({ review }: { review: Review }) {
                   unoptimized
                 />
                 <h4
-                  className="text-center text-xl md:text-xxl pt-2 text-[#1F1F1F]"
-                  style={{ fontFamily: "'Dancing Script', cursive" }}
+                  className="text-center text-xl md:text-xxl pt-2"
+                  style={{ fontFamily: "cursive" }}
                 >
                   {review.name}
                 </h4>
