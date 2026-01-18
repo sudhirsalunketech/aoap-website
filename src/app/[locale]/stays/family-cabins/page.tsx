@@ -5,8 +5,10 @@ const familyCabinData: StayDetailData = {
   id: "family-cabins",
   title: "Family Cabin",
   subtitle: "All-Inclusive Family Getaway",
-  description:
-    "Nowhere else delivers an all-inclusive off-road resort experience built to thrill the whole family. At first light, the kids press up to the windows to watch the sun skim across five freshly groomed dirt tracks—then, just minutes later (after fixing one helmet that somehow went on sideways), you’re rolling out together and the first laughs and screams of the day fill the air. This is your home base for shared adventure: a warm log-and-wood retreat designed for time together, with space to regroup between rides, meals, and activities. Before you arrive, our team customizes the plan around your family—coordinating dining, guided excursions, and reserved Polaris UTV sessions so your days run smoothly from the moment you check in. Move at your own pace: ride freestyle across the property, take a coached racing clinic, explore the iconic “Green Country” terrain near Grand Lake, or cap the night with a guided glow-whip ride under Oklahoma stars. It’s a trip built around freedom, adrenaline, and the kind of memories your family will talk about all year. The Family Cabin is part of AOA Park’s fully all-inclusive experience, which includes cabin lodging, all meals, guided excursions and activities, Polaris riding time with fuel and insurance included, and resort amenities and family activities. Note: The pool, splash pad, and some water amenities are typically closed seasonally from October 15 through March 15.",
+  description: [
+    "Nowhere else delivers an all-inclusive off-road resort experience built to thrill the whole family. At first light, the kids press up to the windows to watch the sun skim across five freshly groomed dirt tracks—then, just minutes later (after fixing one helmet that somehow went on sideways), you’re rolling out together and the first laughs and screams of the day fill the air.",
+    "This is your home base for shared adventure: a warm log-and-wood retreat designed for time together, with space to regroup between rides, meals, and activities. Before you arrive, our team customizes the plan around your family—coordinating dining, guided excursions, and reserved Polaris UTV sessions so your days run smoothly from the moment you check in. Move at your own pace: ride freestyle across the property, take a coached racing clinic, explore the iconic “Green Country” terrain near Grand Lake, or cap the night with a guided glow-whip ride under Oklahoma stars. It’s a trip built around freedom, adrenaline, and the kind of memories your family will talk about all year.",
+  ],
   mediaItems: [
     {
       src: "/images/stays/family-cabin-1.jpg",
@@ -17,7 +19,7 @@ const familyCabinData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "11:00",
-    occupancy: "Std. 4 | Max 4",
+    occupancy: "Max 4",
     bedType: "2 King",
   },
   amenities: [

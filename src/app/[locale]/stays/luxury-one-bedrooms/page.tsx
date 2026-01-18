@@ -37,15 +37,8 @@ const luxuryOneBedroomData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "12:00",
-    occupancy: "Std. 2 | Maximum 4",
+    occupancy: "Max 4",
     bedType: "King Size",
-  },
-  discount: {
-    percentage: 10,
-    description: "Save 10% on All Cabin Stays – Book online before",
-    deadline: "Sept 30th",
-    additionalText:
-      "We can't wait to welcome you to an adventure like no other. Whether it's your first visit or your tenth, there's always something new to discover.",
   },
   essentials: [
     {

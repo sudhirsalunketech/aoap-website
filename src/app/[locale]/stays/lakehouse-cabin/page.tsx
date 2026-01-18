@@ -5,8 +5,10 @@ const lakeCabinData: StayDetailData = {
   id: "lakehouse-cabin",
   title: "Lake Cabin",
   subtitle: "Private Deck Over the Water",
-  description:
-    "Begin your day on a private deck overlooking the water as the sun rises across the lake, calm and still—while just beyond, the curves and jumps of AOA Park’s race tracks hint at the adrenaline ahead. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country. Your stay includes everything in a single price, with a pre-arrival team and personal concierge helping tailor each day around your family’s preferences. Choose between freestyle trail and track riding, professionally guided racing clinics, scenic excursions through the rolling hills of Oklahoma’s “Green Country,” or unforgettable night rides under the stars. With reserved Polaris UTV access, guided experiences, meals, and resort amenities handled for you, the Lake Cabin delivers adventure by day—and serenity by night. The Lake Cabin is part of AOA Park’s fully all-inclusive experience, which includes cabin lodging, meals, guided experiences/activities, and access to resort amenities included in a single price. Note: Pool/Splash Pad is typically closed seasonally from October 15th through March 15th.",
+  description: [
+    "Begin your day on a private deck overlooking the water as the sun rises across the lake, calm and still—while just beyond, the curves and jumps of AOA Park’s race tracks hint at the adrenaline ahead. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
+    "Your stay includes everything in a single price, with a pre-arrival team and personal concierge helping tailor each day around your family’s preferences. Choose between freestyle trail and track riding, professionally guided racing clinics, scenic excursions through the rolling hills of Oklahoma’s “Green Country,” or unforgettable night rides under the stars. With reserved Polaris UTV access, guided experiences, meals, and resort amenities handled for you, the Lake Cabin delivers adventure by day—and serenity by night.",
+  ],
   mediaItems: [
     {
       src: "/images/lakehouse-cabin.png",
@@ -32,7 +34,7 @@ const lakeCabinData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "11:00",
-    occupancy: "Std. 2 | Max 2",
+    occupancy: "Max 2",
     bedType: "1 King",
   },
   amenities: [

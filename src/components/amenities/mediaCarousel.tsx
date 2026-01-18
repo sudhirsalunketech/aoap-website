@@ -37,7 +37,7 @@ const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
       <video
         src={mediaItem.src}
         controls
-        className="w-full h-full object-cover rounded-xl"
+        className="w-full h-full object-contain rounded-xl"
       />
     );
   }
@@ -46,9 +46,8 @@ const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
     <Image
       src={mediaItem.src}
       alt={mediaItem.alt}
-      className="w-full h-full object-cover rounded-xl"
-      width={900}
-      height={800}
+      className="w-full h-full object-contain rounded-xl"
+      fill
     />
   );
 };

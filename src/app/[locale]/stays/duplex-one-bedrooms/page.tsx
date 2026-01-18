@@ -5,8 +5,10 @@ const duplexCabinData: StayDetailData = {
   id: "duplex-cabins",
   title: "Duplex Cabins",
   subtitle: "All-Inclusive Adventure Getaway",
-  description:
-    "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. As morning light filters through the trees, the sound of warm-up laps sets the tone for the day. Coffee, a hot all-you-can-eat breakfast, and within minutes you’re geared up—visor down, gloves tight, and launching your first jump in a Polaris RZR. Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters. Dining, trails, tracks, and the seasonal pool complex are all within easy walking distance, making it effortless to move from ride time to relaxation and back again. Before you arrive, our pre-arrival team customizes your schedule—coordinating Polaris reservations, guided clinics, trail excursions, and meals so your days stay simple and your throttle time stays high. Ride freestyle across the property, sharpen your skills on the track, explore the rolling terrain of Oklahoma’s “Green Country,” or join a glow-whip night ride beneath a clear night sky. It’s all included—and always within reach. The Duplex Cabin is part of AOA Park’s fully all-inclusive experience, which includes cabin lodging, meals, guided rides and excursions, Polaris RZR riding time with fuel and insurance included, and access to resort amenities. Guests choose the Duplex Cabin for its single-room simplicity, close proximity to dining and activities, and efficient layout, especially couples or solo guests who want everything within arm’s reach.",
+  description: [
+    "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. As morning light filters through the trees, the sound of warm-up laps sets the tone for the day. Coffee, a hot all-you-can-eat breakfast, and within minutes you’re geared up—visor down, gloves tight, and launching your first jump in a Polaris RZR.",
+    "Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters. Dining, trails, tracks, and the seasonal pool complex are all within easy walking distance, making it effortless to move from ride time to relaxation and back again. Before you arrive, our pre-arrival team customizes your schedule—coordinating Polaris reservations, guided clinics, trail excursions, and meals so your days stay simple and your throttle time stays high. Ride freestyle across the property, sharpen your skills on the track, explore the rolling terrain of Oklahoma’s “Green Country,” or join a glow-whip night ride beneath a clear night sky. It’s all included—and always within reach.",
+  ],
   mediaItems: [
     {
       src: "/images/stays/details-image-1.png",
@@ -32,7 +34,7 @@ const duplexCabinData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "11:00",
-    occupancy: "Std. 2 | Max 2",
+    occupancy: "Max 2",
     bedType: "1 King",
   },
   amenities: [
