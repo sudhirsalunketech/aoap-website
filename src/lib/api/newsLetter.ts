@@ -4,6 +4,8 @@ import axiosAPI from "./axios";
 export type NewsletterSubscribePayload = {
   name: string;
   email: string;
+  smsConsent: boolean;
+  privacyConsent: boolean;
 };
 
 // API response type (adjust if backend differs)

@@ -1,5 +1,6 @@
 "use client";
 
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import HeroHeader from "@/components/common/HeroHeader";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
@@ -11,6 +12,7 @@ import Image from "next/image";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import smokeAnimation from "../../../../public/icons/smoke.json";
 
 const CONTACT_CARDS = [
   {
@@ -156,10 +158,15 @@ export default function ContactMidSection() {
           </div>
         </div>
 
-        <div className="w-full lg:w-auto flex justify-center">
+        <div className="relative">
+          {/* SHADOW LAYER (NON-INTERACTIVE) */}
+          <div className="absolute inset-0 rounded-[22px] shadow-[0_14px_50px_rgba(0,0,0,0.09)] pointer-events-none" />
           <form
+            id=""
             onSubmit={handleSubmit(onSubmit)}
-            className="w-full max-w-[480px] bg-white rounded-[16px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] px-6 py-7"
+            className="w-full max-w-[520px] bg-white rounded-[20px]
+  shadow-[0_10px_40px_rgba(0,0,0,0.08)]
+  px-5 py-5"
           >
             <h2 className="text-center text-[18px] font-semibold mb-5">
               Drop Us a Line
@@ -177,15 +184,15 @@ export default function ContactMidSection() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="flex flex-col">
-                <label className="text-[12px] font-medium">
+                <label className="text-[10px] font-medium">
                   First Name <span className="text-red-500">*</span>
                 </label>
 
                 <input
                   {...register("firstName")}
-                  className="h-[36px] border rounded-md px-2 text-sm"
+                  className="h-[30px] border rounded-md px-2 text-sm"
                   placeholder="First Name"
                 />
 
@@ -197,13 +204,13 @@ export default function ContactMidSection() {
               </div>
 
               <div className="flex flex-col">
-                <label className="text-[12px] font-medium">
+                <label className="text-[10px] font-medium">
                   Last Name <span className="text-red-500">*</span>
                 </label>
 
                 <input
                   {...register("lastName")}
-                  className="h-[36px] border rounded-md px-2 text-sm"
+                  className="h-[30px] border rounded-md px-2 text-sm"
                   placeholder="Last Name"
                 />
 
@@ -215,36 +222,83 @@ export default function ContactMidSection() {
               </div>
 
               <div className="flex flex-col">
-                <label className="text-[12px] font-medium">
+                <label className="text-[10px] font-medium">
                   Phone No. <span className="text-red-500">*</span>
                 </label>
-                <div className="flex h-[36px] border rounded-md overflow-hidden">
-                  <select className="px-2 bg-white border-r text-sm">
-                    <option>+1</option>
-                  </select>
+                <div
+                  className="
+      flex items-center h-[30px]
+      rounded-md
+      border border-[#D6E0F5]
+      bg-white
+      overflow-hidden
+      focus-within:border-[#8FA7FF]
+    "
+                >
+                  {/* Country Code */}
+                  {/* Country Code Dropdown */}
+                  <div className="relative h-full">
+                    <select
+                      className="
+      h-full
+      min-w-[55px]
+      pl-2 pl-4
+      text-[13px] text-[#3A3A3A]
+      bg-white
+      border-r border-[#D6E0F5]
+      appearance-none
+      focus:outline-none
+      cursor-pointer
+    "
+                    >
+                      <option value="+1">+1</option>
+                      <option value="+91">+91</option>
+                    </select>
 
+                    {/* Down Arrow (image-like) */}
+                    <span
+                      className="
+      pointer-events-none
+      absolute right-[4px] top-1/2
+      -translate-y-1/2
+      w-0 h-0
+      border-l-[4px] border-l-transparent
+      border-r-[4px] border-r-transparent
+      border-t-[4px] border-t-[#3A3A3A]
+    "
+                    />
+                  </div>
+
+                  {/* Phone Input */}
                   <input
                     {...register("phone")}
-                    className="flex-1 px-2 text-sm"
-                    placeholder="Phone Number"
+                    type="tel"
+                    placeholder="Enter Phone Number"
+                    className="
+        flex-1 h-full
+        px-3
+        text-[13px]
+        placeholder:text-[#9AA3B2]
+        focus:outline-none
+      "
                   />
-
-                  {errors.phone && (
-                    <p className="text-red-500 text-[10px] mt-1">
-                      {errors.phone.message}
-                    </p>
-                  )}
                 </div>
+
+                {errors.phone && (
+                  <p className="text-red-500 text-[10px] mt-1">
+                    {errors.phone.message}
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-col">
-                <label className="text-[12px] font-medium">
+                <label className="text-[10px] font-medium">
                   Email Address <span className="text-red-500">*</span>
                 </label>
 
                 <input
                   {...register("email")}
-                  className="h-[36px] border rounded-md px-2 text-sm"
+                  className="h-[30px] border rounded-md px-2 text-sm"
                   placeholder="Email Address"
                 />
 
@@ -256,13 +310,13 @@ export default function ContactMidSection() {
               </div>
 
               <div className="col-span-1 md:col-span-2 flex flex-col">
-                <label className="text-[12px] font-medium">
+                <label className="text-[10px] font-medium">
                   Your Message <span className="text-red-500">*</span>
                 </label>
 
                 <textarea
                   {...register("message")}
-                  className="h-[90px] border rounded-md p-2 text-sm resize-none"
+                  className="h-[57px] border rounded-md p-2 text-sm resize-none"
                   placeholder="Your message"
                 />
 
@@ -274,39 +328,50 @@ export default function ContactMidSection() {
               </div>
             </div>
 
-            <div className="mt-3 space-y-3 text-[11px] text-[#8B6A55]">
-              <label className="flex gap-2 items-center">
+            <div className="mt-4 space-y-4 text-[8.5px] text-[#000000]">
+              <label className="flex gap-3 items-start leading-[16px]">
                 <input
                   type="checkbox"
                   {...register("agreeSms")}
-                  className="w-[14px] h-[14px] accent-[#8B6A55]"
+                  className="mt-[2px] w-[14px] h-[14px] accent-[#8B6A55]"
                 />
-                I Consent to Receive SMS Notifications.
+                <span>
+                  I Consent to Receive SMS Notifications, Alerts & Occasional
+                  Marketing Communication from company. Message frequency
+                  varies. Message & data rates may apply. Text HELP to (888)
+                  660-4620 for assistance. You can reply STOP to unsubscribe at
+                  any time.
+                </span>
               </label>
 
-              <label className="flex gap-2 items-center">
+              <label className="flex gap-3 items-start leading-[16px]">
                 <input
                   type="checkbox"
                   {...register("agreeTerms")}
-                  className="w-[14px] h-[14px] accent-[#8B6A55]"
+                  required
+                  className="mt-[2px] w-[14px] h-[14px] accent-[#8B6A55]"
                 />
-                I agree to Privacy Policy | Terms & Conditions.
+                <span>
+                  I have understood and agree to the{" "}
+                  <span className="underline cursor-pointer">
+                    Privacy Policy
+                  </span>{" "}
+                  |{" "}
+                  <span className="underline cursor-pointer">
+                    Terms & Conditions
+                  </span>
+                </span>
               </label>
             </div>
 
             <div className="flex justify-center mt-6">
-              <CTAButton
-                isMobile={isMobile}
+              <CTAButtonV2
                 type="submit"
                 text={isSubmitting ? "Submitting..." : "Submit"}
+                hoverAnimation={smokeAnimation}
+                showAnimation
                 disabled={isSubmitting}
-                bgColor="#E6A243"
-                textColor="#FFFFFF"
-                iconSrc="/images/contactus-page-images/submit-button-arrow.png"
-                iconAlt="Arrow Icon"
-                iconBackgroundColor="transparent"
-                iconWrapperClassName="w-[28px] h-[28px] rounded-full border border-white flex items-center justify-center"
-                className="w-[150px] h-[46px] flex items-center justify-center text-center text-[15px] font-semibold rounded-full shadow-[0_3px_6px_rgba(0,0,0,0.12)]"
+                className="px-6 py-2 w-[110px]"
               />
             </div>
           </form>

@@ -13,15 +13,18 @@
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
-
 .polkaDotPattern {
   position: absolute;
   inset: 0;
-  opacity: 0.2; /* Slightly increased for visibility */
   pointer-events: none;
-  background-image: radial-gradient(
-    rgba(0, 0, 0, 1) 1px,
-    /* CHANGED TO BLACK */ transparent 1px
-  );
+  opacity: 0.25;
+
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.9) 0.9px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.9) 0.9px, transparent 1px);
+
   background-size: 18px 18px;
+  background-position:
+    0 0,
+    9px 8px;
 }
