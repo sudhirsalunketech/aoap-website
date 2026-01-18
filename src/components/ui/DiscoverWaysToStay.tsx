@@ -149,7 +149,6 @@ const accommodations: AccommodationType[] = [
 
 export default function DiscoverWaysToStay() {
   const [selectedId, setSelectedId] = useState("camping");
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const selected =
     accommodations.find((acc) => acc.id === selectedId) || accommodations[0];
@@ -176,7 +175,6 @@ export default function DiscoverWaysToStay() {
                     <button
                       onClick={() => {
                         setSelectedId(acc.id);
-                        setCurrentImageIndex(0);
                       }}
                       className={`relative w-full h-full flex items-center px-6 ${
                         isSelected
@@ -231,39 +229,17 @@ export default function DiscoverWaysToStay() {
                 sizes="(min-width: 1024px) 60vw, 100vw"
               />
             </div>
-
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-              {accommodations.map((acc) => {
-                const isActive = acc.id === selectedId;
-
-                return (
-                  <button
-                    key={acc.id}
-                    onClick={() => {
-                      setSelectedId(acc.id);
-                      setCurrentImageIndex(0);
-                    }}
-                    className={`h-2 w-2 rounded-full transition-all ${
-                      isActive
-                        ? "bg-black scale-110"
-                        : "bg-white hover:bg-white"
-                    }`}
-                    aria-label={acc.name}
-                  />
-                );
-              })}
-            </div>
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-3 justify-between md:h-[300px] lg:h-[350px] overflow-auto w-full items-start text-left self-center">
-            <p className="text-xs">{selected.subtitle}</p>
+          <div className="bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-3 justify-between md:h-[300px] lg:h-[350px] overflow-auto w-full items-center text-left self-center">
+            <p className="text-xs self-start">{selected.subtitle}</p>
 
-            <h3 className="text-3xl !font-thin tracking-wider">
+            <h3 className="text-3xl !font-thin tracking-wider self-start">
               {selected.title}
             </h3>
 
-            <p className="text-[10px] font-bold text-gray-800">
+            <p className="text-[10px] font-bold text-gray-800 self-start">
               GUESTS: {selected.guests}
             </p>
 
@@ -271,15 +247,15 @@ export default function DiscoverWaysToStay() {
               {selected.description}
             </p>
 
-            <div className="grid grid-cols-3 items-center md:gap-3 lg:gap-0">
+            <div className="grid grid-cols-3 items-center md:gap-3">
               {selected.amenities.map((amenity, index) => (
                 <div
                   key={index}
-                  className={`flex flex-col lg:px-3 items-center justify-center text-center ${
+                  className={`flex flex-col items-center justify-center text-center px-3 ${
                     index !== 0 ? "border-l border-gray-300" : ""
                   }`}
                 >
-                  <div className="mb-2 flex md:h-6 md:w-6 lg:h-8 lg:w-8 items-center justify-center">
+                  <div className="mb-2 mx-auto">
                     <div
                       className="md:h-6 md:w-6 lg:h-8 lg:w-8"
                       style={{

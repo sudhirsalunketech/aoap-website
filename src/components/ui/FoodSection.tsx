@@ -1,9 +1,11 @@
 "use client";
 
 import CTAButton from "@/components/ui/CTAButton";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import smokeAnimation from "../../../public/icons/smoke.json";
 
 export default function FoodSection() {
   const isMobile = useMobile();
@@ -62,19 +64,12 @@ export default function FoodSection() {
 
         {/* CTA Button */}
         <div className="flex justify-center">
-          <CTAButton
+          <CTAButtonV2
             text="Go to Food & Dining"
-            bgColor="#F5A039"
-            textColor="#FFFFFF"
+            variant="orange"
             iconSrc="/images/svg/car.svg"
-            iconBackgroundColor="#FFFFFF"
-            leftIconSrc={
-              isMobile
-                ? "/images/svg/book-your-section-image/arrow_forward.svg"
-                : null
-            }
-            leftIconBackgroundColor="#FFFFFF"
-            isMobile={isMobile}
+            hoverAnimation={smokeAnimation}
+            showAnimation={true}
             onClick={() => router.push("/en/foods-and-dining")}
           />
         </div>
