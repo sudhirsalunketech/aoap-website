@@ -7,7 +7,7 @@ export const stayCards: StayCardData[] = [
     imageAlt: "Luxury One Bedrooms",
     subtitle: "Cozy Comfort Meets Rustic Charm",
     title: "Luxury One Bedrooms",
-    guests: "Std. 2 | Maximum 4",
+    guests: "Maximum 4 guests",
     description:
       "Discover the perfect blend of relaxation and convenience in our Duplex Cabins. Ideal for families or groups, each unit offers a cozy retreat with all the essentials. Enjoy peaceful surroundings, comfortable accommodations, and a true home-away-from-home experience.",
     amenities: [
@@ -75,7 +75,7 @@ export const stayCards: StayCardData[] = [
     imageAlt: "Lakehouse Cabin",
     subtitle: "Private Deck Over the Water",
     title: "Lake Cabin",
-    guests: "Inquire for details",
+    guests: "Maximum 2 guests",
     description:
       "Begin your day on a private deck overlooking the water as the sun rises across the lake. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
     amenities: [

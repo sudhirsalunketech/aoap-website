@@ -2,10 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import CTAButton from "@/components/ui/CTAButton";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 import StayCard from "../../../components/stays/StayCard";
 import { stayCards } from "../../../lib/constants/stayCardsData";
@@ -55,13 +54,13 @@ const Page = () => {
           </h1>
         </div>
       </section>
-      <section className="py-4">
+      <section className="py-6">
         <div className="flex flex-col items-center gap-2">
-          <h2 className="text-center text-3xl font-semibold">
+          <span className="text-center text-2xl font-semibold text-[var(--brand-black)]">
             Your Stay
             <span className="text-[var(--brand-orange)]"> Retreat </span>After
             the Ride.
-          </h2>
+          </span>
           <p className="text-center text-black/70 text-md mx-auto w-[55%]">
             Your adventure doesn&apos;t end when the day winds down. AOAP&apos;s
             cabins are designed to deliver comfort, privacy, and elevated
@@ -70,20 +69,22 @@ const Page = () => {
           </p>
         </div>
       </section>
-      <section
-        className="relative flex flex-col mt-10 gap-10 pt-10 pb-14 w-[85%] mx-auto"
-        style={{
-          backgroundColor: "#4b4947",
-          backgroundImage: "url('/images/what-happining-bg.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundBlendMode: "multiply",
-          backgroundAttachment: "fixed",
-          overflow: "visible",
-        }}
-      >
-        {/* Top Border */}
-        <div className="absolute left-0 w-full z-20 top-[-5px] sm:top-[-10px] md:top-[-15px] lg:top-[-25px] xl:top-[-25px] pointer-events-none">
+      <section className="relative flex flex-col mt-10 gap-10 pt-10 pb-14 w-[85%] mx-auto overflow-visible">
+        {/* Background Image Layer - on top of borders */}
+        <div
+          className="absolute inset-0 z-10"
+          style={{
+            backgroundColor: "#4b4947",
+            backgroundImage: "url('/images/what-happining-bg.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundBlendMode: "multiply",
+            backgroundAttachment: "fixed",
+          }}
+        />
+
+        {/* Top Border - behind background */}
+        <div className="absolute left-0 w-full z-0 top-[-5px] sm:top-[-10px] md:top-[-15px] lg:top-[-25px] xl:top-[-25px] pointer-events-none">
           <Image
             src="/images/what-happen-border-top.png"
             alt=""
@@ -94,14 +95,14 @@ const Page = () => {
           />
         </div>
 
-        <div className="w-[90%] mx-auto flex flex-col gap-10 relative z-10">
+        <div className="w-[90%] mx-auto flex flex-col gap-10 relative z-20">
           {stayCards.map((card) => (
             <StayCard key={card.id} data={card} />
           ))}
         </div>
 
-        {/* Bottom Border */}
-        <div className="absolute left-0 w-full z-30 bottom-[-5px] sm:bottom-[-10px] md:bottom-[-15px] lg:bottom-[-25px] xl:bottom-[-25px] pointer-events-none">
+        {/* Bottom Border - behind background */}
+        <div className="absolute left-0 w-full z-0 bottom-[-5px] sm:bottom-[-10px] md:bottom-[-15px] lg:bottom-[-25px] xl:bottom-[-25px] pointer-events-none">
           <Image
             src="/images/what-happen-border-bottom.png"
             alt=""
@@ -113,12 +114,11 @@ const Page = () => {
       </section>
       {/* Book My Experience CTA */}
       <div className="flex justify-center mt-12 mb-8 relative z-10">
-        <CTAButton
+        <CTAButtonV2
           text="Book My Experience"
-          bgColor="#EB8912"
-          isMobile={isMobile}
-          smokeAnimation={smokeAnimation}
-          showSmokeOnHover={true}
+          variant="orange"
+          hoverAnimation={smokeAnimation}
+          showAnimation={true}
           onClick={() => {
             window.open(
               "https://www.campspot.com/book/americas-outdoor-adventure-park",

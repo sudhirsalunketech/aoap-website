@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
-import MainNavBar from "@/components/ui/MainNavBar";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import MobileSidebar from "@/components/MobileSidebar";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import ActivitiesSidebar from "@/components/activities/ActivitiesSidebar";
@@ -207,28 +207,13 @@ const Page = () => {
                 unoptimized
               />
             </div>
-            {/* Navbar/Header over image */}
 
-            <div className="absolute top-4 left-0 right-0 z-50">
-              <MainNavBar
-                isMobile={isMobile}
-                bookingCTAConfig={bookingCTAConfig}
-                onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-                isScrolledPastGearhead={false}
-                activeMenu={activeMenu}
-                onActiveMenuChange={setActiveMenu}
-                isHomepage={false}
-              />
+            <div
+              className="fixed top-0 left-0 right-0 w-full z-[9999]"
+              style={{ zIndex: 9999 }}
+            >
+              <MainNavbarV2 />
             </div>
-
-            {/* Booking Widget - positioned over hero */}
-            {!isMobile && (
-              <div className="absolute top-24 left-1/2 -translate-x-1/2 z-40 w-full max-w-3xl px-4">
-                <div className="shadow-lg flex items-center justify-between mx-auto px-5 bg-white rounded-full border border-gray-200 py-2">
-                  <BookingAvailabilityWidget isMobile={isMobile} />
-                </div>
-              </div>
-            )}
 
             <div className="absolute inset-0 bg-black/30"></div>
             <Image
@@ -238,7 +223,7 @@ const Page = () => {
               alt="border"
               className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none"
             />
-            <div className="relative z-10 text-center">
+            <div className="relative text-center">
               <h1 className="text-white text-3xl md:text-4xl font-semibold">
                 <span className="relative inline-block py-1">
                   <span className="absolute left-0 top-0 bottom-0 right-0 bg-[url('/images/amenities/heading-bg.png')] bg-no-repeat bg-contain bg-left"></span>
@@ -268,7 +253,7 @@ const Page = () => {
 
         <div className="h-[0.5px] my-4 bg-gray-300 max-w-7xl mx-auto"></div>
         {/* MAIN LAYOUT - Outside main to allow sticky to work */}
-        <section className="max-w-7xl mx-auto grid md:grid-cols-[1fr_2fr] md:gap-5 lg:grid-cols-[240px_1fr] lg:gap-10 items-start pt-4 pb-24 px-4 relative z-10">
+        <section className="max-w-7xl mx-auto grid md:grid-cols-[1fr_2fr] md:gap-5 lg:grid-cols-[240px_1fr] lg:gap-10 items-start pt-4 pb-24 px-4 relative z-0">
           <ActivitiesSidebar
             activeSection={activeSection}
             onNavigate={handleNavigate}
