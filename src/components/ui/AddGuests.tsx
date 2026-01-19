@@ -54,7 +54,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
     return (
       <div
         ref={ref}
-        className={`flex flex-col gap-1 cursor-pointer ${styles.container}`}
+        className={`flex flex-col gap-1 cursor-pointer min-w-[160px] ${styles.container}`}
         {...props}
       >
         <div className="flex items-center gap-3 flex-shrink-0">
@@ -73,7 +73,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
         </div>
         <div className="flex">
           <span
-            className={`text-[13px] !ml-8 ${hasGuests ? "font-medium" : "text-gray-500"}`}
+            className={`text-[13px] !ml-8 whitespace-nowrap ${hasGuests ? "font-medium" : "text-gray-500"}`}
           >
             {displayText}
           </span>

@@ -75,7 +75,7 @@
   padding-right: 10px;
   height: 56px;
   font-size: 9px;
-  width: fit-content;
+  min-width: 680px;
   flex-shrink: 0;
 }
 
@@ -91,6 +91,8 @@
   padding-right: 10px;
   height: 56px;
   font-size: 9px;
+  min-width: 680px;
+  flex-shrink: 0;
 }
 
 // Divider line between calendar and guests
