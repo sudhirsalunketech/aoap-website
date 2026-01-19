@@ -286,7 +286,7 @@ export default function NavMegaMenu({
                                   </span>
                                 </span>
                                 {/* </div> */}
-                              </div>                              
+                              </div>
                               {/* <div className="opacity-0 group-hover:opacity-100 scale-0 translate-y-12 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-500 w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center overflow-hidden">
                                 <svg
                                   className={`w-4 h-4 text-white ${styles.cardArrowIcon}`}

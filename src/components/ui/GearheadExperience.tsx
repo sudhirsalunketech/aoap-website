@@ -73,8 +73,7 @@ const FEATURES: Feature[] = [
     imageUrl: "/images/activities/custom-rc-track.png",
     icon: (
       <Image
-        src="/images/gearhead-section-images/mountain-bike.png"
-        // src="/images/svg/charcuterie-1.svg"
+        src="/images/gearhead-section-images/amenities-track.png"
         alt="Amenities"
         width={24}
         height={24}
