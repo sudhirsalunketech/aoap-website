@@ -91,8 +91,8 @@ export default function ReviewsSection() {
       ref={sectionRef}
       className="bg-white pb-14 lg:pb-24 relative overflow-visible"
     >
-      <div className="mx-auto max-w-[1400px] px-6 pl-90">
-        <div className="flex flex-col md:grid md:grid-cols-[1fr_200px_1fr] lg:grid-cols-[1fr_350px_1fr] md:gap-4 lg:gap-8 xl:gap-12 items-start">
+      <div className="mx-auto max-w-[1400px] px-6  pl-90">
+        <div className="flex flex-col md:grid md:grid-cols-[1fr_200px_1fr] lg:grid-cols-[1fr_400px_1fr] md:gap-4 lg:gap-10 items-start">
           <div
             ref={parentColRef}
             className="order-first md:order-2 w-full h-auto md:h-full md:min-h-[500px] flex justify-center relative mb-16 md:mb-0"
@@ -100,14 +100,14 @@ export default function ReviewsSection() {
             <div
               ref={centerRef}
               style={stickyStyle}
-              className="flex flex-col items-center justify-center text-center px-4"
+              className="flex flex-col gap-3 items-center justify-center text-center px-4"
             >
-              <h2 className="text-3xl md:text-2xl lg:text-3xl font-semibold text-[#2E2E2E] mb-4">
+              <h2 className="text-3xl md:text-2xl lg:text-4xl font-semibold text-[#2E2E2E]">
                 Don&apos;t Just
                 <br />
                 Take Our Word For It
               </h2>
-              <p className="text-base md:text-xs text-gray-500 leading-relaxed mb-6 max-w-[450px] md:max-w-[280px]">
+              <p className="text-sm leading-relaxed mb-6 max-w-[450px] md:max-w-[280px]">
                 Families love not having to plan every detail. Adventure seekers
                 love the thrill of the racing clinic. Everyone loves knowing the
                 price they see is the price they pay. See what else our guests
@@ -223,7 +223,7 @@ function ReviewCard({ review }: { review: Review }) {
       style={{ maxWidth: "286px" }}
     >
       <div
-        className={`${styles.reviewCardBg} bg-brand-black transition-colors duration-300 rounded-[12px] pt-30 pb-6 px-4 lg:px-5 text-white shadow-[0_16px_36px_rgba(0,0,0,0.18)] w-full`}
+        className={`${styles.reviewCardBg} bg-brand-black transition-colors duration-300 rounded-[12px] pt-30 pb-6 px-4 lg:px-5 text-white w-full`}
       >
         {combinedText && (
           <>
@@ -270,22 +270,22 @@ function ReviewCard({ review }: { review: Review }) {
         )}
       </div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] pointer-events-none">
-        <div className="bg-white p-2 rounded-md shadow-lg">
+        <div className="bg-white pt-2 pb-6 px-2 rounded-md shadow-lg">
           <Image
             src={review.profileImage}
             alt={review.name}
             width={160}
             height={115}
-            className="rounded-md object-cover w-full !h-[115px] object-top"
+            className="rounded-md relative object-cover w-full !h-[115px] object-top"
             unoptimized
           />
           <h4
-            className="text-center text-xl text-[#1F1F1F]"
-            style={{ fontFamily: "cursive" }}
+            className="text-center text-2xl text-[#1F1F1F] pt-2"
+            style={{ fontFamily: "'Dancing Script', cursive" }}
           >
             {review.name}
           </h4>
-          <span className="block mx-auto mt-1 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit">
+          <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 mt-1 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit whitespace-nowrap">
             {review.date}
           </span>
         </div>
@@ -293,36 +293,40 @@ function ReviewCard({ review }: { review: Review }) {
 
       {/* Review Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-[310px] md:max-w-[520px] bg-white p-0 rounded-2xl [&>div]:overflow-hidden [&>div]:max-h-[85vh] [&>div]:min-h-0 [&>div>div:nth-child(2)]:overflow-y-auto [&>div>div:nth-child(2)]:max-h-[85vh] [&>div>div:nth-child(2)]:md:max-h-[calc(85vh-50px)] [&>div>div:first-child]:hidden [&>div>div:first-child]:md:!block [&>div>div:last-child]:hidden [&>div>div:last-child]:md:!block">
-          <div className="p-4 sm:p-6">
+        <DialogContent className="max-w-[310px] md:max-w-[520px] bg-white p-0 rounded-2xl [&>div]:overflow-hidden [&>div]:max-h-[85vh] [&>div]:min-h-0 [&>div>div:nth-child(2)]:overflow-y-auto [&>div>div:nth-child(2)]:max-h-[85vh] [&>div>div:nth-child(2)]:md:max-h-[calc(85vh-50px)] [&>div>div:first-child]:hidden [&>div>div:last-child]:hidden [&>div>div:last-child]:md:!hidden">
+          <div className="p-6 md:p-8">
             {/* Profile Section */}
-            <div className="flex flex-col items-center mb-6">
-              <div className="w-[160px] mb-4">
+            <div className="flex flex-col items-center mb-8">
+              <div className="bg-white pt-2 pb-6 px-2 rounded-md shadow-lg w-[160px] relative">
                 <Image
                   src={review.profileImage}
                   alt={review.name}
                   width={160}
                   height={115}
-                  className="rounded-md object-cover w-full !h-[115px] object-top"
+                  className="rounded-md relative object-cover w-full !h-[115px] object-top"
                   unoptimized
                 />
+                <h4
+                  className="text-center text-xl md:text-xxl pt-2"
+                  style={{ fontFamily: "'Dancing Script', cursive" }}
+                >
+                  {review.name}
+                </h4>
+                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit whitespace-nowrap">
+                  {review.date}
+                </span>
               </div>
-              <h4
-                className="text-center text-xl text-[#1F1F1F] mb-2"
-                style={{ fontFamily: "cursive" }}
-              >
-                {review.name}
-              </h4>
-              <span className="block mx-auto bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit">
-                {review.date}
-              </span>
             </div>
 
             {/* Review Content */}
-            <div className="text-sm text-[#1F1F1F] space-y-2">
-              <p className="font-medium text-base">{headline}</p>
+            <div className="text-[#1F1F1F] space-y-4">
+              {headline && (
+                <p className="text-md font-medium leading-relaxed">
+                  {headline}
+                </p>
+              )}
               {fullText && (
-                <p className="font-normal text-sm text-gray-700 leading-relaxed">
+                <p className="font-normal text-sm md:text-base text-gray-700 leading-relaxed">
                   {fullText}
                 </p>
               )}

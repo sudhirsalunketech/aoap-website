@@ -1,6 +1,11 @@
 .reviewCardGroup {
   &:hover .reviewCardBg::before {
-    background-color: rgba(140, 107, 87, 0.3) !important;
+    background-color: #8c6b57 !important;
+    background-image: url("/images/real-stories-bg.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-blend-mode: overlay !important;
   }
 
   &:hover .reviewCardCtaLink {

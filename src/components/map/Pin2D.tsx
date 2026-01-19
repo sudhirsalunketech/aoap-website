@@ -205,18 +205,46 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
               onClick={prev}
               style={{
                 position: "absolute",
-                left: "-50px",
+                left: "-10px",
                 top: "50%",
                 transform: "translateY(-50%)",
-                fontSize: "40px",
-                color: "white",
-                background: "transparent",
-                border: "none",
+                width: "44px",
+                height: "44px",
+                borderRadius: "50%",
+                background: "rgba(255, 255, 255, 0.9)",
+                border: "2px solid white",
+                color: "black",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 cursor: "pointer",
                 zIndex: 5,
+                transition: "all 0.3s ease",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(255, 255, 255, 1)";
+                e.currentTarget.style.transform = "translateY(-50%) scale(1.1)";
+                e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.4)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "rgba(255, 255, 255, 0.9)";
+                e.currentTarget.style.transform = "translateY(-50%) scale(1)";
+                e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
               }}
             >
-              ‹
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
             </button>
 
             <div style={{ position: "relative", display: "inline-block" }}>
@@ -276,16 +304,46 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
               onClick={next}
               style={{
                 position: "absolute",
-                right: "-50px",
+                right: "-10px",
                 top: "50%",
                 transform: "translateY(-50%)",
-                fontSize: "40px",
-                color: "white",
-                background: "transparent",
-                border: "none",
+                width: "44px",
+                height: "44px",
+                borderRadius: "50%",
+                background: "rgba(255, 255, 255, 0.9)",
+                border: "2px solid white",
+                color: "black",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+                zIndex: 5,
+                transition: "all 0.3s ease",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(255, 255, 255, 1)";
+                e.currentTarget.style.transform = "translateY(-50%) scale(1.1)";
+                e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.4)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "rgba(255, 255, 255, 0.9)";
+                e.currentTarget.style.transform = "translateY(-50%) scale(1)";
+                e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
               }}
             >
-              ›
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M9 18l6-6-6-6" />
+              </svg>
             </button>
           </div>
 

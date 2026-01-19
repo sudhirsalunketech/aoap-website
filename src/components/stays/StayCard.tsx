@@ -54,7 +54,7 @@ export default function StayCard({ data }: { data: StayCardData }) {
       </div>
       <div className={contentOrder}>
         <div
-          className={`bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-2 justify-between h-[350px] overflow-y-auto w-full items-start text-left self-center rounded-lg scrollbar-hide ${contentRoundedClasses}`}
+          className={`bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-2 justify-between h-[350px] overflow-y-auto w-full items-center text-left self-center rounded-lg scrollbar-hide ${contentRoundedClasses}`}
           style={{
             ...SCROLLBAR_HIDE_STYLES,
             backgroundImage: 'url("/images/stay-bg.png")',
@@ -63,11 +63,13 @@ export default function StayCard({ data }: { data: StayCardData }) {
             backgroundRepeat: "no-repeat",
           }}
         >
-          <p className="text-xs text-[var(--brand-orange)] font-medium">
+          <p className="text-xs text-[var(--brand-orange)] font-medium self-start">
             {data.subtitle}
           </p>
-          <h3 className="text-3xl !font-thin tracking-wider">{data.title}</h3>
-          <p className="text-[10px] font-bold text-gray-800">
+          <h3 className="text-3xl !font-thin tracking-wider self-start">
+            {data.title}
+          </h3>
+          <p className="text-[10px] font-bold text-gray-800 self-start">
             GUESTS: {data.guests}
           </p>
 
@@ -111,7 +113,7 @@ export default function StayCard({ data }: { data: StayCardData }) {
 
           <div className="rounded-md bg-[#EDE3CA] px-2 w-fit text-center mx-auto">
             <span className="text-[10px] font-semibold text-[var(--text-muted-dark)]">
-              INCLUDES: 20+ Amenities
+              INCLUDES: 10+ Amenities
             </span>
           </div>
 

@@ -19,6 +19,7 @@ import homepageStyles from "./styles/AoapHomepage.module.scss";
 
 // Import the new MainNavbarV2
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import CTAButtonV2 from "../common/CTAButtonV2";
 
 /**
  * AoapHomepageV2 - Homepage using the new MainNavbarV2 component
@@ -107,7 +108,7 @@ export default function AoapHomepageV2() {
             className={`absolute pl-90 ${
               isMobile
                 ? "left-1/2 top-1/2 w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
-                : "left-6 top-6 sm:left-10 sm:top-60 max-w-[520px]"
+                : "left-6 top-6 sm:left-10 sm:top-60 max-w-[580px]"
             } text-white z-10`}
           >
             <p
@@ -116,7 +117,7 @@ export default function AoapHomepageV2() {
               Adventure Awaits. All-Inclusive. All Fun.
             </p>
             <h1
-              className={`${isMobile ? "text-3xl leading-snug" : "text-2xl sm:text-4xl"} font-bold`}
+              className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl lg:text-5xl"} font-bold`}
             >
               Stay 2 Nights, <br />
               Get the{" "}
@@ -139,22 +140,12 @@ export default function AoapHomepageV2() {
             >
               {"Limited-time offer, don't miss your chance to book."}
             </p>
-            <CTAButton
+            <CTAButtonV2
               text={isMobile ? "Book Now" : "Book Now"}
-              bgColor="#ffffff"
-              textColor="#1F1F1F"
+              variant="white"
               iconSrc="/images/svg/car.svg"
-              iconBackgroundColor="#F5A039"
-              leftIconSrc={
-                isMobile
-                  ? "/images/svg/book-your-section-image/arrow_forward.svg"
-                  : null
-              }
-              leftIconBackgroundColor="#F5A039"
-              isMobile={isMobile}
-              smokeAnimation={smokeAnimation}
-              showSmokeOnHover={true}
-              hoverColor={homepageStyles.brandBlack}
+              hoverAnimation={smokeAnimation}
+              showAnimation={true}
               className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
                 isMobile ? homepageStyles.heroCtaButtonMobile : ""
               }`}
@@ -197,7 +188,7 @@ export default function AoapHomepageV2() {
         <FoodSection />
 
         {/* Instagram Gallery Section */}
-        <InstagramGallery />
+        {/* <InstagramGallery /> */}
 
         {/* Expert Advice Section */}
         <ExpertAdviceSection />

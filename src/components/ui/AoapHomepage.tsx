@@ -5,6 +5,7 @@ import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButton from "@/components/ui/CTAButton";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
 import ExpertAdviceSection from "@/components/ui/ExpertAdviceSection";
 import FoodSection from "@/components/ui/FoodSection";
@@ -258,7 +259,9 @@ export default function AoapHomepageCompressed() {
             </p>
             <h1
               className={` ${
-                isMobile ? "text-3xl leading-snug" : "text-2xl sm:text-4xl"
+                isMobile
+                  ? "text-3xl leading-snug"
+                  : "text-2xl md:text-4xl lg:text-5xl"
               } font-bold`}
             >
               Stay 2 Nights, <br />
@@ -283,22 +286,12 @@ export default function AoapHomepageCompressed() {
             >
               {"Limited-time offer, don't miss your chance to book."}
             </p>
-            <CTAButton
+            <CTAButtonV2
               text={isMobile ? "Book Now" : "Book Now"}
-              bgColor="#ffffff"
-              textColor="#1F1F1F"
+              variant="white"
               iconSrc="/images/svg/car.svg"
-              iconBackgroundColor="#F5A039"
-              leftIconSrc={
-                isMobile
-                  ? "/images/svg/book-your-section-image/arrow_forward.svg"
-                  : null
-              }
-              leftIconBackgroundColor="#F5A039"
-              isMobile={isMobile}
-              smokeAnimation={smokeAnimation}
-              showSmokeOnHover={true}
-              hoverColor={homepageStyles.brandBlack}
+              hoverAnimation={smokeAnimation}
+              showAnimation={true}
               className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
                 isMobile ? homepageStyles.heroCtaButtonMobile : ""
               }`}
@@ -346,7 +339,7 @@ export default function AoapHomepageCompressed() {
         {/* <EventsSection /> */}
 
         {/* Instagram Gallery Section */}
-        <InstagramGallery />
+        {/* <InstagramGallery /> */}
 
         {/* Expert Advice Section */}
         <ExpertAdviceSection />

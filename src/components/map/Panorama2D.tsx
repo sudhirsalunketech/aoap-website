@@ -55,13 +55,13 @@ export default function Panorama2D() {
       label: "SHORT COURSE",
       left: "44%",
       top: "22%",
-      images: ["/images/map/track.png"],
+      images: ["/images/map/track.jpg"],
     },
     {
       label: "PAVILION",
       left: "50%",
       top: "42%",
-      images: ["/images/map/pavilion.jpg"],
+      images: ["/images/map/pavillion.jpeg"],
     },
     {
       label: "FIGURE 8 COURSE",
@@ -79,13 +79,13 @@ export default function Panorama2D() {
       label: "DRAG STRIP",
       left: "80%",
       top: "20%",
-      images: ["/images/map/drag-strip.png"],
+      images: ["/images/map/drag-strip.jpg"],
     },
     {
       label: "TRAILS",
       left: "80%",
       top: "36%",
-      images: ["/images/map/trails.jpg"],
+      images: ["/images/map/trails.jpeg"],
     },
   ];
 
