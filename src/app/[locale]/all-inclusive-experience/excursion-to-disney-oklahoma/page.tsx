@@ -90,14 +90,44 @@ const excursionDisneyData: ExperienceDetailData = {
 
   faqItems: [
     {
-      question: "What makes Disney, Oklahoma special for off-roading?",
+      question: "What is the Excursion to Disney, Oklahoma?",
       answer:
-        "Disney, Oklahoma is home to the world's largest multiple-arch dam and nearly 3,000 acres of well-known off-road trails. This area is widely recognized for its rugged terrain, scenic views, and extensive trail systems.",
+        "The Excursion to Disney, Oklahoma is a guided off-road adventure that takes guests from AOA Park to the town of Disney, Oklahoma, a destination known worldwide for off-roading and trail riding.",
+    },
+    {
+      question: "How long is the Excursion to Disney?",
+      answer:
+        "The excursion lasts approximately 5–6 hours, making it a longer, immersive off-road experience.",
+    },
+    {
+      question: "What time is the Excursion to Disney offered?",
+      answer:
+        "The Excursion to Disney is offered during NOON session times, depending on availability.",
     },
     {
       question: "How do guests get to Disney, Oklahoma?",
       answer:
-        "Guests ride a shuttle from AOA Park which takes approximately 20 minutes.",
+        "Guests ride a shuttle from AOA Park to Disney, Oklahoma. The shuttle ride takes approximately 20 minutes.",
+    },
+    {
+      question: "What makes Disney, Oklahoma special for off-roading?",
+      answer:
+        "Disney, Oklahoma is home to the world’s largest multiple-arch dam and nearly 3,000 acres of well-known off-road trails. This area is widely recognized for its rugged terrain, scenic views, and extensive trail systems.",
+    },
+    {
+      question: "Who can drive during the Excursion to Disney?",
+      answer:
+        "Drivers must be 21 years or older, or have a driver’s permit with a 21+ guardian present.",
+    },
+    {
+      question: "What is the minimum age for passengers?",
+      answer:
+        "Passengers must be 12 years or older. Booster seats are available for those who need them.",
+    },
+    {
+      question: "Is a vehicle included in the Excursion to Disney?",
+      answer:
+        "Yes. Each booking includes access to one Polaris RZR SxS during your scheduled excursion.",
     },
     {
       question: "Is the Excursion to Disney included with my stay?",
@@ -110,12 +140,16 @@ const excursionDisneyData: ExperienceDetailData = {
         "After booking your stay, our personal Concierge Team will contact you to reserve your excursion time and ensure your spot is guaranteed during your visit.",
     },
     {
+      question: "Can I book more than one adventure experience in a day?",
+      answer:
+        "Based on availability, guests may reserve a second or even third adventure experience on the same day. Additional experiences are first-come, first-served and subject to availability.",
+    },
+    {
       question: "Is there an additional cost for the Excursion to Disney?",
       answer:
         "No. The Excursion to Disney is included with your stay as part of the all-inclusive experience.",
     },
   ],
-
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "All-Inclusive Experience", href: "/all-inclusive-experience" },

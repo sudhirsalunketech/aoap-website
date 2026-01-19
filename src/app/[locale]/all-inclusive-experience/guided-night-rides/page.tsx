@@ -85,19 +85,46 @@ const guidedNightRideData: ExperienceDetailData = {
         "Guided off-road UTV adventures at night, where guests explore the park's trails after dark with a guide.",
     },
     {
+      question: "What time are Guided Night Rides offered?",
+      answer:
+        "Guided Night Rides are offered during PM session times, depending on availability.",
+    },
+
+    {
+      question: "Who can drive during a Guided Night Ride?",
+      answer:
+        "Drivers must be 21 years or older, or have a driver's permit with a 21+ guardian present.",
+    },
+
+    {
+      question: "What is the minimum age for passengers?",
+      answer:
+        "Passengers must be 6 years or older.Booster seats are available for younger passengers who need them..",
+    },
+    {
       question: "Is a vehicle included in the Guided Night Ride?",
       answer:
         "Yes. Each booking includes access to one Polaris RZR SxS during your scheduled Guided Night Ride.",
     },
     {
-      question: "What does the Guided Night Ride experience feel like?",
+      question: "Is the Guided Night Ride included with my stay?",
       answer:
-        "Guests can expect a guided nighttime ride featuring winding trails, varied terrain, and natural creek areas, designed to deliver excitement and memorable off-road experiences after dark.",
+        "Yes. One all-inclusive adventure experience per day of your stay is included, and Guided Night Rides are part of that experience.",
     },
     {
       question: "How do I reserve my Guided Night Ride?",
       answer:
         "After booking your stay, our personal Concierge Team will contact you to reserve your Guided Night Ride time and ensure your spot is guaranteed during your visit.",
+    },
+    {
+      question: "Can I book more than one Guided Night Ride in a day?",
+      answer:
+        "Based on availability, guests may reserve a second or even third adventure experience on the same day. Additional experiences are first-come, first-served and subject to availability.",
+    },
+    {
+      question: "What does the Guided Night Ride experience feel like?",
+      answer:
+        "Guests can expect a guided nighttime ride featuring winding trails, varied terrain, and natural creek areas, designed to deliver excitement and memorable off-road experiences after dark.",
     },
     {
       question: "Is there an additional cost for Guided Night Rides?",

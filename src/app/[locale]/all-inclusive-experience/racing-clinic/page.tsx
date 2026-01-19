@@ -17,22 +17,22 @@ const racingClinicData: ExperienceDetailData = {
 
   mediaItems: [
     {
-      src: "/images/racing/racing-1.jpg",
+      src: "/images/Polaris-rzr.png",
       type: "image",
       alt: "Racing track action",
     },
     {
-      src: "/images/racing/racing-2.jpg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-1.jpg",
       type: "image",
       alt: "Side-by-side drifting",
     },
     {
-      src: "/images/racing/racing-3.jpg",
+      src: "/images/all-activities.png",
       type: "image",
       alt: "Professional racing clinic",
     },
     {
-      src: "/images/racing/racing-4.jpg",
+      src: "/images/activities-header-bg.png",
       type: "image",
       alt: "Off-road racing course",
     },
@@ -122,7 +122,11 @@ const racingClinicData: ExperienceDetailData = {
 };
 
 const page = () => {
-  return <div></div>;
+  return (
+    <div>
+      <ExperienceDetailPage data={racingClinicData} />
+    </div>
+  );
 };
 
 export default page;

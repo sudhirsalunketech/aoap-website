@@ -79,12 +79,36 @@ const guidedTrailRidesData: ExperienceDetailData = {
 
   faqItems: [
     {
-      question: "What are Guided Trail Rides?",
+      question: "What are the Guided Trail Rides?",
       answer:
-        "Scenic off-road excursions led by a trail guide through peaceful creeks and natural landscapes.",
+        "Guided Trail Rides are scenic off-road excursions led by a trail guide, taking guests through peaceful creeks, crystal-clear springs, and natural landscapes around the park.",
     },
     {
-      question: "Is it included with my stay?",
+      question: "How long is a Guided Trail Ride?",
+      answer: "Each Guided Trail Ride lasts approximately 2- 3 hours.",
+    },
+    {
+      question: "What time are Guided Trail Rides offered?",
+      answer:
+        "Guided Trail Rides are offered during AM and NOON session times, depending on availability.",
+    },
+    {
+      question: "Who can drive during a Guided Trail Ride?",
+      answer:
+        "Drivers must be 21 years or older, or have a driver's permit with a 21+ guardian present.",
+    },
+    {
+      question: "What is the minimum age for passengers?",
+      answer:
+        "Passengers must be 5 years or older. Booster seats are available for younger passengers who need them.",
+    },
+    {
+      question: "Is a vehicle included in the Guided Trail Ride?",
+      answer:
+        "Yes. Each booking includes access to one Polaris RZR SxS during your scheduled Guided Trail Ride.",
+    },
+    {
+      question: "Is the Guided Trail Ride included with my stay?",
       answer:
         "Yes. One all-inclusive adventure experience per day of your stay is included, and Guided Trail Rides are part of that experience.",
     },
@@ -94,14 +118,19 @@ const guidedTrailRidesData: ExperienceDetailData = {
         "After booking your stay, our personal Concierge Team will contact you to reserve your Guided Trail Ride time and ensure your spot is guaranteed during your visit.",
     },
     {
-      question: "Is there an additional cost for Guided Trail Rides?",
+      question: "Can I book more than one Guided Trail Ride in a day?",
       answer:
-        "No. Guided Trail Rides are included with your stay as part of the all-inclusive experience.",
+        "Based on availability, guests may reserve a second or even third adventure experience on the same day. Additional experiences are first-come, first-served and subject to availability.",
     },
     {
       question: "What does the Guided Trail Ride experience feel like?",
       answer:
         "Guests can expect a guided ride through scenic trails, combining peaceful moments in nature with light adventure, making it a great option for both relaxed exploration and memorable off-road experiences.",
+    },
+    {
+      question: "Is there an additional cost for Guided Trail Rides?",
+      answer:
+        "No. Guided Trail Rides are included with your stay as part of the all-inclusive experience.",
     },
   ],
 };
