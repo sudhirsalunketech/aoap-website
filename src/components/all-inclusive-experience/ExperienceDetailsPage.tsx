@@ -18,6 +18,9 @@ interface Props {
 
 export default function ExperienceDetailPage({ data }: Props) {
   const isMobile = useMobile();
+  const [isDescriptionExpanded, setIsDescriptionExpanded] =
+    useState<boolean>(false);
+
   const [isGalleryOpen, setIsGalleryOpen] = useState(true);
   const [initialMediaIndex] = useState(0);
 
@@ -28,7 +31,7 @@ export default function ExperienceDetailPage({ data }: Props) {
       "noopener,noreferrer"
     );
   };
-
+  const descriptionArray: string[] = data.description ?? [];
   return (
     <>
       {/* ================= NAVBAR ================= */}
@@ -79,22 +82,38 @@ export default function ExperienceDetailPage({ data }: Props) {
               </p>
 
               {/* Description */}
-              <div className="flex flex-col gap-3 mt-4">
-                {Array.isArray(data.description) ? (
-                  data.description.map((p, i) => (
-                    <p
-                      key={i}
-                      className="text-black/70 text-xs leading-relaxed"
-                    >
-                      {p}
+              {/* Description */}
+              {descriptionArray.length > 0 && (
+                <div className="flex flex-col gap-2 mt-4">
+                  {isDescriptionExpanded ? (
+                    descriptionArray.map((p: string, i: number) => (
+                      <p
+                        key={i}
+                        className="text-black/70 text-xs leading-relaxed"
+                      >
+                        {p}
+                      </p>
+                    ))
+                  ) : (
+                    <p className="text-black/70 text-xs leading-relaxed">
+                      {descriptionArray[0].length > 150
+                        ? `${descriptionArray[0].substring(0, 300)}...`
+                        : descriptionArray[0]}
                     </p>
-                  ))
-                ) : (
-                  <p className="text-black/70 text-xs leading-relaxed">
-                    {data.description}
-                  </p>
-                )}
-              </div>
+                  )}
+
+                  {(descriptionArray.length > 1 ||
+                    descriptionArray[0].length > 150) && (
+                    <button
+                      type="button"
+                      onClick={() => setIsDescriptionExpanded((prev) => !prev)}
+                      className="text-left !text-[#E48109] text-[14px] font-bold uppercase mt-1 hover:opacity-80 transition-opacity"
+                    >
+                      {isDescriptionExpanded ? "READ LESS" : "READ MORE"}
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Highlights */}
               <div className="mt-6">
@@ -256,6 +275,43 @@ export default function ExperienceDetailPage({ data }: Props) {
                     ))}
                   </div>
                 </div>
+                {/* ================= RULES ================= */}
+                {data.rules && (
+                  <div className="mt-6">
+                    <div className="flex items-center gap-2">
+                      <Image
+                        src="/images/forward-arrow-icon.png"
+                        alt=""
+                        width={14}
+                        height={14}
+                        className="relative top-[1px]"
+                      />
+                      <h3 className="text-lg font-semibold leading-none">
+                        Age Requirement
+                      </h3>
+                    </div>
+                    <p className="text-xs text-black/70 leading-relaxed">
+                      {data.rules.ageRequirement}
+                    </p>
+                    <div className="border-t border-black/10 my-4"></div>
+
+                    <div className="flex items-center gap-2">
+                      <Image
+                        src="/images/forward-arrow-icon.png"
+                        alt=""
+                        width={14}
+                        height={14}
+                        className="relative top-[1px]"
+                      />
+                      <h3 className="text-lg font-semibold leading-none">
+                        Hours OF Operation
+                      </h3>
+                    </div>
+                    <p className="text-xs text-black/70 leading-relaxed">
+                      {data.rules.hoursOfOperation}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
