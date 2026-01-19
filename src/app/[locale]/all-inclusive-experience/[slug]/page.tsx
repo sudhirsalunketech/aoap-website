@@ -155,54 +155,6 @@ export default function Page() {
         </div>
 
         {/* === ADD THIS HERE === */}
-        <section className="relative w-full py-24 overflow-hidden">
-          <button
-            onClick={() => {
-              document
-                .getElementById("pool-strip")
-                ?.scrollBy({ left: -600, behavior: "smooth" });
-            }}
-            className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-105 transition"
-          >
-            <span className="text-2xl text-black/60">‹</span>
-          </button>
-
-          <button
-            onClick={() => {
-              document
-                .getElementById("pool-strip")
-                ?.scrollBy({ left: 600, behavior: "smooth" });
-            }}
-            className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-105 transition"
-          >
-            <span className="text-2xl text-black/60">›</span>
-          </button>
-
-          <div
-            id="pool-strip"
-            className="flex gap-8 overflow-x-auto px-32 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden"
-          >
-            {data.media.map((item, i) => (
-              <div
-                key={i}
-                className="relative min-w-[600px] h-[400px] rounded-[28px] overflow-hidden shrink-0 snap-center shadow-xl bg-black/5"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="flex justify-center gap-2 mt-8">
-            {data.media.map((_, i) => (
-              <span key={i} className="w-2 h-2 rounded-full bg-black/30" />
-            ))}
-          </div>
-        </section>
 
         {/* FAQ */}
         <section className="w-[85%] mx-auto py-24">

@@ -1,5 +1,4 @@
 "use client";
-import HeroHeader from "@/components/common/HeroHeader";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import { useState } from "react";
@@ -517,13 +516,31 @@ export default function MapsPage() {
 
         <div className="flex justify-center w-full">
           <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow">
-            <Image
-              src="/images/maps-and-directions-images/map.png"
-              alt="Big Map"
-              width={1200}
-              height={480}
-              className="w-full h-[420px] md:h-[480px] object-cover"
+            <iframe
+              title="America’s Outdoor Adventure Park location map"
+              src="https://www.google.com/maps?ll=36.4393338,-94.8074205&z=15&output=embed"
+              className="w-full h-[300px] sm:h-[380px] md:h-[480px] border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
             />
+
+            <div className="bg-white text-center py-5 border-t border-[#E5E7EB]">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2D7FF9] text-white text-sm font-semibold hover:bg-[#1f65cc] transition"
+              >
+                <span>Get Directions</span>
+                <Image
+                  src="/icons/location.svg"
+                  alt="Directions"
+                  width={16}
+                  height={16}
+                  className="brightness-0 invert"
+                />
+              </a>
+            </div>
           </div>
         </div>
       </section>

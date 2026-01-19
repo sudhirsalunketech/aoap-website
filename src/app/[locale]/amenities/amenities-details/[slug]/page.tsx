@@ -16,9 +16,13 @@ import { AMENITY_DATA } from "@/lib/constants/amenities";
 export default function Page() {
   const params = useParams<{ slug: string }>();
 
-  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+  // const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
 
-  const data = Object.values(AMENITY_DATA).find((item) => item.slug === slug);
+  // const data = Object.values(AMENITY_DATA).find((item) => item.slug === slug);
+  const slug = "resort-pool";
+
+  const data = AMENITY_DATA.resortPool;
+
   const isMobile = useMobile();
 
   // const t = useTranslations("AmenitiesFaqs");
@@ -163,7 +167,7 @@ export default function Page() {
 
           <div className="max-w-4xl mx-auto space-y-4">
             <AccordionFAQ
-              items={AMENITY_FAQS[params.slug as string] || amenitiesFaqItems}
+              items={AMENITY_FAQS["resort-pool"] || amenitiesFaqItems}
             />
           </div>
         </section>
