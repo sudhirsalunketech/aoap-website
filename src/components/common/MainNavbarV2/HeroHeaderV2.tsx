@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import { Syne } from "next/font/google";
-import React from "react";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import { Syne } from "next/font/google";
+import Image from "next/image";
+import React from "react";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -71,7 +71,8 @@ export default function HeroHeaderV2({
         </div>
 
         {/* ================= GREEN CONTENT CARD ================= */}
-        <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[92%] max-w-[900px] -translate-x-1/2">
+        {/* <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[92%] max-w-[900px] -translate-x-1/2"> */}
+        <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[100%] sm:w-[92%] max-w-[900px] -translate-x-1/2">
           {/* Top border */}
           <Image
             src="/images/hero-header-images/top-grunge-border.png"
@@ -86,7 +87,6 @@ export default function HeroHeaderV2({
             className="relative w-full bg-[#2E4A38]/100 px-6 py-10 text-center bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: `url(/images/about-us-bg.png)` }}
           >
-            {/* Vector Heading Badge */}
             {vectorText && (
               <div className="relative mx-auto mb-3 w-fit">
                 <Image
@@ -105,12 +105,10 @@ export default function HeroHeaderV2({
               </div>
             )}
 
-            {/* Heading */}
             {heading && (
               <p className="mb-4 mt-2 text-2xl text-white">{heading}</p>
             )}
 
-            {/* Description */}
             {description && (
               <p className="mx-auto max-w-[600px] text-sm text-white/85">
                 {description}
@@ -124,7 +122,7 @@ export default function HeroHeaderV2({
             alt="bottom border"
             width={1600}
             height={45}
-            className="block h-[45px] w-full object-cover"
+            className="block h-0 sm:h-[45px] w-full object-cover -mt-2"
           />
         </div>
       </section>

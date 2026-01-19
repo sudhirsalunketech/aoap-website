@@ -116,24 +116,46 @@ export default function ContactMidSection() {
         heading="We’d Love to Hear From You"
         description="Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!"
       />
-      <div className="w-full flex flex-col lg:flex-row justify-center gap-[50px] mt-[40px]">
+      <div className="w-full flex flex-col lg:flex-row justify-center gap-[50px] mt-[40px] px-4 sm:px-6 lg:px-0">
         <div className="w-full lg:w-auto flex justify-center">
-          <div className="w-full max-w-[700px]">
-            <h2 className="text-[20px] font-semibold text-[#3A3A3A] mb-5">
-              Questions? We’ve Got Trail-Tested Answers.
+          <div className="w-full max-w-[700px] mx-auto">
+            <h2
+              className="
+    text-[24px] text-sm sm:text-[20px]
+    leading-[20px] sm:leading-normal
+    font-semibold
+    text-[#3A3A3A]
+    text-center sm:text-left
+    mb-[18px]
+  "
+            >
+              Questions? We’ve Got Trail-
+              <span className="block sm:hidden mt-[15px]"></span>
+              <span className="block sm:inline">Tested Answers.</span>
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[30px] gap-y-[30px]">
+            <div
+              className="  grid
+    grid-cols-2 sm:grid-cols-2
+    gap-y-[16px] sm:gap-y-[30px]
+    gap-x-[16px] sm:gap-x-[30px] mt-6"
+            >
               {CONTACT_CARDS.map((card, idx) => (
-                <div key={idx} className="w-full sm:w-[270px]">
-                  <div className="flex items-center gap-2 h-[34px] px-3 rounded-t-[5px] bg-[linear-gradient(90deg,#F6E6D0_0%,#FFF7F1_50%,#F0F7E8_100%)]">
+                <div key={idx} className="w-full sm:w-[270px] mx-auto">
+                  <div className="flex items-center justify-center sm:justify-start gap-3 h-[55px] sm:h-[34px] px-3 rounded-[10px] sm:rounded-t-[5px] bg-[linear-gradient(90deg,#F6E6D0_0%,#FFF7F1_50%,#F0F7E8_100%)]">
                     <Image
                       src={card.icon}
                       alt={card.label}
                       width={16}
                       height={16}
                     />
-                    <span className="text-[13px] font-semibold">
+                    <span
+                      className="text-[14px] sm:text-[13px]
+    font-semibold
+    text-center sm:text-left
+    leading-[14px]
+"
+                    >
                       {card.label}
                     </span>
                   </div>
@@ -142,7 +164,7 @@ export default function ContactMidSection() {
                     {card.lines.map((line, i) => (
                       <p
                         key={i}
-                        className={`text-[12.5px] leading-[17px] ${
+                        className={`mt-4 sm:mt-0 text-[12.5px] leading-[17px] ${
                           line.includes("Click here")
                             ? "underline text-[#0066CC] cursor-pointer font-medium"
                             : "text-[#3A3A3A]"
@@ -371,7 +393,7 @@ export default function ContactMidSection() {
                 hoverAnimation={smokeAnimation}
                 showAnimation
                 disabled={isSubmitting}
-                className="px-6 py-2 w-[110px]"
+                className="px-6 py-2 w-[140px] sm:w-[110px]"
               />
             </div>
           </form>
@@ -379,18 +401,35 @@ export default function ContactMidSection() {
       </div>
 
       <section id="map" className="mt-[90px] mb-[40px] text-center">
-        <h2 className="text-[24px] md:text-[28px] font-semibold text-[#2d403d] mb-[28px]">
-          Find Us on the Map – Your Adventure Awaits!
+        <h2
+          className="
+    text-[28px] sm:text-[22px] md:text-[28px]
+    leading-[21px] sm:leading-[26px] md:leading-normal
+    font-semibold
+    text-[#2d403d]
+    text-center
+    mb-[18px] sm:mb-[24px]
+  "
+        >
+          Find Us on the Map –
+          <span className="block sm:hidden mt-[15px]"></span>
+          <span className="block sm:inline">Your Adventure Awaits!</span>
         </h2>
 
         <div className="flex justify-center w-full">
-          <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow">
+          <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow mt-[12px] ">
             <Image
               src="/images/contactus-page-images/contact-map.png"
               alt="Big Map"
               width={1200}
               height={480}
-              className="w-full h-[420px] md:h-[480px] object-cover"
+              className="
+    w-full
+    aspect-square
+    sm:aspect-[2/3]
+    md:aspect-[5/2]
+    object-cover
+  "
             />
           </div>
         </div>
