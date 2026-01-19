@@ -11,7 +11,8 @@ function NewsletterBadge() {
     <div className="relative -top-14 w-42 h-42">
       {/* GIF instead of green circle */}
       <img
-        src="\Images\NewsLetter.gif"
+        // src="\Images\NewsLetter.gif"
+        src="\images\NewsLetter.gif"
         alt="Newsletter"
         className="w-full h-full object-contain"
       />
