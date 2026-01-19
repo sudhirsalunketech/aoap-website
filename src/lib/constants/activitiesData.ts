@@ -206,20 +206,21 @@ export const activitiesSections: ActivitySection[] = [
         href: "/en/all-inclusive-experience/rc-track",
       },
       {
-        image: "/images/activities/speakeasy.png",
-        title: "Speakeasy (Coming April 2026)",
-        subtitle: "Luxury, Comfort, and Relaxation",
-        description:
-          "Unwind in style at the Speakeasy/VIP LOUNGE. Enjoy premium cigars and top-shelf drinks in an elegant, private setting.",
-        href: "/en/all-inclusive-experience/",
-      },
-      {
         image: "/images/activities/laundromat.png",
         title: "Laundromat",
         subtitle: "Fresh and Clean, Anytime You Need",
         description:
           "Our on-site Laundromat offers convenient, easy-to-use machines to keep your clothes fresh throughout your stay.",
         // hideSubtitleAndCTA: true,
+      },
+      {
+        image: "/images/activities/speakeasy.png",
+        title: "Speakeasy (Coming April 2026)",
+        subtitle: "Luxury, Comfort, and Relaxation",
+        description:
+          "Unwind in style at the Speakeasy/VIP LOUNGE. Enjoy premium cigars and top-shelf drinks in an elegant, private setting.",
+        href: "/en/all-inclusive-experience/",
+        hideSubtitleAndCTA: true,
       },
       {
         image: "/images/activities/bonfire-and-smore.png",
