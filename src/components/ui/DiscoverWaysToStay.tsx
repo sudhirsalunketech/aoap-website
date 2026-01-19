@@ -281,7 +281,7 @@ export default function DiscoverWaysToStay() {
 
             <div className="rounded-md bg-[#EDE3CA] px-2 w-fit text-center mx-auto">
               <span className="text-[10px] font-semibold text-[var(--text-muted-dark)]">
-                INCLUDES: 20+ Amenities
+                INCLUDES: 10+ Amenities
               </span>
             </div>
 
