@@ -1,14 +1,10 @@
 "use client";
 
 import { useMobile } from "@/hooks/useMobile";
-//import { ChevronRight } from "lucide-react";
 import { subscribeToNewsletter } from "@/lib/api/newsLetter";
 import React, { useEffect, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
-import CTAButton from "./CTAButton";
-
-//import Image from "next/image";
 
 function NewsletterBadge() {
   return (
@@ -23,49 +19,9 @@ function NewsletterBadge() {
   );
 }
 
-/* ===================== CHECKBOX ===================== */
-
-function Checkbox({
-  checked,
-  onClick,
-  text,
-}: {
-  checked: boolean;
-  onClick: () => void;
-  text: React.ReactNode;
-}) {
-  return (
-    <label onClick={onClick} className="flex items-start gap-3 cursor-pointer">
-      <span
-        className={`mt-0.5 flex h-4 w-4 items-center justify-center rounded border ${
-          checked ? "bg-white border-white" : "border-white/70"
-        }`}
-      >
-        {checked && (
-          <svg
-            className="h-3 w-3 text-[#7A5E4D]"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={3}
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M5 13l4 4L19 7"
-            />
-          </svg>
-        )}
-      </span>
-      <span>{text}</span>
-    </label>
-  );
-}
-
 function NewsletterBox() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [consentSMS, setConsentSMS] = useState(false);
@@ -102,6 +58,7 @@ function NewsletterBox() {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     if (!successMessage) return;
 
@@ -114,9 +71,9 @@ function NewsletterBox() {
 
   return (
     <div
-      className={`relative mx-auto w-[520px] ${
-        isMobile ? "px-6 py-10" : "px-10 py-8"
-      } lg:max-w-[900px] rounded-2xl overflow-hidden max-w-[90%] sm:w-[520px]`}
+      className={`relative mx-auto w-full max-w-[520px] ${
+        isMobile ? "px-4 sm:px-6 py-8" : "px-10 py-8"
+      } rounded-2xl overflow-hidden`}
     >
       {/* 1️⃣ SOLID BASE */}
       <div
@@ -132,7 +89,7 @@ function NewsletterBox() {
         style={{
           backgroundImage: "url('/images/svg/itineraries/lines.svg')",
           backgroundRepeat: "repeat",
-          backgroundSize: "580px 460px", // 🔥 adjust this
+          backgroundSize: "580px 460px",
           opacity: 0.9,
           zIndex: 1,
         }}
@@ -140,67 +97,69 @@ function NewsletterBox() {
 
       {/* CONTENT */}
       <div className="relative z-10 text-black text-center">
-        {/* your existing content */}
-
         {/* Newsletter Icon */}
         <div className="relative flex justify-center h-12 mb-4">
           <NewsletterBadge />
         </div>
 
         {/* Description Text */}
-        <p className="text-center text-[11px] font-normal leading-relaxed text-white/90 pt-2 mb-4">
+        <p className="text-center text-[11px] font-normal leading-relaxed text-white/90 pt-2 mb-6 sm:mb-4">
           Subscribe to our newsletter and be the first to learn about new
           collaborations, exclusive, important events, and much more happening
           at AOAP!
         </p>
 
-        {/* Form */}
+        {/* Form - Stacked on mobile, inline on desktop */}
         <form
           id="newsletter-form"
           onSubmit={handleSubmit}
-          className={
-            isMobile
-              ? "w-full max-w-md space-y-3"
-              : "flex flex-row gap-3 items-end w-full mb-4"
-          }
+          className={`mb-4 ${isMobile ? "space-y-4" : "flex gap-3 items-end"}`}
         >
-          <div className={isMobile ? "w-full" : "flex-1 w-full"}>
+          {/* Name Input */}
+          <div className={`${isMobile ? "w-full" : "flex-1"}`}>
             <input
               type="text"
               placeholder="Name"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2 rounded-4xl bg-white text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
-            />
-          </div>
-          <div className={isMobile ? "w-full" : "flex-1 w-full"}>
-            <input
-              type="email"
-              required
-              typeof="email"
-              placeholder="Email ID"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 rounded-4xl bg-white text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
+              className="w-full px-4 py-3 sm:py-2 rounded-4xl bg-white text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
             />
           </div>
 
-          <CTAButtonV2
-            type="submit"
-            text={loading ? "Submitting..." : "Submit"}
-            hoverAnimation={smokeAnimation}
-            showAnimation
-            className={isMobile ? "w-full py-3" : "px-6 py-2"}
-          />
+          {/* Email Input */}
+          <div className={`${isMobile ? "w-full" : "flex-1"}`}>
+            <input
+              type="email"
+              required
+              placeholder="Email ID"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full px-4 py-3 sm:py-2 rounded-4xl bg-white text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
+            />
+          </div>
+
+          {/* Submit Button */}
+          <div className={`${isMobile ? "flex justify-center pt-2" : ""}`}>
+            <CTAButtonV2
+              type="submit"
+              text={loading ? "Submitting..." : "Submit"}
+              hoverAnimation={smokeAnimation}
+              showAnimation
+              className="px-6 py-2"
+            />
+          </div>
         </form>
+
+        {/* Success Message */}
         {successMessage && (
-          <div className="mb-3 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-green-500/20 text-green-100 border border-green-400/30">
+          <div className="mb-4 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-green-500/20 text-green-100 border border-green-400/30">
             {successMessage}
           </div>
         )}
 
-        <div className="mt-6 flex flex-col gap-3 text-[8px] font-light text-white leading-snug text-left max-w-[420px] mx-auto">
+        {/* Checkboxes */}
+        <div className="mt-6 flex flex-col gap-3 text-[8px] sm:text-[8px] font-light text-white leading-snug text-left max-w-[420px] mx-auto px-2 sm:px-0">
           {/* Checkbox 1 */}
           <label className="relative pl-5 block">
             <input
@@ -209,7 +168,6 @@ function NewsletterBox() {
               onChange={(e) => setConsentSMS(e.target.checked)}
               className="absolute left-0 top-[2px] h-3 w-3 accent-white"
             />
-
             <span className="block leading-[1.3]">
               I consent to receive SMS notifications, alerts & occasional
               marketing communication from the company. Message frequency
@@ -219,7 +177,8 @@ function NewsletterBox() {
             </span>
           </label>
 
-          <label className="relative pl-5 cursor-pointer block">
+          {/* Checkbox 2 */}
+          <label className="relative pl-5 block text-white leading-[1.3]">
             <input
               type="checkbox"
               required
@@ -229,28 +188,33 @@ function NewsletterBox() {
               className="absolute left-0 top-[2px] h-3 w-3 accent-white"
             />
 
-            <span className="block leading-[1.3]">
+            <span className="block">
               I have understood and agree to the{" "}
               <a
                 href="/en/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-white"
+                className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
                 onClick={(e) => e.stopPropagation()}
               >
                 Privacy Policy
+                <span aria-hidden className="text-[10px]">
+                  ↗
+                </span>
               </a>{" "}
               |{" "}
               <a
-                href="/en/privacy-policy"
+                href="/en/terms-and-condition"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-white"
+                className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
                 onClick={(e) => e.stopPropagation()}
               >
                 Terms & Conditions
+                <span aria-hidden className="text-[10px]">
+                  ↗
+                </span>
               </a>
-              .
             </span>
           </label>
         </div>
