@@ -241,7 +241,7 @@ const Page = () => {
               </span>{" "}
               Adventures, Activities & Amenities{" "}
             </h2>
-            <p className=" max-w-4xl text-[color:var(--medium-gray)]">
+            <p className=" max-w-4xl text-[var(--brand-black)]">
               At America&apos;s Outdoor Adventure Park, adventure isn&apos;t
               one-size-fits-all-it&apos;s a menu of unforgettable experiences.
               from all-inclusive activities included with your stay to premium

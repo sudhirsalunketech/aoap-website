@@ -28,7 +28,7 @@ const HELP_CARDS = [
     title: "What’s included in my All-Inclusive Experience?",
     linkText: "Get Details",
     icon: "/icons/checklist.png",
-    href: "/contact-us",
+    href: "/all-inclusive-experience",
   },
   {
     title: "Download and fill the online Waiver form",
@@ -40,7 +40,7 @@ const HELP_CARDS = [
     title: "Looking for partnerships with AOAP?",
     linkText: "Connect with us",
     icon: "/icons/get-in-touch.svg",
-    href: "/faqs",
+    href: "/invest-with-us",
   },
   {
     title: "Work with us - Careers at AOAP",

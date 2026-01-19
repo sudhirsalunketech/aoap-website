@@ -29,8 +29,8 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
       >
         <h2 className="text-2xl font-bold">All-Inclusive Adventures</h2>
         <div className="rounded-2xl border border-[var(--brand-orange)] bg-[#FEFFF6] py-6 px-4">
-          <div className="grid md:grid-cols-[1.2fr_2fr] gap-6">
-            <div className="border-r border-gray-300 pr-4">
+          <div className="grid lg:grid-cols-[1.2fr_2fr] gap-6">
+            <div className="lg:border-r border-gray-300 pr-4">
               <div className="flex items-start gap-2">
                 <Image
                   src="/images/megaphone.gif"
@@ -156,7 +156,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                   key={index}
                   onMouseEnter={() => setHoveredId(cardId)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className="relative group"
+                  className="relative group h-full flex flex-col"
                 >
                   {/* ===== SMOKE BACKGROUND ===== */}
                   <div
@@ -172,8 +172,8 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     }}
                   />
 
-                  {/* ===== CARD SCALE LAYER ===== */}
-                  <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                  {/* ===== CARD LAYER ===== */}
+                  <div className="relative z-10 h-full flex flex-col flex-1">
                     <ActivityCard
                       image={card.image}
                       title={card.title}
@@ -320,7 +320,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                         key={index}
                         onMouseEnter={() => setHoveredId(cardId)}
                         onMouseLeave={() => setHoveredId(null)}
-                        className="relative group"
+                        className="relative group h-full flex flex-col"
                       >
                         {/* ===== SMOKE BACKGROUND ===== */}
                         <div
@@ -336,8 +336,8 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                           }}
                         />
 
-                        {/* ===== CARD SCALE LAYER ===== */}
-                        <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                        {/* ===== CARD LAYER ===== */}
+                        <div className="relative z-10 h-full flex flex-col flex-1">
                           <ActivityCard
                             image={card.image}
                             title={card.title}
