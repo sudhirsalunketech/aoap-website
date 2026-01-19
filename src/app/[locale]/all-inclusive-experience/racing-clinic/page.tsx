@@ -1,0 +1,128 @@
+import ExperienceDetailPage from "@/components/all-inclusive-experience/ExperienceDetailsPage";
+import { ExperienceDetailData } from "@/lib/constants/ExperienceDetailTypes";
+import React from "react";
+
+const racingClinicData: ExperienceDetailData = {
+  id: "racing-clinic",
+
+  title: "Racing Clinic",
+  subtitle: "Feel the Rush, Own the Track",
+
+  description: [
+    "Get ready to master the thrill of professional side-by-side racing at our exclusive Racing Clinic.",
+    "Your experience begins with a short certification course, covering vehicle fundamentals, high-speed handling, and safety essentials.",
+    "Next, challenge yourself on our Figure 8 and Dragon’s Den tracks, where you’ll perfect throttle control and precision driving.",
+    "Finish strong with a competitive short-course race and put your new skills to the test.",
+  ],
+
+  mediaItems: [
+    {
+      src: "/images/racing/racing-1.jpg",
+      type: "image",
+      alt: "Racing track action",
+    },
+    {
+      src: "/images/racing/racing-2.jpg",
+      type: "image",
+      alt: "Side-by-side drifting",
+    },
+    {
+      src: "/images/racing/racing-3.jpg",
+      type: "image",
+      alt: "Professional racing clinic",
+    },
+    {
+      src: "/images/racing/racing-4.jpg",
+      type: "image",
+      alt: "Off-road racing course",
+    },
+  ],
+
+  highlights: [
+    { title: "Race on Professionally Designed Tracks" },
+    { title: "Learn How to Handle a SxS" },
+    { title: "Professional Instruction & Safety Briefing" },
+    { title: "Competitive Short Course Finale" },
+  ],
+
+  info: {
+    time: "4 Hours",
+    sessionTimes: "AM / NOON",
+    driversAge: "21+ or Permit with 21+ Guardian",
+    vehicle: "1 Polaris RZR SxS included",
+    cost: "Included with stay",
+    passengersAge: "12+",
+  },
+
+  includedWithStay: [
+    {
+      title: "All-Inclusive Adventure Experience",
+      description:
+        "Each booking includes one all-inclusive adventure experience per day of your stay.",
+    },
+  ],
+
+  additionalOpportunities: [
+    {
+      title: "Dedicated Polaris RZR Side-by-Side",
+      description:
+        "Enjoy your exclusive experience driving your own Polaris RZR SxS during the Racing Clinic.",
+      image: {
+        src: "/images/Polaris-rzr.png",
+        type: "image",
+        alt: "Polaris RZR",
+      },
+    },
+    {
+      title: "White-Glove Concierge Scheduling",
+      description:
+        "Our concierge team will contact you after booking to ensure your experience is perfectly scheduled.",
+      image: {
+        src: "/images/24-hrs-support.png",
+        type: "image",
+        alt: "Concierge service",
+      },
+    },
+  ],
+
+  rules: {
+    ageRequirement:
+      "Drivers must be 21+ or hold a valid permit with a 21+ guardian present. Passengers must be 12+.",
+    hoursOfOperation: "AM / NOON ACTIVITY",
+  },
+
+  faqItems: [
+    {
+      question: "Is pool access included with my stay?",
+      answer: "Yes, pool access is included for all overnight guests.",
+    },
+    {
+      question: "Can day-pass visitors use the pool?",
+      answer: "Pool access is reserved exclusively for overnight guests.",
+    },
+    {
+      question: "Do I need prior racing experience?",
+      answer:
+        "No experience is required. Our clinic is designed for beginners and intermediate drivers.",
+    },
+    {
+      question: "Is safety gear provided?",
+      answer: "Yes, all required safety equipment is included.",
+    },
+  ],
+
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    {
+      label: "The All-Inclusive Experience",
+      href: "/all-inclusive-experience",
+    },
+    { label: "Racing Clinic" },
+  ],
+};
+
+const page = () => {
+  return <div></div>;
+};
+
+export default page;
