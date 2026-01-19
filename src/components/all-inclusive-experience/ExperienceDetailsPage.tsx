@@ -188,7 +188,7 @@ export default function ExperienceDetailPage({ data }: Props) {
                       </p>
                     </div>
                   </div>
-
+                  <div className="border-t border-black/10 my-4"></div>
                   {/* Additional text */}
                   <div className="mb-4">
                     <p className="text-sm font-semibold mb-1">
@@ -201,12 +201,25 @@ export default function ExperienceDetailPage({ data }: Props) {
                       availability.
                     </p>
                   </div>
+                  <div className="border-t border-black/10 my-1 py-4"></div>
 
                   {/* Divider */}
-                  <div className="flex items-center justify-center gap-2 mb-4">
-                    <span className="text-[10px] tracking-wide font-semibold text-black/60">
-                      WHAT YOU GET AFTER YOU BOOK
-                    </span>
+                  <div className="flex items-center justify-center gap-2 mb-4 p-6">
+                    <div className="flex text-[10px] tracking-wide font-semibold text-black/60">
+                      <Image
+                        src="/images/cabin-images/inclusive-star.svg"
+                        alt="star"
+                        width={14}
+                        height={14}
+                      />
+                      <span>WHAT YOU GET AFTER YOU BOOK</span>
+                      <Image
+                        src="/images/cabin-images/inclusive-star.svg"
+                        alt="star"
+                        width={14}
+                        height={14}
+                      />
+                    </div>
                     <Image
                       src="/icons/chevron-down-orange.svg"
                       alt=""
