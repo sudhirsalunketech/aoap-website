@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import HeroHeader from "@/components/common/HeroHeader";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
@@ -95,17 +94,17 @@ export default function BlogListingPage() {
         description="Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
       />
 
-      <section className="py-32 px-4">
+      <section className="py-12 md:py-20 lg:py-32 px-4 md:px-6">
         <div className="mx-auto max-w-[1080px]">
-          <div className="mb-16 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="text-[24px] sm:text-[32px] font-bold">
+          <div className="mb-8 md:mb-12 lg:mb-16 flex flex-col gap-4 md:gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="text-[20px] sm:text-[24px] md:text-[28px] lg:text-[32px] font-bold leading-tight">
               Insights for Every Adventurer
             </h2>
-            <div className="relative w-[220px]">
+            <div className="relative w-full sm:w-[220px]">
               <button
                 onClick={() => setOpen(!open)}
                 className="w-full flex items-center justify-between border border-[#E5E5E5]
-               rounded-md px-5 py-2.5 text-[13px] bg-white"
+               rounded-md px-4 md:px-5 py-2.5 text-[12px] md:text-[13px] bg-white"
               >
                 <span className="text-[#111]">
                   <span className="font-normal opacity-70">Sort By:</span>{" "}
@@ -138,7 +137,7 @@ export default function BlogListingPage() {
                         setSort(item);
                         setOpen(false);
                       }}
-                      className={`w-full text-left px-5 py-2.5 text-[13px] hover:bg-[#F5F5F5]
+                      className={`w-full text-left px-4 md:px-5 py-2.5 text-[12px] md:text-[13px] hover:bg-[#F5F5F5]
 ${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
                     >
                       {item}
@@ -150,11 +149,11 @@ ${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
           </div>
 
           {/* Blog Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-x-8 lg:gap-y-16">
             {BLOGS.map((blog, index) => (
               <div
                 key={index}
-                className="bg-white rounded-2xl overflow-hidden hover:shadow-md transition-all duration-300 
+                className="bg-white rounded-xl md:rounded-2xl overflow-hidden hover:shadow-md transition-all duration-300 
                 flex flex-col h-full"
               >
                 {/* IMAGE */}
@@ -163,43 +162,43 @@ ${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
                   alt="blog"
                   width={400}
                   height={260}
-                  className="w-full h-[200px] object-cover rounded-t-2xl"
+                  className="w-full h-[180px] md:h-[200px] lg:h-[200px] object-cover rounded-t-xl md:rounded-t-2xl"
                 />
 
-                <div className="px-4 py-5 flex flex-col flex-1">
+                <div className="px-3 py-4 md:px-4 md:py-5 flex flex-col flex-1">
                   {/* CATEGORY */}
-                  <span className="inline-block bg-[#FFF1E1] text-[#F5A623] text-[12px] font-semibold px-3 py-[3px] rounded-full w-fit">
+                  <span className="inline-block bg-[#FFF1E1] text-[#F5A623] text-[11px] md:text-[12px] font-semibold px-2.5 md:px-3 py-[2px] md:py-[3px] rounded-full w-fit">
                     {blog.category}
                   </span>
 
                   {/* DATE + AUTHOR */}
-                  <p className="mt-2 text-[#8A8A8A] text-[11px] tracking-wide uppercase">
+                  <p className="mt-2 text-[#8A8A8A] text-[10px] md:text-[11px] tracking-wide uppercase leading-tight">
                     {blog.date} | MARCUS WIESNER
                   </p>
 
                   {/* TITLE */}
                   <h3
-                    className="text-[15px] font-semibold leading-[22px] mt-2 text-[#222]
+                    className="text-[14px] md:text-[15px] font-semibold leading-[20px] md:leading-[22px] mt-2 text-[#222]
                line-clamp-2"
                   >
                     {blog.title}
                   </h3>
 
                   <p
-                    className="text-[13px] text-[#5A5A5A] leading-[22px] mt-2
+                    className="text-[12px] md:text-[13px] text-[#5A5A5A] leading-[20px] md:leading-[22px] mt-2
               line-clamp-3"
                   >
                     {blog.description}
                   </p>
 
-                  <div className="mt-auto pt-4">
+                  <div className="mt-auto pt-3 md:pt-4">
                     <button
                       className="group flex items-center gap-2 text-[#E48109]
-               text-[13px] font-semibold uppercase tracking-wide"
+               text-[11px] md:text-[13px] font-semibold uppercase tracking-wide"
                     >
                       READ MORE
                       <span
-                        className="w-[22px] h-[22px] rounded-full border border-[#E48109]
+                        className="w-[20px] h-[20px] md:w-[22px] md:h-[22px] rounded-full border border-[#E48109]
                  flex items-center justify-center transition-all duration-300
                  group-hover:bg-[#E48109]]"
                       >
