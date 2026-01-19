@@ -3,8 +3,8 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 /** ---------------- Types ---------------- */
 
 export type DateRange = {
-  from?: Date | undefined;
-  to?: Date | undefined;
+  from?: string | undefined; // ISO string instead of Date
+  to?: string | undefined; // ISO string instead of Date
 };
 
 type BookingState = {

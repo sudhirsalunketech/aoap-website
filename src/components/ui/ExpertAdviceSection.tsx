@@ -417,18 +417,15 @@ export default function ExpertAdviceSection() {
 
               {/* CTA */}
               <div className="flex items-center gap-3 mt-4">
-                <button
+                <CTAButton
                   type="submit"
                   form="expert-advice-form"
                   disabled={isSubmitting}
-                >
-                  <CTAButton
-                    text={isSubmitting ? "Submitting..." : "Get in Touch"}
-                    isMobile={false}
-                    bgColor="#FFFFFF"
-                    textColor="#494745"
-                  />
-                </button>
+                  text={isSubmitting ? "Submitting..." : "Get in Touch"}
+                  isMobile={false}
+                  bgColor="#FFFFFF"
+                  textColor="#494745"
+                />
 
                 <p
                   className={`text-sm font-normal italic ${

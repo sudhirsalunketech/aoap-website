@@ -1,9 +1,9 @@
 "use client";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
-import { useState } from "react";
 import Link from "next/link";
-import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
+import { useState } from "react";
 
 type Pin = {
   label: string;
@@ -371,7 +371,7 @@ export default function MapsPage() {
 
                   {/* Background Map */}
                   <Image
-                    src="/images/maps-and-directions-images/final-map.png"
+                    src="/images/maps-and-directions-images/Final-map.png"
                     alt="AOAP Resort Map"
                     fill
                     className="object"

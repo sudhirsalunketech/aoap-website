@@ -8,9 +8,9 @@ import {
 } from "@/lib/constants/contact";
 import { Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useState } from "react";
 import Logo from "./Logo";
-import Link from "next/link";
 
 type FooterLink = {
   label: string;
@@ -270,7 +270,12 @@ export default function Footer() {
           >
             <div className={`relative ${isMobile ? "mx-auto" : ""}`}>
               <Link href="/en">
-                <Logo variant="light" width={100} height={32} />
+                <Logo
+                  variant="light"
+                  width={100}
+                  height={32}
+                  wrapInLink={false}
+                />
               </Link>
             </div>
             <p

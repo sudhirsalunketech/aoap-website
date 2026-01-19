@@ -4,23 +4,23 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
 import { startTransition, useMemo } from "react";
 
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import GuestSelector from "@/components/common/GuestSelector";
 import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar from "@/components/ui/BookingCalendar";
-import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
-import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { CONFIG_KEYS } from "@/constants/configKeys";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
 import {
-  selectDateRange,
   selectAdults,
   selectChildren,
+  selectDateRange,
   selectPets,
-  setDateRange,
   setAdults,
   setChildren,
+  setDateRange,
   setPets,
 } from "@/store/features/bookingSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import styles from "./MainNavbarV2.module.scss";
 
 type BookingWidgetV2Props = {
@@ -39,8 +39,18 @@ export default function BookingWidgetV2({
   const dispatch = useAppDispatch();
   const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
 
-  // Get booking state from Redux
-  const dateRange = useAppSelector(selectDateRange);
+  // Get booking state from Redux and convert ISO strings back to Date objects
+  const dateRangeFromStore = useAppSelector(selectDateRange);
+  const dateRange = useMemo(() => {
+    if (!dateRangeFromStore) return undefined;
+    return {
+      from: dateRangeFromStore.from
+        ? new Date(dateRangeFromStore.from)
+        : undefined,
+      to: dateRangeFromStore.to ? new Date(dateRangeFromStore.to) : undefined,
+    };
+  }, [dateRangeFromStore]);
+
   const adults = useAppSelector(selectAdults);
   const children = useAppSelector(selectChildren);
   const pets = useAppSelector(selectPets);
@@ -81,11 +91,21 @@ export default function BookingWidgetV2({
     }
   };
 
-  // Handler functions that dispatch to Redux
+  // Handler functions that dispatch to Redux - convert Date objects to ISO strings
   const handleDateRangeChange = (
     range: { from?: Date; to?: Date } | undefined
   ) => {
-    dispatch(setDateRange(range));
+    if (!range) {
+      dispatch(setDateRange(undefined));
+      return;
+    }
+    // Convert Date objects to ISO strings for Redux storage
+    dispatch(
+      setDateRange({
+        from: range.from?.toISOString(),
+        to: range.to?.toISOString(),
+      })
+    );
   };
 
   const handleAdultsChange = (count: number) => {
