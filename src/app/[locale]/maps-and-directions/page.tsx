@@ -448,9 +448,9 @@ export default function MapsPage() {
                             {/* Smart popup */}
                             {isActive && (
                               <div
-                                className={`absolute w-[280px]
-  ${isBottom ? "bottom-[6px]" : "top-[6px]"}
-  ${isRight ? "right-[75px]" : "left-[75px]"}
+                                className={`absolute w-[280px] relative 
+                                  ${isBottom ? "bottom-[6px]" : "top-[6px]"} 
+                                  ${isRight ? "right-[75px]" : "left-[75px]"}
   bg-[#0B0F14]/85 backdrop-blur-xl
   border border-white/10 rounded-[16px]
   shadow-[0_20px_60px_rgba(0,0,0,0.8)]
@@ -462,7 +462,7 @@ export default function MapsPage() {
                                   </p>
                                   <button
                                     onClick={() => setActivePin(null)}
-                                    className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-white/10 transition"
+                                    className="w-8 h-8 flex items-center justify-center mr-[-36px] mt-[-6px] rounded-full bg-black/40 hover:bg-black/60 transition"
                                   >
                                     <Image
                                       src="/images/maps-and-directions-images/close.png"
