@@ -43,8 +43,13 @@ export const stayCards: StayCardData[] = [
     title: "Family Cabin",
     guests: "Up to 4 guests",
     description:
-      "Nowhere else delivers an all-inclusive off-road resort experience built to thrill the whole family. This is your home base for shared adventure: a warm log-and-wood retreat designed for time together, with space to regroup between rides, meals, and activities.",
+      "Nowhere else delivers an all inclusive off-road resort experience built to thrill the whole family. At first light, the kids press up to the windows to watch the sun skim across five freshly groomed dirt tracks then, just minutes later (after fixing one helmet that somehow went on sideways), you're rolling out together and the first laughs and screams of the day fill the air.",
     amenities: [
+      {
+        imagePath: "/icons/bed.svg",
+        imageAlt: "2 King-Sized Beds",
+        label: "2 King-Sized Beds",
+      },
       {
         imagePath: "/icons/private-bathroom.svg",
         imageAlt: "Private Bathroom",
@@ -60,11 +65,6 @@ export const stayCards: StayCardData[] = [
         imageAlt: "Kitchen / Kitchenette",
         label: "Kitchen / Kitchenette",
       },
-      {
-        imagePath: "/images/svg/microwave.svg",
-        imageAlt: "Microwave",
-        label: "Microwave",
-      },
     ],
     link: "/stays/family-cabins",
     layout: "image-right",
@@ -77,27 +77,27 @@ export const stayCards: StayCardData[] = [
     title: "Lake Cabin",
     guests: "Maximum 2 guests",
     description:
-      "Begin your day on a private deck overlooking the water as the sun rises across the lake. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
+      "Begin your day on a private deck overlooking the water as the sun rises across the lake, calm and still while just beyond, the curves and jumps of AOA Park's race tracks hint at the adrenaline ahead. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
     amenities: [
+      {
+        imagePath: "/icons/bed.svg",
+        imageAlt: "1 King-Sized Bed",
+        label: "1 King-Sized Bed",
+      },
+      {
+        imagePath: "/icons/air-conditioning.svg",
+        imageAlt: "Air Conditioning",
+        label: "Air Conditioning",
+      },
+      {
+        imagePath: "/images/svg/kitchen.svg",
+        imageAlt: "Kitchen",
+        label: "Kitchen",
+      },
       {
         imagePath: "/icons/private-bathroom.svg",
         imageAlt: "Private Bathroom",
         label: "Private Bathroom",
-      },
-      {
-        imagePath: "/images/svg/kitchen.svg",
-        imageAlt: "Kitchenette",
-        label: "Kitchenette",
-      },
-      {
-        imagePath: "/images/svg/microwave.svg",
-        imageAlt: "Microwave",
-        label: "Microwave",
-      },
-      {
-        imagePath: "/icons/monitor.svg",
-        imageAlt: "TV",
-        label: "TV",
       },
     ],
     link: "/stays/lakehouse-cabin",
@@ -105,18 +105,23 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "4",
-    image: "/images/stays/trackside-cabin-1.jpg",
+    image: "/images/stays/track-cabin-1.png",
     imageAlt: "Trackside Standard Cabin",
     subtitle: "Steps From The Start Lines",
     title: "Trackside Standard Cabin",
     guests: "Up to 4 guests",
     description:
-      "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks—just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort.",
+      "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort. Step outside, gear up, and roll straight onto the track before most resorts have finished brewing coffee.",
     amenities: [
       {
-        imagePath: "/icons/private-bathroom.svg",
-        imageAlt: "Private Bathroom",
-        label: "Private Bathroom",
+        imagePath: "/icons/bed.svg",
+        imageAlt: "2 King-Sized Beds",
+        label: "2 King-Sized Beds",
+      },
+      {
+        imagePath: "/icons/air-conditioning.svg",
+        imageAlt: "Air Conditioning",
+        label: "Air Conditioning",
       },
       {
         imagePath: "/images/svg/fridge.svg",
@@ -124,14 +129,9 @@ export const stayCards: StayCardData[] = [
         label: "Mini Fridge",
       },
       {
-        imagePath: "/images/svg/microwave.svg",
-        imageAlt: "Microwave",
-        label: "Microwave",
-      },
-      {
-        imagePath: "/icons/cables.svg",
-        imageAlt: "Cable",
-        label: "Cable",
+        imagePath: "/icons/private-bathroom.svg",
+        imageAlt: "Private Bathroom",
+        label: "Private Bathroom",
       },
     ],
     link: "/stays/trackside-cabin",
@@ -139,18 +139,23 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "5",
-    image: "/images/stays/duplex-one-bedroom.png",
+    image: "/images/stays/duplex-one-bedroom-1.jpg",
     imageAlt: "Duplex Cabins",
     subtitle: "All-Inclusive Adventure Getaway",
     title: "Duplex Cabins",
     guests: "Maximum 2 guests",
     description:
-      "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters.",
+      "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. As morning light filters through the trees, the sound of warm-up laps sets the tone for the day. Coffee, a hot all-you-can-eat breakfast, and within minutes you're geared up visor down, gloves tight, and launching your first jump in a Polaris RZR.",
     amenities: [
       {
-        imagePath: "/icons/private-bathroom.svg",
-        imageAlt: "Private Bathroom",
-        label: "Private Bathroom",
+        imagePath: "/icons/bed.svg",
+        imageAlt: "2 King-Sized Beds",
+        label: "2 King-Sized Beds",
+      },
+      {
+        imagePath: "/icons/air-conditioning.svg",
+        imageAlt: "Air Conditioning",
+        label: "Air Conditioning",
       },
       {
         imagePath: "/images/svg/fridge.svg",
@@ -158,14 +163,9 @@ export const stayCards: StayCardData[] = [
         label: "Mini Fridge",
       },
       {
-        imagePath: "/images/svg/microwave.svg",
-        imageAlt: "Microwave",
-        label: "Microwave",
-      },
-      {
-        imagePath: "/icons/cables.svg",
-        imageAlt: "Cable",
-        label: "Cable",
+        imagePath: "/icons/private-bathroom.svg",
+        imageAlt: "Private Bathroom",
+        label: "Private Bathroom",
       },
     ],
     link: "/stays/duplex-one-bedrooms",

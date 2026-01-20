@@ -92,7 +92,7 @@ const luxuryOneBedroomData: StayDetailData = {
       text: "Cable",
     },
   ],
-  mapImage: "/images/green-bg-map.png",
+  mapImage: "/images/stays/map.jpeg",
   mapAlt: "Map",
   highlights: [
     {

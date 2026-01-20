@@ -12,7 +12,6 @@ import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import Image from "next/image";
 import React, { useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
-import { MainNavbarV2 } from "../common/MainNavbarV2";
 
 interface StayDetailPageProps {
   data: StayDetailData;
@@ -42,12 +41,22 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
     <>
       {/* NAVBAR */}
       <div className="relative top-0 w-full z-50">
-        <MainNavbarV2 />
+        <MainNavBar
+          isMobile={isMobile}
+          bookingCTAConfig={{
+            bgColor: "",
+            text: "Book My Experience",
+            onClick: handleBookClick,
+          }}
+          onOpenMobileMenu={() => {}}
+          isScrolledPastGearhead
+          activeMenu={null}
+          onActiveMenuChange={() => {}}
+        />
       </div>
-
       {/* HERO + DETAILS */}
-      <section className="relative pt-2 w-full min-h-screen amenities-details-bg">
-        <div className="w-[90%] mx-auto">
+      <section className="relative w-full min-h-screen amenities-details-bg pt-2">
+        <div className="w-full max-w-[1200px] mx-auto px-4">
           {data.breadcrumbs && data.breadcrumbs.length > 0 && (
             <div className="py-4">
               <AccountBreadcrumb items={data.breadcrumbs} />
@@ -390,26 +399,28 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
           </div>
 
           {data.mapImage && (
-            <div className="mx-auto text-center  py-10 w-full max-w-[1126px]">
-              <h2 className="text-2xl font-semibold pb-6">
-                See this Stay on Map
-              </h2>
+            <div className="w-full flex flex-col items-center py-10">
+              <div className="w-full max-w-[1200px] px-4">
+                <h2 className="text-2xl font-semibold pb-6 text-center">
+                  See this Stay on Map
+                </h2>
 
-              {/* Parent must be relative and have a height for 'fill' to work */}
-              <div className="relative w-full h-[500px] -mx-2">
-                <Image
-                  src={data.mapImage}
-                  alt={data.mapAlt || "Map"}
-                  fill
-                  className="rounded-lg object-cover"
-                />
+                {/* Parent must be relative and have a height for 'fill' to work */}
+                <div className="relative w-full h-[500px] mx-auto">
+                  <Image
+                    src={data.mapImage}
+                    alt={data.mapAlt || "Map"}
+                    fill
+                    className="rounded-lg object-cover"
+                  />
+                </div>
               </div>
             </div>
           )}
 
           {/* FAQ SECTION */}
-          <section className="w-[85%] mx-auto py-10">
-            <div className="md:text-center mb-10">
+          <section className="w-full max-w-[1200px] mx-auto px-4 py-10">
+            <div className="text-center mb-10">
               <h2 className="text-3xl font-semibold resort-pool">
                 Frequently Asked Questions
               </h2>

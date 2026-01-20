@@ -9,9 +9,13 @@ import {
 
 import Image from "next/image";
 import { FAQItem } from "../../lib/constants/faq-data";
+import React from "react";
 
 interface AccordionFAQProps {
-  items: FAQItem[];
+  items: Array<{
+    question: string;
+    answer: string | React.ReactNode;
+  }>;
 }
 
 export default function AccordionFAQ({ items }: AccordionFAQProps) {
