@@ -41,7 +41,7 @@ const guidedNightRideData: ExperienceDetailData = {
     driversAge: "21+ or Permit with 21+ Guardian",
     vehicle: "1 Polaris RZR SxS included",
     cost: "Included with stay",
-    passengersAge: "6+",
+    passengersAge: "5+",
   },
 
   includedWithStay: [
@@ -74,7 +74,7 @@ const guidedNightRideData: ExperienceDetailData = {
   ],
 
   rules: {
-    ageRequirement: "Drivers 21+. Passengers 6+.",
+    ageRequirement: "Drivers 21+. Passengers 5+.",
     hoursOfOperation: "PM SESSIONS",
   },
 
@@ -82,24 +82,26 @@ const guidedNightRideData: ExperienceDetailData = {
     {
       question: "What are the Guided Night Rides?",
       answer:
-        "Guided off-road UTV adventures at night, where guests explore the park's trails after dark with a guide.",
+        "Guided Night Rides are guided off-road UTV adventures at night, where guests explore the park's trails after dark with a guide, experiencing winding paths, natural creeks, and varied terrain in a nighttime setting.",
+    },
+    {
+      question: "How long is a Guided Night Ride?",
+      answer: "Each Guided Night Ride lasts approximately 2-3 hours.",
     },
     {
       question: "What time are Guided Night Rides offered?",
       answer:
         "Guided Night Rides are offered during PM session times, depending on availability.",
     },
-
     {
       question: "Who can drive during a Guided Night Ride?",
       answer:
         "Drivers must be 21 years or older, or have a driver's permit with a 21+ guardian present.",
     },
-
     {
       question: "What is the minimum age for passengers?",
       answer:
-        "Passengers must be 6 years or older.Booster seats are available for younger passengers who need them..",
+        "Passengers must be 6 years or older. Booster seats are available for younger passengers who need them.",
     },
     {
       question: "Is a vehicle included in the Guided Night Ride?",
@@ -119,7 +121,7 @@ const guidedNightRideData: ExperienceDetailData = {
     {
       question: "Can I book more than one Guided Night Ride in a day?",
       answer:
-        "Based on availability, guests may reserve a second or even third adventure experience on the same day. Additional experiences are first-come, first-served and subject to availability.",
+        "Based on availability, guests may reserve a second or even third adventure experience on the same day on a first-come, first-served basis.",
     },
     {
       question: "What does the Guided Night Ride experience feel like?",
@@ -131,6 +133,14 @@ const guidedNightRideData: ExperienceDetailData = {
       answer:
         "No. Guided Night Rides are included with your stay as part of the all-inclusive experience.",
     },
+  ],
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    {
+      label: "The All-Inclusive Experience",
+      href: "/all-inclusive-experience",
+    },
+    { label: "Guided Night Rides" },
   ],
 };
 export default function Page() {

@@ -28,6 +28,21 @@ const guidedTrailRidesData: ExperienceDetailData = {
       type: "image",
       alt: "Spring views",
     },
+    {
+      src: "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
+      type: "image",
+      alt: "Nature trails",
+    },
+    {
+      src: "/images/all-inclusive-experience/guided-trail-rides-5.jpg",
+      type: "image",
+      alt: "Trail adventure",
+    },
+    {
+      src: "/images/all-inclusive-experience/guided-trail-rides-6.jpeg",
+      type: "image",
+      alt: "Spring views",
+    },
   ],
 
   highlights: [
@@ -79,13 +94,13 @@ const guidedTrailRidesData: ExperienceDetailData = {
 
   faqItems: [
     {
-      question: "What are the Guided Trail Rides?",
+      question: "What are Guided Trail Rides?",
       answer:
         "Guided Trail Rides are scenic off-road excursions led by a trail guide, taking guests through peaceful creeks, crystal-clear springs, and natural landscapes around the park.",
     },
     {
       question: "How long is a Guided Trail Ride?",
-      answer: "Each Guided Trail Ride lasts approximately 2- 3 hours.",
+      answer: "Each Guided Trail Ride lasts approximately 2–3 hours.",
     },
     {
       question: "What time are Guided Trail Rides offered?",
@@ -95,7 +110,7 @@ const guidedTrailRidesData: ExperienceDetailData = {
     {
       question: "Who can drive during a Guided Trail Ride?",
       answer:
-        "Drivers must be 21 years or older, or have a driver's permit with a 21+ guardian present.",
+        "Drivers must be 21 years or older, or have a driver’s permit with a 21+ guardian present.",
     },
     {
       question: "What is the minimum age for passengers?",
@@ -120,18 +135,26 @@ const guidedTrailRidesData: ExperienceDetailData = {
     {
       question: "Can I book more than one Guided Trail Ride in a day?",
       answer:
-        "Based on availability, guests may reserve a second or even third adventure experience on the same day. Additional experiences are first-come, first-served and subject to availability.",
+        "Based on availability, guests may reserve a second or even third adventure experience on the same day on a first-come, first-served basis.",
     },
     {
       question: "What does the Guided Trail Ride experience feel like?",
       answer:
-        "Guests can expect a guided ride through scenic trails, combining peaceful moments in nature with light adventure, making it a great option for both relaxed exploration and memorable off-road experiences.",
+        "Guests can expect a guided ride through scenic trails, combining peaceful moments in nature with light adventure.",
     },
     {
       question: "Is there an additional cost for Guided Trail Rides?",
       answer:
         "No. Guided Trail Rides are included with your stay as part of the all-inclusive experience.",
     },
+  ],
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    {
+      label: "The All-Inclusive Experience",
+      href: "/all-inclusive-experience",
+    },
+    { label: "Guided Trail Rides" },
   ],
 };
 

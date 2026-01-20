@@ -19,7 +19,7 @@ const excursionDisneyData: ExperienceDetailData = {
       alt: "Disney OK trails",
     },
     {
-      src: "/images/all-inclusive-experience/excursion-to-disney-2.jpeg",
+      src: "/images/all-inclusive-experience/excursion-to-disney-2.png",
       type: "image",
       alt: "Rugged terrain",
     },
@@ -97,7 +97,7 @@ const excursionDisneyData: ExperienceDetailData = {
     {
       question: "How long is the Excursion to Disney?",
       answer:
-        "The excursion lasts approximately 5–6 hours, making it a longer, immersive off-road experience.",
+        "The excursion lasts approximately 5-6 hours, making it a longer, immersive off-road experience.",
     },
     {
       question: "What time is the Excursion to Disney offered?",
@@ -112,12 +112,12 @@ const excursionDisneyData: ExperienceDetailData = {
     {
       question: "What makes Disney, Oklahoma special for off-roading?",
       answer:
-        "Disney, Oklahoma is home to the world’s largest multiple-arch dam and nearly 3,000 acres of well-known off-road trails. This area is widely recognized for its rugged terrain, scenic views, and extensive trail systems.",
+        "Disney, Oklahoma is home to the world's largest multiple-arch dam and nearly 3,000 acres of well-known off-road trails.",
     },
     {
       question: "Who can drive during the Excursion to Disney?",
       answer:
-        "Drivers must be 21 years or older, or have a driver’s permit with a 21+ guardian present.",
+        "Drivers must be 21 years or older, or have a driver's permit with a 21+ guardian present.",
     },
     {
       question: "What is the minimum age for passengers?",
@@ -142,7 +142,7 @@ const excursionDisneyData: ExperienceDetailData = {
     {
       question: "Can I book more than one adventure experience in a day?",
       answer:
-        "Based on availability, guests may reserve a second or even third adventure experience on the same day. Additional experiences are first-come, first-served and subject to availability.",
+        "Based on availability, guests may reserve a second or even third adventure experience on the same day on a first-come, first-served basis.",
     },
     {
       question: "Is there an additional cost for the Excursion to Disney?",
