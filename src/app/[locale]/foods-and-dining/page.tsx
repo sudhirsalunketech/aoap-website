@@ -1,22 +1,23 @@
 "use client";
 import { CarouselWithDescriptionCard } from "@/components/common/CarouselWithDescriptionCard";
 import HeroHeadderSection from "@/components/common/HeroHeadderSection";
+import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButton from "@/components/ui/CTAButton";
+import { COLORS } from "@/constants/colors";
 import Image from "next/image";
 import React from "react";
 import FoodSectionData, {
   foodSections,
   foodSectionTypes,
 } from "./foodSections.data";
-import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 
 const FoodSection = () => {
   return (
     <>
       <HeroHeaderSectionV2
         bgImage="/images/adventure-food.png"
-        heading="All Activities That Turn Up the Thrill & Fun"
+        heading="All-Inclusive Food and Dining at AOAP."
       >
         <div className="max-w-4xl mx-auto text-center bg-white p-8 rounded-t-[40px]">
           <h2 className="text-4xl md:text-5xl font-bold text-[#333] mb-4">
@@ -33,14 +34,22 @@ const FoodSection = () => {
         </div>
       </HeroHeaderSectionV2>
       <section
-        className="grid grid-cols-2 justify-between items-center bg-cover bg-center bg-no-repeat h-[396px] p-4 mx-16"
-        style={{
-          backgroundImage: `url('/images/view-all-adventure-green-bg.png')`,
-        }}
+        style={{ backgroundColor: COLORS.dARKMOSSGREEN }}
+        className={`relative grid grid-cols-2 justify-between items-center h-[396px] p-4 mx-16`}
       >
+        {/* Top Grunge Border */}
+        <div className="absolute -top-5 left-0 w-full h-[30px] z-20">
+          <Image
+            src="/images/invest-with-us-images/top-green-grunge.png"
+            alt="border top"
+            fill
+            className="object-cover"
+          />
+        </div>
+
         {/* Left Section */}
-        <div className="flex flex-col justify-center items-center p-2 px-[50px]">
-          <h3 className="font-['Syne'] font-semibold text-[24px] leading-[30px] text-[#F5A039]">
+        <div className="flex flex-col justify-center items-start p-2 px-[50px]">
+          <h3 className="font-['Syne'] font-semibold text-[24px] leading-[30px] text-[#F5A039] mb-4">
             What&apos;s Included?
           </h3>
           <p className="text-[#FFFFFF] font-['Poppins'] font-normal text-[14px]">
@@ -49,36 +58,49 @@ const FoodSection = () => {
             <br />
             <br />
             AOAP dining is built around your day — easy mornings, convenient
-            lunches, and sit-down dinners that bring everyone together. Expect
-            crowd favorites, rotating seasonal options, and comforting meals
-            that taste even better after a day outdoors.
+            lunches, and sit-down dinners that bring everyone together.
           </p>
         </div>
+
         {/* Right Section */}
-        <div className="grid grid-cols-3 gap-6">
-          {FoodSectionData.map((item: foodSectionTypes, index) => {
-            return (
-              <div
-                key={index}
-                className="relative w-[160px] h-[120px] rounded-[10px] border border-[#FFFFFF] overflow-hdded shadow-xl flex flex-col items-center justify-end pb-6 px-4"
-              >
-                <div className="absolute -top-10 w-[110px] h-[110px] rounder-[15pxS]">
-                  {/* Marker lines */}
-                  <div className="absolute w-[61px] h-[61px] -top-11 ml-[90px] opacity-100">
-                    <Image
-                      src={"/images/marker-lines.png"}
-                      alt={item.title}
-                      fill
-                    />
-                  </div>
-                  <Image src={item.imageUrl} alt={item.title} fill />
+        <div className="grid grid-cols-3 gap-x-6 gap-y-12 z-10">
+          {FoodSectionData.map((item: foodSectionTypes, index) => (
+            <div
+              key={index}
+              className="relative w-[160px] h-[120px] rounded-[10px] border border-white overflow-visible shadow-xl flex flex-col items-center justify-end pb-6 px-4"
+            >
+              <div className="absolute -top-10 w-[110px] h-[110px]">
+                {/* Restored Marker Lines */}
+                <div className="absolute w-[61px] h-[61px] -top-11 ml-[90px] opacity-100">
+                  <Image
+                    src="/images/marker-lines.png"
+                    alt="marker lines"
+                    fill
+                  />
                 </div>
-                <h4 className="text-white text-center font-['Syne'] font-medium text-[18px] leading-tight">
-                  {item.title}
-                </h4>
+                <Image
+                  src={item.imageUrl}
+                  alt={item.title}
+                  fill
+                  className="object-contain"
+                />
               </div>
-            );
-          })}
+
+              <h4 className="text-white text-center font-['Syne'] font-medium text-[18px] leading-tight">
+                {item.title}
+              </h4>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Grunge Border */}
+        <div className="absolute -bottom-5 left-0 w-full h-[30px] z-20">
+          <Image
+            src="/images/invest-with-us-images/bottom-green-grunge.png"
+            alt="border bottom"
+            fill
+            className="object-cover"
+          />
         </div>
       </section>
       <section>
