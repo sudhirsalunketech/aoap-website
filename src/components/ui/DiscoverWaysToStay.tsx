@@ -52,10 +52,14 @@ const accommodations: AccommodationType[] = [
     title: "Family Cabins",
     guests: "Up to 4 guests",
     description:
-      "Nowhere else delivers an all-inclusive off-road resort experience built to thrill the whole family. At first light, the kids press up to the windows to watch the sun skim across five freshly groomed dirt tracks—then, just minutes later (after fixing one helmet that somehow went on sideways), you’re rolling out together and the first laughs and screams of the day fill the air.",
-    image: "/images/family-cabin.png",
+      "Nowhere else delivers an all inclusive off-road resort experience built to thrill the whole family. At first light, the kids press up to the windows to watch the sun skim across five freshly groomed dirt tracks then, just minutes later (after fixing one helmet that somehow went on sideways), you're rolling out together and the first laughs and screams of the day fill the air.",
+    image: "/images/stays/family-cabin-1.jpg",
     href: "/stays/family-cabins",
     amenities: [
+      {
+        icon: "/icons/bed.svg",
+        label: "2 King-Sized Beds",
+      },
       {
         icon: "/icons/air-conditioning.svg",
         label: "Air Conditioning",
@@ -64,10 +68,6 @@ const accommodations: AccommodationType[] = [
         icon: "/icons/private-bathroom.svg",
         label: "Private Bathroom",
       },
-      {
-        icon: "/icons/bed.svg",
-        label: "2 King-Sized Beds",
-      },
     ],
   },
   {
@@ -75,23 +75,23 @@ const accommodations: AccommodationType[] = [
     name: "Lake Cabin",
     subtitle: "Private Deck Over the Water",
     title: "Lake Cabin",
-    guests: "Inquire for details",
+    guests: "Maximum 2 guests",
     description:
-      "Begin your day on a private deck overlooking the water as the sun rises across the lake. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
+      "Begin your day on a private deck overlooking the water as the sun rises across the lake, calm and still while just beyond, the curves and jumps of AOA Park's race tracks hint at the adrenaline ahead. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
     image: "/images/lakehouse-cabin.png",
     href: "/stays/lakehouse-cabin",
     amenities: [
       {
         icon: "/icons/bed.svg",
-        label: "1 King-Sized Beds",
+        label: "1 King-Sized Bed",
       },
       {
         icon: "/icons/air-conditioning.svg",
         label: "Air Conditioning",
       },
       {
-        icon: "/icons/power-cable.svg",
-        label: "Electricity",
+        icon: "/images/svg/kitchen.svg",
+        label: "Kitchen",
       },
     ],
   },
@@ -102,21 +102,21 @@ const accommodations: AccommodationType[] = [
     title: "Trackside Standard Cabin",
     guests: "Up to 4 guests",
     description:
-      "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks—just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort.",
-    image: "/images/trackside-cabins.png",
+      "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort. Step outside, gear up, and roll straight onto the track before most resorts have finished brewing coffee.",
+    image: "/images/stays/track-cabin-1.png",
     href: "/stays/trackside-cabin",
     amenities: [
       {
-        icon: "/images/svg/fridge.svg",
-        label: "Mini Fridge",
+        icon: "/icons/bed.svg",
+        label: "2 King-Sized Beds",
       },
       {
-        icon: "/icons/cables.svg",
-        label: "Cable",
+        icon: "/icons/air-conditioning.svg",
+        label: "Air Conditioning",
       },
       {
-        icon: "/images/svg/linens.svg",
-        label: "Linens Provided",
+        icon: "/icons/private-bathroom.svg",
+        label: "Private Bathroom",
       },
     ],
   },
@@ -127,13 +127,13 @@ const accommodations: AccommodationType[] = [
     title: "Duplex One Bedrooms",
     guests: "Maximum 2 guests",
     description:
-      "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters.",
-    image: "/images/stays/duplex-one-bedroom.png",
+      "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all inclusive stay. As morning light filters through the trees, the sound of warm up laps sets the tone for the day. Coffee, a hot all you can eat breakfast, and within minutes you're geared up visor down, gloves tight, and launching your first jump in a Polaris RZR.",
+    image: "/images/stays/duplex-one-bedroom-1.jpg",
     href: "/stays/duplex-one-bedrooms",
     amenities: [
       {
-        icon: "/icons/air-conditioning.svg",
-        label: "Air Conditioning",
+        icon: "/icons/bed.svg",
+        label: "2 King-Sized Beds",
       },
       {
         icon: "/icons/private-bathroom.svg",

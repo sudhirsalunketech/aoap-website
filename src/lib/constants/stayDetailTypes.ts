@@ -1,4 +1,5 @@
 import { type Media } from "@/components/amenities/mediaCarousel";
+import React from "react";
 
 export interface AmenityItem {
   icon: string;
@@ -44,7 +45,7 @@ export interface StayDetailData {
   specials?: AmenityItem[];
   mapImage?: string;
   mapAlt?: string;
-  faqItems?: Array<{ question: string; answer: string }>;
+  faqItems?: Array<{ question: string; answer: string | React.ReactNode }>;
   breadcrumbs?: BreadcrumbItem[];
   highlights?: HighlightItem[];
 }
