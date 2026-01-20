@@ -110,7 +110,6 @@ export default function Page() {
                   Your all-inclusive escape isn&apos;t just in the trails and
                   tracks — at AOAP&apos;s {data.title}, the fun continues too.
                 </p>
-                git st
                 <div className="flex items-start gap-4 mt-4">
                   <CarButton
                     text="Book your Experience"
