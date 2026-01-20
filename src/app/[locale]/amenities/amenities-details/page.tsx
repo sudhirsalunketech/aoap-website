@@ -1,4 +1,10 @@
 "use client";
+import { useParams } from "next/navigation";
+import {
+  GENERATED_AMENITY_FAQS,
+  amenitiesFaqItems,
+} from "@/lib/constants/amenities-faq";
+
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import React, { useState } from "react";
 import Image from "next/image";
@@ -7,7 +13,6 @@ import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import { useTranslations } from "next-intl";
-import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import CarButton from "@/components/common/CarButton";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Link } from "@/i18n/navigation";
@@ -40,6 +45,9 @@ const Page = () => {
   const [initialMediaIndex] = useState<number>(0);
   const isMobile = useMobile();
   const t = useTranslations("AmenitiesFaqs");
+  const params = useParams<{ slug: string }>();
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+  const faqs = GENERATED_AMENITY_FAQS[slug];
 
   return (
     <>
@@ -196,55 +204,6 @@ const Page = () => {
               </div>
             </div>
           </div>
-          {/* 
-          <section className="relative w-full py-24 overflow-hidden">
-            <button
-              onClick={() => {
-                document
-                  .getElementById("pool-strip")
-                  ?.scrollBy({ left: -600, behavior: "smooth" });
-              }}
-              className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-105 transition"
-            >
-              <span className="text-2xl text-black/60">‹</span>
-            </button>
-
-            <button
-              onClick={() => {
-                document
-                  .getElementById("pool-strip")
-                  ?.scrollBy({ left: 600, behavior: "smooth" });
-              }}
-              className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-105 transition"
-            >
-              <span className="text-2xl text-black/60">›</span>
-            </button>
-
-            <div
-              id="pool-strip"
-              className="flex gap-8 overflow-x-auto px-32 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden"
-            >
-              {MEDIA_ITEMS_DATA.map((item, i) => (
-                <div
-                  key={i}
-                  className="relative min-w-[600px] h-[400px] rounded-[28px] overflow-hidden shrink-0 snap-center shadow-xl bg-black/5"
-                >
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-center gap-2 mt-8">
-              {MEDIA_ITEMS_DATA.map((_, i) => (
-                <span key={i} className="w-2 h-2 rounded-full bg-black/30" />
-              ))}
-            </div>
-          </section> */}
 
           <section className="w-[85%] mx-auto py-24 min-h-[600px]">
             <div className="md:text-center mb-16">
@@ -258,7 +217,7 @@ const Page = () => {
             </div>
 
             <div className="max-w-4xl mx-auto space-y-4 [&>*]:!min-h-[72px] [&>*]:!py-6">
-              <AccordionFAQ items={amenitiesFaqItems} />
+              <AccordionFAQ items={faqs?.length ? faqs : amenitiesFaqItems} />
             </div>
           </section>
         </div>

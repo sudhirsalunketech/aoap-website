@@ -1,6 +1,5 @@
 "use client";
 
-import HeroHeader from "@/components/common/HeroHeader";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
@@ -71,7 +70,7 @@ export default function CareersPage() {
       </div>
 
       <section className="w-full px-[80px] py-24">
-        <div className="mx-auto max-w-[900px]">
+        <div className="mx-auto px-[20px] max-w-[900px]">
           <h2 className="mb-4 text-[34px] font-semibold text-[#2E2E2E] text-center">
             Build the Next Great American Playground With Us!
           </h2>
@@ -333,18 +332,14 @@ export default function CareersPage() {
           {/* ===== Park Jobs ===== */}
           <div className="mb-12">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[14px] text-[#2E2E2E] font-medium">
-                Category
-              </span>
+              <h3 className="text-[18px] font-semibold text-[#F59A23]">
+                Park Jobs
+              </h3>
               <span className="text-[13px] font-medium">
                 <span className="text-[#F59A23]">7</span>{" "}
                 <span className="text-[#2E2E2E]">Jobs</span>
               </span>
             </div>
-
-            <h3 className="text-[18px] font-semibold text-[#F59A23]">
-              Park Jobs
-            </h3>
 
             {/* Black divider like Figma */}
             <div className="w-full h-[1px] bg-[#2E2E2E] mt-2 mb-6 opacity-20"></div>
@@ -413,19 +408,15 @@ export default function CareersPage() {
 
           {/* ===== Corporate Jobs ===== */}
           <div>
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-[14px] text-[#2E2E2E] font-medium">
-                Category
-              </span>
-              <span className="text-[13px] font-medium">
+            <div className="flex items-center justify-between  mb-4">
+              <h3 className="text-[16px] font-semibold text-[#F59A23] mb-6">
+                Corporate Jobs
+              </h3>
+              <span className="text-[13px]  font-medium">
                 <span className="text-[#F59A23]">2</span>{" "}
                 <span className="text-[#2E2E2E]">Jobs</span>
               </span>
             </div>
-
-            <h3 className="text-[16px] font-semibold text-[#F59A23] mb-6">
-              Corporate Jobs
-            </h3>
 
             <div className="space-y-3">
               {[

@@ -84,7 +84,7 @@ export default function Page() {
                 {data.features.map((feature) => (
                   <div key={feature} className="flex items-center gap-2">
                     <Image
-                      src="/images/amenities/check-orange.png"
+                      src="/images/amenities/replaced-bullet.png"
                       alt="check"
                       width={40}
                       height={40}
@@ -106,12 +106,11 @@ export default function Page() {
                   />
                   Included with your stay
                 </h3>
-
                 <p className="text-black/70 text-xs">
                   Your all-inclusive escape isn&apos;t just in the trails and
                   tracks — at AOAP&apos;s {data.title}, the fun continues too.
                 </p>
-
+                git st
                 <div className="flex items-start gap-4 mt-4">
                   <CarButton
                     text="Book your Experience"

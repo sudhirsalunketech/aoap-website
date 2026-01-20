@@ -212,6 +212,7 @@ export const activitiesSections: ActivitySection[] = [
         description:
           "Our on-site Laundromat offers convenient, easy-to-use machines to keep your clothes fresh throughout your stay.",
         // hideSubtitleAndCTA: true,
+        href: "/en/all-inclusive-experience/laundromat",
       },
       {
         image: "/images/activities/speakeasy.png",
