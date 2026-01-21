@@ -1,10 +1,10 @@
 "use client";
 import { CarouselWithDescriptionCard } from "@/components/common/CarouselWithDescriptionCard";
-import HeroHeadderSection from "@/components/common/HeroHeadderSection";
 import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButton from "@/components/ui/CTAButton";
 import { COLORS } from "@/constants/colors";
+import styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
 import React from "react";
 import FoodSectionData, {
@@ -33,76 +33,88 @@ const FoodSection = () => {
           </p>
         </div>
       </HeroHeaderSectionV2>
-      <section
-        style={{ backgroundColor: COLORS.dARKMOSSGREEN }}
-        className={`relative grid grid-cols-2 justify-between items-center h-[396px] p-4 mx-16`}
-      >
-        {/* Top Grunge Border */}
-        <div className="absolute -top-5 left-0 w-full h-[30px] z-20">
-          <Image
-            src="/images/invest-with-us-images/top-green-grunge.png"
-            alt="border top"
-            fill
-            className="object-cover"
-          />
-        </div>
+      <section className="flex flex-col gap-4">
+        <div
+          className={`${styles.grungeContainer} relative grid grid-cols-1 md:grid-cols-2 justify-between items-center min-h-96 py-12 px-6 md:px-20 mx-4 md:mx-16 my-16`}
+          style={{
+            backgroundColor: COLORS.dARKMOSSGREEN,
+            backgroundImage: `url('/images/svg/itineraries/lines.svg')`,
+          }}
+        >
+          {/* Left Section */}
+          <div className="flex flex-col justify-center items-start p-2 px-[50px]">
+            <h3 className="font-['Syne'] font-semibold text-[24px] leading-[30px] text-[#F5A039] mb-4">
+              What&apos;s Included?
+            </h3>
+            <p className="text-[#FFFFFF] font-['Poppins'] font-normal text-[14px]">
+              Dining Included With Every Stay. Meals are included as part of
+              your all-inclusive experience. Menu offerings may vary seasonally.
+              <br />
+              <br />
+              AOAP dining is built around your day — easy mornings, convenient
+              lunches, and sit-down dinners that bring everyone together.
+            </p>
+          </div>
 
-        {/* Left Section */}
-        <div className="flex flex-col justify-center items-start p-2 px-[50px]">
-          <h3 className="font-['Syne'] font-semibold text-[24px] leading-[30px] text-[#F5A039] mb-4">
-            What&apos;s Included?
-          </h3>
-          <p className="text-[#FFFFFF] font-['Poppins'] font-normal text-[14px]">
-            Dining Included With Every Stay. Meals are included as part of your
-            all-inclusive experience. Menu offerings may vary seasonally.
-            <br />
-            <br />
-            AOAP dining is built around your day — easy mornings, convenient
-            lunches, and sit-down dinners that bring everyone together.
-          </p>
-        </div>
-
-        {/* Right Section */}
-        <div className="grid grid-cols-3 gap-x-6 gap-y-12 z-10">
-          {FoodSectionData.map((item: foodSectionTypes, index) => (
-            <div
-              key={index}
-              className="relative w-[160px] h-[120px] rounded-[10px] border border-white overflow-visible shadow-xl flex flex-col items-center justify-end pb-6 px-4"
-            >
-              <div className="absolute -top-10 w-[110px] h-[110px]">
-                {/* Restored Marker Lines */}
-                <div className="absolute w-[61px] h-[61px] -top-11 ml-[90px] opacity-100">
+          {/* Right Section */}
+          <div className="grid grid-cols-3 gap-x-6 gap-y-12 z-10">
+            {FoodSectionData.map((item: foodSectionTypes, index) => (
+              <div
+                key={index}
+                // Changed h-[120px] to min-h-[130px] to accommodate wrapped text
+                className="relative w-[160px] min-h-[130px] rounded-[10px] border border-white/60 overflow-visible shadow-xl flex flex-col items-center justify-end pb-4 px-3"
+              >
+                {/* Image Container */}
+                <div className="absolute -top-12 w-[110px] h-[110px]">
+                  {/* Marker Lines */}
+                  <div className="absolute w-[40px] h-[40px] -top-7 -right-7 opacity-100">
+                    <Image
+                      src="/images/marker-lines.png"
+                      alt=""
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
                   <Image
-                    src="/images/marker-lines.png"
-                    alt="marker lines"
+                    src={item.imageUrl}
+                    alt={item.title}
                     fill
+                    className="object-contain drop-shadow-lg"
                   />
                 </div>
-                <Image
-                  src={item.imageUrl}
-                  alt={item.title}
-                  fill
-                  className="object-contain"
-                />
+
+                {/* Title - Using leading-tight and pt to clear the image space */}
+                <h4 className="text-white text-center font-['Syne'] font-medium text-[18px] leading-[1.2] max-w-[110px] whitespace-pre-line my-2 mt-12">
+                  {item.title}
+                </h4>
               </div>
-
-              <h4 className="text-white text-center font-['Syne'] font-medium text-[18px] leading-tight">
-                {item.title}
-              </h4>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-
-        {/* Bottom Grunge Border */}
-        <div className="absolute -bottom-5 left-0 w-full h-[30px] z-20">
-          <Image
-            src="/images/invest-with-us-images/bottom-green-grunge.png"
-            alt="border bottom"
-            fill
-            className="object-cover"
-          />
+        <div
+          className="border border-[#F4C99B] rounded-2xl p-5 max-w-4xl mx-auto mt-4 h-24"
+          style={{ backgroundColor: COLORS.creamWhite }}
+        >
+          {/* Each booking includes */}
+          <div className="flex items-start gap-3 mb-4 gap-4">
+            <Image
+              src="/images/megaphone.gif"
+              alt="megaphone icon "
+              width={36}
+              height={36}
+            />
+            <div>
+              <p className="font-semibold text-sm">Please Note:</p>
+              <h3 className="font-semibold text-sm">
+                Due to State laws, Alcoholic Beverages (beer, wine, standard
+                cocktails) are not included in the all-inclusive package but
+                still available for purchase
+              </h3>
+            </div>
+          </div>
         </div>
       </section>
+
       <section>
         {foodSections.map((section, index) => (
           <CarouselWithDescriptionCard

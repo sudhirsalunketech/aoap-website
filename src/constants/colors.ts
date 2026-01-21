@@ -11,6 +11,7 @@ export const COLORS = {
   // Basic colors
   white: "#FFFFFF",
   black: "#000000",
+  creamWhite: "#FFF7E8",
 
   // Gray scale
   gray900: "#111827",

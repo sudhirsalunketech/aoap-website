@@ -1,0 +1,34 @@
+.grungeContainer {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+
+  // Use pseudo-elements for the borders to keep content visible
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 32px; // Fluid height for the grunge border
+    background: inherit;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -31px; // Tight attachment to top
+    -webkit-mask-image: url("/images/invest-with-us-images/top-green-grunge.png");
+    mask-image: url("/images/invest-with-us-images/top-green-grunge.png");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  &::after {
+    bottom: -31px; // Tight attachment to bottom
+    -webkit-mask-image: url("/images/invest-with-us-images/bottom-green-grunge.png");
+    mask-image: url("/images/invest-with-us-images/bottom-green-grunge.png");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+}
