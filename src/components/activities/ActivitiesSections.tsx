@@ -68,7 +68,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
             </div>
 
             {/* Right Column - Benefits */}
-            <div className="flex flex-col gap-2 pt-4">
+            <div className="flex flex-col gap-2">
               {/* Banner */}
               <div className="bg-[#FFF5EA] border-b border-[#FFEBD2] text-center w-fit mx-auto px-2 rounded-full">
                 <div className="flex items-center justify-center gap-2">
@@ -92,9 +92,19 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                 </div>
               </div>
               {/* Feature Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                 {/* Card 1: Dedicated Polaris RZR */}
                 <div className="relative">
+                  <div className="absolute -top-9 left-5">
+                    <Image
+                      src="/images/marker-lines.gif"
+                      alt="Marker lines"
+                      width={60}
+                      height={60}
+                      className="w-[60px] h-[60px]"
+                      unoptimized
+                    />
+                  </div>
                   <div className="absolute top-2 left-1/2 -translate-x-1/2 z-10">
                     <Image
                       src="/images/2-seater-vehicle.png"
@@ -104,14 +114,15 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                       className="w-[200px] !h-[65px] rounded-lg"
                     />
                   </div>
-                  <div className="rounded-xl mt-16 bg-[#FFF5EA] pt-8 pb-2 px-4 flex flex-col">
+                  <div className="rounded-xl mt-16 bg-[#FFF5EA] pt-8 pb-2 px-4 flex flex-col relative">
                     <div className="flex-1">
-                      <p className="text-xs !font-bold mb-1">
-                        Dedicated Polaris RZR Side-by-Side
+                      <p className="text-xs !font-bold mb-1 text-center">
+                        Access to Polaris RZR Side-by-Side
                       </p>
-                      <p className="text-[10px] leading-relaxed">
-                        You&apos;ll have exclusive access to one Polaris RZR SxS
-                        during your scheduled adventure.
+                      <p className="text-[10px] leading-relaxed text-center">
+                        During your booked experience (racing clinics, guided
+                        trail rides, guided night ride, excursions to Disney,
+                        Oklahoma) you will have access to 1 Polaris RZR SxS.
                       </p>
                     </div>
                   </div>
@@ -119,6 +130,16 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
 
                 {/* Card 2: White-Glove Concierge */}
                 <div className="relative">
+                  <div className="absolute -top-9 left-5">
+                    <Image
+                      src="/images/marker-lines.gif"
+                      alt="Marker lines"
+                      width={60}
+                      height={60}
+                      className="w-[60px] h-[60px]"
+                      unoptimized
+                    />
+                  </div>
                   <div className="absolute top-2 left-1/2 -translate-x-1/2 z-10">
                     <Image
                       src="/images/activities/white-glove.png"
@@ -128,14 +149,15 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                       className="w-[200px] !h-[65px] rounded-lg"
                     />
                   </div>
-                  <div className="rounded-xl mt-16 bg-[#FFF5EA] pt-8 pb-2 px-4 flex flex-col">
+                  <div className="rounded-xl mt-16 bg-[#FFF5EA] pt-8 pb-2 px-4 flex flex-col relative">
                     <div className="flex-1">
-                      <p className="text-xs !font-bold mb-1">
+                      <p className="text-xs !font-bold mb-1 text-center">
                         White-Glove Concierge Scheduling
                       </p>
-                      <p className="text-[10px] leading-relaxed">
-                        Our concierge team will contact you to secure your
-                        adventure time during your stay.
+                      <p className="text-[10px] leading-relaxed text-center">
+                        After you book, our personal Concierge Team will contact
+                        you to reserve your adventure time, ensuring your spot
+                        is guaranteed during your stay.
                       </p>
                     </div>
                   </div>
