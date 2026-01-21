@@ -62,7 +62,7 @@ const FoodSection = () => {
               <div
                 key={index}
                 // Changed h-[120px] to min-h-[130px] to accommodate wrapped text
-                className="relative w-[160px] min-h-[130px] rounded-[10px] border border-white/60 overflow-visible shadow-xl flex flex-col items-center justify-end pb-4 px-3"
+                className="relative w-full min-h-[130px] rounded-[10px] border border-white/60 overflow-visible shadow-xl flex flex-col items-center justify-end pb-4 px-3"
               >
                 {/* Image Container */}
                 <div className="absolute -top-12 w-[110px] h-[110px]">
@@ -130,7 +130,37 @@ const FoodSection = () => {
           />
         ))}
       </section>
-      <section className="flex justify-center items-center py-20 mb-14">
+      <section className="flex flex-col justify-center items-center py-20 mb-14 gap-10">
+        <div
+          className="border border-[#F4C99B] rounded-2xl p-5 max-w-5xl mx-auto h-26"
+          style={{ backgroundColor: COLORS.creamWhite }}
+        >
+          {/* Each booking includes */}
+          <div className="flex items-start gap-3 mb-4 gap-4">
+            <Image
+              src="/images/megaphone.gif"
+              alt="megaphone icon "
+              width={36}
+              height={36}
+            />
+            <div>
+              <p className="font-semibold text-sm">Please Note:</p>
+              <h3 className="font-semibold text-sm">
+                <ul className={styles.decimalList}>
+                  <li>
+                    Dining hours may vary seasonally or during special events.
+                    Any changes will be communicated in advance to ensure you
+                    can plan accordingly.
+                  </li>
+                  <li>
+                    Our menu&apos;s rotate on a 2 weeks basis. If you would like
+                    to know our updated menu, please call us at (888) 660-4620
+                  </li>
+                </ul>
+              </h3>
+            </div>
+          </div>
+        </div>
         <div className="relative px-1 w-full max-w-[1920px]">
           <div className="overflow-hidden rounded-3xl">
             <Image
@@ -201,6 +231,7 @@ const FoodSection = () => {
             the full experience. Book your stay <br /> and enjoy all-inclusive
             dining that keeps you fueled from morning to night.
           </p>
+
           <div className="flex items-center justify-center mx-35">
             <Image
               src={"/images/orange-line.png"}

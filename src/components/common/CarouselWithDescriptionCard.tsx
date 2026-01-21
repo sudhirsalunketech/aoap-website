@@ -1,3 +1,4 @@
+import { COLORS } from "@/constants/colors";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 export interface CarouselWithDescriptionCardProps {
@@ -62,7 +63,7 @@ export const CarouselWithDescriptionCard: React.FC<
   }, [autoScroll, scrollSpeed, direction, isPaused]);
 
   return (
-    <section className="w-full py-14">
+    <section className="w-full">
       <div
         className={`flex flex-col items-center gap-12 lg:flex-row ${
           isCarouselLeft ? "" : "lg:flex-row-reverse"
@@ -74,7 +75,12 @@ export const CarouselWithDescriptionCard: React.FC<
             <h2 className="text-3xl font-semibold text-gray-900">{title}</h2>
 
             {subtitle && (
-              <p className="mt-2 text-orange-500 font-medium">{subtitle}</p>
+              <p
+                className={`mt-2 font-medium`}
+                style={{ color: COLORS.brandOrange }}
+              >
+                {subtitle}
+              </p>
             )}
 
             <p className="mt-4 text-gray-600 leading-relaxed">{description}</p>
