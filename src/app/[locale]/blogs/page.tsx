@@ -3,7 +3,7 @@ import { useState } from "react";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
-
+import Link from "next/link";
 const BLOGS = [
   {
     category: "Family Trips",
@@ -191,35 +191,42 @@ ${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
                     {blog.description}
                   </p>
 
-                  <div className="mt-auto pt-3 md:pt-4">
-                    <button
-                      className="group flex items-center gap-2 text-[#E48109]
-               text-[11px] md:text-[13px] font-semibold uppercase tracking-wide"
-                    >
-                      READ MORE
-                      <span
-                        className="w-[20px] h-[20px] md:w-[22px] md:h-[22px] rounded-full border border-[#E48109]
-                 flex items-center justify-center transition-all duration-300
-                 group-hover:bg-[#E48109]]"
-                      >
-                        <svg
-                          width="11"
-                          height="11"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-[#E48109] transition-colors duration-300
-                   group-hover:text-white"
-                        >
-                          <path d="M5 12h14" />
-                          <path d="M13 5l7 7-7 7" />
-                        </svg>
+                  <Link href="/en/blog-details" className="inline-block">
+                    <button className="group flex items-center gap-2">
+                      <span className="text-[#E48109] text-[12px] font-semibold uppercase underline">
+                        Read More
+                      </span>
+
+                      <span className="relative w-[18px] h-[18px] overflow-hidden flex items-center justify-center">
+                        {/* Arrow going forward */}
+                        <Image
+                          src="/images/svg/arrow-forward.png"
+                          alt=""
+                          width={14}
+                          height={14}
+                          className="
+          transition-all duration-300 ease-out
+          group-hover:translate-x-4
+          group-hover:opacity-0
+        "
+                        />
+
+                        {/* Arrow coming back */}
+                        <Image
+                          src="/images/invest-with-us-images/arrow-for-btn.png"
+                          alt="arrow-btn"
+                          width={14}
+                          height={14}
+                          className="
+          absolute opacity-0 -translate-x-3
+          transition-all duration-300 ease-out
+          group-hover:opacity-100
+          group-hover:translate-x-0
+        "
+                        />
                       </span>
                     </button>
-                  </div>
+                  </Link>
                 </div>
               </div>
             ))}

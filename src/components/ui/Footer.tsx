@@ -262,7 +262,8 @@ export default function Footer() {
 
            */}
       <div className="mx-auto w-full max-w-[1280px] px-2 lg:px-5 py-4">
-        <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-5">
+        {/* <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-5"> */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-x-8 gap-y-6">
           {/* Brand + blurb */}
 
           <div
@@ -298,7 +299,13 @@ export default function Footer() {
       </div>
 
       {/* Copyright */}
-      <div className="py-1">
+      {/* <div className="py-1">
+        <p className="text-center text-white/70 text-[11px]">
+          Copyright {new Date().getFullYear()}. AOAP. All Rights Reserved.
+        </p>
+      </div> */}
+      {/* Copyright */}
+      <div className="-mt-4 py-1">
         <p className="text-center text-white/70 text-[11px]">
           Copyright {new Date().getFullYear()}. AOAP. All Rights Reserved.
         </p>

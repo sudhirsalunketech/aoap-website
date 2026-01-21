@@ -2,18 +2,17 @@
 
 import React from "react";
 import Image from "next/image";
-import HeroHeader from "@/components/common/HeroHeader";
 import CTAButton from "@/components/ui/CTAButton";
 import GreenCard from "@/components/common/GreenCard";
 import { useState } from "react";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Inter } from "next/font/google";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 
 const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
-import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 
 export default function InvestWithUsPage() {
   const steps = [
@@ -35,6 +34,8 @@ export default function InvestWithUsPage() {
         "Under our current structure, this includes a contractual minimum monthly payment of $1,700–$2,400 — depending on the specific cabin and contract terms.",
         "This means you earn predictable monthly income — with none of the operational headaches.",
       ],
+      disclaimer:
+        "*Minimum income is subject to the terms of the executed agreement. Actual figures depend on final contract selection and investor accreditation verification.",
     },
     {
       number: 3,
@@ -421,16 +422,16 @@ export default function InvestWithUsPage() {
           />
         </div>
       </div>
-      <section className="w-full flex justify-center py-20 bg-white font-sans">
+      <section className="w-full flex justify-center py-14 bg-white font-sans">
         <div className="w-full max-w-[1200px] px-4">
-          <h2 className="mb-14 text-center text-[28px] md:text-[32px] font-semibold text-[#2A2A2A]">
+          <h2 className="mb-10 text-center text-[22px] md:text-[26px] font-semibold text-[#2A2A2A]">
             Here’s How It Works in 3 Simple Steps
           </h2>
 
-          <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {steps.map((step) => (
               <div key={step.number} className="h-full">
-                <div className="relative h-full min-h-[420px] bg-[#FFF1DC] px-8 pt-[50px] pb-8 flex flex-col">
+                <div className="relative h-full min-h-[340px] bg-[#FFF1DC] px-6 pt-[36px] pb-6 flex flex-col">
                   <div className="absolute -top-[68px] left-2 z-40">
                     <Image
                       src={step.icon}
@@ -442,7 +443,7 @@ export default function InvestWithUsPage() {
                   </div>
 
                   <p
-                    className="absolute -top-[9px] left-[96px] text-xl font-semibold text-[#F59A23]
+                    className="absolute -top-[6px] left-[72px] text-sm font-semibold text-[#F59A23]
                 z-30
                 whitespace-nowrap font-sans
               "
@@ -467,18 +468,18 @@ export default function InvestWithUsPage() {
                   />
 
                   <div className="relative z-10 flex flex-col flex-grow">
-                    <div className="min-h-[56px] mb-5">
-                      <h3 className="text-[22px] font-semibold text-[#2A2A2A] font-sans">
+                    <div className="mb-3">
+                      <h3 className="text-[18px] font-semibold text-[#2A2A2A] font-sans">
                         {step.title}
                       </h3>
                     </div>
 
-                    <div className="space-y-3 text-[14px] font-normal text-[#403B37] leading-[1.55]">
+                    <div className="space-y-2 text-[13px] font-normal text-[#403B37] leading-[1.45]">
                       {step.bullets.map((bullet, index) => (
                         <div key={index} className="flex gap-3 items-start">
                           <Image
-                            src="/images/invest-with-us-images/annousement-icon.png"
-                            alt=""
+                            src="/images/amenities/replaced-bullet.png"
+                            alt="bullet-icon"
                             width={18}
                             height={18}
                             className="mt-1 w-[18px] h-[18px] flex-shrink-0"
@@ -489,7 +490,7 @@ export default function InvestWithUsPage() {
                     </div>
 
                     {step.disclaimer && (
-                      <p className="mt-auto pt-5 text-[11px] font-normal italic text-[#6B645F]">
+                      <p className="mt-auto text-[10px] font-normal italic text-[#6B645F]">
                         {step.disclaimer}
                       </p>
                     )}
@@ -548,13 +549,13 @@ export default function InvestWithUsPage() {
               <div className="flex flex-row items-center gap-3 flex-nowrap">
                 <div className="relative w-[300px] h-[48px]">
                   <CTAButton
-                    text=""
+                    text=" "
                     bgColor="#FFFFFF"
                     textColor="#000000"
                     isMobile={false}
                     iconBackgroundColor="transparent"
-                    iconSrc="/images/invest-with-us-images/arrow-for-btn.png"
-                    className="!rounded-[40px] !w-[300px] !h-[48px] shadow-md flex items-center justify-between px-5"
+                    iconSrc="/images/invest-with-us-images/arrow-white.png"
+                    className="!rounded-full !w-[300px] !h-[48px] shadow-md flex items-center justify-between px-6"
                   />
 
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -766,13 +767,13 @@ export default function InvestWithUsPage() {
           <div className="flex justify-center mt-12">
             <div className="relative w-[300px] h-[48px]">
               <CTAButton
-                text=""
+                text=" "
                 bgColor="#FFFFFF"
                 textColor="#000000"
                 isMobile={false}
                 iconBackgroundColor="transparent"
-                iconSrc="/images/invest-with-us-images/arrow-for-btn.png"
-                className="!rounded-[40px] !w-[300px] !h-[48px] shadow-md flex items-center justify-between px-5"
+                iconSrc="/images/invest-with-us-images/arrow-white.png"
+                className="!rounded-full !w-[300px] !h-[48px] shadow-md flex items-center justify-between px-6"
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                 <span className="text-[14px] font-semibold text-black">
@@ -854,33 +855,58 @@ export default function InvestWithUsPage() {
           </p>
 
           <div className="relative mx-auto max-w-[900px] rounded-[24px] overflow-hidden mt-10 h-[420px]">
-            <Image
-              src="/images/invest-with-us-images/map-aoap.png"
-              alt="AOAP Map"
-              fill
-              className="object-cover"
-              priority
-            />
+            <a
+              href="https://www.google.com/maps?q=36.4368,-94.8090"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute inset-0 z-0"
+              aria-label="Open AOAP location on Google Maps"
+            >
+              <Image
+                src="/images/invest-with-us-images/map-aoap.png"
+                alt="AOAP Map – Open in Google Maps"
+                fill
+                className="object-cover cursor-pointer"
+                priority
+              />
+            </a>
 
             <div className="absolute left-[7%] bottom-[25%]">
-              <span className="bg-black text-white px-3 py-1 text-xs rounded-md block">
+              <a
+                href="https://www.google.com/maps?q=Tulsa,OK"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-20 bg-black text-white px-3 py-1 text-xs rounded-md block hover:bg-[#222]"
+              >
                 Tulsa, OK
-              </span>
+              </a>
+
               <span className="absolute left-[85px] top-[22px] text-white text-[11px] font-semibold">
                 1H 20M
               </span>
             </div>
 
             <div className="absolute left-[44%] bottom-[42%]">
-              <span className="bg-black text-white px-3 py-1 text-xs rounded-md font-medium">
+              <a
+                href="https://www.google.com/maps?q=36.4368,-94.8090"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-20 bg-black text-white px-3 py-1 text-xs rounded-md font-medium hover:bg-[#222]"
+              >
                 AOAP
-              </span>
+              </a>
             </div>
 
             <div className="absolute right-[7%] bottom-[27%] text-right">
-              <span className="bg-black text-white px-3 py-1 text-xs rounded-md block">
+              <a
+                href="https://www.google.com/maps?q=Bentonville,AR"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-20 bg-black text-white px-3 py-1 text-xs rounded-md block hover:bg-[#222]"
+              >
                 Bentonville, AR
-              </span>
+              </a>
+
               <span className="absolute right-[82px] top-[22px] text-white text-[11px] font-semibold">
                 45 Min
               </span>
@@ -890,6 +916,7 @@ export default function InvestWithUsPage() {
           <div className="flex justify-center mt-8">
             <div className="relative w-[300px] h-[48px]">
               <CTAButton
+                text=" "
                 bgColor="#FFFFFF"
                 textColor="#000000"
                 isMobile={false}
@@ -1015,6 +1042,7 @@ export default function InvestWithUsPage() {
           <div className="flex justify-center mt-8">
             <div className="relative w-[300px] h-[48px]">
               <CTAButton
+                text=" "
                 bgColor="#FFFFFF"
                 textColor="#000000"
                 isMobile={false}
@@ -1082,6 +1110,7 @@ export default function InvestWithUsPage() {
           <div className="flex justify-center mt-12">
             <div className="relative w-[300px] h-[48px]">
               <CTAButton
+                text=" "
                 bgColor="#FFFFFF"
                 textColor="#000000"
                 isMobile={false}
