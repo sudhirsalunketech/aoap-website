@@ -78,7 +78,7 @@ const FoodSectionData = [
   },
   {
     imageUrl: "/images/adventure-food-images/sit--down-dinner.png",
-    title: "sit Down Dinner",
+    title: "Sit Down Dinner",
   },
 ];
 
