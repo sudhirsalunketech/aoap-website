@@ -16,7 +16,7 @@ export default function Panorama2D() {
 
   const pins: Pin[] = [
     {
-      label: "entrance",
+      label: "ENTRANCE",
       left: "73%",
       top: "87%",
       images: ["/images/map/entrance.jpg"],

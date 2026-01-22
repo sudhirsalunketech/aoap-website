@@ -168,7 +168,7 @@ export default function AoapHomepageV2() {
         </section>
 
         {/* Gearhead Experience Section */}
-        <div className="relative z-50 w-full overflow-visible">
+        <div className="relative z-48 w-full overflow-visible">
           <GearheadExperience />
           <div
             className={`absolute bottom-0 left-0 right-0 z-40 ${homepageStyles.jaggedBorderBottom}`}

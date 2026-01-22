@@ -47,17 +47,22 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
   cigarVip: {
     slug: "cigar-and-vip-lounge",
     title: "Cigar & VIP Lounge",
-    subtitle: "A premium space to relax, unwind and indulge.",
+    subtitle: "Relax In Sophisticated Comfort",
     description:
-      "Enjoy handcrafted cigars, premium spirits, and a luxurious lounge experience away from the action.",
-    age: "21+ only",
-    hours: "Open from 12 PM to 11 PM",
-    features: ["Premium cigars", "VIP seating", "Private bar"],
+      "Unwind in an atmosphere of refined elegance. Enjoy fine cigars, top-shelf drinks, and exceptional service in a luxurious lounge setting.",
+    age: "All ages allowed",
+    hours:
+      "Visit our Hours of Operations page for the most up-to-date information.",
+    features: [
+      "Comfortable seating",
+      "Rich, upscale ambiance",
+      "Limited day passes available",
+    ],
     media: [
       {
         src: "/images/invest-with-us-images/vip-launge.png",
         type: "image" as const,
-        alt: "Cigar Lounge",
+        alt: "Cigar & VIP Lounge",
       },
     ] as Media[],
   },
@@ -65,20 +70,27 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
   exclusiveCabanas: {
     slug: "exclusive-cabanas",
     title: "Exclusive Cabanas",
-    subtitle: "Your own private slice of paradise.",
+    subtitle: "Your Private Oasis Awaits",
     description:
-      "Relax in luxury with private cabanas offering shade, comfort, and personalized service.",
-    age: "All ages",
-    hours: "Open from 9 AM to 6 PM",
-    features: ["Private seating", "Food service", "Shade & comfort"],
+      "Relax in shaded comfort and style with your own private cabana—just steps away from the action. Whether you're enjoying a refreshing drink or escaping the sun, every moment feels truly exclusive.",
+    age: "All ages allowed",
+    hours:
+      "Visit our Hours of Operations page for the most up-to-date information.",
+    features: [
+      "First come, first serve availability",
+      "Located steps from the pool action",
+      "Shaded private seating",
+      "Included with your stay",
+    ],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/activities/cabanas.png",
         type: "image" as const,
         alt: "Exclusive Cabanas",
       },
     ] as Media[],
   },
+
   atvTrails: {
     slug: "atv-utv-trails",
     title: "ATV & UTV Trails",
@@ -108,7 +120,7 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
     features: ["Multiple cuisines", "Outdoor seating", "Kid friendly"],
     media: [
       {
-        src: "/images/amenities/resort-pool.png",
+        src: "/images/amenities/food-truck.png",
         type: "image" as const,
         alt: "Food Truck Court",
       },
@@ -117,12 +129,17 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
   playground: {
     slug: "playground",
     title: "Playground",
-    subtitle: "A safe and fun space for kids to explore.",
+    subtitle: "Endless Fun For Kids Of All Ages",
     description:
-      "Our playground is designed for kids of all ages with slides, swings, and adventure structures for endless fun.",
-    age: "All ages",
-    hours: "Open from 9 AM to 6 PM",
-    features: ["Slides", "Swings", "Soft play area"],
+      "Located within the pool complex next to the splash pad, our playground offers safe, shaded, and exciting fun for children of all ages. Parents can relax nearby while kids explore.",
+    age: "All ages allowed (recommended 2+)",
+    hours:
+      "Open during the summer season. Visit our Hours of Operations page for the most up-to-date information.",
+    features: [
+      "Located next to splash pad",
+      "Ample shaded seating for parents",
+      "99% fenced for enhanced safety",
+    ],
     media: [
       {
         src: "/images/invest-with-us-images/children-sliding.png",
@@ -188,20 +205,25 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
 
   rcTrack: {
     slug: "rc-track",
-    title: "Custom RC Track",
-    subtitle: "Remote control racing fun.",
+    title: "Custom RC Track & Viewing",
+    subtitle: "Big Thrills in Miniature Racing",
     description:
-      "Bring your RC cars and race on our custom-built RC tracks designed for speed and precision.",
-    age: "All ages",
-    hours: "Open from 9 AM to 7 PM",
-    features: ["RC jumps", "Obstacle tracks", "Timed laps"],
+      "Take control and race on our custom-built RC track designed for hobbyists and pros alike. Challenging turns and exciting features make it fun for all skill levels. RC car rentals included.",
+    age: "All ages allowed",
+    hours:
+      "Visit our Hours of Operations page for the most up-to-date information.",
+    features: [
+      "Custom-designed RC track",
+      "RC car rentals included",
+      "Viewing area for spectators",
+    ],
     media: [
       {
         src: "/images/invest-with-us-images/all-race-tracks.png",
         type: "image" as const,
-        alt: "RC Track",
+        alt: "Custom RC Track",
       },
-    ],
+    ] as Media[],
   },
 
   washbay: {
@@ -311,6 +333,28 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
         src: "/images/resort-pool-images/swim-three.png",
         type: "image" as const,
         alt: "Poolside Cabanas",
+      },
+    ],
+  },
+  laundromat: {
+    slug: "laundromat",
+    title: "Laundromat",
+    subtitle: "Fresh and Clean, Anytime You Need",
+    description:
+      "Our on-site laundromat offers convenient, easy-to-use machines to keep your clothes fresh throughout your stay.",
+    age: "All ages",
+    hours:
+      "Visit our Hours of Operations page for the most up-to-date information.",
+    features: [
+      "On-site washer and dryer machines",
+      "Convenient and easy to use",
+      "Available throughout your stay",
+    ],
+    media: [
+      {
+        src: "/images/amenities/laundromat.png",
+        type: "image" as const,
+        alt: "On-site Laundromat",
       },
     ],
   },

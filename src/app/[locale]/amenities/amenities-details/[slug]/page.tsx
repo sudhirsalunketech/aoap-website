@@ -3,7 +3,6 @@ import { useParams, notFound } from "next/navigation";
 import React, { useState } from "react";
 import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
-// import { useTranslations } from "next-intl";
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import MediaCarousel from "@/components/amenities/mediaCarousel";
 import MainNavBar from "@/components/ui/MainNavBar";
@@ -15,17 +14,10 @@ import { AMENITY_DATA } from "@/lib/constants/amenities";
 
 export default function Page() {
   const params = useParams<{ slug: string }>();
-
-  // const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
-
-  // const data = Object.values(AMENITY_DATA).find((item) => item.slug === slug);
-  const slug = "resort-pool";
-
-  const data = AMENITY_DATA.resortPool;
+  const slug = params.slug;
+  const data = Object.values(AMENITY_DATA).find((item) => item.slug === slug);
 
   const isMobile = useMobile();
-
-  // const t = useTranslations("AmenitiesFaqs");
 
   const [isGalleryOpen, setIsGalleryOpen] = useState(true);
   const [initialMediaIndex] = useState(0);

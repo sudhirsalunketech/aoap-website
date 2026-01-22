@@ -401,39 +401,43 @@ export default function ContactMidSection() {
       </div>
 
       <section id="map" className="mt-[90px] mb-[40px] text-center">
-        <h2
-          className="
-    text-[28px] sm:text-[22px] md:text-[28px]
-    leading-[21px] sm:leading-[26px] md:leading-normal
-    font-semibold
-    text-[#2d403d]
-    text-center
-    mb-[18px] sm:mb-[24px]
-  "
-        >
-          Find Us on the Map –
-          <span className="block sm:hidden mt-[15px]"></span>
-          <span className="block sm:inline">Your Adventure Awaits!</span>
+        <h2 className="text-[24px] md:text-[28px] font-semibold text-[#2d403d] mb-[28px]">
+          Find Us on the Map – Your Adventure Awaits!
         </h2>
 
         <div className="flex justify-center w-full">
-          <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow mt-[12px] ">
-            <Image
-              src="/images/contactus-page-images/contact-map.png"
-              alt="Big Map"
-              width={1200}
-              height={480}
-              className="
-    w-full
-    aspect-square
-    sm:aspect-[2/3]
-    md:aspect-[5/2]
-    object-cover
-  "
+          <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow">
+            {/* Google Map */}
+            <iframe
+              title="America’s Outdoor Adventure Park location map"
+              src="https://www.google.com/maps?ll=36.4393338,-94.8074205&z=15&output=embed"
+              className="w-full h-[300px] sm:h-[380px] md:h-[480px] border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
             />
+
+            {/* Directions CTA */}
+            <div className="bg-white text-center py-5 border-t border-[#E5E7EB]">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2D7FF9] text-white text-sm font-semibold hover:bg-[#1f65cc] transition"
+              >
+                <span>Get Directions</span>
+                <Image
+                  src="/icons/location.svg"
+                  alt="Directions"
+                  width={16}
+                  height={16}
+                  className="brightness-0 invert"
+                />
+              </a>
+            </div>
           </div>
         </div>
       </section>
+
       <ScenicFooterBlock />
     </>
   );

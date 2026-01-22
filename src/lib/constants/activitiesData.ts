@@ -212,10 +212,11 @@ export const activitiesSections: ActivitySection[] = [
         description:
           "Our on-site Laundromat offers convenient, easy-to-use machines to keep your clothes fresh throughout your stay.",
         // hideSubtitleAndCTA: true,
+        href: "/en/all-inclusive-experience/laundromat",
       },
       {
         image: "/images/activities/speakeasy.png",
-        title: "Speakeasy (Coming April 2026)",
+        title: "Speakeasy\n(Coming April 2026)",
         subtitle: "Luxury, Comfort, and Relaxation",
         description:
           "Unwind in style at the Speakeasy/VIP LOUNGE. Enjoy premium cigars and top-shelf drinks in an elegant, private setting.",

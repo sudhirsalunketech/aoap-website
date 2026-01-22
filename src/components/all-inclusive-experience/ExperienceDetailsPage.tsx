@@ -35,11 +35,11 @@ export default function ExperienceDetailPage({ data }: Props) {
   return (
     <>
       {/* ================= NAVBAR ================= */}
-      <div className="relative top-0 w-full z-50 mb-10">
+      <div className="relative top-0 w-full z-50">
         <MainNavBar
           isMobile={isMobile}
           bookingCTAConfig={{
-            bgColor: "",
+            bgColor: "#F5A039",
             text: "Book My Experience",
             onClick: handleBookClick,
           }}
@@ -61,7 +61,7 @@ export default function ExperienceDetailPage({ data }: Props) {
           )}
 
           {/* ================= GRID ================= */}
-          <div className="grid lg:grid-cols-[2fr_1fr] gap-6 items-start">
+          <div className="grid lg:grid-cols-[1.7fr_1fr] gap-6 items-start">
             {/* ================= LEFT ================= */}
             <div className="lg:sticky top-4 self-start">
               <MediaCarousel

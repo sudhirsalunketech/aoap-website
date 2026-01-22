@@ -150,8 +150,7 @@ export default function GearheadExperience() {
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden />
 
       {/* TOPO OVERLAY — FIGMA STYLE */}
-      <div className="absolute inset-0 z-[1] bg-[url('/images/topo-lines.png')] bg-repeat bg-[length:20px_auto] opacity-[0.12] pointer-events-none  mix-blend-overlay " />
-
+      <div className="absolute inset-0 z-[1] bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat bg-[length:20px_auto] opacity-50 pointer-events-none " />
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
         <div className="text-center mb-4 flex flex-col items-center">
           <h1 className="text-2xl lg:text-4xl font-bold text-white mb-3">
@@ -211,9 +210,9 @@ export default function GearheadExperience() {
                 </div>
 
                 {/* Text content (keeps same look) */}
-                <div className="relative z-20 text-white text-xs font-semibold leading-tight text-center px-3 mb-2">
+                {/* <div className="relative z-20 text-white text-xs font-semibold leading-tight text-center px-3 mb-2">
                   Book Your <br /> Ultimate <br /> Experience
-                </div>
+                </div> */}
 
                 {/* White circle with arrow */}
                 <div className="relative z-20 flex items-center justify-center mt-1">
@@ -239,7 +238,7 @@ export default function GearheadExperience() {
               </button>
 
               {/* Feature Section Heading - aligned to left edge of the card */}
-              <h2 className="text-white text-[18px] font-semibold leading-tight mb-6 text-center lg:text-left lg:pl-3">
+              <h2 className="text-white text-[18px] font-semibold leading-tight mb-8 text-center lg:text-left lg:pl-3 ">
                 What’s Included During
                 <br />
                 Your Stay:
@@ -247,7 +246,7 @@ export default function GearheadExperience() {
 
               {/* Card + items - fixed width so everything lines up */}
               <div
-                className={`backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0 min-w-0 ${styles.cardWithTexture}`}
+                className={`backdrop-blur-sm rounded-3xl mt-2 shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0 min-w-0 ${styles.cardWithTexture}`}
               >
                 <div className={`space-y-0.5 ${styles.cardContent}`}>
                   {FEATURES.map((f, i) => {
