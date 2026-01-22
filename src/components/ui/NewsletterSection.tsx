@@ -90,20 +90,18 @@ function NewsletterBox() {
           backgroundImage: "url('/images/svg/itineraries/lines.svg')",
           backgroundRepeat: "repeat",
           backgroundSize: "580px 460px",
-          opacity: 0.9,
-          zIndex: 1,
         }}
       />
 
       {/* CONTENT */}
-      <div className="relative z-10 text-black text-center">
+      <div className="relative z-10 text-black md:flex flex-col items-center">
         {/* Newsletter Icon */}
         <div className="relative flex justify-center h-12 mb-4">
           <NewsletterBadge />
         </div>
 
         {/* Description Text */}
-        <p className="text-center text-[11px] font-normal leading-relaxed text-white/90 pt-2 mb-6 sm:mb-4">
+        <p className="w-full text-center text-xs font-normal leading-relaxed text-white/90 pt-5 mb-6 p-x-3 sm:mb-4">
           Subscribe to our newsletter and be the first to learn about new
           collaborations, exclusive, important events, and much more happening
           at AOAP!
@@ -113,7 +111,7 @@ function NewsletterBox() {
         <form
           id="newsletter-form"
           onSubmit={handleSubmit}
-          className={`mb-4 ${isMobile ? "space-y-4" : "flex gap-3 items-end"}`}
+          className={`w-full max-w-[420px] mb-2 ${isMobile ? "space-y-4" : "flex gap-3 items-end"}`}
         >
           {/* Name Input */}
           <div className={`${isMobile ? "w-full" : "flex-1"}`}>
@@ -123,7 +121,7 @@ function NewsletterBox() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-3 sm:py-2 rounded-4xl bg-white text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
+              className="w-full px-4 py-3 sm:py-2  rounded-4xl bg-white text-gray-900 placeholder-gray-400 md:text-[8px] focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
             />
           </div>
 
@@ -135,7 +133,7 @@ function NewsletterBox() {
               placeholder="Email ID"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 sm:py-2 rounded-4xl bg-white text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
+              className="w-full px-4 py-3 sm:py-2 rounded-4xl bg-white text-gray-900 placeholder-gray-400 md:text-[8px] focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
             />
           </div>
 

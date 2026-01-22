@@ -6,13 +6,13 @@ import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import { faqCategories } from "@/lib/constants/faq-data";
 import FaqSearch from "@/components/faqs/FaqSearch";
 import FaqSidebar from "@/components/faqs/FaqSidebar";
+import { faqCategories } from "@/lib/constants/faq-data";
 
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import Footer from "@/components/ui/Footer";
 import { useEffect, useRef, useState } from "react";
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 export default function FAQPage() {
   const isMobile = useMobile();
@@ -60,55 +60,46 @@ export default function FAQPage() {
 
   return (
     <>
-      {/* NAVBAR FIXED */}
-      <div className="fixed top-0 left-0 right-0 z-[999] transition-transform duration-300">
-        <MainNavbarV2 />
-      </div>
+      {/* HERO HEADER (RESPONSIVE, SAME AS AOAP) */}
+      <HeroHeaderV2
+        bgImage="/images/faq/faq-hero-bg.png"
+        vectorText="FAQs"
+        heading="Everything You Need to Know for an Epic Adventure!"
+        description="Got Questions? We’ve Got Answers! Find everything you need to know about your upcoming adventure. From bookings to activities, we’re here to help!"
+      />
 
-      {/* HERO SECTION */}
-      <section className="relative">
-        <Image
-          className="w-screen"
-          src="/images/faq/faq-hero-bg.png"
-          width={1920}
-          height={600}
-          alt="FAQ Hero Background"
-        />
-        <FaqHero
-          h1="FAQs"
-          h2="Everything You Need to Know for an Epic Adventure!"
-          paragraph="Got Questions? We’ve Got Answers! Find everything you need to know about your upcoming adventure. From bookings to activities, we’re here to help! Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
-          bgImage="/images/faq/faqs-bg.png"
-          topEdgeImage="/images/faq/top-edge.png"
-          bottomEdgeImage="/images/faq/bottom-edge.png"
-        />
-      </section>
-
-      {/* FAQ MAIN SECTION */}
+      {/* FAQ MAIN */}
       <section>
-        <div className="max-w-7xl mx-auto px-6 mt-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 mt-16">
           <div className="md:flex gap-10 mt-10">
-            {/* LEFT SIDEBAR */}
-            <FaqSidebar
-              categories={faqCategories}
-              onNavigate={handleNavigate}
-              activeId={activeSection} // ⭐ NEW
-            />
+            {/* SIDEBAR — DESKTOP ONLY */}
+            <div className="hidden md:block">
+              <FaqSidebar
+                categories={faqCategories}
+                onNavigate={handleNavigate}
+                activeId={activeSection}
+              />
+            </div>
 
-            {/* RIGHT CONTENT */}
-            <div className="flex-1">
+            {/* CONTENT */}
+            <div className="flex-1 w-full">
+              {/* SEARCH */}
               <FaqSearch />
 
-              <div className="flex-1 space-y-12 pr-4 scrollbar-hide">
+              {/* FAQ LIST */}
+              <div className="mt-6 space-y-10 pr-0 md:pr-4">
                 {faqCategories.map((cat) => (
                   <div
                     key={cat.id}
-                    data-id={cat.id} // ⭐ NEW
+                    data-id={cat.id}
                     ref={(el) => {
                       sectionRefs.current[cat.id] = el;
                     }}
                   >
-                    <h2 className="text-xl font-bold mb-4">{cat.title}</h2>
+                    <h2 className="text-lg sm:text-xl md:text-xl font-semibold md:font-semibold text-gray-700">
+                      {cat.title}
+                    </h2>
+
                     <AccordionFAQ items={cat.items} />
                   </div>
                 ))}
@@ -117,7 +108,7 @@ export default function FAQPage() {
           </div>
         </div>
 
-        <div className="mt-40">
+        <div className="mt-32">
           <Footer />
         </div>
       </section>
