@@ -108,7 +108,7 @@ export default function AoapHomepageV2() {
             className={`absolute pl-90 ${
               isMobile
                 ? "left-1/2 top-1/2 w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
-                : "left-6 top-6 sm:left-10 sm:top-60 max-w-[580px]"
+                : "left-6 top-6 sm:left-10 sm:top-70 max-w-[580px]"
             } text-white z-10`}
           >
             <p
@@ -117,7 +117,7 @@ export default function AoapHomepageV2() {
               Adventure Awaits. All-Inclusive. All Fun.
             </p>
             <h1
-              className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl lg:text-5xl"} font-bold`}
+              className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl lg:text-5xl leading-tight"} font-bold`}
             >
               Stay 2 Nights, <br />
               Get the{" "}

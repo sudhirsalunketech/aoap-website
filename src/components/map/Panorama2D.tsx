@@ -81,12 +81,12 @@ export default function Panorama2D() {
       top: "20%",
       images: ["/images/map/drag-strip.jpg"],
     },
-    {
-      label: "TRAILS",
-      left: "80%",
-      top: "36%",
-      images: ["/images/map/trails.jpeg"],
-    },
+    // {
+    //   label: "TRAILS",
+    //   left: "80%",
+    //   top: "36%",
+    //   images: ["/images/map/trails.jpeg"],
+    // },
   ];
 
   useEffect(() => {
@@ -100,7 +100,7 @@ export default function Panorama2D() {
 
   return (
     <section className="relative">
-      <h3 className="text-center z-10 absolute top-10 left-1/2 -translate-x-1/2">
+      <h3 className="text-center z-10 text-[var(--brand-black)] absolute top-15 left-1/2 -translate-x-1/2">
         Explore our Park!
       </h3>
       {/* 🔴 FIX HERE: overflow-visible */}

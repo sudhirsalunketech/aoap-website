@@ -32,7 +32,7 @@ export default function FoodSection() {
       <div className="mx-auto">
         {/* Header - centered */}
         <div className="flex flex-col items-center text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-semibold text-gray-800 mb-4">
+          <h2 className="text-3xl md:text-4xl font-semibold text-[var(--brand-black)] mb-4">
             Good Food, Good times!
           </h2>
           <p className="text-base md:text-sm text-gray-600 max-w-2xl leading-relaxed">
