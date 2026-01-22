@@ -150,7 +150,7 @@ export default function GearheadExperience() {
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden />
 
       {/* TOPO OVERLAY — FIGMA STYLE */}
-      <div className="absolute inset-0 z-[1] bg-[url('/images/topo-lines.png')] bg-repeat bg-[length:20px_auto] opacity-[0.12] pointer-events-none  mix-blend-overlay " />
+      <div className="absolute inset-0 z-[1] bg-[url('/images/topo-lines.png')] bg-repeat bg-[length:20px_auto] opacity-50 pointer-events-none  mix-blend-overlay " />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
         <div className="text-center mb-4 flex flex-col items-center">
