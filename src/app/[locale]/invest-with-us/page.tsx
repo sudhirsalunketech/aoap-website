@@ -744,11 +744,13 @@ export default function InvestWithUsPage() {
             ].map((item) => (
               <div key={item} className="flex items-center gap-2">
                 <Image
-                  src="/images/invest-with-us-images/annousement-icon.png"
+                  src="/images/megaphone.gif"
                   width={20}
                   height={20}
-                  alt=""
+                  alt="Announcement"
+                  unoptimized
                 />
+
                 {item}
               </div>
             ))}

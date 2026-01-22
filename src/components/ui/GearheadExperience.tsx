@@ -150,7 +150,8 @@ export default function GearheadExperience() {
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden />
 
       {/* TOPO OVERLAY — FIGMA STYLE */}
-      <div className="absolute inset-0 z-[1] bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat bg-[length:20px_auto] opacity-50 pointer-events-none " />
+      <div className="absolute inset-0 z-[1] bg-[url('/images/lines.png')] bg-repeat bg-[length:20px_auto] opacity-100 pointer-events-none " />
+
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
         <div className="text-center mb-4 flex flex-col items-center">
           <h1 className="text-2xl lg:text-4xl font-bold text-white mb-3">
@@ -208,11 +209,6 @@ export default function GearheadExperience() {
                   {/* Color overlay on hover */}
                   <div className="absolute rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[rgba(45,73,55,1)] w-[120px] h-[120px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
                 </div>
-
-                {/* Text content (keeps same look) */}
-                {/* <div className="relative z-20 text-white text-xs font-semibold leading-tight text-center px-3 mb-2">
-                  Book Your <br /> Ultimate <br /> Experience
-                </div> */}
 
                 {/* White circle with arrow */}
                 <div className="relative z-20 flex items-center justify-center mt-1">
@@ -444,9 +440,9 @@ export default function GearheadExperience() {
                     letterSpacing="0.8px"
                     fontFamily="Poppins, sans-serif"
                   >
-                    <textPath href="#circular-path-book" startOffset="0%">
-                      BOOK YOUR ULTIMATE EXPERIENCE • BOOK YOUR ULTIMATE
-                      EXPERIENCE •
+                    <textPath href="#circular-path-book" startOffset="5%">
+                      BOOK YOUR ULTIMATE EXPERIENCE• BOOK YOUR ULTIMATE
+                      EXPERIENCE•
                     </textPath>
                   </text>
                 </svg>

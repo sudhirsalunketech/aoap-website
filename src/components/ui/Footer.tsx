@@ -49,14 +49,12 @@ export default function Footer() {
   const isMobile = useMobile();
 
   return (
-    // <footer className="bg-[#494745]/95 text-white pt-8 relative  backdrop-blur-sm">
     <footer className="bg-[#494745]/95 text-white pt-4 relative backdrop-blur-sm">
       {/* Social + Contact row */}
-      {/* <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-6"> */}
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-4">
+      <div className="mx-auto w-full  lg:px-10 py-4 flex justify-between">
         {isMobile ? (
           /* Mobile Layout: Stacked and centered */
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-4 -translate-x-4">
             {/* Social icons */}
             <div className="flex items-center justify-center gap-7">
               <a
@@ -141,11 +139,11 @@ export default function Footer() {
           </div>
         ) : (
           /* Desktop Layout: Grid */
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 items-center gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 items-start gap-6">
             {/* Social icons */}
             <div className="col-span-2 md:col-span-2 flex items-center gap-7">
               <a
-                href="https://www.facebook.com/americasoutdooradventurepark/"
+                href="https://www.facebook.com/aoapark/"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Facebook"
@@ -201,6 +199,9 @@ export default function Footer() {
                 />
               </a>
             </div>
+            <div className="hidden lg:flex items-center -ml-5 justify-center">
+              <div className="w-px h-6 bg-white/30" />
+            </div>
 
             {/* Address */}
             <div className="flex items-start gap-2">
@@ -222,7 +223,7 @@ export default function Footer() {
             </div>
 
             {/* Email */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3 -ml-6">
               {/* <Mail className="w-5 h-5" /> */}
               <Image
                 src="/icons/email.svg"
@@ -256,13 +257,8 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-2">
         <div className="h-px w-full bg-white/10" />
       </div>
-      {/* 
-     <div className="mx-auto w-full max-w-[1280px] px-2 lg:px-5 py-5">
-        <div className="grid gap-6 md:gap-8 lg:gap-10 grid-cols-1 md:grid-cols-5">
 
-           */}
       <div className="mx-auto w-full max-w-[1280px] px-2 lg:px-5 py-4">
-        {/* <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-5"> */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-x-8 gap-y-6">
           {/* Brand + blurb */}
 
@@ -298,12 +294,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Copyright */}
-      {/* <div className="py-1">
-        <p className="text-center text-white/70 text-[11px]">
-          Copyright {new Date().getFullYear()}. AOAP. All Rights Reserved.
-        </p>
-      </div> */}
       {/* Copyright */}
       <div className="-mt-4 py-1">
         <p className="text-center text-white/70 text-[11px]">
