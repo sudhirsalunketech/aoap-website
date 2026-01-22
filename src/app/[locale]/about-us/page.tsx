@@ -67,10 +67,7 @@ export default function AOAPHero() {
         </div>
 
         {/* Mobile Text */}
-        <div
-          className="absolute  left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins'] w-[90%] md:w-auto
-    max-w-[700px] md:max-w-none sm:hidden"
-        >
+        <div className="absolute  left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins'] w-[90%] md:w-auto max-w-[700px] md:max-w-none sm:hidden">
           <h1 className="whitespace-nowrap font-extrabold text-[90px] tracking-tight text-[#494745] md:text-[150px] leading-[0.88]">
             This is <br />
             <span>AO</span>
@@ -86,133 +83,67 @@ export default function AOAPHero() {
 
         {/* ======================= DESKTOP CARDS ======================= */}
         <div className="hidden sm:block">
-          {/* LEFT CARD */}
-          <div
-            className="absolute top-[25%] left-[9%] z-20 
-    w-[320px] h-[310px] p-7
-    bg-[#494745] backdrop-blur-xl text-white shadow-2xl 
-    flex flex-col"
-          >
-            <div
-              className="absolute top-0 left-0 w-full h-[32px] z-20 pointer-events-none"
-              style={{
-                backgroundImage: "url('/images/about-us-icons/top-border.png')",
-                backgroundRepeat: "no-repeat",
-                backgroundSize: "100% 100%",
-              }}
-            />
-            {/* SVG TEXTURE */}
-            <div className="absolute inset-0 pointer-events-none bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat z-0" />
-            <h3 className="text-lg font-semibold p-6">
-              More than a Park, it&apos;s a Lifestyle.
-            </h3>
-            <p className="text-sm leading-[1.8] px-6 opacity-90">
-              AOAP is built for those who seek thrill, leisure, and connection.
-              Whether it&apos;s conquering muddy trails, roasting marshmallows
-              by the fire, or celebrating with friends, every visit writes a new
-              story. Adventure is in our DNA — and we&apos;re here to share it
-              with you.
-            </p>
-          </div>
-
-          {/* RIGHT CARD */}
-          <div className="absolute top-[37%] right-[9%] z-20 w-[320px] h-[310px] p-7 bg-[#494745] backdrop-blur-xl text-white shadow-2xl flex flex-col">
-            {/* SVG TEXTURE */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                backgroundImage: "url('/images/svg/itineraries/lines.svg')",
-                backgroundRepeat: "repeat",
-                zIndex: 0,
-              }}
-            />
-            <h3 className="text-lg font-semibold px-5">Our Mission</h3>
-            <p className="text-sm mt-4 px-5 leading-[1.8] opacity-90">
-              To create the ultimate outdoor adventure experience where fun,
-              relaxation, and exploration come together. We&apos;re dedicated to
-              providing top-quality activities, unmatched hospitality, and a
-              place where every guest feels at home in nature.
-            </p>
-          </div>
-        </div>
-
-        {/* ======================= MOBILE CARDS &ndash; IMAGE BORDER STYLE ======================= */}
-
-        <div className="sm:hidden relative z-20 mt-[280px] px-3">
-          <div className="grid grid-cols-2 gap-3">
-            {/* CARD 1 */}
-            {/* TOP BORDER */}
+          <div className="absolute top-[25%] left-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
+            {/* TOP BORDER (NORMAL FLOW) */}
             <Image
               src="/images/about-us-icons/top-border.png"
-              alt=""
-              width={500}
+              alt="top-border"
+              width={300}
               height={32}
-              className="w-full absolute mb-[3px] left-0 top-0"
+              className="block w-full object-cover"
+              priority
             />
-            <div className="relative bg-[#494745] text-white shadow-xl overflow-hidden">
-              {/* SVG TEXTURE */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  backgroundImage: "url('/images/svg/itineraries/lines.svg')",
-                  backgroundRepeat: "repeat",
-                  zIndex: 0,
-                }}
-              />
 
-              {/* CONTENT */}
-              <div className="relative z-10 px-4 py-5 pb-8">
-                <h3 className="text-sm font-semibold mb-2 leading-snug">
+            {/* BODY */}
+            <div className="relative w-[300px] h-[310px] px-6 py-6 bg-[#494745]">
+              {/* SVG TEXTURE */}
+              <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
+
+              <div className="relative z-10">
+                <h3 className="text-lg font-semibold p-4">
                   More than a Park, it&apos;s a Lifestyle.
                 </h3>
-
-                <p className="text-xs leading-[1.6] mt-4 text-white/90">
+                <p className="text-sm leading-[1.8] font-regular px-4">
                   AOAP is built for those who seek thrill, leisure, and
-                  connection. Whether it&apos;s conquering a muddy trail,
-                  roasting marshmallows by the fire, or celebrating with
-                  friends, every visit writes a new story. Adventure is in our
-                  DNA — and we&apos;re here to share it with you.
+                  connection. Whether it&apos;s conquering muddy trails,
+                  roasting marshmallows by the fire, <br className="sm:block" />{" "}
+                  or celebrating with friends, every visit writes a new story.
+                  Adventure is in our DNA — and we&apos;re here to share it{" "}
+                  <br className="sm:block" /> with you.
                 </p>
               </div>
-
-              {/* BOTTOM BORDER */}
-              <Image
-                src="/images/about-us-icons/bottom-border.png"
-                alt=""
-                width={500}
-                height={32}
-                className="block w-full object-contain absolute bottom-0 left-0 z-20"
-              />
             </div>
 
-            {/* CARD 2 */}
-            <div className="relative bg-[#494745] text-white shadow-xl overflow-hidden">
+            {/* BOTTOM BORDER */}
+            <Image
+              src="/images/about-us-icons/bottom-border.png"
+              alt="bottom-border"
+              width={320}
+              height={32}
+              className="block w-full object-cover"
+              priority
+            />
+          </div>
+          {/* Right Card */}
+          <div className="absolute top-[40%] right-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
+            {/* TOP BORDER (NORMAL FLOW) */}
+            <Image
+              src="/images/about-us-icons/top-border.png"
+              alt="top-border"
+              width={320}
+              height={32}
+              className="block w-full object-cover"
+              priority
+            />
+
+            {/* BODY */}
+            <div className="relative w-[320px] h-[250px] px-6 py-6 bg-[#494745]">
               {/* SVG TEXTURE */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  backgroundImage: "url('/images/svg/itineraries/lines.svg')",
-                  backgroundRepeat: "repeat",
-                  zIndex: 0,
-                }}
-              />
+              <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
 
-              {/* TOP BORDER */}
-              <Image
-                src="/images/about-us-icons/top-border.png"
-                alt=""
-                width={500}
-                height={32}
-                className=" w-full object-contain -mb-[1px]"
-              />
-
-              {/* CONTENT */}
-              <div className="relative z-10 px-4 py-5">
-                <h3 className="text-sm font-semibold mb-2 leading-snug">
-                  Our Mission
-                </h3>
-
-                <p className="text-xs leading-[1.6] mt-4 text-white/90">
+              <div className="relative z-10">
+                <h3 className="text-lg font-semibold  px-3">Our Mission</h3>
+                <p className="text-sm leading-[1.8] mt-4 px-3">
                   To create the ultimate outdoor adventure experience where fun,
                   relaxation, and exploration come together. We&apos;re
                   dedicated to providing top-quality activities, unmatched
@@ -220,19 +151,193 @@ export default function AOAPHero() {
                   nature.
                 </p>
               </div>
+            </div>
+
+            {/* BOTTOM BORDER */}
+            <Image
+              src="/images/about-us-icons/bottom-border.png"
+              alt="bottom-border"
+              width={320}
+              height={32}
+              className="block w-full object-cover"
+              priority
+            />
+          </div>
+        </div>
+
+        {/* ======================= MOBILE CARDS &ndash; IMAGE BORDER STYLE ======================= */}
+        {/* Desktop View */}
+        <div className="hidden sm:block">
+          <div className="absolute top-[25%] left-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
+            {/* TOP BORDER (NORMAL FLOW) */}
+            <Image
+              src="/images/about-us-icons/top-border.png"
+              alt="top-border"
+              width={300}
+              height={32}
+              className="block w-full object-cover"
+              priority
+            />
+
+            {/* BODY */}
+            <div className="relative w-[300px] h-[310px] px-6 py-6 bg-[#494745]">
+              {/* SVG TEXTURE */}
+              <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
+
+              <div className="relative z-10">
+                <h3 className="text-lg font-semibold p-4">
+                  More than a Park, it&apos;s a Lifestyle.
+                </h3>
+                <p className="text-sm leading-[1.8] font-regular px-4">
+                  AOAP is built for those who seek thrill, leisure, and
+                  connection. Whether it&apos;s conquering muddy trails,
+                  roasting marshmallows by the fire, <br className="sm:block" />{" "}
+                  or celebrating with friends, every visit writes a new story.
+                  Adventure is in our DNA — and we&apos;re here to share it{" "}
+                  <br className="sm:block" /> with you.
+                </p>
+              </div>
+            </div>
+
+            {/* BOTTOM BORDER */}
+            <Image
+              src="/images/about-us-icons/bottom-border.png"
+              alt="bottom-border"
+              width={320}
+              height={32}
+              className="block w-full object-cover"
+              priority
+            />
+          </div>
+          {/* Right Card */}
+          <div className="absolute top-[40%] right-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
+            {/* TOP BORDER (NORMAL FLOW) */}
+            <Image
+              src="/images/about-us-icons/top-border.png"
+              alt="top-border"
+              width={320}
+              height={32}
+              className="block w-full object-cover"
+              priority
+            />
+
+            {/* BODY */}
+            <div className="relative w-[320px] h-[250px] px-6 py-6 bg-[#494745]">
+              {/* SVG TEXTURE */}
+              <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
+
+              <div className="relative z-10">
+                <h3 className="text-lg font-semibold  px-3">Our Mission</h3>
+                <p className="text-sm leading-[1.8] mt-4 px-3">
+                  To create the ultimate outdoor adventure experience where fun,
+                  relaxation, and exploration come together. We&apos;re
+                  dedicated to providing top-quality activities, unmatched
+                  hospitality, and a place where every guest feels at home in
+                  nature.
+                </p>
+              </div>
+            </div>
+
+            {/* BOTTOM BORDER */}
+            <Image
+              src="/images/about-us-icons/bottom-border.png"
+              alt="bottom-border"
+              width={320}
+              height={32}
+              className="block w-full object-cover"
+              priority
+            />
+          </div>
+        </div>
+
+        {/* Mobile View - Same code but in 2-column grid */}
+        <div className="block sm:hidden px-3 mt-6">
+          <div className="grid grid-cols-2 gap-3">
+            {/* Card 1 - Lifestyle */}
+            <div className="relative z-20 w-full h-[310px] text-white shadow-2xl overflow-visible">
+              {/* TOP BORDER (NORMAL FLOW) */}
+              <Image
+                src="/images/about-us-icons/top-border.png"
+                alt="top-border"
+                width={300}
+                height={32}
+                className="block w-full object-cover"
+                priority
+              />
+
+              {/* BODY */}
+              <div className="relative w-full h-[310px] px-6 py-6 bg-[#494745]">
+                {/* SVG TEXTURE */}
+                <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
+
+                <div className="relative z-10">
+                  <h3 className="text-sm sm:text-lg font-semibold p-4">
+                    More than a Park, it&apos;s a Lifestyle.
+                  </h3>
+                  <p className="text-xs leading-[1.6] sm:text-sm sm:leading-[1.8] font-regular px-4">
+                    AOAP is built for those who seek thrill, leisure, and
+                    connection. Whether it&apos;s conquering muddy trails,
+                    roasting marshmallows by the fire, or celebrating with
+                    friends, every visit writes a new story. Adventure is in our
+                    DNA — and we&apos;re here to share it with you.
+                  </p>
+                </div>
+              </div>
 
               {/* BOTTOM BORDER */}
               <Image
                 src="/images/about-us-icons/bottom-border.png"
-                alt=""
-                width={500}
+                alt="bottom-border"
+                width={320}
                 height={32}
-                className="block w-full object-contain absolute bottom-0 left-0 z-20"
+                className="block w-full object-cover"
+                priority
+              />
+            </div>
+
+            {/* Card 2 - Mission */}
+            <div className="relative z-20 w-full h-[310px] text-white shadow-2xl overflow-visible">
+              {/* TOP BORDER (NORMAL FLOW) */}
+              <Image
+                src="/images/about-us-icons/top-border.png"
+                alt="top-border"
+                width={320}
+                height={32}
+                className="block w-full object-cover"
+                priority
+              />
+
+              {/* BODY */}
+              <div className="relative w-full h-[250px] px-6 py-6 bg-[#494745]">
+                {/* SVG TEXTURE */}
+                <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
+
+                <div className="relative z-10">
+                  <h3 className="text-sm sm:text-lg font-semibold px-3">
+                    Our Mission
+                  </h3>
+                  <p className="text-xs leading-[1.6] sm:text-sm sm:leading-[1.8] mt-4 px-3">
+                    To create the ultimate outdoor adventure experience where
+                    fun, relaxation, and exploration come together. We&apos;re
+                    dedicated to providing top-quality activities, unmatched
+                    hospitality, and a place where every guest feels at home in
+                    nature.
+                  </p>
+                </div>
+              </div>
+
+              {/* BOTTOM BORDER */}
+              <Image
+                src="/images/about-us-icons/bottom-border.png"
+                alt="bottom-border"
+                width={320}
+                height={32}
+                className="block w-full object-cover"
+                priority
               />
             </div>
           </div>
         </div>
-
         {/* ======================= FEATURES GRID (Mobile) ======================= */}
         <div className="absolute bottom-[-35px] left-0 w-full z-30">
           <div className="w-full bg-gradient-to-t from-black/90 via-black/65 to-transparent pt-24 pb-16">
@@ -300,10 +405,7 @@ export default function AOAPHero() {
                 </p>
               </div>
 
-              <div
-                className="flex flex-col items-center col-span-2 sm:col-span-1
-    justify-self-center sm:justify-self-auto"
-              >
+              <div className="flex flex-col items-center col-span-2 sm:col-span-1 justify-self-center sm:justify-self-auto">
                 <Image
                   src="/images/about-us-icons/rating 1.png"
                   alt=""
@@ -400,7 +502,7 @@ export default function AOAPHero() {
         <Image
           src="/images/about-us-icons/bottom-green-grunge.png"
           alt="Bottom Border"
-          width={1100}
+          width={100}
           height={32}
           className="w-full object-cover"
           priority
