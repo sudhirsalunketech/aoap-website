@@ -292,11 +292,9 @@ export default function ExpertAdviceSection() {
                   <Controller
                     name="email"
                     control={control}
-                    // rules={{ required: "Email is required" }}
                     render={({ field }) => (
                       <input
                         {...field}
-                        // required
                         type="email"
                         placeholder="E-mail address"
                         className="bg-transparent border-b border-white/50 outline-none w-[165px] placeholder-white/50"
@@ -312,21 +310,14 @@ export default function ExpertAdviceSection() {
                     render={({ field }) => (
                       <input
                         {...field}
-                        // required
                         type="tel"
                         placeholder="(888) 660-4620"
-                        // pattern="\(\d{3}\) \d{3}-\d{4}"
                         title="Phone number must be in the format (888) 660-4620"
                         className="bg-transparent border-b border-white/50 outline-none w-[163px] placeholder-white/50"
                       />
                     )}
                   />
                 </div>
-                {/* {submitError && (
-                  <p className="text-red-200 text-xs mt-1">
-                    ⚠ Please enter either an Email address or a Phone number.
-                  </p>
-                )} */}
 
                 <div className="flex flex-col space-y-[10px] text-[8px] font-light text-white leading-snug">
                   {/* Checkbox 1 */}
@@ -358,9 +349,10 @@ export default function ExpertAdviceSection() {
                   <Controller
                     name="privacyConsent"
                     control={control}
+                    // rules={{ required: "You must accept Terms & Conditions" }}
                     rules={{ required: true }}
                     render={({ field }) => (
-                      <label className="flex gap-2 items-start text-white leading-[1.3]">
+                      <label className="flex gap-2 items-start">
                         <input
                           type="checkbox"
                           required
@@ -368,34 +360,9 @@ export default function ExpertAdviceSection() {
                           onChange={(e) => field.onChange(e.target.checked)}
                           className="mt-[2px] accent-white w-3 h-3"
                         />
-
-                        <span className="block">
-                          I have understood and agree to the{" "}
-                          <a
-                            href="/en/privacy-policy"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            Privacy Policy
-                            <span aria-hidden className="text-[10px]">
-                              ↗
-                            </span>
-                          </a>{" "}
-                          |{" "}
-                          <a
-                            href="/en/terms-and-condition"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            Terms & Conditions
-                            <span aria-hidden className="text-[10px]">
-                              ↗
-                            </span>
-                          </a>
+                        <span>
+                          I have understood and agree to the Privacy Policy |
+                          Terms & Conditions
                         </span>
                       </label>
                     )}
@@ -472,12 +439,6 @@ export default function ExpertAdviceSection() {
 
 /* ====================== SELECT BOX ====================== */
 
-type Option =
-  | string
-  | {
-      values: string[];
-    };
-
 function SelectBox({
   options,
   minWidth,
@@ -485,7 +446,7 @@ function SelectBox({
   onChange,
   required,
 }: {
-  options: Option[];
+  options: string[];
   minWidth: string;
   value: string;
   onChange: (val: string) => void;
@@ -506,7 +467,6 @@ function SelectBox({
 
   return (
     <div ref={ref} className="relative inline-block" style={{ minWidth }}>
-      {/* Hidden native select (form-safe) */}
       <select
         required={required}
         value={value}
@@ -515,22 +475,12 @@ function SelectBox({
         className="absolute inset-0 opacity-0 pointer-events-none"
       >
         <option value=""></option>
-        {options.flatMap((opt) =>
-          typeof opt === "string"
-            ? [
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>,
-              ]
-            : opt.values.map((v) => (
-                <option key={v} value={v}>
-                  {v}
-                </option>
-              ))
-        )}
+        {options.map((opt) => (
+          <option key={opt} value={opt}>
+            {opt}
+          </option>
+        ))}
       </select>
-
-      {/* Field */}
       <div
         onClick={() => setOpen(!open)}
         className="border-b border-white text-white text-sm flex items-center justify-between px-1 cursor-pointer"
@@ -547,60 +497,29 @@ function SelectBox({
         </svg>
       </div>
 
-      {/* Dropdown */}
       {open && (
-        <div className="absolute z-[999] mt-3 min-w-full">
-          {/* Notch */}
-          <div className="absolute -top-2 left-[30%] -translate-x-1/2 w-4 h-4 bg-white rotate-45" />
-
-          <div className="bg-white rounded-2xl shadow-xl py-2">
-            {options.map((opt, idx) => {
-              // NORMAL OPTIONS
-              if (typeof opt === "string") {
-                return (
-                  <div
-                    key={opt}
-                    onClick={() => {
-                      onChange(opt);
-                      setOpen(false);
-                    }}
-                    className={`px-4 py-2 text-black text-sm cursor-pointer ${
-                      value === opt
-                        ? "bg-[#9B7B66] text-white"
-                        : "hover:bg-[#82614D]/15"
-                    }`}
-                  >
-                    {opt}
-                  </div>
-                );
-              }
-
-              // grouped buttons (NO LABEL)
-              return (
-                <div key={idx} className="flex gap-3 mb-3 last:mb-0">
-                  {opt.values.map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      onClick={() => {
-                        onChange(v);
-                        setOpen(false);
-                      }}
-                      className={`w-8 h-8 rounded-md text-[13px] font-medium transition flex items-center justify-center
-    ${
-      value === v
-        ? "bg-[#9B7B66] !text-white"
-        : "bg-gray-100 !text-black hover:bg-gray-200"
-    }
-  `}
-                    >
-                      {v}
-                    </button>
-                  ))}
-                </div>
-              );
-            })}
-          </div>
+        <div className="absolute z-[999] mt-1 bg-white rounded-2xl shadow-xl py-2 min-w-full">
+          {options.map((opt, idx) => (
+            <div
+              key={opt}
+              onClick={() => {
+                onChange(opt);
+                setOpen(false);
+              }}
+              className={`
+      px-4 py-2 text-sm cursor-pointer
+      ${
+        value === opt
+          ? "bg-[#9B7B66] text-white font-medium"
+          : "text-[#333] hover:bg-[#82614D]/15"
+      }
+      ${idx === 0 ? "rounded-t-2xl" : ""}
+      ${idx === options.length - 1 ? "rounded-b-2xl" : ""}
+    `}
+            >
+              {opt}
+            </div>
+          ))}
         </div>
       )}
     </div>
