@@ -145,35 +145,6 @@ export default function ExpertAdviceSection() {
       });
   };
 
-  // const onSubmit = (data: ExpertAdviceFormValues) => {
-  //   if (!data.email && !data.phone) {
-  //     setSubmitError(true);
-  //     return;
-  //   }
-
-  //   setSubmitError(false);
-  //   setSuccess(false);
-
-  //   return createExpertAdviceRequest({
-  //     groupSize: data.groupSize,
-  //     tripType: data.tripType,
-  //     sxsExperience: data.experienceLevel,
-  //     priority: data.priority,
-  //     name: data.name,
-  //     email: data.email,
-  //     phone: data.phone,
-  //     smsConsent: data.smsConsent,
-  //     privacyConsent: data.privacyConsent,
-  //   })
-  //     .then(() => {
-  //       setSuccess(true);
-  //       reset();
-  //     })
-  //     .catch(() => {
-  //       setSubmitError(true);
-  //     });
-  // };
-
   return (
     <section>
       {/* ====================== TOP SECTION ====================== */}
@@ -321,11 +292,9 @@ export default function ExpertAdviceSection() {
                   <Controller
                     name="email"
                     control={control}
-                    // rules={{ required: "Email is required" }}
                     render={({ field }) => (
                       <input
                         {...field}
-                        // required
                         type="email"
                         placeholder="E-mail address"
                         className="bg-transparent border-b border-white/50 outline-none w-[165px] placeholder-white/50"
@@ -341,21 +310,14 @@ export default function ExpertAdviceSection() {
                     render={({ field }) => (
                       <input
                         {...field}
-                        // required
                         type="tel"
                         placeholder="(888) 660-4620"
-                        // pattern="\(\d{3}\) \d{3}-\d{4}"
                         title="Phone number must be in the format (888) 660-4620"
                         className="bg-transparent border-b border-white/50 outline-none w-[163px] placeholder-white/50"
                       />
                     )}
                   />
                 </div>
-                {/* {submitError && (
-                  <p className="text-red-200 text-xs mt-1">
-                    ⚠ Please enter either an Email address or a Phone number.
-                  </p>
-                )} */}
 
                 <div className="flex flex-col space-y-[10px] text-[8px] font-light text-white leading-snug">
                   {/* Checkbox 1 */}
@@ -406,13 +368,6 @@ export default function ExpertAdviceSection() {
                     )}
                   />
                 </div>
-
-                {/* API Error */}
-                {/* {submitError && (
-                  <p className="text-red-200 text-sm">
-                    ❌ Something went wrong. Please try again.
-                  </p>
-                )} */}
               </form>
 
               {/* CTA */}
@@ -543,7 +498,7 @@ function SelectBox({
       </div>
 
       {open && (
-        <div className="absolute z-[999] mt-2 bg-white rounded-2xl shadow-xl py-2 min-w-full">
+        <div className="absolute z-[999] mt-1 bg-white rounded-2xl shadow-xl py-2 min-w-full">
           {options.map((opt, idx) => (
             <div
               key={opt}

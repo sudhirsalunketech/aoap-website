@@ -7,7 +7,7 @@ export const GROUP_SIZE_OPTIONS = [
   "7",
   "8",
   "9",
-  "10,12+",
+  "10+",
 ];
 
 export const TRIP_TYPE_OPTIONS = [

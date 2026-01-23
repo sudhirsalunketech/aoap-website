@@ -65,17 +65,17 @@ export default function TermsAndConditionsPage() {
       <HeroHeaderV2
         bgImage="/images/terms-and-condition-images/term-and-condition-bg.png"
         vectorText="Terms Of Use"
-        heading=""
-        description=""
+        heading="Rules Governing Use of Our Website & Services"
+        description="Please review these Terms & Conditions carefully before using our website or services. By accessing or continuing to use the site, you agree to be bound by these terms."
       />
 
-      <section className="mt-4 text-[13px] sm:text-[14.5px] text-gray-700 leading-[28px]">
-        <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 text-center">
+      <section className="mt-4 text-[13px] sm:text-[14.5px] text-gray-700 leading-[28px] text-justify sm:text-left">
+        <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 sm:text-center ">
           <h2 className="text-[26px] sm:text-[34px] font-semibold mb-5">
             Terms & Conditions
           </h2>
 
-          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] text-left mb-5">
+          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
             PLEASE READ THESE TERMS AND CONDITIONS CAREFULLY BEFORE USING THIS
             SITE. THIS IS A BINDING LEGAL AGREEMENT. BY ACCESSING AND CONTINUING
             TO USE THE SITE, YOU AGREE TO EACH AND EVERY ONE OF THESE TERMS AND
@@ -83,7 +83,7 @@ export default function TermsAndConditionsPage() {
             AND EVERY ONE OF THESE TERMS AND CONDITIONS.
           </p>
 
-          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] text-left mb-5">
+          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
             AOAP OPERATIONS LLC with its corporate headquarters at 42162 OK-127,
             Jay, OK 74346, United States of America, provide various websites
             and apps available to visitors located throughout the world. Our
@@ -91,7 +91,7 @@ export default function TermsAndConditionsPage() {
             subject to United States law.
           </p>
 
-          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] text-left mb-5">
+          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
             The content and information displayed on the sites are AOAP
             OPERATIONS LLC property and are collectively referred to as “AOAP
             Info”. The downloading, reproduction, or re-transmission of AOAP
@@ -107,7 +107,7 @@ export default function TermsAndConditionsPage() {
             Use of Site
           </h3>
 
-          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] text-left mb-5">
+          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
             The services of the sites are available only to individuals who can
             form legally binding contracts under applicable law, and thus, are
             not available to minors. By using the sites, you represent that you
@@ -145,7 +145,7 @@ export default function TermsAndConditionsPage() {
             indicated, such changes will become effective immediately upon
             posting; therefore, please check these Terms and Conditions
             periodically for changes. We will display the effective date of
-            these Terms and Conditions at the top of this page
+            these Terms and Conditions at the top of this page.
           </p>
         </div>
       </section>
