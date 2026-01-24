@@ -1,8 +1,8 @@
 "use client";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import FaqHero from "@/components/faqs/FaqHero";
 import RulesPolicyBlock from "@/components/rules-policies/RulesPolicyBlock";
 import Footer from "@/components/ui/Footer";
-import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
@@ -12,45 +12,15 @@ const Page = () => {
 
   return (
     <>
-      <div>
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{
-            text: "Book My Experience",
-            bgColor: "",
-            onClick: () => {
-              window.open(
-                "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                "_blank",
-                "noopener,noreferrer"
-              );
-            },
-          }}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={true}
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
-        />
-      </div>
+      {/* HERO HEADER (RESPONSIVE, SAME AS AOAP) */}
+      <HeroHeaderV2
+        bgImage="/images/faq/faq-hero-bg.png"
+        vectorText="Rules & Policies"
+        heading="Know Before You Go"
+        description="Everything you need to understand before booking your stay — from reservations and cancellations to check-in details and site guidelines."
+      />
 
-      <section className="relative">
-        <Image
-          className="w-screen"
-          src="/images/rules-policies.png"
-          width={1920}
-          height={600}
-          alt="FAQ Hero Background"
-        />
-        <FaqHero
-          h1="Rules & Policies"
-          h1Class="w-full"
-          bgImage="/images/faq/faqs-bg.png"
-          topEdgeImage="/images/faq/top-edge.png"
-          bottomEdgeImage="/images/faq/bottom-edge.png"
-        />
-      </section>
-
-      <section className="max-w-[900px] mx-auto px-6 py-16 text-[#333] leading-relaxed">
+      <section className="max-w-[900px] mx-auto px-6 sm:py-16 text-[#333] leading-relaxed text-justify sm:text-left">
         <h2 className="text-center text-3xl font-semibold mb-12">
           Guidelines for a Safe & Enjoyable Experience
         </h2>
