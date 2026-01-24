@@ -4,6 +4,7 @@ import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import React from "react";
+import smokeAnimation from "../../../../public/icons/smoke.json";
 
 export default function AOAPHero() {
   return (
@@ -67,15 +68,15 @@ export default function AOAPHero() {
         </div>
 
         {/* Mobile Text */}
-        <div className="absolute  left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins'] w-[90%] md:w-auto max-w-[700px] md:max-w-none sm:hidden">
-          <h1 className="whitespace-nowrap font-extrabold text-[90px] tracking-tight text-[#494745] md:text-[150px] leading-[0.88]">
+        <div className="absolute left-0 right-0 z-[10] px-4 text-center font-['Poppins'] sm:hidden">
+          <h1 className="whitespace-nowrap font-extrabold text-[108px] tracking-wide text-[#494745] leading-[80px]">
             This is <br />
             <span>AO</span>
             <span className="text-[#F5A623]">A</span>
             <span>P</span>
           </h1>
-          <div className="relative mt-4 flex justify-center">
-            <p className="text-3xl font-normal tracking-wide">
+          <div className="relative mt-6 flex justify-center">
+            <p className="text-3xl font-light tracking-wide">
               Race Tracks, Endless Trails, And Tons of Fun
             </p>
           </div>
@@ -83,14 +84,14 @@ export default function AOAPHero() {
 
         {/* ======================= DESKTOP CARDS ======================= */}
         <div className="hidden sm:block">
-          <div className="absolute top-[25%] left-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
+          <div className="absolute top-[25%] left-[8%] z-20 text-white shadow-2xl overflow-visible">
             {/* TOP BORDER (NORMAL FLOW) */}
             <Image
               src="/images/about-us-icons/top-border.png"
               alt="top-border"
               width={300}
               height={32}
-              className="block w-full object-cover"
+              className="block w-[300] object-cover"
               priority
             />
 
@@ -120,7 +121,7 @@ export default function AOAPHero() {
               alt="bottom-border"
               width={320}
               height={32}
-              className="block w-full object-cover"
+              className="block w-[300px] object-cover"
               priority
             />
           </div>
@@ -166,95 +167,11 @@ export default function AOAPHero() {
         </div>
 
         {/* ======================= MOBILE CARDS &ndash; IMAGE BORDER STYLE ======================= */}
-        {/* Desktop View */}
-        <div className="hidden sm:block">
-          <div className="absolute top-[25%] left-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
-            {/* TOP BORDER (NORMAL FLOW) */}
-            <Image
-              src="/images/about-us-icons/top-border.png"
-              alt="top-border"
-              width={300}
-              height={32}
-              className="block w-full object-cover"
-              priority
-            />
-
-            {/* BODY */}
-            <div className="relative w-[300px] h-[310px] px-6 py-6 bg-[#494745]">
-              {/* SVG TEXTURE */}
-              <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-
-              <div className="relative z-10">
-                <h3 className="text-lg font-semibold p-4">
-                  More than a Park, it&apos;s a Lifestyle.
-                </h3>
-                <p className="text-sm leading-[1.8] font-regular px-4">
-                  AOAP is built for those who seek thrill, leisure, and
-                  connection. Whether it&apos;s conquering muddy trails,
-                  roasting marshmallows by the fire, <br className="sm:block" />{" "}
-                  or celebrating with friends, every visit writes a new story.
-                  Adventure is in our DNA — and we&apos;re here to share it{" "}
-                  <br className="sm:block" /> with you.
-                </p>
-              </div>
-            </div>
-
-            {/* BOTTOM BORDER */}
-            <Image
-              src="/images/about-us-icons/bottom-border.png"
-              alt="bottom-border"
-              width={320}
-              height={32}
-              className="block w-full object-cover"
-              priority
-            />
-          </div>
-          {/* Right Card */}
-          <div className="absolute top-[40%] right-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
-            {/* TOP BORDER (NORMAL FLOW) */}
-            <Image
-              src="/images/about-us-icons/top-border.png"
-              alt="top-border"
-              width={320}
-              height={32}
-              className="block w-full object-cover"
-              priority
-            />
-
-            {/* BODY */}
-            <div className="relative w-[320px] h-[250px] px-6 py-6 bg-[#494745]">
-              {/* SVG TEXTURE */}
-              <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-
-              <div className="relative z-10">
-                <h3 className="text-lg font-semibold  px-3">Our Mission</h3>
-                <p className="text-sm leading-[1.8] mt-4 px-3">
-                  To create the ultimate outdoor adventure experience where fun,
-                  relaxation, and exploration come together. We&apos;re
-                  dedicated to providing top-quality activities, unmatched
-                  hospitality, and a place where every guest feels at home in
-                  nature.
-                </p>
-              </div>
-            </div>
-
-            {/* BOTTOM BORDER */}
-            <Image
-              src="/images/about-us-icons/bottom-border.png"
-              alt="bottom-border"
-              width={320}
-              height={32}
-              className="block w-full object-cover"
-              priority
-            />
-          </div>
-        </div>
-
         {/* Mobile View - Same code but in 2-column grid */}
-        <div className="block sm:hidden px-3 mt-6">
+        <div className="block sm:hidden px-3 mt-[260px] relative z-[5]">
           <div className="grid grid-cols-2 gap-3">
             {/* Card 1 - Lifestyle */}
-            <div className="relative z-20 w-full h-[310px] text-white shadow-2xl overflow-visible">
+            <div className="relative z-20 w-full text-white shadow-2xl overflow-visible">
               {/* TOP BORDER (NORMAL FLOW) */}
               <Image
                 src="/images/about-us-icons/top-border.png"
@@ -266,7 +183,7 @@ export default function AOAPHero() {
               />
 
               {/* BODY */}
-              <div className="relative w-full h-[310px] px-6 py-6 bg-[#494745]">
+              <div className="relative w-full h-[310px] px-3 py-4 bg-[#494745]">
                 {/* SVG TEXTURE */}
                 <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
 
@@ -308,7 +225,7 @@ export default function AOAPHero() {
               />
 
               {/* BODY */}
-              <div className="relative w-full h-[250px] px-6 py-6 bg-[#494745]">
+              <div className="relative w-full h-[250px] px-3 py-4 bg-[#494745]">
                 {/* SVG TEXTURE */}
                 <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
 
@@ -493,6 +410,8 @@ export default function AOAPHero() {
               <CTAButtonV2
                 text={"Book My Experience"}
                 className="item-center justify-center"
+                hoverAnimation={smokeAnimation}
+                showAnimation
               />
             </div>
           </div>
@@ -572,7 +491,11 @@ export default function AOAPHero() {
             </p>
 
             <div className="flex justify-center">
-              <CTAButtonV2 text={"Book My Experience"} />
+              <CTAButtonV2
+                text={"Book My Experience"}
+                hoverAnimation={smokeAnimation}
+                showAnimation
+              />
             </div>
           </div>
         </div>
