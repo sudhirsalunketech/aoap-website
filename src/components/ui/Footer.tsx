@@ -56,7 +56,7 @@ export default function Footer() {
           /* Mobile Layout: Stacked and centered */
           <div className="flex flex-col items-center gap-4 -translate-x-4">
             {/* Social icons */}
-            <div className="flex items-center justify-center gap-7">
+            <div className="flex items-center justify-center gap-8 ml-2">
               <a
                 href="https://www.facebook.com/americasoutdooradventurepark/"
                 target="_blank"
@@ -139,9 +139,9 @@ export default function Footer() {
           </div>
         ) : (
           /* Desktop Layout: Grid */
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 items-start gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 items-center gap-6">
             {/* Social icons */}
-            <div className="col-span-2 md:col-span-2 flex items-center gap-7">
+            <div className="col-span-2 md:col-span-2 flex items-center justify-start gap-8 ml-[72px]">
               <a
                 href="https://www.facebook.com/aoapark/"
                 target="_blank"
@@ -199,23 +199,24 @@ export default function Footer() {
                 />
               </a>
             </div>
-            <div className="hidden lg:flex items-center -ml-5 justify-center">
+            <div className="hidden lg:flex items-center justify-center px-6">
               <div className="w-px h-6 bg-white/30" />
             </div>
 
             {/* Address */}
-            <div className="flex items-start gap-2">
+            <div className="flex items-center gap-2">
               <Image
                 src="/icons/location-pin.svg"
                 alt="Location"
                 width={10}
                 height={10}
+                className="flex-shrink-0"
               />
               <a
                 href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address.full)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] leading-tight opacity-90 hover:underline ml-1"
+                className="text-[11px] leading-tight opacity-90 hover:underline"
               >
                 <div>{CONTACT_INFO.address.line1}</div>
                 <div>{CONTACT_INFO.address.line2}</div>
@@ -223,13 +224,13 @@ export default function Footer() {
             </div>
 
             {/* Email */}
-            <div className="hidden lg:flex items-center gap-3 -ml-6">
-              {/* <Mail className="w-5 h-5" /> */}
+            <div className="hidden lg:flex items-center gap-3">
               <Image
                 src="/icons/email.svg"
                 alt="Email"
                 width={20}
                 height={20}
+                className="flex-shrink-0"
               />
               <a
                 href={getEmailHref()}
@@ -240,8 +241,8 @@ export default function Footer() {
             </div>
 
             {/* Phone */}
-            <div className="hidden lg:flex items-center gap-3 justify-end">
-              <Phone className="w-5 h-5" />
+            <div className="hidden lg:flex items-center gap-3">
+              <Phone className="w-5 h-5 flex-shrink-0" />
               <a
                 href={getPhoneHref()}
                 className="text-[11px] leading-tight opacity-90 hover:underline"
