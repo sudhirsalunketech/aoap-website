@@ -2,9 +2,101 @@
 
 import { addDays, format, startOfToday } from "date-fns";
 import React, { useEffect, useRef, useState } from "react";
-import { DateRange, DayPicker } from "react-day-picker";
-import "react-day-picker/dist/style.css";
+import {
+  DateRange,
+  DayPicker,
+  MonthCaptionProps,
+  useDayPicker,
+} from "react-day-picker";
+import "react-day-picker/style.css";
 import styles from "./styles/BookingCalendar.module.scss";
+
+// Custom formatter for weekday names (MON, TUE, WED, etc.)
+const formatWeekdayName = (date: Date) => {
+  return format(date, "EEE").toUpperCase();
+};
+
+// Thin Chevron Left Icon (matching Figma)
+const ChevronLeft = () => (
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M15 6L9 12L15 18"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+// Thin Chevron Right Icon (matching Figma)
+const ChevronRight = () => (
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M9 6L15 12L9 18"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+// Custom MonthCaption component with navigation arrows for each month
+const CustomMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
+  const { goToMonth, previousMonth, nextMonth } = useDayPicker();
+
+  const handlePreviousClick = () => {
+    if (previousMonth) {
+      goToMonth(previousMonth);
+    }
+  };
+
+  const handleNextClick = () => {
+    if (nextMonth) {
+      goToMonth(nextMonth);
+    }
+  };
+
+  // Format: "October 2025"
+  const monthLabel = format(calendarMonth.date, "MMMM yyyy");
+
+  return (
+    <div className={styles.monthCaption}>
+      <button
+        type="button"
+        className={styles.navButton}
+        onClick={handlePreviousClick}
+        disabled={!previousMonth}
+        aria-label="Go to previous month"
+      >
+        <ChevronLeft />
+      </button>
+      <span className={styles.monthLabel}>{monthLabel}</span>
+      <button
+        type="button"
+        className={styles.navButton}
+        onClick={handleNextClick}
+        disabled={!nextMonth}
+        aria-label="Go to next month"
+      >
+        <ChevronRight />
+      </button>
+    </div>
+  );
+};
 
 export type { DateRange };
 
@@ -55,6 +147,27 @@ const BookingCalendar = ({
   }, [isOpen]);
 
   const handleDateSelect = (range: DateRange | undefined) => {
+    // If user already has a complete range selected (both from and to),
+    // and clicks a new date, start fresh with that date as the new 'from'
+    if (editingRange?.from && editingRange?.to && range?.from) {
+      // Check if this is a new click (not just the same range)
+      const isNewSelection =
+        range.from.getTime() !== editingRange.from.getTime() ||
+        (range.to && range.to.getTime() !== editingRange.to.getTime());
+
+      if (isNewSelection) {
+        // Start a fresh selection with the clicked date as 'from'
+        // Find the newly clicked date (it could be range.from or range.to depending on click position)
+        const clickedDate =
+          range.to && range.to.getTime() !== editingRange.to?.getTime()
+            ? range.to
+            : range.from;
+
+        setEditingRange({ from: clickedDate, to: undefined });
+        return;
+      }
+    }
+
     // Update the editing range
     setEditingRange(range);
 
@@ -83,11 +196,11 @@ const BookingCalendar = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // Only on mount
 
-  // Reset editing range when calendar opens to allow fresh selection
+  // When calendar opens, show the current selected range
   const handleCalendarOpen = () => {
     setIsOpen(true);
-    // Reset editing range so user can start fresh
-    setEditingRange(undefined);
+    // Initialize editing range with current dateRange so user can see their selection
+    setEditingRange(dateRange);
   };
 
   const calculateNights = () => {
@@ -161,38 +274,12 @@ const BookingCalendar = ({
               numberOfMonths={isMobile ? 1 : 2}
               disabled={{ before: today }}
               defaultMonth={editingRange?.from || dateRange?.from || today}
-              className="rounded-md"
-              navLayout="around"
-              classNames={{
-                months:
-                  "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
-                month: "space-y-4",
-                caption: "flex justify-center pt-1 relative items-center",
-                caption_label: "text-sm font-medium text-gray-900 font-syne",
-                nav: "space-x-1 flex items-center",
-                nav_button:
-                  "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 cursor-pointer",
-                nav_button_previous: "absolute left-1",
-                nav_button_next: "absolute right-1",
-                table: "w-full border-collapse space-y-1",
-                head_row: "flex",
-                head_cell:
-                  "text-gray-500 rounded-md w-9 font-normal text-[0.8rem] uppercase font-syne",
-                row: "flex w-full mt-2",
-                cell: "text-center text-sm p-0 relative [&:has([aria-selected])]:bg-[#FFF5EA] first:[&:has([aria-selected])]:rounded-l-[38.027px] last:[&:has([aria-selected])]:rounded-r-[38.027px] focus-within:relative focus-within:z-20",
-                day: "h-9 w-9 p-0 font-normal font-syne rounded-md",
-                day_range_start:
-                  "day-range-start bg-[#FFE1BD] text-gray-900 rounded-l-[38.027px]",
-                day_range_end:
-                  "day-range-end bg-[#FFE1BD] text-gray-900 rounded-r-[38.027px]",
-                day_selected: "bg-[#FFE1BD] text-gray-900",
-                day_today: "bg-gray-100 text-gray-900 font-semibold",
-                day_outside:
-                  "day-outside text-gray-400 opacity-50 aria-selected:bg-[#FFF5EA] aria-selected:text-gray-400 aria-selected:opacity-30",
-                day_disabled: "text-gray-400 opacity-50 cursor-not-allowed",
-                day_range_middle:
-                  "aria-selected:bg-[#FFF5EA] aria-selected:text-gray-900",
-                day_hidden: "invisible",
+              weekStartsOn={1}
+              formatters={{ formatWeekdayName }}
+              className={styles.dayPicker}
+              hideNavigation
+              components={{
+                MonthCaption: CustomMonthCaption,
               }}
             />
           </div>
