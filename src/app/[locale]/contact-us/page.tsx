@@ -20,11 +20,11 @@ const CONTACT_CARDS = [
     label: "Call Our Crew",
     lines: ["+1 (888) 660-4620", "Monday to Saturday (8:00 am to 7:00 pm)"],
   },
-  {
-    icon: "/images/contactus-page-images/queries-icon.png",
-    label: "For all other Queries",
-    lines: ["+1 (888) 660-1234", "Monday to Friday (8:00 am to 6:00 pm)"],
-  },
+  // {
+  //   icon: "/images/contactus-page-images/queries-icon.png",
+  //   label: "For all other Queries",
+  //   lines: ["+1 (888) 660-1234", "Monday to Friday (8:00 am to 6:00 pm)"],
+  // },
   {
     icon: "/images/contactus-page-images/location-icon.png",
     label: "Location",
@@ -32,27 +32,27 @@ const CONTACT_CARDS = [
   },
   {
     icon: "/images/contactus-page-images/mail-icon.png",
-    label: "Write to us",
+    label: "E-mail to us",
     lines: ["info@aoapark.com"],
   },
-  {
-    icon: "/images/contactus-page-images/partnership-icon.png",
-    label: "Partner With AOAP",
-    lines: [
-      "Interested in a potential partnership?",
-      "Click here to Fill the Details",
-    ],
-  },
-  {
-    icon: "/images/contactus-page-images/collab-icon.png",
-    label: "For Collaboration",
-    lines: ["collaboration@aoappark.com"],
-  },
-  {
-    icon: "/images/contactus-page-images/livechat-icon.png",
-    label: "Live Chat",
-    lines: ["WhatsApp/Snapchat"],
-  },
+  // {
+  //   icon: "/images/contactus-page-images/partnership-icon.png",
+  //   label: "Partner With AOAP",
+  //   lines: [
+  //     "Interested in a potential partnership?",
+  //     "Click here to Fill the Details",
+  //   ],
+  // },
+  // {
+  //   icon: "/images/contactus-page-images/collab-icon.png",
+  //   label: "For Collaboration",
+  //   lines: ["collaboration@aoappark.com"],
+  // },
+  // {
+  //   icon: "/images/contactus-page-images/livechat-icon.png",
+  //   label: "Live Chat",
+  //   lines: ["WhatsApp/Snapchat"],
+  // },
 ];
 
 const formSchema = z.object({
