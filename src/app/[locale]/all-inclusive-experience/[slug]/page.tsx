@@ -45,107 +45,154 @@ export default function Page() {
       </div>
 
       <section className="relative pt-2 w-full amenities-details-bg">
-        <div className="w-[90%] mx-auto py-5">
+        <div className="w-[90%] mx-auto py-5 hidden md:block">
           <AccountBreadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "The All - Inclusive Experience", href: "/activities" },
+              // { label: "The All - Inclusive Experience", href: "/activities" },
+              {
+                label: "The All - Inclusive Experience",
+                href: "/all-inclusive-experience",
+              },
+
               { label: data.title, href: "#" },
             ]}
           />
         </div>
 
-        <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 w-[90%] mx-auto pb-10 min-h-screen">
+        <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 w-full md:w-[90%] mx-auto pb-10 min-h-screen">
           {/* LEFT MEDIA */}
-          <div>
-            <MediaCarousel
-              mediaItems={data.media}
-              isOpen={isGalleryOpen}
-              onClose={() => setIsGalleryOpen(false)}
-              initialIndex={initialMediaIndex}
-              isEmbedded
-            />
+          <div className="md:block w-full">
+            {/* Mobile: Full-width carousel with title overlay */}
+            <div className="md:hidden relative w-full">
+              <MediaCarousel
+                mediaItems={data.media}
+                isOpen={isGalleryOpen}
+                onClose={() => setIsGalleryOpen(false)}
+                initialIndex={initialMediaIndex}
+                isEmbedded
+              />
+              {/* Title overlay on mobile */}
+              <div className="absolute bottom-0 left-0 right-0 bg-black/50 px-4 py-3 z-20">
+                <h1 className="text-white text-xl font-semibold">
+                  {data.title}
+                </h1>
+              </div>
+            </div>
+            {/* Desktop: Original carousel */}
+            <div className="hidden md:block">
+              <MediaCarousel
+                mediaItems={data.media}
+                isOpen={isGalleryOpen}
+                onClose={() => setIsGalleryOpen(false)}
+                initialIndex={initialMediaIndex}
+                isEmbedded
+              />
+            </div>
           </div>
 
           {/* RIGHT CONTENT */}
-          <div>
-            <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
-              <h1 className="text-3xl font-semibold">{data.title}</h1>
+          <div className="w-full md:w-auto">
+            <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 md:px-4 text-[#1A1A1A] mt-6 md:mt-0">
+              {/* Mobile: Hide title (shown in overlay), Desktop: Show title */}
+              <h1 className="hidden md:block text-3xl font-semibold">
+                {data.title}
+              </h1>
 
-              <p className="resort-pool text-[15px] font-semibold leading-[22px] tracking-[0.01em] text-black/70">
+              <p className="resort-pool text-[13px] md:text-[15px] font-medium md:font-semibold leading-[18px] md:leading-[22px] tracking-[0.01em] text-black/70 mt-2 md:mt-0 mb-2 md:mb-0">
                 {data.subtitle}
               </p>
 
-              <p className="text-black/70 text-xs leading-relaxed">
+              <p className="text-black/70 text-[13px] md:text-xs leading-[1.6] md:leading-relaxed mt-2 md:mt-0 mb-4 md:mb-0 whitespace-pre-line">
                 {data.description}
               </p>
 
-              <div>
+              <div className="mt-2 md:mt-0 space-y-3 md:space-y-0 mb-4 md:mb-0">
                 {data.features.map((feature) => (
-                  <div key={feature} className="flex items-center gap-2">
+                  <div
+                    key={feature}
+                    className="flex items-center gap-2 md:gap-2"
+                  >
                     <Image
                       src="/images/amenities/replaced-bullet.png"
                       alt="check"
-                      width={40}
-                      height={40}
+                      width={24}
+                      height={24}
+                      className="md:w-10 md:h-10 flex-shrink-0"
                     />
-                    <span className="font-medium text-sm">{feature}</span>
+                    <span className="font-medium text-[14px] md:text-sm">
+                      {feature}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-black/10 my-1"></div>
+              <div className="border-t border-black/10 my-5 md:my-1"></div>
 
-              <div className="flex flex-col gap-1">
-                <h3 className="font-semibold flex items-center gap-2 text-base">
+              <div className="flex flex-col gap-2 md:gap-1">
+                <h3 className="font-semibold flex items-center gap-2 text-[15px] md:text-base">
                   <Image
                     src="/icons/arrow-orange.svg"
                     alt=""
-                    width={10}
-                    height={10}
+                    width={12}
+                    height={12}
+                    className="md:w-[10px] md:h-[10px] flex-shrink-0"
                   />
                   Included with your stay
                 </h3>
-                <p className="text-black/70 text-xs">
+                <p className="text-black/70 text-[13px] md:text-xs mt-1 md:mt-0">
                   Your all-inclusive escape isn&apos;t just in the trails and
-                  tracks — at AOAP&apos;s {data.title}, the fun continues too.
+                  tracks — at AOAP&apos;s {data.title}, the fun floats
+                  beautifully too.
                 </p>
-                <div className="flex items-start gap-4 mt-4">
-                  <CarButton
-                    text="Book your Experience"
-                    iconSrc="/images/svg/car.svg"
-                    href="https://www.campspot.com/book/americas-outdoor-adventure-park"
-                  />
+                <div className="flex items-start gap-4 mt-4 md:mt-4 w-full md:w-auto">
+                  <div className="w-full md:w-auto">
+                    <CarButton
+                      text="Book My Experience"
+                      iconSrc="/images/svg/car.svg"
+                      href="https://www.campspot.com/book/americas-outdoor-adventure-park"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div className="border-t border-black/10 my-2"></div>
+              <div className="border-t border-black/10 my-5 md:my-2"></div>
 
               <div className="flex items-start gap-3">
                 <Image
                   src="/icons/arrow-orange.svg"
                   alt=""
-                  width={10}
-                  height={10}
+                  width={12}
+                  height={12}
+                  className="md:w-[10px] md:h-[10px] mt-1 flex-shrink-0"
                 />
                 <div>
-                  <h3 className="font-semibold text-lg">Age Requirement</h3>
-                  <p className="amenities-text-muted">{data.age}</p>
+                  <h3 className="font-semibold text-[15px] md:text-lg">
+                    Age Requirement
+                  </h3>
+                  <p className="amenities-text-muted text-[13px] md:text-base mt-1">
+                    {data.age}
+                  </p>
                 </div>
               </div>
 
-              <div className="border-t border-black/10 my-2"></div>
+              <div className="border-t border-black/10 my-5 md:my-2"></div>
 
               <div className="flex items-start gap-3">
                 <Image
                   src="/icons/arrow-orange.svg"
                   alt=""
-                  width={10}
-                  height={10}
+                  width={12}
+                  height={12}
+                  className="md:w-[10px] md:h-[10px] mt-1 flex-shrink-0"
                 />
                 <div>
-                  <h3 className="font-semibold text-lg">Hours of Operation</h3>
-                  <p className="amenities-text-muted">{data.hours}</p>
+                  <h3 className="font-semibold text-[15px] md:text-lg">
+                    Hours of Operation
+                  </h3>
+                  <p className="amenities-text-muted text-[13px] md:text-base mt-1">
+                    {data.hours}
+                  </p>
                 </div>
               </div>
             </div>
@@ -155,12 +202,13 @@ export default function Page() {
         {/* === ADD THIS HERE === */}
 
         {/* FAQ */}
-        <section className="w-[85%] mx-auto py-24">
-          <div className="md:text-center mb-16">
-            <h2 className="text-3xl font-semibold">{data.title}</h2>
-            <p className="text-black/70 mt-2">
-              Everything you need to know about {data.title.toLowerCase()} at
-              AOAP.
+        <section className="w-[90%] md:w-[85%] mx-auto py-12 md:py-24">
+          <div className="text-center md:text-center mb-8 md:mb-16">
+            <h2 className="text-2xl md:text-3xl font-semibold">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-black/70 mt-2 text-[14px] md:text-base">
+              Here are the details to ensure your experience goes off smoothly.
             </p>
           </div>
 

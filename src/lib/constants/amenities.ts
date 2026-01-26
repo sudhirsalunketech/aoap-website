@@ -5,13 +5,11 @@ export const AMENITY_DATA = {
     slug: "resort-pool",
     title: "Resort Pool Complex",
     subtitle: "Your Post-Adventure Oasis",
-    description: `Take a break from the trails, tracks, and outdoor thrills, the pool complex at AOAP is the perfect place to lounge, cool off, and show off your cannonball skills.
+    description: `Take a break from the trails, tracks, and outdoor thrills. The pool complex at AOAP is the perfect place to lounge, cool off, and show off your cannonball skills. Our pool complex features two adult pools, a dedicated kids' section, and a lazy river where you can float your way to total relaxation.
 
-Our pool complex features two adult pools, a dedicated kids' section, and a lazy river where you can float your way to total relaxation.Whether you're splashing with the family or catching some sun poolside, you'll find everything you need to recharge before your next adventure.
+Whether you're splashing with the family or catching some sun poolside, you'll find everything you need to recharge before your next adventure.
 
-Grab a drink from the poolside bar, take a dip, and enjoy your private cabana that includes food delivery service.
-Trained lifeguards are on duty during all operating hours, so parents can relax knowing everyone's safe.`,
-
+Grab a drink from the poolside bar, take a dip, and enjoy your private cabana that includes food delivery service. Trained lifeguards are on duty during all operating hours, so parents can relax knowing everyone's safe.`,
     age: "All ages",
     hours:
       "Open seasonally from 9 AM to 5 PM daily. Pool access is included for all overnight guests. Pool access is not available to non-staying visitors.",
@@ -66,7 +64,23 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
       },
     ] as Media[],
   },
+  lazyRiver: {
+    slug: "lazy-river",
+    title: "Lazy River",
+    subtitle:
+      "When it’s time to take a break from laps on the track, take a few laps around the lazy river.",
+    description: `What’s a vacation without a little R&R? Our lazy river lets you slow down and float at your own pace. Grab a tube, settle in, and let the current do the work while you drift along.
 
+Kids love it, adults appreciate it, and everybody gets out a little more relaxed than when they got in.`,
+    age: "All ages",
+    hours: "Open seasonally from May through September, 9 AM to 5 PM daily.",
+    features: [
+      "Easy, scenic float through the resort pool complex",
+      "Great for all ages, kids and adults welcome",
+      "Tubes provided, relaxation guaranteed",
+    ],
+    media: [],
+  },
   exclusiveCabanas: {
     slug: "exclusive-cabanas",
     title: "Exclusive Cabanas",
