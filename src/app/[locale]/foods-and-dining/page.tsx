@@ -4,6 +4,7 @@ import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButton from "@/components/ui/CTAButton";
 import { COLORS } from "@/constants/colors";
+import { useMobile } from "@/hooks/useMobile";
 import styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
 import React from "react";
@@ -13,6 +14,8 @@ import FoodSectionData, {
 } from "./foodSections.data";
 
 const FoodSection = () => {
+  const isMobile = useMobile();
+
   return (
     <>
       <HeroHeaderSectionV2
@@ -76,7 +79,7 @@ const FoodSection = () => {
                     src={item.imageUrl}
                     alt={item.title}
                     fill
-                    className="object-contain drop-shadow-lg"
+                    className="object-contain drop-shadow-lg rounded-xl"
                   />
                 </div>
                 <h4 className="text-white text-center font-['Syne'] font-medium text-[18px] leading-[1.2] max-w-[110px] whitespace-pre-line my-2 mt-12">
@@ -162,10 +165,8 @@ const FoodSection = () => {
         <div className="relative px-4 md:px-1 w-full max-w-[1920px]">
           <div className="overflow-hidden rounded-3xl">
             <Image
-              src={
-                "/images/adventure-food-images/adventrue-food-group-image.png"
-              }
-              alt="Adventrue Food Group-Image"
+              src="/images/adventure-food-images/adventrue-food-group-image.png"
+              alt="Adventure Group"
               height={833}
               width={1920}
               className="object-cover min-h-[400px] md:min-h-auto"
@@ -235,7 +236,7 @@ const FoodSection = () => {
 
           <div className="w-full flex items-center justify-center opacity-50 md:opacity-100">
             <Image
-              src={"/images/orange-line.png"}
+              src="/images/orange-line.png"
               alt=""
               width={1440}
               height={100}

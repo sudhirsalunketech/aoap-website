@@ -62,6 +62,16 @@
   font-size: 14px;
   height: auto;
   min-height: auto;
+
+  :global(.iconWrapper) {
+    width: 1.875rem !important; // 30px - same as desktop default
+    height: 1.875rem !important;
+  }
+
+  :global(.icon) {
+    width: 1.25rem !important; // 20px - same as desktop default
+    height: 1.25rem !important;
+  }
 }
 
 .jaggedBorderTop {
