@@ -7,8 +7,10 @@ import ReadMoreLink from "../news-listing/ReadMoreLink";
 import { Dialog, DialogContent } from "./dialog";
 import { reviews, type Review } from "../../lib/constants/reviewsData";
 import styles from "./styles/ReviewsSection.module.scss";
+import { useMobile } from "@/hooks/useMobile";
 
 export default function ReviewsSection() {
+  const isMobile = useMobile();
   const sectionRef = useRef<HTMLElement>(null);
   const centerRef = useRef<HTMLDivElement>(null);
   const parentColRef = useRef<HTMLDivElement>(null);
@@ -91,7 +93,7 @@ export default function ReviewsSection() {
       ref={sectionRef}
       className="bg-white pb-14 lg:pb-24 relative overflow-visible"
     >
-      <div className="mx-auto max-w-[1400px] px-6  pl-90">
+      <div className={`mx-auto max-w-[1400px] px-6 ${isMobile ? "" : "pl-90"}`}>
         <div className="flex flex-col md:grid md:grid-cols-[1fr_200px_1fr] lg:grid-cols-[1fr_380px_1fr] md:gap-4 lg:gap-10 items-start">
           <div
             ref={parentColRef}
@@ -260,10 +262,9 @@ function ReviewCard({ review }: { review: Review }) {
               <ReadMoreLink
                 href="#"
                 onClick={handleReadMore}
-                label="READ MORE"
+                label="READ FULL STORY"
                 className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
-                labelClassName="no-underline"
-                arrowWrapperClassName="hidden"
+                labelClassName="no-underline font-semibold"
               />
             )}
           </>

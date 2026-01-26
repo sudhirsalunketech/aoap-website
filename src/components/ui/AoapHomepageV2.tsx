@@ -73,7 +73,7 @@ export default function AoapHomepageV2() {
 
         {/* Hero Banner — video with content */}
         <section
-          className={`pl-90 relative h-screen min-h-[700px] w-full overflow-hidden ${
+          className={`${isMobile ? "" : "pl-90"} relative ${isMobile ? "h-screen" : "h-screen min-h-[700px]"} w-full overflow-hidden ${
             isMobile ? "-mt-19" : "-mt-[180px]"
           }`}
         >
@@ -93,7 +93,7 @@ export default function AoapHomepageV2() {
           {/* Video background - Mobile */}
           {isMobile && (
             <video
-              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
               src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4`}
               autoPlay
               muted
@@ -105,10 +105,10 @@ export default function AoapHomepageV2() {
 
           {/* Copy, positioned over the video */}
           <div
-            className={`absolute pl-90 ${
+            className={`absolute ${
               isMobile
-                ? "left-1/2 top-1/2 w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
-                : "left-6 top-6 sm:left-10 sm:top-70 max-w-[580px]"
+                ? " left-1/2 top-1/2 w-full px-2 md:px-0 md:w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
+                : "left-6 top-6 sm:left-10 sm:top-70 md:pl-25 max-w-[580px]"
             } text-white z-10`}
           >
             <p
@@ -119,8 +119,8 @@ export default function AoapHomepageV2() {
             <h1
               className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl lg:text-5xl leading-tight"} font-bold`}
             >
-              Stay 2 Nights, <br />
-              Get the{" "}
+              Stay 2 Nights, <br className="hidden md:block" />
+              Get <br className="block md:hidden" /> the{" "}
               <span className="relative inline-block px-1">
                 <Image
                   src="/icons/home-heading-bg.svg"
@@ -141,14 +141,12 @@ export default function AoapHomepageV2() {
               {"Limited-time offer, don't miss your chance to book."}
             </p>
             <CTAButtonV2
-              text={isMobile ? "Book Now" : "Book Now"}
+              text="Book Now"
               variant="white"
               iconSrc="/images/svg/car.svg"
               hoverAnimation={smokeAnimation}
               showAnimation={true}
-              className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
-                isMobile ? homepageStyles.heroCtaButtonMobile : ""
-              }`}
+              className="mt-3"
               onClick={() => {
                 if (typeof window !== "undefined") {
                   window.open(
