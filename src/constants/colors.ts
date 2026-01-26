@@ -1,9 +1,8 @@
-// Color constants matching SCSS variables
-// These should be kept in sync with src/styles/scss/_variables.scss
-
 export const COLORS = {
   // Brand colors
   brandOrange: "#F5A039",
+  brandOrangeLight: "#F59A23",
+  brandOrangeDark: "#F08A00",
   brandBlack: "#494745",
   brandOrange200: "#E48109",
   dARKMOSSGREEN: "#2D4635",
@@ -13,6 +12,7 @@ export const COLORS = {
   black: "#000000",
   creamWhite: "#FFF7E8",
   cream: "#f9f8ed",
+  bgOrangeLight: "#FFF4E8",
 
   // Gray scale
   gray900: "#111827",
@@ -20,6 +20,10 @@ export const COLORS = {
   gray300: "#D1D5DB",
   gray200: "#E5E7EB",
   gray100: "#F3F4F6",
+  textMain: "#2E2E2E",
+  textMuted: "#6A6A6A",
+  textMutedLight: "#6B6B6B",
+  textDark: "#3F3F3F",
 
   // Accent colors
   accent2: "#8C6B57",
@@ -31,9 +35,11 @@ export const COLORS = {
   lightOrange200: "#FFEBD2",
   surfaceBg1: "#FEFFF6",
   paleGray: "#E2E2E2",
+  dividerGray: "#E6E6E6",
 
-  // Table colors
+  // Table/Border colors
   tableHeaderBg: "#F5EBDD",
+  borderOrange: "#F6B26B",
 
   // Status/Error colors
   errorRed: "#DC2626",
