@@ -32,7 +32,7 @@ const CONTACT_CARDS = [
   },
   {
     icon: "/images/contactus-page-images/mail-icon.png",
-    label: "E-Mail us",
+    label: "Write to us",
     lines: ["info@aoapark.com"],
   },
   // {

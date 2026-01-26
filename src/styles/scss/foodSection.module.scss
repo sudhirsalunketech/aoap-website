@@ -3,21 +3,20 @@
   background-size: cover;
   background-position: center;
 
-  // Use pseudo-elements for the borders to keep content visible
   &::before,
   &::after {
     content: "";
     position: absolute;
     left: 0;
     width: 100%;
-    height: 32px; // Fluid height for the grunge border
+    height: 32px;
     background: inherit;
     z-index: 20;
     pointer-events: none;
   }
 
   &::before {
-    top: -31px; // Tight attachment to top
+    top: -31px;
     -webkit-mask-image: url("/images/invest-with-us-images/top-green-grunge.png");
     mask-image: url("/images/invest-with-us-images/top-green-grunge.png");
     -webkit-mask-size: 100% 100%;
@@ -25,7 +24,7 @@
   }
 
   &::after {
-    bottom: -31px; // Tight attachment to bottom
+    bottom: -31px;
     -webkit-mask-image: url("/images/invest-with-us-images/bottom-green-grunge.png");
     mask-image: url("/images/invest-with-us-images/bottom-green-grunge.png");
     -webkit-mask-size: 100% 100%;
@@ -35,5 +34,80 @@
 
 .decimalList {
   list-style-type: disc;
-  padding-left: 1.25rem; // so numbers are visible
+  padding-left: 1.25rem;
+}
+
+.noteBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border: 1px solid rgba(244, 201, 155, 0.5);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  width: calc(100% - 2rem);
+  margin: 1rem auto;
+  box-sizing: border-box;
+
+  @media (min-width: 768px) {
+    align-items: center;
+    width: 100%;
+    max-width: 75% !important;
+    padding: 1rem 1.5rem;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 100% !important;
+    padding: 1.25rem 12.5%; /* Content centering on 1920px */
+    border-radius: 0;
+    margin-bottom: 1.2rem;
+  }
+
+  .text {
+    font-weight: 400; /* Regular body text */
+    font-size: 0.875rem;
+    color: #333;
+    strong {
+      font-weight: 700;
+    } /* Bold label */
+  }
+}
+
+.noteBoxStacked {
+  @extend .noteBox;
+  align-items: flex-start !important;
+
+  .icon {
+    margin-top: 0.2rem;
+  }
+}
+
+// Dining Hours centering fix (Mac & Tablet)
+.diningCardWrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: -3.125rem;
+
+  @media (min-width: 768px) {
+    position: absolute;
+    bottom: -6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0;
+    width: 37.5rem; // 600px
+  }
+}
+
+.ctaWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 1.5rem;
+
+  @media (min-width: 1400px) {
+    margin-top: 2rem;
+    justify-content: center; // Keeps it centered on MacBook Pro/Air screens
+  }
 }

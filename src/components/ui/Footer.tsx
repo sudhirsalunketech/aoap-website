@@ -42,7 +42,7 @@ const resources: FooterLink[] = [
 
 const legal: FooterLink[] = [
   { label: "Privacy Policy", href: "/en/privacy-policy" },
-  { label: "Terms & Conditions", href: "/en/terms-and-condition" },
+  { label: "Terms & Conditions", href: "/en/terms-and-conditions" },
   { label: "Rules & Policies", href: "" },
 ];
 
