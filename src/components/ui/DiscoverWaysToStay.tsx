@@ -153,14 +153,132 @@ export default function DiscoverWaysToStay() {
   const selected =
     accommodations.find((acc) => acc.id === selectedId) || accommodations[0];
 
+  const handleMobileSelect = (id: string) => {
+    setSelectedId(id);
+
+    setTimeout(() => {
+      document
+        .getElementById("mobile-featured")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  };
+
   return (
-    <section className="pl-60 w-full bg-white py-24 px-0 sm:px-0 lg:px-0">
-      <div className="mx-auto max-w-[1800px]">
+    <section className="mt-12 py-14 w-full bg-white md:py-24 px-0 sm:px-0 lg:px-0">
+      <div className="mx-auto max-w-[1800px] px-3">
         <h2 className="mb-12 text-center pb-6 text-3xl font-semibold text-[var(--brand-black)]">
           Discover Ways to Stay
         </h2>
 
-        <div className="grid grid-cols-1 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] items-center">
+        {/* ================= MOBILE ACCORDION (SAME UI) ================= */}
+        <div className="block md:hidden bg-[#F5F5ED] rounded-xl mx-3">
+          {accommodations.map((acc, index) => {
+            const isOpen = acc.id === selectedId;
+
+            return (
+              <div key={acc.id}>
+                {/* Title Button */}
+                {!isOpen && (
+                  <button
+                    onClick={() => setSelectedId(acc.id)}
+                    className={`py-6 w-full text-lg font-semibold text-center text-black ${
+                      index !== accommodations.length - 1
+                        ? "border-b border-[#DEDCCF]"
+                        : ""
+                    }`}
+                    style={{
+                      fontFamily: "var(--font-syne)",
+                      fontWeight: "var(--font-weight-semibold)",
+                    }}
+                  >
+                    {acc.title}
+                  </button>
+                )}
+
+                {/* SAME FEATURED CARD – NOW INSIDE ACCORDION */}
+                {isOpen && (
+                  <div className="overflow-hidden transition-all duration-500 ease-in-out mt-4">
+                    <div className="relative  h-[65px] bg-[var(--brand-orange)] text-white py-4 text-center rounded-t-xl">
+                      <p className="font-semibold">{acc.title}</p>
+
+                      <div className="absolute left-1/2 -bottom-5 -translate-x-1/2 z-20">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-orange)]">
+                          <Image
+                            src="/images/svg/book-your-section-image/arrow_forward.svg"
+                            alt=""
+                            width={14}
+                            height={14}
+                            className="rotate-90"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="relative h-[240px] w-full">
+                      <Image
+                        src={acc.image}
+                        alt={acc.title}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+
+                    <div className="-mt-10 mx-3 bg-[#F1F2E4] rounded-xl p-4 relative z-10 space-y-2">
+                      <p className="text-xs">{acc.subtitle}</p>
+                      <h3 className="text-4xl font-light">{acc.title}</h3>
+                      <p className="text-xs font-bold">GUESTS: {acc.guests}</p>
+                      <p className="text-xs leading-[18px]">
+                        {acc.description}
+                      </p>
+
+                      <div className="grid grid-cols-3 pt-3">
+                        {acc.amenities.map((a, i) => (
+                          <div
+                            key={i}
+                            className={`flex flex-col items-center ${
+                              i !== 0 ? "border-l border-gray-300" : ""
+                            }`}
+                          >
+                            <div
+                              className="h-7 w-7 mb-1"
+                              style={{
+                                backgroundColor: "#AC8D56",
+                                maskImage: `url(${a.icon})`,
+                                WebkitMaskImage: `url(${a.icon})`,
+                                maskRepeat: "no-repeat",
+                                WebkitMaskRepeat: "no-repeat",
+                                maskPosition: "center",
+                                WebkitMaskPosition: "center",
+                              }}
+                            />
+                            <span className="text-xs text-center">
+                              {a.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="bg-[#EDE3CA] rounded-full px-4 py-1 w-fit mx-auto text-xs font-semibold">
+                        INCLUDES: 20+ Amenities
+                      </div>
+
+                      <div className="text-center justify-center flex pt-1">
+                        <ReadMoreLink
+                          href={acc.href}
+                          label="VIEW DETAILS"
+                          labelClassName="text-[var(--brand-orange)] text-sm"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* DESKTOP VERSION */}
+        <div className="hidden md:grid grid-cols-1 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] items-center">
           {/* LEFT COLUMN */}
           <div className="bg-[var(--surface-light)] rounded-3xl w-full relative overflow-visible self-center">
             <nav className="flex flex-col h-full relative">
@@ -183,7 +301,7 @@ export default function DiscoverWaysToStay() {
                       }`}
                     >
                       <span
-                        className={`pl-8 flex-1 text-md lg:text-lg text-left left-label py-6 font-semibold lg:pl-3 ${
+                        className={`pl-8 flex-1 text-md lg:text-lg text-center left-label py-6 font-semibold lg:pl-3 ${
                           isSelected ? "text-white" : "text-gray-800"
                         }`}
                       >

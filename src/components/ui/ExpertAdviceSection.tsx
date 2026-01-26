@@ -1,5 +1,6 @@
 "use client";
 
+import { COLORS } from "@/constants/colors";
 import { createExpertAdviceRequest } from "@/lib/api/expertAdvice";
 import { WAIVER_URL } from "@/lib/constants/common";
 import {
@@ -311,7 +312,7 @@ export default function ExpertAdviceSection() {
                       <input
                         {...field}
                         type="tel"
-                        placeholder="(888) 660-4620"
+                        placeholder="Phone number"
                         title="Phone number must be in the format (888) 660-4620"
                         className="bg-transparent border-b border-white/50 outline-none w-[163px] placeholder-white/50"
                       />
@@ -346,13 +347,13 @@ export default function ExpertAdviceSection() {
                   />
 
                   {/* Checkbox 2 */}
+                  {/* Checkbox 2 */}
                   <Controller
                     name="privacyConsent"
                     control={control}
-                    // rules={{ required: "You must accept Terms & Conditions" }}
                     rules={{ required: true }}
                     render={({ field }) => (
-                      <label className="flex gap-2 items-start">
+                      <label className="flex gap-2 items-start text-white leading-[1.3]">
                         <input
                           type="checkbox"
                           required
@@ -360,9 +361,34 @@ export default function ExpertAdviceSection() {
                           onChange={(e) => field.onChange(e.target.checked)}
                           className="mt-[2px] accent-white w-3 h-3"
                         />
-                        <span>
-                          I have understood and agree to the Privacy Policy |
-                          Terms & Conditions
+
+                        <span className="block">
+                          I have understood and agree to the{" "}
+                          <a
+                            href="/en/privacy-policy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            Privacy Policy
+                            <span aria-hidden className="text-[10px]">
+                              ↗
+                            </span>
+                          </a>{" "}
+                          |{" "}
+                          <a
+                            href="/en/terms-and-condition"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            Terms & Conditions
+                            <span aria-hidden className="text-[10px]">
+                              ↗
+                            </span>
+                          </a>
                         </span>
                       </label>
                     )}
@@ -402,10 +428,10 @@ export default function ExpertAdviceSection() {
               </div>
             </div>
 
-            <div className="relative h-[280px] md:h-[421px] w-[260px] md:w-[377px] bottom-5">
+            <div className="relative h-[280px] md:h-[410px] w-[260px] md:w-[377px] ">
               <Image
                 src="/images/call-to-action.png"
-                alt=""
+                alt="call-to-action"
                 fill
                 className="object-cover rounded-lg"
               />
@@ -510,8 +536,8 @@ function SelectBox({
       px-4 py-2 text-sm cursor-pointer
       ${
         value === opt
-          ? "bg-[#9B7B66] text-white font-medium"
-          : "text-[#333] hover:bg-[#82614D]/15"
+          ? "bg-[#FFEBD2] text-black font-medium"
+          : "text-[#333] hover:bg-[#FFEBD2]"
       }
       ${idx === 0 ? "rounded-t-2xl" : ""}
       ${idx === options.length - 1 ? "rounded-b-2xl" : ""}

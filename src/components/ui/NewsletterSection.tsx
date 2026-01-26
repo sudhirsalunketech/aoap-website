@@ -157,14 +157,14 @@ function NewsletterBox() {
         )}
 
         {/* Checkboxes */}
-        <div className="mt-6 flex flex-col gap-3 text-[8px] sm:text-[8px] font-light text-white leading-snug text-left max-w-[420px] mx-auto px-2 sm:px-0">
+        <div className="mt-6 flex flex-col gap-3 text-[9px] sm:text-[8.5px] font-light text-white leading-snug text-left max-w-[420px] mx-auto px-2 sm:px-0">
           {/* Checkbox 1 */}
           <label className="relative pl-5 block">
             <input
               type="checkbox"
               checked={consentSMS}
               onChange={(e) => setConsentSMS(e.target.checked)}
-              className="absolute left-0 top-[2px] h-3 w-3 accent-white"
+              className="absolute left-0 top-[2px] h-[12px] w-[12px] accent-white"
             />
             <span className="block leading-[1.3]">
               I consent to receive SMS notifications, alerts & occasional
@@ -183,10 +183,10 @@ function NewsletterBox() {
               form="newsletter-form"
               checked={acceptPolicy}
               onChange={(e) => setAcceptPolicy(e.target.checked)}
-              className="absolute left-0 top-[2px] h-3 w-3 accent-white"
+              className="absolute left-0 top-[2px] h-[12px] w-[12px] accent-white"
             />
 
-            <span className="block">
+            <span className="block sm:mt-[1.5px]">
               I have understood and agree to the{" "}
               <a
                 href="/en/privacy-policy"
