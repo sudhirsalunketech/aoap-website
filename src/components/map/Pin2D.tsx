@@ -21,6 +21,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
   const [hover, setHover] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [index, setIndex] = useState(0);
+  const [showAllSpots, setShowAllSpots] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -31,12 +32,22 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
     }))
   );
 
+  // Current pin's slides only
+  const pinSlides: GlobalSlide[] = images.map((src) => ({
+    src,
+    label: label,
+  }));
+
+  // Use all slides when "All Spots" is clicked, otherwise use only this pin's slides
+  const currentSlides = showAllSpots ? globalSlides : pinSlides;
+
   // 🔹 OPEN FROM "ALL SPOTS"
   useEffect(() => {
     const openAllHandler = () => {
       if (allSpotsOpen) return; // ✅ IMPORTANT FIX
 
       allSpotsOpen = true;
+      setShowAllSpots(true);
       setIndex(0);
       setModalOpen(true);
     };
@@ -91,12 +102,12 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
 
   const next = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    setIndex((i) => (i + 1) % globalSlides.length);
+    setIndex((i) => (i + 1) % currentSlides.length);
   };
 
   const prev = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    setIndex((i) => (i - 1 + globalSlides.length) % globalSlides.length);
+    setIndex((i) => (i - 1 + currentSlides.length) % currentSlides.length);
   };
 
   return (
@@ -114,14 +125,9 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         onClick={() => {
-          const firstImage = images[0];
-
-          const slideIndex = globalSlides.findIndex(
-            (s) => s.src === firstImage && s.label === label
-          );
-
           allSpotsOpen = false; // ✅ reset when pin click
-          setIndex(slideIndex !== -1 ? slideIndex : 0);
+          setShowAllSpots(false); // Show only this pin's images
+          setIndex(0); // Start from first image of this pin
           setModalOpen(true);
         }}
       >
@@ -187,7 +193,10 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
       {/* MODAL */}
       {modalOpen && (
         <div
-          onClick={() => setModalOpen(false)}
+          onClick={() => {
+            setShowAllSpots(false);
+            setModalOpen(false);
+          }}
           style={{
             position: "fixed",
             inset: 0,
@@ -201,51 +210,55 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
           }}
         >
           <div style={{ position: "relative", display: "inline-block" }}>
-            <button
-              onClick={prev}
-              style={{
-                position: "absolute",
-                left: "-10px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                width: "44px",
-                height: "44px",
-                borderRadius: "50%",
-                background: "rgba(255, 255, 255, 0.9)",
-                border: "2px solid white",
-                color: "black",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                zIndex: 5,
-                transition: "all 0.3s ease",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(255, 255, 255, 1)";
-                e.currentTarget.style.transform = "translateY(-50%) scale(1.1)";
-                e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.4)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "rgba(255, 255, 255, 0.9)";
-                e.currentTarget.style.transform = "translateY(-50%) scale(1)";
-                e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
-              }}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+            {currentSlides.length > 1 && (
+              <button
+                onClick={prev}
+                style={{
+                  position: "absolute",
+                  left: "-10px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "50%",
+                  background: "rgba(255, 255, 255, 0.9)",
+                  border: "2px solid white",
+                  color: "black",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                  zIndex: 5,
+                  transition: "all 0.3s ease",
+                  boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "rgba(255, 255, 255, 1)";
+                  e.currentTarget.style.transform =
+                    "translateY(-50%) scale(1.1)";
+                  e.currentTarget.style.boxShadow =
+                    "0 4px 12px rgba(0,0,0,0.4)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "rgba(255, 255, 255, 0.9)";
+                  e.currentTarget.style.transform = "translateY(-50%) scale(1)";
+                  e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
+                }}
               >
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+            )}
 
             <div style={{ position: "relative", display: "inline-block" }}>
               {/* ❌ CLOSE - positioned at top right corner of image */}
@@ -253,6 +266,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
                 onClick={(e) => {
                   e.stopPropagation();
                   allSpotsOpen = false; // ✅ KEY FIX
+                  setShowAllSpots(false);
                   setModalOpen(false);
                 }}
                 style={{
@@ -288,7 +302,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
               </button>
 
               <img
-                src={globalSlides[index].src}
+                src={currentSlides[index]?.src || images[0]}
                 className="!max-h-[130px] sm:!max-h-[50vh]"
                 style={{
                   width: "56vw",
@@ -300,51 +314,55 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
               />
             </div>
 
-            <button
-              onClick={next}
-              style={{
-                position: "absolute",
-                right: "-10px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                width: "44px",
-                height: "44px",
-                borderRadius: "50%",
-                background: "rgba(255, 255, 255, 0.9)",
-                border: "2px solid white",
-                color: "black",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                zIndex: 5,
-                transition: "all 0.3s ease",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(255, 255, 255, 1)";
-                e.currentTarget.style.transform = "translateY(-50%) scale(1.1)";
-                e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.4)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "rgba(255, 255, 255, 0.9)";
-                e.currentTarget.style.transform = "translateY(-50%) scale(1)";
-                e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
-              }}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+            {currentSlides.length > 1 && (
+              <button
+                onClick={next}
+                style={{
+                  position: "absolute",
+                  right: "-10px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "50%",
+                  background: "rgba(255, 255, 255, 0.9)",
+                  border: "2px solid white",
+                  color: "black",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                  zIndex: 5,
+                  transition: "all 0.3s ease",
+                  boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "rgba(255, 255, 255, 1)";
+                  e.currentTarget.style.transform =
+                    "translateY(-50%) scale(1.1)";
+                  e.currentTarget.style.boxShadow =
+                    "0 4px 12px rgba(0,0,0,0.4)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "rgba(255, 255, 255, 0.9)";
+                  e.currentTarget.style.transform = "translateY(-50%) scale(1)";
+                  e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
+                }}
               >
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </button>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            )}
           </div>
 
           <div
@@ -357,7 +375,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
               borderRadius: "6px",
             }}
           >
-            {globalSlides[index].label}
+            {currentSlides[index]?.label || label}
           </div>
         </div>
       )}

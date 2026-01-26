@@ -92,7 +92,7 @@ export default function ReviewsSection() {
       className="bg-white pb-14 lg:pb-24 relative overflow-visible"
     >
       <div className="mx-auto max-w-[1400px] px-6  pl-90">
-        <div className="flex flex-col md:grid md:grid-cols-[1fr_200px_1fr] lg:grid-cols-[1fr_400px_1fr] md:gap-4 lg:gap-10 items-start">
+        <div className="flex flex-col md:grid md:grid-cols-[1fr_200px_1fr] lg:grid-cols-[1fr_380px_1fr] md:gap-4 lg:gap-10 items-start">
           <div
             ref={parentColRef}
             className="order-first md:order-2 w-full h-auto md:h-full md:min-h-[500px] flex justify-center relative mb-16 md:mb-0"
@@ -102,12 +102,12 @@ export default function ReviewsSection() {
               style={stickyStyle}
               className="flex flex-col gap-3 items-center justify-center text-center px-4"
             >
-              <h2 className="text-3xl md:text-2xl lg:text-4xl font-semibold text-[#2E2E2E]">
+              <h2 className="text-3xl md:text-2xl lg:text-4xl font-semibold text-[var(--brand-black)]">
                 Don&apos;t Just
                 <br />
                 Take Our Word For It
               </h2>
-              <p className="text-sm leading-relaxed mb-6 max-w-[450px] md:max-w-[280px]">
+              <p className="text-sm leading-relaxed mb-6 max-w-[450px] md:max-w-[300px]">
                 Families love not having to plan every detail. Adventure seekers
                 love the thrill of the racing clinic. Everyone loves knowing the
                 price they see is the price they pay. See what else our guests
@@ -123,7 +123,7 @@ export default function ReviewsSection() {
                 {leftColumnReviews.map((review) => (
                   <div
                     key={review.id}
-                    className={review.id === "3" ? "xl:translate-x-24" : ""}
+                    className={review.id === "3" ? "xl:translate-x-23" : ""}
                   >
                     <ReviewCard review={review} />
                   </div>
@@ -134,7 +134,7 @@ export default function ReviewsSection() {
                 {rightColumnReviews.map((review) => (
                   <div
                     key={review.id}
-                    className={review.id === "4" ? "xl:-translate-x-24" : ""}
+                    className={review.id === "4" ? "xl:-translate-x-23" : ""}
                   >
                     <ReviewCard review={review} />
                   </div>
@@ -270,7 +270,7 @@ function ReviewCard({ review }: { review: Review }) {
         )}
       </div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] pointer-events-none">
-        <div className="bg-white pt-2 pb-6 px-2 rounded-md shadow-lg">
+        <div className="bg-white pt-2 pb-4 px-2 rounded-md shadow-lg">
           <Image
             src={review.profileImage}
             alt={review.name}
@@ -285,19 +285,21 @@ function ReviewCard({ review }: { review: Review }) {
           >
             {review.name}
           </h4>
-          <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 mt-1 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit whitespace-nowrap">
+          {/* <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 mt-1 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit whitespace-nowrap">
             {review.date}
-          </span>
+          </span> */}
         </div>
       </div>
 
       {/* Review Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-[310px] md:max-w-[520px] bg-white p-0 rounded-2xl [&>div]:overflow-hidden [&>div]:max-h-[85vh] [&>div]:min-h-0 [&>div>div:nth-child(2)]:overflow-y-auto [&>div>div:nth-child(2)]:max-h-[85vh] [&>div>div:nth-child(2)]:md:max-h-[calc(85vh-50px)] [&>div>div:first-child]:hidden [&>div>div:last-child]:hidden [&>div>div:last-child]:md:!hidden">
+        <DialogContent
+          className={`max-w-[310px] md:max-w-[520px] bg-white p-0 rounded-lg overflow-hidden shadow-2xl [&>div]:overflow-hidden [&>div]:max-h-[85vh] [&>div]:min-h-0 [&>div]:rounded-lg [&>div>div:nth-child(2)]:overflow-y-scroll [&>div>div:nth-child(2)]:max-h-[85vh] [&>div>div:nth-child(2)]:md:max-h-[calc(85vh-50px)] [&>div>div:first-child]:hidden [&>div>div:last-child]:hidden [&>div>div:last-child]:md:!hidden ${styles.reviewModal}`}
+        >
           <div className="p-6 md:p-8">
             {/* Profile Section */}
             <div className="flex flex-col items-center mb-8">
-              <div className="bg-white pt-2 pb-6 px-2 rounded-md shadow-lg w-[160px] relative">
+              <div className="bg-white pt-2 pb-4 px-2 rounded-md shadow-lg w-[160px] relative">
                 <Image
                   src={review.profileImage}
                   alt={review.name}
@@ -312,9 +314,9 @@ function ReviewCard({ review }: { review: Review }) {
                 >
                   {review.name}
                 </h4>
-                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit whitespace-nowrap">
+                {/* <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit whitespace-nowrap">
                   {review.date}
-                </span>
+                </span> */}
               </div>
             </div>
 

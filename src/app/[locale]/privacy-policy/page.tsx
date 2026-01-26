@@ -6,20 +6,21 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 export default function PrivacyPolicyPage() {
   return (
     <main className="relative w-full min-h-screen bg-white overflow-hidden">
+      {/* HERO HEADER (SAME AS FAQ / AOAP STYLE) */}
       <HeroHeaderV2
         bgImage="/images/privacy-policy-images/privacy-policy-bg.png"
         vectorText="Privacy Policy"
-        heading=""
-        description=""
+        heading="Your Privacy, Our Commitment"
+        description="Have questions about how your data is handled? We're here to be transparent. This Privacy Policy explains how we collect, use, and protect your personal information across our website and mobile app, including your rights under applicable privacy laws like the CCPA."
       />
 
-      <section className="relative z-20 flex justify-center px-4 -mt-[10px] pb-20">
-        <div className="w-full max-w-[920px] rounded-2xl bg-white px-9 py-12 sm:px-10 lg:px-14">
-          <h2 className="mb-4 text-center text-[28px] font-bold sm:text-[32px]">
+      <section className="relative z-20 flex justify-center px-4 sm:-mt-[10 px] pb-20">
+        <div className="w-full max-w-[920px] rounded-2xl bg-white px-9 am:py-12 sm:px-10 lg:px-14">
+          <h2 className="mb-6 text-center text-2xl md:text-3xl font-bold sm:text-[32px]">
             Your Privacy, Our Priority
           </h2>
 
-          <p className="mb-6 text-sm text-gray-500">
+          <p className="mb-2 mt-4 text-sm text-gray-500">
             Effective Date: <strong>March 5 2025</strong>
           </p>
 
@@ -27,7 +28,7 @@ export default function PrivacyPolicyPage() {
             DISCLAIMER FOR CALIFORNIA USERS.
           </p>
 
-          <div className="space-y-6 text-[14px] font-normal leading-[22px] tracking-normal text-[#2d2d2d]">
+          <div className="space-y-6 text-sm font-normal leading-[22px] tracking-normal text-[#2d2d2d] text-justify sm:text-left">
             <p>
               Your privacy and rights under the California Consumer Privacy Act
               (CCPA) and the California Online Privacy Protection Act (CalOPPA)
@@ -45,7 +46,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             {/* THE BUSINESS */}
-            <h3 className="pt-6 text-[16px] font-bold">THE BUSINESS.</h3>
+            <h3 className="pt-6 text-base font-bold">THE BUSINESS.</h3>
             <p>
               This Privacy Policy is between you and the following organization:
             </p>
@@ -55,12 +56,27 @@ export default function PrivacyPolicyPage() {
               <strong>Address:</strong> 42162 State Highway 127, Jay, Oklahoma,
               74346 <br />
               <strong>Phone:</strong> 8886604620 <br />
-              <strong>E-Mail:</strong> info@aoapark.com
+              <strong>E-Mail:</strong>{" "}
+              <a
+                href="mailto:info@aoapark.com"
+                className="!text-blue-600 !underline underline-offset-2 font-normal cursor-pointe"
+              >
+                info@aoapark.com
+              </a>
             </p>
 
             <p className="leading-[30px]">
               <strong>Website:</strong> <br />
-              Website URL: https://aoapark.com <br />
+              Website URL:{" "}
+              <a
+                href="https://aoapark.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 underline break-all"
+              >
+                https://aoapark.com
+              </a>{" "}
+              <br />
               Website Name: America&apos;s Outdoor Adventure Park
             </p>
 
@@ -71,7 +87,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             {/* PERSONAL INFORMATION */}
-            <h3 className="pt-8 text-[16px] font-bold">
+            <h3 className="pt-8 text-base text-left font-bold">
               PERSONAL INFORMATION COLLECTED.
             </h3>
 
@@ -93,7 +109,7 @@ export default function PrivacyPolicyPage() {
 
             <p>
               <strong>Inferences Drawn From Other Personal Information.</strong>
-              Profile reflecting a person’s preference, characteristics,
+              Profile reflecting a person&apos;s preference, characteristics,
               psychological trends, predispositions, behavior, attitudes,
               intelligence, abilities, and aptitudes.
             </p>
@@ -124,7 +140,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             {/* SOURCES */}
-            <h3 className="pt-8 text-[16px] font-bold">
+            <h3 className="pt-8 text-base font-bold">
               SOURCES OF INFORMATION WE COLLECT.
             </h3>
 
@@ -142,7 +158,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             {/* COOKIES */}
-            <h3 className="pt-8 text-[16px] font-bold">COOKIES POLICY.</h3>
+            <h3 className="pt-8 text-base font-bold">COOKIES POLICY.</h3>
 
             <p>
               Currently, our website and mobile app uses cookies to provide you
@@ -151,7 +167,7 @@ export default function PrivacyPolicyPage() {
 
             <p>
               <strong>a.) Cookies Defined.</strong> Cookies act as data that is
-              communicated between a user’s web browser and a website or
+              communicated between a user&apos;s web browser and a website or
               application. They are stored on your device to help track their
               areas of interest and customize the content and services.
             </p>
@@ -192,7 +208,7 @@ export default function PrivacyPolicyPage() {
 
             <p>
               <strong>g.) Advertising Cookies.</strong> Such cookies are used to
-              customize a user’s ad experience and prevent repetitive ads.
+              customize a user&apos;s ad experience and prevent repetitive ads.
             </p>
 
             <p className="pt-4">

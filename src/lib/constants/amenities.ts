@@ -160,7 +160,7 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
     features: ["Nature trails", "Creeks", "Scenic views"],
     media: [
       {
-        src: "/images/map/trails.jpg",
+        src: "/images/map/trails.jpeg",
         type: "image" as const,
         alt: "Trails",
       },

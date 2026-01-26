@@ -6,10 +6,13 @@ export const COLORS = {
   brandOrange: "#F5A039",
   brandBlack: "#494745",
   brandOrange200: "#E48109",
+  dARKMOSSGREEN: "#2D4635",
 
   // Basic colors
   white: "#FFFFFF",
   black: "#000000",
+  creamWhite: "#FFF7E8",
+  cream: "#f9f8ed",
 
   // Gray scale
   gray900: "#111827",

@@ -30,13 +30,24 @@
       top: 0;
       bottom: 0;
       width: 2px;
-      background-color: #f5a63f; // Primary Orange
+      background-color: var(--rating-pre-2-border); // Primary Orange
     }
+  }
+  @media (max-width: 1024px) {
+    padding-left: 3rem;
+    padding-top: 0;
   }
 }
 
 .labelBg {
-  background-color: #f9f8ed; // Cream background
+  background-color: var(--rating-pre-3-bg); // Cream background
   border-radius: 8px;
   padding: 0.75rem 1.25rem;
+}
+.blackText {
+  color: var(--brand-black);
+}
+.listStyle {
+  list-style-type: disc;
+  padding-left: 20px;
 }

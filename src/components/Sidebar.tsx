@@ -71,7 +71,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       style={style}
     >
       {/* Date and Day */}
-      <div className="text-center text-white">
+      <div className="text-center text-white mt-3">
         <div className="text-sidebar-date text-sidebar">
           <div className="font-semibold">
             {month} {day}
@@ -98,7 +98,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       {/* <div className="divider-sidebar"></div> */}
 
       {/* Main Navigation Items */}
-      <div className="flex text-[8px] flex-col items-center gap-4">
+      <div className="flex text-[8px] flex-col items-center gap-5">
         {/* <Link href="#" className={navItemClass}>
           <CalendarIcon />
           <span className="text-white">EVENTS &apos;25</span>
@@ -137,7 +137,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       <div className="flex flex-col items-center space-y-5">
         {/* Facebook */}
         <a
-          href="https://www.facebook.com/americasoutdooradventurepark/"
+          href="https://www.facebook.com/aoapark/"
           target="_blank"
           rel="noopener noreferrer"
           className="cursor-pointer"

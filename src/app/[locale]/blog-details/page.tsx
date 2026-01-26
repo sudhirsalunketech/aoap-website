@@ -948,9 +948,28 @@ export default function BlogArticlePage() {
                         />
                       </div>
 
-                      <span className="mb-2 inline-block rounded-full bg-blog-orange-light px-3 py-1 text-xs font-semibold text-blog-orange">
-                        {blog.category}
-                      </span>
+                      <Link
+                        href={`/blogs?category=family-trips`}
+                        className="mb-2 inline-block no-underline"
+                      >
+                        <span
+                          className="
+      inline-flex
+      items-center
+      justify-center
+      bg-[#FFF3E5]
+      rounded-full
+      px-3 sm:px-4 md:px-5
+      py-1.5 sm:py-2
+      text-xs sm:text-sm
+      font-semibold
+      leading-none
+      text-[#F7931E]
+    "
+                        >
+                          {blog.category}
+                        </span>
+                      </Link>
 
                       <div className="mb-3 text-xs uppercase tracking-wide text-gray-400">
                         NOV 7, 2025 | MARCUS WIESNER
@@ -1078,7 +1097,7 @@ function AuthorCard({
 
       <div className="mt-3 sm:mt-4 md:mt-5 lg:mt-6 border-t border-gray-border-light pt-3 sm:pt-4 md:pt-5 lg:pt-6">
         <Link
-          href="/blogs"
+          href="/en/blogs"
           className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-gray-text-muted hover:text-gray-text-dark"
         >
           <Image

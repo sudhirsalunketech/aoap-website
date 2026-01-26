@@ -307,7 +307,7 @@ export default function MapsPage() {
       />
 
       <section
-        className="relative w-full pt-[120px] pb-[50px] -mt-[120px] overflow-hidden px-6 md:px-10 lg:px-16"
+        className="relative w-full pt-[100px] md:pt-[120px] pb-[50px] -mt-[120px] overflow-hidden px-6 md:px-10 lg:px-16"
         style={{
           backgroundImage:
             "url('/images/maps-and-directions-images/main-bg.png')",
@@ -316,16 +316,16 @@ export default function MapsPage() {
           backgroundPosition: "center",
         }}
       >
-        <div className="relative max-w-[1300px] mx-auto px-4 md:px-6">
+        <div className="relative max-w-[1300px] mx-auto sm:px-4 md:px-6">
           {/* Title */}
-          <h2 className="text-center text-[36px] font-semibold text-[#2A2A2A] mb-10">
+          <h2 className="text-center text-3xl md:text-4xl font-semibold text-[#2A2A2A] mb-10">
             Explore the Park, One Path at a Time
           </h2>
 
-          <div className="relative flex gap-6  bg-transparent">
+          <div className="relative flex flex-col lg:flex-row gap-6 bg-transparent">
             {/* LEFT FILTER PANEL */}
-            <div className="w-[260px] space-y-3">
-              <p className="font-semibold text-[14px] text-[#111827] mb-3">
+            <div className="w-full lg:w-[260px] flex lg:block gap-3 lg:space-y-3  overflow-x-auto lg:overflow-visible whitespace-nowrappb-2">
+              <p className="hidden lg:block font-semibold text-sm text-[#111827] mb-3">
                 Filters
               </p>
 
@@ -336,16 +336,18 @@ export default function MapsPage() {
                   <button
                     key={label}
                     onClick={() => setActiveFilter(label)}
-                    className={`w-full flex items-center gap-2 px-3 py-[5px] rounded-[8px] text-[12px] border transition
-        ${
-          active
-            ? "bg-[#2D7FF9] border-[#2D7FF9] text-white shadow-sm"
-            : "bg-white border-[#E5E7EB] text-[#1F2937] hover:bg-[#F9FAFB]"
-        }
-      `}
+                    className={`flex-shrink-0 lg:w-full flex items-center gap-2 px-3 py-[5px] rounded-[8px] text-xs border transition
+            ${
+              active
+                ? "bg-[#2D7FF9] border-[#2D7FF9] text-white shadow-sm"
+                : "bg-white border-[#E5E7EB] text-[#1F2937] hover:bg-[#F9FAFB]"
+            }
+          `}
                   >
                     <span
-                      className={`w-5 h-5 flex items-center justify-center rounded-[5px] ${active ? "bg-white/20" : "bg-[#F3F4F6]"}`}
+                      className={`w-5 h-5 flex items-center justify-center rounded-[5px] ${
+                        active ? "bg-white/20" : "bg-[#F3F4F6]"
+                      }`}
                     >
                       <Image src={icon} alt={label} width={14} height={14} />
                     </span>
@@ -356,7 +358,7 @@ export default function MapsPage() {
             </div>
 
             {/* MAP AREA */}
-            <div className="relative flex-1">
+            <div className="relative flex-1 -mx-4 sm:mx-0">
               {/* <div className="relative flex-1  overflow-hidden shadow-xl"> */}
               <div className="relative flex-1 overflow-visible ">
                 {/* REQUIRED height wrapper for next/image fill */}
@@ -411,7 +413,7 @@ export default function MapsPage() {
                           <div className="relative flex flex-col items-center">
                             {/* Pin */}
                             <div
-                              className="relative w-10 h-10 flex items-center justify-center cursor-pointer"
+                              className="hidden sm:block relative w-10 h-10 flex items-center justify-center cursor-pointer"
                               onClick={() =>
                                 setActivePin(isActive ? null : pin)
                               }
@@ -510,12 +512,12 @@ export default function MapsPage() {
       </section>
 
       <section id="map" className="mt-[90px] mb-[40px] text-center">
-        <h2 className="text-[24px] md:text-[28px] font-semibold text-[#2d403d] mb-[28px]">
+        <h2 className="text-2xl md:text-3xl font-semibold text-[#2d403d] mb-[28px]">
           Find Us on the Map – Your Adventure Awaits!
         </h2>
 
         <div className="flex justify-center w-full">
-          <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow">
+          <div className="w-[92%] max-w-[1100px] rounded-xl overflow-hidden border border-[#E7E6E2] shadow">
             <iframe
               title="America’s Outdoor Adventure Park location map"
               src="https://www.google.com/maps?ll=36.4393338,-94.8074205&z=15&output=embed"
@@ -524,7 +526,7 @@ export default function MapsPage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
 
-            <div className="bg-white text-center py-5 border-t border-[#E5E7EB]">
+            <div className="hidden sm:block bg-white text-center py-5 border-t border-[#E5E7EB]">
               <a
                 href="https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205"
                 target="_blank"

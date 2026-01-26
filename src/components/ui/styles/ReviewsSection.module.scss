@@ -61,3 +61,44 @@
   border-color: var(--brand-orange) !important;
   transition: border-color 0.3s ease !important;
 }
+
+.reviewModal {
+  // Hide scrollbar for the scrollable content div and ensure no space is reserved
+  :global(> div > div:nth-child(2)) {
+    // Firefox
+    scrollbar-width: none !important;
+    // IE and Edge
+    -ms-overflow-style: none !important;
+    // Remove any margin/padding that might shift content
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  :global(> div > div:nth-child(2)::-webkit-scrollbar) {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+
+  // Ensure the content wrapper is centered
+  :global(> div > div:nth-child(2) > div) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+  }
+
+  // Compensate for any scrollbar space that might be reserved
+  :global(> div > div:nth-child(2)) {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  // Ensure close button is above content and doesn't overlap
+  :global(button[aria-label="Close"]) {
+    z-index: 50 !important;
+    right: 0.75rem !important;
+    top: 0.75rem !important;
+  }
+}

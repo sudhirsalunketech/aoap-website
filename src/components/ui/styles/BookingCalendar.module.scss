@@ -1,5 +1,17 @@
 @use "@/styles/scss/variables" as *;
 
+// Calendar-specific variables from Figma
+$calendar-day-size: 38.027px;
+$calendar-day-gap: 11px;
+$calendar-border-radius: 30px;
+$calendar-range-radius: 40px;
+$calendar-range-start-end-bg: #ffe1bd;
+$calendar-range-middle-bg: $light-orange-100; // #FFF5EA
+$calendar-weekday-color: $dark-gray-1; // #5D5D5D
+$calendar-day-color: $brand-black; // #494745
+$calendar-month-header-color: #171717;
+$calendar-nav-color: $brand-black; // #494745
+
 .container {
   position: relative;
 
@@ -74,10 +86,10 @@
   top: 100%;
   margin-top: 0.5rem;
   z-index: 50;
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  border: 1px solid #e5e7eb;
+  background-color: $white;
+  border-radius: $calendar-border-radius;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.16);
+  border: 1px solid $white;
 
   &.mobile {
     left: 0;
@@ -88,39 +100,13 @@
 
   &:not(.mobile) {
     left: 0;
-    min-width: 600px;
+    min-width: auto;
   }
 }
 
 .calendarContent {
-  padding: 1.5rem;
-  font-family: var(--font-syne, "Syne", sans-serif);
-
-  // DayPicker styles - targeting the calendar content container
-  :global(.rdp) {
-    .rdp-months {
-      display: flex;
-      gap: 1rem;
-    }
-
-    .rdp-month {
-      margin: 0;
-    }
-
-    .rdp-caption {
-      position: relative;
-      padding-top: 0.5rem;
-    }
-
-    .rdp-nav {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    .rdp-day {
-      mix-blend-mode: multiply;
-    }
-  }
+  padding: 2.5rem 4rem;
+  overflow-x: auto;
 }
 
 .nightsPlaceholderText {
@@ -128,7 +114,297 @@
   font-size: 12px;
   font-style: normal;
   font-weight: $font-weight-medium;
-  line-height: 16px; /* 133.333% */
+  line-height: 16px;
   text-transform: uppercase;
   color: $brand-black;
+}
+
+// Custom Month Caption styles
+.monthCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.monthLabel {
+  color: $calendar-month-header-color;
+  text-align: center;
+  font-family: $font-syne;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  flex: 1;
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: $brand-black; // #494745
+  transition: opacity 0.2s ease;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    color: $brand-black;
+  }
+
+  &:hover:not(:disabled) {
+    opacity: 0.7;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-black;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+// DayPicker styles - using :global to properly target react-day-picker classes
+.dayPicker:global(.rdp-root) {
+  // CSS Variables override
+  --rdp-accent-color: #{$calendar-range-start-end-bg};
+  --rdp-accent-background-color: #{$calendar-range-middle-bg};
+  --rdp-day-height: #{$calendar-day-size};
+  --rdp-day-width: #{$calendar-day-size};
+  --rdp-months-gap: 3rem;
+  --rdp-weekday-opacity: 1;
+
+  // Months container - force horizontal layout
+  :global(.rdp-months) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: var(--rdp-months-gap);
+  }
+
+  // Individual month
+  :global(.rdp-month) {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  // Month caption (header with month name and nav)
+  :global(.rdp-month_caption) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0;
+  }
+
+  // Month name
+  :global(.rdp-caption_label) {
+    color: $calendar-month-header-color;
+    text-align: center;
+    font-family: $font-syne;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+    order: 0;
+  }
+
+  // Navigation container
+  :global(.rdp-nav) {
+    display: flex;
+    gap: 0.25rem;
+    order: 1;
+  }
+
+  // Navigation buttons
+  :global(.rdp-button_previous),
+  :global(.rdp-button_next) {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: $calendar-nav-color;
+    opacity: 1 !important;
+
+    &:hover {
+      opacity: 0.7 !important;
+    }
+
+    &:disabled {
+      opacity: 0.3 !important;
+      cursor: not-allowed;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  // Chevron icons
+  :global(.rdp-chevron) {
+    fill: $calendar-nav-color !important;
+    width: 18px;
+    height: 18px;
+  }
+
+  // Month grid (table)
+  :global(.rdp-month_grid) {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  // Weekdays row
+  :global(.rdp-weekdays) {
+    margin-bottom: 0.5rem;
+  }
+
+  // Weekday header cells
+  :global(.rdp-weekday) {
+    width: $calendar-day-size;
+    height: auto;
+    padding: 0.5rem 0;
+    color: $calendar-weekday-color;
+    text-align: center;
+    font-family: $font-poppins;
+    font-size: 12.676px;
+    font-style: normal;
+    font-weight: $font-weight-medium;
+    line-height: 14.421px;
+    letter-spacing: 0.38px;
+    text-transform: uppercase;
+  }
+
+  // Day cell container (td element)
+  :global(.rdp-day) {
+    width: $calendar-day-size;
+    height: $calendar-day-size;
+    padding: 2px 0;
+    text-align: center;
+    position: relative;
+  }
+
+  // Day button (the clickable button element)
+  :global(.rdp-day_button) {
+    display: flex;
+    width: $calendar-day-size;
+    height: $calendar-day-size;
+    justify-content: center;
+    align-items: center;
+    color: $calendar-day-color;
+    text-align: center;
+    font-family: $font-poppins;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    line-height: normal;
+    background: transparent;
+    border: none;
+    border-radius: $calendar-range-radius;
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $calendar-nav-color;
+      outline-offset: 2px;
+    }
+  }
+
+  // Today's date
+  :global(.rdp-today) :global(.rdp-day_button) {
+    font-weight: $font-weight-bold;
+  }
+
+  // Disabled days
+  :global(.rdp-disabled) :global(.rdp-day_button) {
+    color: rgba($calendar-day-color, 0.4);
+    cursor: not-allowed;
+  }
+
+  // Outside days (days from other months)
+  :global(.rdp-outside) :global(.rdp-day_button) {
+    color: rgba($calendar-day-color, 0.3);
+  }
+
+  // Selected day
+  :global(.rdp-selected) :global(.rdp-day_button) {
+    background-color: $calendar-range-start-end-bg;
+    color: $calendar-day-color;
+  }
+
+  // Range start
+  :global(.rdp-range_start) {
+    background: linear-gradient(
+      to left,
+      $calendar-range-middle-bg 50%,
+      transparent 50%
+    );
+
+    :global(.rdp-day_button) {
+      background-color: $calendar-range-start-end-bg;
+      border-radius: $calendar-range-radius;
+    }
+  }
+
+  // Range end
+  :global(.rdp-range_end) {
+    background: linear-gradient(
+      to right,
+      $calendar-range-middle-bg 50%,
+      transparent 50%
+    );
+
+    :global(.rdp-day_button) {
+      background-color: $calendar-range-start-end-bg;
+      border-radius: $calendar-range-radius;
+    }
+  }
+
+  // Range middle
+  :global(.rdp-range_middle) {
+    background-color: $calendar-range-middle-bg;
+    mix-blend-mode: multiply;
+
+    :global(.rdp-day_button) {
+      background: transparent;
+      color: $calendar-day-color;
+    }
+  }
+
+  // When range start and end are the same day
+  :global(.rdp-range_start.rdp-range_end) {
+    background: transparent;
+
+    :global(.rdp-day_button) {
+      background-color: $calendar-range-start-end-bg;
+    }
+  }
+
+  // Hidden days
+  :global(.rdp-hidden) {
+    visibility: hidden;
+  }
 }
