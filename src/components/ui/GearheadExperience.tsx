@@ -150,7 +150,7 @@ export default function GearheadExperience() {
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden />
 
       {/* TOPO OVERLAY — FIGMA STYLE */}
-      <div className="absolute inset-0 z-[1] bg-[url('/images/topo-lines.png')] bg-repeat bg-[length:20px_auto] opacity-50 pointer-events-none  mix-blend-overlay " />
+      <div className="absolute inset-0 z-[1] bg-[url('/images/lines.png')] bg-repeat bg-[length:20px_auto] opacity-100 pointer-events-none " />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
         <div className="text-center mb-4 flex flex-col items-center">
@@ -210,11 +210,6 @@ export default function GearheadExperience() {
                   <div className="absolute rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[rgba(45,73,55,1)] w-[120px] h-[120px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
                 </div>
 
-                {/* Text content (keeps same look) */}
-                <div className="relative z-20 text-white text-xs font-semibold leading-tight text-center px-3 mb-2">
-                  Book Your <br /> Ultimate <br /> Experience
-                </div>
-
                 {/* White circle with arrow */}
                 <div className="relative z-20 flex items-center justify-center mt-1">
                   <div className="relative w-[28px] h-[28px] flex items-center justify-center">
@@ -239,7 +234,7 @@ export default function GearheadExperience() {
               </button>
 
               {/* Feature Section Heading - aligned to left edge of the card */}
-              <h2 className="text-white text-[18px] font-semibold leading-tight mb-6 text-center lg:text-left lg:pl-3">
+              <h2 className="text-white text-[18px] font-semibold leading-tight mb-8 text-center lg:text-left lg:pl-3 ">
                 What’s Included During
                 <br />
                 Your Stay:
@@ -247,7 +242,7 @@ export default function GearheadExperience() {
 
               {/* Card + items - fixed width so everything lines up */}
               <div
-                className={`backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0 min-w-0 ${styles.cardWithTexture}`}
+                className={`backdrop-blur-sm rounded-3xl mt-2 shadow-2xl overflow-hidden text-gray-800 p-2 relative z-40 w-full lg:mr-0 min-w-0 ${styles.cardWithTexture}`}
               >
                 <div className={`space-y-0.5 ${styles.cardContent}`}>
                   {FEATURES.map((f, i) => {
@@ -445,9 +440,9 @@ export default function GearheadExperience() {
                     letterSpacing="0.8px"
                     fontFamily="Poppins, sans-serif"
                   >
-                    <textPath href="#circular-path-book" startOffset="0%">
-                      BOOK YOUR ULTIMATE EXPERIENCE • BOOK YOUR ULTIMATE
-                      EXPERIENCE •
+                    <textPath href="#circular-path-book" startOffset="5%">
+                      BOOK YOUR ULTIMATE EXPERIENCE• BOOK YOUR ULTIMATE
+                      EXPERIENCE•
                     </textPath>
                   </text>
                 </svg>

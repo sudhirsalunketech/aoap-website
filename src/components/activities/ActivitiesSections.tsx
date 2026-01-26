@@ -333,7 +333,9 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
             ) : (
               /* Regular Activity Sections */
               <>
-                <h3 className="text-2xl font-bold">{section.title}</h3>
+                <h3 className="text-2xl font-bold z-20 relative">
+                  {section.title}
+                </h3>
                 <div className="grid lg:grid-cols-2 gap-x-10 gap-y-6">
                   {section.cards.map((card, index) => {
                     const cardId = `${section.id}-${index}`;

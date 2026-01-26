@@ -145,7 +145,7 @@ export const stayCards: StayCardData[] = [
     title: "Duplex Cabins",
     guests: "Maximum 2 guests",
     description:
-      "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all-inclusive stay. As morning light filters through the trees, the sound of warm-up laps sets the tone for the day. Coffee, a hot all-you-can-eat breakfast, and within minutes you're geared up visor down, gloves tight, and launching your first jump in a Polaris RZR.",
+      "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all inclusive stay. As morning light filters through the trees, the sound of warm up laps sets the tone for the day. Coffee, a hot all you can eat breakfast, and within minutes you're geared up visor down, gloves tight, and launching your first jump in a Polaris RZR.",
     amenities: [
       {
         imagePath: "/icons/bed.svg",
