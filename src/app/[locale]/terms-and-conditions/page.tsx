@@ -69,12 +69,13 @@ export default function TermsAndConditionsPage() {
         description="Please review these Terms & Conditions carefully before using our website or services. By accessing or continuing to use the site, you agree to be bound by these terms."
       />
 
-      <section className="mt-4 text-[13px] sm:text-[14.5px] text-gray-700 leading-[28px] text-justify sm:text-left">
+      <section className="mt-4 text-[13px] sm:text-[15px] text-gray-700 leading-[28px] text-justify sm:text-left">
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 sm:text-center ">
-          <h2 className="text-[26px] sm:text-[34px] font-semibold mb-5">
+          <h2 className="text-[26px] sm:text-[34px] font-bold mb-5">
             Terms & Conditions
           </h2>
 
+          {/* <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5"> */}
           <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
             PLEASE READ THESE TERMS AND CONDITIONS CAREFULLY BEFORE USING THIS
             SITE. THIS IS A BINDING LEGAL AGREEMENT. BY ACCESSING AND CONTINUING
@@ -98,12 +99,13 @@ export default function TermsAndConditionsPage() {
             OPERATIONS LLC Information, other than for non-commercial individual
             use, is strictly prohibited, except to the extent permitted with
             prior written consent by AOAP OPERATIONS LLC or by travel agents for
-            business-only purposes.
+            business-only purposes in accordance with the Travel Agent section
+            below.
           </p>
 
           <div className="w-full h-[1px] bg-[#F5A623] my-10"></div>
 
-          <h3 className="text-left text-[16px] font-semibold mb-4">
+          <h3 className="text-left text-[14px] font-extrabold mb-4 text-black-700 ">
             Use of Site
           </h3>
 
@@ -127,25 +129,25 @@ export default function TermsAndConditionsPage() {
             to pretend to be any other person or a representative of any entity,
             whether actual or fictitious, including an employee or agent of AOAP
             OPERATIONS LLC or any third party that provides services related to
-            the sites. Chat Area means any chat area, forum, message board, or
-            similar service offered in conjunction with the sites. If You
-            participate in a Chat Area, you agree that, in addition to complying
-            with the Terms and Conditions, you will not: defame, abuse, harass,
-            threaten, or make any discriminatory statements about others;
-            advocate illegal activity; use indecent, obscene or discourteous
-            language or images; or provide content that is not related to the
-            designated topic or theme of the Chat Area. You shall remain solely
-            responsible and liable for your use of the Chat Area. AOAP
-            OPERATIONS LLC reserves the right to remove or edit content from any
-            Chat Area at any time and for any reason, however, AOAP OPERATIONS
-            LLC has no duty to do so, and is not responsible for the content or
-            accuracy of any information in a Chat Area. We reserve the right, at
-            our discretion, to change and or modify portions of these Terms and
-            Conditions at any time without notice and, unless otherwise
-            indicated, such changes will become effective immediately upon
-            posting; therefore, please check these Terms and Conditions
+            the sites. &quot;Chat Area&quot; means any chat area, forum, message
+            board, or similar service offered in conjunction with the sites. If
+            You participate in a Chat Area, you agree that, in addition to
+            complying with the Terms and Conditions, you will not: defame,
+            abuse, harass, threaten, or make any discriminatory statements about
+            others; advocate illegal activity; use indecent, obscene or
+            discourteous language or images; or provide content that is not
+            related to the designated topic or theme of the Chat Area. You shall
+            remain solely responsible and liable for your use of the Chat Area.
+            AOAP OPERATIONS LLC reserves the right to remove or edit content
+            from any Chat Area at any time and for any reason, however, AOAP
+            OPERATIONS LLC has no duty to do so, and is not responsible for the
+            content or accuracy of any information in a Chat Area. We reserve
+            the right, at our discretion, to change and or modify portions of
+            these Terms and Conditions at any time without notice and, unless
+            otherwise indicated, such changes will become effective immediately
+            upon posting; therefore, please check these Terms and Conditions
             periodically for changes. We will display the effective date of
-            these Terms and Conditions at the top of this page.
+            these Terms and Conditions at the top of this page
           </p>
         </div>
       </section>

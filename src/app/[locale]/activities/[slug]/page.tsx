@@ -49,7 +49,12 @@ export default function Page() {
           <AccountBreadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "The All - Inclusive Experience", href: "/activities" },
+              // { label: "The All - Inclusive Experience", href: "/activities" },
+              {
+                label: "The All - Inclusive Experience",
+                href: "en/all-inclusive-experience",
+              },
+
               { label: data.title, href: "#" },
             ]}
           />

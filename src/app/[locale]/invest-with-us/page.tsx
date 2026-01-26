@@ -646,7 +646,7 @@ export default function InvestWithUsPage() {
               <div className="flex-1 w-full md:w-auto">
                 <div className="flex items-start gap-3">
                   <Image
-                    src="/images/invest-with-us-images/megaphone.gif"
+                    src="/images/megaphone-v2.gif"
                     alt="Announcement Icon"
                     width={32}
                     height={32}
@@ -874,7 +874,7 @@ export default function InvestWithUsPage() {
               <div className="flex-1 w-full md:w-auto">
                 <div className="flex items-start gap-3">
                   <Image
-                    src="/images/invest-with-us-images/megaphone.gif"
+                    src="/images/megaphone-v2.gif"
                     alt="Announcement Icon"
                     width={32}
                     height={32}
