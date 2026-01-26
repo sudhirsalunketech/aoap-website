@@ -9,11 +9,7 @@ export default function ScenicFooterBlock() {
     <>
       <div
         className="
-          relative w-full overflow-visible
-          h-[380px] sm:h-[450px] md:h-[520px]
-          mt-[60px] sm:mt-[70px] md:mt-[80px]
-          flex items-center justify-center pl-90
-        "
+          relative w-full overflow-visible h-[700px] sm:h-[450px] md:h-[520px] mt-[60px] sm:mt-[70px] md:mt-[80px] flex items-center justify-center"
       >
         <Image
           src="/images/contactus-page-images/adventure-park-view.png"
@@ -43,15 +39,7 @@ export default function ScenicFooterBlock() {
           />
         </div>
 
-        <div
-          className="
-            absolute 
-            z-[20]
-            top-55
-            [&>section]:!bg-none 
-            [&>section]:!bg-transparent
-          "
-        >
+        <div className="absolute z-[20] top-[230px] sm:top-55  w-full flex justify-center px-6 sm:px-0 [&>section]:!bg-none [&>section]:!bg-transparent">
           <NewsletterSection />
         </div>
       </div>
@@ -62,12 +50,15 @@ export default function ScenicFooterBlock() {
           alt="Footer border"
           width={1600}
           height={40}
-          className="w-full h-[40px] sm:h-[40px] md:h-[100px] absolute bottom-24 lg:bottom-0"
+          className="w-full h-[40px] sm:h-[40px] md:h-[100px] absolute bottom-0 sm:bottom-0"
         />
       </div>
 
-      <div className="relative z-[10] bg-[#494745] pt-24 md:pt-32 pl-90">
-        <Footer />
+      <div className="relative z-[10] bg-[#494745] pt-24">
+        {/* Use a container with max-width and auto margins for centering */}
+        <div className="mx-auto md:pl-18 lg:pl-22">
+          <Footer />
+        </div>
       </div>
     </>
   );

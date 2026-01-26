@@ -1,5 +1,6 @@
 "use client";
 
+import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
 import {
   CONTACT_INFO,
@@ -49,26 +50,29 @@ export default function Footer() {
   const isMobile = useMobile();
 
   return (
-    <footer className="bg-[#494745]/95 text-white pt-4 relative backdrop-blur-sm">
+    <footer
+      className="text-white pt-4 mb-4 relative backdrop-blur-sm"
+      style={{ background: COLORS.brandBlack }}
+    >
       {/* Social + Contact row */}
-      <div className="mx-auto w-full  lg:px-10 py-4 flex justify-between">
+      <div className="mx-auto w-full  lg:px-10 py-4 pl-12 flex justify-between">
         {isMobile ? (
           /* Mobile Layout: Stacked and centered */
-          <div className="flex flex-col items-center gap-4 -translate-x-4">
+          <div className="flex flex-col items-center gap-4">
             {/* Social icons */}
-            <div className="flex items-center justify-center gap-8 ml-2">
+            <div className="flex items-left justify-center gap-10">
               <a
                 href="https://www.facebook.com/americasoutdooradventurepark/"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Facebook"
-                className="inline-flex items-center justify-center w-12 h-12"
+                className="inline-flex items-center justify-center w-[50px] h-[50px]"
               >
                 <Image
                   src="/images/svg/social-facebook.svg"
                   alt="Facebook"
-                  width={40}
-                  height={40}
+                  width={400}
+                  height={400}
                 />
               </a>
               <a
@@ -76,13 +80,13 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="LinkedIn"
-                className="inline-flex items-center justify-center w-12 h-12"
+                className="inline-flex items-center justify-center w-[50px] h-[50px]"
               >
                 <Image
                   src="/images/svg/social-linkedin.svg"
                   alt="LinkedIn"
-                  width={40}
-                  height={40}
+                  width={400}
+                  height={400}
                 />
               </a>
               <a
@@ -90,13 +94,13 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Instagram"
-                className="inline-flex items-center justify-center w-12 h-12"
+                className="inline-flex items-center justify-center w-[50px] h-[50px]"
               >
                 <Image
                   src="/images/svg/social-instagram.svg"
                   alt="Instagram"
-                  width={40}
-                  height={40}
+                  width={400}
+                  height={400}
                 />
               </a>
               <a
@@ -104,23 +108,23 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="YouTube"
-                className="inline-flex items-center justify-center w-12 h-12"
+                className="inline-flex items-center justify-center w-[50px] h-[50px]"
               >
                 <Image
                   src="/images/svg/social-youtube.svg"
                   alt="YouTube"
-                  width={40}
-                  height={40}
+                  width={400}
+                  height={400}
                 />
               </a>
             </div>
 
             {/* Email */}
-            <div className="flex items-center gap-3">
-              <Mail className="w-5 h-5" />
+            <div className="flex items-center mt-6 gap-3">
+              <Mail className="w-[20px] h-[20px]" />
               <a
                 href={getEmailHref()}
-                className="text-[11px] leading-tight opacity-90 hover:underline"
+                className="text-base leading-tight opacity-90 hover:underline"
               >
                 {CONTACT_INFO.email}
               </a>
@@ -128,10 +132,10 @@ export default function Footer() {
 
             {/* Phone */}
             <div className="flex items-center gap-3">
-              <Phone className="w-5 h-5" />
+              <Phone className="w-[20px] h-[20px]" />
               <a
                 href={getPhoneHref()}
-                className="text-[11px] leading-tight opacity-90 hover:underline"
+                className="text-base leading-tight opacity-90 hover:underline"
               >
                 {CONTACT_INFO.phone.display}
               </a>
@@ -152,8 +156,8 @@ export default function Footer() {
                 <Image
                   src="/images/svg/social-facebook.svg"
                   alt="Facebook"
-                  width={40}
-                  height={40}
+                  width={400}
+                  height={400}
                 />
               </a>
               <a
@@ -166,8 +170,8 @@ export default function Footer() {
                 <Image
                   src="/images/svg/social-linkedin.svg"
                   alt="LinkedIn"
-                  width={40}
-                  height={40}
+                  width={400}
+                  height={400}
                 />
               </a>
               <a
@@ -180,8 +184,8 @@ export default function Footer() {
                 <Image
                   src="/images/svg/social-instagram.svg"
                   alt="Instagram"
-                  width={40}
-                  height={40}
+                  width={400}
+                  height={400}
                 />
               </a>
               <a
@@ -200,7 +204,7 @@ export default function Footer() {
               </a>
             </div>
             <div className="hidden lg:flex items-center justify-center px-6">
-              <div className="w-px h-6 bg-white/30" />
+              <div className="w-px h-6 bg-[#585652]" />
             </div>
 
             {/* Address */}
@@ -216,7 +220,7 @@ export default function Footer() {
                 href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address.full)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] leading-tight opacity-90 hover:underline"
+                className="text-xs leading-tight opacity-90 hover:underline"
               >
                 <div>{CONTACT_INFO.address.line1}</div>
                 <div>{CONTACT_INFO.address.line2}</div>
@@ -234,7 +238,7 @@ export default function Footer() {
               />
               <a
                 href={getEmailHref()}
-                className="text-[11px] leading-tight opacity-90 hover:underline"
+                className="text-xs leading-tight opacity-90 hover:underline"
               >
                 {CONTACT_INFO.email}
               </a>
@@ -245,7 +249,7 @@ export default function Footer() {
               <Phone className="w-5 h-5 flex-shrink-0" />
               <a
                 href={getPhoneHref()}
-                className="text-[11px] leading-tight opacity-90 hover:underline"
+                className="text-xs leading-tight opacity-90 hover:underline"
               >
                 {CONTACT_INFO.phone.display}
               </a>
@@ -255,32 +259,41 @@ export default function Footer() {
       </div>
 
       {/* Divider */}
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10 py-2">
+      <div className="mx-auto w-full px-6 lg:px-10 py-2">
         <div className="h-px w-full bg-white/10" />
       </div>
 
-      <div className="mx-auto w-full max-w-[1280px] px-2 lg:px-5 py-4">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-x-8 gap-y-6">
+      <div
+        className={`mx-auto w-full px-2 lg:px-5 py-4 ${isMobile ? "px-4" : ""}`}
+      >
+        <div
+          className={`grid ${isMobile ? "grid-cols-1 gap-y-6" : "grid-cols-1 md:grid-cols-5 gap-x-8 gap-y-6"}`}
+        >
           {/* Brand + blurb */}
 
           <div
-            className={`space-y-2 max-w-sm ${isMobile ? "mx-auto text-center" : ""}`}
+            className={`space-y-4 max-w-sm ${isMobile ? "mx-auto text-center w-full" : ""}`}
           >
-            <div className={`relative ${isMobile ? "mx-auto" : ""}`}>
+            <div
+              className={`relative ${isMobile ? "mx-auto flex justify-center" : ""}`}
+            >
               <Link href="/en">
                 <Logo
                   variant="light"
-                  width={100}
-                  height={32}
+                  width={isMobile ? 153 : 100}
+                  height={isMobile ? 70 : 32}
                   wrapInLink={false}
                 />
               </Link>
             </div>
             <p
-              className={`text-[11px] text-white/80 leading-relaxed ${isMobile ? "text-center" : ""}`}
+              className={`text-sm text-white sm:leading-relaxed ${isMobile ? "text-center text-sm leading-[23px]" : ""}`}
             >
-              We are a community built for thrill-seekers, nature lovers, and
-              families looking for the perfect outdoor escape.
+              We are a community built for thrill-seekers,{" "}
+              <br className="block sm:hidden" />
+              nature lovers, and families looking for the{" "}
+              <br className="block sm:hidden" />
+              perfect outdoor escape.
             </p>
           </div>
 
@@ -291,13 +304,13 @@ export default function Footer() {
           {/* Resources */}
           <FooterColumn title="Resources" links={resources} />
           {/* Legal */}
-          <FooterColumn title="Legal" links={legal} />
+          <FooterColumn title="Legal" links={legal} isLastColumn={true} />
         </div>
       </div>
 
       {/* Copyright */}
-      <div className="-mt-4 py-1">
-        <p className="text-center text-white/70 text-[11px]">
+      <div className="mt-2 py-1">
+        <p className="text-center text-[#B6B6B6] text-base">
           Copyright {new Date().getFullYear()}. AOAP. All Rights Reserved.
         </p>
       </div>
@@ -308,9 +321,14 @@ export default function Footer() {
 type FooterColumnProps = {
   title: string;
   links: FooterLink[];
+  isLastColumn?: boolean;
 };
 
-function FooterColumn({ title, links }: FooterColumnProps) {
+function FooterColumn({
+  title,
+  links,
+  isLastColumn = false,
+}: FooterColumnProps) {
   const isMobile = useMobile();
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -322,34 +340,38 @@ function FooterColumn({ title, links }: FooterColumnProps) {
     <div>
       <button
         onClick={toggleExpanded}
-        className={`w-full flex items-center ${isMobile ? "gap-2 mb-3 cursor-pointer hover:opacity-80 transition-opacity" : "mb-3 pointer-events-none"}`}
+        className={`w-full flex items-center justify-between ${isMobile ? "mb-3 cursor-pointer hover:opacity-80 transition-opacity" : "mb-3 pointer-events-none"}`}
         disabled={!isMobile}
         aria-expanded={isMobile ? isExpanded : true}
         aria-label={`${isExpanded ? "Collapse" : "Expand"} ${title}`}
       >
+        <h4 className="text-xl font-semibold">{title}</h4>
         {isMobile && (
-          <span className="text-white shrink-0">
+          <span className="shrink-0 flex items-center justify-center w-8 h-8 border border-white rounded-full">
             {isExpanded ? (
-              <Minus className="w-4 h-4" />
+              <Minus className="w-4 h-4 text-white" />
             ) : (
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 text-white" />
             )}
           </span>
         )}
-        <h4 className="text-sm font-semibold">{title}</h4>
       </button>
+
+      {/* Links section - visibility controlled by isExpanded on mobile */}
       <ul className={`space-y-1.5 ${isMobile && !isExpanded ? "hidden" : ""}`}>
         {links.map((link) => (
           <li key={link.label}>
-            <Link
-              href={link.href}
-              className="text-[11px] text-white/85 hover:text-white transition-colors"
-            >
+            <Link href={link.href} className="text-sm text-white">
               {link.label}
             </Link>
           </li>
         ))}
       </ul>
+
+      {/* Horizontal line - ONLY shows on mobile (except for Legal) */}
+      {isMobile && !isLastColumn && (
+        <div className="mt-3 w-full h-px bg-[#585652]"></div>
+      )}
     </div>
   );
 }
