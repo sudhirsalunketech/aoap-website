@@ -39,7 +39,7 @@ const FoodSection = () => {
 
       <section className="flex flex-col gap-4">
         <div
-          className={`${styles.grungeContainer} relative flex flex-col md:grid md:grid-cols-2 justify-between items-center min-h-96 py-12 px-6 md:px-20 mx-4 md:mx-16 my-8 md:my-16 rounded-xl md:rounded-none`}
+          className={`${styles.grungeContainer} relative flex flex-col md:grid md:grid-cols-2 justify-between items-center min-h-96 py-12 px-6 md:px-20 md:mx-4 md:mx-16 my-8 md:my-16 md:rounded-xl md:rounded-none`}
           style={{
             backgroundColor: COLORS.dARKMOSSGREEN,
             backgroundImage: `url('/images/svg/itineraries/lines.svg')`,
@@ -66,7 +66,7 @@ const FoodSection = () => {
                 key={index}
                 className="relative w-full min-h-[130px] rounded-[10px] border border-white/60 overflow-visible shadow-xl flex flex-col items-center justify-end pb-4 px-3"
               >
-                <div className="absolute -top-12 w-[110px] h-[110px]">
+                <div className="absolute left-0 md:left-1/6 -top-12 w-[110px] h-[110px]">
                   <div className="absolute w-[40px] h-[40px] -top-7 -right-7 opacity-100">
                     <Image
                       src="/images/marker-lines.png"
