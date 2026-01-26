@@ -391,7 +391,7 @@ export default function MainNavBar({
           { label: "Careers", href: "/career-page" },
           {
             label: "Terms & Conditions",
-            href: "/terms-and-condition",
+            href: "/terms-and-conditions",
           },
           { label: "Privacy Policy", href: "/privacy-policy" },
           { label: "Rules & Policy", href: "/rules-and-policies" },
