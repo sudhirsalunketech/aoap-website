@@ -14,9 +14,7 @@ import { AMENITY_DATA } from "@/lib/constants/amenities";
 
 export default function Page() {
   const params = useParams<{ slug: string }>();
-  // const slug = params.slug;
-  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
-
+  const slug = params.slug;
   const data = Object.values(AMENITY_DATA).find((item) => item.slug === slug);
 
   const isMobile = useMobile();
@@ -160,10 +158,9 @@ export default function Page() {
           </div>
 
           <div className="max-w-4xl mx-auto space-y-4">
-            {/* <AccordionFAQ
+            <AccordionFAQ
               items={AMENITY_FAQS["resort-pool"] || amenitiesFaqItems}
-            /> */}
-            <AccordionFAQ items={AMENITY_FAQS[slug] || amenitiesFaqItems} />
+            />
           </div>
         </section>
       </section>

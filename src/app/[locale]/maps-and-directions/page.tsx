@@ -121,8 +121,8 @@ const pins: Pin[] = [
   {
     label: "Entrance",
     category: "Entrance",
-    left: "13%",
-    top: "93%",
+    left: "5%",
+    top: "95%",
     slug: "entrance",
     image: "/images/map/entrance.jpg",
   },
