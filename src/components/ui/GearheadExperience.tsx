@@ -1,9 +1,12 @@
 "use client";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
 import styles from "./styles/GearheadExperience.module.scss";
 import { useRouter } from "next/navigation";
+import { useMobile } from "@/hooks/useMobile";
+import CTAButtonV2 from "../common/CTAButtonV2";
+import { COLORS } from "@/constants/colors";
 
 type Feature = {
   title: string;
@@ -18,7 +21,7 @@ const FEATURES: Feature[] = [
     title: "Food & Dining",
     desc: "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
     active: true,
-    imageUrl: "/images/gearhead-section-images/accordion-1.png",
+    imageUrl: "/images/gearhead-section-images/foods.jpg",
     icon: (
       <Image
         src="/images/gearhead-section-images/food-icon.png"
@@ -57,7 +60,7 @@ const FEATURES: Feature[] = [
   {
     title: "Activities",
     desc: "Access a wide range of included activities designed for fun, exploration, and all energy levels.",
-    imageUrl: "/images/activities/mountain-biking.png",
+    imageUrl: "/images/gearhead-section-images/activities.png",
     icon: (
       <Image
         src="/images/gearhead-section-images/mountain-bike.png"
@@ -70,7 +73,7 @@ const FEATURES: Feature[] = [
   {
     title: "Amenities",
     desc: "Top-notch amenities in the resort make every moment feel effortless and comfortable.",
-    imageUrl: "/images/activities/custom-rc-track.png",
+    imageUrl: "/images/gearhead-section-images/amenities.png",
     icon: (
       <Image
         src="/images/gearhead-section-images/amenities-track.png"
@@ -96,7 +99,7 @@ const FEATURES: Feature[] = [
   {
     title: "Speakeasy",
     desc: "A VIP lounge offering premium cigars and top-shelf drinks in an elegant, private setting.",
-    imageUrl: "/images/activities/speakeasy.png",
+    imageUrl: "/images/gearhead-section-images/cigar-and-drinks.png",
 
     icon: (
       <Image
@@ -141,11 +144,15 @@ const DEFAULT_FEATURE_IMAGE_URL =
   "/images/gearhead-section-images/accordion-1.png";
 
 export default function GearheadExperience() {
-  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [isImageExpanded, setIsImageExpanded] = useState<boolean>(false);
   const router = useRouter();
+  const isMobile = useMobile();
 
   return (
-    <div className="pl-90 relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full">
+    <div
+      className={`${isMobile ? "" : "pl-90"} relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full`}
+    >
       {/* background via CSS class to avoid inline styles */}
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden />
 
@@ -157,85 +164,39 @@ export default function GearheadExperience() {
           <h1 className="text-2xl lg:text-4xl font-bold text-white mb-3">
             The Ultimate All-Inclusive Adventure Getaway
           </h1>
-          <p className="text-[11px] text-white/90 max-w-[520px] mt-3 mx-auto text-center translate-x-[15px]">
+          <p className="text-[11px] text-white/90 max-w-[520px] mt-3 mx-auto text-center md:translate-x-[15px]">
             Hit the trails, splash in the water, unwind by the fire, and do it
             all again tomorrow.
             <br />
-            AOAP is your go-to escape, whether it’s for a day or a weekend.
+            AOAP is your go to escape, whether it&apos;s for a day or a weekend.
           </p>
+          <div className="md:hidden">
+            <CTAButtonV2
+              text="Book Your Ultimate Experience"
+              variant="dark"
+              iconSrc="/images/svg/book-your-section-image/arrow_forward.svg"
+              className="mt-3 mobile-cta-orange-icon"
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  window.open(
+                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
+                    "_blank",
+                    "noopener,noreferrer"
+                  );
+                }
+              }}
+            />
+          </div>
         </div>
 
         {/* LEFT SHIFT PRESERVED */}
         <div className="flex flex-col lg:flex-row items-start relative overflow-visible gap-6 lg:gap-0">
           {/* Left column with higher z-index to overlap */}
           <div className="w-full lg:w-auto lg:shrink-0 flex relative z-30 lg:px-6 lg:translate-x-16">
-            <div className="w-full max-w-full lg:max-w-[380px] flex flex-col items-start">
-              {/* Mobile CTA Button - Only visible on mobile (no inline styles) */}
-              <button
-                type="button"
-                className="lg:hidden absolute top-[50%] -translate-y-1/2 -right-[66px] z-20 w-[130px] h-[130px] flex flex-col items-center justify-center cursor-pointer group overflow-visible"
-                aria-label="Book Your Ultimate Experience"
-                onClick={() => {
-                  window.open(
-                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                    "_blank",
-                    "noopener,noreferrer"
-                  );
-                }}
-              >
-                {/* Glow SVG - positioned with utilities */}
-                <div className="absolute pointer-events-none z-0 w-[180px] h-[180px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <Image
-                    src="/images/gearhead-section-images/glow.svg"
-                    alt="Glow effect"
-                    width={180}
-                    height={180}
-                    className="opacity-100 group-hover:opacity-0 transition-opacity duration-300"
-                    unoptimized
-                  />
-                </div>
-
-                {/* Orange circle background (no hover scale here) */}
-                <div className="absolute inset-0 z-10 flex items-center justify-center">
-                  <Image
-                    src="/images/svg/book-your-section-image/Ellipse-6307.svg"
-                    alt="Orange circle background"
-                    width={120}
-                    height={120}
-                    className="pointer-events-none transition-all duration-300 w-[120px] h-[120px]"
-                    unoptimized
-                  />
-
-                  {/* Color overlay on hover */}
-                  <div className="absolute rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[rgba(45,73,55,1)] w-[120px] h-[120px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
-                </div>
-
-                {/* White circle with arrow */}
-                <div className="relative z-20 flex items-center justify-center mt-1">
-                  <div className="relative w-[28px] h-[28px] flex items-center justify-center">
-                    <Image
-                      src="/images/svg/book-your-section-image/Ellipse-6304.svg"
-                      alt="White circle outline"
-                      width={28}
-                      height={28}
-                      className="absolute inset-0 w-full h-full pointer-events-none"
-                      unoptimized
-                    />
-                    <Image
-                      src="/images/svg/book-your-section-image/arrow_forward.svg"
-                      alt="Arrow forward"
-                      width={11}
-                      height={10}
-                      className="relative z-20 arrow-slide-animation"
-                      unoptimized
-                    />
-                  </div>
-                </div>
-              </button>
-
+            <div className="w-full max-w-full lg:max-w-[380px] flex flex-col md:items-start">
               {/* Feature Section Heading - aligned to left edge of the card */}
-              <h2 className="text-white text-[18px] font-semibold leading-tight mb-8 text-center lg:text-left lg:pl-3 ">
-                What’s Included During
+              <h2 className="text-white text-[18px] font-semibold leading-tight mb-8 text-center lg:text-left">
+                What&apos;s Included During
                 <br />
                 Your Stay:
               </h2>
@@ -248,42 +209,163 @@ export default function GearheadExperience() {
                   {FEATURES.map((f, i) => {
                     const isSelected = i === selectedIndex;
                     return (
-                      <button
-                        key={f.title}
-                        type="button"
-                        onClick={() => setSelectedIndex(i)}
-                        className={`group w-full flex items-center gap-2 py-1 px-2 rounded-lg transition-all focus:outline-none ${
-                          isSelected
-                            ? "bg-[#2D4937] text-white"
-                            : "hover:bg-[#2D4937] hover:text-white"
-                        }`}
-                      >
-                        <div
-                          className={`shrink-0 flex items-center ${
-                            isSelected
-                              ? "brightness-0 invert"
-                              : "text-gray-500 group-hover:brightness-0 group-hover:invert"
-                          }`}
-                        >
-                          {f.icon}
-                        </div>
-                        <div className="flex-1 text-left min-w-0">
-                          <span
-                            className={`font-semibold text-[9px]  ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
+                      <React.Fragment key={f.title}>
+                        {isMobile ? (
+                          <div
+                            className={`rounded-xl overflow-hidden transition-all duration-500 ease-in-out ${
+                              isSelected && isImageExpanded
+                                ? ""
+                                : isSelected
+                                  ? ""
+                                  : "bg-white"
+                            }`}
+                            style={
+                              isSelected && isImageExpanded
+                                ? { backgroundColor: COLORS.accentGreen }
+                                : {}
+                            }
                           >
-                            {f.title}
-                          </span>
-                          <span
-                            className={`text-[11px] ml-1 leading-[14px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (isSelected && isImageExpanded) {
+                                  // If clicking the same selected item and image is open, close it
+                                  setIsImageExpanded(false);
+                                  setSelectedIndex(null);
+                                } else {
+                                  // Select new item and open image
+                                  setSelectedIndex(i);
+                                  setIsImageExpanded(true);
+                                }
+                              }}
+                              className={`group w-full flex items-center gap-2 py-1 px-2 transition-all focus:outline-none ${
+                                isSelected && isImageExpanded
+                                  ? "text-white"
+                                  : isSelected
+                                    ? "text-white"
+                                    : "text-gray-700"
+                              }`}
+                              style={
+                                isSelected && isImageExpanded
+                                  ? {}
+                                  : isSelected
+                                    ? { backgroundColor: COLORS.accentGreen }
+                                    : {}
+                              }
+                            >
+                              <div
+                                className={`shrink-0 flex items-center ${
+                                  isSelected && isImageExpanded
+                                    ? "brightness-0 invert"
+                                    : isSelected
+                                      ? "brightness-0 invert"
+                                      : "text-gray-500"
+                                }`}
+                              >
+                                {f.icon}
+                              </div>
+                              <div className="flex-1 text-left min-w-0">
+                                <span
+                                  className={`font-semibold text-[9px] leading-[9px] ${
+                                    isSelected && isImageExpanded
+                                      ? "text-white"
+                                      : isSelected
+                                        ? "text-white"
+                                        : "text-gray-700"
+                                  }`}
+                                >
+                                  {f.title}
+                                </span>
+                                <span
+                                  className={`text-[11px] ml-1 leading-[14px] ${
+                                    isSelected && isImageExpanded
+                                      ? "text-white"
+                                      : isSelected
+                                        ? "text-white"
+                                        : "text-gray-600"
+                                  }`}
+                                >
+                                  {f.desc}
+                                </span>
+                              </div>
+                              <ChevronDown
+                                size={16}
+                                className={`shrink-0 transition-transform duration-300 ${
+                                  isSelected && isImageExpanded
+                                    ? "text-white rotate-180"
+                                    : isSelected
+                                      ? "text-white"
+                                      : "text-gray-400"
+                                }`}
+                              />
+                            </button>
+
+                            {/* Mobile Image Section - Appears directly below selected item with shared background */}
+                            {isSelected && (
+                              <div
+                                className={`transition-all duration-500 ease-in-out overflow-hidden ${
+                                  isImageExpanded
+                                    ? "max-h-[1000px] opacity-100"
+                                    : "max-h-0 opacity-0"
+                                }`}
+                              >
+                                <div className="px-2 pb-2">
+                                  <div className="relative rounded-lg overflow-hidden min-h-[300px] w-full">
+                                    <Image
+                                      src={
+                                        f.imageUrl || DEFAULT_FEATURE_IMAGE_URL
+                                      }
+                                      alt={f.title || "Feature image"}
+                                      fill
+                                      sizes="100vw"
+                                      className="object-cover object-center"
+                                      unoptimized
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedIndex(i);
+                            }}
+                            className={`group w-full flex items-center gap-2 py-1 px-2 rounded-lg transition-all focus:outline-none ${
+                              isSelected
+                                ? "bg-[#2D4937] text-white"
+                                : "hover:bg-[#2D4937] hover:text-white"
+                            }`}
                           >
-                            {f.desc}
-                          </span>
-                        </div>
-                        <ChevronRight
-                          size={16}
-                          className={`shrink-0 ${isSelected ? "text-white" : "text-gray-400 group-hover:text-white"}`}
-                        />
-                      </button>
+                            <div
+                              className={`shrink-0 flex items-center ${
+                                isSelected
+                                  ? "brightness-0 invert"
+                                  : "text-gray-500 group-hover:brightness-0 group-hover:invert"
+                              }`}
+                            >
+                              {f.icon}
+                            </div>
+                            <div className="flex-1 text-left min-w-0">
+                              <span
+                                className={`font-semibold text-[9px]  ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
+                              >
+                                {f.title}
+                              </span>
+                              <span
+                                className={`text-[11px] ml-1 leading-[14px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
+                              >
+                                {f.desc}
+                              </span>
+                            </div>
+                            <ChevronRight
+                              size={16}
+                              className={`shrink-0 ${isSelected ? "text-white" : "text-gray-400 group-hover:text-white"}`}
+                            />
+                          </button>
+                        )}
+                      </React.Fragment>
                     );
                   })}
                 </div>
@@ -360,10 +442,16 @@ export default function GearheadExperience() {
               <div className="relative rounded-xl overflow-hidden min-h-[600px] w-full z-10">
                 <Image
                   src={
-                    FEATURES[selectedIndex]?.imageUrl ||
-                    DEFAULT_FEATURE_IMAGE_URL
+                    selectedIndex !== null && FEATURES[selectedIndex]
+                      ? FEATURES[selectedIndex].imageUrl ||
+                        DEFAULT_FEATURE_IMAGE_URL
+                      : DEFAULT_FEATURE_IMAGE_URL
                   }
-                  alt={FEATURES[selectedIndex]?.title || "Feature image"}
+                  alt={
+                    selectedIndex !== null && FEATURES[selectedIndex]
+                      ? FEATURES[selectedIndex].title || "Feature image"
+                      : "Feature image"
+                  }
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 62vw, 868px"
                   className="object-cover object-center"
@@ -398,14 +486,7 @@ export default function GearheadExperience() {
 
               {/* Orange circle background */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <Image
-                  src="/images/svg/book-your-section-image/Ellipse-6307.svg"
-                  alt="Orange circle background"
-                  width={120}
-                  height={120}
-                  className="pointer-events-none transition-all duration-300 w-[120px] h-[120px]"
-                  unoptimized
-                />
+                <div className="pointer-events-none transition-all duration-300 w-[120px] h-[120px] rounded-full bg-brand-orange" />
 
                 {/* Color overlay on hover */}
                 <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[rgba(45,73,55,1)]" />
@@ -429,20 +510,22 @@ export default function GearheadExperience() {
                   <defs>
                     <path
                       id="circular-path-book"
-                      d="M 60, 10 A 50, 50 0 1, 1 59.9, 10"
+                      d="M 60, 10 A 50, 50 0 1, 1 60, 110 A 50, 50 0 1, 1 60, 10"
                       fill="none"
                     />
                   </defs>
                   <text
                     fill="white"
-                    fontSize="8"
+                    fontSize="7"
                     fontWeight="700"
-                    letterSpacing="0.8px"
+                    letterSpacing="0.15px"
                     fontFamily="Poppins, sans-serif"
                   >
-                    <textPath href="#circular-path-book" startOffset="5%">
-                      BOOK YOUR ULTIMATE EXPERIENCE• BOOK YOUR ULTIMATE
-                      EXPERIENCE•
+                    <textPath href="#circular-path-book" startOffset="0%">
+                      BOOK YOUR ULTIMATE EXPERIENCE • BOOK YOUR ULTIMATE
+                      EXPERIENCE • BOOK YOUR ULTIMATE EXPERIENCE • BOOK YOUR
+                      ULTIMATE EXPERIENCE • BOOK YOUR ULTIMATE EXPERIENCE • BOOK
+                      YOUR ULTIMATE EXPERIENCE •
                     </textPath>
                   </text>
                 </svg>
@@ -528,6 +611,16 @@ export default function GearheadExperience() {
           top: 50%;
           animation: rotate-circular-text 15s linear infinite;
           transform-origin: 60px 60px;
+        }
+
+        .mobile-cta-orange-icon button span[class*="iconWrapper"] {
+          background-color: #f5a039 !important;
+          border: none !important;
+        }
+
+        .mobile-cta-orange-icon button:hover span[class*="iconWrapper"] {
+          background-color: #f5a039 !important;
+          border: none !important;
         }
       `}</style>
     </div>
