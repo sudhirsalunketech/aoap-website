@@ -105,22 +105,22 @@ export default function AoapHomepageV2() {
 
           {/* Copy, positioned over the video */}
           <div
-            className={`absolute ${
+            className={`absolute pl-90 ${
               isMobile
                 ? "left-1/2 top-1/2 w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
-                : "left-6 pl-90 top-6 sm:left-10 sm:top-60 max-w-[580px]"
+                : "left-6 top-6 sm:left-10 sm:top-70 max-w-[580px]"
             } text-white z-10`}
           >
             <p
-              className={`${isMobile ? "text-lg" : "text-lg"} opacity-90 resort-pool pb-2`}
+              className={`${isMobile ? "text-sm" : "text-lg"} opacity-90 resort-pool pb-2`}
             >
               Adventure Awaits. All-Inclusive. All Fun.
             </p>
             <h1
-              className={`${isMobile ? "text-4xl leading-snug" : "text-2xl md:text-5xl"} font-bold`}
+              className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl lg:text-5xl leading-tight"} font-bold`}
             >
-              Stay 2 Nights, <br className="hidden md:block" />
-              Get <br className="block md:hidden" /> the{" "}
+              Stay 2 Nights, <br />
+              Get the{" "}
               <span className="relative inline-block px-1">
                 <Image
                   src="/icons/home-heading-bg.svg"
@@ -141,12 +141,14 @@ export default function AoapHomepageV2() {
               {"Limited-time offer, don't miss your chance to book."}
             </p>
             <CTAButtonV2
-              text="Book Now"
+              text={isMobile ? "Book Now" : "Book Now"}
               variant="white"
               iconSrc="/images/svg/car.svg"
               hoverAnimation={smokeAnimation}
               showAnimation={true}
-              className={`mt-3 ${homepageStyles.heroCtaButtonMobile}`}
+              className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
+                isMobile ? homepageStyles.heroCtaButtonMobile : ""
+              }`}
               onClick={() => {
                 if (typeof window !== "undefined") {
                   window.open(
