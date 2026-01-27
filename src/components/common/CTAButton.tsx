@@ -1,6 +1,7 @@
 import styles from "@/styles/scss/CTAButton.module.scss";
+import Lottie from "lottie-react";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 
 type CTAButtonProps = {
   text: string;
@@ -21,6 +22,8 @@ type CTAButtonProps = {
   type?: "button" | "submit" | "reset";
   form?: string;
   disabled?: boolean;
+  hoverAnimation?: Record<string, unknown>; // Lottie JSON data
+  showAnimation?: boolean;
 };
 
 export default function CTAButton({
@@ -42,7 +45,11 @@ export default function CTAButton({
   type = "button",
   form,
   disabled = false,
+  hoverAnimation,
+  showAnimation = false,
 }: CTAButtonProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
   const normalize = (color?: string) => (color || "").trim().toLowerCase();
 
   const resolveHoverColor = (baseColor?: string) => {
@@ -92,6 +99,8 @@ export default function CTAButton({
       form={form}
       disabled={disabled}
       onClick={onClick}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       className={`group ${styles.button} ${isMobile ? styles.mobile : ""} ${className}`}
       style={
         {
@@ -111,6 +120,21 @@ export default function CTAButton({
       }
     >
       <span aria-hidden="true" className={styles.hoverOverlay} />
+      {showAnimation && isHovered && hoverAnimation && (
+        <span className={styles.animationOverlay}>
+          <Lottie
+            animationData={hoverAnimation}
+            loop={true}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              mixBlendMode: "multiply",
+            }}
+          />
+        </span>
+      )}
+
       <span className={styles.contentWrapper}>
         {leftIconContent && (
           <span
