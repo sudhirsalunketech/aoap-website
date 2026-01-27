@@ -4,11 +4,11 @@ import React from "react";
 
 const familyCabinData: StayDetailData = {
   id: "family-cabins",
-  title: "Family Cabin",
-  subtitle: "All-Inclusive Family Getaway",
+  title: "Family Cabins",
+  subtitle: "Vacation With The Whole Crew",
   description: [
-    "Nowhere else delivers an all inclusive off-road resort experience built to thrill the whole family. At first light, the kids press up to the windows to watch the sun skim across five freshly groomed dirt tracks then, just minutes later (after fixing one helmet that somehow went on sideways), you're rolling out together and the first laughs and screams of the day fill the air.",
-    "This is your home base for shared adventure: a warm log-and-wood retreat designed for time together, with space to regroup between rides, meals, and activities. Before you arrive, our team customizes the plan around your family coordinating dining, guided excursions, and reserved Polaris UTV sessions so your days run smoothly from the moment you check in. Move at your own pace: ride freestyle across the property, take a coached racing clinic, explore the iconic &quot;Green Country&quot; terrain near Grand Lake, or cap the night with a guided glow-whip ride under Oklahoma stars. It's a trip built around freedom, adrenaline, and the kind of memories your family will talk about all year.",
+    "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",
+    // "This is your home base for shared adventure: a warm log-and-wood retreat designed for time together, with space to regroup between rides, meals, and activities. Before you arrive, our team customizes the plan around your family coordinating dining, guided excursions, and reserved Polaris UTV sessions so your days run smoothly from the moment you check in. Move at your own pace: ride freestyle across the property, take a coached racing clinic, explore the iconic &quot;Green Country&quot; terrain near Grand Lake, or cap the night with a guided glow-whip ride under Oklahoma stars. It's a trip built around freedom, adrenaline, and the kind of memories your family will talk about all year.",
   ],
   mediaItems: [
     {
@@ -40,7 +40,7 @@ const familyCabinData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "11:00",
-    occupancy: "Max 4",
+    occupancy: "Up to 6",
     bedType: "2 King",
   },
   amenities: [
@@ -219,7 +219,7 @@ const familyCabinData: StayDetailData = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Stays", href: "/stays" },
-    { label: "Family Cabin" },
+    { label: "Family Cabins" },
   ],
 };
 

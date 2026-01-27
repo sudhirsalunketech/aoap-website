@@ -28,10 +28,10 @@ const quickLinks: FooterLink[] = [
 
 const accommodations: FooterLink[] = [
   { label: "Luxury One Bedrooms", href: "/en/stays/luxury-one-bedrooms" },
-  { label: "Lakehouse Cabins", href: "/en/stays/lakehouse-cabin" },
+  { label: "Pond Cabins", href: "/en/stays/pond-cabin" },
   { label: "Family Cabins", href: "/en/stays/family-cabins" },
   { label: "Trackside Cabins", href: "/en/stays/trackside-cabin" },
-  { label: "Duplex One Bedrooms", href: "/en/stays/duplex-one-bedrooms" },
+  { label: "Standard One Bedrooms", href: "/en/stays/standard-one-bedrooms" },
 ];
 
 const resources: FooterLink[] = [

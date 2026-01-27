@@ -3,10 +3,10 @@ import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 
 const luxuryOneBedroomData: StayDetailData = {
   id: "luxury-one-bedrooms",
-  title: "Luxury One Bedrooms",
-  subtitle: "Cozy Comfort Meets Rustic Charm",
+  title: "Luxury One Bedroom",
+  subtitle: "Sleep in Comfort",
   description:
-    "Discover the perfect blend of relaxation and convenience in our Duplex Cabins. Ideal for families or groups, each unit offers a cozy retreat with all the essentials. Enjoy peaceful surroundings, comfortable accommodations, and a true home-away-from-home experience.",
+    "Experience the thrill of the track without sacrificing luxury. Our modern-rustic one-bedroom units offer easy access to every adventure while providing a peaceful, private sanctuary to recharge after a day of play.",
   mediaItems: [
     {
       src: "/images/cabin-images/cabin-image-4.png",
@@ -37,7 +37,7 @@ const luxuryOneBedroomData: StayDetailData = {
   info: {
     checkIn: "15:00",
     checkOut: "12:00",
-    occupancy: "Max 4",
+    occupancy: "Max 2",
     bedType: "King Size",
   },
   essentials: [
@@ -113,7 +113,7 @@ const luxuryOneBedroomData: StayDetailData = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Stays", href: "/stays" },
-    { label: "Luxury One Bedrooms" },
+    { label: "Luxury One Bedroom" },
   ],
 };
 
