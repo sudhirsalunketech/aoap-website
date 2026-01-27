@@ -145,6 +145,17 @@ export default function ExpertAdviceSection() {
         setApiError(true);
       });
   };
+  useEffect(() => {
+    if (success || apiError || contactError) {
+      const timer = setTimeout(() => {
+        setSuccess(false);
+        setApiError(false);
+        setContactError(false);
+      }, 4000); // 4 seconds
+
+      return () => clearTimeout(timer);
+    }
+  }, [success, apiError, contactError]);
 
   return (
     <section>
@@ -280,7 +291,18 @@ export default function ExpertAdviceSection() {
                       <input
                         {...field}
                         required
+                        pattern="[A-Za-z\s]+"
+                        title="Only letters and spaces allowed"
                         className="bg-transparent border-b border-white/80 outline-none w-[416px]"
+                        onInvalid={(e) =>
+                          e.currentTarget.setCustomValidity(
+                            "Name should contain letters only"
+                          )
+                        }
+                        onChange={(e) => {
+                          e.currentTarget.setCustomValidity("");
+                          field.onChange(e.target.value);
+                        }}
                       />
                     )}
                   />
@@ -298,6 +320,8 @@ export default function ExpertAdviceSection() {
                         {...field}
                         type="email"
                         placeholder="E-mail address"
+                        pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                        // title="Please enter a valid email address"
                         className="bg-transparent border-b border-white/50 outline-none w-[165px] placeholder-white/50"
                       />
                     )}
@@ -313,7 +337,8 @@ export default function ExpertAdviceSection() {
                         {...field}
                         type="tel"
                         placeholder="Phone number"
-                        title="Phone number must be in the format (888) 660-4620"
+                        pattern="\+1\d{10}"
+                        title="Phone number must be in the format +1(123) 654-0987"
                         className="bg-transparent border-b border-white/50 outline-none w-[163px] placeholder-white/50"
                       />
                     )}
@@ -406,6 +431,8 @@ export default function ExpertAdviceSection() {
                   isMobile={false}
                   bgColor="#FFFFFF"
                   textColor="#494745"
+                  hoverAnimation={smokeAnimation}
+                  showAnimation
                 />
 
                 <p

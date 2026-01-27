@@ -170,7 +170,7 @@ export default function DiscoverWaysToStay() {
           Discover Ways to Stay
         </h2>
 
-        {/* ================= MOBILE ACCORDION (SAME UI) ================= */}
+        {/* ================= MOBILE ACCORDION  ================= */}
         <div className="block md:hidden bg-[#F5F5ED] rounded-xl mx-3">
           {accommodations.map((acc, index) => {
             const isOpen = acc.id === selectedId;
@@ -278,7 +278,7 @@ export default function DiscoverWaysToStay() {
         </div>
 
         {/* DESKTOP VERSION */}
-        <div className="hidden md:grid grid-cols-1 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] items-center">
+        <div className="hidden md:grid grid-cols-1 pl-14 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] items-center">
           {/* LEFT COLUMN */}
           <div className="bg-[var(--surface-light)] rounded-3xl w-full relative overflow-visible self-center">
             <nav className="flex flex-col h-full relative">
@@ -301,7 +301,7 @@ export default function DiscoverWaysToStay() {
                       }`}
                     >
                       <span
-                        className={`pl-8 flex-1 text-md lg:text-lg text-center left-label py-6 font-semibold lg:pl-3 ${
+                        className={`pl-8 flex-1 text-md lg:text-lg text-left left-label py-6 font-semibold lg:pl-3 ${
                           isSelected ? "text-white" : "text-gray-800"
                         }`}
                       >

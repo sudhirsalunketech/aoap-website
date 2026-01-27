@@ -20,6 +20,20 @@
     font-size: 11px;
     padding: 3px 3px 3px 5px;
   }
+
+  /* ✅ Remove ring on hover */
+  &:hover {
+    .iconWrapper {
+      border-color: transparent;
+    }
+  }
+
+  /* ✅ Remove ring when disabled */
+  &:disabled {
+    .iconWrapper {
+      border: none;
+    }
+  }
 }
 
 .hoverOverlay {
@@ -34,6 +48,21 @@
   :global(.group:hover) & {
     transform: translateX(0);
   }
+}
+
+.animationOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1; // between hoverOverlay (0) and content (10)
+  border-radius: 9999px;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.4;
+  transform: scaleX(-1);
+
+  /* 👇 ADD THESE */
+  height: 100%;
+  width: 100%;
 }
 
 .contentWrapper {
@@ -78,6 +107,9 @@
   border-radius: 9999px;
   margin-left: auto;
   background-color: var(--cta-icon-bg, #ffffff);
+
+  /* ✅ IDLE ORANGE CIRCLE */
+  border: 1px solid #f5a039;
 
   &.mobile {
     width: 2.5rem;
