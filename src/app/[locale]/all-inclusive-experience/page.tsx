@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { useMobile } from "@/hooks/useMobile";
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import MobileSidebar from "@/components/MobileSidebar";
-import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
-import ActivitiesSidebar from "@/components/activities/ActivitiesSidebar";
 import ActivitiesSections from "@/components/activities/ActivitiesSections";
+import ActivitiesSidebar from "@/components/activities/ActivitiesSidebar";
+import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import MobileSidebar from "@/components/MobileSidebar";
+import { COLORS } from "@/constants/colors";
+import { useMobile } from "@/hooks/useMobile";
+import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -195,8 +196,7 @@ const Page = () => {
 
         <main className="flex-1 flex flex-col w-full max-w-full relative z-10">
           {/* HERO SECTION */}
-          <section className="relative w-full h-[300px] md:h-[450px] flex items-center justify-center">
-            {/* Hero background image */}
+          <section className="relative w-full h-[400px] md:h-[510px] flex items-center justify-center">
             <div className="absolute inset-0">
               <Image
                 src="/images/activities-header-bg.png"
@@ -224,9 +224,9 @@ const Page = () => {
               className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none"
             />
             <div className="relative text-center">
-              <h1 className="text-white text-3xl md:text-4xl font-semibold">
+              <h1 className="sm:pt-14 text-white text-3xl md:text-4xl font-semibold">
                 <span className="relative inline-block py-1">
-                  <span className="absolute left-0 top-0 bottom-0 right-0 bg-[url('/images/amenities/heading-bg.png')] bg-no-repeat bg-contain bg-left"></span>
+                  <span className="mt- absolute left-0 top-0 bottom-0 right-0 bg-[url('/images/amenities/heading-bg.png')] bg-no-repeat bg-contain bg-left"></span>
                   <span className="relative z-10 text-white pl-0 pr-4">
                     The All - Inclusive Experience
                   </span>
@@ -236,7 +236,7 @@ const Page = () => {
           </section>
           <section className="py-8 w-full flex flex-col gap-3 items-center text-center px-4 bg-background">
             <h2 className="text-foreground text-2xl">
-              <span className="text-[color:var(--brand-orange)]">
+              <span style={{ color: COLORS.brandOrange200 }}>
                 All-Inclusive
               </span>{" "}
               Adventures, Activities & Amenities{" "}
@@ -261,7 +261,9 @@ const Page = () => {
 
           <ActivitiesSections refsMap={refMap} />
         </section>
+      </div>
 
+      <div className="relative z-0">
         <ScenicFooterBlock />
       </div>
 

@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import ActivityCard from "@/components/amenities/ActivityCard";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import ActivityCard from "@/components/amenities/ActivityCard";
-import CTAButton from "../common/CTAButton";
+import React, { useState } from "react";
 import { activitiesSections } from "../../lib/constants/activitiesData";
+import CTAButton from "../common/CTAButton";
 
 interface ActivitiesSectionsProps {
   refsMap: Record<string, React.RefObject<HTMLDivElement | null>>;
@@ -27,7 +27,9 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
         ref={refsMap["all-inclusive-adventures"]}
         className="flex flex-col gap-3 md:gap-4"
       >
-        <h2 className="text-2xl font-bold">All-Inclusive Adventures</h2>
+        <h2 className="text-2xl font-bold font-[syne]">
+          All-Inclusive Adventures
+        </h2>
         <div className="rounded-2xl border border-[var(--brand-orange)] bg-[#FEFFF6] py-6 px-4">
           <div className="grid lg:grid-cols-[1.2fr_2fr] gap-6">
             <div className="lg:border-r border-gray-300 pr-4">
@@ -227,7 +229,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
             {section.id === "family" ? (
               /* Add-ons Section */
               <>
-                <h3 className="text-2xl font-bold uppercase">
+                <h3 className="text-2xl font-bold uppercase font-[syne]">
                   {section.title}
                 </h3>
                 <div
@@ -242,13 +244,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                   {/* Brown container with pattern */}
                   <div className="bg-[#fefff5] rounded-xl py-6">
                     {/* Contact Information */}
-                    <p className="text-center text-xs text-gray-600 mb-6">
+                    <p className="text-center text-xs text-black mb-6">
                       If you have any questions about pricing please call or
                       text{" "}
-                      <a
-                        href="tel:8886604620"
-                        className="text-[var(--brand-orange)] font-semibold"
-                      >
+                      <a href="tel:8886604620" className="text-black">
                         (888)-660-4620
                       </a>
                     </p>
@@ -257,7 +256,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     <div className="grid md:grid-cols-2 gap-8 mb-6  px-15 md:px-25 ">
                       {/* Onsite Column */}
                       <div>
-                        <h4 className="text-sm font-bold text-gray-700">
+                        <h4 className="text-sm font-bold text-black font-[syne]">
                           Onsite
                         </h4>
                         <div className="space-y-2 mt-2">
@@ -280,7 +279,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <span className="text-xs text-gray-600">
                                 {activity}
                               </span>
-                              <span className="text-xs font-bold text-gray-700">
+                              <span className="text-xs font-semibold text-black">
                                 $80
                               </span>
                             </div>
@@ -290,7 +289,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
 
                       {/* Offsite Column */}
                       <div>
-                        <h4 className="text-sm font-bold text-gray-700">
+                        <h4 className="text-sm font-bold text-black font-[syne]">
                           Offsite
                         </h4>
                         <div className="space-y-2 mt-2">
