@@ -21,14 +21,14 @@
     padding: 3px 3px 3px 5px;
   }
 
-  /* ✅ Remove ring on hover */
+  /* Remove ring on hover */
   &:hover {
     .iconWrapper {
       border-color: transparent;
     }
   }
 
-  /* ✅ Remove ring when disabled */
+  /* Remove ring when disabled */
   &:disabled {
     .iconWrapper {
       border: none;
@@ -60,7 +60,6 @@
   opacity: 0.4;
   transform: scaleX(-1);
 
-  /* 👇 ADD THESE */
   height: 100%;
   width: 100%;
 }
@@ -108,7 +107,7 @@
   margin-left: auto;
   background-color: var(--cta-icon-bg, #ffffff);
 
-  /* ✅ IDLE ORANGE CIRCLE */
+  /* IDLE ORANGE CIRCLE */
   border: 1px solid #f5a039;
 
   &.mobile {
