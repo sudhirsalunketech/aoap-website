@@ -39,66 +39,101 @@
 
 .noteBox {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
-  border: 1px solid rgba(244, 201, 155, 0.5);
+  border: 1px solid #f4c99b;
   border-radius: 1rem;
-  padding: 1.25rem;
-  width: calc(100% - 2rem);
+  padding: 0.75rem 1.5rem; /* Reduced vertical padding */
+  width: 100%;
+  max-width: 75%;
   margin: 1rem auto;
   box-sizing: border-box;
+  background-color: #fffcf7;
 
-  @media (min-width: 768px) {
-    align-items: center;
-    width: 100%;
-    max-width: 75% !important;
-    padding: 1rem 1.5rem;
-  }
-
-  @media (min-width: 1400px) {
-    max-width: 100% !important;
-    padding: 1.25rem 12.5%; /* Content centering on 1920px */
-    border-radius: 0;
-    margin-bottom: 1.2rem;
+  @media (max-width: 767px) {
+    align-items: flex-start;
+    padding: 1rem;
+    width: calc(100% - 2rem);
   }
 
   .text {
-    font-weight: 400; /* Regular body text */
     font-size: 0.875rem;
-    color: #333;
-    strong {
+    line-height: 1.4; /* Tighter line height to reduce vertical space */
+    color: #333333;
+
+    @media (max-width: 767px) {
       font-weight: 700;
-    } /* Bold label */
+      li {
+        font-weight: 700;
+      }
+    }
+
+    strong,
+    .strong {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.125rem; /* Minimal gap below title */
+    }
+  }
+
+  .decimalList {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    margin: 0;
+
+    li {
+      margin-bottom: 0.25rem; /* Reduced space between list items */
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 }
 
-.noteBoxStacked {
-  @extend .noteBox;
-  align-items: flex-start !important;
-
-  .icon {
-    margin-top: 0.2rem;
-  }
-}
-
-// Dining Hours centering fix (Mac & Tablet)
-.diningCardWrapper {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-top: -3.125rem;
+.diningCard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem; /* Reduced from 6 for a tighter feel */
+  padding: 1.5rem; /* Standardized padding */
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
 
   @media (min-width: 768px) {
-    position: absolute;
-    bottom: -6rem;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 0;
-    width: 37.5rem; // 600px
+    grid-template-columns: 1fr 1fr;
+    padding: 2rem 2.5rem; /* Horizontal breathing room on desktop */
+    gap: 2rem;
+    border-radius: 0; /* As per your code's specific desktop style */
+  }
+
+  .title {
+    font-family: "Syne", sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.2;
+    color: #494745;
+    margin-bottom: 0.5rem; /* Tight spacing to description */
+  }
+
+  .description {
+    color: #494745;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .hoursList {
+    margin-top: 0.5rem;
+
+    li {
+      margin-bottom: 0.25rem; /* Minimal gap between hours */
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 }
-
 .ctaWrapper {
   display: flex;
   justify-content: center;
