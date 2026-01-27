@@ -15,7 +15,15 @@ import FoodSectionData, {
 
 const FoodSection = () => {
   const isMobile = useMobile();
-
+  const onClick = () => {
+    if (typeof window !== "undefined") {
+      window.open(
+        "https://www.campspot.com/book/americas-outdoor-adventure-park",
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
+  };
   return (
     <>
       <HeroHeaderSectionV2
@@ -39,7 +47,7 @@ const FoodSection = () => {
 
       <section className="flex flex-col gap-4">
         <div
-          className={`${styles.grungeContainer} relative flex flex-col md:grid md:grid-cols-2 justify-between items-center min-h-96 py-12 px-6 md:px-20 mx-4 md:mx-16 my-8 md:my-16 rounded-xl md:rounded-none`}
+          className={`${styles.grungeContainer} relative flex flex-col md:grid md:grid-cols-2 justify-between items-center min-h-96 py-12 px-6 md:px-20 md:mx-4 md:mx-16 my-8 md:my-16 !md:rounded-xl `}
           style={{
             backgroundColor: COLORS.dARKMOSSGREEN,
             backgroundImage: `url('/images/svg/itineraries/lines.svg')`,
@@ -66,7 +74,7 @@ const FoodSection = () => {
                 key={index}
                 className="relative w-full min-h-[130px] rounded-[10px] border border-white/60 overflow-visible shadow-xl flex flex-col items-center justify-end pb-4 px-3"
               >
-                <div className="absolute -top-12 w-[110px] h-[110px]">
+                <div className="absolute left-0 md:left-1/6 -top-12 w-[110px] h-[110px]">
                   <div className="absolute w-[40px] h-[40px] -top-7 -right-7 opacity-100">
                     <Image
                       src="/images/marker-lines.png"
@@ -90,26 +98,23 @@ const FoodSection = () => {
           </div>
         </div>
 
-        {/* Note Box */}
-        <div
-          className="border border-[#F4C99B] rounded-2xl p-5 max-w-4xl mx-4 md:mx-auto mt-4 md:h-24"
-          style={{ backgroundColor: COLORS.creamWhite }}
-        >
+        {/* Note Area 1: Dining Information */}
+        <div className={styles.noteBox}>
           <div className="flex items-start gap-4">
             <Image
               src="/images/megaphone.gif"
-              alt="megaphone icon "
+              alt="megaphone icon"
               width={36}
               height={36}
-              className="flex-shrink-0"
+              className="flex-shrink-0 mt-1"
             />
-            <div>
-              <p className="font-semibold text-sm">Please Note:</p>
-              <h3 className="font-semibold text-sm leading-snug">
+            <div className={styles.text}>
+              <h3 className={styles.strong}>Please Note:</h3>
+              <p>
                 Due to State laws, Alcoholic Beverages (beer, wine, standard
                 cocktails) are not included in the all-inclusive package but
-                still available for purchase
-              </h3>
+                still available for purchase.
+              </p>
             </div>
           </div>
         </div>
@@ -132,33 +137,29 @@ const FoodSection = () => {
       </section>
 
       <section className="flex flex-col justify-center items-center py-12 md:py-20 mb-14 gap-10">
-        <div
-          className="border border-[#F4C99B] rounded-2xl p-5 max-w-5xl mx-4 md:mx-auto"
-          style={{ backgroundColor: COLORS.creamWhite }}
-        >
-          <div className="flex items-start gap-4">
-            <Image
-              src="/images/megaphone.gif"
-              alt="megaphone icon "
-              width={36}
-              height={36}
-              className="flex-shrink-0"
-            />
-            <div>
-              <p className="font-semibold text-sm">Please Note:</p>
-              <div className="font-semibold text-sm">
-                <ul className={`${styles.decimalList} space-y-2`}>
-                  <li>
-                    Dining hours may vary seasonally or during special events.
-                    Any changes will be communicated in advance.
-                  </li>
-                  <li>
-                    Our menus rotate on a 2 weeks basis. For updates, call us at
-                    (888) 660-4620.
-                  </li>
-                </ul>
-              </div>
-            </div>
+        {/* Note Area 2: Dining Information */}
+        <div className={styles.noteBox}>
+          <Image
+            src="/images/megaphone.gif"
+            alt="megaphone icon"
+            width={40}
+            height={40}
+            className="flex-shrink-0"
+          />
+          <div className={styles.text}>
+            <h3 className={styles.strong}>Please Note:</h3>
+            <ul className={styles.decimalList}>
+              <li>
+                Dining hours may vary seasonally or during special events. Any
+                changes will be communicated in advance to ensure you can plan
+                accordingly.
+              </li>
+              <li>
+                Our menus rotate on a 2 weeks basis. If you would like to know
+                our updated menu, please call us at{" "}
+                <strong>(888) 660-4620 .</strong>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -172,7 +173,7 @@ const FoodSection = () => {
               className="object-cover min-h-[400px] md:min-h-auto"
             />
           </div>
-          <div className="relative md:absolute md:-bottom-24 md:left-[30%] w-full md:w-[550px] mt-[-50px] md:mt-0 z-20 flex justify-center">
+          <div className="relative md:absolute md:-bottom-24 md:left-[30%] w-full md:w-[550px] mt-[-50px] md:mt-0 z-20 flex justify-center items-center">
             <div className="w-[90%] md:w-full">
               {" "}
               <div className="hidden md:block">
@@ -183,36 +184,39 @@ const FoodSection = () => {
                   height={100}
                 />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 justify-between items-center p-6 md:p-4 bg-white shadow-xl rounded-3xl md:rounded-none">
-                <div className="flex-1 text-center md:text-left">
-                  {" "}
-                  {/* Center text on mobile */}
-                  <h4 className="font-['Syne'] font-semibold text-[24px] leading-[30px] text-[#494745] mb-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 justify-between items-center p-6 md:px-12 md:py-8 bg-white shadow-xl rounded-3xl md:rounded-none">
+                {/* Left Side: Text Content */}
+                <div className="text-center md:text-left">
+                  <h4 className="font-['Syne'] font-semibold text-[24px] leading-tight text-[#494745] mb-2">
                     Dining Hours
                     <br className="hidden md:block" /> & Location
                   </h4>
-                  <p className="text-[#494745] font-['Poppins'] font-normal text-[14px]">
+                  <p className="text-[#494745] font-['Poppins'] font-normal text-[14px] leading-relaxed">
                     All meals are served at our main dining area.
                   </p>
                 </div>
-                <div className="flex-1 flex flex-col items-center md:items-start">
-                  {" "}
-                  {/* Center list on mobile */}
-                  <div className="inline-flex items-center gap-2 bg-[#FAF9F3] px-3 py-1.5 rounded-lg mb-4">
-                    <span className="text-lg">🕒</span>
+
+                {/* Right Side: Hours List */}
+                <div className="flex flex-col items-center md:items-start">
+                  <div className="inline-flex items-center gap-2 bg-[#FAF9F3] px-3 py-1.5 rounded-lg mb-3">
+                    <span className="text-base">🕒</span>
                     <span className="text-[10px] font-bold uppercase tracking-widest text-[#494745]">
                       Hours of Operation
                     </span>
                   </div>
-                  <ul className="space-y-2 text-[#494745] font-['Poppins'] text-[14px] text-left">
+
+                  <ul className="space-y-1 text-[#494745] font-['Poppins'] text-[14px] text-left">
                     <li className="flex gap-2">
-                      <span>• Breakfast: 7 AM - 10 AM</span>
+                      <span className="opacity-70">•</span>
+                      <span>Breakfast: 7 AM - 10 AM</span>
                     </li>
                     <li className="flex gap-2">
-                      <span>• Lunch: 12 PM - 3 PM</span>
+                      <span className="opacity-70">•</span>
+                      <span>Lunch: 12 PM - 3 PM</span>
                     </li>
                     <li className="flex gap-2">
-                      <span>• Dinner: 5 PM - 9 PM</span>
+                      <span className="opacity-70">•</span>
+                      <span>Dinner: 5 PM - 9 PM</span>
                     </li>
                   </ul>
                 </div>
@@ -245,8 +249,9 @@ const FoodSection = () => {
           </div>
           <CTAButton
             text={"Book My Experience"}
-            isMobile={false}
+            isMobile={isMobile}
             className="h-[48px] px-8"
+            onClick={onClick}
           />
         </div>
       </section>
