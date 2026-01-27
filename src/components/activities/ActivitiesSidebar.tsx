@@ -28,7 +28,7 @@ const ActivitiesSidebar: React.FC<ActivitiesSidebarProps> = ({
   onNavigate,
 }) => {
   return (
-    <aside className="relative w-full h-[450px] md:w-[240px] md:h-[450px] md:sticky md:top-0 bg-white overflow-hidden">
+    <aside className="relative w-full h-[450px] md:w-[240px] md:h-[450px] md:sticky md:top-10 bg-white overflow-hidden">
       {/* Background Image */}
       <Image
         src="/images/amenities/sidebar-bg.png"
