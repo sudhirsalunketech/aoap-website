@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useMobile } from "@/hooks/useMobile";
 
 let allSpotsOpen = false; // ✅ ONLY ADDITION
 
@@ -22,6 +23,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const [showAllSpots, setShowAllSpots] = useState(false);
+  const isMobile = useMobile();
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -134,7 +136,11 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
         <div style={{ position: "relative", width: 0, height: 0 }}>
           {/* ZOOM CIRCLE */}
           <div
-            className="w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16"
+            className={
+              isMobile
+                ? "w-16 h-16"
+                : "w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16"
+            }
             style={{
               position: "absolute",
               top: "-60px",

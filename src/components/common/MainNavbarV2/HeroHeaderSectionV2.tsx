@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { Syne } from "next/font/google";
+import Image from "next/image";
 import React from "react";
 import MainNavbarV2 from "./MainNavbarV2";
 
@@ -11,30 +11,12 @@ const syne = Syne({
 });
 
 type HeroHeaderSectionV2Props = {
-  /** Background image URL */
   bgImage: string;
-  /** Heading text displayed in the hero section */
   heading: string;
-  /** Optional children to render below the hero (e.g., white card content) */
   children?: React.ReactNode;
-  /** Additional CSS classes for the hero section */
   className?: string;
 };
 
-/**
- * HeroHeaderSectionV2 - Clean hero section component
- *
- * Works with MainNavbarV2 to provide a complete header experience.
- * Just handles the hero visuals: background image, heading, bottom border.
- *
- * Usage:
- * ```tsx
- * <MainNavbarV2 />
- * <HeroHeaderSectionV2 bgImage="/images/hero.png" heading="Page Title">
- *   <div>Optional content card below hero</div>
- * </HeroHeaderSectionV2>
- * ```
- */
 export default function HeroHeaderSectionV2({
   bgImage,
   heading,
@@ -44,11 +26,8 @@ export default function HeroHeaderSectionV2({
   return (
     <>
       <MainNavbarV2 />
-      {/* ========================================
-          HERO SECTION
-          ======================================== */}
       <section
-        className={`relative w-full min-h-[90vh] overflow-hidden -mt-[180px] ${className}`}
+        className={`relative w-full min-h-[80vh] md:min-h-[90vh] overflow-hidden -mt-[180px] ${className}`}
       >
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
@@ -62,20 +41,31 @@ export default function HeroHeaderSectionV2({
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/85" />
         </div>
 
-        {/* Hero Headline */}
-        <div className="absolute top-[45vh] left-1/2 -translate-x-1/2 z-20 text-center px-6">
-          <Image
-            src="/icons/home-heading-bg.svg"
-            alt="brush stroke"
-            width={330}
-            height={120}
-            className="absolute left-0 bottom-0 object-contain"
-          />
-          <span
-            className={`${syne.className} relative z-10 px-6 py-2 text-[24px] sm:text-[30px] md:text-[36px] text-white whitespace-nowrap`}
-          >
-            {heading}
-          </span>
+        {/* Hero Headline - Responsive Position and Sizing */}
+        <div className="absolute top-[55vh] md:top-[45vh] left-1/2 -translate-x-1/2 z-20 text-center px-6 w-full flex justify-center">
+          <div className="relative inline-block">
+            <Image
+              src="/icons/home-heading-bg.svg"
+              alt="brush stroke"
+              width={330}
+              height={120}
+              // Scaled down for mobile (260px) to match smaller text
+              className="
+  absolute 
+  left-1/2 -translate-x-1/2 
+  bottom-[-5px] md:top-1/2 
+  md:-translate-y-1/2
+  object-contain 
+  w-[260px] md:w-[330px] 
+  max-w-none
+"
+            />
+            <span
+              className={`${syne.className} relative z-10 block text-[20px] sm:text-[30px] md:text-[36px] text-white whitespace-normal md:whitespace-nowrap uppercase tracking-tight whitespace-break-spaces`}
+            >
+              {heading}
+            </span>
+          </div>
         </div>
 
         {/* Bottom Border */}
@@ -84,13 +74,10 @@ export default function HeroHeaderSectionV2({
           width={100}
           height={100}
           alt="border"
-          className="absolute bottom-0 left-0 w-full pointer-events-none select-none z-10"
+          className="absolute md:bottom-0 -bottom-1 left-0 w-full pointer-events-none select-none z-10"
         />
       </section>
 
-      {/* ========================================
-          CHILDREN (rendered below hero, overlapping)
-          ======================================== */}
       {children && (
         <div className="w-full flex justify-center relative z-20">
           {children}
