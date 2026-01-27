@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import CTAButton from "../common/CTAButton";
+import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 import ReadMoreLink from "../news-listing/ReadMoreLink";
 import { Dialog, DialogContent } from "./dialog";
 import { reviews, type Review } from "../../lib/constants/reviewsData";
@@ -10,10 +10,11 @@ import styles from "./styles/ReviewsSection.module.scss";
 import { useMobile } from "@/hooks/useMobile";
 
 export default function ReviewsSection() {
-  const isMobile = useMobile();
   const sectionRef = useRef<HTMLElement>(null);
   const centerRef = useRef<HTMLDivElement>(null);
   const parentColRef = useRef<HTMLDivElement>(null);
+  const isMobile = useMobile();
+  const [showAllMobileReviews, setShowAllMobileReviews] = useState(false);
 
   // FIX: Initialize with sticky properties so it's visible on refresh
   const [stickyStyle, setStickyStyle] = useState<React.CSSProperties>({
@@ -24,6 +25,12 @@ export default function ReviewsSection() {
 
   const leftColumnReviews = reviews.filter((_, i) => i % 2 === 0);
   const rightColumnReviews = reviews.filter((_, i) => i % 2 !== 0);
+
+  // For mobile view: combine all reviews and show only 2 initially
+  const allReviews = reviews;
+  const mobileReviewsToShow = showAllMobileReviews
+    ? allReviews
+    : allReviews.slice(0, 2);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -120,27 +127,48 @@ export default function ReviewsSection() {
           </div>
 
           <div className="w-full order-last md:contents">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:contents gap-y-12 gap-x-6">
-              <div className="flex flex-col gap-12 items-center md:order-1">
-                {leftColumnReviews.map((review) => (
-                  <div
-                    key={review.id}
-                    className={review.id === "3" ? "xl:translate-x-23" : ""}
-                  >
-                    <ReviewCard review={review} />
-                  </div>
-                ))}
-              </div>
+            {/* Mobile View - Single column with 2 cards initially */}
+            <div className="block min-[426px]:hidden flex flex-col gap-20 items-center">
+              {mobileReviewsToShow.map((review) => (
+                <div key={review.id} className="w-full">
+                  <ReviewCard review={review} />
+                </div>
+              ))}
+              {!showAllMobileReviews && allReviews.length > 2 && (
+                <div className="w-full flex justify-center -mt-12">
+                  <CTAButtonV2
+                    text="Load More Reviews"
+                    variant="orange"
+                    onClick={() => setShowAllMobileReviews(true)}
+                  />
+                </div>
+              )}
+            </div>
 
-              <div className="flex flex-col gap-12 items-center md:order-3">
-                {rightColumnReviews.map((review) => (
-                  <div
-                    key={review.id}
-                    className={review.id === "4" ? "xl:-translate-x-23" : ""}
-                  >
-                    <ReviewCard review={review} />
-                  </div>
-                ))}
+            {/* Desktop View - Two columns */}
+            <div className="hidden min-[426px]:contents">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:contents gap-y-12 gap-x-6">
+                <div className="flex flex-col gap-12 items-center md:order-1">
+                  {leftColumnReviews.map((review) => (
+                    <div
+                      key={review.id}
+                      className={review.id === "3" ? "xl:translate-x-23" : ""}
+                    >
+                      <ReviewCard review={review} />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-col gap-12 items-center md:order-3">
+                  {rightColumnReviews.map((review) => (
+                    <div
+                      key={review.id}
+                      className={review.id === "4" ? "xl:-translate-x-23" : ""}
+                    >
+                      <ReviewCard review={review} />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -155,6 +183,7 @@ function ReviewCard({ review }: { review: Review }) {
   const [needsTruncation, setNeedsTruncation] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const hiddenRef = useRef<HTMLDivElement>(null);
+  const isMobile = useMobile();
 
   const headline = review.headline || "";
   const fullText = review.placeholder || "";
@@ -220,75 +249,145 @@ function ReviewCard({ review }: { review: Review }) {
   };
 
   return (
-    <div
-      className={`${styles.reviewCardGroup} relative pt-28 w-full flex justify-center`}
-      style={{ maxWidth: "286px" }}
-    >
+    <>
+      {/* Mobile View - Side by side layout */}
       <div
-        className={`${styles.reviewCardBg} bg-brand-black transition-colors duration-300 rounded-[12px] pt-30 pb-6 px-4 lg:px-5 text-white w-full`}
+        className={`block min-[426px]:hidden ${styles.reviewCardGroup} relative w-full flex items-start gap-0`}
       >
-        {combinedText && (
-          <>
-            {/* Hidden element for measurement */}
-            <div
-              ref={hiddenRef}
-              className="text-xs md:text-sm font-medium text-white/75"
-              style={{
-                position: "absolute",
-                visibility: "hidden",
-                opacity: 0,
-                pointerEvents: "none",
-                top: 0,
-                left: "1.25rem",
-                width: "calc(100% - 2.5rem)",
-                maxWidth: "256px",
-                zIndex: -1,
-              }}
+        {/* White card with photo - Left side */}
+        <div className="relative z-10 flex-shrink-0">
+          <div className="mt-[-60px] bg-white pt-2 pb-4 px-2 rounded-md shadow-lg w-[100px]">
+            <Image
+              src={review.profileImage}
+              alt={review.name}
+              width={160}
+              height={115}
+              className="rounded-md relative object-cover w-full !h-[80px] object-top"
+              unoptimized
+            />
+            <h4
+              className="text-center md:text-2xl text-[#1F1F1F] pt-2"
+              style={{ fontFamily: "'Dancing Script', cursive" }}
             >
-              {combinedText}
-            </div>
-            {/* Visible content with conditional truncation */}
-            <div
-              ref={contentRef}
-              className={`text-xs md:text-sm mb-4 text-white/75 ${
-                needsTruncation ? "line-clamp-3 font-medium" : "font-medium"
-              }`}
-            >
-              <span className="font-medium">
-                {headline} {fullText}
-              </span>
-            </div>
-            {needsTruncation && (
+              {review.name}
+            </h4>
+          </div>
+        </div>
+
+        {/* Dark gray card with testimonial - Overlaps from right */}
+        <div
+          className={`${styles.reviewCardBg} bg-brand-black transition-colors duration-300 rounded-[12px] pt-4 pb-6 px-4 text-white flex-1 ml-[-48px] pl-[60px]`}
+        >
+          {combinedText && (
+            <>
+              {/* Hidden element for measurement */}
+              <div
+                ref={hiddenRef}
+                className="text-xs font-medium text-white/75"
+                style={{
+                  position: "absolute",
+                  visibility: "hidden",
+                  opacity: 0,
+                  pointerEvents: "none",
+                  top: 0,
+                  left: "1.25rem",
+                  width: "calc(100% - 2.5rem)",
+                  maxWidth: "256px",
+                  zIndex: -1,
+                }}
+              >
+                {combinedText}
+              </div>
+              {/* Visible content with conditional truncation */}
+              <div
+                ref={contentRef}
+                className={`text-xs mb-4 text-white/75 ${
+                  needsTruncation ? "line-clamp-3 font-medium" : "font-medium"
+                }`}
+              >
+                <span className="font-medium">
+                  {headline} {fullText}
+                </span>
+              </div>
               <ReadMoreLink
                 href="#"
                 onClick={handleReadMore}
                 label="READ FULL STORY"
                 className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
-                labelClassName="no-underline font-semibold"
+                labelClassName="no-underline"
               />
-            )}
-          </>
-        )}
+            </>
+          )}
+        </div>
       </div>
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] pointer-events-none">
-        <div className="bg-white pt-2 pb-4 px-2 rounded-md shadow-lg">
-          <Image
-            src={review.profileImage}
-            alt={review.name}
-            width={160}
-            height={115}
-            className="rounded-md relative object-cover w-full !h-[115px] object-top"
-            unoptimized
-          />
-          <h4
-            className="text-center text-2xl text-[#1F1F1F] pt-2"
-            style={{ fontFamily: "'Dancing Script', cursive" }}
-          >
-            {review.name}
-          </h4>
-          {/* <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 mt-1 bg-[#F7A840] text-white text-xs px-4 py-1 rounded-full w-fit whitespace-nowrap">
-            {review.date}
-          </span> */}
+
+      {/* Desktop View - Original layout */}
+      <div
+        className={`hidden min-[426px]:block ${styles.reviewCardGroup} relative pt-28 w-full flex justify-center`}
+        style={{ maxWidth: "286px" }}
+      >
+        <div
+          className={`${styles.reviewCardBg} bg-brand-black transition-colors duration-300 rounded-[12px] pt-30 pb-6 px-4 lg:px-5 text-white w-full`}
+        >
+          {combinedText && (
+            <>
+              {/* Hidden element for measurement */}
+              <div
+                ref={hiddenRef}
+                className="text-xs md:text-sm font-medium text-white/75"
+                style={{
+                  position: "absolute",
+                  visibility: "hidden",
+                  opacity: 0,
+                  pointerEvents: "none",
+                  top: 0,
+                  left: "1.25rem",
+                  width: "calc(100% - 2.5rem)",
+                  maxWidth: "256px",
+                  zIndex: -1,
+                }}
+              >
+                {combinedText}
+              </div>
+              {/* Visible content with conditional truncation */}
+              <div
+                ref={contentRef}
+                className={`text-xs md:text-sm mb-4 text-white/75 ${
+                  needsTruncation ? "line-clamp-3 font-medium" : "font-medium"
+                }`}
+              >
+                <span className="font-medium">
+                  {headline} {fullText}
+                </span>
+              </div>
+              <ReadMoreLink
+                href="#"
+                onClick={handleReadMore}
+                label="READ MORE"
+                className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
+                labelClassName="no-underline"
+                arrowWrapperClassName="hidden"
+              />
+            </>
+          )}
+        </div>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] pointer-events-none">
+          <div className="bg-white pt-2 pb-4 px-2 rounded-md shadow-lg">
+            <Image
+              src={review.profileImage}
+              alt={review.name}
+              width={160}
+              height={115}
+              className="rounded-md relative object-cover w-full !h-[115px] object-top"
+              unoptimized
+            />
+            <h4
+              className="text-center text-2xl text-[#1F1F1F] pt-2"
+              style={{ fontFamily: "'Dancing Script', cursive" }}
+            >
+              {review.name}
+            </h4>
+          </div>
         </div>
       </div>
 
@@ -337,6 +436,6 @@ function ReviewCard({ review }: { review: Review }) {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }
