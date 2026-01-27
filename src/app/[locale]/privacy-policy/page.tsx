@@ -14,14 +14,14 @@ export default function PrivacyPolicyPage() {
         description="Have questions about how your data is handled? We're here to be transparent. This Privacy Policy explains how we collect, use, and protect your personal information across our website and mobile app, including your rights under applicable privacy laws like the CCPA."
       />
 
-      <section className="relative z-20 flex justify-center px-4 sm:-mt-[10 px] pb-20">
-        <div className="w-full max-w-[920px] rounded-2xl bg-white px-9 am:py-12 sm:px-10 lg:px-14">
+      <section className="relative z-20 flex justify-center px-4 sm:-mt-[10px] pb-20">
+        <div className="w-full max-w-[920px] rounded-2xl bg-white px-9 sm:py-12 sm:px-10 lg:px-14">
           <h2 className="mb-6 text-center text-2xl md:text-3xl font-bold sm:text-[32px]">
             Your Privacy, Our Priority
           </h2>
 
           <p className="mb-2 mt-4 text-sm text-gray-500">
-            Effective Date: <strong>March 5 2025</strong>
+            Effective Date: <strong>March 5, 2025</strong>
           </p>
 
           <p className="mb-6 text-sm font-semibold text-gray-700">
@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
               <strong>E-Mail:</strong>{" "}
               <a
                 href="mailto:info@aoapark.com"
-                className="!text-blue-600 !underline underline-offset-2 font-normal cursor-pointe"
+                className="!text-blue-600 !underline underline-offset-2 font-normal cursor-pointer"
               >
                 info@aoapark.com
               </a>
@@ -125,7 +125,7 @@ export default function PrivacyPolicyPage() {
               <strong>Geolocation Data.</strong> Physical location or movements.
               For example, city, state, country, and ZIP code associated with
               your IP address or derived through Wi-Fi triangulation; and, with
-              permission in on your mobile device settings, precise geolocation
+              permission in your mobile device settings, precise geolocation
               information from GPS-based functionality on your mobile devices.
             </p>
 
@@ -161,7 +161,7 @@ export default function PrivacyPolicyPage() {
             <h3 className="pt-8 text-base font-bold">COOKIES POLICY.</h3>
 
             <p>
-              Currently, our website and mobile app uses cookies to provide you
+              Currently, our website and mobile app use cookies to provide you
               with the best experience possible.
             </p>
 

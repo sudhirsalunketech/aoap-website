@@ -63,10 +63,11 @@ export const AMENITY_FAQS: Record<string, FAQItem[]> = {
       answer:
         "Cabanas comfortably fit small families or groups. Reach out for specifics based on your party size.",
     },
+
     {
       question: "Are food and beverages available for cabana guests?",
       answer:
-        "Yes. You can bring whatever you want to the pool to drink or eat, and snacks are available at the pool house.",
+        "Yes. You can bring whatever you want to the pool to drink or eat. Snacks are available at the pool house.",
     },
     {
       question:

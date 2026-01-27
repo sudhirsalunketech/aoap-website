@@ -54,7 +54,7 @@ export default function AOAPHero() {
           }}
         />
         <div className="hidden sm:block absolute  left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins']">
-          <h1 className="whitespace-nowrap font-extrabold tracking-tight text-[#494745] text-[150px] leading-[0.88]">
+          <h1 className="whitespace-nowrap font-extrabold  font-syne tracking-tight text-[#494745] text-[150px] leading-[0.88]">
             This is <span>AO</span>
             <span className="text-[#F5A623]">A</span>
             <span>P</span>
@@ -421,9 +421,9 @@ export default function AOAPHero() {
         <Image
           src="/images/about-us-icons/bottom-green-grunge.png"
           alt="Bottom Border"
-          width={100}
+          width={1100} // match real width
           height={32}
-          className="w-full object-cover"
+          className="block w-full h-auto object-contain"
           priority
         />
       </div>
