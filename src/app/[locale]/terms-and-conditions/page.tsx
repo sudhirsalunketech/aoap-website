@@ -1,9 +1,8 @@
 "use client";
 
-import HeroHeader from "@/components/common/HeroHeader";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import { useState } from "react";
+import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 
 const TERMS_SECTIONS = [
   {
@@ -58,10 +57,10 @@ const TERMS_SECTIONS = [
 ];
 
 export default function TermsAndConditionsPage() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  // const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <main className="relative w-full min-h-screen bg-white overflow-hidden">
+    <main className="relative w-full min-h-screen bg-white overflow-hidden font-poppins text-gray-500">
       <HeroHeaderV2
         bgImage="/images/terms-and-condition-images/term-and-condition-bg.png"
         vectorText="Terms Of Use"
@@ -69,14 +68,14 @@ export default function TermsAndConditionsPage() {
         description="Please review these Terms & Conditions carefully before using our website or services. By accessing or continuing to use the site, you agree to be bound by these terms."
       />
 
-      <section className="mt-4 text-[13px] sm:text-[15px] text-gray-700 leading-[28px] text-justify sm:text-left">
+      <section className="mt-4 text-[13px] sm:text-[15px] leading-[28px] text-justify sm:text-left font-poppins">
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 sm:text-center ">
           <h2 className="text-[26px] sm:text-[34px] font-bold mb-5">
             Terms & Conditions
           </h2>
 
           {/* <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5"> */}
-          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
+          <p className="text-[9.5px] sm:text-[15px] leading-[28px] sm:text-left mb-5">
             PLEASE READ THESE TERMS AND CONDITIONS CAREFULLY BEFORE USING THIS
             SITE. THIS IS A BINDING LEGAL AGREEMENT. BY ACCESSING AND CONTINUING
             TO USE THE SITE, YOU AGREE TO EACH AND EVERY ONE OF THESE TERMS AND
@@ -84,7 +83,7 @@ export default function TermsAndConditionsPage() {
             AND EVERY ONE OF THESE TERMS AND CONDITIONS.
           </p>
 
-          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
+          <p className="text-[10.5px] sm:text-[15px] leading-[28px] sm:text-left mb-5">
             AOAP OPERATIONS LLC with its corporate headquarters at 42162 OK-127,
             Jay, OK 74346, United States of America, provide various websites
             and apps available to visitors located throughout the world. Our
@@ -92,24 +91,27 @@ export default function TermsAndConditionsPage() {
             subject to United States law.
           </p>
 
-          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
+          <p className="text-[10.5px] sm:text-[15px] leading-[28px] sm:text-left mb-5">
             The content and information displayed on the sites are AOAP
-            OPERATIONS LLC property and are collectively referred to as “AOAP
-            Info”. The downloading, reproduction, or re-transmission of AOAP
-            OPERATIONS LLC Information, other than for non-commercial individual
-            use, is strictly prohibited, except to the extent permitted with
-            prior written consent by AOAP OPERATIONS LLC or by travel agents for
-            business-only purposes in accordance with the Travel Agent section
-            below.
+            OPERATIONS LLC property and are collectively referred to as
+            &quot;AOAP Info&quot;. The downloading, reproduction, or
+            re-transmission of AOAP OPERATIONS LLC Information, other than for
+            non-commercial individual use, is strictly prohibited, except to the
+            extent permitted with prior written consent by AOAP OPERATIONS LLC
+            or by travel agents for business-only purposes in accordance with
+            the Travel Agent section below.
           </p>
 
           <div className="w-full h-[1px] bg-[#F5A623] my-10"></div>
 
-          <h3 className="text-left text-[14px] font-extrabold mb-4 text-black-700 ">
+          {/* <h3 className="text-left text-[14px] font-extrabold mb-4 text-black-700 ">
             Use of Site
-          </h3>
+          </h3> */}
+          <h2 className="text-left text-[18px] md:text-[18px] mb-4 font-extrabold text-black-700 font-poppins leading-[1.5] md:leading-[1.15]">
+            Use of Site{" "}
+          </h2>
 
-          <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5">
+          <p className="text-[10.5px] sm:text-[15px] leading-[28px] sm:text-left mb-5">
             The services of the sites are available only to individuals who can
             form legally binding contracts under applicable law, and thus, are
             not available to minors. By using the sites, you represent that you
@@ -117,68 +119,56 @@ export default function TermsAndConditionsPage() {
             legal obligations for any liability you may incur as a result of the
             use of the sites. You also warrant that you are legally authorized
             to make the travel reservations and purchases for either yourself or
-            for another person for whom you are authorized to act. The sites are
-            to be used by you for your personal use only. You agree that you
-            will not use the sites for chain letters, junk mail, spamming,
-            solicitations (commercial or non-commercial) or bulk communications
-            of any kind including but not limited to distribution lists to any
-            person who has not given specific permission to be included in such
-            a list. In addition, you agree not to create a hypertext link from
-            any web site controlled by you or otherwise, to the sites without
-            the express written permission of AOAP OPERATIONS LLC. You agree not
-            to pretend to be any other person or a representative of any entity,
-            whether actual or fictitious, including an employee or agent of AOAP
-            OPERATIONS LLC or any third party that provides services related to
-            the sites. &quot;Chat Area&quot; means any chat area, forum, message
-            board, or similar service offered in conjunction with the sites. If
-            You participate in a Chat Area, you agree that, in addition to
-            complying with the Terms and Conditions, you will not: defame,
-            abuse, harass, threaten, or make any discriminatory statements about
-            others; advocate illegal activity; use indecent, obscene or
-            discourteous language or images; or provide content that is not
-            related to the designated topic or theme of the Chat Area. You shall
-            remain solely responsible and liable for your use of the Chat Area.
-            AOAP OPERATIONS LLC reserves the right to remove or edit content
-            from any Chat Area at any time and for any reason, however, AOAP
-            OPERATIONS LLC has no duty to do so, and is not responsible for the
-            content or accuracy of any information in a Chat Area. We reserve
-            the right, at our discretion, to change and or modify portions of
-            these Terms and Conditions at any time without notice and, unless
-            otherwise indicated, such changes will become effective immediately
-            upon posting; therefore, please check these Terms and Conditions
-            periodically for changes. We will display the effective date of
-            these Terms and Conditions at the top of this page
+            for another person for whom you are authorized to act.
+          </p>
+          <p className="text-[10.5px] sm:text-[15px] leading-[28px] sm:text-left mb-5">
+            The sites are to be used by you for your personal use only. You
+            agree that you will not use the sites for chain letters, junk mail,
+            spamming, solicitations (commercial or non-commercial) or bulk
+            communications of any kind including but not limited to distribution
+            lists to any person who has not given specific permission to be
+            included in such a list. In addition, you agree not to create a
+            hypertext link from any web site controlled by you or otherwise, to
+            the sites without the express written permission of AOAP OPERATIONS
+            LLC. You agree not to pretend to be any other person or a
+            representative of any entity, whether actual or fictitious,
+            including an employee or agent of AOAP OPERATIONS LLC or any third
+            party that provides services related to the sites. &quot;
+          </p>
+          <p className="text-[10.5px] sm:text-[15px] leading-[28px] sm:text-left mb-5">
+            Chat Area&quot; means any chat area, forum, message board, or
+            similar service offered in conjunction with the sites. If You
+            participate in a Chat Area, you agree that, in addition to complying
+            with the Terms and Conditions, you will not: defame, abuse, harass,
+            threaten, or make any discriminatory statements about others;
+            advocate illegal activity; use indecent, obscene or discourteous
+            language or images; or provide content that is not related to the
+            designated topic or theme of the Chat Area. You shall remain solely
+            responsible and liable for your use of the Chat Area. AOAP
+            OPERATIONS LLC reserves the right to remove or edit content from any
+            Chat Area at any time and for any reason, however, AOAP OPERATIONS
+            LLC has no duty to do so, and is not responsible for the content or
+            accuracy of any information in a Chat Area.
+          </p>
+          <p className="text-[10.5px] sm:text-[15px] leading-[28px] sm:text-left mb-5">
+            We reserve the right, at our discretion, to change and or modify
+            portions of these Terms and Conditions at any time without notice
+            and, unless otherwise indicated, such changes will become effective
+            immediately upon posting; therefore, please check these Terms and
+            Conditions periodically for changes. We will display the effective
+            date of these Terms and Conditions at the top of this
           </p>
         </div>
       </section>
 
-      <section className="relative w-full bg-white py-10 sm:py-16">
-        <div className="mx-auto max-w-[1030px] px-4 space-y-6">
-          {TERMS_SECTIONS.map((item, index) => (
-            <div
-              key={index}
-              className="bg-[#FFF3E6] rounded-2xl px-4 sm:px-6 py-4 sm:py-5"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="flex w-full items-center justify-between text-left"
-              >
-                <h3 className="font-semibold text-[15px] sm:text-[16px] text-[#2d2d2d]">
-                  {item.title}
-                </h3>
-
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#F5A623] text-[#F5A623] text-lg leading-none">
-                  {openIndex === index ? "−" : "+"}
-                </span>
-              </button>
-
-              {openIndex === index && (
-                <section className="mt-4 text-[13px] sm:text-[14.5px] text-gray-700 leading-[28px]">
-                  {item.content}
-                </section>
-              )}
-            </div>
-          ))}
+      <section className="relative bg-white py-10 sm:py-16 font-poppins">
+        <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8">
+          <AccordionFAQ
+            items={TERMS_SECTIONS.map((section) => ({
+              question: section.title,
+              answer: section.content,
+            }))}
+          />
         </div>
       </section>
 
