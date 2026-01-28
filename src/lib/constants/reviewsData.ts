@@ -39,9 +39,9 @@ export const reviews: Review[] = [
     name: "Ken LeBlanc",
     date: "September 21",
     headline:
-      "Was honored to be the first VIP Guest at America&apos;s Outdoor Adventure Park. Had two of the greatest days racing, rock climbing and fishing as well as RC racing and eating",
+      "Was honored to be the first VIP Guest at America's Outdoor Adventure Park. Had two of the greatest days racing, rock climbing and fishing as well as RC racing and eating",
     placeholder:
-      "Jaxon Tanner and Garner didn&apost allow me to lift a finger (2 best concierge). I had a pond cabin to myself. They left me incredible goody bags and filled my cabin with food. Everyone at this place is incredible!! I can&apost wait to go again. They are literally putting tens of millions into this place and it shows!!! Best weekend vacation ever.",
+      "Jaxon Tanner and Garner didn't allow me to lift a finger (2 best concierge). I had a pond cabin to myself. They left me incredible goody bags and filled my cabin with food. Everyone at this place is incredible!! I can't wait to go again. They are literally putting tens of millions into this place and it shows!!! Best weekend vacation ever.",
     profileImage: "/images/review-4.png",
   },
 ];

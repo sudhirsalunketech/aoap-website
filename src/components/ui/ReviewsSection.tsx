@@ -301,7 +301,7 @@ function ReviewCard({ review }: { review: Review }) {
               {/* Visible content with conditional truncation */}
               <div
                 ref={contentRef}
-                className={`text-xs mb-4 text-white/75 ${
+                className={`text-xs mb-4 text-white ${
                   needsTruncation ? "line-clamp-3 font-medium" : "font-medium"
                 }`}
               >
@@ -312,7 +312,7 @@ function ReviewCard({ review }: { review: Review }) {
               <ReadMoreLink
                 href="#"
                 onClick={handleReadMore}
-                label="READ FULL STORY"
+                label="READ FULL REVIEW"
                 className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
                 labelClassName="no-underline"
               />
@@ -352,7 +352,7 @@ function ReviewCard({ review }: { review: Review }) {
               {/* Visible content with conditional truncation */}
               <div
                 ref={contentRef}
-                className={`text-xs md:text-sm mb-4 text-white/75 ${
+                className={`text-xs md:text-sm mb-4 text-white ${
                   needsTruncation ? "line-clamp-3 font-medium" : "font-medium"
                 }`}
               >
@@ -363,7 +363,7 @@ function ReviewCard({ review }: { review: Review }) {
               <ReadMoreLink
                 href="#"
                 onClick={handleReadMore}
-                label="READ MORE"
+                label="READ FULL REVIEW"
                 className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
                 labelClassName="no-underline"
                 arrowWrapperClassName="hidden"
