@@ -4,11 +4,11 @@ import React from "react";
 
 const tracksideCabinData: StayDetailData = {
   id: "trackside-cabin",
-  title: "Trackside Standard Cabin",
-  subtitle: "Steps From The Start Lines",
+  title: "Trackside Cabins",
+  subtitle: "Be in the Middle of the Action",
   description: [
-    "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort. Step outside, gear up, and roll straight onto the track before most resorts have finished brewing coffee.",
-    "Your stay is fully all-inclusive, blending immersive off-road adventure with curated resort luxury. Before you arrive, our pre-arrival team plans your entire experience around your preferences coordinating meals, guided trail rides, racing clinics, night rides, and reserved Polaris UTV time so every day flows effortlessly. From freestyle riding across the property to exploring the legendary &quot;Green Country&quot; terrain near Grand Lake, this cabin delivers an experience that's built around motion, freedom, and adrenaline without sacrificing ease or service.",
+    "Great for groups of couples or friend circles looking to stay close to the action. These cabins provide a comfortable, private retreat for four, perfectly situated so your whole group can get right into the action.",
+    // "Your stay is fully all-inclusive, blending immersive off-road adventure with curated resort luxury. Before you arrive, our pre-arrival team plans your entire experience around your preferences coordinating meals, guided trail rides, racing clinics, night rides, and reserved Polaris UTV time so every day flows effortlessly. From freestyle riding across the property to exploring the legendary &quot;Green Country&quot; terrain near Grand Lake, this cabin delivers an experience that's built around motion, freedom, and adrenaline without sacrificing ease or service.",
   ],
   mediaItems: [
     {
@@ -181,7 +181,7 @@ const tracksideCabinData: StayDetailData = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Stays", href: "/stays" },
-    { label: "Trackside Standard Cabin" },
+    { label: "Trackside Cabins" },
   ],
 };
 

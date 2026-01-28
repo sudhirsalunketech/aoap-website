@@ -4,11 +4,11 @@ import React from "react";
 
 const duplexCabinData: StayDetailData = {
   id: "duplex-cabins",
-  title: "Duplex Cabins",
-  subtitle: "All-Inclusive Adventure Getaway",
+  title: "Standard One Bedroom",
+  subtitle: "Adventure with Your Inner Circle",
   description: [
-    "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all inclusive stay. As morning light filters through the trees, the sound of warm-up laps sets the tone for the day. Coffee, a hot all you can eat breakfast, and within minutes you're geared up visor down, gloves tight, and launching your first jump in a Polaris RZR.",
-    "Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters. Dining, trails, tracks, and the seasonal pool complex are all within easy walking distance, making it effortless to move from ride time to relaxation and back again. Before you arrive, our pre-arrival team customizes your schedule coordinating Polaris reservations, guided clinics, trail excursions, and meals so your days stay simple and your throttle time stays high. Ride freestyle across the property, sharpen your skills on the track, explore the rolling terrain of Oklahoma's &quot;Green Country,&quot; or join a glow-whip night ride beneath a clear night sky. It's all included and always within reach.",
+    "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",
+    // "Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters. Dining, trails, tracks, and the seasonal pool complex are all within easy walking distance, making it effortless to move from ride time to relaxation and back again. Before you arrive, our pre-arrival team customizes your schedule coordinating Polaris reservations, guided clinics, trail excursions, and meals so your days stay simple and your throttle time stays high. Ride freestyle across the property, sharpen your skills on the track, explore the rolling terrain of Oklahoma's &quot;Green Country,&quot; or join a glow-whip night ride beneath a clear night sky. It's all included and always within reach.",
   ],
   mediaItems: [
     {
@@ -46,7 +46,7 @@ const duplexCabinData: StayDetailData = {
     checkIn: "15:00",
     checkOut: "11:00",
     occupancy: "Max 2",
-    bedType: "2 King",
+    bedType: "1 King",
   },
   amenities: [
     { icon: "/icons/bed.svg", text: "2 King-Sized Beds" },
@@ -184,7 +184,7 @@ const duplexCabinData: StayDetailData = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Stays", href: "/stays" },
-    { label: "Duplex Cabins" },
+    { label: "Standard One Bedroom" },
   ],
 };
 

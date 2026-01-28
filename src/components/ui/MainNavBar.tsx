@@ -86,9 +86,9 @@ export default function MainNavBar({
           },
 
           {
-            title: "Lakehouse Cabin",
+            title: "Pond Cabin",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
-            href: "/stays/lakehouse-cabin",
+            href: "/stays/pond-cabin",
           },
           {
             title: "Family Cabins",
@@ -101,9 +101,9 @@ export default function MainNavBar({
             href: "/stays/trackside-cabin",
           },
           {
-            title: "Duplex One Bedrooms",
+            title: "Standard One Bedrooms",
             image: "/images/dropdown-section-images/stay/duplex-cabin.png",
-            href: "/stays/duplex-one-bedrooms",
+            href: "/stays/standard-one-bedrooms",
           },
           // {
           //   title: "RV Site",

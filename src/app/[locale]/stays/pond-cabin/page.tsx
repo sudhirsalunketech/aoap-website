@@ -4,11 +4,11 @@ import React from "react";
 
 const lakeCabinData: StayDetailData = {
   id: "lakehouse-cabin",
-  title: "Lake Cabin",
-  subtitle: "Private Deck Over the Water",
+  title: "Pond Cabin",
+  subtitle: "The Ultimate Romantic Getaway",
   description: [
-    "Begin your day on a private deck overlooking the water as the sun rises across the lake, calm and still while just beyond, the curves and jumps of AOA Park's race tracks hint at the adrenaline ahead. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
-    "Your stay includes everything in a single price, with a pre-arrival team and personal concierge helping tailor each day around your family's preferences. Choose between freestyle trail and track riding, professionally guided racing clinics, scenic excursions through the rolling hills of Oklahoma's &quot;Green Country,&quot; or unforgettable night rides under the stars. With reserved Polaris UTV access, guided experiences, meals, and resort amenities handled for you, the Lake Cabin delivers adventure by day and serenity by night.",
+    "The perfect escape for couples seeking privacy and scenery. Enjoy your own personal pond and a spacious deck that offers both serene water views and exciting glimpses of the track. This modern-rustic retreat features a king-sized bed and a full kitchen, providing everything you need for an intimate, self-contained adventure.",
+    // "Your stay includes everything in a single price, with a pre-arrival team and personal concierge helping tailor each day around your family's preferences. Choose between freestyle trail and track riding, professionally guided racing clinics, scenic excursions through the rolling hills of Oklahoma's &quot;Green Country,&quot; or unforgettable night rides under the stars. With reserved Polaris UTV access, guided experiences, meals, and resort amenities handled for you, the Lake Cabin delivers adventure by day and serenity by night.",
   ],
   mediaItems: [
     {
@@ -203,7 +203,7 @@ const lakeCabinData: StayDetailData = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Stays", href: "/stays" },
-    { label: "Lake Cabin" },
+    { label: "Pond Cabin" },
   ],
 };
 

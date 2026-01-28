@@ -9,19 +9,8 @@ import smokeAnimation from "../../../../public/icons/smoke.json";
 export default function AOAPHero() {
   return (
     <>
-      <div className="hidden sm:block">
-        <HeroHeaderV2
-          bgImage="/images/contactus-page-images/about-back.png"
-          vectorText="About Us"
-          heading="Where Adventure Meets Unforgettable Experiences"
-          description="More than just a destination! We are a community built for thrill-seekers, nature lovers, and families looking for the perfect outdoor escape. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
-          bookingCTAText="Book My Experience"
-          bookingCTALink="https://www.campspot.com/book/americas-outdoor-adventure-park"
-        />
-      </div>
-
-      {/* MOBILE HEADER */}
-      <div className="sm:hidden ">
+      {/* MOBILE HEADER+DESKTOP HEADER */}
+      <div>
         <HeroHeaderV2
           bgImage="/images/about-us-icons/about-page-bg.png"
           vectorText="About Us"

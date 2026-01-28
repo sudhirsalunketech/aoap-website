@@ -1,5 +1,5 @@
 "use client";
-
+import { COLORS } from "@/constants/colors";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
@@ -19,9 +19,9 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 
 import HeroHeadderSection from "@/components/common/HeroHeadderSection";
+import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import styles from "./itineraries.module.scss";
-import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 
 // Category tab types
 type CategoryType = "thrill-seekers" | "family" | "couples";
@@ -198,14 +198,14 @@ export default function ItinerariesPage() {
                 {activeItinerary?.title}
               </h2>
               <div className={styles.itineraryActions}>
-                <button type="button" className={styles.itineraryActionBtn}>
+                {/* <button type="button" className={styles.itineraryActionBtn}>
                   <img
                     src="/icons/whatsapp.svg"
                     alt="WhatsApp"
                     className={styles.itineraryActionIcon}
                   />
                   <span>Send Itinerary</span>
-                </button>
+                </button> */}
                 <button type="button" className={styles.itineraryActionBtn}>
                   <img
                     src="/icons/download.svg"
@@ -214,14 +214,14 @@ export default function ItinerariesPage() {
                   />
                   <span>Download Itinerary</span>
                 </button>
-                <button type="button" className={styles.itineraryActionBtn}>
+                {/* <button type="button" className={styles.itineraryActionBtn}>
                   <img
                     src="/icons/email.svg"
                     alt="Email"
                     className={styles.itineraryActionIcon}
                   />
                   <span>Email Itinerary</span>
-                </button>
+                </button> */}
                 <button type="button" className={styles.itineraryActionBtn}>
                   <img
                     src="/icons/headphone.svg"
@@ -274,48 +274,58 @@ export default function ItinerariesPage() {
                   <div className={styles.headerTxt}>{day.header}</div>
 
                   <div className={styles.dayDetailsWrapper}>
-                    {/* LEFT – TIME */}
-                    <div className={styles.timeWrapper}>
-                      {day.times.map((time: string, idx: number) => (
-                        <div key={idx} className={styles.timeContainer}>
-                          <span
-                            className={`${styles.timeIcon} material-symbols-outlined`}
-                          >
-                            schedule
-                          </span>
-                          <span className={styles.timeText}>{time}</span>
-                          <hr className={styles.divider} />
-                        </div>
-                      ))}
-                    </div>
+                    {/* COMBINED LEFT & MIDDLE: One loop to keep rows aligned */}
+                    <div
+                      className={styles.detailsText}
+                      style={{ gridColumn: "span 2" }}
+                    >
+                      <div className="w-full">
+                        {day.descriptions.map((desc, idx) => {
+                          // 1. Don't display empty time slots
+                          if (!day.times[idx] || day.times[idx].trim() === "")
+                            return null;
 
-                    {/* MIDDLE – TEXT */}
-                    <div className={styles.detailsText}>
-                      {day.descriptions.map((desc, idx) => (
-                        <div key={idx}>
-                          <p
-                            className={`${styles.infoText} ${styles.sidePadding}`}
-                          >
-                            {desc.text}
-                          </p>
-
-                          {desc.list && (
-                            <ul
-                              className={`${styles.activityList} ${styles.commonList} ${styles.sidePadding}`}
+                          return (
+                            <div
+                              key={idx}
+                              className="flex items-stretch w-full border-b border-gray-400 last:border-0"
                             >
-                              {desc.list.map((activity: string, i: number) => (
-                                <li key={i}>{activity}</li>
-                              ))}
-                            </ul>
-                          )}
+                              {/* TIME COLUMN: Fixed width to prevent the 'staggered' look in image_2f9d1f.png */}
+                              <div className="bg-[#FFF5EA] w-[180px] min-w-[180px] p-6 flex flex-col justify-start items-start">
+                                <div className="flex items-center gap-2">
+                                  <span className="material-symbols-outlined text-[#E48109] text-xl">
+                                    schedule
+                                  </span>
+                                  <span className="text-xs font-semibold whitespace-nowrap text-[#494745]">
+                                    {day.times[idx]}
+                                  </span>
+                                </div>
+                              </div>
 
-                          <hr className={styles.divider} />
-                        </div>
-                      ))}
+                              {/* TEXT COLUMN */}
+                              <div className="flex-1 py-6 px-8 flex flex-col justify-start bg-white">
+                                <p className="text-[#494745] font-poppins leading-relaxed m-0">
+                                  {desc.text}
+                                </p>
+
+                                {desc.list && (
+                                  <ul className="list-disc pl-5 mt-4 font-semibold text-[#494745] space-y-2">
+                                    {desc.list.map(
+                                      (activity: string, i: number) => (
+                                        <li key={i}>{activity}</li>
+                                      )
+                                    )}
+                                  </ul>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
 
-                    {/* RIGHT – IMAGES */}
-                    <div className={`${styles.activityImageWrapper}`}>
+                    {/* RIGHT – IMAGES (Remains on the right) */}
+                    <div className={styles.activityImageWrapper}>
                       <img
                         src="/images/itineraries/itinerary-1.png"
                         alt="Activity"

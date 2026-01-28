@@ -21,134 +21,154 @@ type AccommodationType = {
 
 const accommodations: AccommodationType[] = [
   {
-    id: "camping",
-    name: "Luxury One Bedroom",
-    subtitle: "Under the Stars",
-    title: "Luxury One Bedroom",
-    guests: "2 to 6",
-    description:
-      "Experience the great outdoors with our scenic camping sites. Whether you prefer tent camping or need space for your camper, our sites offer beautiful views and easy access to trails and activities.",
-    image: "/images/luxury-one-bedroom.png",
-    href: "/stays/luxury-one-bedrooms",
-    amenities: [
-      {
-        icon: "/icons/private-bathroom.svg",
-        label: "SHARED BATHROOM",
-      },
-      {
-        icon: "/icons/bed.svg",
-        label: "BUNK BEDS",
-      },
-      {
-        icon: "/icons/bed.svg",
-        label: "2 King-Sized Beds",
-      },
-    ],
-  },
-  {
     id: "bunkhouse",
     name: "Family Cabins",
-    subtitle: "All-Inclusive Family Getaway",
+    subtitle: "Vacation With The Whole Crew",
     title: "Family Cabins",
-    guests: "Up to 4 guests",
+    guests: "Up to 6 guests",
     description:
-      "Nowhere else delivers an all inclusive off-road resort experience built to thrill the whole family. At first light, the kids press up to the windows to watch the sun skim across five freshly groomed dirt tracks then, just minutes later (after fixing one helmet that somehow went on sideways), you're rolling out together and the first laughs and screams of the day fill the air.",
+      "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",
     image: "/images/stays/family-cabin-1.jpg",
     href: "/stays/family-cabins",
     amenities: [
       {
         icon: "/icons/bed.svg",
-        label: "2 King-Sized Beds",
+        label: "2 Bedrooms",
       },
       {
-        icon: "/icons/air-conditioning.svg",
-        label: "Air Conditioning",
+        icon: "/icons/bed.svg",
+        label: "Sleeper Sofa",
       },
       {
-        icon: "/icons/private-bathroom.svg",
-        label: "Private Bathroom",
+        icon: "/images/svg/fridge.svg",
+        label: "Full Fridge",
+      },
+      {
+        icon: "/icons/monitor.svg",
+        label: "TV/Wi-Fi",
       },
     ],
   },
   {
-    id: "Private Deck Over the Water",
-    name: "Lake Cabin",
-    subtitle: "Private Deck Over the Water",
-    title: "Lake Cabin",
-    guests: "Maximum 2 guests",
+    id: "camping",
+    name: "Luxury One Bedroom",
+    subtitle: "Sleep in Comfort",
+    title: "Luxury One Bedroom",
+    guests: "Maximun 2 guests",
     description:
-      "Begin your day on a private deck overlooking the water as the sun rises across the lake, calm and still while just beyond, the curves and jumps of AOA Park's race tracks hint at the adrenaline ahead. This lakeside cabin offers a rare balance: a peaceful, secluded retreat paired with one of the most immersive all-inclusive off-road experiences in the country.",
-    image: "/images/lakehouse-cabin.png",
-    href: "/stays/lakehouse-cabin",
+      "Experience the thrill of the track without sacrificing luxury. Our modern-rustic one-bedroom units offer easy access to every adventure while providing a peaceful, private sanctuary to recharge after a day of play.",
+    image: "/images/luxury-one-bedroom.png",
+    href: "/stays/luxury-one-bedrooms",
     amenities: [
       {
         icon: "/icons/bed.svg",
-        label: "1 King-Sized Bed",
+        label: "King Size Bed",
       },
       {
-        icon: "/icons/air-conditioning.svg",
-        label: "Air Conditioning",
+        icon: "/images/svg/fridge.svg",
+        label: "Full sized fridge",
       },
       {
-        icon: "/images/svg/kitchen.svg",
-        label: "Kitchen",
+        icon: "/icons/monitor.svg",
+        label: "TV/Wifi",
+      },
+      {
+        icon: "/icons/private-bathroom.svg",
+        label: "Full Bathroom",
       },
     ],
   },
   {
     id: "rv",
-    name: "Trackside Standard Cabin",
-    subtitle: "Steps From The Start Lines",
-    title: "Trackside Standard Cabin",
+    name: "Trackside Cabins",
+    subtitle: "Be in the Middle of the Action",
+    title: "Trackside Cabins",
     guests: "Up to 4 guests",
     description:
-      "Wake up to the sound of engines and the first light brushing across five freshly groomed dirt race tracks just steps from your door. This is the only cabin at AOA Park located trackside, designed for guests who want to maximize ride time without giving up comfort. Step outside, gear up, and roll straight onto the track before most resorts have finished brewing coffee.",
+      " Great for groups of couples or friend circles looking to stay close to the action. These cabins provide a comfortable, private retreat for four, perfectly situated so your whole group can get right into the action.",
     image: "/images/stays/track-cabin-1.png",
     href: "/stays/trackside-cabin",
     amenities: [
       {
         icon: "/icons/bed.svg",
-        label: "2 King-Sized Beds",
+        label: "2 King Beds",
       },
       {
-        icon: "/icons/air-conditioning.svg",
-        label: "Air Conditioning",
+        icon: "/images/svg/fridge.svg",
+        label: "Full Fridge",
+      },
+      {
+        icon: "/icons/location-pin.svg",
+        label: "Pool Access",
       },
       {
         icon: "/icons/private-bathroom.svg",
-        label: "Private Bathroom",
+        label: "Full Bathroom",
       },
     ],
   },
   {
     id: "duplex-one-bedrooms",
-    name: "Duplex One Bedrooms",
-    subtitle: "All-Inclusive Adventure Getaway",
-    title: "Duplex One Bedrooms",
+    name: "Standard One Bedroom",
+    subtitle: " Adventure with Your Inner Circle",
+    title: "Standard One Bedroom",
     guests: "Maximum 2 guests",
     description:
-      "Everything you need for an unforgettable off-road getaway, wrapped into one smart, all inclusive stay. As morning light filters through the trees, the sound of warm up laps sets the tone for the day. Coffee, a hot all you can eat breakfast, and within minutes you're geared up visor down, gloves tight, and launching your first jump in a Polaris RZR.",
+      "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",
     image: "/images/stays/duplex-one-bedroom-1.jpg",
-    href: "/stays/duplex-one-bedrooms",
+    href: "/stays/standard-one-bedrooms",
     amenities: [
       {
         icon: "/icons/bed.svg",
-        label: "2 King-Sized Beds",
+        label: "King Size Bed",
       },
       {
         icon: "/icons/private-bathroom.svg",
-        label: "Private Bathroom",
+        label: "Full Bathroom",
       },
       {
         icon: "/images/svg/fridge.svg",
         label: "Mini Fridge",
+      },
+      {
+        icon: "/icons/monitor.svg",
+        label: "TV/Wi-Fi",
+      },
+    ],
+  },
+  {
+    id: "Private Deck Over the Water",
+    name: "Pond Cabin",
+    subtitle: "The Ultimate Romantic Getaway",
+    title: "Pond Cabin",
+    guests: "Maximum 2 guests",
+    description:
+      "The perfect escape for couples seeking privacy and scenery. Enjoy your own personal pond and a spacious deck that offers both serene water views and exciting glimpses of the track. This modern-rustic retreat features a king-sized bed and a full kitchen, providing everything you need for an intimate, self-contained adventure.",
+    image: "/images/lakehouse-cabin.png",
+    href: "/stays/pond-cabin",
+    amenities: [
+      {
+        icon: "/icons/bed.svg",
+        label: "King Size Bed",
+      },
+      {
+        icon: "/icons/location-pin.svg",
+        label: "Personal Pond",
+      },
+      {
+        icon: "/images/svg/kitchen.svg",
+        label: "Full Kitchen",
+      },
+      {
+        icon: "/icons/private-bathroom.svg",
+        label: "Full Bathroom",
       },
     ],
   },
 ];
 
 export default function DiscoverWaysToStay() {
-  const [selectedId, setSelectedId] = useState("camping");
+  const [selectedId, setSelectedId] = useState("bunkhouse");
 
   const selected =
     accommodations.find((acc) => acc.id === selectedId) || accommodations[0];
@@ -231,7 +251,7 @@ export default function DiscoverWaysToStay() {
                         {acc.description}
                       </p>
 
-                      <div className="grid grid-cols-3 pt-3">
+                      <div className="grid grid-cols-4 pt-3 gap-2">
                         {acc.amenities.map((a, i) => (
                           <div
                             key={i}
@@ -365,7 +385,7 @@ export default function DiscoverWaysToStay() {
               {selected.description}
             </p>
 
-            <div className="grid grid-cols-3 items-center md:gap-3">
+            <div className="grid grid-cols-4 items-center md:gap-3">
               {selected.amenities.map((amenity, index) => (
                 <div
                   key={index}
