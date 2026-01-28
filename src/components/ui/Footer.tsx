@@ -56,12 +56,11 @@ export default function Footer() {
       style={{ background: COLORS.brandBlack }}
     >
       {/* Social + Contact row */}
-      <div className="mx-auto w-full  lg:px-10 py-4 pl-12 flex justify-between">
+      <div className="mx-auto w-full  lg:px-10 py-4 flex justify-between">
         {isMobile ? (
-          /* Mobile Layout: Stacked and centered */
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center justify-center text-center gap-4 w-full mx-auto">
             {/* Social icons */}
-            <div className="flex items-left justify-center gap-10">
+            <div className="flex justify-between w-full px-8 mx-auto">
               <a
                 href="https://www.facebook.com/americasoutdooradventurepark/"
                 target="_blank"
@@ -72,10 +71,11 @@ export default function Footer() {
                 <Image
                   src="/images/svg/social-facebook.svg"
                   alt="Facebook"
-                  width={400}
-                  height={400}
+                  width={40}
+                  height={40}
                 />
               </a>
+
               <a
                 href="https://www.linkedin.com/company/americas-outdoor-adventure-park"
                 target="_blank"
@@ -86,10 +86,11 @@ export default function Footer() {
                 <Image
                   src="/images/svg/social-linkedin.svg"
                   alt="LinkedIn"
-                  width={400}
-                  height={400}
+                  width={40}
+                  height={40}
                 />
               </a>
+
               <a
                 href="https://www.instagram.com/americasoutdooradventurepark/"
                 target="_blank"
@@ -100,10 +101,11 @@ export default function Footer() {
                 <Image
                   src="/images/svg/social-instagram.svg"
                   alt="Instagram"
-                  width={400}
-                  height={400}
+                  width={40}
+                  height={40}
                 />
               </a>
+
               <a
                 href="https://www.youtube.com/channel/UCyAVBQovExQg6ygS6r03MUA"
                 target="_blank"
@@ -114,32 +116,81 @@ export default function Footer() {
                 <Image
                   src="/images/svg/social-youtube.svg"
                   alt="YouTube"
-                  width={400}
-                  height={400}
+                  width={40}
+                  height={40}
                 />
               </a>
             </div>
 
-            {/* Email */}
-            <div className="flex items-center mt-6 gap-3">
-              <Mail className="w-[20px] h-[20px]" />
-              <a
-                href={getEmailHref()}
-                className="text-base leading-tight opacity-90 hover:underline"
-              >
-                {CONTACT_INFO.email}
-              </a>
+            <div className="mx-auto w-full px-6 lg:px-10 py-2">
+              <div className="h-px w-full bg-[#585652]" />
             </div>
 
-            {/* Phone */}
-            <div className="flex items-center gap-3">
-              <Phone className="w-[20px] h-[20px]" />
-              <a
-                href={getPhoneHref()}
-                className="text-base leading-tight opacity-90 hover:underline"
-              >
-                {CONTACT_INFO.phone.display}
-              </a>
+            {/* Contact info */}
+            <div className="flex flex-col items-center mt-2">
+              <div className="flex flex-col items-start gap-3">
+                {/* Phone */}
+                <div className="flex items-center gap-3">
+                  <div className="w-5 flex justify-center">
+                    <Image
+                      src="/icons/path-11.svg"
+                      alt="Phone"
+                      width={16}
+                      height={16}
+                    />
+                  </div>
+
+                  <a
+                    href={getPhoneHref()}
+                    className="text-sm opacity-90 hover:underline"
+                  >
+                    {CONTACT_INFO.phone.display}
+                  </a>
+                </div>
+
+                {/* Email */}
+                <div className="flex items-center gap-3">
+                  <div className="w-5 flex justify-center">
+                    <Image
+                      src="/icons/email-2.svg"
+                      alt="Email"
+                      width={16}
+                      height={16}
+                    />
+                  </div>
+
+                  <a
+                    href={getEmailHref()}
+                    className="text-sm opacity-90 hover:underline"
+                  >
+                    {CONTACT_INFO.email}
+                  </a>
+                </div>
+
+                {/* Address */}
+                <div className="flex items-start gap-3">
+                  <div className="w-5 flex justify-center">
+                    <Image
+                      src="/icons/location-pin.svg"
+                      alt="Location"
+                      width={15}
+                      height={15}
+                    />
+                  </div>
+
+                  <a
+                    href={`https://maps.google.com/?q=${encodeURIComponent(
+                      CONTACT_INFO.address.full
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm leading-tight opacity-90 hover:underline"
+                  >
+                    <div>{CONTACT_INFO.address.line1}</div>
+                    <div>{CONTACT_INFO.address.line2}</div>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         ) : (
@@ -268,7 +319,7 @@ export default function Footer() {
 
       {/* Divider */}
       <div className="mx-auto w-full px-6 lg:px-10 py-2">
-        <div className="h-px w-full bg-white/10" />
+        <div className="h-px w-full bg-[#585652]" />
       </div>
 
       <div
@@ -380,13 +431,7 @@ function FooterColumn({
             <li key={link.label}>
               <Link href={link.href || "#"} className="block w-fit">
                 <span
-                  className={`text-sm cursor-pointer transition-all duration-200
-      ${
-        isActive
-          ? "text-[var(--brand-orange-200)]"
-          : "text-white hover:text-[var(--brand-orange-200)] hover:underline"
-      }
-    `}
+                  className={`text-sm cursor-pointer transition-all duration-200${isActive ? "text-[var(--brand-orange-200)]" : "text-white hover:text-[var(--brand-orange-200)] hover:underline"}`}
                 >
                   {link.label}
                 </span>
