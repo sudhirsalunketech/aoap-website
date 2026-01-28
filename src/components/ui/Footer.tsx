@@ -143,7 +143,7 @@ export default function Footer() {
           </div>
         ) : (
           /* Desktop Layout: Grid */
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 items-center gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 items-center gap-3">
             {/* Social icons */}
             <div className="col-span-2 md:col-span-2 flex items-center justify-start gap-8 ml-[72px]">
               <a
@@ -203,12 +203,13 @@ export default function Footer() {
                 />
               </a>
             </div>
-            <div className="hidden lg:flex items-center justify-center px-6">
-              <div className="w-px h-6 bg-[#585652]" />
+
+            <div className="hidden lg:flex items-center justify-start ml-6">
+              <div className="w-px h-[59px] bg-[#585652]" />
             </div>
 
             {/* Address */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 -ml-32">
               <Image
                 src="/icons/location-pin.svg"
                 alt="Location"
@@ -228,7 +229,7 @@ export default function Footer() {
             </div>
 
             {/* Email */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3 -ml-32">
               <Image
                 src="/icons/email.svg"
                 alt="Email"
@@ -245,7 +246,7 @@ export default function Footer() {
             </div>
 
             {/* Phone */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3 -ml-22">
               <Phone className="w-5 h-5 flex-shrink-0" />
               <a
                 href={getPhoneHref()}
@@ -287,7 +288,7 @@ export default function Footer() {
               </Link>
             </div>
             <p
-              className={`text-sm text-white sm:leading-relaxed ${isMobile ? "text-center text-sm leading-[23px]" : ""}`}
+              className={`text-xs text-white sm:leading-relaxed pl-4 ${isMobile ? "text-center text-sm leading-[23px]" : ""}`}
             >
               We are a community built for thrill-seekers,{" "}
               <br className="block sm:hidden" />
