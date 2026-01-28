@@ -20,7 +20,7 @@ interface AccordionFAQProps {
 
 export default function AccordionFAQ({ items }: AccordionFAQProps) {
   return (
-    <Accordion type="single" collapsible className="space-y-4 mt-10">
+    <Accordion type="single" collapsible className="space-y-4 mt-2">
       {items.map((item, index) => (
         <AccordionItem
           key={index}
@@ -31,7 +31,9 @@ export default function AccordionFAQ({ items }: AccordionFAQProps) {
             {/* LEFT ICON + TEXT */}
             <div className="flex items-center gap-4">
               <Image src="/icons/help.svg" alt="" width={26} height={26} />
-              <span className="text-base font-bold">{item.question}</span>
+              <span className="text-base font-semibold font-[poppins]">
+                {item.question}
+              </span>
             </div>
 
             {/* RIGHT — PLUS / MINUS */}
@@ -54,7 +56,7 @@ export default function AccordionFAQ({ items }: AccordionFAQProps) {
             </div>
           </AccordionTrigger>
 
-          <AccordionContent className="pb-4 text-[14px] text-black">
+          <AccordionContent className="pb-4 text-sm text-black">
             {item.answer}
           </AccordionContent>
         </AccordionItem>

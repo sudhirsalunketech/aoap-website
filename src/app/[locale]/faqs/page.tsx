@@ -11,8 +11,8 @@ import FaqSidebar from "@/components/faqs/FaqSidebar";
 import { faqCategories } from "@/lib/constants/faq-data";
 
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
-import Footer from "@/components/ui/Footer";
 import { useEffect, useRef, useState } from "react";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 export default function FAQPage() {
   const isMobile = useMobile();
@@ -74,6 +74,7 @@ export default function FAQPage() {
           <div className="md:flex gap-10 mt-10">
             {/* SIDEBAR — DESKTOP ONLY */}
             <div className="hidden md:block">
+              <FaqSearch />
               <FaqSidebar
                 categories={faqCategories}
                 onNavigate={handleNavigate}
@@ -84,7 +85,9 @@ export default function FAQPage() {
             {/* CONTENT */}
             <div className="flex-1 w-full">
               {/* SEARCH */}
-              <FaqSearch />
+              <div className="block sm:hidden">
+                <FaqSearch />
+              </div>
 
               {/* FAQ LIST */}
               <div className="mt-6 space-y-10 pr-0 md:pr-4">
@@ -96,7 +99,7 @@ export default function FAQPage() {
                       sectionRefs.current[cat.id] = el;
                     }}
                   >
-                    <h2 className="text-lg sm:text-xl md:text-xl font-semibold md:font-semibold text-gray-700">
+                    <h2 className="text-lg sm:text-xl md:text-xl font-semibold md:font-semibold text-black font-[poppins]">
                       {cat.title}
                     </h2>
 
@@ -108,8 +111,8 @@ export default function FAQPage() {
           </div>
         </div>
 
-        <div className="mt-32">
-          <Footer />
+        <div className="relative z-0">
+          <ScenicFooterBlock />
         </div>
       </section>
     </>
