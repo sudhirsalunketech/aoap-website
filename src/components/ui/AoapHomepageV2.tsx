@@ -14,6 +14,7 @@ import smokeAnimation from "../../../public/icons/smoke.json";
 import ScenicFooterBlock from "../common/ScenicFooterBlock";
 import Panorama2D from "../map/Panorama2D";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
+import { useRouter } from "@/i18n/navigation";
 
 // Import the new MainNavbarV2
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
@@ -28,6 +29,7 @@ import CTAButtonV2 from "../common/CTAButtonV2";
 export default function AoapHomepageV2() {
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const router = useRouter();
 
   // Prevent body scroll when sidebar is open
   React.useEffect(() => {
@@ -147,13 +149,7 @@ export default function AoapHomepageV2() {
               showAnimation={true}
               className="mt-2 !text-xs !min-h-[10px] !pl-4"
               onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.open(
-                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                    "_blank",
-                    "noopener,noreferrer"
-                  );
-                }
+                router.push("/all-inclusive-experience");
               }}
             />
             <div>
