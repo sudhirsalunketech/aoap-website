@@ -31,12 +31,12 @@ const HELP_CARDS = [
     icon: "/icons/checklist.png",
     href: "/all-inclusive-experience",
   },
-  {
-    title: "Download and fill the online Waiver form",
-    linkText: "Sign Now",
-    icon: "/icons/sign-now.svg",
-    href: WAIVER_URL,
-  },
+  // {
+  //   title: "Download and fill the online Waiver form",
+  //   linkText: "Sign Now",
+  //   icon: "/icons/sign-now.svg",
+  //   href: WAIVER_URL,
+  // },
   {
     title: "Looking for partnerships with AOAP?",
     linkText: "Connect with us",
@@ -472,7 +472,7 @@ export default function ExpertAdviceSection() {
         <div className="mb-14">
           <h3 className="text-2xl font-semibold text-gray-700">Help Center</h3>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-15 mb-8">
+        <div className="flex flex-wrap justify-center gap-15 mb-8">
           {HELP_CARDS.map((card, i) => (
             <HelpCard key={i} {...card} locale={locale} />
           ))}

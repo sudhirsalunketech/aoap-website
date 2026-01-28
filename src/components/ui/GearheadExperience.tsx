@@ -1,7 +1,7 @@
 "use client";
-import { ChevronRight, ChevronDown } from "lucide-react";
+import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import styles from "./styles/GearheadExperience.module.scss";
 import { useRouter } from "next/navigation";
 import { useMobile } from "@/hooks/useMobile";
@@ -14,27 +14,20 @@ type Feature = {
   icon: React.ReactNode;
   active?: boolean;
   imageUrl?: string;
+  imageUrls?: string[];
 };
 
 const FEATURES: Feature[] = [
   {
-    title: "Food & Dining",
-    desc: "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
+    title: "Premium Custom Cabins",
+    desc: "Relax in private cabins for 2 to 6 guests. These rustic-modern home bases keep you steps from the action.",
     active: true,
-    imageUrl: "/images/gearhead-section-images/foods.jpg",
-    icon: (
-      <Image
-        src="/images/gearhead-section-images/food-icon.png"
-        alt="Dining"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "Custom Cabins",
-    desc: "Relax and recharge in comfort while staying close to all the adventure with all the amenities.",
     imageUrl: "/images/gearhead-section-images/cabin-gearhead.png",
+    imageUrls: [
+      "/images/gearhead-section-images/cabin-gearhead.png",
+      "/images/stays/details-image-3.jpg",
+      // "/images/gearhead-section-images/cabin-gearhead.png",
+    ],
     icon: (
       <Image
         src="/images/svg/camping-tent-1.svg"
@@ -45,76 +38,69 @@ const FEATURES: Feature[] = [
     ),
   },
   {
-    title: "An Adventure of Your Choice",
-    desc: "From adrenaline-packed thrills to scenic explorations we’ve got this and more.",
-    imageUrl: "/images/gearhead-section-images/water-atv-gearhead.png",
+    title: "Chef-Curated Dining",
+    desc: "Enjoy unlimited breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
+    imageUrl: "/images/gearhead-section-images/foods.jpg",
+    imageUrls: [
+      "/images/gearhead-section-images/foods.jpg",
+      "/images/food-section-images/image-2.png",
+    ],
     icon: (
       <Image
-        src="/images/svg/beach-cabana-1.svg"
-        alt="Adventure"
+        src="/images/gearhead-section-images/food-icon.png"
+        alt="Dining"
         width={24}
         height={24}
       />
     ),
   },
   {
-    title: "Activities",
-    desc: "Access a wide range of included activities designed for fun, exploration, and all energy levels.",
+    title: "Pro-Level Racing Clinics",
+    desc: "Master our professional tracks with a Polaris RZR SxS. Your stay includes daily, expert-led 4-hour high-octane sessions.",
     imageUrl: "/images/gearhead-section-images/activities.png",
+    imageUrls: ["/images/gearhead-section-images/activities.png"],
     icon: (
       <Image
         src="/images/gearhead-section-images/mountain-bike.png"
-        alt="Activities"
+        alt="Racing"
         width={24}
         height={24}
       />
     ),
   },
   {
-    title: "Amenities",
-    desc: "Top-notch amenities in the resort make every moment feel effortless and comfortable.",
+    title: "Off-Road Expeditions",
+    desc: "Experience guided trail and adrenaline-packed night rides through scenic creeks. We provide all gear and guides for your adventure.",
+    imageUrl: "/images/gearhead-section-images/water-atv-gearhead.png",
+    imageUrls: ["/images/gearhead-section-images/water-atv-gearhead.png"],
+    icon: (
+      <Image
+        src="/images/svg/beach-cabana-1.svg"
+        alt="Off-Road"
+        width={24}
+        height={24}
+      />
+    ),
+  },
+  {
+    title: "The Adventure Hub",
+    desc: "Fuel your competitive side with high-speed Go-Karts, a custom RC track, and an Arcade. Test your skill with Archery and Axe Throwing.",
     imageUrl: "/images/gearhead-section-images/amenities.png",
+    imageUrls: ["/images/gearhead-section-images/amenities.png"],
     icon: (
       <Image
         src="/images/gearhead-section-images/amenities-track.png"
-        alt="Amenities"
+        alt="Adventure Hub"
         width={24}
         height={24}
       />
     ),
   },
   {
-    title: "Add ons",
-    desc: "Enhance your getaway with optional premium experiences and unforgettable upgrade opportunities.",
-    imageUrl: "/images/gearhead-section-images/drink-gearhead.png",
-    icon: (
-      <Image
-        src="/images/gearhead-section-images/add-ons.png"
-        alt="Add ons"
-        width={20}
-        height={20}
-      />
-    ),
-  },
-  {
-    title: "Speakeasy",
-    desc: "A VIP lounge offering premium cigars and top-shelf drinks in an elegant, private setting.",
-    imageUrl: "/images/gearhead-section-images/cigar-and-drinks.png",
-
-    icon: (
-      <Image
-        src="/images/svg/Mask-group.svg"
-        alt="Speakeasy"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "Pool Complex",
-    desc: "Relax and recharge at our scenic pool complex, perfect for mid-day breaks and sunsets.",
+    title: "Pool & Lazy River",
+    desc: "Recharge at our seasonal pool complex featuring a scenic lazy river. It is the perfect spot to cool off between adventures.",
     imageUrl: "/images/amenities/resort-pool.png",
-
+    imageUrls: ["/images/amenities/resort-pool.png"],
     icon: (
       <Image
         src="/images/gearhead-section-images/pool-complex.png"
@@ -125,9 +111,24 @@ const FEATURES: Feature[] = [
     ),
   },
   {
-    title: "Full Concierge Service",
-    desc: "From booking to bonfire, every detail handled — effortlessly.",
+    title: "Family-Focused Amenities",
+    desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
+    imageUrl: "/images/gearhead-section-images/accordion-1.png",
+    imageUrls: ["/images/gearhead-section-images/accordion-1.png"],
+    icon: (
+      <Image
+        src="/images/svg/camping-tent-1.svg"
+        alt="Family"
+        width={24}
+        height={24}
+      />
+    ),
+  },
+  {
+    title: "Full-Service Concierge",
+    desc: "Our dedicated team handles everything from itinerary reservations to seamless check-in and checkout. We make your stay effortless.",
     imageUrl: "/images/gearhead-section-images/accordion-9.png",
+    imageUrls: ["/images/gearhead-section-images/accordion-9.png"],
     icon: (
       <Image
         src="/images/svg/employee-1.svg"
@@ -144,31 +145,153 @@ const DEFAULT_FEATURE_IMAGE_URL =
   "/images/gearhead-section-images/accordion-1.png";
 
 export default function GearheadExperience() {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [isImageExpanded, setIsImageExpanded] = useState<boolean>(false);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(0);
+  const [isImageExpanded, setIsImageExpanded] = useState<boolean>(true);
+  const [currentImageIndex, setCurrentImageIndex] = useState<{
+    [key: number]: number;
+  }>({});
+  const [isPaused, setIsPaused] = useState<{ [key: number]: boolean }>({});
+  const autoSlideIntervalRefs = useRef<{
+    [key: number]: NodeJS.Timeout | null;
+  }>({});
   const router = useRouter();
   const isMobile = useMobile();
 
+  const getCurrentImage = (featureIndex: number) => {
+    const feature = FEATURES[featureIndex];
+    if (!feature) return DEFAULT_FEATURE_IMAGE_URL;
+
+    const images =
+      feature.imageUrls ||
+      (feature.imageUrl ? [feature.imageUrl] : [DEFAULT_FEATURE_IMAGE_URL]);
+    const currentIndex = currentImageIndex[featureIndex] || 0;
+    return images[currentIndex] || images[0] || DEFAULT_FEATURE_IMAGE_URL;
+  };
+
+  const getImageCount = (featureIndex: number) => {
+    const feature = FEATURES[featureIndex];
+    if (!feature) return 1;
+    return feature.imageUrls?.length || (feature.imageUrl ? 1 : 1);
+  };
+
+  const goToNextImage = (featureIndex: number, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    const count = getImageCount(featureIndex);
+    setCurrentImageIndex((prev) => ({
+      ...prev,
+      [featureIndex]: ((prev[featureIndex] || 0) + 1) % count,
+    }));
+  };
+
+  const goToPrevImage = (featureIndex: number, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    const count = getImageCount(featureIndex);
+    setCurrentImageIndex((prev) => ({
+      ...prev,
+      [featureIndex]: ((prev[featureIndex] || 0) - 1 + count) % count,
+    }));
+  };
+
+  const goToImage = (
+    featureIndex: number,
+    imageIndex: number,
+    e?: React.MouseEvent
+  ) => {
+    e?.stopPropagation();
+    setCurrentImageIndex((prev) => ({
+      ...prev,
+      [featureIndex]: imageIndex,
+    }));
+  };
+
+  // Auto-slide functionality for all tabs
+  useEffect(() => {
+    // Clear all existing intervals
+    Object.values(autoSlideIntervalRefs.current).forEach((interval) => {
+      if (interval) clearInterval(interval);
+    });
+    autoSlideIntervalRefs.current = {};
+
+    // Set up auto-slide for each feature that has multiple images
+    FEATURES.forEach((feature, index) => {
+      const imageCount = getImageCount(index);
+      if (imageCount <= 1) return;
+
+      // On mobile, only auto-slide if this tab is selected and image is expanded
+      if (isMobile) {
+        if (selectedIndex !== index || !isImageExpanded) return;
+      }
+
+      // Only auto-slide if not paused for this specific tab
+      if (!isPaused[index]) {
+        autoSlideIntervalRefs.current[index] = setInterval(() => {
+          setCurrentImageIndex((prev) => ({
+            ...prev,
+            [index]: ((prev[index] || 0) + 1) % imageCount,
+          }));
+        }, 3000); // Change image every 3 seconds
+      }
+    });
+
+    return () => {
+      // Clean up all intervals on unmount
+      Object.values(autoSlideIntervalRefs.current).forEach((interval) => {
+        if (interval) clearInterval(interval);
+      });
+      autoSlideIntervalRefs.current = {};
+    };
+  }, [isPaused, isMobile, isImageExpanded, selectedIndex]);
+
   return (
     <div
-      className={`${isMobile ? "" : "pl-90"} relative text-white overflow-hidden min-h-[600px] lg:min-h-[420px] overflow-x-hidden w-full max-w-full`}
+      className={`${isMobile ? "" : "pl-90"} relative text-white min-h-[600px] lg:min-h-[420px] w-full max-w-full overflow-hidden`}
+      style={
+        {
+          "--gearhead-hover-mint": COLORS.hoverMint,
+          "--gearhead-accent-green": COLORS.accentGreen,
+          "--gearhead-brand-orange": COLORS.brandOrange,
+          marginTop: "-3px",
+          marginBottom: "-3px",
+          borderTop: "none",
+          borderBottom: "none",
+        } as React.CSSProperties
+      }
     >
-      {/* background via CSS class to avoid inline styles */}
-      <div className="absolute inset-0 z-0 hero-bg" aria-hidden />
+      {/* background via CSS class to avoid inline styles - extended to ensure perfect edge */}
+      <div
+        className="absolute z-0 hero-bg"
+        style={{ top: "-4px", bottom: "-4px", left: 0, right: 0 }}
+        aria-hidden
+      />
 
-      {/* TOPO OVERLAY — FIGMA STYLE */}
-      <div className="absolute inset-0 z-[1] bg-[url('/images/lines.png')] bg-repeat bg-[length:20px_auto] opacity-100 pointer-events-none " />
+      {/* TOPO OVERLAY — FIGMA STYLE - extended to ensure perfect edge */}
+      <div
+        className="absolute z-[1] bg-[url('/images/lines.png')] bg-repeat bg-[length:20px_auto] opacity-100 pointer-events-none"
+        style={{ top: "-4px", bottom: "-4px", left: 0, right: 0 }}
+      />
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-4 lg:px-8 pt-4 pb-16 lg:py-4 overflow-x-visible w-full">
-        <div className="text-center mb-4 flex flex-col items-center">
-          <h1 className="text-2xl lg:text-4xl font-bold text-white mb-3">
+      {/* Solid color strip at top edge to ensure perfect edge - extended */}
+      <div
+        className="absolute z-[2] top-[-4px] left-0 right-0 h-[5px]"
+        style={{ backgroundColor: "#2d4937" }}
+        aria-hidden
+      />
+      <div
+        className="absolute z-[2] bottom-[-4px] left-0 right-0 h-[5px]"
+        style={{ backgroundColor: "#2d4937" }}
+        aria-hidden
+      />
+
+      <div className="relative z-10 max-w-[1400px] pb-8 mx-auto px-4 lg:px-8 overflow-x-visible w-full pt-0 pb-0">
+        <div className="text-center mb-4 py-8 flex flex-col items-center">
+          <h1 className="text-2xl lg:text-3xl font-bold text-white mb-3">
             The Ultimate All-Inclusive Adventure Getaway
           </h1>
-          <p className="text-[11px] text-white/90 max-w-[520px] mt-3 mx-auto text-center md:translate-x-[15px]">
-            Hit the trails, splash in the water, unwind by the fire, and do it
-            all again tomorrow.
-            <br />
-            AOAP is your go to escape, whether it&apos;s for a day or a weekend.
+          <p className="text-[11px] text-white/90 max-w-[520px] mt-3 mx-auto text-center md:translate-x-[15px] leading-relaxed">
+            Your stay starts at your private cabin doorstep with unlimited
+            breakfast, lunch, and signature 3-course dinners. Spend your energy
+            on daily racing clinics, guided trail rides, and curated classes, or
+            unwind with resort amenities like the pool, go-karts, and campfires.
           </p>
           <div className="md:hidden">
             <CTAButtonV2
@@ -190,15 +313,13 @@ export default function GearheadExperience() {
         </div>
 
         {/* LEFT SHIFT PRESERVED */}
-        <div className="flex flex-col lg:flex-row items-start relative overflow-visible gap-6 lg:gap-0">
+        <div className="flex flex-col lg:flex-row items-center relative overflow-visible gap-6 lg:gap-0">
           {/* Left column with higher z-index to overlap */}
           <div className="w-full lg:w-auto lg:shrink-0 flex relative z-30 lg:px-6 lg:translate-x-16">
             <div className="w-full max-w-full lg:max-w-[380px] flex flex-col md:items-start">
               {/* Feature Section Heading - aligned to left edge of the card */}
-              <h2 className="text-white text-[18px] font-semibold leading-tight mb-8 text-center lg:text-left">
-                What&apos;s Included During
-                <br />
-                Your Stay:
+              <h2 className="text-white text-[18px] font-semibold mb-8 text-center lg:text-left">
+                What&apos;s Included:
               </h2>
 
               {/* Card + items - fixed width so everything lines up */}
@@ -238,7 +359,7 @@ export default function GearheadExperience() {
                                   setIsImageExpanded(true);
                                 }
                               }}
-                              className={`group w-full flex items-center gap-2 py-1 px-2 transition-all focus:outline-none ${
+                              className={`group w-full flex items-start gap-2 py-1 px-2 transition-all focus:outline-none ${
                                 isSelected && isImageExpanded
                                   ? "text-white"
                                   : isSelected
@@ -271,10 +392,10 @@ export default function GearheadExperience() {
                                       ? "text-white"
                                       : isSelected
                                         ? "text-white"
-                                        : "text-gray-700"
+                                        : "text-[var(--brand-black)]"
                                   }`}
                                 >
-                                  {f.title}
+                                  {f.title}:
                                 </span>
                                 <span
                                   className={`text-[11px] ml-1 leading-[14px] ${
@@ -290,7 +411,7 @@ export default function GearheadExperience() {
                               </div>
                               <ChevronDown
                                 size={16}
-                                className={`shrink-0 transition-transform duration-300 ${
+                                className={`shrink-0 self-center transition-transform duration-300 ${
                                   isSelected && isImageExpanded
                                     ? "text-white rotate-180"
                                     : isSelected
@@ -310,17 +431,80 @@ export default function GearheadExperience() {
                                 }`}
                               >
                                 <div className="px-2 pb-2">
-                                  <div className="relative rounded-lg overflow-hidden min-h-[300px] w-full">
+                                  <div
+                                    className="relative rounded-lg overflow-hidden min-h-[300px] w-full group"
+                                    onTouchStart={() =>
+                                      setIsPaused((prev) => ({
+                                        ...prev,
+                                        [i]: true,
+                                      }))
+                                    }
+                                    onTouchEnd={() =>
+                                      setIsPaused((prev) => ({
+                                        ...prev,
+                                        [i]: false,
+                                      }))
+                                    }
+                                  >
                                     <Image
                                       src={
-                                        f.imageUrl || DEFAULT_FEATURE_IMAGE_URL
+                                        f.imageUrls && f.imageUrls.length > 0
+                                          ? f.imageUrls[
+                                              currentImageIndex[i] || 0
+                                            ] || f.imageUrls[0]
+                                          : f.imageUrl ||
+                                            DEFAULT_FEATURE_IMAGE_URL
                                       }
                                       alt={f.title || "Feature image"}
                                       fill
                                       sizes="100vw"
-                                      className="object-cover object-center"
+                                      className="object-cover object-center transition-opacity duration-300"
                                       unoptimized
                                     />
+
+                                    {/* Mobile Slider Navigation */}
+                                    {f.imageUrls && f.imageUrls.length > 1 && (
+                                      <>
+                                        <button
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            goToPrevImage(i, e);
+                                          }}
+                                          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                                          aria-label="Previous image"
+                                        >
+                                          <ChevronLeft size={20} />
+                                        </button>
+                                        <button
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            goToNextImage(i, e);
+                                          }}
+                                          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                                          aria-label="Next image"
+                                        >
+                                          <ChevronRight size={20} />
+                                        </button>
+                                        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
+                                          {f.imageUrls.map((_, idx) => (
+                                            <button
+                                              key={idx}
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                goToImage(i, idx, e);
+                                              }}
+                                              className={`w-2 h-2 rounded-full transition-colors ${
+                                                (currentImageIndex[i] || 0) ===
+                                                idx
+                                                  ? "bg-[var(--gearhead-brand-orange)]"
+                                                  : "bg-white/50 hover:bg-white/80"
+                                              }`}
+                                              aria-label={`Go to image ${idx + 1}`}
+                                            />
+                                          ))}
+                                        </div>
+                                      </>
+                                    )}
                                   </div>
                                 </div>
                               </div>
@@ -331,37 +515,45 @@ export default function GearheadExperience() {
                             type="button"
                             onClick={() => {
                               setSelectedIndex(i);
+                              // Reset image index when switching features
+                              setCurrentImageIndex((prev) => ({
+                                ...prev,
+                                [i]: 0,
+                              }));
                             }}
-                            className={`group w-full flex items-center gap-2 py-1 px-2 rounded-lg transition-all focus:outline-none ${
+                            className={`group w-full flex items-start gap-2 py-2 px-2 rounded-xl transition-all focus:outline-none ${
                               isSelected
                                 ? "bg-[#2D4937] text-white"
-                                : "hover:bg-[#2D4937] hover:text-white"
+                                : "hover:bg-[var(--gearhead-hover-mint)] hover:text-[var(--gearhead-accent-green)]"
                             }`}
                           >
                             <div
                               className={`shrink-0 flex items-center ${
                                 isSelected
                                   ? "brightness-0 invert"
-                                  : "text-gray-500 group-hover:brightness-0 group-hover:invert"
+                                  : "text-gray-500 group-hover:brightness-100 group-hover:invert-0"
                               }`}
                             >
                               {f.icon}
                             </div>
-                            <div className="flex-1 text-left min-w-0">
+                            <div
+                              className="flex-1 text-left min-w-0"
+                              style={{ lineHeight: "1.1" }}
+                            >
                               <span
-                                className={`font-semibold text-[9px]  ${isSelected ? "text-white" : "text-gray-700 group-hover:text-white"} leading-[9px]`}
+                                className={`font-semibold text-[11px] ${isSelected ? "text-white" : "text-gray-700 group-hover:text-[var(--gearhead-accent-green)]"} leading-none`}
                               >
-                                {f.title}
+                                {f.title}:{" "}
                               </span>
                               <span
-                                className={`text-[11px] ml-1 leading-[14px] ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
+                                className={`text-xs leading-none ${isSelected ? "text-white" : "text-gray-600 group-hover:text-[var(--gearhead-accent-green)]"}`}
                               >
                                 {f.desc}
                               </span>
                             </div>
                             <ChevronRight
                               size={16}
-                              className={`shrink-0 ${isSelected ? "text-white" : "text-gray-400 group-hover:text-white"}`}
+                              className={`shrink-0 self-center ${isSelected ? "text-white" : "text-gray-400 group-hover:text-[var(--gearhead-accent-green)]"}`}
                             />
                           </button>
                         )}
@@ -439,12 +631,26 @@ export default function GearheadExperience() {
             <div
               className={`relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6 ${styles.featureBgTexture}`}
             >
-              <div className="relative rounded-xl overflow-hidden min-h-[600px] w-full z-10">
+              <div
+                className="relative rounded-xl overflow-hidden min-h-[600px] w-full z-10 group"
+                onMouseEnter={() => {
+                  if (selectedIndex !== null) {
+                    setIsPaused((prev) => ({ ...prev, [selectedIndex]: true }));
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (selectedIndex !== null) {
+                    setIsPaused((prev) => ({
+                      ...prev,
+                      [selectedIndex]: false,
+                    }));
+                  }
+                }}
+              >
                 <Image
                   src={
-                    selectedIndex !== null && FEATURES[selectedIndex]
-                      ? FEATURES[selectedIndex].imageUrl ||
-                        DEFAULT_FEATURE_IMAGE_URL
+                    selectedIndex !== null
+                      ? getCurrentImage(selectedIndex)
                       : DEFAULT_FEATURE_IMAGE_URL
                   }
                   alt={
@@ -454,9 +660,56 @@ export default function GearheadExperience() {
                   }
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 62vw, 868px"
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-opacity duration-300"
                   unoptimized
                 />
+
+                {/* Slider Navigation - Only show if multiple images */}
+                {selectedIndex !== null && getImageCount(selectedIndex) > 1 && (
+                  <>
+                    {/* Previous Button */}
+                    <button
+                      onClick={(e) => goToPrevImage(selectedIndex, e)}
+                      className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      aria-label="Previous image"
+                    >
+                      <ChevronLeft size={24} />
+                    </button>
+
+                    {/* Next Button */}
+                    <button
+                      onClick={(e) => goToNextImage(selectedIndex, e)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      aria-label="Next image"
+                    >
+                      <ChevronRight size={24} />
+                    </button>
+
+                    {/* Dots Indicator */}
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+                      {Array.from({ length: getImageCount(selectedIndex) }).map(
+                        (_, idx) => {
+                          const feature = FEATURES[selectedIndex];
+                          const images =
+                            feature?.imageUrls ||
+                            (feature?.imageUrl ? [feature.imageUrl] : []);
+                          return (
+                            <button
+                              key={idx}
+                              onClick={(e) => goToImage(selectedIndex, idx, e)}
+                              className={`w-2 h-2 rounded-full transition-colors duration-300 ${
+                                (currentImageIndex[selectedIndex] || 0) === idx
+                                  ? "bg-[var(--gearhead-brand-orange)]"
+                                  : "bg-white/50 hover:bg-white/75"
+                              }`}
+                              aria-label={`Go to image ${idx + 1}`}
+                            />
+                          );
+                        }
+                      )}
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
@@ -518,14 +771,12 @@ export default function GearheadExperience() {
                     fill="white"
                     fontSize="7"
                     fontWeight="700"
-                    letterSpacing="0.15px"
+                    letterSpacing="1px"
                     fontFamily="Poppins, sans-serif"
                   >
                     <textPath href="#circular-path-book" startOffset="0%">
                       BOOK YOUR ULTIMATE EXPERIENCE • BOOK YOUR ULTIMATE
-                      EXPERIENCE • BOOK YOUR ULTIMATE EXPERIENCE • BOOK YOUR
-                      ULTIMATE EXPERIENCE • BOOK YOUR ULTIMATE EXPERIENCE • BOOK
-                      YOUR ULTIMATE EXPERIENCE •
+                      EXPERIENCE • BOOK YOUR ULTIMATE EXPERIENCE •
                     </textPath>
                   </text>
                 </svg>
