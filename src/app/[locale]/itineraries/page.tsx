@@ -2,8 +2,8 @@
 import { COLORS } from "@/constants/colors";
 import { showToast } from "@/lib/toast";
 import Image from "next/image";
-import React, { useMemo, useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 import MobileSidebar from "@/components/MobileSidebar";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
@@ -40,31 +40,6 @@ function ItinerariesPageContent() {
     useState<CategoryType>("thrill-seekers");
   const [activeDuration, setActiveDuration] = useState<DurationType>("3-day");
 
-  // Read category from URL and set active category
-  useEffect(() => {
-    const categoryParam = searchParams.get("category");
-    if (
-      categoryParam &&
-      ["thrill-seekers", "family", "couples"].includes(categoryParam)
-    ) {
-      setActiveCategory(categoryParam as CategoryType);
-
-      // Scroll to itinerary section after a short delay to ensure page is loaded
-      setTimeout(() => {
-        if (itinerarySectionRef.current) {
-          const element = itinerarySectionRef.current;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - 100; // 100px offset from top
-
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth",
-          });
-        }
-      }, 100);
-    }
-  }, [searchParams]);
-
   const handleCall = () => {
     const PHONE_NUMBER = "+18886604620";
 
@@ -87,19 +62,19 @@ function ItinerariesPageContent() {
 
   const handleDownload = () => {
     try {
+      // 1. Construct the file path
       const fileName = `${activeCategory}-${activeDuration}.pdf`;
-      const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_BASE_URL;
-      const filePath = `${S3_BASE_URL}/${fileName}`;
+      const filePath = `/sampleItineraries/${fileName}`;
 
+      // 2. Trigger the download
       const link = document.createElement("a");
       link.href = filePath;
       link.setAttribute("download", fileName);
-      // target="_blank" ensures it doesn't navigate away if the browser ignores "download"
-      link.setAttribute("target", "_blank");
       document.body.appendChild(link);
       link.click();
       link.remove();
 
+      // 3. Show Success Toast [matching handleCall style]
       showToast.success(
         "Download Started",
         `Your ${activeDuration.replace("-", " ")} ${activeCategory.replace("-", " ")} itinerary is downloading.`
@@ -108,7 +83,7 @@ function ItinerariesPageContent() {
       console.error("Download failed", err);
       showToast.error(
         "Download Error",
-        "Something went wrong while triggering the download."
+        "Something went wrong while fetching the file."
       );
     }
   };
