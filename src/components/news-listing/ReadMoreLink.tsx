@@ -1,7 +1,6 @@
-import React from "react";
 import { Link } from "@/i18n/navigation";
-import NextLink from "next/link";
-import { type LinkProps as NextLinkProps } from "next/link";
+import NextLink, { type LinkProps as NextLinkProps } from "next/link";
+import React from "react";
 
 type AnchorPropsWithoutHref = Omit<
   React.AnchorHTMLAttributes<HTMLAnchorElement>,
@@ -50,13 +49,13 @@ const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
       {...anchorProps}
     >
       <span
-        className={`group-hover:underline underline-offset-4 transition-all duration-300 ${labelClassName}`}
+        className={`transition-colors duration-300 group-hover:text-[var(--brand-black)] ${labelClassName}`}
       >
         {label}
       </span>
 
       <span
-        className={`relative w-6 h-6 overflow-hidden border border-[var(--brand-orange)] rounded-full flex items-center justify-center ${arrowWrapperClassName}`}
+        className={`relative w-6 h-6 overflow-hidden border border-[var(--brand-orange)] rounded-full flex items-center justify-center pointer-events-none transition-transform duration-300 ease-linear group-hover:bg-[var(--brand-black)] group-hover:border-[var(--brand-black)] ${arrowWrapperClassName}`}
         aria-hidden="true"
       >
         <img
@@ -66,7 +65,7 @@ const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
           height={10}
           loading="lazy"
           aria-hidden="true"
-          className={`absolute transition-all duration-300 group-hover:translate-x-6 group-hover:opacity-0 ${arrowClassName}`}
+          className={`absolute pointer-events-none transition-transform duration-500 ease-in group-hover:translate-x-6 group-hover:opacity-0 ${arrowClassName}`}
         />
 
         <img
@@ -76,7 +75,7 @@ const ReadMoreLink: React.FC<ReadMoreLinkProps> = ({
           height={10}
           loading="lazy"
           aria-hidden="true"
-          className={`absolute -translate-x-6 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 ${arrowClassName}`}
+          className={`absolute ponter-events-none -translate-x-6 opacity-0 transition-all ease-in duration-500 group-hover:translate-x-0 group-hover:opacity-100  ${arrowClassName}`}
         />
       </span>
     </LinkComponent>
