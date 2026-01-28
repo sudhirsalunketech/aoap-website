@@ -2,7 +2,7 @@
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import FaqHero from "@/components/faqs/FaqHero";
 import RulesPolicyBlock from "@/components/rules-policies/RulesPolicyBlock";
-import Footer from "@/components/ui/Footer";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
@@ -157,11 +157,21 @@ const Page = () => {
             },
           ]}
         />
-
         {/* Pets */}
+        <RulesPolicyBlock
+          title="Pets"
+          items={[
+            {
+              subtitle: "Note",
+              points: [
+                "We do want to designate SOME cabins as pet friendly. We can discuss this at a later date as this  will require an additional pet deposit and pet agreement, cabins have no carpet, etc. No nightly pet “fee.”",
+              ],
+            },
+          ]}
+        />
       </section>
-      <div className="mt-40">
-        <Footer />
+      <div className="relative z-0">
+        <ScenicFooterBlock />
       </div>
     </>
   );
