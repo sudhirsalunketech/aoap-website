@@ -2,12 +2,10 @@
 
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
-import CTAButton from "@/components/ui/CTAButton";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
 import ExpertAdviceSection from "@/components/ui/ExpertAdviceSection";
 import FoodSection from "@/components/ui/FoodSection";
 import GearheadExperience from "@/components/ui/GearheadExperience";
-import InstagramGallery from "@/components/ui/InstagramGallery";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
@@ -108,19 +106,19 @@ export default function AoapHomepageV2() {
             className={`absolute ${
               isMobile
                 ? " left-1/2 top-1/2 w-full px-2 md:px-0 md:w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
-                : "left-6 top-6 sm:left-10 sm:top-70 md:pl-25 max-w-[580px]"
+                : "left-6 top-6 sm:left-10 sm:top-60 md:pl-25 max-w-[580px]"
             } text-white z-10`}
           >
             <p
-              className={`${isMobile ? "text-sm" : "text-lg"} opacity-90 resort-pool pb-2`}
+              className={`${isMobile ? "text-sm" : "text-md"} opacity-90 resort-pool`}
             >
-              Adventure Awaits. All-Inclusive. All Fun.
+              Let&apos;s Make This Year Memorable
             </p>
             <h1
-              className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl lg:text-5xl leading-tight"} font-bold`}
+              className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl leading-tight"} font-bold`}
             >
-              Stay 2 Nights, <br className="hidden md:block" />
-              Get <br className="block md:hidden" /> the{" "}
+              Stay 4 to 7 nights and <br className="hidden md:block" />
+              <br className="block md:hidden" />{" "}
               <span className="relative inline-block px-1">
                 <Image
                   src="/icons/home-heading-bg.svg"
@@ -128,25 +126,26 @@ export default function AoapHomepageV2() {
                   fill
                   className="object-contain z-[-1]"
                 />
-                3
-                <span className="text-[0.5em] align-super leading-none">
-                  rd
-                </span>{" "}
-                Night FREE
+                <span className="text-[0.5em] align-super leading-none"></span>{" "}
+                get up to $3,000 worth
               </span>
+              <br />
+              of Exclusive Upgrades
             </h1>
             <p
-              className={`mt-3 mb-3 ${isMobile ? "text-sm" : "text-sm sm:text-sm"} opacity-90 font-syne`}
+              className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
             >
-              {"Limited-time offer, don't miss your chance to book."}
+              {
+                "On top of our standard all-inclusive package, we’re gifting you $3,000 in premium upgrades. From our shooting experience and world-class fishing to in-cabin massages, access to our Kids Club, and more. Secure your Elite Adventure Package by booking before April 1st."
+              }
             </p>
             <CTAButtonV2
-              text="Book Now"
+              text="Show Me What's Included"
               variant="white"
               iconSrc="/images/svg/car.svg"
               hoverAnimation={smokeAnimation}
               showAnimation={true}
-              className="mt-3"
+              className="mt-2 !text-xs !min-h-[10px] !pl-4"
               onClick={() => {
                 if (typeof window !== "undefined") {
                   window.open(
@@ -157,6 +156,21 @@ export default function AoapHomepageV2() {
                 }
               }}
             />
+            <div>
+              <Image
+                src="/images/limited-offer.gif"
+                alt="Limited Offer"
+                width={150}
+                height={100}
+                className="object-contain w-[100px] ml-[-10px] h-auto"
+                unoptimized
+              />
+              <p
+                className={`${isMobile ? "text-sm" : "text-sm sm:text-xs"} opacity-90 font-syne`}
+              >
+                {"Only 25 Elite Adventure Packages available this month."}
+              </p>
+            </div>
           </div>
 
           {/* Jagged border at bottom of video section */}
