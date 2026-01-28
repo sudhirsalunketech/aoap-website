@@ -33,6 +33,7 @@ export const COLORS = {
   // Light colors
   lightOrange100: "#FFF5EA",
   lightOrange200: "#FFEBD2",
+  hoverMint: "#DDF2E5",
   surfaceBg1: "#FEFFF6",
   paleGray: "#E2E2E2",
   dividerGray: "#E6E6E6",
