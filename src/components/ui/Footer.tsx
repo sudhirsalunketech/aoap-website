@@ -10,6 +10,7 @@ import {
 import { Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import Logo from "./Logo";
 
@@ -23,7 +24,7 @@ const quickLinks: FooterLink[] = [
   { label: "Contact us", href: "/en/contact-us" },
   { label: "All-Inclusive Experience", href: "/en/all-inclusive-experience" },
   { label: "FAQs", href: "/en/faqs" },
-  { label: "Directions & Maps", href: "/en/maps-and-directions" },
+  { label: "Maps & Directions", href: "/en/maps-and-directions" },
 ];
 
 const accommodations: FooterLink[] = [
@@ -51,7 +52,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="text-white pt-4 mb-4 relative backdrop-blur-sm"
+      className="text-white pt-6 relative backdrop-blur-sm"
       style={{ background: COLORS.brandBlack }}
     >
       {/* Social + Contact row */}
@@ -213,9 +214,9 @@ export default function Footer() {
               <Image
                 src="/icons/location-pin.svg"
                 alt="Location"
-                width={10}
-                height={10}
-                className="flex-shrink-0"
+                width={16}
+                height={16}
+                className="flex-shrink-0 scale-85"
               />
               <a
                 href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address.full)}`}
@@ -229,12 +230,12 @@ export default function Footer() {
             </div>
 
             {/* Email */}
-            <div className="hidden lg:flex items-center gap-3 -ml-32">
+            <div className="hidden lg:flex items-center gap-3 -ml-22">
               <Image
-                src="/icons/email.svg"
+                src="/icons/email-2.svg"
                 alt="Email"
-                width={20}
-                height={20}
+                width={16}
+                height={16}
                 className="flex-shrink-0"
               />
               <a
@@ -246,8 +247,14 @@ export default function Footer() {
             </div>
 
             {/* Phone */}
-            <div className="hidden lg:flex items-center gap-3 -ml-22">
-              <Phone className="w-5 h-5 flex-shrink-0" />
+            <div className="hidden lg:flex items-center gap-3 ml-10">
+              <Image
+                src="/icons/path-11.svg"
+                alt="Email"
+                width={16}
+                height={16}
+                className="flex-shrink-0"
+              />
               <a
                 href={getPhoneHref()}
                 className="text-xs leading-tight opacity-90 hover:underline"
@@ -331,6 +338,7 @@ function FooterColumn({
   isLastColumn = false,
 }: FooterColumnProps) {
   const isMobile = useMobile();
+  const pathname = usePathname();
   const [isExpanded, setIsExpanded] = useState(false);
 
   const toggleExpanded = () => {
@@ -341,12 +349,17 @@ function FooterColumn({
     <div>
       <button
         onClick={toggleExpanded}
-        className={`w-full flex items-center justify-between ${isMobile ? "mb-3 cursor-pointer hover:opacity-80 transition-opacity" : "mb-3 pointer-events-none"}`}
+        className={`w-full flex items-center justify-between ${
+          isMobile
+            ? "mb-3 cursor-pointer hover:opacity-80 transition-opacity"
+            : "mb-3 pointer-events-none"
+        }`}
         disabled={!isMobile}
         aria-expanded={isMobile ? isExpanded : true}
         aria-label={`${isExpanded ? "Collapse" : "Expand"} ${title}`}
       >
         <h4 className="text-xl font-semibold">{title}</h4>
+
         {isMobile && (
           <span className="shrink-0 flex items-center justify-center w-8 h-8 border border-white rounded-full">
             {isExpanded ? (
@@ -358,18 +371,32 @@ function FooterColumn({
         )}
       </button>
 
-      {/* Links section - visibility controlled by isExpanded on mobile */}
+      {/* Links */}
       <ul className={`space-y-1.5 ${isMobile && !isExpanded ? "hidden" : ""}`}>
-        {links.map((link) => (
-          <li key={link.label}>
-            <Link href={link.href} className="text-sm text-white">
-              {link.label}
-            </Link>
-          </li>
-        ))}
+        {links.map((link) => {
+          const isActive = pathname === link.href;
+
+          return (
+            <li key={link.label}>
+              <Link href={link.href || "#"} className="block w-fit">
+                <span
+                  className={`text-sm cursor-pointer transition-all duration-200
+      ${
+        isActive
+          ? "text-[var(--brand-orange-200)]"
+          : "text-white hover:text-[var(--brand-orange-200)] hover:underline"
+      }
+    `}
+                >
+                  {link.label}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
 
-      {/* Horizontal line - ONLY shows on mobile (except for Legal) */}
+      {/* Mobile divider */}
       {isMobile && !isLastColumn && (
         <div className="mt-3 w-full h-px bg-[#585652]"></div>
       )}
