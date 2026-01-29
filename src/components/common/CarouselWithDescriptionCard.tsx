@@ -70,26 +70,23 @@ export const CarouselWithDescriptionCard: React.FC<
         }`}
       >
         {/* Description Card */}
-        <div className="lg:w-1/2 w-full px-6">
-          <div className="p-8">
-            <h2 className="text-3xl font-semibold text-gray-900">{title}</h2>
+        <div className="lg:w-[40%] w-full px-8">
+          <div className="p-2 md:p-12">
+            <h2 className="text-3xl md:font-semibold text-gray-900">{title}</h2>
 
             {subtitle && (
-              <p
-                className={`mt-2 font-medium`}
-                style={{ color: COLORS.brandOrange }}
-              >
-                {subtitle}
-              </p>
+              <p className={`mt-2 font-medium text-[#E48109]`}>{subtitle}</p>
             )}
 
-            <p className="mt-4 text-gray-600 leading-relaxed">{description}</p>
+            <p className="mt-4 text-[#000000] leading-relaxed ">
+              {description}
+            </p>
 
-            <h2 className="text-2xl font-semibold text-gray-900 py-3">
+            <h2 className="text-2xl font-semibold text-[#000000] py-3">
               {hilightsTitle}
             </h2>
 
-            <ul className="mt-6 space-y-2 list-disc list-outside pl-5 text-gray-700">
+            <ul className="mt-6 space-y-2 list-disc list-outside pl-5 text-[#000000]">
               {highlights.map((item, index) => (
                 <li key={index} className="flex items-start gap-2">
                   <span className="text-gray-500">•</span>
@@ -101,10 +98,10 @@ export const CarouselWithDescriptionCard: React.FC<
         </div>
 
         {/* Auto-scroll Carousel */}
-        <div className="lg:w-1/2 w-full px-6">
+        <div className="lg:w-[60%] w-full">
           <div
             ref={carouselRef}
-            className="flex gap-6 overflow-hidden"
+            className="flex gap-2 overflow-hidden rounded-xl"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
@@ -112,7 +109,7 @@ export const CarouselWithDescriptionCard: React.FC<
             {[...images, ...images].map((src, index) => (
               <div
                 key={`${src}-${index}`}
-                className="relative aspect-square w-[calc(50%-12px)] flex-shrink-0"
+                className="relative aspect-square w-[calc(50%-12px)] flex-shrink-0 rounded-xl"
               >
                 <Image
                   src={src}
