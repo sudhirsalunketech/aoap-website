@@ -15,6 +15,7 @@ import ScenicFooterBlock from "../common/ScenicFooterBlock";
 import Panorama2D from "../map/Panorama2D";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
 import { useRouter } from "@/i18n/navigation";
+import HowItWork from "./HowItWork";
 
 // Import the new MainNavbarV2
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
@@ -182,6 +183,7 @@ export default function AoapHomepageV2() {
             className={`absolute bottom-0 left-0 right-0 z-40 ${homepageStyles.jaggedBorderBottom}`}
           />
         </div>
+        <HowItWork />
 
         {/* Discover Ways to Stay Section */}
         <DiscoverWaysToStay />

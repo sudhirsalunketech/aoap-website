@@ -112,15 +112,14 @@ export default function ReviewsSection() {
               className="flex flex-col gap-3 items-center justify-center text-center px-4"
             >
               <h2 className="text-3xl md:text-2xl lg:text-4xl font-semibold text-[var(--brand-black)]">
-                Don&apos;t Just
+                Hear From the
                 <br />
-                Take Our Word For It
+                Trailblazers
               </h2>
-              <p className="text-sm leading-relaxed mb-6 max-w-[450px] md:max-w-[300px]">
-                Families love not having to plan every detail. Adventure seekers
-                love the thrill of the racing clinic. Everyone loves knowing the
-                price they see is the price they pay. See what else our guests
-                have to say about AOAP.
+              <p className="text-sm leading-relaxed mb-6 max-w-[450px] md:max-w-[350px]">
+                We didn&apos;t just build a resort; we built a community of
+                explorers. Discover why our guests return season after season
+                for the perfect mix of high-octane racing and luxury relaxation.
               </p>
               {/* <CTAButton text="Load More Reviews" isMobile={false} /> */}
             </div>
