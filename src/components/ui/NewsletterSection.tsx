@@ -8,7 +8,7 @@ import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 
 function NewsletterBadge() {
   return (
-    <div className="relative -top-14 w-42 h-42">
+    <div className="relative -top-14 w-3xs h-[400px] sm:w-42 sm:h-42">
       {/* GIF instead of green circle */}
       <img
         src="/images/NewsLetter.gif"
@@ -71,9 +71,7 @@ function NewsletterBox() {
 
   return (
     <div
-      className={`relative mx-auto w-full max-w-[520px] ${
-        isMobile ? "px-4 sm:px-6 py-8" : "px-10 py-8"
-      } rounded-2xl overflow-hidden`}
+      className={`relative mx-auto ${isMobile ? "w-[347 px] h-fill-content px-4 py-8" : "w-full max-w-[520px] px-10 py-8"} rounded-2xl overflow-hidden`}
     >
       {/* 1️⃣ SOLID BASE */}
       <div
@@ -101,7 +99,7 @@ function NewsletterBox() {
         </div>
 
         {/* Description Text */}
-        <p className="w-full text-center text-xs font-normal leading-relaxed text-white/90 pt-5 mb-6 p-x-3 sm:mb-4">
+        <p className="w-full text-center text-sm px-11 pt-20 lg:text-xs font-normal leading-relaxed text-white sm:pt-5 mb-2 sm:px-3 sm:mb-4">
           Subscribe to our newsletter and be the first to learn about new
           collaborations, exclusive, important events, and much more happening
           at AOAP!
@@ -111,17 +109,19 @@ function NewsletterBox() {
         <form
           id="newsletter-form"
           onSubmit={handleSubmit}
-          className={`w-full max-w-[420px] mb-2 ${isMobile ? "space-y-4" : "flex gap-3 items-end"}`}
+          className={`w-full ${isMobile ? "max-w-[304px] mx-auto space-y-3" : "max-w-[420px] flex gap-3 items-end"} mb-2`}
         >
           {/* Name Input */}
-          <div className={`${isMobile ? "w-full" : "flex-1"}`}>
+          <div className={`${isMobile ? "justify-center" : "flex-1"}`}>
             <input
               type="text"
               placeholder="Name"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-3 sm:py-2  rounded-4xl bg-white text-gray-900 placeholder-gray-400 md:text-[8px] focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
+              className={`w-full ${
+                isMobile ? "max-w-[304px] mx-auto h-[44px]" : "h-auto"
+              } px-4 py-2.5 rounded-4xl bg-white text-[#5A5A5A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#F7931E]`}
             />
           </div>
 
@@ -133,7 +133,9 @@ function NewsletterBox() {
               placeholder="Email ID"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 sm:py-2 rounded-4xl bg-white text-gray-900 placeholder-gray-400 md:text-[8px] focus:outline-none focus:ring-2 focus:ring-[#F7931E]"
+              className={`w-full ${
+                isMobile ? "max-w-[304px] mx-auto h-[44px]" : "h-auto"
+              } px-4 py-2.5 rounded-4xl bg-white text-[#5A5A5A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#F7931E]`}
             />
           </div>
 
@@ -144,7 +146,7 @@ function NewsletterBox() {
               text={loading ? "Submitting..." : "Submit"}
               hoverAnimation={smokeAnimation}
               showAnimation
-              className="px-6 py-2"
+              className={`${isMobile ? "w-[149px] h-[44px] [&_*]:flex [&_*]:items-center [&_* :justify-center" : "px-6 py-2"}`}
             />
           </div>
         </form>
@@ -157,7 +159,13 @@ function NewsletterBox() {
         )}
 
         {/* Checkboxes */}
-        <div className="mt-6 flex flex-col gap-3 text-[9px] sm:text-[8.5px] font-light text-white leading-snug text-left max-w-[420px] mx-auto px-2 sm:px-0">
+        <div
+          className={`mt-6 flex flex-col gap-3 text-sm sm:text-[8.5px] font-light text-white leading-snug ${
+            isMobile
+              ? "max-w-[304px] mx-auto text-left px-0"
+              : "max-w-[420px] mx-auto px-2 sm:px-0"
+          }`}
+        >
           {/* Checkbox 1 */}
           <label className="relative pl-5 block">
             <input

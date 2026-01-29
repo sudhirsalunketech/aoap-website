@@ -9,7 +9,7 @@ export default function ScenicFooterBlock() {
     <>
       <div
         className="
-          relative w-full overflow-visible h-[700px] sm:h-[450px] md:h-[520px] mt-[60px] sm:mt-[70px] md:mt-[80px] flex items-center justify-center"
+          relative w-full overflow-visible h-[800px] sm:h-[450px] md:h-[520px] mt-[60px] sm:mt-[70px] md:mt-[80px] flex items-center justify-center"
       >
         <Image
           src="/images/contactus-page-images/adventure-park-view.png"
@@ -39,7 +39,7 @@ export default function ScenicFooterBlock() {
           />
         </div>
 
-        <div className="absolute z-[20] top-[230px] sm:top-55  w-full flex justify-center px-6 sm:px-0 [&>section]:!bg-none [&>section]:!bg-transparent">
+        <div className="absolute z-[20] top-[200px] sm:top-55  w-full flex justify-center px-4 sm:px-0 [&>section]:!bg-none [&>section]:!bg-transparent">
           <NewsletterSection />
         </div>
       </div>
