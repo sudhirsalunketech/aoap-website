@@ -184,7 +184,7 @@ export default function DiscoverWaysToStay() {
   };
 
   return (
-    <section className="mt-12 py-14 w-full bg-white md:py-24 px-0 sm:px-0 lg:px-0">
+    <section className="pb-14 pt-10 w-full bg-white md:pb-24 lg:pt-0 px-0 sm:px-0 lg:px-0">
       <div className="mx-auto max-w-[1800px] px-3">
         <h2 className="mb-12 text-center pb-6 text-3xl font-semibold text-[var(--brand-black)]">
           Discover Ways to Stay
