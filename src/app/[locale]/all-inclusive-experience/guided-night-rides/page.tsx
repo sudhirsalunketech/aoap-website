@@ -8,6 +8,7 @@ const guidedNightRideData: ExperienceDetailData = {
   subtitle: "Ride Into Adventure at Night",
 
   description: [
+    "Venture into the unknown on our nighttime UTV trails, where darkness heightens every sound, shadow, and turn. With limited visibility and pure adrenaline, this after-dark ride delivers a thrilling experience for both first-timers and seasoned riders alike.",
     "Experience the thrill of riding UTV trails under the stars.",
     "Perfect for beginners and experienced riders seeking nighttime excitement.",
   ],

@@ -1,0 +1,59 @@
+@use "@/styles/scss/variables" as v;
+
+$black-head: #333333;
+$orange-color: #eccebb;
+$orange-light: #fff7e8;
+$orange-b: #f4c99b;
+
+.container {
+  background-color: v.$surface-bg-1;
+  color: v.$brand-black;
+  font-family: v.$font-poppins;
+}
+
+.title {
+  font-family: v.$font-syne;
+  font-weight: v.$font-weight-semibold;
+  color: v.$brand-black;
+}
+
+.subtitle {
+  color: $black-head;
+}
+
+.description {
+  color: $black-head;
+  font-family: v.$font-poppins;
+}
+
+.infoCard {
+  background-color: v.$light-orange-200;
+  border: 1px solid v.$pale-gray;
+}
+
+.infoRowBorder {
+  border-bottom: 1px solid $orange-color; // Specific light peach border from TSX
+}
+
+.readMoreBtn {
+  color: v.$brand-orange-200;
+  font-family: v.$font-poppins;
+}
+
+.includedCard {
+  background-color: $orange-light;
+  border: 1px solid $orange-b;
+}
+
+.divider {
+  border-top: 1px solid rgba(73, 71, 69, 0.1);
+}
+
+.starLabel {
+  color: rgba(38, 37, 35, 0.6); // Matches text-black/60
+  font-family: v.$font-poppins;
+}
+
+.orangeText {
+  color: v.$brand-orange;
+}

@@ -8,6 +8,7 @@ const guidedTrailRidesData: ExperienceDetailData = {
   subtitle: "Discover Nature's Hidden Treasures",
 
   description: [
+    "Wander along scenic trails with our trail guide that lead to peaceful creeks and crystal-clear springs. Whether you’re seeking a quiet moment of reflection or an adventurous splash, these natural gems offer the perfect escape into nature’s beauty.",
     "Follow scenic trails that wind through creeks and springs.",
     "A perfect balance of relaxation and adventure.",
   ],
