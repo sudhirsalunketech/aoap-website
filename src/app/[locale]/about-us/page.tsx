@@ -6,6 +6,14 @@ import Image from "next/image";
 import React from "react";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 
+// import { Syne } from "next/font/google";
+
+// const syne = Syne({
+//   subsets: ["latin"],
+//   weight: ["400", "600", "700", "800"],
+//   display: "swap",
+// });
+
 export default function AOAPHero() {
   return (
     <>
@@ -31,9 +39,7 @@ export default function AOAPHero() {
             backgroundPosition: "center 50px",
           }}
         />
-
         <div className="absolute inset-0 bg-black/10 z-[1]" />
-
         <div
           className="absolute top-0 left-0 w-full h-[458px] sm:h-[350px] bg-no-repeat bg-center z-[2]"
           style={{
@@ -42,20 +48,19 @@ export default function AOAPHero() {
             backgroundSize: "cover",
           }}
         />
-        <div className="hidden sm:block absolute  left-1/2 -translate-x-1/2 z-[10] text-center font-['Poppins']">
-          <h1 className="whitespace-nowrap font-extrabold  font-syne tracking-tight text-[#494745] text-[150px] leading-[0.88]">
+        <div className="hidden sm:block absolute inset-x-0 z-[10] text-center px-12">
+          <h1 className="heading-syne-xl tracking-[0.04em] text-[#494745] whitespace-nowrap">
             This is <span>AO</span>
             <span className="text-[#F5A623]">A</span>
             <span>P</span>
           </h1>
 
-          <div className="relative mt-4 flex justify-center">
+          <div className="relative mt-1 flex justify-center">
             <p className="text-3xl font-normal tracking-wide">
               Race Tracks, Endless Trails, And Tons of Fun
             </p>
           </div>
         </div>
-
         {/* Mobile Text */}
         <div className="absolute left-0 right-0 z-[10] px-4 text-center font-['Poppins'] sm:hidden">
           <h1 className="whitespace-nowrap font-extrabold text-[108px] tracking-wide text-[#494745] leading-[80px]">
@@ -70,13 +75,12 @@ export default function AOAPHero() {
             </p>
           </div>
         </div>
-
         {/* ======================= DESKTOP CARDS ======================= */}
         <div className="hidden sm:block">
-          <div className="absolute top-[25%] left-[8%] z-20 text-white shadow-2xl overflow-visible">
+          <div className="absolute top-[18%] left-[8%] z-20 text-white shadow-2xl overflow-hidden">
             {/* TOP BORDER (NORMAL FLOW) */}
             <Image
-              src="/images/about-us-icons/top-border.png"
+              src="/images/about-us-icons/top-card-border.png"
               alt="top-border"
               width={300}
               height={32}
@@ -89,7 +93,7 @@ export default function AOAPHero() {
               {/* SVG TEXTURE */}
               <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
 
-              <div className="relative z-10">
+              <div className="relative">
                 <h3 className="text-lg font-semibold p-4">
                   More than a Park, it&apos;s a Lifestyle.
                 </h3>
@@ -106,7 +110,7 @@ export default function AOAPHero() {
 
             {/* BOTTOM BORDER */}
             <Image
-              src="/images/about-us-icons/bottom-border.png"
+              src="/images/about-us-icons/bottom-card-border.png"
               alt="bottom-border"
               width={320}
               height={32}
@@ -118,7 +122,7 @@ export default function AOAPHero() {
           <div className="absolute top-[40%] right-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
             {/* TOP BORDER (NORMAL FLOW) */}
             <Image
-              src="/images/about-us-icons/top-border.png"
+              src="/images/about-us-icons/top-card-border.png"
               alt="top-border"
               width={320}
               height={32}
@@ -145,7 +149,7 @@ export default function AOAPHero() {
 
             {/* BOTTOM BORDER */}
             <Image
-              src="/images/about-us-icons/bottom-border.png"
+              src="/images/about-us-icons/bottom-card-border.png"
               alt="bottom-border"
               width={320}
               height={32}
@@ -154,16 +158,16 @@ export default function AOAPHero() {
             />
           </div>
         </div>
-
         {/* ======================= MOBILE CARDS &ndash; IMAGE BORDER STYLE ======================= */}
         {/* Mobile View - Same code but in 2-column grid */}
-        <div className="block sm:hidden px-3 mt-[260px] relative z-[5]">
+        ```{" "}
+        <div className="block sm:hidden px-3 mt-[285px] relative z-[5]">
           <div className="grid grid-cols-2 gap-3">
             {/* Card 1 - Lifestyle */}
             <div className="relative z-20 w-full text-white shadow-2xl overflow-visible">
               {/* TOP BORDER (NORMAL FLOW) */}
               <Image
-                src="/images/about-us-icons/top-border.png"
+                src="/images/about-us-icons/top-card-border.png"
                 alt="top-border"
                 width={300}
                 height={32}
@@ -192,7 +196,7 @@ export default function AOAPHero() {
 
               {/* BOTTOM BORDER */}
               <Image
-                src="/images/about-us-icons/bottom-border.png"
+                src="/images/about-us-icons/bottom-card-border.png"
                 alt="bottom-border"
                 width={320}
                 height={32}
@@ -205,7 +209,7 @@ export default function AOAPHero() {
             <div className="relative z-20 w-full h-[310px] text-white shadow-2xl overflow-visible">
               {/* TOP BORDER (NORMAL FLOW) */}
               <Image
-                src="/images/about-us-icons/top-border.png"
+                src="/images/about-us-icons/top-card-border.png"
                 alt="top-border"
                 width={320}
                 height={32}
@@ -234,7 +238,7 @@ export default function AOAPHero() {
 
               {/* BOTTOM BORDER */}
               <Image
-                src="/images/about-us-icons/bottom-border.png"
+                src="/images/about-us-icons/bottom-card-border.png"
                 alt="bottom-border"
                 width={320}
                 height={32}

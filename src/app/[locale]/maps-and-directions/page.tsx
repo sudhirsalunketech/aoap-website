@@ -4,6 +4,7 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 
 type Pin = {
   label: string;
@@ -148,75 +149,6 @@ const FAQS: FAQ[] = [
   },
 ];
 
-function FAQSection({ id, faqs }: { id: string; faqs: FAQ[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggle = (i: number) => {
-    setOpenIndex(openIndex === i ? null : i);
-  };
-
-  return (
-    <section id={id} className="max-w-[1140px] mx-auto mt-[120px] px-6">
-      {/* Title */}
-      <div className="text-center mb-[48px]">
-        <h2 className="text-[36px] font-semibold text-[#2A2A2A]">
-          Frequently Asked Questions
-        </h2>
-        <p className="text-[14px] text-[#6B7280] mt-1">
-          We’ve got all your answers
-        </p>
-      </div>
-
-      <div className="space-y-[20px]">
-        {faqs.map((f, i) => {
-          const isOpen = openIndex === i;
-
-          return (
-            <div
-              key={i}
-              className="bg-[#FFF4E8] rounded-[14px] px-6 py-5 shadow-sm"
-            >
-              {/* Question Row */}
-              <div
-                className="flex items-center justify-between cursor-pointer"
-                onClick={() => toggle(i)}
-              >
-                <div className="flex items-center gap-4">
-                  <Image
-                    src="/images/maps-and-directions-images/help-question.png"
-                    alt="Question"
-                    width={24}
-                    height={24}
-                  />
-                  <p className="text-[15px] font-semibold text-[#2A2A2A]">
-                    {f.q}
-                  </p>
-                </div>
-
-                <Image
-                  src="/images/maps-and-directions-images/add-icon-faq.png"
-                  alt="Toggle"
-                  width={28}
-                  height={28}
-                  className={`transition-transform duration-300 ${
-                    isOpen ? "rotate-45" : ""
-                  }`}
-                />
-              </div>
-
-              {/* Answer */}
-              {isOpen && (
-                <p className="mt-4 pl-[40px] text-[14px] leading-[1.7] text-[#4B5563]">
-                  {f.a}
-                </p>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
 const CATEGORY_COLORS: Record<string, string> = {
   "Go Carts": "#2F4FA8",
   Trails: "#6B8E4E",
@@ -237,6 +169,11 @@ const CATEGORY_COLORS: Record<string, string> = {
 export default function MapsPage() {
   const [activePin, setActivePin] = useState<Pin | null>(null);
   const [activeFilter, setActiveFilter] = useState<string>("All");
+  const accordionFaqItems = FAQS.map((faq) => ({
+    question: faq.q,
+    answer: faq.a,
+  }));
+
   const filters = [
     { label: "All", icon: "/images/svg/grid-view.svg" },
     {
@@ -450,8 +387,8 @@ export default function MapsPage() {
                             {/* Smart popup */}
                             {isActive && (
                               <div
-                                className={`absolute w-[280px] relative 
-                                  ${isBottom ? "bottom-[6px]" : "top-[6px]"} 
+                                className={`absolute w-[280px] relative
+                                  ${isBottom ? "bottom-[6px]" : "top-[6px]"}
                                   ${isRight ? "right-[75px]" : "left-[75px]"}
   bg-[#0B0F14]/85 backdrop-blur-xl
   border border-white/10 rounded-[16px]
@@ -546,7 +483,19 @@ export default function MapsPage() {
           </div>
         </div>
       </section>
-      <FAQSection id="faq" faqs={FAQS} />
+      <section id="faq" className="max-w-[1140px] mx-auto mt-[120px] px-6">
+        <div className="text-center mb-[48px]">
+          <h2 className="text-[36px] font-semibold text-[#2A2A2A]">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-[14px] text-[#6B7280] mt-1">
+            We’ve got all your answers
+          </p>
+        </div>
+
+        <AccordionFAQ items={accordionFaqItems} />
+      </section>
+
       <ScenicFooterBlock />
     </main>
   );

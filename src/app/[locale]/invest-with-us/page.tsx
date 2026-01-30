@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import CTAButton from "@/components/ui/CTAButton";
 import GreenCard from "@/components/common/GreenCard";
-import { useState } from "react";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Inter } from "next/font/google";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
@@ -948,7 +947,7 @@ export default function InvestWithUsPage() {
               aria-label="Open AOAP location on Google Maps"
             >
               <Image
-                src="/images/invest-with-us-images/map-aoap.png"
+                src="/images/invest-with-us-images/live-map-invest.png"
                 alt="AOAP Map – Open in Google Maps"
                 fill
                 className="object-cover cursor-pointer"
@@ -956,45 +955,31 @@ export default function InvestWithUsPage() {
               />
             </a>
 
-            <div className="absolute left-[5%] md:left-[7%] bottom-[25%]">
+            <div className="absolute left-[5%] md:left-[16%] bottom-[32%] md:bottom-[34%]">
               <a
                 href="https://www.google.com/maps?q=Tulsa,OK"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative z-20 bg-black text-white px-2 md:px-3 py-1 text-[10px] md:text-xs rounded-md block hover:bg-[#222]"
+                aria-label="Open Tulsa location on Google Maps"
+                className="block w-[90px] h-[40px] cursor-pointer bg-transparent"
               >
-                Tulsa, OK
-              </a>
-
-              <span className="absolute left-[70px] md:left-[85px] top-[20px] md:top-[22px] text-white text-[10px] md:text-[11px] font-semibold">
-                1H 20M
-              </span>
-            </div>
-
-            <div className="absolute left-[42%] md:left-[44%] bottom-[40%] md:bottom-[42%]">
-              <a
-                href="https://www.google.com/maps?q=36.4368,-94.8090"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative z-20 bg-black text-white px-2 md:px-3 py-1 text-[10px] md:text-xs rounded-md font-medium hover:bg-[#222]"
-              >
-                AOAP
+                {/* accessibility text only */}
+                <span className="sr-only">Tulsa, OK – 1 hour 20 minutes</span>
               </a>
             </div>
 
-            <div className="absolute right-[5%] md:right-[7%] bottom-[25%] md:bottom-[27%] text-right">
+            <div className="absolute right-[6%] md:right-[7%] bottom-[32%] md:bottom-[34%]">
               <a
                 href="https://www.google.com/maps?q=Bentonville,AR"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative z-20 bg-black text-white px-2 md:px-3 py-1 text-[10px] md:text-xs rounded-md block hover:bg-[#222]"
+                aria-label="Open Bentonville location on Google Maps"
+                className="block w-[100px] h-[40px] cursor-pointer bg-transparent"
               >
-                Bentonville, AR
+                <span className="sr-only">
+                  Bentonville, Arkansas – 45 minutes
+                </span>
               </a>
-
-              <span className="absolute right-[65px] md:right-[82px] top-[20px] md:top-[22px] text-white text-[10px] md:text-[11px] font-semibold">
-                45 Min
-              </span>
             </div>
           </div>
 
@@ -1039,19 +1024,7 @@ export default function InvestWithUsPage() {
                   alt="highlight stroke"
                   width={380}
                   height={60}
-                  className="
-        absolute
-        left-1/2
-        -translate-x-1/2
-        md:left-0
-        md:translate-x-0
-        bottom-[-6px] md:bottom-[-8px]
-        w-full
-        h-[24px] md:h-[28px]
-        z-[-1]
-        object-cover
-        pointer-events-none
-      "
+                  className="absolute  left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 bottom-[-6px] md:bottom-[-8px] w-full h-[24px] md:h-[28px] z-[-1] object-cover pointer-events-none"
                 />
               </span>
             </h2>
@@ -1091,10 +1064,7 @@ export default function InvestWithUsPage() {
               <Link
                 key={i}
                 href={`/en/all-inclusive-experience/${item.slug}`}
-                className="
-      relative overflow-hidden rounded-xl group
-      flex-shrink-0 w-[85vw] md:w-full h-[200px] md:h-[280px] block
-    "
+                className="relative overflow-hidden rounded-xl group flex-shrink-0 w-[85vw] md:w-full h-[200px] md:h-[280px] block"
               >
                 <Image
                   src={item.src}
@@ -1275,24 +1245,15 @@ export default function InvestWithUsPage() {
 
           {/* Desktop: Original Grid Layout */}
           <div className="hidden md:grid grid-cols-3 divide-x bg-white rounded-xl shadow">
-            <div
-              className="p-4 text-center bg-neutral-200 font-semibold
-  border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]"
-            >
+            <div className="p-4 text-center bg-neutral-200 font-semibold border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]">
               Oil & Gas
             </div>
 
-            <div
-              className="p-4 text-center bg-neutral-200 font-semibold
-  border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]"
-            >
+            <div className="p-4 text-center bg-neutral-200 font-semibold border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]">
               Real Estate
             </div>
 
-            <div
-              className="relative p-4 text-center font-semibold bg-orange-50
-  border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]"
-            >
+            <div className="relative p-4 text-center font-semibold bg-orange-50  border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]">
               <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-4 py-1 rounded-md text-sm shadow">
                 Best Value
               </span>
