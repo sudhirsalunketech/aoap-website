@@ -1,4 +1,21 @@
-$brand-black: #494745;
+@import "./variables";
+
+// Utility classes for TSX
+.brandBlackText {
+  color: $brand-black;
+}
+.brandOrangeText {
+  color: $brand-orange;
+}
+.brandOrange200Text {
+  color: $brand-orange-200;
+}
+.whiteText {
+  color: $white;
+}
+.blackText {
+  color: $black;
+}
 
 .grungeContainer {
   position: relative;
@@ -41,67 +58,55 @@ $brand-black: #494745;
 
 .noteBox {
   display: flex;
-  align-items: flex-start; // better for multi-line
-  gap: 0.75rem; // was 1rem
-  border: 1px solid #f4c99b;
-  border-radius: 0.75rem; // was 1rem
-  padding: 0.5rem 1rem; // BIGGEST FIX (was 0.75rem 1.5rem)
-  width: 100%;
-  max-width: 1000px; // instead of 75%
-  margin: 0.75rem auto;
-  font-weight: 600;
-  box-sizing: border-box;
-  background-color: #fffcf7;
-
-  @media (max-width: 767px) {
-    padding: 0.75rem;
-    width: calc(100% - 1.5rem);
-  }
-
-  .text {
-    font-size: 12px;
-    font-weight: 600; // lighter
-    line-height: 1.35; // tighter
-    color: $brand-black;
-  }
-
-  display: flex;
   align-items: center;
-  gap: 0.75rem; // was 1rem → tighter
-  border: 1px solid #f4c99b;
-  border-radius: 0.75rem; // was 1rem → less pill-like
-  padding: 0.5rem 1rem; // was 0.75rem 1.5rem → main fix
+  gap: 0.75rem;
+  border: 1px solid $light-orange-200;
+  border-radius: $radius-md;
+  padding: 0.5rem 1rem;
   width: 100%;
-  max-width: 1000px; // instead of 75% (more predictable)
+  max-width: 1000px;
   margin: 0.75rem auto;
   box-sizing: border-box;
-  background-color: #fffcf7;
+  background-color: $surface-bg-light;
 
   @media (max-width: 767px) {
     align-items: flex-start;
-    padding: 0.75rem;
-    width: calc(100% - 1.5rem);
+    padding: 1rem;
+    width: calc(100% - 2rem);
   }
 
   .text {
-    font-size: 12px; // keep
-    font-weight: 500; // was 600 → lighter like Figma
-    line-height: 1.35; // tighter
+    font-size: $font-size-announcement; // 12px
+    font-weight: $font-weight-medium;
+    line-height: 1.35;
     color: $brand-black;
 
     @media (max-width: 767px) {
-      font-weight: 600;
+      font-weight: $font-weight-semibold;
     }
 
-    strong,
     .strong {
-      font-size: 13px; // title slightly bigger
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: $font-weight-semibold;
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 0.125rem; /* Minimal gap below title */
+    }
+  }
+
+  .decimalList {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    margin: 0;
+
+    li {
+      margin-bottom: 0.25rem; /* Reduced space between list items */
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
   }
 }
+
 .diningCard {
   display: grid;
   grid-template-columns: 1fr;
@@ -145,6 +150,10 @@ $brand-black: #494745;
       }
     }
   }
+}
+
+.gradient {
+  background: linear-gradient(90deg, #f6f8e8 0%, #fff8f1 50%, #f7ecd4 100%);
 }
 .ctaWrapper {
   display: flex;

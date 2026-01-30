@@ -1,4 +1,4 @@
-import { COLORS } from "@/constants/colors";
+import styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 export interface CarouselWithDescriptionCardProps {
@@ -70,26 +70,34 @@ export const CarouselWithDescriptionCard: React.FC<
         }`}
       >
         {/* Description Card */}
-        <div className="lg:w-[40%] w-full px-8">
-          <div className="p-2 md:p-12">
-            <h2 className="text-3xl md:font-semibold text-gray-900">{title}</h2>
+        <div className="lg:w-[40%] w-full md:px-8 px-2">
+          <div className="px-0 py-2 md:p-12">
+            <h2
+              className={`text-3xl md:font-semibold ${styles.brandBlackText}`}
+            >
+              {title}
+            </h2>
 
             {subtitle && (
-              <p className={`mt-2 font-medium text-[#E48109]`}>{subtitle}</p>
+              <p className={`mt-2 font-medium ${styles.brandOrange200Text}`}>
+                {subtitle}
+              </p>
             )}
 
-            <p className="mt-4 text-[#000000] leading-relaxed ">
+            <p className={`mt-4 leading-relaxed ${styles.blackText}`}>
               {description}
             </p>
 
-            <h2 className="text-2xl font-semibold text-[#000000] py-3">
+            <h2 className={`text-2xl py-3 ${styles.blackText}`}>
               {hilightsTitle}
             </h2>
 
-            <ul className="mt-6 space-y-2 list-disc list-outside pl-5 text-[#000000]">
+            <ul
+              className={`mt-6 space-y-2 pl-5 ${styles.blackText} ${styles.decimalList}`}
+            >
               {highlights.map((item, index) => (
                 <li key={index} className="flex items-start gap-2">
-                  <span className="text-gray-500">•</span>
+                  <span>•</span>
                   <span>{item}</span>
                 </li>
               ))}
