@@ -368,7 +368,7 @@ export default function Footer() {
       </div>
 
       {/* Copyright */}
-      <div className="mt-2 py-1">
+      <div className="mt-6 py-1 pb-4">
         <p className="text-center text-[#B6B6B6] text-base">
           Copyright {new Date().getFullYear()}. AOAP. All Rights Reserved.
         </p>
@@ -431,7 +431,8 @@ function FooterColumn({
             <li key={link.label}>
               <Link href={link.href || "#"} className="block w-fit">
                 <span
-                  className={`text-sm cursor-pointer transition-all duration-200${isActive ? "text-[var(--brand-orange-200)]" : "text-white hover:text-[var(--brand-orange-200)] hover:underline"}`}
+                  className={`text-sm cursor-pointer transition-all duration-200
+                    ${isActive ? "text-[var(--brand-orange-200)]" : "text-white hover:text-[var(--brand-orange-200)] hover:underline"}`}
                 >
                   {link.label}
                 </span>
