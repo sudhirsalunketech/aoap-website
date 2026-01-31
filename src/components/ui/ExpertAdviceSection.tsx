@@ -160,308 +160,648 @@ export default function ExpertAdviceSection() {
   return (
     <section>
       {/* ====================== TOP SECTION ====================== */}
-      <div
-        className="pl-90 relative py-10 lg:py-30 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/call-to-action-bg.png')",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
-        }}
-      >
+      <div className="hidden md:block">
         <div
-          className="relative w-[90%] mx-auto max-h-[420.5px] lg:mr-24"
+          className="pl-90 relative py-10 lg:py-30 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/images/image.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
+            backgroundImage: "url('/images/call-to-action-bg.png')",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
           }}
         >
-          <div className={styles.polkaDotPattern} />
+          <div
+            className="relative w-[90%] mx-auto max-h-[420.5px] lg:mr-24"
+            style={{
+              backgroundImage: "url('/images/image.png')",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          >
+            <div className={styles.polkaDotPattern} />
 
-          <div className="relative px-4 md:px-10 flex flex-col md:flex-row gap-[5rem] items-center">
-            <div className="text-white w-full max-w-[537px] flex flex-col">
-              <h2 className="text-3xl font-semibold flex items-center gap-3">
-                <Image
-                  src="/images/customer-support.gif"
-                  alt=""
-                  width={40}
-                  height={40}
-                  unoptimized
-                />
-                Not sure where to start?
-              </h2>
-
-              <p className="text-base mb-4 opacity-90">
-                We have Expert Advice to get you started
-              </p>
-
-              {/* ====================== FORM ====================== */}
-              <form
-                ref={formRef}
-                onSubmit={handleSubmit(onSubmit)}
-                id="expert-advice-form"
-                className="space-y-4 w-[536px] h-[265px] bg-[#82614D] p-5 rounded-md font-normal text-[9.8px]"
-              >
-                {/* Line 1 */}
-                <div className="flex flex-wrap gap-3 items-center">
-                  <span>We are a group of</span>
-
-                  <Controller
-                    name="groupSize"
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field }) => (
-                      <SelectBox
-                        options={GROUP_SIZE_OPTIONS}
-                        required
-                        minWidth="43px"
-                        value={field.value}
-                        onChange={field.onChange}
-                      />
-                    )}
+            <div className="relative px-4 md:px-10 flex flex-col md:flex-row gap-[5rem] items-center">
+              <div className="text-white w-full max-w-[537px] flex flex-col">
+                <h2 className="text-3xl font-semibold flex items-center gap-3">
+                  <Image
+                    src="/images/customer-support.gif"
+                    alt=""
+                    width={40}
+                    height={40}
+                    unoptimized
                   />
+                  Not sure where to start?
+                </h2>
 
-                  <span>people. This trip is more of a</span>
-
-                  <Controller
-                    name="tripType"
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field }) => (
-                      <SelectBox
-                        options={TRIP_TYPE_OPTIONS}
-                        required
-                        minWidth="140px"
-                        value={field.value}
-                        onChange={field.onChange}
-                      />
-                    )}
-                  />
-                </div>
-
-                {/* Line 2 */}
-                <div className="flex flex-wrap gap-3 items-center">
-                  <span>When it comes to Side-by-Sides (SxS), we&apos;re</span>
-
-                  <Controller
-                    name="experienceLevel"
-                    control={control}
-                    render={({ field }) => (
-                      <SelectBox
-                        options={EXPERIENCE_LEVEL_OPTIONS}
-                        required
-                        minWidth="130px"
-                        value={field.value}
-                        onChange={field.onChange}
-                      />
-                    )}
-                  />
-                </div>
-
-                {/* Line 3 */}
-                <div className="flex flex-wrap gap-3 items-center">
-                  <span>What matters most to us is</span>
-
-                  <Controller
-                    name="priority"
-                    control={control}
-                    render={({ field }) => (
-                      <SelectBox
-                        options={PRIORITY_OPTIONS}
-                        required
-                        minWidth="123px"
-                        value={field.value}
-                        onChange={field.onChange}
-                      />
-                    )}
-                  />
-                </div>
-
-                {/* Line 4 */}
-                <div className="flex flex-wrap gap-3 items-center">
-                  <span>My name is</span>
-
-                  <Controller
-                    name="name"
-                    control={control}
-                    rules={{ required: "Name is required" }}
-                    render={({ field }) => (
-                      <input
-                        {...field}
-                        required
-                        pattern="[A-Za-z\s]+"
-                        title="Only letters and spaces allowed"
-                        className="bg-transparent border-b border-white/80 outline-none w-[416px]"
-                        onInvalid={(e) =>
-                          e.currentTarget.setCustomValidity(
-                            "Name should contain letters only"
-                          )
-                        }
-                        onChange={(e) => {
-                          e.currentTarget.setCustomValidity("");
-                          field.onChange(e.target.value);
-                        }}
-                      />
-                    )}
-                  />
-                </div>
-
-                {/* Line 5 */}
-                <div className="flex flex-wrap gap-4 items-center">
-                  <span>You can reach me at</span>
-
-                  <Controller
-                    name="email"
-                    control={control}
-                    render={({ field }) => (
-                      <input
-                        {...field}
-                        type="email"
-                        placeholder="E-mail address"
-                        pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
-                        // title="Please enter a valid email address"
-                        className="bg-transparent border-b border-white/50 outline-none w-[165px] placeholder-white/50"
-                      />
-                    )}
-                  />
-
-                  <span>or</span>
-
-                  <Controller
-                    name="phone"
-                    control={control}
-                    render={({ field }) => (
-                      <input
-                        {...field}
-                        type="tel"
-                        placeholder="Phone number"
-                        pattern="\+1\d{10}"
-                        title="Phone number must be in the format +1(123) 654-0987"
-                        className="bg-transparent border-b border-white/50 outline-none w-[163px] placeholder-white/50"
-                      />
-                    )}
-                  />
-                </div>
-
-                <div className="flex flex-col space-y-[10px] text-[8px] font-light text-white leading-snug">
-                  {/* Checkbox 1 */}
-                  <Controller
-                    name="smsConsent"
-                    control={control}
-                    rules={{ required: "You must accept Terms & Conditions" }}
-                    render={({ field }) => (
-                      <label className="flex gap-2 items-start">
-                        <input
-                          type="checkbox"
-                          required
-                          checked={field.value}
-                          onChange={(e) => field.onChange(e.target.checked)}
-                          className="mt-[2px] accent-white w-3 h-3"
-                        />
-                        <span>
-                          I Consent to Receive SMS Notifications, Alerts &
-                          Occasional Marketing Communication from company.
-                          Message frequency varies. Message & data rates may
-                          apply. Text HELP to (888) 660-4620 for assistance. You
-                          can reply STOP to unsubscribe at any time.
-                        </span>
-                      </label>
-                    )}
-                  />
-
-                  {/* Checkbox 2 */}
-                  {/* Checkbox 2 */}
-                  <Controller
-                    name="privacyConsent"
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field }) => (
-                      <label className="flex gap-2 items-start text-white leading-[1.3]">
-                        <input
-                          type="checkbox"
-                          required
-                          checked={field.value}
-                          onChange={(e) => field.onChange(e.target.checked)}
-                          className="mt-[2px] accent-white w-3 h-3"
-                        />
-
-                        <span className="block">
-                          I have understood and agree to the{" "}
-                          <a
-                            href="/en/privacy-policy"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            Privacy Policy
-                            <span aria-hidden className="text-[10px]">
-                              ↗
-                            </span>
-                          </a>{" "}
-                          |{" "}
-                          <a
-                            href="/en/terms-and-condition"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            Terms & Conditions
-                            <span aria-hidden className="text-[10px]">
-                              ↗
-                            </span>
-                          </a>
-                        </span>
-                      </label>
-                    )}
-                  />
-                </div>
-              </form>
-
-              {/* CTA */}
-              <div className="flex items-center gap-3 mt-4">
-                <CTAButton
-                  type="submit"
-                  form="expert-advice-form"
-                  disabled={isSubmitting}
-                  text={isSubmitting ? "Submitting..." : "Get in Touch"}
-                  isMobile={false}
-                  bgColor="#FFFFFF"
-                  textColor="#494745"
-                  hoverAnimation={smokeAnimation}
-                  showAnimation
-                />
-
-                <p
-                  className={`text-sm font-normal italic ${
-                    contactError || apiError
-                      ? "text-red-300"
-                      : success
-                        ? "text-green-300"
-                        : "text-[#FFFFFF]"
-                  }`}
-                >
-                  {contactError
-                    ? "⚠ Please enter either an Email address or a Phone number."
-                    : apiError
-                      ? "❌ Something went wrong. Please try again."
-                      : success
-                        ? "✔ We will call you!"
-                        : "We will call you!"}
+                <p className="text-base mb-4 opacity-90">
+                  We have Expert Advice to get you started
                 </p>
+
+                {/* ====================== FORM ====================== */}
+                <form
+                  ref={formRef}
+                  onSubmit={handleSubmit(onSubmit)}
+                  id="expert-advice-form"
+                  className="space-y-4 w-[536px] h-[265px] bg-[#82614D] p-5 rounded-md font-normal text-[9.8px]"
+                >
+                  {/* Line 1 */}
+                  <div className="flex flex-wrap gap-3 items-center">
+                    <span>We are a group of</span>
+
+                    <Controller
+                      name="groupSize"
+                      control={control}
+                      rules={{ required: true }}
+                      render={({ field }) => (
+                        <SelectBox
+                          options={GROUP_SIZE_OPTIONS}
+                          required
+                          minWidth="43px"
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
+
+                    <span>people. This trip is more of a</span>
+
+                    <Controller
+                      name="tripType"
+                      control={control}
+                      rules={{ required: true }}
+                      render={({ field }) => (
+                        <SelectBox
+                          options={TRIP_TYPE_OPTIONS}
+                          required
+                          minWidth="140px"
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
+                  </div>
+
+                  {/* Line 2 */}
+                  <div className="flex flex-wrap gap-3 items-center">
+                    <span>
+                      When it comes to Side-by-Sides (SxS), we&apos;re
+                    </span>
+
+                    <Controller
+                      name="experienceLevel"
+                      control={control}
+                      render={({ field }) => (
+                        <SelectBox
+                          options={EXPERIENCE_LEVEL_OPTIONS}
+                          required
+                          minWidth="130px"
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
+                  </div>
+
+                  {/* Line 3 */}
+                  <div className="flex flex-wrap gap-3 items-center">
+                    <span>What matters most to us is</span>
+
+                    <Controller
+                      name="priority"
+                      control={control}
+                      render={({ field }) => (
+                        <SelectBox
+                          options={PRIORITY_OPTIONS}
+                          required
+                          minWidth="123px"
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
+                  </div>
+
+                  {/* Line 4 */}
+                  <div className="flex flex-wrap gap-3 items-center">
+                    <span>My name is</span>
+
+                    <Controller
+                      name="name"
+                      control={control}
+                      rules={{ required: "Name is required" }}
+                      render={({ field }) => (
+                        <input
+                          {...field}
+                          required
+                          pattern="[A-Za-z\s]+"
+                          title="Only letters and spaces allowed"
+                          className="bg-transparent border-b border-white/80 outline-none w-[416px]"
+                          onInvalid={(e) =>
+                            e.currentTarget.setCustomValidity(
+                              "Name should contain letters only"
+                            )
+                          }
+                          onChange={(e) => {
+                            e.currentTarget.setCustomValidity("");
+                            field.onChange(e.target.value);
+                          }}
+                        />
+                      )}
+                    />
+                  </div>
+
+                  {/* Line 5 */}
+                  <div className="flex flex-wrap gap-4 items-center">
+                    <span>You can reach me at</span>
+
+                    <Controller
+                      name="email"
+                      control={control}
+                      render={({ field }) => (
+                        <input
+                          {...field}
+                          type="email"
+                          placeholder="E-mail address"
+                          pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                          // title="Please enter a valid email address"
+                          className="bg-transparent border-b border-white/50 outline-none w-[165px] placeholder-white/50"
+                        />
+                      )}
+                    />
+
+                    <span>or</span>
+
+                    <Controller
+                      name="phone"
+                      control={control}
+                      render={({ field }) => (
+                        <input
+                          {...field}
+                          type="tel"
+                          placeholder="Phone number"
+                          pattern="\+1\d{10}"
+                          title="Phone number must be in the format +1(123) 654-0987"
+                          className="bg-transparent border-b border-white/50 outline-none w-[163px] placeholder-white/50"
+                        />
+                      )}
+                    />
+                  </div>
+
+                  <div className="flex flex-col space-y-[10px] text-[8px] font-light text-white leading-snug">
+                    {/* Checkbox 1 */}
+                    <Controller
+                      name="smsConsent"
+                      control={control}
+                      rules={{ required: "You must accept Terms & Conditions" }}
+                      render={({ field }) => (
+                        <label className="flex gap-2 items-start">
+                          <input
+                            type="checkbox"
+                            required
+                            checked={field.value}
+                            onChange={(e) => field.onChange(e.target.checked)}
+                            className="mt-[2px] accent-white w-3 h-3"
+                          />
+                          <span>
+                            I Consent to Receive SMS Notifications, Alerts &
+                            Occasional Marketing Communication from company.
+                            Message frequency varies. Message & data rates may
+                            apply. Text HELP to (888) 660-4620 for assistance.
+                            You can reply STOP to unsubscribe at any time.
+                          </span>
+                        </label>
+                      )}
+                    />
+
+                    {/* Checkbox 2 */}
+                    {/* Checkbox 2 */}
+                    <Controller
+                      name="privacyConsent"
+                      control={control}
+                      rules={{ required: true }}
+                      render={({ field }) => (
+                        <label className="flex gap-2 items-start text-white leading-[1.3]">
+                          <input
+                            type="checkbox"
+                            required
+                            checked={field.value}
+                            onChange={(e) => field.onChange(e.target.checked)}
+                            className="mt-[2px] accent-white w-3 h-3"
+                          />
+
+                          <span className="block">
+                            I have understood and agree to the{" "}
+                            <a
+                              href="/en/privacy-policy"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              Privacy Policy
+                              <span aria-hidden className="text-[10px]">
+                                ↗
+                              </span>
+                            </a>{" "}
+                            |{" "}
+                            <a
+                              href="/en/terms-and-condition"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              Terms & Conditions
+                              <span aria-hidden className="text-[10px]">
+                                ↗
+                              </span>
+                            </a>
+                          </span>
+                        </label>
+                      )}
+                    />
+                  </div>
+                </form>
+
+                {/* CTA */}
+                <div className="flex items-center gap-3 mt-4">
+                  <CTAButton
+                    type="submit"
+                    form="expert-advice-form"
+                    disabled={isSubmitting}
+                    text={isSubmitting ? "Submitting..." : "Get in Touch"}
+                    isMobile={false}
+                    bgColor="#FFFFFF"
+                    textColor="#494745"
+                    hoverAnimation={smokeAnimation}
+                    showAnimation
+                  />
+
+                  <p
+                    className={`text-sm font-normal italic ${
+                      contactError || apiError
+                        ? "text-red-300"
+                        : success
+                          ? "text-green-300"
+                          : "text-[#FFFFFF]"
+                    }`}
+                  >
+                    {contactError
+                      ? "⚠ Please enter either an Email address or a Phone number."
+                      : apiError
+                        ? "❌ Something went wrong. Please try again."
+                        : success
+                          ? "✔ We will call you!"
+                          : "We will call you!"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative h-[280px] md:h-[410px] w-[260px] md:w-[377px] ">
+                <Image
+                  src="/images/call-to-action.png"
+                  alt="call-to-action"
+                  fill
+                  className="object-cover rounded-lg"
+                />
               </div>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div className="relative h-[280px] md:h-[410px] w-[260px] md:w-[377px] ">
-              <Image
-                src="/images/call-to-action.png"
-                alt="call-to-action"
-                fill
-                className="object-cover rounded-lg"
-              />
+      {/* ================= MOBILE ================= */}
+      <div className="block md:hidden relative py-10">
+        {/* BACKGROUND LAYER */}
+        <div
+          className="absolute inset-x-0 -top-50 h-[1530px]"
+          style={{
+            backgroundImage: "url('/images/call-to-action-bg2.png')",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+            zIndex: 0,
+          }}
+        />
+
+        {/* CONTENT */}
+        <div className="relative z-10">
+          <div className="relative overflow-hidden">
+            {/* WAVE MASK */}
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full pointer-events-none"
+            >
+              <defs>
+                <clipPath id="mobileWave" clipPathUnits="objectBoundingBox">
+                  <path
+                    d=" M0,0.035
+                        C0.25,0.015 0.4,0.015 0.5,0.03
+                        C0.6,0.045 0.75,0.045 1,0.035
+                        L1,0.965
+                        C0.75,0.985 0.6,0.985 0.5,0.97
+                        C0.4,0.955 0.25,0.955 0,0.965
+                        Z"
+                  />
+                </clipPath>
+              </defs>
+            </svg>
+            {/* ACTUAL CARD */}
+            <div
+              className="relative z-10 pt-8"
+              style={{
+                clipPath: "url(#mobileWave)",
+                WebkitClipPath: "url(#mobileWave)",
+                backgroundImage: "url('/images/image.png')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            >
+              <div className={styles.polkaDotPattern} />
+              <div className="relative p-1 pb-20 text-white">
+                {/* Header only */}
+                <div className="text-center">
+                  <div className="flex justify-center pt-4 mb-2">
+                    <Image
+                      src="/images/customer-support.gif"
+                      alt=""
+                      width={60}
+                      height={60}
+                      unoptimized
+                    />
+                  </div>
+
+                  <h2 className="text-3xl font-semibold">
+                    Not sure where to start?
+                  </h2>
+
+                  <p className="text-base mt-2 mb-4">
+                    We have Expert Advice to get you <br />
+                    started
+                  </p>
+                </div>
+
+                <form
+                  ref={formRef}
+                  onSubmit={handleSubmit(onSubmit)}
+                  id="expert-advice-form-mobile"
+                  className="space-y-4 w-full px-8 py-8 font-normal text-lg"
+                  style={{
+                    color: "var(--very-light-gray-1)",
+                    backgroundColor: "var(--accent-warm-brown)",
+                  }}
+                >
+                  {/* Line 1 */}
+                  <div className="flex flex-wrap items-center gap-2 leading-tight">
+                    <span>We are a group of</span>
+
+                    <Controller
+                      name="groupSize"
+                      control={control}
+                      rules={{ required: true }}
+                      render={({ field }) => (
+                        <SelectBox
+                          options={GROUP_SIZE_OPTIONS}
+                          required
+                          minWidth="60px"
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
+
+                    <span>people.</span>
+                  </div>
+
+                  {/* Trip type */}
+                  <div className="flex flex-wrap items-center gap-2 leading-tight mt-4">
+                    <span>This trip is more of a</span>
+
+                    <Controller
+                      name="tripType"
+                      control={control}
+                      rules={{ required: true }}
+                      render={({ field }) => (
+                        <SelectBox
+                          options={TRIP_TYPE_OPTIONS}
+                          required
+                          minWidth="150px"
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
+                  </div>
+
+                  {/* Line 2 */}
+                  <div className="flex flex-col gap-1 leading-tight">
+                    <span>When it comes to Side-by-Sides (SxS),</span>
+
+                    <div className="flex items-center gap-2">
+                      <span className="whitespace-nowrap">we&apos;re</span>
+
+                      <Controller
+                        name="experienceLevel"
+                        control={control}
+                        render={({ field }) => (
+                          <SelectBox
+                            options={EXPERIENCE_LEVEL_OPTIONS}
+                            required
+                            minWidth="140px"
+                            value={field.value}
+                            onChange={field.onChange}
+                          />
+                        )}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Line 3 */}
+                  <div className="flex flex-wrap items-center gap-2 leading-tight">
+                    <span>What matters most to us is</span>
+
+                    <Controller
+                      name="priority"
+                      control={control}
+                      render={({ field }) => (
+                        <SelectBox
+                          options={PRIORITY_OPTIONS}
+                          required
+                          minWidth="100px"
+                          value={field.value}
+                          onChange={field.onChange}
+                        />
+                      )}
+                    />
+                  </div>
+                  {/* Line 4 */}
+                  <div className="flex items-center gap-2 leading-tight">
+                    <span className="whitespace-nowrap">My name is</span>
+
+                    <Controller
+                      name="name"
+                      control={control}
+                      rules={{ required: "Name is required" }}
+                      render={({ field }) => (
+                        <input
+                          {...field}
+                          required
+                          pattern="[A-Za-z\s]+"
+                          className="bg-transparent border-b border-white outline-none flex-1 min-w-[140px] py-[2px]"
+                        />
+                      )}
+                    />
+                  </div>
+
+                  {/* Line 5 */}
+                  <div className="flex flex-wrap items-center gap-2 leading-tight">
+                    <span>You can reach me at</span>
+
+                    <Controller
+                      name="email"
+                      control={control}
+                      render={({ field }) => (
+                        <input
+                          {...field}
+                          type="email"
+                          placeholder="E-mail address"
+                          className="bg-transparent border-b border-white outline-none w-full placeholder-white/50"
+                        />
+                      )}
+                    />
+
+                    <span>or</span>
+
+                    <Controller
+                      name="phone"
+                      control={control}
+                      render={({ field }) => (
+                        <input
+                          {...field}
+                          type="tel"
+                          placeholder="Phone number"
+                          className="bg-transparent border-b border-white outline-none w-full placeholder-white/50"
+                        />
+                      )}
+                    />
+                  </div>
+
+                  <div className="flex flex-col space-y-4 text-xs font-light text-white leading-snug">
+                    {/* SMS Consent */}
+                    <Controller
+                      name="smsConsent"
+                      control={control}
+                      rules={{ required: "You must accept Terms & Conditions" }}
+                      render={({ field }) => (
+                        <label className="flex gap-2 items-start">
+                          <input
+                            type="checkbox"
+                            required
+                            checked={field.value}
+                            onChange={(e) => field.onChange(e.target.checked)}
+                            className="mt-1 accent-white w-3 h-3"
+                          />
+                          <span>
+                            I Consent to Receive SMS Notifications, Alerts &
+                            Occasional Marketing Communication from company.
+                            Message frequency varies. Message & data rates may
+                            apply. Text HELP to (888) 660-4620 for assistance.
+                            You can reply STOP to unsubscribe at any time.
+                          </span>
+                        </label>
+                      )}
+                    />
+
+                    {/* Privacy */}
+                    <Controller
+                      name="privacyConsent"
+                      control={control}
+                      rules={{ required: true }}
+                      render={({ field }) => (
+                        <label className="flex gap-2 items-start leading-[1.3]">
+                          <input
+                            type="checkbox"
+                            required
+                            checked={field.value}
+                            onChange={(e) => field.onChange(e.target.checked)}
+                            className="mt-1 accent-white w-3 h-3"
+                          />
+                          <span className="block">
+                            I have understood and agree to the{" "}
+                            <a
+                              href="/en/privacy-policy"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              Privacy Policy
+                              <span aria-hidden className="text-[10px]">
+                                ↗
+                              </span>
+                            </a>{" "}
+                            |{" "}
+                            <a
+                              href="/en/terms-and-condition"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              Terms & Conditions
+                              <span aria-hidden className="text-[10px]">
+                                ↗
+                              </span>
+                            </a>
+                          </span>
+                        </label>
+                      )}
+                    />
+                  </div>
+                </form>
+                <div className="mt-4 flex flex-col items-center gap-2">
+                  <CTAButton
+                    type="submit"
+                    form="expert-advice-form-mobile"
+                    disabled={isSubmitting}
+                    text={isSubmitting ? "Submitting..." : "Book Your Call"}
+                    isMobile
+                    bgColor="#FFFFFF"
+                    textColor="#494745"
+                    hoverAnimation={smokeAnimation}
+                    showAnimation
+                    className="text-base"
+                  />
+                  <p
+                    className={`text-sm font-normal italic ${
+                      contactError || apiError
+                        ? "text-red-300"
+                        : success
+                          ? "text-green-300"
+                          : "text-[#FFFFFF]"
+                    }`}
+                  >
+                    {contactError
+                      ? "⚠ Please enter either an Email address or a Phone number."
+                      : apiError
+                        ? "❌ Something went wrong. Please try again."
+                        : success
+                          ? "✔ We will call you!"
+                          : "We will call you!"}
+                  </p>
+                </div>
+
+                <div className="relative w-full mt-6 rounded-lg overflow-hidden aspect-[343/223]">
+                  <Image
+                    src="/images/call-to-action-2.png"
+                    alt=""
+                    fill
+                    className="object-cover scale-[0.94]"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
