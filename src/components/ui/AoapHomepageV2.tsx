@@ -70,7 +70,7 @@ export default function AoapHomepageV2() {
             NEW: MainNavbarV2 - Self-contained navbar
             Handles everything: Announcement, Booking Widget, Sticky
             ======================================== */}
-        <MainNavbarV2 />
+        <MainNavbarV2 onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
 
         {/* Hero Banner — video with content */}
         <section

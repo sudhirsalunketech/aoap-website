@@ -2,6 +2,7 @@ import ArrowDropDown from "@/components/icons/ArrowDropDown";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import CTAButton from "./CTAButton";
 import NavLinkItem from "./FAQSection";
@@ -42,6 +43,8 @@ export type NavMegaMenuProps = {
     question: string;
     phone: string;
   };
+  /** Route prefixes that should highlight this menu item when active */
+  activeRoutePrefixes?: string[];
   className?: string;
   isLight?: boolean;
   isHomepage?: boolean;
@@ -56,6 +59,7 @@ export default function NavMegaMenu({
   simpleList,
   linksColumn,
   contact,
+  activeRoutePrefixes,
   className,
   isLight = false,
   isHomepage = true,
@@ -64,6 +68,11 @@ export default function NavMegaMenu({
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const scrollPositionRef = useRef<number>(0);
+  const pathname = usePathname();
+
+  // Check if current route matches any of the active route prefixes
+  const isActive =
+    activeRoutePrefixes?.some((prefix) => pathname.includes(prefix)) ?? false;
 
   const handleOpenChange = (open: boolean) => {
     if (open === isOpen) return;
@@ -145,10 +154,10 @@ export default function NavMegaMenu({
         className={cn(
           "flex items-center transition-colors text-nav-label group",
           buttonIsLight
-            ? isOpen
+            ? isOpen || isActive
               ? "!text-[var(--brand-orange)]"
               : "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
-            : isOpen
+            : isOpen || isActive
               ? "!text-[var(--brand-orange)]"
               : "hover:!text-[var(--brand-orange)]",
           styles.menuButton

@@ -38,7 +38,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-full w-[85%] max-w-sm bg-white z-[70] flex flex-col overflow-y-auto transition-transform duration-300 ease-in-out ${
+        className={`fixed left-0 top-0 h-full w-[85%] max-w-sm bg-white z-[150] flex flex-col overflow-y-auto transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         } ${styles.sidebar}`}
       >

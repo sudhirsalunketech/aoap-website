@@ -8,6 +8,7 @@ import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { useMobile } from "@/hooks/useMobile";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import CTAButton from "@/components/ui/CTAButton";
@@ -62,6 +63,7 @@ export default function MainNavbarV2({
 }: MainNavbarV2Props) {
   const isMobile = useMobile();
   const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
+  const pathname = usePathname();
 
   // Simple scroll-based sticky detection
   const [isSticky, setIsSticky] = useState(false);
@@ -134,6 +136,7 @@ export default function MainNavbarV2({
     () => [
       {
         label: "Stays",
+        activeRoutePrefixes: ["stays"],
         feature: {
           heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
@@ -178,6 +181,7 @@ export default function MainNavbarV2({
       },
       {
         label: "The All-Inclusive Experience",
+        activeRoutePrefixes: ["all-inclusive-experience", "itineraries"],
         feature: {
           heading: "Adventure awaits at\nAOAP!",
           ctaLabel: "View all Activities",
@@ -218,9 +222,11 @@ export default function MainNavbarV2({
       {
         label: "Food & Dining",
         href: "/foods-and-dining",
+        activeRoutePrefixes: ["foods-and-dining"],
       },
       {
         label: "Group Bookings",
+        activeRoutePrefixes: ["group-booking"],
         cards: [
           {
             title: "Corporate Events",
@@ -264,6 +270,16 @@ export default function MainNavbarV2({
       },
       {
         label: "More",
+        activeRoutePrefixes: [
+          "about-us",
+          "contact-us",
+          "hours-of-operation",
+          "invest-with-us",
+          "career-page",
+          "terms-and-conditions",
+          "privacy-policy",
+          "rules-and-policies",
+        ],
         cards: [
           {
             title: "About us",
@@ -441,17 +457,26 @@ export default function MainNavbarV2({
                   const itemAny = item as {
                     href?: string;
                     label: string;
+                    activeRoutePrefixes?: string[];
                     [key: string]: unknown;
                   };
                   if (itemAny.href) {
+                    const isLinkActive =
+                      itemAny.activeRoutePrefixes?.some((prefix) =>
+                        pathname.includes(prefix)
+                      ) ?? false;
                     return (
                       <Link
                         key={item.label}
                         href={itemAny.href}
                         className={`flex items-center transition-colors text-nav-label ${
                           isDropdownActive
-                            ? "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
-                            : "text-white hover:!text-[var(--brand-orange)]"
+                            ? isLinkActive
+                              ? "!text-[var(--brand-orange)]"
+                              : "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
+                            : isLinkActive
+                              ? "!text-[var(--brand-orange)]"
+                              : "text-white hover:!text-[var(--brand-orange)]"
                         } ${styles.menuButton}`}
                       >
                         {item.label}
@@ -467,6 +492,7 @@ export default function MainNavbarV2({
                       simpleList={item.simpleList}
                       linksColumn={item.linksColumn}
                       contact={item.contact}
+                      activeRoutePrefixes={item.activeRoutePrefixes}
                       isLight={isDropdownActive}
                       isHomepage={isHomepage}
                       onOpenChange={(open, label) =>
