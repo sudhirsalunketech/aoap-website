@@ -1,5 +1,6 @@
 "use client";
 import { COLORS } from "@/constants/colors";
+import { showToast } from "@/lib/toast";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
@@ -35,6 +36,54 @@ export default function ItinerariesPage() {
   const [activeCategory, setActiveCategory] =
     useState<CategoryType>("thrill-seekers");
   const [activeDuration, setActiveDuration] = useState<DurationType>("3-day");
+
+  const handleCall = () => {
+    const PHONE_NUMBER = "+18886604620";
+
+    // Trigger the dialer
+    window.location.href = `tel:${PHONE_NUMBER}`;
+
+    // Clipboard fallback for desktop users
+    setTimeout(async () => {
+      try {
+        await navigator.clipboard.writeText(PHONE_NUMBER);
+        showToast.warning(
+          "Call from your phone",
+          "No calling app detected, the toll-free number has been copied."
+        );
+      } catch (err) {
+        console.error("Clipboard failed", err);
+      }
+    }, 500);
+  };
+
+  const handleDownload = () => {
+    try {
+      const fileName = `${activeCategory}-${activeDuration}.pdf`;
+      const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_BASE_URL;
+      const filePath = `${S3_BASE_URL}/${fileName}`;
+
+      const link = document.createElement("a");
+      link.href = filePath;
+      link.setAttribute("download", fileName);
+      // target="_blank" ensures it doesn't navigate away if the browser ignores "download"
+      link.setAttribute("target", "_blank");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      showToast.success(
+        "Download Started",
+        `Your ${activeDuration.replace("-", " ")} ${activeCategory.replace("-", " ")} itinerary is downloading.`
+      );
+    } catch (err) {
+      console.error("Download failed", err);
+      showToast.error(
+        "Download Error",
+        "Something went wrong while triggering the download."
+      );
+    }
+  };
 
   const activeItinerary = useMemo(() => {
     return ITINERARY_DATA[activeCategory]?.[activeDuration];
@@ -206,7 +255,11 @@ export default function ItinerariesPage() {
                   />
                   <span>Send Itinerary</span>
                 </button> */}
-                <button type="button" className={styles.itineraryActionBtn}>
+                <button
+                  type="button"
+                  className={styles.itineraryActionBtn}
+                  onClick={handleDownload}
+                >
                   <img
                     src="/icons/download.svg"
                     alt="Download"
@@ -222,7 +275,11 @@ export default function ItinerariesPage() {
                   />
                   <span>Email Itinerary</span>
                 </button> */}
-                <button type="button" className={styles.itineraryActionBtn}>
+                <button
+                  type="button"
+                  className={styles.itineraryActionBtn}
+                  onClick={() => handleCall()}
+                >
                   <img
                     src="/icons/headphone.svg"
                     alt="Talk to Experts"
@@ -257,7 +314,7 @@ export default function ItinerariesPage() {
                 showAnimation={true}
                 onClick={() => {
                   if (typeof window !== "undefined") {
-                    window.location.href = "/contact-us";
+                    window.location.href = "/en/contact-us";
                   }
                 }}
               />
