@@ -3,20 +3,24 @@
 import Image from "next/image";
 import { useState } from "react";
 
-export default function FaqSearch() {
-  const [value, setValue] = useState("");
+interface FaqSearchProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+export default function FaqSearch({ value, onChange }: FaqSearchProps) {
   const [focused, setFocused] = useState(false);
 
   const shouldHideIcon = focused || value.length > 0;
 
   return (
-    <div className="w-full mb-10 relative bg-white ">
+    <div className="w-full mb-4 relative bg-white ">
       {/* INPUT */}
       <input
         type="text"
         placeholder="Search your question"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => onChange(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         className="w-full border border-[#D9DEE7] rounded-xl py-3 pl-4 pr-12 text-sm "

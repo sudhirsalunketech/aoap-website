@@ -4,11 +4,12 @@ import ActivityCardWithHover from "@/components/activities/ActivityCardWithHover
 import { CardData } from "@/lib/constants/activitiesData";
 import Image from "next/image";
 import Link from "next/link";
-import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { useRouter } from "@/i18n/navigation";
 import smokeAnimation from "../../../public/icons/smoke.json";
+import { FOOD_MENU_PDF } from "@/lib/constants/common";
+import styles from "./styles/DineLikePro.module.scss";
 
 type InfoCard = {
   iconSrc: string;
@@ -21,17 +22,7 @@ const DineLikePro = () => {
   const isMobile = useMobile();
   const router = useRouter();
 
-  const downloadUrl = `${process.env.NEXT_PUBLIC_S3_BASE_URL}/food_menu.pdf`;
-
-  // Shared divider style to ensure consistency
-  const dividerStyle = {
-    width: "1.5px",
-    minWidth: "1.5px",
-    maxWidth: "1.5px",
-    flexShrink: 0,
-    boxSizing: "border-box" as const,
-    background: `linear-gradient(to bottom, ${COLORS.lightOrange200}, ${COLORS.brandOrange}, ${COLORS.lightOrange200})`,
-  };
+  const downloadUrl = `${process.env.NEXT_PUBLIC_S3_BASE_URL}/${FOOD_MENU_PDF}`;
 
   const foodCards: CardData[] = [
     {
@@ -160,10 +151,7 @@ const DineLikePro = () => {
             </div>
 
             {/* Vertical Divider - Only show on desktop */}
-            <div
-              className="hidden lg:block self-stretch flex-shrink-0"
-              style={dividerStyle}
-            />
+            <div className="hidden lg:block self-stretch w-[1.5px] min-w-[1.5px] max-w-[1.5px] shrink-0 box-border bg-gradient-to-b from-[var(--light-orange-200)] via-[var(--brand-orange)] to-[var(--light-orange-200)]" />
 
             {/* Right Section - Information Cards */}
             <div className="grid grid-cols-2 lg:flex lg:gap-6 gap-4 sm:gap-6">
@@ -187,10 +175,7 @@ const DineLikePro = () => {
                   </div>
                   {/* Vertical dividers - only show on desktop */}
                   {index < infoCards.length - 1 && (
-                    <div
-                      className="hidden lg:block self-stretch flex-shrink-0"
-                      style={dividerStyle}
-                    />
+                    <div className="hidden lg:block self-stretch w-[1.5px] min-w-[1.5px] max-w-[1.5px] shrink-0 box-border bg-gradient-to-b from-[var(--light-orange-200)] via-[var(--brand-orange)] to-[var(--light-orange-200)]" />
                   )}
                 </React.Fragment>
               ))}
@@ -206,13 +191,7 @@ const DineLikePro = () => {
           height={1080}
           className="w-full h-auto object-cover object-top max-h-[400px] sm:max-h-[500px] lg:max-h-[500px]"
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(0.17deg, rgba(0, 0, 0, 0.2) 12.01%, rgba(0, 0, 0, 0.3) 23.66%, rgba(0, 0, 0, 0.4) 35.39%, rgba(0, 0, 0, 0.7) 54.51%, rgba(23, 31, 31, 0.5) 68.11%, rgba(0, 0, 0, 0.3) 79.47%, rgba(0, 0, 0, 0.2) 89.69%)",
-          }}
-        />
+        <div className={`absolute inset-0 ${styles.imageOverlayGradient}`} />
         {/* Text Overlay */}
         <div className="absolute inset-0 flex flex-col gap-2 items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">

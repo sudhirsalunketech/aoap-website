@@ -19,7 +19,7 @@ export default function FaqSidebar({
   };
 
   return (
-    <div className="w-90 bg-white rounded-2xl shadow-sm p-4 md:sticky top-24 h-fit space-y-2">
+    <div className="w-90 bg-white rounded-2xl shadow-sm p-4 h-fit space-y-2">
       {categories.map((cat, index) => {
         const isActive = activeId === cat.id;
 

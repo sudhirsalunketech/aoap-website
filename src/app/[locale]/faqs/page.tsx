@@ -1,21 +1,18 @@
 "use client";
 
-import FaqHero from "@/components/faqs/FaqHero";
-import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
-import Image from "next/image";
-
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import FaqSearch from "@/components/faqs/FaqSearch";
 import FaqSidebar from "@/components/faqs/FaqSidebar";
 import { faqCategories } from "@/lib/constants/faq-data";
 
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { FAQCategory } from "@/lib/constants/faq-data";
 
 export default function FAQPage() {
-  const isMobile = useMobile();
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Type-safe refs
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -31,6 +28,64 @@ export default function FAQPage() {
   const [activeSection, setActiveSection] = useState<string>(
     faqCategories[0].id
   );
+
+  // Search functionality - filters FAQs based on search query
+  const filteredCategories = useMemo(() => {
+    if (!searchQuery.trim()) {
+      return faqCategories;
+    }
+
+    // Split search query into words and filter out empty strings
+    const searchWords = searchQuery
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((word) => word.length > 0);
+
+    if (searchWords.length === 0) {
+      return faqCategories;
+    }
+
+    // Filter categories and their items
+    const filtered: FAQCategory[] = faqCategories
+      .map((category) => {
+        // Filter items within this category
+        const filteredItems = category.items.filter((item) => {
+          const questionLower = item.question.toLowerCase();
+          const answerLower = item.answer.toLowerCase();
+          const combinedText = `${questionLower} ${answerLower}`;
+
+          // Check if all search words appear in either question or answer
+          return searchWords.every((word) => combinedText.includes(word));
+        });
+
+        // Only include category if it has matching items
+        if (filteredItems.length > 0) {
+          return {
+            ...category,
+            items: filteredItems,
+          };
+        }
+        return null;
+      })
+      .filter((cat): cat is FAQCategory => cat !== null);
+
+    return filtered;
+  }, [searchQuery]);
+
+  // Update active section when filtered categories change
+  useEffect(() => {
+    if (filteredCategories.length > 0) {
+      // Check if current active section is still in filtered results
+      const isActiveSectionValid = filteredCategories.some(
+        (cat) => cat.id === activeSection
+      );
+
+      // If not valid, set to first category
+      if (!isActiveSectionValid) {
+        setActiveSection(filteredCategories[0].id);
+      }
+    }
+  }, [filteredCategories, activeSection]);
 
   // ⭐ NEW — Scroll spy observer
   useEffect(() => {
@@ -56,7 +111,7 @@ export default function FAQPage() {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [filteredCategories]);
 
   return (
     <>
@@ -70,13 +125,13 @@ export default function FAQPage() {
 
       {/* FAQ MAIN */}
       <section>
-        <div className="max-w-7xl mx-auto px-4 md:px-6 mt-16">
-          <div className="md:flex gap-10 mt-10">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 md:mt-16">
+          <div className="md:flex md:items-start gap-10 md:mt-10">
             {/* SIDEBAR — DESKTOP ONLY */}
-            <div className="hidden md:block">
-              <FaqSearch />
+            <div className="hidden md:block md:sticky md:top-24 md:self-start">
+              <FaqSearch value={searchQuery} onChange={setSearchQuery} />
               <FaqSidebar
-                categories={faqCategories}
+                categories={filteredCategories}
                 onNavigate={handleNavigate}
                 activeId={activeSection}
               />
@@ -86,26 +141,37 @@ export default function FAQPage() {
             <div className="flex-1 w-full">
               {/* SEARCH */}
               <div className="block sm:hidden">
-                <FaqSearch />
+                <FaqSearch value={searchQuery} onChange={setSearchQuery} />
               </div>
 
               {/* FAQ LIST */}
-              <div className="mt-6 space-y-10 pr-0 md:pr-4">
-                {faqCategories.map((cat) => (
-                  <div
-                    key={cat.id}
-                    data-id={cat.id}
-                    ref={(el) => {
-                      sectionRefs.current[cat.id] = el;
-                    }}
-                  >
-                    <h2 className="text-lg sm:text-xl md:text-xl font-semibold md:font-semibold text-black font-[poppins]">
-                      {cat.title}
-                    </h2>
-
-                    <AccordionFAQ items={cat.items} />
+              <div className="mt-6 md:mt-0 space-y-10 pr-0 md:pr-4">
+                {filteredCategories.length === 0 ? (
+                  <div className="text-center py-12">
+                    <p className="text-gray-600 text-lg">
+                      No FAQs found matching &quot;{searchQuery}&quot;
+                    </p>
+                    <p className="text-gray-500 text-sm mt-2">
+                      Try searching with different keywords
+                    </p>
                   </div>
-                ))}
+                ) : (
+                  filteredCategories.map((cat) => (
+                    <div
+                      key={cat.id}
+                      data-id={cat.id}
+                      ref={(el) => {
+                        sectionRefs.current[cat.id] = el;
+                      }}
+                    >
+                      <h2 className="text-lg sm:text-xl md:text-xl font-semibold md:font-semibold text-black font-[poppins]">
+                        {cat.title}
+                      </h2>
+
+                      <AccordionFAQ items={cat.items} />
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           </div>
