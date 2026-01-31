@@ -23,6 +23,8 @@ type HeroHeaderV2Props = {
   bookingCTAText?: string;
   /** CTA button link URL */
   bookingCTALink?: string;
+  /** When false, sticky header shows booking widget instead of nav links. Omit or true = nav links on sticky (default). */
+  stickyShowsNavLinks?: boolean;
 };
 
 /**
@@ -53,11 +55,12 @@ export default function HeroHeaderV2({
   description,
   bookingCTAText,
   bookingCTALink,
+  stickyShowsNavLinks,
 }: HeroHeaderV2Props) {
   return (
     <div className="relative w-full bg-white">
       {/* ================= NAVBAR V2 ================= */}
-      <MainNavbarV2 />
+      <MainNavbarV2 stickyShowsNavLinks={stickyShowsNavLinks} />
 
       {/* ================= HERO SECTION ================= */}
       {/* pt-[90px] reduces effective content height, positioning green card higher (visible on load) */}

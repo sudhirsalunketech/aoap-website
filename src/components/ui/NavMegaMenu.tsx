@@ -48,6 +48,8 @@ export type NavMegaMenuProps = {
   className?: string;
   isLight?: boolean;
   isHomepage?: boolean;
+  /** When set (e.g. "top-20"), overrides default dropdown top position. Use for sticky nav header (80px) so menu sits right below header. */
+  dropdownTopClass?: string;
   onOpenChange?: (open: boolean, label: string) => void;
 };
 
@@ -63,6 +65,7 @@ export default function NavMegaMenu({
   className,
   isLight = false,
   isHomepage = true,
+  dropdownTopClass,
   onOpenChange,
 }: NavMegaMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -180,14 +183,21 @@ export default function NavMegaMenu({
           {/* Backdrop overlay - only covers content below dropdown, not header */}
           <div
             className={styles.backdrop}
-            style={{ top: isHomepage ? "500px" : "460px" }}
+            style={{
+              top:
+                dropdownTopClass === "top-20"
+                  ? "448px"
+                  : isHomepage
+                    ? "500px"
+                    : "460px",
+            }}
             onClick={handleBackdropClick}
             aria-hidden="true"
           />
           {/* Dropdown content */}
           <div
             /* IMPORTANT: removed vertical padding here so the dropdown top/bottom aligns */
-            className={`fixed left-0 right-0 ${isHomepage ? "top-29" : "top-20"} z-[1100] bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl font-syne ${styles.dropdown}`}
+            className={`fixed left-0 right-0 ${dropdownTopClass ?? (isHomepage ? "top-29" : "top-20")} z-[1100] bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl font-syne ${styles.dropdown}`}
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={(e) => e.stopPropagation()}
           >

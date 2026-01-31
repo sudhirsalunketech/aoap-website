@@ -37,6 +37,12 @@ type MainNavbarV2Props = {
   showFiltersButton?: boolean;
   /** Whether this is the homepage (affects positioning) */
   isHomepage?: boolean;
+  /**
+   * When true (default), the sticky header shows nav links (light-background styling) and hides the booking widget.
+   * When false, the sticky header shows the booking widget and hides nav links.
+   * Pass false only from pages that need the booking widget on sticky (e.g. homepage).
+   */
+  stickyShowsNavLinks?: boolean;
   /** Additional CSS classes */
   className?: string;
 };
@@ -48,9 +54,9 @@ type MainNavbarV2Props = {
  * - AnnouncementBar (hidden when sticky)
  * - Main navigation with mega menus
  * - Floating booking widget (visible when at top, scrolls with page)
- * - Compact booking widget in sticky header (visible after scroll)
- * - Sticky header behavior (triggers on simple scroll, not section-based)
- *
+ * - Sticky header behavior (triggers on scroll): controlled by stickyShowsNavLinks:
+ *   - true (default): sticky header shows nav links (light-background styling), hides booking widget
+ *   - false: sticky header shows compact booking widget, hides nav links (pass from homepage etc.)
  * IMPORTANT: Both sticky and non-sticky layouts are always rendered.
  * We use CSS visibility/opacity to toggle between them to avoid layout shifts.
  */
@@ -59,6 +65,7 @@ export default function MainNavbarV2({
   onOpenMobileMenu,
   showFiltersButton = false,
   isHomepage = true,
+  stickyShowsNavLinks = true,
   className = "",
 }: MainNavbarV2Props) {
   const isMobile = useMobile();
@@ -92,6 +99,8 @@ export default function MainNavbarV2({
   );
 
   // Simple scroll detection - just scroll a little and become sticky
+  // While a mega menu dropdown is open, we keep sticky true so the header doesn't switch
+  // to non-sticky (which would show the floating booking widget and shift the header down)
   useEffect(() => {
     if (typeof window === "undefined" || isMobile) return;
 
@@ -109,6 +118,9 @@ export default function MainNavbarV2({
       // Only update state if it actually changed
       setIsSticky((prev) => {
         if (prev !== shouldBeSticky) {
+          // Don't transition to non-sticky while a dropdown is open (avoids showing
+          // floating booking widget and header position jump when opening a nav menu)
+          if (prev && !shouldBeSticky && activeMenu) return prev;
           return shouldBeSticky;
         }
         return prev;
@@ -127,7 +139,7 @@ export default function MainNavbarV2({
       window.removeEventListener("scroll", handleScroll);
       clearTimeout(timeoutId);
     };
-  }, [isMobile]);
+  }, [isMobile, activeMenu]);
 
   const isDropdownActive = Boolean(activeMenu);
 
@@ -556,6 +568,7 @@ export default function MainNavbarV2({
       {/* ========================================
           STICKY HEADER (fixed at top when scrolled)
           Visible when IS sticky
+          Mode: stickyShowsNavLinks ? nav links (light bg) : booking widget only
           ======================================== */}
       <header
         className={`fixed top-0 left-0 right-0 z-[50] transition-all duration-300 ${
@@ -565,25 +578,84 @@ export default function MainNavbarV2({
         } ${styles.header}`}
       >
         <div className={`shadow-md text-[#1F1F1F] ${styles.headerBg} relative`}>
-          <div className="w-full mx-auto max-w-full px-8 flex h-20 items-center justify-center relative">
-            {/* Logo - absolute left */}
+          <div
+            className={`w-full mx-auto max-w-full px-8 flex h-20 items-center relative ${
+              stickyShowsNavLinks
+                ? "justify-between gap-15 pl-8em pr-8"
+                : "justify-center"
+            }`}
+          >
+            {/* Logo: in flow when sticky+nav (match transparent header alignment), absolute when sticky+widget */}
             <Logo
               variant="dark"
               width={115}
               height={60}
-              className={`absolute left-[8em] flex items-center gap-9 shrink-0 ${styles.logoContainerLight}`}
+              className={`flex items-center gap-9 shrink-0 ${styles.logoContainerLight} ${
+                stickyShowsNavLinks ? "" : "absolute left-[8em]"
+              }`}
             />
             <span className="sr-only">AOAP Home</span>
 
-            {/* Centered Compact Booking Widget */}
-            <div className="flex items-center justify-center">
-              <div className={styles.compactWidgetContainer}>
-                <BookingWidgetV2 compact={true} />
+            {stickyShowsNavLinks ? (
+              /* Sticky with nav links: left-aligned like transparent header (not centered) */
+              <nav className="hidden items-center gap-[40px] md:flex flex-1 justify-start">
+                {navItems.map((item) => {
+                  const itemAny = item as {
+                    href?: string;
+                    label: string;
+                    activeRoutePrefixes?: string[];
+                    [key: string]: unknown;
+                  };
+                  if (itemAny.href) {
+                    const isLinkActive =
+                      itemAny.activeRoutePrefixes?.some((prefix) =>
+                        pathname.includes(prefix)
+                      ) ?? false;
+                    return (
+                      <Link
+                        key={item.label}
+                        href={itemAny.href}
+                        className={`flex items-center transition-colors text-nav-label ${
+                          isLinkActive
+                            ? "!text-[var(--brand-orange)]"
+                            : "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
+                        } ${styles.menuButton}`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  }
+                  return (
+                    <NavMegaMenu
+                      key={item.label}
+                      label={item.label}
+                      feature={item.feature}
+                      cards={item.cards}
+                      simpleList={item.simpleList}
+                      linksColumn={item.linksColumn}
+                      contact={item.contact}
+                      activeRoutePrefixes={item.activeRoutePrefixes}
+                      isLight={true}
+                      isHomepage={isHomepage}
+                      dropdownTopClass="top-20"
+                      onOpenChange={(open, label) =>
+                        setActiveMenu(open ? label : null)
+                      }
+                    />
+                  );
+                })}
+              </nav>
+            ) : (
+              /* Sticky with booking widget (default) */
+              <div className="flex items-center justify-center flex-1">
+                <div className={styles.compactWidgetContainer}>
+                  <BookingWidgetV2 compact={true} />
+                </div>
               </div>
-            </div>
+            )}
 
-            {/* Filters button - if enabled */}
-            {showFiltersButton && (
+            {/* Filters button - if enabled (only when showing booking widget) */}
+            {!stickyShowsNavLinks && showFiltersButton && (
               <div className="absolute right-[200px] flex items-center">
                 <FiltersPopup>
                   <button type="button" className="filter-button w-fit">
