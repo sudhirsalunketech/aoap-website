@@ -5,7 +5,7 @@ import MediaCarousel from "@/components/amenities/mediaCarousel";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CTAButton from "@/components/ui/CTAButton";
-import MainNavBar from "@/components/ui/MainNavBar";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import { useMobile } from "@/hooks/useMobile";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
@@ -39,19 +39,16 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
 
   return (
     <>
-      {/* NAVBAR */}
+      {/* NAVBAR - sticky by default on detail pages (no hero) */}
       <div className="relative top-0 w-full z-50">
-        <MainNavBar
-          isMobile={isMobile}
+        <MainNavbarV2
           bookingCTAConfig={{
-            bgColor: "",
             text: "Book My Experience",
+            bgColor: "#F5A039",
             onClick: handleBookClick,
           }}
           onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
+          stickyByDefault
         />
       </div>
       {/* HERO + DETAILS */}

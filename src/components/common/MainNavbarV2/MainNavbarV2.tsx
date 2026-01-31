@@ -43,6 +43,10 @@ type MainNavbarV2Props = {
    * Pass false only from pages that need the booking widget on sticky (e.g. homepage).
    */
   stickyShowsNavLinks?: boolean;
+  /**
+   * When true, the navbar starts in sticky state (no scroll needed). Use for pages without a hero (e.g. stay detail).
+   */
+  stickyByDefault?: boolean;
   /** Additional CSS classes */
   className?: string;
 };
@@ -66,14 +70,15 @@ export default function MainNavbarV2({
   showFiltersButton = false,
   isHomepage = true,
   stickyShowsNavLinks = true,
+  stickyByDefault = false,
   className = "",
 }: MainNavbarV2Props) {
   const isMobile = useMobile();
   const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
   const pathname = usePathname();
 
-  // Simple scroll-based sticky detection
-  const [isSticky, setIsSticky] = useState(false);
+  // Simple scroll-based sticky detection; stickyByDefault pages start sticky
+  const [isSticky, setIsSticky] = useState(stickyByDefault);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
 
   // Ref to prevent scroll loop
@@ -118,6 +123,8 @@ export default function MainNavbarV2({
       // Only update state if it actually changed
       setIsSticky((prev) => {
         if (prev !== shouldBeSticky) {
+          // stickyByDefault pages: always stay sticky (never go non-sticky on scroll to top)
+          if (stickyByDefault && !shouldBeSticky) return prev;
           // Don't transition to non-sticky while a dropdown is open (avoids showing
           // floating booking widget and header position jump when opening a nav menu)
           if (prev && !shouldBeSticky && activeMenu) return prev;
@@ -130,16 +137,16 @@ export default function MainNavbarV2({
     // Use passive listener for performance
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    // Check initial position after a small delay to ensure DOM is ready
+    // Check initial position after a small delay (skip when stickyByDefault so we don't override to non-sticky)
     const timeoutId = setTimeout(() => {
-      handleScroll();
+      if (!stickyByDefault) handleScroll();
     }, 100);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
       clearTimeout(timeoutId);
     };
-  }, [isMobile, activeMenu]);
+  }, [isMobile, activeMenu, stickyByDefault]);
 
   const isDropdownActive = Boolean(activeMenu);
 
@@ -700,7 +707,7 @@ export default function MainNavbarV2({
       </header>
 
       {/* Spacer to prevent content from going under fixed elements */}
-      <div className="h-[180px]" />
+      <div className={stickyByDefault ? "h-[70px]" : "h-[180px]"} />
     </div>
   );
 }
