@@ -66,7 +66,10 @@ export default function Page() {
           {/* RIGHT CONTENT */}
           <div>
             <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
-              <h1 className="text-3xl font-semibold">{data.title}</h1>
+              {/* <h1 className="text-3xl font-semibold">{data.title}</h1> */}
+              <h1 className="text-3xl font-semibold mt-7 md:mt-0">
+                {data.title}
+              </h1>
 
               <p className="resort-pool text-[15px] font-semibold leading-[22px] tracking-[0.01em] text-black/70">
                 {data.subtitle}
@@ -160,9 +163,6 @@ export default function Page() {
           </div>
 
           <div className="max-w-4xl mx-auto space-y-4">
-            {/* <AccordionFAQ
-              items={AMENITY_FAQS["resort-pool"] || amenitiesFaqItems}
-            /> */}
             <AccordionFAQ items={AMENITY_FAQS[slug] || amenitiesFaqItems} />
           </div>
         </section>

@@ -3,16 +3,11 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
+import { Syne } from "next/font/google";
 import React from "react";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 
-// import { Syne } from "next/font/google";
-
-// const syne = Syne({
-//   subsets: ["latin"],
-//   weight: ["400", "600", "700", "800"],
-//   display: "swap",
-// });
+const syne = Syne({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
 
 export default function AOAPHero() {
   return (
@@ -49,7 +44,9 @@ export default function AOAPHero() {
           }}
         />
         <div className="hidden sm:block absolute inset-x-0 z-[10] text-center px-12">
-          <h1 className="heading-syne-xl tracking-[0.04em] text-[#494745] whitespace-nowrap">
+          <h1
+            className={`${syne.className} font-extrabold text-[96px] leading-[1] text-[#494745] whitespace-nowrap`}
+          >
             This is <span>AO</span>
             <span className="text-[#F5A623]">A</span>
             <span>P</span>
@@ -63,12 +60,15 @@ export default function AOAPHero() {
         </div>
         {/* Mobile Text */}
         <div className="absolute left-0 right-0 z-[10] px-4 text-center font-['Poppins'] sm:hidden">
-          <h1 className="whitespace-nowrap font-extrabold text-[108px] tracking-wide text-[#494745] leading-[80px]">
+          <h1
+            className={`${syne.className} whitespace-nowrap font-extrabold text-[108px] tracking-wide text-[#494745] leading-[80px]`}
+          >
             This is <br />
             <span>AO</span>
             <span className="text-[#F5A623]">A</span>
             <span>P</span>
           </h1>
+
           <div className="relative mt-6 flex justify-center">
             <p className="text-3xl font-light tracking-wide">
               Race Tracks, Endless Trails, And Tons of Fun
@@ -100,9 +100,9 @@ export default function AOAPHero() {
                 <p className="text-sm leading-[1.8] font-regular px-4">
                   AOAP is built for those who seek thrill, leisure, and
                   connection. Whether it&apos;s conquering muddy trails,
-                  roasting marshmallows by the fire, <br className="sm:block" />{" "}
+                  roasting marshmallows by the fire, <br className="sm:block" />
                   or celebrating with friends, every visit writes a new story.
-                  Adventure is in our DNA — and we&apos;re here to share it{" "}
+                  Adventure is in our DNA — and we&apos;re here to share it
                   <br className="sm:block" /> with you.
                 </p>
               </div>
@@ -160,7 +160,7 @@ export default function AOAPHero() {
         </div>
         {/* ======================= MOBILE CARDS &ndash; IMAGE BORDER STYLE ======================= */}
         {/* Mobile View - Same code but in 2-column grid */}
-        ```{" "}
+
         <div className="block sm:hidden px-3 mt-[285px] relative z-[5]">
           <div className="grid grid-cols-2 gap-3">
             {/* Card 1 - Lifestyle */}

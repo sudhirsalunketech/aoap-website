@@ -238,8 +238,8 @@ const Page = () => {
             <h2 className="text-foreground text-2xl">
               <span style={{ color: COLORS.brandOrange200 }}>
                 All-Inclusive
-              </span>{" "}
-              Adventures, Activities & Amenities{" "}
+              </span>
+              Adventures, Activities & Amenities
             </h2>
             <p className=" max-w-4xl text-[var(--brand-black)]">
               At America&apos;s Outdoor Adventure Park, adventure isn&apos;t

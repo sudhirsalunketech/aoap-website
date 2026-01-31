@@ -328,8 +328,8 @@ export default function InvestWithUsPage() {
       <HeroHeaderV2
         bgImage="/images/invest-with-us-images/invest-with-us-bg.png"
         vectorText="Invest in AOAP"
-        heading="For W2 Earners Making $400K+"
-        description={`Who Want to Keep More of What They Earn\nWe Are Currently In Phase 3 of Investing`}
+        heading="For W2 Earners Making $400K+  Who Want to Keep More of What They Earn"
+        description={`We Are Currently In Phase 3 of investing`}
       />
       <section className="w-full bg-white py-6 md:py-14 px-4">
         <div className="mx-auto max-w-[1200px]">
@@ -346,13 +346,13 @@ export default function InvestWithUsPage() {
                   priority
                 />
 
-                <div className="absolute top-[15px] md:top-[18px] left-[12px] md:left-0 z-20">
+                <div className="hidden md:block absolute top-[18px] left-0 z-20">
                   <Image
                     src="/images/invest-with-us-images/starting-units.png"
                     alt="Starting at 200K: New build Units"
                     width={200}
                     height={40}
-                    className="w-auto h-[28px] md:h-[32px] object-contain"
+                    className="w-auto h-[32px] object-contain"
                   />
                 </div>
               </div>
@@ -672,23 +672,23 @@ export default function InvestWithUsPage() {
                 <p className="mb-4 md:mb-0">
                   Thanks to the newly passed legislation, often called the
                   &quot;Big Beautiful Bill,&quot; investors can once again
-                  immediately write off up to{" "}
+                  immediately write off up to
                   <strong className="font-semibold">
                     100% of qualified equipment purchases
-                  </strong>{" "}
+                  </strong>
                   — in the same tax year the purchase is made.
                 </p>
                 <p className="mb-4 md:mb-0">
                   We&apos;ve worked with a team of lawyers and CPAs to structure
-                  this entire purchase as{" "}
+                  this entire purchase as
                   <strong className="font-semibold">ACTIVE INCOME</strong> (see
                   below). You may qualify for these same tax benefits our other
                   investors are taking advantage of in 2025.
                 </p>
                 <p>
-                  For example, if you invest{" "}
+                  For example, if you invest
                   <strong className="font-semibold">$200,000</strong> in
-                  qualified assets, you can potentially deduct the full{" "}
+                  qualified assets, you can potentially deduct the full
                   <strong className="font-semibold">$200,000</strong> this tax
                   year — dramatically lowering your tax bill, or even creating a
                   paper loss that you can carry forward into future tax years
@@ -1202,13 +1202,14 @@ export default function InvestWithUsPage() {
             </div>
 
             {/* AOA's Investment Card */}
-            <div className="bg-white rounded-xl shadow overflow-hidden relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-4 py-1 rounded-md text-sm font-semibold shadow-md z-10">
+            <div className="bg-white rounded-xl shadow overflow-hidden relative pt-4">
+              <div className="absolute top-2 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-4 py-1.5 rounded-md text-sm font-semibold leading-none shadow-md z-10">
                 Best Value
               </div>
-              <div className="p-4 text-center font-semibold bg-orange-50 border-b border-gray-200 pt-6">
+              <div className="p-4 pt-8 text-center font-semibold bg-orange-50 border-b border-gray-200">
                 AOA&apos;s Investment
               </div>
+
               <div className="divide-y divide-gray-200">
                 {data.map((row, index) => (
                   <div key={index} className="p-4 flex items-center gap-3">
@@ -1254,9 +1255,9 @@ export default function InvestWithUsPage() {
             </div>
 
             <div className="relative p-4 text-center font-semibold bg-orange-50  border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]">
-              <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-4 py-1 rounded-md text-sm shadow">
+              <div className="absolute -top-2 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-4 py-1.5 rounded-md text-sm font-semibold leading-none shadow-md z-10">
                 Best Value
-              </span>
+              </div>
               AOA&apos;s Investment
             </div>
 

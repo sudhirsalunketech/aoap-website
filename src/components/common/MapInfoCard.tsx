@@ -1,0 +1,110 @@
+import Image from "next/image";
+import Link from "next/link";
+
+type Props = {
+  title: string;
+  image: string;
+  amenities: string[];
+  slug: string;
+  onClose: () => void;
+};
+
+export default function MapInfoCard({
+  title,
+  image,
+  amenities,
+  slug,
+  onClose,
+}: Props) {
+  return (
+    <div className="relative w-[320px] flex flex-col items-stretch">
+      {/* TOP GRUNGE BORDER */}
+      <Image
+        src="/images/maps-and-directions-images/white-pin-top.png"
+        alt=""
+        width={280}
+        height={18}
+        className="block w-full pointer-events-none select-none z-99"
+      />
+
+      {/* CARD BODY */}
+      <div className="relative px-4 pt-4 pb-4 bg-white flex flex-col gap-3 h-[397px]">
+        {/* HEADER */}
+        <div className="flex items-center justify-between">
+          <h3 className="text-[15px] font-semibold text-[#1F2937]">{title}</h3>
+
+          <button onClick={onClose} className="p-1 hover:opacity-70 transition">
+            <Image
+              src="/images/maps-and-directions-images/close.png"
+              alt="Close"
+              width={16}
+              height={16}
+            />
+          </button>
+        </div>
+
+        {/* IMAGE */}
+        <div className="relative w-full h-[140px] overflow-hidden rounded-[8px]">
+          <Image src={image} alt={title} fill className="object-cover" />
+        </div>
+
+        {/* CONTENT */}
+        <div className="flex-1 overflow-y-auto pr-2 amenities-scroll">
+          <p className="text-[11px] font-semibold text-[#6B7280] mb-2">
+            AMENITIES
+          </p>
+
+          <ul className="space-y-1.5 text-[13px] text-[#374151]">
+            {amenities.map((item, i) => (
+              <li key={i} className="flex gap-2">
+                <span className="text-[#F97316] mt-[1px]">●</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Link
+          href={`/amenities/${slug}`}
+          className="inline-block mt-4 text-[13px] font-semibold text-[#2563EB] hover:underline"
+        >
+          View Details →
+        </Link>
+      </div>
+
+      {/* BOTTOM GRUNGE BORDER */}
+      <Image
+        src="/images/maps-and-directions-images/white-pin-bottom.png"
+        alt="img"
+        width={280}
+        height={26}
+        className="block w-full pointer-events-none select-none"
+      />
+      <style jsx>{`
+        /* Chrome / Edge / Safari */
+        .amenities-scroll::-webkit-scrollbar {
+          width: 4px;
+        }
+
+        .amenities-scroll::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        .amenities-scroll::-webkit-scrollbar-thumb {
+          background: #9a6b43; /* Figma-like brown */
+          border-radius: 10px;
+        }
+
+        .amenities-scroll::-webkit-scrollbar-thumb:hover {
+          background: #7f5534;
+        }
+
+        /* Firefox */
+        .amenities-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: #9a6b43 transparent;
+        }
+      `}</style>
+    </div>
+  );
+}

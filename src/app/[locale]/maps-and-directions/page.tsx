@@ -2,9 +2,10 @@
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+//import Link from "next/link";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import { useState, useRef } from "react";
+import MapInfoCard from "@/components/common/MapInfoCard";
 
 type Pin = {
   label: string;
@@ -13,7 +14,9 @@ type Pin = {
   slug: string;
   image: string;
   category: string;
+  amenities?: string[];
 };
+
 const pins: Pin[] = [
   {
     label: "Go Carts",
@@ -22,6 +25,12 @@ const pins: Pin[] = [
     top: "17%",
     slug: "go-carts",
     image: "/images/dropdown-section-images/stay/dry-cabin.png",
+    amenities: [
+      "Professional Go-Kart Track",
+      "Safety Gear Provided",
+      "Timed Racing Sessions",
+      "Spectator Viewing Area",
+    ],
   },
   {
     label: "Trails",
@@ -30,6 +39,12 @@ const pins: Pin[] = [
     top: "36%",
     slug: "trails",
     image: "/images/invest-with-us-images/atv-utv-trails.png",
+    amenities: [
+      "ATV / UTV Trails",
+      "Beginner to Advanced Routes",
+      "Guided Trail Options",
+      "Scenic Nature Views",
+    ],
   },
   {
     label: "RC Track",
@@ -38,6 +53,12 @@ const pins: Pin[] = [
     top: "50%",
     slug: "rc-track",
     image: "/images/invest-with-us-images/custom-rc-tracks.png",
+    amenities: [
+      "Custom RC Racing Track",
+      "Electric & Nitro Friendly",
+      "Practice Sessions Available",
+      "Event Hosting Area",
+    ],
   },
   {
     label: "Short Course",
@@ -46,6 +67,12 @@ const pins: Pin[] = [
     top: "40%",
     slug: "short-course",
     image: "/images/invest-with-us-images/all-race-tracks.png",
+    amenities: [
+      "Short Track Racing",
+      "High-Speed Corners",
+      "Practice & Events",
+      "Spectator Zones",
+    ],
   },
   {
     label: "Pool Complex",
@@ -54,6 +81,13 @@ const pins: Pin[] = [
     top: "61%",
     slug: "pool-complex",
     image: "/images/amenities/resort-pool.png",
+
+    amenities: [
+      "Private Pool Cabanas",
+      "Poolside Bar",
+      "Family / Toddler Pool",
+      "Lazy River Access",
+    ],
   },
   {
     label: "Cabin Area",
@@ -62,6 +96,12 @@ const pins: Pin[] = [
     top: "70%",
     slug: "cabin-area",
     image: "/images/dropdown-section-images/stay/dry-cabin.png",
+    amenities: [
+      "Private Cabins",
+      "Air-Conditioned Rooms",
+      "Parking Near Cabins",
+      "Peaceful Nature Stay",
+    ],
   },
   {
     label: "Figure 8 Course",
@@ -70,6 +110,12 @@ const pins: Pin[] = [
     top: "70%",
     slug: "figure-8-course",
     image: "/images/invest-with-us-images/all-race-tracks.png",
+    amenities: [
+      "Figure-8 Racing Track",
+      "High Adrenaline Turns",
+      "Professional Layout",
+      "Safety Marshals",
+    ],
   },
   {
     label: "Orion’s Belt",
@@ -78,6 +124,12 @@ const pins: Pin[] = [
     top: "64%",
     slug: "orions-belt",
     image: "/images/career-page-images/off-road-racing-buggy.png",
+    amenities: [
+      "Off-Road Adventure Track",
+      "Technical Terrain",
+      "Training Sessions",
+      "Event Ready Course",
+    ],
   },
   {
     label: "Boulder Alley",
@@ -86,6 +138,12 @@ const pins: Pin[] = [
     top: "75%",
     slug: "boulder-alley",
     image: "/images/invest-with-us-images/drag-strip.png",
+    amenities: [
+      "Rock & Obstacle Course",
+      "Technical Driving Zone",
+      "Adventure Challenges",
+      "Photography Spots",
+    ],
   },
   {
     label: "Drag Strip",
@@ -94,6 +152,12 @@ const pins: Pin[] = [
     top: "88%",
     slug: "drag-strip",
     image: "/images/invest-with-us-images/drag-strip.png",
+    amenities: [
+      "Straight Line Drag Racing",
+      "Speed Testing Zone",
+      "Safety Crew Available",
+      "Event Racing Days",
+    ],
   },
   {
     label: "Pavilion",
@@ -102,6 +166,12 @@ const pins: Pin[] = [
     top: "78%",
     slug: "pavilion",
     image: "/images/invest-with-us-images/pavillion-and-garden.png",
+    amenities: [
+      "Event Pavilion",
+      "Group Gatherings",
+      "Shaded Seating Area",
+      "Celebration Friendly Space",
+    ],
   },
   {
     label: "The Lodge",
@@ -110,6 +180,12 @@ const pins: Pin[] = [
     top: "85%",
     slug: "lodge",
     image: "/images/invest-with-us-images/lodge-restaurant.png",
+    amenities: [
+      "Restaurant & Dining",
+      "Indoor Seating",
+      "Relaxation Lounge",
+      "Central Park Access",
+    ],
   },
   {
     label: "The Lake House",
@@ -118,6 +194,12 @@ const pins: Pin[] = [
     top: "80%",
     slug: "lake-house",
     image: "/images/invest-with-us-images/creeks-and-springs.png",
+    amenities: [
+      "Lake View Stay",
+      "Peaceful Surroundings",
+      "Photography Spots",
+      "Relaxation Area",
+    ],
   },
   {
     label: "Entrance",
@@ -126,6 +208,12 @@ const pins: Pin[] = [
     top: "93%",
     slug: "entrance",
     image: "/images/map/entrance.jpg",
+    amenities: [
+      "Main Park Entrance",
+      "Parking Area",
+      "Information Desk",
+      "Easy Access Point",
+    ],
   },
 ];
 
@@ -233,6 +321,7 @@ export default function MapsPage() {
       icon: "/images/maps-and-directions-images/park-icon.png",
     },
   ];
+  const mapRef = useRef<HTMLDivElement | null>(null);
 
   return (
     <main>
@@ -296,10 +385,24 @@ export default function MapsPage() {
 
             {/* MAP AREA */}
             <div className="relative flex-1 -mx-4 sm:mx-0">
-              {/* <div className="relative flex-1  overflow-hidden shadow-xl"> */}
               <div className="relative flex-1 overflow-visible ">
-                {/* REQUIRED height wrapper for next/image fill */}
-                <div className="relative w-full h-[800px] overflow-hidden bg-transparent">
+                <div
+                  ref={mapRef}
+                  className="relative w-full h-[800px] overflow-hidden bg-transparent"
+                >
+                  {/* CENTER INFO CARD – SAFE */}
+                  {activePin && (
+                    <div className="absolute inset-0 flex items-center justify-center z-[9999]">
+                      <MapInfoCard
+                        title={activePin.label}
+                        image={activePin.image}
+                        amenities={activePin.amenities || []}
+                        slug={activePin.slug}
+                        onClose={() => setActivePin(null)}
+                      />
+                    </div>
+                  )}
+
                   <Image
                     src="/images/maps-and-directions-images/bottom-map-border.png"
                     alt=""
@@ -371,11 +474,17 @@ export default function MapsPage() {
                             </div>
 
                             <div
-                              onClick={() =>
-                                setActivePin(isActive ? null : pin)
-                              }
+                              onClick={() => {
+                                if (isActive) {
+                                  setActivePin(null);
+                                  setActiveFilter("All"); // optional
+                                } else {
+                                  setActivePin(pin);
+                                  setActiveFilter(pin.category);
+                                }
+                              }}
                               className={`mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition
-  ${isActive ? "opacity-0" : "opacity-100"}`}
+    ${isActive ? "opacity-0" : "opacity-100"}`}
                               style={{
                                 backgroundColor: color,
                                 boxShadow: `0 10px 25px ${color}55`,
@@ -383,60 +492,6 @@ export default function MapsPage() {
                             >
                               {pin.label}
                             </div>
-
-                            {/* Smart popup */}
-                            {isActive && (
-                              <div
-                                className={`absolute w-[280px] relative
-                                  ${isBottom ? "bottom-[6px]" : "top-[6px]"}
-                                  ${isRight ? "right-[75px]" : "left-[75px]"}
-  bg-[#0B0F14]/85 backdrop-blur-xl
-  border border-white/10 rounded-[16px]
-  shadow-[0_20px_60px_rgba(0,0,0,0.8)]
-  z-[99999] overflow-hidden`}
-                              >
-                                <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
-                                  <p className="text-sm font-semibold text-white">
-                                    {pin.label}
-                                  </p>
-                                  <button
-                                    onClick={() => setActivePin(null)}
-                                    className="w-8 h-8 flex items-center justify-center mr-[-36px] mt-[-6px] rounded-full bg-black/40 hover:bg-black/60 transition"
-                                  >
-                                    <Image
-                                      src="/images/maps-and-directions-images/close.png"
-                                      alt="Close"
-                                      width={24}
-                                      height={24}
-                                      className="brightness-0 invert opacity-90 hover:opacity-100 transition"
-                                    />
-                                  </button>
-                                </div>
-
-                                <Image
-                                  src={pin.image}
-                                  alt={pin.label}
-                                  width={280}
-                                  height={140}
-                                  className="w-full h-[140px] object-cover border-b border-white/10"
-                                />
-
-                                <div className="p-3">
-                                  <p className="text-[11px] text-white/60 font-semibold mb-1">
-                                    AMENITIES
-                                  </p>
-                                  <p className="text-sm text-white/80 mb-3">
-                                    Explore {pin.label} inside the park.
-                                  </p>
-                                  <Link
-                                    href={`/amenities/${pin.slug}`}
-                                    className="text-[#3FA9FF] text-sm font-semibold hover:text-white transition"
-                                  >
-                                    View Details →
-                                  </Link>
-                                </div>
-                              </div>
-                            )}
                           </div>
                         </div>
                       );
@@ -447,7 +502,6 @@ export default function MapsPage() {
           </div>
         </div>
       </section>
-
       <section id="map" className="mt-[90px] mb-[40px] text-center">
         <h2 className="text-2xl md:text-3xl font-semibold text-[#2d403d] mb-[28px]">
           Find Us on the Map – Your Adventure Awaits!
