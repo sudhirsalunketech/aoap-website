@@ -62,19 +62,19 @@ function ItinerariesPageContent() {
 
   const handleDownload = () => {
     try {
-      // 1. Construct the file path
       const fileName = `${activeCategory}-${activeDuration}.pdf`;
-      const filePath = `/sampleItineraries/${fileName}`;
+      const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_BASE_URL;
+      const filePath = `${S3_BASE_URL}/${fileName}`;
 
-      // 2. Trigger the download
       const link = document.createElement("a");
       link.href = filePath;
       link.setAttribute("download", fileName);
+      // target="_blank" ensures it doesn't navigate away if the browser ignores "download"
+      link.setAttribute("target", "_blank");
       document.body.appendChild(link);
       link.click();
       link.remove();
 
-      // 3. Show Success Toast [matching handleCall style]
       showToast.success(
         "Download Started",
         `Your ${activeDuration.replace("-", " ")} ${activeCategory.replace("-", " ")} itinerary is downloading.`
@@ -83,7 +83,7 @@ function ItinerariesPageContent() {
       console.error("Download failed", err);
       showToast.error(
         "Download Error",
-        "Something went wrong while fetching the file."
+        "Something went wrong while triggering the download."
       );
     }
   };
