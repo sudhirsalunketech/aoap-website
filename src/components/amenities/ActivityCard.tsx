@@ -7,6 +7,7 @@ interface ActivityCardProps {
   image: string;
   title: string;
   subtitle?: string;
+  optionalLine?: string;
   description: string;
   cta?: string;
   details?: {
@@ -17,6 +18,7 @@ interface ActivityCardProps {
   };
   comingSoonImage?: string;
   hideSubtitleAndCTA?: boolean;
+  hideCTA?: boolean;
   href?: string;
 }
 
@@ -24,11 +26,13 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
   image,
   title,
   subtitle,
+  optionalLine,
   description,
   cta = "View Details",
   details,
   comingSoonImage,
   hideSubtitleAndCTA = false,
+  hideCTA = false,
   href,
 }) => {
   const cardContent = (
@@ -45,14 +49,20 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
       </div>
 
       {/* Overlapping white card */}
-      <div className="relative flex flex-col items-center justify-between gap-2 -mt-20 mx-10 bg-white rounded-xl p-4 text-center z-10 shadow-md flex-1">
-        <div className="flex flex-col items-center gap-2 w-full">
+      <div className="relative flex flex-col items-center justify-between gap-2 -mt-20 mx-5 bg-white rounded-xl px-3 py-2 text-center z-10 shadow-md flex-1">
+        <div className="flex flex-col items-center gap-1 w-full">
           <p className="text-lg font-bold text-[color:var(--brand-black)] whitespace-pre-line font-[syne]">
             {title}
           </p>
 
+          {optionalLine && (
+            <p className="text-sm text-[var(--brand-black)] font-medium">
+              {optionalLine}
+            </p>
+          )}
+
           {!comingSoonImage && !hideSubtitleAndCTA && subtitle && (
-            <h4 className="text-sm text-[var(--brand-orange)] font-medium">
+            <h4 className="text-sm text-[var(--brand-orange-200)] font-medium">
               {subtitle}
             </h4>
           )}
@@ -110,12 +120,12 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
             </div>
           )}
 
-          <p className="mt-1 text-xs leading-relaxed md:line-clamp-3 lg:line-clamp-4 flex-1">
+          <p className="mt-1 text-[10px] leading-relaxed md:line-clamp-3 lg:line-clamp-4 flex-1">
             {description}
           </p>
         </div>
 
-        {!comingSoonImage && !hideSubtitleAndCTA && (
+        {!comingSoonImage && !hideSubtitleAndCTA && !hideCTA && (
           <div className="mt-auto">
             {href ? (
               <Link href={href} className="inline-block">

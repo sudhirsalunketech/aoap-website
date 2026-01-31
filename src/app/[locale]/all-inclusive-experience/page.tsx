@@ -2,7 +2,6 @@
 
 import ActivitiesSections from "@/components/activities/ActivitiesSections";
 import ActivitiesSidebar from "@/components/activities/ActivitiesSidebar";
-import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import MobileSidebar from "@/components/MobileSidebar";

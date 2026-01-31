@@ -20,6 +20,7 @@ import HowItWork from "./HowItWork";
 // Import the new MainNavbarV2
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import CTAButtonV2 from "../common/CTAButtonV2";
+import DineLikePro from "./DineLikePro";
 
 /**
  * AoapHomepageV2 - Homepage using the new MainNavbarV2 component
@@ -145,17 +146,7 @@ export default function AoapHomepageV2() {
                 "On top of our standard all-inclusive package, we’re gifting you $3,000 in premium upgrades. From our shooting experience and world-class fishing to in-cabin massages, access to our Kids Club, and more. Secure your Elite Adventure Package by booking before April 1st."
               }
             </p>
-            <CTAButtonV2
-              text="Show Me What's Included"
-              variant="white"
-              iconSrc="/images/svg/car.svg"
-              hoverAnimation={smokeAnimation}
-              showAnimation={true}
-              className="mt-2 !text-xs !min-h-[10px] !pl-4"
-              onClick={() => {
-                router.push("/all-inclusive-experience");
-              }}
-            />
+
             <div>
               <Image
                 src="/images/limited-offer.gif"
@@ -196,9 +187,10 @@ export default function AoapHomepageV2() {
 
         {/* Interactive Map Tour Section */}
         <Panorama2D />
+        <DineLikePro />
 
         {/* Food Section */}
-        <FoodSection />
+        {/* <FoodSection /> */}
 
         {/* Instagram Gallery Section */}
         {/* <InstagramGallery /> */}

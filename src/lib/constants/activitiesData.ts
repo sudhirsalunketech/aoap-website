@@ -2,6 +2,7 @@ export interface CardData {
   image: string;
   title: string;
   subtitle?: string;
+  optionalLine?: string;
   description: string;
   cta?: string;
   details?: {
@@ -12,6 +13,7 @@ export interface CardData {
   };
   comingSoonImage?: string;
   hideSubtitleAndCTA?: boolean;
+  hideCTA?: boolean;
   href?: string;
 }
 
