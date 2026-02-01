@@ -1,0 +1,487 @@
+import CTAButton from "@/components/common/CTAButton";
+import Image from "next/image";
+import PhoneIcon from "public/icons/phone-icon.svg";
+import ClockIcon from "public/icons/schedule.svg";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Control,
+  Controller,
+  FieldValues,
+  Path,
+  useForm,
+} from "react-hook-form";
+import smokeAnimation from "../../../../public/icons/smoke.json";
+import styles from "./groupbooking.module.scss";
+import EmailSvg from "/public/icons/email-2.svg";
+
+type ProposalFormValues = {
+  startDate: string;
+  endDate: string;
+  adults: string;
+  children: string;
+  eventType: string;
+  activities: string;
+  description: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  companyName: string;
+  jobTitle: string;
+  privacyConsent: boolean;
+};
+
+interface FormInputProps<T extends FieldValues> {
+  control: Control<T>;
+  name: Path<T>;
+  label: string;
+  placeholder?: string;
+  type?: string;
+  required?: boolean;
+  rules?: object;
+}
+
+export default function RequestProposalSection() {
+  const [success, setSuccess] = useState(false);
+  const [apiError, setApiError] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting, errors },
+  } = useForm<ProposalFormValues>({
+    defaultValues: {
+      privacyConsent: false,
+      eventType: "",
+      activities: "",
+    },
+  });
+
+  const onSubmit = async (data: ProposalFormValues) => {
+    setApiError(false);
+    try {
+      console.log("Submitting Payload:", data);
+      setSuccess(true);
+      reset();
+    } catch (error) {
+      setApiError(true);
+    }
+  };
+
+  useEffect(() => {
+    if (success || apiError) {
+      const timer = setTimeout(() => {
+        setSuccess(false);
+        setApiError(false);
+      }, 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [success, apiError]);
+
+  return (
+    <section className="relative w-full py-20 bg-[url('/images/request-proposal-bg.png')]">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="flex flex-col gap-4 text-center mb-10">
+          <h2 className={`${styles["request-proposal-heading"]} !text-4xl`}>
+            Request a Proposal
+          </h2>
+          <p className={`${styles.brandBlackText} max-w-2xl mx-auto text-md`}>
+            Tell us a bit about your group and what you&apos;re planning. Our
+            Events Team will follow up with availability, pricing, and a custom
+            proposal tailored to your goals.
+          </p>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-8 justify-center items-start">
+          <div
+            className={`bg-white rounded-3xl shadow-2xl p-10 w-full max-w-3xl ${styles["border-custom"]}`}
+          >
+            <h3 className={`${styles.formTitle}`}>Share your vision with us</h3>
+
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit(onSubmit)}
+              className="space-y-8"
+            >
+              <div className="space-y-4">
+                <h4 className={`${styles["form-section-title"]}`}>
+                  Event Details
+                </h4>
+                <h3 className={`${styles["form-subtitle"]} !my-6`}>
+                  Your preferred dates of travel
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormInput
+                    control={control}
+                    name="startDate"
+                    label="Start Date"
+                    type="date"
+                    required
+                  />
+                  <FormInput
+                    control={control}
+                    name="endDate"
+                    label="End Date"
+                    type="date"
+                    required
+                  />
+                </div>
+
+                <h3 className={`${styles["form-subtitle"]} !my-6`}>
+                  Guest Info
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormInput
+                    control={control}
+                    name="adults"
+                    label="Adult Guests"
+                    placeholder="No. of Adult Guests"
+                    required
+                  />
+                  <FormInput
+                    control={control}
+                    name="children"
+                    label="Children Guests"
+                    placeholder="No. of Children Guests"
+                    required
+                  />
+                </div>
+
+                <h3 className={`${styles["form-subtitle"]} !my-6`}>
+                  Event Info
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-1">
+                    <label className={styles.label}>
+                      Event Type <span className={styles.red}>*</span>
+                    </label>
+                    <Controller
+                      name="eventType"
+                      control={control}
+                      rules={{ required: "Event type is required" }}
+                      render={({ field }) => (
+                        <select
+                          {...field}
+                          className={` rounded-md p-3 text-sm  outline-none focus:border-orange-300 ${styles.black}  ${styles["border-custom"]}`}
+                        >
+                          <option value="">Event Type</option>
+                          <option value="corporate">Corporate</option>
+                          <option value="wedding">Wedding</option>
+                        </select>
+                      )}
+                    />
+                    {errors.eventType && (
+                      <span className={`text-xs mt-1 italic ${styles.red}`}>
+                        {errors.eventType.message}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <label className={styles.label}>
+                      Interested Activities{" "}
+                      <span className={`${styles.red}`}>*</span>
+                    </label>
+                    <Controller
+                      name="activities"
+                      control={control}
+                      rules={{ required: "Please select an activity" }}
+                      render={({ field }) => (
+                        <select
+                          {...field}
+                          className={`${styles["border-custom"]} rounded-md p-3 text-sm  outline-none focus:border-orange-300 ${styles.black}`}
+                        >
+                          <option value="">Interested Activities</option>
+                          <option value="hiking">Hiking</option>
+                          <option value="spa">Spa</option>
+                        </select>
+                      )}
+                    />
+                    {errors.activities && (
+                      <span className={`text-xs mt-1 italic ${styles.red}`}>
+                        {errors.activities.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className={styles.label}>
+                    Describe your event <span className={styles.red}>*</span>
+                  </label>
+                  <Controller
+                    name="description"
+                    control={control}
+                    rules={{ required: "Description is required" }}
+                    render={({ field }) => (
+                      <textarea
+                        {...field}
+                        placeholder="Describe your event *"
+                        className={`${styles["border-custom"]} rounded-md p-3 text-sm  outline-none focus:border-orange-300 ${styles.black}`}
+                      />
+                    )}
+                  />
+                  {errors.description && (
+                    <span className={`text-xs mt-1 italic ${styles.red}`}>
+                      {errors.description.message}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className={styles["form-section-title"]}>
+                  Contact Information
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormInput
+                    control={control}
+                    name="firstName"
+                    label="First Name"
+                    placeholder="First Name"
+                    required
+                  />
+                  <FormInput
+                    control={control}
+                    name="lastName"
+                    label="Last Name"
+                    placeholder="Last Name"
+                    required
+                  />
+                  <FormInput
+                    control={control}
+                    name="phone"
+                    label="Phone No."
+                    placeholder="Phone No."
+                    required
+                    rules={{
+                      minLength: {
+                        value: 10,
+                        message: "Min 10 digits required",
+                      },
+                      pattern: {
+                        value: /^[0-9+\- ]+$/,
+                        message: "Invalid phone format",
+                      },
+                    }}
+                  />
+                  <FormInput
+                    control={control}
+                    name="email"
+                    label="Email Address"
+                    placeholder="Email Address"
+                    type="email"
+                    required
+                    rules={{
+                      pattern: {
+                        value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                        message: "Invalid email address",
+                      },
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className={styles["form-section-title"]}>
+                  Company Information
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormInput
+                    control={control}
+                    label="Company Name"
+                    name="companyName"
+                    placeholder="Company Name"
+                    required
+                  />
+                  <FormInput
+                    control={control}
+                    label="Title"
+                    name="jobTitle"
+                    placeholder="Your Title"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col items-start gap-6">
+                <Controller
+                  name="privacyConsent"
+                  control={control}
+                  rules={{ required: "You must agree to the terms" }}
+                  render={({ field }) => (
+                    <div className="flex flex-col gap-1">
+                      <label className={styles.privacyLabel}>
+                        <input
+                          type="checkbox"
+                          checked={field.value}
+                          onChange={(e) => field.onChange(e.target.checked)}
+                          className={styles.checkbox}
+                        />
+                        <p>
+                          I have understood and agree to the
+                          <span
+                            className={styles.linkText}
+                            onClick={() =>
+                              (window.location.href = "/en/privacy-policy")
+                            }
+                          >
+                            {" "}
+                            Privacy Policy{" "}
+                          </span>
+                          |
+                          <span
+                            className={styles.linkText}
+                            onClick={() =>
+                              (window.location.href =
+                                "/en/terms-and-conditions")
+                            }
+                          >
+                            {" "}
+                            Terms & Conditions{" "}
+                          </span>
+                        </p>
+                      </label>
+                      {errors.privacyConsent && (
+                        <span className={`text-xs mt-1 italic ${styles.red}`}>
+                          {errors.privacyConsent.message}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                />
+              </div>
+
+              <div className="flex flex-col items-center gap-2">
+                <CTAButton
+                  type="submit"
+                  text={isSubmitting ? "Submitting..." : "Submit"}
+                  isMobile={false}
+                  bgColor="var(--brand-orange)"
+                  textColor="var(--white)"
+                  hoverAnimation={smokeAnimation}
+                  showAnimation
+                  className="w-40 h-11 flex items-center justify-center"
+                />
+                {success && (
+                  <p className={`text-xs mt-1 italic ${styles.green}`}>
+                    ✔ Proposal request sent!
+                  </p>
+                )}
+                {apiError && (
+                  <p className={`text-xs mt-1 italic ${styles.red}`}>
+                    ❌ Error. Please try again.
+                  </p>
+                )}
+              </div>
+            </form>
+          </div>
+
+          <div
+            className={`relative text-white p-10 mt-6 w-full lg:w-80 shadow-xl ${styles.blackBG}`}
+          >
+            <div className={styles.grungeHeader} />
+            <div className="relative z-10 py-4">
+              <h3 className="text-xl font-bold mb-8">Connect with us now</h3>
+              <div className="space-y-8">
+                <ContactItem
+                  Icon={EmailSvg}
+                  label="Email us"
+                  value="reservations@aoapark.com"
+                />
+                <ContactItem
+                  Icon={PhoneIcon}
+                  label="Call us"
+                  value="+1 (888) 660-4620"
+                />
+                <ContactItem
+                  Icon={ClockIcon}
+                  label="Hours"
+                  value="10 am to 9 pm"
+                />
+              </div>
+            </div>
+            <div className={styles.grungeFooter} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FormInput<T extends FieldValues>({
+  control,
+  name,
+  label,
+  placeholder,
+  type = "text",
+  required = false,
+  rules = {},
+}: FormInputProps<T>) {
+  return (
+    <div className="flex flex-col gap-1">
+      {label && (
+        <label className={`text-[10px] font-bold ml-1 ${styles.label}`}>
+          {label} {required && <span className={styles.red}>*</span>}
+        </label>
+      )}
+      <Controller
+        name={name}
+        control={control}
+        rules={{
+          required: required ? `${label.trim()} is required` : false,
+          ...rules,
+        }}
+        render={({ field, fieldState: { error } }) => (
+          <>
+            <input
+              {...field}
+              type={type}
+              placeholder={placeholder}
+              className={`border rounded-md p-3 text-sm outline-none transition-colors ${
+                error
+                  ? "border-red-500"
+                  : "border-gray-200 focus:border-orange-300"
+              }`}
+            />
+            {error && (
+              <span className={`text-xs mt-1 italic ${styles.red}`}>
+                {error.message}
+              </span>
+            )}
+          </>
+        )}
+      />
+    </div>
+  );
+}
+
+function ContactItem({
+  Icon,
+  label,
+  value,
+}: {
+  Icon: string;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="flex items-start gap-4">
+      <div className="w-4 h-4 flex items-center justify-center opacity-80 mt-1">
+        <Image
+          src={Icon}
+          alt={label}
+          width={16}
+          height={16}
+          className="object-contain"
+        />
+      </div>
+      <div>
+        <p className="font-bold text-sm leading-tight text-white">{label}</p>
+        <p className="text-xs opacity-70 mt-1 text-white">{value}</p>
+      </div>
+    </div>
+  );
+}
