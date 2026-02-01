@@ -86,9 +86,9 @@ const FoodSection = () => {
                 className="relative w-full md:min-h-34 min-h-14 rounded-md border border-white/60 overflow-visible shadow-xl flex flex-col items-center justify-end pb-4 px-3"
               >
                 <div className="absolute left-0 md:left-1/6 -top-12 w-22 h-20 md:w-28 md:h-28">
-                  <div className="absolute w-10 h-10 -top-6 -right-6">
+                  <div className="absolute w-14 h-14 -top-8 -right-8">
                     <Image
-                      src="/images/marker-lines.png"
+                      src="/images/marker-lines-2.gif"
                       alt=""
                       fill
                       className="object-contain"
@@ -123,7 +123,7 @@ const FoodSection = () => {
             />
             <div className={`${styles.text} !font-semibold`}>
               <h3 className={`!text-lg`}>Please Note:</h3>
-              <p className="font-semibold md:font-normal">
+              <p className="font-semibold">
                 Due to State laws, Alcoholic Beverages (beer, wine, standard
                 cocktails) are not included in the all-inclusive package but
                 still available for purchase.
@@ -161,7 +161,7 @@ const FoodSection = () => {
             height={40}
             className="flex-shrink-0"
           />
-          <div className={styles.text}>
+          <div className={`font-bold ${styles.text}`}>
             <h3 className={styles.strong}>Please Note:</h3>
             <ul className={styles.decimalList}>
               <li>

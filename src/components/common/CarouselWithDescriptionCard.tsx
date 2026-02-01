@@ -84,7 +84,7 @@ export const CarouselWithDescriptionCard: React.FC<
               </p>
             )}
 
-            <p className={`mt-4 leading-relaxed ${styles.blackText}`}>
+            <p className={`mt-4 leading-relaxed text-sm ${styles.blackText}`}>
               {description}
             </p>
 
@@ -96,7 +96,7 @@ export const CarouselWithDescriptionCard: React.FC<
               className={`mt-6 space-y-2 pl-5 ${styles.blackText} ${styles.decimalList}`}
             >
               {highlights.map((item, index) => (
-                <li key={index} className="flex items-start gap-2">
+                <li key={index} className="flex items-start gap-2 text-sm">
                   <span>•</span>
                   <span>{item}</span>
                 </li>
