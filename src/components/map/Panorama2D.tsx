@@ -30,7 +30,7 @@ export default function Panorama2D() {
       images: ["/images/map/common-area.jpg"],
     },
     {
-      label: "GO CARTS",
+      label: "Go-Karts",
       left: "15%",
       top: "25%",
       images: ["/images/activities/go-karts.png"],

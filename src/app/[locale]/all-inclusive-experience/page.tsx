@@ -17,12 +17,14 @@ const Page = () => {
   );
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const isNavigatingRef = React.useRef(false);
 
   // Refs for each section
   const allInclusiveAdventuresRef = useRef<HTMLDivElement | null>(null);
   const premiumRef = useRef<HTMLDivElement | null>(null);
   const allInclusiveAmenitiesRef = useRef<HTMLDivElement | null>(null);
   const familyRef = useRef<HTMLDivElement | null>(null);
+  const exampleItinerariesRef = useRef<HTMLDivElement | null>(null);
 
   // Ref map
   const refMap: Record<string, React.RefObject<HTMLDivElement | null>> = {
@@ -30,14 +32,37 @@ const Page = () => {
     premium: premiumRef,
     "all-inclusive-amenities": allInclusiveAmenitiesRef,
     family: familyRef,
+    "example-itineraries": exampleItinerariesRef,
   };
 
   // Scroll to section
   const handleNavigate = (id: string) => {
-    refMap[id]?.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    const element = refMap[id]?.current;
+    if (element) {
+      // Set navigating flag to prevent scroll spy interference
+      isNavigatingRef.current = true;
+
+      // Immediately update active section to provide instant feedback
+      setActiveSection(id);
+
+      // Use requestAnimationFrame to ensure DOM is ready
+      requestAnimationFrame(() => {
+        const yOffset = -120; // 120px offset from the top for navbar and spacing
+        const rect = element.getBoundingClientRect();
+        const y = rect.top + window.scrollY + yOffset;
+
+        // Ensure we don't scroll to negative values
+        const scrollToY = Math.max(0, y);
+
+        window.scrollTo({ top: scrollToY, behavior: "smooth" });
+
+        // Re-enable scroll spy after scroll completes
+        setTimeout(() => {
+          setActiveSection(id);
+          isNavigatingRef.current = false;
+        }, 700);
+      });
+    }
   };
 
   // Hash scrolling on mount and hash change
@@ -46,11 +71,14 @@ const Page = () => {
       const hash = window.location.hash.substring(1);
       if (hash && refMap[hash]?.current) {
         setTimeout(() => {
-          refMap[hash]?.current?.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-          setActiveSection(hash);
+          const element = refMap[hash]?.current;
+          if (element) {
+            const yOffset = -120; // 120px offset from the top for navbar and spacing
+            const y =
+              element.getBoundingClientRect().top + window.scrollY + yOffset;
+            window.scrollTo({ top: y, behavior: "smooth" });
+            setActiveSection(hash);
+          }
         }, 100);
       }
     };
@@ -74,10 +102,22 @@ const Page = () => {
       { id: "premium", ref: premiumRef },
       { id: "all-inclusive-amenities", ref: allInclusiveAmenitiesRef },
       { id: "family", ref: familyRef },
+      { id: "example-itineraries", ref: exampleItinerariesRef },
     ];
 
     const updateActiveSection = () => {
+      // Don't update if we're currently navigating
+      if (isNavigatingRef.current) {
+        return;
+      }
+
       const scrollPosition = window.scrollY + 150; // Offset for navbar and spacing
+
+      // Check if we're at or near the top of the page
+      if (window.scrollY <= 250) {
+        setActiveSection(sections[0].id);
+        return;
+      }
 
       // Find the section that's currently in view
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -119,7 +159,7 @@ const Page = () => {
       },
       {
         threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
-        rootMargin: "-100px 0px -50% 0px",
+        rootMargin: "-80px 0px -50% 0px",
       }
     );
 
@@ -207,10 +247,7 @@ const Page = () => {
               />
             </div>
 
-            <div
-              className="fixed top-0 left-0 right-0 w-full z-[9999]"
-              style={{ zIndex: 9999 }}
-            >
+            <div className="fixed top-0 left-0 right-0 w-full z-[9999]">
               <MainNavbarV2 />
             </div>
 
@@ -252,13 +289,15 @@ const Page = () => {
 
         <div className="h-[0.5px] my-4 bg-gray-300 max-w-7xl mx-auto"></div>
         {/* MAIN LAYOUT - Outside main to allow sticky to work */}
-        <section className="max-w-7xl mx-auto grid md:grid-cols-[1fr_2fr] md:gap-5 lg:grid-cols-[240px_1fr] lg:gap-10 items-start pt-4 pb-24 px-4 relative z-0">
+        <section className="px-4 lg:px-20 mx-auto w-full max-w-full grid md:grid-cols-[1fr_2fr] md:gap-5 lg:grid-cols-[240px_1fr] lg:gap-10 items-start relative z-0">
           <ActivitiesSidebar
             activeSection={activeSection}
             onNavigate={handleNavigate}
           />
 
-          <ActivitiesSections refsMap={refMap} />
+          <div className="overflow-x-hidden">
+            <ActivitiesSections refsMap={refMap} />
+          </div>
         </section>
       </div>
 
