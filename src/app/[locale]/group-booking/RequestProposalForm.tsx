@@ -1,3 +1,4 @@
+"use client";
 import CTAButton from "@/components/common/CTAButton";
 import Image from "next/image";
 import PhoneIcon from "public/icons/phone-icon.svg";
@@ -14,22 +15,9 @@ import smokeAnimation from "../../../../public/icons/smoke.json";
 import styles from "./groupbooking.module.scss";
 import EmailSvg from "/public/icons/email-2.svg";
 
-type ProposalFormValues = {
-  startDate: string;
-  endDate: string;
-  adults: string;
-  children: string;
-  eventType: string;
-  activities: string;
-  description: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  companyName: string;
-  jobTitle: string;
-  privacyConsent: boolean;
-};
+// Import validation logic and types
+import Link from "next/link";
+import { ProposalFormValues, validateProposalForm } from "./proposalSchema";
 
 interface FormInputProps<T extends FieldValues> {
   control: Control<T>;
@@ -50,14 +38,31 @@ export default function RequestProposalSection() {
     control,
     handleSubmit,
     reset,
+    watch,
+    trigger,
     formState: { isSubmitting, errors },
   } = useForm<ProposalFormValues>({
+    mode: "onChange",
     defaultValues: {
       privacyConsent: false,
       eventType: "",
       activities: "",
+      startDate: "",
+      endDate: "",
+      adults: 0,
+      children: 0,
     },
   });
+
+  const startDate = watch("startDate");
+  const endDate = watch("endDate");
+
+  // Re-trigger endDate validation when startDate changes to keep UI in sync
+  useEffect(() => {
+    if (endDate) {
+      trigger("endDate");
+    }
+  }, [startDate, endDate, trigger]);
 
   const onSubmit = async (data: ProposalFormValues) => {
     setApiError(false);
@@ -80,6 +85,22 @@ export default function RequestProposalSection() {
     }
   }, [success, apiError]);
 
+  /**
+   * Helper function to use rules from proposalSchema.ts
+   * This calls the schema validator for the specific field.
+   */
+  const schemaRule = (fieldName: keyof ProposalFormValues) => ({
+    validate: (
+      value: ProposalFormValues[keyof ProposalFormValues],
+      formValues: ProposalFormValues
+    ) => {
+      const allErrors = validateProposalForm({
+        ...formValues,
+        [fieldName]: value,
+      });
+      return allErrors[fieldName] || true;
+    },
+  });
   return (
     <section className="relative w-full py-20 bg-[url('/images/request-proposal-bg.png')]">
       <div className="max-w-6xl mx-auto px-4">
@@ -119,6 +140,7 @@ export default function RequestProposalSection() {
                     label="Start Date"
                     type="date"
                     required
+                    rules={schemaRule("startDate")}
                   />
                   <FormInput
                     control={control}
@@ -126,6 +148,7 @@ export default function RequestProposalSection() {
                     label="End Date"
                     type="date"
                     required
+                    rules={schemaRule("endDate")}
                   />
                 </div>
 
@@ -138,14 +161,18 @@ export default function RequestProposalSection() {
                     name="adults"
                     label="Adult Guests"
                     placeholder="No. of Adult Guests"
+                    type="number"
                     required
+                    rules={schemaRule("adults")}
                   />
                   <FormInput
                     control={control}
                     name="children"
                     label="Children Guests"
                     placeholder="No. of Children Guests"
+                    type="number"
                     required
+                    rules={schemaRule("children")}
                   />
                 </div>
 
@@ -160,11 +187,11 @@ export default function RequestProposalSection() {
                     <Controller
                       name="eventType"
                       control={control}
-                      rules={{ required: "Event type is required" }}
+                      rules={schemaRule("eventType")}
                       render={({ field }) => (
                         <select
                           {...field}
-                          className={` rounded-md p-3 text-sm  outline-none focus:border-orange-300 ${styles.black}  ${styles["border-custom"]}`}
+                          className={`rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black} ${styles["border-custom"]}`}
                         >
                           <option value="">Event Type</option>
                           <option value="corporate">Corporate</option>
@@ -187,11 +214,11 @@ export default function RequestProposalSection() {
                     <Controller
                       name="activities"
                       control={control}
-                      rules={{ required: "Please select an activity" }}
+                      rules={schemaRule("activities")}
                       render={({ field }) => (
                         <select
                           {...field}
-                          className={`${styles["border-custom"]} rounded-md p-3 text-sm  outline-none focus:border-orange-300 ${styles.black}`}
+                          className={`${styles["border-custom"]} rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black}`}
                         >
                           <option value="">Interested Activities</option>
                           <option value="hiking">Hiking</option>
@@ -214,12 +241,12 @@ export default function RequestProposalSection() {
                   <Controller
                     name="description"
                     control={control}
-                    rules={{ required: "Description is required" }}
+                    rules={schemaRule("description")}
                     render={({ field }) => (
                       <textarea
                         {...field}
                         placeholder="Describe your event *"
-                        className={`${styles["border-custom"]} rounded-md p-3 text-sm  outline-none focus:border-orange-300 ${styles.black}`}
+                        className={`${styles["border-custom"]} rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black}`}
                       />
                     )}
                   />
@@ -242,6 +269,7 @@ export default function RequestProposalSection() {
                     label="First Name"
                     placeholder="First Name"
                     required
+                    rules={schemaRule("firstName")}
                   />
                   <FormInput
                     control={control}
@@ -249,24 +277,55 @@ export default function RequestProposalSection() {
                     label="Last Name"
                     placeholder="Last Name"
                     required
+                    rules={schemaRule("lastName")}
                   />
-                  <FormInput
-                    control={control}
-                    name="phone"
-                    label="Phone No."
-                    placeholder="Phone No."
-                    required
-                    rules={{
-                      minLength: {
-                        value: 10,
-                        message: "Min 10 digits required",
-                      },
-                      pattern: {
-                        value: /^[0-9+\- ]+$/,
-                        message: "Invalid phone format",
-                      },
-                    }}
-                  />
+                  <div className="flex flex-col gap-1">
+                    <label
+                      className={`text-[10px] font-bold ml-1 ${styles.label}`}
+                    >
+                      Phone No. <span className={styles.red}>*</span>
+                    </label>
+                    <div
+                      className={`flex items-center border rounded-md overflow-hidden transition-colors ${
+                        errors.phone
+                          ? "border-red-500"
+                          : "border-gray-200 focus-within:border-orange-300"
+                      }`}
+                    >
+                      {/* Country Code Selector */}
+                      <div className="relative h-full">
+                        <select
+                          className="h-full min-w-[65px] pl-3 pr-4 text-[13px] text-[#3A3A3A] bg-white border-r border-[#D6E0F5] appearance-none focus:outline-none cursor-pointer"
+                          defaultValue="+1"
+                        >
+                          <option value="+1">+1</option>
+                          <option value="+91">+91</option>
+                        </select>
+                        {/* Down Arrow */}
+                        <span className="pointer-events-none absolute right-[8px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#3A3A3A]" />
+                      </div>
+
+                      {/* Phone Input controlled by Hook Form */}
+                      <Controller
+                        name="phone"
+                        control={control}
+                        rules={schemaRule("phone")}
+                        render={({ field }) => (
+                          <input
+                            {...field}
+                            type="tel"
+                            placeholder="Phone No."
+                            className="flex-1 p-3 text-sm outline-none text-[#3A3A3A] placeholder:text-[#9AA3B2]"
+                          />
+                        )}
+                      />
+                    </div>
+                    {errors.phone && (
+                      <span className={`text-xs mt-1 italic ${styles.red}`}>
+                        {errors.phone.message}
+                      </span>
+                    )}
+                  </div>
                   <FormInput
                     control={control}
                     name="email"
@@ -274,12 +333,7 @@ export default function RequestProposalSection() {
                     placeholder="Email Address"
                     type="email"
                     required
-                    rules={{
-                      pattern: {
-                        value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                        message: "Invalid email address",
-                      },
-                    }}
+                    rules={schemaRule("email")}
                   />
                 </div>
               </div>
@@ -295,13 +349,15 @@ export default function RequestProposalSection() {
                     name="companyName"
                     placeholder="Company Name"
                     required
+                    rules={schemaRule("companyName")}
                   />
                   <FormInput
                     control={control}
                     label="Title"
                     name="jobTitle"
-                    placeholder="Your Title"
+                    placeholder="What's your role in the company"
                     required
+                    rules={schemaRule("jobTitle")}
                   />
                 </div>
               </div>
@@ -310,7 +366,7 @@ export default function RequestProposalSection() {
                 <Controller
                   name="privacyConsent"
                   control={control}
-                  rules={{ required: "You must agree to the terms" }}
+                  rules={schemaRule("privacyConsent")}
                   render={({ field }) => (
                     <div className="flex flex-col gap-1">
                       <label className={styles.privacyLabel}>
@@ -320,28 +376,21 @@ export default function RequestProposalSection() {
                           onChange={(e) => field.onChange(e.target.checked)}
                           className={styles.checkbox}
                         />
-                        <p>
+                        <p className="flex gap-1 ">
                           I have understood and agree to the
-                          <span
+                          <Link
                             className={styles.linkText}
-                            onClick={() =>
-                              (window.location.href = "/en/privacy-policy")
-                            }
+                            href="/en/privacy-policy"
                           >
-                            {" "}
-                            Privacy Policy{" "}
-                          </span>
+                            {""} Privacy Policy{""}
+                          </Link>
                           |
-                          <span
+                          <Link
                             className={styles.linkText}
-                            onClick={() =>
-                              (window.location.href =
-                                "/en/terms-and-conditions")
-                            }
+                            href="/en/terms-and-conditions"
                           >
-                            {" "}
-                            Terms & Conditions{" "}
-                          </span>
+                            {""} Terms & Conditions {""}
+                          </Link>
                         </p>
                       </label>
                       {errors.privacyConsent && (
@@ -363,7 +412,7 @@ export default function RequestProposalSection() {
                   textColor="var(--white)"
                   hoverAnimation={smokeAnimation}
                   showAnimation
-                  className="w-40 h-11 flex items-center justify-center"
+                  className="w-40 h-11 flex items-center !justify-center"
                 />
                 {success && (
                   <p className={`text-xs mt-1 italic ${styles.green}`}>
@@ -430,10 +479,7 @@ function FormInput<T extends FieldValues>({
       <Controller
         name={name}
         control={control}
-        rules={{
-          required: required ? `${label.trim()} is required` : false,
-          ...rules,
-        }}
+        rules={rules}
         render={({ field, fieldState: { error } }) => (
           <>
             <input
