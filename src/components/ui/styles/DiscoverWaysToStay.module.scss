@@ -1,0 +1,87 @@
+/* import your variables */
+@use "@/styles/scss/variables" as *;
+
+/* fonts */
+$font-syne: var(--font-syne);
+$font-weight-regular: 400;
+$font-weight-semibold: 600;
+
+/* font helpers */
+.syneSemibold {
+  font-family: $font-syne;
+  font-weight: $font-weight-semibold;
+}
+
+/* Icon mask */
+.amenityIcon {
+  background-color: $bronze; // instead of #AC8D56
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+}
+
+/* desktop size */
+.amenityIconDesktop {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* mobile size */
+.amenityIconMobile {
+  width: 3.25rem;
+  height: 3.75rem;
+}
+
+/* Includes pill */
+.includesBadge {
+  background: $surface-beige;
+  border-radius: 0.5rem;
+}
+
+/* Accordion header */
+.mobileHeader {
+  background: $brand-orange;
+  color: white;
+}
+
+.bottomBorder {
+  border-bottom: 1px solid $surface-beige-light;
+}
+
+/* divider */
+.amenityDivider {
+  border-left: 1px solid $surface-beige-light;
+}
+
+/* text colors */
+.brandOrangeText {
+  color: $brand-orange;
+}
+
+.surfacebg2 {
+  background-color: $surface-bg-2;
+}
+
+.surfaceHover {
+  &:hover {
+    background: $surfaceHover;
+  }
+}
+.surface-border-1 {
+  color: $surface-border-1;
+}
+
+.brandBlackText {
+  color: $brand-black;
+}
+
+.brandOrangeBg {
+  background-color: $brand-orange;
+}
+
+.arrowbg {
+  background-color: $brand-orange;
+}
