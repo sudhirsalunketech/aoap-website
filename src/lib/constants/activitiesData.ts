@@ -280,4 +280,9 @@ export const activitiesSections: ActivitySection[] = [
     title: "ADD ONS ($)",
     cards: [],
   },
+  {
+    id: "example-itineraries",
+    title: "Example Itineraries",
+    cards: [],
+  },
 ];

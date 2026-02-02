@@ -7,10 +7,47 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { activitiesSections } from "../../lib/constants/activitiesData";
 import CTAButton from "../common/CTAButton";
+import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 
 interface ActivitiesSectionsProps {
   refsMap: Record<string, React.RefObject<HTMLDivElement | null>>;
 }
+
+interface ItineraryCardData {
+  id: string;
+  title: string;
+  imageSrc: string;
+  bestFor: string;
+  energyLevel: string;
+  downtime: string;
+}
+
+const itineraryCards: ItineraryCardData[] = [
+  {
+    id: "thrill-seekers",
+    title: "For Thrill Seekers",
+    imageSrc: "/images/all-inclusive-experience/guided-trail-rides-5.jpg",
+    bestFor: "Adrenaline Lovers + Action-Packed Days",
+    energyLevel: "🔥🔥🔥🔥🔥",
+    downtime: "Moderate",
+  },
+  {
+    id: "couples",
+    title: "For Couples",
+    imageSrc: "/images/couples.png",
+    bestFor: "Romantic Escapes + Shared Adventure",
+    energyLevel: "🔥🔥🔥",
+    downtime: "High",
+  },
+  {
+    id: "family",
+    title: "For Family",
+    imageSrc: "/images/family.png",
+    bestFor: "All-Ages Fun + Stress-Free Planning",
+    energyLevel: "🔥🔥",
+    downtime: "Balanced",
+  },
+];
 
 const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
   const router = useRouter();
@@ -21,7 +58,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 pt-4 px-4 w-full max-w-full overflow-x-hidden">
       {/* Booking Information Section */}
       <div
         id="all-inclusive-adventures"
@@ -95,7 +132,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                 </div>
               </div>
               {/* Feature Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+              <div className="grid grid-cols-2 gap-4 mt-4">
                 {/* Card 1: Dedicated Polaris RZR */}
                 <div className="relative">
                   <div className="absolute -top-9 left-5">
@@ -197,7 +234,106 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
             ref={refsMap[section.id]}
             className="flex flex-col gap-3 md:gap-4"
           >
-            {section.id === "family" ? (
+            {section.id === "example-itineraries" ? (
+              /* Example Itineraries Section */
+              <>
+                <div className="rounded-2xl bg-[var(--brand-black)] p-6 md:p-8">
+                  <p className="text-sm text-white mb-8 max-w-4xl">
+                    Not sure how to plan your stay? We&apos;ve mapped out sample
+                    itineraries to help you make the most of AOAP — whether
+                    you&apos;re chasing adrenaline, planning a romantic escape,
+                    or traveling with the whole crew. Choose your style, pick
+                    your trip length, and get ready for an all-inclusive
+                    experience built for unforgettable days (and even better
+                    nights).
+                  </p>
+                  <div className="grid lg:grid-cols-2 gap-y-20 xl:grid-cols-3 gap-4 mt-25 xl:gap-6">
+                    {itineraryCards.map((card) => (
+                      <div key={card.id} className="relative">
+                        <div className="absolute left-1/2 -translate-x-1/2 top-[-20%] w-[100px] h-[100px] z-10 overflow-hidden rounded-lg">
+                          <div className="relative w-full h-full">
+                            <Image
+                              src={card.imageSrc}
+                              alt={card.title}
+                              fill
+                              className="object-cover rounded-lg object-top"
+                              sizes="130px"
+                            />
+                          </div>
+                        </div>
+                        <Image
+                          src="/images/marker-lines-2.gif"
+                          alt="Marker"
+                          width={60}
+                          height={60}
+                          className="absolute left-[calc(50%+40px)] top-[-35%] w-[60px] h-[60px] z-20"
+                          unoptimized
+                        />
+                        <div className="rounded-xl pt-15 pb-4 border border-[var(--medium-gray)] overflow-hidden bg-[var(--brand-black)]">
+                          <div className="px-4">
+                            <h4 className="left-label text-xl md:text-2xl text-center text-white mb-4">
+                              {card.title}
+                            </h4>
+                            <div className="mt-2 bg-[var(--light-orange-200)] rounded-lg p-3 mb-4">
+                              <div className="space-y-0">
+                                <div className="flex justify-between gap-2 pb-2 border-b border-[var(--brand-orange)]">
+                                  <span className="text-xs text-black">
+                                    Best For
+                                  </span>
+                                  <p className="text-xs text-black !font-bold leading-tight">
+                                    {card.bestFor
+                                      .split(" + ")
+                                      .map((part, idx, arr) => (
+                                        <React.Fragment key={idx}>
+                                          {part}
+                                          {idx < arr.length - 1 && (
+                                            <>
+                                              +<br />
+                                            </>
+                                          )}
+                                        </React.Fragment>
+                                      ))}
+                                  </p>
+                                </div>
+                                <div className="flex justify-between gap-2 py-2 border-b border-[var(--brand-orange)]">
+                                  <span className="text-xs text-black">
+                                    Energy Level
+                                  </span>
+                                  <p className="text-sm text-black !font-bold">
+                                    {card.energyLevel}
+                                  </p>
+                                </div>
+                                <div className="flex justify-between gap-2 pt-2">
+                                  <span className="text-xs text-black">
+                                    Downtime
+                                  </span>
+                                  <span className="text-xs text-black !font-bold">
+                                    {card.downtime}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="flex justify-center [&_button]:!border-1 [&_button]:!border-[var(--brand-orange)] [&_button:hover]:!border-[var(--brand-orange)]">
+                              <CTAButtonV2
+                                text="View Details"
+                                variant="white"
+                                iconSrc="/images/svg/car.svg"
+                                onClick={() => {
+                                  router.push(
+                                    `/en/itineraries?category=${card.id}`
+                                  );
+                                }}
+                                className="!text-xs !min-h-0"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : section.id === "family" ? (
               /* Add-ons Section */
               <>
                 <h3 className="text-2xl font-bold uppercase font-[syne]">
@@ -224,7 +360,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     </p>
                     <div className="h-[1px] my-4 bg-gray-300 px-10 md:mx-15"></div>
                     {/* Two Column Layout */}
-                    <div className="grid md:grid-cols-2 gap-8 mb-6  px-15 md:px-25 ">
+                    <div className="grid md:grid-cols-2 justify-center px-4 gap-3 md:justify-between  lg:px-25 ">
                       {/* Onsite Column */}
                       <div>
                         <h4 className="text-sm font-bold text-black font-[syne]">
@@ -250,9 +386,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <span className="text-xs text-gray-600">
                                 {activity}
                               </span>
-                              <span className="text-xs font-semibold text-black">
-                                $80
-                              </span>
+                              <span className="text-xs text-black">$80</span>
                             </div>
                           ))}
                         </div>
@@ -290,7 +424,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     </div>
 
                     {/* Get In Touch Button */}
-                    <div className="flex justify-center">
+                    <div className="flex justify-center mt-4">
                       <CTAButton
                         text="Get In Touch"
                         isMobile={false}
@@ -306,7 +440,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                 <h3 className="text-2xl font-bold z-20 relative">
                   {section.title}
                 </h3>
-                <div className="grid lg:grid-cols-2 gap-x-10 gap-y-6">
+                <div className="grid lg:grid-cols-2 gap-x-10 gap-y-6 w-full max-w-full overflow-x-hidden">
                   {section.cards.map((card, index) => {
                     const cardId = `${section.id}-${index}`;
                     return (
@@ -314,7 +448,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                         key={index}
                         onMouseEnter={() => setHoveredId(cardId)}
                         onMouseLeave={() => setHoveredId(null)}
-                        className="relative group h-full flex flex-col"
+                        className="relative group h-full flex flex-col overflow-hidden"
                       >
                         {/* ===== SMOKE BACKGROUND ===== */}
                         <div
