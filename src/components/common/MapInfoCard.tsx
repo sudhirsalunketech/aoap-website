@@ -21,7 +21,7 @@ export default function MapInfoCard({
       {/* TOP GRUNGE BORDER */}
       <Image
         src="/images/maps-and-directions-images/white-pin-top.png"
-        alt=""
+        alt="map-pin"
         width={280}
         height={18}
         className="block w-full pointer-events-none select-none z-99"

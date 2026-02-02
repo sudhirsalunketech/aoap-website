@@ -4,12 +4,13 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import CTAButton from "@/components/ui/CTAButton";
 import GreenCard from "@/components/common/GreenCard";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Inter } from "next/font/google";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import BookCallCTA from "@/components/common/BookCallCTA";
+import InvestmentHeaderCompact from "@/components/common/InvestmentHeaderCompact";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -82,7 +83,7 @@ export default function InvestWithUsPage() {
       icon: "/images/invest-with-us-images/leader-icon.png",
       title: "Minimum Monthly Payment",
       description:
-        "Even with active structuring, you&apos;ll receive a minimum income, or upside from shared revenue. Whichever one is greater.",
+        "Even with active structuring, you'll receive a minimum income, or upside from shared revenue. Whichever one is greater.",
     },
     {
       icon: "/images/invest-with-us-images/leader-icon.png",
@@ -246,15 +247,7 @@ export default function InvestWithUsPage() {
 
   function TeamCard({ member }: { member: TeamMember }) {
     return (
-      <div
-        className="
-        relative w-full max-w-[320px] md:max-w-[320px]
-        bg-[#737373]
-         rounded-t-[18px] rounded-b-[18px]
-        overflow-hidden
-        shadow-lg
-      "
-      >
+      <div className="relative w-full max-w-[320px] md:max-w-[320px] bg-[#737373] rounded-t-[18px] rounded-b-[18px] overflow-hidden shadow-lg">
         <div className="group relative">
           <div className="absolute inset-0 opacity-0 group-hover:opacity-65 transition-opacity duration-500 mix-blend-lighten pointer-events-none z-5">
             <Image
@@ -292,13 +285,7 @@ export default function InvestWithUsPage() {
           alt="bottom border"
           width={600}
           height={40}
-          className="
-          w-full
-          block
-          pointer-events-none select-none
-          -mt-[8px]
-          mix-blend-screen
-        "
+          className="w-full block pointer-events-none select-none -mt-[8px] mix-blend-screen"
         />
       </div>
     );
@@ -334,26 +321,45 @@ export default function InvestWithUsPage() {
       <section className="w-full bg-white py-6 md:py-14 px-4">
         <div className="mx-auto max-w-[1200px]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-14 items-center">
-            {/* Image Section */}
             <div className="relative w-full max-w-full md:max-w-[620px] mx-auto md:mx-0 order-1 md:order-1">
-              <div className="relative overflow-hidden rounded-[18px] md:rounded-[18px]">
+              {/* Badge Text */}
+              <div className="absolute top-6 -left-5 z-10 bg-yellow-600 text-white text-sm font-medium px-4 py-2  shadow-md">
+                {" "}
+                Starting at 200K: New build Units{" "}
+              </div>
+
+              {/* Vector Badge */}
+              <div className="absolute top-[50px] -left-5 z-20">
                 <Image
-                  src="/images/invest-with-us-images/tiny-home-invest.png"
-                  alt="Tiny Home"
-                  width={620}
-                  height={400}
+                  src="/images/invest-with-us-images/home-vector.png"
+                  alt="Starting at 200K Badge"
+                  width={220}
+                  height={60}
+                  className="h-[40px] w-auto"
+                  priority
+                />
+              </div>
+
+              {/* Hero Image */}
+              <div className="relative w-full overflow-hidden rounded-[18px]">
+                <Image
+                  src="/images/invest-with-us-images/tiny-home.png"
+                  alt="New Build Tiny Home"
+                  width={794}
+                  height={425}
                   className="w-full h-auto object-cover"
                   priority
                 />
 
-                <div className="hidden md:block absolute top-[18px] left-0 z-20">
-                  <Image
-                    src="/images/invest-with-us-images/starting-units.png"
-                    alt="Starting at 200K: New build Units"
-                    width={200}
-                    height={40}
-                    className="w-auto h-[32px] object-contain"
-                  />
+                {/* Dot Slider */}
+                <div
+                  className="absolute bottom-4 left-1/2 
+                    -translate-x-1/2 flex gap-2 z-20"
+                >
+                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
+                  <span className="w-2 h-2 rounded-full bg-white"></span>
+                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
+                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
                 </div>
               </div>
             </div>
@@ -382,27 +388,7 @@ export default function InvestWithUsPage() {
 
               {/* CTA Button Section */}
               <div className="mt-5 md:mt-6 flex flex-col items-center">
-                <div className="relative w-full md:max-w-[300px] md:w-[300px] h-[44px] md:h-[48px]">
-                  <CTAButton
-                    text=" "
-                    bgColor="#FFFFFF"
-                    textColor="#000000"
-                    isMobile={false}
-                    iconBackgroundColor="transparent"
-                    iconSrc="/images/invest-with-us-images/arrow-white.png"
-                    className="!rounded-full !w-full md:!w-[300px] !h-[44px] md:!h-[48px] shadow-md flex items-center justify-between px-6"
-                  />
-
-                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-[13px] md:text-[14px] font-semibold text-black">
-                      Book a Call
-                    </span>
-
-                    <span className="text-[9px] md:text-[10px] font-normal opacity-70 text-black leading-tight">
-                      Due Diligence Sent After Booking
-                    </span>
-                  </div>
-                </div>
+                <BookCallCTA />
 
                 <p className="mt-3 md:mt-4 text-[10px] md:text-[11px] text-[#403B37] opacity-80 max-w-[380px] text-center">
                   For W2 earners with $400K+ income & $200K+ capital. We'll walk
@@ -431,98 +417,74 @@ export default function InvestWithUsPage() {
           />
         </div>
       </div>
-      <section className="w-full flex justify-center py-8 md:py-14 bg-white font-sans overflow-visible">
-        <div className="w-full max-w-[1200px] px-4 overflow-visible">
-          <h2 className="mb-8 md:mb-10 text-center text-[16px] md:text-[26px] font-semibold text-[#2A2A2A]">
+      <section className="relative w-full py-10 md:py-16">
+        <div className="max-w-[1200px] mx-auto px-4">
+          <h2 className="text-center text-[16px] md:text-[26px] font-semibold text-[#2A2A2A] mb-20 md:mb-24 leading-[4]">
             Here's How It Works in 3 Simple Steps
           </h2>
 
-          <div className="mt-12 md:mt-24 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-6 items-stretch overflow-visible">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
             {steps.map((step) => (
-              <div
-                key={step.number}
-                className="h-full mt-[60px] md:mt-0 overflow-visible relative"
-              >
-                {/* Large faded background step number */}
-                <div className="absolute top-[10px] md:top-[0px] left-1/2 -translate-x-1/2 z-0 pointer-events-none">
-                  <span className="text-[140px] md:text-[200px] font-bold text-[#F59A23] opacity-[0.12] md:opacity-[0.10] leading-none select-none">
-                    {step.number}
+              <div key={step.number} className="relative flex flex-col">
+                <div className="absolute -top-10 left-0 z-20">
+                  <Image
+                    src={step.icon}
+                    alt={`Step ${step.number}`}
+                    width={42}
+                    height={42}
+                  />
+                </div>
+
+                <div className="absolute top-[-12px] left-1/2 -translate-x-1/2 z-20">
+                  <span className="text-[15px] font-normal font-poppins text-[#F59A23]">
+                    Step {step.number}
                   </span>
                 </div>
 
-                <div className="relative h-full min-h-[280px] md:min-h-[340px] bg-[#FFF1DC] md:bg-[#FFF1DC] px-4 md:px-6 pt-[32px] md:pt-[36px] pb-5 md:pb-6 flex flex-col rounded-lg md:rounded-none overflow-visible z-10">
-                  <div className="absolute -top-[50px] md:-top-[96px] left-4 md:left-2 z-40">
-                    <Image
-                      src={step.icon}
-                      alt={`Step ${step.number} icon`}
-                      width={60}
-                      height={60}
-                      className="w-[48px] md:w-[60px] h-auto"
-                    />
+                <Image
+                  src="/images/invest-with-us-images/top-grunge-border.png"
+                  alt=""
+                  width={420}
+                  height={56}
+                  className="absolute top-0 left-0 w-full z-10 pointer-events-none"
+                />
+
+                <div className="relative h-full min-h-[280px] md:min-h-[340px] bg-[#FFF1DC] px-4 md:px-6 pt-[36px] pb-6 flex flex-col">
+                  {/* <h3 className="text-center text-[16px] md:text-[18px] font-semibold text-[#2A2A2A] mb-3">
+                    {step.title}
+                  </h3> */}
+                  <h3 className="text-[16px] md:text-[18px] font-semibold text-[#2A2A2A] font-sans leading-tight">
+                    {step.title}
+                  </h3>
+
+                  <div className="h-[1px] my-3 bg-gradient-to-r from-transparent via-[#F59A23] to-transparent" />
+
+                  <div className="space-y-3 text-[12px] text-[#403B37] leading-[1.5]">
+                    {step.bullets.map((bullet, i) => (
+                      <p key={i}>{bullet}</p>
+                    ))}
                   </div>
 
-                  <p
-                    className="absolute -top-[2px] md:-top-[6px] left-[56px] md:left-[72px] text-[11px] md:text-sm font-semibold text-[#F59A23]
-                z-30
-                whitespace-nowrap font-sans
-              "
-                  >
-                    Step {step.number}
-                  </p>
-
-                  <Image
-                    src="/images/invest-with-us-images/top-grunge-border.png"
-                    alt=""
-                    width={500}
-                    height={40}
-                    className="absolute top-0 left-0 w-full object-cover pointer-events-none z-20"
-                  />
-
-                  <Image
-                    src="/images/invest-with-us-images/bottom-grunge-border.png"
-                    alt=""
-                    width={500}
-                    height={40}
-                    className="absolute bottom-0 left-0 w-full object-cover pointer-events-none"
-                  />
-
-                  <div className="relative z-10 flex flex-col flex-grow">
-                    <div className="mb-4 md:mb-3">
-                      <h3 className="text-[16px] md:text-[18px] font-semibold text-[#2A2A2A] font-sans leading-tight">
-                        {step.title}
-                      </h3>
-                    </div>
-
-                    <div className="space-y-3 md:space-y-2 text-[12px] md:text-[13px] font-normal text-[#403B37] leading-[1.5] md:leading-[1.45]">
-                      {step.bullets.map((bullet, index) => (
-                        <div
-                          key={index}
-                          className="flex gap-2.5 md:gap-3 items-start"
-                        >
-                          <Image
-                            src="/images/amenities/replaced-bullet.png"
-                            alt="bullet-icon"
-                            width={18}
-                            height={18}
-                            className="mt-0.5 md:mt-1 w-[16px] md:w-[18px] h-[16px] md:h-[18px] flex-shrink-0"
-                          />
-                          <p className="flex-1">{bullet}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                    {step.disclaimer && (
-                      <p className="mt-4 md:mt-auto text-[9px] md:text-[10px] font-normal italic text-[#6B645F] leading-relaxed">
-                        {step.disclaimer}
-                      </p>
-                    )}
-                  </div>
+                  {step.disclaimer && (
+                    <p className="mt-4 md:mt-auto text-[9px] md:text-[10px] font-normal italic text-[#6B645F] leading-relaxed">
+                      {step.disclaimer}
+                    </p>
+                  )}
                 </div>
+
+                <Image
+                  src="/images/invest-with-us-images/bottom-grunge-border.png"
+                  alt=""
+                  width={420}
+                  height={56}
+                  className="absolute bottom-0 left-0 w-full z-10 pointer-events-none"
+                />
               </div>
             ))}
           </div>
         </div>
       </section>
+
       <section className={`${inter.className} overflow-visible pt-8 md:pt-0`}>
         <h2 className="text-center text-[18px] md:text-[34px] font-semibold text-[#2E4A38] leading-tight mt-0 md:mt-32 mb-8 md:mb-10 px-4">
           Why This Works When Traditional Strategies Don't
@@ -538,19 +500,7 @@ export default function InvestWithUsPage() {
             alt="Top grunge border"
           />
 
-          <div
-            className="
-        flex flex-col md:flex-row
-        min-h-[auto] md:min-h-[520px]
-        items-center md:items-center
-        bg-[#2E4A38]
-        px-6 md:px-16
-        py-10 md:py-12
-        relative
-        overflow-hidden
-        "
-          >
-            {/* Vector Background Pattern */}
+          <div className="flex flex-col md:flex-row min-h-[auto] md:min-h-[520px] items-center md:items-center bg-[#2E4A38] px-6 md:px-16 py-10 md:py-12 relative overflow-hidden">
             <div className="absolute inset-0 opacity-50 pointer-events-none">
               <Image
                 src="/images/gearhead-section-images/vector.png"
@@ -559,7 +509,6 @@ export default function InvestWithUsPage() {
                 className="object-cover"
               />
             </div>
-            {/* Text Content - Left Column */}
             <div className="flex-1 text-white w-full md:w-auto md:pr-10 flex flex-col justify-center relative z-10">
               <h3 className="mb-6 md:mb-7 text-[16px] md:text-[24px] font-bold leading-[1.2] md:leading-[1.15] text-[#F5A623]">
                 Most W2 earners are boxed into one answer: "Max out your 401K."
@@ -581,31 +530,17 @@ export default function InvestWithUsPage() {
                 require a full-blown business.
               </p>
 
-              {/* CTA Row - Button and Supporting Text Side by Side */}
               <div className="flex flex-col md:flex-row items-stretch md:items-start gap-4 md:gap-5">
+                {/* Left CTA */}
                 <div className="relative w-full md:w-auto md:flex-shrink-0">
                   <div className="relative w-full md:w-[300px] h-[48px]">
-                    <CTAButton
-                      text=" "
-                      bgColor="#FFFFFF"
-                      textColor="#000000"
-                      isMobile={false}
-                      iconBackgroundColor="transparent"
-                      iconSrc="/images/invest-with-us-images/arrow-white.png"
-                      className="!rounded-full !w-full !h-[48px] flex items-center justify-between px-6 border border-gray-200"
-                    />
-
-                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-[14px] font-semibold text-black">
-                        Book a Call
-                      </span>
-                      <span className="text-[10px] font-normal opacity-70 text-black leading-tight">
-                        Due Diligence Sent After Booking
-                      </span>
+                    <div className="relative w-full max-w-full md:w-[300px] h-[48px]">
+                      <BookCallCTA />
                     </div>
                   </div>
                 </div>
 
+                {/* Text */}
                 <p className="text-[12px] md:text-[13px] leading-[1.5] text-white/90 max-w-[360px] text-center md:text-left mx-auto md:mx-0 md:flex-1 md:self-start">
                   For W2 earners with $400K+ income & $200K+ capital. We'll walk
                   you through how the strategy works, step-by-step.
@@ -736,133 +671,119 @@ export default function InvestWithUsPage() {
         </div>
       </section>
 
-      <section
-        className="w-full mt-5 py-12 md:py-20 px-4 md:px-6 bg-center bg-cover bg-no-repeat"
-        style={{
-          backgroundImage: `url('/images/invest-with-us-images/active-trade-bg.png')`,
-        }}
-      >
+      <section className="w-full mt-5 py-12 md:py-20">
         <div className="max-w-[1200px] mx-auto text-center">
-          <h2 className="text-[#2E4A38] text-[22px] md:text-[44px] font-semibold leading-[1.3] md:leading-[1.25] px-2">
-            How Are You Getting Around the "Active
-            <br className="hidden md:block" />
-            <span className="md:hidden"> </span>Trade or Business" Rule?
-          </h2>
+          <div
+            className="relative rounded-[24px] bg-cover bg-center bg-no-repeat px-6 md:px-10 py-12 md:py-20"
+            style={{
+              backgroundImage: `url('/images/invest-with-us-images/active-trade-bg.png')`,
+            }}
+          >
+            {/* ✅ PUT ALL EXIST reminder content here */}
 
-          <p className="text-[#494745] text-[14px] md:text-[15px] mt-4 md:mt-4 opacity-75 leading-[1.6] md:leading-relaxed max-w-[720px] mx-auto text-left md:text-center px-2">
-            We&apos;re not getting around it — we&apos;ve structured for it. If
-            you&apos;re a high-income W2 earner looking to use this investment
-            to offset active income via the 100% Bonus Depreciation from the Big
-            Beautiful Bill, here&apos;s how we make that legally and
-            operationally viable.
-          </p>
+            <h2 className="text-[#2E4A38] text-[20px] md:text-[24px] font-semibold leading-[1.3] md:leading-[1.25] px-2">
+              How Are You Getting Around the "Active
+              <br className="hidden md:block" />
+              <span className="md:hidden"> </span>Trade or Business" Rule?
+            </h2>
 
-          <div className="mt-8 md:mt-14">
-            <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible pb-2 md:pb-0 -mx-4 md:mx-0 px-4 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              {greenCardContent.map((card) => (
+            <p className="text-[#494745] text-[14px] md:text-[15px] mt-4 md:mt-4 opacity-75 leading-[1.6] md:leading-relaxed max-w-[720px] mx-auto text-left md:text-center px-2">
+              We&apos;re not getting around it — we&apos;ve structured for it.
+              If you&apos;re a high-income W2 earner looking to use this
+              investment to offset active income via the 100% Bonus Depreciation
+              from the Big Beautiful Bill, here&apos;s how we make that legally
+              and operationally viable.
+            </p>
+
+            <div className="mt-12 md:mt-20">
+              <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible pb-2 md:pb-0 -mx-4 md:mx-0 px-4 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                {greenCardContent.map((card) => (
+                  <div
+                    key={card.title}
+                    className="flex-shrink-0 w-[85vw] md:w-auto"
+                  >
+                    <GreenCard>
+                      <div className="flex items-center w-full gap-4 md:gap-6">
+                        <div className="flex items-center justify-start w-[48px] md:w-[56px] flex-shrink-0">
+                          <Image
+                            src={card.icon}
+                            width={48}
+                            height={48}
+                            alt={card.title}
+                            className="shrink-0 w-[40px] h-[40px] md:w-[48px] md:h-[48px]"
+                          />
+                        </div>
+
+                        <div className="flex-1 text-left">
+                          <h3 className="text-[14px] md:text-[15px] font-semibold leading-[1.3] text-white">
+                            {card.title}
+                          </h3>
+
+                          <p className="mt-2 text-[13px] md:text-[14px] leading-[1.5] md:leading-relaxed text-white/90">
+                            {card.description}
+                          </p>
+                        </div>
+                      </div>
+                    </GreenCard>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p className="text-black text-[14px] md:text-[15px] opacity-95 mt-10 md:mt-16 leading-[1.6] md:leading-relaxed max-w-[850px] mx-auto text-left md:text-center px-2">
+              Instead of a passive lease, we create a custom revenue-sharing
+              management agreement — built specifically to qualify as an active
+              trade or business. Your role is structured as a manager of
+              managers, which allows the income and expenses to be reported on
+              Schedule C. That opens the door to:
+            </p>
+
+            <div className="flex flex-col md:flex-row justify-center items-start md:items-start gap-4 md:gap-10 mt-6 md:mt-8 text-[14px] md:text-[15px] text-[#2E4A38] font-medium px-2">
+              {[
+                "100% bonus depreciation from the Big Beautiful Bill",
+                "Active income deductions",
+                "Write-offs typically reserved for business owners",
+              ].map((item) => (
                 <div
-                  key={card.title}
-                  className="flex-shrink-0 w-[85vw] md:w-auto"
+                  key={item}
+                  className="flex items-start gap-2 md:gap-2.5 max-w-[260px] md:max-w-[280px]"
                 >
-                  <GreenCard>
-                    <div className="flex items-center w-full gap-4 md:gap-6">
-                      <div className="flex items-center justify-start w-[48px] md:w-[56px] flex-shrink-0">
-                        <Image
-                          src={card.icon}
-                          width={48}
-                          height={48}
-                          alt={card.title}
-                          className="shrink-0 w-[40px] h-[40px] md:w-[48px] md:h-[48px]"
-                        />
-                      </div>
-
-                      <div className="flex-1 text-left">
-                        <h3 className="text-[14px] md:text-[15px] font-semibold leading-[1.3] text-white">
-                          {card.title}
-                        </h3>
-
-                        <p className="mt-2 text-[13px] md:text-[14px] leading-[1.5] md:leading-relaxed text-white/90">
-                          {card.description}
-                        </p>
-                      </div>
-                    </div>
-                  </GreenCard>
+                  <Image
+                    src="/images/amenities/replaced-bullet.png"
+                    width={18}
+                    height={18}
+                    alt="Checkmark"
+                    className="w-[18px] h-[18px] flex-shrink-0 mt-[2px]"
+                  />
+                  <span className="text-left leading-[1.4]">{item}</span>
                 </div>
               ))}
             </div>
-          </div>
 
-          <p className="text-black text-[14px] md:text-[15px] opacity-95 mt-10 md:mt-16 leading-[1.6] md:leading-relaxed max-w-[850px] mx-auto text-left md:text-center px-2">
-            Instead of a passive lease, we create a custom revenue-sharing
-            management agreement — built specifically to qualify as an active
-            trade or business. Your role is structured as a manager of managers,
-            which allows the income and expenses to be reported on Schedule C.
-            That opens the door to:
-          </p>
+            <p className="text-black text-[14px] md:text-[15px] opacity-95 mt-6 leading-[1.6] md:leading-relaxed max-w-[850px] mx-auto text-left md:text-center px-2">
+              All without quitting your W2 job — and with hands-off operations
+              fully managed by our team.
+            </p>
 
-          <div className="flex flex-col md:flex-row justify-center items-start md:items-center gap-3 md:gap-10 mt-6 md:mt-8 text-[14px] md:text-[15px] text-[#2E4A38] font-medium px-2">
-            {[
-              "100% bonus depreciation from the Big Beautiful Bill",
-              "Active income deductions",
-              "Write-offs typically reserved for business owners",
-            ].map((item) => (
-              <div
-                key={item}
-                className="flex items-start gap-2.5 md:items-center md:gap-2 w-full md:w-auto"
-              >
-                <Image
-                  src="/images/amenities/replaced-bullet.png"
-                  width={18}
-                  height={18}
-                  alt="Checkmark"
-                  className="w-[18px] h-[18px] flex-shrink-0 mt-0.5 md:mt-0"
-                />
-                <span className="text-left flex-1">{item}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-black text-[14px] md:text-[15px] opacity-95 mt-6 leading-[1.6] md:leading-relaxed max-w-[850px] mx-auto text-left md:text-center px-2">
-            All without quitting your W2 job — and with hands-off operations
-            fully managed by our team.
-          </p>
-
-          <div className="w-full flex justify-center mt-8 md:mt-10">
-            <div className="h-[1px] w-full bg-[#E89B2C] opacity-60"></div>
-          </div>
-
-          <p className="text-[12px] md:text-[13px] opacity-70 mt-5 md:mt-6 italic max-w-[900px] mx-auto leading-[1.5] md:leading-relaxed text-black text-left md:text-center px-2">
-            *Your eligibility to deduct income or expense this investment on
-            Schedule C depends on your tax profile. We provide custom contracts
-            and structure — your CPA determines treatment.
-          </p>
-
-          <div className="flex justify-center mt-8 md:mt-12 px-2 md:px-4">
-            <div className="relative w-full max-w-full md:max-w-[300px] md:w-[300px] h-[48px]">
-              <CTAButton
-                text=" "
-                bgColor="#FFFFFF"
-                textColor="#000000"
-                isMobile={false}
-                iconBackgroundColor="transparent"
-                iconSrc="/images/invest-with-us-images/arrow-white.png"
-                className="!rounded-full !w-full md:!w-[300px] !h-[48px] shadow-md flex items-center justify-between px-6"
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-[14px] font-semibold text-black">
-                  Book a Call
-                </span>
-                <span className="text-[10px] font-normal opacity-70 text-black leading-tight">
-                  Due Diligence Sent After Booking
-                </span>
-              </div>
+            <div className="w-full flex justify-center mt-8 md:mt-10">
+              <div className="h-[1px] w-full bg-[#E89B2C] opacity-60"></div>
             </div>
-          </div>
 
-          <p className="text-[12px] md:text-[13px] opacity-70 mt-4 md:mt-2 max-w-[700px] mx-auto leading-[1.5] md:leading-relaxed text-left md:text-center px-2">
-            For W2 earners with $400K+ income & $200K+ capital. We'll walk you
-            through how the strategy works, step-by-step.
-          </p>
+            <p className="text-[12px] md:text-[13px] opacity-70 mt-5 md:mt-6 italic max-w-[900px] mx-auto leading-[1.5] md:leading-relaxed text-black text-left md:text-center px-2">
+              *Your eligibility to deduct income or expense this investment on
+              Schedule C depends on your tax profile. We provide custom
+              contracts and structure — your CPA determines treatment.
+            </p>
+
+            <div className="flex justify-center mt-8 md:mt-12 px-2 md:px-4">
+              <BookCallCTA />
+            </div>
+
+            <p className="text-[12px] md:text-[13px] opacity-70 mt-4 md:mt-2 max-w-[700px] mx-auto leading-[1.5] md:leading-relaxed text-left md:text-center px-2">
+              For W2 earners with $400K+ income & $200K+ capital. We'll walk you
+              through how the strategy works, step-by-step.
+            </p>
+          </div>
         </div>
       </section>
       <section className="w-full bg-[#FFF7EF] py-6 mt-16 md:mt-24">
@@ -984,25 +905,7 @@ export default function InvestWithUsPage() {
           </div>
 
           <div className="flex justify-center mt-6 md:mt-8 px-4 md:px-0">
-            <div className="relative w-full max-w-full md:max-w-[300px] md:w-[300px] h-[48px]">
-              <CTAButton
-                text=" "
-                bgColor="#FFFFFF"
-                textColor="#000000"
-                isMobile={false}
-                iconBackgroundColor="transparent"
-                iconSrc="/images/invest-with-us-images/arrow-white.png"
-                className="!rounded-full !w-full md:!w-[300px] !h-[48px] shadow-md flex items-center justify-between px-6"
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="font-semibold text-[14px] md:text-[15px] text-black">
-                  Book a Call
-                </span>
-                <span className="text-[10px] opacity-70 leading-tight md:leading-none text-black">
-                  Due Diligence Sent After Booking
-                </span>
-              </div>
-            </div>
+            <BookCallCTA />
           </div>
 
           <p className="mt-4 md:mt-2 text-[12px] md:text-[11px] text-[#403B37] opacity-80 leading-[1.4] md:leading-snug px-4 md:px-0">
@@ -1012,7 +915,11 @@ export default function InvestWithUsPage() {
         </div>
       </section>
       <section className="w-full bg-[#FFF7EF] py-8 md:py-6 mt-16 md:mt-24">
-        <div className="max-w-[1250px] mx-auto flex flex-col md:flex-row justify-between items-start gap-6 px-4 md:px-6">
+        {/* <div className="max-w-[1250px] mx-auto flex flex-col md:flex-row justify-between items-start gap-6 px-4 md:px-6"> */}
+        <div
+          className="max-w-[1250px] mx-auto flex flex-col md:flex-row 
+                justify-between gap-6 md:gap-10 px-4 md:px-6"
+        >
           <div className="w-full md:w-[42%] text-center md:text-left">
             <h2 className="text-[20px] md:text-[46px] font-semibold leading-[1.3] md:leading-tight text-[#2E2C2A]">
               We are literally the Disneyland <br className="hidden md:block" />
@@ -1030,7 +937,7 @@ export default function InvestWithUsPage() {
             </h2>
           </div>
 
-          <div className="w-full md:w-[48%] md:pr-10 text-[14px] md:text-[15px] leading-[1.6] text-[#5A5752] text-center md:text-left space-y-4 md:space-y-0 max-w-full md:max-w-none">
+          <div className="w-full md:w-[48%] md:pr-10 text-[11px] md:text-[12px] leading-[1.6] text-[#5A5752] text-center md:text-left space-y-4 md:space-y-0 max-w-full md:max-w-none">
             <p className="md:mt-0">
               America's Outdoor Adventure Park isn't just an off-road park; it's
               a one-of-a-kind all-inclusive resort designed for thrill-seekers
@@ -1107,25 +1014,7 @@ export default function InvestWithUsPage() {
 
         <div className="text-center mt-8 md:mt-12 px-4">
           <div className="flex justify-center">
-            <div className="relative w-full max-w-full md:max-w-[300px] md:w-[300px] h-[48px]">
-              <CTAButton
-                text=" "
-                bgColor="#F59A23"
-                textColor="#FFFFFF"
-                isMobile={false}
-                iconBackgroundColor="transparent"
-                iconSrc="/images/invest-with-us-images/arrow-white.png"
-                className="!rounded-full !w-full md:!w-[300px] !h-[48px] shadow-md flex items-center justify-between px-6"
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="font-semibold text-[14px] md:text-[15px] text-white">
-                  Book a Call
-                </span>
-                <span className="text-[10px] opacity-90 leading-tight md:leading-none text-white">
-                  Due Diligence Sent After Booking
-                </span>
-              </div>
-            </div>
+            <BookCallCTA />
           </div>
 
           <p className="mt-4 md:mt-3 text-[12px] md:text-[11px] text-[#403B37] md:text-white opacity-80 leading-[1.4] md:leading-snug text-center">
@@ -1201,16 +1090,11 @@ export default function InvestWithUsPage() {
               </div>
             </div>
 
-            {/* AOA's Investment Card */}
-            <div className="bg-white rounded-xl shadow overflow-hidden relative pt-4">
-              <div className="absolute top-2 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-4 py-1.5 rounded-md text-sm font-semibold leading-none shadow-md z-10">
-                Best Value
-              </div>
-              <div className="p-4 pt-8 text-center font-semibold bg-orange-50 border-b border-gray-200">
-                AOA&apos;s Investment
-              </div>
+            <div className="relative bg-white rounded-xl shadow overflow-visible pt-16">
+              <InvestmentHeaderCompact />
 
-              <div className="divide-y divide-gray-200">
+              {/* Comparison Rows */}
+              <div className="divide-y divide-gray-200 mt-2">
                 {data.map((row, index) => (
                   <div key={index} className="p-4 flex items-center gap-3">
                     <Image
@@ -1230,22 +1114,22 @@ export default function InvestWithUsPage() {
                   </div>
                 ))}
               </div>
+
+              {/* Footnotes */}
               <div className="p-4 space-y-2 border-t border-gray-200">
                 <p className="text-[11px] text-gray-600 leading-relaxed">
                   *Return and risk metrics are based on what management believes
-                  can be achievable results may vary. Please consult your
-                  financial advisor.
+                  can be achievable. Results may vary.
                 </p>
                 <p className="text-[11px] text-gray-600 leading-relaxed">
                   **Tax treatment may vary based on your personal situation.
-                  Please consult with your CPA
                 </p>
               </div>
             </div>
           </div>
 
           {/* Desktop: Original Grid Layout */}
-          <div className="hidden md:grid grid-cols-3 divide-x bg-white rounded-xl shadow">
+          <div className="hidden md:grid grid-cols-3 divide-x bg-white rounded-xl shadow overflow-visible">
             <div className="p-4 text-center bg-neutral-200 font-semibold border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]">
               Oil & Gas
             </div>
@@ -1254,11 +1138,11 @@ export default function InvestWithUsPage() {
               Real Estate
             </div>
 
-            <div className="relative p-4 text-center font-semibold bg-orange-50  border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)]">
-              <div className="absolute -top-2 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-4 py-1.5 rounded-md text-sm font-semibold leading-none shadow-md z-10">
-                Best Value
+            {/* <div className="relative p-4 text-center bg-neutral-200 font-semibold border border-gray-200 shadow-[0_0_6px_rgba(0,0,0,0.12)] overflow-visible"> */}
+            <div className="relative bg-[#FFEAD1] p-4 pt-14 text-center font-semibold border border-gray-200 overflow-visible">
+              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-full flex justify-center">
+                <InvestmentHeaderCompact />
               </div>
-              AOA&apos;s Investment
             </div>
 
             {data.map((row, index) => (
@@ -1271,26 +1155,7 @@ export default function InvestWithUsPage() {
           </div>
 
           <div className="flex justify-center mt-8 md:mt-12 px-4 md:px-0">
-            <div className="relative w-full max-w-full md:max-w-[300px] md:w-[300px] h-[48px]">
-              <CTAButton
-                text=" "
-                bgColor="#F59A23"
-                textColor="#FFFFFF"
-                isMobile={false}
-                iconBackgroundColor="transparent"
-                iconSrc="/images/invest-with-us-images/arrow-white.png"
-                className="!rounded-full !w-full md:!w-[300px] !h-[48px] shadow-md flex items-center justify-between px-6"
-              />
-
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="font-semibold text-[14px] md:text-[15px] text-white">
-                  Book a Call
-                </span>
-                <span className="text-[10px] opacity-90 leading-tight md:leading-none text-white">
-                  Due Diligence Sent After Booking
-                </span>
-              </div>
-            </div>
+            <BookCallCTA />
           </div>
 
           <p className="mt-4 md:mt-3 text-[12px] md:text-[11px] leading-[1.4] md:leading-tight text-center text-[#6b6b6b] max-w-full break-words whitespace-normal px-4 md:px-0">
@@ -1308,12 +1173,7 @@ export default function InvestWithUsPage() {
           alt="Top border"
           priority
         />
-        <div
-          className="
-          relative
-          px-4 md:px-6 py-12 md:py-16
-          bg-[#2E4A38]"
-        >
+        <div className="relative px-4 md:px-6 py-12 md:py-16 bg-[#2E4A38]">
           <div className="relative z-10">
             <h2 className="text-center text-white font-semibold text-[22px] md:text-[36px] leading-tight">
               The Team Behind <br className="md:hidden" />
