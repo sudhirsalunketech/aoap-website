@@ -16,6 +16,7 @@ import styles from "./groupbooking.module.scss";
 import EmailSvg from "/public/icons/email-2.svg";
 
 // Import validation logic and types
+import { useMobile } from "@/hooks/useMobile";
 import Link from "next/link";
 import { ProposalFormValues, validateProposalForm } from "./proposalSchema";
 
@@ -30,6 +31,7 @@ interface FormInputProps<T extends FieldValues> {
 }
 
 export default function RequestProposalSection() {
+  const isMobile = useMobile();
   const [success, setSuccess] = useState(false);
   const [apiError, setApiError] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -406,13 +408,17 @@ export default function RequestProposalSection() {
               <div className="flex flex-col items-center gap-2">
                 <CTAButton
                   type="submit"
-                  text={isSubmitting ? "Submitting..." : "Submit"}
-                  isMobile={false}
+                  text={
+                    isSubmitting
+                      ? "\u2003 \u2003  Submitting..."
+                      : "\u2003 \u2003  Submit"
+                  }
+                  isMobile={isMobile}
                   bgColor="var(--brand-orange)"
                   textColor="var(--white)"
                   hoverAnimation={smokeAnimation}
                   showAnimation
-                  className="w-40 h-11 flex items-center !justify-center"
+                  className="w-40 h-11 flex !items-center !justify-center"
                 />
                 {success && (
                   <p className={`text-xs mt-1 italic ${styles.green}`}>
@@ -530,4 +536,7 @@ function ContactItem({
       </div>
     </div>
   );
+}
+function useMoblie() {
+  throw new Error("Function not implemented.");
 }
