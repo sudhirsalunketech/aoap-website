@@ -21,6 +21,7 @@ export default function AOAPHero() {
           description="More than just a destination! We are a community built for thrill-seekers, nature lovers, and families looking for the perfect outdoor escape. Lorem ipsum dolor sit amet."
           bookingCTAText="Book My Experience"
           bookingCTALink="https://www.campspot.com/book/americas-outdoor-adventure-park"
+          stickyShowsNavLinks={false}
         />
       </div>
 
