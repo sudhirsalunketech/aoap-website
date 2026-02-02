@@ -9,7 +9,6 @@ interface GreenCardProps {
   topBorder?: string;
   bottomBorder?: string;
 }
-
 export default function GreenCard({
   children,
   className = "",
@@ -20,48 +19,32 @@ export default function GreenCard({
     <div
       className={`
         relative
-        max-w-[420px]
+        h-full
+        max-w-[380px]
         mx-auto
         flex
         flex-col
         ${className}
       `}
     >
-      {/* TOP BORDER */}
       <Image
         src={topBorder}
         alt=""
-        width={420}
-        height={56}
-        className="w-full h-auto pointer-events-none select-none"
+        width={380}
+        height={42}
+        className="w-full h-auto"
       />
 
-      {/* CONTENT BOX */}
-      <div
-        className="
-          bg-[#2E4A38]
-          px-8
-          py-10
-          text-white
-          shadow-md
-          flex
-          flex-col
-          items-start
-          justify-start
-          min-h-[170px]
-          max-w-[340]
-        "
-      >
+      <div className="bg-[#2E4A38] px-5 py-6 text-white flex flex-col flex-1">
         {children}
       </div>
 
-      {/* BOTTOM BORDER */}
       <Image
         src={bottomBorder}
         alt=""
-        width={420}
-        height={56}
-        className="w-full h-auto pointer-events-none select-none"
+        width={380}
+        height={42}
+        className="w-full h-auto"
       />
     </div>
   );
