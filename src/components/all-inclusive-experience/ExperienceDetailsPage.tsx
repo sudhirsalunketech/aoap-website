@@ -8,9 +8,11 @@ import CTAButton from "@/components/ui/CTAButton";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import { ExperienceDetailData } from "@/lib/constants/ExperienceDetailTypes";
+import styles from "@/styles/scss/ExperienceDetails.module.scss";
 import Image from "next/image";
 import React, { useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
+import DescriptionCard from "./DescriptionCard";
 
 interface Props {
   data: ExperienceDetailData;
@@ -30,10 +32,6 @@ export default function ExperienceDetailPage({ data }: Props) {
       "noopener,noreferrer"
     );
   };
-
-  const descriptionArray: string[] = data.description ?? [];
-  const CHAR_LIMIT = 500;
-  const isButtonVisible = descriptionArray.join("").length > CHAR_LIMIT;
 
   return (
     <div className="w-full">
@@ -72,37 +70,10 @@ export default function ExperienceDetailPage({ data }: Props) {
             </div>
 
             <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
-              <h1 className="text-3xl font-semibold">{data.title}</h1>
-              <p className="text-md font-medium text-[#000000B3] italic">
-                {data.subtitle}
-              </p>
+              <h1 className={styles.title}>{data.title}</h1>
+              <p className={styles.subtitle}>{data.subtitle}</p>
 
-              <div className="flex flex-col gap-2 mt-4">
-                {(isDescriptionExpanded
-                  ? descriptionArray
-                  : [
-                      descriptionArray.join(" ").substring(0, CHAR_LIMIT) +
-                        (isButtonVisible ? "..." : ""),
-                    ]
-                ).map((p, i) => (
-                  <p
-                    key={i}
-                    className="text-[#000000B3] text-xs leading-relaxed"
-                  >
-                    {p}
-                  </p>
-                ))}
-                {isButtonVisible && (
-                  <button
-                    onClick={() =>
-                      setIsDescriptionExpanded(!isDescriptionExpanded)
-                    }
-                    className="text-left text-[#E48109] text-[14px] font-bold uppercase hover:opacity-80 transition-opacity w-fit"
-                  >
-                    {isDescriptionExpanded ? "READ LESS" : "READ MORE"}
-                  </button>
-                )}
-              </div>
+              <DescriptionCard descriptionArray={data.description} />
               <div className="mt-6">
                 <h2 className="text-lg font-semibold">Highlights</h2>
                 <div className="flex flex-col gap-4 mt-3 -ml-2">
@@ -170,86 +141,74 @@ export default function ExperienceDetailPage({ data }: Props) {
                     showSmokeOnHover
                   />
                 </div>
-
-                {/* Main Card Container */}
-                <div className="bg-[#FFF8ED] border border-[#FDE6C1] rounded-2xl p-6 shadow-sm">
-                  {/* Each booking includes */}
-                  <div className="flex items-start gap-3">
+              </div>
+              {/* Main Card Container */}
+              <div className="w-full max-w-3xl mx-auto px-4 py-8">
+                {/* Main Container Card */}
+                <div className={styles.includedCardWrapper}>
+                  {/* Each Booking Section */}
+                  <div className="flex items-start gap-4">
                     <Image
                       src="/images/megaphone.gif"
                       alt="megaphone"
-                      width={32}
-                      height={32}
-                      className="mt-1"
+                      width={60}
+                      height={60}
+                      className="shrink-0"
                     />
-                    <div>
-                      <p className="text-base font-bold text-[#1A1A1A]">
-                        Each booking includes
-                      </p>
-                      <p className="text-[#4A4A4A] text-[13px] leading-relaxed">
+                    <div className="flex flex-col gap-1">
+                      <p className={styles.heading}>Each booking includes</p>
+                      <p className={styles.subHeading}>
                         One All-Inclusive Adventure Experience Per Day of your
                         stay.
                       </p>
                     </div>
                   </div>
 
-                  {/* Divider */}
-                  <div className="h-[1px] bg-black/5 w-full my-6" />
+                  <div className={styles.divider} />
 
-                  {/* Additional Opportunities Text */}
-                  <div className="mb-6">
-                    <p className="text-base font-bold text-[#1A1A1A]">
+                  {/* Additional Opportunities Section */}
+                  <div className="flex flex-col gap-2">
+                    <p className={styles.heading}>
                       Additional Adventure Opportunities
                     </p>
-                    <p className="text-[#4A4A4A] text-[13px] leading-relaxed mt-1">
-                      Based on availability, guests may reserve a second
-                      adventure experience on the same day. These additional
-                      experiences are first-come, first-served and subject to
+                    <p className={styles.bodyText}>
+                      Based on availability, guests may reserve a{" "}
+                      <strong>
+                        second adventure experience on the same day.
+                      </strong>
+                      <br />
+                      These additional experiences are{" "}
+                      <strong>first-come, first-served</strong> and subject to
                       availability.
                     </p>
                   </div>
 
-                  {/* Divider */}
-                  <div className="h-[1px] bg-black/5 w-full my-8" />
+                  <div className={styles.divider} />
 
-                  {/* Gold Label with Sparkles */}
-                  <div className="flex items-center justify-center gap-2 mb-8">
-                    <span className="text-[#BFA15E] text-sm">✦</span>
-                    <span className="text-[11px] tracking-[0.15em] font-bold text-[#BFA15E] uppercase">
-                      What you get after you book
-                    </span>
-                    <span className="text-[#BFA15E] text-sm">✦</span>
+                  {/* "What you get" Badge */}
+                  <div className={styles.goldBadge}>
+                    <span className="text-[#B7AA37]">✦</span>
+                    <span>What you get after you book</span>
+                    <span className="text-[#B7AA37]">✦</span>
                   </div>
 
-                  {/* Opportunities White Cards Grid */}
-                  <div className="grid grid-cols-2 gap-4">
+                  {/* Opportunity Grid */}
+                  <div className={styles.opportunityGrid}>
                     {data.additionalOpportunities?.map((op, i) => (
-                      <div
-                        key={i}
-                        className="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] relative"
-                      >
-                        {/* Small Orange Sparkle in top left of card */}
-                        <span className="absolute top-3 left-3 text-[#F5A039] text-[10px]">
-                          ✦
-                        </span>
-
-                        <div className="relative w-full h-[180px] mb-4">
+                      <div key={i} className={styles.infoCard}>
+                        <div className={`${styles.imageContainer} !w-[80%]`}>
                           <Image
                             src={op.image.src}
                             alt={op.title}
                             fill
-                            className="rounded-xl object-cover"
+                            className="object-cover"
+                            sizes=""
                           />
                         </div>
-
-                        <div className="px-1">
-                          <p className="text-[15px] font-bold text-[#1A1A1A] leading-tight mb-2">
-                            {op.title}
-                          </p>
-                          <p className="text-[#4A4A4A] text-[12px] leading-relaxed">
-                            {op.description}
-                          </p>
-                        </div>
+                        <h4 className={styles.cardTitle}>{op.title}</h4>
+                        <p className={styles.cardDescription}>
+                          {op.description}
+                        </p>
                       </div>
                     ))}
                   </div>

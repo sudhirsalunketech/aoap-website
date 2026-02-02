@@ -1,0 +1,246 @@
+@import "../../../styles/scss/variables";
+
+.blackText {
+  color: $black;
+}
+
+.request-proposal-heading {
+  font-family: $font-syne;
+  font-weight: $font-weight-semibold;
+
+  font-size: 36px;
+  line-height: 54px;
+  color: $brand-black;
+  margin-bottom: $spacing-unit;
+}
+.form-section-title {
+  width: 100%;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 6px 10px;
+  background-color: $light-orange-100;
+  border-radius: 2px;
+  opacity: 1;
+  box-sizing: border-box;
+  font-family: $font-poppins;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-announcement;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: $accent-dark;
+}
+
+.form-subtitle {
+  font-family: $font-poppins;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-cta;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: $brand-orange-200;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.formTitle {
+  font-family: "Syne", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  /* leading-trim: none is default in CSS */
+
+  margin-bottom: 32px; // Matching your mb-8 spacing
+  color: $brand-black;
+}
+.label {
+  font-family: $font-poppins;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-body;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: $black;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.privacyLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  // Base Text Styling
+  font-family: $font-poppins;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-announcement;
+  line-height: 18px;
+  color: $black;
+  cursor: pointer;
+}
+
+.checkbox {
+  accent-color: $accent-2;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.linkText {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: auto;
+  // Offset and thickness usually default to auto for standard 100% look
+}
+
+.checkbox {
+  accent-color: $accent-2;
+}
+.blackBG {
+  background-color: $brand-black;
+  background-image: url("/images/svg/itineraries/lines.svg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.grungeHeader,
+.grungeFooter {
+  /* This is key: it pulls the exact 'lines.svg' and '#1a1a1a' from .blackBG */
+  background: inherit;
+  background-attachment: local; // Keeps lines aligned during scroll
+  pointer-events: none;
+  width: 100%;
+  height: 20px; // Match your h-10 class
+  position: absolute;
+  left: 0;
+  z-index: 20;
+}
+
+.grungeHeader {
+  top: 0;
+  transform: translateY(-90%);
+  -webkit-mask-image: url("/images/about-us-icons/top-border.png");
+  mask-image: url("/images/about-us-icons/top-border.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.grungeFooter {
+  bottom: 0;
+  transform: translateY(90%);
+  -webkit-mask-image: url("/images/about-us-icons/bottom-border.png");
+  mask-image: url("/images/about-us-icons/bottom-border.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.perfect-for-section {
+  font-family: "Syne", sans-serif;
+  font-size: 36px;
+  font-weight: 600; /* SemiBold */
+  line-height: 54px;
+  letter-spacing: 0em;
+  color: var(--Brand-Black, #494745);
+}
+.perfect-for-section-heading {
+  font-family: "Syne", sans-serif;
+  font-size: 36px;
+  font-weight: 600; /* SemiBold */
+  line-height: 54px;
+  letter-spacing: 0em;
+  color: var(--Brand-Black, #494745);
+}
+.perfect-for-heading {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600; /* SemiBold */
+  line-height: 1.3; /* 130% */
+  letter-spacing: 0;
+  text-align: center;
+  color: #000000;
+}
+.container {
+  width: 90%;
+  height: 192px;
+  opacity: 1;
+  display: flex; /* Required for 'gap' to function */
+  gap: 30px;
+  transform: rotate(0deg);
+}
+.card {
+  width: 272px;
+  height: 130px;
+  opacity: 1;
+  border-radius: 20px;
+  border: 1px solid var(--brand-orange);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+
+  background-color: #ffffff;
+  text-align: center;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* hover:shadow-md */
+}
+
+.sidebarGrunge {
+  position: relative;
+  background-color: #314d39; // Match the green in image_e82ddd.png
+  background-image: url("/images/svg/itineraries/lines.svg");
+  background-size: cover;
+  background-position: center;
+  padding: 10px 20px;
+  width: 25%;
+  max-width: 320px; // Standard sidebar width
+  color: white;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 32px;
+    background: inherit; // Synchronizes the topographical lines
+    z-index: 20;
+    pointer-events: none;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  &::before {
+    top: -31px;
+    -webkit-mask-image: url("/images/invest-with-us-images/top-green-grunge.png");
+    mask-image: url("/images/invest-with-us-images/top-green-grunge.png");
+  }
+
+  &::after {
+    bottom: -31px;
+    -webkit-mask-image: url("/images/invest-with-us-images/bottom-green-grunge.png");
+    mask-image: url("/images/invest-with-us-images/bottom-green-grunge.png");
+  }
+}
+
+.sidebarTitle {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+}
+.itemStat {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400; // Regular
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: 0%;
+  color: #ffffff;
+}
