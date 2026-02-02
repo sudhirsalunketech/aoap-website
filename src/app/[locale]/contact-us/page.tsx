@@ -115,6 +115,7 @@ export default function ContactMidSection() {
         vectorText="Contact Us"
         heading="We’d Love to Hear From You"
         description="Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!"
+        stickyShowsNavLinks={false}
       />
       <div className="w-full flex flex-col lg:flex-row justify-center gap-[50px] mt-[40px] px-4 sm:px-6 lg:px-0">
         <div className="w-full lg:w-auto flex justify-center">
