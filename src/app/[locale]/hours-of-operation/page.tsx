@@ -14,7 +14,7 @@ const HoursOfOperation = () => {
             bgImage="/images/hours-of-work-bg-imange.png"
             heading="Plan your adventure with ease."
             vectorText="Hours of Operation"
-            description="Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
+            description="To ensure the best experience for our guests, our operating hours vary seasonally and by amenity. From general park access to specific pool and dining times, find all the information you need right here to coordinate your stay and ensure you don't miss a thing."
             stickyShowsNavLinks={false}
           />
         </section>

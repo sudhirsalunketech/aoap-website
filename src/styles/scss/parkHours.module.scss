@@ -1,3 +1,9 @@
+@import "./variables";
+
+.divider {
+  height: 1px;
+  border-bottom: 1px $brand-orange-200;
+}
 .container {
   display: flex;
   flex-direction: column;
@@ -40,7 +46,13 @@
 }
 
 .labelBg {
-  background-color: var(--rating-pre-3-bg); // Cream background
+  background: linear-gradient(
+    270deg,
+    #f6f8e8 1.37%,
+    #fff8f1 54.14%,
+    #f7ecd4 98.79%
+  );
+
   border-radius: 8px;
   padding: 0.75rem 1.25rem;
 }
