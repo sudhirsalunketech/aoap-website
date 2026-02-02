@@ -6,6 +6,7 @@ import Image from "next/image";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import { useState, useRef } from "react";
 import MapInfoCard from "@/components/common/MapInfoCard";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 
 type Pin = {
   label: string;
@@ -518,7 +519,7 @@ export default function MapsPage() {
             />
 
             <div className="hidden sm:block bg-white text-center py-5 border-t border-[#E5E7EB]">
-              <a
+              {/* <a
                 href="https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -532,7 +533,19 @@ export default function MapsPage() {
                   height={16}
                   className="brightness-0 invert"
                 />
-              </a>
+              </a> */}
+              <CTAButtonV2
+                text="Get Directions"
+                variant="orange"
+                iconSrc="/icons/location.svg"
+                onClick={() =>
+                  window.open(
+                    "https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205",
+                    "_blank",
+                    "noopener,noreferrer"
+                  )
+                }
+              />
             </div>
           </div>
         </div>
