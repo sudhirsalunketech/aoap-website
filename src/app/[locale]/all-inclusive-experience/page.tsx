@@ -211,7 +211,7 @@ const Page = () => {
               className="fixed top-0 left-0 right-0 w-full z-[9999]"
               style={{ zIndex: 9999 }}
             >
-              <MainNavbarV2 />
+              <MainNavbarV2 stickyShowsNavLinks={false} />
             </div>
 
             <div className="absolute inset-0 bg-black/30"></div>

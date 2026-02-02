@@ -15,6 +15,7 @@ const HoursOfOperation = () => {
             heading="Plan your adventure with ease."
             vectorText="Hours of Operation"
             description="Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
+            stickyShowsNavLinks={false}
           />
         </section>
         {/* content section */}
