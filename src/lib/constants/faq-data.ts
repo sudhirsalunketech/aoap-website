@@ -94,14 +94,6 @@ export const faqCategories: FAQCategory[] = [
         question: "Where can I find support?",
         answer: "Email or live chat support is available 24/7.",
       },
-      {
-        question: "Lorem ipsum dolor sit amet?",
-        answer: "Placeholder answer here.",
-      },
-      {
-        question: "Lorem ipsum dolor sit amet?",
-        answer: "Placeholder answer here.",
-      },
     ],
   },
 
@@ -116,14 +108,6 @@ export const faqCategories: FAQCategory[] = [
       {
         question: "Where can I find support?",
         answer: "Email or live chat support is available 24/7.",
-      },
-      {
-        question: "Lorem ipsum dolor sit amet?",
-        answer: "Placeholder answer here.",
-      },
-      {
-        question: "Lorem ipsum dolor sit amet?",
-        answer: "Placeholder answer here.",
       },
     ],
   },
