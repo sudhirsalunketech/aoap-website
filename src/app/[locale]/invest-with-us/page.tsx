@@ -194,7 +194,7 @@ export default function InvestWithUsPage() {
       name: "Michael Hyams",
       title: "Co-Founder",
       img: "/images/invest-with-us-images/michael-pic.png",
-      desc: "Michael has been a fixture in the resort business for decades. He has purchased, developed, operated, and sold 12 resorts and 6 casinos, and has received countless awards with national and international recognition. This isn&apos;t his first rodeo!",
+      desc: "Michael has been a fixture in the resort business for decades. He has purchased, developed, operated, and sold 12 resorts and 6 casinos, and has received countless awards with national and international recognition. This isn’t his first rodeo!",
     },
     {
       name: "Lorenzo Ayres",
