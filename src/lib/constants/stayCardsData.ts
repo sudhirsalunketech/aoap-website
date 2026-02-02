@@ -17,7 +17,7 @@ export const stayCards: StayCardData[] = [
         label: "2 Bedrooms",
       },
       {
-        imagePath: "/icons/bed.svg",
+        imagePath: "/images/svg/sofa.svg",
         imageAlt: "Sleeper Sofa",
         label: "Sleeper Sofa",
       },
@@ -51,7 +51,7 @@ export const stayCards: StayCardData[] = [
         label: "King Size Bed",
       },
       {
-        imagePath: "/images/svg/fridge.svg",
+        imagePath: "/images/svg/fridge-2.svg",
         imageAlt: "Full sized fridge",
         label: "Full sized fridge",
       },
@@ -61,7 +61,7 @@ export const stayCards: StayCardData[] = [
         label: "TV/Wifi",
       },
       {
-        imagePath: "/icons/private-bathroom.svg",
+        imagePath: "/icons/full-bathroom.svg",
         imageAlt: "Full Bathroom",
         label: "Full Bathroom",
       },
@@ -85,17 +85,17 @@ export const stayCards: StayCardData[] = [
         label: "2 King Beds",
       },
       {
-        imagePath: "/images/svg/fridge.svg",
+        imagePath: "/images/svg/fridge-2.svg",
         imageAlt: "Full Fridge",
         label: "Full Fridge",
       },
       {
-        imagePath: "/icons/location-pin.svg",
+        imagePath: "/images/svg/pond.svg",
         imageAlt: "Pool Access",
         label: "Pool Access",
       },
       {
-        imagePath: "/icons/private-bathroom.svg",
+        imagePath: "/icons/full-bathroom.svg",
         imageAlt: "Full Bathroom",
         label: "Full Bathroom",
       },
@@ -119,7 +119,7 @@ export const stayCards: StayCardData[] = [
         label: "King Size Bed",
       },
       {
-        imagePath: "/icons/private-bathroom.svg",
+        imagePath: "/icons/full-bathroom.svg",
         imageAlt: "Full Bathroom",
         label: "Full Bathroom",
       },
@@ -153,17 +153,17 @@ export const stayCards: StayCardData[] = [
         label: "King Size Bed",
       },
       {
-        imagePath: "/icons/location-pin.svg",
+        imagePath: "/images/svg/pond.svg",
         imageAlt: "Personal Pond",
         label: "Personal Pond",
       },
       {
-        imagePath: "/images/svg/kitchen.svg",
+        imagePath: "/images/svg/kitchen-new.svg",
         imageAlt: "Full Kitchen",
         label: "Full Kitchen",
       },
       {
-        imagePath: "/icons/private-bathroom.svg",
+        imagePath: "/icons/full-bathroom.svg",
         imageAlt: "Full Bathroom",
         label: "Full Bathroom",
       },

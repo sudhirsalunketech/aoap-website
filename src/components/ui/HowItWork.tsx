@@ -210,14 +210,15 @@ const HowItWork = () => {
             </div>
             {/* Background Image - Only at bottom of cards grid on mobile (below md) */}
             <div
-              className="md:hidden absolute bottom-0 h-40 -z-10 w-screen"
+              className="md:hidden absolute bottom-0 h-60 w-screen object-contain"
               style={{
                 left: "50%",
                 transform: "translateX(-50%)",
-                backgroundImage: "url('/images/how-it-work-bg.png')",
-                backgroundSize: "cover",
+                backgroundImage: "url('/images/how-it-work-bg-mobile.png')",
+                backgroundSize: "contain",
                 backgroundPosition: "bottom center",
                 backgroundRepeat: "no-repeat",
+                objectFit: "contain",
               }}
             />
           </div>
