@@ -27,3 +27,41 @@
     0 0,
     9px 8px;
 }
+
+.desktopBg {
+  background-image: url("/images/call-to-action-bg.png");
+  background-size: cover;
+  background-position: center;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+}
+
+.desktopCard {
+  background-image: url("/images/image.png");
+  background-size: cover;
+  background-position: center;
+}
+
+// Mobile
+.mobileCard {
+  clip-path: url(#mobileWave);
+  -webkit-clip-path: url(#mobileWave);
+
+  background-image: url("/images/image.png");
+  background-size: cover;
+  background-position: center;
+}

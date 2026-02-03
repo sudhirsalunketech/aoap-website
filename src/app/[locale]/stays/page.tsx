@@ -31,7 +31,7 @@ const Page = () => {
         <MainNavbarV2 />
       </div>
 
-      <section className="relative w-full h-[300px] md:h-[500px] flex items-center justify-center bg-[url('/images/lakehouse-cabin.png')] bg-cover bg-center">
+      <section className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center bg-[url('/images/lakehouse-cabin.png')] bg-cover bg-center">
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/30"></div>
         <Image
@@ -44,7 +44,7 @@ const Page = () => {
 
         {/* Heading */}
         <div className="relative z-10 text-center">
-          <h1 className="text-white text-3xl md:text-4xl font-semibold">
+          <h1 className="text-white text-4xl font-semibold">
             Discover{" "}
             <span className="relative inline-block py-1">
               <span className="absolute inset-0 bg-[url('/images/amenities/heading-bg.png')] bg-no-repeat bg-contain bg-center"></span>
@@ -61,7 +61,7 @@ const Page = () => {
             <span className="text-[var(--brand-orange)]"> Retreat </span>After
             the Ride.
           </span>
-          <p className="text-center text-black/70 text-md mx-auto w-[55%]">
+          <p className="text-center text-[var(--brand-black)] text-sm md:text-md mx-auto px-4 md:px-0 md:w-[55%]">
             Your adventure doesn&apos;t end when the day winds down. AOAP&apos;s
             cabins are designed to deliver comfort, privacy, and elevated
             hospitality — all set against the backdrop of raw outdoor beauty.
@@ -69,7 +69,7 @@ const Page = () => {
           </p>
         </div>
       </section>
-      <section className="relative flex flex-col mt-10 gap-10 pt-10 pb-14 w-[85%] mx-auto overflow-visible">
+      <section className="relative flex flex-col mt-10 gap-10 pt-10 pb-14 md:w-[85%] mx-auto overflow-visible">
         {/* Background Image Layer - on top of borders */}
         <div
           className="absolute inset-0 z-10"

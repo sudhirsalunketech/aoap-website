@@ -17,6 +17,7 @@ import smokeAnimation from "../../../public/icons/smoke.json";
 import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 import styles from "./styles/ExpertAdviceSection.module.scss";
+import MobileWave from "../common/mobileWave";
 
 // import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -161,23 +162,9 @@ export default function ExpertAdviceSection() {
     <section>
       {/* ====================== TOP SECTION ====================== */}
       <div className="hidden md:block">
-        <div
-          className="pl-90 relative py-10 lg:py-30 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/images/call-to-action-bg.png')",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
-            maskImage:
-              "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
-          }}
-        >
+        <div className={`${styles.desktopBg} pl-90 relative py-10 lg:py-30`}>
           <div
-            className="relative w-[90%] mx-auto max-h-[420.5px] lg:mr-24"
-            style={{
-              backgroundImage: "url('/images/image.png')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
+            className={`${styles.desktopCard} relative w-[90%] mx-auto max-h-[420.5px] lg:mr-24`}
           >
             <div className={styles.polkaDotPattern} />
 
@@ -406,7 +393,7 @@ export default function ExpertAdviceSection() {
                             </a>{" "}
                             |{" "}
                             <a
-                              href="/en/terms-and-condition"
+                              href="/en/terms-and-conditions"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
@@ -489,36 +476,10 @@ export default function ExpertAdviceSection() {
         <div className="relative z-10">
           <div className="relative overflow-hidden">
             {/* WAVE MASK */}
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="absolute inset-0 w-full h-full pointer-events-none"
-            >
-              <defs>
-                <clipPath id="mobileWave" clipPathUnits="objectBoundingBox">
-                  <path
-                    d=" M0,0.035
-                        C0.25,0.015 0.4,0.015 0.5,0.03
-                        C0.6,0.045 0.75,0.045 1,0.035
-                        L1,0.965
-                        C0.75,0.985 0.6,0.985 0.5,0.97
-                        C0.4,0.955 0.25,0.955 0,0.965
-                        Z"
-                  />
-                </clipPath>
-              </defs>
-            </svg>
+            <MobileWave />
+
             {/* ACTUAL CARD */}
-            <div
-              className="relative z-10 pt-8"
-              style={{
-                clipPath: "url(#mobileWave)",
-                WebkitClipPath: "url(#mobileWave)",
-                backgroundImage: "url('/images/image.png')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            >
+            <div className={`${styles.mobileCard} relative z-10 pt-8`}>
               <div className={styles.polkaDotPattern} />
               <div className="relative p-1 pb-20 text-white">
                 {/* Header only */}
@@ -701,7 +662,7 @@ export default function ExpertAdviceSection() {
                             required
                             checked={field.value}
                             onChange={(e) => field.onChange(e.target.checked)}
-                            className="mt-1 accent-white w-3 h-3"
+                            className="mt-1 w-3 h-3"
                           />
                           <span>
                             I Consent to Receive SMS Notifications, Alerts &
@@ -726,11 +687,11 @@ export default function ExpertAdviceSection() {
                             required
                             checked={field.value}
                             onChange={(e) => field.onChange(e.target.checked)}
-                            className="mt-1 accent-white w-3 h-3"
+                            className="mt-1 w-3 h-3"
                           />
                           <span className="block">
                             I have understood and agree to the{" "}
-                            <a
+                            <Link
                               href="/en/privacy-policy"
                               target="_blank"
                               rel="noopener noreferrer"
@@ -741,10 +702,10 @@ export default function ExpertAdviceSection() {
                               <span aria-hidden className="text-[10px]">
                                 ↗
                               </span>
-                            </a>{" "}
+                            </Link>{" "}
                             |{" "}
-                            <a
-                              href="/en/terms-and-condition"
+                            <Link
+                              href="en/terms-and-conditions"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
@@ -754,7 +715,7 @@ export default function ExpertAdviceSection() {
                               <span aria-hidden className="text-[10px]">
                                 ↗
                               </span>
-                            </a>
+                            </Link>
                           </span>
                         </label>
                       )}
