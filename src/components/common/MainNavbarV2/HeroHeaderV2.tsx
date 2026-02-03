@@ -57,6 +57,8 @@ export default function HeroHeaderV2({
   bookingCTALink,
   stickyShowsNavLinks,
 }: HeroHeaderV2Props) {
+  const isOnlyVectorText = vectorText && !heading && !description;
+
   return (
     <div className="relative w-full bg-white">
       {/* ================= NAVBAR V2 ================= */}
@@ -87,15 +89,24 @@ export default function HeroHeaderV2({
               className="object-contain object-center sm:object-contain sm:object-center scale-110 sm:scale-100 md:scale-100"
             />
 
-            {/* Content layer - all content inside green card */}
-            <div className="relative z-10 px-5 sm:px-6 py-7 sm:py-10 text-center">
+            <div
+              className={`relative z-10 px-5 sm:px-6 text-center
+    ${
+      isOnlyVectorText
+        ? "flex items-center justify-center min-h-[280px] sm:min-h-[300px]"
+        : "py-7 sm:py-10"
+    }`}
+            >
               {vectorText && (
-                <div className="relative mx-auto mb-4 sm:mb-3 inline-block">
+                <div className="relative mx-auto inline-block">
                   <span
-                    className={`${syne.className} relative z-10 inline-block px-10 py-2 text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white whitespace-nowrap`}
+                    className={`${syne.className} relative z-10 inline-block px-10 py-2
+        text-[26px] sm:text-[30px] md:text-[36px]
+        leading-[40px] text-white whitespace-nowrap`}
                   >
                     {vectorText}
                   </span>
+
                   <Image
                     src="/images/hero-header-images/vector.png"
                     alt="brush stroke"

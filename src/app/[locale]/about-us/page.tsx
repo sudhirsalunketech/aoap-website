@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Syne } from "next/font/google";
 import React from "react";
 import smokeAnimation from "../../../../public/icons/smoke.json";
+import styles from "./about.module.scss";
 
 const syne = Syne({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
 
@@ -45,11 +46,19 @@ export default function AOAPHero() {
           }}
         />
         <div className="hidden sm:block absolute inset-x-0 z-[10] text-center px-12 pt-16">
-          <h1
+          {/* <h1
             className={`${syne.className} font-extrabold text-[96px] leading-[1] text-[#494745] whitespace-nowrap`}
           >
             This is <span>AO</span>
             <span className="text-[#F5A623]">A</span>
+            <span>P</span>
+          </h1> */}
+
+          <h1
+            className={`${syne.className} font-extrabold text-[96px] leading-[1] whitespace-nowrap ${styles.primaryText}`}
+          >
+            This is <span>AO</span>
+            <span className={styles.accentText}>A</span>
             <span>P</span>
           </h1>
 
@@ -75,7 +84,10 @@ export default function AOAPHero() {
           </h1>
 
           <div className="mt-8 px-2">
-            <p className="text-base font-medium tracking-wide text-[#494745] leading-relaxed">
+            {/* <p className="text-base font-medium tracking-wide text-[#494745] leading-relaxed"> */}
+            <p
+              className={`text-base font-medium tracking-wide leading-relaxed ${styles.primaryText}`}
+            >
               Race Tracks, Endless
               <br />
               Trails, And Tons of Fun
@@ -193,7 +205,8 @@ export default function AOAPHero() {
               <h3 className="text-xs font-semibold mb-2">
                 More than a Park, it&apos;s a Lifestyle.
               </h3>
-              <p className="text-[10px] leading-relaxed">
+              {/* <p className="text-[10px] leading-relaxed"> */}
+              <p className={styles.mobileCardText}>
                 AOAP is built for those who seek thrill, leisure, and
                 connection. Whether it&apos;s conquering a muddy trail, roasting
                 marshmallows by the fire, or celebrating with friends, every
@@ -212,7 +225,8 @@ export default function AOAPHero() {
               }}
             >
               <h3 className="text-xs font-semibold mb-2">Our Mission</h3>
-              <p className="text-[10px] leading-relaxed">
+              {/* <p className="text-[10px] leading-relaxed"> */}
+              <p className={styles.mobileCardText}>
                 To create the ultimate outdoor adventure experience where fun,
                 relaxation, and exploration come together. We&apos;re dedicated
                 to providing top-quality activities, unmatched hospitality, and

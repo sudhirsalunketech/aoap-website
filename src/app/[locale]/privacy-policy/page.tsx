@@ -50,7 +50,11 @@ export default function PrivacyPolicyPage() {
             <p>
               This Privacy Policy is between you and the following organization:
             </p>
-
+            <p mt-0>
+              SMS opt-in or phone numbers for the purpose of SMS are not being
+              shared with any third party and affiliate company for marketing
+              purposes.{" "}
+            </p>
             <p className="leading-[30px]">
               <strong>Company Name:</strong> AOAP Operations LLC <br />
               <strong>Address:</strong> 42162 State Highway 127, Jay, Oklahoma,
@@ -79,12 +83,12 @@ export default function PrivacyPolicyPage() {
               <br />
               Website Name: America&apos;s Outdoor Adventure Park
             </p>
-
+            {/* 
             <p className="leading-[30px]">
               <strong>Mobile App.</strong> <br />
               Mobile App Name: Go High Level <br />
               Available on: Apple App Store (iOS) + Google Play Store (Android)
-            </p>
+            </p> */}
 
             {/* PERSONAL INFORMATION */}
             <h3 className="pt-8 text-base text-left font-bold">
