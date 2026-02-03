@@ -4,7 +4,7 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 //import Link from "next/link";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import MapInfoCard from "@/components/common/MapInfoCard";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 
@@ -323,6 +323,7 @@ export default function MapsPage() {
     },
   ];
   const mapRef = useRef<HTMLDivElement | null>(null);
+  const [showDragHint, setShowDragHint] = useState(true);
 
   return (
     <main>
@@ -387,10 +388,34 @@ export default function MapsPage() {
             {/* MAP AREA */}
             <div className="relative flex-1 -mx-4 sm:mx-0">
               <div className="relative flex-1 overflow-visible ">
-                <div
+                {/* <div
                   ref={mapRef}
                   className="relative w-full h-[800px] overflow-hidden bg-transparent"
+                > */}
+                <div
+                  ref={mapRef}
+                  onTouchStart={() => setShowDragHint(false)}
+                  onMouseDown={() => setShowDragHint(false)}
+                  onScroll={() => setShowDragHint(false)}
+                  className="relative w-full h-[800px] overflow-x-auto overflow-y-hidden bg-transparent touch-pan-x overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                 >
+                  {/* Drag Hint Overlay (Mobile – Bottom) */}
+                  {showDragHint && (
+                    <div className="pointer-events-none absolute bottom-30 left-1/2 -translate-x-1/2 z-[50] sm:hidden">
+                      <div className="flex flex-col items-center gap-1">
+                        <Image
+                          src="/images/drag.gif"
+                          alt="Drag to explore"
+                          width={150}
+                          height={150}
+                        />
+                        <span className="text-white text-sm font-medium tracking-wide drop-shadow">
+                          Drag to Explore
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
                   {/* CENTER INFO CARD – SAFE */}
                   {activePin && (
                     <div className="absolute inset-0 flex items-center justify-center z-[9999]">
@@ -413,90 +438,93 @@ export default function MapsPage() {
                   />
 
                   {/* Background Map */}
-                  <Image
-                    src="/images/maps-and-directions-images/Final-map.png"
-                    alt="AOAP Resort Map"
-                    fill
-                    className="object"
-                    priority
-                  />
+                  <div className="relative min-w-[1200px] h-full">
+                    <Image
+                      src="/images/maps-and-directions-images/Final-map.png"
+                      alt="AOAP Resort Map"
+                      fill
+                      className="object-cover"
+                      priority
+                    />
 
-                  <Image
-                    src="/images/maps-and-directions-images/top-map-border.png"
-                    alt=""
-                    width={1400}
-                    height={20}
-                    className="absolute bottom-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
-                  />
+                    <Image
+                      src="/images/maps-and-directions-images/top-map-border.png"
+                      alt=""
+                      width={1400}
+                      height={20}
+                      className="absolute bottom-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
+                    />
 
-                  {/* Map Pins */}
-                  {pins
-                    .filter(
-                      (pin) =>
-                        activeFilter === "All" || pin.category === activeFilter
-                    )
-                    .map((pin, i) => {
-                      const isBottom = parseFloat(pin.top) > 60;
-                      const isActive = activePin?.label === pin.label;
-                      const color = CATEGORY_COLORS[pin.category] || "#000";
-                      const isRight = parseFloat(pin.left) > 70; // 70% = near right side
+                    {/* Map Pins */}
+                    {pins
+                      .filter(
+                        (pin) =>
+                          activeFilter === "All" ||
+                          pin.category === activeFilter
+                      )
+                      .map((pin, i) => {
+                        const isBottom = parseFloat(pin.top) > 60;
+                        const isActive = activePin?.label === pin.label;
+                        const color = CATEGORY_COLORS[pin.category] || "#000";
+                        const isRight = parseFloat(pin.left) > 70; // 70% = near right side
 
-                      return (
-                        <div
-                          key={i}
-                          className={`absolute ${isActive ? "z-[9999]" : "z-10"}`}
-                          style={{
-                            left: pin.left,
-                            top: pin.top,
-                            transform: "translate(-50%, -100%)",
-                          }}
-                        >
-                          <div className="relative flex flex-col items-center">
-                            {/* Pin */}
-                            <div
-                              className="hidden sm:block relative w-10 h-10 flex items-center justify-center cursor-pointer"
-                              onClick={() =>
-                                setActivePin(isActive ? null : pin)
-                              }
-                            >
+                        return (
+                          <div
+                            key={i}
+                            className={`absolute ${isActive ? "z-[9999]" : "z-10"}`}
+                            style={{
+                              left: pin.left,
+                              top: pin.top,
+                              transform: "translate(-50%, -100%)",
+                            }}
+                          >
+                            <div className="relative flex flex-col items-center">
+                              {/* Pin */}
                               <div
-                                className="absolute w-12 h-12 rounded-full blur-2xl"
-                                style={{ backgroundColor: `${color}66` }}
-                              />
-
-                              <div className="absolute w-10 h-10 rounded-full border-2 border-[#2EE6A6]/60 animate-ping" />
-                              <Image
-                                src="/icons/location.svg"
-                                alt={pin.label}
-                                width={26}
-                                height={26}
-                                className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
-                              />
-                            </div>
-
-                            <div
-                              onClick={() => {
-                                if (isActive) {
-                                  setActivePin(null);
-                                  setActiveFilter("All"); // optional
-                                } else {
-                                  setActivePin(pin);
-                                  setActiveFilter(pin.category);
+                                className="hidden sm:block relative w-10 h-10 flex items-center justify-center cursor-pointer"
+                                onClick={() =>
+                                  setActivePin(isActive ? null : pin)
                                 }
-                              }}
-                              className={`mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition
+                              >
+                                <div
+                                  className="absolute w-12 h-12 rounded-full blur-2xl"
+                                  style={{ backgroundColor: `${color}66` }}
+                                />
+
+                                <div className="absolute w-10 h-10 rounded-full border-2 border-[#2EE6A6]/60 animate-ping" />
+                                <Image
+                                  src="/icons/location.svg"
+                                  alt={pin.label}
+                                  width={26}
+                                  height={26}
+                                  className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
+                                />
+                              </div>
+
+                              <div
+                                onClick={() => {
+                                  if (isActive) {
+                                    setActivePin(null);
+                                    setActiveFilter("All"); // optional
+                                  } else {
+                                    setActivePin(pin);
+                                    setActiveFilter(pin.category);
+                                  }
+                                }}
+                                className={`mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition
     ${isActive ? "opacity-0" : "opacity-100"}`}
-                              style={{
-                                backgroundColor: color,
-                                boxShadow: `0 10px 25px ${color}55`,
-                              }}
-                            >
-                              {pin.label}
+                                style={{
+                                  backgroundColor: color,
+                                  boxShadow: `0 10px 25px ${color}55`,
+                                }}
+                              >
+                                {pin.label}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                  </div>
                 </div>
               </div>
             </div>
