@@ -18,7 +18,17 @@ export interface ProposalFormValues {
 export const validateProposalForm = (data: Partial<ProposalFormValues>) => {
   const errors: Partial<Record<keyof ProposalFormValues, string>> = {};
   const nameRegex = /^[A-Za-z\s\-]+$/;
-  if (!data.startDate) errors.startDate = "Start date is required";
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (!data.startDate) {
+    errors.startDate = "Start date is required";
+  } else {
+    const selectedDate = new Date(data.startDate);
+    if (selectedDate < today) {
+      errors.startDate = "Start date cannot be in the past";
+    }
+  }
   if (!data.endDate) errors.endDate = "End date is required";
   if (
     data.startDate &&
