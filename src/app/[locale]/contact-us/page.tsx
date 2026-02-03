@@ -13,6 +13,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import smokeAnimation from "../../../../public/icons/smoke.json";
+import { COUNTRIES } from "../../../lib/constants/countryCode";
 
 const CONTACT_CARDS = [
   {
@@ -56,9 +57,13 @@ const CONTACT_CARDS = [
 ];
 
 const formSchema = z.object({
-  firstName: z.string().min(1, "Required"),
-  lastName: z.string().min(1, "Required"),
-  phone: z.string().min(6, "Required"),
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  phone: z
+    .string()
+    .regex(/^\d+$/, "Only numbers allowed")
+    .min(10, "Phone number must be at least 10 digits")
+    .max(12, "Phone number must be at most 12 digits"),
   email: z.string().email("Invalid Email"),
   message: z.string().min(10, "Minimum 10 characters"),
   agreeSms: z.boolean().optional(),
@@ -74,8 +79,11 @@ export default function ContactMidSection() {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors },
   } = useForm<FormValues>({ resolver: zodResolver(formSchema) });
+
+  const messageValue = watch("message") || "";
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
@@ -127,30 +135,17 @@ export default function ContactMidSection() {
         description="Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!"
         stickyShowsNavLinks={false}
       />
+
       <div className="w-full flex flex-col lg:flex-row justify-center gap-[50px] mt-[40px] px-4 sm:px-6 lg:px-0">
         <div className="w-full lg:w-auto flex justify-center">
           <div className="w-full max-w-[700px] mx-auto">
-            <h2
-              className="
-    text-[24px] text-sm sm:text-[20px]
-    leading-[20px] sm:leading-normal
-    font-semibold
-    text-[#3A3A3A]
-    text-center sm:text-left
-    mb-[18px]
-  "
-            >
+            <h2 className=" text-[24px] text-sm sm:text-[20px] leading-[20px] sm:leading-normal font-semibold text-[#3A3A3A] text-center sm:text-left mb-[18px]">
               Questions? We’ve Got Trail-
               <span className="block sm:hidden mt-[15px]"></span>
               <span className="block sm:inline">Tested Answers.</span>
             </h2>
 
-            <div
-              className="  grid
-    grid-cols-2 sm:grid-cols-2
-    gap-y-[16px] sm:gap-y-[30px]
-    gap-x-[16px] sm:gap-x-[30px] mt-6"
-            >
+            <div className="  grid grid-cols-2 sm:grid-cols-2 gap-y-[16px] sm:gap-y-[30px] gap-x-[16px] sm:gap-x-[30px] mt-6">
               {CONTACT_CARDS.map((card, idx) => (
                 <div key={idx} className="w-full sm:w-[270px] mx-auto">
                   <div className="flex items-center justify-center sm:justify-start gap-3 h-[55px] sm:h-[34px] px-3 rounded-[10px] sm:rounded-t-[5px] bg-[linear-gradient(90deg,#F6E6D0_0%,#FFF7F1_50%,#F0F7E8_100%)]">
@@ -160,13 +155,7 @@ export default function ContactMidSection() {
                       width={16}
                       height={16}
                     />
-                    <span
-                      className="text-[14px] sm:text-[13px]
-    font-semibold
-    text-center sm:text-left
-    leading-[14px]
-"
-                    >
+                    <span className="text-[14px] sm:text-[13px] font-semibold text-center sm:text-left leading-[14px]">
                       {card.label}
                     </span>
                   </div>
@@ -284,8 +273,11 @@ export default function ContactMidSection() {
       cursor-pointer
     "
                     >
-                      <option value="+1">+1</option>
-                      <option value="+91">+91</option>
+                      {COUNTRIES.map((c) => (
+                        <option key={`${c.name}-${c.code}`} value={c.code}>
+                          {c.code}
+                        </option>
+                      ))}
                     </select>
 
                     {/* Down Arrow (image-like) */}
@@ -307,13 +299,16 @@ export default function ContactMidSection() {
                     {...register("phone")}
                     type="tel"
                     placeholder="Enter Phone Number"
-                    className="
-        flex-1 h-full
-        px-3
-        text-[13px]
-        placeholder:text-[#9AA3B2]
-        focus:outline-none
-      "
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={12}
+                    onInput={(e) => {
+                      e.currentTarget.value = e.currentTarget.value.replace(
+                        /\D/g,
+                        ""
+                      );
+                    }}
+                    className="flex-1 h-full px-3 text-[13px] placeholder:text-[#9AA3B2] focus:outline-none"
                   />
                 </div>
 
@@ -342,16 +337,22 @@ export default function ContactMidSection() {
                 )}
               </div>
 
-              <div className="col-span-1 md:col-span-2 flex flex-col">
+              <div className="col-span-1 md:col-span-2 flex flex-col relative">
                 <label className="text-[10px] font-medium">
                   Your Message <span className="text-red-500">*</span>
                 </label>
 
                 <textarea
                   {...register("message")}
+                  maxLength={280}
                   className="h-[57px] border rounded-md p-2 text-sm resize-none"
                   placeholder="Your message"
                 />
+
+                {/* Character Counter */}
+                <span className="absolute -bottom-6 right-2 text-[9px] text-gray-400">
+                  {messageValue.length}/280
+                </span>
 
                 {errors.message && (
                   <p className="text-red-500 text-[10px] mt-1">
@@ -361,7 +362,7 @@ export default function ContactMidSection() {
               </div>
             </div>
 
-            <div className="mt-4 space-y-4 text-[8.5px] text-black">
+            <div className="mt-6 space-y-4 text-[8.5px] text-black">
               <label className="flex gap-3 items-start leading-[16px]">
                 <input
                   type="checkbox"
