@@ -29,20 +29,21 @@ export default function AccordionFAQ({ items }: AccordionFAQProps) {
         >
           <AccordionTrigger className="group flex w-full items-center justify-between py-3 text-base font-medium hover:no-underline">
             {/* LEFT ICON + TEXT */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 md:gap-4">
               <Image src="/icons/help.svg" alt="" width={26} height={26} />
-              <span className="text-base font-semibold font-[poppins]">
+              <span className="md:text-base text-sm font-semibold font-[poppins]">
                 {item.question}
               </span>
             </div>
 
             {/* RIGHT — PLUS / MINUS */}
-            <div className="relative h-6 w-6">
+            <div className="relative h-6 w-6 shrink-0 flex items-center justify-center ml-2 md:ml-0">
               {/* PLUS ICON */}
               <Image
                 src="/icons/add-circle.svg"
                 alt="plus"
-                fill
+                width={24}
+                height={24}
                 className="group-data-[state=open]:opacity-0 transition-opacity"
               />
 
@@ -50,8 +51,9 @@ export default function AccordionFAQ({ items }: AccordionFAQProps) {
               <Image
                 src="/icons/minus-circle.svg"
                 alt="minus"
-                fill
-                className="opacity-0 group-data-[state=open]:opacity-100 transition-opacity"
+                width={24}
+                height={24}
+                className="absolute opacity-0 group-data-[state=open]:opacity-100 transition-opacity"
               />
             </div>
           </AccordionTrigger>

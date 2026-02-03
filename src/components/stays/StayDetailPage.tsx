@@ -4,7 +4,7 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import MediaCarousel from "@/components/amenities/mediaCarousel";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import CTAButton from "@/components/ui/CTAButton";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import { useMobile } from "@/hooks/useMobile";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
@@ -277,13 +277,13 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                 )}
 
                 <div className="py-4">
-                  <CTAButton
+                  <CTAButtonV2
                     text="Book My Experience"
-                    bgColor="#F5A039"
-                    isMobile={isMobile}
+                    variant="orange"
                     onClick={handleBookClick}
-                    smokeAnimation={smokeAnimation}
-                    showSmokeOnHover={true}
+                    hoverAnimation={smokeAnimation}
+                    showAnimation={true}
+                    className="!min-h-[40px] !py-2"
                   />
                 </div>
 
@@ -397,7 +397,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
 
           {data.mapImage && (
             <div className="w-full flex flex-col items-center py-10">
-              <div className="w-full max-w-[1200px] px-4">
+              <div className="w-full max-w-[1200px]">
                 <h2 className="text-2xl font-semibold pb-6 text-center">
                   See this Stay on Map
                 </h2>
@@ -416,7 +416,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
           )}
 
           {/* FAQ SECTION */}
-          <section className="w-full max-w-[1200px] mx-auto px-4 pb-20">
+          <section className="w-full max-w-[1200px] mx-auto pb-20">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-semibold resort-pool">
                 Frequently Asked Questions

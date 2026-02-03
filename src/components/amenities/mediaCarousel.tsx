@@ -151,12 +151,7 @@ export default function MediaCarousel({
 
       {/* THUMBNAILS STRIP */}
       <div className="mt-4 w-full flex justify-center">
-        <div
-          className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide"
-          style={{
-            maxWidth: "calc(3 * 80px + 2 * 12px)", // 3 thumbnails + 2 gaps
-          }}
-        >
+        <div className="flex gap-3 overflow-x-auto md:overflow-x-visible pb-2 scrollbar-hide max-w-[calc(3*80px+2*12px)] md:max-w-none">
           {mediaItems.map((media, index) => (
             <button
               key={index}
