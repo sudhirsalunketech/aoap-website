@@ -402,13 +402,13 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                   See this Stay on Map
                 </h2>
 
-                {/* Parent must be relative and have a height for 'fill' to work */}
-                <div className="relative w-full h-[500px] mx-auto">
+                {/* Mobile: auto height with aspect ratio, Desktop: fixed height with fill */}
+                <div className="relative w-full aspect-[16/10] md:h-[500px] mx-auto">
                   <Image
                     src={data.mapImage}
                     alt={data.mapAlt || "Map"}
                     fill
-                    className="rounded-lg object-cover"
+                    className="rounded-lg object-contain md:object-cover"
                   />
                 </div>
               </div>
@@ -416,7 +416,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
           )}
 
           {/* FAQ SECTION */}
-          <section className="w-full max-w-[1200px] mx-auto px-4 py-10">
+          <section className="w-full max-w-[1200px] mx-auto px-4 pb-20">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-semibold resort-pool">
                 Frequently Asked Questions

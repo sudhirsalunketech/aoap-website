@@ -5,6 +5,33 @@ export const stayCards: StayCardData[] = [
     id: "1",
     image: "/images/stays/family-cabin-1.jpg",
     imageAlt: "Family Cabins",
+    images: [
+      {
+        src: "/images/stays/family-cabin-1.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-2.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-3.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-4.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-5.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+    ],
     subtitle: "Vacation With The Whole Crew",
     title: "Family Cabins",
     guests: "Up to 6 guests",
@@ -39,6 +66,33 @@ export const stayCards: StayCardData[] = [
     id: "2",
     image: "/images/luxury-one-bedroom.png",
     imageAlt: "Luxury One Bedrooms",
+    images: [
+      {
+        src: "/images/cabin-images/cabin-image-4.png",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+      {
+        src: "/images/cabin-images/cabin-image-5.png",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+      {
+        src: "/images/discover-ways-to-stay.jpg",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+      {
+        src: "/images/cabin-images/cabin-image-1.png",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+      {
+        src: "/images/cabin-images/cabin-image-2.png",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+    ],
     subtitle: "Sleep in Comfort",
     title: "Luxury One Bedrooms",
     guests: "Maximum 2 guests",
@@ -73,6 +127,28 @@ export const stayCards: StayCardData[] = [
     id: "3",
     image: "/images/stays/track-cabin-1.png",
     imageAlt: "Trackside Cabins",
+    images: [
+      {
+        src: "/images/stays/track-cabin-1.png",
+        type: "image",
+        alt: "Trackside cabin exterior near track",
+      },
+      {
+        src: "/images/stays/trackside-cabin-2.jpg",
+        type: "image",
+        alt: "Trackside cabin interior",
+      },
+      {
+        src: "/images/stays/trackside-cabin-4.jpg",
+        type: "image",
+        alt: "Trackside cabin bedroom",
+      },
+      {
+        src: "/images/stays/trackside-cabin-5.jpg",
+        type: "image",
+        alt: "Trackside cabin bedroom",
+      },
+    ],
     subtitle: "Be in the Middle of the Action",
     title: "Trackside Cabins",
     guests: "Up to 4 guests",
@@ -107,6 +183,38 @@ export const stayCards: StayCardData[] = [
     id: "4",
     image: "/images/stays/duplex-one-bedroom-1.jpg",
     imageAlt: "Standard One Bedrooms",
+    images: [
+      {
+        src: "/images/stays/duplex-one-bedroom.png",
+        type: "image",
+        alt: "Duplex One Bedroom exterior view",
+      },
+      {
+        src: "/images/stays/duplex-one-bedroom-1.jpg",
+        type: "image",
+        alt: "Duplex One Bedroom living area",
+      },
+      {
+        src: "/images/stays/details-image-1.png",
+        type: "image",
+        alt: "Duplex One Bedroom exterior view",
+      },
+      {
+        src: "/images/stays/details-image-2.png",
+        type: "image",
+        alt: "Duplex One Bedroom interior",
+      },
+      {
+        src: "/images/stays/duplex-one-bedroom-2.jpg",
+        type: "image",
+        alt: "Duplex One Bedroom living area",
+      },
+      {
+        src: "/images/stays/details-image-3.jpg",
+        type: "image",
+        alt: "Duplex One Bedroom bedroom",
+      },
+    ],
     subtitle: "Adventure with Your Inner Circle",
     title: "Standard One Bedrooms",
     guests: "Maximum 2 guests",
@@ -141,6 +249,33 @@ export const stayCards: StayCardData[] = [
     id: "5",
     image: "/images/lakehouse-cabin.png",
     imageAlt: "Pond Cabin",
+    images: [
+      {
+        src: "/images/lakehouse-cabin.png",
+        type: "image",
+        alt: "Lakehouse cabin exterior",
+      },
+      {
+        src: "/images/stays/lake-cabin-image.png",
+        type: "image",
+        alt: "Lakehouse cabin interior",
+      },
+      {
+        src: "/images/stays/lakehouse-cabin-1.jpg",
+        type: "image",
+        alt: "Lakehouse cabin interior",
+      },
+      {
+        src: "/images/stays/lakehouse-cabin-2.png",
+        type: "image",
+        alt: "Lakehouse cabin living area",
+      },
+      {
+        src: "/images/stays/lakehouse-cabin-3.jpg",
+        type: "image",
+        alt: "Lakehouse cabin bedroom",
+      },
+    ],
     subtitle: "The Ultimate Romantic Getaway",
     title: "Pond Cabin",
     guests: "Maximum 2 guests",

@@ -272,8 +272,8 @@ const Page = () => {
           </section>
           <section className="py-8 w-full flex flex-col gap-3 items-center text-center px-4 bg-background">
             <h2 className="text-foreground text-2xl">
-              <span style={{ color: COLORS.brandOrange200 }}>
-                All-Inclusive
+              <span className="text-[var(--brand-orange-200)]">
+                All-Inclusive{" "}
               </span>
               Adventures, Activities & Amenities
             </h2>

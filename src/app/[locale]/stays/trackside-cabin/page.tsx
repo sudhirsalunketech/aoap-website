@@ -21,26 +21,26 @@ const tracksideCabinData: StayDetailData = {
       type: "image",
       alt: "Trackside cabin interior",
     },
-    {
-      src: "/images/stays/track-cabin-2.jpg",
-      type: "image",
-      alt: "Trackside cabin living area",
-    },
+    // {
+    //   src: "/images/stays/track-cabin-2.jpg",
+    //   type: "image",
+    //   alt: "Trackside cabin living area",
+    // },
     {
       src: "/images/stays/trackside-cabin-4.jpg",
       type: "image",
       alt: "Trackside cabin bedroom",
     },
-    {
-      src: "/images/stays/track-cabin-3.jpg",
-      type: "image",
-      alt: "Trackside cabin bedroom",
-    },
-    {
-      src: "/images/stays/track-cabin-4.jpg",
-      type: "image",
-      alt: "Trackside cabin bedroom",
-    },
+    // {
+    //   src: "/images/stays/track-cabin-3.jpg",
+    //   type: "image",
+    //   alt: "Trackside cabin bedroom",
+    // },
+    // {
+    //   src: "/images/stays/track-cabin-4.jpg",
+    //   type: "image",
+    //   alt: "Trackside cabin bedroom",
+    // },
     {
       src: "/images/stays/trackside-cabin-5.jpg",
       type: "image",
