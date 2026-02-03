@@ -120,10 +120,10 @@ export default function StayCard({ data }: { data: StayCardData }) {
           <p className="text-xs text-[var(--brand-orange)] font-medium self-start">
             {data.subtitle}
           </p>
-          <h3 className="text-3xl !font-thin tracking-wider self-start">
+          <h3 className="md:text-3xl text-2xl !font-thin tracking-wider self-start">
             {data.title}
           </h3>
-          <p className="text-[10px] font-bold text-gray-800 self-start">
+          <p className="text-[10px] font-bold text-var(--brand-black) self-start">
             GUESTS: {data.guests}
           </p>
 
