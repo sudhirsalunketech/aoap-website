@@ -393,7 +393,7 @@ export default function ExpertAdviceSection() {
                             </a>{" "}
                             |{" "}
                             <a
-                              href="/en/terms-and-condition"
+                              href="/en/terms-and-conditions"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
@@ -691,7 +691,7 @@ export default function ExpertAdviceSection() {
                           />
                           <span className="block">
                             I have understood and agree to the{" "}
-                            <a
+                            <Link
                               href="/en/privacy-policy"
                               target="_blank"
                               rel="noopener noreferrer"
@@ -702,9 +702,9 @@ export default function ExpertAdviceSection() {
                               <span aria-hidden className="text-[10px]">
                                 ↗
                               </span>
-                            </a>{" "}
+                            </Link>{" "}
                             |{" "}
-                            <a
+                            <Link
                               href="en/terms-and-conditions"
                               target="_blank"
                               rel="noopener noreferrer"
@@ -715,7 +715,7 @@ export default function ExpertAdviceSection() {
                               <span aria-hidden className="text-[10px]">
                                 ↗
                               </span>
-                            </a>
+                            </Link>
                           </span>
                         </label>
                       )}
