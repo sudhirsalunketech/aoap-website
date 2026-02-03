@@ -83,17 +83,27 @@ export function transformSimplifiedFormat(
 /**
  * Detect response format and transform accordingly
  * This provides backward compatibility when API format changes
+ *
+ * New API format (flat key-value):
+ * { "UI.FEATURE.AUTH.SHOW_LOGIN_BUTTON": "false", "UI.FEATURE.BOOKING.ENABLE_BOOKING_ENGINE": "false" }
  */
 export function transformConfig(
   response: SystemConfigResponse | SimplifiedConfigResponse
 ): NormalizedConfig {
-  // Check if it's the current format (has 'data' array)
-  if ("data" in response && Array.isArray(response.data)) {
-    return transformCurrentFormat(response as SystemConfigResponse);
+  // New API: flat key-value object (no "data" array)
+  if (
+    response &&
+    typeof response === "object" &&
+    !(
+      "data" in response &&
+      Array.isArray((response as SystemConfigResponse).data)
+    )
+  ) {
+    return transformSimplifiedFormat(response as SimplifiedConfigResponse);
   }
 
-  // Assume it's the simplified format
-  return transformSimplifiedFormat(response as SimplifiedConfigResponse);
+  // Legacy: array of config objects in response.data
+  return transformCurrentFormat(response as SystemConfigResponse);
 }
 
 /**

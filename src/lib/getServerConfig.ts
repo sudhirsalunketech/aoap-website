@@ -19,7 +19,6 @@ export async function getServerConfig(): Promise<ServerConfigResult> {
   try {
     const response = await fetchSystemConfig();
     const config = transformConfig(response);
-
     return {
       config,
       error: null,
