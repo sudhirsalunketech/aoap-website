@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import CTAButton from "@/components/ui/CTAButton";
 import Logo from "@/components/ui/Logo";
 import NavMegaMenu from "@/components/ui/NavMegaMenu";
-import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
+import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 
 import AnnouncementBarV2 from "./AnnouncementBarV2";
 import BookingWidgetV2 from "./BookingWidgetV2";
@@ -416,9 +416,13 @@ export default function MainNavbarV2({
           </div>
         </header>
 
-        {/* Mobile Booking Widget - positioned below header */}
-        <div className="fixed top-20 left-0 right-0 z-[90] px-2">
-          <MobileBookingWidget />
+        {/* Mobile Booking Widget - wrapper adds space from top/left/right; inner bar is the white pill */}
+        <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-4">
+          <div
+            className={`flex items-center w-full ${styles.mobileBookingBar}`}
+          >
+            <BookingAvailabilityWidget isMobile={true} />
+          </div>
         </div>
       </div>
     );

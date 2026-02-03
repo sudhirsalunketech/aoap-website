@@ -103,11 +103,17 @@ export type { DateRange };
 interface BookingCalendarProps {
   isMobile?: boolean;
   onDateRangeChange?: (dateRange: DateRange | undefined) => void;
+  /** Returns the booking bar rect so the popover can match its width and left edge. */
+  getBarRect?: () => DOMRect | null;
+  /** When set and isMobile, trigger click opens this instead of the inline calendar dropdown. */
+  onOpenMobilePopup?: () => void;
 }
 
 const BookingCalendar = ({
   isMobile = false,
   onDateRangeChange,
+  getBarRect,
+  onOpenMobilePopup,
 }: BookingCalendarProps) => {
   const today = startOfToday();
   const tomorrow = addDays(today, 1);
@@ -123,6 +129,10 @@ const BookingCalendar = ({
     undefined
   );
   const calendarRef = useRef<HTMLDivElement>(null);
+  const [popoverStyle, setPopoverStyle] = useState<{
+    left: number;
+    width: number;
+  } | null>(null);
 
   // Close calendar when clicking outside
   useEffect(() => {
@@ -145,6 +155,33 @@ const BookingCalendar = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen]);
+
+  // Align popover with booking bar: same width and same left edge (red line)
+  useEffect(() => {
+    if (!isOpen || !getBarRect || !calendarRef.current) {
+      setPopoverStyle(null);
+      return;
+    }
+    const update = () => {
+      const bar = getBarRect();
+      const trigger = calendarRef.current?.getBoundingClientRect();
+      if (bar && trigger && bar.width > 0) {
+        setPopoverStyle({
+          left: bar.left - trigger.left,
+          width: bar.width,
+        });
+      } else {
+        setPopoverStyle(null);
+      }
+    };
+    update();
+    window.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+    };
+  }, [isOpen, getBarRect]);
 
   const handleDateSelect = (range: DateRange | undefined) => {
     // If user already has a complete range selected (both from and to),
@@ -203,6 +240,17 @@ const BookingCalendar = ({
     setEditingRange(dateRange);
   };
 
+  const handleTriggerClick = () => {
+    console.log("handleTriggerClick", isMobile, onOpenMobilePopup);
+    if (isMobile && onOpenMobilePopup) {
+      console.log("handleTriggerClick", isMobile, onOpenMobilePopup);
+      onOpenMobilePopup();
+      return;
+    }
+    if (isOpen) setIsOpen(false);
+    else handleCalendarOpen();
+  };
+
   const calculateNights = () => {
     if (dateRange?.from && dateRange?.to) {
       const diffTime = Math.abs(
@@ -215,18 +263,16 @@ const BookingCalendar = ({
   };
 
   const formatDateRange = () => {
+    const fullFormat = "EEE, MMM d";
+    const shortFormat = "MMM d"; // mobile: no weekday to keep one line
+    const fmt = isMobile ? shortFormat : fullFormat;
     if (dateRange?.from && dateRange?.to) {
-      const fromFormatted = format(dateRange.from, "EEE, MMM d");
-      const toFormatted = format(dateRange.to, "EEE, MMM d");
-      return `${fromFormatted} – ${toFormatted}`;
+      return `${format(dateRange.from, fmt)} – ${format(dateRange.to, fmt)}`;
     }
     if (dateRange?.from) {
-      return format(dateRange.from, "EEE, MMM d");
+      return format(dateRange.from, fmt);
     }
-    // Fallback to today and tomorrow
-    const fromFormatted = format(today, "EEE, MMM d");
-    const toFormatted = format(tomorrow, "EEE, MMM d");
-    return `${fromFormatted} – ${toFormatted}`;
+    return `${format(today, fmt)} – ${format(tomorrow, fmt)}`;
   };
 
   const nights = calculateNights();
@@ -235,8 +281,8 @@ const BookingCalendar = ({
     <div className={styles.container} ref={calendarRef}>
       {/* Compact Date Display - Clickable */}
       <div
-        onClick={() => (isOpen ? setIsOpen(false) : handleCalendarOpen())}
-        className="flex flex-col gap-1"
+        onClick={handleTriggerClick}
+        className="flex flex-col gap-1 cursor-pointer"
       >
         <div className="flex items-center gap-3 flex-shrink-0">
           <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
@@ -254,17 +300,30 @@ const BookingCalendar = ({
             </span>
           </div>
         </div>
-        <div className="flex justify-end">
-          <span className="font-medium text-[13px] !ml-8">
+        <div
+          className={`flex justify-end min-w-0 ${isMobile ? "flex-1 overflow-hidden" : ""}`}
+        >
+          <span
+            className={`font-medium text-[13px] !ml-8 ${isMobile ? "whitespace-nowrap overflow-hidden text-ellipsis block" : ""}`}
+          >
             {formatDateRange()}
           </span>
         </div>
       </div>
 
-      {/* Expanded Calendar Popup */}
-      {isOpen && (
+      {/* Expanded Calendar Popup (desktop only when onOpenMobilePopup is used on mobile) */}
+      {isOpen && !(isMobile && onOpenMobilePopup) && (
         <div
           className={`${styles.calendarPopup} ${isMobile ? styles.mobile : ""}`}
+          style={
+            popoverStyle
+              ? {
+                  left: popoverStyle.left,
+                  width: popoverStyle.width,
+                  maxWidth: popoverStyle.width,
+                }
+              : undefined
+          }
         >
           <div className={styles.calendarContent}>
             <DayPicker

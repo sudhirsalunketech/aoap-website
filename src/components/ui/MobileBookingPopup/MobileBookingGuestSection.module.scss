@@ -1,0 +1,80 @@
+@use "@/styles/scss/variables" as *;
+
+.root {
+  padding: 0 0 1rem;
+}
+
+// Header block: same as date section – light orange bg, group icon + "NO. OF GUESTS" + summary text
+.guestSectionHeader {
+  background-color: $light-orange-100;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headerIconWrap {
+  flex-shrink: 0;
+}
+
+.headerLabelWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.groupIcon {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  color: $brand-black;
+  font-size: 12px;
+}
+
+.guestLabel {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.guestSummaryValue {
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: $font-weight-medium;
+  line-height: normal;
+  margin: 0;
+
+  &.placeholder {
+    color: #6b7280; /* gray-500 for "Add Guests" */
+  }
+}
+
+// Guest row labels: Adults, Children, Pets (Figma: 16px, Poppins, 400)
+.guestRowLabel {
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+}
+
+.guestRows {
+  padding: 0 1rem 0.5rem;
+}
+
+.guestRow {
+  padding: 0.5rem 0;
+}

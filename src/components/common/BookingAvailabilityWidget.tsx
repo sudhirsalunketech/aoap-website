@@ -8,6 +8,9 @@ import GuestSelector from "@/components/common/GuestSelector";
 import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import MobileBookingDateSection from "@/components/ui/MobileBookingPopup/MobileBookingDateSection";
+import MobileBookingGuestSection from "@/components/ui/MobileBookingPopup/MobileBookingGuestSection";
+import MobileBookingPopup from "@/components/ui/MobileBookingPopup";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 
@@ -28,6 +31,7 @@ export default function BookingAvailabilityWidget({
   const [adults, setAdults] = useState(0);
   const [children, setChildren] = useState(0);
   const [pets, setPets] = useState(0);
+  const [isMobilePopupOpen, setIsMobilePopupOpen] = useState(false);
 
   // Prefetch URL for internal booking engine
   const prefetchUrl = useMemo(() => {
@@ -46,6 +50,8 @@ export default function BookingAvailabilityWidget({
   // Handle check availability button click
   const handleCheckAvailability = () => {
     if (adults + children + pets === 0) return;
+
+    if (isMobile) setIsMobilePopupOpen(false);
 
     if (enableBookingEngine) {
       // Internal navigation to listings page
@@ -74,9 +80,38 @@ export default function BookingAvailabilityWidget({
         </Link>
       )}
 
-      <BookingCalendar isMobile={isMobile} onDateRangeChange={setDateRange} />
+      {/* Mobile: full-screen popup when calendar trigger is clicked */}
+      {isMobile && (
+        <MobileBookingPopup
+          isOpen={isMobilePopupOpen}
+          onClose={() => setIsMobilePopupOpen(false)}
+          onCheckAvailability={handleCheckAvailability}
+          isCheckAvailabilityDisabled={adults + children + pets === 0}
+        >
+          <MobileBookingDateSection
+            dateRange={dateRange}
+            onDateRangeChange={setDateRange}
+          />
+          <MobileBookingGuestSection
+            adults={adults}
+            childrenCount={children}
+            pets={pets}
+            onAdultsChange={setAdults}
+            onChildrenChange={setChildren}
+            onPetsChange={setPets}
+          />
+        </MobileBookingPopup>
+      )}
 
-      {!isMobile && <div className={`h-12 w-px mx-4 ${styles.dividerColor}`} />}
+      <BookingCalendar
+        isMobile={isMobile}
+        onDateRangeChange={setDateRange}
+        onOpenMobilePopup={
+          isMobile ? () => setIsMobilePopupOpen(true) : undefined
+        }
+      />
+
+      <div className={`h-12 w-px mx-4 ${styles.dividerColor}`} />
 
       <GuestSelector
         adults={adults}
@@ -89,31 +124,33 @@ export default function BookingAvailabilityWidget({
         <AddGuests guestCount={adults + children} />
       </GuestSelector>
 
-      {compact ? (
-        <button
-          type="button"
-          onClick={handleCheckAvailability}
-          disabled={adults + children + pets === 0}
-          className={styles.searchButton}
-          aria-label="Check Availability"
-        >
-          <Image
-            src="/images/search-checkavailability.png"
-            alt="Search"
-            width={30}
-            height={30}
+      {/* CTA only on desktop; on mobile it lives in MobileBookingPopup footer */}
+      {!isMobile &&
+        (compact ? (
+          <button
+            type="button"
+            onClick={handleCheckAvailability}
+            disabled={adults + children + pets === 0}
+            className={styles.searchButton}
+            aria-label="Check Availability"
+          >
+            <Image
+              src="/images/search-checkavailability.png"
+              alt="Search"
+              width={30}
+              height={30}
+            />
+          </button>
+        ) : (
+          <CTAButtonV2
+            text="Check Availability"
+            variant="dark"
+            disabled={adults + children + pets === 0}
+            iconSrc="/images/svg/arrow-forward-white.svg"
+            onClick={handleCheckAvailability}
+            className={styles.checkAvailabilityButton}
           />
-        </button>
-      ) : (
-        <CTAButtonV2
-          text="Check Availability"
-          variant="dark"
-          disabled={adults + children + pets === 0}
-          iconSrc="/images/svg/arrow-forward-white.svg"
-          onClick={handleCheckAvailability}
-          className={styles.checkAvailabilityButton}
-        />
-      )}
+        ))}
     </>
   );
 }

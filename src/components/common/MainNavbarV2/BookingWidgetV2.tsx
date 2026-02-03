@@ -2,7 +2,7 @@
 
 import { Link, useRouter } from "@/i18n/navigation";
 import { format } from "date-fns";
-import { startTransition, useMemo } from "react";
+import { startTransition, useMemo, useRef, useCallback } from "react";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import GuestSelector from "@/components/common/GuestSelector";
@@ -120,8 +120,16 @@ export default function BookingWidgetV2({
     dispatch(setPets(count));
   };
 
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const getBarRect = useCallback(() => {
+    return widgetRef.current?.parentElement?.getBoundingClientRect() ?? null;
+  }, []);
+
   return (
-    <>
+    <div
+      ref={widgetRef}
+      className={`flex items-center flex-1 min-w-0 ${styles.widgetRow}`}
+    >
       {/* Invisible prefetch link */}
       {prefetchUrl && (
         <Link href={prefetchUrl} prefetch className="sr-only">
@@ -132,6 +140,7 @@ export default function BookingWidgetV2({
       <BookingCalendar
         isMobile={false}
         onDateRangeChange={handleDateRangeChange}
+        getBarRect={getBarRect}
       />
 
       <div className={`h-12 w-px mx-4 ${styles.divider}`} />
@@ -147,7 +156,7 @@ export default function BookingWidgetV2({
         <AddGuests adults={adults} childrenCount={children} pets={pets} />
       </GuestSelector>
 
-      {/* Same CTA button for both compact and full modes */}
+      {/* Same CTA button for both compact and full modes - ml-auto keeps it right-aligned */}
       <CTAButtonV2
         text="Check Availability"
         variant="dark"
@@ -160,6 +169,6 @@ export default function BookingWidgetV2({
             : styles.checkAvailabilityButton
         }
       />
-    </>
+    </div>
   );
 }

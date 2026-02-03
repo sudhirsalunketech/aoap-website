@@ -12,7 +12,6 @@ import FoodSection from "@/components/ui/FoodSection";
 import GearheadExperience from "@/components/ui/GearheadExperience";
 import InstagramGallery from "@/components/ui/InstagramGallery";
 import MainNavBar from "@/components/ui/MainNavBar";
-import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import StickyNavBar from "@/components/ui/StickyNavBar";
 import { useMobile } from "@/hooks/useMobile";
@@ -180,25 +179,20 @@ export default function AoapHomepageCompressed() {
           onActiveMenuChange={setActiveMenu}
         />
 
-        {/* Booking Widget - centered below navbar - hidden on desktop when scrolled past GearheadExperience */}
+        {/* Booking Widget - one component for both mobile and desktop; CTA hidden on mobile (in popup) */}
         <section
           className={`sticky ${isMobile ? "top-18" : "top-25"} z-30 ${!isMobile && isScrolledPastGearhead ? "hidden" : ""}`}
         >
           <div className="mx-auto">
-            {/* Mobile-only Booking Widget */}
-            {isMobile && (
-              <div className="mt-1">
-                <MobileBookingWidget onDateRangeChange={setDateRange} />
-              </div>
-            )}
-
-            {!isMobile && (
-              <div
-                className={`mt-1 shadow flex items-center justify-between mx-auto px-5 ${homepageStyles.bookingWidgetContainer} ${homepageStyles.bookingWidgetContainerDesktop}`}
-              >
-                <BookingAvailabilityWidget isMobile={isMobile} />
-              </div>
-            )}
+            <div
+              className={`mt-1 flex items-center justify-between mx-auto ${
+                isMobile
+                  ? `px-4 ${homepageStyles.bookingWidgetContainer} ${homepageStyles.bookingWidgetContainerMobile}`
+                  : `shadow px-5 ${homepageStyles.bookingWidgetContainer} ${homepageStyles.bookingWidgetContainerDesktop}`
+              }`}
+            >
+              <BookingAvailabilityWidget isMobile={isMobile} />
+            </div>
           </div>
         </section>
         {/* Hero Banner — video with navbar inside */}

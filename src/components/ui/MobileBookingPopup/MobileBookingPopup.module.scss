@@ -1,0 +1,130 @@
+@use "@/styles/scss/variables" as *;
+
+// Dark transparent overlay (behind the popup)
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+  animation: fadeIn 0.2s ease-out;
+}
+
+// Bottom sheet: gap at top so it feels like it slides up from bottom
+.popup {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  // Leave space from top (e.g. ~12% of viewport) so popup doesn't cover full screen
+  top: 12vh;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+// Sticky header: logo center, close right
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 1rem 1rem 1.25rem;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.closeButton {
+  position: absolute;
+  right: 0.8rem;
+  top: 36%;
+  transform: translateY(-50%);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+  border-radius: 14px;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-black;
+    outline-offset: 2px;
+  }
+}
+
+.closeIcon {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+// Scrollable middle: hidden scrollbar
+.scrollContent {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  // Hide scrollbar while keeping scroll
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Sticky footer: CTA button
+.footer {
+  flex-shrink: 0;
+  padding: 1rem 1.25rem 1.5rem;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  background: #fff;
+}
+
+.ctaWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.ctaButton {
+  width: auto;
+  min-width: auto;
+  padding: 0.875rem 1.5rem 0.875rem 1.5rem;
+  padding-right: 0.625rem; /* icon closer to right edge of button */
+  font-size: 1rem;
+}

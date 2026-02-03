@@ -64,6 +64,17 @@
 // BOOKING WIDGET STYLES
 // ========================================
 
+// Mobile: pill-shaped bar below header (date | divider | guests, no CTA)
+.mobileBookingBar {
+  border-radius: 40px;
+  background-color: $white;
+  border: 1px solid #e0e0e0;
+  padding: 0.5rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 0;
+}
+
 // Floating widget container (non-sticky mode)
 .floatingWidgetContainer {
   display: flex;
@@ -93,6 +104,15 @@
   font-size: 9px;
   min-width: 680px;
   flex-shrink: 0;
+}
+
+// Inner row (matches parent container gap, keeps CTA right-aligned)
+.widgetRow {
+  gap: 30px;
+
+  > *:last-child {
+    margin-left: auto;
+  }
 }
 
 // Divider line between calendar and guests

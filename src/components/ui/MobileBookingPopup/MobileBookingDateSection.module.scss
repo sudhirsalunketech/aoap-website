@@ -1,0 +1,62 @@
+@use "@/styles/scss/variables" as *;
+
+.root {
+  padding: 0 0 1rem; /* no left/right padding: scroll container is edge-to-edge */
+}
+
+// Header block: light orange bg, icon + label + date range (Figma)
+.dateSectionHeader {
+  background-color: $light-orange-100; // #FFF5EA
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headerIconWrap {
+  flex-shrink: 0;
+}
+
+.headerLabelWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.calendarIcon {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  color: $brand-black;
+  font-size: 12px;
+}
+
+.selectDatesLabel {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: $font-weight-medium; // 500
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.dateRangeValue {
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: $font-weight-medium; // 500
+  line-height: normal;
+  margin: 0;
+}
+
+.calendarWrap {
+  padding: 0.5rem 1rem 1rem 1rem;
+}
