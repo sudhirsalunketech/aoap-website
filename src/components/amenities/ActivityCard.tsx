@@ -49,7 +49,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
       </div>
 
       {/* Overlapping white card */}
-      <div className="relative flex flex-col items-center justify-between gap-2 -mt-20 mx-5 bg-white rounded-xl px-3 py-2 text-center z-10 shadow-md flex-1">
+      <div className="relative min-h-25 flex flex-col items-center justify-between gap-2 -mt-20 mx-5 bg-white rounded-xl px-3 py-2 text-center z-10 shadow-md flex-1">
         <div className="flex flex-col items-center gap-1 w-full">
           <p className="text-lg font-bold text-[color:var(--brand-black)] whitespace-pre-line font-[syne]">
             {title}

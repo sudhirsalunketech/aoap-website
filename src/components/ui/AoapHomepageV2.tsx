@@ -78,9 +78,10 @@ export default function AoapHomepageV2() {
 
         {/* Hero Banner — video with content */}
         <section
-          className={`${isMobile ? "" : "pl-90"} relative ${isMobile ? "h-screen" : "h-screen min-h-[700px]"} w-full overflow-hidden ${
+          className={`${isMobile ? "" : "pl-90"} relative ${isMobile ? "" : "h-screen min-h-[700px]"} w-full overflow-hidden ${
             isMobile ? "-mt-19" : "-mt-[180px]"
           }`}
+          style={isMobile ? { height: "calc(100vh + 6rem)" } : undefined}
         >
           <div className="gradientOverlay"></div>
           {/* Video background - Desktop & Tablet */}
@@ -99,6 +100,7 @@ export default function AoapHomepageV2() {
           {isMobile && (
             <video
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
+              style={{ height: "100%", minHeight: "100%" }}
               src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4`}
               autoPlay
               muted
@@ -112,7 +114,7 @@ export default function AoapHomepageV2() {
           <div
             className={`absolute ${
               isMobile
-                ? " left-1/2 top-1/2 w-full px-2 md:px-0 md:w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
+                ? "left-1/2 top-1/2 w-full mt-10 px-2 md:px-0 md:w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
                 : "left-6 top-6 sm:left-10 sm:top-60 md:pl-25 max-w-[580px]"
             } text-white z-10`}
           >
@@ -147,17 +149,17 @@ export default function AoapHomepageV2() {
               }
             </p>
 
-            <div>
+            <div className={isMobile ? "flex flex-col items-center" : ""}>
               <Image
                 src="/images/limited-offer.gif"
                 alt="Limited Offer"
                 width={150}
                 height={100}
-                className="object-contain w-[100px] ml-[-10px] h-auto"
+                className={`object-contain w-[100px] h-auto ${isMobile ? "" : "ml-[-10px]"}`}
                 unoptimized
               />
               <p
-                className={`${isMobile ? "text-sm" : "text-sm sm:text-xs"} opacity-90 font-syne`}
+                className={`${isMobile ? "text-sm text-center" : "text-sm sm:text-xs"} opacity-90 font-syne`}
               >
                 {"Only 25 Elite Adventure Packages available this month."}
               </p>

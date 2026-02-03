@@ -2,7 +2,8 @@
 import { COLORS } from "@/constants/colors";
 import { showToast } from "@/lib/toast";
 import Image from "next/image";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect, useRef, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 
 import MobileSidebar from "@/components/MobileSidebar";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
@@ -28,14 +29,41 @@ import styles from "./itineraries.module.scss";
 type CategoryType = "thrill-seekers" | "family" | "couples";
 type DurationType = "3-day" | "5-day" | "7-day";
 
-export default function ItinerariesPage() {
+function ItinerariesPageContent() {
   const isMobile = useMobile();
+  const searchParams = useSearchParams();
+  const itinerarySectionRef = useRef<HTMLDivElement>(null);
 
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] =
     useState<CategoryType>("thrill-seekers");
   const [activeDuration, setActiveDuration] = useState<DurationType>("3-day");
+
+  // Read category from URL and set active category
+  useEffect(() => {
+    const categoryParam = searchParams.get("category");
+    if (
+      categoryParam &&
+      ["thrill-seekers", "family", "couples"].includes(categoryParam)
+    ) {
+      setActiveCategory(categoryParam as CategoryType);
+
+      // Scroll to itinerary section after a short delay to ensure page is loaded
+      setTimeout(() => {
+        if (itinerarySectionRef.current) {
+          const element = itinerarySectionRef.current;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - 100; // 100px offset from top
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth",
+          });
+        }
+      }, 100);
+    }
+  }, [searchParams]);
 
   const handleCall = () => {
     const PHONE_NUMBER = "+18886604620";
@@ -149,7 +177,7 @@ export default function ItinerariesPage() {
         </HeroHeaderSectionV2>
 
         {/* Itinerary Section - Green Background */}
-        <section className={styles.itinerarySection}>
+        <section ref={itinerarySectionRef} className={styles.itinerarySection}>
           {/* Wave pattern overlay */}
           <div className={styles.itineraryWaves} />
 
@@ -418,5 +446,13 @@ export default function ItinerariesPage() {
         <ScenicFooterBlock />
       </main>
     </div>
+  );
+}
+
+export default function ItinerariesPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ItinerariesPageContent />
+    </Suspense>
   );
 }

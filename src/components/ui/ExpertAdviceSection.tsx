@@ -808,7 +808,7 @@ export default function ExpertAdviceSection() {
       </div>
 
       {/* ====================== HELP CENTER ====================== */}
-      <div className="relative py-8 px-10 max-w-[1000px] mx-auto text-center">
+      <div className="relative px-10 max-w-[1000px] mx-auto text-center">
         <div className="mb-14">
           <h3 className="text-2xl font-semibold text-gray-700">Help Center</h3>
         </div>

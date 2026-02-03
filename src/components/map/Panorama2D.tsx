@@ -30,7 +30,7 @@ export default function Panorama2D() {
       images: ["/images/map/common-area.jpg"],
     },
     {
-      label: "GO CARTS",
+      label: "Go-Karts",
       left: "15%",
       top: "25%",
       images: ["/images/activities/go-karts.png"],
@@ -271,6 +271,15 @@ export default function Panorama2D() {
       window.removeEventListener("resize", handleResize);
     };
   }, [isMobile]);
+  const [showDragHint, setShowDragHint] = useState(true);
+  const hideAndReshowHint = () => {
+    setShowDragHint(false);
+
+    // Re-show after 3 seconds
+    setTimeout(() => {
+      setShowDragHint(true);
+    }, 3000);
+  };
 
   return (
     <section
@@ -283,6 +292,9 @@ export default function Panorama2D() {
       {/* 🔴 FIX HERE: overflow-visible */}
       <div
         ref={scrollContainerRef}
+        onTouchStart={hideAndReshowHint} // Musk
+        onMouseDown={hideAndReshowHint} // Musk
+        onScroll={hideAndReshowHint} // Musk
         className={`mt-8 relative w-full ${
           isMobile
             ? "overflow-x-auto overflow-y-hidden map-scroll-container"
@@ -307,23 +319,41 @@ export default function Panorama2D() {
       >
         {isMobile ? (
           // Mobile: Single map, scrollable left/right - exact width, no extra space
-          <div
-            data-map-content
-            style={{
-              width: "1400px",
-              minWidth: "1400px",
-              maxWidth: "1400px",
-              position: "relative",
-              flexShrink: 0,
-              margin: "0",
-              padding: "0",
-              boxSizing: "border-box",
-              display: "block",
-              overflow: "hidden",
-            }}
-            className="relative"
-          >
-            <Image
+          // <div
+          //   data-map-content
+          //   style={{
+          //     width: "1400px",
+          //     minWidth: "1400px",
+          //     maxWidth: "1400px",
+          //     position: "relative",
+          //     flexShrink: 0,
+          //     margin: "0",
+          //     padding: "0",
+          //     boxSizing: "border-box",
+          //     display: "block",
+          //     overflow: "hidden",
+          //   }}
+          //   className="relative"
+          // >
+          <div data-map-content className="relative w-[1400px] flex-shrink-0">
+            {/* Drag Hint (Mobile – Centered on Map) */}
+            {showDragHint && (
+              <div className="pointer-events-none absolute -bottom-180 inset-0 z-[40] flex items-center justify-center sm:hidden">
+                <div className="flex flex-col items-center gap-1">
+                  <Image
+                    src="/images/drag.gif"
+                    alt="Drag to explore"
+                    width={200}
+                    height={200}
+                  />
+                  <span className="text-white text-sm font-medium tracking-wide drop-shadow">
+                    Drag to Explore
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* <Image
               src="/images/map/park-map.jpg"
               width={2000}
               height={900}
@@ -337,6 +367,20 @@ export default function Panorama2D() {
                 display: "block",
                 margin: "0",
                 padding: "0",
+                }}
+                /> */}
+
+            <Image
+              src="/images/map/park-map.jpg"
+              alt="AOA Park Map 3D Walkthrough"
+              width={1400}
+              height={630}
+              priority
+              className="pointer-events-none block"
+              style={{
+                width: "1400px",
+                height: "auto",
+                display: "block",
               }}
             />
 

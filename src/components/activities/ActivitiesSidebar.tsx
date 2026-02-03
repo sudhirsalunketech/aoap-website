@@ -21,6 +21,7 @@ const sections = [
     prefix: "All-Inclusive",
   },
   { id: "family", label: "Add-ons", prefix: null },
+  { id: "example-itineraries", label: "Itineraries", prefix: "Example" },
 ];
 
 const ActivitiesSidebar: React.FC<ActivitiesSidebarProps> = ({
@@ -28,25 +29,38 @@ const ActivitiesSidebar: React.FC<ActivitiesSidebarProps> = ({
   onNavigate,
 }) => {
   return (
-    <aside className="relative w-full h-[450px] md:w-[240px] md:h-[450px] md:sticky md:top-10 bg-white overflow-hidden">
+    <aside className="relative w-full px-4 md:min-h-[400px] md:w-[240px] md:h-[450px] md:sticky md:top-15 md:self-start bg-white overflow-hidden">
       {/* Background Image */}
       <Image
         src="/images/amenities/sidebar-bg.png"
         alt="Sidebar Background"
         fill
-        className="object-contain z-0"
+        className="w-full md:object-cover z-0"
         priority
       />
 
       {/* Centered content */}
-      <ul className="relative z-10 flex flex-col items-center justify-center h-full gap-12">
+      <ul className="relative z-10 flex flex-wrap md:flex md:flex-col items-center md:justify-center content-center min-h-[300px] md:min-h-[400px] md:h-full  md:gap-x-3 gap-y-6 md:gap-8 p-4 md:p-0">
         {sections.map((item) => {
           const isActive = activeSection === item.id;
           return (
             <li
               key={item.id}
-              onClick={() => onNavigate(item.id)}
-              className="group cursor-pointer transition-all flex items-start gap-2"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onNavigate(item.id);
+              }}
+              onMouseDown={(e) => {
+                // Fallback handler in case onClick doesn't fire
+                if (e.button === 0) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onNavigate(item.id);
+                }
+              }}
+              className="group cursor-pointer transition-all flex items-center gap-2 relative z-20 select-none justify-center md:justify-start w-[calc(50%-6px)] md:w-auto"
+              style={{ pointerEvents: "auto", userSelect: "none" }}
             >
               {/* Orange double arrow icon for active item or on hover */}
               <span
@@ -73,7 +87,7 @@ const ActivitiesSidebar: React.FC<ActivitiesSidebarProps> = ({
               </span>
 
               {/* Text content */}
-              <div className="flex flex-col">
+              <div className="flex flex-col pointer-events-none">
                 {item.prefix && (
                   <span
                     className={`font-poppins text-md font-normal ${

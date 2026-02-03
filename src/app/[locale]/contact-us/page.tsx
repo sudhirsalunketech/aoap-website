@@ -1,7 +1,6 @@
 "use client";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
-import HeroHeader from "@/components/common/HeroHeader";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButton from "@/components/ui/CTAButton";
@@ -9,6 +8,7 @@ import { useMobile } from "@/hooks/useMobile";
 import { submitContactForm } from "@/lib/api/contactUs";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -108,11 +108,21 @@ export default function ContactMidSection() {
     "idle" | "success" | "error"
   >("idle");
 
+  React.useEffect(() => {
+    if (submitStatus === "success" || submitStatus === "error") {
+      const timer = setTimeout(() => {
+        setSubmitStatus("idle");
+      }, 4000); // clears after 4 seconds
+
+      return () => clearTimeout(timer);
+    }
+  }, [submitStatus]);
+
   return (
     <>
       <HeroHeaderV2
         bgImage="/images/contactus-page-images/contact-bg.png"
-        vectorText="Contact Us"
+        vectorText="Let’s Connect"
         heading="We’d Love to Hear From You"
         description="Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!"
         stickyShowsNavLinks={false}
@@ -351,7 +361,7 @@ export default function ContactMidSection() {
               </div>
             </div>
 
-            <div className="mt-4 space-y-4 text-[8.5px] text-[#000000]">
+            <div className="mt-4 space-y-4 text-[8.5px] text-black">
               <label className="flex gap-3 items-start leading-[16px]">
                 <input
                   type="checkbox"
@@ -372,17 +382,30 @@ export default function ContactMidSection() {
                   type="checkbox"
                   {...register("agreeTerms")}
                   required
-                  className="mt-[2px] w-[14px] h-[14px] accent-[#8B6A55]"
+                  className="mt-[2px] w-[12px] h-[12px] accent-[#8B6A55]"
                 />
+
                 <span>
                   I have understood and agree to the{" "}
-                  <span className="underline cursor-pointer">
+                  <Link
+                    href="/en/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="border-b border-current pb-[1px] cursor-pointer"
+                  >
                     Privacy Policy
-                  </span>{" "}
+                  </Link>{" "}
                   |{" "}
-                  <span className="underline cursor-pointer">
+                  <Link
+                    href="/en/terms-and-conditions"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="border-b border-current pb-[1px] cursor-pointer"
+                  >
                     Terms & Conditions
-                  </span>
+                  </Link>
                 </span>
               </label>
             </div>
@@ -419,21 +442,18 @@ export default function ContactMidSection() {
 
             {/* Directions CTA */}
             <div className="bg-white text-center py-5 border-t border-[#E5E7EB]">
-              <a
-                href="https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2D7FF9] text-white text-sm font-semibold hover:bg-[#1f65cc] transition"
-              >
-                <span>Get Directions</span>
-                <Image
-                  src="/icons/location.svg"
-                  alt="Directions"
-                  width={16}
-                  height={16}
-                  className="brightness-0 invert"
-                />
-              </a>
+              <CTAButtonV2
+                text="Get Directions"
+                variant="orange"
+                iconSrc="/icons/location.svg"
+                onClick={() =>
+                  window.open(
+                    "https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205",
+                    "_blank",
+                    "noopener,noreferrer"
+                  )
+                }
+              />
             </div>
           </div>
         </div>
