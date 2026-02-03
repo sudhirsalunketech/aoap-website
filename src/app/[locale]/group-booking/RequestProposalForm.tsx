@@ -1,5 +1,9 @@
 "use client";
 import CTAButton from "@/components/common/CTAButton";
+import {
+  GroupBookingPayload,
+  submitGroupBookingEnquiry,
+} from "@/lib/api/enquiry";
 import Image from "next/image";
 import PhoneIcon from "public/icons/phone-icon.svg";
 import ClockIcon from "public/icons/schedule.svg";
@@ -34,6 +38,7 @@ export default function RequestProposalSection() {
   const isMobile = useMobile();
   const [success, setSuccess] = useState(false);
   const [apiError, setApiError] = useState(false);
+  const [dialCode, setDialCode] = useState("+1");
   const formRef = useRef<HTMLFormElement>(null);
 
   const {
@@ -41,6 +46,7 @@ export default function RequestProposalSection() {
     handleSubmit,
     reset,
     watch,
+    setValue,
     trigger,
     formState: { isSubmitting, errors },
   } = useForm<ProposalFormValues>({
@@ -56,6 +62,8 @@ export default function RequestProposalSection() {
     },
   });
 
+  const descriptionValue = watch("description") || "";
+  const charLimit = 280;
   const startDate = watch("startDate");
   const endDate = watch("endDate");
 
@@ -69,10 +77,34 @@ export default function RequestProposalSection() {
   const onSubmit = async (data: ProposalFormValues) => {
     setApiError(false);
     try {
-      console.log("Submitting Payload:", data);
+      // 2. Format phone to E.164 (e.g., +11234567890)
+      // Removes any non-digit characters from the input field
+      const formattedPhone = `${dialCode}${data.phone.replace(/\D/g, "")}`;
+
+      const payload: GroupBookingPayload = {
+        startDate: data.startDate,
+        endDate: data.endDate,
+        adultGuests: Number(data.adults),
+        childrenGuests: Number(data.children),
+        eventType: data.eventType,
+        interestedActivities: [data.activities],
+        eventDescription: data.description,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        phoneNo: formattedPhone, // Use the formatted string
+        email: data.email,
+        companyName: data.companyName,
+        title: data.jobTitle,
+        privacyConsent: data.privacyConsent,
+        requestType: "GROUP_BOOKING",
+      };
+
+      await submitGroupBookingEnquiry(payload);
+
       setSuccess(true);
       reset();
     } catch (error) {
+      console.error("Submission Error:", error);
       setApiError(true);
     }
   };
@@ -237,26 +269,51 @@ export default function RequestProposalSection() {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className={styles.label}>
+                  <label className="text-sm font-semibold text-[#3A3A3A]">
                     Describe your event <span className={styles.red}>*</span>
                   </label>
                   <Controller
                     name="description"
                     control={control}
                     rules={schemaRule("description")}
-                    render={({ field }) => (
-                      <textarea
-                        {...field}
-                        placeholder="Describe your event *"
-                        className={`${styles["border-custom"]} rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black}`}
-                      />
+                    render={({ field, fieldState: { error } }) => (
+                      <>
+                        <textarea
+                          {...field}
+                          placeholder="Tell us more about your retreat goals..."
+                          // 2. Limit the input at the HTML level
+                          maxLength={charLimit}
+                          className={`w-full min-h-[120px] p-3 text-sm border rounded-md outline-none transition-colors ${
+                            error
+                              ? "border-red-500"
+                              : "border-gray-200 focus:border-orange-300"
+                          }`}
+                          onChange={(e) => {
+                            // Ensure manual typing doesn't bypass limit
+                            if (e.target.value.length <= charLimit) {
+                              field.onChange(e);
+                            }
+                          }}
+                        />
+                        <div className="flex justify-between mt-1">
+                          {/* 3. Error message on the left */}
+                          {error ? (
+                            <span className={`text-xs italic ${styles.red}`}>
+                              {error.message}
+                            </span>
+                          ) : (
+                            <span />
+                          )}
+                          {/* 4. Character counter on the right */}
+                          <span
+                            className={`text-xs ${descriptionValue.length >= charLimit ? "text-red-500" : "text-gray-400"}`}
+                          >
+                            {descriptionValue.length}/{charLimit}
+                          </span>
+                        </div>
+                      </>
                     )}
                   />
-                  {errors.description && (
-                    <span className={`text-xs mt-1 italic ${styles.red}`}>
-                      {errors.description.message}
-                    </span>
-                  )}
                 </div>
               </div>
 
@@ -317,6 +374,12 @@ export default function RequestProposalSection() {
                             {...field}
                             type="tel"
                             placeholder="Phone No."
+                            onChange={(e) => {
+                              const value = e.target.value
+                                .replace(/\D/g, "")
+                                .slice(0, 10);
+                              field.onChange(value);
+                            }}
                             className="flex-1 p-3 text-sm outline-none text-[#3A3A3A] placeholder:text-[#9AA3B2]"
                           />
                         )}
