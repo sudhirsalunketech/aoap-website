@@ -2,11 +2,14 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import ReadMoreLink from "@/components/news-listing/ReadMoreLink";
+import { useState, useEffect } from "react";
+import { type Media } from "@/components/amenities/mediaCarousel";
 
 export type StayCardData = {
   id: string;
   image: string;
   imageAlt: string;
+  images?: Media[];
   subtitle: string;
   title: string;
   guests: string;
@@ -27,6 +30,7 @@ const SCROLLBAR_HIDE_STYLES = {
 };
 
 export default function StayCard({ data }: { data: StayCardData }) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const isImageLeft = data.layout === "image-left";
   const imageOrder = isImageLeft ? "order-1 md:order-1" : "order-1 md:order-2";
   const contentOrder = isImageLeft
@@ -36,25 +40,75 @@ export default function StayCard({ data }: { data: StayCardData }) {
     ? "md:rounded-l-none md:rounded-r-lg"
     : "md:rounded-r-none md:rounded-l-lg";
 
+  const images =
+    data.images && data.images.length > 0
+      ? data.images.filter((img) => img.type === "image")
+      : [{ src: data.image, type: "image" as const, alt: data.imageAlt }];
+
+  const handleDotClick = (index: number, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCurrentImageIndex(index);
+  };
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) =>
+        prevIndex === images.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 3000); // Change image every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [images.length]);
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-5 md:gap-0 items-center">
-      <div className={imageOrder}>
+    <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr]  md:gap-0 items-center">
+      <div className={`${imageOrder} relative z-10`}>
         <Link
           href={data.link}
-          className="block w-full h-[300px] md:h-[400px] relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity"
+          className="block w-full h-[300px] md:h-[400px] relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity md:mb-0 -mb-8"
         >
-          <Image
-            src={data.image}
-            alt={data.imageAlt}
-            fill
-            className="object-cover"
-            sizes="(min-width: 768px) 50vw, 100vw"
-          />
+          <div className="relative w-full h-full">
+            {images.map((img, index) => (
+              <div
+                key={index}
+                className={`absolute inset-0 transition-opacity duration-500 ${
+                  index === currentImageIndex ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt || data.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                />
+              </div>
+            ))}
+          </div>
+          {images.length > 1 && (
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+              {images.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={(e) => handleDotClick(index, e)}
+                  className={`w-2 h-2 rounded-full transition-all ${
+                    index === currentImageIndex
+                      ? "bg-[var(--brand-orange)]"
+                      : "bg-white/50 hover:bg-white/75"
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
+          )}
         </Link>
       </div>
-      <div className={contentOrder}>
+      <div className={`${contentOrder} relative z-0 md:z-auto`}>
         <div
-          className={`bg-[#F1F2E4] px-6 py-5 flex flex-col lg:gap-2 justify-between h-[350px] overflow-y-auto w-full items-center text-left self-center rounded-lg scrollbar-hide ${contentRoundedClasses}`}
+          className={`bg-[#F1F2E4] px-3 md:px-6 py-5 flex flex-col gap-2 lg:gap-2 justify-between md:h-[350px] md:overflow-y-auto overflow-y-visible h-auto w-full items-center text-left self-center rounded-lg scrollbar-hide ${contentRoundedClasses} md:pt-5 pt-12`}
           style={{
             ...SCROLLBAR_HIDE_STYLES,
             backgroundImage: 'url("/images/stay-bg.png")',
@@ -66,10 +120,10 @@ export default function StayCard({ data }: { data: StayCardData }) {
           <p className="text-xs text-[var(--brand-orange)] font-medium self-start">
             {data.subtitle}
           </p>
-          <h3 className="text-3xl !font-thin tracking-wider self-start">
+          <h3 className="md:text-3xl text-2xl !font-thin tracking-wider self-start">
             {data.title}
           </h3>
-          <p className="text-[10px] font-bold text-gray-800 self-start">
+          <p className="text-[10px] font-bold text-var(--brand-black) self-start">
             GUESTS: {data.guests}
           </p>
 
@@ -77,12 +131,45 @@ export default function StayCard({ data }: { data: StayCardData }) {
             {data.description}
           </p>
 
-          <div className="grid grid-cols-4 items-center md:gap-3 lg:gap-0">
-            {data.amenities.map((amenity, index) => (
+          <div className="grid grid-cols-3 md:grid-cols-4 items-center md:gap-3 lg:gap-0">
+            {data.amenities.slice(0, 3).map((amenity, index) => (
               <div
                 key={index}
                 className={`flex flex-col lg:px-3 items-center justify-center text-center ${
-                  index !== 0 ? "border-l border-gray-300" : ""
+                  index !== 0
+                    ? "border-l border-gray-300 ml-2 md:ml-3 pl-2 md:pl-3"
+                    : ""
+                }`}
+              >
+                <div className="mb-2 flex items-center justify-center">
+                  {amenity.imagePath ? (
+                    <Image
+                      src={amenity.imagePath}
+                      alt={amenity.imageAlt || amenity.label}
+                      width={32}
+                      height={32}
+                      className="object-contain"
+                      style={{
+                        filter:
+                          "brightness(0) saturate(100%) invert(67%) sepia(23%) saturate(1094%) hue-rotate(5deg) brightness(96%) contrast(92%)",
+                      }}
+                    />
+                  ) : (
+                    <div className="[&_svg]:stroke-[#AC8D56] [&_svg]:fill-[#AC8D56]">
+                      {amenity.icon}
+                    </div>
+                  )}
+                </div>
+                <span className="text-[10px] md:text-[8px] lg:text-[10px] whitespace-nowrap">
+                  {amenity.label}
+                </span>
+              </div>
+            ))}
+            {data.amenities.slice(3).map((amenity, index) => (
+              <div
+                key={index + 3}
+                className={`hidden md:flex flex-col lg:px-3 items-center justify-center text-center ${
+                  index !== 0 ? "border-l border-gray-300 ml-3 pl-3" : ""
                 }`}
               >
                 <div className="mb-2 flex items-center justify-center">
@@ -111,11 +198,11 @@ export default function StayCard({ data }: { data: StayCardData }) {
             ))}
           </div>
 
-          <div className="rounded-md bg-[#EDE3CA] px-2 w-fit text-center mx-auto">
+          {/* <div className="rounded-md bg-[#EDE3CA] px-2 w-fit text-center mx-auto">
             <span className="text-[10px] font-semibold text-[var(--text-muted-dark)]">
               INCLUDES: 10+ Amenities
             </span>
-          </div>
+          </div> */}
 
           <div className="text-center mx-auto">
             <ReadMoreLink

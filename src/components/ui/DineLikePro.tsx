@@ -15,7 +15,7 @@ type InfoCard = {
   iconSrc: string;
   iconAlt: string;
   title: string;
-  description: string;
+  description: string | React.ReactElement;
 };
 
 const DineLikePro = () => {
@@ -76,7 +76,15 @@ const DineLikePro = () => {
       iconSrc: "/icons/dining-hours.svg",
       iconAlt: "Dining Hours",
       title: "Dining Hours",
-      description: "Breakfast (7-10 AM), Lunch (12-3 PM), and Dinner (5-9 PM).",
+      description: (
+        <>
+          Breakfast (7-10 AM),
+          <br />
+          Lunch (12-3 PM), and
+          <br />
+          Dinner (5-9 PM).
+        </>
+      ),
     },
     {
       iconSrc: "/icons/refreshment-center.svg",
@@ -189,7 +197,7 @@ const DineLikePro = () => {
           alt="Food and Dining"
           width={1920}
           height={1080}
-          className="w-full h-auto object-cover object-top max-h-[400px] sm:max-h-[500px] lg:max-h-[500px]"
+          className="w-full object-cover object-top !h-[300px] md:max-h-[500px]"
         />
         <div className={`absolute inset-0 ${styles.imageOverlayGradient}`} />
         {/* Text Overlay */}

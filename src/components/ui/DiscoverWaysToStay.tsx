@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ReadMoreLink from "../news-listing/ReadMoreLink";
 import styles from "../../components/ui/styles/DiscoverWaysToStay.module.scss";
 
@@ -13,6 +13,7 @@ type AccommodationType = {
   guests: string;
   description: string;
   image: string;
+  images?: Array<{ src: string; type: "image"; alt: string }>;
   href: string;
   amenities: {
     icon: string;
@@ -31,6 +32,33 @@ const accommodations: AccommodationType[] = [
     description:
       "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",
     image: "/images/stays/family-cabin-1.jpg",
+    images: [
+      {
+        src: "/images/stays/family-cabin-1.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-2.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-3.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-4.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-5.jpg",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+    ],
     href: "/stays/family-cabins",
     amenities: [
       {
@@ -61,6 +89,33 @@ const accommodations: AccommodationType[] = [
     description:
       "Experience the thrill of the track without sacrificing luxury. Our modern-rustic one-bedroom units offer easy access to every adventure while providing a peaceful, private sanctuary to recharge after a day of play.",
     image: "/images/luxury-one-bedroom.png",
+    images: [
+      {
+        src: "/images/cabin-images/cabin-image-4.png",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+      {
+        src: "/images/cabin-images/cabin-image-5.png",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+      {
+        src: "/images/discover-ways-to-stay.jpg",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+      {
+        src: "/images/cabin-images/cabin-image-1.png",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+      {
+        src: "/images/cabin-images/cabin-image-2.png",
+        type: "image",
+        alt: "Blue Duplex D Cabins Entrance",
+      },
+    ],
     href: "/stays/luxury-one-bedrooms",
     amenities: [
       {
@@ -90,6 +145,28 @@ const accommodations: AccommodationType[] = [
     description:
       " Great for groups of couples or friend circles looking to stay close to the action. These cabins provide a comfortable, private retreat for four, perfectly situated so your whole group can get right into the action.",
     image: "/images/stays/track-cabin-1.png",
+    images: [
+      {
+        src: "/images/stays/track-cabin-1.png",
+        type: "image",
+        alt: "Trackside cabin exterior near track",
+      },
+      {
+        src: "/images/stays/trackside-cabin-2.jpg",
+        type: "image",
+        alt: "Trackside cabin interior",
+      },
+      {
+        src: "/images/stays/trackside-cabin-4.jpg",
+        type: "image",
+        alt: "Trackside cabin bedroom",
+      },
+      {
+        src: "/images/stays/trackside-cabin-5.jpg",
+        type: "image",
+        alt: "Trackside cabin bedroom",
+      },
+    ],
     href: "/stays/trackside-cabin",
     amenities: [
       {
@@ -119,6 +196,38 @@ const accommodations: AccommodationType[] = [
     description:
       "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",
     image: "/images/stays/duplex-one-bedroom-1.jpg",
+    images: [
+      {
+        src: "/images/stays/duplex-one-bedroom.png",
+        type: "image",
+        alt: "Duplex One Bedroom exterior view",
+      },
+      {
+        src: "/images/stays/duplex-one-bedroom-1.jpg",
+        type: "image",
+        alt: "Duplex One Bedroom living area",
+      },
+      {
+        src: "/images/stays/details-image-1.png",
+        type: "image",
+        alt: "Duplex One Bedroom exterior view",
+      },
+      {
+        src: "/images/stays/details-image-2.png",
+        type: "image",
+        alt: "Duplex One Bedroom interior",
+      },
+      {
+        src: "/images/stays/duplex-one-bedroom-2.jpg",
+        type: "image",
+        alt: "Duplex One Bedroom living area",
+      },
+      {
+        src: "/images/stays/details-image-3.jpg",
+        type: "image",
+        alt: "Duplex One Bedroom bedroom",
+      },
+    ],
     href: "/stays/standard-one-bedrooms",
     amenities: [
       {
@@ -148,6 +257,33 @@ const accommodations: AccommodationType[] = [
     description:
       "The perfect escape for couples seeking privacy and scenery. Enjoy your own personal pond and a spacious deck that offers both serene water views and exciting glimpses of the track. This modern-rustic retreat features a king-sized bed and a full kitchen, providing everything you need for an intimate, self-contained adventure.",
     image: "/images/lakehouse-cabin.png",
+    images: [
+      {
+        src: "/images/lakehouse-cabin.png",
+        type: "image",
+        alt: "Lakehouse cabin exterior",
+      },
+      {
+        src: "/images/stays/lake-cabin-image.png",
+        type: "image",
+        alt: "Lakehouse cabin interior",
+      },
+      {
+        src: "/images/stays/lakehouse-cabin-1.jpg",
+        type: "image",
+        alt: "Lakehouse cabin interior",
+      },
+      {
+        src: "/images/stays/lakehouse-cabin-2.png",
+        type: "image",
+        alt: "Lakehouse cabin living area",
+      },
+      {
+        src: "/images/stays/lakehouse-cabin-3.jpg",
+        type: "image",
+        alt: "Lakehouse cabin bedroom",
+      },
+    ],
     href: "/stays/pond-cabin",
     amenities: [
       {
@@ -170,11 +306,99 @@ const accommodations: AccommodationType[] = [
   },
 ];
 
+function MobileImageSlider({ acc }: { acc: AccommodationType }) {
+  const accImages =
+    acc.images && acc.images.length > 0
+      ? acc.images
+      : [{ src: acc.image, type: "image" as const, alt: acc.title }];
+  const [accImageIndex, setAccImageIndex] = useState(0);
+
+  useEffect(() => {
+    if (accImages.length <= 1) return;
+    const interval = setInterval(() => {
+      setAccImageIndex((prev) =>
+        prev === accImages.length - 1 ? 0 : prev + 1
+      );
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [accImages.length]);
+
+  const handleDotClick = (index: number, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setAccImageIndex(index);
+  };
+
+  return (
+    <div className="relative h-[272px] w-full overflow-hidden">
+      {accImages.map((img, idx) => (
+        <div
+          key={idx}
+          className={`absolute inset-0 transition-opacity duration-500 ${
+            idx === accImageIndex ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <Image
+            src={img.src}
+            alt={img.alt || acc.title}
+            fill
+            className="object-cover"
+          />
+        </div>
+      ))}
+      {accImages.length > 1 && (
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+          {accImages.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={(e) => handleDotClick(idx, e)}
+              className={`w-2 h-2 rounded-full transition-all ${
+                idx === accImageIndex
+                  ? "bg-[var(--brand-orange)]"
+                  : "bg-white/50 hover:bg-white/75"
+              }`}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function DiscoverWaysToStay() {
   const [selectedId, setSelectedId] = useState("bunkhouse");
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const selected =
     accommodations.find((acc) => acc.id === selectedId) || accommodations[0];
+
+  const images =
+    selected.images && selected.images.length > 0
+      ? selected.images
+      : [{ src: selected.image, type: "image" as const, alt: selected.title }];
+
+  const handleDotClick = (index: number, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCurrentImageIndex(index);
+  };
+
+  useEffect(() => {
+    setCurrentImageIndex(0);
+  }, [selectedId]);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) =>
+        prevIndex === images.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [images.length, selectedId]);
 
   const handleMobileSelect = (id: string) => {
     setSelectedId(id);
@@ -246,14 +470,7 @@ export default function DiscoverWaysToStay() {
                     </div>
                   </div>
 
-                  <div className="relative h-[272px] w-full">
-                    <Image
-                      src={acc.image}
-                      alt={acc.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
+                  <MobileImageSlider acc={acc} />
 
                   <div
                     className={`-mt-22 mx-4 rounded-xl p-4 relative z-10 space-y-2 ${styles.surfacebg2}`}
@@ -286,11 +503,11 @@ export default function DiscoverWaysToStay() {
                       ))}
                     </div>
 
-                    <div
+                    {/* <div
                       className={`${styles.includesBadge} px-2 w-fit text-center mx-auto mt-4`}
                     >
                       INCLUDES: 20+ Amenities
-                    </div>
+                    </div> */}
 
                     <div className="text-center justify-center flex pt-1">
                       <ReadMoreLink
@@ -307,10 +524,10 @@ export default function DiscoverWaysToStay() {
         </div>
 
         {/* DESKTOP VERSION */}
-        <div className="hidden md:grid grid-cols-1 pl-14 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] items-center">
+        <div className="hidden md:grid grid-cols-1 lg:pl-14 gap-0 md:grid-cols-[1fr_2fr_1.5fr] lg:grid-cols-[1fr_1.8fr_1.5fr] items-center">
           {/* LEFT COLUMN */}
           <div
-            className={`rounded-3xl w-full relative overflow-visible self-center ${styles.surfacebg2}`}
+            className={`w-full relative overflow-visible self-center ${styles.surfacebg2}`}
           >
             <nav className="flex flex-col h-full relative">
               {accommodations.map((acc, index) => {
@@ -332,7 +549,7 @@ export default function DiscoverWaysToStay() {
                       }`}
                     >
                       <span
-                        className={`pl-8 flex-1 text-md lg:text-lg text-left left-label py-6 font-semibold lg:pl-3 ${
+                        className={`lg:pl-8 flex-1 text-md lg:text-lg text-left left-label py-6 font-semibold lg:pl-3 ${
                           isSelected ? "text-white" : "text-gray-800"
                         }`}
                       >
@@ -369,16 +586,43 @@ export default function DiscoverWaysToStay() {
             </nav>
           </div>
 
-          {/* MIDDLE COLUMN (IMAGE) */}
+          {/* MIDDLE COLUMN (IMAGE SLIDER) */}
           <div className="relative">
             <div className="relative h-[400px] w-full overflow-hidden rounded-3xl">
-              <Image
-                src={selected.image}
-                alt={selected.title}
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 60vw, 100vw"
-              />
+              <div className="relative w-full h-full">
+                {images.map((img, index) => (
+                  <div
+                    key={index}
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      index === currentImageIndex ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt || selected.title}
+                      fill
+                      className="object-cover"
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                    />
+                  </div>
+                ))}
+              </div>
+              {images.length > 1 && (
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                  {images.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={(e) => handleDotClick(index, e)}
+                      className={`w-2 h-2 rounded-full transition-all ${
+                        index === currentImageIndex
+                          ? "bg-[var(--brand-orange)]"
+                          : "bg-white/50 hover:bg-white/75"
+                      }`}
+                      aria-label={`Go to slide ${index + 1}`}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -430,13 +674,13 @@ export default function DiscoverWaysToStay() {
               ))}
             </div>
 
-            <div
+            {/* <div
               className={`rounded-md px-2 w-fit text-center mx-auto mt-2 ${styles.includesBadge}`}
             >
               <span className="text-[10px] font-semibold text-black">
                 INCLUDES: 10+ Amenities
               </span>
-            </div>
+            </div> */}
 
             <div className="text-center mx-auto">
               <ReadMoreLink

@@ -150,26 +150,28 @@ export default function MediaCarousel({
       </div>
 
       {/* THUMBNAILS STRIP */}
-      <div className="mt-4 flex gap-3 overflow-x-auto justify-center pb-2">
-        {mediaItems.map((media, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
-              index === currentIndex
-                ? "border-[#F5A039]"
-                : "border-transparent opacity-100"
-            }`}
-          >
-            <Image
-              src={media.thumbnailSrc || media.src}
-              alt={media.alt}
-              className="w-full h-full object-cover"
-              width={80}
-              height={56}
-            />
-          </button>
-        ))}
+      <div className="mt-4 w-full flex justify-center">
+        <div className="flex gap-3 overflow-x-auto md:overflow-x-visible pb-2 scrollbar-hide max-w-[calc(3*80px+2*12px)] md:max-w-none">
+          {mediaItems.map((media, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
+                index === currentIndex
+                  ? "border-[#F5A039]"
+                  : "border-transparent opacity-100"
+              }`}
+            >
+              <Image
+                src={media.thumbnailSrc || media.src}
+                alt={media.alt}
+                className="w-full h-full object-cover"
+                width={80}
+                height={56}
+              />
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

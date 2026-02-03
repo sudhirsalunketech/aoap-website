@@ -25,36 +25,34 @@ export default function ParkHours() {
 
   return (
     <main
-      className={`${styles.container} max-w-7xl mx-auto px-4 py-6 sm:px-6 sm:py-8 lg:p-8 flex flex-col lg:flex-row gap-4 md:gap-10`}
+      className={`${styles.container} max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:p-8 flex flex-col lg:flex-row gap-4 md:gap-10`}
     >
       {/* PRIMARY CONTENT */}
-      <article className={`${styles.leftColumn} w-full`}>
-        <header className="mb-10 lg:mb-12">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-4">
-            Park Hours & Amenity Timings
+      <article className={`${styles.leftColumn} w-full -mt-10`}>
+        <section className="mb-10 lg:mb-12">
+          <h1 className="text-xl sm:text-2xl font-semibold mb-3 flex items-center gap-2">
+            <Image
+              src={"/images/forward-arrow-icon-2.png"}
+              alt={"forward arrow"}
+              width={14}
+              height={14}
+            />{" "}
+            Park Hours
           </h1>
           <p className="text-sm sm:text-base text-gray-600 max-w-2xl">
-            Find the official operating hours for AOAP Adventure Park and all
-            major amenities. Plan your visit with accurate and up-to-date
-            schedules.
+            Our core operating hours vary seasonally to ensure the best
+            experience for our guests. If you&apos;re planning a visit,
+            here&apos;s when gates open and the adventure begins.
           </p>
-        </header>
+        </section>
 
         {/* Park Hours Section */}
         <section aria-labelledby="park-hours-heading" className="mb-10">
-          <h2
-            id="park-hours-heading"
-            className="text-xl sm:text-2xl font-semibold mb-3 flex items-center gap-2"
-          >
-            <span style={{ color: COLORS.brandOrange }}>»</span> General Park
-            Hours
-          </h2>
-
           <div className="space-y-3">
             <div
-              className={`${styles.labelBg} inline-flex items-center gap-2 font-bold w-full text-sm sm:text-base`}
+              className={`${styles.labelBg} inline-flex items-center gap-2 font-bold text-sm sm:text-base w-full md:w-[50%]`}
             >
-              <Clock size={18} aria-hidden="true" /> Daily Schedule
+              <Clock size={18} aria-hidden="true" /> General Park Hours
             </div>
 
             <ul
@@ -65,16 +63,28 @@ export default function ParkHours() {
             </ul>
           </div>
         </section>
-
-        <hr className={styles.divider} />
-
+        <div className="my-10">
+          <Image
+            src={"/images/orange-line.png"}
+            alt={"orange line png"}
+            width={100}
+            height={100}
+            className="md:hidden w-full h-1"
+          />
+        </div>
         {/* Amenity Hours Section */}
         <section aria-labelledby="amenity-hours-heading">
           <h2
             id="amenity-hours-heading"
             className="text-xl sm:text-2xl font-semibold mb-3 flex items-center gap-2"
           >
-            <span style={{ color: COLORS.brandOrange }}>»</span> Amenity Hours
+            <Image
+              src={"/images/forward-arrow-icon-2.png"}
+              alt={"forward arrow"}
+              width={14}
+              height={14}
+            />{" "}
+            Amenity Hours
           </h2>
 
           <p className="text-sm sm:text-base text-gray-600 mb-6">
@@ -157,17 +167,17 @@ export default function ParkHours() {
         className={`${styles.rightColumn} ${styles.blackText} w-full lg:max-w-sm px-4 md:px-0 flex flex-col gap-4`}
         aria-labelledby="visit-tips-heading"
       >
-        <section className={`font-semibold ${styles.blackText}`}>
-          <h2 className="font-['Syne'] text-xl md:text-2xl font-semibold mb-2">
+        <section className={`semibold ${styles.blackText}`}>
+          <h2 className="font-['Syne'] text-xl md:text-2xl mb-2">
             Know Before You Go
           </h2>
 
-          <p className="font-['Poppins'] text-sm md:text-base font-normal  mb-3">
+          <p className="font-['Poppins'] text-sm md:text-base mb-3">
             A few helpful reminders to make your visit seamless:
           </p>
 
           <ul
-            className={`pl-6 font-['Poppins'] text-sm md:text-base font-normal space-y-2 mb-6  ${styles.listStyle}`}
+            className={`pl-6 font-['Poppins'] text-sm md:text-base space-y-2 mb-6  ${styles.listStyle}`}
           >
             <li>
               Hours may vary due to weather, maintenance, or private events.
@@ -186,18 +196,25 @@ export default function ParkHours() {
         </section>
 
         <section>
-          <h2 className="font-['Syne'] text-xl md:text-2xl font-semibold mb-2">
+          <h2 className="font-['Syne'] text-xl md:text-2xl mb-2">
             Ready to Plan Your Visit?
           </h2>
 
-          <p className="font-['Poppins'] text-sm md:text-base font-normal mb-5">
+          <p className="font-['Poppins'] text-sm md:text-base mb-5">
             Your adventure begins the moment you arrive. Explore packages, book
             your stay, or dive deeper into the experiences waiting for you at
             AOAP.
           </p>
 
           <nav className="flex justify-center lg:justify-start">
-            <CTAButton text="Book My Experience" isMobile={isMobile} />
+            <CTAButton
+              text="Book My Experience"
+              isMobile={isMobile}
+              onClick={() => {
+                window.location.href =
+                  " https://www.campspot.com/book/americas-outdoor-adventure-park";
+              }}
+            />
           </nav>
         </section>
       </div>
