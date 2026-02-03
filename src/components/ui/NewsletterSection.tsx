@@ -2,6 +2,7 @@
 
 import { useMobile } from "@/hooks/useMobile";
 import { subscribeToNewsletter } from "@/lib/api/newsLetter";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
@@ -172,7 +173,7 @@ function NewsletterBox() {
               type="checkbox"
               checked={consentSMS}
               onChange={(e) => setConsentSMS(e.target.checked)}
-              className="absolute left-0 top-[2px] h-[12px] w-[12px] accent-white"
+              className="absolute left-0 top-[2px] h-[12px] w-[12px]"
             />
             <span className="block leading-[1.3]">
               I consent to receive SMS notifications, alerts & occasional
@@ -191,12 +192,12 @@ function NewsletterBox() {
               form="newsletter-form"
               checked={acceptPolicy}
               onChange={(e) => setAcceptPolicy(e.target.checked)}
-              className="absolute left-0 top-[2px] h-[12px] w-[12px] accent-white"
+              className="absolute left-0 top-[2px] h-[12px] w-[12px]"
             />
 
             <span className="block sm:mt-[1.5px]">
               I have understood and agree to the{" "}
-              <a
+              <Link
                 href="/en/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -207,9 +208,9 @@ function NewsletterBox() {
                 <span aria-hidden className="text-[10px]">
                   ↗
                 </span>
-              </a>{" "}
+              </Link>{" "}
               |{" "}
-              <a
+              <Link
                 href="/en/terms-and-conditions"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -220,7 +221,7 @@ function NewsletterBox() {
                 <span aria-hidden className="text-[10px]">
                   ↗
                 </span>
-              </a>
+              </Link>
             </span>
           </label>
         </div>
