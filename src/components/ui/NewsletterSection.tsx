@@ -172,7 +172,7 @@ function NewsletterBox() {
               type="checkbox"
               checked={consentSMS}
               onChange={(e) => setConsentSMS(e.target.checked)}
-              className="absolute left-0 top-[2px] h-[12px] w-[12px] accent-white"
+              className="absolute left-0 top-[2px] h-[12px] w-[12px]"
             />
             <span className="block leading-[1.3]">
               I consent to receive SMS notifications, alerts & occasional
@@ -191,7 +191,7 @@ function NewsletterBox() {
               form="newsletter-form"
               checked={acceptPolicy}
               onChange={(e) => setAcceptPolicy(e.target.checked)}
-              className="absolute left-0 top-[2px] h-[12px] w-[12px] accent-white"
+              className="absolute left-0 top-[2px] h-[12px] w-[12px]"
             />
 
             <span className="block sm:mt-[1.5px]">
