@@ -64,15 +64,15 @@ export default function TermsAndConditionsPage() {
       <HeroHeaderV2
         bgImage="/images/terms-and-condition-images/term-and-condition-bg.png"
         vectorText="Terms Of Use"
-        heading="Rules Governing Use of Our Website & Services"
-        description="Please review these Terms & Conditions carefully before using our website or services. By accessing or continuing to use the site, you agree to be bound by these terms."
       />
+      <div className="h-8 sm:h-10"></div>
 
-      <section className="mt-4 text-[13px] sm:text-[15px] leading-[28px] text-justify sm:text-left font-poppins">
+      <section className="mt-14 text-[13px] sm:text-[15px] leading-[28px] text-justify sm:text-left font-poppins">
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 sm:text-center ">
           <h2 className="text-[26px] sm:text-[34px] font-bold mb-5">
             Terms & Conditions
           </h2>
+          <div className="h-4 sm:h-8"></div>
 
           {/* <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5"> */}
           <p className="text-[9.5px] sm:text-[15px] leading-[28px] sm:text-left mb-5">

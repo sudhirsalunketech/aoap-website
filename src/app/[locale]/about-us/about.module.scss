@@ -1,0 +1,51 @@
+.aboutBg {
+  background-image: url("/images/contactus-page-images/about-back.png");
+  background-size: cover;
+  background-position: center 50px;
+}
+.slateBg {
+  background-image: url("/images/about-us-icons/slate-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.linesBg {
+  background-image: url("/images/svg/itineraries/lines.svg");
+  background-repeat: repeat;
+}
+.mobileCardText {
+  font-size: 10px; // SAME size as before
+  line-height: 1.6; // SAME look
+}
+
+.slateCard {
+  position: relative;
+  overflow: hidden; // ⬅️ MOST IMPORTANT
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.slateCardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.mobileCardText {
+  font-size: 12px;
+  line-height: 1.65;
+  word-break: break-word;
+
+  @media (min-width: 640px) {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+}
+
+.primaryText {
+  color: #494745;
+}
+
+.accentText {
+  color: #f5a623;
+}

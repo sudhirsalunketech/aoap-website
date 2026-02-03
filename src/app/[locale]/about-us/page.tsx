@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Syne } from "next/font/google";
 import React from "react";
 import smokeAnimation from "../../../../public/icons/smoke.json";
+import styles from "./about.module.scss";
 
 const syne = Syne({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
 
@@ -18,7 +19,7 @@ export default function AOAPHero() {
           bgImage="/images/about-us-icons/about-page-bg.png"
           vectorText="About Us"
           heading="Where Adventure Meets Unforgettable Experiences"
-          description="More than just a destination! We are a community built for thrill-seekers, nature lovers, and families looking for the perfect outdoor escape. Lorem ipsum dolor sit amet."
+          description="More than just a destination, we’re a community created for thrill-seekers, nature lovers, and families who crave meaningful outdoor escapes. From peaceful moments in nature to adrenaline-filled adventures, every experience here is designed to help you reconnect, unwind, and create memories that last long after the journey ends."
           bookingCTAText="Book My Experience"
           bookingCTALink="https://www.campspot.com/book/americas-outdoor-adventure-park"
           stickyShowsNavLinks={false}
@@ -44,12 +45,20 @@ export default function AOAPHero() {
             backgroundSize: "cover",
           }}
         />
-        <div className="hidden sm:block absolute inset-x-0 z-[10] text-center px-12">
-          <h1
+        <div className="hidden sm:block absolute inset-x-0 z-[10] text-center px-12 pt-16">
+          {/* <h1
             className={`${syne.className} font-extrabold text-[96px] leading-[1] text-[#494745] whitespace-nowrap`}
           >
             This is <span>AO</span>
             <span className="text-[#F5A623]">A</span>
+            <span>P</span>
+          </h1> */}
+
+          <h1
+            className={`${syne.className} font-extrabold text-[96px] leading-[1] whitespace-nowrap ${styles.primaryText}`}
+          >
+            This is <span>AO</span>
+            <span className={styles.accentText}>A</span>
             <span>P</span>
           </h1>
 
@@ -60,65 +69,84 @@ export default function AOAPHero() {
           </div>
         </div>
         {/* Mobile Text */}
-        <div className="absolute left-0 right-0 z-[10] px-4 text-center font-['Poppins'] sm:hidden">
+        <div className="absolute left-0 right-0 z-[10] px-6 text-center sm:hidden pt-16">
           <h1
-            className={`${syne.className} whitespace-nowrap font-extrabold text-[108px] tracking-wide text-[#494745] leading-[80px]`}
+            className={`${syne.className} font-extrabold text-[#494745] leading-tight`}
           >
-            This is <br />
-            <span>AO</span>
-            <span className="text-[#F5A623]">A</span>
-            <span>P</span>
+            <span className="text-[64px] block">This is</span>
+            <span className="text-[80px] block">
+              <span className="whitespace-nowrap inline-block">
+                <span>AO</span>
+                <span className="text-[#F5A623]">A</span>
+                <span>P</span>
+              </span>
+            </span>
           </h1>
 
-          <div className="relative mt-6 flex justify-center">
-            <p className="text-3xl font-light tracking-wide">
-              Race Tracks, Endless Trails, And Tons of Fun
+          <div className="mt-8 px-2">
+            {/* <p className="text-base font-medium tracking-wide text-[#494745] leading-relaxed"> */}
+            <p
+              className={`text-base font-medium tracking-wide leading-relaxed ${styles.primaryText}`}
+            >
+              Race Tracks, Endless
+              <br />
+              Trails, And Tons of Fun
             </p>
           </div>
         </div>
+
+        {/* Mobile spacer to prevent overlap with cards below */}
+        <div className="block sm:hidden h-[280px]"></div>
         {/* ======================= DESKTOP CARDS ======================= */}
         <div className="hidden sm:block">
+          {/* ======================= DESKTOP SLATE CARD ======================= */}
           <div className="absolute top-[18%] left-[8%] z-20 text-white shadow-2xl overflow-hidden">
-            {/* TOP BORDER (NORMAL FLOW) */}
-            <Image
-              src="/images/about-us-icons/top-card-border.png"
-              alt="top-border"
-              width={300}
-              height={32}
-              className="block w-[300] object-cover"
-              priority
-            />
+            <div
+              className="relative w-[300px] h-[310px] px-6 py-6"
+              style={{
+                backgroundImage: "url('/images/about-us-icons/slate-bg.png')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
+            >
+              <h3 className="text-lg font-semibold p-4">
+                More than a Park, it&apos;s a Lifestyle.
+              </h3>
 
-            {/* BODY */}
-            <div className="relative w-[300px] h-[310px] px-6 py-6 bg-[#494745]">
-              {/* SVG TEXTURE */}
-              <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-
-              <div className="relative">
-                <h3 className="text-lg font-semibold p-4">
-                  More than a Park, it&apos;s a Lifestyle.
-                </h3>
-                <p className="text-sm leading-[1.8] font-regular px-4">
-                  AOAP is built for those who seek thrill, leisure, and
-                  connection. Whether it&apos;s conquering muddy trails,
-                  roasting marshmallows by the fire, <br className="sm:block" />
-                  or celebrating with friends, every visit writes a new story.
-                  Adventure is in our DNA — and we&apos;re here to share it
-                  <br className="sm:block" /> with you.
-                </p>
-              </div>
+              <p className="text-sm leading-[1.8] px-4">
+                AOAP is built for those who seek thrill, leisure, and
+                connection. Whether it&apos;s conquering muddy trails, roasting
+                marshmallows by the fire,
+                <br className="sm:block" />
+                or celebrating with friends, every visit writes a new story.
+                Adventure is in our DNA — and we&apos;re here to share it
+                <br className="sm:block" /> with you.
+              </p>
             </div>
-
-            {/* BOTTOM BORDER */}
-            <Image
-              src="/images/about-us-icons/bottom-card-border.png"
-              alt="bottom-border"
-              width={320}
-              height={32}
-              className="block w-[300px] object-cover"
-              priority
-            />
           </div>
+
+          <div className="absolute top-[40%] right-[8%] z-20 text-white shadow-2xl overflow-hidden">
+            <div
+              className="relative w-[300px] h-[310px] px-6 py-6"
+              style={{
+                backgroundImage: "url('/images/about-us-icons/slate-bg.png')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
+            >
+              <h3 className="text-lg font-semibold p-4">Our Mission</h3>
+
+              <p className="text-sm leading-[1.8] px-4">
+                To create the ultimate outdoor adventure experience where fun,
+                relaxation, and exploration come together. We&apos;re dedicated
+                to providing top-quality activities, unmatched hospitality, and
+                a place where every guest feels at home in nature.
+              </p>
+            </div>
+          </div>
+
           {/* Right Card */}
           <div className="absolute top-[40%] right-[8%] z-20 w-[320px] h-[310px] text-white shadow-2xl overflow-visible">
             {/* TOP BORDER (NORMAL FLOW) */}
@@ -162,93 +190,52 @@ export default function AOAPHero() {
         {/* ======================= MOBILE CARDS &ndash; IMAGE BORDER STYLE ======================= */}
         {/* Mobile View - Same code but in 2-column grid */}
 
-        <div className="block sm:hidden px-3 mt-[285px] relative z-[5]">
+        {/* ======================= MOBILE SLATE CARD ======================= */}
+        <div className="block sm:hidden px-4 mb-8 relative z-[5]">
           <div className="grid grid-cols-2 gap-3">
-            {/* Card 1 - Lifestyle */}
-            <div className="relative z-20 w-full text-white shadow-2xl overflow-visible">
-              {/* TOP BORDER (NORMAL FLOW) */}
-              <Image
-                src="/images/about-us-icons/top-card-border.png"
-                alt="top-border"
-                width={300}
-                height={32}
-                className="block w-full object-cover"
-                priority
-              />
-
-              {/* BODY */}
-              <div className="relative w-full h-[310px] px-3 py-4 bg-[#494745]">
-                {/* SVG TEXTURE */}
-                <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-
-                <div className="relative z-10">
-                  <h3 className="text-sm sm:text-lg font-semibold p-4">
-                    More than a Park, it&apos;s a Lifestyle.
-                  </h3>
-                  <p className="text-xs leading-[1.6] sm:text-sm sm:leading-[1.8] font-regular px-4">
-                    AOAP is built for those who seek thrill, leisure, and
-                    connection. Whether it&apos;s conquering muddy trails,
-                    roasting marshmallows by the fire, or celebrating with
-                    friends, every visit writes a new story. Adventure is in our
-                    DNA — and we&apos;re here to share it with you.
-                  </p>
-                </div>
-              </div>
-
-              {/* BOTTOM BORDER */}
-              <Image
-                src="/images/about-us-icons/bottom-card-border.png"
-                alt="bottom-border"
-                width={320}
-                height={32}
-                className="block w-full object-cover"
-                priority
-              />
+            <div
+              className="relative w-full px-3 py-4 text-white rounded-md overflow-hidden"
+              style={{
+                backgroundImage: "url('/images/about-us-icons/slate-bg.png')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
+            >
+              <h3 className="text-xs font-semibold mb-2">
+                More than a Park, it&apos;s a Lifestyle.
+              </h3>
+              {/* <p className="text-[10px] leading-relaxed"> */}
+              <p className={styles.mobileCardText}>
+                AOAP is built for those who seek thrill, leisure, and
+                connection. Whether it&apos;s conquering a muddy trail, roasting
+                marshmallows by the fire, or celebrating with friends, every
+                visit writes a new story. Adventure is in our DNA—and we&apos;re
+                here to share it with you.
+              </p>
             </div>
 
-            {/* Card 2 - Mission */}
-            <div className="relative z-20 w-full h-[310px] text-white shadow-2xl overflow-visible">
-              {/* TOP BORDER (NORMAL FLOW) */}
-              <Image
-                src="/images/about-us-icons/top-card-border.png"
-                alt="top-border"
-                width={320}
-                height={32}
-                className="block w-full object-cover"
-                priority
-              />
-
-              {/* BODY */}
-              <div className="relative w-full h-[250px] px-3 py-4 bg-[#494745]">
-                {/* SVG TEXTURE */}
-                <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-
-                <div className="relative z-10">
-                  <h3 className="text-sm sm:text-lg font-semibold px-3">
-                    Our Mission
-                  </h3>
-                  <p className="text-xs leading-[1.6] sm:text-sm sm:leading-[1.8] mt-4 px-3">
-                    To create the ultimate outdoor adventure experience where
-                    fun, relaxation, and exploration come together. We&apos;re
-                    dedicated to providing top-quality activities, unmatched
-                    hospitality, and a place where every guest feels at home in
-                    nature.
-                  </p>
-                </div>
-              </div>
-
-              {/* BOTTOM BORDER */}
-              <Image
-                src="/images/about-us-icons/bottom-card-border.png"
-                alt="bottom-border"
-                width={320}
-                height={32}
-                className="block w-full object-cover"
-                priority
-              />
+            <div
+              className="relative w-full px-3 py-4 text-white rounded-md overflow-hidden"
+              style={{
+                backgroundImage: "url('/images/about-us-icons/slate-bg.png')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
+            >
+              <h3 className="text-xs font-semibold mb-2">Our Mission</h3>
+              {/* <p className="text-[10px] leading-relaxed"> */}
+              <p className={styles.mobileCardText}>
+                To create the ultimate outdoor adventure experience where fun,
+                relaxation, and exploration come together. We&apos;re dedicated
+                to providing top-quality activities, unmatched hospitality, and
+                a place where every guest feels at home in nature.
+              </p>
             </div>
           </div>
         </div>
+
         {/* ======================= FEATURES GRID (Mobile) ======================= */}
         <div className="absolute bottom-[-35px] left-0 w-full z-30">
           <div className="w-full bg-gradient-to-t from-black/90 via-black/65 to-transparent pt-24 pb-16">
@@ -334,6 +321,9 @@ export default function AOAPHero() {
           </div>
         </div>
       </section>
+
+      {/* Mobile spacer for features grid */}
+      <div className="block sm:hidden h-[200px]"></div>
 
       <div className="hidden sm:block mx-auto mt-32 max-w-[1100px] rounded-[28px] overflow-hidden">
         {/* TOP BORDER */}
@@ -423,7 +413,7 @@ export default function AOAPHero() {
       </div>
 
       {/* ======================= MOBILE PROMO CARD (IMAGE MATCH) ======================= */}
-      <div className="relative sm:hidden w-[395px] h-[666px] item-center justify-center mt-16 px-4">
+      <div className="relative sm:hidden w-[395px] h-[666px] item-center justify-center mt-12 px-4">
         {/* TOP BORDER */}
         <Image
           src="/images/about-us-icons/top-green-grunge.png"
@@ -502,6 +492,7 @@ export default function AOAPHero() {
           className="w-full object-contain -mt-[3px]"
         />
       </div>
+      <div className="block sm:hidden mt-12"></div>
       <ScenicFooterBlock />
     </>
   );
