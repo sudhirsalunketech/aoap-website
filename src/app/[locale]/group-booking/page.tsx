@@ -60,7 +60,8 @@ const GroupBooking = () => {
       </HeroHeaderSectionV2>
 
       <section
-        className={`relative min-h-screen bg-[#2D4739] my-10 py-16 px-6 ${grundeBorderStyle.grungeContainer}`}
+        className={`relative min-h-screen bg-[#2D4739] my-10 py-16 px-6 bg-[url('/images/svg/itineraries/lines.svg')]
+          ${grundeBorderStyle.grungeContainer}`}
       >
         <div className="flex flex-col max-w-7xl mx-auto">
           <div className="flex flex-col gap-4 max-w-4xl mx-auto text-center text-white">
