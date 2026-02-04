@@ -2,7 +2,6 @@
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
-//import Link from "next/link";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import { useState, useRef } from "react";
 import MapInfoCard from "@/components/common/MapInfoCard";
@@ -18,7 +17,7 @@ type Pin = {
   image: string;
   category: string;
   amenities?: string[];
-  path?: string; // ✅ important
+  path?: string;
 };
 const AMENITY_SLUG_SET = new Set(
   Object.values(AMENITY_DATA).map((a) => a.slug)
@@ -29,10 +28,8 @@ const getAmenityPath = (slug?: string) => {
   return AMENITY_SLUG_SET.has(slug) ? `/amenities/${slug}` : undefined;
 };
 
-// simple string normalizer
 const normalize = (str: string) => str.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-// ONLY activities.ts se path lao
 const getPathFromActivities = (label: string) => {
   const nLabel = normalize(label);
 
@@ -42,7 +39,6 @@ const getPathFromActivities = (label: string) => {
 
       const nTitle = normalize(card.title);
 
-      // simple & safe match
       if (nTitle.includes(nLabel) || nLabel.includes(nTitle)) {
         return card.href;
       }
@@ -90,7 +86,7 @@ const pins: Pin[] = [
     left: "35%",
     top: "50%",
     slug: "rc-track",
-    path: getAmenityPath("rc-track"), // ✅
+    path: getAmenityPath("rc-track"),
     image: "/images/invest-with-us-images/custom-rc-tracks.png",
     amenities: [
       "Custom RC Racing Track",
@@ -106,7 +102,7 @@ const pins: Pin[] = [
     left: "50%",
     top: "40%",
     slug: "race-tracks",
-    path: getAmenityPath("race-tracks"), // ✅
+    path: getAmenityPath("race-tracks"),
     image: "/images/invest-with-us-images/all-race-tracks.png",
     amenities: [
       "Short Track Racing",
@@ -122,7 +118,7 @@ const pins: Pin[] = [
     left: "29%",
     top: "61%",
     slug: "resort-pool",
-    path: "/en/all-inclusive-experience/resort-pool", // ✅ FIXED
+    path: "/en/all-inclusive-experience/resort-pool",
     image: "/images/amenities/resort-pool.png",
     amenities: [
       "Private Pool Cabanas",
@@ -137,7 +133,7 @@ const pins: Pin[] = [
     category: "Cabin Area",
     left: "17%",
     top: "70%",
-    slug: "cabin-area", // ❌ stay, not amenity
+    slug: "cabin-area",
     image: "/images/dropdown-section-images/stay/dry-cabin.png",
     amenities: [
       "Private Cabins",
@@ -153,7 +149,7 @@ const pins: Pin[] = [
     left: "38%",
     top: "70%",
     slug: "race-tracks",
-    path: getAmenityPath("race-tracks"), // ✅
+    path: getAmenityPath("race-tracks"),
     image: "/images/invest-with-us-images/all-race-tracks.png",
     amenities: [
       "Figure-8 Racing Track",
@@ -169,7 +165,7 @@ const pins: Pin[] = [
     left: "53%",
     top: "64%",
     slug: "atv-utv-trails",
-    path: getAmenityPath("atv-utv-trails"), // ✅
+    path: getAmenityPath("atv-utv-trails"),
     image: "/images/career-page-images/off-road-racing-buggy.png",
     amenities: [
       "Off-Road Adventure Track",
@@ -185,7 +181,7 @@ const pins: Pin[] = [
     left: "70%",
     top: "70%",
     slug: "race-tracks",
-    path: getAmenityPath("race-tracks"), // ✅
+    path: getAmenityPath("race-tracks"),
     image: "/images/invest-with-us-images/drag-strip.png",
     amenities: [
       "Rock & Obstacle Course",
@@ -201,7 +197,7 @@ const pins: Pin[] = [
     left: "60%",
     top: "85%",
     slug: "drag-strip",
-    path: getAmenityPath("drag-strip"), // ✅
+    path: getAmenityPath("drag-strip"),
     image: "/images/invest-with-us-images/drag-strip.png",
     amenities: [
       "Straight Line Drag Racing",
@@ -217,7 +213,7 @@ const pins: Pin[] = [
     left: "30%",
     top: "78%",
     slug: "pavilion",
-    path: getAmenityPath("pavilion"), // ✅
+    path: getAmenityPath("pavilion"),
     image: "/images/invest-with-us-images/pavillion-and-garden.png",
     amenities: [
       "Event Pavilion",
@@ -233,7 +229,7 @@ const pins: Pin[] = [
     left: "13%",
     top: "87%",
     slug: "restaurant",
-    path: getAmenityPath("restaurant"), // ✅
+    path: getAmenityPath("restaurant"),
     image: "/images/invest-with-us-images/lodge-restaurant.png",
     amenities: [
       "Restaurant & Dining",
@@ -249,7 +245,7 @@ const pins: Pin[] = [
     left: "85%",
     top: "80%",
     slug: "trails",
-    path: getAmenityPath("trails"), // ✅ closest match
+    path: getAmenityPath("trails"),
     image: "/images/invest-with-us-images/creeks-and-springs.png",
     amenities: [
       "Lake View Stay",
@@ -264,7 +260,7 @@ const pins: Pin[] = [
     category: "Entrance",
     left: "8%",
     top: "93%",
-    slug: "entrance", // ❌ no amenity page
+    slug: "entrance",
     image: "/images/map/entrance.jpg",
     amenities: [
       "Main Park Entrance",
@@ -426,12 +422,11 @@ export default function MapsPage() {
                 return (
                   <button
                     key={label}
-                    // onClick={() => setActiveFilter(label)}
                     onClick={() => {
                       setActiveFilter(label);
 
                       if (label === "All") {
-                        setActivePin(null); // close info card
+                        setActivePin(null);
                         return;
                       }
 
@@ -440,7 +435,7 @@ export default function MapsPage() {
                       );
 
                       if (matchedPin) {
-                        setActivePin(matchedPin); // open related info card
+                        setActivePin(matchedPin);
                       } else {
                         setActivePin(null);
                       }
@@ -472,7 +467,6 @@ export default function MapsPage() {
                   onTouchStart={() => setShowDragHint(false)}
                   onMouseDown={() => setShowDragHint(false)}
                   onScroll={() => setShowDragHint(false)}
-                  // className="relative w-full h-[800px] overflow-x-auto relative w-full h-[800px] overflow-x-auto overflow-y-hidden bg-transparent touch-pan-x overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                   className="relative w-full h-[700px] overflow-x-auto overflow-y-hidden bg-transparent touch-pan-x overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                 >
                   {/* Drag Hint Overlay (Mobile – Bottom) */}
@@ -499,7 +493,7 @@ export default function MapsPage() {
                           title={activePin.label}
                           image={activePin.image}
                           amenities={activePin.amenities || []}
-                          path={activePin.path} // ✅
+                          path={activePin.path}
                           onClose={() => setActivePin(null)}
                         />
                       </div>

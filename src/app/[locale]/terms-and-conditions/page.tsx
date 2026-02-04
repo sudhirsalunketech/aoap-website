@@ -137,8 +137,6 @@ You agree that you will not bring or participate in any class action, class arbi
 ];
 
 export default function TermsAndConditionsPage() {
-  // const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
     <main className="relative w-full min-h-screen bg-white overflow-hidden font-poppins text-[var(--gray-333)]">
       <HeroHeaderV2

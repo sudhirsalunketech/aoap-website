@@ -42,12 +42,10 @@ export default function MapInfoCard({
           </button>
         </div>
 
-        {/* IMAGE */}
         <div className="relative w-full h-[140px] overflow-hidden rounded-[8px]">
           <Image src={image} alt={title} fill className="object-cover" />
         </div>
 
-        {/* CONTENT */}
         <div className="flex-1 overflow-y-auto pr-2 amenities-scroll">
           <p className="text-[11px] font-semibold text-[#6B7280] mb-2">
             AMENITIES
