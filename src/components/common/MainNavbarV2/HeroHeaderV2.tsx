@@ -73,8 +73,6 @@ export default function HeroHeaderV2({
           <div className="absolute inset-0 bg-black/30" />
         </div>
 
-        {/* ================= GREEN CONTENT CARD ================= */}
-        {/* <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[92%] max-w-[900px] -translate-x-1/2"> */}
         <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[100%] sm:w-[92%] max-w-[900px] -translate-x-1/2">
           {/* Top border */}
           <Image
@@ -87,7 +85,7 @@ export default function HeroHeaderV2({
 
           {/* Green card content */}
           <div
-            className="relative w-full bg-[#2E4A38]/100 px-6 py-10 text-center bg-cover bg-center bg-no-repeat"
+            className="relative flex w-full flex-col items-center justify-center bg-[var(--accent-green)] px-6 py-10 md:h-[200px] text-center bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: `url(/images/about-us-bg.png)` }}
           >
             {vectorText && (
@@ -97,7 +95,7 @@ export default function HeroHeaderV2({
                   alt="brush stroke"
                   width={330}
                   height={120}
-                  className="w-[260px] sm:w-[300px] md:w-[330px] object-contain"
+                  className="w-fit object-contain"
                 />
 
                 <span
@@ -109,7 +107,9 @@ export default function HeroHeaderV2({
             )}
 
             {heading && (
-              <p className="mb-4 mt-2 text-2xl text-white">{heading}</p>
+              <p className="mb-4 mt-2 text-2xl text-white left-label">
+                {heading}
+              </p>
             )}
 
             {description && (
