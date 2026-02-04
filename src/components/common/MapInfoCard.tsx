@@ -5,7 +5,7 @@ type Props = {
   title: string;
   image: string;
   amenities: string[];
-  slug: string;
+  path?: string;
   onClose: () => void;
 };
 
@@ -13,18 +13,26 @@ export default function MapInfoCard({
   title,
   image,
   amenities,
-  slug,
+  path,
   onClose,
 }: Props) {
   return (
     <div className="relative w-[320px] flex flex-col items-stretch">
-      {/* TOP GRUNGE BORDER */}
       <Image
         src="/images/maps-and-directions-images/white-pin-top.png"
         alt="map-pin"
         width={280}
         height={18}
-        className="block w-full pointer-events-none select-none z-99"
+        className="
+    absolute
+    -top-8
+    left-0
+    w-full
+    -translate-y-[2px]
+    pointer-events-none
+    select-none
+    z-20
+  "
       />
 
       {/* CARD BODY */}
@@ -64,22 +72,33 @@ export default function MapInfoCard({
           </ul>
         </div>
 
-        <Link
-          href={`/amenities/${slug}`}
-          className="inline-block mt-4 text-[13px] font-semibold text-[#2563EB] hover:underline"
-        >
-          View Details →
-        </Link>
+        {path && (
+          <Link
+            href={path}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2563EB] hover:underline"
+          >
+            View Details →
+          </Link>
+        )}
       </div>
 
-      {/* BOTTOM GRUNGE BORDER */}
       <Image
         src="/images/maps-and-directions-images/white-pin-bottom.png"
         alt="img"
         width={280}
         height={26}
-        className="block w-full pointer-events-none select-none"
+        className="
+    absolute
+    -bottom-2
+    left-0
+    w-full
+    translate-y-[12px]
+    pointer-events-none
+    select-none
+    z-20
+  "
       />
+
       <style jsx>{`
         /* Chrome / Edge / Safari */
         .amenities-scroll::-webkit-scrollbar {
