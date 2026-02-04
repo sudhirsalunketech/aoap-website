@@ -23,16 +23,7 @@ export default function MapInfoCard({
         alt="map-pin"
         width={280}
         height={18}
-        className="
-    absolute
-    -top-8
-    left-0
-    w-full
-    -translate-y-[2px]
-    pointer-events-none
-    select-none
-    z-20
-  "
+        className="absolute -top-8 left-0 w-full -translate-y-[2px] pointer-events-none  select-none z-20 "
       />
 
       {/* CARD BODY */}
@@ -87,16 +78,7 @@ export default function MapInfoCard({
         alt="img"
         width={280}
         height={26}
-        className="
-    absolute
-    -bottom-2
-    left-0
-    w-full
-    translate-y-[12px]
-    pointer-events-none
-    select-none
-    z-20
-  "
+        className="absolute -bottom-2 left-0 w-full translate-y-[12px] pointer-events-none select-none z-20"
       />
 
       <style jsx>{`
