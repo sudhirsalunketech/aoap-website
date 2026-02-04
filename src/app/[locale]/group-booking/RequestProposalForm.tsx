@@ -434,27 +434,29 @@ export default function RequestProposalSection() {
                   rules={schemaRule("privacyConsent")}
                   render={({ field }) => (
                     <div className="flex flex-col gap-1">
-                      <label className={styles.privacyLabel}>
+                      <label
+                        className={`${styles.privacyLabel} flex items-start gap-2`}
+                      >
                         <input
                           type="checkbox"
                           checked={field.value}
                           onChange={(e) => field.onChange(e.target.checked)}
-                          className={styles.checkbox}
+                          className={`${styles.checkbox} mt-1`} // Aligns checkbox with the first line of text
                         />
-                        <p className="flex gap-1 ">
-                          I have understood and agree to the
+                        <p className="text-sm leading-relaxed">
+                          I have understood and agree to the{" "}
                           <Link
                             className={styles.linkText}
                             href="/en/privacy-policy"
                           >
-                            {""} Privacy Policy{""}
-                          </Link>
-                          |
+                            Privacy Policy
+                          </Link>{" "}
+                          |{" "}
                           <Link
                             className={styles.linkText}
                             href="/en/terms-and-conditions"
                           >
-                            {""} Terms & Conditions {""}
+                            Terms & Conditions
                           </Link>
                         </p>
                       </label>

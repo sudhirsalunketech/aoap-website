@@ -201,6 +201,7 @@
   background-color: $accent-green;
   padding-inline: clamp(2em, 6vw, 16em);
   margin: 0 auto;
+  padding-bottom: 10px;
   min-height: 400px;
   overflow: visible;
 
@@ -239,17 +240,19 @@
   background-position: bottom center;
   background-size: 100% auto;
   pointer-events: none;
-  z-index: 2;
+  z-index: 10; // Increased to ensure it sits above hero content
 
   @media (max-width: 768px) {
-    top: -28px;
     height: 32px;
+    top: -20px; // Matches height to sit perfectly on top
+    margin-top: 0; // Remove the margin-top as it shifts the element down
+    background-size: 100% 100%;
   }
 }
 
 .itineraryBorderBottom {
   position: absolute;
-  bottom: -35px;
+  bottom: -25px;
   left: 0;
   right: 0;
   height: 58px;
@@ -262,8 +265,9 @@
   z-index: 2;
 
   @media (max-width: 768px) {
-    bottom: -26px;
     height: 32px;
+    bottom: -20px;
+    background-size: 100% 100%;
   }
 }
 

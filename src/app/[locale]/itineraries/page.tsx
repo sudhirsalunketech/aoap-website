@@ -120,7 +120,10 @@ function ItinerariesPageContent() {
           </div>
         </HeroHeaderSectionV2>
 
-        <section ref={itinerarySectionRef} className={styles.itinerarySection}>
+        <section
+          ref={itinerarySectionRef}
+          className={`${styles.itinerarySection} !mt-6`}
+        >
           <div className={styles.itineraryWaves} />
           <div className={styles.itineraryBorderTop} />
           <div className={`${styles.itineraryBorderBottom} !md:mt-[-1px]`} />
