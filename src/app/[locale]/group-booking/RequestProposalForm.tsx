@@ -473,7 +473,7 @@ export default function RequestProposalSection() {
                   type="submit"
                   text={
                     isSubmitting
-                      ? "\u2003 \u2003  Submitting..."
+                      ? "\u2003  Submitting..."
                       : "\u2003 \u2003  Submit"
                   }
                   isMobile={isMobile}

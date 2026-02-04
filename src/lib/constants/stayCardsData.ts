@@ -49,7 +49,7 @@ export const stayCards: StayCardData[] = [
         label: "Sleeper Sofa",
       },
       {
-        imagePath: "/images/svg/fridge.svg",
+        imagePath: "/images/svg/fridge-2.svg",
         imageAlt: "Full Fridge",
         label: "Full Fridge",
       },
