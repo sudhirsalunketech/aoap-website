@@ -197,12 +197,21 @@ export default function ExperienceDetailPage({ data }: Props) {
                     {data.additionalOpportunities?.map((op, i) => (
                       <div key={i} className={styles.infoCard}>
                         <div className={`${styles.imageContainer} !w-[80%]`}>
+                          {/* Marker Line Overlay */}
+                          <div className="absolute w-18 h-18 -top-11 -left-11">
+                            <Image
+                              src="/images/marker-lines.gif"
+                              alt="Marker Line"
+                              fill
+                              className="object-contain"
+                            />
+                          </div>
+                          {/* Base Image */}
                           <Image
                             src={op.image.src}
                             alt={op.title}
                             fill
                             className="object-cover"
-                            sizes=""
                           />
                         </div>
                         <h4 className={styles.cardTitle}>{op.title}</h4>
