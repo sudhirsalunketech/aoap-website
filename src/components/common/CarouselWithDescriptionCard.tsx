@@ -110,8 +110,6 @@ export const CarouselWithDescriptionCard: React.FC<
           <div
             ref={carouselRef}
             className="flex gap-2 overflow-hidden rounded-xl"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
           >
             {/* Duplicate images for infinite scrolling */}
             {[...images, ...images].map((src, index) => (
