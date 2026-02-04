@@ -1,0 +1,12 @@
+.termsFaq :global(button)::before,
+.termsFaq :global(button)::after {
+  content: none !important;
+  display: none !important;
+}
+
+.termsFaq :global(button span:first-child) {
+  display: none !important;
+}
+.termsFaq :global(img[src*="/icons/help.svg"]) {
+  display: none !important;
+}

@@ -3,6 +3,7 @@
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import styles from "./termsFaq.module.scss";
 
 const TERMS_SECTIONS = [
   {
@@ -43,13 +44,14 @@ You agree to make only legitimate reservations in good faith for use by yourself
 
   {
     title: "Warranty",
-    content: `TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR SITES AND AOAPARK INFORMATION ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER
-EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-
-INFRINGEMENT. WE MAKE NO WARRANTIES OR ANY GUARANTY OR ASSURANCE THAT OUR SITES AND/OR AOAP OPERATIONS LLC INFORMATION WILL BE
-AVAILABLE, ADEQUATE, ACCURATE, UNINTERRUPTED, COMPLETE OR ERROR FREE. WE ARE NEITHER RESPONSIBLE NOR LIABLE FOR ANY MALICIOUS OR
-UNAUTHORIZED CODE AND YOU ARE SOLELY RESPONSIBLE FOR ENSURING YOU HAVE APPROPRIATE SCANNING AND PROTECTIVE MECHANISMS FOR THE
-SECURITY OF YOUR DEVICES, PROGRAMS AND INFORMATION. BY USING ANY OF OUR SITES AND/OR AOAP OPERATIONS LLC INFORMATION, YOU ARE
-ASSUMING ALL RISK OF LOSS THAT MAY ARISE OR BE ASSOCIATED WITH THAT USE. `,
+    content: `to the maximum extent permitted by law, our sites and aoapark information are provided "as is" without warranty of any kind, either
+express or implied, including, but not limited to, the implied warranties of merchantability, fitness for a particular purpose, or non-
+infringement. we make no warranties or any guaranty or assurance that our sites and/or aoap operations llc information will be
+available, adequate, accurate, uninterrupted, complete or error free. we are neither responsible nor liable for any malicious or
+unauthorized code and you are solely responsible for ensuring you have appropriate scanning and protective mechanisms for the
+security of your devices, programs and information. by using any of our sites and/or aoap operations llc information, you are
+assuming all risk of loss that may arise or be associated with that use.
+ `,
   },
 
   {
@@ -135,8 +137,6 @@ You agree that you will not bring or participate in any class action, class arbi
 ];
 
 export default function TermsAndConditionsPage() {
-  // const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
     <main className="relative w-full min-h-screen bg-white overflow-hidden font-poppins text-[var(--gray-333)]">
       <HeroHeaderV2
@@ -182,9 +182,6 @@ export default function TermsAndConditionsPage() {
 
           <div className="w-full h-[1px] bg-[#F5A623] my-10"></div>
 
-          {/* <h3 className="text-left text-[14px] font-extrabold mb-4 text-black-700 ">
-            Use of Site
-          </h3> */}
           <h2 className="mx-auto w-fit text-center sm:mx-0 sm:w-auto sm:text-left text-lg font-sans md:text-xl mb-4 heading-legal text-[var(--gray-333)] leading-[1.3] md:leading-[1.15]">
             Use of Site
           </h2>
@@ -239,7 +236,9 @@ export default function TermsAndConditionsPage() {
         </div>
       </section>
 
-      <section className="relative bg-white py-10 sm:py-16 font-poppins">
+      <section
+        className={`relative bg-white py-10 sm:py-16 font-poppins ${styles.termsFaq}`}
+      >
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8">
           <AccordionFAQ
             items={TERMS_SECTIONS.map((section) => ({
