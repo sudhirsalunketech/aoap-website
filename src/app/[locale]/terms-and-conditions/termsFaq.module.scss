@@ -1,0 +1,14 @@
+/* Hide question mark icon/text only in Terms FAQ */
+.termsFaq :global(button)::before,
+.termsFaq :global(button)::after {
+  content: none !important;
+  display: none !important;
+}
+
+.termsFaq :global(button span:first-child) {
+  display: none !important;
+}
+/* Hide help/question icon only in Terms & Conditions FAQ */
+.termsFaq :global(img[src*="/icons/help.svg"]) {
+  display: none !important;
+}

@@ -164,8 +164,8 @@ const pins: Pin[] = [
   },
 
   {
-    label: "Orion’s Belt",
-    category: "Orion’s Belt",
+    label: "Orion's Belt",
+    category: "Orion's Belt",
     left: "53%",
     top: "64%",
     slug: "atv-utv-trails",
@@ -303,7 +303,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   "Pool Complex": "#2E86C1",
   "Cabin Area": "#F1C40F",
   "Figure 8 Course": "#000000",
-  "Orion’s Belt": "#000000",
+  "Orion's Belt": "#000000",
   "Boulder Alley": "#000000",
   "Drag Strip": "#000000",
   Pavilion: "#5B3FA3",
@@ -356,7 +356,7 @@ export default function MapsPage() {
       icon: "/images/maps-and-directions-images/race-track-icon.png",
     },
     {
-      label: "Orion’s Belt",
+      label: "Orion's Belt",
       icon: "/images/maps-and-directions-images/race-track-icon.png",
     },
     {
@@ -393,7 +393,7 @@ export default function MapsPage() {
         bgImage="/images/maps-and-directions-images/hero-bg.png"
         vectorText="Maps & Directions"
         heading="Navigate Your Adventure with Ease!"
-        description="Get a glimpse of everything our resort has to offer with our detailed map. Discover nearby attractions, dining spots, and key amenities to plan your perfect adventure. Whether you’re finding your way or picking the ideal spot to stay, we’ve got you covered!"
+        description="Get a glimpse of everything our resort has to offer with our detailed map. Discover nearby attractions, dining spots, and key amenities to plan your perfect adventure. Whether you're finding your way or picking the ideal spot to stay, we've got you covered!"
       />
 
       <section
@@ -415,20 +415,7 @@ export default function MapsPage() {
           <div className="relative flex flex-col lg:flex-row gap-6 bg-transparent">
             {/* LEFT FILTER PANEL */}
             {/* <div className="w-full lg:w-[260px] flex lg:block gap-3 lg:space-y-3  overflow-x-auto lg:overflow-visible whitespace-nowrappb-2"> */}
-            <div
-              className="
-    w-full lg:w-[260px]
-    flex lg:flex-col
-    gap-3
-    lg:space-y-3
-
-    lg:h-[700px]
-    lg:overflow-y-auto
-
-    lg:sticky lg:top-[120px]
-    pr-1
-  "
-            >
+            <div className="w-full lg:w-[260px] flex lg:flex-col gap-3 lg:space-y-3 lg:h-[700px] lg:overflow-y-auto lg:sticky lg:top-[120px] pr-1">
               <p className="hidden lg:block font-semibold text-sm text-[#111827] mb-3">
                 Filters
               </p>
@@ -458,13 +445,11 @@ export default function MapsPage() {
                         setActivePin(null);
                       }
                     }}
-                    className={`flex-shrink-0 lg:w-full flex items-center gap-2 px-3 py-[5px] rounded-[8px] text-xs border transition
-            ${
-              active
-                ? "bg-[#2D7FF9] border-[#2D7FF9] text-white shadow-sm"
-                : "bg-white border-[#E5E7EB] text-[#1F2937] hover:bg-[#F9FAFB]"
-            }
-          `}
+                    className={`flex-shrink-0 lg:w-full flex items-center gap-2 px-3 py-[5px] rounded-[8px] text-xs border transition ${
+                      active
+                        ? "bg-[#2D7FF9] border-[#2D7FF9] text-white shadow-sm"
+                        : "bg-white border-[#E5E7EB] text-[#1F2937] hover:bg-[#F9FAFB]"
+                    }`}
                   >
                     <span
                       className={`w-5 h-5 flex items-center justify-center rounded-[5px] ${
@@ -508,19 +493,7 @@ export default function MapsPage() {
                   )}
 
                   {activePin && (
-                    <div
-                      className="
-      absolute
-      top-[120px]
-      left-0
-      right-0
-      bottom-0
-      flex
-      items-start
-      justify-center
-      z-[40]
-    "
-                    >
+                    <div className="absolute top-[120px] left-0 right-0 bottom-0 flex items-start justify-center z-[40]">
                       <div className="pointer-events-auto">
                         <MapInfoCard
                           title={activePin.label}
@@ -605,9 +578,11 @@ export default function MapsPage() {
                                     setActivePin(pin);
                                     setActiveFilter(pin.category);
                                   }}
-                                  className={`mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition
-    ${activePin ? "opacity-0 pointer-events-none" : "opacity-100"}
-  `}
+                                  className={`mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition ${
+                                    activePin
+                                      ? "opacity-0 pointer-events-none"
+                                      : "opacity-100"
+                                  }`}
                                   style={{
                                     backgroundColor: color,
                                     boxShadow: `0 10px 25px ${color}55`,
@@ -634,7 +609,7 @@ export default function MapsPage() {
         <div className="flex justify-center w-full">
           <div className="w-[92%] max-w-[1100px] rounded-xl overflow-hidden border border-[#E7E6E2] shadow">
             <iframe
-              title="America’s Outdoor Adventure Park location map"
+              title="America's Outdoor Adventure Park location map"
               src="https://www.google.com/maps?ll=36.4393338,-94.8074205&z=15&output=embed"
               className="w-full h-[300px] sm:h-[380px] md:h-[480px] border-0"
               loading="lazy"
@@ -664,7 +639,7 @@ export default function MapsPage() {
             Frequently Asked Questions
           </h2>
           <p className="text-[14px] text-[#6B7280] mt-1">
-            We’ve got all your answers
+            We&apos;ve got all your answers
           </p>
         </div>
 
