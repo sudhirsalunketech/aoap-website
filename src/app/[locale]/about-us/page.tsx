@@ -2,8 +2,8 @@
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import Image from "next/image";
 import { Syne } from "next/font/google";
+import Image from "next/image";
 import React from "react";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 import styles from "./about.module.scss";
@@ -38,7 +38,7 @@ export default function AOAPHero() {
         />
         <div className="absolute inset-0 bg-black/10 z-[1]" />
         <div
-          className="absolute top-0 left-0 w-full h-[458px] sm:h-[350px] bg-no-repeat bg-center z-[2]"
+          className="absolute top-0 left-0 w-full h-[550px] sm:h-[350px] bg-no-repeat bg-center z-[2]"
           style={{
             backgroundImage:
               "url('/images/contactus-page-images/clouds-background.png')",
@@ -47,12 +47,12 @@ export default function AOAPHero() {
         />
         <div className="hidden sm:block absolute inset-x-0 z-[10] text-center px-12 pt-16">
           {/* <h1
-            className={`${syne.className} font-extrabold text-[96px] leading-[1] text-[#494745] whitespace-nowrap`}
-          >
-            This is <span>AO</span>
-            <span className="text-[#F5A623]">A</span>
-            <span>P</span>
-          </h1> */}
+              className={`${syne.className} font-extrabold text-[96px] leading-[1] text-[#494745] whitespace-nowrap`}
+            >
+              This is <span>AO</span>
+              <span className="text-[#F5A623]">A</span>
+              <span>P</span>
+            </h1> */}
 
           <h1
             className={`${syne.className} font-extrabold text-[96px] leading-[1] whitespace-nowrap ${styles.primaryText}`}
@@ -68,35 +68,27 @@ export default function AOAPHero() {
             </p>
           </div>
         </div>
+
         {/* Mobile Text */}
-        <div className="absolute left-0 right-0 z-[10] px-6 text-center sm:hidden pt-16">
+        <div className="absolute items-center justify-center z-[10] px-6 text-center sm:hidden -top-5">
           <h1
-            className={`${syne.className} font-extrabold text-[#494745] leading-tight`}
+            className={`${syne.className} font-extrabold text-[76px] text-[#494745] leading-tight`}
           >
-            <span className="text-[64px] block">This is</span>
-            <span className="text-[80px] block">
-              <span className="whitespace-nowrap inline-block">
-                <span>AO</span>
-                <span className="text-[#F5A623]">A</span>
-                <span>P</span>
-              </span>
+            <span>This is</span>
+            <span className="whitespace-nowrap inline-block">
+              <span>AO</span>
+              <span className="text-[#F5A623]">A</span>
+              <span>P</span>
             </span>
           </h1>
-
-          <div className="mt-8 px-2">
-            {/* <p className="text-base font-medium tracking-wide text-[#494745] leading-relaxed"> */}
-            <p
-              className={`text-base font-medium tracking-wide leading-relaxed ${styles.primaryText}`}
-            >
-              Race Tracks, Endless
-              <br />
+          <div className="relative flex justify-center">
+            <p className="text-3xl font-light tracking-wide">
+              Race Tracks, Endless <br />
               Trails, And Tons of Fun
             </p>
           </div>
         </div>
 
-        {/* Mobile spacer to prevent overlap with cards below */}
-        <div className="block sm:hidden h-[280px]"></div>
         {/* ======================= DESKTOP CARDS ======================= */}
         <div className="hidden sm:block">
           {/* ======================= DESKTOP SLATE CARD ======================= */}
@@ -187,55 +179,96 @@ export default function AOAPHero() {
             />
           </div>
         </div>
-        {/* ======================= MOBILE CARDS &ndash; IMAGE BORDER STYLE ======================= */}
-        {/* Mobile View - Same code but in 2-column grid */}
 
-        {/* ======================= MOBILE SLATE CARD ======================= */}
-        <div className="block sm:hidden px-4 mb-8 relative z-[5]">
+        {/* ======================= MOBILE CARDS ======================= */}
+        {/* Mobile View - Same code but in 2-column grid */}
+        <div className="block sm:hidden px-3 relative z-[5] pt-[280px]">
           <div className="grid grid-cols-2 gap-3">
-            <div
-              className="relative w-full px-3 py-4 text-white rounded-md overflow-hidden"
-              style={{
-                backgroundImage: "url('/images/about-us-icons/slate-bg.png')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-              }}
-            >
-              <h3 className="text-xs font-semibold mb-2">
-                More than a Park, it&apos;s a Lifestyle.
-              </h3>
-              {/* <p className="text-[10px] leading-relaxed"> */}
-              <p className={styles.mobileCardText}>
-                AOAP is built for those who seek thrill, leisure, and
-                connection. Whether it&apos;s conquering a muddy trail, roasting
-                marshmallows by the fire, or celebrating with friends, every
-                visit writes a new story. Adventure is in our DNA—and we&apos;re
-                here to share it with you.
-              </p>
+            {/* Card 1 - Lifestyle */}
+            <div className="relative z-20 w-full text-white shadow-2xl overflow-visible">
+              {/* TOP BORDER (NORMAL FLOW) */}
+              <Image
+                src="/images/about-us-icons/vector-top.png"
+                alt="top-border"
+                width={300}
+                height={32}
+                className="block w-full object-cover -mb-1"
+                priority
+              />
+
+              {/* BODY */}
+              <div className="relative w-full h-[310px] px-3 py-4 bg-[#494745]">
+                {/* SVG TEXTURE */}
+                <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
+
+                <div className="relative z-10">
+                  <h3 className="text-sm sm:text-lg font-semibold p-4">
+                    More than a Park, it&apos;s a Lifestyle.
+                  </h3>
+                  <p className="text-xs leading-[1.6] sm:text-sm sm:leading-[1.8] font-regular px-4">
+                    AOAP is built for those who seek thrill, leisure, and
+                    connection. Whether it&apos;s conquering muddy trails,
+                    roasting marshmallows by the fire, or celebrating with
+                    friends, every visit writes a new story. Adventure is in our
+                    DNA — and we&apos;re here to share it with you.
+                  </p>
+                </div>
+              </div>
+
+              {/* BOTTOM BORDER */}
+              <Image
+                src="/images/about-us-icons/vector-bottom.png"
+                alt="bottom-border"
+                width={320}
+                height={32}
+                className="block w-full object-cover -mt-1"
+                priority
+              />
             </div>
 
-            <div
-              className="relative w-full px-3 py-4 text-white rounded-md overflow-hidden"
-              style={{
-                backgroundImage: "url('/images/about-us-icons/slate-bg.png')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-              }}
-            >
-              <h3 className="text-xs font-semibold mb-2">Our Mission</h3>
-              {/* <p className="text-[10px] leading-relaxed"> */}
-              <p className={styles.mobileCardText}>
-                To create the ultimate outdoor adventure experience where fun,
-                relaxation, and exploration come together. We&apos;re dedicated
-                to providing top-quality activities, unmatched hospitality, and
-                a place where every guest feels at home in nature.
-              </p>
+            {/* Card 2 - Mission */}
+            <div className="relative z-20 w-full h-[310px] text-white shadow-2xl overflow-visible">
+              {/* TOP BORDER (NORMAL FLOW) */}
+              <Image
+                src="/images/about-us-icons/vector-top.png"
+                alt="top-border"
+                width={320}
+                height={32}
+                className="block w-full object-cover -mb-1"
+                priority
+              />
+
+              {/* BODY */}
+              <div className="relative w-full h-[250px] px-3 py-8 bg-[#494745]">
+                {/* SVG TEXTURE */}
+                <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
+
+                <div className="relative z-10">
+                  <h3 className="text-sm sm:text-lg font-semibold px-3">
+                    Our Mission
+                  </h3>
+                  <p className="text-xs leading-[1.6] sm:text-sm sm:leading-[1.8] mt-4 px-3">
+                    To create the ultimate outdoor adventure experience where
+                    fun, relaxation, and exploration come together. We&apos;re
+                    dedicated to providing top-quality activities, unmatched
+                    hospitality, and a place where every guest feels at home in
+                    nature.
+                  </p>
+                </div>
+              </div>
+
+              {/* BOTTOM BORDER */}
+              <Image
+                src="/images/about-us-icons/vector-bottom.png"
+                alt="bottom-border"
+                width={320}
+                height={32}
+                className="block w-full object-cover -mt-1"
+                priority
+              />
             </div>
           </div>
         </div>
-
         {/* ======================= FEATURES GRID (Mobile) ======================= */}
         <div className="absolute bottom-[-35px] left-0 w-full z-30">
           <div className="w-full bg-gradient-to-t from-black/90 via-black/65 to-transparent pt-24 pb-16">
@@ -321,9 +354,6 @@ export default function AOAPHero() {
           </div>
         </div>
       </section>
-
-      {/* Mobile spacer for features grid */}
-      <div className="block sm:hidden h-[200px]"></div>
 
       <div className="hidden sm:block mx-auto mt-32 max-w-[1100px] rounded-[28px] overflow-hidden">
         {/* TOP BORDER */}
@@ -413,85 +443,92 @@ export default function AOAPHero() {
       </div>
 
       {/* ======================= MOBILE PROMO CARD (IMAGE MATCH) ======================= */}
-      <div className="relative sm:hidden w-[395px] h-[666px] item-center justify-center mt-12 px-4">
-        {/* TOP BORDER */}
-        <Image
-          src="/images/about-us-icons/top-green-grunge.png"
-          alt=""
-          width={500}
-          height={32}
-          className="w-full object-contain -mb-[1px]"
-        />
-        <div className="overflow-hidden bg-[#2D4937] text-white shadow-[0_2.25px_7.88px_rgba(0,0,0,0.25)]">
-          {/* IMAGE */}
-          <div className="px-4 pt-4">
+
+      <div className="relative sm:hidden mt-14 flex justify-center">
+        <div className="w-full max-w-[395px] h-[666px]">
+          <div className="relative sm:hidden px-4 ">
+            {/* TOP BORDER */}
             <Image
-              src="/images/about-us-icons/room.png"
-              alt="Cabin Room"
-              width={225}
-              height={40}
-              className="w-full rounded-[20px] object-cover"
-              priority
+              src="/images/about-us-icons/top-green-grunge.png"
+              alt=""
+              width={500}
+              height={32}
+              className="w-full object-contain -mb-[1px]"
+            />
+            <div className="overflow-hidden bg-[#2D4937] text-white shadow-[0_2.25px_7.88px_rgba(0,0,0,0.25)]">
+              {/* IMAGE */}
+              <div className="px-4 pt-4">
+                <Image
+                  src="/images/about-us-icons/room-2.png"
+                  alt="Cabin Room"
+                  width={225}
+                  height={40}
+                  className="w-full rounded-[20px] object-cover"
+                  priority
+                />
+              </div>
+
+              {/* SVG TEXTURE */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundImage: "url('/images/svg/itineraries/lines.svg')",
+                  backgroundRepeat: "repeat",
+                }}
+              />
+
+              {/* CONTENT */}
+              <div className="px-6 py-6">
+                <h2 className="text-2xl font-semibold leading-[28px]">
+                  Visit Us & Join The Adventure!
+                </h2>
+
+                <p className="mb-4 mt-4 text-base uppercase tracking-[0.25em] text-white/80">
+                  Get Flat
+                </p>
+
+                <div className="flex flex-wrap items-end gap-2 mb-1">
+                  <span className="text-9xl font-bold leading-none">10</span>
+
+                  <span className="mb-12 text-base font-semibold uppercase">
+                    %OFF*
+                    <p className="w-full mt-2 gap-3 text-base font-medium text-white/90">
+                      on Cabin Stays
+                    </p>
+                  </span>
+                </div>
+
+                <p className="mb-6 text-sm leading-[1.6] text-white/85">
+                  Save 10% on all Cabin Stays &ndash; Book online before Sept
+                  30th.
+                  <br />
+                  <br />
+                  We can&apos;t wait to welcome you to an adventure like no
+                  other. Whether it&apos;s your first visit or your tenth,
+                  there&apos;s always something new to discover.
+                </p>
+
+                <div className="flex justify-center">
+                  <CTAButtonV2
+                    text={"Book My Experience"}
+                    hoverAnimation={smokeAnimation}
+                    showAnimation
+                  />
+                </div>
+              </div>
+            </div>
+            {/* BOTTOM BORDER */}
+            <Image
+              src="/images/about-us-icons/bottom-green-grunge.png"
+              alt=""
+              width={500}
+              height={32}
+              className="w-full object-contain -mt-[3px]"
             />
           </div>
-
-          {/* SVG TEXTURE */}
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: "url('/images/svg/itineraries/lines.svg')",
-              backgroundRepeat: "repeat",
-            }}
-          />
-
-          {/* CONTENT */}
-          <div className="px-6 py-6">
-            <h2 className="text-2xl font-semibold leading-[28px]">
-              Visit Us & Join The Adventure!
-            </h2>
-
-            <p className="mb-4 mt-4 text-base uppercase tracking-[0.25em] text-white/80">
-              Get Flat
-            </p>
-
-            <div className="flex flex-wrap items-end gap-2 mb-1">
-              <span className="text-9xl font-bold leading-none">10</span>
-
-              <span className="mb-12 text-base font-semibold uppercase">
-                %OFF*
-                <p className="w-full mt-2 gap-3 text-base font-medium text-white/90">
-                  on Cabin Stays
-                </p>
-              </span>
-            </div>
-
-            <p className="mb-6 text-sm leading-[1.6] text-white/85">
-              Save 10% on all Cabin Stays &ndash; Book online before Sept 30th.
-              <br />
-              <br />
-              We can&apos;t wait to welcome you to an adventure like no other.
-              Whether it&apos;s your first visit or your tenth, there&apos;s
-              always something new to discover.
-            </p>
-
-            <div className="flex justify-center">
-              <CTAButtonV2
-                text={"Book My Experience"}
-                hoverAnimation={smokeAnimation}
-                showAnimation
-              />
-            </div>
-          </div>
         </div>
-        {/* BOTTOM BORDER */}
-        <Image
-          src="/images/about-us-icons/bottom-green-grunge.png"
-          alt=""
-          width={500}
-          height={32}
-          className="w-full object-contain -mt-[3px]"
-        />
       </div>
+
       <div className="block sm:hidden mt-12"></div>
       <ScenicFooterBlock />
     </>
