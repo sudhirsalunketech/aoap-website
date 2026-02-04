@@ -162,7 +162,7 @@ const Page = () => {
           title="Pets"
           items={[
             {
-              subtitle: "Note",
+              subtitle: "Note :",
               points: [
                 "We do want to designate SOME cabins as pet friendly. We can discuss this at a later date as this  will require an additional pet deposit and pet agreement, cabins have no carpet, etc. No nightly pet “fee.”",
               ],
