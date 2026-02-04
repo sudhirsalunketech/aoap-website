@@ -133,7 +133,7 @@ export const ITINERARY_DATA: Record<
           header: "ARRIVAL",
           times: [
             "8:00am-10:00am",
-            "11-2",
+            "11:00AM-2:00PM",
             "2:00pm-4:00pm",
             "6:00pm-9:00pm",
             "7:00pm-10:00pm",
@@ -171,7 +171,7 @@ export const ITINERARY_DATA: Record<
             "2:00pm-4:00pm",
             "6:00pm-9:00pm",
             "7:00pm-10:00pm",
-            "7–10",
+            "7:00AM–10:00PM",
           ],
           descriptions: [
             { text: "Breakfast in the lodge (Grab lunch on your way out)" },
@@ -200,7 +200,7 @@ export const ITINERARY_DATA: Record<
           header: "SKILLS CHALLENGE",
           times: [
             "8:00am-10:00am",
-            "11–2",
+            "11:00AM–2:00PM",
             "3:00pm-5:00pm",
             "6:00pm-9:00pm",
             "7:00pm-10:00pm",
@@ -293,9 +293,9 @@ export const ITINERARY_DATA: Record<
           times: [
             "8:00am-10:00am",
             "11:00am-2:00pm",
-            "2-5",
+            "2:00Pm-5:00AM",
             "6:00pm-9:00pm",
-            "7–10",
+            "7:AM–10:00PM",
           ],
           descriptions: [
             { text: "Breakfast (grab your lunch on the way out)" },
@@ -351,9 +351,9 @@ export const ITINERARY_DATA: Record<
           times: [
             "8:00am-10:00am",
             "11:00am-2:00pm",
-            "2-5",
+            "2:00AM-5:00PM",
             "6:00pm-9:00pm",
-            "7–10",
+            "7:00AM–10:00PM",
           ],
           descriptions: [
             { text: "Breakfast (grab lunch on your way out)" },
@@ -414,7 +414,7 @@ export const ITINERARY_DATA: Record<
           times: [
             "8:00am-10:00am",
             "11:00am-2:00pm",
-            "2-5",
+            "2:00AM-5:00PM",
             "6:00pm-9:00pm",
             "7:00pm-10:00pm",
           ],
@@ -501,7 +501,13 @@ export const ITINERARY_DATA: Record<
         {
           num: "1",
           header: "ARRIVAL DAY",
-          times: ["3:00 PM", "3:30", "4:00 PM", "6–9 PM", "7–10 PM"],
+          times: [
+            "3:00 PM",
+            "3:30",
+            "4:00 PM",
+            "6:00AM–9:00PM PM",
+            "7:00AM–10:00 PM",
+          ],
           descriptions: [
             { text: "Cabin Assigned: Trackside A2" },
             { text: "Arrival & Cabin Check-In" },
@@ -515,12 +521,12 @@ export const ITINERARY_DATA: Record<
           num: "2",
           header: "TWO-CHOICE ACTIVITY DAY",
           times: [
-            "8–10AM",
+            "8:00AM–10AM",
             "10:30 AM",
-            "11–2 PM",
-            "3–5 PM",
-            "6–9 PM",
-            "7–10 PM",
+            "11:00AM–2:00PM PM",
+            "3:00AM–5:00PM PM",
+            "6:00AM–9:00PM PM",
+            "7:00AM–1:00PM0 PM",
           ],
           descriptions: [
             { text: "Breakfast + Grab Lunch (Pre packaged lunch)" },
@@ -537,7 +543,7 @@ export const ITINERARY_DATA: Record<
         {
           num: "3",
           header: "DEPARTURE",
-          times: ["8–11 AM", "11-2pm"],
+          times: ["8AM–11 AM", "11-2pm"],
           descriptions: [
             { text: "Breakfast" },
             { text: "Morning Activities:", list: ["RC Cars", "Go Karts"] },
@@ -552,7 +558,7 @@ export const ITINERARY_DATA: Record<
         {
           num: "1",
           header: "ARRIVAL + RELAX",
-          times: ["3 PM", "3:30", "4 PM", "6–9 PM", "7–10 PM"],
+          times: ["3 PM", "3:30", "4 PM", "6PM –9 PM", "7PM –10 PM"],
           descriptions: [
             { text: "Cabin Assigned: Family Cabin" },
             { text: "Check-In" },
