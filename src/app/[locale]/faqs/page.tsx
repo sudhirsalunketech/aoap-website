@@ -10,6 +10,7 @@ import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import { useEffect, useRef, useState, useMemo } from "react";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { FAQCategory } from "@/lib/constants/faq-data";
+import Image from "next/image";
 
 export default function FAQPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -131,7 +132,7 @@ export default function FAQPage() {
             <div className="hidden md:block md:sticky md:top-24 md:self-start">
               <FaqSearch value={searchQuery} onChange={setSearchQuery} />
               <FaqSidebar
-                categories={filteredCategories}
+                categories={faqCategories}
                 onNavigate={handleNavigate}
                 activeId={activeSection}
               />
@@ -147,13 +148,27 @@ export default function FAQPage() {
               {/* FAQ LIST */}
               <div className="mt-6 md:mt-0 space-y-10 pr-0 md:pr-4">
                 {filteredCategories.length === 0 ? (
-                  <div className="text-center py-12">
-                    <p className="text-gray-600 text-lg">
-                      No FAQs found matching &quot;{searchQuery}&quot;
-                    </p>
-                    <p className="text-gray-500 text-sm mt-2">
-                      Try searching with different keywords
-                    </p>
+                  <div className="flex flex-col justify-center items-center py-12">
+                    <div className="relative w-full h-auto mb-4 flex justify-center">
+                      <Image
+                        src="/images/faq/no-result-found.svg"
+                        alt="No results found"
+                        width={400}
+                        height={300}
+                        className="w-[155px] h-auto"
+                      />
+                    </div>
+                    <div className="w-full max-w-[400px] text-center">
+                      <p className="text-gray-600 text-lg">
+                        No FAQs found matching{" "}
+                        <span className="font-bold">
+                          &quot;{searchQuery}&quot;
+                        </span>
+                      </p>
+                      <p className="text-gray-500 text-sm mt-2">
+                        Try searching with different keywords
+                      </p>
+                    </div>
                   </div>
                 ) : (
                   filteredCategories.map((cat) => (
