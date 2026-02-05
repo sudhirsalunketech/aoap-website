@@ -17,17 +17,17 @@ export default function MapInfoCard({
   onClose,
 }: Props) {
   return (
-    <div className="relative w-[320px] flex flex-col items-stretch">
+    <div className="relative w-[260px] sm:w-[320px] flex flex-col items-stretch">
       <Image
         src="/images/maps-and-directions-images/white-pin-top.png"
         alt="map-pin"
         width={280}
         height={18}
-        className="absolute -top-8 left-0 w-full -translate-y-[2px] pointer-events-none  select-none z-20 "
+        className="absolute -top-[26px] sm:-top-8 left-0 w-full translate-y-0 sm:-translate-y-[2px] pointer-events-none select-none z-20"
       />
 
       {/* CARD BODY */}
-      <div className="relative px-4 pt-4 pb-4 bg-white flex flex-col gap-3 h-[397px]">
+      <div className="relative px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 bg-white flex flex-col gap-2 sm:gap-3 h-[320px] sm:h-[397px]">
         {/* HEADER */}
         <div className="flex items-center justify-between">
           <h3 className="text-[15px] font-semibold text-[#1F2937]">{title}</h3>
@@ -42,7 +42,7 @@ export default function MapInfoCard({
           </button>
         </div>
 
-        <div className="relative w-full h-[140px] overflow-hidden rounded-[8px]">
+        <div className="relative w-full h-[100px] sm:h-[140px] overflow-hidden rounded-[8px]">
           <Image src={image} alt={title} fill className="object-cover" />
         </div>
 
@@ -76,7 +76,7 @@ export default function MapInfoCard({
         alt="img"
         width={280}
         height={26}
-        className="absolute -bottom-2 left-0 w-full translate-y-[12px] pointer-events-none select-none z-20"
+        className="absolute -bottom-[18px] sm:-bottom-2 left-0 w-full translate-y-0 sm:translate-y-[12px] pointer-events-none select-none z-20"
       />
 
       <style jsx>{`

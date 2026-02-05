@@ -63,7 +63,6 @@ const pins: Pin[] = [
       "Spectator Viewing Area",
     ],
   },
-
   {
     label: "Trails",
     category: "Trails",
@@ -79,7 +78,6 @@ const pins: Pin[] = [
       "Scenic Nature Views",
     ],
   },
-
   {
     label: "RC Track",
     category: "RC Track",
@@ -95,7 +93,6 @@ const pins: Pin[] = [
       "Event Hosting Area",
     ],
   },
-
   {
     label: "Short Course",
     category: "Short Course",
@@ -111,7 +108,6 @@ const pins: Pin[] = [
       "Spectator Zones",
     ],
   },
-
   {
     label: "Pool Complex",
     category: "Pool Complex",
@@ -127,7 +123,6 @@ const pins: Pin[] = [
       "Lazy River Access",
     ],
   },
-
   {
     label: "Cabin Area",
     category: "Cabin Area",
@@ -142,7 +137,6 @@ const pins: Pin[] = [
       "Peaceful Nature Stay",
     ],
   },
-
   {
     label: "Figure 8 Course",
     category: "Figure 8 Course",
@@ -158,7 +152,6 @@ const pins: Pin[] = [
       "Safety Marshals",
     ],
   },
-
   {
     label: "Orion's Belt",
     category: "Orion's Belt",
@@ -174,7 +167,6 @@ const pins: Pin[] = [
       "Event Ready Course",
     ],
   },
-
   {
     label: "Boulder Alley",
     category: "Boulder Alley",
@@ -190,7 +182,6 @@ const pins: Pin[] = [
       "Photography Spots",
     ],
   },
-
   {
     label: "Drag Strip",
     category: "Drag Strip",
@@ -206,7 +197,6 @@ const pins: Pin[] = [
       "Event Racing Days",
     ],
   },
-
   {
     label: "Pavilion",
     category: "Pavilion",
@@ -222,7 +212,6 @@ const pins: Pin[] = [
       "Celebration Friendly Space",
     ],
   },
-
   {
     label: "The Lodge",
     category: "The Lodge",
@@ -238,7 +227,6 @@ const pins: Pin[] = [
       "Central Park Access",
     ],
   },
-
   {
     label: "The Lake House",
     category: "The Lake House",
@@ -254,7 +242,6 @@ const pins: Pin[] = [
       "Relaxation Area",
     ],
   },
-
   {
     label: "Entrance",
     category: "Entrance",
@@ -311,6 +298,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 export default function MapsPage() {
   const [activePin, setActivePin] = useState<Pin | null>(null);
   const [activeFilter, setActiveFilter] = useState<string>("All");
+  const [scrollLeft, setScrollLeft] = useState(0);
   const accordionFaqItems = FAQS.map((faq) => ({
     question: faq.q,
     answer: faq.a,
@@ -393,7 +381,7 @@ export default function MapsPage() {
       />
 
       <section
-        className="relative w-full pt-[100px] md:pt-[120px] pb-[50px] -mt-[120px] overflow-hidden px-6 md:px-10 lg:px-16"
+        className="relative w-full pt-[60px] sm:pt-[100px] md:pt-[120px] pb-[30px] sm:pb-[50px] -mt-[80px] sm:-mt-[120px] overflow-hidden px-4 sm:px-6 md:px-10 lg:px-16"
         style={{
           backgroundImage:
             "url('/images/maps-and-directions-images/main-bg.png')",
@@ -404,14 +392,13 @@ export default function MapsPage() {
       >
         <div className="relative max-w-[1300px] mx-auto sm:px-4 md:px-6">
           {/* Title */}
-          <h2 className="text-center text-3xl md:text-4xl font-semibold text-[#2A2A2A] mb-10">
+          <h2 className="text-center text-2xl sm:text-3xl md:text-4xl font-semibold text-[#2A2A2A] mb-4 sm:mb-10">
             Explore the Park, One Path at a Time
           </h2>
 
-          <div className="relative flex flex-col lg:flex-row gap-6 bg-transparent">
+          <div className="relative flex flex-col lg:flex-row gap-3 sm:gap-6 bg-transparent">
             {/* LEFT FILTER PANEL */}
-            {/* <div className="w-full lg:w-[260px] flex lg:block gap-3 lg:space-y-3  overflow-x-auto lg:overflow-visible whitespace-nowrappb-2"> */}
-            <div className="w-full lg:w-[260px] flex lg:flex-col gap-3 lg:space-y-3 lg:h-[700px] lg:overflow-y-auto lg:sticky lg:top-[120px] pr-1">
+            <div className="w-full lg:w-[260px] flex lg:flex-col gap-3 lg:space-y-3 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0 lg:h-[700px] lg:overflow-y-auto lg:sticky lg:top-[120px] pr-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               <p className="hidden lg:block font-semibold text-sm text-[#111827] mb-3">
                 Filters
               </p>
@@ -435,6 +422,9 @@ export default function MapsPage() {
                       );
 
                       if (matchedPin) {
+                        if (mapRef.current) {
+                          setScrollLeft(mapRef.current.scrollLeft);
+                        }
                         setActivePin(matchedPin);
                       } else {
                         setActivePin(null);
@@ -461,13 +451,20 @@ export default function MapsPage() {
 
             {/* MAP AREA */}
             <div className="relative flex-1 -mx-4 sm:mx-0">
-              <div className="relative flex-1 overflow-visible ">
+              <div className="relative flex-1 overflow-visible">
                 <div
                   ref={mapRef}
                   onTouchStart={() => setShowDragHint(false)}
                   onMouseDown={() => setShowDragHint(false)}
-                  onScroll={() => setShowDragHint(false)}
-                  className="relative w-full h-[700px] overflow-x-auto overflow-y-hidden bg-transparent touch-pan-x overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                  onScroll={(e) => {
+                    setShowDragHint(false);
+                    setScrollLeft(e.currentTarget.scrollLeft);
+                  }}
+                  className={`relative w-full h-[700px] overflow-y-hidden bg-transparent overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${
+                    activePin
+                      ? "overflow-x-hidden touch-none sm:overflow-x-auto sm:touch-pan-x"
+                      : "overflow-x-auto touch-pan-x"
+                  }`}
                 >
                   {/* Drag Hint Overlay (Mobile – Bottom) */}
                   {showDragHint && (
@@ -486,8 +483,9 @@ export default function MapsPage() {
                     </div>
                   )}
 
+                  {/* Desktop: MapInfoCard overlay */}
                   {activePin && (
-                    <div className="absolute top-[120px] left-0 right-0 bottom-0 flex items-start justify-center z-[40]">
+                    <div className="hidden sm:flex absolute top-[120px] left-0 right-0 bottom-0 items-start justify-center z-[40]">
                       <div className="pointer-events-auto">
                         <MapInfoCard
                           title={activePin.label}
@@ -509,7 +507,7 @@ export default function MapsPage() {
                   />
 
                   {/* Background Map */}
-                  <div className="relative w-full max-w-[1100px] mx-auto h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
+                  <div className="relative w-[1400px] sm:w-[1200px] lg:w-full lg:max-w-[1100px] lg:mx-auto h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
                     <Image
                       src="/images/maps-and-directions-images/final-map.png"
                       alt="AOAP Resort Map"
@@ -517,6 +515,27 @@ export default function MapsPage() {
                       className="object-cover"
                       priority
                     />
+
+                    {/* Mobile: MapInfoCard positioned in visible viewport */}
+                    {activePin && (
+                      <div
+                        className="sm:hidden absolute top-0 bottom-0 flex items-center justify-center z-[40] pointer-events-none"
+                        style={{
+                          left: scrollLeft,
+                          width: "100vw",
+                        }}
+                      >
+                        <div className="pointer-events-auto">
+                          <MapInfoCard
+                            title={activePin.label}
+                            image={activePin.image}
+                            amenities={activePin.amenities || []}
+                            path={activePin.path}
+                            onClose={() => setActivePin(null)}
+                          />
+                        </div>
+                      </div>
+                    )}
 
                     <Image
                       src="/images/maps-and-directions-images/top-map-border.png"
@@ -569,6 +588,9 @@ export default function MapsPage() {
 
                                 <div
                                   onClick={() => {
+                                    if (mapRef.current) {
+                                      setScrollLeft(mapRef.current.scrollLeft);
+                                    }
                                     setActivePin(pin);
                                     setActiveFilter(pin.category);
                                   }}
@@ -595,8 +617,11 @@ export default function MapsPage() {
           </div>
         </div>
       </section>
-      <section id="map" className="mt-[90px] mb-[40px] text-center">
-        <h2 className="text-2xl md:text-3xl font-semibold text-[#2d403d] mb-[28px]">
+      <section
+        id="map"
+        className="mt-[40px] sm:mt-[90px] mb-[24px] sm:mb-[40px] text-center"
+      >
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#2d403d] mb-[16px] sm:mb-[28px]">
           Find Us on the Map – Your Adventure Awaits!
         </h2>
 
@@ -627,9 +652,12 @@ export default function MapsPage() {
           </div>
         </div>
       </section>
-      <section id="faq" className="max-w-[1140px] mx-auto mt-[120px] px-6">
-        <div className="text-center mb-[48px]">
-          <h2 className="text-[36px] font-semibold text-[#2A2A2A]">
+      <section
+        id="faq"
+        className="max-w-[1140px] mx-auto mt-[50px] sm:mt-[120px] px-4 sm:px-6"
+      >
+        <div className="text-center mb-[24px] sm:mb-[48px]">
+          <h2 className="text-[24px] sm:text-[36px] font-semibold text-[#2A2A2A]">
             Frequently Asked Questions
           </h2>
           <p className="text-[14px] text-[#6B7280] mt-1">

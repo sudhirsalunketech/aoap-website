@@ -15,7 +15,6 @@ OPERATIONS LLC shall not be liable for any use or disclosure of any Feedback. AO
 (including without limitation intellectual property rights and moral rights) and shall be entitled to use of the Feedback without restriction for any
 purpose whatsoever, commercial or otherwise, without compensation to you.`,
   },
-
   {
     title: "Trademarks",
     content: `Our sites may contain or reference trademarks, patents, copyrighted materials, trade secrets, technologies, products, processes or other proprietary
@@ -44,7 +43,7 @@ You agree to make only legitimate reservations in good faith for use by yourself
 
   {
     title: "Warranty",
-    content: `to the maximum extent permitted by law, our sites and aoapark information are provided "as is" without warranty of any kind, either
+    content: `To the maximum extent permitted by law, our sites and aoapark information are provided "as is" without warranty of any kind, either
 express or implied, including, but not limited to, the implied warranties of merchantability, fitness for a particular purpose, or non-
 infringement. we make no warranties or any guaranty or assurance that our sites and/or aoap operations llc information will be
 available, adequate, accurate, uninterrupted, complete or error free. we are neither responsible nor liable for any malicious or
@@ -146,7 +145,7 @@ export default function TermsAndConditionsPage() {
 
       {/* <section className="mt-9 text-[13px] sm:text-[15px] leading-[28px] text-justify sm:text-left font-poppins"> */}
       <section className="mt-0 text-[13px] sm:text-[15px] leading-[28px] text-justify sm:text-left font-poppins">
-        <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 sm:text-center ">
+        <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 sm:text-center">
           <h2 className="w-full text-center text-[26px] sm:text-[34px] font-bold mb-5 text-[var(--gray-333)]">
             Terms & Conditions
           </h2>
@@ -208,10 +207,10 @@ export default function TermsAndConditionsPage() {
             AOAP OPERATIONS LLC. You agree not to pretend to be any other person
             or a representative of any entity, whether actual or fictitious,
             including an employee or agent of AOAP OPERATIONS LLC or any third
-            party that provides services related to the sites. &quot;
+            party that provides services related to the sites.
           </p>
           <p className="text-[10.5px] sm:text-[15px] text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
-            Chat Area&quot; means any chat area, forum, message board, or
+            &quot;Chat Area&quot; means any chat area, forum, message board, or
             similar service offered in conjunction with the sites. If You
             participate in a Chat Area, you agree that, in addition to complying
             with the Terms and Conditions, you will not: defame, abuse, harass,
