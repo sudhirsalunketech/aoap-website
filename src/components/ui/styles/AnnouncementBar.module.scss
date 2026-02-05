@@ -1,3 +1,5 @@
+@use "@/styles/scss/variables" as *;
+
 .announcementBarContainer {
   background-color: #494745;
   width: 100%;
@@ -5,4 +7,10 @@
 
 .announcementBarInner {
   font-size: 9px;
+  font-family: $font-poppins;
+}
+
+.mobileSidebarText {
+  font-size: 12px;
+  line-height: 12px;
 }
