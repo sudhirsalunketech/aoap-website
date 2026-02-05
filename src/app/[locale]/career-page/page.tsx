@@ -55,32 +55,27 @@ export default function CareersPage() {
           vectorText="Careers at AOAP"
           heading="Join the Adventure Crew"
           description="We're not just building a resort—we're creating a movement in adventure travel. Come work where trails meet innovation, and where your career can be as exhilarating as our trails."
-          bookingCTAText=""
-          bookingCTALink=""
         />
       </div>
 
       {/* Intro Section */}
-      <section className="w-full px-5 py-16 md:px-20 md:py-24">
+      <section className="w-full px-3 md:px-5">
         <div className="mx-auto max-w-4xl">
-          <h2
-            className="mb-4 text-center text-2xl font-semibold md:text-4xl"
-            style={{ color: COLORS.textMain }}
-          >
+          <h2 className="mb-4 text-center text-3xl font-semibold md:text-3xl text-[var(--brand-black)]">
             Build the Next Great American Playground With Us!
           </h2>
           <p
-            className="mx-auto max-w-3xl text-center text-xs leading-relaxed md:text-sm"
+            className="mx-auto px-2 md:px-0 md:w-[85%] mt-2 text-center text-sm md:text-xs"
             style={{ color: COLORS.textMuted }}
           >
-            {`At AOAP, we believe that our people are our greatest asset. We're dedicated to fostering a dynamic and inclusive environment where creativity, collaboration, and innovation thrive.`}
+            {`At AOAP, we believe that our people are our greatest asset. We're dedicated to fostering a dynamic and inclusive environment where creativity, collaboration, and innovation thrive. Whether you're an experienced professional or just starting out, we offer exciting opportunities for growth and development across various fields.`}
           </p>
         </div>
 
         {/* Container: Stacked on Mobile, Centered Flex on Desktop */}
-        <div className="mt-12 flex flex-col items-center gap-6 md:mx-auto md:mt-16 md:max-w-6xl md:flex-row md:justify-center md:h-[38rem]">
+        <div className="mt-6 flex flex-col items-center gap-6 md:mx-auto md:mt-16 md:max-w-6xl md:flex-row md:justify-center md:h-[38rem]">
           {/* Left Column - Desktop: Bottom-aligned | Mobile: Simple Stack */}
-          <div className="flex w-full flex-row gap-4 md:w-auto md:flex-col md:items-end md:self-stretch md:pb-12">
+          <div className="flex w-full flex-row gap-4 items-center md:w-auto md:flex-col md:items-end md:self-stretch md:pb-12">
             <div className="relative h-40 w-1/2 md:h-64 md:w-72 overflow-hidden rounded-2xl md:rounded-3xl">
               <Image
                 src="/images/amenities/resort-pool.png"
@@ -111,7 +106,7 @@ export default function CareersPage() {
           </div>
 
           {/* Right Column - Desktop: Top-aligned | Mobile: Simple Stack */}
-          <div className="flex w-full flex-row gap-4 md:w-auto md:flex-col md:items-start md:self-stretch md:pt-12">
+          <div className="flex w-full flex-row gap-4 items-center md:w-auto md:flex-col md:items-start md:self-stretch md:pt-12">
             <div className="relative h-32 w-1/2 md:h-48 md:w-48 overflow-hidden rounded-2xl md:rounded-3xl">
               <Image
                 src="/images/invest-with-us-images/children-sliding.png"
@@ -151,7 +146,7 @@ export default function CareersPage() {
             The Spirit Behind AOAP
           </h2>
 
-          <div className="flex flex-col md:grid md:grid-cols-3 items-center gap-8 md:gap-12">
+          <div className="flex flex-col md:grid md:grid-cols-[1fr_1.5fr_1fr] items-center gap-8 md:gap-12">
             {/* Mission Items 1 & 2 */}
             <div
               className="space-y-6 md:space-y-8 text-sm leading-relaxed md:leading-loose"
@@ -160,23 +155,31 @@ export default function CareersPage() {
               {[
                 {
                   title: "Our Mission",
-                  text: "Building America's First All-Inclusive Off-Road Resort Experience...",
+                  text: "Building America’s First All-Inclusive Off-Road Resort Experience\nWe’re not just creating a place to stay—we’re designing the only resort in the country where off-road adventure meets luxury hospitality.\nOur mission is to deliver one-of-a-kind, unforgettable experiences for guests while pioneering a new model of ownership for those bold enough to invest in the wild.",
                 },
                 {
                   title: "One-of-a-Kind, All-Inclusive Escapes",
-                  text: "From side-by-sides that fly to starlit poolside lounges...",
+                  text: "From side-by-sides that fly to starlit poolside lounges, every element of our resort is designed to be unforgettable. Guests don’t just visit—they immerse. We’re crafting the only resort in the country that pairs rugged terrain with white-glove service, gourmet food, premium cabins, and pure adrenaline.",
                 },
               ].map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <CheckOrange />
-                  <div>
+                <div key={idx}>
+                  <div className="flex gap-2 items-start">
+                    <Image
+                      src="/icons/orange-tick.svg"
+                      alt="Background"
+                      width={24}
+                      height={24}
+                      className="object-cover opacity-90 flex-shrink-0"
+                    />
                     <h4
-                      className="mb-1 text-base font-semibold"
+                      className="mb-1 text-md font-semibold"
                       style={{ color: COLORS.textMain }}
                     >
                       {item.title}
                     </h4>
-                    <p className="text-xs md:text-sm">{item.text}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs">{item.text}</p>
                   </div>
                 </div>
               ))}
@@ -197,106 +200,103 @@ export default function CareersPage() {
               className="space-y-6 md:space-y-8 text-sm leading-relaxed md:leading-loose"
               style={{ color: COLORS.textDark }}
             >
-              <div className="flex items-start gap-3">
-                <CheckOrange />
-                <div>
-                  <h4
-                    className="mb-1 text-base font-semibold"
-                    style={{ color: COLORS.textMain }}
-                  >
-                    Turning Moments Into Memories
-                  </h4>
-                  <p className="text-xs md:text-sm">
-                    We&apos;re not in the business of bookings—we&apos;re in the
-                    business of transformation...
-                  </p>
+              {[
+                {
+                  title: "Turning Moments Into Memories",
+                  text: "We're not in the business of bookings—we're in the business of transformation. Whether it's a family's first off-road adventure, a couple's mountaintop toast, or a solo traveler rediscovering freedom, every stay is designed to deliver moments that stick for a lifetime. Our mission is to create stories worth retelling, and we obsess over every detail that makes that possible.",
+                },
+                {
+                  title: "Built by Grit. Powered by Vision.",
+                  text: "We hire bold thinkers, builders, marketers, and operators who aren't afraid to get their hands dirty—or dream big. Whether you're behind the wheel or behind the scenes, you're part of a team creating something never done before: a scalable resort brand built on land, lifestyle, and legacy.",
+                },
+              ].map((item, idx) => (
+                <div key={idx}>
+                  <div className="flex gap-2 items-start">
+                    <Image
+                      src="/icons/orange-tick.svg"
+                      alt="Background"
+                      width={24}
+                      height={24}
+                      className="object-cover opacity-90 flex-shrink-0"
+                    />
+                    <h4
+                      className="mb-1 text-md font-semibold"
+                      style={{ color: COLORS.textMain }}
+                    >
+                      {item.title}
+                    </h4>
+                  </div>
+                  <div>
+                    <p className="text-xs">{item.text}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckOrange />
-                <div>
-                  <h4
-                    className="mb-1 text-base font-semibold"
-                    style={{ color: COLORS.textMain }}
-                  >
-                    Built by Grit. Powered by Vision.
-                  </h4>
-                  <p className="text-xs md:text-sm">
-                    We hire bold thinkers, builders, marketers...
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* Benefits Section */}
-      <section
-        className="w-full py-16"
-        style={{ backgroundColor: COLORS.white }}
-      >
+      <section className="w-full" style={{ backgroundColor: COLORS.white }}>
         <div className="mx-auto max-w-[80rem] px-6">
           <h2
-            className="mb-8 text-center text-2xl md:text-4xl font-semibold"
+            className="mb-8 text-center text-2xl md:text-3xl"
             style={{ color: COLORS.textMain }}
           >
             Why Join the AOAP Crew?
           </h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+          <div className=" mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
             {[
               {
                 icon: "/images/invest-with-us-images/leader-icon.png",
                 title: "Team-First Environment",
-                desc: "Join a supportive, energetic crew...",
+                desc: "Join a supportive, energetic crew that works together, lifts each other up, and celebrates wins as one.",
               },
               {
                 icon: "/images/invest-with-us-images/growth-icon.png",
                 title: "Competitive Pay & Perks",
-                desc: "Enjoy solid pay, resort discounts...",
+                desc: "Enjoy solid pay, resort discounts, and access to select AOAP experiences as part of the team.",
               },
               {
                 icon: "/images/career-page-images/work-outdoor.png",
                 title: "Work Outdoors",
-                desc: "Trade fluorescent lights for sunshine...",
+                desc: "Trade fluorescent lights for sunshine, fresh air, and unbeatable views — every day feels like an adventure.",
               },
               {
                 icon: "/images/career-page-images/culture.png",
                 title: "Inclusive Culture",
-                desc: "We welcome every background...",
+                desc: "We welcome every background, every skill level, and every story. AOAP is a place where everyone belongs and has a voice.",
               },
               {
                 icon: "/images/career-page-images/flexible-scheduling.png",
                 title: "Flexible Scheduling",
-                desc: "Perfect for students...",
+                desc: "Perfect for students, seasonal workers, and anyone looking for a role that fits their life — not the other way around.",
               },
             ].map((item, i) => (
               <div
                 key={i}
-                className={`flex flex-col items-center justify-start rounded-2xl border p-5 shadow-sm transition hover:shadow-md text-center ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}
+                className="flex flex-col items-center justify-start rounded-2xl border p-2 md:p-5 shadow-sm transition hover:shadow-md text-center"
                 style={{
                   borderColor: COLORS.borderOrange,
                   backgroundColor: COLORS.white,
                 }}
               >
-                <Image
-                  src={item.icon}
-                  alt={item.title}
-                  width={36}
-                  height={36}
-                  className="mb-3 md:mb-4"
-                />
-                <h3
-                  className="mb-2 text-sm md:text-base font-semibold"
+                <div className="h-10 md:h-12 flex items-center justify-center mb-3 md:mb-4">
+                  <Image
+                    src={item.icon}
+                    alt={item.title}
+                    width={36}
+                    height={36}
+                  />
+                </div>
+                <p
+                  className="mb-2 text-sm md:text-base font-bold"
                   style={{ color: COLORS.textMain }}
                 >
                   {item.title}
-                </h3>
-                <p
-                  className="text-xs leading-relaxed"
-                  style={{ color: COLORS.textMuted }}
-                >
+                </p>
+                <p className="text-xs" style={{ color: COLORS.textMuted }}>
                   {item.desc}
                 </p>
               </div>

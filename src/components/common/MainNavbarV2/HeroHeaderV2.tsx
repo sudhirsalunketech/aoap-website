@@ -57,6 +57,10 @@ export default function HeroHeaderV2({
   bookingCTALink,
   stickyShowsNavLinks,
 }: HeroHeaderV2Props) {
+  const vectorWords = vectorText?.split(" ") ?? [];
+  const vectorFirstWord = vectorWords[0] ?? "";
+  const vectorRest = vectorWords.slice(1).join(" ");
+
   return (
     <div className="relative w-full bg-white">
       {/* ================= NAVBAR V2 ================= */}
@@ -64,7 +68,7 @@ export default function HeroHeaderV2({
 
       {/* ================= HERO SECTION ================= */}
       {/* pt-[90px] reduces effective content height, positioning green card higher (visible on load) */}
-      <section className="mb-[220px] md:mb-[180px] h-[60vh] min-h-[60vh] w-full pt-[90px] md:h-[60vh] z-10">
+      <section className="mb-[200px] md:mb-[180px] h-[50vh] min-h-[60vh] w-full pt-[90px] md:h-[60vh] z-10">
         {/* Background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -73,7 +77,7 @@ export default function HeroHeaderV2({
           <div className="absolute inset-0 bg-black/30" />
         </div>
 
-        <div className="absolute bottom-[-150px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[100%] sm:w-[92%] max-w-[900px] -translate-x-1/2">
+        <div className="absolute bottom-[-160px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[100%] sm:w-[92%] max-w-[900px] -translate-x-1/2">
           {/* Top border */}
           <Image
             src="/images/hero-header-images/top-grunge-border.png"
@@ -99,7 +103,7 @@ export default function HeroHeaderV2({
                 />
 
                 <span
-                  className={`${syne.className} absolute inset-0 flex items-center justify-start pl-8 text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white whitespace-nowrap`}
+                  className={`${syne.className} absolute inset-0 flex items-center justify-center text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white whitespace-nowrap`}
                 >
                   {vectorText}
                 </span>
