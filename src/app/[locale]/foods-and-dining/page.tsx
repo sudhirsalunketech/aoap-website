@@ -74,7 +74,9 @@ const FoodSection = () => {
                 <li> Snacks and grab-and-go options</li>
               </ul>
               <p className="max-w-md">
-                We focus on variety, quality, and flexibility.
+                We focus on variety, quality, and flexibility—so whether
+                you&apos;re heading out for a full day of riding or winding down
+                in the evening, there&apos;s always something available.
               </p>
             </div>
           </div>
