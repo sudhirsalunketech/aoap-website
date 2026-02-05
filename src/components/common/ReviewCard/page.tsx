@@ -48,7 +48,7 @@ const ReviewCard = ({ name, image, rating, date, text }: ReviewCardProps) => {
       {/* Review Text */}
       <div className="text-gray-600 leading-relaxed text-[15px]">
         <p className="line-clamp-3">{text}</p>
-        <button className="mt-2 text-gray-900 font-semibold underline hover:text-gray-700 transition-colors">
+        <button className="mt-2 text-gray-900 font-semibold underline hover:text-gray-700 transition-colors hidden">
           Read More
         </button>
       </div>

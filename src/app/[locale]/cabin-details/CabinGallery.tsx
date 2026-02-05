@@ -7,6 +7,7 @@ import { useState } from "react";
 import heartIcon from "../../../../public/images/svg/heart-icon.svg";
 import shareIcon from "../../../../public/images/svg/share-icon.svg";
 import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
+import HeroCarousel from "./HeroCarousel";
 
 const CabinGallery = () => {
   const [openModal, setOpenModal] = useState(false);
@@ -17,10 +18,15 @@ const CabinGallery = () => {
     setOpenModal(true);
   };
 
+  const allImages = [
+    cabinDetailsData.images.main,
+    ...cabinDetailsData.images.gallery,
+  ];
+
   const CarouselMedia: Media[] = [
     {
       src: cabinDetailsData.images.main,
-      type: "image", // TS now knows this must be 'image' or 'video'
+      type: "image",
       alt: "Main view",
     },
     ...cabinDetailsData.images.gallery.map(
@@ -34,39 +40,60 @@ const CabinGallery = () => {
 
   return (
     <section id="photos">
-      <div className="flex items-center justify-between w-full pl-2 pr-6">
+      {/* Title and Actions */}
+      <div className="flex items-center justify-between w-full px-2 md:pl-2 md:pr-6 mb-2 md:mb-0">
         {/* Left: Title */}
-        <div className={`${styles.cabinLabel} `}>{cabinDetailsData.title}</div>
+        <div
+          className={`${styles.cabinLabel} !text-xl md:!text-[30px] !ml-0 md:!ml-[11px]`}
+        >
+          {cabinDetailsData.title}
+        </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
           <button className="flex items-center gap-1 text-sm cursor-pointer">
             <Image src={heartIcon} alt="save" width={14} height={14} />
-            <span className={`${styles.TextLabel}`}>save</span>
+            <span
+              className={`${styles.TextLabel} !text-xs md:!text-sm hidden sm:inline`}
+            >
+              save
+            </span>
           </button>
 
           <button className="flex items-center gap-1 text-sm cursor-pointer">
             <Image src={shareIcon} alt="share" width={14} height={14} />
-            <span className={`${styles.TextLabel}`}>share</span>
+            <span
+              className={`${styles.TextLabel} !text-xs md:!text-sm hidden sm:inline`}
+            >
+              share
+            </span>
           </button>
         </div>
       </div>
 
-      <CabinImageGallery
-        media={[
-          cabinDetailsData.images.main,
-          ...cabinDetailsData.images.gallery,
-        ]}
-        renderImage={(src, index, image) => (
-          <div
-            key={index}
-            onClick={() => OpenModalfn(index)}
-            className="cursor-pointer"
-          >
-            {image}
-          </div>
-        )}
-      />
+      {/* Mobile: Horizontal Scroll Snap Carousel (<768px) */}
+      <div className="block md:hidden">
+        <HeroCarousel
+          media={allImages}
+          onImageClick={(index) => OpenModalfn(index)}
+        />
+      </div>
+
+      {/* Desktop: 5-Image Grid (>=768px) */}
+      <div className="hidden md:block">
+        <CabinImageGallery
+          media={allImages}
+          renderImage={(src, index, image) => (
+            <div
+              key={index}
+              onClick={() => OpenModalfn(index)}
+              className="cursor-pointer"
+            >
+              {image}
+            </div>
+          )}
+        />
+      </div>
 
       {/* On click carousel will open */}
       <MediaCarousel

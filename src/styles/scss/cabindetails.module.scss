@@ -3,17 +3,32 @@ $color-black: #000000;
 $font-family: "Syne", sans-serif;
 $font-weight: 600;
 $size-large: 30px;
+$size-mobile: 20px;
 $color-text: #333333;
 $font-size: 24px;
+$font-size-mobile: 16px;
+
+// Breakpoints
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
 
 .container {
   margin: 0;
   padding: 0;
 }
+
 .mainLayoutBackground {
   background-image: url("/images/background-image.png");
   background-repeat: no-repeat;
   background-size: 100% auto;
+
+  // On mobile, reduce background intensity or adjust
+  @media (max-width: $breakpoint-md) {
+    background-size: cover;
+    background-position: top center;
+  }
 }
 
 .backgroundOverlap {
@@ -25,28 +40,40 @@ $font-size: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  @media (max-width: $breakpoint-md) {
+    height: auto;
+    min-height: 400px;
+  }
 }
 
 .cabinLabel {
-  // Container/Box Properties
-  font-size: 42px;
   color: $color-black;
   opacity: 1;
-  transform: rotate(0deg); // Equivalent to angle: 0 deg
+  transform: rotate(0deg);
   margin-left: 11px;
-  // Text/Font Properties
   font-family: $font-family;
   font-size: $size-large;
   font-weight: $font-weight;
   text-align: left;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $size-mobile;
+    margin-left: 0;
+  }
 }
+
 .sectionLabel {
   color: $color-text;
-  // Font Properties
   font-family: $font-family;
   font-weight: $font-weight;
   font-size: $font-size;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-mobile;
+  }
 }
+
 .amentites {
   display: flex;
   flex-direction: row;
@@ -54,46 +81,76 @@ $font-size: 24px;
   font-family: $font-family;
   font-weight: $font-weight;
   font-size: $font-size;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: 14px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+  }
 }
 
 .amenitiesHeading {
   font-family: $font-family;
   font-size: 18px;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: 16px;
+  }
 }
+
 .favLabel {
   display: flex;
   flex-direction: column;
   font-family: $font-family;
   font-weight: $font-weight;
   font-size: $font-size;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: 14px;
+  }
 }
+
 .TextLabel {
   font-family: "Poppins", sans-serif;
   font-weight: 500;
   font-size: 14px;
   text-transform: capitalize;
   background-color: #ffffff;
-
-  // Container styling
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start; // Changed for better mobile alignment
   gap: 8px;
 
+  @media (max-width: $breakpoint-md) {
+    font-size: 12px;
+    gap: 4px;
+    // Allow horizontal scrolling on mobile
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   .navItem {
-    // Reset button defaults
     background: none;
     border: none;
     cursor: pointer;
     padding: 6px 12px;
     color: #000000;
-    transition: all 0.7s ease;
+    transition: all 0.3s ease; // Faster transition for mobile
     display: flex;
     justify-content: center;
     align-items: center;
     white-space: nowrap;
+    flex-shrink: 0; // Prevent shrinking on mobile scroll
 
-    // The Active State
+    @media (max-width: $breakpoint-md) {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
     &.active {
       background-color: #494745;
       color: #ffffff !important;
@@ -102,7 +159,14 @@ $font-size: 24px;
       opacity: 1;
       min-width: 73px;
       height: 32px;
+
+      @media (max-width: $breakpoint-md) {
+        min-width: auto;
+        height: 28px;
+        padding: 4px 12px;
+      }
     }
+
     &:hover {
       opacity: 0.7;
     }
@@ -110,19 +174,37 @@ $font-size: 24px;
 }
 
 .inclusiveBg {
-  background-image: url("/images/cabin-images/inclusive-line.png");
-  background-size: cover;
-  // background-position: center;
-  height: 1px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  margin-bottom: 10px;
+  /* Remove height: 1px and background-image if you want a CSS line */
 }
+
+/* Create the line using a pseudo-element */
+.inclusiveBg::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px; /* This ensures it stays thin */
+  background-color: #8b5e34; /* Matches your text color */
+  z-index: 0;
+}
+
 .labelPoppins {
   font-family: "Poppins", sans-serif;
   font-weight: 400;
   font-size: 12px;
   color: #5d5d5d;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: 11px;
+  }
 }
+
 .cabinImageTitle {
   display: flex;
   align-items: center;
@@ -130,15 +212,38 @@ $font-size: 24px;
   height: 33px;
   padding: 6px 2px;
   background-color: #ffffff;
-
-  /* Adds visibility on white backgrounds */
   border: 1px solid #ddd;
   border-top-left-radius: 6px;
   border-top-right-radius: 6px;
-  border-bottom: none; /* Keeps the 'tab' look */
-
+  border-bottom: none;
   position: relative;
   right: 10px;
   bottom: 48px;
   box-sizing: border-box;
+
+  @media (max-width: $breakpoint-md) {
+    width: 100px;
+    height: 28px;
+    padding: 4px 2px;
+    right: 5px;
+    bottom: 36px;
+  }
+}
+
+// Utility class for hiding scrollbar
+.noScrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Line clamp utility for mobile "Read More" functionality
+.lineClamp3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
