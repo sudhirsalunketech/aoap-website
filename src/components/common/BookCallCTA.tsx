@@ -24,10 +24,10 @@ export default function BookCallCTA({ width = "300px" }: BookCallCTAProps) {
 
       {/* Centered white text */}
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[14px] font-semibold text-white leading-tight">
+        <span className="text-[14px] sm:text-base font-semibold text-white leading-tight">
           Book a Call
         </span>
-        <span className="text-[10px] text-white leading-tight">
+        <span className="text-[10px] sm:text-xs text-white leading-tight">
           Due Diligence Sent After Booking
         </span>
       </div>

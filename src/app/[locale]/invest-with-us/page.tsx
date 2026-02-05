@@ -1,17 +1,17 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import React from "react";
+import BookCallCTA from "@/components/common/BookCallCTA";
+import GreenCard from "@/components/common/GreenCard";
+import InvestmentHeaderCompact from "@/components/common/InvestmentHeaderCompact";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import { COLORS } from "@/constants/colors";
+import { Inter } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import GreenCard from "@/components/common/GreenCard";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import { Inter } from "next/font/google";
-import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
-import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import BookCallCTA from "@/components/common/BookCallCTA";
-import InvestmentHeaderCompact from "@/components/common/InvestmentHeaderCompact";
-import { COLORS } from "@/constants/colors";
+import React from "react";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -325,19 +325,19 @@ export default function InvestWithUsPage() {
         description={`We Are Currently In Phase 3 of investing`}
       />
       <section className="w-full bg-white py-6 md:py-14 px-4">
-        <div className="mx-auto max-w-[1200px]">
+        <div className="mx-auto max-w-[90%]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-14 items-center">
             <div className="relative w-full max-w-full md:max-w-[620px] mx-auto md:mx-0 order-1 md:order-1">
               {/* Badge Text */}
               <div
                 style={{ backgroundColor: COLORS.brandOrangeLight }}
-                className="text-white absolute top-6 -left-5 z-10 text-sm font-medium px-4 py-2 shadow-md"
+                className="text-white absolute top-6 -left-3 z-10 text-sm font-medium px-4 py-2 shadow-md"
               >
                 Starting at 200K: New build Units
               </div>
 
               {/* Vector Badge */}
-              <div className="absolute top-[50px] -left-5 z-20">
+              <div className="absolute mt-15 -left-3  z-20">
                 <Image
                   src="/images/invest-with-us-images/home-vector.png"
                   alt="Starting at 200K Badge"
@@ -375,22 +375,18 @@ export default function InvestWithUsPage() {
             {/* Content Section */}
             <div className="max-w-[520px] mx-auto order-2 md:order-2 flex flex-col md:block">
               {/* Headline Card - Mobile: White card with orange border, Desktop: Just text */}
-              <div
-                className="md:hidden bg-white rounded-[14px] border px-4 py-4 mt-6"
-                style={{ borderColor: COLORS.brandOrangeLight }}
+
+              <p
+                className="block sm:hidden text-lg font-semibold text-center leading-tight mt-2"
+                style={{ color: COLORS.textMain }}
               >
-                <p
-                  className="text-xs font-semibold text-center leading-tight"
-                  style={{ color: COLORS.textMain }}
-                >
-                  Here&apos;s How High-Income Professionals are using
-                  Trump&apos;s Big Beautiful Bill to Slash Taxes
-                </p>
-              </div>
+                Here&apos;s How High-Income <br /> Professionals are using
+                Trump&apos;s Big <br /> Beautiful Bill to Slash Taxes
+              </p>
 
               {/* Desktop headline */}
               <p
-                className="hidden md:block text-xs md:text-sm font-semibold text-center"
+                className="hidden md:block text-xs md:text-xl font-semibold text-center"
                 style={{ color: COLORS.textMain }}
               >
                 Here&apos;s How High-Income Professionals are using Trump&apos;s
@@ -402,10 +398,11 @@ export default function InvestWithUsPage() {
                 className="mt-4 md:mt-5 rounded-[14px] border px-4 md:px-6 py-3 md:py-4 text-center"
               >
                 <p
-                  className="text-sm md:text-lg font-semibold leading-snug"
+                  className="text-3xl md:text-3xl font-semibold leading-snug"
                   style={{ color: COLORS.brandOrangeLight }}
                 >
-                  By Owning a Tiny Home at our All-Inclusive Adventure Resort
+                  By Owning a Tiny Home <br className="block sm:hidden" />
+                  at our All-Inclusive Adventure Resort
                 </p>
               </div>
 
@@ -414,11 +411,15 @@ export default function InvestWithUsPage() {
                 <BookCallCTA />
 
                 <p
-                  className="mt-3 md:mt-4 text-[10px] md:text-xs opacity-80 max-w-[380px] text-center"
+                  className="mt-3 md:mt-4 text-sm text-center"
                   style={{ color: COLORS.brandBlack }}
                 >
-                  For W2 earners with $400K+ income & $200K+ capital. We'll walk
-                  you through how the strategy works, step-by-step.
+                  For W2 earners with $400K+ income & $200K+{" "}
+                  <br className="block sm:hidden" />
+                  capital. We'll walk you through{" "}
+                  <br className="hidden sm:block" /> how the strategy{" "}
+                  <br className="block sm:hidden" />
+                  works, step-by-step.
                 </p>
               </div>
             </div>
@@ -444,18 +445,21 @@ export default function InvestWithUsPage() {
         </div>
       </div>
       <section className="relative w-full py-10 md:py-16">
-        <div className="max-w-[1200px] mx-auto px-4">
+        <div className="max-w-[1200px] md:px-10 mx-auto px-4">
           <h2
-            className="text-center text-base md:text-2xl font-semibold mb-20 md:mb-24 leading-[4]"
+            className="text-center text-xl md:text-4xl font-semibold md:mb-24 leading-[4]"
             style={{ color: COLORS.textMain }}
           >
             Here's How It Works in 3 Simple Steps
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3  gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mt-12 sm:mt-4">
             {steps.map((step) => (
-              <div key={step.number} className="relative flex flex-col">
-                <div className="absolute -top-10 left-0 z-20 mb-3">
+              <div
+                key={step.number}
+                className="relative flex flex-col mt-8 md:mt-0 "
+              >
+                <div className="absolute -top-12 left-0 z-20 mb-3">
                   <Image
                     src={step.icon}
                     alt={`Step ${step.number}`}
@@ -464,10 +468,10 @@ export default function InvestWithUsPage() {
                   />
                 </div>
 
-                <div className="absolute top-[-12px] left-1/2 -translate-x-1/2 z-20">
+                <div className="absolute top-[-12px] left-26 -translate-x-1/2 z-20">
                   <span
-                    className="text-sm font-normal font-poppins"
-                    style={{ color: COLORS.brandOrangeLight }}
+                    className="text-2xl font-semibold font-[syne]"
+                    style={{ color: COLORS.brandOrange200 }}
                   >
                     Step {step.number}
                   </span>
@@ -482,37 +486,38 @@ export default function InvestWithUsPage() {
                 />
 
                 <div
-                  className="relative h-full min-h-[280px] md:min-h-[340px] px-4 md:px-6 pt-[36px] pb-6 flex flex-col"
-                  style={{ backgroundColor: COLORS.bgOrangeLight }}
+                  className="relative h-full min-h-[280px] md:min-h-[450px] px-4 md:px-6 pt-[36px] pb-6 flex flex-col"
+                  style={{ backgroundColor: COLORS.lightOrange200 }}
                 >
                   <h3
-                    className="text-base md:text-lg font-semibold font-sans leading-tight"
+                    className="text-base md:text-xl font-bold font-sans leading-tight"
                     style={{ color: COLORS.textMain }}
                   >
                     {step.title}
                   </h3>
 
-                  <div
-                    className="h-px my-3 bg-gradient-to-r from-transparent to-transparent"
-                    style={{
-                      backgroundImage: `linear-gradient(to right, transparent, ${COLORS.brandOrangeLight}, transparent)`,
-                    }}
-                  />
-
-                  <div
-                    className="space-y-3 text-xs leading-relaxed"
-                    style={{ color: COLORS.brandBlack }}
-                  >
+                  <div className="space-y-4 text-base leading-relaxed mt-8 text-black font-regular">
                     {step.bullets.map((bullet, i) => (
-                      <p key={i}>{bullet}</p>
+                      <div key={i} className="flex items-start gap-1">
+                        <div className="flex-shrink-0 mt-1">
+                          <div className="w-6 h-6 flex items-center justify-center">
+                            <Image
+                              src="/icons/orange-tick.svg"
+                              alt=""
+                              width={40}
+                              height={40}
+                              className="object-contain w-[28px] h-[26px]"
+                            />
+                          </div>
+                        </div>
+
+                        <p className="text-sm flex-1">{bullet}</p>
+                      </div>
                     ))}
                   </div>
 
                   {step.disclaimer && (
-                    <p
-                      className="mt-4 md:mt-auto text-[9px] md:text-[10px] font-normal italic leading-relaxed"
-                      style={{ color: COLORS.textMuted }}
-                    >
+                    <p className="mt-4 text-black md:mt-auto mb-6 text-[9px] md:text-sm font-regular italic leading-relaxed">
                       {step.disclaimer}
                     </p>
                   )}
@@ -533,13 +538,13 @@ export default function InvestWithUsPage() {
 
       <section className={`${inter.className} overflow-visible pt-8 md:pt-0`}>
         <h2
-          className="text-center text-lg md:text-3xl font-semibold leading-tight mt-0 md:mt-32 mb-8 md:mb-10 px-4"
+          className="text-center text-2xl md:text-4xl font-semibold leading-tight mt-0 md:mt-32 mb-8 md:mb-10 px-4"
           style={{ color: COLORS.dARKMOSSGREEN }}
         >
           Why This Works When Traditional Strategies Don't
         </h2>
 
-        <div className="mx-auto max-w-[1200px] rounded-[28px] overflow-hidden mt-8 md:mt-12 px-4 md:px-0">
+        <div className="mx-auto max-w-[1200px] sm:rounded-[28px] overflow-hidden mt-8 md:mt-12">
           <Image
             src="/images/invest-with-us-images/top-green-grunge.png"
             width={1100}
@@ -550,7 +555,7 @@ export default function InvestWithUsPage() {
           />
 
           <div
-            className="flex flex-col md:flex-row min-h-[auto] md:min-h-[520px] items-center md:items-center px-6 md:px-16 py-10 md:py-12 relative overflow-hidden"
+            className="flex flex-col md:flex-row min-h-[auto] md:min-h-[400px] items-center md:items-center px-6 md:px-16 py-10 md:py-12 relative overflow-hidden"
             style={{ backgroundColor: COLORS.dARKMOSSGREEN }}
           >
             <div className="absolute inset-0 opacity-50 pointer-events-none">
@@ -561,15 +566,15 @@ export default function InvestWithUsPage() {
                 className="object-cover"
               />
             </div>
-            <div className="flex-1 text-white w-full md:w-auto md:pr-10 flex flex-col justify-center relative z-10">
+            <div className="flex text-white w-full md:pr-10 flex flex-col justify-center relative z-10">
               <h3
-                className="mb-6 md:mb-7 text-base md:text-2xl font-bold leading-[1.2] md:leading-[1.15]"
+                className="text-xl md:text-xl font-semibold leading-[1.2] md:leading-[1.15]"
                 style={{ color: COLORS.brandOrangeLight }}
               >
                 Most W2 earners are boxed into one answer: "Max out your 401K."
               </h3>
 
-              <p className="mb-5 md:mb-6 max-w-[560px] text-sm leading-[1.7] font-normal text-white">
+              <p className="mt-4 md:mt-4 text-sm font-normal text-white">
                 But this strategy flips the script — by combining a cash-flowing
                 asset with IRS-approved equipment classification. W2
                 professionals typically can&apos;t take real estate losses
@@ -578,16 +583,16 @@ export default function InvestWithUsPage() {
                 approach is different.
               </p>
 
-              <p className="mb-8 md:mb-10 max-w-[560px] text-sm leading-[1.7] font-normal text-white">
+              <p className="mt-4 md:mt-6 text-sm leading-[1.7] font-normal text-white">
                 By leveraging a modular cabin that behaves like business
                 equipment — and placing it in a real, revenue-generating resort
                 — you can unlock the kind of first-year write-offs that normally
                 require a full-blown business.
               </p>
 
-              <div className="flex flex-col md:flex-row items-stretch md:items-start gap-4 md:gap-5">
+              <div className="flex flex-col md:flex-row mt-6 items-stretch md:items-start gap-4 md:gap-5">
                 {/* Left CTA */}
-                <div className="relative w-full md:w-auto md:flex-shrink-0">
+                <div className="relative w-full pl-8 md:w-auto md:flex-shrink-0">
                   <div className="relative w-full md:w-[300px] h-12">
                     <div className="relative w-full max-w-full md:w-[300px] h-12">
                       <BookCallCTA />
@@ -596,7 +601,7 @@ export default function InvestWithUsPage() {
                 </div>
 
                 {/* Text */}
-                <p className="text-xs md:text-sm leading-relaxed text-white/90 max-w-[360px] text-center md:text-left mx-auto md:mx-0 md:flex-1 md:self-start">
+                <p className="text-xs md:text-[10px] leading-relaxed text-white/90 text-center md:text-left mx-auto md:mx-0 md:flex-1 md:self-start">
                   For W2 earners with $400K+ income & $200K+ capital. We'll walk
                   you through how the strategy works, step-by-step.
                 </p>
@@ -604,14 +609,14 @@ export default function InvestWithUsPage() {
             </div>
 
             {/* Image - Right Column */}
-            <div className="w-full md:w-auto md:flex-shrink-0 mt-8 md:mt-0 flex items-center justify-center md:pl-4 relative z-10">
-              <div className="relative w-full md:w-[480px] h-auto md:h-[350px] rounded-[20px] overflow-hidden">
+            <div className="w-full md:w-auto md:flex-shrink-0 mt-8 md:mt-0 flex items-center justify-center md:-mr-12 relative z-10">
+              <div className="relative w-full md:w-[480px] h-auto  md:h-[350px] rounded-[20px] overflow-hidden">
                 <Image
                   src="/images/invest-with-us-images/modular-cabin.png"
                   alt="Cabin Room Interior"
-                  width={480}
-                  height={350}
-                  className="w-full h-full object-cover"
+                  width={564}
+                  height={356}
+                  className="object-cover"
                   priority
                 />
               </div>
@@ -629,26 +634,26 @@ export default function InvestWithUsPage() {
         </div>
       </section>
       <section
-        className="w-full py-6 md:py-6 mt-16 md:mt-24"
-        style={{ backgroundColor: COLORS.surfaceBg1 }}
+        className="w-full py-px md:py-px mt-16 md:mt-24"
+        style={{ backgroundColor: COLORS.lightOrange200 }}
       >
-        <div className="mx-auto max-w-[1300px] px-4 md:px-10">
+        <div className="mx-auto max-w-[1300px]">
           <div
-            className="rounded-3xl md:rounded-none p-6 md:p-0 md:bg-transparent"
-            style={{ backgroundColor: COLORS.bgOrangeLight }}
+            className="md:rounded-none p-6 md:p-0 md:bg-transparent"
+            style={{ backgroundColor: COLORS.surfaceBg1 }}
           >
-            <div className="flex flex-col md:flex-row items-center md:items-center gap-6 md:gap-10">
-              <div className="flex-1 w-full md:w-auto">
+            <div className="flex flex-col md:flex-row items-center md:items-center gap-6 md:gap-10 md:px-10">
+              <div className="flex-1 w-full md:w-auto ">
                 <div className="flex items-start gap-3">
                   <Image
                     src="/images/megaphone-v2.gif"
                     alt="Announcement Icon"
                     width={32}
                     height={32}
-                    className="w-6 h-6 md:w-8 md:h-8 relative top-0.5 md:top-px flex-shrink-0"
+                    className="w-18 h-18 md:w-8 md:h-8 relative top-0.5 md:top-px flex-shrink-0"
                   />
 
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 ">
                     <h2
                       className="text-lg md:text-xl font-semibold font-sans leading-[1.3] md:leading-[1.15]"
                       style={{ color: COLORS.textMain }}
@@ -658,7 +663,7 @@ export default function InvestWithUsPage() {
                     </h2>
 
                     <p
-                      className="mt-4 md:mt-[9px] text-sm font-normal leading-[1.4] md:leading-tight"
+                      className="mt-4 md:mt-[9px] text-base md:text-sm font-normal leading-[1.4] md:leading-tight"
                       style={{ color: COLORS.textMain }}
                     >
                       URGENT for Any W2 Earner Who Wants To Take Advantage Of
@@ -671,7 +676,7 @@ export default function InvestWithUsPage() {
               </div>
 
               <div
-                className="flex-1 flex flex-col justify-center text-sm md:text-[10px] leading-[1.65] md:leading-[1.7] w-full md:w-auto max-w-full"
+                className="flex-1 flex flex-col justify-center text-xs md:text-[10px] leading-[1.65] md:leading-[1.7] w-full md:w-auto max-w-full"
                 style={{ color: COLORS.brandBlack }}
               >
                 <p className="mb-4 md:mb-0">
@@ -707,13 +712,13 @@ export default function InvestWithUsPage() {
       <section>
         <div className="mt-16 md:mt-24 text-center mx-auto max-w-[850px] px-4 md:px-6">
           <h2
-            className="text-xl md:text-3xl font-semibold leading-tight"
+            className="text-3xl md:text-4xl font-semibold leading-tight"
             style={{ color: COLORS.dARKMOSSGREEN }}
           >
             Why High-Income W2s Love This Strategy
           </h2>
           <p
-            className="mt-3 text-sm opacity-70 leading-relaxed"
+            className="mt-3 text-base md:text-sm leading-relaxed"
             style={{ color: COLORS.brandBlack }}
           >
             This isn&apos;t just about taxes. It&apos;s about smarter
@@ -754,7 +759,7 @@ export default function InvestWithUsPage() {
         </div>
       </section>
 
-      <section className="w-full mt-5 py-12 md:py-20">
+      <section className="w-full md:mt-5 py-12 md:px-8">
         <div className="max-w-[1200px] mx-auto text-center">
           <div
             className="relative rounded-[24px] bg-cover bg-center bg-no-repeat px-6 md:px-10 py-12 md:py-20"
@@ -765,7 +770,7 @@ export default function InvestWithUsPage() {
             {/* ✅ PUT ALL EXIST reminder content here */}
 
             <h2
-              className="text-xl md:text-2xl font-semibold leading-[1.3] md:leading-[1.25] px-2"
+              className="pt-12 md:pt-0 text-3xl md:text-4xl font-semibold leading-[1.3] md:leading-[1.25] px-2"
               style={{ color: COLORS.dARKMOSSGREEN }}
             >
               How Are You Getting Around the "Active
@@ -774,10 +779,11 @@ export default function InvestWithUsPage() {
             </h2>
 
             <p
-              className="text-sm mt-4 md:mt-4 opacity-75 leading-relaxed max-w-[720px] mx-auto text-left md:text-center px-2"
+              className="text-sm mt-4 md:mt-4 leading-relaxed max-w-[720px] mx-auto text-left md:text-center px-2"
               style={{ color: COLORS.brandBlack }}
             >
-              We&apos;re not getting around it — we&apos;ve structured for it.
+              We&apos;re not getting around it — we&apos;ve structured for it.{" "}
+              <br />
               If you&apos;re a high-income W2 earner looking to use this
               investment to offset active income via the 100% Bonus Depreciation
               from the Big Beautiful Bill, here&apos;s how we make that legally
@@ -804,11 +810,11 @@ export default function InvestWithUsPage() {
                         </div>
 
                         <div className="flex-1 text-left">
-                          <h3 className="text-[14px] md:text-[15px] font-semibold leading-[1.3] text-white">
+                          <h3 className="text-[14px] md:text-xl font-semibold leading-[1.3] text-white">
                             {card.title}
                           </h3>
 
-                          <p className="mt-2 text-[13px] md:text-[14px] leading-[1.5] md:leading-relaxed text-white/90">
+                          <p className="mt-2 text-[13px] md:text-xs leading-[1.5] md:leading-relaxed text-white/90">
                             {card.description}
                           </p>
                         </div>
@@ -826,12 +832,13 @@ export default function InvestWithUsPage() {
               Instead of a passive lease, we create a custom revenue-sharing
               management agreement — built specifically to qualify as an active
               trade or business. Your role is structured as a manager of
-              managers, which allows the income and expenses to be reported on
-              Schedule C. That opens the door to:
+              managers, which allows the income{" "}
+              <br className="hidden sm:block" />
+              and expenses to be reported on Schedule C. That opens the door to:
             </p>
 
             <div
-              className="flex flex-col md:flex-row justify-center items-start md:items-start gap-4 md:gap-10 mt-6 md:mt-8 text-sm font-medium px-2"
+              className="flex flex-col md:flex-row justify-center items-start md:items-start gap-4 md:gap-10 mt-6 text-base font-medium"
               style={{ color: COLORS.dARKMOSSGREEN }}
             >
               {[
@@ -848,20 +855,12 @@ export default function InvestWithUsPage() {
                     width={18}
                     height={18}
                     alt="Checkmark"
-                    className="w-[18px] h-[18px] flex-shrink-0 mt-[2px]"
+                    className="w-[30px] h-[29px] flex-shrink-0 mt-[2px]"
                   />
                   <span className="text-left leading-[1.4]">{item}</span>
                 </div>
               ))}
             </div>
-
-            <p
-              className="text-sm opacity-95 mt-6 leading-relaxed max-w-[850px] mx-auto text-left md:text-center px-2"
-              style={{ color: COLORS.black }}
-            >
-              All without quitting your W2 job — and with hands-off operations
-              fully managed by our team.
-            </p>
 
             <div className="w-full flex justify-center mt-8 md:mt-10">
               <div
@@ -869,9 +868,15 @@ export default function InvestWithUsPage() {
                 style={{ backgroundColor: COLORS.brandOrangeLight }}
               ></div>
             </div>
-
             <p
-              className="text-xs md:text-sm opacity-70 mt-5 md:mt-6 italic max-w-[900px] mx-auto leading-relaxed text-left md:text-center px-2"
+              className="text-lg mt-6 leading-relaxed max-w-[850px] mx-auto text-left md:text-center px-2"
+              style={{ color: COLORS.black }}
+            >
+              All without quitting your W2 job — and with hands-off operations
+              fully managed by our team.
+            </p>
+            <p
+              className="text-xs md:text-sm mt-5 md:mt-6 max-w-[900px] mx-auto leading-relaxed text-left md:text-center px-2"
               style={{ color: COLORS.black }}
             >
               *Your eligibility to deduct income or expense this investment on
@@ -884,26 +889,27 @@ export default function InvestWithUsPage() {
             </div>
 
             <p
-              className="text-xs md:text-sm opacity-70 mt-4 md:mt-2 max-w-[700px] mx-auto leading-relaxed text-left md:text-center px-2"
+              className="text-xs md:text-sm mt-4 md:mt-2 max-w-[700px] mx-auto leading-relaxed text-left md:text-center px-2"
               style={{ color: COLORS.black }}
             >
               For W2 earners with $400K+ income & $200K+ capital. We'll walk you
-              through how the strategy works, step-by-step.
+              through <br className="hidden sm:block" />
+              how the strategy works, step-by-step.
             </p>
           </div>
         </div>
       </section>
       <section
-        className="w-full py-6 mt-16 md:mt-24"
-        style={{ backgroundColor: COLORS.creamWhite }}
+        className="w-full py-px"
+        style={{ backgroundColor: COLORS.lightOrange200 }}
       >
-        <div className="mx-auto max-w-[1300px] px-4 md:px-10">
+        <div className="mx-auto max-w-[1300px]">
           {/* Mobile card wrapper (desktop unchanged) */}
           <div
-            className="rounded-3xl md:rounded-none p-6 md:p-0 md:bg-transparent"
-            style={{ backgroundColor: COLORS.bgOrangeLight }}
+            className="md:rounded-none p-6 md:p-0 md:bg-transparent"
+            style={{ backgroundColor: COLORS.surfaceBg1 }}
           >
-            <div className="flex flex-col md:flex-row items-center md:items-center gap-6 md:gap-10 text-center md:text-left">
+            <div className="flex flex-col md:flex-row items-center md:px-12 md:items-center gap-6 md:gap-10 text-left md:h-[130px]">
               <div className="flex-1 w-full md:w-auto">
                 <div className="flex items-start gap-3">
                   <Image
@@ -911,12 +917,12 @@ export default function InvestWithUsPage() {
                     alt="Announcement Icon"
                     width={32}
                     height={32}
-                    className="w-6 h-6 md:w-8 md:h-8 relative top-0.5 md:top-px flex-shrink-0"
+                    className="w-18 h-18 md:w-8 md:h-8 relative top-0.5 md:top-px flex-shrink-0"
                   />
 
                   <div className="flex-1 min-w-0">
                     <h2
-                      className="text-lg md:text-xl font-semibold leading-snug"
+                      className="text-base md:text-2xl font-semibold leading-snug"
                       style={{ color: COLORS.dARKMOSSGREEN }}
                     >
                       What You Actually Own
@@ -945,7 +951,7 @@ export default function InvestWithUsPage() {
                   advantages under the Big Beautiful Bill with bonus
                   depreciation up to 100%.
                 </p>
-                <p className="mt-4">
+                <p className="mt-2">
                   We take care of the rest — including the guests, maintenance,
                   insurance, and property taxes. It&apos;s as hands-off as it
                   gets — but with all the upside of asset ownership.
@@ -964,7 +970,7 @@ export default function InvestWithUsPage() {
       >
         <div className="max-w-[1100px] mx-auto text-center px-4 md:px-3 w-full">
           <h2
-            className="text-xl md:text-3xl font-semibold"
+            className="text-4xl md:text-3xl font-semibold"
             style={{ color: COLORS.textMain }}
           >
             Where Is This Resort Located?
@@ -990,7 +996,7 @@ export default function InvestWithUsPage() {
             </p>
           </div>
 
-          <div className="relative mx-auto max-w-[900px] rounded-[20px] md:rounded-[24px] overflow-hidden mt-8 md:mt-10 h-[280px] md:h-[420px] w-full">
+          <div className="relative mx-auto max-w-[900px] rounded-[20px] md:rounded-[24px] overflow-hidden mt-4 md:mt-4 h-[280px] md:h-[420px] w-full">
             <a
               href="https://www.google.com/maps?q=36.4368,-94.8090"
               target="_blank"
@@ -1040,17 +1046,18 @@ export default function InvestWithUsPage() {
           </div>
 
           <p
-            className="mt-4 md:mt-2 text-xs opacity-80 leading-snug px-4 md:px-0"
+            className="mt-4 md:mt-2 text-sm leading-snug px-4 md:px-0"
             style={{ color: COLORS.brandBlack }}
           >
             For W2 earners with $400K+ income & $200K+ capital. We'll walk you
-            through how the strategy works, step-by-step.
+            through <br className="hidden sm:block" />
+            how the strategy works, step-by-step.
           </p>
         </div>
       </section>
       <section
-        className="w-full py-8 md:py-6 mt-16 md:mt-24"
-        style={{ backgroundColor: COLORS.creamWhite }}
+        className="w-full py-8 md:py-6 mt-16 md:mt-24 px-12"
+        // style={{ backgroundColor: COLORS.creamWhite }}
       >
         {/* <div className="max-w-[1250px] mx-auto flex flex-col md:flex-row justify-between items-start gap-6 px-4 md:px-6"> */}
         <div
@@ -1059,7 +1066,7 @@ export default function InvestWithUsPage() {
         >
           <div className="w-full md:w-[42%] text-center md:text-left">
             <h2
-              className="text-xl md:text-5xl font-semibold leading-[1.3] md:leading-tight"
+              className="text-3xl md:text-5xl font-semibold leading-[1.3] md:leading-tight"
               style={{ color: COLORS.textMain }}
             >
               We are literally the Disneyland <br className="hidden md:block" />
@@ -1078,7 +1085,7 @@ export default function InvestWithUsPage() {
           </div>
 
           <div
-            className="w-full md:w-[48%] md:pr-10 text-[11px] md:text-xs leading-relaxed text-center md:text-left space-y-4 md:space-y-0 max-w-full md:max-w-none"
+            className="w-full md:w-[48%] md:pr-10 text-xs leading-relaxed text-center md:text-left space-y-4 md:space-y-0 max-w-full md:max-w-none"
             style={{ color: COLORS.brandBlack }}
           >
             <p className="md:mt-0">
@@ -1106,7 +1113,7 @@ export default function InvestWithUsPage() {
       <section className="py-12 md:py-20 bg-white w-full">
         <div className="max-w-7xl mx-auto px-4">
           <h2
-            className="text-center text-xl md:text-3xl font-semibold mb-6 md:mb-8"
+            className="text-center text-2xl md:text-2xl font-semibold mb-6 md:mb-8"
             style={{ color: COLORS.textMain }}
           >
             Just take a look at our amenities
@@ -1168,17 +1175,18 @@ export default function InvestWithUsPage() {
             style={{ color: COLORS.brandBlack }}
           >
             For W2 earners with $400K+ income & $200K+ capital. We'll walk you
-            through how the strategy works, step-by-step.
+            through <br className="hidden sm:block" />
+            how the strategy works, step-by-step.
           </p>
         </div>
       </section>
       <section
-        className="py-12 md:py-20 w-full"
+        className="py-12 md:py-20 md:mx-24"
         style={{ backgroundColor: COLORS.tableHeaderBg }}
       >
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center mb-8 md:mb-10">
-            <h2 className="text-2xl md:text-4xl font-semibold">
+            <h2 className="text-3xl md:text-4xl font-semibold">
               How We Stack Up
             </h2>
             <p className="text-gray-500 mt-1 text-sm md:text-base">
@@ -1313,11 +1321,14 @@ export default function InvestWithUsPage() {
           </div>
 
           <p
-            className="mt-4 md:mt-3 text-xs leading-tight text-center max-w-full break-words whitespace-normal px-4 md:px-0"
-            style={{ color: COLORS.textMutedLight }}
+            className="mt-4 md:mt-3 text-sm md:text-xs leading-tight text-center max-w-full break-words whitespace-normal px-4 md:px-0"
+            // style={{ color: COLORS.textMutedLight }}
           >
-            For W2 earners with $400K+ income & $200K+ capital. We'll walk you
-            through how the strategy works, step-by-step.
+            For W2 earners with $400K+ income & $200K+{" "}
+            <br className="block sm:hidden" />
+            capital. We'll walk you through <br className="hidden sm:block" />{" "}
+            how the strategy <br className="block sm:hidden" />
+            works, step-by-step.
           </p>
         </div>
       </section>
@@ -1335,7 +1346,7 @@ export default function InvestWithUsPage() {
           style={{ backgroundColor: COLORS.dARKMOSSGREEN }}
         >
           <div className="relative z-10">
-            <h2 className="text-center text-white font-semibold text-xl md:text-4xl leading-tight">
+            <h2 className="text-center text-white font-semibold text-3xl md:text-4xl leading-tight">
               The Team Behind <br className="md:hidden" />
               <span
                 className="block md:inline"
@@ -1373,12 +1384,12 @@ export default function InvestWithUsPage() {
       </section>
       <section className="max-w-[950px] mx-auto px-4 md:px-6 py-12 md:py-20">
         <h2
-          className="text-center text-2xl md:text-3xl font-semibold"
+          className="text-center text-3xl md:text-3xl font-semibold"
           style={{ color: COLORS.textMain }}
         >
           Frequently Asked Questions
         </h2>
-        <p className="text-center text-gray-500 mt-1 text-sm md:text-base">
+        <p className="text-center text-gray-500 mt-1 text-base md:text-base">
           We've got all your answers
         </p>
 
