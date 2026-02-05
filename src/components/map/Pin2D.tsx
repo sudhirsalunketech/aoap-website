@@ -221,14 +221,14 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
                 onClick={prev}
                 style={{
                   position: "absolute",
-                  left: "-10px",
+                  left: isMobile ? "-32px" : "-10px",
                   top: "50%",
                   transform: "translateY(-50%)",
-                  width: "44px",
-                  height: "44px",
+                  width: isMobile ? "28px" : "44px",
+                  height: isMobile ? "28px" : "44px",
                   borderRadius: "50%",
                   background: "rgba(255, 255, 255, 0.9)",
-                  border: "2px solid white",
+                  border: isMobile ? "1px solid white" : "2px solid white",
                   color: "black",
                   display: "flex",
                   alignItems: "center",
@@ -252,8 +252,8 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
                 }}
               >
                 <svg
-                  width="20"
-                  height="20"
+                  width={isMobile ? "12" : "20"}
+                  height={isMobile ? "12" : "20"}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -309,11 +309,12 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
 
               <img
                 src={currentSlides[index]?.src || images[0]}
-                className="!max-h-[130px] sm:!max-h-[50vh]"
+                className="!max-h-[200px] sm:!max-h-[50vh]"
                 style={{
-                  width: "56vw",
+                  width: isMobile ? "250px" : "56vw",
+                  height: isMobile ? "200px" : "auto",
                   maxHeight: "50vh",
-                  objectFit: "contain",
+                  objectFit: isMobile ? "cover" : "contain",
                   borderRadius: "8px",
                   display: "block",
                 }}
@@ -325,14 +326,14 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
                 onClick={next}
                 style={{
                   position: "absolute",
-                  right: "-10px",
+                  right: isMobile ? "-32px" : "-10px",
                   top: "50%",
                   transform: "translateY(-50%)",
-                  width: "44px",
-                  height: "44px",
+                  width: isMobile ? "28px" : "44px",
+                  height: isMobile ? "28px" : "44px",
                   borderRadius: "50%",
                   background: "rgba(255, 255, 255, 0.9)",
-                  border: "2px solid white",
+                  border: isMobile ? "1px solid white" : "2px solid white",
                   color: "black",
                   display: "flex",
                   alignItems: "center",
@@ -356,8 +357,8 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
                 }}
               >
                 <svg
-                  width="20"
-                  height="20"
+                  width={isMobile ? "12" : "20"}
+                  height={isMobile ? "12" : "20"}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
