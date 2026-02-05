@@ -293,11 +293,13 @@ export default function GearheadExperience() {
             on daily racing clinics, guided trail rides, and curated classes, or
             unwind with resort amenities like the pool, go-karts, and campfires.
           </p>
-          <div className="md:hidden flex justify-center mt-6 relative">
-            <button
-              type="button"
-              className="relative w-[120px] h-[120px] flex-col items-center justify-center cursor-pointer group overflow-visible"
-              aria-label="Book Your Ultimate Experience"
+          <div className="md:hidden flex justify-center mt-6">
+            <CTAButtonV2
+              text="Book Your Experience"
+              variant="white"
+              iconSrc="/images/svg/car.svg"
+              showAnimation={true}
+              className="!text-xs !min-h-[10px] !pl-4 !bg-white !text-[var(--brand-black)] hover:!bg-[var(--brand-black)] hover:!text-white !border !border-[var(--brand-orange)]"
               onClick={() => {
                 if (typeof window !== "undefined") {
                   window.open(
@@ -307,89 +309,7 @@ export default function GearheadExperience() {
                   );
                 }
               }}
-            >
-              {/* Glow SVG */}
-              <div className="absolute pointer-events-none z-0 w-[160px] h-[160px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                <Image
-                  src="/images/gearhead-section-images/glow.svg"
-                  alt="Glow effect"
-                  width={180}
-                  height={180}
-                  className="opacity-100 group-hover:opacity-0 transition-opacity duration-300"
-                  unoptimized
-                />
-              </div>
-
-              {/* Orange circle background */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="pointer-events-none transition-all duration-300 w-[120px] h-[120px] rounded-full bg-brand-orange" />
-
-                {/* Color overlay on hover */}
-                <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[rgba(45,73,55,1)]" />
-              </div>
-
-              {/* Circular text inside the circle */}
-              <div className="absolute inset-0 w-[120px] h-[120px] pointer-events-none flex items-center justify-center">
-                <svg
-                  className="circular-text-svg"
-                  width="120"
-                  height="120"
-                  viewBox="0 0 120 120"
-                  xmlns="http://www.w3.org/2000/svg"
-                  style={{
-                    position: "absolute",
-                    left: "50%",
-                    top: "50%",
-                    transform: "translate(-50%, -50%)",
-                  }}
-                >
-                  <defs>
-                    <path
-                      id="circular-path-book-mobile"
-                      d="M 60, 10 A 50, 50 0 1, 1 60, 110 A 50, 50 0 1, 1 60, 10"
-                      fill="none"
-                    />
-                  </defs>
-                  <text
-                    fill="white"
-                    fontSize="7"
-                    fontWeight="700"
-                    letterSpacing="1px"
-                    fontFamily="Poppins, sans-serif"
-                  >
-                    <textPath
-                      href="#circular-path-book-mobile"
-                      startOffset="0%"
-                    >
-                      BOOK YOUR ULTIMATE EXPERIENCE • BOOK YOUR ULTIMATE
-                      EXPERIENCE • BOOK YOUR ULTIMATE EXPERIENCE •
-                    </textPath>
-                  </text>
-                </svg>
-              </div>
-
-              {/* White circle with arrow - centered */}
-              <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
-                <div className="relative w-[28px] h-[28px] flex items-center justify-center">
-                  <Image
-                    src="/images/svg/book-your-section-image/Ellipse-6304.svg"
-                    alt="White circle outline"
-                    width={28}
-                    height={28}
-                    className="absolute inset-0 w-full h-full pointer-events-none"
-                    unoptimized
-                  />
-                  <Image
-                    src="/images/svg/book-your-section-image/arrow_forward.svg"
-                    alt="Arrow forward"
-                    width={11}
-                    height={10}
-                    className="relative z-10 arrow-slide-animation"
-                    unoptimized
-                  />
-                </div>
-              </div>
-            </button>
+            />
           </div>
         </div>
 
