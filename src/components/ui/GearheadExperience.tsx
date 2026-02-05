@@ -468,7 +468,7 @@ export default function GearheadExperience() {
                               </div>
                               <div className="flex-1 text-left min-w-0">
                                 <span
-                                  className={`font-semibold text-[9px] leading-[9px] ${
+                                  className={`font-semibold text-sm leading-[9px] ${
                                     isSelected && isImageExpanded
                                       ? "text-white"
                                       : isSelected

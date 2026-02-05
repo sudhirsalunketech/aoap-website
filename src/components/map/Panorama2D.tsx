@@ -324,7 +324,7 @@ export default function Panorama2D() {
       className="relative"
       style={{ backgroundColor: "transparent", overflow: "hidden" }}
     >
-      <h3 className="text-center z-10 text-[var(--brand-black)] absolute top-15 left-1/2 -translate-x-1/2">
+      <h3 className="text-center z-10 text-[var(--brand-black)] absolute md:top-15 left-1/2 -translate-x-1/2">
         Explore our Park!
       </h3>
       {/* 🔴 FIX HERE: overflow-visible */}
@@ -345,11 +345,11 @@ export default function Panorama2D() {
             scrollbarWidth: "none",
             msOverflowStyle: "none",
             overscrollBehaviorX: "none",
-            overscrollBehavior: "none",
+            overscrollBehaviorY: "auto",
             padding: "0 !important",
             margin: "0",
             boxSizing: "border-box",
-            touchAction: "pan-x",
+            touchAction: "pan-x pan-y",
             backgroundColor: "transparent",
             maxWidth: "100%",
           }),
