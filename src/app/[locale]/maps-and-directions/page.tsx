@@ -509,7 +509,7 @@ export default function MapsPage() {
                   />
 
                   {/* Background Map */}
-                  <div className="relative w-full max-w-[1100px] mx-auto h-[700px] border border-gray-300 rounded-md bg-white">
+                  <div className="relative w-full max-w-[1100px] mx-auto h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
                     <Image
                       src="/images/maps-and-directions-images/Final-map.png"
                       alt="AOAP Resort Map"
