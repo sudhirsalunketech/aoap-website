@@ -211,8 +211,11 @@ export default function ParkHours() {
               text="Book My Experience"
               isMobile={isMobile}
               onClick={() => {
-                window.location.href =
-                  " https://www.campspot.com/book/americas-outdoor-adventure-park";
+                window.open(
+                  "https://www.campspot.com/book/americas-outdoor-adventure-park",
+                  "_blank",
+                  "noreferrer"
+                );
               }}
             />
           </nav>
