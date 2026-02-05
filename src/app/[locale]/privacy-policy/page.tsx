@@ -10,8 +10,6 @@ export default function PrivacyPolicyPage() {
       <HeroHeaderV2
         bgImage="/images/privacy-policy-images/privacy-policy-bg.png"
         vectorText="Privacy Policy"
-        heading="Your Privacy, Our Commitment"
-        description="Have questions about how your data is handled? We're here to be transparent. This Privacy Policy explains how we collect, use, and protect your personal information across our website and mobile app, including your rights under applicable privacy laws like the CCPA."
       />
 
       <section className="relative z-20 flex justify-center px-4 sm:-mt-[10px] pb-20">
@@ -34,15 +32,14 @@ export default function PrivacyPolicyPage() {
               (CCPA) and the California Online Privacy Protection Act (CalOPPA)
               are important to us. We offer this document as a resource to view
               how we collect, manage, store, and use your Personal Information
-              in the day-to-day running of our website and mobile app.
+              in the day-to-day running of our website.
             </p>
 
             <p>
               This Privacy Policy, intended for California residents, can be
-              applied to all website and mobile app users to disclose how we
-              collect, manage, store, and use your Personal Information as
-              defined under CIV 1798.140(v) of the California Consumer Privacy
-              Act (CCPA).
+              applied to all website users to disclose how we collect, manage,
+              store, and use your Personal Information as defined under CIV
+              1798.140(v) of the California Consumer Privacy Act (CCPA).
             </p>
 
             {/* SMS TERMS & CONDITIONS */}
@@ -215,15 +212,15 @@ export default function PrivacyPolicyPage() {
             </h3>
 
             <p>
-              <strong>Using the website and mobile app.</strong> We collect
-              certain information from your activity on our website and mobile
-              app, starting when you first arrive and access it on an electronic
-              device. This may include IP address, device ID, advertising
-              identifiers, browser type, operating system, internet service
-              provider, page visits (including clicks and duration), and other
-              related log information. For mobile phones, we may collect your
-              device’s GPS signal or other location information derived from
-              Wi-Fi access points and cell towers.
+              <strong>Using the website.</strong> We collect certain information
+              from your activity on our website, starting when you first arrive
+              and access it on an electronic device. This may include IP
+              address, device ID, advertising identifiers, browser type,
+              operating system, internet service provider, page visits
+              (including clicks and duration), and other related log
+              information. For mobile phones, we may collect your device’s GPS
+              signal or other location information derived from Wi-Fi access
+              points and cell towers.
             </p>
 
             <p>
@@ -239,14 +236,14 @@ export default function PrivacyPolicyPage() {
             <h3 className="pt-8 text-base font-bold">COOKIES POLICY.</h3>
 
             <p>
-              Currently, our website and mobile app use cookies to provide you
-              with the best experience possible. We, in addition to our service
-              providers, affiliates, agents, advertisers, or other parties in
-              connection with the website and mobile app, may deploy cookies,
-              web beacons, local shared objects, and other tracking technologies
-              for various purposes. Such uses include business operations,
-              marketing purposes, fraud prevention, and assisting in the
-              day-to-day operations of the website and mobile app.
+              Currently, our website use cookies to provide you with the best
+              experience possible. We, in addition to our service providers,
+              affiliates, agents, advertisers, or other parties in connection
+              with the website, may deploy cookies, web beacons, local shared
+              objects, and other tracking technologies for various purposes.
+              Such uses include business operations, marketing purposes, fraud
+              prevention, and assisting in the day-to-day operations of the
+              website.
             </p>
 
             <p>
@@ -255,18 +252,18 @@ export default function PrivacyPolicyPage() {
               application. They are stored on your device to help track areas of
               interest, provide the best experience possible, and customize
               content, products, services, offerings, and advertisements served
-              on the website and mobile app. Most web browsers allow you to
-              adjust your settings to decline or delete cookies; however, doing
-              so may degrade your experience with our online services.
+              on the website. Most web browsers allow you to adjust your
+              settings to decline or delete cookies; however, doing so may
+              degrade your experience with our online services.
             </p>
 
             <p>
               <strong>b.) 1-Pixel Images.</strong> Clear GIFs, pixel tags, or
               web beacons are generally 1-pixel transparent images located on a
               webpage, email, or other trackable source. These may be used on
-              our website and mobile app in connection with advertisements or
-              communications. This technology helps recognize users, assess
-              traffic patterns, and measure site or campaign engagement.
+              our website in connection with advertisements or communications.
+              This technology helps recognize users, assess traffic patterns,
+              and measure site or campaign engagement.
             </p>
 
             <p>
@@ -291,10 +288,10 @@ export default function PrivacyPolicyPage() {
 
             <p>
               <strong>e.) Essential Cookies.</strong> Essential cookies are
-              technically necessary to provide website and mobile app
-              functionality. They act as a basic form of memory and are required
-              for features such as secure login and session management. These
-              cookies cannot be disabled.
+              technically necessary to provide website and functionality. They
+              act as a basic form of memory and are required for features such
+              as secure login and session management. These cookies cannot be
+              disabled.
             </p>
 
             <p>
@@ -325,8 +322,8 @@ export default function PrivacyPolicyPage() {
                 www.allaboutcookies.org
               </a>
               . You may configure your browser settings to refuse or delete
-              cookies; however, some features of our website or mobile app may
-              not function properly as a result.
+              cookies; however, some features of our website may not function
+              properly as a result.
             </p>
 
             {/* ADVERTISEMENTS */}
@@ -334,9 +331,8 @@ export default function PrivacyPolicyPage() {
               <h3 className="text-base font-bold">ADVERTISEMENTS.</h3>
 
               <p>
-                Our website and mobile app has advertisements. You may see
-                advertisements by use of our website and mobile app. These
-                advertisements may be for either
+                Our website has advertisements. You may see advertisements by
+                use of our website. These advertisements may be for either
               </p>
 
               <p>1) our own products, services, offerings, and content</p>
@@ -352,16 +348,16 @@ export default function PrivacyPolicyPage() {
                   className="text-blue-600 border-b border-blue-600 hover:border-blue-700 hover:text-blue-700 cursor-pointer"
                 >
                   Amazon.com
-                </a>
+                </a>{" "}
                 Associates Central or related services. The advertisements
                 presented to you may use your personal information and may
-                contact you through other channels outside of the website and
-                mobile app, such as telephone, e-mail, and mailings. We do not
-                disclose your personal information to 3rd party advertisers
-                except as permitted by applicable laws and regulations, and we
-                require that such 3rd party advertisers follow such applicable
-                laws and regulations when they collect information from you to
-                transfer such information to us.
+                contact you through other channels outside of the website, such
+                as telephone, e-mail, and mailings. We do not disclose your
+                personal information to 3rd party advertisers except as
+                permitted by applicable laws and regulations, and we require
+                that such 3rd party advertisers follow such applicable laws and
+                regulations when they collect information from you to transfer
+                such information to us.
               </p>
             </div>
           </div>

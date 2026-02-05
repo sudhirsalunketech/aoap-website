@@ -1,180 +1,186 @@
 "use client";
-import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
-import FaqHero from "@/components/faqs/FaqHero";
-import RulesPolicyBlock from "@/components/rules-policies/RulesPolicyBlock";
+
+import HeroHeader from "@/components/common/HeroHeader";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import { useMobile } from "@/hooks/useMobile";
-import Image from "next/image";
-import React from "react";
 
-const Page = () => {
-  const isMobile = useMobile();
+const sections = [
+  {
+    title: "Dry and Wet Cabins",
+    blocks: [
+      {
+        heading: "Amount due at booking/paid in full date:",
+        lines: [
+          "30 days or MORE from the date of arrival: 25% of full amount, as a deposit, is due at booking. Less than 30 days from the date of arrival: 100% of full amount due at booking. If guest booked further out than 30 days, their remaining balance is due 30 days from the date of arrival.",
+        ],
+      },
+      {
+        heading: "Cancellation Policy:",
+        lines: [
+          "CxL 30 days or more from the date of arrival full refund of initial 25% deposit.",
+          "If 29 days or less from the date of arrival then the cabin is put back into inventory and if it rents for their dates then the guest receives a full refund MINUS $50 CANCELLATION FEE.",
+          "If it does not re-rent then the full amount is forfeited. Reservation is transferrable however, if the reservation information is updated and a new card is put on file (to a friend or family member).",
+        ],
+      },
+      {
+        heading: "Security Deposit:",
+        lines: [
+          "$200 wet / $100 dry refundable security deposit charged when they pay in full. Upon check out if all is well then the full amount is refunded. We may be able to just do a credit card hold for the security deposit if our system is set up for that.",
+        ],
+      },
+      {
+        heading: "Rental Agreement:",
+        lines: [
+          "Needs to be signed PRIOR to arrival (hopefully via our booking engine and some type of DocuSign).",
+        ],
+      },
+      {
+        heading: "Nightly Minimum:",
+        lines: [
+          "2 night minimum.",
+          "3 nights minimum for major holidays (Memorial Day, July 4th depending on where it falls in the week, Labor Day and Thanksgiving weekend).",
+          "Certain special events should also have a 3 night minimum but that needs to be determined.",
+          "Ability for staff to override the system to do 1 night rentals when appropriate.",
+        ],
+      },
+      {
+        heading: "Check in/check out times:",
+        lines: [
+          "3 pm check in / 11 am check out",
+          "VIP packages, etc. can be adjusted. There needs to be a way in the booking system to flag/mark VIPs, package guests, etc.",
+        ],
+      },
+    ],
+  },
+  {
+    title: "RV Sites",
+    blocks: [
+      {
+        heading: "Amount due at booking/paid in full date:",
+        lines: [
+          "14 days or MORE from the date of arrival: 25% of full amount, as a deposit, is due at booking. 13 or less days from the date of arrival: 100% of full amount due at booking. If guest booked further out than 15 days, their remaining balance is due 14 days from the date of arrival.",
+        ],
+      },
+      {
+        heading: "Cancellation Policy:",
+        lines: [
+          "CxL 14 days or more from the date of arrival full refund of initial 25% deposit.",
+          "If 13 days or less from the date of arrival then the site is put back into inventory and if it rents for their dates then the guest receives a full refund. No cancellation fee.",
+          "If it does not re-rent then 75% is refundable (we keep their initial 25% deposit). Reservation is transferable however, if the reservation information is updated and a new card is put on file (to a friend or family member).",
+        ],
+      },
+      {
+        heading: "Security Deposit:",
+        lines: [
+          "$50 refundable security deposit charged when they pay in full. Upon check out if all is well (site is left free of trash, no damage to pedestal for hook ups) then full amount is refunded.",
+        ],
+      },
+      {
+        heading: "Rental Agreement:",
+        lines: [
+          "Needs to be signed PRIOR to arrival (hopefully via our booking engine).",
+        ],
+      },
+      {
+        heading: "Nightly Minimum:",
+        lines: [
+          "2 night minimum",
+          "3 nights minimum for major holidays as described previously. Certain special events will require 3 night rental to be determined.",
+          "Ability for staff to override the system to do 1 night rentals when appropriate.",
+        ],
+      },
+      {
+        heading: "Check in/check out times:",
+        lines: [
+          "3 pm check in / 11 am check out",
+          "VIP packages, etc. can be adjusted. There needs to be a way in the booking system to flag/mark VIPs, package guests, etc.",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Primitive Camp Sites",
+    blocks: [
+      {
+        heading: "Amount due at booking/paid in full date:",
+        lines: [
+          "14 days or MORE from the date of arrival: 25% of full amount, as a deposit, is due at booking. Less than 14 days from the date of arrival: 100% of full amount due at booking. If booked further out than 14 days, then payment in full is due 14 days from the date of arrival.",
+        ],
+      },
+      { heading: "Cancellation Policy:", lines: ["Can cancel at any time."] },
+      { heading: "Security Deposit:", lines: ["N/A"] },
+      {
+        heading: "Rental Agreement:",
+        lines: [
+          "Needs to be signed PRIOR to arrival (hopefully via our booking engine).",
+        ],
+      },
+      { heading: "Nightly Minimum:", lines: ["No nightly minimum"] },
+      {
+        heading: "Check in/check out times:",
+        lines: ["3 pm check in / 11 am check out"],
+      },
+    ],
+  },
+  {
+    title: "Pets",
+    blocks: [
+      {
+        heading: "Note:",
+        lines: [
+          "We do want to designate SOME cabins as pet friendly. We can discuss this at a later date as this will require an additional pet deposit and pet agreement, cabins have no carpet, etc. No nightly pet “fee.”",
+        ],
+      },
+    ],
+  },
+];
 
+export default function Policies() {
   return (
-    <>
-      {/* HERO HEADER (RESPONSIVE, SAME AS AOAP) */}
-      <HeroHeaderV2
-        bgImage="/images/faq/faq-hero-bg.png"
+    <div className="w-full bg-white">
+      {/* ✅ HERO HEADER WITH RULES BG */}
+      <HeroHeader
+        bgImage="/images/map/park-map.jpg"
         vectorText="Rules & Policies"
-        heading="Know Before You Go"
-        description="Everything you need to understand before booking your stay — from reservations and cancellations to check-in details and site guidelines."
       />
 
-      <section className="max-w-[900px] mx-auto px-6 sm:py-16 text-[#333] leading-relaxed text-justify sm:text-left">
-        <h2 className="text-center text-3xl font-semibold mb-12">
+      {/* ✅ CONTENT SECTION */}
+      <div className="max-w-[900px] mx-auto bg-white py-20 px-4">
+        {/* Main Heading */}
+        <h2 className="text-center text-[28px] sm:text-[32px] font-semibold text-[#000000] mb-16">
           Guidelines for a Safe & Enjoyable Experience
         </h2>
 
-        {/* Dry & Wet Cabins */}
-        <RulesPolicyBlock
-          title="Dry and Wet Cabins"
-          items={[
-            {
-              subtitle: "Amount due at booking/paid in full date:",
-              para: "30 days or MORE from the date of arrival: 25% of full amount, as a deposit, is due at booking. Less than 30 days from the date of arrival: 100% of full amount due at booking If guest booked further out than 31 days, their remaining balance is due 30 days from the date of arrival.",
-              points: [
-                "50% of your total reservation amount is due at the time of reservation, as a deposit, to book lodging.",
-                "Balance is due 30 days from the date of arrival for all reservations.",
-                "If booking is placed sooner than 30 days before arrival, payment is due in full at the time of booking.",
-              ],
-            },
-            {
-              subtitle: "Cancellation Policy:",
-              points: [
-                "$10 service fee for one-time date changes within the same calendar year.",
-                "If cabin is removed from the online calendar and refunded after 30 days: deposit is non-refundable.",
-                "If cancellation is made fewer than 30 days from reservation stay date: payment will NOT be refunded.",
-                "If reservation is transferable to a friend/family member, no fees apply.",
-              ],
-            },
-            {
-              subtitle: "Security Deposit:",
-              points: [
-                "A fully refundable security deposit charged when they arrive.",
-                "Cabins left clean will receive a full refund.",
-                "Amount retained may be used to pay costs related to cabin use or damage.",
-              ],
-            },
-            {
-              subtitle: "Rental Agreement:",
-              points: [
-                "Needs to be signed PRIOR to arrival (provided via our booking engine).",
-              ],
-            },
-            {
-              subtitle: "Nightly Minimum:",
-              points: [
-                "2-night minimum.",
-                "3-night minimum during major holidays.",
-                "Special event weekends may require a 3-night minimum (to be determined).",
-              ],
-            },
-            {
-              subtitle: "Check-in/check-out times:",
-              points: [
-                "3 pm check-in / 11 am check-out.",
-                "VIP packages may be requested.",
-              ],
-            },
-          ]}
-        />
+        {sections.map((section, index) => (
+          <div key={index} className="mb-16">
+            <div className="bg-[#FFF3E6] rounded-lg py-3 px-4 text-center text-[#F7931E] text-[15px] font-semibold shadow-sm mb-8">
+              {section.title}
+            </div>
 
-        {/* RV Sites */}
-        <RulesPolicyBlock
-          title="RV Sites"
-          items={[
-            {
-              subtitle: "Amount due at booking/paid in full date:",
-              points: [
-                "4 day or less: reservation amount is due in full at time of reservation.",
-                "5 days or more: 50% deposit; balance due 30 days prior to arrival.",
-              ],
-            },
-            {
-              subtitle: "Cancellation Policy:",
-              points: [
-                "If 30 days or more before arrival: refund minus $10 service fee.",
-                "If fewer than 30 days: deposit becomes non-refundable.",
-                "If transferred to another guest, no fees apply.",
-              ],
-            },
-            {
-              subtitle: "Security Deposit:",
-              points: ["No security deposit required for RV sites."],
-            },
-            {
-              subtitle: "Rental Agreement:",
-              points: ["Needs to be signed PRIOR to arrival."],
-            },
-            {
-              subtitle: "Nightly Minimum:",
-              points: [
-                "2-night minimum.",
-                "3-night minimum during major holiday weekends.",
-                "Certain special events may require a longer minimum.",
-              ],
-            },
-            {
-              subtitle: "Check-in/check-out times:",
-              points: ["3 pm check-in / 11 am check-out."],
-            },
-          ]}
-        />
-
-        {/* Primitive Camp Sites */}
-        <RulesPolicyBlock
-          title="Primitive Camp Sites"
-          items={[
-            {
-              subtitle: "Amount due at booking/paid in full date:",
-              points: [
-                "Full payment required at time of booking.",
-                "If removed from the calendar and refunded before 30 days: deposit becomes non-refundable.",
-              ],
-            },
-            {
-              subtitle: "Cancellation Policy:",
-              points: [
-                "$10 service fee for changes.",
-                "No refund under 30 days prior to reservation date.",
-              ],
-            },
-            {
-              subtitle: "Security Deposit:",
-              points: ["N/A"],
-            },
-            {
-              subtitle: "Rental Agreement:",
-              points: ["Needs to be signed PRIOR to arrival."],
-            },
-            {
-              subtitle: "Nightly Minimum:",
-              points: ["2-night minimum."],
-            },
-            {
-              subtitle: "Check-in/check-out times:",
-              points: ["3 pm check-in / 11 am check-out."],
-            },
-          ]}
-        />
-        {/* Pets */}
-        <RulesPolicyBlock
-          title="Pets"
-          items={[
-            {
-              subtitle: "Note :",
-              points: [
-                "We do want to designate SOME cabins as pet friendly. We can discuss this at a later date as this  will require an additional pet deposit and pet agreement, cabins have no carpet, etc. No nightly pet “fee.”",
-              ],
-            },
-          ]}
-        />
-      </section>
-      <div className="relative z-0">
-        <ScenicFooterBlock />
+            <div className="space-y-6 text-[13px] leading-[1.8] text-[#333333] px-2">
+              {section.blocks.map((block, i) => (
+                <div key={i}>
+                  <p className="font-bold text-[#000000] text-[15px] mb-2">
+                    {block.heading}
+                  </p>
+                  <ul className="list-none space-y-1.5">
+                    {block.lines.map((line, j) => (
+                      <li
+                        key={j}
+                        className="relative pl-4 before:content-['•'] before:absolute before:left-0 before:top-0 before:text-[#333333] before:font-bold"
+                      >
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-    </>
-  );
-};
 
-export default Page;
+      {/* ✅ FOOTER */}
+      <ScenicFooterBlock />
+    </div>
+  );
+}
