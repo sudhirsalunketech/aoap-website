@@ -113,16 +113,28 @@ export default function BookingAvailabilityWidget({
 
       <div className={`h-12 w-px mx-4 ${styles.dividerColor}`} />
 
-      <GuestSelector
-        adults={adults}
-        childrenCount={children}
-        pets={pets}
-        onAdultsChange={setAdults}
-        onChildrenChange={setChildren}
-        onPetsChange={setPets}
-      >
-        <AddGuests guestCount={adults + children} />
-      </GuestSelector>
+      {isMobile ? (
+        // Mobile: open the combined MobileBookingPopup (calendar + guests)
+        <button
+          type="button"
+          onClick={() => setIsMobilePopupOpen(true)}
+          className="text-left"
+          aria-label="Select guests"
+        >
+          <AddGuests adults={adults} childrenCount={children} pets={pets} />
+        </button>
+      ) : (
+        <GuestSelector
+          adults={adults}
+          childrenCount={children}
+          pets={pets}
+          onAdultsChange={setAdults}
+          onChildrenChange={setChildren}
+          onPetsChange={setPets}
+        >
+          <AddGuests adults={adults} childrenCount={children} pets={pets} />
+        </GuestSelector>
+      )}
 
       {/* CTA only on desktop; on mobile it lives in MobileBookingPopup footer */}
       {!isMobile &&
