@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
 import MainNavBar from "@/components/ui/MainNavBar";
@@ -10,6 +10,7 @@ import ReadMoreLink from "@/components/news-listing/ReadMoreLink";
 import NewsListingCard from "@/components/news-listing/NewsListingCard";
 import Footer from "@/components/ui/Footer";
 import Pagination from "@/components/common/pagination";
+import MobileSidebar from "@/components/MobileSidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 /* =========================
@@ -74,11 +75,33 @@ const Page: React.FC = () => {
   const [sortBy, setSortBy] = useState<string>("newest");
   const isMobile = useMobile();
   const [page, setPage] = useState(1);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
+
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
       {/* NAVBAR */}
       <div className="fixed top-0 left-0 right-0 z-[999] transition-transform duration-300">
-        <MainNavbarV2 />
+        <MainNavbarV2 onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
       </div>
 
       {/* HERO */}

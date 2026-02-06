@@ -6,11 +6,12 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 
 interface StayDetailPageProps {
@@ -26,6 +27,23 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
   const [isDescriptionExpanded, setIsDescriptionExpanded] =
     useState<boolean>(false);
   const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   const handleBookClick = () => {
     if (typeof window !== "undefined") {
@@ -39,6 +57,11 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
 
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* NAVBAR - sticky by default on detail pages (no hero) */}
       <div className="relative top-0 w-full z-50">
         <MainNavbarV2
@@ -47,7 +70,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
             bgColor: "#F5A039",
             onClick: handleBookClick,
           }}
-          onOpenMobileMenu={() => {}}
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           stickyByDefault
         />
       </div>

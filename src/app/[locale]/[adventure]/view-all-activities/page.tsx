@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import ActivityCard from "@/components/amenities/ActivityCard";
 import HeroHeadderSection from "@/components/common/HeroHeadderSection";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import SectionNav from "@/components/common/SectionNav";
+import MobileSidebar from "@/components/MobileSidebar";
+import { useMobile } from "@/hooks/useMobile";
 
 import {
   MainNavbarV2,
@@ -24,10 +26,33 @@ const Links = [
 ];
 
 const ViewAllActivities = () => {
+  const isMobile = useMobile();
   const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* ========================================
           MainNavbarV2 - Self-contained navbar
           ======================================== */}
@@ -39,6 +64,7 @@ const ViewAllActivities = () => {
       <HeroHeaderSectionV2
         bgImage="/images/activities-header-bg.png"
         heading="All Activities That Turn Up the Thrill & Fun"
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       >
         {/* Children: White card overlapping the hero bottom */}
         <div className="max-w-4xl mx-auto text-center bg-white p-8 ">

@@ -15,6 +15,7 @@ type HeroHeaderSectionV2Props = {
   heading: string;
   children?: React.ReactNode;
   className?: string;
+  onOpenMobileMenu?: () => void;
 };
 
 export default function HeroHeaderSectionV2({
@@ -22,10 +23,11 @@ export default function HeroHeaderSectionV2({
   heading,
   children,
   className = "",
+  onOpenMobileMenu,
 }: HeroHeaderSectionV2Props) {
   return (
     <>
-      <MainNavbarV2 />
+      <MainNavbarV2 onOpenMobileMenu={onOpenMobileMenu} />
       <section
         className={`relative w-full min-h-[80vh] md:min-h-[90vh] overflow-hidden -mt-[180px] ${className}`}
       >

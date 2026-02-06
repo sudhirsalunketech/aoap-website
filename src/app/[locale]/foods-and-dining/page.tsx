@@ -5,9 +5,10 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButton from "@/components/ui/CTAButton";
 import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
+import MobileSidebar from "@/components/MobileSidebar";
 import styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import FoodSectionData, {
   foodSections,
   foodSectionTypes,
@@ -15,6 +16,24 @@ import FoodSectionData, {
 
 const FoodSection = () => {
   const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
+
   const onClick = () => {
     if (typeof window !== "undefined") {
       window.open(
@@ -26,9 +45,14 @@ const FoodSection = () => {
   };
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
       <HeroHeaderSectionV2
         bgImage="/images/adventure-food.png"
         heading="All-Inclusive Food and Dining at AOAP."
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       >
         <div className="max-w-4xl mx-auto text-center bg-white p-6 md:p-8 rounded-t-[30px] md:rounded-t-[40px]">
           <h2

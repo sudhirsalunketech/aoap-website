@@ -219,6 +219,11 @@ const Page = () => {
 
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* Background wrapper with image extending behind announcement bar */}
       <div className="relative">
         {/* Background image that extends behind announcement bar and hero */}
@@ -248,7 +253,9 @@ const Page = () => {
             </div>
 
             <div className="fixed top-0 left-0 right-0 w-full z-[9999]">
-              <MainNavbarV2 />
+              <MainNavbarV2
+                onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+              />
             </div>
 
             <div className="absolute inset-0 bg-black/30"></div>
@@ -304,12 +311,6 @@ const Page = () => {
       <div className="relative z-0">
         <ScenicFooterBlock />
       </div>
-
-      {/* Mobile Sidebar */}
-      <MobileSidebar
-        isOpen={isMobileMenuOpen}
-        onClose={() => setIsMobileMenuOpen(false)}
-      />
     </>
   );
 };

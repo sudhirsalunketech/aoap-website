@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -11,6 +11,7 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import { useMobile } from "@/hooks/useMobile";
 import { getEventBySlug } from "@/data/events";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import MobileSidebar from "@/components/MobileSidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 export default function EventDetailPage() {
@@ -19,12 +20,33 @@ export default function EventDetailPage() {
   const eventSlug = params.id as string; // Using id param name but it contains slug
   const locale = params.locale as string;
   const event = getEventBySlug(eventSlug);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   if (!event) {
     return (
       <>
+        <MobileSidebar
+          isOpen={isMobile && isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
+        />
         <div className="relative top-0 w-full z-50">
-          <MainNavbarV2 />
+          <MainNavbarV2 onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
         </div>
         <div className="flex flex-col items-center justify-center min-h-screen px-4">
           <h1 className="text-2xl font-semibold text-gray-800 mb-4">
@@ -49,12 +71,17 @@ export default function EventDetailPage() {
 
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* HEADER - NAVBAR */}
       <div className="relative top-0 w-full z-50">
         <MainNavBar
           isMobile={isMobile}
           bookingCTAConfig={{ text: "", bgColor: "" }}
-          onOpenMobileMenu={() => {}}
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           isScrolledPastGearhead={false}
           activeMenu={null}
           onActiveMenuChange={() => {}}

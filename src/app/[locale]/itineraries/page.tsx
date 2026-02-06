@@ -18,6 +18,7 @@ import smokeAnimation from "../../../../public/icons/smoke.json";
 
 import HeroHeadderSection from "@/components/common/HeroHeadderSection";
 import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
+import MobileSidebar from "@/components/MobileSidebar";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import styles from "./itineraries.module.scss";
 
@@ -99,10 +100,15 @@ function ItinerariesPageContent() {
 
   return (
     <div className={`${styles.itinerariesPage} ${styles.pagerWrapper}`}>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
       <main>
         <HeroHeaderSectionV2
           bgImage="/images/itineraries/itineraries-hero.png"
           heading="Example Itineraries for Every Kind of Explorer"
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         >
           <div className={styles.introSection}>
             <div className={styles.introContent}>

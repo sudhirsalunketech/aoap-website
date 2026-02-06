@@ -6,11 +6,12 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CTAButton from "@/components/ui/CTAButton";
 import MainNavBar from "@/components/ui/MainNavBar";
+import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import { ExperienceDetailData } from "@/lib/constants/ExperienceDetailTypes";
 import styles from "@/styles/scss/ExperienceDetails.module.scss";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 import DescriptionCard from "./DescriptionCard";
 
@@ -24,6 +25,23 @@ export default function ExperienceDetailPage({ data }: Props) {
     useState<boolean>(false);
   const [isGalleryOpen, setIsGalleryOpen] = useState(true);
   const [initialMediaIndex] = useState(0);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   const handleBookClick = () => {
     window.open(
@@ -35,6 +53,11 @@ export default function ExperienceDetailPage({ data }: Props) {
 
   return (
     <div className="w-full">
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       <div className="relative top-0 w-full z-50">
         <MainNavBar
           isMobile={isMobile}
@@ -43,7 +66,7 @@ export default function ExperienceDetailPage({ data }: Props) {
             text: "Book My Experience",
             onClick: handleBookClick,
           }}
-          onOpenMobileMenu={() => {}}
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           isScrolledPastGearhead
           activeMenu={null}
           onActiveMenuChange={() => {}}

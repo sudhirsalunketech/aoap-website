@@ -4,9 +4,11 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import MobileSidebar from "@/components/MobileSidebar";
+import { useMobile } from "@/hooks/useMobile";
 import grundeBorderStyle from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   categories,
   CategoryTypes,
@@ -19,11 +21,35 @@ import styles from "./groupbooking.module.scss";
 import RequestProposalSection from "./RequestProposalForm";
 
 const GroupBooking = () => {
+  const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
+
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
       <HeroHeaderSectionV2
         bgImage="/images/group-booking-image.png"
         heading="Corporate Events at AOAP"
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       >
         <div className="max-w-4xl mx-auto text-center bg-white p-6 md:p-8 rounded-t-[30px] md:rounded-t-[40px]">
           <div className="flex flex-col gap-4">

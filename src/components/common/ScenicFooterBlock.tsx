@@ -9,7 +9,7 @@ export default function ScenicFooterBlock() {
     <>
       <div
         className="
-          relative w-[102%] md:w-full overflow-visible h-[800px] sm:h-[450px] md:h-[520px] mt-[60px] sm:mt-[70px] md:mt-[80px] flex items-center justify-center"
+          relative w-[100%] md:w-full overflow-visible h-[800px] sm:h-[450px] md:h-[520px] mt-[60px] sm:mt-[70px] md:mt-[80px] flex items-center justify-center"
       >
         <Image
           src="/images/contactus-page-images/adventure-park-view.png"

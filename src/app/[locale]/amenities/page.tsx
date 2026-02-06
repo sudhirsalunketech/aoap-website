@@ -6,13 +6,31 @@ import MainNavBar from "@/components/ui/MainNavBar";
 import AmenitiesSidebar from "@/components/amenities/AmenitiesSidebar";
 import AmenitiesSections from "@/components/amenities/AmenitiesSections";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import MobileSidebar from "@/components/MobileSidebar";
 import Image from "next/image";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 const Page: React.FC = () => {
   const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const [activeSection, setActiveSection] = useState<string>("water");
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   // Refs for each section
   const waterRef = useRef<HTMLDivElement | null>(null);
@@ -62,9 +80,14 @@ const Page: React.FC = () => {
 
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* NAVBAR */}
       <div className="fixed top-0 left-0 right-0 z-[999]">
-        <MainNavbarV2 />
+        <MainNavbarV2 onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
       </div>
 
       {/* HERO SECTION */}

@@ -57,7 +57,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
         className={`flex flex-col gap-1 cursor-pointer min-w-[160px] ${styles.container}`}
         {...props}
       >
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-start gap-3 flex-shrink-0">
           <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
             group
           </span>
@@ -69,14 +69,12 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
           /> */}
           <div className={`flex flex-col`}>
             <span className={`uppercase text-sm`}>No. of Guests</span>
+            <span
+              className={`text-[13px] whitespace-nowrap ${hasGuests ? "font-medium" : "text-gray-500"}`}
+            >
+              {displayText}
+            </span>
           </div>
-        </div>
-        <div className="flex">
-          <span
-            className={`text-[13px] !ml-8 whitespace-nowrap ${hasGuests ? "font-medium" : "text-gray-500"}`}
-          >
-            {displayText}
-          </span>
         </div>
       </div>
     );

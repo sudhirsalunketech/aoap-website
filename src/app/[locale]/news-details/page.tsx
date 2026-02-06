@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import Footer from "@/components/ui/Footer";
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
+import MobileSidebar from "@/components/MobileSidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 
 /* =========================
@@ -48,12 +49,34 @@ const sectionData: SectionContent[] = [
 ========================= */
 const Page: React.FC = () => {
   const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* NAVBAR */}
       <div className="relative top-0 w-full z-50">
-        <MainNavbarV2 />
+        <MainNavbarV2 onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
       </div>
 
       {/* BREADCRUMB */}

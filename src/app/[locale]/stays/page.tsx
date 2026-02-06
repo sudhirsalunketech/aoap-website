@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import MobileSidebar from "@/components/MobileSidebar";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 import StayCard from "../../../components/stays/StayCard";
 import { stayCards } from "../../../lib/constants/stayCardsData";
@@ -13,6 +14,7 @@ import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 const Page = () => {
   const isMobile = useMobile();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,11 +26,32 @@ const Page = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
+
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* NAVBAR */}
       <div className="fixed top-0 w-full z-50">
-        <MainNavbarV2 />
+        <MainNavbarV2 onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
       </div>
 
       <section className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center bg-[url('/images/lakehouse-cabin.png')] bg-cover bg-center">

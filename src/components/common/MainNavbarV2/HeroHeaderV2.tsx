@@ -1,9 +1,11 @@
 "use client";
 
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import MobileSidebar from "@/components/MobileSidebar";
+import { useMobile } from "@/hooks/useMobile";
 import { Syne } from "next/font/google";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -57,14 +59,41 @@ export default function HeroHeaderV2({
   bookingCTALink,
   stickyShowsNavLinks,
 }: HeroHeaderV2Props) {
+  const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when mobile drawer is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isMobileMenuOpen, isMobile]);
+
   const vectorWords = vectorText?.split(" ") ?? [];
   const vectorFirstWord = vectorWords[0] ?? "";
   const vectorRest = vectorWords.slice(1).join(" ");
 
   return (
     <div className="relative w-full bg-white">
+      {/* Mobile Sidebar - V2 drawer */}
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* ================= NAVBAR V2 ================= */}
-      <MainNavbarV2 stickyShowsNavLinks={stickyShowsNavLinks} />
+      <MainNavbarV2
+        stickyShowsNavLinks={stickyShowsNavLinks}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+      />
 
       {/* ================= HERO SECTION ================= */}
       {/* pt-[90px] reduces effective content height, positioning green card higher (visible on load) */}
