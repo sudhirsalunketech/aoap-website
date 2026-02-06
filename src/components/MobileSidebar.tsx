@@ -40,27 +40,27 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     {
       title: "Luxury One Bedroom",
       image: "/images/stays/luxury-one-bedroom.png",
-      href: "/stays/luxury-one-bedrooms",
+      href: "/en/stays/luxury-one-bedrooms",
     },
     {
       title: "Pond Cabin",
       image: "/images/dropdown-section-images/stay/modern-cabins.png",
-      href: "/stays/pond-cabin",
+      href: "/en/stays/pond-cabin",
     },
     {
       title: "Family Cabins",
       image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
-      href: "/stays/family-cabins",
+      href: "/en/stays/family-cabins",
     },
     {
       title: "Trackside Cabins",
       image: "/images/dropdown-section-images/stay/dry-cabin.png",
-      href: "/stays/trackside-cabin",
+      href: "/en/stays/trackside-cabin",
     },
     {
       title: "Standard One Bedrooms",
       image: "/images/dropdown-section-images/stay/duplex-cabin.png",
-      href: "/stays/standard-one-bedrooms",
+      href: "/en/stays/standard-one-bedrooms",
     },
   ];
 
@@ -74,12 +74,12 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     {
       title: "All Inclusive Adventures",
       image: "/images/itineraries/itinerary-2.png",
-      href: "/all-inclusive-experience#all-inclusive-adventures",
+      href: "/en/all-inclusive-experience#all-inclusive-adventures",
     },
     {
       title: "All Inclusive Amenities",
       image: "/images/blog-details-images/swimming-pool.png",
-      href: "/all-inclusive-experience#all-inclusive-amenities",
+      href: "/en/all-inclusive-experience#all-inclusive-amenities",
     },
     {
       title: "Food & Dining",
@@ -89,7 +89,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     {
       title: "Example Itineraries",
       image: "/images/activities/example-itineraries.png",
-      href: "/itineraries",
+      href: "/en/itineraries",
     },
   ];
 
