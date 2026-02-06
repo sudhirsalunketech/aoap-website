@@ -1,6 +1,6 @@
 "use client";
 
-import HeroHeader from "@/components/common/HeroHeader";
+import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 const sections = [
@@ -138,7 +138,7 @@ export default function Policies() {
   return (
     <div className="w-full bg-white">
       {/* ✅ HERO HEADER WITH RULES BG */}
-      <HeroHeader
+      <HeroHeaderV2
         bgImage="/images/map/park-map.jpg"
         vectorText="Rules & Policies"
       />
