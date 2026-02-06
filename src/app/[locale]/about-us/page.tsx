@@ -72,7 +72,7 @@ export default function AOAPHero() {
         {/* Mobile Text */}
         <div className="absolute items-center justify-center z-[10] px-6 text-center sm:hidden -top-5">
           <h1
-            className={`${syne.className} font-extrabold text-[#494745] leading-tight text-[65px] min-[375px]:text-[65px] min-[390px]:text-[68px] min-[412px]:text-[70px]`}
+            className={`${syne.className} font-extrabold text-[#494745] leading-tight text-[65px] min-[375px]:text-[65px] min-[390px]:text-[68px] min-[412px]:text-[76px]`}
           >
             <span>This is</span>
             <span className="whitespace-nowrap inline-block">
