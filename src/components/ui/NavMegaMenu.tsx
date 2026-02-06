@@ -197,7 +197,7 @@ export default function NavMegaMenu({
           {/* Dropdown content */}
           <div
             /* IMPORTANT: removed vertical padding here so the dropdown top/bottom aligns */
-            className={`fixed left-0 right-0 ${dropdownTopClass ?? (isHomepage ? "top-29" : "top-20")} z-[1100] bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl font-syne ${styles.dropdown}`}
+            className={`fixed left-0 right-0 ${dropdownTopClass ?? (isHomepage ? "top-29" : "top-29")} z-[1100] bg-[#FAF6EE] px-0 py-0 shadow-2xl rounded-bl-3xl rounded-br-3xl font-syne ${styles.dropdown}`}
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={(e) => e.stopPropagation()}
           >

@@ -298,6 +298,8 @@ export default function MainNavbarV2({
           "terms-and-conditions",
           "privacy-policy",
           "rules-and-policies",
+          "maps-and-directions",
+          "faqs",
         ],
         cards: [
           {
