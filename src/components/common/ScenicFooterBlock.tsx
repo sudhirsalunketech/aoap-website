@@ -55,7 +55,7 @@ export default function ScenicFooterBlock() {
         />
       </div>
 
-      <div className="relative z-[10] bg-[#494745] pt-24 w-[102%] md:w-ful">
+      <div className="relative z-[10] bg-[#494745] pt-24 w-full">
         {/* Use a container with max-width and auto margins for centering */}
         <div className="mx-auto md:pl-18 lg:pl-22">
           <Footer />

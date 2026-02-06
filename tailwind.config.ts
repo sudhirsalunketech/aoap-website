@@ -31,6 +31,20 @@ const config: Config = {
         "off-white": "#f0f0f0",
         "light-peach": "#ffebd2",
         "very-light-peach": "#ffedd9",
+        // Text and border colors
+        "text-dark": "#3a3a3a",
+        "link-blue": "#0066cc",
+        "focus-blue": "#8fa7ff",
+        "placeholder-gray": "#9aa3b2",
+        "border-light": "#e7e6e2",
+        "border-light-blue": "#d2d8e4",
+        // Card gradient colors
+        "gradient-cream": "#f6e6d0",
+        "gradient-cream-light": "#fff7f1",
+        "gradient-mint": "#f0f7e8",
+        "gradient-cream-hover": "#edd9c0",
+        "gradient-beige-hover": "#f5eae2",
+        "gradient-mint-hover": "#e4ecdb",
         // Legacy colors (keeping for backward compatibility)
         primary: {
           DEFAULT: "#1d4ed8", // blue-700

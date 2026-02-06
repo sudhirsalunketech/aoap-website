@@ -3,9 +3,10 @@
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import CTAButton from "@/components/ui/CTAButton";
-import { useMobile } from "@/hooks/useMobile";
 import { submitContactForm } from "@/lib/api/contactUs";
+import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
+import { showToast } from "@/lib/toast";
+import { openUrlWithFallback } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,6 +21,8 @@ const CONTACT_CARDS = [
     icon: "/images/contactus-page-images/crewcall-icon.png",
     label: "Call Our Crew",
     lines: ["+1 (888) 660-4620", "Monday to Saturday (8:00 am to 7:00 pm)"],
+    action: "call",
+    actionValue: "tel:+18886604620",
   },
   // {
   //   icon: "/images/contactus-page-images/queries-icon.png",
@@ -35,6 +38,8 @@ const CONTACT_CARDS = [
     icon: "/images/contactus-page-images/mail-icon.png",
     label: "E-mail to us",
     lines: ["info@aoapark.com"],
+    action: "email",
+    actionValue: "mailto:info@aoapark.com",
   },
   // {
   //   icon: "/images/contactus-page-images/partnership-icon.png",
@@ -73,8 +78,6 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export default function ContactMidSection() {
-  const isMobile = useMobile();
-
   const {
     register,
     handleSubmit,
@@ -116,6 +119,58 @@ export default function ContactMidSection() {
     "idle" | "success" | "error"
   >("idle");
 
+  // Handle contact card actions (call/email)
+  const handleContactAction = (
+    action: "call" | "email" | string | undefined,
+    actionValue: string | undefined
+  ) => {
+    if (!action || !actionValue) return;
+
+    const isCall = action === "call";
+
+    openUrlWithFallback(actionValue, {
+      onSuccess: () => {
+        showToast.success("Success!", `${isCall ? "Dialer" : "Email"} opened!`);
+      },
+      onFallback: () => {
+        if (isCall) {
+          showToast.error(
+            "No App Found",
+            `No calling app found. Please dial ${CONTACT_INFO.phone.display}.`
+          );
+        } else {
+          showToast.warning(
+            "No Email App",
+            "No email app found. Opening Gmail in browser..."
+          );
+          window.open(GMAIL_COMPOSE_URL, "_blank");
+        }
+      },
+    });
+  };
+
+  // Handle contact card click
+  const handleCardClick = (card: (typeof CONTACT_CARDS)[number]) => {
+    if (card.action && card.actionValue) {
+      handleContactAction(card.action, card.actionValue);
+    }
+  };
+
+  // Handle contact card keyboard navigation
+  const handleCardKeyDown = (
+    e: React.KeyboardEvent,
+    card: (typeof CONTACT_CARDS)[number]
+  ) => {
+    if (
+      card.action &&
+      card.actionValue &&
+      (e.key === "Enter" || e.key === " ")
+    ) {
+      e.preventDefault();
+      handleContactAction(card.action, card.actionValue);
+    }
+  };
+
   React.useEffect(() => {
     if (submitStatus === "success" || submitStatus === "error") {
       const timer = setTimeout(() => {
@@ -130,8 +185,8 @@ export default function ContactMidSection() {
     <>
       <HeroHeaderV2
         bgImage="/images/contactus-page-images/contact-bg.png"
-        vectorText="Let’s Connect"
-        heading="We’d Love to Hear From You"
+        vectorText="Let's Connect"
+        heading="We'd Love to Hear From You"
         description="Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!"
         stickyShowsNavLinks={false}
       />
@@ -139,43 +194,55 @@ export default function ContactMidSection() {
       <div className="w-full flex flex-col lg:flex-row justify-center gap-[50px] mt-[40px] px-4 sm:px-6 lg:px-0">
         <div className="w-full lg:w-auto flex justify-center">
           <div className="w-full max-w-[700px] mx-auto">
-            <h2 className=" text-[24px] text-sm sm:text-[20px] leading-[20px] sm:leading-normal font-semibold text-[#3A3A3A] text-center sm:text-left mb-[18px]">
-              Questions? We’ve Got Trail-
+            <h2 className="text-[24px] text-sm sm:text-[20px] leading-[20px] sm:leading-normal font-semibold text-text-dark text-center sm:text-left mb-[18px]">
+              Questions? We&apos;ve Got Trail-
               <span className="block sm:hidden mt-[15px]"></span>
               <span className="block sm:inline">Tested Answers.</span>
             </h2>
 
-            <div className="  grid grid-cols-2 sm:grid-cols-2 gap-y-[16px] sm:gap-y-[30px] gap-x-[16px] sm:gap-x-[30px] mt-6">
-              {CONTACT_CARDS.map((card, idx) => (
-                <div key={idx} className="w-full sm:w-[270px] mx-auto">
-                  <div className="flex items-center justify-center sm:justify-start gap-3 h-[55px] sm:h-[34px] px-3 rounded-[10px] sm:rounded-t-[5px] bg-[linear-gradient(90deg,#F6E6D0_0%,#FFF7F1_50%,#F0F7E8_100%)]">
-                    <Image
-                      src={card.icon}
-                      alt={card.label}
-                      width={16}
-                      height={16}
-                    />
-                    <span className="text-[14px] sm:text-[13px] font-semibold text-center sm:text-left leading-[14px]">
-                      {card.label}
-                    </span>
-                  </div>
+            <div className="grid grid-cols-2 sm:grid-cols-2 gap-y-[16px] sm:gap-y-[30px] gap-x-[16px] sm:gap-x-[30px] mt-6">
+              {CONTACT_CARDS.map((card, idx) => {
+                const isClickable = card.action && card.actionValue;
+                return (
+                  <div
+                    key={idx}
+                    className={`w-full sm:w-[270px] mx-auto ${isClickable ? "cursor-pointer group" : ""}`}
+                    onClick={() => handleCardClick(card)}
+                    role={isClickable ? "button" : undefined}
+                    tabIndex={isClickable ? 0 : undefined}
+                    onKeyDown={(e) => handleCardKeyDown(e, card)}
+                  >
+                    <div
+                      className={`flex items-center justify-center sm:justify-start gap-3 h-[55px] sm:h-[34px] px-3 rounded-[10px] sm:rounded-t-[5px] bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)] ${isClickable ? "group-hover:bg-[linear-gradient(90deg,var(--gradient-cream-hover)_0%,var(--gradient-beige-hover)_50%,var(--gradient-mint-hover)_100%)] transition-all duration-200" : ""}`}
+                    >
+                      <Image
+                        src={card.icon}
+                        alt={card.label}
+                        width={16}
+                        height={16}
+                      />
+                      <span className="text-[14px] sm:text-[13px] font-semibold text-center sm:text-left leading-[14px]">
+                        {card.label}
+                      </span>
+                    </div>
 
-                  <div className="px-3 py-[6px]">
-                    {card.lines.map((line, i) => (
-                      <p
-                        key={i}
-                        className={`mt-4 sm:mt-0 text-[12.5px] leading-[17px] ${
-                          line.includes("Click here")
-                            ? "underline text-[#0066CC] cursor-pointer font-medium"
-                            : "text-[#3A3A3A]"
-                        }`}
-                      >
-                        {line}
-                      </p>
-                    ))}
+                    <div className="px-3 py-[6px]">
+                      {card.lines.map((line, i) => (
+                        <p
+                          key={i}
+                          className={`mt-4 sm:mt-0 text-[12.5px] leading-[17px] ${
+                            line.includes("Click here")
+                              ? "underline text-link-blue cursor-pointer font-medium"
+                              : "text-text-dark"
+                          } ${isClickable && i === 0 ? "group-hover:text-accent-2 transition-colors duration-200" : ""}`}
+                        >
+                          {line}
+                        </p>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -184,19 +251,17 @@ export default function ContactMidSection() {
           {/* SHADOW LAYER (NON-INTERACTIVE) */}
           <div className="absolute inset-0 rounded-[22px] shadow-[0_14px_50px_rgba(0,0,0,0.09)] pointer-events-none" />
           <form
-            id=""
+            id="contact-form"
             onSubmit={handleSubmit(onSubmit)}
-            className="w-full max-w-[520px] bg-white rounded-[20px]
-  shadow-[0_10px_40px_rgba(0,0,0,0.08)]
-  px-5 py-5"
+            className="w-full max-w-[520px] bg-white rounded-[20px] shadow-[0_10px_40px_rgba(0,0,0,0.08)] px-5 py-5"
           >
             <h2 className="text-center text-[18px] font-semibold mb-5">
               Drop Us a Line
             </h2>
             {submitStatus === "success" && (
               <div className="mb-4 text-center text-[13px] text-green-600 font-medium">
-                ✅ Thank you! We’ve received your message and will get back to
-                you shortly.
+                ✅ Thank you! We&apos;ve received your message and will get back
+                to you shortly.
               </div>
             )}
 
@@ -247,32 +312,10 @@ export default function ContactMidSection() {
                 <label className="text-[10px] font-medium">
                   Phone No. <span className="text-red-500">*</span>
                 </label>
-                <div
-                  className="
-      flex items-center h-[30px]
-      rounded-md
-      border border-[#D6E0F5]
-      bg-white
-      overflow-hidden
-      focus-within:border-[#8FA7FF]
-    "
-                >
-                  {/* Country Code */}
+                <div className="flex items-center h-[30px] rounded-md border border-border-light-blue bg-white overflow-hidden focus-within:border-focus-blue">
                   {/* Country Code Dropdown */}
                   <div className="relative h-full">
-                    <select
-                      className="
-      h-full
-      min-w-[55px]
-      pl-2 pl-4
-      text-[13px] text-[#3A3A3A]
-      bg-white
-      border-r border-[#D6E0F5]
-      appearance-none
-      focus:outline-none
-      cursor-pointer
-    "
-                    >
+                    <select className="h-full min-w-[55px] pl-4 text-[13px] text-text-dark bg-white border-r border-border-light-blue appearance-none focus:outline-none cursor-pointer">
                       {COUNTRIES.map((c) => (
                         <option key={`${c.name}-${c.code}`} value={c.code}>
                           {c.code}
@@ -281,17 +324,7 @@ export default function ContactMidSection() {
                     </select>
 
                     {/* Down Arrow (image-like) */}
-                    <span
-                      className="
-      pointer-events-none
-      absolute right-[4px] top-1/2
-      -translate-y-1/2
-      w-0 h-0
-      border-l-[4px] border-l-transparent
-      border-r-[4px] border-r-transparent
-      border-t-[4px] border-t-[#3A3A3A]
-    "
-                    />
+                    <span className="pointer-events-none absolute right-[4px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-text-dark" />
                   </div>
 
                   {/* Phone Input */}
@@ -308,7 +341,7 @@ export default function ContactMidSection() {
                         ""
                       );
                     }}
-                    className="flex-1 h-full px-3 text-[13px] placeholder:text-[#9AA3B2] focus:outline-none"
+                    className="flex-1 h-full px-3 text-[13px] placeholder:text-placeholder-gray focus:outline-none"
                   />
                 </div>
 
@@ -367,7 +400,7 @@ export default function ContactMidSection() {
                 <input
                   type="checkbox"
                   {...register("agreeSms")}
-                  className="mt-[2px] w-[14px] h-[14px] accent-[#8B6A55]"
+                  className="mt-[2px] w-[14px] h-[14px] accent-accent-2"
                 />
                 <span>
                   I Consent to Receive SMS Notifications, Alerts & Occasional
@@ -383,7 +416,7 @@ export default function ContactMidSection() {
                   type="checkbox"
                   {...register("agreeTerms")}
                   required
-                  className="mt-[2px] w-[12px] h-[12px] accent-[#8B6A55]"
+                  className="mt-[2px] w-[12px] h-[12px] accent-accent-2"
                 />
 
                 <span>
@@ -426,15 +459,15 @@ export default function ContactMidSection() {
       </div>
 
       <section id="map" className="mt-[90px] mb-[40px] text-center">
-        <h2 className="text-[24px] md:text-[28px] font-semibold text-[#2d403d] mb-[28px]">
+        <h2 className="text-[24px] md:text-[28px] font-semibold text-accent-green mb-[28px]">
           Find Us on the Map – Your Adventure Awaits!
         </h2>
 
         <div className="flex justify-center w-full">
-          <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-[#E7E6E2] shadow">
+          <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-border-light shadow">
             {/* Google Map */}
             <iframe
-              title="America’s Outdoor Adventure Park location map"
+              title="America's Outdoor Adventure Park location map"
               src="https://www.google.com/maps?ll=36.4393338,-94.8074205&z=15&output=embed"
               className="w-full h-[300px] sm:h-[380px] md:h-[480px] border-0"
               loading="lazy"
@@ -442,7 +475,7 @@ export default function ContactMidSection() {
             />
 
             {/* Directions CTA */}
-            <div className="bg-white text-center py-5 border-t border-[#E5E7EB]">
+            <div className="bg-white text-center py-5 border-t border-pale-gray">
               <CTAButtonV2
                 text="Get Directions"
                 variant="orange"

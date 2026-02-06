@@ -174,3 +174,43 @@ export const getBaseUrl = (): string => {
   }
   return window.location.origin;
 };
+
+/**
+ * Open a URL with fallback behavior if the app doesn't open
+ * Useful for tel: and mailto: links that may not have a handler
+ * @param url - The URL to open (e.g., tel:+1234567890, mailto:email@example.com)
+ * @param options - Configuration options
+ */
+export const openUrlWithFallback = (
+  url: string,
+  options: {
+    onSuccess?: () => void;
+    onFallback?: () => void;
+    timeout?: number;
+  } = {}
+): void => {
+  const { onSuccess, onFallback, timeout = 1500 } = options;
+
+  let appOpened = false;
+
+  const handleBlur = () => {
+    appOpened = true;
+  };
+
+  window.addEventListener("blur", handleBlur);
+
+  // Attempt to open the URL
+  window.location.href = url;
+
+  setTimeout(() => {
+    window.removeEventListener("blur", handleBlur);
+
+    if (!appOpened && document.hasFocus()) {
+      // App didn't open, trigger fallback
+      onFallback?.();
+    } else {
+      // App opened successfully
+      onSuccess?.();
+    }
+  }, timeout);
+};

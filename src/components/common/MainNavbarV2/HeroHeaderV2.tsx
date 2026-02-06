@@ -68,7 +68,13 @@ export default function HeroHeaderV2({
 
       {/* ================= HERO SECTION ================= */}
       {/* pt-[90px] reduces effective content height, positioning green card higher (visible on load) */}
-      <section className="mb-[200px] md:mb-[180px] h-[50vh] min-h-[60vh] w-full pt-[90px] md:h-[60vh] z-10">
+      <section
+        className={`h-[50vh] min-h-[60vh] w-full pt-[90px] md:h-[60vh] z-10 ${
+          heading || description
+            ? "mb-[200px] md:mb-[180px]"
+            : "mb-[120px] md:mb-[100px]"
+        }`}
+      >
         {/* Background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -77,23 +83,34 @@ export default function HeroHeaderV2({
           <div className="absolute inset-0 bg-black/30" />
         </div>
 
-        <div className="absolute bottom-[-160px] sm:bottom-[-110px] md:bottom-[-130px] left-1/2 z-10 w-[100%] sm:w-[92%] max-w-[900px] -translate-x-1/2">
-          {/* Top border */}
-          <Image
-            src="/images/hero-header-images/top-grunge-border.png"
-            alt="top border"
-            width={1600}
-            height={40}
-            className="block h-[40px] w-full object-cover"
-          />
+        <div
+          className={`absolute left-1/2 z-10 w-[calc(100%-16px)] sm:w-[92%] max-w-[900px] -translate-x-1/2 ${
+            heading || description
+              ? "bottom-[-160px] sm:bottom-[-110px] md:bottom-[-130px]"
+              : "bottom-[-80px] sm:bottom-[-60px] md:bottom-[-70px]"
+          }`}
+        >
+          {/* Top border - positioned to overlap green card top edge */}
+          <div className="relative w-full h-[30px] sm:h-[40px]">
+            <Image
+              src="/images/hero-header-images/top-grunge-border.png"
+              alt="top border"
+              fill
+              className="object-fill"
+            />
+          </div>
 
           {/* Green card content */}
           <div
-            className="relative flex w-full flex-col items-center justify-center bg-[var(--accent-green)] px-6 py-10 md:h-[200px] text-center bg-cover bg-center bg-no-repeat"
+            className={`relative flex flex-col items-center justify-center bg-[var(--accent-green)] px-6 text-center bg-cover bg-center bg-no-repeat -mt-[1px] ${
+              heading || description ? "py-10 md:h-[200px]" : "py-6"
+            }`}
             style={{ backgroundImage: `url(/images/about-us-bg.png)` }}
           >
             {vectorText && (
-              <div className="relative mx-auto mb-3 w-fit">
+              <div
+                className={`relative mx-auto w-fit ${heading || description ? "mb-3" : ""}`}
+              >
                 <Image
                   src="/images/hero-header-images/vector.png"
                   alt="brush stroke"
@@ -111,7 +128,7 @@ export default function HeroHeaderV2({
             )}
 
             {heading && (
-              <p className="mb-4 mt-2 text-2xl text-white left-label">
+              <p className="mx-auto mb-4 mt-2 max-w-[600px] text-2xl text-white left-label">
                 {heading}
               </p>
             )}
@@ -123,14 +140,15 @@ export default function HeroHeaderV2({
             )}
           </div>
 
-          {/* Bottom border */}
-          <Image
-            src="/images/hero-header-images/grunge-border-bottom.png"
-            alt="bottom border"
-            width={1600}
-            height={45}
-            className="block h-0 sm:h-[45px] w-full object-cover -mt-2"
-          />
+          {/* Bottom border - positioned to overlap green card bottom edge */}
+          <div className="relative w-full h-[30px] sm:h-[45px] -mt-[1px]">
+            <Image
+              src="/images/hero-header-images/grunge-border-bottom.png"
+              alt="bottom border"
+              fill
+              className="object-fill"
+            />
+          </div>
         </div>
       </section>
     </div>
