@@ -1,16 +1,17 @@
 "use client";
 
-import { X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useState } from "react";
+import { CAMPSPOT_URL } from "@/constants/common";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import ArrowDropDown from "./icons/ArrowDropDown";
 import CalendarIcon from "./icons/CalendarIcon";
-import ContactIcon from "./icons/ContactIcon";
-import FAQsIcon from "./icons/FAQsIcon";
 import MapsIcon from "./icons/MapsIcon";
 import WaiverIcon from "./icons/WaiverIcon";
+import UserAvatarSmallIcon from "./icons/UserAvatarSmallIcon";
+import AnnouncementBar from "./ui/AnnouncementBar";
 import CTAButton from "./ui/CTAButton";
-import Logo from "./ui/Logo";
 import styles from "./MobileSidebar.module.scss";
 
 type MobileSidebarProps = {
@@ -19,11 +20,139 @@ type MobileSidebarProps = {
 };
 
 export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
-  const [expandedStays, setExpandedStays] = useState(false);
-  const [expandedAmenities, setExpandedAmenities] = useState(false);
-  const [expandedAdventure, setExpandedAdventure] = useState(false);
-  const [expandedGroups, setExpandedGroups] = useState(false);
-  const [expandedMore, setExpandedMore] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<
+    "stays" | "allInclusive" | "groups" | "more" | null
+  >(null);
+
+  const toggleAccordion = (
+    key: "stays" | "allInclusive" | "groups" | "more"
+  ) => {
+    setOpenAccordion((prev) => (prev === key ? null : key));
+  };
+
+  const staysFeature = {
+    ctaLabel: "View all Stay Options",
+    image: "/images/dropdown-section-images/stay/stays-main-mobile.png",
+    ctaHref: "/en/stays",
+  };
+
+  const staysCards = [
+    {
+      title: "Luxury One Bedroom",
+      image: "/images/stays/luxury-one-bedroom.png",
+      href: "/stays/luxury-one-bedrooms",
+    },
+    {
+      title: "Pond Cabin",
+      image: "/images/dropdown-section-images/stay/modern-cabins.png",
+      href: "/stays/pond-cabin",
+    },
+    {
+      title: "Family Cabins",
+      image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
+      href: "/stays/family-cabins",
+    },
+    {
+      title: "Trackside Cabins",
+      image: "/images/dropdown-section-images/stay/dry-cabin.png",
+      href: "/stays/trackside-cabin",
+    },
+    {
+      title: "Standard One Bedrooms",
+      image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+      href: "/stays/standard-one-bedrooms",
+    },
+  ];
+
+  const allInclusiveFeature = {
+    ctaLabel: "View all Activities",
+    video: `${process.env.NEXT_PUBLIC_S3_BASE_URL ?? ""}/adventure-video-square.mp4`,
+    ctaHref: "/en/all-inclusive-experience",
+  };
+
+  const allInclusiveCards = [
+    {
+      title: "All Inclusive Adventures",
+      image: "/images/itineraries/itinerary-2.png",
+      href: "/all-inclusive-experience#all-inclusive-adventures",
+    },
+    {
+      title: "All Inclusive Amenities",
+      image: "/images/blog-details-images/swimming-pool.png",
+      href: "/all-inclusive-experience#all-inclusive-amenities",
+    },
+    {
+      title: "Food & Dining",
+      image: "/images/activities/food-and-dining.png",
+      href: "/en/foods-and-dining",
+    },
+    {
+      title: "Example Itineraries",
+      image: "/images/activities/example-itineraries.png",
+      href: "/itineraries",
+    },
+  ];
+
+  const groupBookingsCards = [
+    {
+      title: "Corporate Events",
+      image:
+        "/images/dropdown-section-images/group-bookings/corporate-events.png",
+      href: "/en/group-booking",
+    },
+    {
+      title: "Business Retreats",
+      image:
+        "/images/dropdown-section-images/group-bookings/business-retreats.png",
+      href: "/en/contact-us",
+    },
+    {
+      title: "Friends & Family\nGatherings",
+      image:
+        "/images/dropdown-section-images/group-bookings/family-retreats.png",
+      href: "/en/contact-us",
+    },
+    {
+      title: "Bro and Couple Groups",
+      image: "/images/dropdown-section-images/group-bookings/bro-group.png",
+      href: "/en/contact-us",
+    },
+    {
+      title: "Batchelor Parties",
+      image:
+        "/images/dropdown-section-images/group-bookings/bachelor-party.png",
+      href: "/en/contact-us",
+    },
+  ];
+
+  const moreCards = [
+    {
+      title: "About us",
+      image: "/images/dropdown-section-images/more/about-us.png",
+      href: "/en/about-us",
+    },
+    {
+      title: "Contact us",
+      image: "/images/dropdown-section-images/more/contact-us.png",
+      href: "/en/contact-us",
+    },
+    {
+      title: "Hours of Operation",
+      image: "/images/dropdown-section-images/more/newsroom-&-announcement.png",
+      href: "/en/hours-of-operation",
+    },
+  ];
+
+  const moreLinks = [
+    { label: "Careers", href: "/en/career-page" },
+    { label: "Terms & Conditions", href: "/en/terms-and-conditions" },
+    { label: "Privacy Policy", href: "/en/privacy-policy" },
+    { label: "Rules & Policy", href: "/en/rules-and-policies" },
+  ];
+
+  const handleBookMyExperienceClick = () => {
+    window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <>
@@ -38,202 +167,385 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-full w-[85%] max-w-sm bg-white z-[150] flex flex-col overflow-y-auto transition-transform duration-300 ease-in-out ${
+        className={`fixed left-0 top-0 h-full w-full bg-white z-[150] flex flex-col overflow-y-auto transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         } ${styles.sidebar}`}
       >
-        {/* Header - Dark Brown */}
-        <header
-          className={`flex items-center justify-between px-4 py-4 ${styles.header}`}
-        >
-          {/* Spacer for alignment */}
-          <div className="w-10" />
+        {/* Header - White */}
+        <header className={styles.header}>
+          {/* Logo - left */}
+          <Link href="/en" onClick={onClose} aria-label="Go to homepage">
+            <Image
+              src="/images/AOA-icon-blk-text-transparent.png"
+              alt="America's Outdoor Adventure Park"
+              width={120}
+              height={38}
+              className={styles.headerLogo}
+              priority
+            />
+          </Link>
 
-          {/* Logo - Centered */}
-          <div className="flex flex-1 justify-center">
-            <Logo variant="light" width={100} height={32} />
+          {/* Right actions - phone + user */}
+          <div className={styles.headerActions}>
+            <button type="button" aria-label="Call" className="p-0">
+              <span className={`material-symbols-outlined ${styles.phoneIcon}`}>
+                phone_in_talk
+              </span>
+            </button>
+
+            <button type="button" aria-label="Account" className="p-0">
+              <span className={styles.userCircle}>
+                <UserAvatarSmallIcon className={styles.userIcon} />
+              </span>
+            </button>
           </div>
 
           {/* Close Button */}
-          <button onClick={onClose} className="p-2" aria-label="Close menu">
-            <X className="h-6 w-6 text-white" />
+          <button
+            onClick={onClose}
+            className={styles.closeButton}
+            aria-label="Close menu"
+            type="button"
+          >
+            <span className={`material-symbols-outlined ${styles.closeIcon}`}>
+              close
+            </span>
           </button>
         </header>
 
-        {/* Main Content Area - Light Beige */}
-        <div className={`flex-1 px-6 py-8 ${styles.mainContent}`}>
-          {/* Navigation Links */}
-          <nav className="space-y-6">
-            <div>
-              <button
-                onClick={() => setExpandedStays(!expandedStays)}
-                className="w-full flex items-center justify-between text-left py-2"
-              >
-                <span className="mobile-sidebar-menu-item">Stays</span>
-                <ArrowDropDown
-                  className={`transition-transform ${expandedStays ? "rotate-180" : ""}`}
-                />
-              </button>
-              {expandedStays && (
-                <div className="mt-2 space-y-2 w-full">
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Cabins
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    RV Sites
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Camping
-                  </a>
-                </div>
-              )}
-            </div>
+        {/* Main Content Area - Accordions */}
+        <div className={`flex-1 ${styles.mainContent}`}>
+          <div className={styles.accordionContainer}>
+            <nav className={styles.accordionNav}>
+              {/* Stays */}
+              <div className={styles.accordionItem}>
+                <button
+                  onClick={() => toggleAccordion("stays")}
+                  className={`${styles.accordionButton} ${
+                    openAccordion === "stays" ? styles.accordionButtonOpen : ""
+                  }`}
+                  type="button"
+                >
+                  <span>Stays</span>
+                  <ArrowDropDown
+                    className={`transition-transform ${
+                      openAccordion === "stays" ? "rotate-180" : ""
+                    } ${styles.accordionArrow} ${
+                      openAccordion === "stays" ? styles.accordionArrowOpen : ""
+                    }`}
+                  />
+                </button>
+                {openAccordion === "stays" && (
+                  <div className={styles.staysExpanded}>
+                    <div className={styles.staysFeatureCard}>
+                      <Image
+                        src={staysFeature.image}
+                        alt=""
+                        fill
+                        sizes="100vw"
+                        className={styles.staysFeatureImage}
+                        unoptimized
+                      />
+                      <div className={styles.staysFeatureCta}>
+                        <CTAButtonV2
+                          text={staysFeature.ctaLabel}
+                          variant="white"
+                          onClick={() => {
+                            onClose();
+                            window.location.href = staysFeature.ctaHref;
+                          }}
+                        />
+                      </div>
+                    </div>
 
-            <div>
-              <button
-                onClick={() => setExpandedAmenities(!expandedAmenities)}
-                className="w-full flex items-center justify-between text-left py-2"
-              >
-                <span className="mobile-sidebar-menu-item">Amenities</span>
-                <ArrowDropDown
-                  className={`transition-transform ${expandedAmenities ? "rotate-180" : ""}`}
-                />
-              </button>
-              {expandedAmenities && (
-                <div className="mt-2 space-y-2 w-full">
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Pools & Water Park
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Dining Options
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Spa & Wellness
-                  </a>
-                </div>
-              )}
-            </div>
+                    <div className={styles.staysCardsGrid}>
+                      {staysCards.map((card) => (
+                        <Link
+                          key={card.title}
+                          href={card.href}
+                          onClick={onClose}
+                          className={styles.staysCard}
+                        >
+                          <Image
+                            src={card.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 768px) 50vw, 160px"
+                            className={styles.staysCardImage}
+                            unoptimized
+                          />
+                          <span className={styles.staysCardText}>
+                            {card.title}
+                          </span>
+                          <span
+                            className={styles.staysCardAction}
+                            aria-hidden="true"
+                          >
+                            <span
+                              className={`material-symbols-outlined ${styles.staysCardActionIcon}`}
+                            >
+                              arrow_forward
+                            </span>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div className={styles.accordionDivider} />
+              </div>
 
-            <div>
-              <button
-                onClick={() => setExpandedAdventure(!expandedAdventure)}
-                className="w-full flex items-center justify-between text-left py-2"
-              >
-                <span className="mobile-sidebar-menu-item">Adventure</span>
-                <ArrowDropDown
-                  className={`transition-transform ${expandedAdventure ? "rotate-180" : ""}`}
-                />
-              </button>
-              {expandedAdventure && (
-                <div className="mt-2 space-y-2 w-full">
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Trail Rides
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Zipline Course
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    ATV Rentals
-                  </a>
-                </div>
-              )}
-            </div>
+              {/* The All-Inclusive Experience */}
+              <div className={styles.accordionItem}>
+                <button
+                  onClick={() => toggleAccordion("allInclusive")}
+                  className={`${styles.accordionButton} ${
+                    openAccordion === "allInclusive"
+                      ? styles.accordionButtonOpen
+                      : ""
+                  }`}
+                  type="button"
+                >
+                  <span>The All-Inclusive Experience</span>
+                  <ArrowDropDown
+                    className={`transition-transform ${
+                      openAccordion === "allInclusive" ? "rotate-180" : ""
+                    } ${styles.accordionArrow} ${
+                      openAccordion === "allInclusive"
+                        ? styles.accordionArrowOpen
+                        : ""
+                    }`}
+                  />
+                </button>
+                {openAccordion === "allInclusive" && (
+                  <div className={styles.staysExpanded}>
+                    <div className={styles.staysFeatureCard}>
+                      <video
+                        className={styles.staysFeatureVideo}
+                        src={allInclusiveFeature.video}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                      />
+                      <div className={styles.staysFeatureCta}>
+                        <CTAButtonV2
+                          text={allInclusiveFeature.ctaLabel}
+                          variant="white"
+                          onClick={() => {
+                            onClose();
+                            window.location.href = allInclusiveFeature.ctaHref;
+                          }}
+                        />
+                      </div>
+                    </div>
 
-            <div>
-              <button
-                onClick={() => setExpandedGroups(!expandedGroups)}
-                className="w-full flex items-center justify-between text-left py-2"
-              >
-                <span className="mobile-sidebar-menu-item">Group Bookings</span>
-                <ArrowDropDown
-                  className={`transition-transform ${expandedGroups ? "rotate-180" : ""}`}
-                />
-              </button>
-              {expandedGroups && (
-                <div className="mt-2 space-y-2 w-full">
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Corporate Retreats
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Family Reunions
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    School Trips
-                  </a>
-                </div>
-              )}
-            </div>
+                    <div className={styles.staysCardsGrid}>
+                      {allInclusiveCards.map((card) => (
+                        <Link
+                          key={card.title}
+                          href={card.href}
+                          onClick={onClose}
+                          className={styles.staysCard}
+                        >
+                          <Image
+                            src={card.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 768px) 50vw, 160px"
+                            className={styles.staysCardImage}
+                            unoptimized
+                          />
+                          <span className={styles.staysCardText}>
+                            {card.title}
+                          </span>
+                          <span
+                            className={styles.staysCardAction}
+                            aria-hidden="true"
+                          >
+                            <span
+                              className={`material-symbols-outlined ${styles.staysCardActionIcon}`}
+                            >
+                              arrow_forward
+                            </span>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div className={styles.accordionDivider} />
+              </div>
 
-            <div>
-              <button
-                onClick={() => setExpandedMore(!expandedMore)}
-                className="w-full flex items-center justify-between text-left py-2"
-              >
-                <span className="mobile-sidebar-menu-item">More</span>
-                <ArrowDropDown
-                  className={`transition-transform ${expandedMore ? "rotate-180" : ""}`}
-                />
-              </button>
-              {expandedMore && (
-                <div className="mt-2 space-y-2 w-full">
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Events Calendar
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    FAQs
-                  </a>
-                  <a
-                    href="#"
-                    className="block text-gray-700 text-base py-1 w-full"
-                  >
-                    Gift Cards
-                  </a>
-                </div>
-              )}
-            </div>
-          </nav>
+              {/* Food & Dining */}
+              <div className={styles.accordionItem}>
+                <Link
+                  href="/en/foods-and-dining"
+                  onClick={onClose}
+                  className={styles.accordionButton}
+                >
+                  <span>Food &amp; Dining</span>
+                </Link>
+                <div className={styles.accordionDivider} />
+              </div>
+
+              {/* Group Bookings */}
+              <div className={styles.accordionItem}>
+                <button
+                  onClick={() => toggleAccordion("groups")}
+                  className={`${styles.accordionButton} ${
+                    openAccordion === "groups" ? styles.accordionButtonOpen : ""
+                  }`}
+                  type="button"
+                >
+                  <span>Group Bookings</span>
+                  <ArrowDropDown
+                    className={`transition-transform ${
+                      openAccordion === "groups" ? "rotate-180" : ""
+                    } ${styles.accordionArrow} ${
+                      openAccordion === "groups"
+                        ? styles.accordionArrowOpen
+                        : ""
+                    }`}
+                  />
+                </button>
+                {openAccordion === "groups" && (
+                  <div className={styles.staysExpanded}>
+                    <div className={styles.staysCardsGrid}>
+                      {groupBookingsCards.map((card) => (
+                        <Link
+                          key={card.title}
+                          href={card.href}
+                          onClick={onClose}
+                          className={styles.staysCard}
+                        >
+                          <Image
+                            src={card.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 768px) 50vw, 160px"
+                            className={styles.staysCardImage}
+                            unoptimized
+                          />
+                          <span className={styles.staysCardText}>
+                            {card.title}
+                          </span>
+                          <span
+                            className={styles.staysCardAction}
+                            aria-hidden="true"
+                          >
+                            <span
+                              className={`material-symbols-outlined ${styles.staysCardActionIcon}`}
+                            >
+                              arrow_forward
+                            </span>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div className={styles.accordionDivider} />
+              </div>
+
+              {/* More */}
+              <div className={styles.accordionItem}>
+                <button
+                  onClick={() => toggleAccordion("more")}
+                  className={`${styles.accordionButton} ${
+                    openAccordion === "more" ? styles.accordionButtonOpen : ""
+                  }`}
+                  type="button"
+                >
+                  <span>More</span>
+                  <ArrowDropDown
+                    className={`transition-transform ${
+                      openAccordion === "more" ? "rotate-180" : ""
+                    } ${styles.accordionArrow} ${
+                      openAccordion === "more" ? styles.accordionArrowOpen : ""
+                    }`}
+                  />
+                </button>
+                {openAccordion === "more" && (
+                  <div className={styles.staysExpanded}>
+                    <div className={styles.staysCardsGrid}>
+                      {moreCards.map((card) => (
+                        <Link
+                          key={card.title}
+                          href={card.href}
+                          onClick={onClose}
+                          className={styles.staysCard}
+                        >
+                          <Image
+                            src={card.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 768px) 50vw, 160px"
+                            className={styles.staysCardImage}
+                            unoptimized
+                          />
+                          <span className={styles.staysCardText}>
+                            {card.title}
+                          </span>
+                          <span
+                            className={styles.staysCardAction}
+                            aria-hidden="true"
+                          >
+                            <span
+                              className={`material-symbols-outlined ${styles.staysCardActionIcon}`}
+                            >
+                              arrow_forward
+                            </span>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+
+                    <div className={styles.moreLinksPanel}>
+                      {moreLinks.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={onClose}
+                          className={styles.moreLinkItem}
+                        >
+                          <span className={styles.moreLinkLabel}>
+                            {item.label}
+                          </span>
+                          <span
+                            className={`material-symbols-outlined ${styles.moreLinkChevron}`}
+                            aria-hidden="true"
+                          >
+                            chevron_right
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {/* No divider after last item */}
+              </div>
+            </nav>
+          </div>
+        </div>
+
+        {/* Quick links section */}
+        <div className={styles.quickLinksSection}>
+          <div className={styles.quickLinksList}>
+            <Link href="/en/faqs" className={styles.quickLink}>
+              FAQs
+            </Link>
+            <Link href="/en/maps-and-directions" className={styles.quickLink}>
+              Maps and Directions
+            </Link>
+            <Link href="/en/contact-us" className={styles.quickLink}>
+              Report a Concern
+            </Link>
+            <Link href="/en/rules-and-policies" className={styles.quickLink}>
+              Reservation Policies
+            </Link>
+          </div>
         </div>
 
         {/* Book My Experience Button - Sticky at bottom */}
@@ -245,132 +557,80 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             bgColor="#EB8912"
             isMobile={false}
             icon={null}
-            className={`mobile-sidebar-cta-button w-full max-w-[250px] justify-center px-4 py-3 ${styles.bookButton}`}
+            className={`mobile-sidebar-cta-button w-full max-w-[200px] justify-center px-4 py-3 ${styles.bookButton}`}
             iconWrapperClassName="w-8 h-8"
+            onClick={handleBookMyExperienceClick}
+            // CTAButton sets a small default font-size in its module;
+            // use inline style here so the mobile sidebar can override reliably.
+            style={{ fontSize: 12 }}
           />
         </div>
 
-        {/* Announcement Bar - Dark Gray */}
-        <div
-          className={`flex items-center gap-2 overflow-hidden px-4 py-3 ${styles.announcementBar}`}
-        >
-          {/* Megaphone Icon */}
-          <Image
-            src="/images/megaphone.gif"
-            alt="Announcement"
-            width={24}
-            height={24}
-            className="w-5 h-5 shrink-0"
-            unoptimized
-          />
-
-          {/* Scrolling Announcements */}
-          <div className="relative flex-1 overflow-hidden">
-            <div className="flex items-center gap-4 text-white text-xs whitespace-nowrap animate-marquee">
-              <span>All ATV Trails Open</span>
-              <svg className="h-3 w-3" fill="white" viewBox="0 0 24 24">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M8 12l4-3 4 3"
-                  fill="white"
-                  transform="rotate(90 12 12)"
-                />
-              </svg>
-              <span>Lazy River Open</span>
-              <svg className="h-3 w-3" fill="white" viewBox="0 0 24 24">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M8 12l4-3 4 3"
-                  fill="white"
-                  transform="rotate(90 12 12)"
-                />
-              </svg>
-              <span>Cabins 70% Booked</span>
-              <svg className="h-3 w-3" fill="white" viewBox="0 0 24 24">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M8 12l4-3 4 3"
-                  fill="white"
-                  transform="rotate(90 12 12)"
-                />
-              </svg>
-            </div>
-          </div>
-        </div>
+        {/* Announcement Bar */}
+        <AnnouncementBar variant="mobileSidebar" />
 
         {/* Footer Navigation - Dark Brown */}
         <footer
           className={`px-4 py-4 flex items-center justify-around ${styles.footer}`}
         >
           {/* FAQs */}
-          <a href="#" className="flex flex-col items-center gap-1">
-            <FAQsIcon width={24} height={24} />
-            <span
-              className={`text-[10px] font-medium ${styles.footerLinkText}`}
-            >
-              FAQS
+          <a href="#" className={styles.footerItem}>
+            <span className={styles.footerIconBox} aria-hidden="true">
+              <span
+                className={`material-symbols-outlined ${styles.footerMaterialIcon}`}
+              >
+                contact_support
+              </span>
             </span>
+            <span className={styles.footerLinkText}>FAQS</span>
           </a>
 
           {/* MAPS */}
-          <a href="#" className="flex flex-col items-center gap-1">
-            <MapsIcon width={24} height={24} />
-            <span
-              className={`text-[10px] font-medium ${styles.footerLinkText}`}
-            >
-              MAPS
+          <a href="#" className={styles.footerItem}>
+            <span className={styles.footerIconBox} aria-hidden="true">
+              <MapsIcon
+                width={24}
+                height={24}
+                className={styles.footerSvgIcon}
+              />
             </span>
+            <span className={styles.footerLinkText}>MAPS</span>
           </a>
 
           {/* CONTACT */}
-          <a href="#" className="flex flex-col items-center gap-1">
-            <ContactIcon width={24} height={24} />
-            <span
-              className={`text-[10px] font-medium ${styles.footerLinkText}`}
-            >
-              CONTACT
+          <a href="#" className={styles.footerItem}>
+            <span className={styles.footerIconBox} aria-hidden="true">
+              <span
+                className={`material-symbols-outlined ${styles.footerMaterialIcon}`}
+              >
+                phone_in_talk
+              </span>
             </span>
+            <span className={styles.footerLinkText}>CONTACT</span>
           </a>
 
           {/* EVENTS */}
-          <a href="#" className="flex flex-col items-center gap-1">
-            <CalendarIcon width={24} height={24} />
-            <span
-              className={`text-[10px] font-medium ${styles.footerLinkText}`}
-            >
-              EVENTS
+          <a href="#" className={styles.footerItem}>
+            <span className={styles.footerIconBox} aria-hidden="true">
+              <CalendarIcon
+                width={24}
+                height={24}
+                className={styles.footerSvgIcon}
+              />
             </span>
+            <span className={styles.footerLinkText}>EVENTS</span>
           </a>
 
           {/* WAIVER */}
-          <a href="#" className="flex flex-col items-center gap-1">
-            <WaiverIcon width={24} height={24} />
-            <span
-              className={`text-[10px] font-medium ${styles.footerLinkText}`}
-            >
-              WAIVER
+          <a href="#" className={styles.footerItem}>
+            <span className={styles.footerIconBox} aria-hidden="true">
+              <WaiverIcon
+                width={24}
+                height={24}
+                className={styles.footerSvgIcon}
+              />
             </span>
+            <span className={styles.footerLinkText}>WAIVER</span>
           </a>
         </footer>
       </aside>

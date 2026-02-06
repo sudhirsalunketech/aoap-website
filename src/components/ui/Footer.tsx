@@ -38,7 +38,7 @@ const accommodations: FooterLink[] = [
 const resources: FooterLink[] = [
   { label: "Park Facilities and Hours", href: "/en/hours-of-operation" },
   { label: "Job Opportunities", href: "/en/career-page" },
-  { label: "Invest in AOAP", href: "/en/invest-with-us" },
+  // { label: "Invest in AOAP", href: "/en/invest-with-us" },
 ];
 
 const legal: FooterLink[] = [

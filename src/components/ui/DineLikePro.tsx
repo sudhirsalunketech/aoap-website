@@ -132,7 +132,7 @@ const DineLikePro = () => {
         <div className="mt-8 sm:mt-12 lg:mt-16 px-4 sm:px-8 lg:px-20">
           <div className="flex flex-col lg:grid lg:grid-cols-[1.2fr_auto_3fr] gap-6 lg:items-stretch">
             {/* Left Section - Plan Your Plate */}
-            <div className="flex flex-col gap-2 text-center sm:text-left">
+            <div className="flex flex-col gap-2 justify-center text-center sm:text-left">
               <h3 className="text-xl sm:text-2xl text-[var(--brand-black)]">
                 Plan Your Plate
               </h3>
@@ -141,7 +141,7 @@ const DineLikePro = () => {
                 rotating menu to see our selection of breakfast favorites,
                 trail-ready lunches, and 3-course dinners.
               </p>
-              <Link
+              {/* <Link
                 href={downloadUrl}
                 download
                 target="_blank"
@@ -155,7 +155,7 @@ const DineLikePro = () => {
                   height={20}
                 />
                 Download Current Menus
-              </Link>
+              </Link> */}
             </div>
 
             {/* Vertical Divider - Only show on desktop */}

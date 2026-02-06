@@ -318,7 +318,7 @@ export default function MainNavbarV2({
           },
         ],
         simpleList: [
-          { label: "Invest with us", href: "/invest-with-us" },
+          // { label: "Invest with us", href: "/invest-with-us" },
           { label: "Careers", href: "/career-page" },
           { label: "Terms & Conditions", href: "/terms-and-conditions" },
           { label: "Privacy Policy", href: "/privacy-policy" },

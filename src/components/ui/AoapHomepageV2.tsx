@@ -126,8 +126,6 @@ export default function AoapHomepageV2() {
             <h1
               className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl leading-tight"} font-bold`}
             >
-              Stay 4 to 7 nights and <br className="hidden md:block" />
-              <br className="block md:hidden" />{" "}
               <span className="relative inline-block px-1">
                 <Image
                   src="/icons/home-heading-bg.svg"
@@ -136,18 +134,38 @@ export default function AoapHomepageV2() {
                   className="object-contain z-[-1]"
                 />
                 <span className="text-[0.5em] align-super leading-none"></span>{" "}
-                get up to $3,000 worth
+                Our best offer yet!
               </span>
               <br />
-              of Exclusive Upgrades
+              Book longer and save more.
             </h1>
+
             <p
               className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
             >
               {
-                "On top of our standard all-inclusive package, we’re gifting you $3,000 in premium upgrades. From our shooting experience and world-class fishing to in-cabin massages, access to our Kids Club, and more. Secure your Elite Adventure Package by booking before April 1st."
+                "When you book 4 nights, you only pay for 3, and when you book 7 nights, you pay only for 5."
               }
             </p>
+            <p
+              className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
+            >
+              {"The discount is automatically applied at checkout"}
+            </p>
+            <CTAButtonV2
+              text="Book Now"
+              variant="white"
+              className="!min-h-[30px] !py-1 !text-sm"
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  window.open(
+                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
+                    "_blank",
+                    "noopener,noreferrer"
+                  );
+                }
+              }}
+            />
 
             <div className={isMobile ? "flex flex-col items-center" : ""}>
               <Image
@@ -161,7 +179,7 @@ export default function AoapHomepageV2() {
               <p
                 className={`${isMobile ? "text-sm text-center" : "text-sm sm:text-xs"} opacity-90 font-syne`}
               >
-                {"Only 25 Elite Adventure Packages available this month."}
+                {"Offer Ends on February 15."}
               </p>
             </div>
           </div>
