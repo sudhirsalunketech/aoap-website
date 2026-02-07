@@ -1,18 +1,18 @@
 "use client";
 
-import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
 import {
   CONTACT_INFO,
   getEmailHref,
   getPhoneHref,
 } from "@/lib/constants/contact";
-import { Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import Logo from "./Logo";
+import styles from "./styles/Footer.module.scss";
 
 type FooterLink = {
   label: string;
@@ -52,8 +52,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="text-white pt-6 relative backdrop-blur-sm"
-      style={{ background: COLORS.brandBlack }}
+      className={`text-white pt-6 relative backdrop-blur-sm ${styles.footerBg}`}
     >
       {/* Social + Contact row */}
       <div className="mx-auto w-full  lg:px-10 py-4 flex justify-between">
@@ -123,7 +122,7 @@ export default function Footer() {
             </div>
 
             <div className="mx-auto w-full px-6 lg:px-10 py-2">
-              <div className="h-px w-full bg-[#585652]" />
+              <div className={`h-px w-full ${styles.divider}`} />
             </div>
 
             {/* Contact info */}
@@ -257,11 +256,13 @@ export default function Footer() {
             </div>
 
             <div className="hidden lg:flex items-center justify-start ml-6">
-              <div className="w-px h-[59px] bg-[#585652]" />
+              <div className={`w-px h-[59px] ${styles.divider}`} />
             </div>
 
             {/* Address */}
-            <div className="flex items-center gap-2 -ml-32">
+            <div
+              className={`flex items-center gap-2 -ml-32 ${styles.contactItem}`}
+            >
               <Image
                 src="/icons/location-pin.svg"
                 alt="Location"
@@ -273,7 +274,7 @@ export default function Footer() {
                 href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address.full)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs leading-tight opacity-90 hover:underline"
+                className="text-xs leading-tight opacity-90"
               >
                 <div>{CONTACT_INFO.address.line1}</div>
                 <div>{CONTACT_INFO.address.line2}</div>
@@ -281,7 +282,9 @@ export default function Footer() {
             </div>
 
             {/* Email */}
-            <div className="hidden lg:flex items-center gap-3 -ml-22">
+            <div
+              className={`hidden lg:flex items-center gap-3 -ml-22 ${styles.contactItem}`}
+            >
               <Image
                 src="/icons/email-2.svg"
                 alt="Email"
@@ -291,14 +294,16 @@ export default function Footer() {
               />
               <a
                 href={getEmailHref()}
-                className="text-xs leading-tight opacity-90 hover:underline"
+                className="text-xs leading-tight opacity-90"
               >
                 {CONTACT_INFO.email}
               </a>
             </div>
 
             {/* Phone */}
-            <div className="hidden lg:flex items-center gap-3 ml-10">
+            <div
+              className={`hidden lg:flex items-center gap-3 ml-10 ${styles.contactItem}`}
+            >
               <Image
                 src="/icons/path-11.svg"
                 alt="Email"
@@ -319,7 +324,7 @@ export default function Footer() {
 
       {/* Divider */}
       <div className="mx-auto w-full px-6 lg:px-10 py-2">
-        <div className="h-px w-full bg-[#585652]" />
+        <div className={`h-px w-full ${styles.divider}`} />
       </div>
 
       <div
@@ -369,7 +374,7 @@ export default function Footer() {
 
       {/* Copyright */}
       <div className="mt-6 py-1 pb-4">
-        <p className="text-center text-[#B6B6B6] text-base">
+        <p className={`text-center text-base ${styles.copyrightText}`}>
           Copyright {new Date().getFullYear()}. AOAP. All Rights Reserved.
         </p>
       </div>
@@ -431,8 +436,7 @@ function FooterColumn({
             <li key={link.label}>
               <Link href={link.href || "#"} className="block w-fit">
                 <span
-                  className={`text-sm cursor-pointer transition-all duration-200
-                    ${isActive ? "text-[var(--brand-orange-200)]" : "text-white hover:text-[var(--brand-orange-200)] hover:underline"}`}
+                  className={`text-sm cursor-pointer ${isActive ? styles.footerLinkActive : styles.footerLink}`}
                 >
                   {link.label}
                 </span>
@@ -444,7 +448,7 @@ function FooterColumn({
 
       {/* Mobile divider */}
       {isMobile && !isLastColumn && (
-        <div className="mt-3 w-full h-px bg-[#585652]"></div>
+        <div className={`mt-3 w-full h-px ${styles.divider}`}></div>
       )}
     </div>
   );

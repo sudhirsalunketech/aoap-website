@@ -1,0 +1,42 @@
+@use "@/styles/scss/variables" as *;
+
+// Footer background
+.footerBg {
+  background-color: $brand-black;
+}
+
+// Divider lines (horizontal & vertical separators)
+.divider {
+  background-color: $accent-light;
+}
+
+// Copyright text
+.copyrightText {
+  color: $light-gray;
+}
+
+// Desktop contact items (address, email, phone) — hover state
+.contactItem {
+  transition: color 0.2s;
+
+  &:hover {
+    color: $brand-orange-200;
+    text-decoration: underline;
+  }
+}
+
+// Footer column link — default state
+.footerLink {
+  color: $white;
+  transition: all 0.2s;
+
+  &:hover {
+    color: $brand-orange-200;
+    text-decoration: underline;
+  }
+}
+
+// Footer column link — active/current page
+.footerLinkActive {
+  color: $brand-orange-200;
+}
