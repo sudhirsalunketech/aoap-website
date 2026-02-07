@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useState, useEffect } from "react";
 
 type Props = {
   title: string;
-  image: string;
+  images: string[]; // ✅ array
   amenities: string[];
   path?: string;
   onClose: () => void;
@@ -11,11 +12,17 @@ type Props = {
 
 export default function MapInfoCard({
   title,
-  image,
+  images,
   amenities,
   path,
   onClose,
 }: Props) {
+  const [activeImage, setActiveImage] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    setActiveImage(images?.[0]);
+  }, [images]);
+
   return (
     <div className="relative w-[260px] sm:w-[320px] flex flex-col items-stretch">
       <Image
@@ -43,7 +50,33 @@ export default function MapInfoCard({
         </div>
 
         <div className="relative w-full h-[100px] sm:h-[140px] overflow-hidden rounded-[8px]">
-          <Image src={image} alt={title} fill className="object-cover" />
+          <Image
+            src={activeImage ?? "/images/placeholder.jpg"}
+            alt={title}
+            fill
+            className="object-cover"
+            priority
+          />
+          {images?.length > 1 && (
+            <div className="flex gap-2 mt-2 overflow-x-auto">
+              {images.slice(0, 5).map((img, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActiveImage(img)}
+                  className={`relative w-12 h-12 rounded-md overflow-hidden border ${
+                    activeImage === img ? "border-[#F97316]" : "border-gray-200"
+                  }`}
+                >
+                  <Image
+                    src={img}
+                    alt={`${title}-${i}`}
+                    fill
+                    className="object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="flex-1 overflow-y-auto pr-2 amenities-scroll">

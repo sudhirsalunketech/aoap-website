@@ -1,4 +1,5 @@
 import { Media } from "@/components/amenities/mediaCarousel";
+import { AMENITY_IMAGES } from "@/lib/constants/amenity-images";
 
 export const AMENITY_DATA = {
   resortPool: {
@@ -20,28 +21,7 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
       "Poolside bar, snacks, and food delivery to cabanas",
       "Life Guards always on duty",
     ],
-    media: [
-      {
-        src: "/images/amenities/resort-pool.png",
-        type: "image" as const,
-        alt: "Resort Pool Complex",
-      },
-      {
-        src: "/images/resort-pool-images/swim-one.png",
-        type: "image" as const,
-        alt: "Resort pool fun",
-      },
-      {
-        src: "/images/resort-pool-images/swim-two.png",
-        type: "image" as const,
-        alt: "Guests enjoying the pool",
-      },
-      {
-        src: "/images/resort-pool-images/swim-three.png",
-        type: "image" as const,
-        alt: "Pool complex view",
-      },
-    ],
+    media: AMENITY_IMAGES["resort-pool"],
   },
 
   cigarVip: {
@@ -177,13 +157,7 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     age: "16+",
     hours: "Open from 8 AM to 8 PM",
     features: ["Beginner tracks", "Pro tracks", "Safety barriers"],
-    media: [
-      {
-        src: "/images/invest-with-us-images/all-race-tracks.png",
-        type: "image" as const,
-        alt: "Race Tracks",
-      },
-    ],
+    media: AMENITY_IMAGES["race-tracks"],
   },
 
   dragStrip: {
@@ -218,13 +192,7 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
       "RC car rentals included",
       "Viewing area for spectators",
     ],
-    media: [
-      {
-        src: "/images/invest-with-us-images/all-race-tracks.png",
-        type: "image" as const,
-        alt: "Custom RC Track",
-      },
-    ] as Media[],
+    media: AMENITY_IMAGES["rc-track"],
   },
 
   washbay: {
@@ -271,13 +239,7 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     age: "All ages",
     hours: "Open from 11 AM to 10 PM",
     features: ["Full menu", "Bar", "Indoor seating"],
-    media: [
-      {
-        src: "/images/invest-with-us-images/lodge-restaurant.png",
-        type: "image" as const,
-        alt: "Restaurant",
-      },
-    ],
+    media: AMENITY_IMAGES["restaurant"],
   },
 
   pavilion: {
@@ -289,13 +251,7 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     age: "All ages",
     hours: "Open by booking",
     features: ["Event space", "Gardens", "Stage area"],
-    media: [
-      {
-        src: "/images/invest-with-us-images/pavillion-and-garden.png",
-        type: "image" as const,
-        alt: "Pavilion",
-      },
-    ],
+    media: AMENITY_IMAGES["pavilion"],
   },
 
   store: {
