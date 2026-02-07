@@ -1,17 +1,15 @@
 import { Play, X } from "lucide-react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import RightArrow from "../../../public/images/svg/arrow-forward.svg";
-import LeftArrow from "../../../public/images/svg/back-arrow.svg";
 
-// --- TYPES ---
 export type MediaType = "image" | "video";
 
 export type Media = {
-  src: string | StaticImageData;
+  src: string;
   type: MediaType;
   alt: string;
-  thumbnailSrc?: string | StaticImageData;
+  title?: string;
+  thumbnailSrc?: string;
 };
 
 type LightboxProps = {
@@ -19,187 +17,140 @@ type LightboxProps = {
   isOpen: boolean;
   onClose: () => void;
 };
+
 type EmbeddedProps = {
   isEmbedded: true;
   isOpen?: boolean;
   onClose?: () => void;
 };
-export type MediaCarouselProps = {
+
+export type MediaCarouselLightboxProps = {
   mediaItems: Media[];
   initialIndex?: number;
 } & (LightboxProps | EmbeddedProps);
 
-// --- HELPER COMPONENT: MEDIA CONTENT ---
-const MediaContent = ({
-  mediaItem,
-  isEmbedded,
-}: {
-  mediaItem: Media;
-  isEmbedded: boolean;
-}) => {
-  // Extract string URL for the video tag
-  const srcUrl =
-    typeof mediaItem.src === "string" ? mediaItem.src : mediaItem.src.src;
-
+const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
   if (mediaItem.type === "video") {
     return (
       <div className="relative w-full h-full bg-black flex items-center justify-center">
         <video
-          src={srcUrl}
+          src={mediaItem.src}
           controls
-          className={`w-full h-full ${isEmbedded ? "object-cover" : "object-contain"}`}
-        >
-          Your browser does not support the video tag.
-        </video>
+          className="max-w-full max-h-full object-contain z-10"
+        />
       </div>
     );
   }
 
   return (
-    <div className="relative w-full h-full">
-      <Image
-        src={mediaItem.src}
-        alt={mediaItem.alt}
-        fill
-        priority
-        quality={95}
-        sizes={isEmbedded ? "(max-width: 768px) 100vw, 600px" : "100vw"}
-        // Logic: Embedded mode covers the box (no black bars), Lightbox mode shows full image
-        className={`transition-all duration-500 ${isEmbedded ? "object-cover" : "object-contain"}`}
-      />
+    <div className="relative w-full h-full flex items-center justify-center overflow-hidden bg-black">
+      <div className="relative w-full h-full z-10 flex items-center justify-center">
+        <Image
+          src={mediaItem.src}
+          alt={mediaItem.alt}
+          className="object-cover"
+          fill
+          priority
+        />
+      </div>
     </div>
   );
 };
 
-// --- MAIN COMPONENT ---
-export default function MediaCarousel(props: MediaCarouselProps) {
-  const {
-    mediaItems,
-    isOpen = false,
-    onClose,
-    initialIndex = 0,
-    isEmbedded = false,
-  } = props;
-  const [currentIndex, setCurrentIndex] = useState(initialIndex);
+export default function MediaCarousel({
+  mediaItems,
+  isOpen,
+  onClose,
+  initialIndex = 0,
+  isEmbedded = false,
+}: MediaCarouselLightboxProps) {
+  const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);
 
-  // Sync index when opening or changing props
   useEffect(() => {
-    if (isOpen || isEmbedded) {
-      setCurrentIndex(initialIndex);
-    }
-  }, [initialIndex, isOpen, isEmbedded]);
+    setCurrentIndex(initialIndex);
+  }, [initialIndex]);
 
   if (!isEmbedded && !isOpen) return null;
-  if (!mediaItems || mediaItems.length === 0) return null;
+  if (!mediaItems.length) return null;
 
-  const goToNext = () =>
-    setCurrentIndex((prev) => (prev + 1) % mediaItems.length);
+  const goToNext = () => setCurrentIndex((i) => (i + 1) % mediaItems.length);
   const goToPrev = () =>
-    setCurrentIndex(
-      (prev) => (prev - 1 + mediaItems.length) % mediaItems.length
-    );
+    setCurrentIndex((i) => (i - 1 + mediaItems.length) % mediaItems.length);
+
+  const currentMedia = mediaItems[currentIndex];
 
   return (
-    <div
-      className={
-        isEmbedded
-          ? "relative w-full h-96 overflow-hidden bg-neutral-900 rounded-2xl group"
-          : "fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/95 backdrop-blur-md p-4 md:p-8"
-      }
-    >
-      {/* 1. Header Area (Close Button) */}
+    <div className="relative w-full flex flex-col items-center">
       {!isEmbedded && onClose && (
-        <div className="w-full flex justify-end">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-50 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors"
+        >
+          <X className="size-6" />
+        </button>
+      )}
+
+      {/* MAIN VIEWPORT */}
+      <div className="relative w-full max-w-5xl mt-12 md:mt-0">
+        <div className="relative w-full h-[300px] md:h-[450px] lg:h-[500px] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+          <MediaContent mediaItem={currentMedia} />
+
+          {/* PREV BUTTON */}
           <button
-            onClick={onClose}
-            className="p-3 text-white/70 hover:text-white hover:bg-white transition-colors bg-white/10 rounded-full"
+            onClick={goToPrev}
+            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 shadow-lg w-8 h-8 rounded-full flex items-center justify-center z-10 hover:bg-white transition-colors"
           >
-            <X size={24} className="bg-blck/70 " />
+            <Image
+              src="/icons/back-arrow.svg"
+              alt="Prev"
+              width={14}
+              height={14}
+              style={{
+                filter:
+                  "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
+              }}
+            />
+          </button>
+
+          {/* NEXT BUTTON */}
+          <button
+            onClick={goToNext}
+            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 shadow-lg w-8 h-8 rounded-full flex items-center justify-center z-10 hover:bg-white transition-colors"
+          >
+            <Image
+              src="/icons/arrow-forward.svg"
+              alt="Next"
+              width={14}
+              height={14}
+            />
           </button>
         </div>
-      )}
-
-      {/* 2. Main Stage Area */}
-      <div className="relative w-full flex-grow flex items-center justify-center overflow-hidden">
-        {/* Navigation Arrows (Visible on hover in embedded, always in lightbox) */}
-        <button
-          onClick={goToPrev}
-          className={`absolute left-4 z-20 p-2 md:p-3 bg-black/50 hover:bg-black/80 text-white rounded-full backdrop-blur-md transition-opacity border border-white/10 ${
-            isEmbedded ? "opacity-0 group-hover:opacity-100" : "opacity-100"
-          }`}
-        >
-          <Image
-            src={LeftArrow}
-            alt="rightIcon"
-            height={28}
-            width={28}
-            className="text-yellow-400"
-          />
-        </button>
-
-        {/* Content Container */}
-        <div className="w-full h-full flex items-center justify-center">
-          <MediaContent
-            mediaItem={mediaItems[currentIndex]}
-            isEmbedded={isEmbedded}
-          />
-        </div>
-
-        <button
-          onClick={goToNext}
-          className={`absolute right-4 z-20 p-2 md:p-3 bg-black/50 hover:bg-black/80 text-white rounded-full backdrop-blur-md transition-opacity border border-white/10 ${
-            isEmbedded ? "opacity-0 group-hover:opacity-100" : "opacity-100"
-          }`}
-        >
-          <Image
-            src={RightArrow}
-            alt="rightIcon"
-            height={28}
-            width={28}
-            className="text-yellow-400"
-          />
-        </button>
       </div>
 
-      {/* 3. Thumbnails (Only show if multiple items) */}
-      {mediaItems.length > 1 && (
-        <div
-          className={`w-full ${isEmbedded ? "absolute bottom-4 left-0" : "py-6"}`}
-        >
-          <div className="flex justify-center gap-2 px-4">
-            {mediaItems.map((media, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`relative flex-shrink-0 rounded-md overflow-hidden transition-all duration-300 ${
-                  isEmbedded ? "w-12 h-12" : "w-16 h-16 md:w-20 md:h-20"
-                } ${
-                  index === currentIndex
-                    ? "ring-2 ring-yellow-400 scale-105"
-                    : "opacity-50 hover:opacity-100 shadow-lg"
-                }`}
-              >
-                <Image
-                  src={media.thumbnailSrc || media.src}
-                  alt={media.alt}
-                  fill
-                  className="object-cover"
-                />
-                {media.type === "video" && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                    <Play size={16} fill="white" className="text-white" />
-                  </div>
-                )}
-              </button>
-            ))}
-          </div>
-          {!isEmbedded && (
-            <div className="text-center text-white/40 text-[10px] mt-4 tracking-[0.2em] uppercase">
-              {currentIndex + 1} / {mediaItems.length}
-            </div>
-          )}
+      {/* THUMBNAILS STRIP */}
+      <div className="mt-4 w-full flex justify-center">
+        <div className="flex gap-3 overflow-x-auto md:overflow-x-visible pb-2 scrollbar-hide max-w-[calc(3*80px+2*12px)] md:max-w-none">
+          {mediaItems.map((media, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
+                index === currentIndex
+                  ? "border-[#F5A039]"
+                  : "border-transparent opacity-100"
+              }`}
+            >
+              <Image
+                src={media.thumbnailSrc || media.src}
+                alt={media.alt}
+                className="w-full h-full object-cover"
+                width={80}
+                height={56}
+              />
+            </button>
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }

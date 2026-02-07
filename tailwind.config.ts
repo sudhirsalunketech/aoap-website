@@ -31,6 +31,10 @@ const config: Config = {
         "off-white": "#f0f0f0",
         "light-peach": "#ffebd2",
         "very-light-peach": "#ffedd9",
+        // Experience detail colors
+        "gold-icon": "#b7aa37",
+        "warm-tan": "#eccebb",
+        "divider-gray": "#e3e3e3",
         // Text and border colors
         "text-dark": "#3a3a3a",
         "link-blue": "#0066cc",

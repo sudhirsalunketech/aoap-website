@@ -1,13 +1,5 @@
 @use "@/styles/scss/variables" as v;
 
-/* Figma Design Tokens */
-$card-border-orange: #f5a039;
-$card-bg-light: #fefff6;
-$divider-gray: #e3e3e3;
-$badge-bg-peach: #fff5ea;
-$gold-icon: #b7aa37;
-$neutral-text: #494745;
-
 .container {
   background-color: v.$surface-bg-1;
   color: v.$brand-black;
@@ -20,14 +12,14 @@ $neutral-text: #494745;
   font-weight: v.$font-weight-semibold;
   font-size: v.$font-size-h1;
   line-height: v.$line-height-h1;
-  color: $neutral-text;
+  color: v.$brand-black;
   margin-bottom: 8px;
 }
 
 .subtitle {
   font-family: v.$font-poppins;
   font-size: v.$font-size-body;
-  color: rgba(73, 71, 69, 0.7);
+  color: v.$brand-black-overlay;
   margin-bottom: v.$spacing-unit;
 }
 
@@ -35,14 +27,14 @@ $neutral-text: #494745;
   font-family: v.$font-poppins;
   font-size: v.$font-size-body;
   line-height: v.$line-height-body;
-  color: $neutral-text;
+  color: v.$brand-black;
 }
 
 .readMoreBtn {
   color: v.$brand-orange-200;
   font-family: v.$font-poppins;
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: v.$font-weight-semibold;
+  font-size: v.$font-size-body;
   text-transform: uppercase;
   margin-top: 8px;
   cursor: pointer;
@@ -59,43 +51,43 @@ $neutral-text: #494745;
   padding: 24px 25px;
   gap: 20px;
   width: 100%;
-  max-width: 535px; // Exact Figma width
-  background: $card-bg-light;
-  border: 1px solid $card-border-orange;
+  max-width: 535px;
+  background: v.$surface-bg-1;
+  border: 1px solid v.$brand-orange;
   border-radius: 20px;
 }
 
 .heading {
-  font-family: "Poppins";
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 24px;
-  color: $neutral-text;
+  font-family: v.$font-poppins;
+  font-weight: v.$font-weight-semibold;
+  font-size: v.$font-size-cta;
+  line-height: v.$line-height-card-title;
+  color: v.$brand-black;
 }
 
 .subHeading {
-  font-family: "Poppins";
-  font-weight: 600;
-  font-size: 14px;
+  font-family: v.$font-poppins;
+  font-weight: v.$font-weight-semibold;
+  font-size: v.$font-size-body;
   line-height: 20px;
-  color: $neutral-text;
+  color: v.$brand-black;
 }
 
 .divider {
   width: 100%;
   height: 0px;
-  border-top: 1px solid $divider-gray;
+  border-top: 1px solid v.$divider-gray;
 }
 
 .bodyText {
-  font-family: "Poppins";
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 21px;
-  color: $neutral-text;
+  font-family: v.$font-poppins;
+  font-weight: v.$font-weight-regular;
+  font-size: v.$font-size-body;
+  line-height: v.$line-height-body;
+  color: v.$brand-black;
 
   strong {
-    font-weight: 600;
+    font-weight: v.$font-weight-semibold;
   }
 }
 
@@ -107,22 +99,22 @@ $neutral-text: #494745;
   align-items: center;
   padding: 4px 10px;
   gap: 6px;
-  background: $badge-bg-peach;
+  background: v.$light-orange-100;
   border-radius: 20px;
   margin: 0 auto;
 
   span {
-    font-family: "Poppins";
-    font-size: 10px;
+    font-family: v.$font-poppins;
+    font-size: v.$font-size-announcement;
     text-transform: uppercase;
-    color: #000000;
+    color: v.$black;
   }
 }
 
 .opportunityGrid {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 10px;
   width: 100%;
   margin-top: 10px;
@@ -147,17 +139,18 @@ $neutral-text: #494745;
     position: absolute;
     bottom: 0;
     width: 100%;
-    height: 62%;
-    background: $badge-bg-peach;
-    border-radius: 10px;
+    height: calc(100% - 60px);
+    background: v.$light-orange-100;
+    border-radius: v.$radius-lg;
     z-index: 0;
   }
 
   .imageContainer {
     position: relative;
-    width: 189px;
-    height: 126px;
-    border-radius: 10px;
+    width: 80%;
+    max-width: 189px;
+    aspect-ratio: 3/2;
+    border-radius: v.$radius-lg;
     overflow: visible;
     z-index: 1;
     margin-top: 5px;
@@ -165,23 +158,25 @@ $neutral-text: #494745;
 }
 
 .cardTitle {
-  font-family: "Poppins";
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 21px;
+  font-family: v.$font-poppins;
+  font-weight: v.$font-weight-bold;
+  font-size: v.$font-size-body;
+  line-height: v.$line-height-body;
   text-align: center;
-  color: #000000;
+  color: v.$black;
   z-index: 1;
   margin: 15px 10px 5px;
+  flex-shrink: 0;
 }
 
 .cardDescription {
-  font-family: "Poppins";
-  font-weight: 400;
-  font-size: 12px;
+  font-family: v.$font-poppins;
+  font-weight: v.$font-weight-regular;
+  font-size: v.$font-size-announcement;
   line-height: 16px;
   text-align: center;
-  color: #000000;
+  color: v.$black;
   z-index: 1;
   padding: 0 10px 15px;
+  flex-grow: 1;
 }

@@ -25,13 +25,15 @@ const CabinGallery = () => {
 
   const CarouselMedia: Media[] = [
     {
-      src: cabinDetailsData.images.main,
+      // Fix for the main image
+      src: cabinDetailsData.images.main.src,
       type: "image",
       alt: "Main view",
     },
     ...cabinDetailsData.images.gallery.map(
       (img): Media => ({
-        src: img,
+        // Fix for gallery images (img is StaticImageData, needs .src)
+        src: img.src,
         type: "image",
         alt: "Gallery photo",
       })

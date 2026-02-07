@@ -19,24 +19,54 @@ const racingClinicData: ExperienceDetailData = {
 
   mediaItems: [
     {
-      src: "/images/Polaris-rzr.png",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-8.png",
       type: "image",
-      alt: "Racing track action",
+      alt: "Aerial view of the racing facility",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-1.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-1.jpg",
       type: "image",
-      alt: "Side-by-side drifting",
+      alt: "Group of off-road vehicles on track",
     },
     {
-      src: "/images/all-activities.png",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-2.jpg",
       type: "image",
-      alt: "Professional racing clinic",
+      alt: "UTV jumping over a dirt mound",
     },
     {
-      src: "/images/activities-header-bg.png",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-3.jpg",
       type: "image",
-      alt: "Off-road racing course",
+      alt: "Side-by-side vehicle drifting on dirt",
+    },
+    {
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-4.jpg",
+      type: "image",
+      alt: "Racing clinic instruction on the field",
+    },
+    {
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-5.jpg",
+      type: "image",
+      alt: "Blue Polaris RZR on the track",
+    },
+    {
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-6.jpg",
+      type: "image",
+      alt: "Wide shot of off-road track action",
+    },
+    {
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-7.jpg",
+      type: "image",
+      alt: "Vehicle kicking up dust on a turn",
+    },
+    {
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-9.png",
+      type: "image",
+      alt: "Straightaway dirt track from above",
+    },
+    {
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-10.jpg",
+      type: "image",
+      alt: "Vehicles passing the observation tower",
     },
   ],
 

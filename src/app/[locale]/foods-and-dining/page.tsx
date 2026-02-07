@@ -207,7 +207,7 @@ const FoodSection = () => {
         <div className="relative px-4 md:px-1 w-full max-w-[1920px]">
           <div className="overflow-hidden rounded-3xl">
             <Image
-              src="/images/adventure-food-images/adventrue-food-group-image.png"
+              src="/images/adventure-food-images/adventrue-food-group-image.bmp"
               alt="Adventure Group"
               height={833}
               width={1920}

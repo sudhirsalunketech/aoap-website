@@ -1,7 +1,7 @@
 "use client";
 
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
-import MediaCarousel from "@/components/amenities/mediaCarousel";
+import MediaCarousel from "@/components/common/MediaCarousel";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CTAButton from "@/components/ui/CTAButton";
@@ -92,7 +92,7 @@ export default function ExperienceDetailPage({ data }: Props) {
               />
             </div>
 
-            <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-[#1A1A1A]">
+            <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-brand-black">
               <h1 className={styles.title}>{data.title}</h1>
               <p className={styles.subtitle}>{data.subtitle}</p>
 
@@ -110,11 +110,11 @@ export default function ExperienceDetailPage({ data }: Props) {
                         className="w-10 h-10 mr-2"
                       />
                       <div>
-                        <p className="text-[14px] font-medium text-black">
+                        <p className="text-sm font-medium text-black">
                           {h.title}
                         </p>
                         {h.description && (
-                          <p className="text-xs text-[#000000B3]">
+                          <p className="text-xs text-black/70">
                             {h.description}
                           </p>
                         )}
@@ -125,7 +125,7 @@ export default function ExperienceDetailPage({ data }: Props) {
               </div>
 
               {data.info && (
-                <div className="bg-[#FFEBD2] border border-[#0000001A] rounded-lg my-6 px-4 py-2">
+                <div className="bg-light-orange-200 border border-black/10 rounded-lg my-6 px-4 py-2">
                   <InfoRow label="Time" value={data.info.time} />
                   <InfoRow
                     label="Session Times"
@@ -151,7 +151,7 @@ export default function ExperienceDetailPage({ data }: Props) {
                       width={16}
                       height={16}
                     />
-                    <h3 className="text-lg font-bold text-[#1A1A1A]">
+                    <h3 className="text-lg font-bold text-brand-black">
                       Included with your stay
                     </h3>
                   </div>
@@ -186,9 +186,7 @@ export default function ExperienceDetailPage({ data }: Props) {
                       </p>
                     </div>
                   </div>
-
                   <div className={styles.divider} />
-
                   {/* Additional Opportunities Section */}
                   <div className="flex flex-col gap-2">
                     <p className={styles.heading}>
@@ -205,21 +203,17 @@ export default function ExperienceDetailPage({ data }: Props) {
                       availability.
                     </p>
                   </div>
-
                   <div className={styles.divider} />
-
                   {/* "What you get" Badge */}
                   <div className={styles.goldBadge}>
-                    <span className="text-[#B7AA37]">✦</span>
+                    <span className="text-gold-icon">✦</span>
                     <span>What you get after you book</span>
-                    <span className="text-[#B7AA37]">✦</span>
+                    <span className="text-gold-icon">✦</span>
                   </div>
-
-                  {/* Opportunity Grid */}
                   <div className={styles.opportunityGrid}>
                     {data.additionalOpportunities?.map((op, i) => (
                       <div key={i} className={styles.infoCard}>
-                        <div className={`${styles.imageContainer} !w-[80%]`}>
+                        <div className={styles.imageContainer}>
                           {/* Marker Line Overlay */}
                           <div className="absolute w-18 h-18 -top-11 -left-11">
                             <Image
@@ -234,7 +228,7 @@ export default function ExperienceDetailPage({ data }: Props) {
                             src={op.image.src}
                             alt={op.title}
                             fill
-                            className="object-cover"
+                            className="object-cover rounded-lg"
                           />
                         </div>
                         <h4 className={styles.cardTitle}>{op.title}</h4>
@@ -243,7 +237,8 @@ export default function ExperienceDetailPage({ data }: Props) {
                         </p>
                       </div>
                     ))}
-                  </div>
+                  </div>{" "}
+                  {/* Opportunity Grid */}
                 </div>
               </div>
             </div>
@@ -254,7 +249,7 @@ export default function ExperienceDetailPage({ data }: Props) {
               <h2 className="text-3xl font-semibold">
                 Frequently Asked Questions
               </h2>
-              <p className="text-[#000000B3] mt-2">
+              <p className="text-black/70 mt-2">
                 Here are the details to ensure your experience goes smoothly.
               </p>
             </div>
@@ -272,7 +267,7 @@ export default function ExperienceDetailPage({ data }: Props) {
 const InfoRow = ({ label, value }: { label: string; value?: string }) => {
   if (!value) return null;
   return (
-    <div className="flex justify-between py-2 border-b border-[#ECCEBB] last:border-none">
+    <div className="flex justify-between py-2 border-b border-warm-tan last:border-none">
       <span className="text-sm">{label}</span>
       <span className="text-sm font-medium">{value}</span>
     </div>
