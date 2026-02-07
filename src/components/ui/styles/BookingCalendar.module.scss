@@ -19,6 +19,11 @@ $calendar-nav-color: $brand-black; // #494745
     color: $brand-black;
     font-size: 2em;
   }
+
+  &.mobileContainer {
+    flex: 3;
+    min-width: 0;
+  }
 }
 
 .dateDisplay {

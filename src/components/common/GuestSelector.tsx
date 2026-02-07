@@ -91,7 +91,7 @@ export default function GuestSelector({
   return (
     <Popover>
       <PopoverTrigger asChild>{children}</PopoverTrigger>
-      <PopoverContent className="w-80 p-4" align="start" sideOffset={8}>
+      <PopoverContent className="w-80 p-4 mt-1.5" align="start" sideOffset={8}>
         <h3 className="guest-selector-title">No. of Guests</h3>
         <div className="space-y-4 mt-4">
           <GuestCounter

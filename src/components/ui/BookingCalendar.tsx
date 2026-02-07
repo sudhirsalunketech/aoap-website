@@ -107,6 +107,8 @@ interface BookingCalendarProps {
   getBarRect?: () => DOMRect | null;
   /** When set and isMobile, trigger click opens this instead of the inline calendar dropdown. */
   onOpenMobilePopup?: () => void;
+  /** External date range (e.g. set by MobileBookingPopup). When provided, syncs the internal display. */
+  externalDateRange?: DateRange;
 }
 
 const BookingCalendar = ({
@@ -114,6 +116,7 @@ const BookingCalendar = ({
   onDateRangeChange,
   getBarRect,
   onOpenMobilePopup,
+  externalDateRange,
 }: BookingCalendarProps) => {
   const today = startOfToday();
   const tomorrow = addDays(today, 1);
@@ -225,6 +228,19 @@ const BookingCalendar = ({
     }
   };
 
+  // Sync internal state when external date range changes (e.g. from MobileBookingPopup)
+  useEffect(() => {
+    if (
+      externalDateRange?.from &&
+      externalDateRange?.to &&
+      (externalDateRange.from.getTime() !== dateRange?.from?.getTime() ||
+        externalDateRange.to.getTime() !== dateRange?.to?.getTime())
+    ) {
+      setDateRange(externalDateRange);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalDateRange?.from?.getTime(), externalDateRange?.to?.getTime()]);
+
   // Notify parent of initial date range
   useEffect(() => {
     if (dateRange && onDateRangeChange) {
@@ -263,9 +279,7 @@ const BookingCalendar = ({
   };
 
   const formatDateRange = () => {
-    const fullFormat = "EEE, MMM d";
-    const shortFormat = "MMM d"; // mobile: no weekday to keep one line
-    const fmt = isMobile ? shortFormat : fullFormat;
+    const fmt = "EEE, MMM d";
     if (dateRange?.from && dateRange?.to) {
       return `${format(dateRange.from, fmt)} – ${format(dateRange.to, fmt)}`;
     }
@@ -278,7 +292,10 @@ const BookingCalendar = ({
   const nights = calculateNights();
 
   return (
-    <div className={styles.container} ref={calendarRef}>
+    <div
+      className={`${styles.container} ${isMobile ? styles.mobileContainer : ""}`}
+      ref={calendarRef}
+    >
       {/* Compact Date Display - Clickable */}
       <div
         onClick={handleTriggerClick}

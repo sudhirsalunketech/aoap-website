@@ -33,6 +33,14 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
 
     // New bifurcated display logic
     const getDisplayText = () => {
+      if (isMobile) {
+        // Mobile: show total count of adults + children only (ignore pets)
+        const totalGuests = adults + childrenCount;
+        if (totalGuests === 0) return "Add Guests";
+        return `${totalGuests} Guest${totalGuests > 1 ? "s" : ""}`;
+      }
+
+      // Desktop: show detailed breakdown
       const parts: string[] = [];
 
       if (adults > 0) {
@@ -54,7 +62,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
     return (
       <div
         ref={ref}
-        className={`flex flex-col gap-1 cursor-pointer min-w-[160px] ${styles.container}`}
+        className={`flex flex-col gap-1 cursor-pointer ${isMobile ? "min-w-0" : "min-w-[160px]"} ${styles.container}`}
         {...props}
       >
         <div className="flex items-start gap-3 flex-shrink-0">
@@ -70,7 +78,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
           <div className={`flex flex-col`}>
             <span className={`uppercase text-sm`}>No. of Guests</span>
             <span
-              className={`text-[13px] whitespace-nowrap ${hasGuests ? "font-medium" : "text-gray-500"}`}
+              className={`text-[13px] whitespace-nowrap ${hasGuests ? "font-medium" : styles.addGuestsPlaceholder}`}
             >
               {displayText}
             </span>

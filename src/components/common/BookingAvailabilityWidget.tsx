@@ -109,6 +109,7 @@ export default function BookingAvailabilityWidget({
         onOpenMobilePopup={
           isMobile ? () => setIsMobilePopupOpen(true) : undefined
         }
+        externalDateRange={dateRange}
       />
 
       <div className={`h-12 w-px mx-4 ${styles.dividerColor}`} />
@@ -118,10 +119,15 @@ export default function BookingAvailabilityWidget({
         <button
           type="button"
           onClick={() => setIsMobilePopupOpen(true)}
-          className="text-left"
+          className="text-left flex-[2] min-w-0"
           aria-label="Select guests"
         >
-          <AddGuests adults={adults} childrenCount={children} pets={pets} />
+          <AddGuests
+            adults={adults}
+            childrenCount={children}
+            pets={pets}
+            isMobile
+          />
         </button>
       ) : (
         <GuestSelector
