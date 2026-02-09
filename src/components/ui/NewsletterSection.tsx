@@ -25,6 +25,7 @@ function NewsletterBox() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [consentSMS, setConsentSMS] = useState(false);
   const [acceptPolicy, setAcceptPolicy] = useState(false);
   const isMobile = useMobile();
@@ -38,6 +39,7 @@ function NewsletterBox() {
 
     try {
       setLoading(true);
+      setErrorMessage("");
 
       const res = await subscribeToNewsletter({
         name,
@@ -55,20 +57,25 @@ function NewsletterBox() {
       setEmail("");
       setConsentSMS(false);
       setAcceptPolicy(false);
+    } catch (err) {
+      setErrorMessage(
+        "❌ Unable to send your request. Please try again later."
+      );
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (!successMessage) return;
+    if (!successMessage && !errorMessage) return;
 
     const timer = setTimeout(() => {
       setSuccessMessage("");
-    }, 3000); // 3 seconds
+      setErrorMessage("");
+    }, 3000);
 
     return () => clearTimeout(timer);
-  }, [successMessage]);
+  }, [successMessage, errorMessage]);
 
   return (
     <div
@@ -76,7 +83,7 @@ function NewsletterBox() {
     >
       {/* 1️⃣ SOLID BASE */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         style={{
           backgroundColor: "#8C6B57",
           zIndex: 0,
@@ -84,7 +91,7 @@ function NewsletterBox() {
       />
       {/* SVG TEXTURE */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage: "url('/images/svg/itineraries/lines.svg')",
           backgroundRepeat: "repeat",
@@ -95,7 +102,7 @@ function NewsletterBox() {
       {/* CONTENT */}
       <div className="relative z-10 text-black md:flex flex-col items-center">
         {/* Newsletter Icon */}
-        <div className="relative flex justify-center h-12 mb-4">
+        <div className="relative flex justify-center h-12 mb-4 pointer-events-none">
           <NewsletterBadge />
         </div>
 
@@ -158,10 +165,15 @@ function NewsletterBox() {
             {successMessage}
           </div>
         )}
+        {errorMessage && (
+          <div className="mb-4 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-red-500/20 text-red-100 border border-red-400/30">
+            {errorMessage}
+          </div>
+        )}
 
         {/* Checkboxes */}
         <div
-          className={`mt-6 flex flex-col gap-3 text-sm sm:text-[8.5px] font-light text-white leading-snug ${
+          className={`mt-6 flex flex-col gap-3 text-sm sm:text-[8.5px] font-light text-white leading-snug accent-[#ac8d56] sm:accent-white ${
             isMobile
               ? "max-w-[304px] mx-auto text-left px-0"
               : "max-w-[420px] mx-auto px-2 sm:px-0"
