@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
 
       <section className="relative z-20 flex justify-center px-4 sm:-mt-[10px] pb-20">
         <div className="w-full max-w-[920px] rounded-2xl bg-white px-9 sm:py-12 sm:px-10 lg:px-14">
-          <h2 className="mb-6 text-center text-2xl md:text-3xl font-bold sm:text-[32px]">
+          <h2 className="mb-6 text-center text-3xl sm:text-[36px] md:text-[40px] font-bold">
             Your Privacy, Our Priority
           </h2>
 
@@ -26,7 +26,8 @@ export default function PrivacyPolicyPage() {
             DISCLAIMER FOR CALIFORNIA USERS.
           </p>
 
-          <div className="space-y-6 text-sm font-normal leading-[22px] tracking-normal text-[#2d2d2d] text-justify sm:text-left">
+          {/* <div className="space-y-6 text-sm font-normal leading-[22px] tracking-normal text-[#2d2d2d] text-justify sm:text-left"> */}
+          <div className="space-y-6 text-sm font-normal leading-[22px] tracking-normal text-[#2d2d2d] text-left">
             <p>
               Your privacy and rights under the California Consumer Privacy Act
               (CCPA) and the California Online Privacy Protection Act (CalOPPA)
