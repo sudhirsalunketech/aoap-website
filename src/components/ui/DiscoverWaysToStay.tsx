@@ -686,7 +686,7 @@ export default function DiscoverWaysToStay() {
               <ReadMoreLink
                 href={selected.href}
                 label="VIEW DETAILS"
-                labelClassName="text-[var(--brand-orange)] text-[10px] font-medium"
+                labelClassName="text-[var(--brand-orange)] text-sm font-semibold"
               />
             </div>
           </div>

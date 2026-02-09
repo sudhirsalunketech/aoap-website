@@ -16,8 +16,8 @@ import { useEffect, useRef, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
-import styles from "./styles/ExpertAdviceSection.module.scss";
 import MobileWave from "../common/mobileWave";
+import styles from "./styles/ExpertAdviceSection.module.scss";
 
 // import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -162,14 +162,16 @@ export default function ExpertAdviceSection() {
     <section>
       {/* ====================== TOP SECTION ====================== */}
       <div className="hidden md:block">
-        <div className={`${styles.desktopBg} pl-90 relative py-10 lg:py-30`}>
+        <div
+          className={`${styles.desktopBg} pl-90 relative py-10 lg:py-30 mx-auto my-auto`}
+        >
           <div
-            className={`${styles.desktopCard} relative w-[90%] mx-auto max-h-[420.5px] lg:mr-24`}
+            className={`${styles.desktopCard} relative w-[90%] mx-auto max-h-[420.5px] max-w-[1100px] max-[2400px]:mr-24`}
           >
             <div className={styles.polkaDotPattern} />
 
-            <div className="relative px-4 md:px-10 flex flex-col md:flex-row gap-[5rem] items-center">
-              <div className="text-white w-full max-w-[537px] flex flex-col">
+            <div className="relative px-4 md:px-10 lg:px-10 flex flex-col lg:flex-row gap-6 lg:gap-[5rem] items-center justify-center">
+              <div className="text-white w-full lg:flex-1 lg:min-w-0 lg:max-w-[537px] flex flex-col">
                 <h2 className="text-3xl font-semibold flex items-center gap-3">
                   <Image
                     src="/images/customer-support.gif"
@@ -283,7 +285,7 @@ export default function ExpertAdviceSection() {
                           required
                           pattern="[A-Za-z\s]+"
                           title="Only letters and spaces allowed"
-                          className="bg-transparent border-b border-white/80 outline-none w-[416px]"
+                          className="bg-transparent border-b border-white/80 w-[416px]"
                           onInvalid={(e) =>
                             e.currentTarget.setCustomValidity(
                               "Name should contain letters only"
@@ -329,13 +331,13 @@ export default function ExpertAdviceSection() {
                           placeholder="Phone number"
                           pattern="\+1\d{10}"
                           title="Phone number must be in the format +1(123) 654-0987"
-                          className="bg-transparent border-b border-white/50 outline-none w-[163px] placeholder-white/50"
+                          className="bg-transparent border-b border-white/50 outline-none  w-[163px] placeholder-white/50"
                         />
                       )}
                     />
                   </div>
 
-                  <div className="flex flex-col space-y-[10px] text-[8px] font-light text-white leading-snug">
+                  <div className="flex flex-col space-y-[10px] text-[10px] lg:text-[8px] font-light text-white leading-snug">
                     {/* Checkbox 1 */}
                     <Controller
                       name="smsConsent"
@@ -445,7 +447,7 @@ export default function ExpertAdviceSection() {
                 </div>
               </div>
 
-              <div className="relative h-[280px] md:h-[410px] w-[260px] md:w-[377px] ">
+              <div className="hidden lg:block relative h-[280px] md:h-[410px] w-[260px] md:w-[377px]">
                 <Image
                   src="/images/call-to-action.png"
                   alt="call-to-action"
@@ -649,7 +651,7 @@ export default function ExpertAdviceSection() {
                     />
                   </div>
 
-                  <div className="flex flex-col space-y-4 text-xs font-light text-white leading-snug">
+                  <div className="flex flex-col space-y-4 text-xs font-light text-white leading-snug accent-[#ac8d56]">
                     {/* SMS Consent */}
                     <Controller
                       name="smsConsent"
