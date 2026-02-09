@@ -49,12 +49,12 @@ const racingClinicData: ExperienceDetailData = {
       alt: "Blue Polaris RZR on the track",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-6.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-6.JPG",
       type: "image",
       alt: "Wide shot of off-road track action",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-7.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-7.JPG",
       type: "image",
       alt: "Vehicle kicking up dust on a turn",
     },

@@ -1,14 +1,15 @@
 "use client";
 import { CarouselWithDescriptionCard } from "@/components/common/CarouselWithDescriptionCard";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import CTAButton from "@/components/ui/CTAButton";
+import MobileSidebar from "@/components/MobileSidebar";
 import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
-import MobileSidebar from "@/components/MobileSidebar";
 import styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import smokeAnimation from "../../../../public/icons/smoke.json";
 import FoodSectionData, {
   foodSections,
   foodSectionTypes,
@@ -289,9 +290,10 @@ const FoodSection = () => {
               className="w-full h-auto"
             />
           </div>
-          <CTAButton
+          <CTAButtonV2
             text={"Book My Experience"}
-            isMobile={isMobile}
+            hoverAnimation={smokeAnimation}
+            showAnimation
             className="h-[48px] px-8"
             onClick={onClick}
           />
