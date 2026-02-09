@@ -168,9 +168,7 @@ export default function StayCard({ data }: { data: StayCardData }) {
             {data.amenities.slice(3).map((amenity, index) => (
               <div
                 key={index + 3}
-                className={`hidden md:flex flex-col lg:px-3 items-center justify-center text-center ${
-                  index !== 0 ? "border-l border-gray-300 ml-3 pl-3" : ""
-                }`}
+                className="hidden md:flex flex-col lg:px-3 items-center justify-center text-center border-l border-gray-300 ml-3 pl-3"
               >
                 <div className="mb-2 flex items-center justify-center">
                   {amenity.imagePath ? (

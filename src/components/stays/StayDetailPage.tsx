@@ -2,16 +2,16 @@
 
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import MediaCarousel from "@/components/amenities/mediaCarousel";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 
 interface StayDetailPageProps {
@@ -426,7 +426,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                 </h2>
 
                 {/* Mobile: auto height with aspect ratio, Desktop: fixed height with fill */}
-                <div className="relative w-full aspect-[16/10] md:h-[500px] mx-auto">
+                <div className="relative w-full aspect-[16/10] mx-auto">
                   <Image
                     src={data.mapImage}
                     alt={data.mapAlt || "Map"}

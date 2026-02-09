@@ -184,7 +184,7 @@ const lakeCabinData: StayDetailData = {
       ),
     },
   ],
-  mapImage: "/images/stays/map.jpeg",
+  mapImage: "/images/map_image_new.png",
   mapAlt: "Located on the banks of a lake",
   highlights: [
     {
