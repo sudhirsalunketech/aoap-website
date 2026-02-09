@@ -26,7 +26,6 @@ export default function PrivacyPolicyPage() {
             DISCLAIMER FOR CALIFORNIA USERS.
           </p>
 
-          {/* <div className="space-y-6 text-sm font-normal leading-[22px] tracking-normal text-[#2d2d2d] text-justify sm:text-left"> */}
           <div className="space-y-6 text-sm font-normal leading-[22px] tracking-normal text-[#2d2d2d] text-left">
             <p>
               Your privacy and rights under the California Consumer Privacy Act
