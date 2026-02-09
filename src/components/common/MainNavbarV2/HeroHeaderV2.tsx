@@ -113,7 +113,7 @@ export default function HeroHeaderV2({
         </div>
 
         <div
-          className={`absolute left-1/2 z-10 w-[calc(100%-16px)] sm:w-[92%] max-w-[900px] -translate-x-1/2 ${
+          className={`absolute left-1/2 z-10 w-full sm:w-[92%] max-w-[900px] -translate-x-1/2 ${
             heading || description
               ? "bottom-[-160px] sm:bottom-[-110px] md:bottom-[-130px]"
               : "bottom-[-80px] sm:bottom-[-60px] md:bottom-[-70px]"

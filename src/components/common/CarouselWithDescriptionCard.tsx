@@ -1,5 +1,4 @@
 import styles from "@/styles/scss/foodSection.module.scss";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
@@ -32,11 +31,35 @@ export const CarouselWithDescriptionCard: React.FC<
   const animationRef = useRef<number>(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isTouching, setIsTouching] = useState(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   const isCarouselLeft = carouselPosition === "left";
   const direction = carouselPosition === "right" ? -1 : 1;
 
-  const paused = isPaused || isHovered;
+  const paused = isPaused || isHovered || isTouching;
+
+  const updateScrollButtons = useCallback(() => {
+    const container = carouselRef.current;
+    if (!container) return;
+    const tolerance = 2;
+    setCanScrollLeft(container.scrollLeft > tolerance);
+    setCanScrollRight(
+      container.scrollLeft + container.clientWidth <
+        container.scrollWidth - tolerance
+    );
+  }, []);
+
+  useEffect(() => {
+    const container = carouselRef.current;
+    if (!container) return;
+    container.addEventListener("scroll", updateScrollButtons, {
+      passive: true,
+    });
+    updateScrollButtons();
+    return () => container.removeEventListener("scroll", updateScrollButtons);
+  }, [updateScrollButtons]);
 
   useEffect(() => {
     if (!autoScroll || !carouselRef.current) return;
@@ -125,30 +148,55 @@ export const CarouselWithDescriptionCard: React.FC<
           className="lg:w-[60%] w-full relative group"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          onTouchStart={() => setIsHovered(true)}
-          onTouchEnd={() => setIsHovered(false)}
+          onTouchStart={() => setIsTouching(true)}
+          onTouchEnd={() => setIsTouching(false)}
         >
-          {/* Left Arrow — always visible on mobile, hover-only on desktop */}
+          {/* Left Arrow — hidden on mobile, hover-only on desktop, disabled at start */}
           <button
             onClick={() => scrollByAmount("left")}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white rounded-full p-2 shadow-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+            disabled={!canScrollLeft}
+            className={`hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 shadow-lg w-8 h-8 rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white ${
+              !canScrollLeft
+                ? "!opacity-0 cursor-default pointer-events-none"
+                : "cursor-pointer"
+            }`}
             aria-label="Scroll left"
           >
-            <ChevronLeft className="w-5 h-5 text-gray-800" />
+            <Image
+              src="/icons/back-arrow.svg"
+              alt="Prev"
+              width={14}
+              height={14}
+              style={{
+                filter:
+                  "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
+              }}
+            />
           </button>
 
-          {/* Right Arrow — always visible on mobile, hover-only on desktop */}
+          {/* Right Arrow — hidden on mobile, hover-only on desktop, disabled at end */}
           <button
             onClick={() => scrollByAmount("right")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white rounded-full p-2 shadow-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+            disabled={!canScrollRight}
+            className={`hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 shadow-lg w-8 h-8 rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white ${
+              !canScrollRight
+                ? "!opacity-0 cursor-default pointer-events-none"
+                : "cursor-pointer"
+            }`}
             aria-label="Scroll right"
           >
-            <ChevronRight className="w-5 h-5 text-gray-800" />
+            <Image
+              src="/icons/arrow-forward.svg"
+              alt="Next"
+              width={14}
+              height={14}
+            />
           </button>
 
           <div
             ref={carouselRef}
-            className="flex gap-2 overflow-hidden rounded-xl"
+            className="flex gap-2 rounded-xl overflow-x-auto scrollbar-hide touch-pan-x"
+            style={{ WebkitOverflowScrolling: "touch" }}
           >
             {/* Duplicate images for infinite scrolling */}
             {[...images, ...images].map((src, index) => (
