@@ -125,7 +125,7 @@ export default function ExperienceDetailPage({ data }: Props) {
               </div>
 
               {data.info && (
-                <div className="bg-light-orange-200 border border-black/10 rounded-lg my-6 px-4 py-2">
+                <div className="bg-[var(--light-orange-200)] border border-black/10 rounded-lg my-6 px-4 py-2">
                   <InfoRow label="Time" value={data.info.time} />
                   <InfoRow
                     label="Session Times"

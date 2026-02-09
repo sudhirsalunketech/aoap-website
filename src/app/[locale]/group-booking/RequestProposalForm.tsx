@@ -52,6 +52,13 @@ export default function RequestProposalSection() {
   } = useForm<ProposalFormValues>({
     mode: "onChange",
     defaultValues: {
+      firstName: "",
+      lastName: "",
+      phone: "",
+      email: "",
+      companyName: "",
+      jobTitle: "",
+      description: "",
       privacyConsent: false,
       eventType: "",
       activities: "",
@@ -102,7 +109,23 @@ export default function RequestProposalSection() {
       await submitGroupBookingEnquiry(payload);
 
       setSuccess(true);
-      reset();
+      reset({
+        firstName: "",
+        lastName: "",
+        phone: "",
+        email: "",
+        companyName: "",
+        jobTitle: "",
+        description: "",
+        privacyConsent: false,
+        eventType: "",
+        activities: "",
+        startDate: "",
+        endDate: "",
+        adults: 0,
+        children: 0,
+      });
+      setDialCode("+1");
     } catch (error) {
       console.error("Submission Error:", error);
       setApiError(true);
@@ -355,7 +378,8 @@ export default function RequestProposalSection() {
                       <div className="relative h-full">
                         <select
                           className="h-full min-w-[65px] pl-3 pr-4 text-[13px] text-[#3A3A3A] bg-white border-r border-[#D6E0F5] appearance-none focus:outline-none cursor-pointer"
-                          defaultValue="+1"
+                          value={dialCode}
+                          onChange={(e) => setDialCode(e.target.value)}
                         >
                           <option value="+1">+1</option>
                           <option value="+91">+91</option>
@@ -443,7 +467,7 @@ export default function RequestProposalSection() {
                           onChange={(e) => field.onChange(e.target.checked)}
                           className={`${styles.checkbox} mt-1`} // Aligns checkbox with the first line of text
                         />
-                        <p className="text-sm leading-relaxed">
+                        <p className="text-xs leading-relaxed">
                           I have understood and agree to the{" "}
                           <Link
                             className={styles.linkText}
