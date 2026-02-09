@@ -15,7 +15,7 @@ type Pin = {
   left: string;
   top: string;
   slug: string;
-  images: string[]; // 👈 NEW
+  images: string[];
   category: string;
   amenities?: string[];
   path?: string;
@@ -50,215 +50,6 @@ const getPathFromActivities = (label: string) => {
   return undefined;
 };
 
-// const pins: Pin[] = [
-//   {
-//     label: "Go-Karts",
-//     category: "Go-Karts",
-//     left: "26%",
-//     top: "23%",
-//     slug: "go-carts",
-//     image: "/images/dropdown-section-images/stay/dry-cabin.png",
-//     amenities: [
-//       "Professional Go-Kart Track",
-//       "Safety Gear Provided",
-//       "Timed Racing Sessions",
-//       "Spectator Viewing Area",
-//     ],
-//   },
-//   {
-//     label: "Trails",
-//     category: "Trails",
-//     left: "19%",
-//     top: "36%",
-//     slug: "trails",
-//     path: getAmenityPath("trails"),
-//     image: "/images/invest-with-us-images/atv-utv-trails.png",
-//     amenities: [
-//       "ATV / UTV Trails",
-//       "Beginner to Advanced Routes",
-//       "Guided Trail Options",
-//       "Scenic Nature Views",
-//     ],
-//   },
-//   {
-//     label: "RC Track",
-//     category: "RC Track",
-//     left: "35%",
-//     top: "50%",
-//     slug: "rc-track",
-//     path: getAmenityPath("rc-track"),
-//     image: "/images/invest-with-us-images/custom-rc-tracks.png",
-//     amenities: [
-//       "Custom RC Racing Track",
-//       "Electric & Nitro Friendly",
-//       "Practice Sessions Available",
-//       "Event Hosting Area",
-//     ],
-//   },
-//   {
-//     label: "Short Course",
-//     category: "Short Course",
-//     left: "50%",
-//     top: "40%",
-//     slug: "race-tracks",
-//     path: getAmenityPath("race-tracks"),
-//     image: "/images/invest-with-us-images/all-race-tracks.png",
-//     amenities: [
-//       "Short Track Racing",
-//       "High-Speed Corners",
-//       "Practice & Events",
-//       "Spectator Zones",
-//     ],
-//   },
-//   {
-//     label: "Pool Complex",
-//     category: "Pool Complex",
-//     left: "29%",
-//     top: "61%",
-//     slug: "resort-pool",
-//     path: "/en/all-inclusive-experience/resort-pool",
-//     image: "/images/amenities/resort-pool.png",
-//     amenities: [
-//       "Private Pool Cabanas",
-//       "Poolside Bar",
-//       "Family / Toddler Pool",
-//       "Lazy River Access",
-//     ],
-//   },
-//   {
-//     label: "Cabin Area",
-//     category: "Cabin Area",
-//     left: "17%",
-//     top: "70%",
-//     slug: "cabin-area",
-//     image: "/images/dropdown-section-images/stay/dry-cabin.png",
-//     amenities: [
-//       "Private Cabins",
-//       "Air-Conditioned Rooms",
-//       "Parking Near Cabins",
-//       "Peaceful Nature Stay",
-//     ],
-//   },
-//   {
-//     label: "Figure 8 Course",
-//     category: "Figure 8 Course",
-//     left: "38%",
-//     top: "70%",
-//     slug: "race-tracks",
-//     path: getAmenityPath("race-tracks"),
-//     image: "/images/invest-with-us-images/all-race-tracks.png",
-//     amenities: [
-//       "Figure-8 Racing Track",
-//       "High Adrenaline Turns",
-//       "Professional Layout",
-//       "Safety Marshals",
-//     ],
-//   },
-//   {
-//     label: "Orion's Belt",
-//     category: "Orion's Belt",
-//     left: "53%",
-//     top: "64%",
-//     slug: "atv-utv-trails",
-//     path: getAmenityPath("atv-utv-trails"),
-//     image: "/images/career-page-images/off-road-racing-buggy.png",
-//     amenities: [
-//       "Off-Road Adventure Track",
-//       "Technical Terrain",
-//       "Training Sessions",
-//       "Event Ready Course",
-//     ],
-//   },
-//   {
-//     label: "Boulder Alley",
-//     category: "Boulder Alley",
-//     left: "70%",
-//     top: "70%",
-//     slug: "race-tracks",
-//     path: getAmenityPath("race-tracks"),
-//     image: "/images/invest-with-us-images/drag-strip.png",
-//     amenities: [
-//       "Rock & Obstacle Course",
-//       "Technical Driving Zone",
-//       "Adventure Challenges",
-//       "Photography Spots",
-//     ],
-//   },
-//   {
-//     label: "Drag Strip",
-//     category: "Drag Strip",
-//     left: "60%",
-//     top: "85%",
-//     slug: "drag-strip",
-//     path: getAmenityPath("drag-strip"),
-//     image: "/images/invest-with-us-images/drag-strip.png",
-//     amenities: [
-//       "Straight Line Drag Racing",
-//       "Speed Testing Zone",
-//       "Safety Crew Available",
-//       "Event Racing Days",
-//     ],
-//   },
-//   {
-//     label: "Pavilion",
-//     category: "Pavilion",
-//     left: "30%",
-//     top: "78%",
-//     slug: "pavilion",
-//     path: getAmenityPath("pavilion"),
-//     image: "/images/invest-with-us-images/pavillion-and-garden.png",
-//     amenities: [
-//       "Event Pavilion",
-//       "Group Gatherings",
-//       "Shaded Seating Area",
-//       "Celebration Friendly Space",
-//     ],
-//   },
-//   {
-//     label: "The Lodge",
-//     category: "The Lodge",
-//     left: "13%",
-//     top: "87%",
-//     slug: "restaurant",
-//     path: getAmenityPath("restaurant"),
-//     image: "/images/invest-with-us-images/lodge-restaurant.png",
-//     amenities: [
-//       "Restaurant & Dining",
-//       "Indoor Seating",
-//       "Relaxation Lounge",
-//       "Central Park Access",
-//     ],
-//   },
-//   {
-//     label: "The Lake House",
-//     category: "The Lake House",
-//     left: "85%",
-//     top: "80%",
-//     slug: "trails",
-//     path: getAmenityPath("trails"),
-//     image: "/images/invest-with-us-images/creeks-and-springs.png",
-//     amenities: [
-//       "Lake View Stay",
-//       "Peaceful Surroundings",
-//       "Photography Spots",
-//       "Relaxation Area",
-//     ],
-//   },
-//   {
-//     label: "Entrance",
-//     category: "Entrance",
-//     left: "8%",
-//     top: "93%",
-//     slug: "entrance",
-//     image: "/images/map/entrance.jpg",
-//     amenities: [
-//       "Main Park Entrance",
-//       "Parking Area",
-//       "Information Desk",
-//       "Easy Access Point",
-//     ],
-//   },
-// ];
 const pins: Pin[] = [
   {
     label: "Go-Karts",
@@ -280,8 +71,8 @@ const pins: Pin[] = [
     left: "19%",
     top: "36%",
     slug: "trails",
-    images: MAP_PIN_IMAGES["ORION'S BELT"], // closest visual match
-    path: getAmenityPath("trails"),
+    images: MAP_PIN_IMAGES["ORION'S BELT"],
+    path: "/en/all-inclusive-experience/trails",
     amenities: [
       "ATV / UTV Trails",
       "Beginner to Advanced Routes",
@@ -296,7 +87,7 @@ const pins: Pin[] = [
     top: "50%",
     slug: "rc-track",
     images: MAP_PIN_IMAGES["RC TRACK"],
-    path: getAmenityPath("rc-track"),
+    path: "/en/all-inclusive-experience/rc-track",
     amenities: [
       "Custom RC Racing Track",
       "Electric & Nitro Friendly",
@@ -311,7 +102,6 @@ const pins: Pin[] = [
     top: "40%",
     slug: "race-tracks",
     images: MAP_PIN_IMAGES["SHORT COURSE"],
-    path: getAmenityPath("race-tracks"),
     amenities: [
       "Short Track Racing",
       "High-Speed Corners",
@@ -341,6 +131,7 @@ const pins: Pin[] = [
     top: "70%",
     slug: "cabin-area",
     images: MAP_PIN_IMAGES["CABINS"],
+    path: "/en/stays",
     amenities: [
       "Private Cabins",
       "Air-Conditioned Rooms",
@@ -355,7 +146,6 @@ const pins: Pin[] = [
     top: "70%",
     slug: "race-tracks",
     images: MAP_PIN_IMAGES["FIGURE 8 COURSE"],
-    path: getAmenityPath("race-tracks"),
     amenities: [
       "Figure-8 Racing Track",
       "High Adrenaline Turns",
@@ -370,7 +160,6 @@ const pins: Pin[] = [
     top: "64%",
     slug: "atv-utv-trails",
     images: MAP_PIN_IMAGES["ORION'S BELT"],
-    path: getAmenityPath("atv-utv-trails"),
     amenities: [
       "Off-Road Adventure Track",
       "Technical Terrain",
@@ -384,8 +173,7 @@ const pins: Pin[] = [
     left: "70%",
     top: "70%",
     slug: "race-tracks",
-    images: MAP_PIN_IMAGES["DRAG STRIP"], // closest terrain visuals
-    path: getAmenityPath("race-tracks"),
+    images: MAP_PIN_IMAGES["DRAG STRIP"],
     amenities: [
       "Rock & Obstacle Course",
       "Technical Driving Zone",
@@ -400,7 +188,7 @@ const pins: Pin[] = [
     top: "85%",
     slug: "drag-strip",
     images: MAP_PIN_IMAGES["DRAG STRIP"],
-    path: getAmenityPath("drag-strip"),
+    path: "/en/all-inclusive-experience/drag-strip",
     amenities: [
       "Straight Line Drag Racing",
       "Speed Testing Zone",
@@ -415,7 +203,7 @@ const pins: Pin[] = [
     top: "78%",
     slug: "pavilion",
     images: MAP_PIN_IMAGES["PAVILION"],
-    path: getAmenityPath("pavilion"),
+    path: "/en/all-inclusive-experience/pavilion",
     amenities: [
       "Event Pavilion",
       "Group Gatherings",
@@ -430,7 +218,7 @@ const pins: Pin[] = [
     top: "87%",
     slug: "restaurant",
     images: MAP_PIN_IMAGES["LODGE"],
-    path: getAmenityPath("restaurant"),
+    path: "/en/all-inclusive-experience/restaurant",
     amenities: [
       "Restaurant & Dining",
       "Indoor Seating",
@@ -510,6 +298,11 @@ export default function MapsPage() {
   const [activePin, setActivePin] = useState<Pin | null>(null);
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [scrollLeft, setScrollLeft] = useState(0);
+  const mapRef = useRef<HTMLDivElement | null>(null);
+  const scrollStopTimer = useRef<NodeJS.Timeout | null>(null);
+
+  const [showDragHint, setShowDragHint] = useState(true);
+
   const accordionFaqItems = FAQS.map((faq) => ({
     question: faq.q,
     answer: faq.a,
@@ -537,6 +330,7 @@ export default function MapsPage() {
     {
       label: "Short Course",
       icon: "/images/maps-and-directions-images/race-track-icon.png",
+      path: "/en/all-inclusive-experience/race-tracks",
     },
     {
       label: "Pool Complex",
@@ -579,8 +373,21 @@ export default function MapsPage() {
       icon: "/images/maps-and-directions-images/park-icon.png",
     },
   ];
-  const mapRef = useRef<HTMLDivElement | null>(null);
-  const [showDragHint, setShowDragHint] = useState(true);
+
+  const handleMapScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const currentScrollLeft = e.currentTarget.scrollLeft;
+
+    setShowDragHint(false);
+    setScrollLeft(currentScrollLeft);
+
+    if (scrollStopTimer.current) {
+      clearTimeout(scrollStopTimer.current);
+    }
+
+    scrollStopTimer.current = setTimeout(() => {
+      setShowDragHint(true);
+    }, 150);
+  };
 
   return (
     <main>
@@ -667,10 +474,7 @@ export default function MapsPage() {
                   ref={mapRef}
                   onTouchStart={() => setShowDragHint(false)}
                   onMouseDown={() => setShowDragHint(false)}
-                  onScroll={(e) => {
-                    setShowDragHint(false);
-                    setScrollLeft(e.currentTarget.scrollLeft);
-                  }}
+                  onScroll={handleMapScroll}
                   className={`relative w-full h-[700px] overflow-y-hidden bg-transparent overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${
                     activePin
                       ? "overflow-x-hidden touch-none sm:overflow-x-auto sm:touch-pan-x"
@@ -679,8 +483,16 @@ export default function MapsPage() {
                 >
                   {/* Drag Hint Overlay (Mobile – Bottom) */}
                   {showDragHint && (
-                    <div className="pointer-events-none absolute bottom-30 left-1/2 -translate-x-1/2 z-[50] sm:hidden">
-                      <div className="flex flex-col items-center gap-1">
+                    <div
+                      className="pointer-events-none absolute z-[50] sm:hidden"
+                      style={{
+                        left: scrollLeft,
+                        width: "100vw",
+                        top: "55%",
+                        transform: "translateY(-50%)",
+                      }}
+                    >
+                      <div className="flex flex-col items-center gap-1 mx-auto w-fit">
                         <Image
                           src="/images/drag.gif"
                           alt="Drag to explore"
@@ -694,13 +506,12 @@ export default function MapsPage() {
                     </div>
                   )}
 
-                  {/* Desktop: MapInfoCard overlay */}
                   {activePin && (
                     <div className="hidden sm:flex absolute top-[120px] left-0 right-0 bottom-0 items-start justify-center z-[40]">
                       <div className="pointer-events-auto">
                         <MapInfoCard
                           title={activePin.label}
-                          images={activePin.images} // ✅ CORRECT
+                          images={activePin.images}
                           amenities={activePin.amenities || []}
                           path={activePin.path}
                           onClose={() => setActivePin(null)}
@@ -739,7 +550,7 @@ export default function MapsPage() {
                         <div className="pointer-events-auto">
                           <MapInfoCard
                             title={activePin.label}
-                            images={activePin.images} // ✅ CORRECT
+                            images={activePin.images}
                             amenities={activePin.amenities || []}
                             path={activePin.path}
                             onClose={() => setActivePin(null)}
@@ -828,6 +639,7 @@ export default function MapsPage() {
           </div>
         </div>
       </section>
+
       <section
         id="map"
         className="mt-[40px] sm:mt-[90px] mb-[24px] sm:mb-[40px] text-center"
@@ -863,6 +675,7 @@ export default function MapsPage() {
           </div>
         </div>
       </section>
+
       <section
         id="faq"
         className="max-w-[1140px] mx-auto mt-[50px] sm:mt-[120px] px-4 sm:px-6"

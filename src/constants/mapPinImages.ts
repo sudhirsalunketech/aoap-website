@@ -14,8 +14,8 @@ export const MAP_PIN_IMAGES: Record<string, string[]> = {
   CABINS: [
     "/images/map/cabins.png",
     "/images/stays/trackside-cabin-3.png",
-    "/images/map/cabin-1.jpg",
-    "/images/map/cabin-2.jpg",
+    "/images/amenities-images/cabin-1.jpg",
+    "/images/amenities-images/cabin-2.jpg",
     "/images/map/cabin-3.jpg",
     "/images/map/cabin-4.jpg",
     "/images/stays/trackside-cabin-5.jpg",
@@ -30,28 +30,23 @@ export const MAP_PIN_IMAGES: Record<string, string[]> = {
   "RC TRACK": ["/images/map/rc-track.png", "/images/map/rc-track-1.png"],
 
   POOL: [
-    "/images/map/pool.jpg",
-    "/images/map/pool-1.jpg",
-    "/images/map/pool-2.jpg",
-    "/images/map/pool-3.jpg",
-    "/images/map/pool-4.jpg",
-    "/images/map/pool-5.jpg",
-    "/images/map/pool-6.jpg",
-    "/images/map/pool-7.jpg",
-    "/images/map/pool-8.jpg",
+    "/images/amenities-images/resort-pool-1.jpg",
+    "/images/amenities-images/resort-pool-2.jpg",
+    "/images/amenities-images/resort-pool-3.jpg",
+    "/images/amenities-images/resort-pool-4.jpg",
   ],
 
   "SHORT COURSE": [
     "/images/map/track.jpg",
-    "/images/map/short-course-1.jpg",
-    "/images/map/short-course-2.jpg",
+    "/images/amenities-images/short-course-4.jpg",
+    "/images/amenities-images/short-course-5.jpg",
   ],
 
   PAVILION: [
     "/images/map/pavillion.jpeg",
-    "/images/map/pavilion-1.jpg",
+    "images/amenities-images/pavilion-d-1.jpg",
     "/images/map/pavilion-3.jpg",
-    "/images/map/pavilion-4.jpg",
+    "images/amenities-details/pavilion-nightview.jpg",
     "/images/map/pavilion-5.jpg",
   ],
 
@@ -69,5 +64,6 @@ export const MAP_PIN_IMAGES: Record<string, string[]> = {
   "DRAG STRIP": [
     "/images/map/drag-strip-1.jpg",
     "/images/map/drag-strip-2.jpg",
+    "/images/invest-with-us-images/drag-strip.png",
   ],
 };
