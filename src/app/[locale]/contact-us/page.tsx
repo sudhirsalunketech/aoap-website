@@ -88,6 +88,20 @@ export default function ContactMidSection() {
 
   const messageValue = watch("message") || "";
 
+  // Country code dropdown auto-width
+  const [selectedCountry, setSelectedCountry] = React.useState(COUNTRIES[0]);
+  const measureRef = React.useRef<HTMLSpanElement>(null);
+  const [selectWidth, setSelectWidth] = React.useState<number>(72);
+
+  React.useEffect(() => {
+    if (measureRef.current) {
+      const text = `${selectedCountry.code} (${selectedCountry.short})`;
+      measureRef.current.textContent = text;
+      // Add extra space for arrow icon + left/right padding
+      setSelectWidth(measureRef.current.offsetWidth + 28);
+    }
+  }, [selectedCountry]);
+
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     setSubmitStatus("idle");
@@ -255,7 +269,7 @@ export default function ContactMidSection() {
             onSubmit={handleSubmit(onSubmit)}
             className="w-full max-w-[520px] bg-white rounded-[20px] shadow-[0_10px_40px_rgba(0,0,0,0.08)] px-5 py-5"
           >
-            <h2 className="text-center text-[18px] font-semibold mb-5">
+            <h2 className="text-center text-2xl font-semibold mb-5">
               Drop Us a Line
             </h2>
             {submitStatus === "success" && (
@@ -271,9 +285,9 @@ export default function ContactMidSection() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
               <div className="flex flex-col">
-                <label className="text-[10px] font-medium">
+                <label className="text-sm font-medium">
                   First Name <span className="text-red-500">*</span>
                 </label>
 
@@ -291,7 +305,7 @@ export default function ContactMidSection() {
               </div>
 
               <div className="flex flex-col">
-                <label className="text-[10px] font-medium">
+                <label className="text-sm font-medium">
                   Last Name <span className="text-red-500">*</span>
                 </label>
 
@@ -309,22 +323,43 @@ export default function ContactMidSection() {
               </div>
 
               <div className="flex flex-col">
-                <label className="text-[10px] font-medium">
+                <label className="text-sm font-medium">
                   Phone No. <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center h-[30px] rounded-md border border-border-light-blue bg-white overflow-hidden focus-within:border-focus-blue">
-                  {/* Country Code Dropdown */}
-                  <div className="relative h-full">
-                    <select className="h-full min-w-[55px] pl-4 text-[13px] text-text-dark bg-white border-r border-border-light-blue appearance-none focus:outline-none cursor-pointer">
+                <div className="flex items-center h-[30px] text-xs rounded-md border border-border-light-blue bg-white overflow-hidden focus-within:border-focus-blue">
+                  {/* Hidden span used to measure selected option text width */}
+                  <span
+                    ref={measureRef}
+                    className="absolute invisible whitespace-nowrap text-xs pointer-events-none"
+                    aria-hidden="true"
+                  />
+
+                  {/* Country Code Dropdown – auto-width */}
+                  <div className="relative h-full flex-shrink-0">
+                    <select
+                      value={selectedCountry.code}
+                      onChange={(e) => {
+                        const country = COUNTRIES.find(
+                          (c) => c.code === e.target.value
+                        );
+                        if (country) setSelectedCountry(country);
+                      }}
+                      style={{ width: selectWidth }}
+                      className="h-full bg-white border-r border-border-light-blue appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-black"
+                    >
                       {COUNTRIES.map((c) => (
-                        <option key={`${c.name}-${c.code}`} value={c.code}>
-                          {c.code}
+                        <option
+                          key={`${c.name}-${c.code}`}
+                          value={c.code}
+                          className="text-xs"
+                        >
+                          {c.code} ({c.short})
                         </option>
                       ))}
                     </select>
 
                     {/* Down Arrow (image-like) */}
-                    <span className="pointer-events-none absolute right-[4px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-text-dark" />
+                    <span className="pointer-events-none absolute right-[4px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black" />
                   </div>
 
                   {/* Phone Input */}
@@ -341,7 +376,7 @@ export default function ContactMidSection() {
                         ""
                       );
                     }}
-                    className="flex-1 h-full px-3 text-[13px] placeholder:text-placeholder-gray focus:outline-none"
+                    className="flex-1 h-full px-3 text-[13px] placeholder:text-placeholder-gray focus:outline-none min-w-0"
                   />
                 </div>
 
@@ -353,7 +388,7 @@ export default function ContactMidSection() {
               </div>
 
               <div className="flex flex-col">
-                <label className="text-[10px] font-medium">
+                <label className="text-sm font-medium">
                   Email Address <span className="text-red-500">*</span>
                 </label>
 
@@ -371,7 +406,7 @@ export default function ContactMidSection() {
               </div>
 
               <div className="col-span-1 md:col-span-2 flex flex-col relative">
-                <label className="text-[10px] font-medium">
+                <label className="text-sm font-medium">
                   Your Message <span className="text-red-500">*</span>
                 </label>
 
@@ -395,12 +430,12 @@ export default function ContactMidSection() {
               </div>
             </div>
 
-            <div className="mt-6 space-y-4 text-[8.5px] text-black">
+            <div className="mt-6 space-y-4 text-xs lg:text-[8.5px] text-black">
               <label className="flex gap-3 items-start leading-[16px]">
                 <input
                   type="checkbox"
                   {...register("agreeSms")}
-                  className="mt-[2px] w-[14px] h-[14px] accent-accent-2"
+                  className="mt-[2px] w-[13px] h-[13px] accent-accent-2"
                 />
                 <span>
                   I Consent to Receive SMS Notifications, Alerts & Occasional
@@ -416,7 +451,7 @@ export default function ContactMidSection() {
                   type="checkbox"
                   {...register("agreeTerms")}
                   required
-                  className="mt-[2px] w-[12px] h-[12px] accent-accent-2"
+                  className="mt-[2px] w-[13px] h-[13px] accent-accent-2"
                 />
 
                 <span>
@@ -451,7 +486,7 @@ export default function ContactMidSection() {
                 hoverAnimation={smokeAnimation}
                 showAnimation
                 disabled={isSubmitting}
-                className="px-6 py-2 w-[140px] sm:w-[110px]"
+                className="w-[120px] sm:w-[110px] !text-lg sm:!text-sm"
               />
             </div>
           </form>
