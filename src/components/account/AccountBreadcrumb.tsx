@@ -39,43 +39,44 @@ export default function AccountBreadcrumb({
             <span>Back</span>
           </button>
           <span className={styles.separator}>|</span>
-          {breadcrumbItems.map((item, index) => (
-            <span key={index} className="flex items-center">
-              {item.href ? (
-                <Link
-                  href={item.href}
-                  className="text-gray-400 hover:text-gray-600 transition-colors text-sm"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <span
-                  className={
-                    index === breadcrumbItems.length - 1
-                      ? "text-black font-semibold text-sm"
-                      : "text-gray-400 text-sm"
-                  }
-                >
-                  {item.label}
-                </span>
-              )}
-              {index < breadcrumbItems.length - 1 && (
-                <svg
-                  className="w-3 h-3 mx-1 text-gray-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
-              )}
-            </span>
-          ))}
+          {breadcrumbItems.map((item, index) => {
+            const isLast = index === breadcrumbItems.length - 1;
+
+            return (
+              <span key={index} className="flex items-center">
+                {isLast ? (
+                  <span className="text-black font-semibold text-sm">
+                    {item.label}
+                  </span>
+                ) : item.href ? (
+                  <Link
+                    href={item.href}
+                    className="text-gray-400 hover:text-gray-600 transition-colors text-sm"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span className="text-gray-400 text-sm">{item.label}</span>
+                )}
+
+                {index < breadcrumbItems.length - 1 && (
+                  <svg
+                    className="w-3 h-3 mx-1 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                )}
+              </span>
+            );
+          })}
         </div>
       </div>
     </div>

@@ -1,6 +1,8 @@
 import styles from "@/styles/scss/foodSection.module.scss";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+
 export interface CarouselWithDescriptionCardProps {
   title: string;
   subtitle?: string;
@@ -29,15 +31,18 @@ export const CarouselWithDescriptionCard: React.FC<
   const carouselRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<number>(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const isCarouselLeft = carouselPosition === "left";
   const direction = carouselPosition === "right" ? -1 : 1;
+
+  const paused = isPaused || isHovered;
 
   useEffect(() => {
     if (!autoScroll || !carouselRef.current) return;
     const container = carouselRef.current;
     const animate = () => {
-      if (!isPaused) {
+      if (!paused) {
         container.scrollLeft += scrollSpeed * direction;
 
         // Infinite loop effect
@@ -60,7 +65,17 @@ export const CarouselWithDescriptionCard: React.FC<
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [autoScroll, scrollSpeed, direction, isPaused]);
+  }, [autoScroll, scrollSpeed, direction, paused]);
+
+  const scrollByAmount = useCallback((dir: "left" | "right") => {
+    if (!carouselRef.current) return;
+    const container = carouselRef.current;
+    const scrollAmount = container.clientWidth * 0.5;
+    container.scrollBy({
+      left: dir === "right" ? scrollAmount : -scrollAmount,
+      behavior: "smooth",
+    });
+  }, []);
 
   return (
     <section className="w-full">
@@ -106,7 +121,31 @@ export const CarouselWithDescriptionCard: React.FC<
         </div>
 
         {/* Auto-scroll Carousel */}
-        <div className="lg:w-[60%] w-full">
+        <div
+          className="lg:w-[60%] w-full relative group"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onTouchStart={() => setIsHovered(true)}
+          onTouchEnd={() => setIsHovered(false)}
+        >
+          {/* Left Arrow — always visible on mobile, hover-only on desktop */}
+          <button
+            onClick={() => scrollByAmount("left")}
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white rounded-full p-2 shadow-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft className="w-5 h-5 text-gray-800" />
+          </button>
+
+          {/* Right Arrow — always visible on mobile, hover-only on desktop */}
+          <button
+            onClick={() => scrollByAmount("right")}
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white rounded-full p-2 shadow-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+            aria-label="Scroll right"
+          >
+            <ChevronRight className="w-5 h-5 text-gray-800" />
+          </button>
+
           <div
             ref={carouselRef}
             className="flex gap-2 overflow-hidden rounded-xl"
