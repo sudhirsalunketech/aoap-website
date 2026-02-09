@@ -8,7 +8,7 @@ import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import grundeBorderStyle from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   categories,
   CategoryTypes,
@@ -86,7 +86,7 @@ const GroupBooking = () => {
       </HeroHeaderSectionV2>
 
       <section
-        className={`relative min-h-screen bg-[#2D4739] my-10 py-16 px-6 bg-[url('/images/svg/itineraries/lines.svg')]
+        className={`relative bg-[#2D4739] my-10 py-16 px-6 bg-[url('/images/svg/itineraries/lines.svg')]
           ${grundeBorderStyle.grungeContainer}`}
       >
         <div className="flex flex-col max-w-7xl mx-auto">

@@ -1,6 +1,6 @@
 import { Play, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type MediaType = "image" | "video";
 
@@ -51,6 +51,8 @@ const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
           className="object-cover"
           fill
           priority
+          quality={90}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1024px"
         />
       </div>
     </div>
@@ -65,10 +67,34 @@ export default function MediaCarousel({
   isEmbedded = false,
 }: MediaCarouselLightboxProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);
+  const thumbnailsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setCurrentIndex(initialIndex);
   }, [initialIndex]);
+
+  // Auto-scroll active thumbnail into view on mobile
+  const scrollActiveThumbnail = useCallback(() => {
+    const container = thumbnailsRef.current;
+    if (!container) return;
+    const activeThumb = container.children[currentIndex] as
+      | HTMLElement
+      | undefined;
+    if (!activeThumb) return;
+
+    const containerLeft = container.scrollLeft;
+    const containerWidth = container.clientWidth;
+    const thumbLeft = activeThumb.offsetLeft;
+    const thumbWidth = activeThumb.offsetWidth;
+
+    // Center the active thumbnail within the container
+    const scrollTo = thumbLeft - containerWidth / 2 + thumbWidth / 2;
+    container.scrollTo({ left: scrollTo, behavior: "smooth" });
+  }, [currentIndex]);
+
+  useEffect(() => {
+    scrollActiveThumbnail();
+  }, [scrollActiveThumbnail]);
 
   if (!isEmbedded && !isOpen) return null;
   if (!mediaItems.length) return null;
@@ -124,12 +150,24 @@ export default function MediaCarousel({
               height={14}
             />
           </button>
+
+          {/* BOTTOM LABEL */}
+          {(currentMedia.title || currentMedia.alt) && (
+            <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/70 to-transparent px-4 py-3 sm:px-6 sm:py-4">
+              <p className="text-white text-xs sm:text-sm md:text-base font-medium text-center truncate">
+                {currentMedia.title || currentMedia.alt}
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
       {/* THUMBNAILS STRIP */}
       <div className="mt-4 w-full flex justify-center">
-        <div className="flex gap-3 overflow-x-auto md:overflow-x-visible pb-2 scrollbar-hide max-w-[calc(3*80px+2*12px)] md:max-w-none">
+        <div
+          ref={thumbnailsRef}
+          className="flex gap-3 overflow-x-auto md:overflow-x-visible pb-2 scrollbar-hide max-w-[calc(3*80px+2*12px)] md:max-w-none"
+        >
           {mediaItems.map((media, index) => (
             <button
               key={index}
@@ -144,8 +182,10 @@ export default function MediaCarousel({
                 src={media.thumbnailSrc || media.src}
                 alt={media.alt}
                 className="w-full h-full object-cover"
-                width={80}
-                height={56}
+                width={160}
+                height={112}
+                quality={80}
+                sizes="80px"
               />
             </button>
           ))}
