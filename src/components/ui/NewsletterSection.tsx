@@ -25,7 +25,6 @@ function NewsletterBox() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
   const [consentSMS, setConsentSMS] = useState(false);
   const [acceptPolicy, setAcceptPolicy] = useState(false);
   const isMobile = useMobile();
@@ -39,7 +38,6 @@ function NewsletterBox() {
 
     try {
       setLoading(true);
-      setErrorMessage("");
 
       const res = await subscribeToNewsletter({
         name,
@@ -57,25 +55,20 @@ function NewsletterBox() {
       setEmail("");
       setConsentSMS(false);
       setAcceptPolicy(false);
-    } catch (err) {
-      setErrorMessage(
-        "❌ Unable to send your request. Please try again later."
-      );
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (!successMessage && !errorMessage) return;
+    if (!successMessage) return;
 
     const timer = setTimeout(() => {
       setSuccessMessage("");
-      setErrorMessage("");
-    }, 3000);
+    }, 3000); // 3 seconds
 
     return () => clearTimeout(timer);
-  }, [successMessage, errorMessage]);
+  }, [successMessage]);
 
   return (
     <div
@@ -83,7 +76,7 @@ function NewsletterBox() {
     >
       {/* 1️⃣ SOLID BASE */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0"
         style={{
           backgroundColor: "#8C6B57",
           zIndex: 0,
@@ -91,7 +84,7 @@ function NewsletterBox() {
       />
       {/* SVG TEXTURE */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0"
         style={{
           backgroundImage: "url('/images/svg/itineraries/lines.svg')",
           backgroundRepeat: "repeat",
@@ -102,7 +95,7 @@ function NewsletterBox() {
       {/* CONTENT */}
       <div className="relative z-10 text-black md:flex flex-col items-center">
         {/* Newsletter Icon */}
-        <div className="relative flex justify-center h-12 mb-4 pointer-events-none">
+        <div className="relative flex justify-center h-12 mb-4">
           <NewsletterBadge />
         </div>
 
@@ -154,7 +147,7 @@ function NewsletterBox() {
               text={loading ? "Submitting..." : "Submit"}
               hoverAnimation={smokeAnimation}
               showAnimation
-              className={`${isMobile ? "w-[149px] h-[44px] [&_*]:flex [&_*]:items-center [&_* :justify-center" : "px-6 py-2"}`}
+              className={`${isMobile ? "!text-base w-[140px] h-[44px]" : "px-6 py-2"}`}
             />
           </div>
         </form>
@@ -163,11 +156,6 @@ function NewsletterBox() {
         {successMessage && (
           <div className="mb-4 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-green-500/20 text-green-100 border border-green-400/30">
             {successMessage}
-          </div>
-        )}
-        {errorMessage && (
-          <div className="mb-4 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-red-500/20 text-red-100 border border-red-400/30">
-            {errorMessage}
           </div>
         )}
 

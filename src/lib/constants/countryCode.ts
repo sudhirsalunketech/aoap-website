@@ -1,12 +1,12 @@
 export const COUNTRIES = [
-  { name: "United States", code: "+1" },
-  { name: "United Kingdom", code: "+44" },
-  { name: "India", code: "+91" },
+  { name: "United States", code: "+1", short: "US" },
+  { name: "United Kingdom", code: "+44", short: "UK" },
+  { name: "India", code: "+91", short: "IND" },
 
-  // Europe (common ones)
-  { name: "Germany", code: "+49" },
-  { name: "France", code: "+33" },
-  { name: "Spain", code: "+34" },
-  { name: "Italy", code: "+39" },
-  { name: "Netherlands", code: "+31" },
+  // Europe
+  { name: "Germany", code: "+49", short: "DE" },
+  { name: "France", code: "+33", short: "FR" },
+  { name: "Spain", code: "+34", short: "ES" },
+  { name: "Italy", code: "+39", short: "IT" },
+  { name: "Netherlands", code: "+31", short: "NL" },
 ];
