@@ -88,19 +88,35 @@ export default function ContactMidSection() {
 
   const messageValue = watch("message") || "";
 
-  // Country code dropdown auto-width
+  // Country code custom dropdown
   const [selectedCountry, setSelectedCountry] = React.useState(COUNTRIES[0]);
+  const [isCodeOpen, setIsCodeOpen] = React.useState(false);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLSpanElement>(null);
   const [selectWidth, setSelectWidth] = React.useState<number>(72);
 
+  // Auto-width based on selected option text
   React.useEffect(() => {
     if (measureRef.current) {
       const text = `${selectedCountry.code} (${selectedCountry.short})`;
       measureRef.current.textContent = text;
-      // Add extra space for arrow icon + left/right padding
       setSelectWidth(measureRef.current.offsetWidth + 28);
     }
   }, [selectedCountry]);
+
+  // Close dropdown on outside click
+  React.useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsCodeOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
@@ -109,7 +125,7 @@ export default function ContactMidSection() {
       const payload = {
         firstName: data.firstName,
         lastName: data.lastName,
-        phoneNo: `+1${data.phone}`, // adjust if country code becomes dynamic later
+        phoneNo: `${selectedCountry.code}${data.phone}`,
         email: data.email,
         message: data.message,
         smsConsent: Boolean(data.agreeSms),
@@ -120,6 +136,7 @@ export default function ContactMidSection() {
 
       setSubmitStatus("success");
       reset();
+      setSelectedCountry(COUNTRIES[0]);
     } catch (error) {
       console.error("Contact form submission failed", error);
       setSubmitStatus("error");
@@ -326,40 +343,71 @@ export default function ContactMidSection() {
                 <label className="text-sm font-medium">
                   Phone No. <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center h-[30px] text-xs rounded-md border border-border-light-blue bg-white overflow-hidden focus-within:border-focus-blue">
-                  {/* Hidden span used to measure selected option text width */}
+                <div className="flex items-center h-[30px] text-xs rounded-md border border-border-light-blue bg-white focus-within:border-focus-blue">
+                  {/* Hidden span for measuring selected text width */}
                   <span
                     ref={measureRef}
                     className="absolute invisible whitespace-nowrap text-xs pointer-events-none"
                     aria-hidden="true"
                   />
 
-                  {/* Country Code Dropdown – auto-width */}
-                  <div className="relative h-full flex-shrink-0">
-                    <select
-                      value={selectedCountry.code}
-                      onChange={(e) => {
-                        const country = COUNTRIES.find(
-                          (c) => c.code === e.target.value
-                        );
-                        if (country) setSelectedCountry(country);
-                      }}
+                  {/* Custom Country Code Dropdown */}
+                  <div
+                    ref={dropdownRef}
+                    className="relative h-full flex-shrink-0"
+                  >
+                    {/* Trigger button */}
+                    <button
+                      type="button"
+                      onClick={() => setIsCodeOpen((prev) => !prev)}
                       style={{ width: selectWidth }}
-                      className="h-full bg-white border-r border-border-light-blue appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-black"
+                      className="h-full bg-white border-r border-r-border-light-blue rounded-l-md flex items-center pl-2 pr-5 text-xs text-[var(--dark-ink)] cursor-pointer focus:outline-none select-none"
                     >
-                      {COUNTRIES.map((c) => (
-                        <option
-                          key={`${c.name}-${c.code}`}
-                          value={c.code}
-                          className="text-xs"
-                        >
-                          {c.code} ({c.short})
-                        </option>
-                      ))}
-                    </select>
+                      {selectedCountry.code} ({selectedCountry.short})
+                    </button>
 
-                    {/* Down Arrow (image-like) */}
-                    <span className="pointer-events-none absolute right-[4px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black" />
+                    {/* Arrow icon */}
+                    <span
+                      className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black transition-transform duration-200"
+                      style={{
+                        transform: isCodeOpen
+                          ? "translateY(-50%) rotate(180deg)"
+                          : "translateY(-50%)",
+                      }}
+                    />
+
+                    {/* Options panel */}
+                    {isCodeOpen && (
+                      <div className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[170px] bg-white rounded-md border border-border-light-blue shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[200px] overflow-y-auto py-1">
+                        {COUNTRIES.map((c) => {
+                          const isSelected =
+                            selectedCountry.code === c.code &&
+                            selectedCountry.short === c.short;
+                          return (
+                            <button
+                              key={`${c.name}-${c.code}`}
+                              type="button"
+                              onClick={() => {
+                                setSelectedCountry(c);
+                                setIsCodeOpen(false);
+                              }}
+                              className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-3 transition-colors duration-150 ${
+                                isSelected
+                                  ? "bg-light-orange-100 text-accent-2 font-medium"
+                                  : "text-[var(--dark-ink)] hover:bg-[#fef7f0] active:bg-light-orange-100"
+                              }`}
+                            >
+                              <span className="whitespace-nowrap">
+                                {c.code} ({c.short})
+                              </span>
+                              <span className="text-[10px] text-placeholder-gray truncate">
+                                {c.name}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
                   {/* Phone Input */}
