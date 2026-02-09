@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 
 type Props = {
   title: string;
-  images: string[]; // ✅ array
+  images: string[];
   amenities: string[];
   path?: string;
   onClose: () => void;
@@ -17,10 +17,14 @@ export default function MapInfoCard({
   path,
   onClose,
 }: Props) {
-  const [activeImage, setActiveImage] = useState<string | undefined>(undefined);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const validImages = images.filter(
+    (img): img is string => typeof img === "string" && img.startsWith("/")
+  );
 
   useEffect(() => {
-    setActiveImage(images?.[0]);
+    setActiveIndex(0);
   }, [images]);
 
   return (
@@ -33,9 +37,7 @@ export default function MapInfoCard({
         className="absolute -top-[26px] sm:-top-8 left-0 w-full translate-y-0 sm:-translate-y-[2px] pointer-events-none select-none z-20"
       />
 
-      {/* CARD BODY */}
       <div className="relative px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 bg-white flex flex-col gap-2 sm:gap-3 h-[320px] sm:h-[397px]">
-        {/* HEADER */}
         <div className="flex items-center justify-between">
           <h3 className="text-[15px] font-semibold text-[#1F2937]">{title}</h3>
 
@@ -51,31 +53,37 @@ export default function MapInfoCard({
 
         <div className="relative w-full h-[100px] sm:h-[140px] overflow-hidden rounded-[8px]">
           <Image
-            src={activeImage ?? "/images/placeholder.jpg"}
+            src={validImages[activeIndex] ?? "/images/placeholder.jpg"}
             alt={title}
             fill
             className="object-cover"
             priority
           />
-          {images?.length > 1 && (
-            <div className="flex gap-2 mt-2 overflow-x-auto">
-              {images.slice(0, 5).map((img, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActiveImage(img)}
-                  className={`relative w-12 h-12 rounded-md overflow-hidden border ${
-                    activeImage === img ? "border-[#F97316]" : "border-gray-200"
-                  }`}
-                >
-                  <Image
-                    src={img}
-                    alt={`${title}-${i}`}
-                    fill
-                    className="object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+
+          {validImages.length > 1 && (
+            <>
+              <button
+                onClick={() =>
+                  setActiveIndex((prev) =>
+                    prev === 0 ? validImages.length - 1 : prev - 1
+                  )
+                }
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/50 text-white w-7 h-7 rounded-full flex items-center justify-center"
+              >
+                ‹
+              </button>
+
+              <button
+                onClick={() =>
+                  setActiveIndex((prev) =>
+                    prev === validImages.length - 1 ? 0 : prev + 1
+                  )
+                }
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/50 text-white w-7 h-7 rounded-full flex items-center justify-center"
+              >
+                ›
+              </button>
+            </>
           )}
         </div>
 
