@@ -161,7 +161,7 @@ const tracksideCabinData: StayDetailData = {
       ),
     },
   ],
-  mapImage: "/images/stays/map.jpeg",
+  mapImage: "/images/map_image_new.png",
   mapAlt: "Located right next to the dirt race tracks",
   highlights: [
     {
