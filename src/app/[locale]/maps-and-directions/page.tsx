@@ -71,7 +71,11 @@ const pins: Pin[] = [
     left: "19%",
     top: "36%",
     slug: "trails",
-    images: MAP_PIN_IMAGES["ORION'S BELT"],
+    images: [
+      "/images/map/trails.jpeg",
+      "/images/all-inclusive-experience/guided-trail-rides-3.png",
+      "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
+    ],
     path: "/en/all-inclusive-experience/trails",
     amenities: [
       "ATV / UTV Trails",
@@ -314,24 +318,6 @@ export default function MapsPage() {
   }));
 
   const filters = [
-    { label: "All", icon: "/images/svg/grid-view.svg" },
-    {
-      label: "Go-Karts",
-      icon: "/images/maps-and-directions-images/duplex-trackside-dry-cabins.png",
-    },
-    {
-      label: "Trails",
-      icon: "/images/maps-and-directions-images/trails-icon.png",
-    },
-    {
-      label: "RC Track",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
-    },
-    {
-      label: "Short Course",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
-      path: "/en/all-inclusive-experience/race-tracks",
-    },
     {
       label: "Pool Complex",
       icon: "/images/maps-and-directions-images/pool-icon.png",
@@ -341,20 +327,8 @@ export default function MapsPage() {
       icon: "/images/maps-and-directions-images/duplex-trackside-dry-cabins.png",
     },
     {
-      label: "Figure 8 Course",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
-    },
-    {
-      label: "Orion's Belt",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
-    },
-    {
-      label: "Boulder Alley",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
-    },
-    {
-      label: "Drag Strip",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      label: "The Lake House",
+      icon: "/images/maps-and-directions-images/lakehouse-icon.png",
     },
     {
       label: "Pavilion",
@@ -365,12 +339,41 @@ export default function MapsPage() {
       icon: "/images/maps-and-directions-images/lakehouse-icon.png",
     },
     {
-      label: "The Lake House",
-      icon: "/images/maps-and-directions-images/lakehouse-icon.png",
+      label: "Figure 8 Course",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Orion's Belt",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Short Course",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      path: "/en/all-inclusive-experience/race-tracks",
+    },
+    {
+      label: "Boulder Alley",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Drag Strip",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "RC Track",
+      icon: "/images/maps-and-directions-images/race-track-icon.png",
+    },
+    {
+      label: "Go-Karts",
+      icon: "/images/maps-and-directions-images/duplex-trackside-dry-cabins.png",
     },
     {
       label: "Entrance",
       icon: "/images/maps-and-directions-images/park-icon.png",
+    },
+    {
+      label: "Trails",
+      icon: "/images/maps-and-directions-images/trails-icon.png",
     },
   ];
 
@@ -416,8 +419,8 @@ export default function MapsPage() {
 
           <div className="relative flex flex-col lg:flex-row gap-3 sm:gap-6 bg-transparent">
             {/* LEFT FILTER PANEL */}
-            <div className="w-full lg:w-[260px] flex lg:flex-col gap-3 lg:space-y-3 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0 lg:h-[700px] lg:overflow-y-auto lg:sticky lg:top-[120px] pr-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              <p className="hidden lg:block font-semibold text-sm text-[#111827] mb-3">
+            <div className="w-full lg:w-[260px] flex lg:flex-col gap-3 lg:gap-[14px] overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0 lg:sticky lg:top-[120px] pr-1 [&::-webkit-scrollbar]:h-[4px] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#9a6b43] [&::-webkit-scrollbar-track]:bg-transparent [scrollbar-width:thin] [scrollbar-color:#9a6b43_transparent] lg:[&::-webkit-scrollbar]:hidden lg:[scrollbar-width:none] lg:[-ms-overflow-style:none]">
+              <p className="hidden lg:block font-semibold text-lg text-[#111827] mb-2">
                 Filters
               </p>
 
@@ -428,12 +431,13 @@ export default function MapsPage() {
                   <button
                     key={label}
                     onClick={() => {
-                      setActiveFilter(label);
-
-                      if (label === "All") {
+                      if (activeFilter === label) {
+                        setActiveFilter("All");
                         setActivePin(null);
                         return;
                       }
+
+                      setActiveFilter(label);
 
                       const matchedPin = enrichedPins.find(
                         (pin) => pin.category === label && pin.amenities?.length
@@ -448,18 +452,25 @@ export default function MapsPage() {
                         setActivePin(null);
                       }
                     }}
-                    className={`flex-shrink-0 lg:w-full flex items-center gap-2 px-3 py-[5px] rounded-[8px] text-xs border transition ${
+                    className={`flex-shrink-0 lg:w-full flex items-center gap-2 px-3 py-[5px] rounded-[8px] text-[18px] border transition-all duration-200 ${
                       active
-                        ? "bg-[#2D7FF9] border-[#2D7FF9] text-white shadow-sm"
-                        : "bg-white border-[#E5E7EB] text-[#1F2937] hover:bg-[#F9FAFB]"
+                        ? "bg-[#2D7FF9] border-[#2D7FF9] font-semibold shadow-sm"
+                        : "bg-white border-[#E5E7EB] font-normal hover:bg-[#F9FAFB]"
                     }`}
+                    style={{ color: active ? "#ffffff" : "#000000" }}
                   >
                     <span
                       className={`w-5 h-5 flex items-center justify-center rounded-[5px] ${
                         active ? "bg-white/20" : "bg-[#F3F4F6]"
                       }`}
                     >
-                      <Image src={icon} alt={label} width={14} height={14} />
+                      <Image
+                        src={icon}
+                        alt={label}
+                        width={14}
+                        height={14}
+                        className={active ? "brightness-0 invert" : ""}
+                      />
                     </span>
                     {label}
                   </button>
@@ -488,7 +499,7 @@ export default function MapsPage() {
                       style={{
                         left: scrollLeft,
                         width: "100vw",
-                        top: "55%",
+                        top: "75%",
                         transform: "translateY(-50%)",
                       }}
                     >
@@ -514,7 +525,10 @@ export default function MapsPage() {
                           images={activePin.images}
                           amenities={activePin.amenities || []}
                           path={activePin.path}
-                          onClose={() => setActivePin(null)}
+                          onClose={() => {
+                            setActivePin(null);
+                            setActiveFilter("All");
+                          }}
                         />
                       </div>
                     </div>
@@ -553,7 +567,10 @@ export default function MapsPage() {
                             images={activePin.images}
                             amenities={activePin.amenities || []}
                             path={activePin.path}
-                            onClose={() => setActivePin(null)}
+                            onClose={() => {
+                              setActivePin(null);
+                              setActiveFilter("All");
+                            }}
                           />
                         </div>
                       </div>
@@ -567,71 +584,68 @@ export default function MapsPage() {
                       className="absolute bottom-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
                     />
 
-                    {!activePin &&
-                      enrichedPins
-                        .filter(
-                          (pin) =>
-                            activeFilter === "All" ||
-                            pin.category === activeFilter
-                        )
-                        .map((pin, i) => {
-                          const color = CATEGORY_COLORS[pin.category] || "#000";
+                    {enrichedPins
+                      .filter(
+                        (pin) =>
+                          activeFilter === "All" ||
+                          pin.category === activeFilter
+                      )
+                      .map((pin, i) => {
+                        const color = CATEGORY_COLORS[pin.category] || "#000";
 
-                          return (
-                            <div
-                              key={i}
-                              className="absolute z-10"
-                              style={{
-                                left: pin.left,
-                                top: pin.top,
-                                transform: "translate(-50%, -100%)",
-                              }}
-                            >
-                              <div className="relative flex flex-col items-center">
-                                {/* Pin */}
+                        return (
+                          <div
+                            key={i}
+                            className="absolute z-10"
+                            style={{
+                              left: pin.left,
+                              top: pin.top,
+                              transform: "translate(-50%, -100%)",
+                            }}
+                          >
+                            <div className="relative flex flex-col items-center">
+                              {/* Pin */}
+                              <div
+                                className="hidden sm:block relative w-10 h-10 flex items-center justify-center cursor-pointer"
+                                onClick={() => setActivePin(pin)}
+                              >
                                 <div
-                                  className="hidden sm:block relative w-10 h-10 flex items-center justify-center cursor-pointer"
-                                  onClick={() => setActivePin(pin)}
-                                >
-                                  <div
-                                    className="absolute w-12 h-12 rounded-full blur-2xl"
-                                    style={{ backgroundColor: `${color}66` }}
-                                  />
-
-                                  <div className="absolute w-10 h-10 rounded-full border-2 border-[#2EE6A6]/60 animate-ping" />
-                                  <Image
-                                    src="/icons/location.svg"
-                                    alt={pin.label}
-                                    width={26}
-                                    height={26}
-                                    className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
-                                  />
-                                </div>
-
-                                <div
-                                  onClick={() => {
-                                    if (mapRef.current) {
-                                      setScrollLeft(mapRef.current.scrollLeft);
-                                    }
-                                    setActivePin(pin);
-                                    setActiveFilter(pin.category);
-                                  }}
-                                  className={`mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition ${
-                                    activePin
-                                      ? "opacity-0 pointer-events-none"
-                                      : "opacity-100"
-                                  }`}
+                                  className="absolute w-12 h-12 rounded-full blur-2xl"
                                   style={{
-                                    backgroundColor: color,
-                                    boxShadow: `0 10px 25px ${color}55`,
+                                    backgroundColor: `${color}66`,
                                   }}
-                                >
-                                  {pin.label}
-                                </div>
+                                />
+
+                                <div className="absolute w-10 h-10 rounded-full border-2 border-[#2EE6A6]/60 animate-ping" />
+                                <Image
+                                  src="/icons/location.svg"
+                                  alt={pin.label}
+                                  width={26}
+                                  height={26}
+                                  className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
+                                />
+                              </div>
+
+                              <div
+                                onClick={() => {
+                                  if (mapRef.current) {
+                                    setScrollLeft(mapRef.current.scrollLeft);
+                                  }
+                                  setActivePin(pin);
+                                  setActiveFilter(pin.category);
+                                }}
+                                className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition uppercase"
+                                style={{
+                                  backgroundColor: color,
+                                  boxShadow: `0 10px 25px ${color}55`,
+                                }}
+                              >
+                                {pin.label}
                               </div>
                             </div>
-                          );
-                        })}
+                          </div>
+                        );
+                      })}
                   </div>
                 </div>
               </div>

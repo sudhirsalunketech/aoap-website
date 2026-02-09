@@ -37,9 +37,11 @@ export default function MapInfoCard({
         className="absolute -top-[26px] sm:-top-8 left-0 w-full translate-y-0 sm:-translate-y-[2px] pointer-events-none select-none z-20"
       />
 
-      <div className="relative px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 bg-white flex flex-col gap-2 sm:gap-3 h-[320px] sm:h-[397px]">
-        <div className="flex items-center justify-between">
-          <h3 className="text-[15px] font-semibold text-[#1F2937]">{title}</h3>
+      <div className="relative px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 bg-white flex flex-col gap-2 sm:gap-3 h-[320px] sm:h-[397px] font-poppins">
+        <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
+          <h3 className="text-[17px] sm:text-[20px] font-black text-gray-800 leading-tight">
+            {title}
+          </h3>
 
           <button onClick={onClose} className="p-1 hover:opacity-70 transition">
             <Image
@@ -88,9 +90,7 @@ export default function MapInfoCard({
         </div>
 
         <div className="flex-1 overflow-y-auto pr-2 amenities-scroll">
-          <p className="text-[11px] font-semibold text-[#6B7280] mb-2">
-            AMENITIES
-          </p>
+          <p className="text-[11px] font-semibold text-black mb-2">AMENITIES</p>
 
           <ul className="space-y-1.5 text-[13px] text-[#374151]">
             {amenities.map((item, i) => (
