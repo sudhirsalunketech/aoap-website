@@ -58,9 +58,7 @@ export default function SignUpPopup({
 }: SignUpPopupProps) {
   const [open, setOpen] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
-  const [activeView, setActiveView] = useState<"register" | "login">(
-    "register"
-  );
+  const [activeView, setActiveView] = useState<"register" | "login">("login");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [countryCode, setCountryCode] = useState("+1");
   const [promotions, setPromotions] = useState(true);
@@ -73,9 +71,32 @@ export default function SignUpPopup({
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
+    clearErrors,
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
   });
+
+  const resetAllForms = () => {
+    reset(
+      { phoneNumber: "", email: "", password: "", confirmPassword: "" },
+      {
+        keepErrors: false,
+        keepDirty: false,
+        keepIsSubmitted: false,
+        keepTouched: false,
+        keepIsValid: false,
+        keepSubmitCount: false,
+      }
+    );
+    setPhoneNumber("");
+    setCountryCode("+1");
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setActiveView("login");
+    resetAllForms();
+  };
 
   const onSubmit = async (data: SignUpFormData) => {
     try {
@@ -111,8 +132,7 @@ export default function SignUpPopup({
         // Non-blocking: guestId will be fetched later if needed
       }
 
-      reset();
-      setOpen(false);
+      handleClose();
       setShowSuccessPopup(true);
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
@@ -142,8 +162,11 @@ export default function SignUpPopup({
       <Dialog
         open={open}
         onOpenChange={(value) => {
-          setOpen(value);
-          if (!value) setActiveView("register");
+          if (value) {
+            setOpen(true);
+          } else {
+            handleClose();
+          }
         }}
       >
         <DialogTrigger asChild>{children}</DialogTrigger>
@@ -154,7 +177,7 @@ export default function SignUpPopup({
               <div className={styles.modalImageWapper}></div>
               <div className={styles.modalContentContainer}>
                 <button
-                  onClick={() => setOpen(false)}
+                  onClick={handleClose}
                   className={styles.closeButton}
                   aria-label="Close sign up"
                 >
@@ -508,6 +531,7 @@ export default function SignUpPopup({
                           className={styles.signUpLink}
                           onClick={(e) => {
                             e.preventDefault();
+                            resetAllForms();
                             setActiveView("login");
                           }}
                         >
@@ -528,7 +552,7 @@ export default function SignUpPopup({
 
               <div className={styles.formContent}>
                 <button
-                  onClick={() => setOpen(false)}
+                  onClick={handleClose}
                   className={styles.closeButton}
                   aria-label="Close sign up"
                 >
@@ -687,6 +711,7 @@ export default function SignUpPopup({
                     className={checkoutStyles.signUpLink}
                     onClick={(e) => {
                       e.preventDefault();
+                      resetAllForms();
                       setActiveView("register");
                     }}
                   >

@@ -106,6 +106,8 @@
   & .modalContentContainer {
     background-color: #fff;
     width: 55%;
+    overflow-y: auto;
+    max-height: 85vh;
   }
 
   & .modalContentContainer {
