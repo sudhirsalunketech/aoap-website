@@ -4,15 +4,16 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import MediaCarousel from "@/components/common/MediaCarousel";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import MobileSidebar from "@/components/MobileSidebar";
 import CTAButton from "@/components/ui/CTAButton";
 import MainNavBar from "@/components/ui/MainNavBar";
-import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import { ExperienceDetailData } from "@/lib/constants/ExperienceDetailTypes";
 import styles from "@/styles/scss/ExperienceDetails.module.scss";
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
+import { MainNavbarV2 } from "../common/MainNavbarV2";
 import DescriptionCard from "./DescriptionCard";
 
 interface Props {
@@ -59,17 +60,15 @@ export default function ExperienceDetailPage({ data }: Props) {
       />
 
       <div className="relative top-0 w-full z-50">
-        <MainNavBar
-          isMobile={isMobile}
+        <MainNavbarV2
           bookingCTAConfig={{
-            bgColor: "#F5A039",
             text: "Book My Experience",
+            bgColor: "#F5A039",
             onClick: handleBookClick,
           }}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-          isScrolledPastGearhead
-          activeMenu={null}
-          onActiveMenuChange={() => {}}
+          stickyByDefault
+          hideBookingWidget
         />
       </div>
 
@@ -81,7 +80,7 @@ export default function ExperienceDetailPage({ data }: Props) {
             </div>
           )}
 
-          <div className="grid lg:grid-cols-[1.5fr_1fr] gap-5 items-start py-4">
+          <div className="grid lg:grid-cols-[1.5fr_1fr] gap-5 items-start">
             <div className="lg:sticky top-4 self-start">
               <MediaCarousel
                 mediaItems={data.mediaItems}

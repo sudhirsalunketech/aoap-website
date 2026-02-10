@@ -85,17 +85,19 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
                               schedule
                             </span>
 
-                            <span className="text-sm sm:text-xs font-bold whitespace-nowrap text-[#494745] leading-none">
+                            <span className="text-[14px] max-sm:text-xs font-semibold whitespace-normal text-[#333333] leading-none">
                               {day.times[idx]}
                             </span>
                           </div>
                         </div>
-                        <div className="flex-1 py-6 px-8 flex flex-col justify-start bg-white">
-                          <p className="text-[#494745] font-poppins leading-relaxed m-0">
+                        <div className="text-[12px] md:text-[14px] flex-1 py-6 px-8 flex flex-col gap-2 justify-start bg-white">
+                          <p className="text-[#494745] font-poppins leading-relaxed">
                             {desc.text}
                           </p>
                           {desc.list && (
-                            <ul className="list-disc pl-5 mt-4 font-semibold text-[#494745] space-y-2">
+                            <ul
+                              className={`pl-5 mt-4 font-semibold text-[#494745] space-y-2 ${styles.decimalList}`}
+                            >
                               {desc.list.map((activity: string, i: number) => (
                                 <li key={i}>{activity}</li>
                               ))}

@@ -664,6 +664,7 @@
   background-color: $light-orange;
   padding: 0.8em 1em;
   font-weight: 700;
+  margin-top: 5px;
   position: relative;
   width: 8em;
 
@@ -688,6 +689,7 @@
   color: #000;
   font-weight: 600;
   background-color: $light-orange;
+  font-size: 20px;
   width: 100%;
   border-radius: 1em;
   align-items: center;
@@ -709,6 +711,11 @@
     flex-direction: column;
     gap: 0;
   }
+}
+.decimalList {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin: 0;
 }
 
 // Responsive Row Handling

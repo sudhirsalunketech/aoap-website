@@ -56,6 +56,11 @@ type MainNavbarV2Props = {
    * When true, the navbar starts in sticky state (no scroll needed). Use for pages without a hero (e.g. stay detail).
    */
   stickyByDefault?: boolean;
+  /**
+   * When true, hides the booking widget entirely (both floating and mobile).
+   * Defaults to false (widget is visible).
+   */
+  hideBookingWidget?: boolean;
   /** Additional CSS classes */
   className?: string;
 };
@@ -80,6 +85,7 @@ export default function MainNavbarV2({
   isHomepage = true,
   stickyShowsNavLinks = true,
   stickyByDefault = false,
+  hideBookingWidget = false,
   className = "",
 }: MainNavbarV2Props) {
   const isMobile = useMobile();
@@ -446,13 +452,18 @@ export default function MainNavbarV2({
         </header>
 
         {/* Mobile Booking Widget - wrapper adds space from top/left/right; inner bar is the white pill */}
-        <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-4">
-          <div
-            className={`flex items-center w-full ${styles.mobileBookingBar}`}
-          >
-            <BookingAvailabilityWidget isMobile={true} />
+        {!hideBookingWidget && (
+          <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-4">
+            <div
+              className={`flex items-center w-full ${styles.mobileBookingBar}`}
+            >
+              <BookingAvailabilityWidget isMobile={true} />
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* Spacer to prevent content from going under fixed mobile header + booking widget */}
+        <div className={hideBookingWidget ? "h-[80px]" : "h-[140px]"} />
       </div>
     );
   }
@@ -611,15 +622,17 @@ export default function MainNavbarV2({
           FLOATING BOOKING WIDGET (below header, scrolls away)
           Visible when NOT sticky
           ======================================== */}
-      <div
-        className={`fixed top-[100px] left-0 right-0 z-[60] flex justify-center transition-opacity duration-300 ${
-          isSticky ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
-      >
-        <div className={`shadow-2xl ${styles.floatingWidgetContainer}`}>
-          <BookingWidgetV2 compact={false} />
+      {!hideBookingWidget && (
+        <div
+          className={`fixed top-[100px] left-0 right-0 z-[60] flex justify-center transition-opacity duration-300 ${
+            isSticky ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          <div className={`shadow-2xl ${styles.floatingWidgetContainer}`}>
+            <BookingWidgetV2 compact={false} />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* ========================================
           STICKY HEADER (fixed at top when scrolled)
