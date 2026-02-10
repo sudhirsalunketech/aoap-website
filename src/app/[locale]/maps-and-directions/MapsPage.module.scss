@@ -1,0 +1,76 @@
+/* ── Main page background ─────────────────────────── */
+.mainBg {
+  background-image: url("/images/maps-and-directions-images/main-bg.png");
+  background-repeat: repeat;
+  background-size: 2100px;
+  background-position: center;
+}
+
+/* ── Keyframes ────────────────────────────────────── */
+@keyframes spotlightFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spotlightFadeIn {
+  animation: spotlightFadeIn 300ms ease-out;
+}
+
+/* ── Filter button text color states ─────────────── */
+/* !important needed to override the global `text-foreground` base rule */
+.filterTextActive {
+  color: #ffffff !important;
+}
+
+.filterTextInactive {
+  color: #000000 !important;
+}
+
+/* ── Drag hint positioning (static parts) ────────── */
+.dragHint {
+  width: 100vw;
+  top: 75%;
+  transform: translateY(-50%);
+}
+
+/* ── Mobile info-card viewport container ─────────── */
+.mobileCardViewport {
+  width: 100vw;
+}
+
+/* ── Pin positioning anchor ──────────────────────── */
+.pinAnchor {
+  transform: translate(-50%, -100%);
+}
+
+/* ── Pin visibility toggles ──────────────────────── */
+.pinHidden {
+  visibility: hidden;
+}
+
+.pinVisible {
+  visibility: visible;
+}
+
+/* ── Flying label animation states ───────────────── */
+.flyStart {
+  opacity: 0;
+  transform: translate(-50%, -100%) scale(0.85);
+  transition: none;
+}
+
+.flyEnd {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+  transition:
+    left 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    top 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 500ms ease-out;
+}
