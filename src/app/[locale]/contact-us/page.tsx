@@ -62,8 +62,17 @@ const CONTACT_CARDS = [
 ];
 
 const formSchema = z.object({
-  firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
+  firstName: z
+    .string()
+    .min(1, "First name is required")
+    .max(30, "Max 30 characters allowed")
+    .regex(/^[A-Za-z\s]+$/, "Only letters are allowed"),
+
+  lastName: z
+    .string()
+    .min(1, "Last name is required")
+    .max(30, "Max 30 characters allowed")
+    .regex(/^[A-Za-z\s]+$/, "Only letters are allowed"),
   phone: z
     .string()
     .regex(/^\d+$/, "Only numbers allowed")
@@ -76,6 +85,12 @@ const formSchema = z.object({
 });
 
 type FormValues = z.infer<typeof formSchema>;
+
+const formatName = (value: string) => {
+  return value
+    .replace(/[^A-Za-z\s]/g, "") // remove numbers & special chars
+    .replace(/\b\w/g, (char) => char.toUpperCase()); // capitalize each word
+};
 
 export default function ContactMidSection() {
   const {
@@ -136,7 +151,7 @@ export default function ContactMidSection() {
 
       setSubmitStatus("success");
       reset();
-      setSelectedCountry(COUNTRIES[0]);
+      // setSelectedCountry(COUNTRIES[0]);
     } catch (error) {
       console.error("Contact form submission failed", error);
       setSubmitStatus("error");
@@ -170,11 +185,11 @@ export default function ContactMidSection() {
             `No calling app found. Please dial ${CONTACT_INFO.phone.display}.`
           );
         } else {
-          showToast.warning(
-            "No Email App",
-            "No email app found. Opening Gmail in browser..."
-          );
           window.open(GMAIL_COMPOSE_URL, "_blank");
+          showToast.success(
+            "Opening Email",
+            "Gmail has been opened in your browser."
+          );
         }
       },
     });
@@ -244,7 +259,7 @@ export default function ContactMidSection() {
                     onKeyDown={(e) => handleCardKeyDown(e, card)}
                   >
                     <div
-                      className={`flex items-center justify-center sm:justify-start gap-3 h-[55px] sm:h-[34px] px-3 rounded-[10px] sm:rounded-t-[5px] bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)] ${isClickable ? "group-hover:bg-[linear-gradient(90deg,var(--gradient-cream-hover)_0%,var(--gradient-beige-hover)_50%,var(--gradient-mint-hover)_100%)] transition-all duration-200" : ""}`}
+                      className={`flex items-center justify-center sm:justify-start gap-3 h-[55px] sm:h-[34px] px-3 rounded-[10px] sm:rounded-t-[5px] bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)]   ${isClickable ? "group-hover:bg-[linear-gradient(90deg,var(--gradient-cream-hover)_0%,var(--gradient-beige-hover)_50%,var(--gradient-mint-hover)_100%)] transition-all duration-200" : ""}`}
                     >
                       <Image
                         src={card.icon}
@@ -310,8 +325,12 @@ export default function ContactMidSection() {
 
                 <input
                   {...register("firstName")}
-                  className="h-[30px] border rounded-md px-2 text-sm"
+                  maxLength={30}
+                  className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
                   placeholder="First Name"
+                  onInput={(e) => {
+                    e.currentTarget.value = formatName(e.currentTarget.value);
+                  }}
                 />
 
                 {errors.firstName && (
@@ -328,8 +347,12 @@ export default function ContactMidSection() {
 
                 <input
                   {...register("lastName")}
-                  className="h-[30px] border rounded-md px-2 text-sm"
+                  maxLength={30}
+                  className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
                   placeholder="Last Name"
+                  onInput={(e) => {
+                    e.currentTarget.value = formatName(e.currentTarget.value);
+                  }}
                 />
 
                 {errors.lastName && (
@@ -343,7 +366,7 @@ export default function ContactMidSection() {
                 <label className="text-sm font-medium">
                   Phone No. <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center h-[30px] text-xs rounded-md border border-border-light-blue bg-white focus-within:border-focus-blue">
+                <div className="flex items-center h-[30px] text-xs rounded-md border border-[var(--border-light-blue)] bg-white focus-within:border-black">
                   {/* Hidden span for measuring selected text width */}
                   <span
                     ref={measureRef}
@@ -361,7 +384,7 @@ export default function ContactMidSection() {
                       type="button"
                       onClick={() => setIsCodeOpen((prev) => !prev)}
                       style={{ width: selectWidth }}
-                      className="h-full bg-white border-r border-r-border-light-blue rounded-l-md flex items-center pl-2 pr-5 text-xs text-[var(--dark-ink)] cursor-pointer focus:outline-none select-none"
+                      className="h-full bg-white border-r border-r-[var(--border-light-blue)] rounded-l-md flex items-center pl-2 pr-5 text-xs text-[var(--dark-ink)] cursor-pointer focus:outline-none select-none"
                     >
                       {selectedCountry.code} ({selectedCountry.short})
                     </button>
@@ -378,7 +401,7 @@ export default function ContactMidSection() {
 
                     {/* Options panel */}
                     {isCodeOpen && (
-                      <div className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[170px] bg-white rounded-md border border-border-light-blue shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[200px] overflow-y-auto py-1">
+                      <div className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[170px] bg-white rounded-md border border-[var(--border-light-blue)] shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[200px] overflow-y-auto py-1">
                         {COUNTRIES.map((c) => {
                           const isSelected =
                             selectedCountry.code === c.code &&
@@ -393,7 +416,7 @@ export default function ContactMidSection() {
                               }}
                               className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-3 transition-colors duration-150 ${
                                 isSelected
-                                  ? "bg-light-orange-100 text-accent-2 font-medium"
+                                  ? "bg-gradient-to-r from-[#fff7f1] to-[#f6e6d0] text-accent-2 font-semibold"
                                   : "text-[var(--dark-ink)] hover:bg-[#fef7f0] active:bg-light-orange-100"
                               }`}
                             >
@@ -442,7 +465,7 @@ export default function ContactMidSection() {
 
                 <input
                   {...register("email")}
-                  className="h-[30px] border rounded-md px-2 text-sm"
+                  className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
                   placeholder="Email Address"
                 />
 
@@ -461,12 +484,26 @@ export default function ContactMidSection() {
                 <textarea
                   {...register("message")}
                   maxLength={280}
-                  className="h-[57px] border rounded-md p-2 text-sm resize-none"
+                  className="h-[57px] border border-[var(--border-light-blue)] rounded-md p-2 text-sm resize-none focus:border-black focus:outline-none"
                   placeholder="Your message"
                 />
 
                 {/* Character Counter */}
-                <span className="absolute -bottom-6 right-2 text-[9px] text-gray-400">
+                {/* Limit message – left side */}
+                {messageValue.length >= 280 && (
+                  <span className="absolute -bottom-6 left-2 text-[9px] text-red-500">
+                    Character limit reached !
+                  </span>
+                )}
+
+                {/* Character counter – right side */}
+                <span
+                  className={`absolute -bottom-6 right-2 text-[9px] ${
+                    messageValue.length >= 280
+                      ? "text-red-500"
+                      : "text-gray-400"
+                  }`}
+                >
                   {messageValue.length}/280
                 </span>
 
@@ -478,12 +515,12 @@ export default function ContactMidSection() {
               </div>
             </div>
 
-            <div className="mt-6 space-y-4 text-xs lg:text-[8.5px] text-black">
+            <div className="mt-8 space-y-4 text-xs lg:text-[8.5px] text-black accent-[var(--accent-2)]">
               <label className="flex gap-3 items-start leading-[16px]">
                 <input
                   type="checkbox"
                   {...register("agreeSms")}
-                  className="mt-[2px] w-[13px] h-[13px] accent-accent-2"
+                  className="mt-[2px] w-[13px] h-[13px]"
                 />
                 <span>
                   I Consent to Receive SMS Notifications, Alerts & Occasional
@@ -499,7 +536,7 @@ export default function ContactMidSection() {
                   type="checkbox"
                   {...register("agreeTerms")}
                   required
-                  className="mt-[2px] w-[13px] h-[13px] accent-accent-2"
+                  className="mt-[2px] w-[13px] h-[13px]"
                 />
 
                 <span>
