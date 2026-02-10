@@ -143,16 +143,14 @@ export default function TermsAndConditionsPage() {
         vectorText="Terms Of Use"
       />
 
-      {/* <section className="mt-9 text-[13px] sm:text-[15px] leading-[28px] text-justify sm:text-left font-poppins"> */}
-      <section className="mt-0 text-[13px] sm:text-[15px] leading-[28px] text-justify sm:text-left font-poppins">
+      <section className="mt-0 text-xs sm:text-sm leading-[28px] text-justify sm:text-left">
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 sm:text-center">
-          <h2 className="w-full text-center text-[26px] sm:text-[34px] font-bold mb-5 text-[var(--gray-333)]">
+          <h2 className="w-full text-center text-2xl sm:text-[34px] font-bold mb-5 text-[var(--gray-333)]">
             Terms & Conditions
           </h2>
           <div className="h-4 sm:h-8"></div>
 
-          {/* <p className="text-[13.5px] sm:text-[15px] text-gray-700 leading-[28px] sm:text-left mb-5"> */}
-          <p className="text-[9.5px] sm:text-[15px] text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
+          <p className="text-xs sm:text-base text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
             PLEASE READ THESE TERMS AND CONDITIONS CAREFULLY BEFORE USING THIS
             SITE. THIS IS A BINDING LEGAL AGREEMENT. BY ACCESSING AND CONTINUING
             TO USE THE SITE, YOU AGREE TO EACH AND EVERY ONE OF THESE TERMS AND
@@ -160,7 +158,7 @@ export default function TermsAndConditionsPage() {
             AND EVERY ONE OF THESE TERMS AND CONDITIONS.
           </p>
 
-          <p className="text-[10.5px] sm:text-[15px] text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
+          <p className="text-xs sm:text-base text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
             AOAP OPERATIONS LLC with its corporate headquarters at 42162 OK-127,
             Jay, OK 74346, United States of America, provide various websites
             and apps available to visitors located throughout the world. Our
@@ -168,7 +166,7 @@ export default function TermsAndConditionsPage() {
             subject to United States law.
           </p>
 
-          <p className="text-[10.5px] sm:text-[15px] text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
+          <p className="text-xs sm:text-base text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
             The content and information displayed on the sites are AOAP
             OPERATIONS LLC property and are collectively referred to as
             &quot;AOAP Info&quot;. The downloading, reproduction, or
@@ -185,7 +183,7 @@ export default function TermsAndConditionsPage() {
             Use of Site
           </h2>
 
-          <p className="text-[10.5px] sm:text-[15px] text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
+          <p className="text-xs sm:text-base text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
             The services of the sites are available only to individuals who can
             form legally binding contracts under applicable law, and thus, are
             not available to minors. By using the sites, you represent that you
@@ -195,7 +193,7 @@ export default function TermsAndConditionsPage() {
             to make the travel reservations and purchases for either yourself or
             for another person for whom you are authorized to act.
           </p>
-          <p className="text-[10.5px] sm:text-[15px] text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
+          <p className="text-xs sm:text-base text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
             The sites are to be used by you for your personal use only. You
             agree that you will not use the sites for chain letters, junk mail,
             &ldquo;spamming&rdquo;, solicitations (commercial or non-commercial)
@@ -209,7 +207,7 @@ export default function TermsAndConditionsPage() {
             including an employee or agent of AOAP OPERATIONS LLC or any third
             party that provides services related to the sites.
           </p>
-          <p className="text-[10.5px] sm:text-[15px] text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
+          <p className="text-xs sm:text-base text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
             &quot;Chat Area&quot; means any chat area, forum, message board, or
             similar service offered in conjunction with the sites. If You
             participate in a Chat Area, you agree that, in addition to complying
@@ -224,7 +222,7 @@ export default function TermsAndConditionsPage() {
             LLC has no duty to do so, and is not responsible for the content or
             accuracy of any information in a Chat Area.
           </p>
-          <p className="text-[10.5px] sm:text-[15px] text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
+          <p className="text-xs sm:text-base text-[var(--gray-333)] leading-[20px] sm:leading-[28px] sm:text-left mb-5">
             We reserve the right, at our discretion, to change and or modify
             portions of these Terms and Conditions at any time without notice
             and, unless otherwise indicated, such changes will become effective
