@@ -15,8 +15,12 @@ export const fetchUserProfile = () => {
   return axiosAPI.get("/guest/profile");
 };
 
-export const logoutUser = (refreshToken: string) => {
+export const refreshAccessToken = (guestId: string) => {
+  return axiosAPI.post("/guest/refresh-token", { guestId });
+};
+
+export const logoutUser = (refreshToken?: string) => {
   return axiosAPI.post("/guest/logout", {
-    refreshToken,
+    ...(refreshToken ? { refreshToken } : {}),
   });
 };

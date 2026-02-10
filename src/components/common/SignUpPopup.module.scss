@@ -12,7 +12,7 @@
   //   0 10px 15px -3px rgba(0, 0, 0, 0.1),
   //   0 4px 6px -2px rgba(0, 0, 0, 0.05);
   overflow: hidden;
-  background-color: transparent;
+  background-color: transparent !important;
   :global(> button) {
     display: none;
   }
@@ -37,6 +37,7 @@
   display: flex;
   flex-direction: column;
   padding: 2rem;
+  background-color: $white;
 }
 
 .closeButton {
@@ -118,7 +119,7 @@
       font-weight: 600;
       text-align: center;
       line-height: 2.4em;
-      padding-bottom: 2.6em;
+      padding-bottom: 2.2em;
       padding-top: 3em;
       & .headingText {
         display: inline-block;
@@ -281,5 +282,14 @@
         font-size: 1.1em;
       }
     }
+  }
+}
+
+.fullWidthCta {
+  width: 100% !important;
+
+  // Center the text inside CTAButtonV2
+  span span:first-child {
+    text-align: center !important;
   }
 }

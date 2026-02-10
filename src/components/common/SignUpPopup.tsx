@@ -3,165 +3,664 @@
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import Image from "next/image";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import styles from "./SignUpPopup.module.scss";
 import Checkbox from "@/components/common/form-fields/Checkbox";
+import TextInput from "@/components/common/form-fields/TextInput";
+import PasswordInput from "@/components/common/form-fields/PasswordInput";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import { signUpGuest } from "@/lib/api/guests";
+import { showToast } from "@/lib/toast";
+import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
+import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import { useRouter, Link } from "@/i18n/navigation";
+import { useAppDispatch } from "@/store/hooks";
+import { setTokenFromCallback } from "@/store/features/authSlice";
+import { fetchUserProfile } from "@/lib/api/auth";
 
 type SignUpPopupProps = {
   children: React.ReactNode;
   countryCodeOptions?: string[];
 };
 
+const signUpSchema = z
+  .object({
+    phoneNumber: z
+      .string()
+      .min(1, "Phone number is required")
+      .regex(/^\d+$/, "Phone number must contain only digits"),
+    email: z
+      .string()
+      .min(1, "Email address is required")
+      .email("Please enter a valid email address"),
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters")
+      .regex(/[A-Z]/, "Must contain at least one uppercase letter")
+      .regex(/[0-9]/, "Must contain at least one number")
+      .regex(/[^a-zA-Z0-9]/, "Must contain at least one special character"),
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+type SignUpFormData = z.infer<typeof signUpSchema>;
+
 export default function SignUpPopup({
   children,
   countryCodeOptions = [],
 }: SignUpPopupProps) {
   const [open, setOpen] = useState(false);
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [activeView, setActiveView] = useState<"register" | "login">(
+    "register"
+  );
   const [phoneNumber, setPhoneNumber] = useState("");
   const [countryCode, setCountryCode] = useState("+1");
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<SignUpFormData>({
+    resolver: zodResolver(signUpSchema),
+  });
+
+  const onSubmit = async (data: SignUpFormData) => {
+    try {
+      const response = await signUpGuest({
+        email: data.email,
+        mobile: `${countryCode}${data.phoneNumber}`,
+        password: data.password,
+      });
+
+      // Extract token from redirectUrl and store in localStorage
+      if (response.redirectUrl) {
+        const url = new URL(response.redirectUrl);
+        const token = url.searchParams.get("token");
+        if (token) {
+          localStorage.setItem(AUTH_TOKEN_KEY, token);
+          // Dispatch to Redux so navbar reacts immediately
+          dispatch(setTokenFromCallback(token));
+        }
+      }
+
+      // Fetch profile to get guestId for refresh-token flow
+      try {
+        const profileRes = await fetchUserProfile();
+        const profile = profileRes as unknown as {
+          data?: { guestId?: string };
+          guestId?: string;
+        };
+        const guestId = profile?.data?.guestId || profile?.guestId;
+        if (guestId) {
+          localStorage.setItem(GUEST_ID_KEY, String(guestId));
+        }
+      } catch {
+        // Non-blocking: guestId will be fetched later if needed
+      }
+
+      reset();
+      setOpen(false);
+      setShowSuccessPopup(true);
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      const message =
+        error?.response?.data?.message ||
+        "Something went wrong. Please try again.";
+      showToast.error("Error!", message);
+    }
+  };
+
   const handleContinue = () => {
     // TODO: Implement continue logic
     console.log("Continue clicked", { countryCode, phoneNumber });
   };
 
-  return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className={styles.dialogContent} popupWithImage>
-        <div className={styles.contentWrapper}>
-          <div className={styles.modalImageWapper}></div>
-          <div className={styles.modalContentContainer}>
-            <button
-              onClick={() => setOpen(false)}
-              className={styles.closeButton}
-              aria-label="Close sign up"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M18 6L6 18M6 6L18 18"
-                  stroke="#5D5D5D"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <div className={styles.modalHeading}>
-              {/* <span className={styles.headingText}>Login or <br /> Create your account</span>  */}
-              {/* <span className={styles.headingText}>Verify your Phone <br/> Number</span>  */}
-              <span className={styles.headingText}>Create an Account</span>
-            </div>
+  const handleGoogleLogin = () => {
+    const apiBase =
+      process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9191/api";
+    const callbackUrl = `${window.location.origin}/en/callback`;
+    const googleAuthUrl = `${apiBase}/auth/google/callback?state=${callbackUrl}&url=${callbackUrl}`;
+    console.log("googleAuthUrl", googleAuthUrl);
+    window.location.href = googleAuthUrl;
+  };
 
-            <div className={styles.accountWrapper}>
-              <div className={styles.formGroup}>
-                <label className={checkoutStyles.formLabel}>
-                  Phone Number<span className="text-red-600">*</span>
-                </label>
-                <div className={checkoutStyles.phoneWrapper}>
-                  <select
-                    className={checkoutStyles.countrySelect}
-                    value={countryCode}
-                    onChange={(e) => setCountryCode(e.target.value)}
+  return (
+    <>
+      <Dialog
+        open={open}
+        onOpenChange={(value) => {
+          setOpen(value);
+          if (!value) setActiveView("register");
+        }}
+      >
+        <DialogTrigger asChild>{children}</DialogTrigger>
+        <DialogContent className={styles.dialogContent} popupWithImage>
+          {/* REGISTER */}
+          {activeView === "register" && (
+            <div className={styles.contentWrapper}>
+              <div className={styles.modalImageWapper}></div>
+              <div className={styles.modalContentContainer}>
+                <button
+                  onClick={() => setOpen(false)}
+                  className={styles.closeButton}
+                  aria-label="Close sign up"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
                   >
-                    <option value="+1">+1</option>
-                    {countryCodeOptions.map((code) => (
-                      <option key={code} value={code}>
-                        {code}
-                      </option>
-                    ))}
-                  </select>
-                  <div className={checkoutStyles.divider}></div>
-                  <input
-                    type="text"
-                    placeholder="Enter Phone Number"
-                    value={phoneNumber}
-                    onChange={(e) => setPhoneNumber(e.target.value)}
-                    className={checkoutStyles.phoneInput}
-                  />
+                    <path
+                      d="M18 6L6 18M6 6L18 18"
+                      stroke="#5D5D5D"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+                <div className={styles.modalHeading}>
+                  {/* <span className={styles.headingText}>Login or <br /> Create your account</span>  */}
+                  {/* <span className={styles.headingText}>Verify your Phone <br/> Number</span>  */}
+                  <span className={styles.headingText}>Create an Account</span>
+                </div>
+
+                <div className={styles.accountWrapper}>
+                  <div className={styles.formGroup}>
+                    <label className={checkoutStyles.formLabel}>
+                      Phone Number<span className="text-red-600">*</span>
+                    </label>
+                    <div className={checkoutStyles.phoneWrapper}>
+                      <select
+                        className={checkoutStyles.countrySelect}
+                        value={countryCode}
+                        onChange={(e) => setCountryCode(e.target.value)}
+                      >
+                        <option value="+1">+1</option>
+                        {countryCodeOptions.map((code) => (
+                          <option key={code} value={code}>
+                            {code}
+                          </option>
+                        ))}
+                      </select>
+                      <div className={checkoutStyles.divider}></div>
+                      <input
+                        type="text"
+                        placeholder="Enter Phone Number"
+                        value={phoneNumber}
+                        onChange={(e) => setPhoneNumber(e.target.value)}
+                        className={checkoutStyles.phoneInput}
+                      />
+                    </div>
+                  </div>
+
+                  <p className={styles.phoneInfoText}>
+                    We&apos;ll call or text you to confirm your number. Standard
+                    message and data rates apply.{" "}
+                    <Link href="/privacy-policy" className={styles.privacyLink}>
+                      Privacy Policy
+                    </Link>
+                  </p>
+
+                  <div className={styles.btnWrapper}>
+                    {/* <div className="btnContainer"> */}
+                    <button className="ctaBtn ctaBtnFull">
+                      <span className="ctaText">Continue</span>
+                      <span className="ctaIconWrapper">
+                        <span className="material-symbols-outlined ctIcon">
+                          arrow_forward
+                        </span>
+                      </span>
+                    </button>
+                    {/* </div> */}
+                  </div>
+
+                  <p className={styles.termsText}>
+                    By verifying, you accept the{" "}
+                    <Link
+                      href="/terms-and-conditions"
+                      className={styles.termsLink}
+                    >
+                      Terms & Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/privacy-policy" className={styles.termsLink}>
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+
+                  <div className={styles.separatorContainer}>
+                    <div className={styles.separatorLine} />
+                    <span className={styles.separatorText}>Or Continue</span>
+                    <div className={styles.separatorLine} />
+                  </div>
+
+                  <div className={styles.socialBtnWrapper}>
+                    <button
+                      type="button"
+                      className={checkoutStyles.socialButton}
+                      onClick={handleGoogleLogin}
+                    >
+                      <Image
+                        src="/images/svg/google.svg"
+                        alt="Google"
+                        width={24}
+                        height={24}
+                        unoptimized
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      className={checkoutStyles.socialButton}
+                    >
+                      <Image
+                        src="/images/svg/facebook.svg"
+                        alt="Facebook"
+                        width={24}
+                        height={24}
+                        unoptimized
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      className={checkoutStyles.socialButton}
+                    >
+                      <Image
+                        src="/images/svg/apple.svg"
+                        alt="Apple"
+                        width={24}
+                        height={24}
+                        unoptimized
+                      />
+                    </button>
+                  </div>
+
+                  <div className={styles.emailFullWidth}>
+                    <button
+                      type="button"
+                      className={`${checkoutStyles.emailButton} w-full`}
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span>Continue with Email</span>
+                    </button>
+                  </div>
+
+                  <div className={styles.signUpTextWrapper}>
+                    <p className={styles.signUpText}>
+                      Don&apos;t have an account?{" "}
+                      <a href="#" className={styles.signUpLink}>
+                        Sign Up
+                      </a>
+                    </p>
+                  </div>
+                </div>
+
+                <div className={styles.otpVerficationWrapper}>
+                  <div className={styles.otpTextWrapper}>
+                    <div className={styles.otpText}>
+                      Enter the OTP sent to your Mobile Number <br />
+                      <span className={styles.otpNumber}>+1 512-670-3358</span>
+                    </div>
+                  </div>
+
+                  <div className={styles.otpInputBoxWrapper}>
+                    <div className={styles.otpTxt}>Enter OTP*</div>
+
+                    <div className={styles.otpInputWrapper}>
+                      <div className={`${styles.otpInput} ${styles.otpActive}`}>
+                        <input type="text" name="otpNumber" />
+                      </div>
+                      <div className={styles.otpInput}>
+                        <input type="text" name="otpNumber" />
+                      </div>
+                      <div className={styles.otpInput}>
+                        <input type="text" name="otpNumber" />
+                      </div>
+                      <div className={styles.otpInput}>
+                        <input type="text" name="otpNumber" />
+                      </div>
+                      <div className={styles.otpInput}>
+                        <input type="text" name="otpNumber" />
+                      </div>
+                    </div>
+
+                    <div className={styles.resendWrapper}>
+                      <div className={styles.counterTxtWrapper}>
+                        <span
+                          className={`${styles.clockIcon} material-symbols-outlined`}
+                        >
+                          schedule
+                        </span>
+                        <span className={styles.counterTxt}>21s</span>
+                      </div>
+                      <div className={styles.resendTxt}>Re-Send OTP</div>
+                    </div>
+                  </div>
+
+                  <div className={styles.btnWrapper}>
+                    {/* <div className="btnContainer"> */}
+                    <button className="ctaBtn ctaBtnFull">
+                      <span className="ctaText">Verify OTP</span>
+                      <span className="ctaIconWrapper">
+                        <span className="material-symbols-outlined ctIcon">
+                          arrow_forward
+                        </span>
+                      </span>
+                    </button>
+                    {/* </div> */}
+                  </div>
+
+                  <p className={styles.termsText}>
+                    By verifying, you accept the{" "}
+                    <Link
+                      href="/terms-and-conditions"
+                      className={styles.termsLink}
+                    >
+                      Terms & Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/privacy-policy" className={styles.termsLink}>
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                </div>
+
+                <div className={styles.createAccountWrapper}>
+                  <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                    <PhoneInput
+                      label="Phone Number"
+                      required
+                      placeholder="Enter Phone Number"
+                      countryCode={countryCode}
+                      onCountryCodeChange={setCountryCode}
+                      countryCodeOptions={countryCodeOptions}
+                      error={errors.phoneNumber?.message}
+                      formGroupClassName={styles.formGroup}
+                      labelClassName={checkoutStyles.formLabel}
+                      inputWrapperClassName={checkoutStyles.phoneWrapper}
+                      inputClassName={checkoutStyles.phoneInput}
+                      countrySelectClassName={checkoutStyles.countrySelect}
+                      dividerClassName={checkoutStyles.divider}
+                      inputMode="numeric"
+                      {...register("phoneNumber")}
+                    />
+
+                    <TextInput
+                      label="Email Address"
+                      required
+                      placeholder="Enter Email Address"
+                      error={errors.email?.message}
+                      formGroupClassName={styles.formGroup}
+                      labelClassName={checkoutStyles.formLabel}
+                      inputWrapperClassName={checkoutStyles.phoneWrapper}
+                      inputClassName={checkoutStyles.phoneInput}
+                      {...register("email")}
+                    />
+
+                    <PasswordInput
+                      label="Password"
+                      required
+                      placeholder="Password"
+                      error={errors.password?.message}
+                      formGroupClassName={styles.formGroup}
+                      labelClassName={checkoutStyles.formLabel}
+                      inputWrapperClassName={checkoutStyles.phoneWrapper}
+                      inputClassName={checkoutStyles.phoneInput}
+                      {...register("password")}
+                    />
+
+                    <PasswordInput
+                      label="Confirm Password"
+                      required
+                      placeholder="Confirm Password"
+                      error={errors.confirmPassword?.message}
+                      formGroupClassName={styles.formGroup}
+                      labelClassName={checkoutStyles.formLabel}
+                      inputWrapperClassName={checkoutStyles.phoneWrapper}
+                      inputClassName={checkoutStyles.phoneInput}
+                      {...register("confirmPassword")}
+                    />
+
+                    <div className={styles.conditionWrapper}>
+                      <Checkbox
+                        checked={promotions}
+                        onChange={setPromotions}
+                        label="Keep me updated on special promotions and offers."
+                        labelClassName={styles.cbLabel}
+                      />
+
+                      <Checkbox
+                        checked={whtsappNotifications}
+                        onChange={setWhtsappNotifications}
+                        label="I would like to get WhatsaApp notifications"
+                        labelClassName={styles.cbLabel}
+                      />
+                    </div>
+
+                    <p className={styles.termsText}>
+                      By creating an account, you agree to AOAP&apos;s{" "}
+                      <Link
+                        href="/terms-and-conditions"
+                        className={styles.termsLink}
+                      >
+                        Terms & Conditions
+                      </Link>{" "}
+                      and{" "}
+                      <Link href="/privacy-policy" className={styles.termsLink}>
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
+
+                    <div className={styles.btnWrapper}>
+                      <button
+                        type="submit"
+                        className="ctaBtn ctaBtnFull"
+                        disabled={isSubmitting}
+                      >
+                        <span className="ctaText">
+                          {isSubmitting ? "Creating..." : "Create Account"}
+                        </span>
+                        <span className="ctaIconWrapper">
+                          <span className="material-symbols-outlined ctIcon">
+                            arrow_forward
+                          </span>
+                        </span>
+                      </button>
+                    </div>
+
+                    <div className={styles.signUpTextWrapper}>
+                      <p className={styles.signUpText}>
+                        Already have an account?{" "}
+                        <a
+                          href="#"
+                          className={styles.signUpLink}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setActiveView("login");
+                          }}
+                        >
+                          Sign In
+                        </a>
+                      </p>
+                    </div>
+                  </form>
                 </div>
               </div>
+            </div>
+          )}
+          {/* REGISTER ENDS */}
+          {/* LOGIN */}
+          {activeView === "login" && (
+            <div className={styles.container}>
+              <div className={styles.imageContainer}></div>
 
-              <p className={styles.phoneInfoText}>
-                We&apos;ll call or text you to confirm your number. Standard
-                message and data rates apply.{" "}
-                <a href="#" className={styles.privacyLink}>
-                  Privacy Policy
-                </a>
-              </p>
-
-              <div className={styles.btnWrapper}>
-                {/* <div className="btnContainer"> */}
-                <button className="ctaBtn ctaBtnFull">
-                  <span className="ctaText">Continue</span>
-                  <span className="ctaIconWrapper">
-                    <span className="material-symbols-outlined ctIcon">
-                      arrow_forward
-                    </span>
-                  </span>
+              <div className={styles.formContent}>
+                <button
+                  onClick={() => setOpen(false)}
+                  className={styles.closeButton}
+                  aria-label="Close sign up"
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M18 6L6 18M6 6L18 18"
+                      stroke="#000"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
-                {/* </div> */}
-              </div>
 
-              <p className={styles.termsText}>
-                By verifying, you accept the{" "}
-                <a href="#" className={styles.termsLink}>
-                  Terms & Conditions
-                </a>{" "}
-                and{" "}
-                <a href="#" className={styles.termsLink}>
-                  Privacy Policy
-                </a>
-                .
-              </p>
+                <h2 className={styles.title}>Login or Create your account</h2>
 
-              <div className={styles.separatorContainer}>
-                <div className={styles.separatorLine} />
-                <span className={styles.separatorText}>Or Continue</span>
-                <div className={styles.separatorLine} />
-              </div>
+                <div className={`${checkoutStyles.formGroup} mb-4`}>
+                  <label className={checkoutStyles.formLabel}>
+                    Phone Number<span className="text-red-600">*</span>
+                  </label>
+                  <div className={checkoutStyles.phoneWrapper}>
+                    <select
+                      className={checkoutStyles.countrySelect}
+                      value={countryCode}
+                      onChange={(e) => setCountryCode(e.target.value)}
+                    >
+                      <option value="+1">+1</option>
+                      {countryCodeOptions.map((code) => (
+                        <option key={code} value={code}>
+                          {code}
+                        </option>
+                      ))}
+                    </select>
+                    <div className={checkoutStyles.divider}></div>
+                    <input
+                      type="text"
+                      placeholder="Enter Phone Number"
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                      className={checkoutStyles.phoneInput}
+                    />
+                  </div>
+                </div>
 
-              <div className={styles.socialBtnWrapper}>
-                <button type="button" className={checkoutStyles.socialButton}>
-                  <Image
-                    src="/images/svg/google.svg"
-                    alt="Google"
-                    width={24}
-                    height={24}
-                    unoptimized
+                <p className={`${checkoutStyles.phoneInfoText}`}>
+                  We&apos;ll call or text you to confirm your number. Standard
+                  message and data rates apply.{" "}
+                  <Link
+                    href="/privacy-policy"
+                    className={checkoutStyles.privacyLink}
+                  >
+                    Privacy Policy
+                  </Link>
+                </p>
+
+                <div className={`${styles.btnWrapper} mt-4`}>
+                  <CTAButtonV2
+                    text="Continue"
+                    variant="orange"
+                    onClick={handleContinue}
+                    iconSrc="/images/svg/arrow-forward.svg"
+                    className={styles.fullWidthCta}
                   />
-                </button>
-                <button type="button" className={checkoutStyles.socialButton}>
-                  <Image
-                    src="/images/svg/facebook.svg"
-                    alt="Facebook"
-                    width={24}
-                    height={24}
-                    unoptimized
-                  />
-                </button>
-                <button type="button" className={checkoutStyles.socialButton}>
-                  <Image
-                    src="/images/svg/apple.svg"
-                    alt="Apple"
-                    width={24}
-                    height={24}
-                    unoptimized
-                  />
-                </button>
-              </div>
+                </div>
 
-              <div className={styles.emailFullWidth}>
+                <p className={checkoutStyles.termsText}>
+                  By verifying, you accept the{" "}
+                  <Link
+                    href="/terms-and-conditions"
+                    className={checkoutStyles.termsLink}
+                  >
+                    Terms & Conditions
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/privacy-policy"
+                    className={checkoutStyles.termsLink}
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
+
+                <div className={styles.separatorContainer}>
+                  <div className={styles.separatorLine} />
+                  <span className={styles.separatorText}>Or Continue</span>
+                  <div className={styles.separatorLine} />
+                </div>
+
+                <div className={checkoutStyles.socialButtons}>
+                  <button
+                    type="button"
+                    className={checkoutStyles.socialButton}
+                    onClick={handleGoogleLogin}
+                  >
+                    <Image
+                      src="/images/svg/google.svg"
+                      alt="Google"
+                      width={24}
+                      height={24}
+                      unoptimized
+                    />
+                  </button>
+                  {/* <button type="button" className={checkoutStyles.socialButton}>
+                    <Image
+                      src="/images/svg/facebook.svg"
+                      alt="Facebook"
+                      width={24}
+                      height={24}
+                      unoptimized
+                    />
+                  </button>
+                  <button type="button" className={checkoutStyles.socialButton}>
+                    <Image
+                      src="/images/svg/apple.svg"
+                      alt="Apple"
+                      width={24}
+                      height={24}
+                      unoptimized
+                    />
+                  </button> */}
+                </div>
+
                 <button
                   type="button"
-                  className={`${checkoutStyles.emailButton} w-full`}
+                  className={`${checkoutStyles.emailButton} w-full mt-[1.5rem] mb-4`}
                 >
                   <svg
                     width="20"
@@ -180,356 +679,31 @@ export default function SignUpPopup({
                   </svg>
                   <span>Continue with Email</span>
                 </button>
-              </div>
 
-              <div className={styles.signUpTextWrapper}>
-                <p className={styles.signUpText}>
+                <p className={checkoutStyles.signUpText}>
                   Don&apos;t have an account?{" "}
-                  <a href="#" className={styles.signUpLink}>
+                  <a
+                    href="#"
+                    className={checkoutStyles.signUpLink}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActiveView("register");
+                    }}
+                  >
                     Sign Up
                   </a>
                 </p>
               </div>
             </div>
-
-            <div className={styles.otpVerficationWrapper}>
-              <div className={styles.otpTextWrapper}>
-                <div className={styles.otpText}>
-                  Enter the OTP sent to your Mobile Number <br />
-                  <span className={styles.otpNumber}>+1 512-670-3358</span>
-                </div>
-              </div>
-
-              <div className={styles.otpInputBoxWrapper}>
-                <div className={styles.otpTxt}>Enter OTP*</div>
-
-                <div className={styles.otpInputWrapper}>
-                  <div className={`${styles.otpInput} ${styles.otpActive}`}>
-                    <input type="text" name="otpNumber" />
-                  </div>
-                  <div className={styles.otpInput}>
-                    <input type="text" name="otpNumber" />
-                  </div>
-                  <div className={styles.otpInput}>
-                    <input type="text" name="otpNumber" />
-                  </div>
-                  <div className={styles.otpInput}>
-                    <input type="text" name="otpNumber" />
-                  </div>
-                  <div className={styles.otpInput}>
-                    <input type="text" name="otpNumber" />
-                  </div>
-                </div>
-
-                <div className={styles.resendWrapper}>
-                  <div className={styles.counterTxtWrapper}>
-                    <span
-                      className={`${styles.clockIcon} material-symbols-outlined`}
-                    >
-                      schedule
-                    </span>
-                    <span className={styles.counterTxt}>21s</span>
-                  </div>
-                  <div className={styles.resendTxt}>Re-Send OTP</div>
-                </div>
-              </div>
-
-              <div className={styles.btnWrapper}>
-                {/* <div className="btnContainer"> */}
-                <button className="ctaBtn ctaBtnFull">
-                  <span className="ctaText">Verify OTP</span>
-                  <span className="ctaIconWrapper">
-                    <span className="material-symbols-outlined ctIcon">
-                      arrow_forward
-                    </span>
-                  </span>
-                </button>
-                {/* </div> */}
-              </div>
-
-              <p className={styles.termsText}>
-                By verifying, you accept the{" "}
-                <a href="#" className={styles.termsLink}>
-                  Terms & Conditions
-                </a>{" "}
-                and{" "}
-                <a href="#" className={styles.termsLink}>
-                  Privacy Policy
-                </a>
-                .
-              </p>
-            </div>
-
-            <div className={styles.createAccountWrapper}>
-              <div className={styles.formGroup}>
-                <label className={checkoutStyles.formLabel}>
-                  Phone Number<span className="text-red-600">*</span>
-                </label>
-                <div className={checkoutStyles.phoneWrapper}>
-                  <select
-                    className={checkoutStyles.countrySelect}
-                    value={countryCode}
-                    onChange={(e) => setCountryCode(e.target.value)}
-                  >
-                    <option value="+1">+1</option>
-                    {countryCodeOptions.map((code) => (
-                      <option key={code} value={code}>
-                        {code}
-                      </option>
-                    ))}
-                  </select>
-                  <div className={checkoutStyles.divider}></div>
-                  <input
-                    type="text"
-                    placeholder="Enter Phone Number"
-                    value={phoneNumber}
-                    onChange={(e) => setPhoneNumber(e.target.value)}
-                    className={checkoutStyles.phoneInput}
-                  />
-                </div>
-              </div>
-              <div className={styles.formGroup}>
-                <label className={checkoutStyles.formLabel}>
-                  Email Address<span className="text-red-600">*</span>
-                </label>
-                <div className={checkoutStyles.phoneWrapper}>
-                  <input
-                    type="text"
-                    placeholder="Enter Email Address"
-                    className={checkoutStyles.phoneInput}
-                  />
-                </div>
-              </div>
-              <div className={styles.formGroup}>
-                <label className={checkoutStyles.formLabel}>
-                  Password<span className="text-red-600">*</span>
-                </label>
-                <div className={checkoutStyles.phoneWrapper}>
-                  <input
-                    type="password"
-                    placeholder="Password"
-                    className={checkoutStyles.phoneInput}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.conditionWrapper}>
-                <Checkbox
-                  checked={promotions}
-                  onChange={setPromotions}
-                  label="Keep me updated on special promotions and offers."
-                  labelClassName={styles.cbLabel}
-                />
-
-                <Checkbox
-                  checked={whtsappNotifications}
-                  onChange={setWhtsappNotifications}
-                  label="I would like to get WhatsaApp notifications"
-                  labelClassName={styles.cbLabel}
-                />
-              </div>
-
-              <p className={styles.termsText}>
-                By creating an account, you agree to AOAP’s{" "}
-                <a href="#" className={styles.termsLink}>
-                  Terms & Conditions
-                </a>{" "}
-                and{" "}
-                <a href="#" className={styles.termsLink}>
-                  Privacy Policy
-                </a>
-                .
-              </p>
-
-              <div className={styles.btnWrapper}>
-                {/* <div className="btnContainer"> */}
-                <button className="ctaBtn ctaBtnFull">
-                  <span className="ctaText">Create Account</span>
-                  <span className="ctaIconWrapper">
-                    <span className="material-symbols-outlined ctIcon">
-                      arrow_forward
-                    </span>
-                  </span>
-                </button>
-                {/* </div> */}
-              </div>
-
-              <div className={styles.signUpTextWrapper}>
-                <p className={styles.signUpText}>
-                  Already have an account?{" "}
-                  <a href="#" className={styles.signUpLink}>
-                    Sign In
-                  </a>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        {/* <div className={styles.container}>
-          <div className={styles.imageContainer}></div>
-
-          <div className={styles.formContent}>
-            <button
-              onClick={() => setOpen(false)}
-              className={styles.closeButton}
-              aria-label="Close sign up"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M18 6L6 18M6 6L18 18"
-                  stroke="#000"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-
-            <h2 className={styles.title}>Login or Create your account</h2>
-
-            <div className={checkoutStyles.formGroup}>
-              <label className={checkoutStyles.formLabel}>
-                Phone Number<span className="text-red-600">*</span>
-              </label>
-              <div className={checkoutStyles.phoneWrapper}>
-                <select
-                  className={checkoutStyles.countrySelect}
-                  value={countryCode}
-                  onChange={(e) => setCountryCode(e.target.value)}
-                >
-                  <option value="+1">+1</option>
-                  {countryCodeOptions.map((code) => (
-                    <option key={code} value={code}>
-                      {code}
-                    </option>
-                  ))}
-                </select>
-                <div className={checkoutStyles.divider}></div>
-                <input
-                  type="text"
-                  placeholder="Enter Phone Number"
-                  value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e.target.value)}
-                  className={checkoutStyles.phoneInput}
-                />
-              </div>
-            </div>
-
-            <p className={checkoutStyles.phoneInfoText}>
-              We&apos;ll call or text you to confirm your number. Standard
-              message and data rates apply.{" "}
-              <a href="#" className={checkoutStyles.privacyLink}>
-                Privacy Policy
-              </a>
-            </p>
-
-            <div className={checkoutStyles.loginContinueButton}>
-              <button
-                type="button"
-                className={`filter-apply-button w-full ${styles.continueButton}`}
-                onClick={handleContinue}
-              >
-                <span className={styles.continueButtonSpan}>Continue</span>
-                <div
-                  className={`filter-apply-button-icon ${styles.continueButtonIcon}`}
-                >
-                  <Image
-                    src="/icons/orange-circle-arrow.svg"
-                    alt="Arrow in circle"
-                    width={28}
-                    height={28}
-                    className="w-7 h-7"
-                    unoptimized
-                  />
-                </div>
-              </button>
-            </div>
-
-            <p className={checkoutStyles.termsText}>
-              By verifying, you accept the{" "}
-              <a href="#" className={checkoutStyles.termsLink}>
-                Terms & Conditions
-              </a>{" "}
-              and{" "}
-              <a href="#" className={checkoutStyles.termsLink}>
-                Privacy Policy
-              </a>
-              .
-            </p>
-
-            <div className={styles.separatorContainer}>
-              <div className={styles.separatorLine} />
-              <span className={styles.separatorText}>Or Continue</span>
-              <div className={styles.separatorLine} />
-            </div>
-
-            <div className={checkoutStyles.socialButtons}>
-              <button type="button" className={checkoutStyles.socialButton}>
-                <Image
-                  src="/images/svg/google.svg"
-                  alt="Google"
-                  width={24}
-                  height={24}
-                  unoptimized
-                />
-              </button>
-              <button type="button" className={checkoutStyles.socialButton}>
-                <Image
-                  src="/images/svg/facebook.svg"
-                  alt="Facebook"
-                  width={24}
-                  height={24}
-                  unoptimized
-                />
-              </button>
-              <button type="button" className={checkoutStyles.socialButton}>
-                <Image
-                  src="/images/svg/apple.svg"
-                  alt="Apple"
-                  width={24}
-                  height={24}
-                  unoptimized
-                />
-              </button>
-            </div>
-
-            <button
-              type="button"
-              className={`${checkoutStyles.emailButton} w-full`}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>Continue with Email</span>
-            </button>
-
-            <p className={checkoutStyles.signUpText}>
-              Don&apos;t have an account?{" "}
-              <a href="#" className={checkoutStyles.signUpLink}>
-                Sign Up
-              </a>
-            </p>
-          </div>
-        </div> */}
-      </DialogContent>
-    </Dialog>
+          )}
+          {/* LOGIN ENDS */}
+        </DialogContent>
+      </Dialog>
+      <AccountCreatedPopup
+        open={showSuccessPopup}
+        onOpenChange={setShowSuccessPopup}
+        onGoToAccount={() => router.push("/account")}
+      />
+    </>
   );
 }

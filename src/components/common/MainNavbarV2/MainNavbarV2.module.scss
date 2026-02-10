@@ -158,10 +158,31 @@
   font-family: $font-poppins;
   font-size: 11px;
   line-height: 18px;
+  transition: color 0.2s ease;
+
+  img {
+    transition: filter 0.2s ease;
+  }
+
+  &:hover {
+    color: $brand-orange !important;
+
+    .loginText {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    img {
+      filter: brightness(0) saturate(100%) invert(72%) sepia(52%) saturate(896%)
+        hue-rotate(347deg) brightness(99%) contrast(93%);
+    }
+  }
 }
 
 .loginText {
   font-weight: 400;
+  transition: text-decoration 0.2s ease;
 }
 
 // ========================================

@@ -3,8 +3,10 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-// import { useAppDispatch } from "@/store/hooks";
-// import { meThunk } from "@/store/features/authSlice";
+import { useAppDispatch } from "@/store/hooks";
+import { setTokenFromCallback } from "@/store/features/authSlice";
+import { fetchUserProfile } from "@/lib/api/auth";
+import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 
 export default function CallbackClient({
   token,
@@ -14,17 +16,37 @@ export default function CallbackClient({
   locale: string;
 }) {
   const router = useRouter();
-  // const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    // Persist token (quick win; switch to HttpOnly cookie later if desired)
-    localStorage.setItem("token", token);
+    const handleCallback = async () => {
+      // Store token in localStorage
+      localStorage.setItem(AUTH_TOKEN_KEY, token);
 
-    // Optionally hydrate user before redirect:
-    // dispatch(meThunk()).finally(() => router.replace(`/${locale}/dashboard`));
+      // Dispatch to Redux so auth state updates across the app
+      dispatch(setTokenFromCallback(token));
 
-    router.replace(`/${locale}`);
-  }, [token, locale, router]);
+      // Fetch profile to get guestId for refresh-token flow
+      try {
+        const profileRes = await fetchUserProfile();
+        const profile = profileRes as unknown as {
+          data?: { guestId?: string };
+          guestId?: string;
+        };
+        const guestId = profile?.data?.guestId || profile?.guestId;
+        if (guestId) {
+          localStorage.setItem(GUEST_ID_KEY, String(guestId));
+        }
+      } catch {
+        // Non-blocking: guestId will be fetched later if needed
+      }
+
+      // Redirect to home page
+      router.replace(`/${locale}`);
+    };
+
+    handleCallback();
+  }, [token, locale, router, dispatch]);
 
   return <p className="p-6">Signing you in…</p>;
 }

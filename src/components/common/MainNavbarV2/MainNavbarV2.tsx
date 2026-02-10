@@ -20,6 +20,15 @@ import AnnouncementBarV2 from "./AnnouncementBarV2";
 import BookingWidgetV2 from "./BookingWidgetV2";
 import styles from "./MainNavbarV2.module.scss";
 
+import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import {
+  selectIsAuthed,
+  logout as logoutAction,
+} from "@/store/features/authSlice";
+import { logoutUser } from "@/lib/api/auth";
+import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
+import { useRouter } from "@/i18n/navigation";
+
 type BookingCTAConfig = {
   text: string;
   bgColor: string;
@@ -76,6 +85,24 @@ export default function MainNavbarV2({
   const isMobile = useMobile();
   const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
   const pathname = usePathname();
+
+  // Auth state
+  const isAuthed = useAppSelector(selectIsAuthed);
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      const token = localStorage.getItem(AUTH_TOKEN_KEY);
+      if (token) await logoutUser(token);
+    } catch {
+      /* continue cleanup regardless */
+    }
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(GUEST_ID_KEY);
+    dispatch(logoutAction());
+    router.push("/");
+  };
 
   // Simple scroll-based sticky detection; stickyByDefault pages start sticky
   const [isSticky, setIsSticky] = useState(stickyByDefault);
@@ -531,7 +558,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {showLoginButton && (
+              {showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
                     className={`flex items-center gap-2 ${
@@ -549,6 +576,22 @@ export default function MainNavbarV2({
                     <span className={styles.loginText}>LOGIN</span>
                   </button>
                 </SignUpPopup>
+              )}
+              {showLoginButton && isAuthed && (
+                <button
+                  onClick={handleLogout}
+                  className={`flex items-center gap-2 ${
+                    isDropdownActive ? "text-[#1F1F1F]" : "text-white"
+                  } ${styles.loginButton}`}
+                >
+                  <span
+                    className="material-symbols-outlined"
+                    style={{ fontSize: "20px" }}
+                  >
+                    logout
+                  </span>
+                  <span className={styles.loginText}>LOGOUT</span>
+                </button>
               )}
 
               <CTAButton
@@ -681,22 +724,34 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA - absolute right */}
             <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
-              {showLoginButton && (
+              {showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
                     className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
                   >
-                    <Image
-                      src="/images/svg/person.svg"
-                      alt="Login icon"
-                      width={20}
-                      height={20}
-                      className="h-5 w-5"
-                      unoptimized
-                    />
+                    <span
+                      className="material-symbols-outlined"
+                      style={{ fontSize: "20px" }}
+                    >
+                      person
+                    </span>
                     <span className={styles.loginText}>LOGIN</span>
                   </button>
                 </SignUpPopup>
+              )}
+              {showLoginButton && isAuthed && (
+                <button
+                  onClick={handleLogout}
+                  className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
+                >
+                  <span
+                    className="material-symbols-outlined"
+                    style={{ fontSize: "20px" }}
+                  >
+                    logout
+                  </span>
+                  <span className={styles.loginText}>LOGOUT</span>
+                </button>
               )}
 
               <CTAButton

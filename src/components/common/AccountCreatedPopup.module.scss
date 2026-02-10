@@ -1,0 +1,102 @@
+@use "../../styles/scss/variables" as *;
+
+.dialogContent {
+  max-width: 480px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  gap: 0 !important;
+  overflow: hidden;
+
+  // Hide the decorative grunge borders from Dialog
+  & > div:first-child {
+    & > div:first-child,
+    & > div:last-child {
+      display: none !important;
+    }
+  }
+
+  // Hide default close button from Dialog
+  :global(> button) {
+    display: none !important;
+  }
+}
+
+.popupContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 40px;
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  z-index: 10;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.animationWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin-top: 10px;
+}
+
+.starfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.checkmark {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.title {
+  color: #000;
+  text-align: center;
+  font-family: $font-poppins;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.description {
+  color: #000;
+  text-align: center;
+  font-family: $font-poppins;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-top: 12px;
+}
+
+.buttonWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  padding-bottom: 58px;
+}
