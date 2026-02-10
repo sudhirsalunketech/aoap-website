@@ -128,3 +128,30 @@ export const signUpGuest = async (
   // Axios interceptor unwraps response.data, so response is already SignUpResponse
   return response as unknown as SignUpResponse;
 };
+
+// Sign In Types
+export type SignInPayload = {
+  email: string;
+  password: string;
+};
+
+export type SignInResponse = {
+  redirectUrl: string;
+};
+
+/**
+ * Sign in a guest with email and password
+ * @param payload - The signin data (email, password)
+ * @returns Promise resolving to the signin response
+ */
+export const signInGuest = async (
+  payload: SignInPayload
+): Promise<SignInResponse> => {
+  const response = await axiosAPI.post<SignInResponse>(
+    "/guest/signin",
+    payload
+  );
+
+  // Axios interceptor unwraps response.data, so response is already SignInResponse
+  return response as unknown as SignInResponse;
+};

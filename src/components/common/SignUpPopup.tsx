@@ -12,7 +12,7 @@ import Checkbox from "@/components/common/form-fields/Checkbox";
 import TextInput from "@/components/common/form-fields/TextInput";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
-import { signUpGuest } from "@/lib/api/guests";
+import { signUpGuest, signInGuest } from "@/lib/api/guests";
 import { showToast } from "@/lib/toast";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
@@ -52,6 +52,16 @@ const signUpSchema = z
 
 type SignUpFormData = z.infer<typeof signUpSchema>;
 
+const loginSchema = z.object({
+  loginEmail: z
+    .string()
+    .min(1, "Email address is required")
+    .email("Please enter a valid email address"),
+  loginPassword: z.string().min(1, "Password is required"),
+});
+
+type LoginFormData = z.infer<typeof loginSchema>;
+
 export default function SignUpPopup({
   children,
   countryCodeOptions = [],
@@ -63,6 +73,7 @@ export default function SignUpPopup({
   const [countryCode, setCountryCode] = useState("+1");
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
+  const [loginMode, setLoginMode] = useState<"phone" | "email">("phone");
   const router = useRouter();
   const dispatch = useAppDispatch();
 
@@ -74,6 +85,15 @@ export default function SignUpPopup({
     clearErrors,
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
+  });
+
+  const {
+    register: registerLogin,
+    handleSubmit: handleLoginSubmit,
+    formState: { errors: loginErrors, isSubmitting: isLoginSubmitting },
+    reset: resetLogin,
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
   });
 
   const resetAllForms = () => {
@@ -88,8 +108,20 @@ export default function SignUpPopup({
         keepSubmitCount: false,
       }
     );
+    resetLogin(
+      { loginEmail: "", loginPassword: "" },
+      {
+        keepErrors: false,
+        keepDirty: false,
+        keepIsSubmitted: false,
+        keepTouched: false,
+        keepIsValid: false,
+        keepSubmitCount: false,
+      }
+    );
     setPhoneNumber("");
     setCountryCode("+1");
+    setLoginMode("phone");
   };
 
   const handleClose = () => {
@@ -155,6 +187,48 @@ export default function SignUpPopup({
     const googleAuthUrl = `${apiBase}/auth/google/callback?state=${callbackUrl}&url=${callbackUrl}`;
     console.log("googleAuthUrl", googleAuthUrl);
     window.location.href = googleAuthUrl;
+  };
+
+  const onLoginSubmit = async (data: LoginFormData) => {
+    try {
+      const response = await signInGuest({
+        email: data.loginEmail,
+        password: data.loginPassword,
+      });
+
+      // Extract token from redirectUrl
+      if (response.redirectUrl) {
+        const url = new URL(response.redirectUrl);
+        const token = url.searchParams.get("token");
+        if (token) {
+          localStorage.setItem(AUTH_TOKEN_KEY, token);
+          dispatch(setTokenFromCallback(token));
+        }
+      }
+
+      // Fetch profile to get guestId
+      try {
+        const profileRes = await fetchUserProfile();
+        const profile = profileRes as unknown as {
+          data?: { guestId?: string };
+          guestId?: string;
+        };
+        const guestId = profile?.data?.guestId || profile?.guestId;
+        if (guestId) {
+          localStorage.setItem(GUEST_ID_KEY, String(guestId));
+        }
+      } catch {
+        // Non-blocking
+      }
+
+      handleClose();
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      const message =
+        error?.response?.data?.message ||
+        "Invalid email or password. Please try again.";
+      showToast.error("Error!", message);
+    }
   };
 
   return (
@@ -575,72 +649,133 @@ export default function SignUpPopup({
 
                 <h2 className={styles.title}>Login or Create your account</h2>
 
-                <div className={`${checkoutStyles.formGroup} mb-4`}>
-                  <label className={checkoutStyles.formLabel}>
-                    Phone Number<span className="text-red-600">*</span>
-                  </label>
-                  <div className={checkoutStyles.phoneWrapper}>
-                    <select
-                      className={checkoutStyles.countrySelect}
-                      value={countryCode}
-                      onChange={(e) => setCountryCode(e.target.value)}
-                    >
-                      <option value="+1">+1</option>
-                      {countryCodeOptions.map((code) => (
-                        <option key={code} value={code}>
-                          {code}
-                        </option>
-                      ))}
-                    </select>
-                    <div className={checkoutStyles.divider}></div>
-                    <input
-                      type="text"
-                      placeholder="Enter Phone Number"
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      className={checkoutStyles.phoneInput}
+                {loginMode === "phone" && (
+                  <>
+                    <div className={`${checkoutStyles.formGroup} mb-4`}>
+                      <label className={checkoutStyles.formLabel}>
+                        Phone Number<span className="text-red-600">*</span>
+                      </label>
+                      <div className={checkoutStyles.phoneWrapper}>
+                        <select
+                          className={checkoutStyles.countrySelect}
+                          value={countryCode}
+                          onChange={(e) => setCountryCode(e.target.value)}
+                        >
+                          <option value="+1">+1</option>
+                          {countryCodeOptions.map((code) => (
+                            <option key={code} value={code}>
+                              {code}
+                            </option>
+                          ))}
+                        </select>
+                        <div className={checkoutStyles.divider}></div>
+                        <input
+                          type="text"
+                          placeholder="Enter Phone Number"
+                          value={phoneNumber}
+                          onChange={(e) => setPhoneNumber(e.target.value)}
+                          className={checkoutStyles.phoneInput}
+                        />
+                      </div>
+                    </div>
+
+                    <p className={`${checkoutStyles.phoneInfoText}`}>
+                      We&apos;ll call or text you to confirm your number.
+                      Standard message and data rates apply.{" "}
+                      <Link
+                        href="/privacy-policy"
+                        className={checkoutStyles.privacyLink}
+                      >
+                        Privacy Policy
+                      </Link>
+                    </p>
+
+                    <div className={`${styles.btnWrapper} mt-4`}>
+                      <CTAButtonV2
+                        text="Continue"
+                        variant="orange"
+                        onClick={handleContinue}
+                        iconSrc="/images/svg/arrow-forward.svg"
+                        className={styles.fullWidthCta}
+                      />
+                    </div>
+
+                    <p className={checkoutStyles.termsText}>
+                      By verifying, you accept the{" "}
+                      <Link
+                        href="/terms-and-conditions"
+                        className={checkoutStyles.termsLink}
+                      >
+                        Terms & Conditions
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        href="/privacy-policy"
+                        className={checkoutStyles.termsLink}
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
+                  </>
+                )}
+
+                {loginMode === "email" && (
+                  <form onSubmit={handleLoginSubmit(onLoginSubmit)}>
+                    <TextInput
+                      label="Email Address"
+                      required
+                      type="email"
+                      placeholder="Enter Email Address"
+                      formGroupClassName={`${checkoutStyles.formGroup} mb-4`}
+                      labelClassName={checkoutStyles.formLabel}
+                      inputClassName={checkoutStyles.formInput}
+                      error={loginErrors.loginEmail?.message}
+                      {...registerLogin("loginEmail")}
                     />
-                  </div>
-                </div>
 
-                <p className={`${checkoutStyles.phoneInfoText}`}>
-                  We&apos;ll call or text you to confirm your number. Standard
-                  message and data rates apply.{" "}
-                  <Link
-                    href="/privacy-policy"
-                    className={checkoutStyles.privacyLink}
-                  >
-                    Privacy Policy
-                  </Link>
-                </p>
+                    <PasswordInput
+                      label="Password"
+                      required
+                      placeholder="Enter Password"
+                      formGroupClassName={`${checkoutStyles.formGroup} mb-4`}
+                      labelClassName={checkoutStyles.formLabel}
+                      inputWrapperClassName={checkoutStyles.phoneWrapper}
+                      inputClassName={checkoutStyles.phoneInput}
+                      error={loginErrors.loginPassword?.message}
+                      {...registerLogin("loginPassword")}
+                    />
 
-                <div className={`${styles.btnWrapper} mt-4`}>
-                  <CTAButtonV2
-                    text="Continue"
-                    variant="orange"
-                    onClick={handleContinue}
-                    iconSrc="/images/svg/arrow-forward.svg"
-                    className={styles.fullWidthCta}
-                  />
-                </div>
+                    <div className={`${styles.btnWrapper} mt-4`}>
+                      <CTAButtonV2
+                        text={isLoginSubmitting ? "Signing in..." : "Continue"}
+                        variant="orange"
+                        onClick={handleLoginSubmit(onLoginSubmit)}
+                        iconSrc="/images/svg/arrow-forward.svg"
+                        className={styles.fullWidthCta}
+                        disabled={isLoginSubmitting}
+                      />
+                    </div>
 
-                <p className={checkoutStyles.termsText}>
-                  By verifying, you accept the{" "}
-                  <Link
-                    href="/terms-and-conditions"
-                    className={checkoutStyles.termsLink}
-                  >
-                    Terms & Conditions
-                  </Link>{" "}
-                  and{" "}
-                  <Link
-                    href="/privacy-policy"
-                    className={checkoutStyles.termsLink}
-                  >
-                    Privacy Policy
-                  </Link>
-                  .
-                </p>
+                    <p className={checkoutStyles.termsText}>
+                      By signing in, you accept the{" "}
+                      <Link
+                        href="/terms-and-conditions"
+                        className={checkoutStyles.termsLink}
+                      >
+                        Terms & Conditions
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        href="/privacy-policy"
+                        className={checkoutStyles.termsLink}
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
+                  </form>
+                )}
 
                 <div className={styles.separatorContainer}>
                   <div className={styles.separatorLine} />
@@ -685,23 +820,63 @@ export default function SignUpPopup({
                 <button
                   type="button"
                   className={`${checkoutStyles.emailButton} w-full mt-[1.5rem] mb-4`}
+                  onClick={() => {
+                    if (loginMode === "phone") {
+                      setLoginMode("email");
+                    } else {
+                      resetLogin(
+                        { loginEmail: "", loginPassword: "" },
+                        {
+                          keepErrors: false,
+                          keepDirty: false,
+                          keepIsSubmitted: false,
+                          keepTouched: false,
+                          keepIsValid: false,
+                          keepSubmitCount: false,
+                        }
+                      );
+                      setLoginMode("phone");
+                    }
+                  }}
                 >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span>Continue with Email</span>
+                  {loginMode === "phone" ? (
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M12.5 17.5V16.25C12.5 14.8693 11.3807 13.75 10 13.75H5.83333C4.45262 13.75 3.33333 14.8693 3.33333 16.25V17.5M16.6667 8.33333V12.5M18.75 10.4167H14.5833M10.4167 6.25C10.4167 7.86083 9.11083 9.16667 7.5 9.16667C5.88917 9.16667 4.58333 7.86083 4.58333 6.25C4.58333 4.63917 5.88917 3.33333 7.5 3.33333C9.11083 3.33333 10.4167 4.63917 10.4167 6.25Z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                  <span>
+                    {loginMode === "phone"
+                      ? "Continue with Email"
+                      : "Continue with Phone no."}
+                  </span>
                 </button>
 
                 <p className={checkoutStyles.signUpText}>
