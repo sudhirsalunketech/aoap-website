@@ -9,6 +9,7 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
 import { activitiesSections } from "@/lib/constants/activitiesData";
 import { MAP_PIN_IMAGES } from "@/constants/mapPinImages";
+import styles from "./MapsPage.module.scss";
 
 type Pin = {
   label: string;
@@ -430,22 +431,7 @@ export default function MapsPage() {
   };
 
   return (
-    <main
-      style={{
-        backgroundImage:
-          "url('/images/maps-and-directions-images/main-bg.png')",
-        backgroundRepeat: "repeat",
-        backgroundSize: "2100px",
-        backgroundPosition: "center",
-      }}
-    >
-      <style>{`
-        @keyframes spotlightFadeIn {
-          from { opacity: 0; transform: translateY(12px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
-
+    <main className={styles.mainBg}>
       <HeroHeaderV2
         bgImage="/images/maps-and-directions-images/hero-bg.png"
         vectorText="Maps & Directions"
@@ -499,8 +485,7 @@ export default function MapsPage() {
                       active
                         ? "bg-[#2D7FF9] border-[#2D7FF9] font-semibold shadow-sm"
                         : "bg-white border-[#E5E7EB] font-normal hover:bg-[#F9FAFB]"
-                    }`}
-                    style={{ color: active ? "#ffffff" : "#000000" }}
+                    } ${active ? styles.filterTextActive : styles.filterTextInactive}`}
                   >
                     <span
                       className={`w-5 h-5 flex items-center justify-center rounded-[5px] ${
@@ -536,13 +521,8 @@ export default function MapsPage() {
                 >
                   {showDragHint && (
                     <div
-                      className="pointer-events-none absolute z-[50] sm:hidden"
-                      style={{
-                        left: scrollLeft,
-                        width: "100vw",
-                        top: "75%",
-                        transform: "translateY(-50%)",
-                      }}
+                      className={`pointer-events-none absolute z-[50] sm:hidden ${styles.dragHint}`}
+                      style={{ left: scrollLeft }}
                     >
                       <div className="flex flex-col items-center gap-1 mx-auto w-fit">
                         <Image
@@ -570,10 +550,7 @@ export default function MapsPage() {
                           : 0;
                       return (
                         <div
-                          className="hidden sm:flex absolute top-[120px] left-0 right-0 bottom-0 items-start justify-center z-[40]"
-                          style={{
-                            animation: "spotlightFadeIn 300ms ease-out",
-                          }}
+                          className={`hidden sm:flex absolute top-[120px] left-0 right-0 bottom-0 items-start justify-center z-[40] ${styles.spotlightFadeIn}`}
                         >
                           <div
                             className="pointer-events-auto transition-transform duration-300 ease-out"
@@ -622,12 +599,8 @@ export default function MapsPage() {
 
                     {activePin && (
                       <div
-                        className="sm:hidden absolute top-0 bottom-0 flex items-center justify-center z-[40] pointer-events-none"
-                        style={{
-                          left: scrollLeft,
-                          width: "100vw",
-                          animation: "spotlightFadeIn 300ms ease-out",
-                        }}
+                        className={`sm:hidden absolute top-0 bottom-0 flex items-center justify-center z-[40] pointer-events-none ${styles.mobileCardViewport} ${styles.spotlightFadeIn}`}
+                        style={{ left: scrollLeft }}
                       >
                         <div className="pointer-events-auto">
                           <MapInfoCard
@@ -663,7 +636,11 @@ export default function MapsPage() {
                       return (
                         <div
                           key={i}
-                          className={`absolute transition-opacity duration-300 ease-out ${
+                          className={`absolute transition-opacity duration-300 ease-out ${styles.pinAnchor} ${
+                            allLabelsFlying
+                              ? styles.pinHidden
+                              : styles.pinVisible
+                          } ${
                             isPinFocused
                               ? "z-20 opacity-100"
                               : isPinDimmed
@@ -673,8 +650,6 @@ export default function MapsPage() {
                           style={{
                             left: pin.left,
                             top: pin.top,
-                            transform: "translate(-50%, -100%)",
-                            visibility: allLabelsFlying ? "hidden" : "visible",
                           }}
                         >
                           <div
@@ -738,7 +713,11 @@ export default function MapsPage() {
                         return (
                           <div
                             key={`fly-${i}`}
-                            className="absolute z-[50] pointer-events-none"
+                            className={`absolute z-[50] pointer-events-none ${
+                              allLabelsFlying.animating
+                                ? styles.flyEnd
+                                : styles.flyStart
+                            }`}
                             style={{
                               left: allLabelsFlying.animating
                                 ? pin.left
@@ -746,13 +725,6 @@ export default function MapsPage() {
                               top: allLabelsFlying.animating
                                 ? pin.top
                                 : `${offsetTop}%`,
-                              opacity: allLabelsFlying.animating ? 1 : 0,
-                              transform: `translate(-50%, -100%) scale(${
-                                allLabelsFlying.animating ? 1 : 0.85
-                              })`,
-                              transition: allLabelsFlying.animating
-                                ? "left 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94), top 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 500ms ease-out"
-                                : "none",
                             }}
                           >
                             <div className="flex flex-col items-center">
