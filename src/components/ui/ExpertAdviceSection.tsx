@@ -285,7 +285,7 @@ export default function ExpertAdviceSection() {
                           required
                           pattern="[A-Za-z\s]+"
                           title="Only letters and spaces allowed"
-                          className="bg-transparent border-b border-white/80 w-[416px]"
+                          className="bg-transparent border-b border-white/50 outline-none w-[416px]"
                           onInvalid={(e) =>
                             e.currentTarget.setCustomValidity(
                               "Name should contain letters only"

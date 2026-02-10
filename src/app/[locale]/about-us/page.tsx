@@ -374,9 +374,7 @@ export default function AOAPHero() {
             style={{
               backgroundImage: "url('/images/svg/itineraries/lines.svg')",
               backgroundRepeat: "repeat",
-              backgroundSize: "600px 360px",
-              opacity: 0.6,
-              zIndex: 0,
+              backgroundSize: "600px 460px",
             }}
           />
 
@@ -457,7 +455,7 @@ export default function AOAPHero() {
             />
             <div className="overflow-hidden bg-[#2D4937] text-white shadow-[0_2.25px_7.88px_rgba(0,0,0,0.25)]">
               {/* IMAGE */}
-              <div className="px-4 pt-4">
+              <div className="relative z-10 px-4 pt-4">
                 <Image
                   src="/images/about-us-icons/room-2.png"
                   alt="Cabin Room"
@@ -474,6 +472,7 @@ export default function AOAPHero() {
                 style={{
                   backgroundImage: "url('/images/svg/itineraries/lines.svg')",
                   backgroundRepeat: "repeat",
+                  backgroundSize: "750px 560px",
                 }}
               />
 
