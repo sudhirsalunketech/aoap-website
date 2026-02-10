@@ -3,7 +3,7 @@ import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import MapInfoCard from "@/components/common/MapInfoCard";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
@@ -306,6 +306,41 @@ export default function MapsPage() {
   const scrollStopTimer = useRef<NodeJS.Timeout | null>(null);
 
   const [showDragHint, setShowDragHint] = useState(true);
+  const [allLabelsFlying, setAllLabelsFlying] = useState<{
+    animating: boolean;
+  } | null>(null);
+
+  const mapCentered = useRef(false);
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el || mapCentered.current) return;
+
+    const centerMap = () => {
+      if (el.scrollWidth <= el.clientWidth) return;
+      const centerX = (el.scrollWidth - el.clientWidth) / 2;
+      el.scrollLeft = centerX;
+      setScrollLeft(centerX);
+      mapCentered.current = true;
+    };
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(centerMap);
+    });
+  });
+
+  useEffect(() => {
+    if (!allLabelsFlying) return;
+    if (!allLabelsFlying.animating) {
+      const id = requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setAllLabelsFlying({ animating: true });
+        });
+      });
+      return () => cancelAnimationFrame(id);
+    }
+    const timer = setTimeout(() => setAllLabelsFlying(null), 700);
+    return () => clearTimeout(timer);
+  }, [allLabelsFlying]);
 
   const accordionFaqItems = FAQS.map((faq) => ({
     question: faq.q,
@@ -316,6 +351,8 @@ export default function MapsPage() {
     ...pin,
     path: pin.path ?? getPathFromActivities(pin.label),
   }));
+
+  const isSpotlightActive = activeFilter !== "All" || !!activePin;
 
   const filters = [
     {
@@ -393,7 +430,22 @@ export default function MapsPage() {
   };
 
   return (
-    <main>
+    <main
+      style={{
+        backgroundImage:
+          "url('/images/maps-and-directions-images/main-bg.png')",
+        backgroundRepeat: "repeat",
+        backgroundSize: "2100px",
+        backgroundPosition: "center",
+      }}
+    >
+      <style>{`
+        @keyframes spotlightFadeIn {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+
       <HeroHeaderV2
         bgImage="/images/maps-and-directions-images/hero-bg.png"
         vectorText="Maps & Directions"
@@ -401,24 +453,13 @@ export default function MapsPage() {
         description="Get a glimpse of everything our resort has to offer with our detailed map. Discover nearby attractions, dining spots, and key amenities to plan your perfect adventure. Whether you're finding your way or picking the ideal spot to stay, we've got you covered!"
       />
 
-      <section
-        className="relative w-full pt-[60px] sm:pt-[100px] md:pt-[120px] pb-[30px] sm:pb-[50px] -mt-[80px] sm:-mt-[120px] overflow-hidden px-4 sm:px-6 md:px-10 lg:px-16"
-        style={{
-          backgroundImage:
-            "url('/images/maps-and-directions-images/main-bg.png')",
-          backgroundRepeat: "repeat",
-          backgroundSize: "600px",
-          backgroundPosition: "center",
-        }}
-      >
+      <section className="relative w-full pt-[60px] sm:pt-[100px] md:pt-[120px] pb-[30px] sm:pb-[50px] -mt-[80px] sm:-mt-[120px] overflow-hidden px-4 sm:px-6 md:px-10 lg:px-16">
         <div className="relative max-w-[1300px] mx-auto sm:px-4 md:px-6">
-          {/* Title */}
-          <h2 className="text-center text-2xl sm:text-3xl md:text-4xl font-semibold text-[#2A2A2A] mb-4 sm:mb-10">
+          <h2 className="text-center text-2xl lg:pl-24 sm:text-3xl md:text-4xl font-semibold text-[#2A2A2A] mb-4 sm:mb-10">
             Explore the Park, One Path at a Time
           </h2>
 
           <div className="relative flex flex-col lg:flex-row gap-3 sm:gap-6 bg-transparent">
-            {/* LEFT FILTER PANEL */}
             <div className="w-full lg:w-[260px] flex lg:flex-col gap-3 lg:gap-[14px] overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0 lg:sticky lg:top-[120px] pr-1 [&::-webkit-scrollbar]:h-[4px] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#9a6b43] [&::-webkit-scrollbar-track]:bg-transparent [scrollbar-width:thin] [scrollbar-color:#9a6b43_transparent] lg:[&::-webkit-scrollbar]:hidden lg:[scrollbar-width:none] lg:[-ms-overflow-style:none]">
               <p className="hidden lg:block font-semibold text-lg text-[#111827] mb-2">
                 Filters
@@ -432,11 +473,13 @@ export default function MapsPage() {
                     key={label}
                     onClick={() => {
                       if (activeFilter === label) {
+                        setAllLabelsFlying({ animating: false });
                         setActiveFilter("All");
                         setActivePin(null);
                         return;
                       }
 
+                      setAllLabelsFlying(null);
                       setActiveFilter(label);
 
                       const matchedPin = enrichedPins.find(
@@ -478,7 +521,6 @@ export default function MapsPage() {
               })}
             </div>
 
-            {/* MAP AREA */}
             <div className="relative flex-1 -mx-4 sm:mx-0">
               <div className="relative flex-1 overflow-visible">
                 <div
@@ -492,7 +534,6 @@ export default function MapsPage() {
                       : "overflow-x-auto touch-pan-x"
                   }`}
                 >
-                  {/* Drag Hint Overlay (Mobile – Bottom) */}
                   {showDragHint && (
                     <div
                       className="pointer-events-none absolute z-[50] sm:hidden"
@@ -517,22 +558,42 @@ export default function MapsPage() {
                     </div>
                   )}
 
-                  {activePin && (
-                    <div className="hidden sm:flex absolute top-[120px] left-0 right-0 bottom-0 items-start justify-center z-[40]">
-                      <div className="pointer-events-auto">
-                        <MapInfoCard
-                          title={activePin.label}
-                          images={activePin.images}
-                          amenities={activePin.amenities || []}
-                          path={activePin.path}
-                          onClose={() => {
-                            setActivePin(null);
-                            setActiveFilter("All");
+                  {activePin &&
+                    (() => {
+                      const pinPct = parseFloat(activePin.left);
+                      const distFromCenter = pinPct - 50;
+                      const cardShift =
+                        Math.abs(distFromCenter) < 22
+                          ? distFromCenter <= 0
+                            ? 240
+                            : -240
+                          : 0;
+                      return (
+                        <div
+                          className="hidden sm:flex absolute top-[120px] left-0 right-0 bottom-0 items-start justify-center z-[40]"
+                          style={{
+                            animation: "spotlightFadeIn 300ms ease-out",
                           }}
-                        />
-                      </div>
-                    </div>
-                  )}
+                        >
+                          <div
+                            className="pointer-events-auto transition-transform duration-300 ease-out"
+                            style={{ transform: `translateX(${cardShift}px)` }}
+                          >
+                            <MapInfoCard
+                              title={activePin.label}
+                              images={activePin.images}
+                              amenities={activePin.amenities || []}
+                              path={activePin.path}
+                              onClose={() => {
+                                setAllLabelsFlying({ animating: false });
+                                setActivePin(null);
+                                setActiveFilter("All");
+                              }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })()}
 
                   <Image
                     src="/images/maps-and-directions-images/bottom-map-border.png"
@@ -542,23 +603,30 @@ export default function MapsPage() {
                     className="absolute top-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
                   />
 
-                  {/* Background Map */}
                   <div className="relative w-[1400px] sm:w-[1200px] lg:w-full lg:max-w-[1100px] lg:mx-auto h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
                     <Image
                       src="/images/maps-and-directions-images/Final-map.png"
                       alt="AOAP Resort Map"
                       fill
-                      className="object-cover"
+                      className={`object-cover transition-transform duration-500 ease-out ${
+                        isSpotlightActive ? "scale-[1.3]" : "scale-100"
+                      }`}
                       priority
                     />
 
-                    {/* Mobile: MapInfoCard positioned in visible viewport */}
+                    <div
+                      className={`absolute inset-0 rounded-md bg-black/30 pointer-events-none transition-opacity duration-300 ease-out z-[8] ${
+                        isSpotlightActive ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+
                     {activePin && (
                       <div
                         className="sm:hidden absolute top-0 bottom-0 flex items-center justify-center z-[40] pointer-events-none"
                         style={{
                           left: scrollLeft,
                           width: "100vw",
+                          animation: "spotlightFadeIn 300ms ease-out",
                         }}
                       >
                         <div className="pointer-events-auto">
@@ -568,6 +636,7 @@ export default function MapsPage() {
                             amenities={activePin.amenities || []}
                             path={activePin.path}
                             onClose={() => {
+                              setAllLabelsFlying({ animating: false });
                               setActivePin(null);
                               setActiveFilter("All");
                             }}
@@ -584,38 +653,116 @@ export default function MapsPage() {
                       className="absolute bottom-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
                     />
 
-                    {enrichedPins
-                      .filter(
-                        (pin) =>
-                          activeFilter === "All" ||
-                          pin.category === activeFilter
-                      )
-                      .map((pin, i) => {
-                        const color = CATEGORY_COLORS[pin.category] || "#000";
+                    {enrichedPins.map((pin, i) => {
+                      const color = CATEGORY_COLORS[pin.category] || "#000";
+                      const isPinFocused =
+                        isSpotlightActive && pin.category === activeFilter;
+                      const isPinDimmed =
+                        isSpotlightActive && pin.category !== activeFilter;
 
+                      return (
+                        <div
+                          key={i}
+                          className={`absolute transition-opacity duration-300 ease-out ${
+                            isPinFocused
+                              ? "z-20 opacity-100"
+                              : isPinDimmed
+                                ? "z-10 opacity-[0.3] pointer-events-none"
+                                : "z-10 opacity-100"
+                          }`}
+                          style={{
+                            left: pin.left,
+                            top: pin.top,
+                            transform: "translate(-50%, -100%)",
+                            visibility: allLabelsFlying ? "hidden" : "visible",
+                          }}
+                        >
+                          <div
+                            className={`relative flex flex-col items-center transition-[transform,filter] duration-300 ease-out ${
+                              isPinFocused
+                                ? "scale-105"
+                                : isPinDimmed
+                                  ? "scale-100 blur-sm"
+                                  : "scale-100"
+                            }`}
+                          >
+                            <div
+                              className="hidden sm:block relative w-10 h-10 flex items-center justify-center cursor-pointer"
+                              onClick={() => setActivePin(pin)}
+                            >
+                              <div
+                                className="absolute w-12 h-12 rounded-full blur-2xl"
+                                style={{
+                                  backgroundColor: `${color}66`,
+                                }}
+                              />
+
+                              <div className="absolute w-10 h-10 rounded-full border-2 border-[#2EE6A6]/60 animate-ping" />
+                              <Image
+                                src="/icons/location.svg"
+                                alt={pin.label}
+                                width={26}
+                                height={26}
+                                className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
+                              />
+                            </div>
+
+                            <div
+                              onClick={() => {
+                                if (mapRef.current) {
+                                  setScrollLeft(mapRef.current.scrollLeft);
+                                }
+                                setActivePin(pin);
+                                setActiveFilter(pin.category);
+                              }}
+                              className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition uppercase"
+                              style={{
+                                backgroundColor: color,
+                                boxShadow: `0 10px 25px ${color}55`,
+                              }}
+                            >
+                              {pin.label}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    {allLabelsFlying &&
+                      enrichedPins.map((pin, i) => {
+                        const c = CATEGORY_COLORS[pin.category] || "#000";
+                        const pinLeft = parseFloat(pin.left);
+                        const pinTop = parseFloat(pin.top);
+                        const offsetLeft = pinLeft - 10;
+                        const offsetTop = pinTop - 10;
                         return (
                           <div
-                            key={i}
-                            className="absolute z-10"
+                            key={`fly-${i}`}
+                            className="absolute z-[50] pointer-events-none"
                             style={{
-                              left: pin.left,
-                              top: pin.top,
-                              transform: "translate(-50%, -100%)",
+                              left: allLabelsFlying.animating
+                                ? pin.left
+                                : `${offsetLeft}%`,
+                              top: allLabelsFlying.animating
+                                ? pin.top
+                                : `${offsetTop}%`,
+                              opacity: allLabelsFlying.animating ? 1 : 0,
+                              transform: `translate(-50%, -100%) scale(${
+                                allLabelsFlying.animating ? 1 : 0.85
+                              })`,
+                              transition: allLabelsFlying.animating
+                                ? "left 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94), top 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 500ms ease-out"
+                                : "none",
                             }}
                           >
-                            <div className="relative flex flex-col items-center">
-                              {/* Pin */}
-                              <div
-                                className="hidden sm:block relative w-10 h-10 flex items-center justify-center cursor-pointer"
-                                onClick={() => setActivePin(pin)}
-                              >
+                            <div className="flex flex-col items-center">
+                              <div className="hidden sm:block relative w-10 h-10 items-center justify-center">
                                 <div
                                   className="absolute w-12 h-12 rounded-full blur-2xl"
                                   style={{
-                                    backgroundColor: `${color}66`,
+                                    backgroundColor: `${c}66`,
                                   }}
                                 />
-
                                 <div className="absolute w-10 h-10 rounded-full border-2 border-[#2EE6A6]/60 animate-ping" />
                                 <Image
                                   src="/icons/location.svg"
@@ -627,17 +774,10 @@ export default function MapsPage() {
                               </div>
 
                               <div
-                                onClick={() => {
-                                  if (mapRef.current) {
-                                    setScrollLeft(mapRef.current.scrollLeft);
-                                  }
-                                  setActivePin(pin);
-                                  setActiveFilter(pin.category);
-                                }}
-                                className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition uppercase"
+                                className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full uppercase whitespace-nowrap"
                                 style={{
-                                  backgroundColor: color,
-                                  boxShadow: `0 10px 25px ${color}55`,
+                                  backgroundColor: c,
+                                  boxShadow: `0 10px 25px ${c}55`,
                                 }}
                               >
                                 {pin.label}
