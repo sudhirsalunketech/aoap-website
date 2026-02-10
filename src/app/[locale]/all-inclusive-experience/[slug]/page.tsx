@@ -3,10 +3,10 @@ import { useParams, notFound } from "next/navigation";
 import React, { useState } from "react";
 import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
-// import { useTranslations } from "next-intl";
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import MediaCarousel from "@/components/amenities/mediaCarousel";
-import MainNavBar from "@/components/ui/MainNavBar";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import MobileSidebar from "@/components/MobileSidebar";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CarButton from "@/components/common/CarButton";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
@@ -21,40 +21,34 @@ export default function Page() {
   const data = Object.values(AMENITY_DATA).find((item) => item.slug === slug);
   const isMobile = useMobile();
 
-  // const t = useTranslations("AmenitiesFaqs");
-
   const [isGalleryOpen, setIsGalleryOpen] = useState(true);
   const [initialMediaIndex] = useState(0);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   if (!data) return notFound();
 
   return (
     <>
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* NAVBAR */}
-      <div className="sticky top-0 z-[60]">
-        <div className="relative w-full shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-          <MainNavBar
-            isMobile={isMobile}
-            bookingCTAConfig={{ text: "Book My Experience", bgColor: "" }}
-            onOpenMobileMenu={() => {}}
-            isScrolledPastGearhead={true}
-            activeMenu={null}
-            onActiveMenuChange={() => {}}
-          />
-        </div>
-      </div>
+      <MainNavbarV2
+        stickyByDefault={true}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+      />
 
       <section className="relative pt-2 w-full amenities-details-bg">
         <div className="w-[90%] mx-auto py-5 hidden md:block">
           <AccountBreadcrumb
             items={[
               { label: "Home", href: "/" },
-              // { label: "The All - Inclusive Experience", href: "/activities" },
               {
                 label: "The All - Inclusive Experience",
                 href: "/all-inclusive-experience",
               },
-
               { label: data.title, href: "#" },
             ]}
           />
@@ -73,7 +67,6 @@ export default function Page() {
                 isEmbedded
               />
               {/* Title overlay on mobile */}
-              {/* <div className="absolute bottom-0 left-0 right-0 bg-black/50 px-4 py-3 z-20"> */}
               <div className="hidden absolute translate-y-3 md:translate-y-0 left-0 right-0 bg-black/50 px-4 pb-2 py-3 z-20">
                 <h1 className="text-white text-xl font-semibold">
                   {data.title}
@@ -101,8 +94,6 @@ export default function Page() {
               </h1>
 
               <p className="resort-pool text-[13px] md:text-[15px] font-medium md:font-semibold leading-[18px] md:leading-[22px] tracking-[0.01em] text-black/70 mt-2 md:mt-0 mb-2 md:mb-0">
-                {/* <p className="resort-pool text-[13px] md:text-[15px] font-medium md:font-semibold leading-[20px] md:leading-[22px] tracking-[0.01em] text-black/70 mt-5 md:mt-0"> */}
-
                 {data.subtitle}
               </p>
 
