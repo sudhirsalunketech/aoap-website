@@ -118,13 +118,13 @@ const GroupBooking = () => {
       </section>
 
       <section className="py-10">
-        <div className="flex flex-col items-center text-center max-w-[80%] mx-auto ">
+        <div className="flex flex-col items-center text-center max-w-[90%] sm:max-w-[80%] mx-auto">
           <h3 className={styles["perfect-for-section-heading"]}>Perfect For</h3>
           <p>
             Whether you&apos;re planning for 10 people or 200+, AOAP makes it
             seamless.
           </p>
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-6 w-full max-md:ml-12">
+          <div className="mt-10 sm:mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 w-full">
             {categories.map((category: CategoryTypes, index) => (
               <div key={index} className={styles.card}>
                 <Image
@@ -132,7 +132,7 @@ const GroupBooking = () => {
                   width={40}
                   height={40}
                   alt={category.title}
-                  className="mx-auto mb-5"
+                  className="mx-auto mb-3 sm:mb-5"
                 />
                 <h3 className={styles["perfect-for-heading"]}>
                   {category.title}
@@ -142,8 +142,24 @@ const GroupBooking = () => {
           </div>
         </div>
 
-        <div className="relative sm:w-full md:w-[95%] min-h-80 lg:w-[85%] mx-auto p-6 md:p-14 my-14 bg-[url('/images/perfect-for-image.png')] bg-cover rounded-xl overflow-hidden">
-          <div className="max-sm:w-[40%]">
+        {/* Mobile: stacked image + stats | Desktop: overlay layout */}
+        <div className="sm:hidden w-[92%] mx-auto my-14 rounded-xl overflow-hidden">
+          <div className="w-full h-[220px] bg-[url('/images/perfect-for-image.png')] bg-cover bg-center" />
+          <div className={`${styles.sidebarGrunge} p-6`}>
+            <h3 className={styles.sidebarTitle}>Proven at Scale</h3>
+            <div className="space-y-6 mt-4 relative z-10">
+              {provenAtScaleData.map((data, index) => (
+                <div key={index} className={styles.itemStat}>
+                  <h4 className="text-2xl">{data.value}</h4>
+                  <p className="text-[10px] opacity-80">{data.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="hidden sm:block relative sm:w-full md:w-[95%] min-h-80 lg:w-[85%] mx-auto p-6 md:p-14 my-14 bg-[url('/images/perfect-for-image.png')] bg-cover bg-center rounded-xl overflow-hidden">
+          <div className="w-[80%]">
             <div className={`${styles.sidebarGrunge} `}>
               <h3 className={styles.sidebarTitle}>Proven at Scale</h3>
               <div className="space-y-8 mt-6 relative z-10">

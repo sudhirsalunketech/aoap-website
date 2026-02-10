@@ -21,8 +21,18 @@ import EmailSvg from "/public/icons/email-2.svg";
 
 // Import validation logic and types
 import { useMobile } from "@/hooks/useMobile";
+import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
+import { COUNTRIES } from "@/lib/constants/countryCode";
+import { showToast } from "@/lib/toast";
+import { openUrlWithFallback } from "@/lib/utils";
 import Link from "next/link";
-import { ProposalFormValues, validateProposalForm } from "./proposalSchema";
+import {
+  COMPANY_REGEX,
+  JOB_TITLE_REGEX,
+  LIMITS,
+  ProposalFormValues,
+  validateProposalForm,
+} from "./proposalSchema";
 
 interface FormInputProps<T extends FieldValues> {
   control: Control<T>;
@@ -32,13 +42,25 @@ interface FormInputProps<T extends FieldValues> {
   type?: string;
   required?: boolean;
   rules?: object;
+  allowPattern?: RegExp;
+  maxLength?: number;
+  hintMessage?: string;
+  min?: number;
+  max?: number;
+  casing?: "titlecase" | "lowercase";
 }
+
+/** Capitalize the first letter of each word (after space, hyphen, or start) */
+const toTitleCase = (str: string) =>
+  str.replace(/(^|\s|-)\S/g, (c) => c.toUpperCase());
 
 export default function RequestProposalSection() {
   const isMobile = useMobile();
   const [success, setSuccess] = useState(false);
   const [apiError, setApiError] = useState(false);
-  const [dialCode, setDialCode] = useState("+1");
+  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
+  const [isCountryOpen, setIsCountryOpen] = useState(false);
+  const countryDropdownRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   const {
@@ -52,13 +74,6 @@ export default function RequestProposalSection() {
   } = useForm<ProposalFormValues>({
     mode: "onChange",
     defaultValues: {
-      firstName: "",
-      lastName: "",
-      phone: "",
-      email: "",
-      companyName: "",
-      jobTitle: "",
-      description: "",
       privacyConsent: false,
       eventType: "",
       activities: "",
@@ -70,7 +85,7 @@ export default function RequestProposalSection() {
   });
 
   const descriptionValue = watch("description") || "";
-  const charLimit = 280;
+  const charLimit = LIMITS.DESCRIPTION_MAX;
   const startDate = watch("startDate");
   const endDate = watch("endDate");
 
@@ -81,12 +96,26 @@ export default function RequestProposalSection() {
     }
   }, [startDate, endDate, trigger]);
 
+  // Close country dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        countryDropdownRef.current &&
+        !countryDropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsCountryOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   const onSubmit = async (data: ProposalFormValues) => {
     setApiError(false);
     try {
       // 2. Format phone to E.164 (e.g., +11234567890)
       // Removes any non-digit characters from the input field
-      const formattedPhone = `${dialCode}${data.phone.replace(/\D/g, "")}`;
+      const formattedPhone = `${selectedCountry.code}${data.phone.replace(/\D/g, "")}`;
 
       const payload: GroupBookingPayload = {
         startDate: data.startDate,
@@ -109,6 +138,10 @@ export default function RequestProposalSection() {
       await submitGroupBookingEnquiry(payload);
 
       setSuccess(true);
+      showToast.success(
+        "Proposal Sent!",
+        "Thank you! We've received your proposal request and will get back to you shortly."
+      );
       reset({
         firstName: "",
         lastName: "",
@@ -125,10 +158,14 @@ export default function RequestProposalSection() {
         adults: 0,
         children: 0,
       });
-      setDialCode("+1");
+      setSelectedCountry(COUNTRIES[0]);
     } catch (error) {
       console.error("Submission Error:", error);
       setApiError(true);
+      showToast.error(
+        "Submission Failed",
+        "Something went wrong. Please try again later."
+      );
     }
   };
 
@@ -141,6 +178,36 @@ export default function RequestProposalSection() {
       return () => clearTimeout(timer);
     }
   }, [success, apiError]);
+
+  // Handle contact card actions (call/email) – same logic as contact-us page
+  const handleContactAction = (
+    action: "call" | "email" | string | undefined,
+    actionValue: string | undefined
+  ) => {
+    if (!action || !actionValue) return;
+
+    const isCall = action === "call";
+
+    openUrlWithFallback(actionValue, {
+      onSuccess: () => {
+        showToast.success("Success!", `${isCall ? "Dialer" : "Email"} opened!`);
+      },
+      onFallback: () => {
+        if (isCall) {
+          showToast.error(
+            "No App Found",
+            `No calling app found. Please dial ${CONTACT_INFO.phone.display}.`
+          );
+        } else {
+          window.open(GMAIL_COMPOSE_URL, "_blank");
+          showToast.success(
+            "Opening Email",
+            "Gmail has been opened in your browser."
+          );
+        }
+      },
+    });
+  };
 
   /**
    * Helper function to use rules from proposalSchema.ts
@@ -181,6 +248,7 @@ export default function RequestProposalSection() {
             <form
               ref={formRef}
               onSubmit={handleSubmit(onSubmit)}
+              autoComplete="off"
               className="space-y-8"
             >
               <div className="space-y-4">
@@ -221,6 +289,8 @@ export default function RequestProposalSection() {
                     type="number"
                     required
                     rules={schemaRule("adults")}
+                    min={1}
+                    max={LIMITS.ADULTS_MAX}
                   />
                   <FormInput
                     control={control}
@@ -228,8 +298,9 @@ export default function RequestProposalSection() {
                     label="Children Guests"
                     placeholder="No. of Children Guests"
                     type="number"
-                    required
                     rules={schemaRule("children")}
+                    min={0}
+                    max={LIMITS.CHILDREN_MAX}
                   />
                 </div>
 
@@ -304,6 +375,7 @@ export default function RequestProposalSection() {
                         <textarea
                           {...field}
                           placeholder="Tell us more about your retreat goals..."
+                          autoComplete="off"
                           // 2. Limit the input at the HTML level
                           maxLength={charLimit}
                           className={`w-full min-h-[120px] p-3 text-sm border rounded-md outline-none transition-colors ${
@@ -311,18 +383,37 @@ export default function RequestProposalSection() {
                               ? "border-red-500"
                               : "border-gray-200 focus:border-orange-300"
                           }`}
+                          onKeyDown={(e) => {
+                            // Block non-English (non-ASCII printable) characters
+                            if (
+                              e.key.length === 1 &&
+                              !/[\x20-\x7E]/.test(e.key) &&
+                              !e.ctrlKey &&
+                              !e.metaKey
+                            ) {
+                              e.preventDefault();
+                            }
+                          }}
                           onChange={(e) => {
-                            // Ensure manual typing doesn't bypass limit
-                            if (e.target.value.length <= charLimit) {
-                              field.onChange(e);
+                            // Strip non-English characters and enforce char limit
+                            const cleaned = e.target.value.replace(
+                              /[^\x20-\x7E\n\r\t]/g,
+                              ""
+                            );
+                            if (cleaned.length <= charLimit) {
+                              field.onChange(cleaned);
                             }
                           }}
                         />
                         <div className="flex justify-between mt-1">
-                          {/* 3. Error message on the left */}
+                          {/* 3. Error message or limit-reached message on the left */}
                           {error ? (
                             <span className={`text-xs italic ${styles.red}`}>
                               {error.message}
+                            </span>
+                          ) : descriptionValue.length >= charLimit ? (
+                            <span className="text-xs italic text-red-500">
+                              Character limit reached ({charLimit}/{charLimit})
                             </span>
                           ) : (
                             <span />
@@ -352,6 +443,9 @@ export default function RequestProposalSection() {
                     placeholder="First Name"
                     required
                     rules={schemaRule("firstName")}
+                    allowPattern={/[A-Za-z\s\-]/}
+                    maxLength={LIMITS.NAME_MAX}
+                    casing="titlecase"
                   />
                   <FormInput
                     control={control}
@@ -360,6 +454,9 @@ export default function RequestProposalSection() {
                     placeholder="Last Name"
                     required
                     rules={schemaRule("lastName")}
+                    allowPattern={/[A-Za-z\s\-]/}
+                    maxLength={LIMITS.NAME_MAX}
+                    casing="titlecase"
                   />
                   <div className="flex flex-col gap-1">
                     <label
@@ -368,24 +465,52 @@ export default function RequestProposalSection() {
                       Phone No. <span className={styles.red}>*</span>
                     </label>
                     <div
-                      className={`flex items-center border rounded-md overflow-hidden transition-colors ${
+                      className={`flex items-center border rounded-md transition-colors ${
                         errors.phone
                           ? "border-red-500"
                           : "border-gray-200 focus-within:border-orange-300"
                       }`}
                     >
-                      {/* Country Code Selector */}
-                      <div className="relative h-full">
-                        <select
-                          className="h-full min-w-[65px] pl-3 pr-4 text-[13px] text-[#3A3A3A] bg-white border-r border-[#D6E0F5] appearance-none focus:outline-none cursor-pointer"
-                          value={dialCode}
-                          onChange={(e) => setDialCode(e.target.value)}
+                      {/* Country Code Selector – custom dropdown */}
+                      <div
+                        ref={countryDropdownRef}
+                        className="relative h-full flex-shrink-0"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setIsCountryOpen((prev) => !prev)}
+                          className="h-full flex items-center gap-1 bg-white pl-2 pr-4 text-[11px] text-[#3A3A3A] border-r border-[#D6E0F5] cursor-pointer whitespace-nowrap rounded-l-md"
                         >
-                          <option value="+1">+1</option>
-                          <option value="+91">+91</option>
-                        </select>
-                        {/* Down Arrow */}
-                        <span className="pointer-events-none absolute right-[8px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#3A3A3A]" />
+                          {selectedCountry.code} ({selectedCountry.short})
+                          {/* Down Arrow */}
+                          <span className="ml-1 w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[3px] border-t-[#3A3A3A]" />
+                        </button>
+
+                        {isCountryOpen && (
+                          <ul className="absolute top-full left-0 z-50 mt-[1px] min-w-[200px] max-h-[200px] overflow-y-auto bg-white border border-[#D6E0F5] rounded-md shadow-lg py-1">
+                            {COUNTRIES.map((c) => (
+                              <li
+                                key={`${c.name}-${c.code}`}
+                                onClick={() => {
+                                  setSelectedCountry(c);
+                                  setIsCountryOpen(false);
+                                }}
+                                className={`px-3 py-[6px] text-[11px] text-[#3A3A3A] cursor-pointer hover:bg-[var(--light-orange-100)] transition-colors flex items-center justify-between gap-3 ${
+                                  selectedCountry.code === c.code
+                                    ? "bg-[var(--light-orange-100)] font-semibold"
+                                    : ""
+                                }`}
+                              >
+                                <span className="whitespace-nowrap">
+                                  {c.code} ({c.short})
+                                </span>
+                                <span className="text-[10px] text-placeholder-gray truncate text-right">
+                                  {c.name}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
 
                       {/* Phone Input controlled by Hook Form */}
@@ -398,13 +523,25 @@ export default function RequestProposalSection() {
                             {...field}
                             type="tel"
                             placeholder="Phone No."
+                            autoComplete="off"
+                            maxLength={LIMITS.PHONE_MAX}
+                            onKeyDown={(e) => {
+                              if (
+                                e.key.length === 1 &&
+                                !/[0-9]/.test(e.key) &&
+                                !e.ctrlKey &&
+                                !e.metaKey
+                              ) {
+                                e.preventDefault();
+                              }
+                            }}
                             onChange={(e) => {
                               const value = e.target.value
                                 .replace(/\D/g, "")
-                                .slice(0, 10);
+                                .slice(0, LIMITS.PHONE_MAX);
                               field.onChange(value);
                             }}
-                            className="flex-1 p-3 text-sm outline-none text-[#3A3A3A] placeholder:text-[#9AA3B2]"
+                            className="flex-1 p-3 text-sm outline-none text-[#3A3A3A] placeholder:text-[#9AA3B2] rounded-r-md"
                           />
                         )}
                       />
@@ -423,6 +560,10 @@ export default function RequestProposalSection() {
                     type="email"
                     required
                     rules={schemaRule("email")}
+                    allowPattern={/[A-Za-z0-9@._+\-']/}
+                    hintMessage="Only English characters are allowed"
+                    maxLength={LIMITS.EMAIL_MAX}
+                    casing="lowercase"
                   />
                 </div>
               </div>
@@ -439,6 +580,10 @@ export default function RequestProposalSection() {
                     placeholder="Company Name"
                     required
                     rules={schemaRule("companyName")}
+                    allowPattern={COMPANY_REGEX}
+                    hintMessage="Only letters, numbers, spaces, hyphens, and basic punctuation allowed"
+                    maxLength={LIMITS.COMPANY_MAX}
+                    casing="titlecase"
                   />
                   <FormInput
                     control={control}
@@ -447,6 +592,10 @@ export default function RequestProposalSection() {
                     placeholder="What's your role in the company"
                     required
                     rules={schemaRule("jobTitle")}
+                    allowPattern={JOB_TITLE_REGEX}
+                    hintMessage="Only letters, numbers, spaces, hyphens, and basic punctuation allowed"
+                    maxLength={LIMITS.JOB_TITLE_MAX}
+                    casing="titlecase"
                   />
                 </div>
               </div>
@@ -467,7 +616,7 @@ export default function RequestProposalSection() {
                           onChange={(e) => field.onChange(e.target.checked)}
                           className={`${styles.checkbox} mt-1`} // Aligns checkbox with the first line of text
                         />
-                        <p className="text-xs leading-relaxed">
+                        <p className="text-sm leading-relaxed">
                           I have understood and agree to the{" "}
                           <Link
                             className={styles.linkText}
@@ -533,12 +682,18 @@ export default function RequestProposalSection() {
                 <ContactItem
                   Icon={EmailSvg}
                   label="Email us"
-                  value="reservations@aoapark.com"
+                  value={CONTACT_INFO.email}
+                  onClick={() =>
+                    handleContactAction("email", `mailto:${CONTACT_INFO.email}`)
+                  }
                 />
                 <ContactItem
                   Icon={PhoneIcon}
                   label="Call us"
-                  value="+1 (888) 660-4620"
+                  value={CONTACT_INFO.phone.display}
+                  onClick={() =>
+                    handleContactAction("call", `tel:${CONTACT_INFO.phone.tel}`)
+                  }
                 />
                 <ContactItem
                   Icon={ClockIcon}
@@ -563,7 +718,22 @@ function FormInput<T extends FieldValues>({
   type = "text",
   required = false,
   rules = {},
+  allowPattern,
+  maxLength,
+  hintMessage = "Special characters are not allowed",
+  min,
+  max,
+  casing,
 }: FormInputProps<T>) {
+  const [hint, setHint] = useState<string | null>(null);
+  const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showHint = (msg?: string) => {
+    setHint(msg || hintMessage);
+    if (hintTimer.current) clearTimeout(hintTimer.current);
+    hintTimer.current = setTimeout(() => setHint(null), 2000);
+  };
+
   return (
     <div className="flex flex-col gap-1">
       {label && (
@@ -581,6 +751,63 @@ function FormInput<T extends FieldValues>({
               {...field}
               type={type}
               placeholder={placeholder}
+              autoComplete="off"
+              maxLength={maxLength}
+              min={min}
+              max={max}
+              onKeyDown={(e) => {
+                // Block characters not matching allowPattern
+                if (
+                  allowPattern &&
+                  e.key.length === 1 &&
+                  !allowPattern.test(e.key) &&
+                  !e.ctrlKey &&
+                  !e.metaKey
+                ) {
+                  e.preventDefault();
+                  showHint();
+                  return;
+                }
+                // Block negative sign for number inputs with min >= 0
+                if (
+                  type === "number" &&
+                  min !== undefined &&
+                  min >= 0 &&
+                  (e.key === "-" || e.key === "e" || e.key === "E")
+                ) {
+                  e.preventDefault();
+                  if (e.key === "-")
+                    showHint("Negative numbers are not allowed");
+                }
+              }}
+              onChange={
+                casing
+                  ? (e) => {
+                      let val = e.target.value;
+                      if (casing === "titlecase") val = toTitleCase(val);
+                      else if (casing === "lowercase") val = val.toLowerCase();
+                      field.onChange(val);
+                    }
+                  : field.onChange
+              }
+              onPaste={
+                allowPattern
+                  ? (e) => {
+                      const pasted = e.clipboardData.getData("text");
+                      const disallowed = new RegExp(
+                        `[^${allowPattern.source.slice(1, -1)}]`,
+                        "g"
+                      );
+                      if (disallowed.test(pasted)) {
+                        e.preventDefault();
+                        showHint();
+                        const cleaned = pasted.replace(disallowed, "");
+                        if (cleaned)
+                          document.execCommand("insertText", false, cleaned);
+                      }
+                    }
+                  : undefined
+              }
               className={`border rounded-md p-3 text-sm outline-none transition-colors ${
                 error
                   ? "border-red-500"
@@ -590,6 +817,11 @@ function FormInput<T extends FieldValues>({
             {error && (
               <span className={`text-xs mt-1 italic ${styles.red}`}>
                 {error.message}
+              </span>
+            )}
+            {hint && !error && (
+              <span className="text-amber-600 text-xs mt-1 animate-pulse">
+                {hint}
               </span>
             )}
           </>
@@ -603,13 +835,26 @@ function ContactItem({
   Icon,
   label,
   value,
+  onClick,
 }: {
   Icon: string;
   label: string;
   value: string;
+  onClick?: () => void;
 }) {
   return (
-    <div className="flex items-start gap-4">
+    <div
+      className={`flex items-start gap-4 ${onClick ? "cursor-pointer group" : ""}`}
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={(e) => {
+        if (onClick && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+    >
       <div className="w-4 h-4 flex items-center justify-center opacity-80 mt-1">
         <Image
           src={Icon}
@@ -621,11 +866,12 @@ function ContactItem({
       </div>
       <div>
         <p className="font-bold text-sm leading-tight text-white">{label}</p>
-        <p className="text-xs opacity-70 mt-1 text-white">{value}</p>
+        <p
+          className={`text-xs opacity-70 mt-1 text-white ${onClick ? "group-hover:opacity-100 transition-opacity" : ""}`}
+        >
+          {value}
+        </p>
       </div>
     </div>
   );
-}
-function useMoblie() {
-  throw new Error("Function not implemented.");
 }
