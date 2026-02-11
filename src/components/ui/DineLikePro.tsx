@@ -26,7 +26,7 @@ const DineLikePro = () => {
 
   const foodCards: CardData[] = [
     {
-      image: "/images/food-section-images/image-1.jpg",
+      image: "/images/adventure-food-images/continental-2.png",
       title: "Fuel Up",
       optionalLine: "(Breakfast)",
       subtitle: "Easy Morning Starts",
@@ -197,7 +197,7 @@ const DineLikePro = () => {
           alt="Food and Dining"
           width={1920}
           height={1080}
-          className="w-full object-cover object-top !h-[300px] md:max-h-[500px]"
+          className="w-full object-cover object-top !h-[300px] md:!h-[500px]"
         />
         <div className={`absolute inset-0 ${styles.imageOverlayGradient}`} />
         {/* Text Overlay */}
