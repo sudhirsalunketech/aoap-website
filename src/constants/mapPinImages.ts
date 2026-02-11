@@ -25,6 +25,7 @@ export const MAP_PIN_IMAGES: Record<string, string[]> = {
     "/images/stays/lakehouse-cabin-1.jpg",
     "/images/stays/lakehouse-cabin-2.png",
     "/images/stays/lakehouse-cabin-3.jpg",
+    "/images/amenities-images/lakehouse.jpg",
   ],
 
   "RC TRACK": ["/images/map/rc-track.png", "/images/map/rc-track-1.png"],
@@ -62,8 +63,8 @@ export const MAP_PIN_IMAGES: Record<string, string[]> = {
   ],
 
   "DRAG STRIP": [
+    "/images/invest-with-us-images/drag-strip.png",
     "/images/map/drag-strip-1.jpg",
     "/images/map/drag-strip-2.jpg",
-    "/images/invest-with-us-images/drag-strip.png",
   ],
 };

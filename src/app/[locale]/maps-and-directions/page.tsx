@@ -73,7 +73,9 @@ const pins: Pin[] = [
     top: "36%",
     slug: "trails",
     images: [
-      "/images/map/trails.jpeg",
+      "/images/amenities-images/trails-car.jpg",
+      "/images/amenities-images/hills-drone-trail.jpg",
+      "/images/contactus-page-images/contact-bg.png",
       "/images/all-inclusive-experience/guided-trail-rides-3.png",
       "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
     ],
@@ -232,13 +234,12 @@ const pins: Pin[] = [
     ],
   },
   {
-    label: "The Lake House",
-    category: "The Lake House",
+    label: "POND CABIN",
+    category: "Pond Cabin",
     left: "85%",
     top: "80%",
     slug: "trails",
     images: MAP_PIN_IMAGES["LAKE HOUSE"],
-    path: getAmenityPath("trails"),
     amenities: [
       "Lake View Stay",
       "Peaceful Surroundings",
@@ -365,7 +366,7 @@ export default function MapsPage() {
       icon: "/images/maps-and-directions-images/duplex-trackside-dry-cabins.png",
     },
     {
-      label: "The Lake House",
+      label: "Pond Cabin",
       icon: "/images/maps-and-directions-images/lakehouse-icon.png",
     },
     {
@@ -453,6 +454,7 @@ export default function MapsPage() {
 
               {filters.map(({ label, icon }) => {
                 const active = activeFilter === label;
+                const filterColor = CATEGORY_COLORS[label] || "#2D7FF9";
 
                 return (
                   <button
@@ -483,9 +485,17 @@ export default function MapsPage() {
                     }}
                     className={`flex-shrink-0 lg:w-full flex items-center gap-2 px-3 py-[5px] rounded-[8px] text-[18px] border transition-all duration-200 ${
                       active
-                        ? "bg-[#2D7FF9] border-[#2D7FF9] font-semibold shadow-sm"
+                        ? "font-semibold shadow-sm"
                         : "bg-white border-[#E5E7EB] font-normal hover:bg-[#F9FAFB]"
                     } ${active ? styles.filterTextActive : styles.filterTextInactive}`}
+                    style={
+                      active
+                        ? {
+                            backgroundColor: filterColor,
+                            borderColor: filterColor,
+                          }
+                        : undefined
+                    }
                   >
                     <span
                       className={`w-5 h-5 flex items-center justify-center rounded-[5px] ${
@@ -663,7 +673,13 @@ export default function MapsPage() {
                           >
                             <div
                               className="hidden sm:block relative w-10 h-10 flex items-center justify-center cursor-pointer"
-                              onClick={() => setActivePin(pin)}
+                              onClick={() => {
+                                if (mapRef.current) {
+                                  setScrollLeft(mapRef.current.scrollLeft);
+                                }
+                                setActivePin(pin);
+                                setActiveFilter(pin.category);
+                              }}
                             >
                               <div
                                 className="absolute w-12 h-12 rounded-full blur-2xl"
