@@ -64,6 +64,11 @@ export const addToCartThunk = createAsyncThunk<
       startDate: payload.checkIn,
       endDate: payload.checkOut,
       guestsCount: guestsCount,
+      attribute: {
+        adult: payload.bookingData.adults,
+        child: payload.bookingData.children,
+        pet: payload.bookingData.pets,
+      },
       ...(existingCartId && { cartId: existingCartId }),
     };
 
@@ -173,6 +178,11 @@ export const updateCartItemThunk = createAsyncThunk<
     startDate: string;
     endDate: string;
     guestsCount: number;
+    attribute: {
+      adult: number;
+      child: number;
+      pet: number;
+    };
   },
   { rejectValue: string }
 >("cart/updateCartItem", async (payload, { rejectWithValue }) => {

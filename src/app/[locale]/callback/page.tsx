@@ -11,7 +11,9 @@ type PageProps = {
 export default async function CallbackPage(props: PageProps) {
   const params = await props.params;
   const searchParams = await props.searchParams;
+  console.log("searchParams", searchParams);
   const tokenParam = searchParams?.token;
+  console.log("tokenParam", tokenParam);
   const token = Array.isArray(tokenParam) ? tokenParam[0] : tokenParam;
 
   // If no token in query => 404 (prevents direct navigation)
