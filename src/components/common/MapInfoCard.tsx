@@ -37,7 +37,11 @@ export default function MapInfoCard({
         className="absolute -top-[26px] sm:-top-8 left-0 w-full translate-y-0 sm:-translate-y-[2px] pointer-events-none select-none z-20"
       />
 
-      <div className="relative px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 bg-white flex flex-col gap-2 sm:gap-3 h-[320px] sm:h-[397px] font-poppins">
+      <div
+        className={`relative px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 bg-white flex flex-col gap-2 sm:gap-3 font-poppins ${
+          path ? "h-[320px] sm:h-[397px]" : "h-[280px] sm:h-[350px]"
+        }`}
+      >
         <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
           <h3 className="text-[17px] sm:text-[20px] font-black text-gray-800 leading-tight">
             {title}
