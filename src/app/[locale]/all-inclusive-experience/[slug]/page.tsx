@@ -1,5 +1,5 @@
 "use client";
-import { useParams, notFound } from "next/navigation";
+import { useParams, useRouter, notFound } from "next/navigation";
 import React, { useState } from "react";
 import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
@@ -15,6 +15,7 @@ import { AMENITY_DATA } from "@/lib/constants/amenities";
 
 export default function Page() {
   const params = useParams<{ slug: string }>();
+  const router = useRouter();
 
   const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
 
@@ -37,10 +38,28 @@ export default function Page() {
       {/* NAVBAR */}
       <MainNavbarV2
         stickyByDefault={true}
+        hideBookingWidget={true} // ✅ ADD THIS
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       />
 
       <section className="relative pt-2 w-full amenities-details-bg">
+        {/* Mobile: Back button */}
+        <div className="w-[90%] mx-auto pt-3 pb-1 md:hidden">
+          <button
+            onClick={() => router.back()}
+            className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm"
+          >
+            <Image
+              src="/icons/back-arrow.svg"
+              alt="back arrow"
+              width={9}
+              height={9}
+            />
+            <span>Back</span>
+          </button>
+        </div>
+
+        {/* Desktop: Full breadcrumb */}
         <div className="w-[90%] mx-auto py-5 hidden md:block">
           <AccountBreadcrumb
             items={[

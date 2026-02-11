@@ -1,8 +1,6 @@
 import { Media } from "@/components/amenities/mediaCarousel";
 
 export const AMENITY_IMAGES: Record<string, Media[]> = {
-  /* ✅ Resort Pool */
-  /* ✅ Resort Pool */
   "resort-pool": [
     {
       src: "/images/amenities-images/resort-pool-1.jpg",
@@ -26,6 +24,21 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
     },
     {
       src: "/images/amenities-images/resort-pool-4.png",
+      type: "image" as const,
+      alt: "Resort pool complex",
+    },
+    {
+      src: "/images/blog-details-images/family-in-pool.png",
+      type: "image" as const,
+      alt: "Resort pool complex",
+    },
+    {
+      src: "/images/map/pool-1.jpg",
+      type: "image" as const,
+      alt: "Resort pool complex",
+    },
+    {
+      src: "/images/activities/playground.png",
       type: "image" as const,
       alt: "Resort pool complex",
     },
@@ -55,17 +68,41 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
     },
   ],
 
-  /* ✅ Trails / Creeks */
   trails: [
     {
-      src: "/images/map/orions-belt.png",
+      src: "/images/all-inclusive-experience/guided-night-rides-3.png",
       type: "image" as const,
-      alt: "Nature trail",
+      alt: "Guided night trail ride",
     },
     {
-      src: "/images/map/orions-belt.jpg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-1.jpg",
       type: "image" as const,
-      alt: "Scenic trail",
+      alt: "Guided trail ride 1",
+    },
+    {
+      src: "/images/all-inclusive-experience/guided-trail-rides-2.jpeg",
+      type: "image" as const,
+      alt: "Guided trail ride 2",
+    },
+    {
+      src: "/images/all-inclusive-experience/guided-trail-rides-3.png",
+      type: "image" as const,
+      alt: "Guided trail ride 3",
+    },
+    {
+      src: "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
+      type: "image" as const,
+      alt: "Guided trail ride 4",
+    },
+    {
+      src: "/images/all-inclusive-experience/guided-trail-rides-5.jpg",
+      type: "image" as const,
+      alt: "Guided trail ride 5",
+    },
+    {
+      src: "/images/all-inclusive-experience/guided-trail-rides-6.jpeg",
+      type: "image" as const,
+      alt: "Guided trail ride 6",
     },
   ],
 
@@ -102,7 +139,6 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
     },
   ],
 
-  /* ✅ Lodge Restaurant & Bar (using Lodge images) */
   restaurant: [
     {
       src: "/images/map/common-area.jpg",

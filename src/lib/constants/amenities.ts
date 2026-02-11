@@ -139,13 +139,7 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     age: "All ages",
     hours: "Open all day",
     features: ["Nature trails", "Creeks", "Scenic views"],
-    media: [
-      {
-        src: "/images/map/trails.jpeg",
-        type: "image" as const,
-        alt: "Trails",
-      },
-    ] as Media[],
+    media: AMENITY_IMAGES["trails"],
   },
 
   raceTracks: {
