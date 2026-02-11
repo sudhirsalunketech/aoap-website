@@ -6,11 +6,11 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
 import CTAButton from "@/components/ui/CTAButton";
-import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import { ExperienceDetailData } from "@/lib/constants/ExperienceDetailTypes";
 import styles from "@/styles/scss/ExperienceDetails.module.scss";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 import { MainNavbarV2 } from "../common/MainNavbarV2";
@@ -27,7 +27,7 @@ export default function ExperienceDetailPage({ data }: Props) {
   const [isGalleryOpen, setIsGalleryOpen] = useState(true);
   const [initialMediaIndex] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+  const router = useRouter();
   // Prevent body scroll when sidebar is open
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -73,9 +73,23 @@ export default function ExperienceDetailPage({ data }: Props) {
       </div>
 
       <section className="relative w-full min-h-screen amenities-details-bg pt-2">
+        <div className="w-[90%] mx-auto pb-3 pb-1">
+          <button
+            onClick={() => router.back()}
+            className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm md:hidden"
+          >
+            <Image
+              src="/icons/back-arrow.svg"
+              alt="back arrow"
+              width={9}
+              height={9}
+            />
+            <span>Back</span>
+          </button>
+        </div>
         <div className="w-full max-w-[1200px] mx-auto px-4">
           {data.breadcrumbs && (
-            <div className="py-4">
+            <div className="py-4  max-sm:hidden ">
               <AccountBreadcrumb items={data.breadcrumbs} />
             </div>
           )}

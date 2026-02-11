@@ -117,7 +117,7 @@ export default function MediaCarousel({
       )}
 
       {/* MAIN VIEWPORT */}
-      <div className="relative w-full max-w-5xl mt-12 md:mt-0">
+      <div className="relative w-full max-w-5xl ">
         <div className="relative w-full h-[300px] md:h-[450px] lg:h-[500px] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
           <MediaContent mediaItem={currentMedia} />
 
