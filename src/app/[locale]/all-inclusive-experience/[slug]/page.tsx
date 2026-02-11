@@ -44,7 +44,7 @@ export default function Page() {
 
       <section className="relative pt-2 w-full amenities-details-bg">
         {/* Mobile: Back button */}
-        <div className="w-[90%] mx-auto pt-3 pb-1 md:hidden">
+        <div className="w-[90%] mx-auto pb-3 pb-1 md:hidden">
           <button
             onClick={() => router.back()}
             className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm"
