@@ -21,7 +21,10 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
       "Poolside bar, snacks, and food delivery to cabanas",
       "Life Guards always on duty",
     ],
-    media: AMENITY_IMAGES["resort-pool"],
+    media: AMENITY_IMAGES["resort-pool"].map((img) => ({
+      ...img,
+      title: "Resort Pool Complex",
+    })),
   },
 
   cigarVip: {
@@ -139,7 +142,10 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     age: "All ages",
     hours: "Open all day",
     features: ["Nature trails", "Creeks", "Scenic views"],
-    media: AMENITY_IMAGES["trails"],
+    media: AMENITY_IMAGES["trails"].map((img) => ({
+      ...img,
+      title: "Trail Accessible Creeks & Springs",
+    })),
   },
 
   raceTracks: {
@@ -151,7 +157,10 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     age: "16+",
     hours: "Open from 8 AM to 8 PM",
     features: ["Beginner tracks", "Pro tracks", "Safety barriers"],
-    media: AMENITY_IMAGES["race-tracks"],
+    media: AMENITY_IMAGES["race-tracks"].map((img) => ({
+      ...img,
+      title: "Race Tracks",
+    })),
   },
 
   dragStrip: {
@@ -186,7 +195,10 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
       "RC car rentals included",
       "Viewing area for spectators",
     ],
-    media: AMENITY_IMAGES["rc-track"],
+    media: AMENITY_IMAGES["rc-track"].map((img) => ({
+      ...img,
+      title: "RC Track",
+    })),
   },
 
   washbay: {
@@ -233,7 +245,10 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     age: "All ages",
     hours: "Open from 11 AM to 10 PM",
     features: ["Full menu", "Bar", "Indoor seating"],
-    media: AMENITY_IMAGES["restaurant"],
+    media: AMENITY_IMAGES["restaurant"].map((img) => ({
+      ...img,
+      title: "The Lodge & Restaurant",
+    })),
   },
 
   pavilion: {
@@ -245,7 +260,10 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     age: "All ages",
     hours: "Open by booking",
     features: ["Event space", "Gardens", "Stage area"],
-    media: AMENITY_IMAGES["pavilion"],
+    media: AMENITY_IMAGES["pavilion"].map((img) => ({
+      ...img,
+      title: "Pavilion",
+    })),
   },
 
   store: {
