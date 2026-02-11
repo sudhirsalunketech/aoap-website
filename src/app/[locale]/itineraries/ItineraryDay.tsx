@@ -12,12 +12,27 @@ interface DayData {
   header: string;
   times: string[];
   descriptions: Description[];
+  images: string[];
 }
 
 interface ItineraryDayProps {
   day: DayData;
   isMobile: boolean;
 }
+
+/** Normalise a time string: space before AM/PM, uppercase, spaces around dashes */
+const formatTime = (time: string): string => {
+  let t = time;
+  // Insert space before am/pm (case-insensitive) and uppercase it
+  t = t.replace(/(\d)\s*(am|pm)/gi, (_, d, ap) => `${d} ${ap.toUpperCase()}`);
+  // Remove duplicate AM/PM e.g. "9:00 PM PM" → "9:00 PM"
+  t = t.replace(/(AM|PM)\s+(AM|PM)/gi, "$1");
+  // Ensure exactly one space around en-dash (–)
+  t = t.replace(/\s*\u2013\s*/g, " \u2013 ");
+  // Ensure exactly one space around hyphen (-) between digits
+  t = t.replace(/(\d)\s*-\s*(\d)/g, "$1 - $2");
+  return t;
+};
 
 const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
   // Toggle state
@@ -66,14 +81,14 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
                 className={styles.detailsText}
                 style={{ gridColumn: "span 2" }}
               >
-                <div className="w-full">
+                <div className="w-full flex-1 flex flex-col">
                   {day.descriptions.map((desc, idx) => {
                     if (!day.times[idx] || day.times[idx].trim() === "")
                       return null;
                     return (
                       <div
                         key={idx}
-                        className="flex items-stretch w-full border-b border-gray-400 last:border-0"
+                        className="flex items-stretch w-full border-b border-gray-200 last:border-0 last:flex-1"
                       >
                         <div className="bg-[#FFF5EA] w-[130px] sm:w-[130px] md:w-[180px] min-w-[133px] sm:min-w-[130px] md:min-w-[180px] p-2 sm:p-6 flex flex-col justify-start items-start">
                           <div className="flex flex-row items-center flex-nowrap gap-1 sm:gap-2 w-full">
@@ -85,8 +100,8 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
                               schedule
                             </span>
 
-                            <span className="text-[14px] max-sm:text-xs font-semibold whitespace-normal text-[#333333] leading-none">
-                              {day.times[idx]}
+                            <span className="text-[12px] max-sm:text-xs font-semibold whitespace-normal text-[#333333] leading-normal">
+                              {formatTime(day.times[idx])}
                             </span>
                           </div>
                         </div>
@@ -111,13 +126,13 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
               </div>
 
               <div className={styles.activityImageWrapper}>
-                {[1, 2, 2, 4, 1, 5].map((imgNum, i) => (
+                {day.images.map((imgSrc, i) => (
                   <Image
                     key={i}
-                    src={`/images/itineraries/itinerary-${imgNum}.png`}
+                    src={imgSrc}
                     alt="Activity"
-                    width={300}
-                    height={200}
+                    width={140}
+                    height={140}
                     className="object-cover"
                   />
                 ))}
