@@ -479,9 +479,13 @@ export default function RequestProposalSection() {
                         <button
                           type="button"
                           onClick={() => setIsCountryOpen((prev) => !prev)}
-                          className="h-full flex items-center gap-1 bg-white pl-2 pr-4 text-[11px] text-[#3A3A3A] border-r border-[#D6E0F5] cursor-pointer whitespace-nowrap rounded-l-md"
+                          className="h-full flex items-center gap-1 bg-white pl-2 pr-4 text-[10px] text-[#3A3A3A] border-r border-[#D6E0F5] cursor-pointer whitespace-nowrap rounded-l-md"
                         >
-                          {selectedCountry.code} ({selectedCountry.short})
+                          <span className="text-[11px]">
+                            {" "}
+                            {selectedCountry.code} ({selectedCountry.short}
+                            ){" "}
+                          </span>
                           {/* Down Arrow */}
                           <span className="ml-1 w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[3px] border-t-[#3A3A3A]" />
                         </button>

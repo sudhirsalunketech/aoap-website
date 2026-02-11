@@ -200,7 +200,7 @@ const familyCabinData: StayDetailData = {
       ),
     },
   ],
-  mapImage: "/images/stays/map.jpeg",
+  mapImage: "/images/map_image_new.png",
   mapAlt: "Centrally located close to tracks, pool, and dining",
   highlights: [
     {
