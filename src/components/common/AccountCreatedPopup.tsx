@@ -16,12 +16,11 @@ type AccountCreatedPopupProps = {
 export default function AccountCreatedPopup({
   open,
   onOpenChange,
-  onGoToAccount,
 }: AccountCreatedPopupProps) {
-  const handleGoToAccount = () => {
-    onOpenChange(false);
-    onGoToAccount?.();
-  };
+  // const handleGoToAccount = () => {
+  //   onOpenChange(false);
+  //   onGoToAccount?.();
+  // };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -84,11 +83,17 @@ export default function AccountCreatedPopup({
 
           <div className={styles.buttonWrapper}>
             <CTAButtonV2
+              text="Close"
+              variant="orange"
+              onClick={() => onOpenChange(false)}
+              iconSrc="/images/svg/arrow-forward.svg"
+            />
+            {/* <CTAButtonV2
               text="Go to your Account"
               variant="orange"
               onClick={handleGoToAccount}
               iconSrc="/images/svg/arrow-forward.svg"
-            />
+            /> */}
           </div>
         </div>
       </DialogContent>

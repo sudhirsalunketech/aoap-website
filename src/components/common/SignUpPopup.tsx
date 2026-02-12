@@ -2,7 +2,7 @@
 
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,7 +12,12 @@ import Checkbox from "@/components/common/form-fields/Checkbox";
 import TextInput from "@/components/common/form-fields/TextInput";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
-import { signUpGuest, signInGuest } from "@/lib/api/guests";
+import {
+  signUpGuest,
+  signInGuest,
+  verifyOtp,
+  resendOtp,
+} from "@/lib/api/guests";
 import { showToast } from "@/lib/toast";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
@@ -73,7 +78,29 @@ export default function SignUpPopup({
   const [countryCode, setCountryCode] = useState("+1");
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
-  const [loginMode, setLoginMode] = useState<"phone" | "email">("phone");
+  const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
+
+  // OTP Verification state
+  const [showOtpVerification, setShowOtpVerification] = useState(false);
+  const [registeredEmail, setRegisteredEmail] = useState("");
+  const [registeredPhone, setRegisteredPhone] = useState("");
+  const [mobileOtp, setMobileOtp] = useState<string[]>([
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+  ]);
+  const [emailOtp, setEmailOtp] = useState<string[]>(["", "", "", "", "", ""]);
+  const [mobileTimer, setMobileTimer] = useState(30);
+  const [emailTimer, setEmailTimer] = useState(30);
+  const [otpVerifying, setOtpVerifying] = useState(false);
+  const [otpSuccess, setOtpSuccess] = useState(false);
+  const mobileOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const emailOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const otpSuccessTimerRef = useRef<NodeJS.Timeout | null>(null);
+
   const router = useRouter();
   const dispatch = useAppDispatch();
 
@@ -121,13 +148,168 @@ export default function SignUpPopup({
     );
     setPhoneNumber("");
     setCountryCode("+1");
-    setLoginMode("phone");
+    setLoginMode("email");
+  };
+
+  const resetOtpState = useCallback(() => {
+    setShowOtpVerification(false);
+    setMobileOtp(["", "", "", "", "", ""]);
+    setEmailOtp(["", "", "", "", "", ""]);
+    setMobileTimer(30);
+    setEmailTimer(30);
+    setOtpVerifying(false);
+    setOtpSuccess(false);
+    setRegisteredEmail("");
+    setRegisteredPhone("");
+    if (otpSuccessTimerRef.current) {
+      clearTimeout(otpSuccessTimerRef.current);
+      otpSuccessTimerRef.current = null;
+    }
+  }, []);
+
+  // OTP countdown timers
+  useEffect(() => {
+    if (!showOtpVerification) return;
+
+    const interval = setInterval(() => {
+      setMobileTimer((prev) => (prev > 0 ? prev - 1 : 0));
+      setEmailTimer((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [showOtpVerification]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (otpSuccessTimerRef.current) {
+        clearTimeout(otpSuccessTimerRef.current);
+      }
+    };
+  }, []);
+
+  const isBothOtpComplete =
+    mobileOtp.every((d) => d !== "") && emailOtp.every((d) => d !== "");
+
+  const handleOtpChange = (
+    index: number,
+    value: string,
+    type: "mobile" | "email"
+  ) => {
+    // Only allow single numeric digit
+    if (value && !/^\d$/.test(value)) return;
+
+    const otp = type === "mobile" ? [...mobileOtp] : [...emailOtp];
+    const setOtp = type === "mobile" ? setMobileOtp : setEmailOtp;
+    const refs = type === "mobile" ? mobileOtpRefs : emailOtpRefs;
+
+    otp[index] = value;
+    setOtp(otp);
+
+    // Auto-focus next input
+    if (value && index < 5) {
+      refs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleOtpKeyDown = (
+    index: number,
+    e: React.KeyboardEvent,
+    type: "mobile" | "email"
+  ) => {
+    const otp = type === "mobile" ? mobileOtp : emailOtp;
+    const refs = type === "mobile" ? mobileOtpRefs : emailOtpRefs;
+
+    if (e.key === "Backspace" && !otp[index] && index > 0) {
+      refs.current[index - 1]?.focus();
+    }
+  };
+
+  const handleOtpPaste = (
+    e: React.ClipboardEvent,
+    type: "mobile" | "email"
+  ) => {
+    e.preventDefault();
+    const paste = e.clipboardData
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, 6);
+    if (!paste) return;
+
+    const otp = type === "mobile" ? [...mobileOtp] : [...emailOtp];
+    const setOtp = type === "mobile" ? setMobileOtp : setEmailOtp;
+    const refs = type === "mobile" ? mobileOtpRefs : emailOtpRefs;
+
+    for (let i = 0; i < paste.length; i++) {
+      otp[i] = paste[i];
+    }
+    setOtp(otp);
+
+    // Focus the next empty or last input
+    const nextIndex = Math.min(paste.length, 5);
+    refs.current[nextIndex]?.focus();
+  };
+
+  const handleResendOtp = async (type: "EMAIL" | "PHONE") => {
+    try {
+      await resendOtp({ type });
+      showToast.success("Success!", "OTP has been sent successfully.");
+      // Reset the specific timer
+      if (type === "PHONE") {
+        setMobileTimer(30);
+      } else {
+        setEmailTimer(30);
+      }
+    } catch {
+      showToast.error("Error!", "Failed to resend OTP. Please try again.");
+    }
+  };
+
+  const handleVerifyOtp = async () => {
+    if (!isBothOtpComplete) return;
+
+    setOtpVerifying(true);
+    setOtpSuccess(false);
+
+    try {
+      await verifyOtp({
+        mobile: mobileOtp.join(""),
+        email: emailOtp.join(""),
+      });
+
+      setOtpSuccess(true);
+
+      // After 3 seconds, close popup and show success popup
+      otpSuccessTimerRef.current = setTimeout(() => {
+        const wasOpen = showOtpVerification;
+        resetOtpState();
+        setOpen(false);
+        setActiveView("login");
+        resetAllForms();
+        if (wasOpen) {
+          setShowSuccessPopup(true);
+        }
+      }, 3000);
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      const message =
+        error?.response?.data?.message ||
+        "OTP verification failed. Please try again.";
+      showToast.error("Error!", message);
+    } finally {
+      setOtpVerifying(false);
+    }
   };
 
   const handleClose = () => {
+    const wasInOtpStep = showOtpVerification;
+    resetOtpState();
     setOpen(false);
     setActiveView("login");
     resetAllForms();
+    if (wasInOtpStep) {
+      setShowSuccessPopup(true);
+    }
   };
 
   const onSubmit = async (data: SignUpFormData) => {
@@ -144,8 +326,9 @@ export default function SignUpPopup({
         const token = url.searchParams.get("token");
         if (token) {
           localStorage.setItem(AUTH_TOKEN_KEY, token);
-          // Dispatch to Redux so navbar reacts immediately
-          dispatch(setTokenFromCallback(token));
+          // NOTE: Don't dispatch to Redux here — it would set isAuthed=true,
+          // causing the navbar to unmount SignUpPopup before the success popup
+          // can render. AuthBootstrap will hydrate the token on next navigation.
         }
       }
 
@@ -164,8 +347,14 @@ export default function SignUpPopup({
         // Non-blocking: guestId will be fetched later if needed
       }
 
-      handleClose();
-      setShowSuccessPopup(true);
+      showToast.success("Success!", "Account has been created successfully.");
+
+      // Store registered details for OTP step display
+      setRegisteredEmail(data.email);
+      setRegisteredPhone(`${countryCode}${data.phoneNumber}`);
+      setShowOtpVerification(true);
+      setMobileTimer(30);
+      setEmailTimer(30);
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
       const message =
@@ -271,323 +460,342 @@ export default function SignUpPopup({
                     />
                   </svg>
                 </button>
-                <div className={styles.modalHeading}>
-                  {/* <span className={styles.headingText}>Login or <br /> Create your account</span>  */}
-                  {/* <span className={styles.headingText}>Verify your Phone <br/> Number</span>  */}
-                  <span className={styles.headingText}>Create an Account</span>
-                </div>
-
-                <div className={styles.accountWrapper}>
-                  <div className={styles.formGroup}>
-                    <label className={checkoutStyles.formLabel}>
-                      Phone Number<span className="text-red-600">*</span>
-                    </label>
-                    <div className={checkoutStyles.phoneWrapper}>
-                      <select
-                        className={checkoutStyles.countrySelect}
-                        value={countryCode}
-                        onChange={(e) => setCountryCode(e.target.value)}
-                      >
-                        <option value="+1">+1</option>
-                        {countryCodeOptions.map((code) => (
-                          <option key={code} value={code}>
-                            {code}
-                          </option>
-                        ))}
-                      </select>
-                      <div className={checkoutStyles.divider}></div>
-                      <input
-                        type="text"
-                        placeholder="Enter Phone Number"
-                        value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(e.target.value)}
-                        className={checkoutStyles.phoneInput}
-                      />
-                    </div>
-                  </div>
-
-                  <p className={styles.phoneInfoText}>
-                    We&apos;ll call or text you to confirm your number. Standard
-                    message and data rates apply.{" "}
-                    <Link href="/privacy-policy" className={styles.privacyLink}>
-                      Privacy Policy
-                    </Link>
-                  </p>
-
-                  <div className={styles.btnWrapper}>
-                    {/* <div className="btnContainer"> */}
-                    <button className="ctaBtn ctaBtnFull">
-                      <span className="ctaText">Continue</span>
-                      <span className="ctaIconWrapper">
-                        <span className="material-symbols-outlined ctIcon">
-                          arrow_forward
-                        </span>
+                {!showOtpVerification && (
+                  <>
+                    <div className={styles.modalHeading}>
+                      <span className={styles.headingText}>
+                        Create an Account
                       </span>
-                    </button>
-                    {/* </div> */}
-                  </div>
-
-                  <p className={styles.termsText}>
-                    By verifying, you accept the{" "}
-                    <Link
-                      href="/terms-and-conditions"
-                      className={styles.termsLink}
-                    >
-                      Terms & Conditions
-                    </Link>{" "}
-                    and{" "}
-                    <Link href="/privacy-policy" className={styles.termsLink}>
-                      Privacy Policy
-                    </Link>
-                    .
-                  </p>
-
-                  <div className={styles.separatorContainer}>
-                    <div className={styles.separatorLine} />
-                    <span className={styles.separatorText}>Or Continue</span>
-                    <div className={styles.separatorLine} />
-                  </div>
-
-                  <div className={styles.socialBtnWrapper}>
-                    <button
-                      type="button"
-                      className={checkoutStyles.socialButton}
-                      onClick={handleGoogleLogin}
-                    >
-                      <Image
-                        src="/images/svg/google.svg"
-                        alt="Google"
-                        width={24}
-                        height={24}
-                        unoptimized
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      className={checkoutStyles.socialButton}
-                    >
-                      <Image
-                        src="/images/svg/facebook.svg"
-                        alt="Facebook"
-                        width={24}
-                        height={24}
-                        unoptimized
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      className={checkoutStyles.socialButton}
-                    >
-                      <Image
-                        src="/images/svg/apple.svg"
-                        alt="Apple"
-                        width={24}
-                        height={24}
-                        unoptimized
-                      />
-                    </button>
-                  </div>
-
-                  <div className={styles.emailFullWidth}>
-                    <button
-                      type="button"
-                      className={`${checkoutStyles.emailButton} w-full`}
-                    >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>Continue with Email</span>
-                    </button>
-                  </div>
-
-                  <div className={styles.signUpTextWrapper}>
-                    <p className={styles.signUpText}>
-                      Don&apos;t have an account?{" "}
-                      <a href="#" className={styles.signUpLink}>
-                        Sign Up
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className={styles.otpVerficationWrapper}>
-                  <div className={styles.otpTextWrapper}>
-                    <div className={styles.otpText}>
-                      Enter the OTP sent to your Mobile Number <br />
-                      <span className={styles.otpNumber}>+1 512-670-3358</span>
-                    </div>
-                  </div>
-
-                  <div className={styles.otpInputBoxWrapper}>
-                    <div className={styles.otpTxt}>Enter OTP*</div>
-
-                    <div className={styles.otpInputWrapper}>
-                      <div className={`${styles.otpInput} ${styles.otpActive}`}>
-                        <input type="text" name="otpNumber" />
-                      </div>
-                      <div className={styles.otpInput}>
-                        <input type="text" name="otpNumber" />
-                      </div>
-                      <div className={styles.otpInput}>
-                        <input type="text" name="otpNumber" />
-                      </div>
-                      <div className={styles.otpInput}>
-                        <input type="text" name="otpNumber" />
-                      </div>
-                      <div className={styles.otpInput}>
-                        <input type="text" name="otpNumber" />
-                      </div>
                     </div>
 
-                    <div className={styles.resendWrapper}>
-                      <div className={styles.counterTxtWrapper}>
-                        <span
-                          className={`${styles.clockIcon} material-symbols-outlined`}
+                    <div className={styles.accountWrapper}>
+                      <div className={styles.formGroup}>
+                        <label className={checkoutStyles.formLabel}>
+                          Phone Number<span className="text-red-600">*</span>
+                        </label>
+                        <div className={checkoutStyles.phoneWrapper}>
+                          <select
+                            className={checkoutStyles.countrySelect}
+                            value={countryCode}
+                            onChange={(e) => setCountryCode(e.target.value)}
+                          >
+                            <option value="+1">+1</option>
+                            {countryCodeOptions.map((code) => (
+                              <option key={code} value={code}>
+                                {code}
+                              </option>
+                            ))}
+                          </select>
+                          <div className={checkoutStyles.divider}></div>
+                          <input
+                            type="text"
+                            placeholder="Enter Phone Number"
+                            value={phoneNumber}
+                            onChange={(e) => setPhoneNumber(e.target.value)}
+                            className={checkoutStyles.phoneInput}
+                          />
+                        </div>
+                      </div>
+
+                      <p className={styles.phoneInfoText}>
+                        We&apos;ll call or text you to confirm your number.
+                        Standard message and data rates apply.{" "}
+                        <Link
+                          href="/privacy-policy"
+                          className={styles.privacyLink}
                         >
-                          schedule
-                        </span>
-                        <span className={styles.counterTxt}>21s</span>
+                          Privacy Policy
+                        </Link>
+                      </p>
+
+                      <div className={styles.btnWrapper}>
+                        {/* <div className="btnContainer"> */}
+                        <button className="ctaBtn ctaBtnFull">
+                          <span className="ctaText">Continue</span>
+                          <span className="ctaIconWrapper">
+                            <span className="material-symbols-outlined ctIcon">
+                              arrow_forward
+                            </span>
+                          </span>
+                        </button>
+                        {/* </div> */}
                       </div>
-                      <div className={styles.resendTxt}>Re-Send OTP</div>
-                    </div>
-                  </div>
 
-                  <div className={styles.btnWrapper}>
-                    {/* <div className="btnContainer"> */}
-                    <button className="ctaBtn ctaBtnFull">
-                      <span className="ctaText">Verify OTP</span>
-                      <span className="ctaIconWrapper">
-                        <span className="material-symbols-outlined ctIcon">
-                          arrow_forward
+                      <p className={styles.termsText}>
+                        By verifying, you accept the{" "}
+                        <Link
+                          href="/terms-and-conditions"
+                          className={styles.termsLink}
+                        >
+                          Terms & Conditions
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                          href="/privacy-policy"
+                          className={styles.termsLink}
+                        >
+                          Privacy Policy
+                        </Link>
+                        .
+                      </p>
+
+                      <div className={styles.separatorContainer}>
+                        <div className={styles.separatorLine} />
+                        <span className={styles.separatorText}>
+                          Or Continue
                         </span>
+                        <div className={styles.separatorLine} />
+                      </div>
+
+                      <div className={styles.socialBtnWrapper}>
+                        <button
+                          type="button"
+                          className={checkoutStyles.socialButton}
+                          onClick={handleGoogleLogin}
+                        >
+                          <Image
+                            src="/images/svg/google.svg"
+                            alt="Google"
+                            width={24}
+                            height={24}
+                            unoptimized
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          className={checkoutStyles.socialButton}
+                        >
+                          <Image
+                            src="/images/svg/facebook.svg"
+                            alt="Facebook"
+                            width={24}
+                            height={24}
+                            unoptimized
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          className={checkoutStyles.socialButton}
+                        >
+                          <Image
+                            src="/images/svg/apple.svg"
+                            alt="Apple"
+                            width={24}
+                            height={24}
+                            unoptimized
+                          />
+                        </button>
+                      </div>
+
+                      <div className={styles.emailFullWidth}>
+                        <button
+                          type="button"
+                          className={`${checkoutStyles.emailButton} w-full`}
+                        >
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span>Continue with Email</span>
+                        </button>
+                      </div>
+
+                      <div className={styles.signUpTextWrapper}>
+                        <p className={styles.signUpText}>
+                          Don&apos;t have an account?{" "}
+                          <a href="#" className={styles.signUpLink}>
+                            Sign Up
+                          </a>
+                        </p>
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {/* OTP Verification Step */}
+                {showOtpVerification && (
+                  <div className={styles.otpVerficationWrapper}>
+                    <div className={styles.modalHeading}>
+                      <span className={styles.headingText}>
+                        Verify Your Account
                       </span>
-                    </button>
-                    {/* </div> */}
-                  </div>
-
-                  <p className={styles.termsText}>
-                    By verifying, you accept the{" "}
-                    <Link
-                      href="/terms-and-conditions"
-                      className={styles.termsLink}
-                    >
-                      Terms & Conditions
-                    </Link>{" "}
-                    and{" "}
-                    <Link href="/privacy-policy" className={styles.termsLink}>
-                      Privacy Policy
-                    </Link>
-                    .
-                  </p>
-                </div>
-
-                <div className={styles.createAccountWrapper}>
-                  <form onSubmit={handleSubmit(onSubmit)} noValidate>
-                    <PhoneInput
-                      label="Phone Number"
-                      required
-                      placeholder="Enter Phone Number"
-                      countryCode={countryCode}
-                      onCountryCodeChange={setCountryCode}
-                      countryCodeOptions={countryCodeOptions}
-                      error={errors.phoneNumber?.message}
-                      formGroupClassName={styles.formGroup}
-                      labelClassName={checkoutStyles.formLabel}
-                      inputWrapperClassName={checkoutStyles.phoneWrapper}
-                      inputClassName={checkoutStyles.phoneInput}
-                      countrySelectClassName={checkoutStyles.countrySelect}
-                      dividerClassName={checkoutStyles.divider}
-                      inputMode="numeric"
-                      {...register("phoneNumber")}
-                    />
-
-                    <TextInput
-                      label="Email Address"
-                      required
-                      placeholder="Enter Email Address"
-                      error={errors.email?.message}
-                      formGroupClassName={styles.formGroup}
-                      labelClassName={checkoutStyles.formLabel}
-                      inputWrapperClassName={checkoutStyles.phoneWrapper}
-                      inputClassName={checkoutStyles.phoneInput}
-                      {...register("email")}
-                    />
-
-                    <PasswordInput
-                      label="Password"
-                      required
-                      placeholder="Password"
-                      error={errors.password?.message}
-                      formGroupClassName={styles.formGroup}
-                      labelClassName={checkoutStyles.formLabel}
-                      inputWrapperClassName={checkoutStyles.phoneWrapper}
-                      inputClassName={checkoutStyles.phoneInput}
-                      {...register("password")}
-                    />
-
-                    <PasswordInput
-                      label="Confirm Password"
-                      required
-                      placeholder="Confirm Password"
-                      error={errors.confirmPassword?.message}
-                      formGroupClassName={styles.formGroup}
-                      labelClassName={checkoutStyles.formLabel}
-                      inputWrapperClassName={checkoutStyles.phoneWrapper}
-                      inputClassName={checkoutStyles.phoneInput}
-                      {...register("confirmPassword")}
-                    />
-
-                    <div className={styles.conditionWrapper}>
-                      <Checkbox
-                        checked={promotions}
-                        onChange={setPromotions}
-                        label="Keep me updated on special promotions and offers."
-                        labelClassName={styles.cbLabel}
-                      />
-
-                      <Checkbox
-                        checked={whtsappNotifications}
-                        onChange={setWhtsappNotifications}
-                        label="I would like to get WhatsaApp notifications"
-                        labelClassName={styles.cbLabel}
-                      />
                     </div>
 
-                    <p className={styles.termsText}>
-                      By creating an account, you agree to AOAP&apos;s{" "}
-                      <Link
-                        href="/terms-and-conditions"
-                        className={styles.termsLink}
-                      >
-                        Terms & Conditions
-                      </Link>{" "}
-                      and{" "}
-                      <Link href="/privacy-policy" className={styles.termsLink}>
-                        Privacy Policy
-                      </Link>
-                      .
-                    </p>
+                    {/* Mobile OTP Section */}
+                    <div className={styles.otpSection}>
+                      <div className={styles.otpTextWrapper}>
+                        <div className={styles.otpText}>
+                          Enter the OTP sent to your Mobile Number <br />
+                          <span className={styles.otpNumber}>
+                            {registeredPhone}
+                          </span>
+                        </div>
+                      </div>
 
+                      <div className={styles.otpInputBoxWrapper}>
+                        <div className={styles.otpTxt}>Enter OTP*</div>
+
+                        <div className={styles.otpInputWrapper}>
+                          {mobileOtp.map((digit, i) => (
+                            <div
+                              key={`mobile-otp-${i}`}
+                              className={`${styles.otpInput} ${digit ? styles.otpActive : ""}`}
+                            >
+                              <input
+                                ref={(el) => {
+                                  mobileOtpRefs.current[i] = el;
+                                }}
+                                type="text"
+                                inputMode="numeric"
+                                maxLength={1}
+                                value={digit}
+                                onChange={(e) =>
+                                  handleOtpChange(i, e.target.value, "mobile")
+                                }
+                                onKeyDown={(e) =>
+                                  handleOtpKeyDown(i, e, "mobile")
+                                }
+                                onPaste={(e) => handleOtpPaste(e, "mobile")}
+                              />
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className={styles.resendWrapper}>
+                          <div className={styles.counterTxtWrapper}>
+                            <span
+                              className={`${styles.clockIcon} material-symbols-outlined`}
+                            >
+                              schedule
+                            </span>
+                            <span className={styles.counterTxt}>
+                              {mobileTimer}s
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            disabled={mobileTimer > 0}
+                            onClick={() => handleResendOtp("PHONE")}
+                            className={styles.resendTxt}
+                            style={{
+                              opacity: mobileTimer > 0 ? 0.5 : 1,
+                              cursor:
+                                mobileTimer > 0 ? "not-allowed" : "pointer",
+                              background: "none",
+                              border: "none",
+                              padding: 0,
+                            }}
+                          >
+                            Re-Send OTP
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Email OTP Section */}
+                    <div className={styles.otpSection}>
+                      <div className={styles.otpTextWrapper}>
+                        <div className={styles.otpText}>
+                          Enter the OTP sent to your Email Address <br />
+                          <span className={styles.otpNumber}>
+                            {registeredEmail}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className={styles.otpInputBoxWrapper}>
+                        <div className={styles.otpTxt}>Enter OTP*</div>
+
+                        <div className={styles.otpInputWrapper}>
+                          {emailOtp.map((digit, i) => (
+                            <div
+                              key={`email-otp-${i}`}
+                              className={`${styles.otpInput} ${digit ? styles.otpActive : ""}`}
+                            >
+                              <input
+                                ref={(el) => {
+                                  emailOtpRefs.current[i] = el;
+                                }}
+                                type="text"
+                                inputMode="numeric"
+                                maxLength={1}
+                                value={digit}
+                                onChange={(e) =>
+                                  handleOtpChange(i, e.target.value, "email")
+                                }
+                                onKeyDown={(e) =>
+                                  handleOtpKeyDown(i, e, "email")
+                                }
+                                onPaste={(e) => handleOtpPaste(e, "email")}
+                              />
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className={styles.resendWrapper}>
+                          <div className={styles.counterTxtWrapper}>
+                            <span
+                              className={`${styles.clockIcon} material-symbols-outlined`}
+                            >
+                              schedule
+                            </span>
+                            <span className={styles.counterTxt}>
+                              {emailTimer}s
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            disabled={emailTimer > 0}
+                            onClick={() => handleResendOtp("EMAIL")}
+                            className={styles.resendTxt}
+                            style={{
+                              opacity: emailTimer > 0 ? 0.5 : 1,
+                              cursor:
+                                emailTimer > 0 ? "not-allowed" : "pointer",
+                              background: "none",
+                              border: "none",
+                              padding: 0,
+                            }}
+                          >
+                            Re-Send OTP
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Single Verify OTP Button */}
                     <div className={styles.btnWrapper}>
                       <button
-                        type="submit"
+                        type="button"
                         className="ctaBtn ctaBtnFull"
-                        disabled={isSubmitting}
+                        disabled={
+                          !isBothOtpComplete || otpVerifying || otpSuccess
+                        }
+                        onClick={handleVerifyOtp}
+                        style={{
+                          opacity:
+                            !isBothOtpComplete || otpVerifying || otpSuccess
+                              ? 0.5
+                              : 1,
+                          cursor:
+                            !isBothOtpComplete || otpVerifying || otpSuccess
+                              ? "not-allowed"
+                              : "pointer",
+                        }}
                       >
                         <span className="ctaText">
-                          {isSubmitting ? "Creating..." : "Create Account"}
+                          {otpVerifying ? "Verifying..." : "Verify OTP"}
                         </span>
                         <span className="ctaIconWrapper">
                           <span className="material-symbols-outlined ctIcon">
@@ -597,24 +805,148 @@ export default function SignUpPopup({
                       </button>
                     </div>
 
-                    <div className={styles.signUpTextWrapper}>
-                      <p className={styles.signUpText}>
-                        Already have an account?{" "}
-                        <a
-                          href="#"
-                          className={styles.signUpLink}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            resetAllForms();
-                            setActiveView("login");
-                          }}
-                        >
-                          Sign In
-                        </a>
+                    {/* Success message */}
+                    {otpSuccess && (
+                      <p
+                        className="text-sm text-center mt-3"
+                        style={{ color: "#16a34a", fontFamily: "Poppins" }}
+                      >
+                        OTP verified successfully! Redirecting...
                       </p>
-                    </div>
-                  </form>
-                </div>
+                    )}
+
+                    {/* Error is shown via toast */}
+                  </div>
+                )}
+
+                {/* Create Account Form - hidden during OTP verification */}
+                {!showOtpVerification && (
+                  <div className={styles.createAccountWrapper}>
+                    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                      <PhoneInput
+                        label="Phone Number"
+                        required
+                        placeholder="Enter Phone Number"
+                        countryCode={countryCode}
+                        onCountryCodeChange={setCountryCode}
+                        countryCodeOptions={countryCodeOptions}
+                        error={errors.phoneNumber?.message}
+                        formGroupClassName={styles.formGroup}
+                        labelClassName={checkoutStyles.formLabel}
+                        inputWrapperClassName={checkoutStyles.phoneWrapper}
+                        inputClassName={checkoutStyles.phoneInput}
+                        countrySelectClassName={checkoutStyles.countrySelect}
+                        dividerClassName={checkoutStyles.divider}
+                        inputMode="numeric"
+                        {...register("phoneNumber")}
+                      />
+
+                      <TextInput
+                        label="Email Address"
+                        required
+                        placeholder="Enter Email Address"
+                        error={errors.email?.message}
+                        formGroupClassName={styles.formGroup}
+                        labelClassName={checkoutStyles.formLabel}
+                        inputWrapperClassName={checkoutStyles.phoneWrapper}
+                        inputClassName={checkoutStyles.phoneInput}
+                        {...register("email")}
+                      />
+
+                      <PasswordInput
+                        label="Password"
+                        required
+                        placeholder="Password"
+                        error={errors.password?.message}
+                        formGroupClassName={styles.formGroup}
+                        labelClassName={checkoutStyles.formLabel}
+                        inputWrapperClassName={checkoutStyles.phoneWrapper}
+                        inputClassName={checkoutStyles.phoneInput}
+                        {...register("password")}
+                      />
+
+                      <PasswordInput
+                        label="Confirm Password"
+                        required
+                        placeholder="Confirm Password"
+                        error={errors.confirmPassword?.message}
+                        formGroupClassName={styles.formGroup}
+                        labelClassName={checkoutStyles.formLabel}
+                        inputWrapperClassName={checkoutStyles.phoneWrapper}
+                        inputClassName={checkoutStyles.phoneInput}
+                        {...register("confirmPassword")}
+                      />
+
+                      <div className={styles.conditionWrapper}>
+                        <Checkbox
+                          checked={promotions}
+                          onChange={setPromotions}
+                          label="Keep me updated on special promotions and offers."
+                          labelClassName={styles.cbLabel}
+                        />
+
+                        <Checkbox
+                          checked={whtsappNotifications}
+                          onChange={setWhtsappNotifications}
+                          label="I would like to get WhatsaApp notifications"
+                          labelClassName={styles.cbLabel}
+                        />
+                      </div>
+
+                      <p className={styles.termsText}>
+                        By creating an account, you agree to AOAP&apos;s{" "}
+                        <Link
+                          href="/terms-and-conditions"
+                          className={styles.termsLink}
+                        >
+                          Terms & Conditions
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                          href="/privacy-policy"
+                          className={styles.termsLink}
+                        >
+                          Privacy Policy
+                        </Link>
+                        .
+                      </p>
+
+                      <div className={styles.btnWrapper}>
+                        <button
+                          type="submit"
+                          className="ctaBtn ctaBtnFull"
+                          disabled={isSubmitting}
+                        >
+                          <span className="ctaText">
+                            {isSubmitting ? "Creating..." : "Create Account"}
+                          </span>
+                          <span className="ctaIconWrapper">
+                            <span className="material-symbols-outlined ctIcon">
+                              arrow_forward
+                            </span>
+                          </span>
+                        </button>
+                      </div>
+
+                      <div className={styles.signUpTextWrapper}>
+                        <p className={styles.signUpText}>
+                          Already have an account?{" "}
+                          <a
+                            href="#"
+                            className={styles.signUpLink}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              resetAllForms();
+                              setActiveView("login");
+                            }}
+                          >
+                            Sign In
+                          </a>
+                        </p>
+                      </div>
+                    </form>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -902,7 +1234,7 @@ export default function SignUpPopup({
       <AccountCreatedPopup
         open={showSuccessPopup}
         onOpenChange={setShowSuccessPopup}
-        onGoToAccount={() => router.push("/account")}
+        // onGoToAccount={() => router.push("/account")}
       />
     </>
   );

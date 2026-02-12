@@ -193,8 +193,12 @@
     }
 
     & .otpVerficationWrapper {
-      padding-bottom: 8em;
-      display: none;
+      padding-bottom: 2em;
+
+      & .otpSection {
+        margin-bottom: 1.5em;
+      }
+
       & .otpTextWrapper {
         text-align: center;
 

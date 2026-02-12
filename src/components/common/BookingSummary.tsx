@@ -103,6 +103,11 @@ export default function BookingSummary({
         startDate: checkIn,
         endDate: checkOut,
         guestsCount,
+        attribute: {
+          adult: bookingData.adults,
+          child: bookingData.children,
+          pet: bookingData.pets,
+        },
       })
     );
   };

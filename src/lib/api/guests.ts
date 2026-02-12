@@ -155,3 +155,33 @@ export const signInGuest = async (
   // Axios interceptor unwraps response.data, so response is already SignInResponse
   return response as unknown as SignInResponse;
 };
+
+// OTP Verification Types
+export type VerifyOtpPayload = {
+  mobile: string;
+  email: string;
+};
+
+export type ResendOtpPayload = {
+  type: "EMAIL" | "PHONE";
+};
+
+/**
+ * Verify OTP for both mobile and email
+ * @param payload - The OTP codes for mobile and email
+ * @returns Promise resolving to the verify response
+ */
+export const verifyOtp = async (payload: VerifyOtpPayload) => {
+  const response = await axiosAPI.post("/guest/verify/otp", payload);
+  return response;
+};
+
+/**
+ * Resend OTP for a specific channel (EMAIL or PHONE)
+ * @param payload - The channel type to resend OTP to
+ * @returns Promise resolving to the resend response
+ */
+export const resendOtp = async (payload: ResendOtpPayload) => {
+  const response = await axiosAPI.post("/guest/resend/otp", payload);
+  return response;
+};
