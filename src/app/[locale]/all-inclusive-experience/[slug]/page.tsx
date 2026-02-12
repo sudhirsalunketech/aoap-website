@@ -8,7 +8,8 @@ import MediaCarousel from "@/components/amenities/mediaCarousel";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import MobileSidebar from "@/components/MobileSidebar";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import CarButton from "@/components/common/CarButton";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import smokeAnimation from "../../../../../public/icons/smoke.json";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { AMENITY_FAQS, amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
@@ -35,15 +36,13 @@ export default function Page() {
         onClose={() => setIsMobileMenuOpen(false)}
       />
 
-      {/* NAVBAR */}
       <MainNavbarV2
         stickyByDefault={true}
-        hideBookingWidget={true} // ✅ ADD THIS
+        hideBookingWidget={true}
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       />
 
       <section className="relative pt-2 w-full amenities-details-bg">
-        {/* Mobile: Back button */}
         <div className="w-[90%] mx-auto pb-3 pb-1 md:hidden">
           <button
             onClick={() => router.back()}
@@ -59,7 +58,6 @@ export default function Page() {
           </button>
         </div>
 
-        {/* Desktop: Full breadcrumb */}
         <div className="w-[90%] mx-auto py-5 hidden md:block">
           <AccountBreadcrumb
             items={[
@@ -73,41 +71,30 @@ export default function Page() {
           />
         </div>
 
-        <div className="grid md: lg:grid-cols-[2fr_1fr] items-start gap-5 w-full md:w-[90%] mx-auto pb-10 min-h-screen">
-          {/* LEFT MEDIA */}
-          <div className="md:block w-full">
-            {/* Mobile: Full-width carousel with title overlay */}
-            <div className="md:hidden relative w-full">
-              <MediaCarousel
-                mediaItems={data.media}
-                isOpen={isGalleryOpen}
-                onClose={() => setIsGalleryOpen(false)}
-                initialIndex={initialMediaIndex}
-                isEmbedded
-              />
-              {/* Title overlay on mobile */}
-              <div className="hidden absolute translate-y-3 md:translate-y-0 left-0 right-0 bg-black/50 px-4 pb-2 py-3 z-20">
-                <h1 className="text-white text-xl font-semibold">
-                  {data.title}
-                </h1>
-              </div>
-            </div>
-            {/* Desktop: Original carousel */}
-            <div className="hidden md:block">
-              <MediaCarousel
-                mediaItems={data.media}
-                isOpen={isGalleryOpen}
-                onClose={() => setIsGalleryOpen(false)}
-                initialIndex={initialMediaIndex}
-                isEmbedded
-              />
-            </div>
+        <div className="grid lg:grid-cols-[2fr_1fr] items-start gap-5 w-full md:w-[90%] mx-auto pb-10">
+          <div className="hidden lg:block sticky top-28 self-start h-fit">
+            <MediaCarousel
+              mediaItems={data.media}
+              isOpen={isGalleryOpen}
+              onClose={() => setIsGalleryOpen(false)}
+              initialIndex={initialMediaIndex}
+              isEmbedded
+            />
           </div>
 
-          {/* RIGHT CONTENT */}
+          {/* Mobile Carousel */}
+          <div className="lg:hidden w-full">
+            <MediaCarousel
+              mediaItems={data.media}
+              isOpen={isGalleryOpen}
+              onClose={() => setIsGalleryOpen(false)}
+              initialIndex={initialMediaIndex}
+              isEmbedded
+            />
+          </div>
+
           <div className="w-full md:w-auto">
             <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 md:px-4 text-[#1A1A1A] mt-6 md:mt-0">
-              {/* Mobile: Hide title (shown in overlay), Desktop: Show title */}
               <h1 className="text-3xl font-semibold leading-tight md:leading-normal">
                 {data.title}
               </h1>
@@ -160,10 +147,11 @@ export default function Page() {
                 </p>
                 <div className="flex justify-center md:justify-start mt-4">
                   <div className="md:w-auto">
-                    <CarButton
+                    <CTAButtonV2
                       text="Book My Experience"
-                      iconSrc="/images/svg/car.svg"
-                      href="https://www.campspot.com/book/americas-outdoor-adventure-park"
+                      className="item-center justify-center"
+                      hoverAnimation={smokeAnimation}
+                      showAnimation
                     />
                   </div>
                 </div>
@@ -212,9 +200,6 @@ export default function Page() {
           </div>
         </div>
 
-        {/* === ADD THIS HERE === */}
-
-        {/* FAQ */}
         <section className="w-[90%] md:w-[85%] mx-auto py-12 md:py-24">
           <div className="text-center md:text-center mb-8 md:mb-16">
             <h2 className="text-2xl md:text-3xl font-semibold">
