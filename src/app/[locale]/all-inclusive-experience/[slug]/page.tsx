@@ -13,7 +13,7 @@ import smokeAnimation from "../../../../../public/icons/smoke.json";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { AMENITY_FAQS, amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
-
+import Link from "next/link";
 export default function Page() {
   const params = useParams<{ slug: string }>();
   const router = useRouter();
@@ -43,6 +43,7 @@ export default function Page() {
       />
 
       <section className="relative pt-2 w-full amenities-details-bg">
+        <div className="max-md:mt-20" />
         <div className="w-[90%] mx-auto pb-3 pb-1 md:hidden">
           <button
             onClick={() => router.back()}
@@ -147,12 +148,22 @@ export default function Page() {
                 </p>
                 <div className="flex justify-center md:justify-start mt-4">
                   <div className="md:w-auto">
-                    <CTAButtonV2
-                      text="Book My Experience"
-                      className="item-center justify-center"
-                      hoverAnimation={smokeAnimation}
-                      showAnimation
-                    />
+                    <div className="flex justify-center md:justify-start mt-4">
+                      <div className="md:w-auto">
+                        <Link
+                          href="https://www.campspot.com/book/americas-outdoor-adventure-park"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <CTAButtonV2
+                            text="Book My Experience"
+                            className="item-center justify-center !min-h-[36px] !text-sm"
+                            hoverAnimation={smokeAnimation}
+                            showAnimation
+                          />
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

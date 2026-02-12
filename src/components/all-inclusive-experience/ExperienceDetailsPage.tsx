@@ -90,7 +90,7 @@ export default function ExperienceDetailPage({ data }: Props) {
         </div>
         <div className="w-full max-w-[1200px] mx-auto px-4">
           {data.breadcrumbs && (
-            <div className="py-4  max-sm:hidden ">
+            <div className="py-4 max-sm:hidden ">
               <AccountBreadcrumb items={data.breadcrumbs} />
             </div>
           )}
