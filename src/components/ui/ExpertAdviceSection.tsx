@@ -83,6 +83,12 @@ export default function ExpertAdviceSection() {
   const [contactError, setContactError] = useState(false);
   const [apiError, setApiError] = useState(false);
 
+  // Auto capitalize First Letter
+  const capitalizeFirstLetter = (value: string) => {
+    if (!value) return value;
+    return value.charAt(0).toUpperCase() + value.slice(1);
+  };
+
   const {
     control,
     handleSubmit,
@@ -286,14 +292,18 @@ export default function ExpertAdviceSection() {
                           pattern="[A-Za-z\s]+"
                           title="Only letters and spaces allowed"
                           className="bg-transparent border-b border-white/50 outline-none w-[416px]"
+                          maxLength={50}
                           onInvalid={(e) =>
                             e.currentTarget.setCustomValidity(
-                              "Name should contain letters only"
+                              "Name must contain letters only (max 50 characters)"
                             )
                           }
                           onChange={(e) => {
                             e.currentTarget.setCustomValidity("");
-                            field.onChange(e.target.value);
+                            const value = e.target.value;
+                            const formatted =
+                              value.charAt(0).toUpperCase() + value.slice(1);
+                            field.onChange(formatted);
                           }}
                         />
                       )}
@@ -313,7 +323,7 @@ export default function ExpertAdviceSection() {
                           type="email"
                           placeholder="E-mail address"
                           pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
-                          // title="Please enter a valid email address"
+                          title="Please enter a valid email address (e.g., name@example.com)"
                           className="bg-transparent border-b border-white/50 outline-none w-[165px] placeholder-white/50"
                         />
                       )}
@@ -329,9 +339,19 @@ export default function ExpertAdviceSection() {
                           {...field}
                           type="tel"
                           placeholder="Phone number"
-                          pattern="\+1\d{10}"
-                          title="Phone number must be in the format +1(123) 654-0987"
+                          pattern="^\+\d{7,16}$"
+                          maxLength={16}
+                          title="Phone number must be in the format with Country code."
                           className="bg-transparent border-b border-white/50 outline-none  w-[163px] placeholder-white/50"
+                          onInvalid={(e) =>
+                            e.currentTarget.setCustomValidity(
+                              "Enter valid phone number with country code (e.g. +11234567890)"
+                            )
+                          }
+                          onChange={(e) => {
+                            e.currentTarget.setCustomValidity("");
+                            field.onChange(e.target.value);
+                          }}
                         />
                       )}
                     />
@@ -612,6 +632,20 @@ export default function ExpertAdviceSection() {
                           {...field}
                           required
                           pattern="[A-Za-z\s]+"
+                          title="Only letters and spaces allowed"
+                          maxLength={50}
+                          onInvalid={(e) =>
+                            e.currentTarget.setCustomValidity(
+                              "Name must contain letters only (max 50 characters)"
+                            )
+                          }
+                          onChange={(e) => {
+                            e.currentTarget.setCustomValidity("");
+                            const value = e.target.value;
+                            const formatted =
+                              value.charAt(0).toUpperCase() + value.slice(1);
+                            field.onChange(formatted);
+                          }}
                           className="bg-transparent border-b border-white outline-none flex-1 min-w-[140px] py-[2px]"
                         />
                       )}
@@ -630,6 +664,8 @@ export default function ExpertAdviceSection() {
                           {...field}
                           type="email"
                           placeholder="E-mail address"
+                          pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                          title="Please enter a valid email address (e.g., name@example.com)"
                           className="bg-transparent border-b border-white outline-none w-full placeholder-white/50"
                         />
                       )}
@@ -645,7 +681,19 @@ export default function ExpertAdviceSection() {
                           {...field}
                           type="tel"
                           placeholder="Phone number"
+                          pattern="^\+\d{7,16}$"
+                          maxLength={17}
+                          title="Phone number must be in the format with Country code."
                           className="bg-transparent border-b border-white outline-none w-full placeholder-white/50"
+                          onInvalid={(e) =>
+                            e.currentTarget.setCustomValidity(
+                              "Enter valid phone number with country code (e.g. +11234567890)"
+                            )
+                          }
+                          onChange={(e) => {
+                            e.currentTarget.setCustomValidity("");
+                            field.onChange(e.target.value);
+                          }}
                         />
                       )}
                     />
