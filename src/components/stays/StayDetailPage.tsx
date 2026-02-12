@@ -86,7 +86,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
             </div>
           </div>
           {data.breadcrumbs && (
-            <div className="py-4 max-md:hidden">
+            <div className="py-4 max-sm:hidden">
               <AccountBreadcrumb items={data.breadcrumbs} />
             </div>
           )}
