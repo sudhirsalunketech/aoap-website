@@ -13,6 +13,7 @@ import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
+import BackButton from "../common/BackButton";
 
 interface StayDetailPageProps {
   data: StayDetailData;
@@ -72,13 +73,20 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
           }}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           stickyByDefault
+          hideBookingWidget
         />
       </div>
       {/* HERO + DETAILS */}
       <section className="relative w-full min-h-screen amenities-details-bg pt-2">
+        <div className="max-md:mt-20" />
         <div className="w-full max-w-[1200px] mx-auto px-4">
-          {data.breadcrumbs && data.breadcrumbs.length > 0 && (
-            <div className="py-4">
+          <div className="w-[90%] mx-auto pb-3 pb-1">
+            <div className="md:hidden">
+              <BackButton />
+            </div>
+          </div>
+          {data.breadcrumbs && (
+            <div className="py-4 max-sm:hidden">
               <AccountBreadcrumb items={data.breadcrumbs} />
             </div>
           )}
