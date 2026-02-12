@@ -345,7 +345,7 @@ export default function ExpertAdviceSection() {
                           className="bg-transparent border-b border-white/50 outline-none  w-[163px] placeholder-white/50"
                           onInvalid={(e) =>
                             e.currentTarget.setCustomValidity(
-                              "Enter valid phone number with country code"
+                              "Enter valid phone number with country code (e.g. +11234567890)"
                             )
                           }
                           onChange={(e) => {
@@ -687,7 +687,7 @@ export default function ExpertAdviceSection() {
                           className="bg-transparent border-b border-white outline-none w-full placeholder-white/50"
                           onInvalid={(e) =>
                             e.currentTarget.setCustomValidity(
-                              "Enter valid phone number with country code (e.g. +911234567890)"
+                              "Enter valid phone number with country code (e.g. +11234567890)"
                             )
                           }
                           onChange={(e) => {
