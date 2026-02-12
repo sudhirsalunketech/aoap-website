@@ -90,7 +90,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
               <AccountBreadcrumb items={data.breadcrumbs} />
             </div>
           )}
-          <div className="grid md: lg:grid-cols-[2fr_1fr] k items-start gap-5 py-4">
+          <div className="grid lg:grid-cols-[2fr_1fr] items-start gap-5 pb-4 md:py-4">
             {data.mediaItems && data.mediaItems.length > 0 && (
               <div className="lg:sticky top-4 self-start">
                 {/* Tab Section - Optional */}

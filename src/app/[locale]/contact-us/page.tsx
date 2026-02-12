@@ -86,10 +86,9 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const formatName = (value: string) => {
-  return value
-    .replace(/[^A-Za-z\s]/g, "") // remove numbers & special chars
-    .replace(/\b\w/g, (char) => char.toUpperCase()); // capitalize each word
+const capitalizeFirstLetter = (value: string) => {
+  if (!value) return value;
+  return value.charAt(0).toUpperCase() + value.slice(1);
 };
 
 export default function ContactMidSection() {
@@ -98,8 +97,13 @@ export default function ContactMidSection() {
     handleSubmit,
     reset,
     watch,
+    setValue,
     formState: { errors },
-  } = useForm<FormValues>({ resolver: zodResolver(formSchema) });
+  } = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    mode: "onChange",
+    reValidateMode: "onChange",
+  });
 
   const messageValue = watch("message") || "";
 
@@ -328,8 +332,11 @@ export default function ContactMidSection() {
                   maxLength={30}
                   className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
                   placeholder="First Name"
-                  onInput={(e) => {
-                    e.currentTarget.value = formatName(e.currentTarget.value);
+                  onChange={(e) => {
+                    const capitalized = capitalizeFirstLetter(e.target.value);
+                    setValue("firstName", capitalized, {
+                      shouldValidate: true,
+                    });
                   }}
                 />
 
@@ -350,8 +357,9 @@ export default function ContactMidSection() {
                   maxLength={30}
                   className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
                   placeholder="Last Name"
-                  onInput={(e) => {
-                    e.currentTarget.value = formatName(e.currentTarget.value);
+                  onChange={(e) => {
+                    const capitalized = capitalizeFirstLetter(e.target.value);
+                    setValue("lastName", capitalized, { shouldValidate: true });
                   }}
                 />
 
