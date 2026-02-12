@@ -36,6 +36,16 @@
     font-weight: 500;
     line-height: normal;
   }
+
+  @media (max-width: 768px) {
+    height: 2.25rem;
+    padding-left: 14px;
+    padding-right: 6px;
+
+    span {
+      font-size: 0.75rem;
+    }
+  }
 }
 
 .bookNowButton {
@@ -94,6 +104,16 @@
       filter: brightness(0) invert(1);
     }
   }
+
+  @media (max-width: 768px) {
+    height: 2.25rem;
+    padding-left: 14px;
+    padding-right: 6px;
+
+    span {
+      font-size: 0.75rem;
+    }
+  }
 }
 
 .locationsAvailable {
@@ -112,6 +132,11 @@
   font-style: normal;
   font-weight: 400;
   line-height: 1.3125rem; /* 150% */
+
+  @media (max-width: 768px) {
+    font-size: 0.8125rem;
+    line-height: 1.1875rem;
+  }
 }
 
 .allInclusiveBadge {
