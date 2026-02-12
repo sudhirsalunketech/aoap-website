@@ -121,37 +121,56 @@ export default function AoapHomepageV2() {
             <p
               className={`${isMobile ? "text-sm" : "text-md"} opacity-90 resort-pool`}
             >
-              Let&apos;s Make This Year Memorable
+              YOUR ALL-INCLUSIVE STAY JUST GOT BIGGER
             </p>
             <h1
-              className={`${isMobile ? "text-3xl leading-snug" : "text-2xl md:text-4xl leading-tight"} font-bold`}
+              className={`${
+                isMobile
+                  ? "text-3xl leading-snug"
+                  : "text-2xl md:text-4xl leading-tight"
+              } font-bold`}
             >
-              <span className="relative inline-block px-1">
+              Book 4 Nights.
+              {/* Mobile Version */}
+              <span className="block md:hidden">
+                {" "}
+                Get a $1,000{" "}
+                <span className="relative inline-block px-2 py-1">
+                  <Image
+                    src="/icons/home-heading-bg.svg"
+                    alt="heading-bg"
+                    fill
+                    className="object-contain"
+                  />
+                  <span className="relative z-10 block">Fishing Trip Free</span>
+                </span>
+              </span>
+              {/* Desktop Version */}
+              <span className="hidden md:inline-block relative px-4 py-2 ml-2">
                 <Image
                   src="/icons/home-heading-bg.svg"
                   alt="heading-bg"
                   fill
-                  className="object-contain z-[-1]"
+                  className="object-contain"
                 />
-                <span className="text-[0.5em] align-super leading-none"></span>{" "}
-                Our best offer yet!
+                <span className="relative z-10 whitespace-nowrap">
+                  Get a $1,000 Fishing Trip Free
+                </span>
               </span>
-              <br />
-              Book longer and save more.
             </h1>
 
             <p
               className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
             >
               {
-                "When you book 4 nights, you only pay for 3, and when you book 7 nights, you pay only for 5."
+                "Secure your luxury cabin and we’ll throw in a private, 4-hour high-tech Spoonbill hunt on Grand Lake. We are limiting this to the next 30 bookings only!"
               }
             </p>
-            <p
+            {/* <p
               className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
             >
               {"The discount is automatically applied at checkout"}
-            </p>
+            </p> */}
             <CTAButtonV2
               text="Book Now"
               variant="white"
@@ -177,9 +196,11 @@ export default function AoapHomepageV2() {
                 unoptimized
               />
               <p
-                className={`${isMobile ? "text-sm text-center" : "text-sm sm:text-xs"} opacity-90 font-syne`}
+                className={`${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
               >
-                {"Offer Ends on February 15."}
+                {
+                  "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
+                }
               </p>
             </div>
           </div>
