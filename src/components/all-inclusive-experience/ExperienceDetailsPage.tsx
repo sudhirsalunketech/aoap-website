@@ -73,7 +73,7 @@ export default function ExperienceDetailPage({ data }: Props) {
       </div>
 
       <section className="relative w-full min-h-screen amenities-details-bg pt-2">
-        <div className="max-lg:mt-20" />
+        <div className="max-md:mt-20" />
         <div className="w-[90%] mx-auto pb-3 pb-1">
           <button
             onClick={() => router.back()}
