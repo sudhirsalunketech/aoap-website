@@ -185,3 +185,29 @@ export const resendOtp = async (payload: ResendOtpPayload) => {
   const response = await axiosAPI.post("/guest/resend/otp", payload);
   return response;
 };
+
+// Booking Request Types
+export type BookingRequestPayload = {
+  bookingId: string;
+  bookingRequestSubject: string;
+  bookingRequestMessage: string;
+  bookingRequestStatus: string;
+  bookingRequestRaiseType: string;
+  bookingRequestRaiseBy: string;
+  bookingDate: string;
+  earlyArrival: boolean;
+  specialOccasion: boolean;
+  dietarySpecifications: boolean;
+  iataNumber: string;
+  estimatedTimeOfArrival: string;
+};
+
+/**
+ * Submit a special/booking request
+ * @param payload - The booking request data
+ * @returns Promise resolving to the booking request response
+ */
+export const submitBookingRequest = async (payload: BookingRequestPayload) => {
+  const response = await axiosAPI.post("/booking-requests", payload);
+  return response;
+};

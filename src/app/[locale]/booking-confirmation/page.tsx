@@ -17,6 +17,7 @@ import { getFromLocalStorage, removeFromLocalStorage } from "@/lib/utils";
 import { CART_ID } from "@/lib/constants/common";
 import { getCartItems } from "@/lib/api/catalogs";
 import axiosAPI from "@/lib/api/axios";
+import { submitBookingRequest } from "@/lib/api/guests";
 
 // Helper function to format date for display (e.g., "Sat, Jan 4")
 const formatShortDate = (dateString?: string): string => {
@@ -118,9 +119,13 @@ const BookingConfirmationContent = () => {
   const [cartData, setCartData] = useState<CartData | null>(null);
   const [loading, setLoading] = useState(true);
   const [webhookDone, setWebhookDone] = useState(false);
-  const [earlyArrivalReq, setEarlyArrivalRequest] = useState(true);
-  const [specialOccassionReq, setSpecialOccassionRequest] = useState(true);
-  const [dietaryReq, setDietaryRequest] = useState(true);
+  const [earlyArrivalReq, setEarlyArrivalRequest] = useState(false);
+  const [specialOccassionReq, setSpecialOccassionRequest] = useState(false);
+  const [dietaryReq, setDietaryRequest] = useState(false);
+  const [bookingRequestMessage, setBookingRequestMessage] = useState("");
+  const [iataNumber, setIataNumber] = useState("");
+  const [estimatedTimeOfArrival, setEstimatedTimeOfArrival] = useState("");
+  const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
   const isActive = true;
   const [allterms, checkAllTerms] = useState(true);
   const webhookCalledRef = useRef(false);
@@ -250,6 +255,69 @@ const BookingConfirmationContent = () => {
     (sum, item) => sum + (item.guestsCount || 0),
     0
   );
+
+  // Handle Special Request form submission
+  const handleSubmitSpecialRequest = async () => {
+    // Validate: at least one field should be filled or one checkbox checked
+    const hasAnyInput =
+      bookingRequestMessage.trim() ||
+      iataNumber.trim() ||
+      estimatedTimeOfArrival.trim() ||
+      earlyArrivalReq ||
+      specialOccassionReq ||
+      dietaryReq;
+
+    if (!hasAnyInput) {
+      showToast.error(
+        "Incomplete Request",
+        "Please fill in at least one field or select a preference before submitting."
+      );
+      return;
+    }
+
+    setIsSubmittingRequest(true);
+
+    try {
+      const requestBody = {
+        bookingId: "1",
+        bookingRequestSubject: "Room Service Request",
+        bookingRequestMessage: bookingRequestMessage.trim(),
+        bookingRequestStatus: "Submitted",
+        bookingRequestRaiseType: "Guest",
+        bookingRequestRaiseBy: "5",
+        bookingDate: new Date().toISOString(),
+        earlyArrival: earlyArrivalReq,
+        specialOccasion: specialOccassionReq,
+        dietarySpecifications: dietaryReq,
+        iataNumber: iataNumber.trim(),
+        estimatedTimeOfArrival: estimatedTimeOfArrival.trim(),
+      };
+
+      await submitBookingRequest(requestBody);
+
+      showToast.success(
+        "Request Submitted",
+        "Your special request has been submitted successfully."
+      );
+
+      // Reset form after successful submission
+      setBookingRequestMessage("");
+      setIataNumber("");
+      setEstimatedTimeOfArrival("");
+      setEarlyArrivalRequest(false);
+      setSpecialOccassionRequest(false);
+      setDietaryRequest(false);
+    } catch (error) {
+      console.error("Error submitting special request:", error);
+      showToast.error(
+        "Submission Failed",
+        "Something went wrong while submitting your request. Please try again."
+      );
+    } finally {
+      setIsSubmittingRequest(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
       <WhiteHeader showNavigationSearch={false} />
@@ -327,7 +395,15 @@ const BookingConfirmationContent = () => {
                           What would make your stay memorable?
                         </span>
                         <div className={styles.customMsgTextArea}>
-                          <textarea id="w3review" name="w3review" />
+                          <textarea
+                            id="bookingRequestMessage"
+                            name="bookingRequestMessage"
+                            value={bookingRequestMessage}
+                            onChange={(e) =>
+                              setBookingRequestMessage(e.target.value)
+                            }
+                            placeholder="Tell us how we can make your stay special..."
+                          />
                         </div>
                       </div>
                       <div className={styles.inputWrappers}>
@@ -337,8 +413,10 @@ const BookingConfirmationContent = () => {
                           </span>
                           <input
                             type="text"
-                            required
                             className={styles.input}
+                            value={iataNumber}
+                            onChange={(e) => setIataNumber(e.target.value)}
+                            placeholder="Enter IATA number"
                           />
                         </div>
                         <div className={styles.innerWrapper}>
@@ -347,8 +425,12 @@ const BookingConfirmationContent = () => {
                           </span>
                           <input
                             type="text"
-                            required
                             className={styles.input}
+                            value={estimatedTimeOfArrival}
+                            onChange={(e) =>
+                              setEstimatedTimeOfArrival(e.target.value)
+                            }
+                            placeholder="e.g., 3:00 PM"
                           />
                         </div>
                       </div>
@@ -357,8 +439,14 @@ const BookingConfirmationContent = () => {
 
                   <div className={styles.btnWrapper}>
                     {/* <div className="btnContainer"> */}
-                    <button className="ctaBtn">
-                      <span className="ctaText">Submit</span>
+                    <button
+                      className="ctaBtn"
+                      onClick={handleSubmitSpecialRequest}
+                      disabled={isSubmittingRequest}
+                    >
+                      <span className="ctaText">
+                        {isSubmittingRequest ? "Submitting..." : "Submit"}
+                      </span>
                       <span className="ctaIconWrapper">
                         <span className="material-symbols-outlined ctIcon">
                           arrow_forward
