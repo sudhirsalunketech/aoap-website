@@ -47,7 +47,7 @@ export const activitiesSections: ActivitySection[] = [
         title: "Guided Trail Rides",
         subtitle: "Discover Nature's Hidden Gems",
         description:
-          "Enjoy all-inclusive, guided trail rides through some of Oklahoma&apos;s most scenic creeks — an adventure designed for all experience levels and perfect for anyone looking to cool off and explore.",
+          "Enjoy all-inclusive, guided trail rides through some of Oklahoma's most scenic creeks - an adventure designed for all experience levels and perfect for anyone looking to cool off and explore.",
         details: {
           time: " 2-3 hours",
           sessionTimes: "AM/NOON",
@@ -89,7 +89,7 @@ export const activitiesSections: ActivitySection[] = [
         title: "Dirt Bike Clinic",
         subtitle: "Feel the Rush, Own the Track",
         description:
-          "Push your limits on our racetracks, crafted for all skill levels. Whether you&apos;re a casual rider or a speed enthusiast, there&apos;s a track ready to deliver excitement and fun for everyone.",
+          "Push your limits on our racetracks, crafted for all skill levels. Whether you're a casual rider or a speed enthusiast, there's a track ready to deliver excitement and fun for everyone.",
         comingSoonImage: "/images/activities/coming-soon.png",
       },
     ],
@@ -204,7 +204,7 @@ export const activitiesSections: ActivitySection[] = [
         title: "Custom RC Track",
         subtitle: "Big Fun in Miniature Size",
         description:
-          "Take control on our CUSTOM RC TRACK, designed for all RC enthusiasts. Whether you&apos;re a hobbyist or a pro, experience fast-paced fun with twists, turns, and exciting challenges.",
+          "Take control on our CUSTOM RC TRACK, designed for all RC enthusiasts. Whether you're a hobbyist or a pro, experience fast-paced fun with twists, turns, and exciting challenges.",
         href: "/en/all-inclusive-experience/rc-track",
       },
       {
@@ -230,7 +230,7 @@ export const activitiesSections: ActivitySection[] = [
         title: "Bonfire and Smore's",
         subtitle: "Evening Gatherings",
         description:
-          "Gather around a cozy fire, roast marshmallows, and enjoy classic s&apos;mores under the stars.",
+          "Gather around a cozy fire, roast marshmallows, and enjoy classic s'mores under the stars.",
         hideSubtitleAndCTA: true,
       },
       {
