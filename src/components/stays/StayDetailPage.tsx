@@ -78,7 +78,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
       </div>
       {/* HERO + DETAILS */}
       <section className="relative w-full min-h-screen amenities-details-bg pt-2">
-        <div className="max-md:mt-20" />
+        <div className="max-lg:mt-20" />
         <div className="w-full max-w-[1200px] mx-auto px-4">
           <div className="w-[90%] mx-auto pb-3 pb-1">
             <div className="md:hidden">
@@ -86,11 +86,11 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
             </div>
           </div>
           {data.breadcrumbs && (
-            <div className="py-4 max-sm:hidden">
+            <div className="py-4 max-md:hidden">
               <AccountBreadcrumb items={data.breadcrumbs} />
             </div>
           )}
-          <div className="grid md: lg:grid-cols-[2fr_1fr] k items-start gap-5 py-4">
+          <div className="grid md: lg:grid-cols-[2fr_1fr] k items-start gap-5 pb-4 md:py-4">
             {data.mediaItems && data.mediaItems.length > 0 && (
               <div className="lg:sticky top-4 self-start">
                 {/* Tab Section - Optional */}

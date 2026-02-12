@@ -73,7 +73,7 @@ export default function ExperienceDetailPage({ data }: Props) {
       </div>
 
       <section className="relative w-full min-h-screen amenities-details-bg pt-2">
-        <div className="max-md:mt-20" />
+        <div className="max-lg:mt-20" />
         <div className="w-[90%] mx-auto pb-3 pb-1">
           <button
             onClick={() => router.back()}
@@ -90,7 +90,7 @@ export default function ExperienceDetailPage({ data }: Props) {
         </div>
         <div className="w-full max-w-[1200px] mx-auto px-4">
           {data.breadcrumbs && (
-            <div className="py-4  max-sm:hidden ">
+            <div className="py-4 max-sm:hidden ">
               <AccountBreadcrumb items={data.breadcrumbs} />
             </div>
           )}
