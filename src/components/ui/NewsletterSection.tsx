@@ -25,9 +25,16 @@ function NewsletterBox() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [consentSMS, setConsentSMS] = useState(false);
   const [acceptPolicy, setAcceptPolicy] = useState(false);
   const isMobile = useMobile();
+
+  // Auto capitalize First Letter
+  const capitalizeFirstLetter = (value: string) => {
+    if (!value) return value;
+    return value.charAt(0).toUpperCase() + value.slice(1);
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     if (!e.currentTarget.checkValidity()) {
@@ -55,6 +62,10 @@ function NewsletterBox() {
       setEmail("");
       setConsentSMS(false);
       setAcceptPolicy(false);
+    } catch (error) {
+      setErrorMessage(
+        "Something went wrong on the server. Please try again later."
+      );
     } finally {
       setLoading(false);
     }
@@ -76,7 +87,7 @@ function NewsletterBox() {
     >
       {/* 1️⃣ SOLID BASE */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         style={{
           backgroundColor: "#8C6B57",
           zIndex: 0,
@@ -84,7 +95,7 @@ function NewsletterBox() {
       />
       {/* SVG TEXTURE */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage: "url('/images/svg/itineraries/lines.svg')",
           backgroundRepeat: "repeat",
@@ -95,7 +106,7 @@ function NewsletterBox() {
       {/* CONTENT */}
       <div className="relative z-10 text-black md:flex flex-col items-center">
         {/* Newsletter Icon */}
-        <div className="relative flex justify-center h-12 mb-4">
+        <div className="relative flex justify-center h-12 mb-4 pointer-events-none">
           <NewsletterBadge />
         </div>
 
@@ -110,7 +121,7 @@ function NewsletterBox() {
         <form
           id="newsletter-form"
           onSubmit={handleSubmit}
-          className={`w-full ${isMobile ? "max-w-[304px] mx-auto space-y-3" : "max-w-[420px] flex gap-3 items-end"} mb-2`}
+          className={`w-full ${isMobile ? "max-w-[304px] mx-auto space-y-3" : "max-w-[420px] flex gap-3 items-end"} mb-2 z-10`}
         >
           {/* Name Input */}
           <div className={`${isMobile ? "justify-center" : "flex-1"}`}>
@@ -118,8 +129,22 @@ function NewsletterBox() {
               type="text"
               placeholder="Name"
               required
+              maxLength={50}
+              pattern="^[A-Za-z\s]{1,50}$"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                e.currentTarget.setCustomValidity("");
+                const value = e.target.value;
+                const formatted =
+                  value.charAt(0).toUpperCase() + value.slice(1);
+
+                setName(formatted);
+              }}
+              onInvalid={(e) =>
+                e.currentTarget.setCustomValidity(
+                  "Name must contain letters only (max 50 characters)"
+                )
+              }
               className={`w-full ${
                 isMobile ? "max-w-[304px] mx-auto h-[44px]" : "h-auto"
               } px-4 py-2.5 rounded-4xl bg-white text-[#5A5A5A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#F7931E]`}
@@ -133,7 +158,15 @@ function NewsletterBox() {
               required
               placeholder="Email ID"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                e.currentTarget.setCustomValidity("");
+                setEmail(e.target.value);
+              }}
+              onInvalid={(e) =>
+                e.currentTarget.setCustomValidity(
+                  "Please enter a valid email address"
+                )
+              }
               className={`w-full ${
                 isMobile ? "max-w-[304px] mx-auto h-[44px]" : "h-auto"
               } px-4 py-2.5 rounded-4xl bg-white text-[#5A5A5A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#F7931E]`}
@@ -156,6 +189,11 @@ function NewsletterBox() {
         {successMessage && (
           <div className="mb-4 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-green-500/20 text-green-100 border border-green-400/30">
             {successMessage}
+          </div>
+        )}
+        {errorMessage && (
+          <div className="mb-4 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-red-500/20 text-red-200 border border-red-400/30">
+            {errorMessage}
           </div>
         )}
 

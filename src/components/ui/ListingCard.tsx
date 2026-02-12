@@ -26,6 +26,7 @@ type ListingCardProps = {
   tags?: string[]; // e.g., ["POPULAR", "GUEST'S FAVOURITE"]
   allInclusive?: boolean;
   units?: Unit[];
+  isMobile?: boolean;
   onBookNow?: (data: {
     listing: ProductPricing;
     bookingData: BookingData;
@@ -50,6 +51,7 @@ export default function ListingCard({
   tags = [],
   allInclusive = false,
   units = [],
+  isMobile = false,
   onBookNow,
 }: ListingCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -113,9 +115,13 @@ export default function ListingCard({
     <div
       className={`bg-white border border-gray-200 overflow-hidden listing-card ${isBookNowHovered ? "book-now-hovered" : ""}`}
     >
-      <div className="flex flex-col md:flex-row">
+      <div className={`flex ${isMobile ? "flex-col" : "flex-col md:flex-row"}`}>
         {/* Image Slider Section */}
-        <div className="relative w-full md:w-[20.625rem] flex-shrink-0">
+        <div
+          className={`relative flex-shrink-0 ${
+            isMobile ? "w-full h-[12.5rem]" : "w-full md:w-[20.625rem]"
+          }`}
+        >
           {/* Main Image */}
           <Image
             src={images[currentImageIndex] || images[0]}
@@ -145,7 +151,11 @@ export default function ListingCard({
                 return (
                   <span
                     key={idx}
-                    className="px-3 py-1 bg-white/70 backdrop-blur-sm text-brand-black text-xs font-semibold rounded-full flex items-center gap-1.5"
+                    className={`bg-white/70 backdrop-blur-sm text-brand-black font-semibold rounded-full flex items-center ${
+                      isMobile
+                        ? "px-2 py-0.5 text-[0.625rem] gap-1"
+                        : "px-3 py-1 text-xs gap-1.5"
+                    }`}
                     style={{ backgroundColor: "rgba(255, 255, 255, 0.7)" }}
                   >
                     {iconPath && (
@@ -169,7 +179,9 @@ export default function ListingCard({
           {true && (
             <div className="absolute bottom-0 left-0 z-10">
               <div
-                className={`${styles.allInclusiveBadge} px-4 py-2 text-white text-xs font-semibold bg-brand-orange rounded-tr-[1.25rem]`}
+                className={`${styles.allInclusiveBadge} text-white font-semibold bg-brand-orange rounded-tr-[1.25rem] ${
+                  isMobile ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-xs"
+                }`}
               >
                 <p className="mb-0 text-center">ALL</p>
                 <p className="mb-0 text-center">INCLUSIVE</p>
@@ -179,30 +191,34 @@ export default function ListingCard({
 
           {/* Heart Icon - Top Right */}
           <button
-            className="absolute top-4 right-4 z-10 p-2 listing-card-overlay-bg rounded-full transition-colors"
+            className={`absolute z-10 listing-card-overlay-bg rounded-full transition-colors ${
+              isMobile ? "top-3 right-3 p-1.5" : "top-4 right-4 p-2"
+            }`}
             aria-label="Add to favorites"
           >
             <Image
               src="/icons/like.svg"
               alt="Favorite"
-              width={20}
-              height={20}
-              className="w-5 h-5"
+              width={isMobile ? 16 : 20}
+              height={isMobile ? 16 : 20}
+              className={isMobile ? "w-4 h-4" : "w-5 h-5"}
               unoptimized
             />
           </button>
 
           {/* Share Icon - Bottom Right */}
           <button
-            className="absolute bottom-4 right-4 z-10 p-2 listing-card-overlay-bg rounded-full transition-colors"
+            className={`absolute z-10 listing-card-overlay-bg rounded-full transition-colors ${
+              isMobile ? "bottom-3 right-3 p-1.5" : "bottom-4 right-4 p-2"
+            }`}
             aria-label="Share"
           >
             <Image
               src="/icons/share.svg"
               alt="Share"
-              width={20}
-              height={20}
-              className="w-5 h-5"
+              width={isMobile ? 16 : 20}
+              height={isMobile ? 16 : 20}
+              className={isMobile ? "w-4 h-4" : "w-5 h-5"}
               unoptimized
             />
           </button>
@@ -224,18 +240,26 @@ export default function ListingCard({
         </div>
 
         {/* Content Section */}
-        <div className="flex-1 px-6 pt-3 pb-6 flex flex-col justify-between">
+        <div
+          className={`flex-1 flex flex-col justify-between ${
+            isMobile ? "px-4 pt-3 pb-4" : "px-6 pt-3 pb-6"
+          }`}
+        >
           {/* Top Section */}
           <div>
-            {/* Title */}
+            {/* Title & Rating */}
             <div className="flex justify-between items-center">
-              <h3 className="text-xl font-semibold text-brand-black mb-2">
+              <h3
+                className={`font-semibold text-brand-black ${
+                  isMobile ? "text-lg mb-1" : "text-xl mb-2"
+                }`}
+              >
                 {title}
               </h3>
               <p className={`${styles.locationsAvailable} flex mb-0`}>
                 <Image
                   src="/icons/star-rate.svg"
-                  alt="Location"
+                  alt="Rating"
                   width={14}
                   height={14}
                   className="inline-block mr-1.5"
@@ -246,7 +270,9 @@ export default function ListingCard({
             </div>
 
             {/* Rating and Capacity */}
-            <div className="flex items-center gap-4 mb-3">
+            <div
+              className={`flex items-center gap-4 ${isMobile ? "mb-2" : "mb-3"}`}
+            >
               <div className="flex items-center gap-1">
                 <Image
                   src="/icons/groups.svg"
@@ -256,14 +282,22 @@ export default function ListingCard({
                   className="w-4 h-4"
                   unoptimized
                 />
-                <span className="text-brand-black text-sm font-medium">
-                  {capacity}
+                <span
+                  className={`text-brand-black font-medium ${
+                    isMobile ? "text-xs" : "text-sm"
+                  }`}
+                >
+                  Accommodates {capacity} Guests
                 </span>
               </div>
             </div>
 
             {/* Description */}
-            <p className={`${styles.catalogDescription} mb-3`}>
+            <p
+              className={`${styles.catalogDescription} ${
+                isMobile ? "mb-2" : "mb-3"
+              }`}
+            >
               {shouldTruncate ? (
                 <>
                   {truncatedDescription}...{" "}
@@ -287,49 +321,103 @@ export default function ListingCard({
             )}
 
             {/* Features */}
-            <p className="text-brand-black text-sm font-medium mb-4">
+            <p
+              className={`text-brand-black font-medium ${
+                isMobile ? "text-xs mb-3" : "text-sm mb-4"
+              }`}
+            >
               {features}
             </p>
           </div>
 
           {/* Bottom Section - Pricing and Actions */}
           <div>
-            {/* Pricing */}
-            <div className="mb-4">
-              <div className="flex items-center gap-2 flex-wrap">
-                {discount > 0 && (
-                  <span
-                    className="text-sm font-semibold px-2 py-1 border-circular-pill"
-                    style={{
-                      backgroundColor: "#60A388",
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    FLAT {discount}% OFF
-                  </span>
-                )}
-                <span className={styles.price}>
-                  $
-                  {price.toLocaleString("en-US", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}
-                </span>
-                <span className={styles.originalPrice}>
-                  <span className="line-through">
-                    $
-                    {originalPrice.toLocaleString("en-US", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}
-                  </span>{" "}
-                  For {nights} Nights - All Inclusive
+            {/* Discount Badge */}
+            {discount > 0 && (
+              <div className={isMobile ? "mb-2" : "mb-4"}>
+                <span
+                  className={`font-semibold px-2 py-1 border-circular-pill ${
+                    isMobile ? "text-xs" : "text-sm"
+                  }`}
+                  style={{
+                    backgroundColor: "#60A388",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  FLAT {discount}% OFF
                 </span>
               </div>
+            )}
+
+            {/* Pricing */}
+            <div className={isMobile ? "mb-3" : "mb-2"}>
+              {isMobile ? (
+                <>
+                  {/* MOBILE LAYOUT */}
+                  <div className="flex items-baseline gap-2">
+                    <span className={styles.price} style={{ fontSize: "18px" }}>
+                      $
+                      {price.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </span>
+
+                    <span
+                      className={styles.originalPrice}
+                      style={{ fontSize: "18px" }}
+                    >
+                      <span className="line-through">
+                        $
+                        {originalPrice.toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </span>
+                    </span>
+                  </div>
+
+                  <p
+                    className={`${styles.originalPrice} mb-0`}
+                    style={{ fontSize: "0.75rem" }}
+                  >
+                    For {nights} {nights === 1 ? "Night" : "Nights"} – All
+                    Inclusive
+                  </p>
+                </>
+              ) : (
+                <>
+                  {/* DESKTOP LAYOUT */}
+                  <div>
+                    <span className={styles.price}>
+                      $
+                      {price.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </span>
+                  </div>
+
+                  <span className={styles.originalPrice}>
+                    <span className="line-through">
+                      $
+                      {originalPrice.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </span>{" "}
+                    For {nights} Nights - All Inclusive
+                  </span>
+                </>
+              )}
             </div>
 
             {/* Availability */}
-            <p className={`${styles.locationsAvailable} flex mb-4`}>
+            <p
+              className={`${styles.locationsAvailable} flex ${
+                isMobile ? "mb-4" : "mb-4"
+              }`}
+            >
               <Image
                 src="/icons/location.svg"
                 alt="Location"
@@ -343,14 +431,21 @@ export default function ListingCard({
 
             {/* Action Buttons */}
             <div className="flex gap-3">
-              <button className={styles.viewDetailsButton}>
+              <button
+                className={styles.viewDetailsButton}
+                style={
+                  isMobile
+                    ? { height: "2.25rem", paddingLeft: "14px" }
+                    : undefined
+                }
+              >
                 <span className="mr-2">View Details</span>
                 <Image
                   src="/icons/orange-circle-arrow.svg"
                   alt="Arrow in circle"
-                  width={28}
-                  height={28}
-                  className="w-7 h-7"
+                  width={isMobile ? 24 : 28}
+                  height={isMobile ? 24 : 28}
+                  className={isMobile ? "w-6 h-6" : "w-7 h-7"}
                   unoptimized
                 />
               </button>
@@ -358,15 +453,21 @@ export default function ListingCard({
                 <button
                   className={styles.bookNowButton}
                   disabled
-                  style={{ opacity: 0.6, cursor: "not-allowed" }}
+                  style={{
+                    opacity: 0.6,
+                    cursor: "not-allowed",
+                    ...(isMobile
+                      ? { height: "2.25rem", paddingLeft: "14px" }
+                      : {}),
+                  }}
                 >
                   <span className="mr-2">In your Cart</span>
                   <Image
                     src="/icons/orange-circle-arrow.svg"
                     alt="Arrow in circle"
-                    width={28}
-                    height={28}
-                    className="w-7 h-7"
+                    width={isMobile ? 24 : 28}
+                    height={isMobile ? 24 : 28}
+                    className={isMobile ? "w-6 h-6" : "w-7 h-7"}
                     unoptimized
                   />
                 </button>
@@ -380,6 +481,11 @@ export default function ListingCard({
                 >
                   <button
                     className={styles.bookNowButton}
+                    style={
+                      isMobile
+                        ? { height: "2.25rem", paddingLeft: "14px" }
+                        : undefined
+                    }
                     onMouseEnter={() => setIsBookNowHovered(true)}
                     onMouseLeave={() => setIsBookNowHovered(false)}
                   >
@@ -387,9 +493,9 @@ export default function ListingCard({
                     <Image
                       src="/icons/orange-circle-arrow.svg"
                       alt="Arrow in circle"
-                      width={28}
-                      height={28}
-                      className="w-7 h-7"
+                      width={isMobile ? 24 : 28}
+                      height={isMobile ? 24 : 28}
+                      className={isMobile ? "w-6 h-6" : "w-7 h-7"}
                       unoptimized
                     />
                   </button>

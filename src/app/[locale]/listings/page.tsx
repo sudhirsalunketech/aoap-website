@@ -19,6 +19,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
+import { useMobile } from "@/hooks/useMobile";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   addToCartThunk,
@@ -37,6 +38,7 @@ function ListingsPageContent() {
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
   const cartId = useAppSelector(selectCartId);
+  const isMobile = useMobile();
 
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
@@ -294,14 +296,14 @@ function ListingsPageContent() {
       {/* Header */}
       <div className="bg-white shadow-sm">
         <MainNavBar
-          isMobile={false}
+          isMobile={isMobile}
           bookingCTAConfig={{
             text: "Book My Experience",
             bgColor: "#F5A039",
           }}
           onOpenMobileMenu={() => {}}
-          showBookingWidget={true}
-          showFiltersButton={true}
+          showBookingWidget={!isMobile}
+          showFiltersButton={!isMobile}
           isScrolledPastGearhead={true}
         />
       </div>
@@ -320,26 +322,36 @@ function ListingsPageContent() {
         </section>
 
         {/* Main Split Section */}
-        <div className="listings-main-container relative">
-          {/* Left Section - 70% with independent scrolling */}
-          <div className="listings-left-section">
-            <div className="listings-scroll-container mt-12">
+        <div
+          className={`listings-main-container relative ${isMobile ? "listings-main-container--mobile" : ""}`}
+        >
+          {/* Left Section - 70% desktop / 100% mobile with independent scrolling */}
+          <div
+            className={`listings-left-section ${isMobile ? "listings-left-section--mobile" : ""}`}
+          >
+            <div
+              className={`listings-scroll-container ${isMobile ? "mt-4 px-4" : "mt-12"}`}
+            >
               {/* Search Results Header */}
-              <div className="flex items-center gap-4 justify-between mb-4">
+              <div
+                className={`flex ${isMobile ? "flex-col gap-1" : "items-center gap-4 justify-between"} mb-4`}
+              >
                 <p className="mb-0 text-search-results">
                   Search results for{" "}
                   <span>
                     {adults + children + pets} guest
                     {adults + children + pets !== 1 ? "s" : ""}, {nights}{" "}
-                    {nights === 1 ? "night" : "nights"}
+                    {nights === 1 ? "Night" : "Nights"}
                   </span>
                 </p>
-                {/* <Checkbox
-                  checked={showAllInclusive}
-                  onChange={setShowAllInclusive}
-                  normalText="Showing with "
-                  boldText="All Inclusive Package"
-                /> */}
+                {isMobile && (
+                  <Checkbox
+                    checked={showAllInclusive}
+                    onChange={setShowAllInclusive}
+                    normalText="Showing with "
+                    boldText="All Inclusive Package"
+                  />
+                )}
               </div>
 
               {/* Listings Container */}
@@ -368,13 +380,14 @@ function ListingsPageContent() {
               ) : listings.length === 0 ? (
                 <NoRecordsFound message="No listings found for your search criteria" />
               ) : (
-                <div className="space-y-6">
+                <div className={isMobile ? "space-y-4" : "space-y-6"}>
                   {listings.map((listing) => (
                     <ListingCard
                       key={listing.id}
                       {...listing}
                       nights={nights}
                       onBookNow={handleBookNow}
+                      isMobile={isMobile}
                     />
                   ))}
                 </div>
@@ -382,34 +395,36 @@ function ListingsPageContent() {
             </div>
           </div>
 
-          {/* Right Section - 30% with normal scrolling */}
-          <div className="listings-right-section ml-50 mt-12">
-            <div className="space-y-6">
-              {/* Booking Summary Card */}
-              <BookingSummary
-                checkIn={checkIn}
-                checkOut={checkOut}
-                nights={nights}
-                guestCount={adults + children + pets}
-                listings={listings.map((listing) => ({
-                  id: listing.id,
-                  title: listing.title,
-                  capacity: listing.capacity,
-                  units: listing.units,
-                }))}
-                onProceedToPayment={() => {
-                  const cartParams = new URLSearchParams();
-                  if (checkIn) cartParams.set("checkIn", checkIn);
-                  if (checkOut) cartParams.set("checkOut", checkOut);
-                  router.push(`/addons?${cartParams.toString()}`);
-                }}
-              />
+          {/* Right Section - 30% with normal scrolling (hidden on mobile) */}
+          {!isMobile && (
+            <div className="listings-right-section ml-50 mt-12">
+              <div className="space-y-6">
+                {/* Booking Summary Card */}
+                <BookingSummary
+                  checkIn={checkIn}
+                  checkOut={checkOut}
+                  nights={nights}
+                  guestCount={adults + children + pets}
+                  listings={listings.map((listing) => ({
+                    id: listing.id,
+                    title: listing.title,
+                    capacity: listing.capacity,
+                    units: listing.units,
+                  }))}
+                  onProceedToPayment={() => {
+                    const cartParams = new URLSearchParams();
+                    if (checkIn) cartParams.set("checkIn", checkIn);
+                    if (checkOut) cartParams.set("checkOut", checkOut);
+                    router.push(`/addons?${cartParams.toString()}`);
+                  }}
+                />
 
-              {showAllInclusive && (
-                <WhatsIncludedSection items={whatsIncluded} />
-              )}
+                {showAllInclusive && (
+                  <WhatsIncludedSection items={whatsIncluded} />
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Scenic Footer Block - Newsletter & Footer */}
