@@ -805,6 +805,13 @@ a {
   min-height: calc(100vh - 200px);
   padding-left: 6rem;
   padding-right: 8.75rem;
+
+  &--mobile {
+    flex-direction: column;
+    padding-left: 0;
+    padding-right: 0;
+    min-height: auto;
+  }
 }
 
 .listings-left-section {
@@ -824,6 +831,15 @@ a {
 
     &::-webkit-scrollbar {
       display: none; // Chrome, Safari, Opera
+    }
+  }
+
+  &--mobile {
+    width: 100%;
+
+    .listings-scroll-container {
+      max-height: none;
+      overflow-y: visible;
     }
   }
 }
@@ -1064,6 +1080,10 @@ a {
 
   span {
     font-weight: $font-weight-semibold; // 600
+  }
+
+  @media (max-width: 768px) {
+    font-size: 0.9375rem;
   }
 }
 
