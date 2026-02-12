@@ -11,23 +11,23 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import CTAButton from "@/components/ui/CTAButton";
 import Logo from "@/components/ui/Logo";
 import NavMegaMenu from "@/components/ui/NavMegaMenu";
-import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 
 import AnnouncementBarV2 from "./AnnouncementBarV2";
 import BookingWidgetV2 from "./BookingWidgetV2";
 import styles from "./MainNavbarV2.module.scss";
 
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
-import {
-  selectIsAuthed,
-  logout as logoutAction,
-} from "@/store/features/authSlice";
+import { useRouter } from "@/i18n/navigation";
 import { logoutUser } from "@/lib/api/auth";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
-import { useRouter } from "@/i18n/navigation";
+import {
+  logout as logoutAction,
+  selectIsAuthed,
+} from "@/store/features/authSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 type BookingCTAConfig = {
   text: string;
@@ -461,9 +461,6 @@ export default function MainNavbarV2({
             </div>
           </div>
         )}
-
-        {/* Spacer to prevent content from going under fixed mobile header + booking widget */}
-        <div className={hideBookingWidget ? "h-[80px]" : "h-[140px]"} />
       </div>
     );
   }
