@@ -4,32 +4,34 @@ import Checkbox from "@/components/common/form-fields/Checkbox";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import NoRecordsFound from "@/components/common/NoRecordsFound";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
-import MainNavBar from "@/components/ui/MainNavBar";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
+import MainNavBar from "@/components/ui/MainNavBar";
 import { useRouter } from "@/i18n/navigation";
+// import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import BookingSummary from "@/components/common/BookingSummary";
+import { BookingData } from "@/components/common/BookNowPopup";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { useMobile } from "@/hooks/useMobile";
 import {
   fetchBulkProductPricing,
   mapApiResponseToProductPricing,
   ProductPricing,
 } from "@/lib/api/catalogs";
-import { format, parseISO } from "date-fns";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import React, { Suspense, useEffect, useState } from "react";
-import { useMobile } from "@/hooks/useMobile";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   addToCartThunk,
   fetchCartItemsThunk,
   selectCartId,
 } from "@/store/features/cartSlice";
-import { BookingData } from "@/components/common/BookNowPopup";
-import BookingSummary from "@/components/common/BookingSummary";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { format, parseISO } from "date-fns";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
 
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import styles from "./page.module.scss";
 
 function ListingsPageContent() {
@@ -295,7 +297,7 @@ function ListingsPageContent() {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <div className="bg-white shadow-sm">
-        <MainNavBar
+        {/* <MainNavBar
           isMobile={isMobile}
           bookingCTAConfig={{
             text: "Book My Experience",
@@ -305,6 +307,11 @@ function ListingsPageContent() {
           showBookingWidget={!isMobile}
           showFiltersButton={!isMobile}
           isScrolledPastGearhead={true}
+        /> */}
+        <MainNavbarV2
+          stickyShowsNavLinks={false}
+          stickyByDefault={true}
+          showFiltersButton={true}
         />
       </div>
       {/* Main Content - 70-30 Split Layout */}
@@ -430,6 +437,11 @@ function ListingsPageContent() {
         {/* Scenic Footer Block - Newsletter & Footer */}
         <ScenicFooterBlock />
       </main>
+
+      {/* Mobile sticky bottom WhatsIncluded */}
+      {isMobile && showAllInclusive && (
+        <WhatsIncludedSection items={whatsIncluded} isMobile />
+      )}
     </div>
   );
 }

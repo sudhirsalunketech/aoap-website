@@ -79,7 +79,7 @@ const HowItWork = () => {
           {/* Heading */}
           <div className="md:absolute md:top-8 md:left-1/2 md:-translate-x-1/2 w-full px-4 md:px-6 pt-8 md:pt-20">
             <h2 className="text-3xl text-[var(--brand-black)] font-bold text-center">
-              How it Works ?
+              How it Works
             </h2>
           </div>
 

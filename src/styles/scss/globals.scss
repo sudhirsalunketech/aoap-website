@@ -896,6 +896,11 @@ a {
     border-radius: 1.25rem 1.25rem 0 0; // Top corners only
   }
 
+  &__header-title-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
   &__header-text {
     color: $white;
     font-family: $font-syne;
@@ -903,6 +908,13 @@ a {
     font-weight: $font-weight-semibold;
     line-height: 1.375rem; /* 110% */
     margin-bottom: 1rem;
+  }
+
+  &__marker-gif {
+    position: absolute;
+    top: -2rem;
+    right: -2.8rem;
+    pointer-events: none;
   }
 
   &__content {
@@ -1045,6 +1057,89 @@ a {
     font-weight: $font-weight-regular;
     line-height: 1.2;
     text-align: left;
+  }
+}
+
+// Mobile: sticky bottom wrapper with upward expansion
+.whats-included-section--mobile-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  pointer-events: none; // Allow tapping through the empty space
+
+  > * {
+    pointer-events: auto; // Re-enable on actual children
+  }
+}
+
+// The header bar in mobile — always keeps its original shape, but more compact
+.whats-included-section--mobile-header {
+  border-radius: 1.25rem 1.25rem 0 0 !important;
+  box-shadow: 0 -4px 12px 0 rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+
+  .whats-included-section__header-container {
+    height: 4.25rem;
+    padding: 0.5rem 1.25rem;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+
+  .whats-included-section__header-text {
+    margin-bottom: 0;
+    font-size: 18px;
+  }
+}
+
+// Content panel that opens above the header in mobile
+.whats-included-section--mobile-wrapper > .whats-included-section__content {
+  position: relative;
+  background: $white;
+  border-radius: 1.25rem 1.25rem 0 0;
+  box-shadow: 0 -4px 12px 0 rgba(0, 0, 0, 0.15);
+  max-height: none;
+  overflow-y: visible;
+  padding: 1.5rem;
+
+  .whats-included-section__close-btn {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    padding: 0;
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      stroke: $brand-black;
+      stroke-width: 1.5;
+    }
+  }
+
+  .whats-included-section__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    justify-items: center;
+  }
+
+  .whats-included-section__card {
+    width: 100%;
+    max-width: 100%;
+    height: 13rem;
   }
 }
 
