@@ -8,7 +8,6 @@ const tracksideCabinData: StayDetailData = {
   subtitle: "Be in the Middle of the Action",
   description: [
     "Great for groups of couples or friend circles looking to stay close to the action. These cabins provide a comfortable, private retreat for four, perfectly situated so your whole group can get right into the action.",
-    // "Your stay is fully all-inclusive, blending immersive off-road adventure with curated resort luxury. Before you arrive, our pre-arrival team plans your entire experience around your preferences coordinating meals, guided trail rides, racing clinics, night rides, and reserved Polaris UTV time so every day flows effortlessly. From freestyle riding across the property to exploring the legendary &quot;Green Country&quot; terrain near Grand Lake, this cabin delivers an experience that's built around motion, freedom, and adrenaline without sacrificing ease or service.",
   ],
   mediaItems: [
     {
@@ -21,26 +20,13 @@ const tracksideCabinData: StayDetailData = {
       type: "image",
       alt: "Trackside cabin interior",
     },
-    // {
-    //   src: "/images/stays/track-cabin-2.jpg",
-    //   type: "image",
-    //   alt: "Trackside cabin living area",
-    // },
+
     {
       src: "/images/stays/trackside-cabin-4.jpg",
       type: "image",
       alt: "Trackside cabin bedroom",
     },
-    // {
-    //   src: "/images/stays/track-cabin-3.jpg",
-    //   type: "image",
-    //   alt: "Trackside cabin bedroom",
-    // },
-    // {
-    //   src: "/images/stays/track-cabin-4.jpg",
-    //   type: "image",
-    //   alt: "Trackside cabin bedroom",
-    // },
+
     {
       src: "/images/stays/trackside-cabin-5.jpg",
       type: "image",
@@ -49,14 +35,14 @@ const tracksideCabinData: StayDetailData = {
   ],
   info: {
     checkIn: "3:00 PM",
-    checkOut: "11:00",
+    checkOut: "11:00 AM",
     occupancy: "Max 4",
     bedType: "2 King",
   },
   amenities: [
     { icon: "/icons/bed.svg", text: "2 King-Sized Beds" },
     { icon: "/icons/air-conditioning.svg", text: "Air Conditioning" },
-    { icon: "/icons/cables.svg", text: "Cable" },
+
     { icon: "/icons/power-cable.svg", text: "Electricity" },
     { icon: "/icons/thermometer.svg", text: "Heat" },
     { icon: "/images/svg/linens.svg", text: "Linens Provided" },

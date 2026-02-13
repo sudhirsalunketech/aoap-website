@@ -1,13 +1,19 @@
 "use client";
 
+import ActivityCardWithHover from "./ActivityCardWithHover";
 import ActivityCard from "@/components/amenities/ActivityCard";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { activitiesSections } from "../../lib/constants/activitiesData";
+import {
+  HIDDEN_ACTIVITIES,
+  HIDDEN_ADDON_ACTIVITIES,
+  ONSITE_ADDONS,
+  OFFSITE_ADDONS,
+} from "@/lib/constants/addonActivities";
 import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
-import ActivityCardWithHover from "./ActivityCardWithHover";
 
 interface ActivitiesSectionsProps {
   refsMap: Record<string, React.RefObject<HTMLDivElement | null>>;
@@ -87,7 +93,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     </h4>
                   </div>
                   <p className="text-xs text-[#494745] font-semibold">
-                    One All-Inclusive Adventure Experience Per Day of your stay.
+                    Each overnight stay includes one all-inclusive adventure
+                    experience per day, and you can book as many additional
+                    experiences as you can based on availability and your
+                    schedule.{" "}
                   </p>
                   <div className="h-[1px] my-4 bg-gray-300"></div>
 
@@ -211,7 +220,8 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
         <div className="grid lg:grid-cols-2 gap-x-10 gap-y-6">
           {activitiesSections
             .find((section) => section.id === "all-inclusive-adventures")
-            ?.cards.map((card, index) => {
+            ?.cards.filter((card) => !HIDDEN_ACTIVITIES.has(card.title))
+            .map((card, index) => {
               const cardId = `all-inclusive-adventures-${index}`;
               return (
                 <ActivityCardWithHover
@@ -367,12 +377,9 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                           Onsite
                         </h4>
                         <div className="space-y-2 mt-2">
-                          {[
-                            { name: "Hat Customization", price: "$40" },
-                            { name: "Wood Burning", price: "$20" },
-                            { name: "Mixology Class", price: "$20" },
-                            { name: "Couples Massages", price: "$250" },
-                          ].map((activity, index) => (
+                          {ONSITE_ADDONS.filter(
+                            (a) => !HIDDEN_ADDON_ACTIVITIES.has(a.name)
+                          ).map((activity, index) => (
                             <div
                               key={index}
                               className="flex justify-between items-center"
@@ -394,11 +401,9 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                           Offsite
                         </h4>
                         <div className="space-y-2 mt-2">
-                          {[
-                            { name: "Gigging Charter", price: "$250" },
-                            { name: "Bowfishing Charter", price: "$250" },
-                            { name: "Fishing Charter", price: "$250" },
-                          ].map((activity, index) => (
+                          {OFFSITE_ADDONS.filter(
+                            (a) => !HIDDEN_ADDON_ACTIVITIES.has(a.name)
+                          ).map((activity, index) => (
                             <div
                               key={index}
                               className="flex justify-between items-center"
@@ -433,46 +438,48 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                   {section.title}
                 </h3>
                 <div className="grid lg:grid-cols-2 gap-x-10 gap-y-6 w-full max-w-full overflow-x-hidden">
-                  {section.cards.map((card, index) => {
-                    const cardId = `${section.id}-${index}`;
-                    return (
-                      <div
-                        key={index}
-                        onMouseEnter={() => setHoveredId(cardId)}
-                        onMouseLeave={() => setHoveredId(null)}
-                        className="relative group h-full flex flex-col overflow-hidden"
-                      >
-                        {/* ===== SMOKE BACKGROUND ===== */}
+                  {section.cards
+                    .filter((card) => !HIDDEN_ACTIVITIES.has(card.title))
+                    .map((card, index) => {
+                      const cardId = `${section.id}-${index}`;
+                      return (
                         <div
-                          className={`absolute left-1/2 top-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2 bg-no-repeat bg-center bg-cover transition-all duration-300 ease-out pointer-events-none
+                          key={index}
+                          onMouseEnter={() => setHoveredId(cardId)}
+                          onMouseLeave={() => setHoveredId(null)}
+                          className="relative group h-full flex flex-col overflow-hidden"
+                        >
+                          {/* ===== SMOKE BACKGROUND ===== */}
+                          <div
+                            className={`absolute left-1/2 top-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2 bg-no-repeat bg-center bg-cover transition-all duration-300 ease-out pointer-events-none
                           ${
                             hoveredId === cardId
                               ? "opacity-100 scale-100"
                               : "opacity-0 scale-95"
                           }`}
-                          style={{
-                            backgroundImage: `url('/images/amenities/smoke-bg.png')`,
-                            zIndex: 0,
-                          }}
-                        />
-
-                        {/* ===== CARD LAYER ===== */}
-                        <div className="relative z-10 h-full flex flex-col flex-1">
-                          <ActivityCard
-                            image={card.image}
-                            title={card.title}
-                            subtitle={card.subtitle}
-                            description={card.description}
-                            cta={card.cta}
-                            details={card.details}
-                            comingSoonImage={card.comingSoonImage}
-                            hideSubtitleAndCTA={card.hideSubtitleAndCTA}
-                            href={card.href}
+                            style={{
+                              backgroundImage: `url('/images/amenities/smoke-bg.png')`,
+                              zIndex: 0,
+                            }}
                           />
+
+                          {/* ===== CARD LAYER ===== */}
+                          <div className="relative z-10 h-full flex flex-col flex-1">
+                            <ActivityCard
+                              image={card.image}
+                              title={card.title}
+                              subtitle={card.subtitle}
+                              description={card.description}
+                              cta={card.cta}
+                              details={card.details}
+                              comingSoonImage={card.comingSoonImage}
+                              hideSubtitleAndCTA={card.hideSubtitleAndCTA}
+                              href={card.href}
+                            />
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
                 </div>
               </>
             )}

@@ -8,7 +8,6 @@ const lakeCabinData: StayDetailData = {
   subtitle: "The Ultimate Romantic Getaway",
   description: [
     "The perfect escape for couples seeking privacy and scenery. Enjoy your own personal pond and a spacious deck that offers both serene water views and exciting glimpses of the track. This modern-rustic retreat features a king-sized bed and a full kitchen, providing everything you need for an intimate, self-contained adventure.",
-    // "Your stay includes everything in a single price, with a pre-arrival team and personal concierge helping tailor each day around your family's preferences. Choose between freestyle trail and track riding, professionally guided racing clinics, scenic excursions through the rolling hills of Oklahoma's &quot;Green Country,&quot; or unforgettable night rides under the stars. With reserved Polaris UTV access, guided experiences, meals, and resort amenities handled for you, the Lake Cabin delivers adventure by day and serenity by night.",
   ],
   mediaItems: [
     {
@@ -39,14 +38,14 @@ const lakeCabinData: StayDetailData = {
   ],
   info: {
     checkIn: "3:00 PM",
-    checkOut: "11:00",
+    checkOut: "11:00 AM",
     occupancy: "Max 2",
     bedType: "1 King",
   },
   amenities: [
     { icon: "/icons/bed.svg", text: "1 King-Sized Bed" },
     { icon: "/icons/air-conditioning.svg", text: "Air Conditioning" },
-    { icon: "/icons/cables.svg", text: "Cable" },
+
     { icon: "/icons/power-cable.svg", text: "Electricity" },
     { icon: "/icons/thermometer.svg", text: "Heat" },
     { icon: "/images/svg/kitchen.svg", text: "Kitchen" },
@@ -128,17 +127,17 @@ const lakeCabinData: StayDetailData = {
       ),
     },
     {
-      question:
-        "What does 'Polaris UTV Fleet – Reserve a time, check out a machine, and drive!' mean?",
+      question: "What is included with the Coordinated Polaris excursion?",
       answer: (
         <>
-          The cabin highlights access to the <strong>Polaris UTV fleet</strong>,
-          where guests can{" "}
-          <strong>reserve a time, check out a machine, and drive</strong> as
-          part of the all-inclusive experience.
+          Polaris experiences are provided as a{" "}
+          <strong>coordinated Polaris excursion</strong>. Guests reserve a
+          scheduled session time in advance and are checked out a machine for
+          their guided experience as part of the all-inclusive stay.
         </>
       ),
     },
+
     {
       question: "What is included with a Lake Cabin stay?",
       answer: (
@@ -192,9 +191,10 @@ const lakeCabinData: StayDetailData = {
       description: "All-you-can-eat, all-you-can-play, all-you-can-adventure",
     },
     {
-      title: "Polaris UTV Fleet",
-      description: "Reserve a time, check out a machine, and drive!",
+      title: "Coordinated Polaris Excursion",
+      description: "Scheduled session-based riding experience included",
     },
+
     {
       title: "Private Deck Over the Water",
       description: "Your own serene lakeside sanctuary",

@@ -68,7 +68,7 @@ export const stayCards: StayCardData[] = [
     imageAlt: "Luxury One Bedrooms",
     images: [
       {
-        src: "/images/cabin-images/cabin-image-4.png",
+        src: "/images/cabin-images/cabin-image-7.png",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },

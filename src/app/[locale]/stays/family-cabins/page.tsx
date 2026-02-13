@@ -8,7 +8,6 @@ const familyCabinData: StayDetailData = {
   subtitle: "Vacation With The Whole Crew",
   description: [
     "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",
-    // "This is your home base for shared adventure: a warm log-and-wood retreat designed for time together, with space to regroup between rides, meals, and activities. Before you arrive, our team customizes the plan around your family coordinating dining, guided excursions, and reserved Polaris UTV sessions so your days run smoothly from the moment you check in. Move at your own pace: ride freestyle across the property, take a coached racing clinic, explore the iconic &quot;Green Country&quot; terrain near Grand Lake, or cap the night with a guided glow-whip ride under Oklahoma stars. It's a trip built around freedom, adrenaline, and the kind of memories your family will talk about all year.",
   ],
   mediaItems: [
     {
@@ -39,10 +38,11 @@ const familyCabinData: StayDetailData = {
   ],
   info: {
     checkIn: "3:00 PM",
-    checkOut: "11:00",
+    checkOut: "11:00 AM",
     occupancy: "Up to 6",
     bedType: "2 King",
   },
+
   amenities: [
     { icon: "/icons/bed.svg", text: "2 King-Sized Beds" },
     { icon: "/icons/air-conditioning.svg", text: "Air Conditioning" },
@@ -61,7 +61,7 @@ const familyCabinData: StayDetailData = {
       question: "How many people can stay in the Family Cabin?",
       answer: (
         <>
-          The Family Cabin sleeps up to <strong>4 guests</strong> comfortably in{" "}
+          The Family Cabin sleeps up to <strong>6 guests</strong> comfortably in{" "}
           <strong>two real bedrooms, each with a king-size bed</strong>.
         </>
       ),
@@ -85,21 +85,10 @@ const familyCabinData: StayDetailData = {
         <>
           The cabin features <strong>two bedrooms</strong> and{" "}
           <strong>
-            one full bathroom with a private shower, generous vanity, and fresh
+            two bathrooms with a private shower, generous vanity, and fresh
             linens
           </strong>
           .
-        </>
-      ),
-    },
-    {
-      question: "Does the Family Cabin have a kitchen?",
-      answer: (
-        <>
-          Yes. The cabin includes an{" "}
-          <strong>open-concept kitchen and dining area</strong> with a{" "}
-          <strong>full-size refrigerator</strong>, designed for meals, snacks,
-          and family time.
         </>
       ),
     },

@@ -36,7 +36,7 @@ const luxuryOneBedroomData: StayDetailData = {
   ],
   info: {
     checkIn: "3:00 PM",
-    checkOut: "12:00",
+    checkOut: "12:00 PM",
     occupancy: "Max 2",
     bedType: "King Size",
   },
@@ -88,8 +88,8 @@ const luxuryOneBedroomData: StayDetailData = {
       text: "TV",
     },
     {
-      icon: "/icons/cables.svg",
-      text: "Cable",
+      icon: "/images/svg/bathtub.svg",
+      text: "Hot Tub",
     },
   ],
   mapImage: "/images/map_image_new.png",
