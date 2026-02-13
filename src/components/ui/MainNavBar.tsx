@@ -318,40 +318,12 @@ export default function MainNavBar({
       //     phone: "+1 (888) 660-4620",
       //   },
       // },
+      // Temporary: "Corporate Events" direct link replaces "Group Bookings" dropdown
+      // To restore original dropdown, see: src/lib/constants/disabled-features.ts
       {
-        label: "Group Bookings",
-        cards: [
-          {
-            title: "Corporate Events",
-            image:
-              "/images/dropdown-section-images/group-bookings/corporate-events.png",
-            href: "/group-booking",
-          },
-          {
-            title: "Business Retreats",
-            image:
-              "/images/dropdown-section-images/group-bookings/business-retreats.png",
-            href: "/contact-us",
-          },
-          {
-            title: "Friends & Family\nGatherings",
-            image:
-              "/images/dropdown-section-images/group-bookings/family-retreats.png",
-            href: "/contact-us",
-          },
-          {
-            title: "Bro and Couple Groups",
-            image:
-              "/images/dropdown-section-images/group-bookings/bro-group.png",
-            href: "/contact-us",
-          },
-          {
-            title: "Batchelor Parties",
-            image:
-              "/images/dropdown-section-images/group-bookings/bachelor-party.png",
-            href: "/contact-us",
-          },
-        ],
+        label: "Corporate Events",
+        href: "/group-booking",
+        cards: [],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
           {

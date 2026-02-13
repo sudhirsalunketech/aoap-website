@@ -93,37 +93,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     },
   ];
 
-  const groupBookingsCards = [
-    {
-      title: "Corporate Events",
-      image:
-        "/images/dropdown-section-images/group-bookings/corporate-events.png",
-      href: "/en/group-booking",
-    },
-    {
-      title: "Business Retreats",
-      image:
-        "/images/dropdown-section-images/group-bookings/business-retreats.png",
-      href: "/en/contact-us",
-    },
-    {
-      title: "Friends & Family\nGatherings",
-      image:
-        "/images/dropdown-section-images/group-bookings/family-retreats.png",
-      href: "/en/contact-us",
-    },
-    {
-      title: "Bro and Couple Groups",
-      image: "/images/dropdown-section-images/group-bookings/bro-group.png",
-      href: "/en/contact-us",
-    },
-    {
-      title: "Batchelor Parties",
-      image:
-        "/images/dropdown-section-images/group-bookings/bachelor-party.png",
-      href: "/en/contact-us",
-    },
-  ];
+  // Group Bookings cards temporarily disabled — see: src/lib/constants/disabled-features.ts
 
   const moreCards = [
     {
@@ -390,62 +360,16 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 <div className={styles.accordionDivider} />
               </div>
 
-              {/* Group Bookings */}
+              {/* Temporary: "Corporate Events" link replaces "Group Bookings" accordion */}
+              {/* To restore original, see: src/lib/constants/disabled-features.ts */}
               <div className={styles.accordionItem}>
-                <button
-                  onClick={() => toggleAccordion("groups")}
-                  className={`${styles.accordionButton} ${
-                    openAccordion === "groups" ? styles.accordionButtonOpen : ""
-                  }`}
-                  type="button"
+                <Link
+                  href="/en/group-booking"
+                  onClick={onClose}
+                  className={`${styles.accordionButton}`}
                 >
-                  <span>Group Bookings</span>
-                  <ArrowDropDown
-                    className={`transition-transform ${
-                      openAccordion === "groups" ? "rotate-180" : ""
-                    } ${styles.accordionArrow} ${
-                      openAccordion === "groups"
-                        ? styles.accordionArrowOpen
-                        : ""
-                    }`}
-                  />
-                </button>
-                {openAccordion === "groups" && (
-                  <div className={styles.staysExpanded}>
-                    <div className={styles.staysCardsGrid}>
-                      {groupBookingsCards.map((card) => (
-                        <Link
-                          key={card.title}
-                          href={card.href}
-                          onClick={onClose}
-                          className={styles.staysCard}
-                        >
-                          <Image
-                            src={card.image}
-                            alt=""
-                            fill
-                            sizes="(max-width: 768px) 50vw, 160px"
-                            className={styles.staysCardImage}
-                            unoptimized
-                          />
-                          <span className={styles.staysCardText}>
-                            {card.title}
-                          </span>
-                          <span
-                            className={styles.staysCardAction}
-                            aria-hidden="true"
-                          >
-                            <span
-                              className={`material-symbols-outlined ${styles.staysCardActionIcon}`}
-                            >
-                              arrow_forward
-                            </span>
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                  <span>Corporate Events</span>
+                </Link>
                 <div className={styles.accordionDivider} />
               </div>
 

@@ -404,7 +404,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                             "Fishing Charter",
                             "Jet Skiing",
                             "Water Skiing/Wakeboarding",
-                            "Yocht or Sailboat Excursion",
+                            "Yacht or Sailboat Excursion",
                             "Equestrian Activities",
                           ].map((activity, index) => (
                             <div
