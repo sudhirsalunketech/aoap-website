@@ -107,35 +107,36 @@ export default function ContactMidSection() {
 
   const messageValue = watch("message") || "";
 
+  // TODO: Restore country code dropdown when international support is needed
   // Country code custom dropdown
-  const [selectedCountry, setSelectedCountry] = React.useState(COUNTRIES[0]);
-  const [isCodeOpen, setIsCodeOpen] = React.useState(false);
-  const dropdownRef = React.useRef<HTMLDivElement>(null);
-  const measureRef = React.useRef<HTMLSpanElement>(null);
-  const [selectWidth, setSelectWidth] = React.useState<number>(72);
+  // const [selectedCountry, setSelectedCountry] = React.useState(COUNTRIES[0]);
+  // const [isCodeOpen, setIsCodeOpen] = React.useState(false);
+  // const dropdownRef = React.useRef<HTMLDivElement>(null);
+  // const measureRef = React.useRef<HTMLSpanElement>(null);
+  // const [selectWidth, setSelectWidth] = React.useState<number>(72);
 
   // Auto-width based on selected option text
-  React.useEffect(() => {
-    if (measureRef.current) {
-      const text = `${selectedCountry.code} (${selectedCountry.short})`;
-      measureRef.current.textContent = text;
-      setSelectWidth(measureRef.current.offsetWidth + 28);
-    }
-  }, [selectedCountry]);
+  // React.useEffect(() => {
+  //   if (measureRef.current) {
+  //     const text = `${selectedCountry.code} (${selectedCountry.short})`;
+  //     measureRef.current.textContent = text;
+  //     setSelectWidth(measureRef.current.offsetWidth + 28);
+  //   }
+  // }, [selectedCountry]);
 
   // Close dropdown on outside click
-  React.useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setIsCodeOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  // React.useEffect(() => {
+  //   const handleClickOutside = (e: MouseEvent) => {
+  //     if (
+  //       dropdownRef.current &&
+  //       !dropdownRef.current.contains(e.target as Node)
+  //     ) {
+  //       setIsCodeOpen(false);
+  //     }
+  //   };
+  //   document.addEventListener("mousedown", handleClickOutside);
+  //   return () => document.removeEventListener("mousedown", handleClickOutside);
+  // }, []);
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
@@ -144,7 +145,8 @@ export default function ContactMidSection() {
       const payload = {
         firstName: data.firstName,
         lastName: data.lastName,
-        phoneNo: `${selectedCountry.code}${data.phone}`,
+        // phoneNo: `${selectedCountry.code}${data.phone}`,
+        phoneNo: `+1${data.phone}`,
         email: data.email,
         message: data.message,
         smsConsent: Boolean(data.agreeSms),
@@ -375,19 +377,16 @@ export default function ContactMidSection() {
                   Phone No. <span className="text-red-500">*</span>
                 </label>
                 <div className="flex items-center h-[30px] text-xs rounded-md border border-[var(--border-light-blue)] bg-white focus-within:border-black">
-                  {/* Hidden span for measuring selected text width */}
-                  <span
+                  {/* TODO: Restore country code dropdown when international support is needed */}
+                  {/* <span
                     ref={measureRef}
                     className="absolute invisible whitespace-nowrap text-xs pointer-events-none"
                     aria-hidden="true"
                   />
-
-                  {/* Custom Country Code Dropdown */}
                   <div
                     ref={dropdownRef}
                     className="relative h-full flex-shrink-0"
                   >
-                    {/* Trigger button */}
                     <button
                       type="button"
                       onClick={() => setIsCodeOpen((prev) => !prev)}
@@ -396,8 +395,6 @@ export default function ContactMidSection() {
                     >
                       {selectedCountry.code} ({selectedCountry.short})
                     </button>
-
-                    {/* Arrow icon */}
                     <span
                       className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black transition-transform duration-200"
                       style={{
@@ -406,8 +403,6 @@ export default function ContactMidSection() {
                           : "translateY(-50%)",
                       }}
                     />
-
-                    {/* Options panel */}
                     {isCodeOpen && (
                       <div className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[170px] bg-white rounded-md border border-[var(--border-light-blue)] shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[200px] overflow-y-auto py-1">
                         {COUNTRIES.map((c) => {
@@ -439,7 +434,12 @@ export default function ContactMidSection() {
                         })}
                       </div>
                     )}
-                  </div>
+                  </div> */}
+
+                  {/* Static +1 country code */}
+                  <span className="h-full bg-white border-r border-r-[var(--border-light-blue)] rounded-l-md flex items-center px-3 text-xs text-[var(--dark-ink)] select-none">
+                    +1
+                  </span>
 
                   {/* Phone Input */}
                   <input
