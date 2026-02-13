@@ -160,10 +160,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                       alt="Polaris RZR Side-by-Side"
                       width={300}
                       height={200}
-                      className="w-[200px] !h-[65px] rounded-lg"
+                      className="w-[200px] !h-[65px] 2xl:!h-[85px] object-cover object-top rounded-lg"
                     />
                   </div>
-                  <div className="rounded-xl mt-16 bg-[#FFF5EA] pt-8 pb-2 px-4 flex flex-col relative">
+                  <div className="rounded-xl mt-16 2xl:mt-20 bg-[#FFF5EA] pt-8 pb-2 px-4 flex flex-col relative">
                     <div className="flex-1">
                       <p className="text-xs !font-bold mb-1 text-center">
                         Access to Polaris RZR Side-by-Side
@@ -195,10 +195,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                       alt="White-Glove Concierge Scheduling"
                       width={300}
                       height={200}
-                      className="w-[200px] !h-[65px] rounded-lg"
+                      className="w-[200px] !h-[65px] 2xl:!h-[85px] object-cover rounded-lg"
                     />
                   </div>
-                  <div className="rounded-xl mt-16 bg-[#FFF5EA] pt-8 pb-2 px-4 flex flex-col relative">
+                  <div className="rounded-xl mt-16 2xl:mt-20 bg-[#FFF5EA] pt-8 pb-2 px-4 flex flex-col relative">
                     <div className="flex-1">
                       <p className="text-xs !font-bold mb-1 text-center">
                         White-Glove Concierge Scheduling

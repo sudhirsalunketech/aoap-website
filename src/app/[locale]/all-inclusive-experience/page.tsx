@@ -264,7 +264,7 @@ const Page = () => {
               width={1900}
               height={800}
               alt="border"
-              className="absolute bottom-0 left-0 w-full h-auto pointer-events-none select-none"
+              className="absolute bottom-0 2xl:!bottom-[-10px] left-0 w-full h-auto pointer-events-none select-none"
             />
             <div className="relative text-center">
               <h1 className="sm:pt-14 text-white text-3xl md:text-4xl font-semibold">
@@ -297,7 +297,7 @@ const Page = () => {
 
         <div className="h-[0.5px] my-4 bg-gray-300 max-w-7xl mx-auto"></div>
         {/* MAIN LAYOUT - Outside main to allow sticky to work */}
-        <section className="px-4 lg:px-20 mx-auto w-full max-w-full grid md:grid-cols-[1fr_2fr] md:gap-5 lg:grid-cols-[240px_1fr] lg:gap-10 items-start relative z-0">
+        <section className="px-4 lg:px-20 mx-auto w-full 2xl:w-[90%] max-w-full grid md:grid-cols-[1fr_2fr] md:gap-5 lg:grid-cols-[240px_1fr] lg:gap-10 items-start relative z-0">
           <ActivitiesSidebar
             activeSection={activeSection}
             onNavigate={handleNavigate}

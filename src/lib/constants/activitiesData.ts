@@ -98,14 +98,14 @@ export const activitiesSections: ActivitySection[] = [
     id: "premium",
     title: "All-Inclusive Activities",
     cards: [
-      {
-        image: "/images/activities/mountain-biking.png",
-        title: "Mountain Biking",
-        subtitle: "Trail Adventure",
-        description:
-          "Tackle scenic trails with varying difficulty levels for an adrenaline-filled ride.",
-        hideSubtitleAndCTA: true,
-      },
+      // {
+      //   image: "/images/activities/mountain-biking.png",
+      //   title: "Mountain Biking",
+      //   subtitle: "Trail Adventure",
+      //   description:
+      //     "Tackle scenic trails with varying difficulty levels for an adrenaline-filled ride.",
+      //   hideSubtitleAndCTA: true,
+      // },
       {
         image: "/images/activities/archery-course.png",
         title: "Archery Course",
@@ -121,46 +121,46 @@ export const activitiesSections: ActivitySection[] = [
           "Enjoy a fun and relaxing round of disc golf set in a beautiful outdoor setting.",
         hideSubtitleAndCTA: true,
       },
-      {
-        image: "/images/activities/gardening.png",
-        title: "Gardening 101",
-        subtitle: "Learn and Grow",
-        description:
-          "Learn the basics of planting, harvesting, and caring for your own garden.",
-        hideSubtitleAndCTA: true,
-      },
-      {
-        image: "/images/activities/homesteading.png",
-        title: "Homesteading",
-        subtitle: "Sustainable Living",
-        description:
-          "Experience hands-on lessons in sustainable living and self-sufficiency.",
-        hideSubtitleAndCTA: true,
-      },
-      {
-        image: "/images/activities/bushcraft.png",
-        title: "Bushcraft / Survival Skills",
-        subtitle: "Wilderness Mastery",
-        description:
-          "Master essential wilderness skills, from fire-making to shelter building.",
-        hideSubtitleAndCTA: true,
-      },
-      {
-        image: "/images/activities/hiking.png",
-        title: "Hiking",
-        subtitle: "Explore Nature",
-        description:
-          "Explore scenic trails at your own pace and enjoy the natural beauty of the park.",
-        hideSubtitleAndCTA: true,
-      },
-      {
-        image: "/images/activities/geocaching.png",
-        title: "Geocaching",
-        subtitle: "Treasure Hunt",
-        description:
-          "Embark on a modern-day treasure hunt across the park and discover hidden gems along the trails.",
-        hideSubtitleAndCTA: true,
-      },
+      // {
+      //   image: "/images/activities/gardening.png",
+      //   title: "Gardening 101",
+      //   subtitle: "Learn and Grow",
+      //   description:
+      //     "Learn the basics of planting, harvesting, and caring for your own garden.",
+      //   hideSubtitleAndCTA: true,
+      // },
+      // {
+      //   image: "/images/activities/homesteading.png",
+      //   title: "Homesteading",
+      //   subtitle: "Sustainable Living",
+      //   description:
+      //     "Experience hands-on lessons in sustainable living and self-sufficiency.",
+      //   hideSubtitleAndCTA: true,
+      // },
+      // {
+      //   image: "/images/activities/bushcraft.png",
+      //   title: "Bushcraft / Survival Skills",
+      //   subtitle: "Wilderness Mastery",
+      //   description:
+      //     "Master essential wilderness skills, from fire-making to shelter building.",
+      //   hideSubtitleAndCTA: true,
+      // },
+      // {
+      //   image: "/images/activities/hiking.png",
+      //   title: "Hiking",
+      //   subtitle: "Explore Nature",
+      //   description:
+      //     "Explore scenic trails at your own pace and enjoy the natural beauty of the park.",
+      //   hideSubtitleAndCTA: true,
+      // },
+      // {
+      //   image: "/images/activities/geocaching.png",
+      //   title: "Geocaching",
+      //   subtitle: "Treasure Hunt",
+      //   description:
+      //     "Embark on a modern-day treasure hunt across the park and discover hidden gems along the trails.",
+      //   hideSubtitleAndCTA: true,
+      // },
       {
         image: "/images/activities/pond-fishing.png",
         title: "Pond Fishing",

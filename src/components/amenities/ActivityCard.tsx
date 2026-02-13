@@ -38,7 +38,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
   const cardContent = (
     <div className="flex flex-col flex-1">
       {/* Top Image */}
-      <div className="relative w-full h-[250px] rounded-2xl overflow-hidden flex-shrink-0">
+      <div className="relative w-full h-[250px] 2xl:h-[350px] rounded-2xl overflow-hidden flex-shrink-0">
         <Image
           src={image}
           alt={title}

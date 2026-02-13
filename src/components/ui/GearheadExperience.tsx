@@ -84,9 +84,9 @@ const FEATURES: Feature[] = [
   {
     title: "Off-Road Expeditions",
     desc: "Experience guided trail and adrenaline-packed night rides through scenic creeks. We provide all gear and guides for your adventure.",
-    imageUrl: "/images/gearhead-section-images/trails-7.jpg",
+    imageUrl: "/images/gearhead-section-images/trails-7.JPG",
     imageUrls: [
-      "/images/gearhead-section-images/trails-7.jpg",
+      "/images/gearhead-section-images/trails-7.JPG",
       "/images/gearhead-section-images/trails-2.JPG",
       "/images/gearhead-section-images/trails-3.jpg",
       "/images/gearhead-section-images/trails-4.jpg",
@@ -106,9 +106,9 @@ const FEATURES: Feature[] = [
   {
     title: "The Adventure Hub",
     desc: "Fuel your competitive side with high-speed Go-Karts, a custom RC track, and an Arcade. Test your skill with Archery and Axe Throwing.",
-    imageUrl: "/images/map/go-Karts.jpg",
+    imageUrl: "/images/map/go-karts.jpg",
     imageUrls: [
-      "/images/map/go-Karts.jpg",
+      "/images/map/go-karts.jpg",
       "/images/gearhead-section-images/accordion-4.png",
     ],
     icon: (
