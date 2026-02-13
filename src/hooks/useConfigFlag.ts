@@ -29,9 +29,10 @@ export function useConfigFlag(key: ConfigKeyValue): boolean {
   const isLoaded = useAppSelector(selectConfigLoaded);
   const flagValue = useAppSelector((state) => selectConfigFlag(state, key));
 
-  // If config hasn't loaded yet, default to true (fail open)
+  // If config hasn't loaded yet, default to false (fail closed)
+  // to prevent UI elements from flashing before config arrives
   if (!isLoaded) {
-    return true;
+    return false;
   }
 
   return flagValue;
