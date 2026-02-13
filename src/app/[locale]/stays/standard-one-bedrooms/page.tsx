@@ -8,7 +8,6 @@ const duplexCabinData: StayDetailData = {
   subtitle: "Adventure with Your Inner Circle",
   description: [
     "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",
-    // "Designed for couples or solo travelers, the Duplex Cabin puts you steps from everything that matters. Dining, trails, tracks, and the seasonal pool complex are all within easy walking distance, making it effortless to move from ride time to relaxation and back again. Before you arrive, our pre-arrival team customizes your schedule coordinating Polaris reservations, guided clinics, trail excursions, and meals so your days stay simple and your throttle time stays high. Ride freestyle across the property, sharpen your skills on the track, explore the rolling terrain of Oklahoma's &quot;Green Country,&quot; or join a glow-whip night ride beneath a clear night sky. It's all included and always within reach.",
   ],
   mediaItems: [
     {
@@ -44,14 +43,14 @@ const duplexCabinData: StayDetailData = {
   ],
   info: {
     checkIn: "3:00 PM",
-    checkOut: "11:00",
+    checkOut: "11:00 AM",
     occupancy: "Max 2",
     bedType: "1 King",
   },
   amenities: [
-    { icon: "/icons/bed.svg", text: "2 King-Sized Beds" },
+    { icon: "/icons/bed.svg", text: "1 King-Sized Bed" },
     { icon: "/icons/air-conditioning.svg", text: "Air Conditioning" },
-    { icon: "/icons/cables.svg", text: "Cable" },
+
     { icon: "/icons/power-cable.svg", text: "Electricity" },
     { icon: "/icons/thermometer.svg", text: "Heat" },
     { icon: "/images/svg/linens.svg", text: "Linens Provided" },

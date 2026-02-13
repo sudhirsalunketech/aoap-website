@@ -218,7 +218,7 @@ export const activitiesSections: ActivitySection[] = [
       },
       {
         image: "/images/activities/speakeasy.png",
-        title: "Speakeasy\n(Coming June 2026)",
+        title: "Speakeasy\n(Opening in June)",
         subtitle: "Luxury, Comfort, and Relaxation",
         description:
           "Unwind in style at the Speakeasy/VIP LOUNGE. Enjoy premium cigars and top-shelf drinks in an elegant, private setting.",

@@ -91,7 +91,7 @@ const accommodations: AccommodationType[] = [
     image: "/images/luxury-one-bedroom.png",
     images: [
       {
-        src: "/images/cabin-images/cabin-image-4.png",
+        src: "/images/cabin-images/cabin-image-7.png",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },

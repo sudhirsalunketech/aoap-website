@@ -11,6 +11,7 @@ import { useMobile } from "@/hooks/useMobile";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 import BackButton from "../common/BackButton";
@@ -428,19 +429,95 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
 
           {data.mapImage && (
             <div className="w-full flex flex-col items-center py-10">
-              <div className="w-full max-w-[1200px]">
+              <div className="w-full lg:max-w-[1100px] lg:mx-auto">
                 <h2 className="text-2xl font-semibold pb-6 text-center">
                   See this Stay on Map
                 </h2>
 
-                {/* Mobile: auto height with aspect ratio, Desktop: fixed height with fill */}
-                <div className="relative w-full aspect-[16/10] mx-auto">
+                <div className="relative w-full h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
                   <Image
-                    src={data.mapImage}
-                    alt={data.mapAlt || "Map"}
-                    fill
-                    className="rounded-lg object-contain md:object-cover"
+                    src="/images/maps-and-directions-images/bottom-map-border.png"
+                    alt=""
+                    width={1400}
+                    height={120}
+                    className="absolute top-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
                   />
+                  <Image
+                    src="/images/maps-and-directions-images/Final-map.png"
+                    alt={data.mapAlt || "Resort Map"}
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                  <Image
+                    src="/images/maps-and-directions-images/top-map-border.png"
+                    alt=""
+                    width={1400}
+                    height={20}
+                    className="absolute bottom-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
+                  />
+
+                  {/* Static cabin labels */}
+                  {[
+                    {
+                      label: "Family Cabins",
+                      left: "12%",
+                      top: "70%",
+                      color: "#2F3E4A",
+                      path: "/en/stays/family-cabins",
+                    },
+                    {
+                      label: "Duplex Cabins",
+                      left: "22%",
+                      top: "73%",
+                      color: "#F1C40F",
+                      path: "/en/stays/duplex-cabins",
+                    },
+                    {
+                      label: "Trackside cabins",
+                      left: "30%",
+                      top: "68%",
+                      color: "#5B3FA3",
+                      path: "/en/stays/trackside-cabins",
+                    },
+                    {
+                      label: "Pond Cabin",
+                      left: "85%",
+                      top: "80%",
+                      color: "#6BB7E8",
+                      path: "/en/stays/pond-cabin",
+                    },
+                  ].map((pin, i) => (
+                    <Link
+                      key={i}
+                      href={pin.path}
+                      className="absolute z-10 cursor-pointer hover:scale-105 transition-transform duration-200"
+                      style={{
+                        left: pin.left,
+                        top: pin.top,
+                        transform: "translate(-50%, -100%)",
+                      }}
+                    >
+                      <div className="relative flex flex-col items-center">
+                        <Image
+                          src="/icons/location.svg"
+                          alt={pin.label}
+                          width={26}
+                          height={26}
+                          className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
+                        />
+                        <div
+                          className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full uppercase whitespace-nowrap"
+                          style={{
+                            backgroundColor: pin.color,
+                            boxShadow: `0 10px 25px ${pin.color}55`,
+                          }}
+                        >
+                          {pin.label}
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
