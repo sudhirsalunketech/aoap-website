@@ -14,7 +14,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import smokeAnimation from "../../../../public/icons/smoke.json";
-// import { COUNTRIES } from "../../../lib/constants/countryCode"; // Disabled — see disabled-features.ts
+import { COUNTRIES } from "../../../lib/constants/countryCode";
 
 const CONTACT_CARDS = [
   {
@@ -107,8 +107,12 @@ export default function ContactMidSection() {
 
   const messageValue = watch("message") || "";
 
-  // Country code dropdown disabled — using static +1 (US)
-  // To restore, see: src/lib/constants/disabled-features.ts
+  // Country code custom dropdown
+  const [selectedCountry, setSelectedCountry] = React.useState(COUNTRIES[0]);
+  const [isCodeOpen, setIsCodeOpen] = React.useState(false);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
+  const measureRef = React.useRef<HTMLSpanElement>(null);
+  const [selectWidth, setSelectWidth] = React.useState<number>(72);
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
@@ -348,10 +352,28 @@ export default function ContactMidSection() {
                   Phone No. <span className="text-red-500">*</span>
                 </label>
                 <div className="flex items-center h-[30px] text-xs rounded-md border border-[var(--border-light-blue)] bg-white focus-within:border-black">
-                  {/* Static +1 country code — see disabled-features.ts to restore dropdown */}
-                  <span className="h-full bg-white border-r border-r-[var(--border-light-blue)] rounded-l-md flex items-center px-3 text-xs text-[var(--dark-ink)] select-none">
-                    +1
-                  </span>
+                  {/* Hidden span for measuring selected text width */}
+                  <span
+                    ref={measureRef}
+                    className="absolute invisible whitespace-nowrap text-xs pointer-events-none"
+                    aria-hidden="true"
+                  />
+
+                  {/* Custom Country Code Dropdown */}
+                  <div
+                    ref={dropdownRef}
+                    className="relative h-full flex-shrink-0"
+                  >
+                    {/* Trigger button */}
+                    <button
+                      type="button"
+                      // onClick={() => setIsCodeOpen((prev) => !prev)} // Disable dropdown for Now if in future required then uncomment this line and remove cursor-default class to cursor-pointer
+                      style={{ width: selectWidth }}
+                      className="h-full bg-white border-r border-r-[var(--border-light-blue)] rounded-l-md flex items-center pl-2 pr-5 text-xs text-[var(--dark-ink)] cursor-default focus:outline-none select-none"
+                    >
+                      {selectedCountry.code} ({selectedCountry.short})
+                    </button>
+                  </div>
 
                   {/* Phone Input */}
                   <input

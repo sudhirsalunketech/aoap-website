@@ -65,3 +65,9 @@
   background-size: cover;
   background-position: center;
 }
+
+@media (min-resolution: 1.25dppx) and (max-resolution: 1.49dppx) {
+  .desktopCard {
+    transform: translateX(-140px);
+  }
+}

@@ -107,8 +107,11 @@ export default function ExpertAdviceSection() {
       privacyConsent: false,
     },
   });
-  const onSubmit = (data: ExpertAdviceFormValues) => {
-    const form = formRef.current;
+  const onSubmit = (
+    data: ExpertAdviceFormValues,
+    event?: React.BaseSyntheticEvent
+  ) => {
+    const form = (event?.target as HTMLFormElement) || formRef.current;
 
     const emailInput = form?.querySelector<HTMLInputElement>(
       'input[type="email"]'
@@ -448,11 +451,11 @@ export default function ExpertAdviceSection() {
                   />
 
                   <p
-                    className={`text-sm font-normal italic ${
+                    className={`text-sm font-normal italic transition-all duration-500 ${
                       contactError || apiError
-                        ? "text-red-300"
+                        ? "rounded-lg px-4 py-1.5 text-sm font-medium not-italic bg-red-500/20 text-red-200 border border-red-400/30"
                         : success
-                          ? "text-green-300"
+                          ? "rounded-lg px-4 py-1.5 text-sm font-medium not-italic bg-green-500/20 text-green-100 border border-green-400/30"
                           : "text-[#FFFFFF]"
                     }`}
                   >
@@ -461,12 +464,11 @@ export default function ExpertAdviceSection() {
                       : apiError
                         ? "❌ Something went wrong. Please try again."
                         : success
-                          ? "✔ We will call you!"
+                          ? "✓ Let’s make this trip unforgettable. We’ll be in touch soon."
                           : "We will call you!"}
                   </p>
                 </div>
               </div>
-
               <div className="hidden lg:block relative h-[280px] md:h-[410px] w-[260px] md:w-[377px]">
                 <Image
                   src="/images/call-to-action.png"
@@ -786,11 +788,11 @@ export default function ExpertAdviceSection() {
                     className="text-base"
                   />
                   <p
-                    className={`text-sm font-normal italic ${
+                    className={`text-sm font-normal italic transition-all duration-500 ${
                       contactError || apiError
-                        ? "text-red-300"
+                        ? "rounded-lg px-4 py-1.5 text-[11px] font-medium not-italic bg-red-500/20 text-red-200 border border-red-400/30"
                         : success
-                          ? "text-green-300"
+                          ? "rounded-lg px-4 py-1.5 text-[11px] font-medium not-italic bg-green-500/20 text-green-100 border border-green-400/30"
                           : "text-[#FFFFFF]"
                     }`}
                   >
@@ -799,7 +801,7 @@ export default function ExpertAdviceSection() {
                       : apiError
                         ? "❌ Something went wrong. Please try again."
                         : success
-                          ? "✔ We will call you!"
+                          ? "✓ Let’s make this trip unforgettable. We’ll be in touch soon."
                           : "We will call you!"}
                   </p>
                 </div>
