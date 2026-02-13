@@ -19,13 +19,15 @@ import {
   resendOtp,
 } from "@/lib/api/guests";
 import { showToast } from "@/lib/toast";
-import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
+import { AUTH_TOKEN_KEY } from "@/lib/constants";
 import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { useRouter, Link } from "@/i18n/navigation";
 import { useAppDispatch } from "@/store/hooks";
-import { setTokenFromCallback } from "@/store/features/authSlice";
-import { fetchUserProfile } from "@/lib/api/auth";
+import {
+  setTokenFromCallback,
+  fetchProfileThunk,
+} from "@/store/features/authSlice";
 
 type SignUpPopupProps = {
   children: React.ReactNode;
@@ -371,19 +373,11 @@ export default function SignUpPopup({
         }
       }
 
-      // Fetch profile to get guestId
+      // Fetch and store normalized profile in Redux (also stores guestId in localStorage)
       try {
-        const profileRes = await fetchUserProfile();
-        const profile = profileRes as unknown as {
-          data?: { guestId?: string };
-          guestId?: string;
-        };
-        const guestId = profile?.data?.guestId || profile?.guestId;
-        if (guestId) {
-          localStorage.setItem(GUEST_ID_KEY, String(guestId));
-        }
+        await dispatch(fetchProfileThunk()).unwrap();
       } catch {
-        // Non-blocking
+        // Non-blocking: profile will be fetched via AuthBootstrap on next page load
       }
 
       handleClose();

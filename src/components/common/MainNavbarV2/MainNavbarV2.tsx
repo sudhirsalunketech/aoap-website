@@ -26,6 +26,7 @@ import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 import {
   logout as logoutAction,
   selectIsAuthed,
+  selectProfile,
 } from "@/store/features/authSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
@@ -61,6 +62,11 @@ type MainNavbarV2Props = {
    * Defaults to false (widget is visible).
    */
   hideBookingWidget?: boolean;
+  /**
+   * When true, hides the CTA button and auth (login/logout) button.
+   * Useful for pages like listings where these are not needed.
+   */
+  hideCtaAndAuth?: boolean;
   /** Additional CSS classes */
   className?: string;
 };
@@ -86,6 +92,7 @@ export default function MainNavbarV2({
   stickyShowsNavLinks = true,
   stickyByDefault = false,
   hideBookingWidget = false,
+  hideCtaAndAuth = false,
   className = "",
 }: MainNavbarV2Props) {
   const isMobile = useMobile();
@@ -94,6 +101,7 @@ export default function MainNavbarV2({
 
   // Auth state
   const isAuthed = useAppSelector(selectIsAuthed);
+  const profile = useAppSelector(selectProfile);
   const dispatch = useAppDispatch();
   const router = useRouter();
 
@@ -538,7 +546,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {showLoginButton && !isAuthed && (
+              {!hideCtaAndAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
                     className={`flex items-center gap-2 ${
@@ -557,7 +565,7 @@ export default function MainNavbarV2({
                   </button>
                 </SignUpPopup>
               )}
-              {showLoginButton && isAuthed && (
+              {!hideCtaAndAuth && showLoginButton && isAuthed && (
                 <button
                   onClick={handleLogout}
                   className={`flex items-center gap-2 ${
@@ -570,18 +578,22 @@ export default function MainNavbarV2({
                   >
                     logout
                   </span>
-                  <span className={styles.loginText}>LOGOUT</span>
+                  <span className={styles.loginText}>
+                    {profile?.firstName ? `Hi, ${profile.firstName}` : "LOGOUT"}
+                  </span>
                 </button>
               )}
 
-              <CTAButton
-                text={ctaConfig.text}
-                bgColor={ctaConfig.bgColor}
-                isMobile={false}
-                onClick={ctaConfig.onClick}
-                smokeAnimation={ctaConfig.smokeAnimation}
-                showSmokeOnHover={ctaConfig.showSmokeOnHover}
-              />
+              {!hideCtaAndAuth && (
+                <CTAButton
+                  text={ctaConfig.text}
+                  bgColor={ctaConfig.bgColor}
+                  isMobile={false}
+                  onClick={ctaConfig.onClick}
+                  smokeAnimation={ctaConfig.smokeAnimation}
+                  showSmokeOnHover={ctaConfig.showSmokeOnHover}
+                />
+              )}
             </div>
           </div>
         </header>
@@ -685,28 +697,28 @@ export default function MainNavbarV2({
               </nav>
             ) : (
               /* Sticky with booking widget (default) */
-              <div className="flex items-center justify-center flex-1">
+              <div className="flex items-center justify-center flex-1 gap-4">
                 <div className={styles.compactWidgetContainer}>
                   <BookingWidgetV2 compact={true} />
                 </div>
-              </div>
-            )}
-
-            {/* Filters button - if enabled (only when showing booking widget) */}
-            {!stickyShowsNavLinks && showFiltersButton && (
-              <div className="absolute right-[200px] flex items-center">
-                <FiltersPopup>
-                  <button type="button" className="filter-button w-fit">
-                    <FilterIcon />
-                    <span className="filter-text">Filters</span>
-                  </button>
-                </FiltersPopup>
+                {/* Filters button - right next to the booking widget */}
+                {showFiltersButton && (
+                  <FiltersPopup>
+                    <button
+                      type="button"
+                      className="filter-button w-fit shrink-0"
+                    >
+                      <FilterIcon />
+                      <span className="filter-text">Filters</span>
+                    </button>
+                  </FiltersPopup>
+                )}
               </div>
             )}
 
             {/* Right side: Login/CTA - absolute right */}
             <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
-              {showLoginButton && !isAuthed && (
+              {!hideCtaAndAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
                     className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
@@ -721,7 +733,7 @@ export default function MainNavbarV2({
                   </button>
                 </SignUpPopup>
               )}
-              {showLoginButton && isAuthed && (
+              {!hideCtaAndAuth && showLoginButton && isAuthed && (
                 <button
                   onClick={handleLogout}
                   className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
@@ -732,18 +744,22 @@ export default function MainNavbarV2({
                   >
                     logout
                   </span>
-                  <span className={styles.loginText}>LOGOUT</span>
+                  <span className={styles.loginText}>
+                    {profile?.firstName ? `Hi, ${profile.firstName}` : "LOGOUT"}
+                  </span>
                 </button>
               )}
 
-              <CTAButton
-                text={ctaConfig.text}
-                bgColor={ctaConfig.bgColor}
-                isMobile={false}
-                onClick={ctaConfig.onClick}
-                smokeAnimation={ctaConfig.smokeAnimation}
-                showSmokeOnHover={ctaConfig.showSmokeOnHover}
-              />
+              {!hideCtaAndAuth && (
+                <CTAButton
+                  text={ctaConfig.text}
+                  bgColor={ctaConfig.bgColor}
+                  isMobile={false}
+                  onClick={ctaConfig.onClick}
+                  smokeAnimation={ctaConfig.smokeAnimation}
+                  showSmokeOnHover={ctaConfig.showSmokeOnHover}
+                />
+              )}
             </div>
           </div>
         </div>

@@ -4,8 +4,11 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/store/hooks";
-import { setTokenFromCallback } from "@/store/features/authSlice";
-import { fetchUserProfile } from "@/lib/api/auth";
+import {
+  setTokenFromCallback,
+  fetchProfileThunk,
+} from "@/store/features/authSlice";
+import { refreshAccessToken } from "@/lib/api/auth";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 
 export default function CallbackClient({
@@ -26,19 +29,28 @@ export default function CallbackClient({
       // Dispatch to Redux so auth state updates across the app
       dispatch(setTokenFromCallback(token));
 
-      // Fetch profile to get guestId for refresh-token flow
+      // Fetch and store normalized profile in Redux (also stores guestId in localStorage)
       try {
-        const profileRes = await fetchUserProfile();
-        const profile = profileRes as unknown as {
-          data?: { guestId?: string };
-          guestId?: string;
-        };
-        const guestId = profile?.data?.guestId || profile?.guestId;
-        if (guestId) {
-          localStorage.setItem(GUEST_ID_KEY, String(guestId));
+        const result = await dispatch(fetchProfileThunk()).unwrap();
+
+        // Call refresh-token to establish the httpOnly refreshToken cookie
+        // (manual login gets this via the signInGuest API response,
+        // but Google OAuth redirect doesn't set it)
+        if (result.guestId) {
+          try {
+            const refreshRes = await refreshAccessToken(result.guestId);
+            const newToken = (refreshRes as unknown as { accessToken?: string })
+              ?.accessToken;
+            if (newToken) {
+              localStorage.setItem(AUTH_TOKEN_KEY, newToken);
+              dispatch(setTokenFromCallback(newToken));
+            }
+          } catch {
+            // Non-blocking: refresh cookie may already be set by backend redirect
+          }
         }
       } catch {
-        // Non-blocking: guestId will be fetched later if needed
+        // Non-blocking: profile will be fetched later via AuthBootstrap
       }
 
       // Redirect to home page

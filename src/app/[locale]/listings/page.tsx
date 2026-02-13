@@ -315,6 +315,7 @@ function ListingsPageContent() {
           stickyShowsNavLinks={false}
           stickyByDefault={true}
           showFiltersButton={true}
+          hideCtaAndAuth={true}
         />
       </div>
       {/* Main Content - 70-30 Split Layout */}

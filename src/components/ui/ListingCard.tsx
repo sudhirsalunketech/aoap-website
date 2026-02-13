@@ -399,13 +399,17 @@ export default function ListingCard({
                   </div>
 
                   <span className={styles.originalPrice}>
-                    <span className="line-through">
-                      $
-                      {originalPrice.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}
-                    </span>{" "}
+                    {price !== originalPrice && (
+                      <>
+                        <span className="line-through">
+                          $
+                          {originalPrice.toLocaleString("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </span>{" "}
+                      </>
+                    )}
                     For {nights} Nights - All Inclusive
                   </span>
                 </>

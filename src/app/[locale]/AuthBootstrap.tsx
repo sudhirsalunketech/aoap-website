@@ -2,7 +2,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { useAppDispatch } from "@/store/hooks";
-import { meThunk } from "@/store/features/authSlice";
+import { fetchProfileThunk } from "@/store/features/authSlice";
+import { AUTH_TOKEN_KEY } from "@/lib/constants";
 
 export default function AuthBootstrap() {
   const dispatch = useAppDispatch();
@@ -12,9 +13,9 @@ export default function AuthBootstrap() {
     if (once.current) return;
     once.current = true;
 
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem(AUTH_TOKEN_KEY);
     if (token) {
-      dispatch(meThunk());
+      dispatch(fetchProfileThunk());
     }
   }, [dispatch]);
 
