@@ -1,6 +1,5 @@
 "use client";
 
-import ActivityCardWithHover from "./ActivityCardWithHover";
 import ActivityCard from "@/components/amenities/ActivityCard";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -8,6 +7,7 @@ import React, { useState } from "react";
 import { activitiesSections } from "../../lib/constants/activitiesData";
 import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
+import ActivityCardWithHover from "./ActivityCardWithHover";
 
 interface ActivitiesSectionsProps {
   refsMap: Record<string, React.RefObject<HTMLDivElement | null>>;
@@ -368,25 +368,21 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                         </h4>
                         <div className="space-y-2 mt-2">
                           {[
-                            "Supervised Kids Club",
-                            "Wine Tasting",
-                            "Hat Customization",
-                            "Mixology Class",
-                            "Wood Burning Class",
-                            "Art Classes",
-                            "Pasta Making Class",
-                            "Sunrise Yoga",
-                            "Family Photo Session",
-                            "Couples Massages",
+                            { name: "Hat Customization", price: "$40" },
+                            { name: "Wood Burning", price: "$20" },
+                            { name: "Mixology Class", price: "$20" },
+                            { name: "Couples Massages", price: "$250" },
                           ].map((activity, index) => (
                             <div
                               key={index}
                               className="flex justify-between items-center"
                             >
                               <span className="text-xs text-gray-600">
-                                {activity}
+                                {activity.name}
                               </span>
-                              <span className="text-xs text-black">$80</span>
+                              <span className="text-xs text-black">
+                                {activity.price}
+                              </span>
                             </div>
                           ))}
                         </div>
@@ -399,23 +395,19 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                         </h4>
                         <div className="space-y-2 mt-2">
                           {[
-                            "Gigging Charter",
-                            "Bowfishing Charter",
-                            "Fishing Charter",
-                            "Jet Skiing",
-                            "Water Skiing/Wakeboarding",
-                            "Yacht or Sailboat Excursion",
-                            "Equestrian Activities",
+                            { name: "Gigging Charter", price: "$250" },
+                            { name: "Bowfishing Charter", price: "$250" },
+                            { name: "Fishing Charter", price: "$250" },
                           ].map((activity, index) => (
                             <div
                               key={index}
                               className="flex justify-between items-center"
                             >
                               <span className="text-xs text-gray-600">
-                                {activity}
+                                {activity.name}
                               </span>
                               <span className="text-xs font-bold text-gray-700">
-                                $80
+                                {activity.price}
                               </span>
                             </div>
                           ))}
