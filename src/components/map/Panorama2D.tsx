@@ -67,14 +67,14 @@ export default function Panorama2D() {
       top: "35%",
       images: [
         "/images/map/pool.jpg",
-        "/images/map/pool-1.JPG",
-        "/images/map/pool-2.jpg",
+        "/images/map/pool-1.jpg",
+        "/images/map/pool-2.JPG",
         "/images/map/pool-3.jpg",
-        "/images/map/pool-4.jpg",
+        "/images/map/pool-4.JPG",
         "/images/map/pool-5.jpg",
         "/images/map/pool-6.JPG",
         "/images/map/pool-7.jpg",
-        "/images/map/pool-8.jpg",
+        "/images/map/pool-8.JPG",
       ],
     },
     {
@@ -470,7 +470,7 @@ export default function Panorama2D() {
               width={2000}
               height={900}
               alt="AOA Park Map 3D Walkthrough"
-              className="pointer-events-none object-contain relative w-full h-[400px] md:h-auto"
+              className="pointer-events-none object-contain relative w-full md:w-screen h-[400px] md:h-auto"
               style={{
                 objectFit: "contain",
               }}

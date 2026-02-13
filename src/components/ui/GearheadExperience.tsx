@@ -22,11 +22,14 @@ const FEATURES: Feature[] = [
     title: "Premium Custom Cabins",
     desc: "Relax in private cabins for 2 to 6 guests. These rustic-modern home bases keep you steps from the action.",
     active: true,
-    imageUrl: "/images/gearhead-section-images/cabin-gearhead.png",
+    imageUrl: "/images/stays/track-cabin-2.JPG",
     imageUrls: [
+      "/images/stays/track-cabin-2.JPG",
       "/images/gearhead-section-images/cabin-gearhead.png",
       "/images/stays/details-image-3.jpg",
-      // "/images/gearhead-section-images/cabin-gearhead.png",
+      "/images/stays/duplex-one-bedroom.png",
+      "/images/stays/duplex-one-bedroom-1.jpg",
+      "/images/stays/lake-cabin-image.png",
     ],
     icon: (
       <Image
@@ -40,10 +43,14 @@ const FEATURES: Feature[] = [
   {
     title: "Chef-Curated Dining",
     desc: "Enjoy unlimited breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
-    imageUrl: "/images/gearhead-section-images/foods.jpg",
+    imageUrl: "/images/adventure-food-images/continental-2.png",
     imageUrls: [
-      "/images/gearhead-section-images/foods.jpg",
-      "/images/food-section-images/image-2.png",
+      "/images/adventure-food-images/continental-2.png",
+      "/images/adventure-food-images/sit-down-dinner-1.jpg",
+      "/images/adventure-food-images/sit-down-dinner-2.jpg",
+      "/images/adventure-food-images/to-go-dinner-1.png",
+      "/images/adventure-food-images/to-go-dinner-2.png",
+      "/images/adventure-food-images/to-go-lunch-3.png",
     ],
     icon: (
       <Image
@@ -57,8 +64,14 @@ const FEATURES: Feature[] = [
   {
     title: "Pro-Level Racing Clinics",
     desc: "Master our professional tracks with a Polaris RZR SxS. Your stay includes daily, expert-led 4-hour high-octane sessions.",
-    imageUrl: "/images/gearhead-section-images/activities.png",
-    imageUrls: ["/images/gearhead-section-images/activities.png"],
+    imageUrl: "/images/gearhead-section-images/water-atv-gearhead.png",
+    imageUrls: [
+      "/images/gearhead-section-images/water-atv-gearhead.png",
+      "/images/gearhead-section-images/racing-clinic-3.jpg",
+      "/images/gearhead-section-images/racing-clinic-1.png",
+      "/images/gearhead-section-images/racing-clinic-2.jpg",
+      "/images/gearhead-section-images/racing-clinic-4.jpg",
+    ],
     icon: (
       <Image
         src="/images/gearhead-section-images/mountain-bike.png"
@@ -71,8 +84,16 @@ const FEATURES: Feature[] = [
   {
     title: "Off-Road Expeditions",
     desc: "Experience guided trail and adrenaline-packed night rides through scenic creeks. We provide all gear and guides for your adventure.",
-    imageUrl: "/images/gearhead-section-images/water-atv-gearhead.png",
-    imageUrls: ["/images/gearhead-section-images/water-atv-gearhead.png"],
+    imageUrl: "/images/gearhead-section-images/trails-7.jpg",
+    imageUrls: [
+      "/images/gearhead-section-images/trails-7.jpg",
+      "/images/gearhead-section-images/trails-2.JPG",
+      "/images/gearhead-section-images/trails-3.jpg",
+      "/images/gearhead-section-images/trails-4.jpg",
+      "/images/gearhead-section-images/trails-5.jpg",
+      "/images/gearhead-section-images/trails-6.jpg",
+      "/images/gearhead-section-images/trails-1.JPG",
+    ],
     icon: (
       <Image
         src="/images/svg/beach-cabana-1.svg"
@@ -85,8 +106,11 @@ const FEATURES: Feature[] = [
   {
     title: "The Adventure Hub",
     desc: "Fuel your competitive side with high-speed Go-Karts, a custom RC track, and an Arcade. Test your skill with Archery and Axe Throwing.",
-    imageUrl: "/images/gearhead-section-images/amenities.png",
-    imageUrls: ["/images/gearhead-section-images/amenities.png"],
+    imageUrl: "/images/map/go-Karts.jpg",
+    imageUrls: [
+      "/images/map/go-Karts.jpg",
+      "/images/gearhead-section-images/accordion-4.png",
+    ],
     icon: (
       <Image
         src="/images/gearhead-section-images/amenities-track.png"
@@ -99,8 +123,18 @@ const FEATURES: Feature[] = [
   {
     title: "Pool & Lazy River",
     desc: "Recharge at our seasonal pool complex featuring a scenic lazy river. It is the perfect spot to cool off between adventures.",
-    imageUrl: "/images/amenities/resort-pool.png",
-    imageUrls: ["/images/amenities/resort-pool.png"],
+    imageUrl: "/images/map/pool-1.jpg",
+    imageUrls: [
+      "/images/map/pool-1.jpg",
+      "/images/map/pool-1.jpg",
+      "/images/map/pool-2.JPG",
+      "/images/map/pool-3.jpg",
+      "/images/map/pool-4.JPG",
+      "/images/map/pool-5.jpg",
+      "/images/map/pool-6.JPG",
+      "/images/map/pool-7.jpg",
+      "/images/map/pool-8.JPG",
+    ],
     icon: (
       <Image
         src="/images/gearhead-section-images/pool-complex.png"
@@ -113,8 +147,11 @@ const FEATURES: Feature[] = [
   {
     title: "Family-Focused Amenities",
     desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
-    imageUrl: "/images/gearhead-section-images/accordion-1.png",
-    imageUrls: ["/images/gearhead-section-images/accordion-1.png"],
+    imageUrl: "/images/activities/animal-encounter.png",
+    imageUrls: [
+      "/images/activities/animal-encounter.png",
+      "/images/activities/bonfire-and-smore.png",
+    ],
     icon: (
       <Image
         src="/images/svg/camping-tent-1.svg"
@@ -127,8 +164,8 @@ const FEATURES: Feature[] = [
   {
     title: "Full-Service Concierge",
     desc: "Our dedicated team handles everything from itinerary reservations to seamless check-in and checkout. We make your stay effortless.",
-    imageUrl: "/images/gearhead-section-images/accordion-9.png",
-    imageUrls: ["/images/gearhead-section-images/accordion-9.png"],
+    imageUrl: "/images/call-to-action.png",
+    imageUrls: ["/images/call-to-action.png"],
     icon: (
       <Image
         src="/images/svg/employee-1.svg"
@@ -284,10 +321,10 @@ export default function GearheadExperience() {
 
       <div className="relative z-10 max-w-[1400px] pb-8 mx-auto px-4 lg:px-8 overflow-x-visible w-full pt-0 pb-0">
         <div className="text-center mb-4 pt-8 flex flex-col items-center">
-          <h1 className="text-2xl lg:text-3xl font-bold text-white mb-3">
-            The Ultimate All-Inclusive Adventure Getaway
+          <h1 className="text-2xl lg:text-4xl 2xl:text-5xl font-bold text-white mb-3">
+            The Ultimate All-Inclusive Adventure
           </h1>
-          <p className="text-[11px] text-white/90 max-w-[520px] mt-3 mx-auto text-center md:translate-x-[15px] leading-relaxed">
+          <p className="text-[11px] 2xl:text-base text-white max-w-[520px] mt-3 mx-auto text-center md:translate-x-[15px] leading-relaxed">
             Your stay starts at your private cabin doorstep with unlimited
             breakfast, lunch, and signature 3-course dinners. Spend your energy
             on daily racing clinics, guided trail rides, and curated classes, or
@@ -301,13 +338,7 @@ export default function GearheadExperience() {
               showAnimation={true}
               className="!text-xs !min-h-[10px] !pl-4 !bg-white !text-[var(--brand-black)] hover:!bg-[var(--brand-black)] hover:!text-white !border !border-[var(--brand-orange)]"
               onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.open(
-                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                    "_blank",
-                    "noopener,noreferrer"
-                  );
-                }
+                router.push("/en/all-inclusive-experience");
               }}
             />
           </div>
@@ -317,9 +348,9 @@ export default function GearheadExperience() {
         <div className="flex flex-col lg:flex-row items-center relative overflow-visible gap-6 lg:gap-0">
           {/* Left column with higher z-index to overlap */}
           <div className="w-full lg:w-auto lg:shrink-0 flex relative z-30 lg:px-6 lg:translate-x-16">
-            <div className="w-full max-w-full lg:max-w-[380px] flex flex-col md:items-start">
-              {/* Feature Section Heading - aligned to left edge of the card */}
-              <h2 className="text-white text-[18px] font-semibold mb-8 text-center lg:text-left">
+            <div className="w-full max-w-full lg:max-w-[380px] flex flex-col items-center">
+              {/* Feature Section Heading - centered over the card */}
+              <h2 className="text-white text-xl font-semibold mb-8 text-center w-full">
                 What&apos;s Included:
               </h2>
 
@@ -466,6 +497,7 @@ export default function GearheadExperience() {
                                     {/* Mobile Slider Navigation */}
                                     {f.imageUrls && f.imageUrls.length > 1 && (
                                       <>
+                                        {/* Side arrows (unchanged) */}
                                         <button
                                           onClick={(e) => {
                                             e.stopPropagation();
@@ -486,23 +518,29 @@ export default function GearheadExperience() {
                                         >
                                           <ChevronRight size={20} />
                                         </button>
-                                        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
-                                          {f.imageUrls.map((_, idx) => (
-                                            <button
-                                              key={idx}
-                                              onClick={(e) => {
-                                                e.stopPropagation();
-                                                goToImage(i, idx, e);
-                                              }}
-                                              className={`w-2 h-2 rounded-full transition-colors ${
-                                                (currentImageIndex[i] || 0) ===
-                                                idx
-                                                  ? "bg-[var(--gearhead-brand-orange)]"
-                                                  : "bg-white/50 hover:bg-white/80"
-                                              }`}
-                                              aria-label={`Go to image ${idx + 1}`}
-                                            />
-                                          ))}
+
+                                        {/* Bottom navigation: small Prev/Next buttons instead of dots */}
+                                        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+                                          <button
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              goToPrevImage(i, e);
+                                            }}
+                                            className="p-1.5 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--gearhead-brand-orange)] hover:text-white shadow-md transition-colors flex items-center justify-center"
+                                            aria-label="Previous image"
+                                          >
+                                            <ChevronLeft size={14} />
+                                          </button>
+                                          <button
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              goToNextImage(i, e);
+                                            }}
+                                            className="p-1.5 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--gearhead-brand-orange)] hover:text-white shadow-md transition-colors flex items-center justify-center"
+                                            aria-label="Next image"
+                                          >
+                                            <ChevronRight size={14} />
+                                          </button>
                                         </div>
                                       </>
                                     )}
@@ -668,7 +706,7 @@ export default function GearheadExperience() {
                 {/* Slider Navigation - Only show if multiple images */}
                 {selectedIndex !== null && getImageCount(selectedIndex) > 1 && (
                   <>
-                    {/* Previous Button */}
+                    {/* Side arrows (unchanged) */}
                     <button
                       onClick={(e) => goToPrevImage(selectedIndex, e)}
                       className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -677,7 +715,6 @@ export default function GearheadExperience() {
                       <ChevronLeft size={24} />
                     </button>
 
-                    {/* Next Button */}
                     <button
                       onClick={(e) => goToNextImage(selectedIndex, e)}
                       className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -686,28 +723,22 @@ export default function GearheadExperience() {
                       <ChevronRight size={24} />
                     </button>
 
-                    {/* Dots Indicator */}
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-                      {Array.from({ length: getImageCount(selectedIndex) }).map(
-                        (_, idx) => {
-                          const feature = FEATURES[selectedIndex];
-                          const images =
-                            feature?.imageUrls ||
-                            (feature?.imageUrl ? [feature.imageUrl] : []);
-                          return (
-                            <button
-                              key={idx}
-                              onClick={(e) => goToImage(selectedIndex, idx, e)}
-                              className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-                                (currentImageIndex[selectedIndex] || 0) === idx
-                                  ? "bg-[var(--gearhead-brand-orange)]"
-                                  : "bg-white/50 hover:bg-white/75"
-                              }`}
-                              aria-label={`Go to image ${idx + 1}`}
-                            />
-                          );
-                        }
-                      )}
+                    {/* Bottom navigation: small Prev/Next buttons instead of dots */}
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+                      <button
+                        onClick={(e) => goToPrevImage(selectedIndex, e)}
+                        className="p-2 rounded-full bg-black/60 text-white hover:bg-[var(--gearhead-brand-orange)] transition-colors flex items-center justify-center"
+                        aria-label="Previous image"
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+                      <button
+                        onClick={(e) => goToNextImage(selectedIndex, e)}
+                        className="p-2 rounded-full bg-black/60 text-white hover:bg-[var(--gearhead-brand-orange)] transition-colors flex items-center justify-center"
+                        aria-label="Next image"
+                      >
+                        <ChevronRight size={16} />
+                      </button>
                     </div>
                   </>
                 )}
@@ -719,11 +750,7 @@ export default function GearheadExperience() {
               className="absolute top-[50%] -translate-y-1/2 hidden lg:flex lg:right-0 xl:-right-6 z-20 w-[120px] h-[120px] flex-col items-center justify-center cursor-pointer group overflow-visible"
               aria-label="Book Your Ultimate Experience"
               onClick={() => {
-                window.open(
-                  "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                  "_blank",
-                  "noopener,noreferrer"
-                );
+                router.push("/en/all-inclusive-experience");
               }}
             >
               {/* Glow SVG */}
