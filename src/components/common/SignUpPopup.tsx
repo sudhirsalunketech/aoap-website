@@ -320,32 +320,8 @@ export default function SignUpPopup({
         password: data.password,
       });
 
-      // Extract token from redirectUrl and store in localStorage
-      if (response.redirectUrl) {
-        const url = new URL(response.redirectUrl);
-        const token = url.searchParams.get("token");
-        if (token) {
-          localStorage.setItem(AUTH_TOKEN_KEY, token);
-          // NOTE: Don't dispatch to Redux here — it would set isAuthed=true,
-          // causing the navbar to unmount SignUpPopup before the success popup
-          // can render. AuthBootstrap will hydrate the token on next navigation.
-        }
-      }
-
-      // Fetch profile to get guestId for refresh-token flow
-      try {
-        const profileRes = await fetchUserProfile();
-        const profile = profileRes as unknown as {
-          data?: { guestId?: string };
-          guestId?: string;
-        };
-        const guestId = profile?.data?.guestId || profile?.guestId;
-        if (guestId) {
-          localStorage.setItem(GUEST_ID_KEY, String(guestId));
-        }
-      } catch {
-        // Non-blocking: guestId will be fetched later if needed
-      }
+      // NOTE: Token is NOT stored after registration.
+      // It will only be stored after successful login.
 
       showToast.success("Success!", "Account has been created successfully.");
 
