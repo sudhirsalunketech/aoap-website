@@ -286,10 +286,11 @@ const Page = () => {
             </h2>
             <p className=" max-w-4xl text-[var(--brand-black)]">
               At America&apos;s Outdoor Adventure Park, adventure isn&apos;t
-              one-size-fits-all-it&apos;s a menu of unforgettable experiences.
-              from all-inclusive activities included with your stay to premium
-              add-ons that take things up a notch, explore everything you can do
-              at aoap and build the trip that fits your style.
+              one-size-fits-all — it&apos;s a menu of unforgettable experiences.
+              From all-inclusive activities included with your stay to premium
+              add-ons that take things up a notch, book as many experiences as
+              you can fit in your calendar based on availability and build the
+              trip that fits your style.
             </p>
           </section>
         </main>

@@ -38,7 +38,7 @@ const familyCabinData: StayDetailData = {
     },
   ],
   info: {
-    checkIn: "15:00",
+    checkIn: "3:00 PM",
     checkOut: "11:00",
     occupancy: "Up to 6",
     bedType: "2 King",

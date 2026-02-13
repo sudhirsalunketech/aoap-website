@@ -58,8 +58,7 @@ export default function ParkHours() {
             <ul
               className={`list-disc list-inside space-y-1 pl-6 sm:pl-4 text-sm font-medium ${styles.listStyle}`}
             >
-              <li>Monday &#8209; Thursday: 9 AM &#8209; 6 PM</li>
-              <li>Friday &#8209; Sunday: 8 AM &#8209; 8 PM</li>
+              <li>Monday &#8209; Friday: 8 AM &#8209; 10 PM</li>
             </ul>
           </div>
         </section>
@@ -103,7 +102,7 @@ export default function ParkHours() {
               <ul
                 className={`list-disc list-inside text-sm space-y-1 pl-6 px-10  ${styles.listStyle}`}
               >
-                <li>8 AM &#8209; 10 PM (Daily)</li>
+                <li>Closed seasonally (open hours based on sundown)</li>
                 <li>Lifeguards on duty during active swim hours.</li>
               </ul>
             </section>
@@ -132,7 +131,7 @@ export default function ParkHours() {
               <ul
                 className={`list-disc list-inside text-sm pl-6  ${styles.listStyle}`}
               >
-                <li>10 AM &#8209; 6 PM</li>
+                <li>8 AM &#8209; 10 PM (included)</li>
               </ul>
             </section>
 
@@ -146,7 +145,7 @@ export default function ParkHours() {
               <ul
                 className={`list-disc list-inside text-sm pl-6 ${styles.listStyle}`}
               >
-                <li>9 AM &#8209; 7 PM</li>
+                <li>Open only when pool is open (closed seasonally)</li>
               </ul>
             </section>
           </div>

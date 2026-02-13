@@ -38,7 +38,7 @@ const lakeCabinData: StayDetailData = {
     },
   ],
   info: {
-    checkIn: "15:00",
+    checkIn: "3:00 PM",
     checkOut: "11:00",
     occupancy: "Max 2",
     bedType: "1 King",

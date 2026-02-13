@@ -93,37 +93,36 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     },
   ];
 
-  const groupBookingsCards = [
-    {
-      title: "Corporate Events",
-      image:
-        "/images/dropdown-section-images/group-bookings/corporate-events.png",
-      href: "/en/group-booking",
-    },
-    {
-      title: "Business Retreats",
-      image:
-        "/images/dropdown-section-images/group-bookings/business-retreats.png",
-      href: "/en/contact-us",
-    },
-    {
-      title: "Friends & Family\nGatherings",
-      image:
-        "/images/dropdown-section-images/group-bookings/family-retreats.png",
-      href: "/en/contact-us",
-    },
-    {
-      title: "Bro and Couple Groups",
-      image: "/images/dropdown-section-images/group-bookings/bro-group.png",
-      href: "/en/contact-us",
-    },
-    {
-      title: "Batchelor Parties",
-      image:
-        "/images/dropdown-section-images/group-bookings/bachelor-party.png",
-      href: "/en/contact-us",
-    },
-  ];
+  // TODO: Restore original Group Bookings cards when other landing pages (bachelor parties, etc.) are ready
+  // const groupBookingsCards = [
+  //   {
+  //     title: "Corporate Events",
+  //     image: "/images/dropdown-section-images/group-bookings/corporate-events.png",
+  //     href: "/en/group-booking",
+  //   },
+  //   {
+  //     title: "Business Retreats",
+  //     image: "/images/dropdown-section-images/group-bookings/business-retreats.png",
+  //     href: "/en/contact-us",
+  //   },
+  //   {
+  //     title: "Friends & Family\nGatherings",
+  //     image: "/images/dropdown-section-images/group-bookings/family-retreats.png",
+  //     href: "/en/contact-us",
+  //   },
+  //   {
+  //     title: "Bro and Couple Groups",
+  //     image: "/images/dropdown-section-images/group-bookings/bro-group.png",
+  //     href: "/en/contact-us",
+  //   },
+  //   {
+  //     title: "Batchelor Parties",
+  //     image: "/images/dropdown-section-images/group-bookings/bachelor-party.png",
+  //     href: "/en/contact-us",
+  //   },
+  // ];
+  const groupBookingsCards: { title: string; image: string; href: string }[] =
+    [];
 
   const moreCards = [
     {
@@ -390,8 +389,8 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 <div className={styles.accordionDivider} />
               </div>
 
-              {/* Group Bookings */}
-              <div className={styles.accordionItem}>
+              {/* TODO: Restore original Group Bookings accordion when other landing pages are ready */}
+              {/* <div className={styles.accordionItem}>
                 <button
                   onClick={() => toggleAccordion("groups")}
                   className={`${styles.accordionButton} ${
@@ -446,6 +445,18 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                     </div>
                   </div>
                 )}
+                <div className={styles.accordionDivider} />
+              </div> */}
+
+              {/* Corporate Events — temporary direct link */}
+              <div className={styles.accordionItem}>
+                <Link
+                  href="/en/group-booking"
+                  onClick={onClose}
+                  className={`${styles.accordionButton}`}
+                >
+                  <span>Corporate Events</span>
+                </Link>
                 <div className={styles.accordionDivider} />
               </div>
 

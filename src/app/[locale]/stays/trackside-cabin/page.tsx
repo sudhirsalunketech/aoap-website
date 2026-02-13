@@ -48,7 +48,7 @@ const tracksideCabinData: StayDetailData = {
     },
   ],
   info: {
-    checkIn: "15:00",
+    checkIn: "3:00 PM",
     checkOut: "11:00",
     occupancy: "Max 4",
     bedType: "2 King",

@@ -35,7 +35,7 @@ const luxuryOneBedroomData: StayDetailData = {
     },
   ],
   info: {
-    checkIn: "15:00",
+    checkIn: "3:00 PM",
     checkOut: "12:00",
     occupancy: "Max 2",
     bedType: "King Size",

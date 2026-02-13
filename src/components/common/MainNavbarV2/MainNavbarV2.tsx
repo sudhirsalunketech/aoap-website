@@ -276,41 +276,51 @@ export default function MainNavbarV2({
         href: "/foods-and-dining",
         activeRoutePrefixes: ["foods-and-dining"],
       },
+      // TODO: Restore original Group Bookings dropdown when other landing pages (bachelor parties, etc.) are ready
+      // {
+      //   label: "Group Bookings",
+      //   activeRoutePrefixes: ["group-booking"],
+      //   cards: [
+      //     {
+      //       title: "Corporate Events",
+      //       image: "/images/dropdown-section-images/group-bookings/corporate-events.png",
+      //       href: "/group-booking",
+      //     },
+      //     {
+      //       title: "Business Retreats",
+      //       image: "/images/dropdown-section-images/group-bookings/business-retreats.png",
+      //       href: "/contact-us",
+      //     },
+      //     {
+      //       title: "Friends & Family\nGatherings",
+      //       image: "/images/dropdown-section-images/group-bookings/family-retreats.png",
+      //       href: "/contact-us",
+      //     },
+      //     {
+      //       title: "Bro and Couple Groups",
+      //       image: "/images/dropdown-section-images/group-bookings/bro-group.png",
+      //       href: "/contact-us",
+      //     },
+      //     {
+      //       title: "Batchelor Parties",
+      //       image: "/images/dropdown-section-images/group-bookings/bachelor-party.png",
+      //       href: "/contact-us",
+      //     },
+      //   ],
+      //   linksColumn: [
+      //     { label: "FAQs", href: "/faqs" },
+      //     { label: "Maps and Directions", href: "/maps-and-directions" },
+      //   ],
+      //   contact: {
+      //     question: "Need to contact us but don't know who to call?",
+      //     phone: "+1 (888) 660-4620",
+      //   },
+      // },
       {
-        label: "Group Bookings",
+        label: "Corporate Events",
+        href: "/group-booking",
         activeRoutePrefixes: ["group-booking"],
-        cards: [
-          {
-            title: "Corporate Events",
-            image:
-              "/images/dropdown-section-images/group-bookings/corporate-events.png",
-            href: "/group-booking",
-          },
-          {
-            title: "Business Retreats",
-            image:
-              "/images/dropdown-section-images/group-bookings/business-retreats.png",
-            href: "/contact-us",
-          },
-          {
-            title: "Friends & Family\nGatherings",
-            image:
-              "/images/dropdown-section-images/group-bookings/family-retreats.png",
-            href: "/contact-us",
-          },
-          {
-            title: "Bro and Couple Groups",
-            image:
-              "/images/dropdown-section-images/group-bookings/bro-group.png",
-            href: "/contact-us",
-          },
-          {
-            title: "Batchelor Parties",
-            image:
-              "/images/dropdown-section-images/group-bookings/bachelor-party.png",
-            href: "/contact-us",
-          },
-        ],
+        cards: [],
         linksColumn: [
           { label: "FAQs", href: "/faqs" },
           { label: "Maps and Directions", href: "/maps-and-directions" },
