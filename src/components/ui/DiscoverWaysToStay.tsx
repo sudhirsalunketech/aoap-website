@@ -612,7 +612,7 @@ export default function DiscoverWaysToStay() {
 
           {/* MIDDLE COLUMN (IMAGE SLIDER) */}
           <div className="relative">
-            <div className="relative h-[400px] w-full overflow-hidden rounded-3xl group">
+            <div className="relative h-[400px] w-full overflow-hidden rounded-3xl">
               <div className="relative w-full h-full">
                 {images.map((img, index) => (
                   <div
@@ -632,41 +632,22 @@ export default function DiscoverWaysToStay() {
                 ))}
               </div>
               {images.length > 1 && (
-                <>
-                  {/* Side arrows (on hover) */}
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-3">
                   <button
                     onClick={(e) => goToPrevImage(e)}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md"
+                    className="p-2 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white transition-colors flex items-center justify-center shadow-md"
                     aria-label="Previous image"
                   >
-                    <ChevronLeft size={24} />
+                    <ChevronLeft size={16} />
                   </button>
                   <button
                     onClick={(e) => goToNextImage(e)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md"
+                    className="p-2 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white transition-colors flex items-center justify-center shadow-md"
                     aria-label="Next image"
                   >
-                    <ChevronRight size={24} />
+                    <ChevronRight size={16} />
                   </button>
-
-                  {/* Bottom navigation: Prev/Next buttons */}
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-3">
-                    <button
-                      onClick={(e) => goToPrevImage(e)}
-                      className="p-2 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white transition-colors flex items-center justify-center shadow-md"
-                      aria-label="Previous image"
-                    >
-                      <ChevronLeft size={16} />
-                    </button>
-                    <button
-                      onClick={(e) => goToNextImage(e)}
-                      className="p-2 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white transition-colors flex items-center justify-center shadow-md"
-                      aria-label="Next image"
-                    >
-                      <ChevronRight size={16} />
-                    </button>
-                  </div>
-                </>
+                </div>
               )}
             </div>
           </div>
