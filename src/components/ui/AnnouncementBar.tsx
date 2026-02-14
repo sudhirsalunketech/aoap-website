@@ -77,7 +77,7 @@ export default function AnnouncementBar({
               </span>
               <ArrowCircleRight className="w-[20px] h-[20px] shrink-0 text-white" />
               <span className={`text-announcement ${styles.mobileSidebarText}`}>
-                Lazy River Open
+                Lazy River Opening May 1st.
               </span>
               <ArrowCircleRight className="w-[20px] h-[20px] shrink-0 text-white" />
               <span className={`text-announcement ${styles.mobileSidebarText}`}>

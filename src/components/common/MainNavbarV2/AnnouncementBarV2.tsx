@@ -39,7 +39,9 @@ export default function AnnouncementBarV2({
         <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
 
         {/* Lazy River Open */}
-        <span className={styles.announcementText}>Lazy River Open</span>
+        <span className={styles.announcementText}>
+          Lazy River Opening May 1st.
+        </span>
 
         {/* Right arrow icon */}
         <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import ReadMoreLink from "@/components/news-listing/ReadMoreLink";
 import { useState, useEffect } from "react";
+import { ChevronRight, ChevronLeft } from "lucide-react";
 import { type Media } from "@/components/amenities/mediaCarousel";
 
 export type StayCardData = {
@@ -51,6 +52,18 @@ export default function StayCard({ data }: { data: StayCardData }) {
     setCurrentImageIndex(index);
   };
 
+  const goToNextImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    e?.preventDefault();
+    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+  };
+
+  const goToPrevImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    e?.preventDefault();
+    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  };
+
   useEffect(() => {
     if (images.length <= 1) return;
 
@@ -89,19 +102,21 @@ export default function StayCard({ data }: { data: StayCardData }) {
             ))}
           </div>
           {images.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-              {images.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={(e) => handleDotClick(index, e)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    index === currentImageIndex
-                      ? "bg-[var(--brand-orange)]"
-                      : "bg-white/50 hover:bg-white/75"
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2 md:gap-3">
+              <button
+                onClick={(e) => goToPrevImage(e)}
+                className="p-1.5 md:p-2 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white transition-colors flex items-center justify-center shadow-md"
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={14} className="md:w-4 md:h-4" />
+              </button>
+              <button
+                onClick={(e) => goToNextImage(e)}
+                className="p-1.5 md:p-2 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white transition-colors flex items-center justify-center shadow-md"
+                aria-label="Next image"
+              >
+                <ChevronRight size={14} className="md:w-4 md:h-4" />
+              </button>
             </div>
           )}
         </Link>

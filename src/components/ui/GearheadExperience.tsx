@@ -147,10 +147,15 @@ const FEATURES: Feature[] = [
   {
     title: "Family-Focused Amenities",
     desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
-    imageUrl: "/images/activities/animal-encounter.png",
+    imageUrl: "/images/gearhead-section-images/toddle-1.jpg",
     imageUrls: [
-      "/images/activities/animal-encounter.png",
-      "/images/activities/bonfire-and-smore.png",
+      "/images/gearhead-section-images/toddle-1.jpg",
+      "/images/gearhead-section-images/toddle-2.jpg",
+      "/images/gearhead-section-images/toddle-3.jpg",
+      "/images/gearhead-section-images/toddle-4.jpg",
+      "/images/gearhead-section-images/toddle-5.jpg",
+      "/images/gearhead-section-images/toddle-6.jpg",
+      "/images/gearhead-section-images/toddle-7.jpg",
     ],
     icon: (
       <Image

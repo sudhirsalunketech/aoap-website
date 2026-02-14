@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { ChevronRight, ChevronLeft } from "lucide-react";
 import ReadMoreLink from "../news-listing/ReadMoreLink";
 import styles from "../../components/ui/styles/DiscoverWaysToStay.module.scss";
 
@@ -329,8 +330,18 @@ function MobileImageSlider({ acc }: { acc: AccommodationType }) {
     setAccImageIndex(index);
   };
 
+  const goToNextImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setAccImageIndex((prev) => (prev === accImages.length - 1 ? 0 : prev + 1));
+  };
+
+  const goToPrevImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setAccImageIndex((prev) => (prev === 0 ? accImages.length - 1 : prev - 1));
+  };
+
   return (
-    <div className="relative h-[272px] w-full overflow-hidden">
+    <div className="relative h-[272px] w-full overflow-hidden group">
       {accImages.map((img, idx) => (
         <div
           key={idx}
@@ -347,20 +358,23 @@ function MobileImageSlider({ acc }: { acc: AccommodationType }) {
         </div>
       ))}
       {accImages.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-          {accImages.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={(e) => handleDotClick(idx, e)}
-              className={`w-2 h-2 rounded-full transition-all ${
-                idx === accImageIndex
-                  ? "bg-[var(--brand-orange)]"
-                  : "bg-white/50 hover:bg-white/75"
-              }`}
-              aria-label={`Go to slide ${idx + 1}`}
-            />
-          ))}
-        </div>
+        <>
+          {/* Side arrows */}
+          <button
+            onClick={(e) => goToPrevImage(e)}
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full p-1.5 opacity-100 transition-opacity shadow-md"
+            aria-label="Previous image"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            onClick={(e) => goToNextImage(e)}
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full p-1.5 opacity-100 transition-opacity shadow-md"
+            aria-label="Next image"
+          >
+            <ChevronRight size={20} />
+          </button>
+        </>
       )}
     </div>
   );
@@ -382,6 +396,16 @@ export default function DiscoverWaysToStay() {
     e.preventDefault();
     e.stopPropagation();
     setCurrentImageIndex(index);
+  };
+
+  const goToNextImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+  };
+
+  const goToPrevImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
   useEffect(() => {
@@ -588,7 +612,7 @@ export default function DiscoverWaysToStay() {
 
           {/* MIDDLE COLUMN (IMAGE SLIDER) */}
           <div className="relative">
-            <div className="relative h-[400px] w-full overflow-hidden rounded-3xl">
+            <div className="relative h-[400px] w-full overflow-hidden rounded-3xl group">
               <div className="relative w-full h-full">
                 {images.map((img, index) => (
                   <div
@@ -608,20 +632,41 @@ export default function DiscoverWaysToStay() {
                 ))}
               </div>
               {images.length > 1 && (
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-                  {images.map((_, index) => (
+                <>
+                  {/* Side arrows (on hover) */}
+                  <button
+                    onClick={(e) => goToPrevImage(e)}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md"
+                    aria-label="Previous image"
+                  >
+                    <ChevronLeft size={24} />
+                  </button>
+                  <button
+                    onClick={(e) => goToNextImage(e)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md"
+                    aria-label="Next image"
+                  >
+                    <ChevronRight size={24} />
+                  </button>
+
+                  {/* Bottom navigation: Prev/Next buttons */}
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-3">
                     <button
-                      key={index}
-                      onClick={(e) => handleDotClick(index, e)}
-                      className={`w-2 h-2 rounded-full transition-all ${
-                        index === currentImageIndex
-                          ? "bg-[var(--brand-orange)]"
-                          : "bg-white/50 hover:bg-white/75"
-                      }`}
-                      aria-label={`Go to slide ${index + 1}`}
-                    />
-                  ))}
-                </div>
+                      onClick={(e) => goToPrevImage(e)}
+                      className="p-2 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white transition-colors flex items-center justify-center shadow-md"
+                      aria-label="Previous image"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      onClick={(e) => goToNextImage(e)}
+                      className="p-2 rounded-full bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white transition-colors flex items-center justify-center shadow-md"
+                      aria-label="Next image"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                </>
               )}
             </div>
           </div>

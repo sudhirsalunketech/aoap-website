@@ -102,7 +102,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
                 )}
                 {details.driversAge && (
                   <div className="flex justify-between items-center border-b border-gray-300 pb-2">
-                    <span className="text-xs">DRIVERS AGE:</span>
+                    <span className="text-xs">DRIVERS AGE</span>
                     <span className="text-xs font-bold text-black">
                       {details.driversAge}
                     </span>
@@ -110,7 +110,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
                 )}
                 {details.passengerAge && (
                   <div className="flex justify-between items-center">
-                    <span className="text-xs">PASSENGER AGE:</span>
+                    <span className="text-xs">PASSENGER AGE</span>
                     <span className="text-xs font-bold text-black">
                       {details.passengerAge}
                     </span>
