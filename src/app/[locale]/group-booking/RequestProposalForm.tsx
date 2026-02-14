@@ -22,7 +22,6 @@ import EmailSvg from "/public/icons/email-2.svg";
 // Import validation logic and types
 import { useMobile } from "@/hooks/useMobile";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
-import { COUNTRIES } from "@/lib/constants/countryCode";
 import { showToast } from "@/lib/toast";
 import { openUrlWithFallback } from "@/lib/utils";
 import Link from "next/link";
@@ -58,9 +57,7 @@ export default function RequestProposalSection() {
   const isMobile = useMobile();
   const [success, setSuccess] = useState(false);
   const [apiError, setApiError] = useState(false);
-  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
-  const [isCountryOpen, setIsCountryOpen] = useState(false);
-  const countryDropdownRef = useRef<HTMLDivElement>(null);
+
   const formRef = useRef<HTMLFormElement>(null);
 
   const {
@@ -96,26 +93,11 @@ export default function RequestProposalSection() {
     }
   }, [startDate, endDate, trigger]);
 
-  // Close country dropdown on outside click
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        countryDropdownRef.current &&
-        !countryDropdownRef.current.contains(e.target as Node)
-      ) {
-        setIsCountryOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
   const onSubmit = async (data: ProposalFormValues) => {
     setApiError(false);
     try {
-      // 2. Format phone to E.164 (e.g., +11234567890)
-      // Removes any non-digit characters from the input field
-      const formattedPhone = `${selectedCountry.code}${data.phone.replace(/\D/g, "")}`;
+      // Format phone to E.164 (e.g., +11234567890) — static US code
+      const formattedPhone = `+1${data.phone.replace(/\D/g, "")}`;
 
       const payload: GroupBookingPayload = {
         startDate: data.startDate,
@@ -158,7 +140,6 @@ export default function RequestProposalSection() {
         adults: 0,
         children: 0,
       });
-      setSelectedCountry(COUNTRIES[0]);
     } catch (error) {
       console.error("Submission Error:", error);
       setApiError(true);
@@ -241,9 +222,11 @@ export default function RequestProposalSection() {
 
         <div className="flex flex-col lg:flex-row gap-8 justify-center items-start">
           <div
-            className={`bg-white rounded-3xl shadow-2xl p-10 w-full max-w-3xl ${styles["border-custom"]}`}
+            className={`bg-white rounded-3xl px-4 py-6 shadow-2xl md:p-10 w-full max-w-3xl mx-auto ${styles["border-custom"]}`}
           >
-            <h3 className={`${styles.formTitle}`}>Share your vision with us</h3>
+            <h3 className={`${styles.formTitle} !mt-2`}>
+              Share your vision with us
+            </h3>
 
             <form
               ref={formRef}
@@ -319,7 +302,7 @@ export default function RequestProposalSection() {
                       render={({ field }) => (
                         <select
                           {...field}
-                          className={`rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black} ${styles["border-custom"]}`}
+                          className={`w-full rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black} ${styles["border-custom"]}`}
                         >
                           <option value="">Event Type</option>
                           <option value="corporate">Corporate</option>
@@ -346,7 +329,7 @@ export default function RequestProposalSection() {
                       render={({ field }) => (
                         <select
                           {...field}
-                          className={`${styles["border-custom"]} rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black}`}
+                          className={`w-full ${styles["border-custom"]} rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black}`}
                         >
                           <option value="">Interested Activities</option>
                           <option value="hiking">Hiking</option>
@@ -471,51 +454,10 @@ export default function RequestProposalSection() {
                           : "border-gray-200 focus-within:border-orange-300"
                       }`}
                     >
-                      {/* Country Code Selector – custom dropdown */}
-                      <div
-                        ref={countryDropdownRef}
-                        className="relative h-full flex-shrink-0"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setIsCountryOpen((prev) => !prev)}
-                          className="h-full flex items-center gap-1 bg-white pl-2 pr-4 text-[10px] text-[#3A3A3A] border-r border-[#D6E0F5] cursor-pointer whitespace-nowrap rounded-l-md"
-                        >
-                          <span className="text-[11px]">
-                            {" "}
-                            {selectedCountry.code} ({selectedCountry.short}
-                            ){" "}
-                          </span>
-                          {/* Down Arrow */}
-                          <span className="ml-1 w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[3px] border-t-[#3A3A3A]" />
-                        </button>
-
-                        {isCountryOpen && (
-                          <ul className="absolute top-full left-0 z-50 mt-[1px] min-w-[200px] max-h-[200px] overflow-y-auto bg-white border border-[#D6E0F5] rounded-md shadow-lg py-1">
-                            {COUNTRIES.map((c) => (
-                              <li
-                                key={`${c.name}-${c.code}`}
-                                onClick={() => {
-                                  setSelectedCountry(c);
-                                  setIsCountryOpen(false);
-                                }}
-                                className={`px-3 py-[6px] text-[11px] text-[#3A3A3A] cursor-pointer hover:bg-[var(--light-orange-100)] transition-colors flex items-center justify-between gap-3 ${
-                                  selectedCountry.code === c.code
-                                    ? "bg-[var(--light-orange-100)] font-semibold"
-                                    : ""
-                                }`}
-                              >
-                                <span className="whitespace-nowrap">
-                                  {c.code} ({c.short})
-                                </span>
-                                <span className="text-[10px] text-placeholder-gray truncate text-right">
-                                  {c.name}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
+                      {/* Static +1 country code */}
+                      <span className="h-full bg-white border-r border-r-[#D6E0F5] rounded-l-md flex items-center px-3 text-xs text-[#3A3A3A] select-none">
+                        +1
+                      </span>
 
                       {/* Phone Input controlled by Hook Form */}
                       <Controller
@@ -526,8 +468,9 @@ export default function RequestProposalSection() {
                           <input
                             {...field}
                             type="tel"
-                            placeholder="Phone No."
+                            placeholder="Enter Phone Number"
                             autoComplete="off"
+                            inputMode="numeric"
                             maxLength={LIMITS.PHONE_MAX}
                             onKeyDown={(e) => {
                               if (
@@ -612,13 +555,13 @@ export default function RequestProposalSection() {
                   render={({ field }) => (
                     <div className="flex flex-col gap-1">
                       <label
-                        className={`${styles.privacyLabel} flex items-start gap-2`}
+                        className={`${styles.privacyLabel} flex items-start !gap-2 !ml-1`}
                       >
                         <input
                           type="checkbox"
                           checked={field.value}
                           onChange={(e) => field.onChange(e.target.checked)}
-                          className={`${styles.checkbox} mt-1`} // Aligns checkbox with the first line of text
+                          className={`${styles.checkbox} max-sm:!-mt-5 !shrink-0`}
                         />
                         <p className="text-sm leading-relaxed">
                           I have understood and agree to the{" "}
@@ -633,7 +576,7 @@ export default function RequestProposalSection() {
                             className={styles.linkText}
                             href="/en/terms-and-conditions"
                           >
-                            Terms & Conditions
+                            Terms &amp; Conditions
                           </Link>
                         </p>
                       </label>
@@ -812,7 +755,7 @@ function FormInput<T extends FieldValues>({
                     }
                   : undefined
               }
-              className={`border rounded-md p-3 text-sm outline-none transition-colors ${
+              className={`w-full border rounded-md p-3 text-sm outline-none transition-colors ${
                 error
                   ? "border-red-500"
                   : "border-gray-200 focus:border-orange-300"

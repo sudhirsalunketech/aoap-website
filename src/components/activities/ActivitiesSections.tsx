@@ -25,7 +25,9 @@ interface ItineraryCardData {
   imageSrc: string;
   bestFor: string;
   energyLevel: string;
-  downtime: string;
+  vibe: string;
+  mission: string;
+  buttonText: string;
 }
 
 const itineraryCards: ItineraryCardData[] = [
@@ -33,25 +35,34 @@ const itineraryCards: ItineraryCardData[] = [
     id: "thrill-seekers",
     title: "For Thrill Seekers",
     imageSrc: "/images/all-inclusive-experience/guided-trail-rides-5.jpg",
-    bestFor: "Adrenaline Lovers + Action-Packed Days",
+    bestFor: "Racing Clinics + Technical Trail Missions",
     energyLevel: "🔥🔥🔥🔥🔥",
-    downtime: "Moderate",
+    vibe: "High-Speed & High-Octane",
+    mission:
+      "Master the dirt, conquer the tracks, and push the Polaris RZR to its limit.",
+    buttonText: "VIEW THRILL ITINERARY",
+  },
+  {
+    id: "family",
+    title: "For Families",
+    imageSrc: "/images/family.png",
+    bestFor: "All-Ages Fun + Stress-Free Planning",
+    energyLevel: "🔥🔥🔥",
+    vibe: "Connection & Competition",
+    mission:
+      "Keep the kids engaged from sunrise to sunset so the parents can actually enjoy the luxury.",
+    buttonText: "VIEW FAMILY ITINERARY",
   },
   {
     id: "couples",
     title: "For Couples",
     imageSrc: "/images/couples.png",
     bestFor: "Romantic Escapes + Shared Adventure",
-    energyLevel: "🔥🔥🔥",
-    downtime: "High",
-  },
-  {
-    id: "family",
-    title: "For Family",
-    imageSrc: "/images/family.png",
-    bestFor: "All-Ages Fun + Stress-Free Planning",
     energyLevel: "🔥🔥",
-    downtime: "Balanced",
+    vibe: "Intimate & Immersive",
+    mission:
+      "Disconnect from the world and reconnect with each other through scenic trails and luxury comfort.",
+    buttonText: "VIEW COUPLES ITINERARY",
   },
 ];
 
@@ -257,10 +268,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     experience built for unforgettable days (and even better
                     nights).
                   </p>
-                  <div className="grid lg:grid-cols-2 gap-y-20 xl:grid-cols-3 gap-4 mt-25 xl:gap-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-16 mt-16 xl:gap-x-6">
                     {itineraryCards.map((card) => (
-                      <div key={card.id} className="relative">
-                        <div className="absolute left-1/2 -translate-x-1/2 top-[-20%] w-[100px] h-[100px] z-10 overflow-hidden rounded-lg">
+                      <div key={card.id} className="relative pt-[50px]">
+                        <div className="absolute left-1/2 -translate-x-1/2 top-0 w-[100px] h-[100px] z-10 overflow-hidden rounded-lg">
                           <div className="relative w-full h-full">
                             <Image
                               src={card.imageSrc}
@@ -276,21 +287,21 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                           alt="Marker"
                           width={60}
                           height={60}
-                          className="absolute left-[calc(50%+40px)] top-[-35%] w-[60px] h-[60px] z-20"
+                          className="absolute left-[calc(50%+40px)] top-[-10px] w-[60px] h-[60px] z-20"
                           unoptimized
                         />
-                        <div className="rounded-xl pt-15 pb-4 border border-[var(--medium-gray)] overflow-hidden bg-[var(--brand-black)]">
-                          <div className="px-4">
+                        <div className="rounded-xl pt-15 pb-4 border border-[var(--medium-gray)] overflow-hidden bg-[var(--brand-black)] h-full flex flex-col">
+                          <div className="px-4 flex flex-col flex-1">
                             <h4 className="left-label text-xl md:text-2xl text-center text-white mb-4">
                               {card.title}
                             </h4>
-                            <div className="mt-2 bg-[var(--light-orange-200)] rounded-lg p-3 mb-4">
-                              <div className="space-y-0">
+                            <div className="mt-2 bg-[var(--light-orange-200)] rounded-lg p-3 mb-4 flex-1">
+                              <div className="space-y-0 h-full flex flex-col">
                                 <div className="flex justify-between gap-2 pb-2 border-b border-[var(--brand-orange)]">
-                                  <span className="text-xs text-black">
+                                  <span className="text-xs text-black shrink-0">
                                     Best For
                                   </span>
-                                  <p className="text-xs text-black !font-bold leading-tight">
+                                  <p className="text-xs text-black !font-bold leading-tight text-right">
                                     {card.bestFor
                                       .split(" + ")
                                       .map((part, idx, arr) => (
@@ -306,26 +317,34 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                                   </p>
                                 </div>
                                 <div className="flex justify-between gap-2 py-2 border-b border-[var(--brand-orange)]">
-                                  <span className="text-xs text-black">
+                                  <span className="text-xs text-black shrink-0">
                                     Energy Level
                                   </span>
                                   <p className="text-sm text-black !font-bold">
                                     {card.energyLevel}
                                   </p>
                                 </div>
-                                <div className="flex justify-between gap-2 pt-2">
-                                  <span className="text-xs text-black">
-                                    Downtime
+                                <div className="flex justify-between gap-2 py-2 border-b border-[var(--brand-orange)]">
+                                  <span className="text-xs text-black shrink-0">
+                                    Vibe
                                   </span>
-                                  <span className="text-xs text-black !font-bold">
-                                    {card.downtime}
+                                  <span className="text-xs text-black !font-bold text-right">
+                                    {card.vibe}
+                                  </span>
+                                </div>
+                                <div className="flex flex-col gap-1 pt-2 flex-1">
+                                  <span className="text-xs text-black">
+                                    Mission
+                                  </span>
+                                  <span className="text-xs text-black !font-bold leading-tight">
+                                    {card.mission}
                                   </span>
                                 </div>
                               </div>
                             </div>
-                            <div className="flex justify-center [&_button]:!border-1 [&_button]:!border-[var(--brand-orange)] [&_button:hover]:!border-[var(--brand-orange)]">
+                            <div className="flex justify-center [&_button]:!border-1 [&_button]:!border-[var(--brand-orange)] [&_button:hover]:!border-[var(--brand-orange)] mt-auto">
                               <CTAButtonV2
-                                text="View Details"
+                                text={card.buttonText}
                                 variant="white"
                                 iconSrc="/images/svg/car.svg"
                                 onClick={() => {
