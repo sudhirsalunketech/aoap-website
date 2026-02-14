@@ -17,12 +17,19 @@ import styles from "./styles/Footer.module.scss";
 type FooterLink = {
   label: string;
   href: string;
+  /** Optional route prefixes for active-state matching (same as navbar).
+   *  When omitted the path after /en/ is derived automatically from href. */
+  activeRoutePrefixes?: string[];
 };
 
 const quickLinks: FooterLink[] = [
   { label: "About us", href: "/en/about-us" },
   { label: "Contact us", href: "/en/contact-us" },
-  { label: "All-Inclusive Experience", href: "/en/all-inclusive-experience" },
+  {
+    label: "All-Inclusive Experience",
+    href: "/en/all-inclusive-experience",
+    activeRoutePrefixes: ["all-inclusive-experience", "itineraries"],
+  },
   { label: "FAQs", href: "/en/faqs" },
   { label: "Maps & Directions", href: "/en/maps-and-directions" },
 ];
@@ -430,7 +437,11 @@ function FooterColumn({
       {/* Links */}
       <ul className={`space-y-1.5 ${isMobile && !isExpanded ? "hidden" : ""}`}>
         {links.map((link) => {
-          const isActive = pathname === link.href;
+          // Use pathname.includes(prefix) — same approach as MainNavbarV2
+          const prefixes = link.activeRoutePrefixes || [
+            link.href.replace(/^\/en\//, ""),
+          ];
+          const isActive = prefixes.some((prefix) => pathname.includes(prefix));
 
           return (
             <li key={link.label}>
