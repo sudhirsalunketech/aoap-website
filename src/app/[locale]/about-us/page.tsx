@@ -13,10 +13,9 @@ const syne = Syne({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
 export default function AOAPHero() {
   return (
     <>
-      {/* MOBILE HEADER+DESKTOP HEADER */}
       <div>
         <HeroHeaderV2
-          bgImage="/images/about-us-icons/about-page-bg.png"
+          bgImage="/images/all-inclusive-experience/guided-trail-rides-1.jpg"
           vectorText="About Us"
           heading="Where Adventure Meets Unforgettable Experiences"
           description="More than just a destination, we’re a community created for thrill-seekers, nature lovers, and families who crave meaningful outdoor escapes. From peaceful moments in nature to adrenaline-filled adventures, every experience here is designed to help you reconnect, unwind, and create memories that last long after the journey ends."
@@ -55,7 +54,7 @@ export default function AOAPHero() {
             </h1> */}
 
           <h1
-            className={`${syne.className} font-extrabold text-[96px] leading-[1] whitespace-nowrap ${styles.primaryText}`}
+            className={`${syne.className} font-bold text-[96px] leading-[1] whitespace-nowrap ${styles.primaryText}`}
           >
             This is <span>AO</span>
             <span className={styles.accentText}>A</span>
@@ -70,9 +69,9 @@ export default function AOAPHero() {
         </div>
 
         {/* Mobile Text */}
-        <div className="absolute items-center justify-center z-[10] px-6 text-center sm:hidden -top-5">
+        <div className="absolute items-center justify-center z-[10] px-6 text-center sm:hidden top-1">
           <h1
-            className={`${syne.className} font-extrabold text-[#494745] leading-tight text-[65px] min-[375px]:text-[65px] min-[390px]:text-[68px] min-[412px]:text-[76px]`}
+            className={`${syne.className} font-bold text-[#494745] leading-[0.9] text-[65px] min-[375px]:text-[65px] min-[390px]:text-[68px] min-[412px]:text-[76px]`}
           >
             <span>This is</span>
             <span className="whitespace-nowrap inline-block">
