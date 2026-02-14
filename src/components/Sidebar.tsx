@@ -20,7 +20,7 @@ type SidebarProps = {
 
 export default function Sidebar({ className, style, children }: SidebarProps) {
   const navItemClass =
-    "flex flex-col items-center justify-center cursor-pointer px-1 min-w-[42px] py-1 hover:bg-[#875350] hover:rounded-sm transition-colors";
+    "flex flex-col items-center justify-center cursor-pointer w-[43px] h-[45px] hover:bg-[#694B3A] hover:rounded-sm transition-colors";
 
   // Get current date and format it
   const getFormattedDate = () => {
@@ -134,13 +134,13 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
       <div className="divider-sidebar"></div>
 
       {/* Social Media Links */}
-      <div className="flex flex-col items-center space-y-5">
+      <div className="flex flex-col items-center">
         {/* Facebook */}
-        <a
+        <Link
           href="https://www.facebook.com/aoapark/"
           target="_blank"
           rel="noopener noreferrer"
-          className="cursor-pointer"
+          className="flex items-center justify-center cursor-pointer w-[42px] h-[42px] rounded-sm hover:bg-[#694B3A] transition-colors"
         >
           <Image
             src="/icons/sidebar-facebook.svg"
@@ -149,14 +149,14 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
             height={10}
             className="w-[8px] h-[6px]"
           />
-        </a>
+        </Link>
 
         {/* Instagram */}
-        <a
+        <Link
           href="https://www.instagram.com/americasoutdooradventurepark/"
           target="_blank"
           rel="noopener noreferrer"
-          className="cursor-pointer"
+          className="flex items-center justify-center cursor-pointer w-[42px] h-[42px] rounded-sm hover:bg-[#694B3A] transition-colors"
         >
           <Image
             src="/icons/sidebar-instagram.svg"
@@ -165,10 +165,10 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
             height={10}
             className="w-[13px] h-[5px]"
           />
-        </a>
+        </Link>
 
         {/* X */}
-        {/* <a
+        {/* <Link
           href="https://x.com/"
           target="_blank"
           rel="noopener noreferrer"
@@ -181,12 +181,12 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
             height={10}
             className="w-[12px] h-[12px]"
           />
-        </a> */}
-        <a
+        </Link> */}
+        <Link
           href="https://www.tiktok.com/@aoaptiktok"
           target="_blank"
           rel="noopener noreferrer"
-          className="cursor-pointer"
+          className="flex items-center justify-center cursor-pointer w-[42px] h-[42px] rounded-sm hover:bg-[#694B3A] transition-colors"
         >
           <Image
             src="/icons/tik-tok.svg"
@@ -195,12 +195,12 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
             height={10}
             className="w-[15px] h-[15px]"
           />
-        </a>
-        <a
+        </Link>
+        <Link
           href="https://www.youtube.com/channel/UCyAVBQovExQg6ygS6r03MUA"
           target="_blank"
           rel="noopener noreferrer"
-          className="cursor-pointer"
+          className="flex items-center justify-center cursor-pointer w-[42px] h-[42px] rounded-sm hover:bg-[#694B3A] transition-colors"
         >
           <Image
             src="/icons/sidebar-youtube.svg"
@@ -209,7 +209,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
             height={10}
             className="w-[15px] h-[15px]"
           />
-        </a>
+        </Link>
         {/* Accessibility */}
         {/* <div className="cursor-pointer rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
           <Image

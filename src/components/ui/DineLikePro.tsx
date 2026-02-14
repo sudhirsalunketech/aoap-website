@@ -46,7 +46,7 @@ const DineLikePro = () => {
       hideCTA: true,
     },
     {
-      image: "/images/food-section-images/image-3.png",
+      image: "/images/adventure-food-images/sit-down-dinner-5.jpg",
       title: "Reward the Ride",
       optionalLine: "(3-Course Dinner)",
       subtitle: "Signature Sit-Down Experience",

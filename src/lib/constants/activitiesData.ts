@@ -38,7 +38,7 @@ export const activitiesSections: ActivitySection[] = [
           time: "~4 Hours",
           sessionTimes: "AM/NOON",
           driversAge: "21+ or Permit with 21+ Guardian",
-          passengerAge: "12+",
+          passengerAge: "5+ (Booster seats available)",
         },
         href: "/en/all-inclusive-experience/racing-clinic",
       },
@@ -47,7 +47,7 @@ export const activitiesSections: ActivitySection[] = [
         title: "Guided Trail Rides",
         subtitle: "Discover Nature's Hidden Gems",
         description:
-          "Enjoy all-inclusive, guided trail rides through some of Oklahoma's most scenic creeks - an adventure designed for all experience levels and perfect for anyone looking to cool off and explore.",
+          "Enjoy all-inclusive, guided trail rides through some of Oklahoma's most scenic creeks an adventure designed for all experience levels and perfect for anyone looking to cool off and explore.",
         details: {
           time: " 2-3 hours",
           sessionTimes: "AM/NOON",
@@ -75,7 +75,7 @@ export const activitiesSections: ActivitySection[] = [
         title: "Excursion to Disney, Oklahoma",
         subtitle: "For Trail and Off-Roading Enthusiasts",
         description:
-          "Hop aboard our convenient shuttle for a scenic 20-minute ride to Disney, Oklahoma, a town world-renowned for off-roading adventures.Home to the world's largest multiple-arch dam and surrounded by nearly3,000 acres of legendary trails, Disney offers an unforgettable off-road experience.From rugged terrain to breathtaking views, this adventure is one guests can't help but want to experience again.",
+          "Hop aboard our convenient shuttle for a scenic 20-minute ride to Disney, Oklahoma, a town world-renowned for off-roading adventures.Home to the world's largest multiple-arch dam and surrounded by nearly 3,000 acres of legendary trails, Disney offers an unforgettable off-road experience.From rugged terrain to breathtaking views, this adventure is one guests can't help but want to experience again.",
         details: {
           time: "5-6 hours",
           sessionTimes: "NOON",
