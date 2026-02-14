@@ -23,6 +23,7 @@ import {
   addToCartThunk,
   fetchCartItemsThunk,
   selectCartId,
+  selectCartItems,
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
@@ -40,7 +41,9 @@ function ListingsPageContent() {
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
   const cartId = useAppSelector(selectCartId);
+  const cartItems = useAppSelector(selectCartItems);
   const isMobile = useMobile();
+  const hasCartItems = cartItems.length > 0;
 
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
@@ -312,6 +315,7 @@ function ListingsPageContent() {
           stickyShowsNavLinks={false}
           stickyByDefault={true}
           showFiltersButton={true}
+          hideCtaAndAuth={true}
         />
       </div>
       {/* Main Content - 70-30 Split Layout */}
@@ -438,9 +442,32 @@ function ListingsPageContent() {
         <ScenicFooterBlock />
       </main>
 
-      {/* Mobile sticky bottom WhatsIncluded */}
-      {isMobile && showAllInclusive && (
-        <WhatsIncludedSection items={whatsIncluded} isMobile />
+      {/* Mobile sticky bottom: BookingSummary when cart has items, WhatsIncluded otherwise */}
+      {isMobile && hasCartItems ? (
+        <BookingSummary
+          checkIn={checkIn}
+          checkOut={checkOut}
+          nights={nights}
+          guestCount={adults + children + pets}
+          listings={listings.map((listing) => ({
+            id: listing.id,
+            title: listing.title,
+            capacity: listing.capacity,
+            units: listing.units,
+          }))}
+          isMobile
+          onProceedToPayment={() => {
+            const cartParams = new URLSearchParams();
+            if (checkIn) cartParams.set("checkIn", checkIn);
+            if (checkOut) cartParams.set("checkOut", checkOut);
+            router.push(`/addons?${cartParams.toString()}`);
+          }}
+        />
+      ) : (
+        isMobile &&
+        showAllInclusive && (
+          <WhatsIncludedSection items={whatsIncluded} isMobile />
+        )
       )}
     </div>
   );

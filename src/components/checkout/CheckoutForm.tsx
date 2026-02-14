@@ -3,6 +3,8 @@
 import InputField from "@/components/common/InputField";
 import ToggleOption from "@/components/common/ToggleOption";
 import Checkbox from "@/components/common/form-fields/Checkbox";
+import TextInput from "@/components/common/form-fields/TextInput";
+import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
@@ -26,7 +28,15 @@ import {
   setGuestError,
   type GuestDetails,
 } from "@/store/features/guestSlice";
+import {
+  selectIsAuthed,
+  selectProfile,
+  setTokenFromCallback,
+  fetchProfileThunk,
+} from "@/store/features/authSlice";
 import { saveGuestDetails, createCheckoutSession } from "@/lib/api/catalogs";
+import { signInGuest } from "@/lib/api/guests";
+import { AUTH_TOKEN_KEY } from "@/lib/constants";
 import {
   generateSessionToken,
   getBaseUrl,
@@ -34,6 +44,18 @@ import {
 } from "@/lib/utils";
 import { useLocale } from "next-intl";
 import { showToast } from "@/lib/toast";
+import { Link } from "@/i18n/navigation";
+
+// Login form schema
+const loginSchema = z.object({
+  loginEmail: z
+    .string()
+    .min(1, "Email is required.")
+    .email("Please enter a valid email address."),
+  loginPassword: z.string().min(1, "Password is required."),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
 
 // Define schema inline
 const MIN_AGE = 18;
@@ -405,10 +427,15 @@ const CheckoutForm: React.FC = () => {
   // Get cartId and totalPrice from Redux
   const cartId = useAppSelector(selectCartId);
   const totalPrice = useAppSelector(selectCartTotalPrice);
+  const isAuthed = useAppSelector(selectIsAuthed);
+  const profile = useAppSelector(selectProfile);
   const dispatch = useAppDispatch();
 
   // Tab state
   const [activeTab, setActiveTab] = useState<"info" | "payment">("info");
+
+  // Login mode toggle (email by default, like SignUpPopup)
+  const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
 
   // Get country code options from config
   const countryCodeField = personalDetails.find((f) => f.id === "countryCode");
@@ -422,6 +449,7 @@ const CheckoutForm: React.FC = () => {
   const fieldsAfterPhone = personalDetails.slice(phoneFieldIndex + 2);
 
   // Initialize React Hook Form with Zod resolver
+  // Pre-fill from profile if user is logged in
   const {
     register,
     handleSubmit,
@@ -430,10 +458,10 @@ const CheckoutForm: React.FC = () => {
     resolver: zodResolver(checkoutSchema),
     mode: "onBlur",
     defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
+      firstName: profile?.firstName || "",
+      lastName: profile?.lastName || "",
+      email: profile?.email || "",
+      phone: profile?.mobile?.replace(/^\+\d{1,3}/, "") || "",
       countryCode: "+1",
       address1: "",
       address2: "",
@@ -441,12 +469,64 @@ const CheckoutForm: React.FC = () => {
       stateProvince: "",
       postalCode: "",
       country: "",
-      dob: "",
+      dob: profile?.dob || "",
     },
+  });
+
+  // Login form (for the login section)
+  const {
+    register: registerLogin,
+    handleSubmit: handleLoginSubmit,
+    formState: { errors: loginErrors },
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    mode: "onBlur",
   });
 
   const [isGuest, setIsGuest] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleGoogleLogin = () => {
+    const apiBase =
+      process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9191/api";
+    const callbackUrl = `${window.location.origin}/en/callback`;
+    const googleAuthUrl = `${apiBase}/auth/google/callback?state=${callbackUrl}&url=${callbackUrl}`;
+    window.location.href = googleAuthUrl;
+  };
+
+  const onLoginSubmit = async (data: LoginFormValues) => {
+    try {
+      const response = await signInGuest({
+        email: data.loginEmail,
+        password: data.loginPassword,
+      });
+
+      // Extract token from redirectUrl
+      if (response.redirectUrl) {
+        const url = new URL(response.redirectUrl);
+        const token = url.searchParams.get("token");
+        if (token) {
+          localStorage.setItem(AUTH_TOKEN_KEY, token);
+          dispatch(setTokenFromCallback(token));
+        }
+      }
+
+      // Fetch and store normalized profile in Redux (also stores guestId in localStorage)
+      try {
+        await dispatch(fetchProfileThunk()).unwrap();
+      } catch {
+        // Non-blocking
+      }
+
+      showToast.success("Success!", "Logged in successfully.");
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      const message =
+        error?.response?.data?.message ||
+        "Invalid email or password. Please try again.";
+      showToast.error("Error!", message);
+    }
+  };
 
   const onSubmit = async (data: CheckoutFormValues) => {
     if (!cartId) {
@@ -489,7 +569,6 @@ const CheckoutForm: React.FC = () => {
         preferences: {
           newsletter: false,
         },
-        // cart_guest_info_id: 1, // Temporary field, will be removed later
       };
 
       // Store request payload in redux (in case response doesn't have full details)
@@ -597,170 +676,263 @@ const CheckoutForm: React.FC = () => {
             />
           </div>
 
-          <div className={`${styles.loginToggle} !mt-6`}>
-            {/* 1. Continue as Guest */}
-            <ToggleOption
-              heading="Continue as Guest"
-              description="Create an account later"
-              isActive={isGuest}
-              onClick={() => setIsGuest(true)}
-            />
+          {/* Only show toggle and login section if user is NOT logged in */}
+          {!isAuthed && (
+            <>
+              <div className={`${styles.loginToggle} !mt-6`}>
+                {/* 1. Continue as Guest */}
+                <ToggleOption
+                  heading="Continue as Guest"
+                  description="Create an account later"
+                  isActive={isGuest}
+                  onClick={() => setIsGuest(true)}
+                />
 
-            {/* 2. Login or Sign up to book */}
-            <ToggleOption
-              heading="Log in or Sign up to book" // Adjusted text for clarity
-              description="Checkout faster with saved details"
-              isActive={!isGuest}
-              onClick={() => setIsGuest(false)}
-            />
-          </div>
+                {/* 2. Login or Sign up to book */}
+                <ToggleOption
+                  heading="Log in or Sign up to book"
+                  description="Checkout faster with saved details"
+                  isActive={!isGuest}
+                  onClick={() => setIsGuest(false)}
+                />
+              </div>
 
-          {/* Login/Signup Form - Show when isGuest is false */}
-          {!isGuest && (
-            <div className={styles.loginSignupForm}>
-              {/* Left Section - Phone Verification */}
-              <div className={styles.loginLeftSection}>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>
-                    Phone No.<span className="text-red-600">*</span>
-                  </label>
-                  <div className={styles.phoneWrapper}>
-                    <select className={styles.countrySelect} defaultValue="+1">
-                      <option value="+1">+1</option>
-                      {countryCodeOptions.map((code) => (
-                        <option key={code} value={code}>
-                          {code}
-                        </option>
-                      ))}
-                    </select>
-                    <div className={styles.divider}></div>
-                    <input
-                      type="text"
-                      placeholder="512-670-3358"
-                      className={styles.phoneInput}
-                    />
+              {/* Login/Signup Form - Show when isGuest is false */}
+              {!isGuest && (
+                <div className={styles.loginSignupForm}>
+                  {/* Left Section - Email or Phone Login */}
+                  <div className={styles.loginLeftSection}>
+                    {loginMode === "email" && (
+                      <form onSubmit={handleLoginSubmit(onLoginSubmit)}>
+                        <div className={styles.formGroup}>
+                          <TextInput
+                            label="Email Id"
+                            placeholder="Enter your email"
+                            required
+                            inputWrapperClassName={styles.phoneWrapper}
+                            inputClassName={styles.phoneInput}
+                            {...registerLogin("loginEmail")}
+                            error={loginErrors.loginEmail?.message}
+                          />
+                        </div>
+
+                        <div className={`${styles.formGroup} mt-4`}>
+                          <PasswordInput
+                            label="Password"
+                            placeholder="Enter your password"
+                            required
+                            inputWrapperClassName={styles.phoneWrapper}
+                            inputClassName={styles.phoneInput}
+                            {...registerLogin("loginPassword")}
+                            error={loginErrors.loginPassword?.message}
+                          />
+                        </div>
+
+                        <div className={`${styles.loginContinueButton} mt-4`}>
+                          <button
+                            type="submit"
+                            className="filter-apply-button w-full"
+                            style={{
+                              justifyContent: "center",
+                              position: "relative",
+                            }}
+                          >
+                            <span style={{ position: "relative", zIndex: 1 }}>
+                              Continue
+                            </span>
+                            <div
+                              className="filter-apply-button-icon"
+                              style={{ position: "absolute", right: "0.75rem" }}
+                            >
+                              <Image
+                                src="/icons/orange-circle-arrow.svg"
+                                alt="Arrow in circle"
+                                width={28}
+                                height={28}
+                                className="w-7 h-7"
+                                unoptimized
+                              />
+                            </div>
+                          </button>
+                        </div>
+                      </form>
+                    )}
+
+                    {loginMode === "phone" && (
+                      <>
+                        <div className={styles.formGroup}>
+                          <label className={styles.formLabel}>
+                            Phone No.<span className="text-red-600">*</span>
+                          </label>
+                          <div className={styles.phoneWrapper}>
+                            <select
+                              className={styles.countrySelect}
+                              defaultValue="+1"
+                            >
+                              <option value="+1">+1</option>
+                              {countryCodeOptions.map((code) => (
+                                <option key={code} value={code}>
+                                  {code}
+                                </option>
+                              ))}
+                            </select>
+                            <div className={styles.divider}></div>
+                            <input
+                              type="text"
+                              placeholder="512-670-3358"
+                              className={styles.phoneInput}
+                            />
+                          </div>
+                        </div>
+
+                        <p className={styles.phoneInfoText}>
+                          We&apos;ll call or text you to confirm your number.
+                          Standard message and data rates apply.{" "}
+                          <Link
+                            href="/privacy-policy"
+                            className={styles.privacyLink}
+                          >
+                            Privacy Policy
+                          </Link>
+                        </p>
+
+                        <div className={styles.loginContinueButton}>
+                          <button
+                            type="button"
+                            className="filter-apply-button w-full"
+                            style={{
+                              justifyContent: "center",
+                              position: "relative",
+                            }}
+                          >
+                            <span style={{ position: "relative", zIndex: 1 }}>
+                              Continue
+                            </span>
+                            <div
+                              className="filter-apply-button-icon"
+                              style={{ position: "absolute", right: "0.75rem" }}
+                            >
+                              <Image
+                                src="/icons/orange-circle-arrow.svg"
+                                alt="Arrow in circle"
+                                width={28}
+                                height={28}
+                                className="w-7 h-7"
+                                unoptimized
+                              />
+                            </div>
+                          </button>
+                        </div>
+                      </>
+                    )}
+
+                    <p className={styles.termsText}>
+                      By verifying, you accept the{" "}
+                      <Link
+                        href="/terms-and-conditions"
+                        className={styles.termsLink}
+                      >
+                        Terms & Conditions
+                      </Link>{" "}
+                      and{" "}
+                      <Link href="/privacy-policy" className={styles.termsLink}>
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
+                  </div>
+
+                  {/* Vertical Divider */}
+                  <div className={styles.loginDivider}></div>
+
+                  {/* Right Section - Social Login & Toggle */}
+                  <div className={styles.loginRightSection}>
+                    <p className={styles.orContinueText}>Or Continue with</p>
+
+                    <div className={styles.socialButtons}>
+                      <button
+                        type="button"
+                        className={styles.socialButton}
+                        onClick={handleGoogleLogin}
+                      >
+                        <Image
+                          src="/images/svg/google.svg"
+                          alt="Google"
+                          width={24}
+                          height={24}
+                          unoptimized
+                        />
+                      </button>
+                    </div>
+
+                    {/* Toggle between email and phone */}
+                    <button
+                      type="button"
+                      className={`${styles.emailButton} w-full`}
+                      onClick={() => {
+                        if (loginMode === "email") {
+                          setLoginMode("phone");
+                        } else {
+                          setLoginMode("email");
+                        }
+                      }}
+                    >
+                      {loginMode === "email" ? (
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.01l-2.2 2.21z"
+                            fill="currentColor"
+                          />
+                        </svg>
+                      ) : (
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      )}
+                      <span>
+                        {loginMode === "email"
+                          ? "Continue with Phone no."
+                          : "Continue with Email"}
+                      </span>
+                    </button>
+
+                    <p className={styles.signUpText}>
+                      Don&apos;t have an account?{" "}
+                      <SignUpPopup countryCodeOptions={countryCodeOptions}>
+                        <button
+                          type="button"
+                          className={styles.signUpLinkButton}
+                        >
+                          Sign Up
+                        </button>
+                      </SignUpPopup>
+                    </p>
                   </div>
                 </div>
-
-                <p className={styles.phoneInfoText}>
-                  We&apos;ll call or text you to confirm your number. Standard
-                  message and data rates apply.{" "}
-                  <a href="#" className={styles.privacyLink}>
-                    Privacy Policy
-                  </a>
-                </p>
-
-                <div className={styles.loginContinueButton}>
-                  <button
-                    type="button"
-                    className="filter-apply-button w-full"
-                    style={{ justifyContent: "center", position: "relative" }}
-                  >
-                    <span style={{ position: "relative", zIndex: 1 }}>
-                      Continue
-                    </span>
-                    <div
-                      className="filter-apply-button-icon"
-                      style={{ position: "absolute", right: "0.75rem" }}
-                    >
-                      <Image
-                        src="/icons/orange-circle-arrow.svg"
-                        alt="Arrow in circle"
-                        width={28}
-                        height={28}
-                        className="w-7 h-7"
-                        unoptimized
-                      />
-                    </div>
-                  </button>
-                </div>
-
-                <p className={styles.termsText}>
-                  By verifying, you accept the{" "}
-                  <a href="#" className={styles.termsLink}>
-                    Terms & Conditions
-                  </a>{" "}
-                  and{" "}
-                  <a href="#" className={styles.termsLink}>
-                    Privacy Policy
-                  </a>
-                  .
-                </p>
-              </div>
-
-              {/* Vertical Divider */}
-              <div className={styles.loginDivider}></div>
-
-              {/* Right Section - Social Login */}
-              <div className={styles.loginRightSection}>
-                <p className={styles.orContinueText}>Or Continue with</p>
-
-                <div className={styles.socialButtons}>
-                  <button type="button" className={styles.socialButton}>
-                    <Image
-                      src="/images/svg/google.svg"
-                      alt="Google"
-                      width={24}
-                      height={24}
-                      unoptimized
-                    />
-                  </button>
-                  <button type="button" className={styles.socialButton}>
-                    <Image
-                      src="/images/svg/facebook.svg"
-                      alt="Facebook"
-                      width={24}
-                      height={24}
-                      unoptimized
-                    />
-                  </button>
-                  <button type="button" className={styles.socialButton}>
-                    <Image
-                      src="/images/svg/apple.svg"
-                      alt="Apple"
-                      width={24}
-                      height={24}
-                      unoptimized
-                    />
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  className={`${styles.emailButton} w-full`}
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span>Continue with Email</span>
-                </button>
-
-                <p className={styles.signUpText}>
-                  Don&apos;t have an account?{" "}
-                  <SignUpPopup countryCodeOptions={countryCodeOptions}>
-                    <button type="button" className={styles.signUpLinkButton}>
-                      Sign Up
-                    </button>
-                  </SignUpPopup>
-                </p>
-              </div>
-            </div>
+              )}
+            </>
           )}
 
-          {/* Guest Form - Show when isGuest is true */}
-          {isGuest && (
+          {/* Guest Form - Show when isGuest is true OR user is already logged in */}
+          {(isGuest || isAuthed) && (
             <form onSubmit={handleSubmit(onSubmit)}>
               {/* Personal Details Section */}
               <div className={`${styles.heading} mb-4`}>

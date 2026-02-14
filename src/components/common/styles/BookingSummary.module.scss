@@ -135,3 +135,236 @@
   height: 100%;
   background: #d0c6bb;
 }
+
+// =========================================
+// Mobile Booking Summary - Sticky Bottom Bar + Drawer
+// =========================================
+
+// Outermost fixed wrapper pinned to the bottom of the viewport
+.mobileWrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+// Semi-transparent backdrop overlay when drawer is open
+.mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 49;
+}
+
+// ── Expanded drawer ──
+// Looks like the desktop booking-summary-card but with an X close button
+.mobileDrawer {
+  position: relative;
+  background: $white;
+  border-radius: 1.25rem 1.25rem 0 0;
+  box-shadow: 0 -4px 12px 0 rgba(0, 0, 0, 0.15);
+  z-index: 51;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.25rem;
+}
+
+.mobileDrawerClose {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  padding: 0;
+}
+
+.mobileDrawerContent {
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+
+// ── Collapsed: Part 1 – "Booking Summary" header row with up arrow ──
+.mobileBottomBarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  cursor: pointer;
+  background: $white;
+  border-radius: 1.25rem 1.25rem 0 0;
+  box-shadow:
+    0 -4px 12px 0 rgba(0, 0, 0, 0.1),
+    0 4px 8px -2px rgba(0, 0, 0, 0.08);
+  padding: 0.625rem 1rem;
+  z-index: 52;
+  position: relative;
+  margin-bottom: -0.75rem; // overlap on top of payment section
+}
+
+.mobileBottomBarTitle {
+  color: #000;
+  font-family: $font-syne;
+  font-size: 0.875rem;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+}
+
+.mobileBottomBarArrow {
+  flex-shrink: 0;
+}
+
+// ── Collapsed: Part 2 – Total Amount + Proceed to Payment ──
+.mobileBottomBarActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: $white;
+  padding: 1.5rem 1.8rem 0.8rem; // extra top padding for header overlap
+  border-radius: 1.25rem 1.25rem 0 0;
+  z-index: 51;
+  position: relative;
+}
+
+.mobileBottomBarTotal {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.mobileBottomBarTotalLabel {
+  color: #000000;
+  font-family: $font-poppins;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+}
+
+.mobileBottomBarTotalPrice {
+  color: #000000;
+  font-family: $font-poppins;
+  font-size: 16px;
+  font-weight: $font-weight-bold;
+  line-height: normal;
+}
+
+// "Proceed to Payment" pill button in the collapsed bottom bar
+.mobileBottomBarButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: $brand-orange;
+  color: $white;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.625rem 0.625rem 0.625rem 1rem;
+  font-family: $font-poppins;
+  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.mobileBottomBarButtonArrow {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+// ── Mobile-only: cart item actions full width ──
+.cartItemActionsMobile {
+  width: 100% !important;
+}
+
+// ── Drawer / Expanded: Financial Summary ──
+.drawerSubtotalLabel {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+}
+
+.drawerSubtotalValue {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+}
+
+.drawerTotalLabel {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-weight: $font-weight-bold;
+  line-height: normal;
+}
+
+.drawerTotalValue {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 1.25rem;
+  font-weight: $font-weight-bold;
+  line-height: normal;
+}
+
+// ── Drawer / Expanded: Proceed to Payment button ──
+.mobileDrawerPayButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: $brand-orange;
+  color: $white;
+  border: none;
+  border-radius: 2.5rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  cursor: pointer;
+  position: relative;
+
+  span {
+    flex: 1;
+    text-align: center;
+  }
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.mobileDrawerPayButtonArrow {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+}

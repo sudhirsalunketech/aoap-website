@@ -10,6 +10,7 @@ import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
+import { STAY_MAP_PINS } from "@/lib/constants/stayMapPins";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
@@ -458,36 +459,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                   />
 
                   {/* Static cabin labels */}
-                  {[
-                    {
-                      label: "Family Cabins",
-                      left: "12%",
-                      top: "70%",
-                      color: "#2F3E4A",
-                      path: "/en/stays/family-cabins",
-                    },
-                    {
-                      label: "Duplex Cabins",
-                      left: "22%",
-                      top: "73%",
-                      color: "#F1C40F",
-                      path: "/en/stays/duplex-cabins",
-                    },
-                    {
-                      label: "Trackside cabins",
-                      left: "30%",
-                      top: "68%",
-                      color: "#5B3FA3",
-                      path: "/en/stays/trackside-cabins",
-                    },
-                    {
-                      label: "Pond Cabin",
-                      left: "85%",
-                      top: "80%",
-                      color: "#6BB7E8",
-                      path: "/en/stays/pond-cabin",
-                    },
-                  ].map((pin, i) => (
+                  {STAY_MAP_PINS.map((pin, i) => (
                     <Link
                       key={i}
                       href={pin.path}

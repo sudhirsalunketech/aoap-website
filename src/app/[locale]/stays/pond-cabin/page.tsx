@@ -48,7 +48,6 @@ const lakeCabinData: StayDetailData = {
 
     { icon: "/icons/power-cable.svg", text: "Electricity" },
     { icon: "/icons/thermometer.svg", text: "Heat" },
-    { icon: "/images/svg/kitchen.svg", text: "Kitchen" },
     { icon: "/images/svg/linens.svg", text: "Linens Provided" },
     { icon: "/images/svg/microwave.svg", text: "Microwave" },
     { icon: "/icons/private-bathroom.svg", text: "Private Bathroom" },

@@ -1,28 +1,28 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { useRouter } from "@/i18n/navigation";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import { Unit } from "@/lib/api/catalogs";
 import {
-  selectCartItems,
-  selectCartTotalPrice,
-  selectCartLoading,
-  selectCartId,
+  deleteCartItemThunk,
   selectCartCheckIn,
   selectCartCheckOut,
+  selectCartId,
+  selectCartItems,
+  selectCartLoading,
   selectCartNights,
   selectCartTotalCapacity,
-  deleteCartItemThunk,
+  selectCartTotalPrice,
   updateCartItemThunk,
 } from "@/store/features/cartSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
-import styles from "./styles/BookingSummary.module.scss";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
+import BookNowPopup from "./BookNowPopup";
 import PriceBreakdownPopover from "./PriceBreakdownPopover";
 import Checkbox from "./form-fields/Checkbox";
-import BookNowPopup from "./BookNowPopup";
-import { Unit } from "@/lib/api/catalogs";
+import styles from "./styles/BookingSummary.module.scss";
 
 type BookingSummaryProps = {
   checkIn?: string | null;
@@ -37,6 +37,7 @@ type BookingSummaryProps = {
     units?: Unit[];
   }>;
   showActions?: boolean;
+  isMobile?: boolean;
 };
 
 export default function BookingSummary({
@@ -47,6 +48,7 @@ export default function BookingSummary({
   onProceedToPayment,
   listings = [],
   showActions = true,
+  isMobile = false,
 }: BookingSummaryProps) {
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
@@ -70,6 +72,9 @@ export default function BookingSummary({
 
   const [skipRemainingGuests, setSkipRemainingGuests] = useState(false);
   const prevRemainingGuestsRef = useRef(0);
+
+  // Mobile expanded state
+  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
 
   const handleRemoveFromCart = (cartItemId: string) => {
     dispatch(deleteCartItemThunk(cartItemId));
@@ -146,9 +151,9 @@ export default function BookingSummary({
     prevRemainingGuestsRef.current = remainingGuests;
   }, [remainingGuests, skipRemainingGuests]);
 
-  return (
-    <div className="booking-summary-card">
-      <p className="booking-summary-card__title">{t("bookingSummary")}</p>
+  // Shared content renderer for both mobile expanded and desktop views
+  const renderBookingSummaryContent = (isMobileView = false) => (
+    <>
       {loading ? (
         <div className="flex items-center justify-center py-8">
           <p>Loading...</p>
@@ -167,7 +172,7 @@ export default function BookingSummary({
           </p>
         </div>
       ) : (
-        <div className="px-4 pb-4">
+        <div className="sm:px-4 pb-4 px-10">
           {/* Dates and Guests */}
           <div
             className={`${styles.bookingSummaryGuestsSection} flex justify-between items-center mb-4`}
@@ -251,7 +256,9 @@ export default function BookingSummary({
                     </div>
                   </div>
                   {showActions && (
-                    <div className={styles.cartItemActions}>
+                    <div
+                      className={`${styles.cartItemActions} ${isMobileView ? styles.cartItemActionsMobile : ""}`}
+                    >
                       <BookNowPopup
                         title={productName}
                         maxGuests={guestsCount}
@@ -376,10 +383,26 @@ export default function BookingSummary({
           )}
 
           {/* Financial Summary */}
-          <div className="border-t border-gray-200 pt-4 mb-4 space-y-2">
+          <div
+            className={`border-t border-gray-200 pt-4 mb-4 ${isMobileView ? "space-y-3" : "space-y-2"}`}
+          >
             <div className="flex justify-between items-center">
-              <span className="text-sm text-gray-600">{t("subtotal")}</span>
-              <span className="text-sm font-semibold text-gray-900">
+              <span
+                className={
+                  isMobileView
+                    ? styles.drawerSubtotalLabel
+                    : "text-sm text-gray-600"
+                }
+              >
+                {t("subtotal")}
+              </span>
+              <span
+                className={
+                  isMobileView
+                    ? styles.drawerSubtotalValue
+                    : "text-sm font-semibold text-gray-900"
+                }
+              >
                 $
                 {totalPrice.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
@@ -388,10 +411,22 @@ export default function BookingSummary({
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-base font-semibold text-gray-900">
+              <span
+                className={
+                  isMobileView
+                    ? styles.drawerTotalLabel
+                    : "text-base font-semibold text-gray-900"
+                }
+              >
                 {t("totalAmount")}
               </span>
-              <span className="text-base font-semibold text-gray-900">
+              <span
+                className={
+                  isMobileView
+                    ? styles.drawerTotalValue
+                    : "text-base font-semibold text-gray-900"
+                }
+              >
                 $
                 {totalPrice.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
@@ -404,29 +439,61 @@ export default function BookingSummary({
           {/* Proceed to Payment Button */}
           {showActions && (
             <div className="flex justify-center mb-5">
-              <button
-                type="button"
-                onClick={handleProceedToPayment}
-                className="filter-apply-button w-full"
-                style={{ justifyContent: "center", position: "relative" }}
-              >
-                <span style={{ position: "relative", zIndex: 1 }}>
-                  Proceed to Payment
-                </span>
-                <div
-                  className="filter-apply-button-icon"
-                  style={{ position: "absolute", right: "0.75rem" }}
+              {isMobileView ? (
+                <button
+                  type="button"
+                  onClick={handleProceedToPayment}
+                  className={styles.mobileDrawerPayButton}
                 >
-                  <Image
-                    src="/icons/orange-circle-arrow.svg"
-                    alt="Arrow in circle"
-                    width={28}
-                    height={28}
-                    className="w-7 h-7 ctIcon"
-                    unoptimized
-                  />
-                </div>
-              </button>
+                  <span>Proceed to Payment</span>
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={styles.mobileDrawerPayButtonArrow}
+                  >
+                    <circle
+                      cx="14"
+                      cy="14"
+                      r="13.5"
+                      stroke="#FFFFFF"
+                      strokeWidth="1"
+                    />
+                    <g transform="translate(8.5, 9)">
+                      <path
+                        d="M9.04128 5.28H0V4.32H9.04128L5.39568 0.6744L6.08 0L10.88 4.8L6.08 9.6L5.39568 8.9256L9.04128 5.28Z"
+                        fill="#FFFFFF"
+                      />
+                    </g>
+                  </svg>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleProceedToPayment}
+                  className="filter-apply-button w-full"
+                  style={{ justifyContent: "center", position: "relative" }}
+                >
+                  <span style={{ position: "relative", zIndex: 1 }}>
+                    Proceed to Payment
+                  </span>
+                  <div
+                    className="filter-apply-button-icon"
+                    style={{ position: "absolute", right: "0.75rem" }}
+                  >
+                    <Image
+                      src="/icons/orange-circle-arrow.svg"
+                      alt="Arrow in circle"
+                      width={28}
+                      height={28}
+                      className="w-7 h-7 ctIcon"
+                      unoptimized
+                    />
+                  </div>
+                </button>
+              )}
             </div>
           )}
 
@@ -447,6 +514,151 @@ export default function BookingSummary({
           )}
         </div>
       )}
+    </>
+  );
+
+  // Mobile view: sticky bottom bar with expandable drawer
+  if (isMobile) {
+    return (
+      <div className={styles.mobileWrapper}>
+        {/* Backdrop overlay when expanded */}
+        {isMobileExpanded && (
+          <div
+            className={styles.mobileBackdrop}
+            onClick={() => setIsMobileExpanded(false)}
+          />
+        )}
+
+        {isMobileExpanded ? (
+          /* ── Expanded: full booking-summary-card styled drawer ── */
+          <div className={styles.mobileDrawer}>
+            {/* Close (X) button */}
+            <button
+              className={styles.mobileDrawerClose}
+              onClick={() => setIsMobileExpanded(false)}
+              aria-label="Close"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M18 6L6 18"
+                  stroke="#000"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M6 6L18 18"
+                  stroke="#000"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            {/* Same layout as desktop booking-summary-card */}
+            <p className="booking-summary-card__title">{t("bookingSummary")}</p>
+
+            <div className={styles.mobileDrawerContent}>
+              {renderBookingSummaryContent(true)}
+            </div>
+          </div>
+        ) : (
+          /* ── Collapsed: two-part sticky bottom bar ── */
+          <>
+            {/* Part 1: "Booking Summary" header with up arrow */}
+            <div
+              className={styles.mobileBottomBarHeader}
+              onClick={() => setIsMobileExpanded(true)}
+            >
+              <span className={styles.mobileBottomBarTitle}>
+                {t("bookingSummary")}
+              </span>
+              {/* Circled up-arrow icon */}
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 19 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className={styles.mobileBottomBarArrow}
+              >
+                <circle
+                  cx="9.5"
+                  cy="9.5"
+                  r="8.75"
+                  stroke="#494745"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M9.5 6.3558L5.3557 10.5L6.425 11.5443L9.5 8.4692L12.575 11.5443L13.6443 10.5L9.5 6.3558Z"
+                  fill="#494745"
+                />
+              </svg>
+            </div>
+
+            {/* Part 2: Total Amount + Proceed to Payment */}
+            <div className={styles.mobileBottomBarActions}>
+              <div className={styles.mobileBottomBarTotal}>
+                <span className={styles.mobileBottomBarTotalLabel}>
+                  {t("totalAmount")}
+                </span>
+                <span className={styles.mobileBottomBarTotalPrice}>
+                  $
+                  {totalPrice.toLocaleString("en-US", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleProceedToPayment}
+                className={styles.mobileBottomBarButton}
+              >
+                <span>Proceed to Payment</span>
+                {/* White circle arrow – visible on orange background */}
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={styles.mobileBottomBarButtonArrow}
+                >
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="13.5"
+                    stroke="#FFFFFF"
+                    strokeWidth="1"
+                  />
+                  <g transform="translate(8.5, 9)">
+                    <path
+                      d="M9.04128 5.28H0V4.32H9.04128L5.39568 0.6744L6.08 0L10.88 4.8L6.08 9.6L5.39568 8.9256L9.04128 5.28Z"
+                      fill="#FFFFFF"
+                    />
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
+
+  // Desktop view: standard card
+  return (
+    <div className="booking-summary-card">
+      <p className="booking-summary-card__title">{t("bookingSummary")}</p>
+      {renderBookingSummaryContent()}
     </div>
   );
 }

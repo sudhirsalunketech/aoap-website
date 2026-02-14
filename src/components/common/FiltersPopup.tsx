@@ -1,11 +1,14 @@
 "use client";
 
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { useMobile } from "@/hooks/useMobile";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Range, getTrackBackground } from "react-range";
 import Checkbox from "./form-fields/Checkbox";
+import styles from "./styles/FiltersPopup.module.scss";
 
 type FiltersPopupProps = {
   children: React.ReactNode;
@@ -54,6 +57,7 @@ const MAX_PRICE = 10000;
 const STEP = 100;
 
 export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
+  const isMobile = useMobile();
   const [open, setOpen] = useState(false);
   const [stayTypes, setStayTypes] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<[number, number]>([1000, 10000]);
@@ -66,6 +70,16 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
   const [stepFreeAccess, setStepFreeAccess] = useState(false);
   const [disabilityParking, setDisabilityParking] = useState(false);
   const [wideEntrance, setWideEntrance] = useState(false);
+
+  // Lock body scroll when mobile bottom sheet is open
+  useEffect(() => {
+    if (isMobile && open) {
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }
+  }, [isMobile, open]);
 
   const handleStayTypeToggle = (type: string) => {
     setStayTypes((prev) =>
@@ -154,41 +168,43 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
     setOpen(false);
   };
 
-  return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg [&>button]:hidden">
+  // Shared popup body content
+  const popupContent = (
+    <>
+      <div className="relative">
+        {/* Close Button - Top Right */}
+        <button
+          onClick={() => setOpen(false)}
+          className="absolute right-3 -top-5 sm:right-4 sm:top-4 z-50 p-2 hover:opacity-70 transition-opacity"
+          aria-label="Close filters"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M18 6L6 18M6 6L18 18"
+              stroke="#000"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
         <div className="">
           {/* Header */}
-          <div className="relative flex items-center justify-center py-2.5">
+          <div className="relative flex items-center justify-center py-2.5 sm:m-0 mt-8 mb-4">
             <h2 className="filter-popup-title">Filters</h2>
-            <button
-              onClick={() => setOpen(false)}
-              className="absolute right-0 top-1/2 -translate-y-1/2 p-2 hover:opacity-70 transition-opacity"
-              aria-label="Close filters"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M18 6L6 18M6 6L18 18"
-                  stroke="#000"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
           </div>
           <hr className="popup-hr" />
           <div className="space-y-4 min-h-[30vh] max-h-[60vh] overflow-y-auto px-6 pb-4 scrollbar-hide">
             {/* Type of Stay */}
-            <div>
-              <h3 className="filter-section-title my-4">Type of Stay</h3>
+            <div className="sm:mt-0 mt-4">
+              <h3 className="filter-section-title my-4 ">Type of Stay</h3>
               <div className="flex flex-wrap gap-3 mt-1.5">
                 {STAY_TYPES.map((type) => {
                   const isSelected = stayTypes.includes(type);
@@ -456,11 +472,11 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
               </div>
             </div>
           </div>
-          <hr className="popup-hr mb-4" />
         </div>
 
+        <hr className="popup-hr" />
         {/* Footer Buttons */}
-        <div className="px-5 pb-4 pt-3 flex justify-between gap-3">
+        <div className="px-5 pb-4 pt-3 flex justify-between gap-3 shadow-md">
           <button
             type="button"
             onClick={handleClearAll}
@@ -488,6 +504,42 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
             </div>
           </button>
         </div>
+      </div>
+    </>
+  );
+
+  // Mobile: custom bottom sheet rendered via portal (same pattern as BookNowPopup)
+  if (isMobile) {
+    return (
+      <>
+        <div onClick={() => setOpen(true)}>{children}</div>
+        {open &&
+          createPortal(
+            <div
+              className={styles.mobileOverlay}
+              onClick={() => setOpen(false)}
+            >
+              <div
+                className={styles.mobileBottomSheet}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Grunge border image on top */}
+                <div className={styles.mobileTopBorder} />
+                {popupContent}
+              </div>
+            </div>,
+            document.body
+          )}
+      </>
+    );
+  }
+
+  // Desktop: standard Radix Dialog
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>{children}</DialogTrigger>
+      <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg [&>button]:hidden">
+        {popupContent}
       </DialogContent>
     </Dialog>
   );
