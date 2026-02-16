@@ -2,15 +2,16 @@
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import BoatOfferSection from "@/components/offers/BoatOfferSection";
+import ClockTiking from "@/components/offers/ClockTiking";
 import HandleAdventure from "@/components/offers/HandleAdventure";
+import OffersFaq from "@/components/offers/OffersFaq";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
+import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
-import OffersFaq from "@/components/offers/OffersFaq";
-import ClockTiking from "@/components/offers/ClockTiking";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -169,6 +170,7 @@ const Page = () => {
       <BoatOfferSection />
 
       <HandleAdventure />
+      <OfferHighlights />
       <OffersFaq />
       <ClockTiking />
       <ScenicFooterBlock />
