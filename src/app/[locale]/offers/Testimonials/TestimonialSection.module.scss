@@ -14,6 +14,7 @@
 
 .grungeContainer {
   position: relative;
+  overflow: visible;
   background-color: $brand-dark !important;
   background-image: url("/images/what-happining-bg.png");
   background-blend-mode: multiply;
@@ -30,26 +31,30 @@
     z-index: 20;
     pointer-events: none;
 
-    /* FIX: Match the container's background logic exactly */
     background-color: $brand-dark;
     background-image: url("/images/what-happining-bg.png");
     background-blend-mode: multiply;
     background-size: cover;
+    background-repeat: no-repeat;
 
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
   }
 
   &::before {
-    top: -31px;
-    background-position: top center; // Align texture with top
+    top: 8px;
+    transform: translateY(-100%);
+    background-position: top center;
     -webkit-mask-image: url("/images/invest-with-us-images/top-green-grunge.png");
     mask-image: url("/images/invest-with-us-images/top-green-grunge.png");
   }
 
   &::after {
-    bottom: -31px;
-    background-position: bottom center; // Align texture with bottom
+    bottom: 6px;
+    transform: translateY(100%);
+    background-position: bottom center;
     -webkit-mask-image: url("/images/invest-with-us-images/bottom-green-grunge.png");
     mask-image: url("/images/invest-with-us-images/bottom-green-grunge.png");
   }
