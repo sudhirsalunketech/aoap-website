@@ -21,6 +21,7 @@ import HowItWork from "./HowItWork";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import CTAButtonV2 from "../common/CTAButtonV2";
 import DineLikePro from "./DineLikePro";
+import ChooseYourAdventure from "../common/ChooseYourAdventure";
 
 /**
  * AoapHomepageV2 - Homepage using the new MainNavbarV2 component
@@ -88,11 +89,12 @@ export default function AoapHomepageV2() {
           {!isMobile && (
             <video
               className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/995e6976-2490-451c-99c3-69c1284c26b4.mp4`}
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.mp4`}
               autoPlay
               muted
               loop
               playsInline
+              preload="auto"
               aria-hidden="true"
             />
           )}
@@ -101,11 +103,12 @@ export default function AoapHomepageV2() {
             <video
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
               style={{ height: "100%", minHeight: "100%" }}
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/40eb61c8-334a-4d5e-9c7c-f51a713f81b5.mp4`}
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.mp4`}
               autoPlay
               muted
               loop
               playsInline
+              preload="auto"
               aria-hidden="true"
             />
           )}
@@ -146,7 +149,7 @@ export default function AoapHomepageV2() {
                 </span>
               </span>
               {/* Desktop Version */}
-              <span className="hidden md:inline-block relative px-4 py-2 ml-2">
+              <span className="hidden md:inline-block relative px-4 py-2">
                 <Image
                   src="/icons/home-heading-bg.svg"
                   alt="heading-bg"
@@ -172,17 +175,11 @@ export default function AoapHomepageV2() {
               {"The discount is automatically applied at checkout"}
             </p> */}
             <CTAButtonV2
-              text="Book Now"
+              text="SEE WHAT’S INCLUDED"
               variant="white"
               className="!min-h-[30px] !py-1 !text-sm"
               onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.open(
-                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                    "_blank",
-                    "noopener,noreferrer"
-                  );
-                }
+                router.push("/offers");
               }}
             />
 
@@ -219,7 +216,7 @@ export default function AoapHomepageV2() {
           />
         </div>
         <HowItWork />
-
+        <ChooseYourAdventure />
         {/* Discover Ways to Stay Section */}
         <DiscoverWaysToStay />
 

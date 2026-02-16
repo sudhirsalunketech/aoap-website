@@ -1,0 +1,43 @@
+@use "../../../styles/scss/variables" as *;
+
+// Mobile specific height
+.mobileHeight {
+  height: calc(100vh + 6rem);
+}
+
+// Background Image
+.backgroundImage {
+  background-image: url(/images/offers/offers-bg.png);
+}
+
+// Divider Line
+.dividerLine {
+  background-color: var(--offers-accent);
+  height: 1px;
+  min-height: 1px;
+  max-height: 1px;
+  width: 100%;
+  display: block;
+  flex-shrink: 0;
+}
+
+// Star Icon with mask
+.starIcon {
+  width: 20px;
+  height: 20px;
+  background-color: var(--offers-accent);
+  mask-image: url(/icons/star-1.svg);
+  -webkit-mask-image: url(/icons/star-1.svg);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+
+// Special Offer Container - custom background color
+.specialOfferContainer {
+  background-color: #00000033; // rgba(0, 0, 0, 0.2)
+  height: fit-content;
+}
