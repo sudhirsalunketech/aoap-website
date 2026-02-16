@@ -435,7 +435,7 @@ export default function DiscoverWaysToStay() {
   };
 
   return (
-    <section className="pb-14 pt-10 w-full bg-white md:pb-24 lg:pt-0 px-0 sm:px-0 lg:px-0">
+    <section className="pb-14 pt-10 w-full bg-white md:pb-24 px-0 sm:px-0 lg:px-0 pt-8">
       <div className="mx-auto max-w-[1800px] px-3">
         <h2
           className={`mb-12 text-center pb-6 text-3xl font-semibold ${styles.brandBlackText}`}

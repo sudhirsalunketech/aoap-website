@@ -5,31 +5,47 @@ import Image from "next/image";
 import { useMobile } from "@/hooks/useMobile";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import styles from "./page.module.scss";
+import HandleAdventure from "@/components/offers/HandleAdventure";
 
 const Page = () => {
   const isMobile = useMobile();
+
+  const benefits = [
+    {
+      title: "The Huge Value",
+      description:
+        "You get a world-class charter valued at $250 per person ($1,000 total for a group of 4) completely on the house.",
+    },
+    {
+      title: "The Elite Adventure",
+      description:
+        "This isn't just 'fishing.' It's a high-speed hunt for a prehistoric giant that weighs up to 100 pounds.",
+    },
+    {
+      title: "The All-Inclusive Perks",
+      description:
+        "Because you're staying at AOAP, your meals and snacks for the boat are already covered. We handle the boat, the guide, and the gear—you just handle the battle.",
+    },
+  ];
 
   return (
     <>
       <MainNavbarV2 stickyShowsNavLinks={false} isHomepage={false} />
 
       <section
-        className={`${isMobile ? "" : ""} relative ${isMobile ? "" : "h-screen min-h-[700px]"} w-full overflow-hidden ${
+        className={`${styles.heroSection} ${isMobile ? styles.mobileHeight : ""} relative ${isMobile ? "" : "h-screen"} w-full overflow-hidden ${
           isMobile ? "-mt-19" : "-mt-[180px]"
         }`}
-        style={isMobile ? { height: "calc(100vh + 6rem)" } : undefined}
       >
         {/* Background image */}
         <div
-          className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat pointer-events-none z-0"
-          style={{
-            backgroundImage: "url(/images/offers/offers-bg.png)",
-          }}
+          className={`${styles.backgroundImage} absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat pointer-events-none z-0`}
         />
 
         {/* Copy, positioned over the video */}
         <div
-          className={`absolute inset-0 flex !justify-around items-center ${
+          className={`absolute inset-0 flex !justify-around top-1/3 -translate-y-1 ${
             isMobile ? "justify-center" : "justify-start"
           } text-white z-10`}
         >
@@ -76,11 +92,6 @@ const Page = () => {
                 "We are giving away our most legendary AOAP experience. For a limited time, every 4-night stay includes a private, 4-hour Spoonbill Fishing Charter for your group. Experience the 'Spoonbill Capital of the World' with the best high-tech gear in the game. No experience is required—just a craving for an 80-pound adrenaline rush that you will never forget."
               }
             </p>
-            {/* <p
-              className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
-            >
-              {"The discount is automatically applied at checkout"}
-            </p> */}
             <CTAButtonV2
               text="Claim my $1,000 Free Charter"
               variant="white"
@@ -107,13 +118,51 @@ const Page = () => {
               />
             </div>
           </div>
-          <div>
+          <div
+            className={`${styles.specialOfferContainer} rounded-lg p-6 max-w-sm`}
+          >
             <div className="flex flex-col">
-              <h3>Why This Offer is Special</h3>
+              <span className="text-xl text-center !font-bold text-white">
+                Why This Offer is Special
+              </span>
+              <div className="flex items-center gap-2 mt-2">
+                <div className={`${styles.dividerLine} flex-1`}></div>
+                <div className={styles.starIcon}></div>
+                <div className={`${styles.dividerLine} flex-1`}></div>
+              </div>
+
+              {/* Benefits Section */}
+              <div className="mt-2">
+                {benefits.map((benefit, index) => (
+                  <div key={index}>
+                    <div className="flex items-start gap-4">
+                      <Image
+                        src="/images/offers/bullets.png"
+                        alt="checkmark"
+                        width={32}
+                        height={32}
+                        className="w-8 h-8 object-contain"
+                        unoptimized
+                      />
+                      <div className="flex-1 flex flex-col gap-1">
+                        <h4 className="text-sm font-bold text-white m-0">
+                          {benefit.title}
+                        </h4>
+                        <p className="text-xs m-0">{benefit.description}</p>
+                      </div>
+                    </div>
+                    {index < benefits.length - 1 && (
+                      <div className={`${styles.dividerLine} my-3`}></div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      <HandleAdventure />
     </>
   );
 };

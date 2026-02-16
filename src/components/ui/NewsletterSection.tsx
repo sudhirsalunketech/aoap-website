@@ -29,6 +29,7 @@ function NewsletterBox() {
   const [consentSMS, setConsentSMS] = useState(false);
   const [acceptPolicy, setAcceptPolicy] = useState(false);
   const isMobile = useMobile();
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   // Auto capitalize First Letter
   const capitalizeFirstLetter = (value: string) => {
@@ -53,33 +54,29 @@ function NewsletterBox() {
         privacyConsent: acceptPolicy,
       });
 
-      setSuccessMessage(
-        res?.message ||
-          "Subscription successful! Stay tuned for exclusive AOAP updates."
-      );
+      setShowSuccessModal(true);
+      setSuccessMessage(""); // remove inline success
 
       setName("");
       setEmail("");
       setConsentSMS(false);
       setAcceptPolicy(false);
     } catch (error) {
-      setErrorMessage(
-        "Something went wrong on the server. Please try again later."
-      );
+      setErrorMessage("❌ Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (!successMessage) return;
+    if (!errorMessage) return;
 
     const timer = setTimeout(() => {
-      setSuccessMessage("");
-    }, 3000); // 3 seconds
+      setErrorMessage("");
+    }, 3000); // disappears after 3 seconds
 
     return () => clearTimeout(timer);
-  }, [successMessage]);
+  }, [errorMessage]);
 
   return (
     <div
@@ -185,14 +182,8 @@ function NewsletterBox() {
           </div>
         </form>
 
-        {/* Success Message */}
-        {successMessage && (
-          <div className="mb-4 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-green-500/20 text-green-100 border border-green-400/30">
-            {successMessage}
-          </div>
-        )}
         {errorMessage && (
-          <div className="mb-4 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-red-500/20 text-red-200 border border-red-400/30">
+          <div className="mt-2 mx-auto max-w-md rounded-lg px-4 py-2 text-[11px] font-medium text-center bg-[var(--very-light-peach)] text-[var(--brand-black)] border border-[var(--surface-border-1)">
             {errorMessage}
           </div>
         )}
@@ -264,6 +255,45 @@ function NewsletterBox() {
           </label>
         </div>
       </div>
+      {showSuccessModal && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
+          <div className="relative bg-[var(--accent-warm-brown)] text-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center animate-fadeIn">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowSuccessModal(false)}
+              className="absolute top-3 right-3 text-white hover:text-[#F7931E] text-xl"
+            >
+              ✕
+            </button>
+
+            {/* Icon */}
+            <div className="flex justify-center mb-4">
+              <div className="bg-[#16a34a] text-white rounded-full w-16 h-16 flex items-center justify-center text-3xl shadow-md">
+                ✓
+              </div>
+            </div>
+
+            {/* Heading */}
+            <h3 className="text-2xl font-semibold mb-3">
+              Successfully Subscribed!
+            </h3>
+
+            {/* Message */}
+            <p className="text-sm opacity-90 mb-6 leading-relaxed">
+              Thank you for subscribing to our newsletter. Stay tuned for
+              exciting updates from AOAP!
+            </p>
+
+            {/* CTA */}
+            <button
+              onClick={() => setShowSuccessModal(false)}
+              className="bg-[#F7931E] font-semibold px-6 py-2 rounded-lg transition"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
