@@ -1,70 +1,24 @@
 "use client";
 
-import ActivityCardWithHover from "./ActivityCardWithHover";
 import ActivityCard from "@/components/amenities/ActivityCard";
+import {
+  HIDDEN_ACTIVITIES,
+  HIDDEN_ADDON_ACTIVITIES,
+  OFFSITE_ADDONS,
+  ONSITE_ADDONS,
+} from "@/lib/constants/addonActivities";
+import { itineraryCards } from "@/lib/constants/itineraryCards";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { activitiesSections } from "../../lib/constants/activitiesData";
-import {
-  HIDDEN_ACTIVITIES,
-  HIDDEN_ADDON_ACTIVITIES,
-  ONSITE_ADDONS,
-  OFFSITE_ADDONS,
-} from "@/lib/constants/addonActivities";
 import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
+import ActivityCardWithHover from "./ActivityCardWithHover";
 
 interface ActivitiesSectionsProps {
   refsMap: Record<string, React.RefObject<HTMLDivElement | null>>;
 }
-
-interface ItineraryCardData {
-  id: string;
-  title: string;
-  imageSrc: string;
-  bestFor: string;
-  energyLevel: string;
-  vibe: string;
-  mission: string;
-  buttonText: string;
-}
-
-const itineraryCards: ItineraryCardData[] = [
-  {
-    id: "thrill-seekers",
-    title: "For Thrill Seekers",
-    imageSrc: "/images/all-inclusive-experience/guided-trail-rides-5.jpg",
-    bestFor: "Racing Clinics + Technical Trail Missions",
-    energyLevel: "🔥🔥🔥🔥🔥",
-    vibe: "High-Speed & High-Octane",
-    mission:
-      "Master the dirt, conquer the tracks, and push the Polaris RZR to its limit.",
-    buttonText: "VIEW THRILL ITINERARY",
-  },
-  {
-    id: "family",
-    title: "For Families",
-    imageSrc: "/images/family.png",
-    bestFor: "All-Ages Fun + Stress-Free Planning",
-    energyLevel: "🔥🔥🔥",
-    vibe: "Connection & Competition",
-    mission:
-      "Keep the kids engaged from sunrise to sunset so the parents can actually enjoy the luxury.",
-    buttonText: "VIEW FAMILY ITINERARY",
-  },
-  {
-    id: "couples",
-    title: "For Couples",
-    imageSrc: "/images/couples.png",
-    bestFor: "Romantic Escapes + Shared Adventure",
-    energyLevel: "🔥🔥",
-    vibe: "Intimate & Immersive",
-    mission:
-      "Disconnect from the world and reconnect with each other through scenic trails and luxury comfort.",
-    buttonText: "VIEW COUPLES ITINERARY",
-  },
-];
 
 const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
   const router = useRouter();
@@ -380,7 +334,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                   {/* Brown container with pattern */}
                   <div className="bg-[#fefff5] rounded-xl py-6">
                     {/* Contact Information */}
-                    <p className="text-center text-xs text-black mb-6">
+                    <p className="text-center text-sm text-black mb-6 px-2">
                       If you have any questions about pricing please call or
                       text{" "}
                       <a href="tel:8886604620" className="text-black">
@@ -389,10 +343,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     </p>
                     <div className="h-[1px] my-4 bg-gray-300 px-10 md:mx-15"></div>
                     {/* Two Column Layout */}
-                    <div className="grid md:grid-cols-2 justify-center px-4 gap-3 md:justify-between  lg:px-25 ">
+                    <div className="grid md:grid-cols-2 px-4 gap-3 md:justify-between lg:px-25 w-full">
                       {/* Onsite Column */}
                       <div>
-                        <h4 className="text-sm font-bold text-black font-[syne]">
+                        <h4 className="text-lg font-bold text-black font-[syne]">
                           Onsite
                         </h4>
                         <div className="space-y-2 mt-2">
@@ -403,20 +357,21 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               key={index}
                               className="flex justify-between items-center"
                             >
-                              <span className="text-xs text-gray-600">
+                              <span className="text-sm text-black">
                                 {activity.name}
                               </span>
-                              <span className="text-xs text-black">
+                              <span className="text-sm text-black !font-bold">
                                 {activity.price}
                               </span>
                             </div>
                           ))}
                         </div>
                       </div>
+                      <div className="h-[1px] my-4 bg-gray-300 px-10 md:mx-15 md:hidden"></div>
 
                       {/* Offsite Column */}
                       <div>
-                        <h4 className="text-sm font-bold text-black font-[syne]">
+                        <h4 className="text-lg font-bold text-black font-[syne]">
                           Offsite
                         </h4>
                         <div className="space-y-2 mt-2">
@@ -427,10 +382,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               key={index}
                               className="flex justify-between items-center"
                             >
-                              <span className="text-xs text-gray-600">
+                              <span className="text-sm text-black">
                                 {activity.name}
                               </span>
-                              <span className="text-xs font-bold text-gray-700">
+                              <span className="text-sm font-bold text-black">
                                 {activity.price}
                               </span>
                             </div>
@@ -438,6 +393,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                         </div>
                       </div>
                     </div>
+                    <div className="h-[1px] my-4 bg-gray-300 px-10 md:mx-15 hidden md:block "></div>
 
                     {/* Get In Touch Button */}
                     <div className="flex justify-center mt-4">
