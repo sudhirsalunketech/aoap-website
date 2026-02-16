@@ -6,7 +6,7 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 
 const ClockTiking: React.FC = () => {
   return (
-    <section className="w-full py-20">
+    <section className="w-full pt-20">
       <div className="relative mx-auto max-w-4xl">
         {/* Solid base color */}
         <div

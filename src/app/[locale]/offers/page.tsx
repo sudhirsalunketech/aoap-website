@@ -11,6 +11,8 @@ import styles from "./page.module.scss";
 import OffersFaq from "@/components/offers/OffersFaq";
 import ClockTiking from "@/components/offers/ClockTiking";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import OfferSection from "@/components/ui/OfferSection";
+import TestimonialSection from "./Testimonials/TestimonialSection";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -165,11 +167,11 @@ const Page = () => {
           </div>
         </div>
       </section>
-
-      <BoatOfferSection />
-
+      <OfferSection />
+      <TestimonialSection />
       <HandleAdventure />
       <OffersFaq />
+      <BoatOfferSection />
       <ClockTiking />
       <ScenicFooterBlock />
     </>

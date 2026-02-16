@@ -63,7 +63,7 @@ const HowItWork = () => {
     <section className="relative w-full">
       {/* Content */}
       <div className="w-full">
-        <div className="w-full lg:w-[80%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto relative py-8 md:py-12">
+        <div className="w-full lg:w-[80%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto relative pt-8 md:pt-12">
           {/* Heading */}
           <div className="w-full px-4 md:px-6">
             <h2 className="text-3xl text-[var(--brand-black)] font-bold text-center">
