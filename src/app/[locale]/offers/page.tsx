@@ -14,6 +14,8 @@ import React from "react";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
 import TestimonialSection from "./Testimonials/TestimonialSection";
+import FishingHeroSection from "@/components/ui/FishingHeroSection";
+import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -170,6 +172,8 @@ const Page = () => {
       </section>
       <OfferSection />
       <TestimonialSection />
+      <FishingAudienceSection />
+      <FishingHeroSection />
       <HandleAdventure />
       <div className="mb-20">
         <OfferHighlights />
