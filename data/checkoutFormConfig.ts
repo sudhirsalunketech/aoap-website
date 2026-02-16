@@ -44,7 +44,7 @@ export const personalDetails: FormField[] = [
     placeholder: "Code",
     required: true,
     type: "select",
-    options: ["+91", "+92", "+44", "+61"],
+    options: ["+91"], // "+92", "+44", "+61"
   },
   {
     id: "phone",

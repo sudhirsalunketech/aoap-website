@@ -95,8 +95,8 @@ export default function SignUpPopup({
     "",
   ]);
   const [emailOtp, setEmailOtp] = useState<string[]>(["", "", "", "", "", ""]);
-  const [mobileTimer, setMobileTimer] = useState(30);
-  const [emailTimer, setEmailTimer] = useState(30);
+  const [mobileTimer, setMobileTimer] = useState(60);
+  const [emailTimer, setEmailTimer] = useState(60);
   const [otpVerifying, setOtpVerifying] = useState(false);
   const [otpSuccess, setOtpSuccess] = useState(false);
   const mobileOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -157,8 +157,8 @@ export default function SignUpPopup({
     setShowOtpVerification(false);
     setMobileOtp(["", "", "", "", "", ""]);
     setEmailOtp(["", "", "", "", "", ""]);
-    setMobileTimer(30);
-    setEmailTimer(30);
+    setMobileTimer(60);
+    setEmailTimer(60);
     setOtpVerifying(false);
     setOtpSuccess(false);
     setRegisteredEmail("");
@@ -258,9 +258,9 @@ export default function SignUpPopup({
       showToast.success("Success!", "OTP has been sent successfully.");
       // Reset the specific timer
       if (type === "PHONE") {
-        setMobileTimer(30);
+        setMobileTimer(60);
       } else {
-        setEmailTimer(30);
+        setEmailTimer(60);
       }
     } catch {
       showToast.error("Error!", "Failed to resend OTP. Please try again.");
@@ -331,8 +331,8 @@ export default function SignUpPopup({
       setRegisteredEmail(data.email);
       setRegisteredPhone(`${countryCode}${data.phoneNumber}`);
       setShowOtpVerification(true);
-      setMobileTimer(30);
-      setEmailTimer(30);
+      setMobileTimer(60);
+      setEmailTimer(60);
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
       const message =

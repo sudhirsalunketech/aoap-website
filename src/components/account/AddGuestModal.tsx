@@ -157,8 +157,8 @@ export default function AddGuestModal({
                         className={styles.select}
                       >
                         <option value="+1">+1</option>
-                        <option value="+44">+44</option>
-                        <option value="+91">+91</option>
+                        {/* <option value="+44">+44</option>
+                        <option value="+91">+91</option> */}
                       </select>
                       <div className={styles.selectIconWrapper}>
                         <svg
