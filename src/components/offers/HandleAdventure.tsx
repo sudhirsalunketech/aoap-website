@@ -61,11 +61,11 @@ const cardsData: CardData[] = [
 const HowItWork = () => {
   return (
     <section className="relative w-full">
-      {/* Content - Normal flow on mobile, absolute on md+ */}
-      <div className="md:absolute md:inset-0 w-full md:h-full">
-        <div className="w-full lg:w-[80%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto md:h-full relative py-8 md:py-0">
+      {/* Content */}
+      <div className="w-full">
+        <div className="w-full lg:w-[80%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto relative py-8 md:py-12">
           {/* Heading */}
-          <div className="md:absolute md:top-8 md:left-1/2 md:-translate-x-1/2 w-full px-4 md:px-6">
+          <div className="w-full px-4 md:px-6">
             <h2 className="text-3xl text-[var(--brand-black)] font-bold text-center">
               We Handle the Details.
               <br />{" "}
@@ -83,7 +83,7 @@ const HowItWork = () => {
           </div>
 
           {/* Grid Cards */}
-          <div className="md:absolute md:top-60 md:left-1/2 md:-translate-x-1/2 w-full px-4 mt-8 md:mt-0 z-10 relative md:pb-0">
+          <div className="w-full px-4 mt-10 md:mt-16 z-10 relative pb-20">
             <div className="container mx-auto xl:max-w-[1200px] 2xl:max-w-[1200px]">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-20 gap-6 lg:gap-4">
                 {cardsData.map((card, index) => (
