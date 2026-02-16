@@ -5,7 +5,7 @@ import React from "react";
 
 export default function FishingHeroSection() {
   return (
-    <section className="relative w-full min-h-[1600px] sm:min-h-[1400px] md:min-h-[1000px] overflow-hidden">
+    <section className="relative w-full min-h-[1600px] sm:min-h-[950px] lg:min-h-[1000px] overflow-hidden">
       <Image
         src="/images/offers/fishing-bg.png"
         alt="Lake"
@@ -26,34 +26,34 @@ export default function FishingHeroSection() {
         />
       </div>
 
-      <div className="relative z-20 max-w-[1250px] mx-auto px-6 pt-[99px] md:pt-[119px] text-center text-white">
-        <div className="md:hidden pt-12 flex flex-col items-center">
+      <div className="relative z-20 max-w-[1150px] mx-auto px-6 pt-[99px] md:pt-[119px] text-center text-white">
+        <div className="lg:hidden pt-12 flex flex-col items-center">
           <h1 className="text-2xl sm:text-3xl text-[#000000] font-semibold leading-[1.3] px-2">
             Catch a Real-Life Monster in{" "}
             <span className="text-[#000000]">the </span>
             <span className="text-[#F5A623]">Best Spot on Earth.</span>
           </h1>
-          <p className="mt-3 text-xs font-light tracking-wide text-[#000000]">
+          <p className="mt-3 text-xs sm:text-sm font-light tracking-wide text-[#000000]">
             You aren&apos;t just going fishing you&apos;re going on a hunt for a
             prehistoric legend.
           </p>
 
-          <div className="flex flex-col items-center gap-10 mt-10 w-full px-2">
-            <div className="relative w-full max-w-[320px] pb-[240px]">
+          <div className="flex flex-col sm:flex-row sm:justify-center items-center sm:items-start gap-10 sm:gap-6 mt-10 w-full px-2">
+            <div className="relative w-full max-w-[320px] sm:max-w-none sm:w-1/2 pb-[160px]">
               <div className="relative z-10">
                 <Image
                   src="/images/offers/offer-image-2.png"
                   alt="Spoonbill"
-                  width={320}
-                  height={180}
-                  className="w-full h-[180px] object-cover rounded-xl border-2 border-[#F5A623]"
+                  width={380}
+                  height={220}
+                  className="w-full h-[180px] sm:h-[210px] object-cover rounded-xl border-2 border-[#F5A623]"
                 />
               </div>
-              <div className="absolute left-1/2 -translate-x-1/2 top-[144px] w-[260px] z-20">
+              <div className="absolute left-1/2 -translate-x-1/2 top-[116px] sm:top-[140px] w-[260px] sm:w-[88%] z-20 leading-[0]">
                 <Image
                   src="/images/offers/top-vector-border.png"
                   alt="border"
-                  width={260}
+                  width={300}
                   height={28}
                   className="w-full"
                 />
@@ -78,28 +78,28 @@ export default function FishingHeroSection() {
                 <Image
                   src="/images/offers/bottom-vector-border.png"
                   alt="border"
-                  width={260}
+                  width={300}
                   height={28}
                   className="w-full"
                 />
               </div>
             </div>
 
-            <div className="relative w-full max-w-[320px] pb-[240px]">
+            <div className="relative w-full max-w-[320px] sm:max-w-none sm:w-1/2 pb-[240px]">
               <div className="relative z-10">
                 <Image
                   src="/images/activities/pond-fishing.png"
                   alt="Grand Lake"
-                  width={320}
-                  height={180}
-                  className="w-full h-[180px] object-cover rounded-xl border-2 border-[#F5A623]"
+                  width={380}
+                  height={220}
+                  className="w-full h-[180px] sm:h-[210px] object-cover rounded-xl border-2 border-[#F5A623]"
                 />
               </div>
-              <div className="absolute left-1/2 -translate-x-1/2 top-[144px] w-[260px] z-20">
+              <div className="absolute left-1/2 -translate-x-1/2 top-[116px] sm:top-[140px] w-[260px] sm:w-[88%] z-20 leading-[0]">
                 <Image
                   src="/images/offers/top-vector-border.png"
                   alt="border"
-                  width={260}
+                  width={300}
                   height={28}
                   className="w-full"
                 />
@@ -123,7 +123,7 @@ export default function FishingHeroSection() {
                 <Image
                   src="/images/offers/bottom-vector-border.png"
                   alt="border"
-                  width={260}
+                  width={300}
                   height={28}
                   className="w-full"
                 />
@@ -132,7 +132,7 @@ export default function FishingHeroSection() {
           </div>
         </div>
 
-        <div className="hidden md:flex justify-between items-start mt-8">
+        <div className="hidden lg:flex justify-between items-start mt-8">
           <div className="relative w-[380px] pb-[280px] -mt-2">
             <div className="relative z-10">
               <Image
@@ -144,7 +144,7 @@ export default function FishingHeroSection() {
               />
             </div>
 
-            <div className="absolute left-1/2 -translate-x-1/2 top-[192px] w-[310px] z-20">
+            <div className="absolute left-1/2 -translate-x-1/2 top-[164px] w-[310px] z-20 leading-[0]">
               <Image
                 src="/images/offers/top-vector-border.png"
                 alt="border"
@@ -209,7 +209,7 @@ export default function FishingHeroSection() {
               />
             </div>
 
-            <div className="absolute left-1/2 -translate-x-1/2 top-[192px] w-[310px] z-20">
+            <div className="absolute left-1/2 -translate-x-1/2 top-[164px] w-[310px] z-20 leading-[0]">
               <Image
                 src="/images/offers/top-vector-border.png"
                 alt="border"
@@ -250,10 +250,10 @@ export default function FishingHeroSection() {
           </div>
         </div>
 
-        <div className="mt-10 md:mt-16 flex justify-center px-2 sm:px-4">
+        <div className="mt-10 sm:mt-14 lg:mt-16 flex justify-center px-2 sm:px-4">
           <div className="w-full max-w-[1000px] bg-[#F5F1E6] rounded-[18px] border border-[var(--brand-orange)] px-4 sm:px-6 md:px-10 py-4 md:py-5">
-            <div className="flex flex-col md:flex-row md:items-start gap-5 md:gap-8">
-              <div className="md:w-[42%] text-left">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-8">
+              <div className="sm:w-[42%] text-left">
                 <div className="flex items-center gap-3">
                   <Image
                     src="/images/megaphone.gif"
@@ -276,10 +276,10 @@ export default function FishingHeroSection() {
                 </p>
               </div>
 
-              <div className="md:hidden w-full h-[1px] bg-[#D8D2C6]"></div>
-              <div className="hidden md:block w-[1px] self-stretch bg-[#D8D2C6] shrink-0"></div>
+              <div className="sm:hidden w-full h-[1px] bg-[#D8D2C6]"></div>
+              <div className="hidden sm:block w-[1px] self-stretch bg-[#D8D2C6] shrink-0"></div>
 
-              <div className="md:w-[55%] text-left">
+              <div className="sm:w-[55%] text-left">
                 <div className="flex items-center gap-3">
                   <Image
                     src="/images/marker-lines.gif"
