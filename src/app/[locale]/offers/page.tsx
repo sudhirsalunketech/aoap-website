@@ -7,6 +7,8 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import styles from "./page.module.scss";
 import HandleAdventure from "@/components/offers/HandleAdventure";
+import FishingHeroSection from "@/components/ui/FishingHeroSection";
+import TestimonialSection from "./Testimonials/TestimonialSection";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -161,7 +163,8 @@ const Page = () => {
           </div>
         </div>
       </section>
-
+      <TestimonialSection />
+      <FishingHeroSection />
       <HandleAdventure />
     </>
   );
