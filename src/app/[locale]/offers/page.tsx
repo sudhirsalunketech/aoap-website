@@ -1,18 +1,16 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import { useMobile } from "@/hooks/useMobile";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import styles from "./page.module.scss";
+import BoatOfferSection from "@/components/offers/BoatOfferSection";
 import HandleAdventure from "@/components/offers/HandleAdventure";
-import FishingHeroSection from "@/components/ui/FishingHeroSection";
-import TestimonialSection from "./Testimonials/TestimonialSection";
-import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { useMobile } from "@/hooks/useMobile";
+import Image from "next/image";
+import React from "react";
+import styles from "./page.module.scss";
 import OffersFaq from "@/components/offers/OffersFaq";
 import ClockTiking from "@/components/offers/ClockTiking";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -167,9 +165,9 @@ const Page = () => {
           </div>
         </div>
       </section>
-      <TestimonialSection />
-      <FishingAudienceSection />
-      <FishingHeroSection />
+
+      <BoatOfferSection />
+
       <HandleAdventure />
       <OffersFaq />
       <ClockTiking />
