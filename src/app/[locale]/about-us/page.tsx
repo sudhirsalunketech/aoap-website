@@ -54,14 +54,14 @@ export default function AOAPHero() {
             </h1> */}
 
           <h1
-            className={`${syne.className} font-bold text-[96px] leading-[1] whitespace-nowrap ${styles.primaryText}`}
+            className={`${syne.className} font-bold text-[120px] leading-[0.9] whitespace-nowrap ${styles.primaryText}`}
           >
             This is <span>AO</span>
             <span className={styles.accentText}>A</span>
             <span>P</span>
           </h1>
 
-          <div className="relative mt-1 flex justify-center">
+          <div className="relative -mt-1 flex justify-center">
             <p className="text-3xl font-normal tracking-wide">
               Race Tracks, Endless Trails, And Tons of Fun
             </p>
@@ -71,7 +71,7 @@ export default function AOAPHero() {
         {/* Mobile Text */}
         <div className="absolute items-center justify-center z-[10] px-6 text-center sm:hidden top-1">
           <h1
-            className={`${syne.className} font-bold text-[#494745] leading-[0.9] text-[65px] min-[375px]:text-[65px] min-[390px]:text-[68px] min-[412px]:text-[76px]`}
+            className={`${syne.className} font-bold text-[#494745] leading-[1.05] text-[65px] min-[375px]:text-[65px] min-[390px]:text-[68px] min-[412px]:text-[76px]`}
           >
             <span>This is</span>
             <span className="whitespace-nowrap inline-block">
@@ -91,7 +91,7 @@ export default function AOAPHero() {
         {/* ======================= DESKTOP CARDS ======================= */}
         <div className="hidden sm:block">
           {/* ======================= DESKTOP SLATE CARD ======================= */}
-          <div className="absolute top-[18%] left-[8%] z-20 text-white shadow-2xl overflow-hidden">
+          <div className="absolute top-[20%] left-[8%] z-20 text-white shadow-2xl overflow-hidden">
             <div
               className="relative w-[300px] h-[310px] px-6 py-6"
               style={{

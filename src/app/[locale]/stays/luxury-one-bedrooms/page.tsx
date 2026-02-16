@@ -72,7 +72,7 @@ const luxuryOneBedroomData: StayDetailData = {
       text: "Private Bathroom",
     },
     {
-      icon: "/images/svg/bathtub.svg",
+      icon: "/images/svg/hot-tub.svg",
       text: "Private Shower",
     },
     {
@@ -88,7 +88,7 @@ const luxuryOneBedroomData: StayDetailData = {
       text: "TV",
     },
     {
-      icon: "/images/svg/bathtub.svg",
+      icon: "/images/svg/hot-tub.svg",
       text: "Hot Tub",
     },
   ],
