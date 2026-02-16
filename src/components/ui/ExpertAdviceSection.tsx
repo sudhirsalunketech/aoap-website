@@ -88,6 +88,7 @@ export default function ExpertAdviceSection() {
     if (!value) return value;
     return value.charAt(0).toUpperCase() + value.slice(1);
   };
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const {
     control,
@@ -149,8 +150,10 @@ export default function ExpertAdviceSection() {
     return createExpertAdviceRequest(payload)
       .then(() => {
         setSuccess(true);
+        setShowSuccessModal(true);
         reset();
       })
+
       .catch(() => {
         setApiError(true);
       });
@@ -453,19 +456,15 @@ export default function ExpertAdviceSection() {
                   <p
                     className={`text-sm font-normal italic transition-all duration-500 ${
                       contactError || apiError
-                        ? "rounded-lg px-4 py-1.5 text-sm font-medium not-italic bg-red-500/20 text-red-200 border border-red-400/30"
-                        : success
-                          ? "rounded-lg px-4 py-1.5 text-sm font-medium not-italic bg-green-500/20 text-green-100 border border-green-400/30"
-                          : "text-[#FFFFFF]"
+                        ? "rounded-lg px-4 py-1.5 text-sm font-medium not-italic bg-[var(--very-light-peach)] text-[var(--brand-black)] border border-[var(--surface-border-1)]"
+                        : "text-[#FFFFFF]"
                     }`}
                   >
                     {contactError
                       ? "⚠ Please enter either an Email address or a Phone number."
                       : apiError
                         ? "❌ Something went wrong. Please try again."
-                        : success
-                          ? "✓ Let’s make this trip unforgettable. We’ll be in touch soon."
-                          : "We will call you!"}
+                        : "We will call you!"}
                   </p>
                 </div>
               </div>
@@ -790,19 +789,15 @@ export default function ExpertAdviceSection() {
                   <p
                     className={`text-sm font-normal italic transition-all duration-500 ${
                       contactError || apiError
-                        ? "rounded-lg px-4 py-1.5 text-[11px] font-medium not-italic bg-red-500/20 text-red-200 border border-red-400/30"
-                        : success
-                          ? "rounded-lg px-4 py-1.5 text-[11px] font-medium not-italic bg-green-500/20 text-green-100 border border-green-400/30"
-                          : "text-[#FFFFFF]"
+                        ? "rounded-lg px-4 py-1.5 text-[11px] font-medium not-italic bg-[var(--very-light-peach)] text-[var(--brand-black)] border border-[var(--surface-border-1)]"
+                        : "text-[#FFFFFF]"
                     }`}
                   >
                     {contactError
                       ? "⚠ Please enter either an Email address or a Phone number."
                       : apiError
                         ? "❌ Something went wrong. Please try again."
-                        : success
-                          ? "✓ Let’s make this trip unforgettable. We’ll be in touch soon."
-                          : "We will call you!"}
+                        : "We will call you!"}
                   </p>
                 </div>
 
@@ -839,6 +834,44 @@ export default function ExpertAdviceSection() {
           />
         </Link>
       </div>
+
+      {showSuccessModal && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
+          <div className="relative bg-[#82614D] text-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center animate-fadeIn">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowSuccessModal(false)}
+              className="absolute top-3 right-3 text-white hover:text-[#F7931E] text-xl"
+            >
+              ✕
+            </button>
+
+            {/* Icon */}
+            <div className="flex justify-center mb-4">
+              <div className="bg-white text-[#82614D] rounded-full w-16 h-16 flex items-center justify-center text-3xl shadow-md">
+                ✓
+              </div>
+            </div>
+
+            {/* Heading */}
+            <h3 className="text-2xl font-semibold mb-3">Thank You!</h3>
+
+            {/* Message */}
+            <p className="text-sm opacity-90 mb-6 leading-relaxed">
+              Let’s make this trip unforgettable. Our team will reach out to you
+              shortly.
+            </p>
+
+            {/* CTA */}
+            <button
+              onClick={() => setShowSuccessModal(false)}
+              className="bg-[#F7931E] font-semibold px-6 py-2 rounded-lg transition"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
