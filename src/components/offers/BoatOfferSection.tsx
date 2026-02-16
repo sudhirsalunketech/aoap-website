@@ -10,7 +10,7 @@ const bulletItems = [
 
 export default function DontMissBoatSection() {
   return (
-    <section className="relative w-full overflow-x-clip overflow-y-visible bg-black">
+    <section className="relative w-full overflow-x-clip overflow-y-visible py-24">
       <div
         className="relative w-full overflow-x-clip overflow-y-visible"
         style={{ backgroundColor: "var(--brand-black)" }}

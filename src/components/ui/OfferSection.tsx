@@ -6,7 +6,7 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 
 export default function OfferSection() {
   return (
-    <section className="w-full bg-white py-14 md:py-20 px-4">
+    <section className="w-full bg-white py-14 md:py-10 px-4">
       <div className="max-w-[850px] mx-auto text-center">
         {/* ===== Stop Icon ===== */}
         <div className="flex flex-col items-center mb-5">

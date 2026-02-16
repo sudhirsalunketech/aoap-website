@@ -7,11 +7,13 @@ import BoatOfferSection from "@/components/offers/BoatOfferSection";
 import ClockTiking from "@/components/offers/ClockTiking";
 import HandleAdventure from "@/components/offers/HandleAdventure";
 import OffersFaq from "@/components/offers/OffersFaq";
+import OfferSection from "@/components/ui/OfferSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
+import TestimonialSection from "./Testimonials/TestimonialSection";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -166,12 +168,14 @@ const Page = () => {
           </div>
         </div>
       </section>
-
-      <BoatOfferSection />
-
+      <OfferSection />
+      <TestimonialSection />
       <HandleAdventure />
-      <OfferHighlights />
+      <div className="mb-20">
+        <OfferHighlights />
+      </div>
       <OffersFaq />
+      <BoatOfferSection />
       <ClockTiking />
       <ScenicFooterBlock />
     </>
