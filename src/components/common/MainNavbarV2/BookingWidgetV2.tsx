@@ -1,8 +1,15 @@
 "use client";
 
 import { Link, useRouter } from "@/i18n/navigation";
-import { format } from "date-fns";
-import { startTransition, useMemo, useRef, useCallback } from "react";
+import { format, parseISO } from "date-fns";
+import {
+  startTransition,
+  useEffect,
+  useMemo,
+  useRef,
+  useCallback,
+} from "react";
+import { useSearchParams } from "next/navigation";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import GuestSelector from "@/components/common/GuestSelector";
@@ -11,6 +18,7 @@ import BookingCalendar from "@/components/ui/BookingCalendar";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import {
+  resetBooking,
   selectAdults,
   selectChildren,
   selectDateRange,
@@ -30,14 +38,72 @@ type BookingWidgetV2Props = {
 
 /**
  * BookingWidgetV2 - Booking availability widget for MainNavbarV2
- * Uses Redux store so floating and sticky widgets stay in sync.
+ * Uses URL search params as the source of truth when present (e.g. on listings page),
+ * falling back to the Redux store otherwise (e.g. on homepage).
  */
 export default function BookingWidgetV2({
   compact = false,
 }: BookingWidgetV2Props) {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
   const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
+
+  // Read URL search params (present on listings page)
+  const urlCheckIn = searchParams.get("checkIn");
+  const urlCheckOut = searchParams.get("checkOut");
+  const urlAdults = searchParams.get("adults");
+  const urlChildren = searchParams.get("children");
+  const urlPets = searchParams.get("pets");
+
+  // Derive date range from URL params when available
+  const urlDateRange = useMemo(() => {
+    if (!urlCheckIn || !urlCheckOut) return undefined;
+    try {
+      return {
+        from: parseISO(urlCheckIn),
+        to: parseISO(urlCheckOut),
+      };
+    } catch {
+      return undefined;
+    }
+  }, [urlCheckIn, urlCheckOut]);
+
+  // Sync URL params → Redux on mount, or reset Redux when no URL params (e.g. homepage)
+  const hasSyncedRef = useRef(false);
+  useEffect(() => {
+    if (hasSyncedRef.current) return;
+    const hasUrlParams =
+      urlCheckIn || urlCheckOut || urlAdults || urlChildren || urlPets;
+
+    hasSyncedRef.current = true;
+
+    if (!hasUrlParams) {
+      dispatch(resetBooking());
+      return;
+    }
+
+    if (urlDateRange) {
+      dispatch(
+        setDateRange({
+          from: urlDateRange.from?.toISOString(),
+          to: urlDateRange.to?.toISOString(),
+        })
+      );
+    }
+    if (urlAdults !== null) dispatch(setAdults(parseInt(urlAdults, 10) || 0));
+    if (urlChildren !== null)
+      dispatch(setChildren(parseInt(urlChildren, 10) || 0));
+    if (urlPets !== null) dispatch(setPets(parseInt(urlPets, 10) || 0));
+  }, [
+    urlCheckIn,
+    urlCheckOut,
+    urlAdults,
+    urlChildren,
+    urlPets,
+    urlDateRange,
+    dispatch,
+  ]);
 
   // Get booking state from Redux and convert ISO strings back to Date objects
   const dateRangeFromStore = useAppSelector(selectDateRange);
@@ -51,6 +117,7 @@ export default function BookingWidgetV2({
     };
   }, [dateRangeFromStore]);
 
+  // Always read display values from Redux (URL params are synced to Redux on mount)
   const adults = useAppSelector(selectAdults);
   const children = useAppSelector(selectChildren);
   const pets = useAppSelector(selectPets);
@@ -91,10 +158,19 @@ export default function BookingWidgetV2({
     }
   };
 
+  // When URL dates exist, ignore the first onDateRangeChange callback from
+  // BookingCalendar (its mount effect always fires today/tomorrow before our
+  // sync effect can populate Redux with the URL dates).
+  const skipInitialDateCallbackRef = useRef(Boolean(urlCheckIn && urlCheckOut));
+
   // Handler functions that dispatch to Redux - convert Date objects to ISO strings
   const handleDateRangeChange = (
     range: { from?: Date; to?: Date } | undefined
   ) => {
+    if (skipInitialDateCallbackRef.current) {
+      skipInitialDateCallbackRef.current = false;
+      return;
+    }
     if (!range) {
       dispatch(setDateRange(undefined));
       return;
@@ -141,6 +217,8 @@ export default function BookingWidgetV2({
         isMobile={false}
         onDateRangeChange={handleDateRangeChange}
         getBarRect={getBarRect}
+        externalDateRange={dateRange}
+        initialDateRange={urlDateRange}
       />
 
       <div className={`h-12 w-px mx-4 ${styles.divider}`} />

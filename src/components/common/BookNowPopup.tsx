@@ -1,8 +1,14 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { Unit } from "@/lib/api/catalogs";
+import { PETS_MAX_COUNT } from "@/constants/configKeys";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -111,11 +117,10 @@ export default function BookNowPopup({
     value: number,
     setter: (value: number) => void,
     currentAdults: number,
-    currentChildren: number,
-    currentPets: number
+    currentChildren: number
   ) => {
-    const currentTotal = currentAdults + currentChildren + currentPets;
-    if (currentTotal < maxGuests) {
+    const guestTotal = currentAdults + currentChildren;
+    if (guestTotal < maxGuests) {
       setter(value + 1);
     }
   };
@@ -199,8 +204,8 @@ export default function BookNowPopup({
         </button>
         <div className="">
           {/* Header */}
-          <div className="flex items-center justify-center py-2.5">
-            <div className="flex flex-col items-center mt-12 sm:mt-0">
+          <div className="flex items-center justify-center pt-6">
+            <div className="flex flex-col items-center mt-10 mb-2 sm:mt-0">
               <h2 className={styles.bookNowTitle}>Book {title}</h2>
               <p className={styles.selectAccommodation}>Select Accommodation</p>
             </div>
@@ -241,8 +246,7 @@ export default function BookNowPopup({
                           adults,
                           setAdults,
                           adults,
-                          childrenCount,
-                          pets
+                          childrenCount
                         )
                       }
                       className="filter-counter-button"
@@ -283,8 +287,7 @@ export default function BookNowPopup({
                           childrenCount,
                           setChildrenCount,
                           adults,
-                          childrenCount,
-                          pets
+                          childrenCount
                         )
                       }
                       className="filter-counter-button"
@@ -318,15 +321,9 @@ export default function BookNowPopup({
                     <span className={styles.guestValue}>{pets}</span>
                     <button
                       type="button"
-                      onClick={() =>
-                        handleCounterChange(
-                          pets,
-                          setPets,
-                          adults,
-                          childrenCount,
-                          pets
-                        )
-                      }
+                      onClick={() => {
+                        if (pets < PETS_MAX_COUNT) setPets(pets + 1);
+                      }}
                       className="filter-counter-button"
                     >
                       <Image
@@ -387,7 +384,7 @@ export default function BookNowPopup({
         </div>
 
         {/* Footer Buttons */}
-        <div className="px-5 pb-4 pt-4 flex justify-between gap-3 border-t shadow-md">
+        <div className="px-5 pb-8 pt-4 flex justify-between gap-3 border-t shadow-md">
           <button
             type="button"
             onClick={handleCancel}
@@ -449,6 +446,7 @@ export default function BookNowPopup({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg [&>button]:hidden">
+        <DialogTitle className="sr-only">Book Now</DialogTitle>
         {popupContent}
       </DialogContent>
     </Dialog>

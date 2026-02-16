@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { Link } from "@/i18n/navigation";
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import { ProductPricing, Unit } from "@/lib/api/catalogs";
 import styles from "./styles/ListingCard.module.scss";
@@ -212,6 +213,22 @@ export default function ListingCard({
               isMobile ? "bottom-3 right-3 p-1.5" : "bottom-4 right-4 p-2"
             }`}
             aria-label="Share"
+            onClick={(e) => {
+              e.stopPropagation();
+              const shareUrl = `${window.location.origin}/en/cabin-details/${id}`;
+              const shareData = {
+                title,
+                text: `Check out ${title} at AOAP!`,
+                url: shareUrl,
+              };
+              if (navigator.share) {
+                navigator.share(shareData).catch(() => {});
+              } else {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                  alert("Link copied to clipboard!");
+                });
+              }
+            }}
           >
             <Image
               src="/icons/share.svg"
@@ -386,7 +403,7 @@ export default function ListingCard({
                   </p>
                 </>
               ) : (
-                <>
+                <div className="flex items-center gap-2">
                   {/* DESKTOP LAYOUT */}
                   <div>
                     <span className={styles.price}>
@@ -412,7 +429,7 @@ export default function ListingCard({
                     )}
                     For {nights} Nights - All Inclusive
                   </span>
-                </>
+                </div>
               )}
             </div>
 
@@ -435,24 +452,26 @@ export default function ListingCard({
 
             {/* Action Buttons */}
             <div className="flex gap-3">
-              <button
-                className={styles.viewDetailsButton}
-                style={
-                  isMobile
-                    ? { height: "2.25rem", paddingLeft: "14px" }
-                    : undefined
-                }
-              >
-                <span className="mr-2">View Details</span>
-                <Image
-                  src="/icons/orange-circle-arrow.svg"
-                  alt="Arrow in circle"
-                  width={isMobile ? 24 : 28}
-                  height={isMobile ? 24 : 28}
-                  className={isMobile ? "w-6 h-6" : "w-7 h-7"}
-                  unoptimized
-                />
-              </button>
+              <Link href={`/cabin-details/${id}`} target="_blank">
+                <button
+                  className={styles.viewDetailsButton}
+                  style={
+                    isMobile
+                      ? { height: "2.25rem", paddingLeft: "14px" }
+                      : undefined
+                  }
+                >
+                  <span className="mr-2">View Details</span>
+                  <Image
+                    src="/icons/orange-circle-arrow.svg"
+                    alt="Arrow in circle"
+                    width={isMobile ? 24 : 28}
+                    height={isMobile ? 24 : 28}
+                    className={isMobile ? "w-6 h-6" : "w-7 h-7"}
+                    unoptimized
+                  />
+                </button>
+              </Link>
               {isInCart ? (
                 <button
                   className={styles.bookNowButton}

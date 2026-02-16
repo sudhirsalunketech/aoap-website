@@ -9,7 +9,7 @@ import { useMobile } from "@/hooks/useMobile";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import CTAButton from "@/components/ui/CTAButton";
@@ -610,7 +610,9 @@ export default function MainNavbarV2({
           }`}
         >
           <div className={`shadow-2xl ${styles.floatingWidgetContainer}`}>
-            <BookingWidgetV2 compact={false} />
+            <Suspense>
+              <BookingWidgetV2 compact={false} />
+            </Suspense>
           </div>
         </div>
       )}
@@ -699,7 +701,9 @@ export default function MainNavbarV2({
               /* Sticky with booking widget (default) */
               <div className="flex items-center justify-center flex-1 gap-4">
                 <div className={styles.compactWidgetContainer}>
-                  <BookingWidgetV2 compact={true} />
+                  <Suspense>
+                    <BookingWidgetV2 compact={true} />
+                  </Suspense>
                 </div>
                 {/* Filters button - right next to the booking widget */}
                 {showFiltersButton && (

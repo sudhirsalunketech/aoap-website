@@ -109,6 +109,8 @@ interface BookingCalendarProps {
   onOpenMobilePopup?: () => void;
   /** External date range (e.g. set by MobileBookingPopup). When provided, syncs the internal display. */
   externalDateRange?: DateRange;
+  /** Initial date range to display. Only used on first render (useState initializer). Defaults to today/tomorrow. */
+  initialDateRange?: DateRange;
 }
 
 const BookingCalendar = ({
@@ -117,16 +119,16 @@ const BookingCalendar = ({
   getBarRect,
   onOpenMobilePopup,
   externalDateRange,
+  initialDateRange,
 }: BookingCalendarProps) => {
   const today = startOfToday();
   const tomorrow = addDays(today, 1);
 
   const [isOpen, setIsOpen] = useState(false);
   // Final committed date range (what's displayed)
-  const [dateRange, setDateRange] = useState<DateRange | undefined>({
-    from: today,
-    to: tomorrow,
-  });
+  const [dateRange, setDateRange] = useState<DateRange | undefined>(
+    initialDateRange ?? { from: today, to: tomorrow }
+  );
   // Temporary editing range (used only in calendar)
   const [editingRange, setEditingRange] = useState<DateRange | undefined>(
     undefined

@@ -1,6 +1,11 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { useMobile } from "@/hooks/useMobile";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -197,15 +202,15 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
 
         <div className="">
           {/* Header */}
-          <div className="relative flex items-center justify-center py-2.5 sm:m-0 mt-8 mb-4">
+          <div className="relative flex items-center justify-center pt-6 sm:m-0 mt-8 mb-4">
             <h2 className="filter-popup-title">Filters</h2>
           </div>
-          <hr className="popup-hr" />
-          <div className="space-y-4 min-h-[30vh] max-h-[60vh] overflow-y-auto px-6 pb-4 scrollbar-hide">
+          {/* <hr className="popup-hr" /> */}
+          <div className="space-y-4 min-h-[30vh] max-h-[60vh] overflow-y-auto px-6 pb-4 scrollbar-hide pt-4">
             {/* Type of Stay */}
-            <div className="sm:mt-0 mt-4">
+            <div className="sm:mt-0">
               <h3 className="filter-section-title my-4 ">Type of Stay</h3>
-              <div className="flex flex-wrap gap-3 mt-1.5">
+              <div className="flex flex-wrap gap-3 mt-2.5">
                 {STAY_TYPES.map((type) => {
                   const isSelected = stayTypes.includes(type);
                   return (
@@ -259,12 +264,13 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                       {children}
                     </div>
                   )}
-                  renderThumb={({ props }) => (
+                  renderThumb={({ props: { key, ...thumbProps } }) => (
                     <div
-                      {...props}
+                      key={key}
+                      {...thumbProps}
                       className="rounded-full bg-white border border-[#E2E2E2] focus:outline-none focus:ring-2 focus:ring-[#E48109] focus:ring-offset-2"
                       style={{
-                        ...props.style,
+                        ...thumbProps.style,
                         width: "1.875rem",
                         height: "1.875rem",
                         aspectRatio: "1/1",
@@ -440,10 +446,10 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   );
                 })}
               </div>
-              <hr className="popup-hr my-6" />
+              {/* <hr className="popup-hr my-6" /> */}
             </div>
 
-            <div>
+            {/* <div>
               <h3 className="filter-section-title-small">
                 Accessibility Features
               </h3>
@@ -470,13 +476,13 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   labelClassName="agreement-label"
                 />
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
 
         <hr className="popup-hr" />
         {/* Footer Buttons */}
-        <div className="px-5 pb-4 pt-3 flex justify-between gap-3 shadow-md">
+        <div className="px-5 pb-8 pt-3 flex justify-between gap-3 shadow-md">
           <button
             type="button"
             onClick={handleClearAll}
@@ -539,6 +545,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg [&>button]:hidden">
+        <DialogTitle className="sr-only">Filters</DialogTitle>
         {popupContent}
       </DialogContent>
     </Dialog>

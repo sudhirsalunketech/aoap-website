@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
@@ -136,51 +137,53 @@ const sections = [
 
 export default function Policies() {
   return (
-    <div className="w-full bg-white">
-      {/* ✅ HERO HEADER WITH RULES BG */}
-      <HeroHeaderV2
-        bgImage="/images/map/park-map.jpg"
-        vectorText="Rules & Policies"
-      />
+    <Suspense>
+      <div className="w-full bg-white">
+        {/* ✅ HERO HEADER WITH RULES BG */}
+        <HeroHeaderV2
+          bgImage="/images/map/park-map.jpg"
+          vectorText="Rules & Policies"
+        />
 
-      {/* ✅ CONTENT SECTION */}
-      <div className="max-w-[900px] mx-auto bg-white py-20 px-4">
-        {/* Main Heading */}
-        <h2 className="text-center text-4xl sm:text-4xl font-semibold text-[#000000] mb-16">
-          Guidelines for a Safe & Enjoyable Experience
-        </h2>
+        {/* ✅ CONTENT SECTION */}
+        <div className="max-w-[900px] mx-auto bg-white py-20 px-4">
+          {/* Main Heading */}
+          <h2 className="text-center text-4xl sm:text-4xl font-semibold text-[#000000] mb-16">
+            Guidelines for a Safe & Enjoyable Experience
+          </h2>
 
-        {sections.map((section, index) => (
-          <div key={index} className="mt-8 mb-16">
-            <div className="bg-[#FFF3E6] rounded-lg py-3 px-4 text-center text-[#F7931E] text-sm font-semibold shadow-sm mb-8">
-              {section.title}
+          {sections.map((section, index) => (
+            <div key={index} className="mt-8 mb-16">
+              <div className="bg-[#FFF3E6] rounded-lg py-3 px-4 text-center text-[#F7931E] text-sm font-semibold shadow-sm mb-8">
+                {section.title}
+              </div>
+
+              <div className="space-y-6 text-xs text-justify leading-[1.8] text-[#333333] px-2">
+                {section.blocks.map((block, i) => (
+                  <div key={i}>
+                    <p className="font-bold text-[#000000] text-[15px] mb-2">
+                      {block.heading}
+                    </p>
+                    <ul className="list-none space-y-1.5">
+                      {block.lines.map((line, j) => (
+                        <li
+                          key={j}
+                          className="relative pl-4 before:content-['•'] before:absolute before:left-0 before:top-0 before:text-[#333333] before:font-bold"
+                        >
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
+          ))}
+        </div>
 
-            <div className="space-y-6 text-xs text-justify leading-[1.8] text-[#333333] px-2">
-              {section.blocks.map((block, i) => (
-                <div key={i}>
-                  <p className="font-bold text-[#000000] text-[15px] mb-2">
-                    {block.heading}
-                  </p>
-                  <ul className="list-none space-y-1.5">
-                    {block.lines.map((line, j) => (
-                      <li
-                        key={j}
-                        className="relative pl-4 before:content-['•'] before:absolute before:left-0 before:top-0 before:text-[#333333] before:font-bold"
-                      >
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
+        {/* ✅ FOOTER */}
+        <ScenicFooterBlock />
       </div>
-
-      {/* ✅ FOOTER */}
-      <ScenicFooterBlock />
-    </div>
+    </Suspense>
   );
 }

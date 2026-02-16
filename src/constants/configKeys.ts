@@ -28,3 +28,5 @@ export const DEFAULT_CONFIG_VALUES: Record<ConfigKeyValue, boolean> = {
   [CONFIG_KEYS.SHOW_LOGIN_BUTTON]: false,
   [CONFIG_KEYS.ENABLE_BOOKING_ENGINE]: false,
 };
+
+export const PETS_MAX_COUNT = 5;

@@ -350,8 +350,8 @@ function ListingsPageContent() {
                 <p className="mb-0 text-search-results">
                   Search results for{" "}
                   <span>
-                    {adults + children + pets} guest
-                    {adults + children + pets !== 1 ? "s" : ""}, {nights}{" "}
+                    {adults + children} guest
+                    {adults + children !== 1 ? "s" : ""}, {nights}{" "}
                     {nights === 1 ? "Night" : "Nights"}
                   </span>
                 </p>
@@ -415,7 +415,7 @@ function ListingsPageContent() {
                   checkIn={checkIn}
                   checkOut={checkOut}
                   nights={nights}
-                  guestCount={adults + children + pets}
+                  guestCount={adults + children}
                   listings={listings.map((listing) => ({
                     id: listing.id,
                     title: listing.title,
@@ -448,7 +448,7 @@ function ListingsPageContent() {
           checkIn={checkIn}
           checkOut={checkOut}
           nights={nights}
-          guestCount={adults + children + pets}
+          guestCount={adults + children}
           listings={listings.map((listing) => ({
             id: listing.id,
             title: listing.title,

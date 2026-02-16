@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { Suspense, useState, useEffect } from "react";
 import Image from "next/image";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
@@ -68,7 +68,7 @@ const Page: React.FC = () => {
   }, [isMobileMenuOpen, isMobile]);
 
   return (
-    <>
+    <Suspense>
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
@@ -153,7 +153,7 @@ const Page: React.FC = () => {
       <div className="mt-40">
         <Footer />
       </div>
-    </>
+    </Suspense>
   );
 };
 

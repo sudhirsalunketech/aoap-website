@@ -1,12 +1,12 @@
 import HeroHeader from "@/components/common/HeroHeader";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import React from "react";
+import React, { Suspense } from "react";
 
 import ParkHours from "./ParkHours";
 const HoursOfOperation = () => {
   return (
-    <>
+    <Suspense>
       <main>
         {/* headder section */}
         <section>
@@ -27,7 +27,7 @@ const HoursOfOperation = () => {
           <ScenicFooterBlock />
         </section>
       </main>
-    </>
+    </Suspense>
   );
 };
 
