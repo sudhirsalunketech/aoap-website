@@ -62,7 +62,7 @@ export default function OfferSection() {
           {/* Card 2 */}
           <div className="flex items-start gap-4">
             {/* Icon outside card */}
-            <div className="flex items-center justify-center w-14 h-14 rounded-full bg-white shrink-0 shadow-sm">
+            <div className="flex items-center  justify-center w-14 h-14 rounded-full bg-white shrink-0 shadow-sm">
               <Image
                 src="/images/offers/increase-dollar.png"
                 alt="Dollar Increase Icon"
@@ -72,7 +72,7 @@ export default function OfferSection() {
               />
             </div>
             {/* Content Card */}
-            <div className="bg-[#FFEBD2] px-4 py-3 rounded-md text-left flex-1 flex flex-col justify-center">
+            <div className="bg-[#FFEBD2] px-4 py-5 rounded-md text-left flex-1 flex flex-col justify-center">
               <h3 className="text-lg font-semibold text-black mb-2">
                 The 10% Price Increase
               </h3>
@@ -85,7 +85,7 @@ export default function OfferSection() {
 
         {/* ===== Bottom Strip ===== */}
 
-        <div className="relative mx-auto max-w-5xl">
+        <div className="relative mt-15 mx-auto max-w-5xl">
           {/* ===== Top Border ===== */}
           <Image
             src="/images/offers/brown-top-border.png"
