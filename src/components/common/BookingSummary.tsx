@@ -382,9 +382,27 @@ export default function BookingSummary({
             </div>
           )}
 
+          {/* Reward Points - only on checkout (showActions=false) */}
+          {!showActions && totalPrice > 0 && (
+            <div className={styles.rewardPointsSection}>
+              <p className={styles.rewardPointsText}>
+                You will earn{" "}
+                <span className={styles.rewardPointsCrown}>👑</span>{" "}
+                <span className={styles.rewardPointsValue}>
+                  {(totalPrice * 0.1).toLocaleString("en-US", {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })}{" "}
+                  Reward points
+                </span>{" "}
+                on this booking.
+              </p>
+            </div>
+          )}
+
           {/* Financial Summary */}
           <div
-            className={`border-t border-gray-200 pt-4 mb-4 ${isMobileView ? "space-y-3" : "space-y-2"}`}
+            className={`${!showActions ? "border-t border-gray-200" : "border-t border-gray-200"} pt-4 mb-4 ${isMobileView ? "space-y-3" : "space-y-2"}`}
           >
             <div className="flex justify-between items-center">
               <span
@@ -410,7 +428,9 @@ export default function BookingSummary({
                 })}
               </span>
             </div>
-            <div className="flex justify-between items-center">
+            <div
+              className={`flex justify-between items-center ${!showActions ? "border-t border-gray-200 pt-3 mt-3" : ""}`}
+            >
               <span
                 className={
                   isMobileView
@@ -539,25 +559,24 @@ export default function BookingSummary({
               aria-label="Close"
             >
               <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
+                width="28"
+                height="28"
+                viewBox="0 0 28 28"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
+                <circle cx="14" cy="14" r="13" fill="#F1F1F1" />
                 <path
-                  d="M18 6L6 18"
-                  stroke="#000"
-                  strokeWidth="1.5"
+                  d="M18 10L10 18"
+                  stroke="#494745"
+                  strokeWidth="1.2"
                   strokeLinecap="round"
-                  strokeLinejoin="round"
                 />
                 <path
-                  d="M6 6L18 18"
-                  stroke="#000"
-                  strokeWidth="1.5"
+                  d="M10 10L18 18"
+                  stroke="#494745"
+                  strokeWidth="1.2"
                   strokeLinecap="round"
-                  strokeLinejoin="round"
                 />
               </svg>
             </button>

@@ -3,7 +3,6 @@
 
 import WhiteHeader from "@/components/common/WhiteHeader";
 import Footer from "@/components/common/checkout-footer/page";
-import Header from "@/components/common/checkout-header/page";
 import React, { Suspense, useEffect } from "react";
 import Amenities from "@/components/checkout/Amenities";
 import Policies from "@/components/checkout/checkout-components/Policies";
@@ -16,6 +15,7 @@ import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import {
   selectCartData,
   selectCartId,
+  selectCartItems,
   fetchCartItemsThunk,
 } from "@/store/features/cartSlice";
 import { getFromLocalStorage } from "@/lib/utils";
@@ -25,6 +25,8 @@ const CheckoutPageContent: React.FC = () => {
   const dispatch = useAppDispatch();
   const cartData = useAppSelector(selectCartData);
   const cartId = useAppSelector(selectCartId);
+  const cartItems = useAppSelector(selectCartItems);
+  const hasCartItems = cartItems.length > 0;
 
   // Hydrate cart from localStorage on mount if Redux doesn't have cart data
   useEffect(() => {
@@ -72,6 +74,16 @@ const CheckoutPageContent: React.FC = () => {
       <footer>
         <Footer />
       </footer>
+
+      {/* Mobile: Bottom spacer so footer isn't hidden behind sticky bar */}
+      {hasCartItems && <div className="block md:hidden h-28" />}
+
+      {/* Mobile: Sticky bottom BookingSummary (only when cart has items) */}
+      {hasCartItems && (
+        <div className="block md:hidden">
+          <BookingSummary showActions={false} isMobile />
+        </div>
+      )}
     </>
   );
 };

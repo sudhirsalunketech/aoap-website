@@ -222,7 +222,7 @@
 .mobileBottomBarTitle {
   color: #000;
   font-family: $font-syne;
-  font-size: 0.875rem;
+  font-size: 12px;
   font-weight: $font-weight-semibold;
   line-height: normal;
 }
@@ -239,7 +239,7 @@
   gap: 0.75rem;
   background: $white;
   padding: 1.5rem 1.8rem 0.8rem; // extra top padding for header overlap
-  border-radius: 1.25rem 1.25rem 0 0;
+  border-radius: 0; // no rounded corners – sits flush at the bottom
   z-index: 51;
   position: relative;
 }
@@ -253,7 +253,7 @@
 .mobileBottomBarTotalLabel {
   color: #000000;
   font-family: $font-poppins;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: $font-weight-semibold;
   line-height: normal;
 }
@@ -271,14 +271,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 0.5rem;
   background: $brand-orange;
   color: $white;
   border: none;
   border-radius: 2rem;
   padding: 0.625rem 0.625rem 0.625rem 1rem;
   font-family: $font-poppins;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: $font-weight-semibold;
   line-height: normal;
   cursor: pointer;
@@ -367,4 +367,28 @@
   flex-shrink: 0;
   width: 1.75rem;
   height: 1.75rem;
+}
+
+// ── Reward Points Section (visible on checkout page) ──
+.rewardPointsSection {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0;
+}
+
+.rewardPointsText {
+  color: $brand-black;
+  font-family: $font-poppins;
+  font-size: 12px;
+  font-weight: $font-weight-regular;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.rewardPointsCrown {
+  font-size: 1rem;
+}
+
+.rewardPointsValue {
+  font-weight: $font-weight-bold;
+  color: #000;
 }
