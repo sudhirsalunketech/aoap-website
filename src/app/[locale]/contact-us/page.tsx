@@ -92,6 +92,8 @@ const capitalizeFirstLetter = (value: string) => {
 };
 
 export default function ContactMidSection() {
+  const [showSuccessModal, setShowSuccessModal] = React.useState(false);
+
   const {
     register,
     handleSubmit,
@@ -117,6 +119,8 @@ export default function ContactMidSection() {
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     setSubmitStatus("idle");
+    reset();
+
     try {
       const payload = {
         firstName: data.firstName,
@@ -130,8 +134,8 @@ export default function ContactMidSection() {
 
       await submitContactForm(payload);
 
-      setSubmitStatus("success");
-      reset();
+      setShowSuccessModal(true);
+      setSubmitStatus("idle"); // prevent inline success text      reset();
       // Reset country on restore: setSelectedCountry(COUNTRIES[0]);
     } catch (error) {
       console.error("Contact form submission failed", error);
@@ -556,6 +560,58 @@ export default function ContactMidSection() {
       </section>
 
       <ScenicFooterBlock />
+      {showSuccessModal && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-sm px-4">
+          <div className="relative bg-white text-[var(--brand-black)] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] max-w-md w-full p-8 text-center animate-fadeIn">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowSuccessModal(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-[var(--brand-orange)] text-xl transition"
+            >
+              ✕
+            </button>
+
+            {/* Success Icon */}
+            <div className="flex justify-center mb-5">
+              <div className="bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)] rounded-full w-16 h-16 flex items-center justify-center shadow-md">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-8 h-8 text-black"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={3}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            {/* Heading */}
+            <h3 className="text-xl font-semibold mb-3">
+              Message Sent Successfully!
+            </h3>
+
+            {/* Message */}
+            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+              Thank you for reaching out to us. Our team will get back to you
+              shortly.
+            </p>
+
+            {/* CTA */}
+            <button
+              onClick={() => setShowSuccessModal(false)}
+              className="bg-[var(--brand-orange)] hover:bg-[var(--brand-orange-200)] !text-white font-medium px-6 py-2 rounded-lg transition"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }
