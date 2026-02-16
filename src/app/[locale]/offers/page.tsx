@@ -9,6 +9,10 @@ import styles from "./page.module.scss";
 import HandleAdventure from "@/components/offers/HandleAdventure";
 import FishingHeroSection from "@/components/ui/FishingHeroSection";
 import TestimonialSection from "./Testimonials/TestimonialSection";
+import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import OffersFaq from "@/components/offers/OffersFaq";
+import ClockTiking from "@/components/offers/ClockTiking";
 
 const Page = () => {
   const isMobile = useMobile();
@@ -164,8 +168,12 @@ const Page = () => {
         </div>
       </section>
       <TestimonialSection />
+      <FishingAudienceSection />
       <FishingHeroSection />
       <HandleAdventure />
+      <OffersFaq />
+      <ClockTiking />
+      <ScenicFooterBlock />
     </>
   );
 };
