@@ -8,7 +8,6 @@ type CardData = {
   icon: React.ReactNode | string; // Can be a React component or image path
   heading: string;
   instruction: string;
-  urgencyMessage: string;
 };
 
 // Helper function to render icon (handles both React components and image paths)
@@ -31,41 +30,42 @@ const renderIcon = (icon: React.ReactNode | string) => {
 const cardsData: CardData[] = [
   {
     step: 1,
-    icon: "/icons/base-camp.svg",
-    heading: "Secure Your Basecamp",
+    icon: "/icons/planning-call.svg",
+    heading: "The Planning Call",
     instruction:
-      'Click on our "book now" button and select your dates. Choose from our five unique cabin styles—from the high-energy Trackside Units to the romantic Pond Cabin.',
-    urgencyMessage:
-      "Book early, our 25 Elite Adventure Packages usually fill up 60 days in advance.",
+      "One of our pre-arrival reps will call you personally. We will help you build your perfect itinerary. We’ll look at our schedule together and lock in the exact day and time for your 4-hour fishing hunt.",
   },
   {
     step: 2,
-    icon: "/icons/thrills.svg", // Change this to a different icon component or image path
-    heading: "Curate Your Thrills", // Change this heading
+    icon: "/icons/free-ride.svg", // Change this to a different icon component or image path
+    heading: "The Free Ride", // Change this heading
     instruction:
-      "Once booked, your dedicated concierge will reach out to build your custom itinerary. Schedule your racing clinics, guided expeditions, and spa treatments before you even arrive.", // Change this paragraph
-    urgencyMessage:
-      "Ask about our Night Rides; they are the highest-rated experience at the park.", // Change this message
+      "You don’t have to worry about driving or directions. On the day of your trip, we will pick you up at the resort and transport you straight to the marina. After the 4-hour trip is done, we’ll be there to pick you up and take you back to your cabin.", // Change this paragraph
   },
   {
     step: 3,
-    icon: "/icons/unleash.svg", // Change this to a different icon component or image path
-    heading: "Arrive & Unleash", // Change this heading
+    icon: "/icons/foods-drinks.svg", // Change this to a different icon component or image path
+    heading: "Food & Drinks on the Boat", // Change this heading
     instruction:
-      "Check-in is seamless. From that moment on, your gear is prepped, your meals are curated, and the track is yours. No wallets, no stress—just pure adventure.", // Change this paragraph
-    urgencyMessage:
-      "Check-in starts at 3 PM, just in time for your first 3-course dinner.", // Change this message
+      "Since you are at an all-inclusive resort, your meals are already covered. We will provide snacks and drinks from our chef-prepared meal plan so you can stay energized while you fight the giants.", // Change this paragraph
+  },
+  {
+    step: 4,
+    icon: "/icons/hunt.svg", // Change this to a different icon component or image path
+    heading: "The Hunt Itself", // Change this heading
+    instruction:
+      "Your first 10 minutes are all about meeting your pro-guide and getting off the dock. Then, you spend over 4 hours on the water. We do several sessions of 'Scoping' and 'Trolling' to make sure everyone in your group gets a chance to feel the rush of the catch.", // Change this paragraph
   },
 ];
 
 const HowItWork = () => {
   return (
     <section className="relative w-full">
-      {/* Content - Normal flow on mobile, absolute on md+ */}
-      <div className="md:absolute md:inset-0 w-full md:h-full">
-        <div className="w-full lg:w-[80%] xl:w-[58%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto md:h-full relative py-8 md:py-0">
+      {/* Content */}
+      <div className="w-full">
+        <div className="w-full lg:w-[80%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto relative py-8 md:py-12">
           {/* Heading */}
-          <div className="md:absolute md:top-8 md:left-1/2 md:-translate-x-1/2 w-full px-4 md:px-6">
+          <div className="w-full px-4 md:px-6">
             <h2 className="text-3xl text-[var(--brand-black)] font-bold text-center">
               We Handle the Details.
               <br />{" "}
@@ -74,21 +74,32 @@ const HowItWork = () => {
                 You Handle the Adventure.
               </span>
             </h2>
+            <p className="text-sm text-center mt-2">
+              {" "}
+              We want your trip to be as smooth as the water at sunrise. From
+              the moment you book your 4-night stay, <br /> our team goes to
+              work for you.
+            </p>
           </div>
 
           {/* Grid Cards */}
-          <div className="md:absolute md:top-60 md:left-1/2 md:-translate-x-1/2 w-full px-4 mt-8 md:mt-0 z-10 relative pb-40 md:pb-0">
+          <div className="w-full px-4 mt-10 md:mt-16 z-10 relative pb-20">
             <div className="container mx-auto xl:max-w-[1200px] 2xl:max-w-[1200px]">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-y-20 gap-6 md:gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-20 gap-6 lg:gap-4">
                 {cardsData.map((card, index) => (
-                  <div
-                    key={index}
-                    className="flex flex-col relative md:sticky md:top-60"
-                  >
+                  <div key={index} className="flex flex-col relative">
                     {/* Step Number Icon - Positioned at left corner, fixed position */}
-                    <div className="absolute -top-13 left-0 z-20">
+                    <div className="absolute -top-12 lg:-top-13 left-0 z-20">
                       <Image
-                        src={`/images/invest-with-us-images/${card.step === 1 ? "one" : card.step === 2 ? "two" : "three"}-icon.png`}
+                        src={`/images/invest-with-us-images/${
+                          card.step === 1
+                            ? "one"
+                            : card.step === 2
+                              ? "two"
+                              : card.step === 3
+                                ? "three"
+                                : "four"
+                        }-icon.png`}
                         alt={`Step ${card.step}`}
                         width={45}
                         height={45}
@@ -97,24 +108,6 @@ const HowItWork = () => {
                     </div>
 
                     {/* Step Text - Centered at top of card, fixed position */}
-                    <div
-                      className="absolute z-20 whitespace-nowrap"
-                      style={{
-                        top: "-13px",
-                        left: "50%",
-                        transform: "translateX(-50%)",
-                      }}
-                    >
-                      <span
-                        className="text-2xl font-bold left-label"
-                        style={{
-                          color: COLORS.brandOrange200,
-                        }}
-                      >
-                        Step {card.step}
-                      </span>
-                    </div>
-
                     {/* Top Border - Fixed at top of card */}
                     <Image
                       src="/images/invest-with-us-images/top-grunge-border.png"
@@ -126,7 +119,7 @@ const HowItWork = () => {
 
                     {/* Card Content */}
                     <div
-                      className="flex-1 px-4 py-8"
+                      className="flex-1 px-4 pt-8"
                       style={{ backgroundColor: COLORS.lightOrange200 }}
                     >
                       {/* Icon */}
@@ -172,21 +165,6 @@ const HowItWork = () => {
                         </div>
                         <p className="text-xs flex-1">{card.instruction}</p>
                       </div>
-
-                      {/* Urgency Message */}
-                      <p
-                        className="text-xs italic"
-                        style={{
-                          color: COLORS.brandOrange200,
-                          fontWeight: 900,
-                          fontFamily: "Poppins, sans-serif",
-                          WebkitTextStroke: "0.3px",
-                          textShadow: "0.1px 0.1px 0px rgba(0,0,0,0.1)",
-                          letterSpacing: "0.02em",
-                        }}
-                      >
-                        {card.urgencyMessage}
-                      </p>
                     </div>
 
                     {/* Bottom Border */}
