@@ -1,6 +1,5 @@
 "use client";
 import BackButton from "@/components/common/BackButton";
-import HeaderBookingSection from "@/components/common/HeaderBookingSection";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import AboutCabin from "../aboutThisCabins/page";
@@ -13,6 +12,7 @@ import MapComponent from "../MapComponent";
 import ReviewsComponent from "../ReviewsComponent";
 import StickyCTA from "../StickyCTA";
 import { use } from "react";
+import MainNavbarV2 from "@/components/common/MainNavbarV2/MainNavbarV2";
 
 type CabinDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -24,51 +24,57 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
   return (
     <>
       {/* Header - Responsive with mobile drawer */}
-      <HeaderBookingSection />
+      <MainNavbarV2
+        stickyShowsNavLinks={false}
+        stickyByDefault={true}
+        showFiltersButton={true}
+        hideCtaAndAuth={true}
+        // hideBookingWidget={true}
+      />
 
       {/* Main Content */}
       <main className={`${styles.mainLayoutBackground} p-2 md:p-4`}>
-        {/* 
-          Responsive layout:
-          - Mobile (<768px): Single column, full width
-          - Desktop (>=1024px): 2-column grid (Main content 2/3 | Sidebar/Map 1/3)
-        */}
         <section className="mx-2 mx-auto md:max-w-7xl">
-          {/* Back Button */}
-          <div className="mb-2 md:mb-4">
+          {/* Back Button - Desktop only (mobile back is overlaid on carousel) */}
+          <div className="hidden md:block mb-4">
             <BackButton />
           </div>
 
           {/* Hero Gallery - Full width on all screens */}
-          <CabinGallery />
+          <CabinGallery
+            mobileMetaSlot={<CabinMeta />}
+            mobileGuestFavSlot={<GuestFavouriteCard />}
+          />
 
-          {/* Cabin Meta - Full width */}
-          <CabinMeta />
+          {/* Two-column layout: Main content + Booking Sidebar */}
+          <div className="lg:grid lg:grid-cols-[1fr_380px] lg:gap-8">
+            {/* Left Column - Main Content */}
+            <div className="w-full min-w-0">
+              {/* Cabin Meta - Desktop only (mobile shown inside CabinGallery) */}
+              <div className="hidden md:block">
+                <CabinMeta />
+              </div>
 
-          {/* Guest Favourite Card - Full width */}
-          <GuestFavouriteCard />
+              {/* Guest Favourite Card - Desktop only (mobile shown inside CabinGallery white card) */}
+              <div className="hidden md:block">
+                <GuestFavouriteCard />
+              </div>
 
-          {/* 
-            CSS Grid Layout:
-            - Mobile: display: block (single column)
-            - Desktop (lg+): grid with 2fr 1fr columns
-          */}
-          <div className="lg:grid lg:grid-cols-[2fr_1fr] lg:gap-8">
-            {/* Main Content Column */}
-            <div className="w-full">
-              {/* Navigation Tabs - Sticky, horizontally scrollable on mobile */}
+              {/* Navigation Tabs */}
               <CabinSections />
 
               {/* Highlights and All Inclusive Section */}
               <AmenitiesSection />
 
-              {/* About This Cabin Section - With clamped text on mobile */}
+              {/* About This Cabin Section */}
               <AboutCabin />
 
-              {/* Reviews - Stacked vertically on mobile */}
+              {/* Amenities in this Cabin */}
+
+              {/* Reviews */}
               <ReviewsComponent />
 
-              {/* Map - Full width on mobile, in sidebar on desktop */}
+              {/* Map */}
               <div>
                 <MapComponent />
               </div>
@@ -77,7 +83,10 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
         </section>
       </main>
 
-      {/* Footer - Not modified as per requirements */}
+      {/* Sticky CTA for mobile */}
+      {/* <StickyCTA /> */}
+
+      {/* Footer */}
       <footer>
         <ScenicFooterBlock />
       </footer>

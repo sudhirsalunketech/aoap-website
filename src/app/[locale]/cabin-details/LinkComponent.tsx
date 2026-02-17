@@ -94,12 +94,12 @@ const LinkComponent = () => {
     <nav
       ref={navRef}
       className={`
-        sticky top-[70px] md:top-0 z-40 mt-4 md:mt-8 
+        sticky top-[70px] md:top-[94px] z-40 mt-4 md:mt-4
         ${styles.TextLabel}
-        flex overflow-x-auto
+        overflow-x-auto
         px-2 md:px-4 py-3 md:py-4
         -mx-4 md:mx-0
-        border-b border-gray-100 md:border-none
+        border-b border-gray-100 md:border-b md:border-gray-200
       `}
       style={{
         scrollbarWidth: "none",
@@ -109,6 +109,11 @@ const LinkComponent = () => {
       <style jsx>{`
         nav::-webkit-scrollbar {
           display: none;
+        }
+        @media (max-width: 767px) {
+          nav {
+            display: none !important;
+          }
         }
       `}</style>
       {links.map((link) => (
@@ -120,7 +125,7 @@ const LinkComponent = () => {
             ${styles.navItem} 
             ${activeId === link.id ? styles.active : ""}
             flex-shrink-0
-            text-sm md:text-base
+            text-xs md:text-sm
             px-3 md:px-4
           `}
         >

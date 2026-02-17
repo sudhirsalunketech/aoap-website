@@ -18,7 +18,7 @@ const AmenitiesSection = () => {
   return (
     <section className="space-y-8 md:space-y-16 mt-6 md:mt-8">
       {/* Highlights - 2 column grid on mobile */}
-      <div className="bg-white rounded-lg shadow-sm p-3 md:p-4">
+      <div className="bg-white rounded-2xl md:rounded-lg shadow-sm p-4 md:p-4">
         <h2
           className="text-xl md:text-2xl font-semibold pb-4 md:pb-8"
           id="highlights"
@@ -26,17 +26,20 @@ const AmenitiesSection = () => {
           Highlights
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-1 gap-4 md:gap-0 md:space-y-8">
-          {Highlights.map(({ code, Icon, label, description }) => (
-            <div
-              key={code}
-              className="flex flex-col md:flex-row gap-2 md:gap-5"
-            >
-              <Icon className="h-5 w-5 text-neutral-800 flex-shrink-0" />
+        <div className="grid grid-cols-1 gap-4 md:gap-0 md:space-y-8 md:ml-2">
+          {Highlights.map(({ code, iconSrc, label, description }) => (
+            <div key={code} className="flex flex-row gap-3 md:gap-5">
+              <Image
+                src={iconSrc}
+                alt={label}
+                width={20}
+                height={20}
+                className="h-5 w-5 flex-shrink-0 mt-0.5"
+              />
               <div>
-                <p className="font-medium text-xs md:text-sm">{label}</p>
+                <p className="font-medium text-sm md:text-sm">{label}</p>
                 {description && (
-                  <p className="text-neutral-600 text-xs md:text-base hidden md:block">
+                  <p className="text-neutral-600 text-xs md:text-base">
                     {description}
                   </p>
                 )}
@@ -47,20 +50,20 @@ const AmenitiesSection = () => {
       </div>
 
       {/* All Inclusive - 2 column grid on mobile */}
-      <div className="flex flex-col gap-4 bg-white shadow-sm p-3 md:p-4">
+      <div className="flex flex-col gap-4 bg-white rounded-2xl md:rounded-none shadow-sm p-4 md:p-4">
         <h2
-          className="text-xl md:text-2xl font-semibold mb-2 md:mb-4"
+          className="text-xl md:text-2xl font-semibold md:mb-4"
           id="all-inclusive"
         >
           All Inclusive
         </h2>
-        <div className="flex items-center justify-center mt-2 md:mt-4">
+        <div className="flex items-center justify-center md:mt-4">
           {/* Center badge */}
           <div
             className={`"relative flex gap-3 items-center justify-center pb-6 md:pb-10" ${styles.inclusiveBg}`}
           >
             {/* Center pill */}
-            <div className="absolute -bottom-[2px] z-10 flex items-center gap-1 md:gap-2 px-2 md:px-4 py-1 bg-[#FFF5EA] rounded-full text-xs md:text-sm font-medium text-[#8B5E34]">
+            <div className="absolute -bottom-[2px] z-10 flex items-center gap-1 md:gap-2 px-2 md:px-4 py-1 bg-[#FFF5EA] rounded-full text-sm md:text-sm font-medium text-[#8B5E34]">
               <Image
                 src="/images/cabin-images/inclusive-star.svg"
                 alt="star"
@@ -82,11 +85,17 @@ const AmenitiesSection = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-4 md:gap-x-16 gap-y-4 md:gap-y-8 mt-2 md:mt-4">
-          {allInclusive.map(({ code, Icon, label }) => (
-            <div key={code} className="flex gap-2 md:gap-5 items-start">
-              <Icon className="h-4 w-4 md:h-5 md:w-5 text-neutral-800 flex-shrink-0 mt-0.5" />
-              <p className="font-medium text-xs md:text-sm">{label}</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 md:gap-x-16 gap-y-3 md:gap-y-8 mt-2 md:mt-4">
+          {allInclusive.map(({ code, iconSrc, label }) => (
+            <div key={code} className="flex gap-3 md:gap-5 items-start">
+              <Image
+                src={iconSrc}
+                alt={label}
+                width={20}
+                height={20}
+                className="h-5 w-5 md:h-5 md:w-5 flex-shrink-0 mt-0.5"
+              />
+              <p className="font-medium text-sm md:text-sm">{label}</p>
             </div>
           ))}
         </div>

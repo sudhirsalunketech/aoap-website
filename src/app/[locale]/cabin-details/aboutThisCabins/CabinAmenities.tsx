@@ -1,5 +1,6 @@
 import { AMENITY_ICON_MAP, AmenityCode } from "@/config/amenityIconMap";
 import styles from "@/styles/scss/cabindetails.module.scss";
+import Image from "next/image";
 import { cabinDetailsData } from "../../../../data/cabinDetailsData/cabinDetailsData";
 
 const AmenitiesSection = () => {
@@ -11,23 +12,29 @@ const AmenitiesSection = () => {
       if (!item) return null;
 
       return (
-        <div key={code} className="flex items-center gap-2 md:gap-3">
-          <item.Icon className="h-4 w-4 md:h-5 md:w-5 text-amber-600 flex-shrink-0" />
-          <span className="text-xs md:text-sm">{item.label}</span>
+        <div key={code} className="flex items-center gap-3 md:gap-3">
+          <Image
+            src={item.iconSrc}
+            alt={item.label}
+            width={24}
+            height={24}
+            className="h-6 w-6 md:h-5 md:w-5 flex-shrink-0"
+          />
+          <span className="text-sm md:text-sm font-medium">{item.label}</span>
         </div>
       );
     });
 
   return (
     <section
-      className="mt-6 md:mt-12 space-y-4 md:space-y-6 bg-white shadow-sm p-3 md:p-4"
+      className="mt-6 md:mt-12 space-y-4 md:space-y-6 bg-white rounded-2xl md:rounded-none shadow-sm p-4 md:p-4"
       id="amenities"
     >
-      <h2 className={`${styles.sectionLabel} !text-lg md:!text-2xl`}>
+      <h2 className={`${styles.sectionLabel} !text-xl md:!text-2xl`}>
         Amenities in this Cabin
       </h2>
 
-      <p className="text-xs md:text-sm text-neutral-600 max-w-3xl">
+      <p className="md:mt-0 mt-4 text-sm md:text-sm text-neutral-600 max-w-3xl">
         {description}
       </p>
 
@@ -40,7 +47,7 @@ const AmenitiesSection = () => {
           <h3 className={`${styles.amenitiesHeading} !text-base md:!text-lg`}>
             Essentials
           </h3>
-          <div className="grid grid-cols-2 mt-2 md:mt-3 gap-y-3 md:gap-y-4 gap-x-4 md:gap-x-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 mt-3 md:mt-3 gap-y-5 md:gap-y-4 gap-x-4 md:gap-x-8">
             {renderAmenities(essentials)}
           </div>
         </div>
@@ -49,7 +56,7 @@ const AmenitiesSection = () => {
           <h3 className={`${styles.amenitiesHeading} !text-base md:!text-lg`}>
             Specials
           </h3>
-          <div className="grid grid-cols-2 mt-2 md:mt-3 gap-y-3 md:gap-y-4 gap-x-4 md:gap-x-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 mt-3 md:mt-3 gap-y-5 md:gap-y-4 gap-x-4 md:gap-x-8">
             {renderAmenities(specials)}
           </div>
         </div>

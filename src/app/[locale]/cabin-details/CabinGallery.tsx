@@ -3,15 +3,25 @@ import CabinImageGallery from "@/components/common/cabinDetails/CabinImageGaller
 import MediaCarousel, { Media } from "@/components/common/MediaCarousel";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import Image from "next/image";
-import { useState } from "react";
+import React, { useState } from "react";
 import heartIcon from "../../../../public/images/svg/heart-icon.svg";
 import shareIcon from "../../../../public/images/svg/share-icon.svg";
 import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
 import HeroCarousel from "./HeroCarousel";
+import { useRouter } from "next/navigation";
 
-const CabinGallery = () => {
+type CabinGalleryProps = {
+  mobileMetaSlot?: React.ReactNode;
+  mobileGuestFavSlot?: React.ReactNode;
+};
+
+const CabinGallery = ({
+  mobileMetaSlot,
+  mobileGuestFavSlot,
+}: CabinGalleryProps) => {
   const [openModal, setOpenModal] = useState(false);
   const [initialIndex, setInitialIndex] = useState<number>(0);
+  const router = useRouter();
 
   const OpenModalfn = (index: number) => {
     setInitialIndex(index);
@@ -25,14 +35,12 @@ const CabinGallery = () => {
 
   const CarouselMedia: Media[] = [
     {
-      // Fix for the main image
       src: cabinDetailsData.images.main.src,
       type: "image",
       alt: "Main view",
     },
     ...cabinDetailsData.images.gallery.map(
       (img): Media => ({
-        // Fix for gallery images (img is StaticImageData, needs .src)
         src: img.src,
         type: "image",
         alt: "Gallery photo",
@@ -42,43 +50,92 @@ const CabinGallery = () => {
 
   return (
     <section id="photos">
-      {/* Title and Actions */}
-      <div className="flex items-center justify-between w-full px-2 md:pl-2 md:pr-6 mb-2 md:mb-0">
-        {/* Left: Title */}
-        <div
-          className={`${styles.cabinLabel} !text-xl md:!text-[30px] !ml-0 md:!ml-[11px]`}
-        >
+      {/* Desktop: Title and Actions */}
+      <div className="hidden md:flex items-center justify-between w-full md:pl-2 md:pr-6 md:mb-0">
+        <div className={`${styles.cabinLabel} !text-[30px] !ml-[11px]`}>
           {cabinDetailsData.title}
         </div>
-
-        {/* Right: Actions */}
-        <div className="flex items-center gap-2 md:gap-4">
+        <div className="flex items-center gap-4">
           <button className="flex items-center gap-1 text-sm cursor-pointer">
             <Image src={heartIcon} alt="save" width={14} height={14} />
-            <span
-              className={`${styles.TextLabel} !text-xs md:!text-sm hidden sm:inline`}
-            >
-              save
-            </span>
+            <span className={`${styles.TextLabel} !text-sm`}>save</span>
           </button>
-
           <button className="flex items-center gap-1 text-sm cursor-pointer">
             <Image src={shareIcon} alt="share" width={14} height={14} />
-            <span
-              className={`${styles.TextLabel} !text-xs md:!text-sm hidden sm:inline`}
-            >
-              share
-            </span>
+            <span className={`${styles.TextLabel} !text-sm`}>share</span>
           </button>
         </div>
       </div>
 
-      {/* Mobile: Horizontal Scroll Snap Carousel (<768px) */}
-      <div className="block md:hidden">
+      {/* Mobile: Full-bleed carousel with overlay buttons */}
+      <div className="block md:hidden -mx-4">
         <HeroCarousel
           media={allImages}
           onImageClick={(index) => OpenModalfn(index)}
+          overlayContent={
+            <div className="flex items-center justify-between">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  router.back();
+                }}
+                className="flex items-center gap-1.5 text-white text-sm font-medium drop-shadow-md"
+              >
+                <svg
+                  width="8"
+                  height="14"
+                  viewBox="0 0 8 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7 1L1 7L7 13"
+                    stroke="white"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>Back</span>
+              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-8 h-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm"
+                >
+                  <Image
+                    src={heartIcon}
+                    alt="save"
+                    width={16}
+                    height={16}
+                    className="brightness-0 invert"
+                  />
+                </button>
+                <button
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-8 h-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm"
+                >
+                  <Image
+                    src={shareIcon}
+                    alt="share"
+                    width={16}
+                    height={16}
+                    className="brightness-0 invert"
+                  />
+                </button>
+              </div>
+            </div>
+          }
         />
+
+        {/* White card area with rounded top corners overlapping the carousel */}
+        <div className="relative -mt-5 bg-white rounded-t-3xl pt-6 pb-4 px-4">
+          <h1 className="text-center font-[Syne] font-semibold text-[22px] text-black mb-2">
+            {cabinDetailsData.title}
+          </h1>
+          {mobileMetaSlot}
+          {mobileGuestFavSlot}
+        </div>
       </div>
 
       {/* Desktop: 5-Image Grid (>=768px) */}

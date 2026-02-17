@@ -26,9 +26,9 @@ const CabinDescription = () => {
 
   return (
     <>
-      <section className="mt-3 space-y-4 md:space-y-6 bg-white shadow-sm p-4 md:p-6">
+      <section className="mt-3 space-y-4 md:space-y-6 bg-white rounded-2xl md:rounded-none shadow-sm p-4 md:p-6">
         <div>
-          <h1 className={`${styles.sectionLabel} !text-lg md:!text-2xl`}>
+          <h1 className={`${styles.sectionLabel} !text-xl md:!text-2xl`}>
             About this cabin
           </h1>
 
@@ -36,7 +36,7 @@ const CabinDescription = () => {
           <div className="md:hidden">
             <p
               className={`
-                text-sm text-gray-700 leading-relaxed
+                text-sm text-gray-700 leading-relaxed mt-4
                 ${!isExpanded ? "line-clamp-3" : ""}
               `}
             >
@@ -44,9 +44,9 @@ const CabinDescription = () => {
             </p>
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="hidden mt-2 text-sm font-medium text-gray-900 underline underline-offset-2 hover:text-gray-700 transition-colors"
+              className="mt-3 px-5 py-2 text-sm font-medium text-gray-900 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors"
             >
-              {isExpanded ? "Show less" : "Read more"}
+              {isExpanded ? "Show Less" : "Read More"}
             </button>
           </div>
 
@@ -110,7 +110,7 @@ const CabinDescription = () => {
               {CabinData.sleeping_arrangements.map((room) => (
                 <div
                   key={room.id}
-                  className="min-w-[240px] md:min-w-[300px] snap-start flex-shrink-0"
+                  className="w-[240px] md:min-w-[300px] snap-start flex-shrink-0"
                 >
                   {/* 1. Image Container */}
                   <div className="relative rounded-xl overflow-hidden shadow-sm">
