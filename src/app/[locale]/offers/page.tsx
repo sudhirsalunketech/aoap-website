@@ -120,11 +120,32 @@ const Page = () => {
           isMobile ? `${styles.mobileHeight} -mt-19` : "h-screen -mt-[180px]"
         } relative w-full overflow-hidden`}
       >
-        {/* Background Image */}
-        <div
-          className={`${styles.backgroundImage} absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat pointer-events-none z-0`}
-          aria-hidden="true"
-        />
+        {/* Background Video (matches AoapHomepageV2 behavior) */}
+        {!isMobile && (
+          <video
+            className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+            src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
+        )}
+        {isMobile && (
+          <video
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
+            style={{ height: "100%", minHeight: "100%" }}
+            src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
+        )}
 
         {/* Hero Content */}
         <div
@@ -217,19 +238,12 @@ const Page = () => {
               className={`${styles.specialOfferContainer} relative rounded-lg p-6 max-w-sm overflow-visible`}
             >
               <Image
-                src="/images/marker-lines-offer.gif"
-                alt=""
+                src="/images/marker-lines-2.gif"
+                alt="Marker"
                 width={60}
                 height={60}
-                className={
-                  "absolute rotate-[120deg] -top-1 right-1 " +
-                  "w-[38px] h-[38px] " +
-                  "md:-top-2 md:right-3 md:w-[50px] md:h-[50px] " +
-                  "lg:w-[60px] lg:h-[60px] " +
-                  "object-contain pointer-events-none z-10"
-                }
+                className="absolute left-[calc(50%+90px)] top-[-10px] w-[60px] h-[60px] z-20"
                 unoptimized
-                aria-hidden="true"
               />
               <div className="flex flex-col">
                 <span className="text-xl text-center font-bold text-white">
@@ -277,13 +291,12 @@ const Page = () => {
               <span className="text-lg text-center font-bold text-white relative inline-block">
                 Why This Offer is Special
                 <Image
-                  src="/images/marker-lines-offer.gif"
-                  alt=""
-                  width={30}
-                  height={30}
-                  className="absolute rotate-[120deg] -top-2 -right-5 w-[28px] h-[28px] object-contain pointer-events-none"
+                  src="/images/marker-lines-2.gif"
+                  alt="Marker"
+                  width={60}
+                  height={60}
+                  className="absolute left-[calc(50%+80px)] top-[-30px] w-[60px] h-[60px] z-20"
                   unoptimized
-                  aria-hidden="true"
                 />
               </span>
               <div className="flex items-center gap-2 mt-3">
