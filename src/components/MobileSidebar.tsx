@@ -49,7 +49,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     },
     {
       title: "Family Cabins",
-      image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
+      image: "/images/stays/family-cabin-1.jpg",
       href: "/en/stays/family-cabins",
     },
     {

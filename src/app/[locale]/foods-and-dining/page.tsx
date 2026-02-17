@@ -256,7 +256,7 @@ const FoodSection = () => {
                   </div>
 
                   <ul className={`${styles.decimalList}`}>
-                    <li> Breakfast: 8 AM &ndash; 10 AM </li>
+                    <li> Breakfast: 7 AM &ndash; 10 AM </li>
                     <li> Lunch: Grab and Go starting at 10 am </li>
                     <li> Dinner: 6 PM &ndash; 9 PM </li>
                   </ul>
