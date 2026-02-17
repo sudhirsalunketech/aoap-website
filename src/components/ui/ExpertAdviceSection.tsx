@@ -42,7 +42,7 @@ const HELP_CARDS = [
     title: "Looking for partnerships with AOAP?",
     linkText: "Connect with us",
     icon: "/icons/get-in-touch.svg",
-    href: "/invest-with-us",
+    href: "/contact-us",
   },
   {
     title: "Work with us - Careers at AOAP",
