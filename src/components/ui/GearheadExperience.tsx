@@ -1,7 +1,7 @@
 "use client";
 import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import Image from "next/image";
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import styles from "./styles/GearheadExperience.module.scss";
 import { useRouter } from "next/navigation";
 import { useMobile } from "@/hooks/useMobile";
@@ -273,15 +273,24 @@ export default function GearheadExperience() {
 
   const onTouchMove = (e: React.TouchEvent) => {
     if (!touchStart) return;
-    setTouchEnd({
-      x: e.targetTouches[0].clientX,
-      y: e.targetTouches[0].clientY,
-    });
-    // Prevent scrolling if horizontal swipe
-    const distanceX = Math.abs(touchStart.x - e.targetTouches[0].clientX);
-    const distanceY = Math.abs(touchStart.y - e.targetTouches[0].clientY);
-    if (distanceX > distanceY) {
-      e.preventDefault();
+    const currentX = e.targetTouches[0].clientX;
+    const currentY = e.targetTouches[0].clientY;
+    const distanceX = Math.abs(touchStart.x - currentX);
+    const distanceY = Math.abs(touchStart.y - currentY);
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    // Only set touchEnd if movement is significant (at least 10px) to avoid accidental taps
+    if (totalDistance >= 10) {
+      setTouchEnd({
+        x: currentX,
+        y: currentY,
+      });
+      // Prevent scrolling if horizontal swipe
+      if (distanceX > distanceY) {
+        e.preventDefault();
+      }
     }
   };
 
@@ -308,7 +317,7 @@ export default function GearheadExperience() {
       return;
     }
 
-    // If no touchEnd, it was just a tap (not a swipe) - ignore taps, only handle swipes
+    // If no touchEnd, it was just a tap (not a swipe) - do nothing
     if (!touchEnd) {
       setTouchStart(null);
       setTouchEnd(null);
@@ -321,6 +330,21 @@ export default function GearheadExperience() {
 
     const distanceX = touchStart.x - touchEnd.x;
     const distanceY = touchStart.y - touchEnd.y;
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    // Only proceed if total movement is significant (at least minSwipeDistance)
+    if (totalDistance < minSwipeDistance) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      setIsPaused((prev) => ({
+        ...prev,
+        [featureIndex]: false,
+      }));
+      return;
+    }
+
     const isLeftSwipe = distanceX > minSwipeDistance;
     const isRightSwipe = distanceX < -minSwipeDistance;
     const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
@@ -351,7 +375,6 @@ export default function GearheadExperience() {
   );
   const draggingFeatureRef = useRef<number | null>(null);
   const mouseStartRef = useRef<{ x: number; y: number } | null>(null);
-  const hasDraggedRef = useRef<boolean>(false);
 
   const onMouseDown = (e: React.MouseEvent) => {
     if (selectedIndex === null) return;
@@ -360,7 +383,6 @@ export default function GearheadExperience() {
 
     e.preventDefault();
     setIsDragging(true);
-    hasDraggedRef.current = false;
     draggingFeatureRef.current = selectedIndex;
     const startPos = { x: e.clientX, y: e.clientY };
     mouseStartRef.current = startPos;
@@ -375,12 +397,6 @@ export default function GearheadExperience() {
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!mouseStartRef.current) return;
-      const distanceX = Math.abs(mouseStartRef.current.x - e.clientX);
-      const distanceY = Math.abs(mouseStartRef.current.y - e.clientY);
-      // Mark as dragged if moved more than 5px
-      if (distanceX > 5 || distanceY > 5) {
-        hasDraggedRef.current = true;
-      }
       setMouseEnd({
         x: e.clientX,
         y: e.clientY,
@@ -439,7 +455,6 @@ export default function GearheadExperience() {
       setIsDragging(false);
       draggingFeatureRef.current = null;
       mouseStartRef.current = null;
-      hasDraggedRef.current = false;
       setIsPaused((prev) => ({
         ...prev,
         [featureIndex]: false,

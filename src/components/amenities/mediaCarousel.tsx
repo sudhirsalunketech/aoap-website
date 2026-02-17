@@ -1,4 +1,4 @@
-import { Play, X } from "lucide-react";
+import { X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -87,13 +87,25 @@ export default function MediaCarousel({
   isEmbedded = false,
 }: MediaCarouselLightboxProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [mouseStart, setMouseStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [mouseEnd, setMouseEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [isDragging, setIsDragging] = useState(false);
+  const minSwipeDistance = 30;
 
   useEffect(() => {
     setCurrentIndex(initialIndex);
   }, [initialIndex]);
 
-  if (!isEmbedded && !isOpen) return null;
-  if (!mediaItems.length) return null;
   const hasMultiple = mediaItems.length > 1;
 
   const goToNext = () => setCurrentIndex((i) => (i + 1) % mediaItems.length);
@@ -101,6 +113,149 @@ export default function MediaCarousel({
     setCurrentIndex((i) => (i - 1 + mediaItems.length) % mediaItems.length);
 
   const currentMedia = mediaItems[currentIndex];
+
+  // Touch swipe handlers (mobile)
+  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!hasMultiple) return;
+    setTouchEnd(null);
+    setTouchStart({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY,
+    });
+  };
+
+  const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStart) return;
+    const currentX = e.targetTouches[0].clientX;
+    const currentY = e.targetTouches[0].clientY;
+    const distanceX = Math.abs(touchStart.x - currentX);
+    const distanceY = Math.abs(touchStart.y - currentY);
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    // Only set touchEnd if movement is significant (at least 10px) to avoid accidental taps
+    if (totalDistance >= 10) {
+      setTouchEnd({
+        x: currentX,
+        y: currentY,
+      });
+      // Prevent scrolling if horizontal swipe
+      if (distanceX > distanceY) {
+        e.preventDefault();
+      }
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      return;
+    }
+
+    const distanceX = touchStart.x - touchEnd.x;
+    const distanceY = touchStart.y - touchEnd.y;
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    // Require a minimum swipe distance
+    if (totalDistance < minSwipeDistance) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      return;
+    }
+
+    const isLeftSwipe = distanceX > 0;
+    const isRightSwipe = distanceX < 0;
+    const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+    // Only trigger if horizontal swipe is more significant than vertical
+    if (!isVerticalSwipe) {
+      if (isLeftSwipe) {
+        goToNext();
+      } else if (isRightSwipe) {
+        goToPrev();
+      }
+    }
+
+    setTouchStart(null);
+    setTouchEnd(null);
+  };
+
+  // Mouse drag handlers (desktop)
+  const onDesktopMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!hasMultiple) return;
+    e.preventDefault();
+    setIsDragging(true);
+    setMouseEnd(null);
+    setMouseStart({
+      x: e.clientX,
+      y: e.clientY,
+    });
+  };
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!mouseStart) return;
+      setMouseEnd({
+        x: e.clientX,
+        y: e.clientY,
+      });
+    };
+
+    const handleMouseUp = () => {
+      if (!mouseStart) {
+        setIsDragging(false);
+        return;
+      }
+
+      if (!mouseEnd) {
+        setIsDragging(false);
+        setMouseStart(null);
+        return;
+      }
+
+      const distanceX = mouseStart.x - mouseEnd.x;
+      const distanceY = mouseStart.y - mouseEnd.y;
+      const totalDistance = Math.sqrt(
+        distanceX * distanceX + distanceY * distanceY
+      );
+
+      // Require a minimum swipe distance
+      if (totalDistance >= minSwipeDistance) {
+        const isLeftSwipe = distanceX > 0;
+        const isRightSwipe = distanceX < 0;
+        const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+        if (!isVerticalSwipe) {
+          if (isLeftSwipe) {
+            goToNext();
+          } else if (isRightSwipe) {
+            goToPrev();
+          }
+        }
+      }
+
+      setIsDragging(false);
+      setMouseStart(null);
+      setMouseEnd(null);
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging, mouseStart, mouseEnd, hasMultiple, goToNext, goToPrev]);
+
+  if (!isEmbedded && !isOpen) return null;
+  if (!mediaItems.length) return null;
 
   return (
     <div className="relative w-full flex flex-col items-center">
@@ -116,7 +271,16 @@ export default function MediaCarousel({
       {/* MAIN VIEWPORT */}
       <div className="relative w-full max-w-5xl md:mt-0">
         <div className="relative w-full h-[300px] md:h-[450px] lg:h-[500px] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-          <MediaContent mediaItem={currentMedia} />
+          <div
+            className="relative w-full h-full cursor-grab active:cursor-grabbing select-none"
+            style={{ touchAction: "pan-y" }}
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+            onMouseDown={onDesktopMouseDown}
+          >
+            <MediaContent mediaItem={currentMedia} />
+          </div>
           {currentMedia.title && (
             <div className="absolute bottom-0 left-0 right-0 z-20">
               <div className="bg-gradient-to-t from-black/80 via-black/50 to-transparent pt-16 pb-6 text-center">

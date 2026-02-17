@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
 import ReadMoreLink from "@/components/news-listing/ReadMoreLink";
 import { useState, useEffect } from "react";
 import { ChevronRight, ChevronLeft } from "lucide-react";
@@ -32,6 +31,21 @@ const SCROLLBAR_HIDE_STYLES = {
 
 export default function StayCard({ data }: { data: StayCardData }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [mouseStart, setMouseStart] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
+  const [mouseEnd, setMouseEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [isDragging, setIsDragging] = useState(false);
+  const minSwipeDistance = 30;
   const isImageLeft = data.layout === "image-left";
   const imageOrder = isImageLeft ? "order-1 md:order-1" : "order-1 md:order-2";
   const contentOrder = isImageLeft
@@ -64,6 +78,152 @@ export default function StayCard({ data }: { data: StayCardData }) {
     setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
+  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return;
+    setTouchEnd(null);
+    setTouchStart({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY,
+    });
+  };
+
+  const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStart) return;
+    const currentX = e.targetTouches[0].clientX;
+    const currentY = e.targetTouches[0].clientY;
+    const distanceX = Math.abs(touchStart.x - currentX);
+    const distanceY = Math.abs(touchStart.y - currentY);
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    // Only set touchEnd if movement is significant (at least 10px) to avoid accidental taps
+    if (totalDistance >= 10) {
+      setTouchEnd({
+        x: currentX,
+        y: currentY,
+      });
+      // Prevent scrolling if horizontal swipe
+      if (distanceX > distanceY) {
+        e.preventDefault();
+      }
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      return;
+    }
+
+    const distanceX = touchStart.x - touchEnd.x;
+    const distanceY = touchStart.y - touchEnd.y;
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    // Require a minimum swipe distance
+    if (totalDistance < minSwipeDistance) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      return;
+    }
+
+    const isLeftSwipe = distanceX > 0;
+    const isRightSwipe = distanceX < 0;
+    const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+    // Only trigger if horizontal swipe is more significant than vertical
+    if (!isVerticalSwipe) {
+      if (isLeftSwipe) {
+        setCurrentImageIndex((prev) =>
+          prev === images.length - 1 ? 0 : prev + 1
+        );
+      } else if (isRightSwipe) {
+        setCurrentImageIndex((prev) =>
+          prev === 0 ? images.length - 1 : prev - 1
+        );
+      }
+    }
+
+    setTouchStart(null);
+    setTouchEnd(null);
+  };
+
+  const onDesktopMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return;
+    e.preventDefault();
+    setIsDragging(true);
+    setMouseEnd(null);
+    setMouseStart({
+      x: e.clientX,
+      y: e.clientY,
+    });
+  };
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!mouseStart) return;
+      setMouseEnd({
+        x: e.clientX,
+        y: e.clientY,
+      });
+    };
+
+    const handleMouseUp = (e: MouseEvent) => {
+      if (!mouseStart) {
+        setIsDragging(false);
+        return;
+      }
+
+      if (!mouseEnd) {
+        setIsDragging(false);
+        setMouseStart(null);
+        return;
+      }
+
+      const distanceX = mouseStart.x - mouseEnd.x;
+      const distanceY = mouseStart.y - mouseEnd.y;
+      const totalDistance = Math.sqrt(
+        distanceX * distanceX + distanceY * distanceY
+      );
+
+      // Require a minimum swipe distance
+      if (totalDistance >= minSwipeDistance) {
+        const isLeftSwipe = distanceX > 0;
+        const isRightSwipe = distanceX < 0;
+        const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+        if (!isVerticalSwipe) {
+          if (isLeftSwipe) {
+            setCurrentImageIndex((prev) =>
+              prev === images.length - 1 ? 0 : prev + 1
+            );
+          } else if (isRightSwipe) {
+            setCurrentImageIndex((prev) =>
+              prev === 0 ? images.length - 1 : prev - 1
+            );
+          }
+        }
+      }
+
+      setIsDragging(false);
+      setMouseStart(null);
+      setMouseEnd(null);
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging, mouseStart, mouseEnd, images.length]);
+
   useEffect(() => {
     if (images.length <= 1) return;
 
@@ -79,11 +239,15 @@ export default function StayCard({ data }: { data: StayCardData }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr]  md:gap-0 items-center">
       <div className={`${imageOrder} relative z-10`}>
-        <Link
-          href={data.link}
-          className="block w-full h-[300px] md:h-[400px] relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity md:mb-0 -mb-8"
-        >
-          <div className="relative w-full h-full">
+        <div className="block w-full h-[300px] md:h-[400px] relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity md:mb-0 -mb-8">
+          <div
+            className="relative w-full h-full"
+            style={{ touchAction: "pan-y" }}
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+            onMouseDown={onDesktopMouseDown}
+          >
             {images.map((img, index) => (
               <div
                 key={index}
@@ -119,7 +283,7 @@ export default function StayCard({ data }: { data: StayCardData }) {
               </button>
             </div>
           )}
-        </Link>
+        </div>
       </div>
       <div className={`${contentOrder} relative z-0 md:z-auto`}>
         <div
