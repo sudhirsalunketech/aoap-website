@@ -133,11 +133,13 @@ export default function AoapHomepageV2() {
                   : "text-2xl md:text-4xl leading-tight"
               } font-bold`}
             >
-              Book 4 Nights.
+              {/* Book 4 Nights. */}
+              Stay Longer, On Us
               {/* Mobile Version */}
               <span className="block md:hidden">
                 {" "}
-                Get a $1,000{" "}
+                {/* Get a $1,000{" "} */}
+                {/* Get Up to 2 Nights Free{" "} */}
                 <span className="relative inline-block px-2 py-1">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -145,7 +147,10 @@ export default function AoapHomepageV2() {
                     fill
                     className="object-contain"
                   />
-                  <span className="relative z-10 block">Fishing Trip Free</span>
+                  {/* <span className="relative z-10 block">Fishing Trip Free</span> */}
+                  <span className="relative z-10 block">
+                    Get Up to 2 Nights Free
+                  </span>
                 </span>
               </span>
               {/* Desktop Version */}
@@ -157,7 +162,8 @@ export default function AoapHomepageV2() {
                   className="object-contain"
                 />
                 <span className="relative z-10 whitespace-nowrap">
-                  Get a $1,000 Fishing Trip Free
+                  {/* Get a $1,000 Fishing Trip Free */}
+                  Get Up to 2 Nights Free
                 </span>
               </span>
             </h1>
@@ -166,7 +172,8 @@ export default function AoapHomepageV2() {
               className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
             >
               {
-                "Secure your luxury cabin and we’ll throw in a private, 4-hour high-tech Spoonbill hunt on Grand Lake. We are limiting this to the next 30 bookings only!"
+                // "Secure your luxury cabin and we’ll throw in a private, 4-hour high-tech Spoonbill hunt on Grand Lake. We are limiting this to the next 30 bookings only!"
+                "Luxury is better when it's extended. Book 4 nights and pay for 3, or go all-in with 7 nights for the price of 5. Your discount is automatically applied at checkout but only for the next 30 bookings."
               }
             </p>
             {/* <p
@@ -174,8 +181,9 @@ export default function AoapHomepageV2() {
             >
               {"The discount is automatically applied at checkout"}
             </p> */}
+            {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="SEE WHAT’S INCLUDED"
+              text="Book Now"
               variant="white"
               className="!min-h-[30px] !py-1 !text-sm"
               onClick={() => {
@@ -196,7 +204,8 @@ export default function AoapHomepageV2() {
                 className={`${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
               >
                 {
-                  "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
+                  // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
+                  "Extended through February 20th only. This is the final cutoff—don't miss your second chance to save."
                 }
               </p>
             </div>
