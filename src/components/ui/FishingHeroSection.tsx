@@ -3,9 +3,6 @@
 import Image from "next/image";
 import React from "react";
 
-/* ------------------------------------------------------------------ */
-/*  Data constants                                                     */
-/* ------------------------------------------------------------------ */
 const FISHING_CARDS = [
   {
     image: "/images/offers/offer-image-2.png",
@@ -42,9 +39,6 @@ const ADVANTAGE_ITEMS = [
   },
 ] as const;
 
-/* ------------------------------------------------------------------ */
-/*  Style constants                                                    */
-/* ------------------------------------------------------------------ */
 const brandOrangeColor = { color: "var(--brand-orange)" } as const;
 const brandOrangeBorder = { borderColor: "var(--brand-orange)" } as const;
 const accentGreenBg = { backgroundColor: "var(--accent-green)" } as const;
@@ -57,9 +51,6 @@ const topoLinesBg = {
   backgroundRepeat: "repeat",
 } as const;
 
-/* ------------------------------------------------------------------ */
-/*  Scoped responsive styles (values outside Tailwind design scale)    */
-/* ------------------------------------------------------------------ */
 const SCOPED_STYLES = `
   .fishing-hero { min-height: 1600px; }
   .fishing-hero-cloud { height: 60vh; }
@@ -72,9 +63,6 @@ const SCOPED_STYLES = `
   }
 `;
 
-/* ------------------------------------------------------------------ */
-/*  Reusable green overlay card                                        */
-/* ------------------------------------------------------------------ */
 interface OverlayCardProps {
   label: string;
   title: string;
@@ -137,9 +125,6 @@ function GreenOverlayCard({
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Main component                                                     */
-/* ------------------------------------------------------------------ */
 export default function FishingHeroSection() {
   return (
     <section
