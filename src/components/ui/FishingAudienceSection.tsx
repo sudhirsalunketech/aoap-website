@@ -24,16 +24,15 @@ const audienceCards = [
 
 const FishingAudienceSection: React.FC = () => {
   return (
-    <section className="w-full bg-white py-10 sm:py-14 md:py-20 px-4 sm:px-6">
-      <div className="max-w-[1150px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-10">
-        <div className="text-center lg:text-left">
-          <h2 className="text-[24px] sm:text-[28px] md:text-[34px] leading-[1.2] font-bold text-[#000000]">
-            Whether You Want a Quiet <br className="hidden md:block" />
-            Date or a Family Battle, <br className="hidden md:block" />
-            <span className="text-[#F5A623]">We&apos;ve Got You.</span>
+    <section className="w-full py-10 md:mt-20 sm:py-14 md:py-20 px-4 sm:px-6 bg-[var(--light-orange-100)]">
+      <div className="max-w-[1150px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-14">
+        <div className="text-center lg:text-left lg:sticky lg:top-24 self-start">
+          <h2 className="text-3xl md:text-4xl font-bold text-[var(--brand-black)]">
+            Whether You Want a Quiet Date or a Family Battle,
+            <span className="text-[#F5A623]"> We&apos;ve Got You.</span>
           </h2>
 
-          <p className="mt-4 sm:mt-6 text-xs sm:text-sm text-[#000000] max-w-[420px] leading-relaxed mx-auto lg:mx-0">
+          <p className="mt-3 text-base text-[var(--brand-black)] max-w-[420px]mx-auto lg:mx-0">
             Our boats are for everyone. We don&apos;t do
             &quot;one-size-fits-all&quot; trips. We tailor every 4-hour hunt to
             the specific group on the boat. Whether you are looking for a
@@ -45,7 +44,7 @@ const FishingAudienceSection: React.FC = () => {
           {audienceCards.map((card, index) => (
             <div
               key={index}
-              className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 border border-[#F5A623] rounded-xl p-4 sm:p-6 hover:shadow-md transition"
+              className="flex flex-col bg-white sm:flex-row items-start gap-4 sm:gap-6 rounded-xl p-4 hover:shadow-md transition"
             >
               <div className="w-full sm:w-[220px] h-[160px] sm:h-[140px] relative flex-shrink-0">
                 <Image
@@ -56,19 +55,19 @@ const FishingAudienceSection: React.FC = () => {
                 />
               </div>
 
-              <div className="text-center sm:text-left">
-                <h3 className="text-sm sm:text-base font-semibold text-[#000000]">
+              <div className="md:text-center sm:text-left">
+                <h3 className="text-xl md:text-lg font-semibold text-[var(--brand-black)]">
                   {card.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#000000] mt-2 leading-relaxed">
+                <p className="text-base md:text-sm text-black mt-2 leading-relaxed">
                   {card.description}
                 </p>
               </div>
             </div>
           ))}
           <div className="text-center mt-3">
-            <p className="text-sm sm:text-base font-semibold text-[#000000]">
+            <p className="text-base font-semibold text-[#000000]">
               If you are looking to have fun, try something new, and make a
               memory that sticks,
             </p>

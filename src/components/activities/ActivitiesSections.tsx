@@ -213,7 +213,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
               /* Example Itineraries Section */
               <>
                 <div className="rounded-2xl bg-[var(--brand-black)] p-6 md:p-8">
-                  <p className="text-sm text-white mb-8 max-w-4xl">
+                  <p className="text-sm text-white text-center mb-8 max-w-4xl">
                     Not sure how to plan your stay? We&apos;ve mapped out sample
                     itineraries to help you make the most of AOAP — whether
                     you&apos;re chasing adrenaline, planning a romantic escape,
