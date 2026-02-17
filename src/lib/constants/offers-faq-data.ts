@@ -9,32 +9,32 @@ export const offersFaqCategories: FAQCategory[] = [
       {
         question: "Who is this for?",
         answer:
-          "This offer is designed for guests staying at AOAP who want a high-energy, fully guided fishing adventure without having to plan every detail themselves.",
-      },
-      {
-        question: "Does AOAP pack our lunch?",
-        answer:
-          "Yes. Because you’re staying at an all-inclusive resort, we’ll prepare snacks and drinks from our chef-curated menu so you’re fueled up on the water.",
-      },
-      {
-        question: "What if I book multiple cabins?",
-        answer:
-          "If you’re booking multiple cabins, we’ll work with you to coordinate the best day and time for your group’s charter so everyone can participate.",
+          "Everyone! Whether you are a couple on a date, a group of friends, or a family with kids, we tailor the hunt to you. We are also proud to be handicap accessible, so everyone can enjoy the thrill of the lake.",
       },
       {
         question: "How does transportation work?",
         answer:
-          "On the day of your trip, we’ll pick you up at the resort and transport you directly to the marina. After the charter, we’ll bring you back to your cabin.",
+          "It's 100% free. We will pick you up at the resort and drive you straight to the marina. When the 4-hour trip is over, we'll be waiting to take you back to your cabin.",
+      },
+      {
+        question: "Does AOAP pack our lunch?",
+        answer:
+          "Yes! We will provide a freshly made lunch for your group. You don't have to worry about buying food or prepping anything yourself—just show up and eat.",
       },
       {
         question: "Are there any hidden upsells?",
         answer:
-          "No. Your private charter, guide, gear, and on-boat snacks are fully covered by this offer. Optional add-ons, if you choose them, will always be clearly communicated.",
+          "No. AOAP covers the boat, the fuel, the guide, the gear, and the food. The only things you pay for are your fishing license, fish processing (if you want to keep the meat), or if you add a 5th person to your boat.",
+      },
+      {
+        question: "What if I book multiple cabins?",
+        answer:
+          "Great news! If you have a large group and book more than one cabin, each cabin gets its own free fishing experience. One cabin = one $1,000 trip.",
       },
       {
         question: "Can I reschedule?",
         answer:
-          "Yes. If weather or travel changes force you to adjust, contact our team as early as possible and we’ll work with you to find a new available time.",
+          "Because our pro-guides are in high demand and we are limiting this to 30 spots, you cannot reschedule your fishing slot once it is locked in.",
       },
     ],
   },
@@ -44,48 +44,45 @@ export const offersFaqCategories: FAQCategory[] = [
     items: [
       {
         question: "How long are trips?",
-        answer:
-          "Each charter is approximately 4 hours on the water, not including transportation time from the resort to the marina.",
+        answer: "4 hours.",
+      },
+      {
+        question: "How big are paddlefish?",
+        answer: "Sizes range from 25 lbs to 80 lbs or more!",
       },
       {
         question: "How many people fit on a boat?",
         answer:
-          "Most boats are set up for groups of up to 4 guests so everyone can comfortably participate and rotate through the action.",
+          "Up to 5 people. (This free offer covers the first 4; a 5th person is an additional $250).",
+      },
+      {
+        question: "Will I have help reeling in?",
+        answer: "Yes! If needed, the guide will help you land your monster.",
       },
       {
         question: "Can my kids fish?",
         answer:
-          "Yes. Kids are welcome as long as they meet safety requirements and are accompanied by a parent or guardian.",
-      },
-      {
-        question: "How do you catch them?",
-        answer:
-          "We use high-tech sonar, trolling, and specialized rigs to hunt spoonbill. Your guide will handle the technical side while you focus on fighting the fish.",
-      },
-      {
-        question: "What if it rains?",
-        answer:
-          "Light rain usually doesn’t stop a trip, but if weather becomes unsafe, we’ll reschedule your charter to the next available safe window.",
-      },
-      {
-        question: "How big are paddlefish?",
-        answer:
-          "Spoonbill in this area commonly range from 30–80 pounds, with some fish reaching well over 100 pounds during peak season.",
-      },
-      {
-        question: "Will I have help reeling in?",
-        answer:
-          "Absolutely. Your guide is there to coach you through the fight, adjust drag, and help you land the fish safely.",
+          "Yes, we highly encourage kiddos to go fishing! We provide life jackets (required for ages 13 and under).",
       },
       {
         question: "What bait do you use?",
         answer:
-          "Your guide provides all bait and gear, using proven setups tailored to the conditions on the day of your trip.",
+          "None! Paddlefish are filter feeders, meaning they strain tiny food particles out of the water rather than chasing or biting prey.",
+      },
+      {
+        question: "How do you catch them?",
+        answer:
+          "In the winter, we troll (pulling a treble hook behind a moving boat). In warmer months, we use Live-Scope (modern sonar that lets you see the fish in real-time like an underwater video).",
       },
       {
         question: "Is there a guarantee?",
         answer:
-          "While no one can guarantee fish every time, this is one of the most productive fisheries in the region and our guides give you the best possible shot at a trophy.",
+          "There is no 100% guarantee in fishing, but with a guide who has 35 years of experience, the success rate is incredibly high.",
+      },
+      {
+        question: "What if it rains?",
+        answer:
+          "We fish in the rain. If there is lightning or thunderstorms, we will adjust the time for your safety. In the winter, our boats have full enclosures and heaters to keep you warm.",
       },
     ],
   },
@@ -96,22 +93,22 @@ export const offersFaqCategories: FAQCategory[] = [
       {
         question: "Do I need a fishing license?",
         answer:
-          "Yes. Most adult guests will need a valid state fishing license before boarding the boat.",
-      },
-      {
-        question: "Are there exemptions?",
-        answer:
-          "Some age groups and resident categories may qualify for exemptions. Check the state’s wildlife website for the most current rules.",
+          "Yes. Everyone 18 and over (including tribal members) requires an Oklahoma fishing license. Additionally, everyone, regardless of age, requires the free paddlefish permit.",
       },
       {
         question: "Where do I buy a license?",
         answer:
-          "Licenses can be purchased online prior to arrival or at approved local vendors near the resort.",
+          "From the Oklahoma Department of Wildlife at wildlifedepartment.com.",
+      },
+      {
+        question: "Are there exemptions?",
+        answer:
+          "Yes. Permanently disabled non-ambulatory OK residents and OK Resident disabled veterans (60% rating or more) are exempt from fishing license purchases.",
       },
       {
         question: "Will I be keeping fish?",
         answer:
-          "Regulations change seasonally. Your guide will explain current harvest rules and whether catch-and-release is required during your trip.",
+          "If you choose to harvest, you are allowed one fish per day (limit of 2 per year). The marina can process the meat for a fee, but you must take it with you as we do not ship fish.",
       },
     ],
   },
@@ -122,17 +119,16 @@ export const offersFaqCategories: FAQCategory[] = [
       {
         question: "Can we bring drinks and snacks?",
         answer:
-          "Yes. You’re welcome to bring personal drinks and snacks as long as they comply with boat safety rules. Glass containers are typically discouraged.",
-      },
-      {
-        question: "What if a person doesn’t fish?",
-        answer:
-          "Non-anglers are welcome to ride along, enjoy the scenery, and take photos as long as the total group size stays within the boat’s capacity.",
+          "Yes, snacks and drinks (including alcohol) are welcome, but please no glass bottles. If drinking becomes a safety issue, we reserve the right to end the trip.",
       },
       {
         question: "What should I wear?",
+        answer: "Dress accordingly for the weather.",
+      },
+      {
+        question: "What if a person doesn't fish?",
         answer:
-          "Dress in layers with non-slip shoes, a hat, and sun protection. Weather on the water can change quickly, so plan for both sun and wind.",
+          "The cost/value remains the same regardless of whether a person is fishing or just riding along.",
       },
     ],
   },
