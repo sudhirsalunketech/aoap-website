@@ -313,6 +313,13 @@ function MobileImageSlider({ acc }: { acc: AccommodationType }) {
       ? acc.images
       : [{ src: acc.image, type: "image" as const, alt: acc.title }];
   const [accImageIndex, setAccImageIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const minSwipeDistance = 30;
 
   useEffect(() => {
     if (accImages.length <= 1) return;
@@ -340,8 +347,83 @@ function MobileImageSlider({ acc }: { acc: AccommodationType }) {
     setAccImageIndex((prev) => (prev === 0 ? accImages.length - 1 : prev - 1));
   };
 
+  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (accImages.length <= 1) return;
+    setTouchEnd(null);
+    setTouchStart({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY,
+    });
+  };
+
+  const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStart) return;
+    const currentX = e.targetTouches[0].clientX;
+    const currentY = e.targetTouches[0].clientY;
+    const distanceX = Math.abs(touchStart.x - currentX);
+    const distanceY = Math.abs(touchStart.y - currentY);
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    // Only set touchEnd if movement is significant (at least 10px) to avoid accidental taps
+    if (totalDistance >= 10) {
+      setTouchEnd({
+        x: currentX,
+        y: currentY,
+      });
+      // Prevent scrolling if horizontal swipe
+      if (distanceX > distanceY) {
+        e.preventDefault();
+      }
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      return;
+    }
+
+    const distanceX = touchStart.x - touchEnd.x;
+    const distanceY = touchStart.y - touchEnd.y;
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    // Require a minimum swipe distance
+    if (totalDistance < minSwipeDistance) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      return;
+    }
+
+    const isLeftSwipe = distanceX > 0;
+    const isRightSwipe = distanceX < 0;
+    const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+    // Only trigger if horizontal swipe is more significant than vertical
+    if (!isVerticalSwipe) {
+      if (isLeftSwipe) {
+        goToNextImage();
+      } else if (isRightSwipe) {
+        goToPrevImage();
+      }
+    }
+
+    setTouchStart(null);
+    setTouchEnd(null);
+  };
+
   return (
-    <div className="relative h-[272px] w-full overflow-hidden group">
+    <div
+      className="relative h-[272px] w-full overflow-hidden group"
+      style={{ touchAction: "pan-y" }}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+    >
       {accImages.map((img, idx) => (
         <div
           key={idx}
@@ -383,6 +465,14 @@ function MobileImageSlider({ acc }: { acc: AccommodationType }) {
 export default function DiscoverWaysToStay() {
   const [selectedId, setSelectedId] = useState("bunkhouse");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [mouseStart, setMouseStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [mouseEnd, setMouseEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [isDragging, setIsDragging] = useState(false);
+  const minSwipeDistance = 30;
 
   const selected =
     accommodations.find((acc) => acc.id === selectedId) || accommodations[0];
@@ -407,6 +497,79 @@ export default function DiscoverWaysToStay() {
     e?.stopPropagation();
     setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
+
+  const onDesktopMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return;
+    e.preventDefault();
+    setIsDragging(true);
+    setMouseEnd(null);
+    setMouseStart({
+      x: e.clientX,
+      y: e.clientY,
+    });
+  };
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!mouseStart) return;
+      setMouseEnd({
+        x: e.clientX,
+        y: e.clientY,
+      });
+    };
+
+    const handleMouseUp = (e: MouseEvent) => {
+      if (!mouseStart) {
+        setIsDragging(false);
+        return;
+      }
+
+      if (!mouseEnd) {
+        setIsDragging(false);
+        setMouseStart(null);
+        return;
+      }
+
+      const distanceX = mouseStart.x - mouseEnd.x;
+      const distanceY = mouseStart.y - mouseEnd.y;
+      const totalDistance = Math.sqrt(
+        distanceX * distanceX + distanceY * distanceY
+      );
+
+      // Require a minimum swipe distance
+      if (totalDistance >= minSwipeDistance) {
+        const isLeftSwipe = distanceX > 0;
+        const isRightSwipe = distanceX < 0;
+        const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+        if (!isVerticalSwipe) {
+          if (isLeftSwipe) {
+            setCurrentImageIndex((prev) =>
+              prev === images.length - 1 ? 0 : prev + 1
+            );
+          } else if (isRightSwipe) {
+            setCurrentImageIndex((prev) =>
+              prev === 0 ? images.length - 1 : prev - 1
+            );
+          }
+        }
+      }
+
+      setIsDragging(false);
+      setMouseStart(null);
+      setMouseEnd(null);
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging, mouseStart, mouseEnd, images.length]);
 
   useEffect(() => {
     setCurrentImageIndex(0);
@@ -621,13 +784,19 @@ export default function DiscoverWaysToStay() {
                       index === currentImageIndex ? "opacity-100" : "opacity-0"
                     }`}
                   >
-                    <Image
-                      src={img.src}
-                      alt={img.alt || selected.title}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 1024px) 60vw, 100vw"
-                    />
+                    <div
+                      className="relative w-full h-full cursor-grab active:cursor-grabbing select-none"
+                      style={{ touchAction: "pan-y" }}
+                      onMouseDown={onDesktopMouseDown}
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt || selected.title}
+                        fill
+                        className="object-cover"
+                        sizes="(min-width: 1024px) 60vw, 100vw"
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
