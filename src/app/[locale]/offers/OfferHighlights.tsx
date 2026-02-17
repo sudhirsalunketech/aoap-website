@@ -4,6 +4,32 @@ import Image from "next/image";
 import React from "react";
 import OfferActivityCard from "./OfferActivityCard";
 
+const CopyIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect
+      x="5"
+      y="5"
+      width="9"
+      height="9"
+      rx="1.5"
+      stroke={COLORS.brandBlack}
+      strokeWidth="1.2"
+    />
+    <path
+      d="M11 3H3.5A1.5 1.5 0 0 0 2 4.5V11"
+      stroke={COLORS.brandBlack}
+      strokeWidth="1.2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 const AMENITY_CARDS = [
   {
     id: "daily-adventure",
@@ -53,31 +79,33 @@ const AMENITY_CARDS = [
 const LOCK_IN_STEPS = [
   {
     step: 1,
-    icon: "/icons/magnifiying-glass.svg",
-    heading: "Find Your Perfect Cabin",
+    icon: "/icons/offer-icon/click-the-button-icon.png",
+    heading: "Click the Button",
     instruction:
-      'Click "Book Now" and browse our five unique cabin styles—from the high-energy Trackside Units to the romantic Pond Cabin.',
+      'Click any of the "Claim My Free Charter" buttons on this page to go directly to our secure booking engine.',
   },
   {
     step: 2,
-    icon: "/icons/calendar-month.svg",
-    heading: "Choose Your Nights",
+    icon: "/icons/offer-icon/choose-your-date-icon.png",
+    heading: "Choose Your Dates",
     instruction:
-      "Select at least 4 nights at AOAP to qualify for this exclusive free $1,000 charter offer.",
+      "Select a stay of 4 nights or more to qualify for this exclusive $1,000 bonus.",
   },
   {
     step: 3,
-    icon: "/icons/home-location.svg",
-    heading: "Select Your Rental",
+    icon: "/icons/offer-icon/select-the-cabin-icon.png",
+    heading: "Select Your Cabin",
     instruction:
-      "Pick the exact cabin that fits your group size, style, and adventure level.",
+      "Pick the cabin that fits your group, from cozy couple\u2019s retreats to full family lodges.",
   },
   {
     step: 4,
-    icon: "/icons/sign-now.svg",
+    icon: "/icons/offer-icon/apply-the-code-icon.png",
     heading: "Apply the Code",
     instruction:
-      "Use the provided promo code at checkout and your private fishing charter is added completely free.",
+      'During checkout, you will see the "Fishing Experience" listed as a $1,000 add-on. Add it to your cart and use',
+    promoCode: "FISH",
+    instructionSuffix: "to drop that price to $0.00.",
   },
 ];
 
@@ -202,11 +230,9 @@ const OfferHighlights = () => {
             </div>
           </div>
         </div>
-        <div className="flex flex-row  max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+        <div className="flex flex-col max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
           <div className="text-center mb-10 md:mb-14">
-            <h2
-              className={`text-2xl sm:text-3xl md:text-4xl font-bold text-white`}
-            >
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
               4 Simple Steps to{" "}
               <span style={{ color: COLORS.brandOrange }}>
                 Lock&nbsp;In Your Offer.
@@ -214,12 +240,12 @@ const OfferHighlights = () => {
             </h2>
           </div>
 
-          {/* Steps Grid — follows HandleAdventure card pattern */}
+          {/* Steps Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-20 gap-x-4 sm:gap-x-6">
             {LOCK_IN_STEPS.map((card) => (
               <div key={card.step} className="flex flex-col relative">
-                {/* Step Number Icon */}
-                <div className="absolute -top-12 lg:-top-13 left-0 z-20">
+                {/* Step Number + Label */}
+                <div className="absolute -top-12 lg:-top-13 left-0 z-20 flex items-end gap-1">
                   <Image
                     src={`/images/invest-with-us-images/${stepNumberWord(card.step)}-icon.png`}
                     alt={`Step ${card.step}`}
@@ -227,6 +253,12 @@ const OfferHighlights = () => {
                     height={45}
                     className="object-contain"
                   />
+                  <span
+                    className="text-sm font-semibold italic pb-0.5"
+                    style={{ color: COLORS.brandOrange }}
+                  >
+                    Step {card.step}
+                  </span>
                 </div>
 
                 {/* Top Grunge Border */}
@@ -279,18 +311,41 @@ const OfferHighlights = () => {
                   />
 
                   {/* Instruction */}
-                  <div className="flex items-start gap-1">
-                    <div className="flex-shrink-0 mt-1">
-                      <Image
-                        src="/icons/orange-tick.svg"
-                        alt=""
-                        width={24}
-                        height={24}
-                        className="object-contain w-5 h-5"
-                      />
+                  <p className="text-xs text-center leading-relaxed">
+                    {card.instruction}
+                  </p>
+
+                  {/* Promo Code Box (Step 4 only) */}
+                  {"promoCode" in card && card.promoCode && (
+                    <div className="mt-3 flex flex-col items-center gap-2">
+                      <p
+                        className="text-[10px] font-bold uppercase tracking-wider text-center"
+                        style={{ color: COLORS.brandBlack }}
+                      >
+                        PROMO CODE:
+                      </p>
+                      <button
+                        onClick={() => {
+                          navigator.clipboard.writeText(
+                            card.promoCode as string
+                          );
+                        }}
+                        className="flex items-center gap-2 px-4 py-1.5 rounded border-2 border-dashed transition-colors hover:bg-orange-50"
+                        style={{ borderColor: COLORS.brandOrange }}
+                      >
+                        <span
+                          className="text-sm font-bold tracking-widest"
+                          style={{ color: COLORS.brandBlack }}
+                        >
+                          {card.promoCode}
+                        </span>
+                        <CopyIcon />
+                      </button>
+                      <p className="text-xs text-center leading-relaxed">
+                        {"instructionSuffix" in card && card.instructionSuffix}
+                      </p>
                     </div>
-                    <p className="text-xs flex-1">{card.instruction}</p>
-                  </div>
+                  )}
                 </div>
 
                 {/* Bottom Grunge Border */}
