@@ -2,34 +2,64 @@
 
 import Image from "next/image";
 
-const bulletItems = [
+const BULLET_ITEMS = [
   "The $1,000 Private Charter (Free for the next 30 bookings).",
   'The "All-Inclusive" Freedom (Meals, racing, and trails are all covered).',
   "The Price Lock (Save 10% before our rates increase on [Date]).",
 ];
 
+const orangeGlowStyle = {
+  background:
+    "radial-gradient(ellipse at center, rgba(245,160,57,0.5) 0%, rgba(245,160,57,0.25) 40%, rgba(245,160,57,0.08) 65%, transparent 85%)",
+  filter: "blur(30px)",
+} as const;
+
+const orangeGlowMobileStyle = {
+  background:
+    "radial-gradient(ellipse at center, rgba(245,160,57,0.6) 0%, rgba(245,160,57,0.4) 30%, rgba(245,160,57,0.2) 55%, transparent 75%)",
+  filter: "blur(35px)",
+} as const;
+
+const desktopImageShadow = {
+  boxShadow:
+    "0 0 50px 15px rgba(245,160,57,0.3), 0 0 20px 5px rgba(245,160,57,0.2)",
+} as const;
+
+const mobileImageShadow = {
+  boxShadow:
+    "0 0 60px 20px rgba(245,160,57,0.4), 0 0 25px 8px rgba(245,160,57,0.3)",
+} as const;
+
 export default function DontMissBoatSection() {
   return (
-    <section className="relative w-full overflow-x-clip overflow-y-visible py-24">
+    <section className="relative w-full overflow-x-clip overflow-y-visible py-12 lg:py-24">
       <div
         className="relative w-full overflow-x-clip overflow-y-visible"
         style={{ backgroundColor: "var(--brand-black)" }}
       >
-        <div className="hidden lg:block absolute right-[10%] top-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[#F5A039] blur-[100px] opacity-40 pointer-events-none" />
+        {/* Background glow — desktop only */}
+        <div
+          className="absolute top-1/2 hidden lg:block w-96 h-96 rounded-full opacity-40 pointer-events-none"
+          style={{
+            right: "10%",
+            transform: "translateY(-50%)",
+            backgroundColor: "var(--brand-orange)",
+            filter: "blur(100px)",
+          }}
+        />
 
-        <div className="relative z-10 w-full max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center px-6 sm:px-10 md:px-14 lg:px-16 py-8 sm:py-10 lg:py-10 lg:h-[340px]">
-          {/* Image — shown first on mobile, second (right) on desktop */}
-          <div className="relative flex justify-center lg:justify-end order-1 lg:order-2 overflow-hidden lg:overflow-visible">
-            {/* All-around glow effect — #F5A039 */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center px-5 sm:px-10 md:px-14 lg:px-16 py-8 sm:py-10 lg:py-10">
+          {/* Image — inside grid on desktop only */}
+          <div className="hidden lg:flex relative justify-end order-2 overflow-visible">
+            {/* All-around glow effect */}
             <div
-              className="hidden lg:block absolute w-[calc(100%+60px)] h-[calc(100%+60px)] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-3xl pointer-events-none"
-              style={{
-                background:
-                  "radial-gradient(ellipse at center, rgba(245,160,57,0.5) 0%, rgba(245,160,57,0.25) 40%, rgba(245,160,57,0.08) 65%, transparent 85%)",
-                filter: "blur(30px)",
-              }}
+              className="absolute inset-0 -m-8 rounded-3xl pointer-events-none"
+              style={orangeGlowStyle}
             />
-            <div className="relative w-full max-w-[340px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[480px] aspect-[4/3] lg:aspect-auto lg:h-[405px] lg:-mt-[66px] lg:-mb-[50px] rounded-2xl overflow-hidden shadow-none lg:shadow-[0_0_50px_15px_rgba(245,160,57,0.3),0_0_20px_5px_rgba(245,160,57,0.2)]">
+            <div
+              className="relative w-full max-w-lg aspect-video -mt-16 -mb-12 rounded-2xl overflow-hidden"
+              style={desktopImageShadow}
+            >
               <Image
                 src="/images/offers/boat-family.png"
                 alt="Family Fishing on Boat"
@@ -40,33 +70,35 @@ export default function DontMissBoatSection() {
             </div>
           </div>
 
-          {/* Text Content — shown second on mobile, first (left) on desktop */}
-          <div className="text-white flex flex-col gap-3 order-2 lg:order-1">
+          {/* Text Content */}
+          <div className="text-white flex flex-col gap-3 order-1 text-center lg:text-left">
             <h2
-              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold  leading-[1.15]"
+              className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight"
               style={{ fontFamily: "var(--font-syne)" }}
             >
-              Don&rsquo;t Miss the Boat. Literally.
+              <span className="whitespace-nowrap">
+                Don&rsquo;t Miss the Boat.
+              </span>
+              <br />
+              Literally.
             </h2>
 
-            <p className="text-xs sm:text-sm md:text-sm text-white">
+            <p className="text-base md:text-sm text-white leading-relaxed">
               Opportunities like this don&rsquo;t happen often. You have a
               choice to make. You can book a &ldquo;standard&rdquo; vacation
               somewhere else and pay for every meal, every ride, and every
               memory. Or, you can join us at AOAP.
             </p>
 
-            <p className="font-bold text-xs sm:text-base md:text-base leading-[1.5] mt-1">
+            <p className="font-bold text-sm sm:text-base leading-relaxed mt-1 text-left">
               By booking your 4-night stay today, you aren&rsquo;t just getting
-              a luxury cabin.
-              <br />
-              You are securing:
+              a luxury cabin. You are securing:
             </p>
 
-            <ul className="flex flex-col gap-3 mt-1">
-              {bulletItems.map((item, index) => (
-                <li key={index} className="flex items-center gap-3">
-                  <div className="flex-shrink-0 w-[22px] h-[22px]">
+            <ul className="flex flex-col gap-4 mt-1 text-left">
+              {BULLET_ITEMS.map((item, index) => (
+                <li key={index} className="flex items-start gap-3">
+                  <div className="shrink-0 w-6 h-6 mt-0.5">
                     <Image
                       src="/images/offers/bullets.png"
                       alt="checkmark"
@@ -76,12 +108,38 @@ export default function DontMissBoatSection() {
                       unoptimized
                     />
                   </div>
-                  <span className="text-xs sm:text-sm md:text-sm leading-normal">
+                  <span className="text-xl md:text-sm leading-relaxed">
                     {item}
                   </span>
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* Extra bottom space on mobile for the overlapping image */}
+        <div className="lg:hidden h-44" />
+      </div>
+
+      {/* Mobile Image — overlaps the dark section */}
+      <div className="lg:hidden relative z-20 flex justify-center -mt-44 px-5">
+        <div className="relative max-w-xs w-full">
+          {/* Glow effect behind image */}
+          <div
+            className="absolute -inset-6 rounded-3xl pointer-events-none z-0"
+            style={orangeGlowMobileStyle}
+          />
+          <div
+            className="relative z-10 w-full rounded-2xl overflow-hidden"
+            style={{ aspectRatio: "4 / 3", ...mobileImageShadow }}
+          >
+            <Image
+              src="/images/offers/boat-family.png"
+              alt="Family Fishing on Boat"
+              fill
+              className="object-cover"
+              priority
+            />
           </div>
         </div>
       </div>
