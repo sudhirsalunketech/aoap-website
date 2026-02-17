@@ -308,7 +308,7 @@ export default function GearheadExperience() {
       return;
     }
 
-    // If no touchEnd, it was just a tap (not a swipe)
+    // If no touchEnd, it was just a tap (not a swipe) - ignore taps, only handle swipes
     if (!touchEnd) {
       setTouchStart(null);
       setTouchEnd(null);
@@ -316,7 +316,6 @@ export default function GearheadExperience() {
         ...prev,
         [featureIndex]: false,
       }));
-      // Tap will be handled by onTouchEnd click handler
       return;
     }
 
