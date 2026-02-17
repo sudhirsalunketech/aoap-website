@@ -354,11 +354,6 @@ export default function GearheadExperience() {
   const mouseStartRef = useRef<{ x: number; y: number } | null>(null);
   const hasDraggedRef = useRef<boolean>(false);
 
-  const clickPositionRef = useRef<{
-    x: number;
-    element: HTMLElement | null;
-  } | null>(null);
-
   const onMouseDown = (e: React.MouseEvent) => {
     if (selectedIndex === null) return;
     const imageCount = getImageCount(selectedIndex);
@@ -370,42 +365,9 @@ export default function GearheadExperience() {
     draggingFeatureRef.current = selectedIndex;
     const startPos = { x: e.clientX, y: e.clientY };
     mouseStartRef.current = startPos;
-    clickPositionRef.current = {
-      x: e.clientX,
-      element: e.currentTarget as HTMLElement,
-    };
     setMouseEnd(null);
     setMouseStart(startPos);
     setIsPaused((prev) => ({ ...prev, [selectedIndex]: true }));
-  };
-
-  const handleImageTouchClick = (
-    e: React.TouchEvent<HTMLDivElement>,
-    featureIndex: number
-  ) => {
-    // Only handle if it was a tap (no significant movement)
-    if (!touchStart) return;
-
-    const touch = e.changedTouches[0];
-    const distanceX = Math.abs(touchStart.x - touch.clientX);
-    const distanceY = Math.abs(touchStart.y - touch.clientY);
-
-    // If moved more than 10px, it was a swipe, not a tap
-    if (distanceX > 10 || distanceY > 10) return;
-
-    const imageCount = getImageCount(featureIndex);
-    if (imageCount <= 1) return;
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickX = touch.clientX - rect.left;
-    const imageWidth = rect.width;
-    const isLeftClick = clickX < imageWidth / 2;
-
-    if (isLeftClick) {
-      goToPrevImage(featureIndex);
-    } else {
-      goToNextImage(featureIndex);
-    }
   };
 
   // Add document-level mouse event listeners for drag
@@ -473,9 +435,6 @@ export default function GearheadExperience() {
         }
       }
 
-      const wasDrag = hasDraggedRef.current;
-      const clickPos = clickPositionRef.current;
-
       setMouseStart(null);
       setMouseEnd(null);
       setIsDragging(false);
@@ -486,22 +445,6 @@ export default function GearheadExperience() {
         ...prev,
         [featureIndex]: false,
       }));
-
-      // If it was just a click (not a drag), handle navigation
-      if (!wasDrag && clickPos && clickPos.element) {
-        const rect = clickPos.element.getBoundingClientRect();
-        const clickX = clickPos.x - rect.left;
-        const imageWidth = rect.width;
-        const isLeftClick = clickX < imageWidth / 2;
-
-        if (isLeftClick) {
-          goToPrevImage(featureIndex);
-        } else {
-          goToNextImage(featureIndex);
-        }
-      }
-
-      clickPositionRef.current = null;
     };
 
     document.addEventListener("mousemove", handleMouseMove);
@@ -739,10 +682,7 @@ export default function GearheadExperience() {
                                     style={{ touchAction: "pan-y" }}
                                     onTouchStart={(e) => onTouchStart(e, i)}
                                     onTouchMove={onTouchMove}
-                                    onTouchEnd={(e) => {
-                                      onTouchEnd(i, e);
-                                      handleImageTouchClick(e, i);
-                                    }}
+                                    onTouchEnd={(e) => onTouchEnd(i, e)}
                                   >
                                     <Image
                                       src={
