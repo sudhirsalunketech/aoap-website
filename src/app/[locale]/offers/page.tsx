@@ -16,11 +16,7 @@ import React from "react";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
-import TestimonialSection from "./Testimonials/TestimonialSection";
-
-/* ------------------------------------------------------------------ */
-/*  Constants                                                         */
-/* ------------------------------------------------------------------ */
+import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
 
 const BENEFITS = [
   {

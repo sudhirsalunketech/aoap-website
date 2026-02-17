@@ -54,33 +54,33 @@ export const ACTIVITY_CARDS_DATA: ActivityCardType[] = [
 
 export const REVIEW_CARDS_DATA: ReviewCardType[] = [
   {
-    id: "beth-jones",
-    name: "Beth Jones",
+    id: "Jason M.",
+    name: "Jason M.",
     rating: 5.0,
     headline:
-      "Was a great experience! 1st time fishing for spoonbills, and Tommy didnt disappoint! Highly recommend booking an adventure with No Wake services!",
+      "I was worried my kids would get bored fishing, but the 'Live-Scope' screen changed everything. They were glued to the TV watching the fish move. When my 12-year-old hooked an 80-pounder, the whole boat went crazy. Best family memory ever!",
     fullReview:
-      "Was a great experience! 1st time fishing for spoonbills, and Tommy didnt disappoint! Highly recommend booking an adventure with No Wake services!",
-    profileImage: "/images/review-1.png",
+      "I was worried my kids would get bored fishing, but the 'Live-Scope' screen changed everything. They were glued to the TV watching the fish move. When my 12-year-old hooked an 80-pounder, the whole boat went crazy. Best family memory ever!",
+    profileImage: "/images/offers/families.png",
   },
   {
-    id: "melissa-montes",
-    name: "Melissa Montes",
+    id: "Sarah L.",
+    name: "Sarah L.",
     rating: 5.0,
     headline:
-      "AOAP Adventure Park should be on every family's bucket list. It's literally one of the best all inclusive family vacations spots I've found in the U.S.",
+      "I've never fished a day in my life, but the guides made it so easy. It really does feel like a video game. I landed a giant Spoonbill in the first hour. The resort picked us up, fed us, and took us back to our cabin. 10/10 experience.",
     fullReview:
-      "AOAP Adventure Park should be on every family's bucket list. It's literally one of the best all inclusive family vacations spots I've found in the U.S. Affordable, clean, super friendly, and packed with adventure. My kids are already begging to go back! They loved the lazy river and unlimited ice cream. Shoutout to Kelly and Joe...",
-    profileImage: "/images/review-2.png",
+      "I've never fished a day in my life, but the guides made it so easy. It really does feel like a video game. I landed a giant Spoonbill in the first hour. The resort picked us up, fed us, and took us back to our cabin. 10/10 experience.",
+    profileImage: "/images/offers/friend-groups.png",
   },
   {
-    id: "harold-rivera",
-    name: "Harold Rivera",
+    id: "The Miller Family",
+    name: "The Miller Family",
     rating: 5.0,
     headline:
-      "Tommy's tours always amazing. He is professional and patient. Always takes time out to give our son fishing tips and advice.",
+      "AOAP is the real deal. We've stayed at other 'all-inclusive' spots, but they always charge extra for the cool stuff. Getting a $1,000 charter for free was insane. Between the racing clinic and the fishing, we didn't want to leave!",
     fullReview:
-      "Tommy's tours always amazing. He is professional and patient. Always takes time out to give our son fishing tips and advice. Tommy has the best equipment to ensure you get the most out of your fishing trip. The only thing his boat can't do is put the fish in the boat for you!",
+      "AOAP is the real deal. We've stayed at other 'all-inclusive' spots, but they always charge extra for the cool stuff. Getting a $1,000 charter for free was insane. Between the racing clinic and the fishing, we didn't want to leave!",
     profileImage: "/images/review-3.png",
   },
   {
