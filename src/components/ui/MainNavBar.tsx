@@ -92,7 +92,7 @@ export default function MainNavBar({
           },
           {
             title: "Family Cabins",
-            image: "/images/dropdown-section-images/stay/bunk-house-cabin.png",
+            image: "/images/stays/family-cabin-1.jpg",
             href: "/stays/family-cabins",
           },
           {
