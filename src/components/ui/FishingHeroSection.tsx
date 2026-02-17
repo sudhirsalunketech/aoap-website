@@ -3,303 +3,383 @@
 import Image from "next/image";
 import React from "react";
 
+/* ------------------------------------------------------------------ */
+/*  Data constants                                                     */
+/* ------------------------------------------------------------------ */
+const FISHING_CARDS = [
+  {
+    image: "/images/offers/offer-image-2.png",
+    imageAlt: "Spoonbill fish caught on Grand Lake",
+    label: "The Legend",
+    title: "The Spoonbill",
+    description:
+      "The Spoonbill is a giant fish that has been around since the time of the dinosaurs! They can grow up to 100 pounds and have a very cool \u201Cpaddle\u201D snout. They are massive, they are strong, and they are one of the most unique creatures in the water.",
+  },
+  {
+    image: "/images/activities/pond-fishing.png",
+    imageAlt: "Grand Lake Oklahoma scenic waterfront",
+    label: "The Location",
+    title: "Grand Lake, Oklahoma",
+    description:
+      "People travel from across the globe to visit Grand Lake. Why? Because it is the Spoonbill Capital of the World. With 46,000 acres of water and 1,300 miles of shoreline, it is the perfect place for these giants to hide.",
+  },
+] as const;
+
+const ADVANTAGE_ITEMS = [
+  {
+    icon: "/images/megaphone.gif",
+    iconAlt: "Megaphone animation",
+    heading: "The AOAP Advantage:",
+    headingColor: "text-gray-800",
+    text: "From our docks at AOAP, you are just minutes away from the deep channels where these monsters live. You don\u2019t have to travel far to find the adventure of a lifetime. You\u2019re already there.",
+  },
+  {
+    icon: "/images/marker-lines.gif",
+    iconAlt: "Map marker animation",
+    heading: "Fun fact",
+    headingColor: "",
+    text: "Catching a Spoonbill is a team effort. When you finally pull that 80-pound giant to the boat, it\u2019s a victory for everyone on board.",
+  },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/*  Style constants                                                    */
+/* ------------------------------------------------------------------ */
+const brandOrangeColor = { color: "var(--brand-orange)" } as const;
+const brandOrangeBorder = { borderColor: "var(--brand-orange)" } as const;
+const accentGreenBg = { backgroundColor: "var(--accent-green)" } as const;
+const creamBg = { backgroundColor: "#F5F1E6" } as const;
+const dividerBg = { backgroundColor: "#D8D2C6" } as const;
+const noLineHeight = { lineHeight: 0 } as const;
+
+const topoLinesBg = {
+  backgroundImage: "url('/images/svg/itineraries/lines.svg')",
+  backgroundRepeat: "repeat",
+} as const;
+
+/* ------------------------------------------------------------------ */
+/*  Scoped responsive styles (values outside Tailwind design scale)    */
+/* ------------------------------------------------------------------ */
+const SCOPED_STYLES = `
+  .fishing-hero { min-height: 1600px; }
+  .fishing-hero-cloud { height: 60vh; }
+  @media (min-width: 768px) {
+    .fishing-hero { min-height: 1100px; }
+    .fishing-hero-cloud { height: 30vh; }
+  }
+  @media (min-width: 1024px) {
+    .fishing-hero { min-height: 1020px; }
+  }
+`;
+
+/* ------------------------------------------------------------------ */
+/*  Reusable green overlay card                                        */
+/* ------------------------------------------------------------------ */
+interface OverlayCardProps {
+  label: string;
+  title: string;
+  description: string;
+  labelSize?: string;
+  titleSize?: string;
+  descSize?: string;
+  padding?: string;
+}
+
+function GreenOverlayCard({
+  label,
+  title,
+  description,
+  labelSize = "text-xs",
+  titleSize = "text-base",
+  descSize = "text-xs leading-relaxed",
+  padding = "px-5 py-5",
+}: OverlayCardProps) {
+  return (
+    <>
+      <Image
+        src="/images/offers/top-vector-border.png"
+        alt=""
+        width={310}
+        height={28}
+        className="w-full"
+        aria-hidden="true"
+      />
+
+      <div className={`relative ${padding} text-left`} style={accentGreenBg}>
+        <div
+          className="absolute inset-0 bg-repeat opacity-60 pointer-events-none"
+          style={topoLinesBg}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 text-white">
+          <p className={`${labelSize} uppercase text-white/70 tracking-wider`}>
+            {label}
+          </p>
+          <h3
+            className={`${titleSize} font-semibold mt-1`}
+            style={brandOrangeColor}
+          >
+            {title}
+          </h3>
+          <p className={`mt-2 ${descSize} text-white/90`}>{description}</p>
+        </div>
+      </div>
+
+      <Image
+        src="/images/offers/bottom-vector-border.png"
+        alt=""
+        width={310}
+        height={28}
+        className="w-full"
+        aria-hidden="true"
+      />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Main component                                                     */
+/* ------------------------------------------------------------------ */
 export default function FishingHeroSection() {
   return (
-    <section className="relative w-full min-h-[1600px] sm:min-h-[950px] lg:min-h-[1000px] overflow-hidden">
+    <section
+      className="fishing-hero relative w-full overflow-hidden"
+      aria-label="Fishing hero section"
+    >
+      <style>{SCOPED_STYLES}</style>
+
       <Image
         src="/images/offers/fishing-bg.png"
-        alt="Lake"
+        alt="Scenic lake background"
         fill
         priority
         className="object-cover"
       />
+      <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
 
-      <div className="absolute inset-0 bg-black/30" />
-
-      <div className="absolute -top-4 md:top-0 left-0 w-full pointer-events-none z-10">
+      <div
+        className="absolute -top-1 md:top-0 left-0 w-full pointer-events-none z-10"
+        aria-hidden="true"
+      >
         <Image
           src="/images/contactus-page-images/cloudbg.png"
-          alt="Cloud overlay"
+          alt=""
           width={1600}
           height={200}
-          className="w-full h-[100px] sm:h-[140px] md:h-[200px] object-cover"
+          className="fishing-hero-cloud w-full object-cover"
         />
       </div>
 
-      <div className="relative z-20 max-w-[1150px] mx-auto px-6 pt-[99px] md:pt-[119px] text-center text-white">
-        <div className="lg:hidden pt-12 flex flex-col items-center">
-          <h1 className="text-2xl sm:text-3xl text-[#000000] font-semibold leading-[1.3] px-2">
-            Catch a Real-Life Monster in{" "}
-            <span className="text-[#000000]">the </span>
-            <span className="text-[#F5A623]">Best Spot on Earth.</span>
+      <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-24 lg:pt-28 text-center text-white">
+        <div className="lg:hidden mt-20 flex flex-col items-center">
+          <h1 className="text-4xl text-black font-semibold leading-tight text-center px-6">
+            Catch a Real-Life Monster in the{" "}
+            <span style={brandOrangeColor}>
+              Best
+              <br />
+              Spot on Earth.
+            </span>
           </h1>
-          <p className="mt-3 text-xs sm:text-sm font-light tracking-wide text-[#000000]">
-            You aren&apos;t just going fishing you&apos;re going on a hunt for a
+
+          <p className="mt-5 text-base font-normal text-black text-center px-6 leading-relaxed">
+            You aren&apos;t just going fishing; you are going on a hunt for a
             prehistoric legend.
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:justify-center items-center sm:items-start gap-10 sm:gap-6 mt-10 w-full px-2">
-            <div className="relative w-full max-w-[320px] sm:max-w-none sm:w-1/2 pb-[160px]">
-              <div className="relative z-10">
-                <Image
-                  src="/images/offers/offer-image-2.png"
-                  alt="Spoonbill"
-                  width={380}
-                  height={220}
-                  className="w-full h-[180px] sm:h-[210px] object-cover rounded-xl border-2 border-[#F5A623]"
-                />
-              </div>
-              <div className="absolute left-1/2 -translate-x-1/2 top-[116px] sm:top-[140px] w-[260px] sm:w-[88%] z-20 leading-[0]">
-                <Image
-                  src="/images/offers/top-vector-border.png"
-                  alt="border"
-                  width={300}
-                  height={28}
-                  className="w-full"
-                />
-                <div className="relative bg-[#2D4937] px-5 py-5 text-left">
-                  <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-                  <div className="relative z-10 text-white">
-                    <p className="text-[10px] uppercase text-white/70">
-                      The Legend
-                    </p>
-                    <h3 className="text-base font-semibold text-[#F5A623] mt-1">
-                      The Spoonbill
-                    </h3>
-                    <p className="mt-2 text-xs leading-[1.7] text-white/90">
-                      The Spoonbill is a giant fish that has been around since
-                      the time of the dinosaurs! They can grow up to 100 pounds
-                      and have a very cool &quot;paddle&quot; snout. They are
-                      massive, they are strong, and they are one of the most
-                      unique creatures in the water.
-                    </p>
-                  </div>
+          <div className="flex flex-col sm:flex-row sm:justify-center items-center sm:items-start gap-44 sm:gap-6 mt-10 w-full px-2">
+            {FISHING_CARDS.map((card, i) => (
+              <article
+                key={card.title}
+                className={`relative w-full max-w-xs sm:max-w-none sm:w-1/2 ${
+                  i === 0 ? "pb-52" : "pb-60"
+                } group`}
+              >
+                <div
+                  className="relative z-10 overflow-hidden rounded-xl border-2"
+                  style={brandOrangeBorder}
+                >
+                  <Image
+                    src={card.image}
+                    alt={card.imageAlt}
+                    width={380}
+                    height={220}
+                    className="w-full h-44 sm:h-52 object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-                <Image
-                  src="/images/offers/bottom-vector-border.png"
-                  alt="border"
-                  width={300}
-                  height={28}
-                  className="w-full"
-                />
-              </div>
-            </div>
 
-            <div className="relative w-full max-w-[320px] sm:max-w-none sm:w-1/2 pb-[240px]">
-              <div className="relative z-10">
-                <Image
-                  src="/images/activities/pond-fishing.png"
-                  alt="Grand Lake"
-                  width={380}
-                  height={220}
-                  className="w-full h-[180px] sm:h-[210px] object-cover rounded-xl border-2 border-[#F5A623]"
-                />
-              </div>
-              <div className="absolute left-1/2 -translate-x-1/2 top-[116px] sm:top-[140px] w-[260px] sm:w-[88%] z-20 leading-[0]">
-                <Image
-                  src="/images/offers/top-vector-border.png"
-                  alt="border"
-                  width={300}
-                  height={28}
-                  className="w-full"
-                />
-                <div className="relative bg-[#2D4937] px-5 py-5 text-left">
-                  <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-                  <div className="relative z-10 text-white">
-                    <p className="text-[10px] uppercase text-white/70">
-                      The Location
-                    </p>
-                    <h3 className="text-base font-semibold text-[#F5A623] mt-1">
-                      Grand Lake, Oklahoma
-                    </h3>
-                    <p className="mt-2 text-xs leading-[1.7] text-white/90">
-                      People travel from across the globe to visit Grand Lake.
-                      Why? Because it is the Spoonbill Capital of the World.
-                      With 46,000 acres of water and 1,300 miles of shoreline,
-                      it is the perfect place for these giants to hide.
-                    </p>
-                  </div>
+                <div
+                  className="absolute left-1/2 -translate-x-1/2 top-28 sm:top-36 w-64 sm:w-11/12 z-20"
+                  style={noLineHeight}
+                >
+                  <GreenOverlayCard
+                    label={card.label}
+                    title={card.title}
+                    description={card.description}
+                  />
                 </div>
-                <Image
-                  src="/images/offers/bottom-vector-border.png"
-                  alt="border"
-                  width={300}
-                  height={28}
-                  className="w-full"
-                />
+              </article>
+            ))}
+          </div>
+
+          <div className="w-full max-w-sm sm:max-w-lg mt-6 px-2">
+            <div
+              className="rounded-2xl border px-5 py-5"
+              style={{ ...creamBg, ...brandOrangeBorder }}
+            >
+              <div className="flex flex-col">
+                {ADVANTAGE_ITEMS.map((item, i) => (
+                  <React.Fragment key={item.heading}>
+                    {i > 0 && (
+                      <div className="w-full h-px my-4" style={dividerBg} />
+                    )}
+                    <div className="text-left">
+                      <div className="flex items-center gap-2">
+                        <Image
+                          src={item.icon}
+                          alt={item.iconAlt}
+                          width={40}
+                          height={40}
+                          className="w-10 h-10"
+                          unoptimized
+                        />
+                        <h4
+                          className={`text-sm font-semibold ${item.headingColor}`}
+                          style={
+                            item.headingColor === "" ? brandOrangeColor : {}
+                          }
+                        >
+                          {item.heading}
+                        </h4>
+                      </div>
+                      <p
+                        className={`text-xs font-semibold text-gray-800 mt-2 leading-relaxed ${
+                          i === 0 ? "ml-12" : ""
+                        }`}
+                      >
+                        {item.text}
+                      </p>
+                    </div>
+                  </React.Fragment>
+                ))}
               </div>
             </div>
           </div>
         </div>
 
-        <div className="hidden lg:flex justify-between items-start mt-8">
-          <div className="relative w-[380px] pb-[280px] -mt-2">
-            <div className="relative z-10">
+        <div className="hidden lg:flex justify-between items-start mt-20">
+          <article className="relative w-80 pb-60 mt-4 -ml-16 group">
+            <div
+              className="relative z-10 overflow-hidden rounded-xl border-2"
+              style={brandOrangeBorder}
+            >
               <Image
-                src="/images/offers/offer-image-2.png"
-                alt="Spoonbill"
+                src={FISHING_CARDS[0].image}
+                alt={FISHING_CARDS[0].imageAlt}
                 width={380}
-                height={240}
-                className="w-full h-[240px] object-cover rounded-xl border-2 border-[#F5A623]"
+                height={200}
+                className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
 
-            <div className="absolute left-1/2 -translate-x-1/2 top-[164px] w-[310px] z-20 leading-[0]">
-              <Image
-                src="/images/offers/top-vector-border.png"
-                alt="border"
-                width={310}
-                height={28}
-                className="w-full"
-              />
-
-              <div className="relative bg-[#2D4937] px-6 py-6 text-left">
-                <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-
-                <div className="relative z-10 text-white">
-                  <p className="text-xs uppercase text-white/70">The Legend</p>
-
-                  <h3 className="text-lg font-semibold text-[#F5A623] mt-1">
-                    The Spoonbill
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-[1.8] text-white/90">
-                    The Spoonbill is a giant fish that has been around since the
-                    time of the dinosaurs! They can grow up to 100 pounds and
-                    have a very cool &quot;paddle&quot; snout. They are massive,
-                    they are strong, and they are one of the most unique
-                    creatures in the water.{" "}
-                  </p>
-                </div>
-              </div>
-
-              <Image
-                src="/images/offers/bottom-vector-border.png"
-                alt="border"
-                width={310}
-                height={28}
-                className="w-full"
+            <div
+              className="absolute left-1/2 -translate-x-1/2 top-32 w-60 z-20"
+              style={noLineHeight}
+            >
+              <GreenOverlayCard
+                label={FISHING_CARDS[0].label}
+                title={FISHING_CARDS[0].title}
+                description={FISHING_CARDS[0].description}
+                labelSize="text-xs"
+                titleSize="text-base"
+                descSize="text-xs leading-relaxed"
+                padding="px-5 py-5"
               />
             </div>
-          </div>
+          </article>
 
-          <div className="flex flex-col items-center justify-start text-center max-w-[460px] -mt-14">
-            <h1 className="text-2xl md:text-[28px] text-[#000000] font-semibold leading-[1.3] whitespace-nowrap">
-              Catch a Real-Life Monster in
+          <div className="flex flex-col items-center justify-start text-center max-w-md mt-2">
+            <h1 className="text-2xl md:text-3xl text-black font-semibold leading-snug">
+              <span className="whitespace-nowrap">
+                Catch a Real-Life Monster in
+              </span>
+              <br />
+              the <span style={brandOrangeColor}>Best Spot on Earth.</span>
             </h1>
-            <h1 className="text-2xl md:text-[28px] text-[#000000] font-semibold leading-[1.3]">
-              <span className="text-[#000000]">the </span>
-              <span className="text-[#F5A623]">Best Spot on Earth.</span>
-            </h1>
-
-            <p className="mt-3 text-xs font-light tracking-wide text-[#000000]">
-              You aren&apos;t just going fishing — you&apos;re going on a hunt
-              for a prehistoric legend.
+            <p className="mt-3 text-xs font-light tracking-wide text-black">
+              You aren&apos;t just going fishing &mdash; you&apos;re going on a
+              hunt for a prehistoric legend.
             </p>
           </div>
 
-          <div className="relative w-[380px] pb-[280px] mt-17">
-            <div className="relative z-10">
+          <article className="relative w-80 pb-60 mt-36 group">
+            <div
+              className="relative z-10 overflow-hidden rounded-xl border-2"
+              style={brandOrangeBorder}
+            >
               <Image
-                src="/images/activities/pond-fishing.png"
-                alt="Grand Lake"
+                src={FISHING_CARDS[1].image}
+                alt={FISHING_CARDS[1].imageAlt}
                 width={380}
-                height={240}
-                className="w-full h-[240px] object-cover rounded-xl border-2 border-[#F5A623]"
+                height={200}
+                className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
 
-            <div className="absolute left-1/2 -translate-x-1/2 top-[164px] w-[310px] z-20 leading-[0]">
-              <Image
-                src="/images/offers/top-vector-border.png"
-                alt="border"
-                width={310}
-                height={28}
-                className="w-full"
-              />
-
-              <div className="relative bg-[#2D4937] px-6 py-6 text-left">
-                <div className="absolute inset-0 bg-[url('/images/svg/itineraries/lines.svg')] bg-repeat opacity-60" />
-
-                <div className="relative z-10 text-white">
-                  <p className="text-xs uppercase text-white/70">
-                    The Location
-                  </p>
-
-                  <h3 className="text-lg font-semibold text-[#F5A623] mt-1">
-                    Grand Lake, Oklahoma
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-[1.8] text-white/90">
-                    People travel from across the globe to visit Grand Lake.
-                    Why? Because it is the Spoonbill Capital of the World. With
-                    46,000 acres of water and 1,300 miles of shoreline, it is
-                    the perfect place for these giants to hide.
-                  </p>
-                </div>
-              </div>
-
-              <Image
-                src="/images/offers/bottom-vector-border.png"
-                alt="border"
-                width={310}
-                height={28}
-                className="w-full"
+            <div
+              className="absolute left-1/2 -translate-x-1/2 top-32 w-60 z-20"
+              style={noLineHeight}
+            >
+              <GreenOverlayCard
+                label={FISHING_CARDS[1].label}
+                title={FISHING_CARDS[1].title}
+                description={FISHING_CARDS[1].description}
+                labelSize="text-xs"
+                titleSize="text-base"
+                descSize="text-xs leading-relaxed"
+                padding="px-5 py-5"
               />
             </div>
-          </div>
+          </article>
         </div>
 
-        <div className="mt-10 sm:mt-14 lg:mt-16 flex justify-center px-2 sm:px-4">
-          <div className="w-full max-w-[1000px] bg-[#F5F1E6] rounded-[18px] border border-[var(--brand-orange)] px-4 sm:px-6 md:px-10 py-4 md:py-5">
-            <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-8">
-              <div className="sm:w-[42%] text-left">
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/images/megaphone.gif"
-                    alt="Megaphone"
-                    width={40}
-                    height={40}
-                    className="w-8 h-8"
-                    unoptimized
-                  />
-                  <h4 className="text-sm font-semibold text-[#2F2F2F]">
-                    The AOAP Advantage:
-                  </h4>
-                </div>
+        <div className="hidden lg:flex mt-16 justify-center px-4">
+          <div
+            className="w-full max-w-5xl rounded-2xl border px-10 py-5 transition-shadow duration-300 hover:shadow-lg"
+            style={{ ...creamBg, ...brandOrangeBorder }}
+          >
+            <div className="flex items-start gap-8">
+              {ADVANTAGE_ITEMS.map((item, i) => (
+                <React.Fragment key={item.heading}>
+                  {i > 0 && (
+                    <div
+                      className="w-px self-stretch shrink-0"
+                      style={dividerBg}
+                    />
+                  )}
 
-                <p className="text-sm font-semibold text-[#2F2F2F] mt-1 max-w-[420px] ml-11">
-                  From our docks at AOAP, you are just minutes away from the
-                  deep channels where these monsters live. You don&apos;t have
-                  to travel far to find the adventure of a lifetime. You&apos;re
-                  already there.
-                </p>
-              </div>
-
-              <div className="sm:hidden w-full h-[1px] bg-[#D8D2C6]"></div>
-              <div className="hidden sm:block w-[1px] self-stretch bg-[#D8D2C6] shrink-0"></div>
-
-              <div className="sm:w-[55%] text-left">
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/images/marker-lines.gif"
-                    alt="accent"
-                    width={40}
-                    height={40}
-                    className="w-8 h-8"
-                    unoptimized
-                  />
-                  <h4 className="text-sm font-semibold text-[var(--brand-orange)]">
-                    Fun fact
-                  </h4>
-                </div>
-
-                <p className="text-sm font-semibold text-[#2F2F2F] mt-1 max-w-[420px] ml-11">
-                  Catching a Spoonbill is a team effort. When you finally pull
-                  that 80-pound giant to the boat, it&apos;s a victory for
-                  everyone on board.
-                </p>
-              </div>
+                  <div className={`${i === 0 ? "w-5/12" : "w-7/12"} text-left`}>
+                    <div className="flex items-center gap-3">
+                      <Image
+                        src={item.icon}
+                        alt={item.iconAlt}
+                        width={40}
+                        height={40}
+                        className="w-8 h-8"
+                        unoptimized
+                      />
+                      <h4
+                        className={`text-sm font-semibold ${item.headingColor}`}
+                        style={item.headingColor === "" ? brandOrangeColor : {}}
+                      >
+                        {item.heading}
+                      </h4>
+                    </div>
+                    <p className="text-sm font-semibold text-gray-800 mt-1 max-w-md leading-relaxed ml-11">
+                      {item.text}
+                    </p>
+                  </div>
+                </React.Fragment>
+              ))}
             </div>
           </div>
         </div>
