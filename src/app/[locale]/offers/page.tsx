@@ -7,84 +7,168 @@ import BoatOfferSection from "@/components/offers/BoatOfferSection";
 import ClockTiking from "@/components/offers/ClockTiking";
 import HandleAdventure from "@/components/offers/HandleAdventure";
 import OffersFaq from "@/components/offers/OffersFaq";
+import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
+import FishingHeroSection from "@/components/ui/FishingHeroSection";
 import OfferSection from "@/components/ui/OfferSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
+import smokeAnimation from "../../../../public/icons/smoke.json";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
 import TestimonialSection from "./Testimonials/TestimonialSection";
-import FishingHeroSection from "@/components/ui/FishingHeroSection";
-import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
+
+/* ------------------------------------------------------------------ */
+/*  Constants                                                         */
+/* ------------------------------------------------------------------ */
+
+const BENEFITS = [
+  {
+    title: "The Huge Value",
+    description:
+      "You get a world-class charter valued at $250 per person ($1,000 total for a group of 4) completely on the house.",
+  },
+  {
+    title: "The Elite Adventure",
+    description:
+      "This isn\u2019t just \u2018fishing.\u2019 It\u2019s a high-speed hunt for a prehistoric giant that weighs up to 100 pounds.",
+  },
+  {
+    title: "The All-Inclusive Perks",
+    description:
+      "Because you\u2019re staying at AOAP, your meals and snacks for the boat are already covered. We handle the boat, the guide, and the gear\u2014you just handle the battle.",
+  },
+];
+
+const CAMPSPOT_URL =
+  "https://www.campspot.com/book/americas-outdoor-adventure-park";
+
+const HERO_DESCRIPTION =
+  "We are giving away our most legendary AOAP experience. For a limited time, every 4-night stay includes a private, 4-hour Spoonbill Fishing Charter for your group. Experience the \u201CSpoonbill Capital of the World\u201D with the best high-tech gear in the game. No experience is required\u2014just a craving for an 80-pound adrenaline rush that you will never forget.";
+
+/* ------------------------------------------------------------------ */
+/*  Helper Components                                                 */
+/* ------------------------------------------------------------------ */
+
+function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
+  const isDesktop = variant === "desktop";
+
+  return (
+    <div className={isDesktop ? "mt-2" : "mt-4"}>
+      {BENEFITS.map((benefit, index) => (
+        <div key={benefit.title}>
+          <div className="flex items-start gap-4">
+            <Image
+              src="/images/offers/bullets.png"
+              alt=""
+              width={isDesktop ? 32 : 36}
+              height={isDesktop ? 32 : 36}
+              className={`object-contain shrink-0 ${
+                isDesktop ? "w-8 h-8" : "w-9 h-9"
+              }`}
+              unoptimized
+              aria-hidden="true"
+            />
+            <div
+              className={`flex-1 flex flex-col ${
+                isDesktop ? "gap-1" : "gap-1.5"
+              }`}
+            >
+              <h4
+                className={`font-bold text-white m-0 ${
+                  isDesktop ? "text-sm" : "text-base"
+                }`}
+              >
+                {benefit.title}
+              </h4>
+              <p
+                className={`m-0 ${
+                  isDesktop
+                    ? "text-xs"
+                    : "text-sm text-white/85 leading-relaxed"
+                }`}
+              >
+                {benefit.description}
+              </p>
+            </div>
+          </div>
+          {index < BENEFITS.length - 1 && (
+            <div
+              className={`${styles.dividerLine} ${isDesktop ? "my-3" : "my-4"}`}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page Component                                                    */
+/* ------------------------------------------------------------------ */
 
 const Page = () => {
   const isMobile = useMobile();
 
-  const benefits = [
-    {
-      title: "The Huge Value",
-      description:
-        "You get a world-class charter valued at $250 per person ($1,000 total for a group of 4) completely on the house.",
-    },
-    {
-      title: "The Elite Adventure",
-      description:
-        "This isn't just 'fishing.' It's a high-speed hunt for a prehistoric giant that weighs up to 100 pounds.",
-    },
-    {
-      title: "The All-Inclusive Perks",
-      description:
-        "Because you're staying at AOAP, your meals and snacks for the boat are already covered. We handle the boat, the guide, and the gear—you just handle the battle.",
-    },
-  ];
+  const handleBookClick = () => {
+    window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <>
       <MainNavbarV2 stickyShowsNavLinks={false} isHomepage={false} />
 
+      {/* ===== HERO SECTION ===== */}
       <section
-        className={`${styles.heroSection} ${isMobile ? styles.mobileHeight : ""} relative ${isMobile ? "" : "h-screen"} w-full overflow-hidden ${
-          isMobile ? "-mt-19" : "-mt-[180px]"
-        }`}
+        className={`${styles.heroSection} ${
+          isMobile ? `${styles.mobileHeight} -mt-19` : "h-screen -mt-[180px]"
+        } relative w-full overflow-hidden`}
       >
-        {/* Background image */}
+        {/* Background Image */}
         <div
           className={`${styles.backgroundImage} absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat pointer-events-none z-0`}
+          aria-hidden="true"
         />
 
-        {/* Copy, positioned over the video */}
+        {/* Hero Content */}
         <div
           className={`absolute inset-0 flex !justify-around top-1/3 -translate-y-1 ${
             isMobile ? "justify-center" : "justify-start"
           } text-white z-10`}
         >
+          {/* ---- Left Column: Copy ---- */}
           <div
-            className={`${
+            className={
               isMobile
-                ? "w-full px-2 md:px-0 md:w-[90%] max-w-[340px] text-center"
+                ? "w-full px-6 max-w-[460px] text-center"
                 : "max-w-[580px]"
-            }`}
+            }
           >
             <p
-              className={`${isMobile ? "text-sm" : "text-md"} opacity-90 resort-pool`}
+              className={`opacity-90 resort-pool ${
+                isMobile ? "text-base" : "text-md"
+              }`}
             >
-              Let&apos;s Make This Year Memorable
+              THE ULTIMATE ALL-INCLUSIVE UPGRADE
             </p>
+
             <h1
-              className={`${
+              className={`font-bold ${
                 isMobile
-                  ? "text-3xl leading-snug"
+                  ? "text-[26px] leading-snug"
                   : "text-2xl md:text-4xl leading-tight"
-              } font-bold`}
+              }`}
             >
-              Book 4 Nights. Get a $1,000
-              {/* Desktop Version */}
-              <span className="hidden md:inline-block relative px-4 py-2">
+              <span className="whitespace-nowrap">
+                Book 4 Nights. Get a $1,000
+              </span>
+              <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
                 <Image
                   src="/icons/home-heading-bg.svg"
-                  alt="heading-bg"
+                  alt=""
                   fill
                   className="object-contain"
+                  aria-hidden="true"
                 />
                 <span className="relative z-10 whitespace-nowrap">
                   Private Fishing Charter
@@ -95,89 +179,139 @@ const Page = () => {
             </h1>
 
             <p
-              className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
+              className={`mt-2 opacity-90 font-syne ${
+                isMobile
+                  ? "mb-5 text-[15px] leading-[1.7]"
+                  : "mb-2 text-xs leading-relaxed w-[80%]"
+              }`}
             >
-              {
-                "We are giving away our most legendary AOAP experience. For a limited time, every 4-night stay includes a private, 4-hour Spoonbill Fishing Charter for your group. Experience the 'Spoonbill Capital of the World' with the best high-tech gear in the game. No experience is required—just a craving for an 80-pound adrenaline rush that you will never forget."
-              }
+              {HERO_DESCRIPTION}
             </p>
+
             <CTAButtonV2
               text="Claim my $1,000 Free Charter"
               variant="white"
-              className="!min-h-[30px] !py-1 !text-sm"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.open(
-                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                    "_blank",
-                    "noopener,noreferrer"
-                  );
-                }
-              }}
+              className={
+                isMobile
+                  ? "!min-h-[44px] !py-2 !text-base"
+                  : "!min-h-[30px] !py-1 !text-sm"
+              }
+              hoverAnimation={smokeAnimation}
+              showAnimation
+              onClick={handleBookClick}
             />
 
-            <div className={isMobile ? "flex flex-col items-center" : ""}>
+            <div className={isMobile ? "flex flex-col items-center mt-2" : ""}>
               <Image
                 src="/images/limited-offer.gif"
                 alt="Limited Offer"
                 width={150}
                 height={100}
-                className={`object-contain w-[100px] h-auto ${isMobile ? "" : "ml-[-10px]"}`}
+                className={`object-contain h-auto ${
+                  isMobile ? "w-[140px]" : "w-[100px] ml-[-10px]"
+                }`}
                 unoptimized
               />
             </div>
           </div>
-          <div
-            className={`${styles.specialOfferContainer} rounded-lg p-6 max-w-sm`}
-          >
-            <div className="flex flex-col">
-              <span className="text-xl text-center !font-bold text-white">
-                Why This Offer is Special
-              </span>
-              <div className="flex items-center gap-2 mt-2">
-                <div className={`${styles.dividerLine} flex-1`}></div>
-                <div className={styles.starIcon}></div>
-                <div className={`${styles.dividerLine} flex-1`}></div>
-              </div>
 
-              {/* Benefits Section */}
-              <div className="mt-2">
-                {benefits.map((benefit, index) => (
-                  <div key={index}>
-                    <div className="flex items-start gap-4">
-                      <Image
-                        src="/images/offers/bullets.png"
-                        alt="checkmark"
-                        width={32}
-                        height={32}
-                        className="w-8 h-8 object-contain"
-                        unoptimized
-                      />
-                      <div className="flex-1 flex flex-col gap-1">
-                        <h4 className="text-sm font-bold text-white m-0">
-                          {benefit.title}
-                        </h4>
-                        <p className="text-xs m-0">{benefit.description}</p>
-                      </div>
-                    </div>
-                    {index < benefits.length - 1 && (
-                      <div className={`${styles.dividerLine} my-3`}></div>
-                    )}
-                  </div>
-                ))}
+          {/* ---- Desktop: Special Offer Card ---- */}
+          {!isMobile && (
+            <div
+              className={`${styles.specialOfferContainer} relative rounded-lg p-6 max-w-sm overflow-visible`}
+            >
+              <Image
+                src="/images/marker-lines-offer.gif"
+                alt=""
+                width={60}
+                height={60}
+                className={
+                  "absolute rotate-[120deg] -top-1 right-1 " +
+                  "w-[38px] h-[38px] " +
+                  "md:-top-2 md:right-3 md:w-[50px] md:h-[50px] " +
+                  "lg:w-[60px] lg:h-[60px] " +
+                  "object-contain pointer-events-none z-10"
+                }
+                unoptimized
+                aria-hidden="true"
+              />
+              <div className="flex flex-col">
+                <span className="text-xl text-center font-bold text-white">
+                  Why This Offer is Special
+                </span>
+                <div className="flex items-center gap-2 mt-2">
+                  <div className={`${styles.dividerLine} flex-1`} />
+                  <div className={styles.starIcon} />
+                  <div className={`${styles.dividerLine} flex-1`} />
+                </div>
+                <BenefitsList variant="desktop" />
               </div>
             </div>
-          </div>
+          )}
+        </div>
+
+        {/* Mobile: Bottom Gradient Fade */}
+        {isMobile && (
+          <div
+            className="absolute bottom-0 left-0 w-full h-[120px] z-[5] pointer-events-none bg-gradient-to-t from-white/80 via-white/30 to-transparent"
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Hero Bottom Border */}
+        <div className="absolute bottom-0 left-0 w-full z-10 pointer-events-none">
+          <Image
+            src="/images/offers/offer-hero-bottom-border.png"
+            alt=""
+            width={1600}
+            height={100}
+            className="w-full h-auto object-cover"
+            aria-hidden="true"
+          />
         </div>
       </section>
+
+      {/* ===== MOBILE: Special Offer Card (overlapping hero) ===== */}
+      {isMobile && (
+        <section className="relative z-20 w-full px-5 -mt-[7rem]">
+          <div
+            className={`${styles.specialOfferContainer} relative rounded-lg px-4 py-4 max-w-[320px] mx-auto backdrop-blur-sm overflow-visible`}
+          >
+            <div className="flex flex-col">
+              <span className="text-lg text-center font-bold text-white relative inline-block">
+                Why This Offer is Special
+                <Image
+                  src="/images/marker-lines-offer.gif"
+                  alt=""
+                  width={30}
+                  height={30}
+                  className="absolute rotate-[120deg] -top-2 -right-5 w-[28px] h-[28px] object-contain pointer-events-none"
+                  unoptimized
+                  aria-hidden="true"
+                />
+              </span>
+              <div className="flex items-center gap-2 mt-3">
+                <div className={`${styles.dividerLine} flex-1`} />
+                <div className={styles.starIcon} />
+                <div className={`${styles.dividerLine} flex-1`} />
+              </div>
+              <BenefitsList variant="mobile" />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ===== PAGE SECTIONS ===== */}
       <OfferSection />
       <TestimonialSection />
       <FishingAudienceSection />
       <FishingHeroSection />
       <HandleAdventure />
+
       <div className="mb-20">
         <OfferHighlights />
       </div>
+
       <OffersFaq />
       <BoatOfferSection />
       <ClockTiking />
