@@ -51,6 +51,16 @@ const topoLinesBg = {
   backgroundRepeat: "repeat",
 } as const;
 
+const markerGifDesktop = {
+  left: "calc(-2.5rem - 4px)",
+  top: "-2.5rem",
+} as const;
+
+const markerGifMobile = {
+  left: "calc(-2rem - 4px)",
+  top: "-2rem",
+} as const;
+
 const SCOPED_STYLES = `
   .fishing-hero { min-height: 1600px; }
   .fishing-hero-cloud { height: 60vh; }
@@ -218,24 +228,41 @@ export default function FishingHeroSection() {
                       <div className="w-full h-px my-4" style={dividerBg} />
                     )}
                     <div className="text-left">
-                      <div className="flex items-center gap-2">
-                        <Image
-                          src={item.icon}
-                          alt={item.iconAlt}
-                          width={40}
-                          height={40}
-                          className="w-10 h-10"
-                          unoptimized
-                        />
-                        <h4
-                          className={`text-sm font-semibold ${item.headingColor}`}
-                          style={
-                            item.headingColor === "" ? brandOrangeColor : {}
-                          }
-                        >
-                          {item.heading}
-                        </h4>
-                      </div>
+                      {i === 0 ? (
+                        <div className="flex items-center gap-2">
+                          <Image
+                            src={item.icon}
+                            alt={item.iconAlt}
+                            width={40}
+                            height={40}
+                            className="w-10 h-10"
+                            unoptimized
+                          />
+                          <h4
+                            className={`text-sm font-semibold ${item.headingColor}`}
+                          >
+                            {item.heading}
+                          </h4>
+                        </div>
+                      ) : (
+                        <div className="relative inline-block overflow-visible">
+                          <h4
+                            className="text-lg font-semibold"
+                            style={brandOrangeColor}
+                          >
+                            {item.heading}
+                          </h4>
+                          <Image
+                            src={item.icon}
+                            alt={item.iconAlt}
+                            width={64}
+                            height={64}
+                            className="absolute w-16 h-16 z-20 pointer-events-none"
+                            style={markerGifMobile}
+                            unoptimized
+                          />
+                        </div>
+                      )}
                       <p
                         className={`text-xs font-semibold text-gray-800 mt-2 leading-relaxed ${
                           i === 0 ? "ml-12" : ""
@@ -343,23 +370,46 @@ export default function FishingHeroSection() {
                   )}
 
                   <div className={`${i === 0 ? "w-5/12" : "w-7/12"} text-left`}>
-                    <div className="flex items-center gap-3">
-                      <Image
-                        src={item.icon}
-                        alt={item.iconAlt}
-                        width={40}
-                        height={40}
-                        className="w-8 h-8"
-                        unoptimized
-                      />
-                      <h4
-                        className={`text-sm font-semibold ${item.headingColor}`}
-                        style={item.headingColor === "" ? brandOrangeColor : {}}
-                      >
-                        {item.heading}
-                      </h4>
-                    </div>
-                    <p className="text-sm font-semibold text-gray-800 mt-1 max-w-md leading-relaxed ml-11">
+                    {i === 0 ? (
+                      <div className="flex items-center gap-3">
+                        <Image
+                          src={item.icon}
+                          alt={item.iconAlt}
+                          width={40}
+                          height={40}
+                          className="w-8 h-8"
+                          unoptimized
+                        />
+                        <h4
+                          className={`text-sm font-semibold ${item.headingColor}`}
+                        >
+                          {item.heading}
+                        </h4>
+                      </div>
+                    ) : (
+                      <div className="relative inline-block overflow-visible ml-6">
+                        <h4
+                          className="text-lg font-semibold"
+                          style={brandOrangeColor}
+                        >
+                          {item.heading}
+                        </h4>
+                        <Image
+                          src={item.icon}
+                          alt={item.iconAlt}
+                          width={80}
+                          height={80}
+                          className="absolute w-20 h-20 z-20 pointer-events-none"
+                          style={markerGifDesktop}
+                          unoptimized
+                        />
+                      </div>
+                    )}
+                    <p
+                      className={`text-sm font-semibold text-gray-800 mt-1 max-w-md leading-relaxed ${
+                        i === 0 ? "ml-11" : "ml-6"
+                      }`}
+                    >
                       {item.text}
                     </p>
                   </div>
