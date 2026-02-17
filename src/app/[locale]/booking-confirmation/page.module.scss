@@ -31,6 +31,7 @@
     padding: 1em 0;
     width: 80%;
     margin: 0 auto;
+    font-size: 1.6em;
   }
 
   & .bookingId {
@@ -169,6 +170,7 @@
     display: flex;
     align-items: center;
     & .actionButton {
+      cursor: pointer;
       border: 1px solid $grey-300;
       border-radius: 30px;
       padding: 1em;

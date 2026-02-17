@@ -3,8 +3,7 @@
 export const dynamic = "force-dynamic";
 
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import WhiteHeader from "@/components/common/WhiteHeader";
-import Footer from "@/components/ui/Footer";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import { showToast } from "@/lib/toast";
 import Lottie from "lottie-react";
 import checkmarkAnimation from "@/assets/lottie/90904-check.json";
@@ -14,7 +13,9 @@ import Checkbox from "@/components/common/form-fields/Checkbox";
 import { useState, Suspense, useEffect, useRef } from "react";
 import { format, parseISO } from "date-fns";
 import { getFromLocalStorage, removeFromLocalStorage } from "@/lib/utils";
-import { CART_ID } from "@/lib/constants/common";
+import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
+import { useAppSelector } from "@/store/hooks";
+import { selectIsAuthed } from "@/store/features/authSlice";
 import { getCartItems } from "@/lib/api/catalogs";
 import axiosAPI from "@/lib/api/axios";
 import { submitBookingRequest } from "@/lib/api/guests";
@@ -126,6 +127,7 @@ const BookingConfirmationContent = () => {
   const [iataNumber, setIataNumber] = useState("");
   const [estimatedTimeOfArrival, setEstimatedTimeOfArrival] = useState("");
   const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
+  const isLoggedIn = useAppSelector(selectIsAuthed);
   const isActive = true;
   const [allterms, checkAllTerms] = useState(true);
   const webhookCalledRef = useRef(false);
@@ -320,7 +322,12 @@ const BookingConfirmationContent = () => {
 
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
-      <WhiteHeader showNavigationSearch={false} />
+      <MainNavbarV2
+        stickyByDefault
+        stickyShowsNavLinks
+        hideBookingWidget
+        isHomepage={false}
+      />
       <div className={styles.pagerWrapper}>
         <div className={styles.bodyContainer}>
           <div className={styles.bookingParentWrapper}>
@@ -457,7 +464,7 @@ const BookingConfirmationContent = () => {
                   </div>
                 </div>
 
-                <div className={styles.deafultCard}>
+                {/* <div className={styles.deafultCard}>
                   <h3 className={styles.cardHeader}>Booking Status</h3>
 
                   <div className={styles.bookingWrapper}>
@@ -485,7 +492,7 @@ const BookingConfirmationContent = () => {
                       </span>
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 <div className={styles.deafultCard}>
                   <h3 className={styles.cardHeader}>Take Actions</h3>
@@ -501,7 +508,7 @@ const BookingConfirmationContent = () => {
                         update GUEST info
                       </span>
                     </div>
-                    <div className={styles.actionButton}>
+                    {/* <div className={styles.actionButton}>
                       <span
                         className={`${styles.actionBtnIcon} material-symbols-outlined`}
                       >
@@ -510,8 +517,13 @@ const BookingConfirmationContent = () => {
                       <span className={styles.actionButtonLabel}>
                         upload documents
                       </span>
-                    </div>
-                    <div className={styles.actionButton}>
+                    </div> */}
+                    <div
+                      className={styles.actionButton}
+                      onClick={() =>
+                        window.open(WAIVER_URL, "_blank", "noopener,noreferrer")
+                      }
+                    >
                       <span
                         className={`${styles.actionBtnIcon} material-symbols-outlined`}
                       >
@@ -667,7 +679,7 @@ const BookingConfirmationContent = () => {
                     </div>
                   </div>
                 </div>
-                <div className={styles.deafultCard}>
+                {/* <div className={styles.deafultCard}>
                   <div className={styles.paidWrapper}>
                     <h3 className={styles.paidHeader}>Balance to be paid</h3>
                   </div>
@@ -734,7 +746,6 @@ const BookingConfirmationContent = () => {
                 </div>
 
                 <div className={styles.btnWrapper}>
-                  {/* <div className="btnContainer"> */}
                   <button className="ctaBtn ctaBtnFull">
                     <span className="ctaText">Pay Now</span>
                     <span className="ctaIconWrapper">
@@ -743,17 +754,16 @@ const BookingConfirmationContent = () => {
                       </span>
                     </span>
                   </button>
-                  {/* </div> */}
-                </div>
+                </div> */}
               </div>
             </div>
-            <div className={styles.btnWrapper}>
-              {/* <div className="btnContainer"> */}
-              <button className="ctaBtn withOutIcon">
-                <span className="ctaText">view booking details</span>
-              </button>
-              {/* </div> */}
-            </div>
+            {isLoggedIn && (
+              <div className={styles.btnWrapper}>
+                <button className="ctaBtn withOutIcon">
+                  <span className="ctaText">view booking details</span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

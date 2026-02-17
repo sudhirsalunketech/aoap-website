@@ -16,6 +16,12 @@ import { MapPinIcon } from "@/components/icons/MapPinIcon";
 import { EmailIcon } from "@/components/icons/EmailIcon";
 import { PhoneIcon } from "@/components/icons/PhoneIcon";
 import styles from "@/styles/scss/Checkout.module.scss";
+import {
+  EMAIL_ID,
+  MAP_TITLE,
+  MAP_URL,
+  PHONE_NUMBER,
+} from "@/lib/constants/common";
 
 // Type for icon components
 type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
@@ -70,7 +76,15 @@ const ThingsToKnow: React.FC = () => {
           <span>Address and How to reach?</span>
         </div>
         <div className={styles.addressSection}>
-          <div className={styles.mapImageContainer}></div>
+          <div className={styles.mapImageContainer}>
+            <iframe
+              title={MAP_TITLE}
+              src={MAP_URL}
+              className={styles.mapIframe}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
           <div className={styles.addressDetails}>
             <div className={styles.addressItem}>
               <MapPinIcon className={styles.addressItemIcon} />
@@ -80,13 +94,13 @@ const ThingsToKnow: React.FC = () => {
               <EmailIcon
                 className={`${styles.addressItemIcon} ${styles.emailIcon}`}
               />
-              <span>Info@aoapark.com</span>
+              <a href={`mailto:${EMAIL_ID}`}>{EMAIL_ID}</a>
             </div>
             <div className={styles.addressItem}>
               <PhoneIcon
                 className={`${styles.addressItemIcon} ${styles.phoneIcon}`}
               />
-              <span>+1 (888) 660-4620</span>
+              <a href={`tel:${PHONE_NUMBER}`}>{PHONE_NUMBER}</a>
             </div>
             <p className={styles.addressDescription}>
               Lorem ipsum dolor sit amet consectetur. Mauris facilisis vitae sit

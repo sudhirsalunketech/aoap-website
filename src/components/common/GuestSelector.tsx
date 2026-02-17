@@ -6,6 +6,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  ADULTS_MAX_COUNT,
+  CHILDREN_MAX_COUNT,
+  PETS_MAX_COUNT,
+} from "@/constants/configKeys";
 
 type GuestSelectorProps = {
   adults: number;
@@ -98,19 +103,27 @@ export default function GuestSelector({
             label="Adults"
             count={adults}
             onDecrement={() => handleDecrement(adults, onAdultsChange)}
-            onIncrement={() => handleIncrement(adults, onAdultsChange)}
+            onIncrement={() => {
+              if (adults < ADULTS_MAX_COUNT)
+                handleIncrement(adults, onAdultsChange);
+            }}
           />
           <GuestCounter
             label="Children"
             count={childrenCount}
             onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
-            onIncrement={() => handleIncrement(childrenCount, onChildrenChange)}
+            onIncrement={() => {
+              if (childrenCount < CHILDREN_MAX_COUNT)
+                handleIncrement(childrenCount, onChildrenChange);
+            }}
           />
           <GuestCounter
             label="Pets"
             count={pets}
             onDecrement={() => handleDecrement(pets, onPetsChange)}
-            onIncrement={() => handleIncrement(pets, onPetsChange)}
+            onIncrement={() => {
+              if (pets < PETS_MAX_COUNT) handleIncrement(pets, onPetsChange);
+            }}
           />
         </div>
       </PopoverContent>

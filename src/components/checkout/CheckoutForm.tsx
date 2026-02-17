@@ -252,7 +252,7 @@ const PaymentDetails: React.FC<{
         </div>
       </div>
 
-      <hr className={styles.paymentDivider} />
+      {/* <hr className={styles.paymentDivider} />
 
       <div className={styles.paymentOptions}>
         <ToggleOption
@@ -268,9 +268,9 @@ const PaymentDetails: React.FC<{
         >
           {formatPrice(depositAmount)}
         </div>
-      </div>
+      </div> */}
 
-      <hr className={styles.paymentDivider} />
+      {/* <hr className={styles.paymentDivider} />
 
       <div className={styles.paymentOptions}>
         <ToggleOption
@@ -290,10 +290,10 @@ const PaymentDetails: React.FC<{
             />
           </div>
         )}
-      </div>
+      </div> */}
 
       {/* Use Loyalty Points */}
-      <div className={styles.loyaltyPointsSection}>
+      {/* <div className={styles.loyaltyPointsSection}>
         <div className={styles.loyaltyPointsContent}>
           <Checkbox
             checked={useLoyaltyPoints}
@@ -308,10 +308,10 @@ const PaymentDetails: React.FC<{
             </span>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Promo Code */}
-      <div className={styles.promoCodeSection}>
+      {/* <div className={styles.promoCodeSection}>
         <div className={styles.promoCodeContent}>
           <div className={styles.promoCodeLeft}>
             <Image
@@ -336,7 +336,7 @@ const PaymentDetails: React.FC<{
             </button>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Policies */}
       <div className={styles.policiesSection}>
@@ -728,7 +728,7 @@ const CheckoutForm: React.FC = () => {
                           />
                         </div>
 
-                        <div className={`${styles.loginContinueButton} mt-4`}>
+                        <div className={`${styles.loginContinueButton} mt-6`}>
                           <button
                             type="submit"
                             className="filter-apply-button w-full"
@@ -916,7 +916,10 @@ const CheckoutForm: React.FC = () => {
 
                     <p className={styles.signUpText}>
                       Don&apos;t have an account?{" "}
-                      <SignUpPopup countryCodeOptions={countryCodeOptions}>
+                      <SignUpPopup
+                        countryCodeOptions={countryCodeOptions}
+                        defaultView="register"
+                      >
                         <button
                           type="button"
                           className={styles.signUpLinkButton}

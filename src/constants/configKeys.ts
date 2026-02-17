@@ -30,3 +30,5 @@ export const DEFAULT_CONFIG_VALUES: Record<ConfigKeyValue, boolean> = {
 };
 
 export const PETS_MAX_COUNT = 5;
+export const ADULTS_MAX_COUNT = 16;
+export const CHILDREN_MAX_COUNT = 16;

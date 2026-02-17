@@ -2,3 +2,9 @@ export const CART_ID = "CART_ID";
 export const WAIVER_URL =
   "https://waiver.smartwaiver.com/w/qoje9cocba28nabtjzgt6e/web";
 export const FOOD_MENU_PDF = "food_menu.pdf";
+
+export const EMAIL_ID = "reservations@aoapark.com";
+export const PHONE_NUMBER = "+1 (888) 660-4620";
+export const MAP_URL =
+  "https://www.google.com/maps?q=36.4393338,-94.8074205&z=15&output=embed";
+export const MAP_TITLE = "America's Outdoor Adventure Park location";

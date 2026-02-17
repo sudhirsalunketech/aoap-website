@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ProductPricing, Unit } from "@/lib/api/catalogs";
 import styles from "./styles/ListingCard.module.scss";
 import { useAppSelector } from "@/store/hooks";
@@ -57,6 +58,7 @@ export default function ListingCard({
 }: ListingCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isBookNowHovered, setIsBookNowHovered] = useState(false);
+  const [showFullDescription, setShowFullDescription] = useState(false);
 
   // Check if this product is in the cart
   const isInCart = useAppSelector(selectIsProductInCart(id));
@@ -318,12 +320,13 @@ export default function ListingCard({
               {shouldTruncate ? (
                 <>
                   {truncatedDescription}...{" "}
-                  <a
-                    href="#"
+                  <button
+                    type="button"
+                    onClick={() => setShowFullDescription(true)}
                     className="text-brand-orange hover:underline font-medium"
                   >
                     <u>Read More</u>
-                  </a>
+                  </button>
                 </>
               ) : (
                 description
@@ -528,6 +531,42 @@ export default function ListingCard({
           </div>
         </div>
       </div>
+
+      {/* Full Description Popup */}
+      <Dialog open={showFullDescription} onOpenChange={setShowFullDescription}>
+        <DialogContent className="max-w-[500px] w-full p-6 bg-white shadow-lg [&>button]:hidden rounded-xl">
+          <DialogTitle className="sr-only">{title} Description</DialogTitle>
+          <div className="relative">
+            <button
+              onClick={() => setShowFullDescription(false)}
+              className="absolute -top-1 -right-1 p-1 hover:opacity-70 transition-opacity"
+              aria-label="Close"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M18 6L6 18M6 6L18 18"
+                  stroke="#5D5D5D"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <h3 className="text-lg font-semibold text-[#1A1A1A] pr-8 mb-4">
+              {title}
+            </h3>
+            <p className="text-sm text-gray-600 leading-relaxed">
+              {description}
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

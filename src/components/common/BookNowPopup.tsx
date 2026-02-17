@@ -8,8 +8,19 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { Unit } from "@/lib/api/catalogs";
-import { PETS_MAX_COUNT } from "@/constants/configKeys";
+import {
+  ADULTS_MAX_COUNT,
+  CHILDREN_MAX_COUNT,
+  PETS_MAX_COUNT,
+} from "@/constants/configKeys";
 import { useMobile } from "@/hooks/useMobile";
+import showToast from "@/lib/toast";
+import {
+  selectAdults as selectWidgetAdults,
+  selectChildren as selectWidgetChildren,
+} from "@/store/features/bookingSlice";
+import { selectCartItems } from "@/store/features/cartSlice";
+import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -72,6 +83,14 @@ export default function BookNowPopup({
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(
     initialUnitId
   );
+
+  // Widget (search bar) guest counts
+  const widgetAdults = useAppSelector(selectWidgetAdults);
+  const widgetChildren = useAppSelector(selectWidgetChildren);
+  const widgetTotal = widgetAdults + widgetChildren;
+
+  // Existing cart items
+  const cartItems = useAppSelector(selectCartItems);
 
   // Update selectedUnitId and guest counts when dialog opens
   useEffect(() => {
@@ -154,6 +173,31 @@ export default function BookNowPopup({
     } else {
       onBook?.(bookingData);
     }
+
+    // Check if total cabin guests exceed the BookingWidget guest count
+    if (widgetTotal > 0) {
+      const existingCartTotal = cartItems.reduce((sum, item) => {
+        const attr = item.attribute as
+          | { adult?: number; child?: number }
+          | undefined;
+        // In edit mode, exclude the current item being edited
+        if (isEditMode && (item.cartItemId as string) === cartItemId) {
+          return sum;
+        }
+        return sum + (attr?.adult ?? 0) + (attr?.child ?? 0);
+      }, 0);
+
+      const newCabinTotal = existingCartTotal + adults + childrenCount;
+
+      if (newCabinTotal > widgetTotal) {
+        showToast.warning(
+          "Guest count exceeded",
+          `Your cabin selections total ${newCabinTotal} guests, but your search is for ${widgetTotal}. Consider updating your guest count in the booking bar.`,
+          { duration: 5000, position: "top-right" }
+        );
+      }
+    }
+
     setOpen(false);
   };
 
@@ -241,14 +285,15 @@ export default function BookNowPopup({
                     <span className={styles.guestValue}>{adults}</span>
                     <button
                       type="button"
-                      onClick={() =>
-                        handleCounterChange(
-                          adults,
-                          setAdults,
-                          adults,
-                          childrenCount
-                        )
-                      }
+                      onClick={() => {
+                        if (adults < ADULTS_MAX_COUNT)
+                          handleCounterChange(
+                            adults,
+                            setAdults,
+                            adults,
+                            childrenCount
+                          );
+                      }}
                       className="filter-counter-button"
                     >
                       <Image
@@ -282,14 +327,15 @@ export default function BookNowPopup({
                     <span className={styles.guestValue}>{childrenCount}</span>
                     <button
                       type="button"
-                      onClick={() =>
-                        handleCounterChange(
-                          childrenCount,
-                          setChildrenCount,
-                          adults,
-                          childrenCount
-                        )
-                      }
+                      onClick={() => {
+                        if (childrenCount < CHILDREN_MAX_COUNT)
+                          handleCounterChange(
+                            childrenCount,
+                            setChildrenCount,
+                            adults,
+                            childrenCount
+                          );
+                      }}
                       className="filter-counter-button"
                     >
                       <Image

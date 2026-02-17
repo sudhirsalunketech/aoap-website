@@ -210,6 +210,12 @@ export default function BookingSummary({
               const productImage = item.productImage as string;
               const totalMinPrice = (item.totalMinPrice as number) || 0;
               const guestsCount = (item.guestsCount as number) || 0;
+              const attribute =
+                (item.attribute as {
+                  adult?: number;
+                  child?: number;
+                  pet?: number;
+                }) || {};
 
               return (
                 <React.Fragment key={cartItemId}>
@@ -251,6 +257,7 @@ export default function BookingSummary({
                         />
                         <span className={styles.cartItemCapacityText}>
                           {guestsCount}
+                          {item.unitId ? `, ${item.unitId as string}` : null}
                         </span>
                       </div>
                     </div>
@@ -277,6 +284,9 @@ export default function BookingSummary({
                         locationName={productName}
                         initialUnitId={(item.unitId as string) || null}
                         isEditMode={true}
+                        initialAdults={attribute.adult ?? 0}
+                        initialChildren={attribute.child ?? 0}
+                        initialPets={attribute.pet ?? 0}
                         cartItemId={cartItemId}
                         cartId={cartId || undefined}
                         productId={
@@ -383,7 +393,7 @@ export default function BookingSummary({
           )}
 
           {/* Reward Points - only on checkout (showActions=false) */}
-          {!showActions && totalPrice > 0 && (
+          {/* {!showActions && totalPrice > 0 && (
             <div className={styles.rewardPointsSection}>
               <p className={styles.rewardPointsText}>
                 You will earn{" "}
@@ -398,7 +408,7 @@ export default function BookingSummary({
                 on this booking.
               </p>
             </div>
-          )}
+          )} */}
 
           {/* Financial Summary */}
           <div

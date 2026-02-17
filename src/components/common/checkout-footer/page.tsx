@@ -36,7 +36,7 @@ const footer = () => {
             Contact Us
           </Link>
         </div>
-        <div className="flex gap-4 items-center order-2 md:order-3">
+        {/* <div className="flex gap-4 items-center order-2 md:order-3">
           <Image src={visaIcon} alt="visa Icon" width={44} height={44} />
           <Image src={paypalIcon} alt="visa Icon" width={44} height={44} />
           <Image src={masterCardIcon} alt="visa Icon" width={64} height={64} />
@@ -46,7 +46,7 @@ const footer = () => {
             width={44}
             height={44}
           />
-        </div>
+        </div> */}
         <div className="order-3 md:order-1 w-full md:w-auto text-center md:text-left text-gray-600">
           &copy; Copyright {new Date().getFullYear()}. AOAP. All Rights
           Reserved.

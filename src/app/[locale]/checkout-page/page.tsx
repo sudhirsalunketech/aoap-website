@@ -1,7 +1,7 @@
 // /app/checkout/page.tsx
 "use client";
 
-import WhiteHeader from "@/components/common/WhiteHeader";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import Footer from "@/components/common/checkout-footer/page";
 import React, { Suspense, useEffect } from "react";
 import Amenities from "@/components/checkout/Amenities";
@@ -46,9 +46,12 @@ const CheckoutPageContent: React.FC = () => {
   return (
     <>
       <div className={`min-h-screen bg-white`}>
-        <Suspense fallback={<div className="h-20" />}>
-          <WhiteHeader showNavigationSearch={false} />
-        </Suspense>
+        <MainNavbarV2
+          stickyByDefault
+          stickyShowsNavLinks
+          hideBookingWidget
+          isHomepage={false}
+        />
 
         <main
           className={`${styles.mainLayout} ${styles.mainLayoutBackground} ${styles.checkoutContainer}`}

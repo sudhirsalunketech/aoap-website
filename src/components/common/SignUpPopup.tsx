@@ -32,6 +32,7 @@ import {
 type SignUpPopupProps = {
   children: React.ReactNode;
   countryCodeOptions?: string[];
+  defaultView?: "register" | "login";
 };
 
 const signUpSchema = z
@@ -72,10 +73,13 @@ type LoginFormData = z.infer<typeof loginSchema>;
 export default function SignUpPopup({
   children,
   countryCodeOptions = [],
+  defaultView = "login",
 }: SignUpPopupProps) {
   const [open, setOpen] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
-  const [activeView, setActiveView] = useState<"register" | "login">("login");
+  const [activeView, setActiveView] = useState<"register" | "login">(
+    defaultView
+  );
   const [phoneNumber, setPhoneNumber] = useState("");
   const [countryCode, setCountryCode] = useState("+1");
   const [promotions, setPromotions] = useState(true);
@@ -286,7 +290,7 @@ export default function SignUpPopup({
         const wasOpen = showOtpVerification;
         resetOtpState();
         setOpen(false);
-        setActiveView("login");
+        setActiveView(defaultView);
         resetAllForms();
         if (wasOpen) {
           setShowSuccessPopup(true);
@@ -307,7 +311,7 @@ export default function SignUpPopup({
     const wasInOtpStep = showOtpVerification;
     resetOtpState();
     setOpen(false);
-    setActiveView("login");
+    setActiveView(defaultView);
     resetAllForms();
     if (wasInOtpStep) {
       setShowSuccessPopup(true);

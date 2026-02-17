@@ -2,6 +2,11 @@
 
 import Image from "next/image";
 import React from "react";
+import {
+  ADULTS_MAX_COUNT,
+  CHILDREN_MAX_COUNT,
+  PETS_MAX_COUNT,
+} from "@/constants/configKeys";
 import styles from "./MobileBookingGuestSection.module.scss";
 
 export type MobileBookingGuestSectionProps = {
@@ -127,19 +132,27 @@ export default function MobileBookingGuestSection({
           label="Adults"
           count={adults}
           onDecrement={() => handleDecrement(adults, onAdultsChange)}
-          onIncrement={() => handleIncrement(adults, onAdultsChange)}
+          onIncrement={() => {
+            if (adults < ADULTS_MAX_COUNT)
+              handleIncrement(adults, onAdultsChange);
+          }}
         />
         <GuestCounter
           label="Children"
           count={childrenCount}
           onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
-          onIncrement={() => handleIncrement(childrenCount, onChildrenChange)}
+          onIncrement={() => {
+            if (childrenCount < CHILDREN_MAX_COUNT)
+              handleIncrement(childrenCount, onChildrenChange);
+          }}
         />
         <GuestCounter
           label="Pets"
           count={pets}
           onDecrement={() => handleDecrement(pets, onPetsChange)}
-          onIncrement={() => handleIncrement(pets, onPetsChange)}
+          onIncrement={() => {
+            if (pets < PETS_MAX_COUNT) handleIncrement(pets, onPetsChange);
+          }}
         />
       </div>
     </section>
