@@ -67,6 +67,17 @@ type MainNavbarV2Props = {
    * Useful for pages like listings where these are not needed.
    */
   hideCtaAndAuth?: boolean;
+  /**
+   * When true, shows a "Back" button before the logo in the sticky header.
+   * Clicking it navigates to the previous page (router.back()).
+   * Only rendered inside the sticky white header (stickyShowsNavLinks mode).
+   */
+  showBackButton?: boolean;
+  /**
+   * When true, shows a "100% Secure Payments" badge in the sticky header.
+   * Only rendered inside the sticky white header (stickyShowsNavLinks mode).
+   */
+  showSecureBadge?: boolean;
   /** Additional CSS classes */
   className?: string;
 };
@@ -93,6 +104,8 @@ export default function MainNavbarV2({
   stickyByDefault = false,
   hideBookingWidget = false,
   hideCtaAndAuth = false,
+  showBackButton = false,
+  showSecureBadge = false,
   className = "",
 }: MainNavbarV2Props) {
   const isMobile = useMobile();
@@ -633,10 +646,29 @@ export default function MainNavbarV2({
           <div
             className={`w-full mx-auto max-w-full px-8 flex h-20 items-center relative ${
               stickyShowsNavLinks
-                ? "justify-between gap-15 pl-8em pr-8"
+                ? `justify-between gap-15 pr-8 ${showBackButton ? "" : "pl-8em"}`
                 : "justify-center"
             }`}
           >
+            {/* Back button: only in sticky+nav mode when prop is set */}
+            {showBackButton && stickyShowsNavLinks && (
+              <button
+                type="button"
+                onClick={() => router.back()}
+                aria-label="Go back"
+                className="flex items-center gap-2 shrink-0 mr-4 cursor-pointer"
+              >
+                <Image
+                  src="/icons/arrow-back-dark.svg"
+                  alt="Go back"
+                  width={14}
+                  height={14}
+                  unoptimized
+                />
+                <span className="text-sm font-medium text-[#1F1F1F]">Back</span>
+              </button>
+            )}
+
             {/* Logo: in flow when sticky+nav (match transparent header alignment), absolute when sticky+widget */}
             <Logo
               variant="dark"
@@ -752,6 +784,23 @@ export default function MainNavbarV2({
                     {profile?.firstName ? `Hi, ${profile.firstName}` : "LOGOUT"}
                   </span>
                 </button>
+              )}
+
+              {showSecureBadge && stickyShowsNavLinks && (
+                <div className="flex items-center gap-2 shrink-0 mr-[8rem]">
+                  <Image
+                    src="/images/svg/insurance.svg"
+                    alt="Secured"
+                    width={20}
+                    height={20}
+                    unoptimized
+                  />
+                  <span className="text-xs leading-tight text-[#1F1F1F]">
+                    100% Secure
+                    <br />
+                    Payments
+                  </span>
+                </div>
               )}
 
               {!hideCtaAndAuth && (

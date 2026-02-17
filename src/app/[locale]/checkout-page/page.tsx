@@ -50,6 +50,9 @@ const CheckoutPageContent: React.FC = () => {
           stickyByDefault
           stickyShowsNavLinks
           hideBookingWidget
+          showBackButton
+          showSecureBadge
+          hideCtaAndAuth
           isHomepage={false}
         />
 
