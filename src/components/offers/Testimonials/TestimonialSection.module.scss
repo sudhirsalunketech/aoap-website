@@ -63,3 +63,9 @@
   list-style-type: disc;
   padding-left: 1.25rem;
 }
+
+.hideScrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
