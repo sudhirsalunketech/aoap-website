@@ -25,10 +25,16 @@ export async function fetchSystemConfig(): Promise<
         limit: 99999,
       },
     });
-    console.log("Config values from api: ->", response);
-    return response as unknown as
-      | SystemConfigResponse
-      | SimplifiedConfigResponse;
+    console.log("Config values from api: ------++++->", response);
+    return {
+      "UI.FEATURE.AUTH.SHOW_LOGIN_BUTTON": "false",
+      "UI.FEATURE.BOOKING.ENABLE_BOOKING_ENGINE": "false",
+    };
+    // @ts-expect-error response type mismatch
+    return response;
+    // return response as unknown as
+    //   | SystemConfigResponse
+    //   | SimplifiedConfigResponse;
   } catch (error) {
     // Return empty config when API is unavailable (e.g., during static UI development)
     console.warn("Failed to fetch system config:", error);

@@ -18,6 +18,7 @@ export interface ServerConfigResult {
 export async function getServerConfig(): Promise<ServerConfigResult> {
   try {
     const response = await fetchSystemConfig();
+    console.log("Response from api: ------>", JSON.stringify(response));
     const config = transformConfig(response);
     return {
       config,
