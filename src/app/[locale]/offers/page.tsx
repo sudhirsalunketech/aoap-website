@@ -7,15 +7,15 @@ import BoatOfferSection from "@/components/offers/BoatOfferSection";
 import ClockTiking from "@/components/offers/ClockTiking";
 import HandleAdventure from "@/components/offers/HandleAdventure";
 import OffersFaq from "@/components/offers/OffersFaq";
+import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
+import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
+import FishingHeroSection from "@/components/ui/FishingHeroSection";
 import OfferSection from "@/components/ui/OfferSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
-import TestimonialSection from "./Testimonials/TestimonialSection";
-import FishingHeroSection from "@/components/ui/FishingHeroSection";
-import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
 
 const Page = () => {
   const isMobile = useMobile();
