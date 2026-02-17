@@ -2,12 +2,12 @@
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { COLORS } from "@/constants/colors";
+import { useMobile } from "@/hooks/useMobile";
 import {
   AMENITY_CARDS,
   LOCK_IN_STEPS,
 } from "@/lib/constants/offers-highlights-data";
 import Styles from "@/styles/scss/foodSection.module.scss";
-import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
 import OfferActivityCard from "./OfferActivityCard";
@@ -259,7 +259,7 @@ const DesktopOfferHighlights = () => (
     >
       <div>
         <div
-          className="rounded-3xl border-[1px] px-14 py-14 -mr-4 shadow-lg"
+          className="rounded-3xl border-[1px] px-14 py-14 -mr-4 shadow-2xl"
           style={{
             backgroundColor: COLORS.white,
             borderColor: COLORS.accent2,
@@ -435,7 +435,7 @@ const MobileOfferHighlights = () => (
 
     {/* ─── Lock In Your Offer ─── */}
     <section
-      className="max-w-5xl mx-auto mt-20 p-0 rounded-3xl pl-3 pb-3 mx-4"
+      className="max-w-5xl mt-20 p-0 rounded-3xl pl-3 pb-3 mx-4"
       style={{ backgroundColor: COLORS.accent2 }}
     >
       <div>
