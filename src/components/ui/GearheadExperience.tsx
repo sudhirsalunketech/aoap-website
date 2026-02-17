@@ -1,7 +1,7 @@
 "use client";
 import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import Image from "next/image";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import styles from "./styles/GearheadExperience.module.scss";
 import { useRouter } from "next/navigation";
 import { useMobile } from "@/hooks/useMobile";
@@ -196,6 +196,13 @@ export default function GearheadExperience() {
   const autoSlideIntervalRefs = useRef<{
     [key: number]: NodeJS.Timeout | null;
   }>({});
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [isDragging, setIsDragging] = useState(false);
   const router = useRouter();
   const isMobile = useMobile();
 
@@ -245,6 +252,265 @@ export default function GearheadExperience() {
       [featureIndex]: imageIndex,
     }));
   };
+
+  // Swipe handlers for touch devices
+  const minSwipeDistance = 30;
+
+  const onTouchStart = (e: React.TouchEvent, featureIndex: number) => {
+    const imageCount = getImageCount(featureIndex);
+    if (imageCount <= 1) return; // Don't allow swipe if only one image
+
+    setTouchEnd(null);
+    setTouchStart({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY,
+    });
+    setIsPaused((prev) => ({
+      ...prev,
+      [featureIndex]: true,
+    }));
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    if (!touchStart) return;
+    setTouchEnd({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY,
+    });
+    // Prevent scrolling if horizontal swipe
+    const distanceX = Math.abs(touchStart.x - e.targetTouches[0].clientX);
+    const distanceY = Math.abs(touchStart.y - e.targetTouches[0].clientY);
+    if (distanceX > distanceY) {
+      e.preventDefault();
+    }
+  };
+
+  const onTouchEnd = (
+    featureIndex: number,
+    e?: React.TouchEvent<HTMLDivElement>
+  ) => {
+    if (!touchStart) {
+      setIsPaused((prev) => ({
+        ...prev,
+        [featureIndex]: false,
+      }));
+      return;
+    }
+
+    const imageCount = getImageCount(featureIndex);
+    if (imageCount <= 1) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      setIsPaused((prev) => ({
+        ...prev,
+        [featureIndex]: false,
+      }));
+      return;
+    }
+
+    // If no touchEnd, it was just a tap (not a swipe)
+    if (!touchEnd) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      setIsPaused((prev) => ({
+        ...prev,
+        [featureIndex]: false,
+      }));
+      // Tap will be handled by onTouchEnd click handler
+      return;
+    }
+
+    const distanceX = touchStart.x - touchEnd.x;
+    const distanceY = touchStart.y - touchEnd.y;
+    const isLeftSwipe = distanceX > minSwipeDistance;
+    const isRightSwipe = distanceX < -minSwipeDistance;
+    const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+    // Only trigger if horizontal swipe is more significant than vertical
+    if (!isVerticalSwipe) {
+      if (isLeftSwipe) {
+        goToNextImage(featureIndex);
+      } else if (isRightSwipe) {
+        goToPrevImage(featureIndex);
+      }
+    }
+
+    setTouchStart(null);
+    setTouchEnd(null);
+    setIsPaused((prev) => ({
+      ...prev,
+      [featureIndex]: false,
+    }));
+  };
+
+  // Mouse drag handlers for desktop
+  const [mouseStart, setMouseStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [mouseEnd, setMouseEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const draggingFeatureRef = useRef<number | null>(null);
+  const mouseStartRef = useRef<{ x: number; y: number } | null>(null);
+  const hasDraggedRef = useRef<boolean>(false);
+
+  const clickPositionRef = useRef<{
+    x: number;
+    element: HTMLElement | null;
+  } | null>(null);
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    if (selectedIndex === null) return;
+    const imageCount = getImageCount(selectedIndex);
+    if (imageCount <= 1) return; // Don't allow drag if only one image
+
+    e.preventDefault();
+    setIsDragging(true);
+    hasDraggedRef.current = false;
+    draggingFeatureRef.current = selectedIndex;
+    const startPos = { x: e.clientX, y: e.clientY };
+    mouseStartRef.current = startPos;
+    clickPositionRef.current = {
+      x: e.clientX,
+      element: e.currentTarget as HTMLElement,
+    };
+    setMouseEnd(null);
+    setMouseStart(startPos);
+    setIsPaused((prev) => ({ ...prev, [selectedIndex]: true }));
+  };
+
+  const handleImageTouchClick = (
+    e: React.TouchEvent<HTMLDivElement>,
+    featureIndex: number
+  ) => {
+    // Only handle if it was a tap (no significant movement)
+    if (!touchStart) return;
+
+    const touch = e.changedTouches[0];
+    const distanceX = Math.abs(touchStart.x - touch.clientX);
+    const distanceY = Math.abs(touchStart.y - touch.clientY);
+
+    // If moved more than 10px, it was a swipe, not a tap
+    if (distanceX > 10 || distanceY > 10) return;
+
+    const imageCount = getImageCount(featureIndex);
+    if (imageCount <= 1) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = touch.clientX - rect.left;
+    const imageWidth = rect.width;
+    const isLeftClick = clickX < imageWidth / 2;
+
+    if (isLeftClick) {
+      goToPrevImage(featureIndex);
+    } else {
+      goToNextImage(featureIndex);
+    }
+  };
+
+  // Add document-level mouse event listeners for drag
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!mouseStartRef.current) return;
+      const distanceX = Math.abs(mouseStartRef.current.x - e.clientX);
+      const distanceY = Math.abs(mouseStartRef.current.y - e.clientY);
+      // Mark as dragged if moved more than 5px
+      if (distanceX > 5 || distanceY > 5) {
+        hasDraggedRef.current = true;
+      }
+      setMouseEnd({
+        x: e.clientX,
+        y: e.clientY,
+      });
+    };
+
+    const handleMouseUp = (e: MouseEvent) => {
+      if (!mouseStartRef.current || draggingFeatureRef.current === null) {
+        setIsDragging(false);
+        draggingFeatureRef.current = null;
+        mouseStartRef.current = null;
+        if (selectedIndex !== null) {
+          setIsPaused((prev) => ({
+            ...prev,
+            [selectedIndex]: false,
+          }));
+        }
+        return;
+      }
+
+      const featureIndex = draggingFeatureRef.current;
+      const imageCount = getImageCount(featureIndex);
+
+      if (imageCount <= 1) {
+        setMouseStart(null);
+        setMouseEnd(null);
+        setIsDragging(false);
+        draggingFeatureRef.current = null;
+        mouseStartRef.current = null;
+        setIsPaused((prev) => ({
+          ...prev,
+          [featureIndex]: false,
+        }));
+        return;
+      }
+
+      const endX = e.clientX;
+      const endY = e.clientY;
+      const distanceX = mouseStartRef.current.x - endX;
+      const distanceY = mouseStartRef.current.y - endY;
+      const isLeftSwipe = distanceX > minSwipeDistance;
+      const isRightSwipe = distanceX < -minSwipeDistance;
+      const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+      // Only trigger if horizontal swipe is more significant than vertical
+      if (!isVerticalSwipe) {
+        if (isLeftSwipe) {
+          goToNextImage(featureIndex);
+        } else if (isRightSwipe) {
+          goToPrevImage(featureIndex);
+        }
+      }
+
+      const wasDrag = hasDraggedRef.current;
+      const clickPos = clickPositionRef.current;
+
+      setMouseStart(null);
+      setMouseEnd(null);
+      setIsDragging(false);
+      draggingFeatureRef.current = null;
+      mouseStartRef.current = null;
+      hasDraggedRef.current = false;
+      setIsPaused((prev) => ({
+        ...prev,
+        [featureIndex]: false,
+      }));
+
+      // If it was just a click (not a drag), handle navigation
+      if (!wasDrag && clickPos && clickPos.element) {
+        const rect = clickPos.element.getBoundingClientRect();
+        const clickX = clickPos.x - rect.left;
+        const imageWidth = rect.width;
+        const isLeftClick = clickX < imageWidth / 2;
+
+        if (isLeftClick) {
+          goToPrevImage(featureIndex);
+        } else {
+          goToNextImage(featureIndex);
+        }
+      }
+
+      clickPositionRef.current = null;
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging, selectedIndex]);
 
   // Auto-slide functionality for all tabs
   useEffect(() => {
@@ -469,19 +735,14 @@ export default function GearheadExperience() {
                               >
                                 <div className="px-2 pb-2">
                                   <div
-                                    className="relative rounded-lg overflow-hidden min-h-[300px] w-full group"
-                                    onTouchStart={() =>
-                                      setIsPaused((prev) => ({
-                                        ...prev,
-                                        [i]: true,
-                                      }))
-                                    }
-                                    onTouchEnd={() =>
-                                      setIsPaused((prev) => ({
-                                        ...prev,
-                                        [i]: false,
-                                      }))
-                                    }
+                                    className="relative rounded-lg overflow-hidden min-h-[300px] w-full group cursor-grab active:cursor-grabbing"
+                                    style={{ touchAction: "pan-y" }}
+                                    onTouchStart={(e) => onTouchStart(e, i)}
+                                    onTouchMove={onTouchMove}
+                                    onTouchEnd={(e) => {
+                                      onTouchEnd(i, e);
+                                      handleImageTouchClick(e, i);
+                                    }}
                                   >
                                     <Image
                                       src={
@@ -676,20 +937,22 @@ export default function GearheadExperience() {
               className={`relative rounded-[24px] overflow-hidden shadow-2xl pl-0 pr-6 pb-6 pt-6 ${styles.featureBgTexture}`}
             >
               <div
-                className="relative rounded-xl overflow-hidden min-h-[600px] w-full z-10 group"
+                className="relative rounded-xl overflow-hidden min-h-[600px] w-full z-10 group cursor-grab active:cursor-grabbing select-none"
+                style={{ touchAction: "pan-y" }}
                 onMouseEnter={() => {
-                  if (selectedIndex !== null) {
+                  if (selectedIndex !== null && !isDragging) {
                     setIsPaused((prev) => ({ ...prev, [selectedIndex]: true }));
                   }
                 }}
                 onMouseLeave={() => {
-                  if (selectedIndex !== null) {
+                  if (selectedIndex !== null && !isDragging) {
                     setIsPaused((prev) => ({
                       ...prev,
                       [selectedIndex]: false,
                     }));
                   }
                 }}
+                onMouseDown={onMouseDown}
               >
                 <Image
                   src={
