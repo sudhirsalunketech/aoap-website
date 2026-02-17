@@ -71,10 +71,17 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
           >
             {review.name}
           </h4>
-          <div className="flex items-center gap-1.5 mt-0.5 sm:mt-1">
-            <p className="text-[10px] sm:text-[13px] font-bold text-black">
-              5.0 Rating
-            </p>
+          <div className="flex items-center gap-0.5 mt-0.5 sm:mt-1">
+            {Array.from({ length: 5 }).map((_, idx) => (
+              <svg
+                key={idx}
+                className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-400"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.176 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+              </svg>
+            ))}
           </div>
         </div>
 
@@ -94,7 +101,7 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
           {isClamped && (
             <button
               onClick={() => setIsModalOpen(true)}
-              className={`text-[#F5A039] text-[10px] sm:text-xs font-bold mt-3 sm:mt-4 uppercase tracking-widest text-left ${styles.orange}`}
+              className={`text-white text-[10px] sm:text-xs font-bold mt-3 sm:mt-4 uppercase tracking-widest text-left !text-white`}
             >
               READ FULL REVIEW
             </button>
@@ -125,10 +132,17 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
               >
                 {review.name}
               </h4>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <p className="text-[10px] sm:text-[12px] font-bold text-black">
-                  {review.rating.toFixed(1)} Rating
-                </p>
+              <div className="flex items-center gap-0.5 mt-0.5">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <svg
+                    key={idx}
+                    className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-yellow-400"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.176 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+                  </svg>
+                ))}
               </div>
             </div>
 
@@ -139,10 +153,12 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
               {/* Close Button */}
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors z-10 text-2xl leading-none"
+                className="absolute top-4 right-4 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-black/70 border border-white text-white hover:bg-black transition-all duration-300 z-20"
                 aria-label="Close modal"
               >
-                &#x2715;
+                <span className="text-white text-lg font-bold leading-none">
+                  ✕
+                </span>
               </button>
 
               {/* Full Review Text */}
