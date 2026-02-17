@@ -55,7 +55,7 @@ const FishingAudienceSection: React.FC = () => {
                 />
               </div>
 
-              <div className="md:text-center sm:text-left">
+              <div className="text-left">
                 <h3 className="text-xl md:text-lg font-semibold text-[var(--brand-black)]">
                   {card.title}
                 </h3>
