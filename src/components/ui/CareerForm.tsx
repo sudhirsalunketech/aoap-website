@@ -2,6 +2,7 @@
 
 import CTAButton from "@/components/common/CTAButton";
 import { useMobile } from "@/hooks/useMobile";
+import { submitCareerApplication } from "@/lib/api/careerApplication";
 import { COUNTRIES } from "@/lib/constants/countryCode";
 import { showToast } from "@/lib/toast";
 import Image from "next/image";
@@ -14,15 +15,16 @@ import {
   Path,
   useForm,
 } from "react-hook-form";
-import smokeAnimation from "../../../../public/icons/smoke.json";
+import smokeAnimation from "../../../public/icons/smoke.json";
 import {
   AREA_OF_EXPERTISE_OPTIONS,
   CAREER_LIMITS,
   CareerFormValues,
+  getExpertiseLabel,
   LOCATION_REGEX,
   validateCareerForm,
-} from "./careerFormSchema";
-import styles from "./careerform.module.scss";
+} from "../../schemas/careerFormSchema";
+import styles from "@/components/ui/styles/careerform.module.scss";
 
 // ─── Types ───
 interface FormInputProps<T extends FieldValues> {
@@ -48,7 +50,7 @@ const toTitleCase = (str: string) =>
 // ─── Main Component ───
 export default function CareerForm() {
   const isMobile = useMobile();
-  const [success, setSuccess] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [apiError, setApiError] = useState(false);
   const [dragActive, setDragActive] = useState(false);
 
@@ -138,31 +140,24 @@ export default function CareerForm() {
   const onSubmit = async (data: CareerFormValues) => {
     setApiError(false);
     try {
-      const formattedPhone = `${selectedCountry.code}${data.phone.replace(/\D/g, "")}`;
+      if (!data.resume) return;
 
-      const formData = new FormData();
-      formData.append("firstName", data.firstName);
-      formData.append("lastName", data.lastName);
-      formData.append("phone", formattedPhone);
-      formData.append("email", data.email);
-      formData.append("currentLocation", data.currentLocation);
-      formData.append("areaOfExpertise", data.areaOfExpertise);
-      formData.append("totalWorkExperience", data.totalWorkExperience);
-      formData.append("skills", data.skills);
-      formData.append("privacyConsent", String(data.privacyConsent));
-      if (data.resume) {
-        formData.append("resume", data.resume);
-      }
+      const payload = {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        phoneCountryCode: selectedCountry.code,
+        phoneNumber: data.phone.replace(/\D/g, ""),
+        email: data.email,
+        currentLocation: data.currentLocation,
+        areaOfExpertise: getExpertiseLabel(data.areaOfExpertise),
+        totalExperienceYears: Number(data.totalWorkExperience),
+        skillsDescription: data.skills,
+        privacyConsent: data.privacyConsent,
+      };
 
-      // TODO: Replace with actual API call
-      // await submitCareerApplication(formData);
-      console.log("Career Form Data:", Object.fromEntries(formData));
+      await submitCareerApplication(payload, data.resume);
 
-      setSuccess(true);
-      showToast.success(
-        "Application Sent!",
-        "Thank you! We've received your application and will get back to you shortly."
-      );
+      setShowSuccessModal(true);
       reset();
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
@@ -178,25 +173,21 @@ export default function CareerForm() {
   };
 
   useEffect(() => {
-    if (success || apiError) {
+    if (apiError) {
       const timer = setTimeout(() => {
-        setSuccess(false);
         setApiError(false);
       }, 4000);
       return () => clearTimeout(timer);
     }
-  }, [success, apiError]);
+  }, [apiError]);
 
   // ─── File handling ───
   const handleFileSelect = useCallback(
     (file: File | null) => {
       if (!file) return;
       const ext = file.name.split(".").pop()?.toLowerCase();
-      if (!ext || !["pdf", "png", "jpg", "jpeg"].includes(ext)) {
-        showToast.error(
-          "Invalid File",
-          "Only PDF, PNG, and JPG files are allowed."
-        );
+      if (!ext || ext !== "pdf") {
+        showToast.error("Invalid File", "Only PDF files are allowed.");
         return;
       }
       if (file.size > CAREER_LIMITS.RESUME_MAX_SIZE) {
@@ -444,7 +435,7 @@ export default function CareerForm() {
                     placeholder="Where do you live?"
                     required
                     rules={schemaRule("currentLocation")}
-                    allowPattern={LOCATION_REGEX}
+                    allowPattern={/[A-Za-z\s\-,.']/}
                     maxLength={CAREER_LIMITS.LOCATION_MAX}
                     casing="titlecase"
                   />
@@ -667,14 +658,14 @@ export default function CareerForm() {
                           or drag and drop
                         </p>
                         <p className={styles.uploadHint}>
-                          PDF, PNG, JPG up to 5 MB
+                          PDF only, up to 5 MB
                         </p>
                       </div>
 
                       <input
                         ref={fileInputRef}
                         type="file"
-                        accept=".pdf,.png,.jpg,.jpeg"
+                        accept=".pdf"
                         className="hidden"
                         onChange={(e) => {
                           if (e.target.files && e.target.files[0]) {
@@ -775,13 +766,8 @@ export default function CareerForm() {
                   textColor="var(--white)"
                   hoverAnimation={smokeAnimation}
                   showAnimation
-                  className="w-40 h-11 flex !items-center !justify-center"
+                  className="w-40 h-11 flex !items-center !justify-center !text-sm"
                 />
-                {success && (
-                  <p className={`text-xs mt-1 italic ${styles.green}`}>
-                    ✔ Application sent successfully!
-                  </p>
-                )}
                 {apiError && (
                   <p className={`text-xs mt-1 italic ${styles.red}`}>
                     ❌ Error. Please try again.
@@ -792,6 +778,52 @@ export default function CareerForm() {
           </div>
         </div>
       </div>
+
+      {showSuccessModal && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.modalCard}>
+            <button
+              onClick={() => setShowSuccessModal(false)}
+              className={styles.modalClose}
+            >
+              ✕
+            </button>
+
+            <div className={styles.modalIconWrapper}>
+              <div className={styles.modalIcon}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-8 h-8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={3}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <h3 className={styles.modalHeading}>Application Sent!</h3>
+
+            <p className={styles.modalMessage}>
+              Thank you for your interest in joining AOAP! We&apos;ve received
+              your application and our team will review it shortly.
+            </p>
+
+            <button
+              onClick={() => setShowSuccessModal(false)}
+              className={styles.modalCta}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

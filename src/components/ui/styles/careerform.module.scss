@@ -595,3 +595,113 @@
   font-style: italic;
   margin-top: calc($spacing-unit / 4);
 }
+
+/* ─── Success Modal ─── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+  padding: 0 $spacing-unit;
+}
+
+.modalCard {
+  position: relative;
+  background-color: $white;
+  color: $brand-black;
+  border-radius: calc($spacing-unit * 1.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  max-width: 420px;
+  width: 100%;
+  padding: calc($spacing-unit * 2.5) calc($spacing-unit * 2);
+  text-align: center;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.modalClose {
+  position: absolute;
+  top: $spacing-unit;
+  right: $spacing-unit;
+  color: $medium-gray;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  line-height: 1;
+
+  &:hover {
+    color: $brand-orange;
+  }
+}
+
+.modalIconWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: calc($spacing-unit * 1.25);
+}
+
+.modalIcon {
+  background: linear-gradient(
+    135deg,
+    $light-orange-100 0%,
+    rgba($brand-orange, 0.2) 50%,
+    rgba($success-green, 0.15) 100%
+  );
+  border-radius: 50%;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $brand-black;
+  box-shadow: 0 4px 16px rgba($brand-orange, 0.2);
+}
+
+.modalHeading {
+  font-family: $font-syne;
+  font-weight: $font-weight-semibold;
+  font-size: 20px;
+  margin-bottom: calc($spacing-unit * 0.75);
+  color: $brand-black;
+}
+
+.modalMessage {
+  font-family: $font-poppins;
+  font-size: $font-size-announcement;
+  color: $medium-gray;
+  line-height: 1.6;
+  margin-bottom: calc($spacing-unit * 1.5);
+}
+
+.modalCta {
+  background-color: $brand-orange;
+  color: $white;
+  font-family: $font-poppins;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-body;
+  padding: calc($spacing-unit * 0.5) calc($spacing-unit * 1.5);
+  border-radius: $radius-md;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: darken($brand-orange, 8%);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

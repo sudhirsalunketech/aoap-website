@@ -5,7 +5,7 @@ import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { COLORS } from "@/constants/colors";
 import Image from "next/image";
-import CareerForm from "./CareerForm";
+import CareerForm from "../../../components/ui/CareerForm";
 
 export default function CareersPage() {
   const CheckOrange = () => (
