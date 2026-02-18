@@ -1,6 +1,6 @@
 // ── Shared constants for Career Form ──
 export const NAME_REGEX = /^[A-Za-z\s\-]+$/;
-export const LOCATION_REGEX = /^[A-Za-z0-9\s\-,.']+$/;
+export const LOCATION_REGEX = /^[A-Za-z\s\-,.']+$/;
 export const EMAIL_REGEX =
   /^(?!\.)(?!.*\.\.)([a-zA-Z0-9_'+\-\.]+)@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,63}$/;
 
@@ -25,16 +25,15 @@ export const AREA_OF_EXPERTISE_OPTIONS = [
   { value: "finance", label: "Finance" },
   { value: "hr", label: "HR" },
   { value: "general_management", label: "General Management" },
-  { value: "other", label: "Other" },
+  // { value: "other", label: "Other" },
 ];
 
-export const ALLOWED_RESUME_TYPES = [
-  "application/pdf",
-  "image/png",
-  "image/jpeg",
-];
+export const getExpertiseLabel = (value: string): string =>
+  AREA_OF_EXPERTISE_OPTIONS.find((opt) => opt.value === value)?.label ?? "";
 
-export const ALLOWED_RESUME_EXTENSIONS = ["pdf", "png", "jpg", "jpeg"];
+export const ALLOWED_RESUME_TYPES = ["application/pdf"];
+
+export const ALLOWED_RESUME_EXTENSIONS = ["pdf"];
 
 export interface CareerFormValues {
   firstName: string;
@@ -99,7 +98,7 @@ export const validateCareerForm = (data: Partial<CareerFormValues>) => {
     errors.currentLocation = `Location must be ${CAREER_LIMITS.LOCATION_MAX} characters or less`;
   } else if (!LOCATION_REGEX.test(data.currentLocation)) {
     errors.currentLocation =
-      "Only letters, numbers, spaces, hyphens, commas, and periods allowed";
+      "Only letters, spaces, hyphens, commas, and periods allowed";
   }
 
   // ── Area of Expertise ──
@@ -116,8 +115,8 @@ export const validateCareerForm = (data: Partial<CareerFormValues>) => {
     errors.totalWorkExperience = "Work experience is required";
   } else {
     const num = Number(data.totalWorkExperience);
-    if (!Number.isInteger(num) || num < 0) {
-      errors.totalWorkExperience = "Please enter a valid positive number";
+    if (isNaN(num) || !Number.isInteger(num) || num < 0) {
+      errors.totalWorkExperience = "Please enter 0 or a positive whole number";
     } else if (num > CAREER_LIMITS.EXPERIENCE_MAX) {
       errors.totalWorkExperience = `Maximum ${CAREER_LIMITS.EXPERIENCE_MAX} years allowed`;
     }
@@ -141,7 +140,7 @@ export const validateCareerForm = (data: Partial<CareerFormValues>) => {
     }
     const ext = data.resume.name.split(".").pop()?.toLowerCase();
     if (!ext || !ALLOWED_RESUME_EXTENSIONS.includes(ext)) {
-      errors.resume = "Only PDF, PNG, and JPG files are allowed";
+      errors.resume = "Only PDF files are allowed";
     }
   }
 
