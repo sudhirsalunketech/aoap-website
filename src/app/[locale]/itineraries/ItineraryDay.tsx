@@ -75,13 +75,9 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
           <div className={styles.itineraryDetails}>
             {!isMobile && <div className={styles.headerTxt}>{day.header}</div>}
 
-            {/* From here down is your EXACT original layout code */}
             <div className={styles.dayDetailsWrapper}>
-              <div
-                className={styles.detailsText}
-                style={{ gridColumn: "span 2" }}
-              >
-                <div className="w-full flex-1 flex flex-col rounded-xl overflow-hidden">
+              <div className={styles.detailsText}>
+                <div className={styles.itineraryRowsContainer}>
                   {(() => {
                     const visibleItems = day.descriptions
                       .map((desc, idx) => ({ desc, idx }))
@@ -91,52 +87,36 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
                       );
                     return (
                       <>
-                        {visibleItems.map(({ desc, idx }, vi) => {
-                          const isFirst = vi === 0;
-                          const isLast = vi === visibleItems.length - 1;
-                          return (
-                            <div
-                              key={idx}
-                              className="flex items-stretch w-full border-b border-gray-200 last:border-0 last:flex-1"
-                            >
-                              <div
-                                className={`bg-[#FFF5EA] w-[130px] sm:w-[130px] md:w-[180px] min-w-[133px] sm:min-w-[130px] md:min-w-[180px] p-2 sm:p-6 flex flex-col justify-start items-start ${isFirst ? "rounded-tr-xl" : ""} ${isLast ? "rounded-br-xl" : ""}`}
-                              >
-                                <div className="flex flex-row items-center flex-nowrap gap-1 sm:gap-2 w-full rounded-xl">
-                                  {/* CLOCK ICON FIX: Use !important via square brackets and flex-shrink-0 */}
-                                  <span
-                                    className="material-symbols-outlined text-[#E48109] !text-[12px] sm:!text-[16px] md:!text-[20px] flex-shrink-0 leading-none"
-                                    style={{
-                                      fontSize: isMobile ? "12px" : "20px",
-                                    }} // Inline fallback to ensure it sticks
-                                  >
-                                    schedule
-                                  </span>
-
-                                  <span className="text-[12px] max-sm:text-xs font-semibold whitespace-normal text-[#333333] leading-normal">
-                                    {formatTime(day.times[idx])}
-                                  </span>
-                                </div>
-                              </div>
-                              <div className="text-[12px] md:text-[14px] flex-1 py-6 px-8 flex flex-col gap-2 justify-start bg-white">
-                                <p className="text-[#494745] font-poppins leading-relaxed">
-                                  {desc.text}
-                                </p>
-                                {desc.list && (
-                                  <ul
-                                    className={`pl-5 mt-4 font-semibold text-[#494745] space-y-2 ${styles.decimalList}`}
-                                  >
-                                    {desc.list.map(
-                                      (activity: string, i: number) => (
-                                        <li key={i}>{activity}</li>
-                                      )
-                                    )}
-                                  </ul>
-                                )}
+                        {visibleItems.map(({ desc, idx }) => (
+                          <div key={idx} className={styles.itineraryRowItem}>
+                            <div className={styles.timeColumnCell}>
+                              <div className={styles.timeIconRow}>
+                                <span
+                                  className={`material-symbols-outlined ${styles.clockIcon}`}
+                                >
+                                  schedule
+                                </span>
+                                <span className={styles.timeLabel}>
+                                  {formatTime(day.times[idx])}
+                                </span>
                               </div>
                             </div>
-                          );
-                        })}
+                            <div className={styles.descriptionCell}>
+                              <p className={styles.descriptionText}>
+                                {desc.text}
+                              </p>
+                              {desc.list && (
+                                <ul className={styles.decimalList}>
+                                  {desc.list.map(
+                                    (activity: string, i: number) => (
+                                      <li key={i}>{activity}</li>
+                                    )
+                                  )}
+                                </ul>
+                              )}
+                            </div>
+                          </div>
+                        ))}
                       </>
                     );
                   })()}
