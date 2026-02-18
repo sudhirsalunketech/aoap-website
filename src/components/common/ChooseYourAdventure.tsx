@@ -91,23 +91,26 @@ const ChooseYourAdventure = () => {
                             {card.vibe}
                           </span>
                         </div>
-                        <div className="flex flex-col gap-1 pt-2 flex-1">
-                          <span className="text-xs text-black">Mission</span>
-                          <span className="text-xs text-black !font-bold leading-tight">
+                        <div className="flex justify-between gap-20 pt-2 flex-1">
+                          <span className="text-xs text-black shrink-0">
+                            Mission
+                          </span>
+                          <span className="text-xs text-black !font-bold text-right">
                             {card.mission}
                           </span>
                         </div>
                       </div>
                     </div>
-                    <div className="flex absolute bottom-[-15px] left-0 right-0 justify-center [&_button]:!border-1 [&_button]:!border-[var(--brand-orange)] [&_button:hover]:!border-[var(--brand-orange)] mt-auto">
+                    <div className="flex left-0 right-0 justify-center [&_button]:!border-1 [&_button]:!border-[var(--brand-orange)] [&_button:hover]:!border-[var(--brand-orange)] mt-auto">
                       <CTAButtonV2
                         text={card.buttonText}
                         variant="white"
                         iconSrc="/images/svg/car.svg"
+                        iconWrapperClassName="!bg-white !border !border-[var(--brand-orange)] rounded-full"
                         onClick={() => {
                           router.push(`/en/itineraries?category=${card.id}`);
                         }}
-                        className="!text-xs !min-h-0"
+                        className="!text-xs !min-h-0 mt-2"
                       />
                     </div>
                   </div>

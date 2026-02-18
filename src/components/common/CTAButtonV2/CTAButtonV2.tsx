@@ -11,6 +11,7 @@ type CTAButtonV2Props = {
   onClick?: () => void;
   className?: string;
   iconSrc?: string;
+  iconWrapperClassName?: string;
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
   hoverAnimation?: Record<string, unknown>; // Lottie JSON data
@@ -23,6 +24,7 @@ export default function CTAButtonV2({
   onClick,
   className = "",
   iconSrc = "/images/svg/car.svg",
+  iconWrapperClassName = "",
   disabled = false,
   type = "button",
   hoverAnimation,
@@ -63,7 +65,7 @@ export default function CTAButtonV2({
       {/* Content */}
       <span className={styles.content}>
         <span className={styles.text}>{text}</span>
-        <span className={styles.iconWrapper}>
+        <span className={`${styles.iconWrapper} ${iconWrapperClassName}`}>
           <Image
             src={iconSrc}
             alt=""

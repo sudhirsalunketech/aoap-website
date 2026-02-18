@@ -147,6 +147,9 @@ const Page = () => {
           />
         )}
 
+        {/* Gradient overlay on top of video */}
+        <div className={styles.videoOverlay} aria-hidden="true" />
+
         {/* Hero Content */}
         <div
           className={`absolute inset-0 flex !justify-around top-1/3 -translate-y-1 ${
