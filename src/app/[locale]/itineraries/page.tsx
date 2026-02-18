@@ -16,9 +16,9 @@ import ThrillSeekerIcon from "@/components/icons/itineraries/ThrillSeekerIcon";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import smokeAnimation from "../../../../public/icons/smoke.json";
 
+import MobileSidebar from "@/components/MobileSidebar";
 import HeroHeadderSection from "@/components/common/HeroHeadderSection";
 import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
-import MobileSidebar from "@/components/MobileSidebar";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import styles from "./itineraries.module.scss";
 
@@ -55,7 +55,12 @@ function ItinerariesPageContent() {
 
   const handleDownload = () => {
     try {
-      const fileName = `${activeCategory}-${activeDuration}.pdf`;
+      const categoryMap: Record<CategoryType, string> = {
+        "thrill-seekers": "thrill-seekers",
+        family: "family",
+        couples: "couple",
+      };
+      const fileName = `${categoryMap[activeCategory]}-${activeDuration}-itinerary.pdf`;
       const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_BASE_URL;
       const filePath = `${S3_BASE_URL}/${fileName}`;
 
