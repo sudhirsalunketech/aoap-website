@@ -5,7 +5,7 @@ import React from "react";
 
 const FISHING_CARDS = [
   {
-    image: "/images/offers/offer-image-2.png",
+    image: "/images/offers/spoonbill-fish.jpeg",
     imageAlt: "Spoonbill fish caught on Grand Lake",
     label: "The Legend",
     title: "The Spoonbill",
@@ -70,6 +70,7 @@ const SCOPED_STYLES = `
   }
   @media (min-width: 1024px) {
     .fishing-hero { min-height: 1020px; }
+    .fishing-hero-cloud { height: 45vh; }
   }
 `;
 
@@ -165,9 +166,9 @@ export default function FishingHeroSection() {
         />
       </div>
 
-      <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-24 lg:pt-28 text-center text-white">
-        <div className="lg:hidden mt-20 flex flex-col items-center">
-          <h1 className="text-4xl text-black font-semibold leading-tight text-center px-6">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 text-center text-white">
+        <div className="lg:hidden mt-28 flex flex-col items-center">
+          <h1 className="text-4xl text-[var(--brand-black)] font-semibold leading-tight text-center px-6">
             Catch a Real-Life Monster in the{" "}
             <span style={brandOrangeColor}>
               Best
@@ -278,18 +279,17 @@ export default function FishingHeroSection() {
           </div>
         </div>
 
-        <div className="hidden lg:flex justify-between items-start mt-20">
-          <article className="relative w-80 pb-60 mt-4 -ml-16 group">
+        <div className="hidden lg:flex justify-center items-start mt-20 gap-8">
+          <article className="relative w-80 pb-60 mt-4 -ml-24 group">
             <div
-              className="relative z-10 overflow-hidden rounded-xl border-2"
+              className="relative z-10 overflow-hidden rounded-xl border-2 h-48 w-full"
               style={brandOrangeBorder}
             >
               <Image
                 src={FISHING_CARDS[0].image}
                 alt={FISHING_CARDS[0].imageAlt}
-                width={380}
-                height={200}
-                className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
 
@@ -309,31 +309,30 @@ export default function FishingHeroSection() {
             </div>
           </article>
 
-          <div className="flex flex-col items-center justify-start text-center max-w-md mt-2">
-            <h1 className="text-2xl md:text-3xl text-black font-semibold leading-snug">
+          <div className="flex flex-col items-center justify-start text-center max-w-md -mt-16">
+            <h1 className="text-2xl md:text-3xl text-[var(--brand-black)] font-semibold leading-snug">
               <span className="whitespace-nowrap">
                 Catch a Real-Life Monster in
               </span>
               <br />
               the <span style={brandOrangeColor}>Best Spot on Earth.</span>
             </h1>
-            <p className="mt-3 text-xs font-light tracking-wide text-black">
+            <p className="mt-3 text-xs font-light tracking-wide text-black whitespace-nowrap">
               You aren&apos;t just going fishing &mdash; you&apos;re going on a
               hunt for a prehistoric legend.
             </p>
           </div>
 
-          <article className="relative w-80 pb-60 mt-36 group">
+          <article className="relative w-80 pb-60 mt-36 -mr-24 group">
             <div
-              className="relative z-10 overflow-hidden rounded-xl border-2"
+              className="relative z-10 overflow-hidden rounded-xl border-2 h-48 w-full"
               style={brandOrangeBorder}
             >
               <Image
                 src={FISHING_CARDS[1].image}
                 alt={FISHING_CARDS[1].imageAlt}
-                width={380}
-                height={200}
-                className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
 
