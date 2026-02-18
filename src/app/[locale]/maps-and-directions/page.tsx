@@ -266,20 +266,20 @@ const pins: Pin[] = [
 type FAQ = { q: string; a: string };
 const FAQS: FAQ[] = [
   {
-    q: "Where can I get a map of the resort and trail systems?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quisnostrud exercitation ullamco laboris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnaaliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod temporincididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris",
+    q: "Where can I get a map of the resort and trail system?",
+    a: "Our resort and trail maps are conveniently located on our website for easy access prior to arrival. We recommend reviewing the layout before your stay so you can familiarize yourself with the property.",
   },
   {
     q: "Are the trails marked and rated for difficulty?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quisnostrud exercitation ullamco laboris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnaaliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod temporincididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris",
+    a: "Our trail systems are clearly marked throughout the property for easy navigation. However, trails are not individually rated for difficulty, as all trail riding is conducted during guided excursions. Your experienced guide will select routes appropriate for your group\u2019s skill level and ensure a safe, enjoyable experience.",
   },
   {
     q: "How far is the pool complex from the Main Lodge?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quisnostrud exercitation ullamco laboris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnaaliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod temporincididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris",
+    a: "The pool complex is just a short, convenient walk from the Main Lodge. Most guests can reach it in just a few minutes on foot.",
   },
   {
     q: "How is the WiFi and cell service at the resort?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quisnostrud exercitation ullamco laboris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnaaliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod temporincididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris",
+    a: "WiFi is available in the Main Lodge and key common areas throughout the resort. Cell service may vary depending on your carrier and location on property, especially while out on the trails. Many guests enjoy the opportunity to unplug while still having access to connectivity when needed.",
   },
 ];
 
