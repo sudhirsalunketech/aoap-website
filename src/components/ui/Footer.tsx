@@ -18,40 +18,40 @@ type FooterLink = {
   label: string;
   href: string;
   /** Optional route prefixes for active-state matching (same as navbar).
-   *  When omitted the path after /en/ is derived automatically from href. */
+   *  When omitted the path after / is derived automatically from href. */
   activeRoutePrefixes?: string[];
 };
 
 const quickLinks: FooterLink[] = [
-  { label: "About us", href: "/en/about-us" },
-  { label: "Contact us", href: "/en/contact-us" },
+  { label: "About us", href: "/about-us" },
+  { label: "Contact us", href: "/contact-us" },
   {
     label: "All-Inclusive Experience",
-    href: "/en/all-inclusive-experience",
+    href: "/all-inclusive-experience",
     activeRoutePrefixes: ["all-inclusive-experience", "itineraries"],
   },
-  { label: "FAQs", href: "/en/faqs" },
-  { label: "Maps & Directions", href: "/en/maps-and-directions" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Maps & Directions", href: "/maps-and-directions" },
 ];
 
 const accommodations: FooterLink[] = [
-  { label: "Luxury One Bedrooms", href: "/en/stays/luxury-one-bedrooms" },
-  { label: "Pond Cabins", href: "/en/stays/pond-cabin" },
-  { label: "Family Cabins", href: "/en/stays/family-cabins" },
-  { label: "Trackside Cabins", href: "/en/stays/trackside-cabin" },
-  { label: "Standard One Bedrooms", href: "/en/stays/standard-one-bedrooms" },
+  { label: "Luxury One Bedrooms", href: "/stays/luxury-one-bedrooms" },
+  { label: "Pond Cabins", href: "/stays/pond-cabin" },
+  { label: "Family Cabins", href: "/stays/family-cabins" },
+  { label: "Trackside Cabins", href: "/stays/trackside-cabin" },
+  { label: "Standard One Bedrooms", href: "/stays/standard-one-bedrooms" },
 ];
 
 const resources: FooterLink[] = [
-  { label: "Park Facilities and Hours", href: "/en/hours-of-operation" },
-  { label: "Job Opportunities", href: "/en/career-page" },
-  // { label: "Invest in AOAP", href: "/en/invest-with-us" },
+  { label: "Park Facilities and Hours", href: "/hours-of-operation" },
+  { label: "Job Opportunities", href: "/career-page" },
+  // { label: "Invest in AOAP", href: "/invest-with-us" },
 ];
 
 const legal: FooterLink[] = [
-  { label: "Privacy Policy", href: "/en/privacy-policy" },
-  { label: "Terms & Conditions", href: "/en/terms-and-conditions" },
-  { label: "Rules & Policies", href: "/en/rules-and-policies" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Rules & Policies", href: "/rules-and-policies" },
 ];
 
 export default function Footer() {
@@ -348,7 +348,7 @@ export default function Footer() {
             <div
               className={`relative ${isMobile ? "mx-auto flex justify-center" : ""}`}
             >
-              <Link href="/en">
+              <Link href="/">
                 <Logo
                   variant="light"
                   width={isMobile ? 153 : 100}
@@ -439,7 +439,7 @@ function FooterColumn({
         {links.map((link) => {
           // Use pathname.includes(prefix) — same approach as MainNavbarV2
           const prefixes = link.activeRoutePrefixes || [
-            link.href.replace(/^\/en\//, ""),
+            link.href.replace(/^\//, ""),
           ];
           const isActive = prefixes.some((prefix) => pathname.includes(prefix));
 

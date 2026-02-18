@@ -331,4 +331,4 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
 
 export const BOOK_EXPERIENCE_URL =
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
-export const DAY_PASS_URL = "/en/day-pass";
+export const DAY_PASS_URL = "/day-pass";

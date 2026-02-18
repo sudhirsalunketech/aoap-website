@@ -599,7 +599,7 @@ export default function ContactMidSection() {
                 <span>
                   I have understood and agree to the{" "}
                   <Link
-                    href="/en/privacy-policy"
+                    href="/privacy-policy"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -609,7 +609,7 @@ export default function ContactMidSection() {
                   </Link>{" "}
                   |{" "}
                   <Link
-                    href="/en/terms-and-conditions"
+                    href="/terms-and-conditions"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}

@@ -508,7 +508,7 @@ export default function ExpertAdviceSection() {
                           <span className="block">
                             I have understood and agree to the{" "}
                             <a
-                              href="/en/privacy-policy"
+                              href="/privacy-policy"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
@@ -521,7 +521,7 @@ export default function ExpertAdviceSection() {
                             </a>{" "}
                             |{" "}
                             <a
-                              href="/en/terms-and-conditions"
+                              href="/terms-and-conditions"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
@@ -917,7 +917,7 @@ export default function ExpertAdviceSection() {
                           <span className="block">
                             I have understood and agree to the{" "}
                             <Link
-                              href="/en/privacy-policy"
+                              href="/privacy-policy"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
@@ -1000,7 +1000,7 @@ export default function ExpertAdviceSection() {
           ))}
         </div>
 
-        <Link href={`/${locale}/faqs`} className="mt-8 inline-block">
+        <Link href="/faqs" className="mt-8 inline-block">
           <CTAButtonV2
             text="View All FAQs"
             hoverAnimation={smokeAnimation}
@@ -1162,7 +1162,7 @@ function HelpCard({
 
       <h4 className="text-md text-[#2D3F33] mb-4 mt-4">{title}</h4>
       <Link
-        href={href.startsWith("http") ? href : `/${locale}${href}`}
+        href={href}
         className=" mt-2 text-[#2D3F33] font-bold text-sm underline inline-flex items-center"
         {...(href.startsWith("http") && {
           target: "_blank",

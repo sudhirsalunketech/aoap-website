@@ -227,7 +227,7 @@ function NewsletterBox() {
             <span className="block sm:mt-[1.5px]">
               I have understood and agree to the{" "}
               <Link
-                href="/en/privacy-policy"
+                href="/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
@@ -240,7 +240,7 @@ function NewsletterBox() {
               </Link>{" "}
               |{" "}
               <Link
-                href="/en/terms-and-conditions"
+                href="/terms-and-conditions"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"

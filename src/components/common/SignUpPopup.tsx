@@ -354,7 +354,7 @@ export default function SignUpPopup({
   const handleGoogleLogin = () => {
     const apiBase =
       process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9191/api";
-    const callbackUrl = `${window.location.origin}/en/callback`;
+    const callbackUrl = `${window.location.origin}/callback`;
     const googleAuthUrl = `${apiBase}/auth/google/callback?state=${callbackUrl}&url=${callbackUrl}`;
     console.log("googleAuthUrl", googleAuthUrl);
     window.location.href = googleAuthUrl;

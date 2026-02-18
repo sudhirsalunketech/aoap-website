@@ -76,7 +76,7 @@ export default function MainNavBar({
           heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
-          ctaHref: "/en/stays",
+          ctaHref: "/stays",
         },
         cards: [
           {
@@ -135,7 +135,7 @@ export default function MainNavBar({
           heading: "Adventure awaits at\nAOAP!",
           ctaLabel: "View all Activities",
           video: `${process.env.NEXT_PUBLIC_S3_BASE_URL}/adventure-video-square.mp4`,
-          ctaHref: "/en/all-inclusive-experience",
+          ctaHref: "/all-inclusive-experience",
         },
         cards: [
           {

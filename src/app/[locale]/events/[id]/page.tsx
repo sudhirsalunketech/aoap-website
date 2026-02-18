@@ -56,7 +56,7 @@ export default function EventDetailPage() {
             The event you&apos;re looking for doesn&apos;t exist.
           </p>
           <Link
-            href={`/${locale}`}
+            href="/"
             className="text-[#f39200] underline hover:text-[#d17a00]"
           >
             Back to Home

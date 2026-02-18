@@ -108,7 +108,7 @@ const ChooseYourAdventure = () => {
                         iconSrc="/images/svg/car.svg"
                         iconWrapperClassName="!bg-white !border !border-[var(--brand-orange)] rounded-full"
                         onClick={() => {
-                          router.push(`/en/itineraries?category=${card.id}`);
+                          router.push(`/itineraries?category=${card.id}`);
                         }}
                         className="!text-xs !min-h-0 mt-2"
                       />

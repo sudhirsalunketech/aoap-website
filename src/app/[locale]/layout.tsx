@@ -36,27 +36,10 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
   const baseUrl = getBaseUrl();
-
-  // Generate alternate links for all locales
-  // This creates hreflang tags for SEO
-  const alternates: Metadata["alternates"] = {
-    languages: {},
-  };
-
-  routing.locales.forEach((loc) => {
-    // Construct the URL with locale prefix
-    alternates.languages![loc] = `${baseUrl}/${loc}`;
-  });
 
   return {
     metadataBase: new URL(baseUrl),
-    alternates,
-    // Add other locale-specific metadata here
-    // You can customize title, description, etc. based on locale
-    // title: locale === "es" ? "AOAP - Español" : "AOAP",
-    // description: locale === "es" ? "..." : "...",
   };
 }
 

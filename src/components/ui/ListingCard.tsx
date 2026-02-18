@@ -217,7 +217,7 @@ export default function ListingCard({
             aria-label="Share"
             onClick={(e) => {
               e.stopPropagation();
-              const shareUrl = `${window.location.origin}/en/cabin-details/${id}`;
+              const shareUrl = `${window.location.origin}/cabin-details/${id}`;
               const shareData = {
                 title,
                 text: `Check out ${title} at AOAP!`,

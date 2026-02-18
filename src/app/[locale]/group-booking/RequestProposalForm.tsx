@@ -567,14 +567,14 @@ export default function RequestProposalSection() {
                           I have understood and agree to the{" "}
                           <Link
                             className={styles.linkText}
-                            href="/en/privacy-policy"
+                            href="/privacy-policy"
                           >
                             Privacy Policy
                           </Link>{" "}
                           |{" "}
                           <Link
                             className={styles.linkText}
-                            href="/en/terms-and-conditions"
+                            href="/terms-and-conditions"
                           >
                             Terms &amp; Conditions
                           </Link>

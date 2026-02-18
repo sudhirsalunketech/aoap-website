@@ -25,7 +25,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const handleContactClick = () => {
-    router.push("/en/contact-us");
+    router.push("/contact-us");
   };
 
   return (
@@ -303,7 +303,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                                 iconSrc="/images/svg/car.svg"
                                 onClick={() => {
                                   router.push(
-                                    `/en/itineraries?category=${card.id}`
+                                    `/itineraries?category=${card.id}`
                                   );
                                 }}
                                 className="!text-xs !min-h-0"

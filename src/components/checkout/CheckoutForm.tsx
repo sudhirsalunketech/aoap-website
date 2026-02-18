@@ -184,7 +184,7 @@ const PaymentDetails: React.FC<{
     try {
       const sessionToken = generateSessionToken();
       const baseUrl = getBaseUrl();
-      const successUrl = `${baseUrl}/${locale}/booking-confirmation`;
+      const successUrl = `${baseUrl}/booking-confirmation`;
       const cancelUrl = baseUrl;
 
       const payload = {
@@ -489,7 +489,7 @@ const CheckoutForm: React.FC = () => {
   const handleGoogleLogin = () => {
     const apiBase =
       process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9191/api";
-    const callbackUrl = `${window.location.origin}/en/callback`;
+    const callbackUrl = `${window.location.origin}/callback`;
     const googleAuthUrl = `${apiBase}/auth/google/callback?state=${callbackUrl}&url=${callbackUrl}`;
     window.location.href = googleAuthUrl;
   };

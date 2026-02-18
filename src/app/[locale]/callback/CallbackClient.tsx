@@ -54,11 +54,11 @@ export default function CallbackClient({
       }
 
       // Redirect to home page
-      router.replace(`/${locale}`);
+      router.replace("/");
     };
 
     handleCallback();
-  }, [token, locale, router, dispatch]);
+  }, [token, router, dispatch]);
 
   return <p className="p-6">Signing you in…</p>;
 }

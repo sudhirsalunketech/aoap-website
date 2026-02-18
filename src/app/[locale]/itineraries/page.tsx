@@ -246,7 +246,7 @@ function ItinerariesPageContent() {
                 variant="white"
                 hoverAnimation={smokeAnimation}
                 showAnimation={true}
-                onClick={() => (window.location.href = "/en/contact-us")}
+                onClick={() => (window.location.href = "/contact-us")}
               />
             </div>
 
@@ -272,7 +272,7 @@ function ItinerariesPageContent() {
                 variant="white"
                 hoverAnimation={smokeAnimation}
                 showAnimation={true}
-                onClick={() => (window.location.href = "/en/contact-us")}
+                onClick={() => (window.location.href = "/contact-us")}
               />
             </div>
           </div>

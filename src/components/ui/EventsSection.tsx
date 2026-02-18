@@ -151,7 +151,7 @@ export default function EventsSection() {
                 experiences.
               </p>
               <Link
-                href={`/${locale}/events`}
+                href="/events"
                 className="inline-flex items-center gap-2 font-semibold"
               >
                 <Image
@@ -173,7 +173,7 @@ export default function EventsSection() {
             {eventsList.map((ev) => (
               <Link
                 key={ev.id}
-                href={`/${locale}/events/${ev.slug}`}
+                href={`/events/${ev.slug}`}
                 className="block bg-white rounded-lg shadow-md overflow-visible hover:shadow-lg transition-shadow"
               >
                 <div className="flex gap-3 items-center pb-4">

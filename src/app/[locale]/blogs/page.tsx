@@ -192,7 +192,7 @@ ${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
                       {blog.description}
                     </p>
 
-                    <Link href="/en/blog-details" className="inline-block">
+                    <Link href="/blog-details" className="inline-block">
                       <button className="group flex items-center gap-2">
                         <span className="text-[#E48109] text-[12px] font-semibold uppercase underline">
                           Read More

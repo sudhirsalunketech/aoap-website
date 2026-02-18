@@ -7,9 +7,6 @@ import {
 } from "@/lib/sitemap-utils";
 import { MetadataRoute } from "next";
 
-// Your supported locales from config
-const locales = [...sitemapConfig.locales];
-
 // Type definitions based on actual API responses
 interface Product {
   productId: number;
@@ -167,27 +164,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     `📄 Sitemap: Discovered ${staticRoutes.length} static pages automatically`
   );
 
-  // 2. Generate URLs for static pages (all locales)
-  const staticPages: MetadataRoute.Sitemap = staticRoutes.flatMap((route) =>
-    locales.map((locale) => {
-      const url = `${baseUrl}/${locale}${route === "/" ? "" : route}`;
+  // 2. Generate URLs for static pages (no locale prefix)
+  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => {
+    const url = `${baseUrl}${route === "/" ? "" : route}`;
 
-      return {
-        url,
-        lastModified: new Date(),
-        changeFrequency: getChangeFrequency(route),
-        priority: getRoutePriority(route),
-        alternates: {
-          languages: Object.fromEntries(
-            locales.map((loc) => [
-              loc,
-              `${baseUrl}/${loc}${route === "/" ? "" : route}`,
-            ])
-          ),
-        },
-      };
-    })
-  );
+    return {
+      url,
+      lastModified: new Date(),
+      changeFrequency: getChangeFrequency(route),
+      priority: getRoutePriority(route),
+    };
+  });
 
   // 3. Fetch dynamic data from backend
   const [products, events] = await Promise.all([
@@ -198,57 +185,40 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   console.log(`📦 Sitemap: Found ${products.length} published products`);
   console.log(`📅 Sitemap: Found ${events.length} published events`);
 
-  // 4. Generate dynamic product pages
+  // 4. Generate dynamic product pages (no locale prefix)
   const productPages: MetadataRoute.Sitemap = products
-    .flatMap((product) =>
-      locales.map((locale) => {
-        // Convert productCode to URL-friendly slug using sanitizeSlug
-        const slug = sanitizeSlug(product.productCode);
+    .map((product) => {
+      const slug = sanitizeSlug(product.productCode);
 
-        // Validate slug is not empty
-        if (!slug) {
-          console.warn(
-            `Invalid product slug for productCode: ${product.productCode}`
-          );
-          return null;
-        }
-
-        return {
-          url: `${baseUrl}/${locale}/stays/${slug}`,
-          lastModified: new Date(product.updatedAt),
-          changeFrequency: "weekly" as const,
-          priority: 0.8,
-          alternates: {
-            languages: Object.fromEntries(
-              locales.map((loc) => [loc, `${baseUrl}/${loc}/stays/${slug}`])
-            ),
-          },
-        };
-      })
-    )
-    .filter((page): page is NonNullable<typeof page> => page !== null);
-
-  // 5. Generate dynamic event pages
-  const eventPages: MetadataRoute.Sitemap = events.flatMap((event) =>
-    locales.map((locale) => {
-      // Use eventCode as slug for consistency with products, fallback to eventId
-      const slug = event.eventCode
-        ? sanitizeSlug(event.eventCode)
-        : event.eventId;
+      if (!slug) {
+        console.warn(
+          `Invalid product slug for productCode: ${product.productCode}`
+        );
+        return null;
+      }
 
       return {
-        url: `${baseUrl}/${locale}/events/${slug}`,
-        lastModified: new Date(event.updatedAt),
+        url: `${baseUrl}/stays/${slug}`,
+        lastModified: new Date(product.updatedAt),
         changeFrequency: "weekly" as const,
         priority: 0.8,
-        alternates: {
-          languages: Object.fromEntries(
-            locales.map((loc) => [loc, `${baseUrl}/${loc}/events/${slug}`])
-          ),
-        },
       };
     })
-  );
+    .filter((page): page is NonNullable<typeof page> => page !== null);
+
+  // 5. Generate dynamic event pages (no locale prefix)
+  const eventPages: MetadataRoute.Sitemap = events.map((event) => {
+    const slug = event.eventCode
+      ? sanitizeSlug(event.eventCode)
+      : event.eventId;
+
+    return {
+      url: `${baseUrl}/events/${slug}`,
+      lastModified: new Date(event.updatedAt),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    };
+  });
 
   const totalUrls =
     staticPages.length + productPages.length + eventPages.length;

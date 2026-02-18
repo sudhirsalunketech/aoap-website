@@ -33,63 +33,63 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const staysFeature = {
     ctaLabel: "View all Stay Options",
     image: "/images/dropdown-section-images/stay/stays-main-mobile.png",
-    ctaHref: "/en/stays",
+    ctaHref: "/stays",
   };
 
   const staysCards = [
     {
       title: "Luxury One Bedroom",
       image: "/images/stays/luxury-one-bedroom.png",
-      href: "/en/stays/luxury-one-bedrooms",
+      href: "/stays/luxury-one-bedrooms",
     },
     {
       title: "Pond Cabin",
       image: "/images/dropdown-section-images/stay/modern-cabins.png",
-      href: "/en/stays/pond-cabin",
+      href: "/stays/pond-cabin",
     },
     {
       title: "Family Cabins",
       image: "/images/stays/family-cabin-1.jpg",
-      href: "/en/stays/family-cabins",
+      href: "/stays/family-cabins",
     },
     {
       title: "Trackside Cabins",
       image: "/images/dropdown-section-images/stay/dry-cabin.png",
-      href: "/en/stays/trackside-cabin",
+      href: "/stays/trackside-cabin",
     },
     {
       title: "Standard One Bedrooms",
       image: "/images/dropdown-section-images/stay/duplex-cabin.png",
-      href: "/en/stays/standard-one-bedrooms",
+      href: "/stays/standard-one-bedrooms",
     },
   ];
 
   const allInclusiveFeature = {
     ctaLabel: "View all Activities",
     video: `${process.env.NEXT_PUBLIC_S3_BASE_URL ?? ""}/adventure-video-square.mp4`,
-    ctaHref: "/en/all-inclusive-experience",
+    ctaHref: "/all-inclusive-experience",
   };
 
   const allInclusiveCards = [
     {
       title: "All Inclusive Adventures",
       image: "/images/itineraries/itinerary-2.png",
-      href: "/en/all-inclusive-experience#all-inclusive-adventures",
+      href: "/all-inclusive-experience#all-inclusive-adventures",
     },
     {
       title: "All Inclusive Amenities",
       image: "/images/blog-details-images/swimming-pool.png",
-      href: "/en/all-inclusive-experience#all-inclusive-amenities",
+      href: "/all-inclusive-experience#all-inclusive-amenities",
     },
     {
       title: "Food & Dining",
       image: "/images/activities/food-and-dining.png",
-      href: "/en/foods-and-dining",
+      href: "/foods-and-dining",
     },
     {
       title: "Example Itineraries",
       image: "/images/activities/example-itineraries.png",
-      href: "/en/itineraries",
+      href: "/itineraries",
     },
   ];
 
@@ -99,25 +99,25 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     {
       title: "About us",
       image: "/images/dropdown-section-images/more/about-us.png",
-      href: "/en/about-us",
+      href: "/about-us",
     },
     {
       title: "Contact us",
       image: "/images/dropdown-section-images/more/contact-us.png",
-      href: "/en/contact-us",
+      href: "/contact-us",
     },
     {
       title: "Hours of Operation",
       image: "/images/dropdown-section-images/more/newsroom-&-announcement.png",
-      href: "/en/hours-of-operation",
+      href: "/hours-of-operation",
     },
   ];
 
   const moreLinks = [
-    { label: "Careers", href: "/en/career-page" },
-    { label: "Terms & Conditions", href: "/en/terms-and-conditions" },
-    { label: "Privacy Policy", href: "/en/privacy-policy" },
-    { label: "Rules & Policy", href: "/en/rules-and-policies" },
+    { label: "Careers", href: "/career-page" },
+    { label: "Terms & Conditions", href: "/terms-and-conditions" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Rules & Policy", href: "/rules-and-policies" },
   ];
 
   const handleBookMyExperienceClick = () => {
@@ -144,7 +144,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         {/* Header - White */}
         <header className={styles.header}>
           {/* Logo - left */}
-          <Link href="/en" onClick={onClose} aria-label="Go to homepage">
+          <Link href="/" onClick={onClose} aria-label="Go to homepage">
             <Image
               src="/images/AOA-icon-blk-text-transparent.png"
               alt="America's Outdoor Adventure Park"
@@ -351,7 +351,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               {/* Food & Dining */}
               {/* <div className={styles.accordionItem}>
                 <Link
-                  href="/en/foods-and-dining"
+                  href="/foods-and-dining"
                   onClick={onClose}
                   className={styles.accordionButton}
                 >
@@ -364,7 +364,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               {/* To restore original, see: src/lib/constants/disabled-features.ts */}
               <div className={styles.accordionItem}>
                 <Link
-                  href="/en/group-booking"
+                  href="/group-booking"
                   onClick={onClose}
                   className={`${styles.accordionButton}`}
                 >
@@ -457,16 +457,16 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
         {/* Quick links section */}
         <div className={styles.quickLinksSection}>
           <div className={styles.quickLinksList}>
-            <Link href="/en/faqs" className={styles.quickLink}>
+            <Link href="/faqs" className={styles.quickLink}>
               FAQs
             </Link>
-            <Link href="/en/maps-and-directions" className={styles.quickLink}>
+            <Link href="/maps-and-directions" className={styles.quickLink}>
               Maps and Directions
             </Link>
-            <Link href="/en/contact-us" className={styles.quickLink}>
+            <Link href="/contact-us" className={styles.quickLink}>
               Report a Concern
             </Link>
-            <Link href="/en/rules-and-policies" className={styles.quickLink}>
+            <Link href="/rules-and-policies" className={styles.quickLink}>
               Reservation Policies
             </Link>
           </div>

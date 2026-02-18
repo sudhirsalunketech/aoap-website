@@ -136,7 +136,7 @@ export default function BlogArticlePage() {
               className="-mt-1 mb-3 sm:mb-4 md:mb-8 lg:mb-20 flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-2.5 text-[10px] sm:text-xs tracking-tight text-gray-400 flex-wrap"
             >
               <Link
-                href="/en/blogs"
+                href="/blogs"
                 className="flex items-center gap-1 sm:gap-1.5"
               >
                 <Image
@@ -151,14 +151,14 @@ export default function BlogArticlePage() {
 
               <span className="text-gray-300">›</span>
 
-              <Link href="/en" className="hover:text-gray-500 cursor-pointer">
+              <Link href="/" className="hover:text-gray-500 cursor-pointer">
                 Home
               </Link>
 
               <span className="text-gray-300">›</span>
 
               <Link
-                href="/en/blogs"
+                href="/blogs"
                 className="hover:text-gray-500 cursor-pointer"
               >
                 Blogs
@@ -1097,7 +1097,7 @@ function AuthorCard({
 
       <div className="mt-3 sm:mt-4 md:mt-5 lg:mt-6 border-t border-gray-border-light pt-3 sm:pt-4 md:pt-5 lg:pt-6">
         <Link
-          href="/en/blogs"
+          href="/blogs"
           className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-gray-text-muted hover:text-gray-text-dark"
         >
           <Image

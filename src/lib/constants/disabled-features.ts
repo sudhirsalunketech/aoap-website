@@ -55,33 +55,33 @@ export const GROUP_BOOKINGS_NAV_ITEM = {
   },
 };
 
-// Mobile sidebar version (uses /en/ prefix)
+// Mobile sidebar version
 export const GROUP_BOOKINGS_MOBILE_CARDS = [
   {
     title: "Corporate Events",
     image:
       "/images/dropdown-section-images/group-bookings/corporate-events.png",
-    href: "/en/group-booking",
+    href: "/group-booking",
   },
   {
     title: "Business Retreats",
     image:
       "/images/dropdown-section-images/group-bookings/business-retreats.png",
-    href: "/en/contact-us",
+    href: "/contact-us",
   },
   {
     title: "Friends & Family\nGatherings",
     image: "/images/dropdown-section-images/group-bookings/family-retreats.png",
-    href: "/en/contact-us",
+    href: "/contact-us",
   },
   {
     title: "Bro and Couple Groups",
     image: "/images/dropdown-section-images/group-bookings/bro-group.png",
-    href: "/en/contact-us",
+    href: "/contact-us",
   },
   {
     title: "Batchelor Parties",
     image: "/images/dropdown-section-images/group-bookings/bachelor-party.png",
-    href: "/en/contact-us",
+    href: "/contact-us",
   },
 ];

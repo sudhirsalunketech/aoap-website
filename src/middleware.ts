@@ -5,15 +5,12 @@ import { NextRequest, NextResponse } from "next/server";
 const intlMiddleware = createMiddleware(routing);
 
 export default function middleware(request: NextRequest) {
-  // Intercept OAuth redirect: if any URL has ?token=..., redirect to /en/callback
-  // This MUST run before intlMiddleware, which strips query params on locale redirect
-  // Skip if already on the callback page to avoid infinite redirect loop
   const { pathname } = request.nextUrl;
   if (!pathname.includes("/callback") && request.url.includes("token=")) {
     const parsed = new URL(request.url);
     const token = parsed.searchParams.get("token");
     if (token) {
-      const callbackUrl = new URL("/en/callback", request.url);
+      const callbackUrl = new URL("/callback", request.url);
       callbackUrl.searchParams.set("token", token);
       return NextResponse.redirect(callbackUrl);
     }
