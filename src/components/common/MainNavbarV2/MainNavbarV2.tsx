@@ -409,14 +409,14 @@ export default function MainNavbarV2({
                 <span className="sr-only">AOAP Home</span>
               </div>
 
-              <div className="flex items-center gap-3 ml-auto">
+              <div className="flex items-center gap-3 ml-auto mr-3">
                 <a
                   href="tel:+18886604620"
                   className="text-white"
                   aria-label="Call AOAP"
                 >
                   <svg
-                    className="h-6 w-6"
+                    className="h-8 w-8"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -424,7 +424,7 @@ export default function MainNavbarV2({
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                   </svg>
                 </a>
-                <SignUpPopup>
+                {/* <SignUpPopup>
                   <button
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
                     aria-label="User account"
@@ -438,7 +438,7 @@ export default function MainNavbarV2({
                       unoptimized
                     />
                   </button>
-                </SignUpPopup>
+                </SignUpPopup> */}
               </div>
             </div>
           </div>
