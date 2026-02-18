@@ -109,12 +109,51 @@ export default function ContactMidSection() {
 
   const messageValue = watch("message") || "";
 
+  // Special character warning state
+  const [specialCharWarnings, setSpecialCharWarnings] = React.useState<
+    Record<string, boolean>
+  >({});
+  const warningTimers = React.useRef<Record<string, NodeJS.Timeout>>({});
+
+  const showSpecialCharWarning = (field: string) => {
+    if (warningTimers.current[field]) {
+      clearTimeout(warningTimers.current[field]);
+    }
+    setSpecialCharWarnings((prev) => ({ ...prev, [field]: true }));
+    warningTimers.current[field] = setTimeout(() => {
+      setSpecialCharWarnings((prev) => ({ ...prev, [field]: false }));
+    }, 2000);
+  };
+
   // Country code custom dropdown
   const [selectedCountry, setSelectedCountry] = React.useState(COUNTRIES[0]);
   const [isCodeOpen, setIsCodeOpen] = React.useState(false);
   const dropdownRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLSpanElement>(null);
   const [selectWidth, setSelectWidth] = React.useState<number>(72);
+
+  React.useEffect(() => {
+    if (measureRef.current) {
+      const text = `${selectedCountry.code} (${selectedCountry.short})`;
+      measureRef.current.textContent = text;
+      // Add extra space for arrow icon + left/right padding
+      setSelectWidth(measureRef.current.offsetWidth + 28);
+    }
+  }, [selectedCountry]);
+
+  // Close dropdown on outside click
+  React.useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsCodeOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
@@ -314,14 +353,22 @@ export default function ContactMidSection() {
                   className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
                   placeholder="First Name"
                   onChange={(e) => {
-                    const capitalized = capitalizeFirstLetter(e.target.value);
+                    const raw = e.target.value;
+                    const filtered = raw.replace(/[^A-Za-z\s]/g, "");
+                    if (raw !== filtered) showSpecialCharWarning("firstName");
+                    const capitalized = capitalizeFirstLetter(filtered);
                     setValue("firstName", capitalized, {
                       shouldValidate: true,
                     });
                   }}
                 />
 
-                {errors.firstName && (
+                {specialCharWarnings.firstName && (
+                  <p className="text-red-500 text-[10px] mt-1">
+                    Special characters are not allowed
+                  </p>
+                )}
+                {errors.firstName && !specialCharWarnings.firstName && (
                   <p className="text-red-500 text-[10px] mt-1">
                     {errors.firstName.message}
                   </p>
@@ -339,12 +386,20 @@ export default function ContactMidSection() {
                   className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
                   placeholder="Last Name"
                   onChange={(e) => {
-                    const capitalized = capitalizeFirstLetter(e.target.value);
+                    const raw = e.target.value;
+                    const filtered = raw.replace(/[^A-Za-z\s]/g, "");
+                    if (raw !== filtered) showSpecialCharWarning("lastName");
+                    const capitalized = capitalizeFirstLetter(filtered);
                     setValue("lastName", capitalized, { shouldValidate: true });
                   }}
                 />
 
-                {errors.lastName && (
+                {specialCharWarnings.lastName && (
+                  <p className="text-red-500 text-[10px] mt-1">
+                    Special characters are not allowed
+                  </p>
+                )}
+                {errors.lastName && !specialCharWarnings.lastName && (
                   <p className="text-red-500 text-[10px] mt-1">
                     {errors.lastName.message}
                   </p>
@@ -356,27 +411,69 @@ export default function ContactMidSection() {
                   Phone No. <span className="text-red-500">*</span>
                 </label>
                 <div className="flex items-center h-[30px] text-xs rounded-md border border-[var(--border-light-blue)] bg-white focus-within:border-black">
-                  {/* Hidden span for measuring selected text width */}
+                  {/* Hidden span used to measure selected option text width */}
                   <span
                     ref={measureRef}
                     className="absolute invisible whitespace-nowrap text-xs pointer-events-none"
                     aria-hidden="true"
                   />
 
-                  {/* Custom Country Code Dropdown */}
+                  {/* Country Code Dropdown – auto-width */}
                   <div
-                    ref={dropdownRef}
                     className="relative h-full flex-shrink-0"
+                    ref={dropdownRef}
                   >
-                    {/* Trigger button */}
                     <button
                       type="button"
-                      // onClick={() => setIsCodeOpen((prev) => !prev)} // Disable dropdown for Now if in future required then uncomment this line and remove cursor-default class to cursor-pointer
+                      onClick={() => setIsCodeOpen((prev) => !prev)}
                       style={{ width: selectWidth }}
-                      className="h-full bg-white border-r border-r-[var(--border-light-blue)] rounded-l-md flex items-center pl-2 pr-5 text-xs text-[var(--dark-ink)] cursor-default focus:outline-none select-none"
+                      className="h-full bg-white border-r border-r-[#d2d8e4] appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-black flex items-center"
                     >
                       {selectedCountry.code} ({selectedCountry.short})
                     </button>
+
+                    {/* Arrow icon */}
+                    <span
+                      className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black transition-transform duration-200"
+                      style={{
+                        transform: isCodeOpen
+                          ? "translateY(-50%) rotate(180deg)"
+                          : "translateY(-50%)",
+                      }}
+                    />
+
+                    {/* Options panel */}
+                    {isCodeOpen && (
+                      <div className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[170px] bg-white rounded-md border border-[var(--border-light-blue)] shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[200px] overflow-y-auto py-1">
+                        {COUNTRIES.map((c) => {
+                          const isSelected =
+                            selectedCountry.code === c.code &&
+                            selectedCountry.short === c.short;
+                          return (
+                            <button
+                              key={`${c.name}-${c.code}`}
+                              type="button"
+                              onClick={() => {
+                                setSelectedCountry(c);
+                                setIsCodeOpen(false);
+                              }}
+                              className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-3 transition-colors duration-150 ${
+                                isSelected
+                                  ? "bg-gradient-to-r from-[#fff7f1] to-[#f6e6d0] text-accent-2 font-semibold"
+                                  : "text-[var(--dark-ink)] hover:bg-[#fef7f0] active:bg-light-orange-100"
+                              }`}
+                            >
+                              <span className="whitespace-nowrap">
+                                {c.code} ({c.short})
+                              </span>
+                              <span className="text-[10px] text-placeholder-gray truncate">
+                                {c.name}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
                   {/* Phone Input */}
@@ -432,6 +529,15 @@ export default function ContactMidSection() {
                   maxLength={280}
                   className="h-[57px] border border-[var(--border-light-blue)] rounded-md p-2 text-sm resize-none focus:border-black focus:outline-none"
                   placeholder="Your message"
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    const filtered = raw.replace(
+                      /[^A-Za-z0-9\s.,!?'"\-()]/g,
+                      ""
+                    );
+                    if (raw !== filtered) showSpecialCharWarning("message");
+                    setValue("message", filtered, { shouldValidate: true });
+                  }}
                 />
 
                 {/* Character Counter */}
@@ -453,7 +559,12 @@ export default function ContactMidSection() {
                   {messageValue.length}/280
                 </span>
 
-                {errors.message && (
+                {specialCharWarnings.message && (
+                  <p className="text-red-500 text-[10px] mt-1">
+                    Special characters are not allowed
+                  </p>
+                )}
+                {errors.message && !specialCharWarnings.message && (
                   <p className="text-red-500 text-[10px] mt-1">
                     {errors.message.message}
                   </p>
