@@ -27,19 +27,22 @@ const quickLinks: FooterLink[] = [
   { label: "Contact us", href: "/contact-us" },
   {
     label: "All-Inclusive Experience",
-    href: "/all-inclusive-experience",
-    activeRoutePrefixes: ["all-inclusive-experience", "itineraries"],
+    href: "/amenities",
+    activeRoutePrefixes: ["amenities", "itineraries"],
   },
   { label: "FAQs", href: "/faqs" },
-  { label: "Maps & Directions", href: "/maps-and-directions" },
+  { label: "Maps & Directions", href: "/map" },
 ];
 
 const accommodations: FooterLink[] = [
-  { label: "Luxury One Bedrooms", href: "/stays/luxury-one-bedrooms" },
-  { label: "Pond Cabins", href: "/stays/pond-cabin" },
-  { label: "Family Cabins", href: "/stays/family-cabins" },
-  { label: "Trackside Cabins", href: "/stays/trackside-cabin" },
-  { label: "Standard One Bedrooms", href: "/stays/standard-one-bedrooms" },
+  { label: "Luxury One Bedrooms", href: "/accommodations/luxury-one-bedrooms" },
+  { label: "Pond Cabins", href: "/accommodations/pond-cabin" },
+  { label: "Family Cabins", href: "/accommodations/family-cabins" },
+  { label: "Trackside Cabins", href: "/accommodations/trackside-cabin" },
+  {
+    label: "Standard One Bedrooms",
+    href: "/accommodations/standard-one-bedrooms",
+  },
 ];
 
 const resources: FooterLink[] = [

@@ -114,7 +114,7 @@ export default function Sidebar({ className, style, children }: SidebarProps) {
           <span className="text-white">WAIVER</span>
         </Link>
 
-        <Link href="/maps-and-directions" className={navItemClass}>
+        <Link href="/map" className={navItemClass}>
           <MapsIcon className={styles.icon} />
           <span className="text-white">MAPS</span>
         </Link>

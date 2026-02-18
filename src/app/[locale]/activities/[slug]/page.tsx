@@ -52,7 +52,7 @@ export default function Page() {
               // { label: "The All - Inclusive Experience", href: "/activities" },
               {
                 label: "The All - Inclusive Experience",
-                href: "en/all-inclusive-experience",
+                href: "en/amenities",
               },
 
               { label: data.title, href: "#" },

@@ -47,7 +47,7 @@ export const GROUP_BOOKINGS_NAV_ITEM = {
   ],
   linksColumn: [
     { label: "FAQs", href: "/faqs" },
-    { label: "Maps and Directions", href: "/maps-and-directions" },
+    { label: "Maps and Directions", href: "/map" },
   ],
   contact: {
     question: "Need to contact us but don't know who to call?",

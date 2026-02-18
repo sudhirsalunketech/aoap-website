@@ -153,7 +153,7 @@ const excursionDisneyData: ExperienceDetailData = {
   ],
   breadcrumbs: [
     { label: "Home", href: "/" },
-    { label: "All-Inclusive Experience", href: "/all-inclusive-experience" },
+    { label: "All-Inclusive Experience", href: "/amenities" },
     { label: "Excursion to Disney Oklahoma" },
   ],
 };

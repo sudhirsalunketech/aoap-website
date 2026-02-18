@@ -40,7 +40,7 @@ export const activitiesSections: ActivitySection[] = [
           driversAge: "21+ or Permit with 21+ Guardian",
           passengerAge: "5+ (Booster seats available)",
         },
-        href: "/all-inclusive-experience/racing-clinic",
+        href: "/amenities/racing-clinic",
       },
       {
         image: "/images/itineraries/itineraries-hero.png",
@@ -54,7 +54,7 @@ export const activitiesSections: ActivitySection[] = [
           driversAge: "21+ or Permit with 21+ Guardian",
           passengerAge: "5+ (Booster seats available)",
         },
-        href: "/all-inclusive-experience/guided-trail-rides",
+        href: "/amenities/guided-trail-rides",
       },
       {
         image: "/images/activities/guided-night-rides.png",
@@ -68,7 +68,7 @@ export const activitiesSections: ActivitySection[] = [
           driversAge: "21+ Or Permit With 21+ Guardian",
           passengerAge: "5+ (Booster Seats Available)",
         },
-        href: "/all-inclusive-experience/guided-night-rides",
+        href: "/amenities/guided-night-rides",
       },
       {
         image: "/images/activities/excursion-to-disney.png",
@@ -82,7 +82,7 @@ export const activitiesSections: ActivitySection[] = [
           driversAge: "21+ or Permit with 21+ Guardian",
           passengerAge: "12+",
         },
-        href: "/all-inclusive-experience/excursion-to-disney-oklahoma",
+        href: "/amenities/excursion-to-disney-oklahoma",
       },
       {
         image: "/images/activities/dirt-bike-clinic.png",
@@ -181,7 +181,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Make a Splash in Our Resort Pool!",
         description:
           "Take a refreshing dip or wade your way through our lazy river. Our resort pool complex is the perfect place to relax, recharge, and soak up the fun all day long.",
-        href: "/all-inclusive-experience/resort-pool",
+        href: "/amenities/resort-pool",
       },
       {
         image: "/images/activities/cabanas.png",
@@ -189,7 +189,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Your Private Oasis Awaits",
         description:
           "Lounge in luxury on our cabanas, offering shaded comfort for the whole family. Perfect for unwinding poolside with privacy and style.",
-        href: "/all-inclusive-experience/exclusive-cabanas",
+        href: "/amenities/exclusive-cabanas",
       },
       {
         image: "/images/activities/playground.png",
@@ -197,7 +197,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Endless Fun for Kids of All Ages",
         description:
           "Let the little ones run wild at the playground right in the center of the lazy river for ultimate fun!",
-        href: "/all-inclusive-experience/playground",
+        href: "/amenities/playground",
       },
       {
         image: "/images/activities/custom-rc-track.png",
@@ -205,7 +205,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Big Fun in Miniature Size",
         description:
           "Take control on our CUSTOM RC TRACK, designed for all RC enthusiasts. Whether you're a hobbyist or a pro, experience fast-paced fun with twists, turns, and exciting challenges.",
-        href: "/all-inclusive-experience/rc-track",
+        href: "/amenities/rc-track",
       },
       {
         image: "/images/activities/laundromat.png",
@@ -214,7 +214,7 @@ export const activitiesSections: ActivitySection[] = [
         description:
           "Our on-site Laundromat offers convenient, easy-to-use machines to keep your clothes fresh throughout your stay.",
         // hideSubtitleAndCTA: true,
-        href: "/all-inclusive-experience/laundromat",
+        href: "/amenities/laundromat",
       },
       {
         image: "/images/activities/speakeasy.png",
@@ -222,7 +222,7 @@ export const activitiesSections: ActivitySection[] = [
         subtitle: "Luxury, Comfort, and Relaxation",
         description:
           "Unwind in style at the Speakeasy/VIP LOUNGE. Enjoy premium cigars and top-shelf drinks in an elegant, private setting.",
-        href: "/all-inclusive-experience/",
+        href: "/amenities/",
         hideSubtitleAndCTA: true,
       },
       {

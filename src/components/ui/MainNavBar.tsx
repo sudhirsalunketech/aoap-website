@@ -76,34 +76,34 @@ export default function MainNavBar({
           heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
           image: "/images/dropdown-section-images/stay/main-img.png",
-          ctaHref: "/stays",
+          ctaHref: "/accommodations",
         },
         cards: [
           {
             title: "Luxury One Bedroom",
             image: "/images/stays/luxury-one-bedroom.png",
-            href: "/stays/luxury-one-bedrooms",
+            href: "/accommodations/luxury-one-bedrooms",
           },
 
           {
             title: "Pond Cabin",
             image: "/images/dropdown-section-images/stay/modern-cabins.png",
-            href: "/stays/pond-cabin",
+            href: "/accommodations/pond-cabin",
           },
           {
             title: "Family Cabins",
             image: "/images/stays/family-cabin-1.jpg",
-            href: "/stays/family-cabins",
+            href: "/accommodations/family-cabins",
           },
           {
             title: "Trackside Cabins",
             image: "/images/dropdown-section-images/stay/dry-cabin.png",
-            href: "/stays/trackside-cabin",
+            href: "/accommodations/trackside-cabin",
           },
           {
             title: "Standard One Bedrooms",
             image: "/images/dropdown-section-images/stay/duplex-cabin.png",
-            href: "/stays/standard-one-bedrooms",
+            href: "/accommodations/standard-one-bedrooms",
           },
           // {
           //   title: "RV Site",
@@ -120,7 +120,7 @@ export default function MainNavBar({
           { label: "FAQs", href: "/faqs" },
           {
             label: "Maps and Directions",
-            href: "/maps-and-directions",
+            href: "/map",
           },
           // { label: "Report a Concern", href: "/contact-us#concern" },
         ],
@@ -135,23 +135,23 @@ export default function MainNavBar({
           heading: "Adventure awaits at\nAOAP!",
           ctaLabel: "View all Activities",
           video: `${process.env.NEXT_PUBLIC_S3_BASE_URL}/adventure-video-square.mp4`,
-          ctaHref: "/all-inclusive-experience",
+          ctaHref: "/amenities",
         },
         cards: [
           {
             title: "All Inclusive Adventures",
             image: "/images/itineraries/itinerary-2.png",
-            href: "/all-inclusive-experience#all-inclusive-adventures",
+            href: "/amenities#all-inclusive-adventures",
           },
           {
             title: "All Inclusive Amenities",
             image: "/images/blog-details-images/swimming-pool.png",
-            href: "/all-inclusive-experience#all-inclusive-amenities",
+            href: "/amenities#all-inclusive-amenities",
           },
           {
             title: "Food & Dining",
             image: "/images/activities/food-and-dining.png",
-            href: "/foods-and-dining",
+            href: "/lodge-restaurant-and-bar",
           },
           {
             title: "Example Itineraries",
@@ -163,7 +163,7 @@ export default function MainNavBar({
           { label: "FAQs", href: "/faqs" },
           {
             label: "Maps and Directions",
-            href: "/maps-and-directions",
+            href: "/map",
           },
         ],
         contact: {
@@ -173,7 +173,7 @@ export default function MainNavBar({
       },
       // {
       //   label: "Food & Dining",
-      //   href: "/foods-and-dining",
+      //   href: "/lodge-restaurant-and-bar",
       // },
       // {
       //   label: "Adventure",
@@ -206,7 +206,7 @@ export default function MainNavBar({
       //     { label: "FAQs", href: "/faqs" },
       //     {
       //       label: "Maps and Directions",
-      //       href: "/maps-and-directions",
+      //       href: "/map",
       //     },
       //     { label: "Report a Concern", href: "/contact-us#concern" },
       //   ],
@@ -309,7 +309,7 @@ export default function MainNavBar({
       //     { label: "FAQs", href: "/faqs" },
       //     {
       //       label: "Maps and Directions",
-      //       href: "/maps-and-directions",
+      //       href: "/map",
       //     },
       //     { label: "Report a Concern", href: "/contact-us#concern" },
       //   ],
@@ -328,7 +328,7 @@ export default function MainNavBar({
           { label: "FAQs", href: "/faqs" },
           {
             label: "Maps and Directions",
-            href: "/maps-and-directions",
+            href: "/map",
           },
           // { label: "Report a Concern", href: "/contact-us#concern" },
         ],
@@ -372,7 +372,7 @@ export default function MainNavBar({
           { label: "FAQs", href: "/faqs" },
           {
             label: "Maps and Directions",
-            href: "/maps-and-directions",
+            href: "/map",
           },
           // { label: "Report a Concern", href: "#" },
         ],

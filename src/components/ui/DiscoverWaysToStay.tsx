@@ -60,7 +60,7 @@ const accommodations: AccommodationType[] = [
         alt: "Family cabin exterior",
       },
     ],
-    href: "/stays/family-cabins",
+    href: "/accommodations/family-cabins",
     amenities: [
       {
         icon: "/icons/bed-new.svg",
@@ -117,7 +117,7 @@ const accommodations: AccommodationType[] = [
         alt: "Blue Duplex D Cabins Entrance",
       },
     ],
-    href: "/stays/luxury-one-bedrooms",
+    href: "/accommodations/luxury-one-bedrooms",
     amenities: [
       {
         icon: "/icons/bed.svg",
@@ -168,7 +168,7 @@ const accommodations: AccommodationType[] = [
         alt: "Trackside cabin bedroom",
       },
     ],
-    href: "/stays/trackside-cabin",
+    href: "/accommodations/trackside-cabin",
     amenities: [
       {
         icon: "/icons/bed.svg",
@@ -229,7 +229,7 @@ const accommodations: AccommodationType[] = [
         alt: "Duplex One Bedroom bedroom",
       },
     ],
-    href: "/stays/standard-one-bedrooms",
+    href: "/accommodations/standard-one-bedrooms",
     amenities: [
       {
         icon: "/icons/bed.svg",
@@ -285,7 +285,7 @@ const accommodations: AccommodationType[] = [
         alt: "Lakehouse cabin bedroom",
       },
     ],
-    href: "/stays/pond-cabin",
+    href: "/accommodations/pond-cabin",
     amenities: [
       {
         icon: "/icons/bed.svg",

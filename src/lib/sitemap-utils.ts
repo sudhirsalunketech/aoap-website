@@ -97,7 +97,8 @@ export function getChangeFrequency(
   route: string
 ): "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never" {
   if (route === "/") return "daily";
-  if (route.includes("stays") || route.includes("events")) return "weekly";
+  if (route.includes("accommodations") || route.includes("events"))
+    return "weekly";
   if (
     route.includes("privacy") ||
     route.includes("terms") ||

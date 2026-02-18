@@ -207,7 +207,7 @@ const familyCabinData: StayDetailData = {
   ],
   breadcrumbs: [
     { label: "Home", href: "/" },
-    { label: "Stays", href: "/stays" },
+    { label: "Accommodations", href: "/accommodations" },
     { label: "Family Cabins" },
   ],
 };

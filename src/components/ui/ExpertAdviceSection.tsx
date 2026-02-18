@@ -31,7 +31,7 @@ const HELP_CARDS = [
     title: "What’s included in my All-Inclusive Experience?",
     linkText: "Get Details",
     icon: "/icons/checklist.png",
-    href: "/all-inclusive-experience",
+    href: "/amenities",
   },
   // {
   //   title: "Download and fill the online Waiver form",

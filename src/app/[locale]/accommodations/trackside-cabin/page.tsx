@@ -166,7 +166,7 @@ const tracksideCabinData: StayDetailData = {
   ],
   breadcrumbs: [
     { label: "Home", href: "/" },
-    { label: "Stays", href: "/stays" },
+    { label: "Accommodations", href: "/accommodations" },
     { label: "Trackside Cabins" },
   ],
 };

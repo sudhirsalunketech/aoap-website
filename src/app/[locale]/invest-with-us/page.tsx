@@ -1123,7 +1123,7 @@ export default function InvestWithUsPage() {
             {features.map((item, i) => (
               <Link
                 key={i}
-                href={`/all-inclusive-experience/${item.slug}`}
+                href={`/amenities/${item.slug}`}
                 className="relative overflow-hidden rounded-xl group flex-shrink-0 w-[85vw] md:w-full h-[200px] md:h-[280px] block"
               >
                 <Image
@@ -1145,7 +1145,7 @@ export default function InvestWithUsPage() {
 
         <div className="hidden md:block mt-12 max-w-7xl mx-auto px-4">
           <Link
-            href="/all-inclusive-experience/cigar-and-vip-lounge"
+            href="/amenities/cigar-and-vip-lounge"
             className="block cursor-pointer"
           >
             <div className="relative overflow-hidden rounded-xl group h-[320px]">

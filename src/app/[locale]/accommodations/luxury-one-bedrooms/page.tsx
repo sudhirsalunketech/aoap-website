@@ -224,7 +224,7 @@ const luxuryOneBedroomData: StayDetailData = {
   ],
   breadcrumbs: [
     { label: "Home", href: "/" },
-    { label: "Stays", href: "/stays" },
+    { label: "Accommodations", href: "/accommodations" },
     { label: "Luxury One Bedroom" },
   ],
 };

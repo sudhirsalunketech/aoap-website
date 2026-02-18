@@ -79,7 +79,7 @@ const pins: Pin[] = [
       "/images/all-inclusive-experience/guided-trail-rides-3.png",
       "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
     ],
-    path: "/all-inclusive-experience/trails",
+    path: "/amenities/trails",
     amenities: [
       "ATV / UTV Trails",
       "Beginner to Advanced Routes",
@@ -94,7 +94,7 @@ const pins: Pin[] = [
     top: "50%",
     slug: "rc-track",
     images: MAP_PIN_IMAGES["RC TRACK"],
-    path: "/all-inclusive-experience/rc-track",
+    path: "/amenities/rc-track",
     amenities: [
       "Custom RC Racing Track",
       "Electric & Nitro Friendly",
@@ -123,7 +123,7 @@ const pins: Pin[] = [
     top: "61%",
     slug: "resort-pool",
     images: MAP_PIN_IMAGES["POOL"],
-    path: "/all-inclusive-experience/resort-pool",
+    path: "/amenities/resort-pool",
     amenities: [
       "Private Pool Cabanas",
       "Poolside Bar",
@@ -138,7 +138,7 @@ const pins: Pin[] = [
     top: "70%",
     slug: "cabin-area",
     images: MAP_PIN_IMAGES["CABINS"],
-    path: "/stays",
+    path: "/accommodations",
     amenities: [
       "Private Cabins",
       "Air-Conditioned Rooms",
@@ -195,7 +195,7 @@ const pins: Pin[] = [
     top: "85%",
     slug: "drag-strip",
     images: MAP_PIN_IMAGES["DRAG STRIP"],
-    path: "/all-inclusive-experience/drag-strip",
+    path: "/amenities/drag-strip",
     amenities: [
       "Straight Line Drag Racing",
       "Speed Testing Zone",
@@ -210,7 +210,7 @@ const pins: Pin[] = [
     top: "78%",
     slug: "pavilion",
     images: MAP_PIN_IMAGES["PAVILION"],
-    path: "/all-inclusive-experience/pavilion",
+    path: "/amenities/pavilion",
     amenities: [
       "Event Pavilion",
       "Group Gatherings",
@@ -225,7 +225,7 @@ const pins: Pin[] = [
     top: "87%",
     slug: "restaurant",
     images: MAP_PIN_IMAGES["LODGE"],
-    path: "/all-inclusive-experience/restaurant",
+    path: "/amenities/restaurant",
     amenities: [
       "Restaurant & Dining",
       "Indoor Seating",
@@ -419,7 +419,7 @@ export default function MapsPage() {
     {
       label: "Short Course",
       icon: "/images/maps-and-directions-images/race-track-icon.png",
-      path: "/all-inclusive-experience/race-tracks",
+      path: "/amenities/race-tracks",
     },
     {
       label: "Boulder Alley",

@@ -566,7 +566,7 @@ export default function GearheadExperience() {
               showAnimation={true}
               className="!text-xs !min-h-[10px] !pl-4 !bg-white !text-[var(--brand-black)] hover:!bg-[var(--brand-black)] hover:!text-white !border !border-[var(--brand-orange)]"
               onClick={() => {
-                router.push("/all-inclusive-experience");
+                router.push("/amenities");
               }}
             />
           </div>
@@ -828,7 +828,7 @@ export default function GearheadExperience() {
                   type="button"
                   className="relative group cursor-pointer mx-auto lg:mx-2"
                   aria-label="View Details"
-                  onClick={() => router.push("/all-inclusive-experience")}
+                  onClick={() => router.push("/amenities")}
                 >
                   {/* Wooden Post */}
                   <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px] h-[60px]">
@@ -972,7 +972,7 @@ export default function GearheadExperience() {
               className="absolute top-[50%] -translate-y-1/2 hidden lg:flex lg:right-0 xl:-right-6 z-20 w-[120px] h-[120px] flex-col items-center justify-center cursor-pointer group overflow-visible"
               aria-label="Book Your Ultimate Experience"
               onClick={() => {
-                router.push("/all-inclusive-experience");
+                router.push("/amenities");
               }}
             >
               {/* Glow SVG */}

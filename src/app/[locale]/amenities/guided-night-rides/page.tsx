@@ -144,7 +144,7 @@ const guidedNightRideData: ExperienceDetailData = {
     { label: "Home", href: "/" },
     {
       label: "The All-Inclusive Experience",
-      href: "/all-inclusive-experience",
+      href: "/amenities",
     },
     { label: "Guided Night Rides" },
   ],

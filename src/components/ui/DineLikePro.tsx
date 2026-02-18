@@ -217,7 +217,7 @@ const DineLikePro = () => {
             hoverAnimation={smokeAnimation}
             className="!text-xs !min-h-[10px] !pl-4 !bg-white !text-[var(--brand-black)] hover:!bg-[var(--brand-black)] hover:!text-white !border !border-[var(--brand-orange)]"
             onClick={() => {
-              router.push("/foods-and-dining");
+              router.push("/lodge-restaurant-and-bar");
             }}
           />
         </div>

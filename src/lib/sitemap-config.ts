@@ -43,11 +43,11 @@ export const sitemapConfig = {
 
   // High priority route patterns
   highPriorityPatterns: [
-    "stays",
+    "accommodations",
     "campgrounds",
     "activities",
     "events",
-    "all-inclusive-experience",
+    "amenities",
   ],
 
   // Medium priority route patterns

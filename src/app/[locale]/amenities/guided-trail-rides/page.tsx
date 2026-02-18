@@ -153,7 +153,7 @@ const guidedTrailRidesData: ExperienceDetailData = {
     { label: "Home", href: "/" },
     {
       label: "The All-Inclusive Experience",
-      href: "/all-inclusive-experience",
+      href: "/amenities",
     },
     { label: "Guided Trail Rides" },
   ],

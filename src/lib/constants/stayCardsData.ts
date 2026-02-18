@@ -59,7 +59,7 @@ export const stayCards: StayCardData[] = [
         label: "TV/Wi-Fi",
       },
     ],
-    link: "/stays/family-cabins",
+    link: "/accommodations/family-cabins",
     layout: "image-right",
   },
   {
@@ -120,7 +120,7 @@ export const stayCards: StayCardData[] = [
         label: "Full Bathroom",
       },
     ],
-    link: "/stays/luxury-one-bedrooms",
+    link: "/accommodations/luxury-one-bedrooms",
     layout: "image-left",
   },
   {
@@ -176,7 +176,7 @@ export const stayCards: StayCardData[] = [
         label: "Full Bathroom",
       },
     ],
-    link: "/stays/trackside-cabin",
+    link: "/accommodations/trackside-cabin",
     layout: "image-right",
   },
   {
@@ -242,7 +242,7 @@ export const stayCards: StayCardData[] = [
         label: "TV/Wi-Fi",
       },
     ],
-    link: "/stays/standard-one-bedrooms",
+    link: "/accommodations/standard-one-bedrooms",
     layout: "image-left",
   },
   {
@@ -303,7 +303,7 @@ export const stayCards: StayCardData[] = [
         label: "Full Bathroom",
       },
     ],
-    link: "/stays/pond-cabin",
+    link: "/accommodations/pond-cabin",
     layout: "image-right",
   },
 ];

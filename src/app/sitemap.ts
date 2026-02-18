@@ -198,7 +198,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
 
       return {
-        url: `${baseUrl}/stays/${slug}`,
+        url: `${baseUrl}/accommodations/${slug}`,
         lastModified: new Date(product.updatedAt),
         changeFrequency: "weekly" as const,
         priority: 0.8,

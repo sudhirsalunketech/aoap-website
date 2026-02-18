@@ -201,7 +201,7 @@ const lakeCabinData: StayDetailData = {
   ],
   breadcrumbs: [
     { label: "Home", href: "/" },
-    { label: "Stays", href: "/stays" },
+    { label: "Accommodations", href: "/accommodations" },
     { label: "Pond Cabin" },
   ],
 };

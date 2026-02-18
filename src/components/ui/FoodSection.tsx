@@ -70,7 +70,7 @@ export default function FoodSection() {
             iconSrc="/images/svg/car.svg"
             hoverAnimation={smokeAnimation}
             showAnimation={true}
-            onClick={() => router.push("/foods-and-dining")}
+            onClick={() => router.push("/lodge-restaurant-and-bar")}
           />
         </div>
       </div>
