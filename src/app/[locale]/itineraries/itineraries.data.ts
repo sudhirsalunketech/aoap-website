@@ -42,7 +42,7 @@ export const ITINERARY_DATA: Record<
           descriptions: [
             { text: "Arrival & Check-In | Settle In and Explore" },
             { text: "Dinner at Lodge" },
-            { text: "Gigging Charter or Bonfire & S\u2019mores" },
+            { text: "Bonfire & S\u2019mores" },
           ],
           images: [
             "/images/amenities-images/cabin-1.jpg",
@@ -65,10 +65,10 @@ export const ITINERARY_DATA: Record<
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
             {
-              text: "Tier One Activity (Choose One)",
+              text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bowfishing" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -81,7 +81,7 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "3",
-          header: "CHECKOUT DAY",
+          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
           times: [
             "8:00 \u2013 11:00 AM",
             "11:00 AM",
@@ -125,7 +125,7 @@ export const ITINERARY_DATA: Record<
             { text: "Arrival & Check-In | Settle In and Explore" },
             { text: "All Inclusive Activities" },
             { text: "Dinner at Lodge" },
-            { text: "Gigging Charter or Bonfire & S\u2019mores" },
+            { text: "Bonfire & S\u2019mores" },
           ],
           images: [
             "/images/amenities-images/cabin-1.jpg",
@@ -177,7 +177,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bowfishing" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-2.jpg",
@@ -203,7 +203,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Gigging Charter" },
+            { text: "Outdoor Movie" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -216,7 +216,7 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "5",
-          header: "CHECKOUT DAY",
+          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
@@ -252,7 +252,7 @@ export const ITINERARY_DATA: Record<
             { text: "Arrival & Check-In | Settle In and Explore" },
             { text: "Mixology Class or Overflow" },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Gigging Charter" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/amenities-images/cabin-1.jpg",
@@ -278,7 +278,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bowfishing" },
+            { text: "Outdoor Movie" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -330,7 +330,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bonfire & S\u2019mores" },
+            { text: "Explore Our Open Amenities & Evening Experiences" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -356,7 +356,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Bowfishing or Guided Night Ride" },
+            { text: "Outdoor Movie" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-2.jpg",
@@ -380,7 +380,7 @@ export const ITINERARY_DATA: Record<
             {
               text: "Tier One Activity",
             },
-            { text: "Guided Night Ride or Outdoor Movie" },
+            { text: "Explore Our Open Amenities & Evening Experiences" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -393,18 +393,10 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "7",
-          header: "CHECKOUT DAY",
-          times: [
-            "8:00 \u2013 11:00 AM",
-            "11:00 AM",
-            "Time Varies",
-            "Rest of Day",
-          ],
+          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
-            {
-              text: "Cabin Checkout",
-            },
             {
               text: "Optional: Tier One Activity",
             },
@@ -478,7 +470,7 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "3",
-          header: "CHECKOUT DAY",
+          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
           times: [
             "8:00 \u2013 11:00 AM",
             "11:00 AM",
@@ -522,7 +514,7 @@ export const ITINERARY_DATA: Record<
             { text: "Arrival & Check-In | Settle In and Explore" },
             { text: "All Inclusive Activities" },
             { text: "Dinner at Lodge" },
-            { text: "Gigging Charter or Bonfire & S\u2019mores" },
+            { text: "Bonfire & S\u2019mores" },
           ],
           images: [
             "/images/amenities-images/cabin-1.jpg",
@@ -574,7 +566,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bowfishing" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-2.jpg",
@@ -600,7 +592,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Rides or Outdoor Movie" },
+            { text: "Bonfire & S\u2019mores" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -613,18 +605,10 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "5",
-          header: "CHECKOUT DAY",
-          times: [
-            "8:00 \u2013 11:00 AM",
-            "11:00 AM",
-            "Time Varies",
-            "Rest of Day",
-          ],
+          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
-            {
-              text: "Cabin Checkout",
-            },
             {
               text: "Optional: Tier One Activity",
             },
@@ -657,7 +641,7 @@ export const ITINERARY_DATA: Record<
             { text: "Arrival & Check-In | Settle In and Explore" },
             { text: "All Inclusive Activities" },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Outdoor Movie" },
+            { text: "Welcome Bonfire & S\u2019mores" },
           ],
           images: [
             "/images/amenities-images/cabin-1.jpg",
@@ -683,7 +667,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Outdoor Movie" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -709,7 +693,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bonfire & S\u2019mores" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-2.jpg",
@@ -735,7 +719,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bonfire & S\u2019mores" },
+            { text: "Explore Our Open Amenities & Evening Experiences" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -761,7 +745,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Bowfishing or Guided Night Ride" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-2.jpg",
@@ -777,16 +761,12 @@ export const ITINERARY_DATA: Record<
           header: "DAY SIX",
           times: [
             "8:00 \u2013 11:00 AM",
-            "11:00 AM",
             "Time Varies",
             "5:00 \u2013 9:00 PM",
             "8:00 \u2013 10:00 PM",
           ],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
-            {
-              text: "Cabin Checkout",
-            },
             {
               text: "Tier One Activity",
             },
@@ -805,7 +785,7 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "7",
-          header: "CHECKOUT DAY",
+          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
@@ -927,7 +907,7 @@ export const ITINERARY_DATA: Record<
             { text: "Arrival & Check-In | Settle In and Explore" },
             { text: "Dinner at Lodge" },
             { text: "Mixology Class" },
-            { text: "Gigging Charter or Bonfire & S\u2019mores" },
+            { text: "Bonfire & S\u2019mores" },
           ],
           images: [
             "/images/amenities-images/cabin-1.jpg",
@@ -953,7 +933,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bowfishing" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -979,7 +959,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bowfishing" },
+            { text: " Outdoor Movie" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-2.jpg",
@@ -1005,7 +985,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Gigging Charter" },
+            { text: "Bonfire & S\u2019mores" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -1018,18 +998,10 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "5",
-          header: "CHECKOUT DAY",
-          times: [
-            "8:00 \u2013 11:00 AM",
-            "11:00 AM",
-            "Time Varies",
-            "Rest of Day",
-          ],
+          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
-            {
-              text: "Cabin Checkout",
-            },
             {
               text: "Optional: Tier One Activity",
             },
@@ -1060,9 +1032,9 @@ export const ITINERARY_DATA: Record<
           ],
           descriptions: [
             { text: "Arrival & Check-In | Settle In and Explore" },
-            { text: "Mixology Class" },
-            { text: "Dinner at Lodge" },
-            { text: "Guided Night Ride or Gigging Charter" },
+            { text: "Mixology Class and Overflow" },
+            { text: "Dinner in Lodge" },
+            { text: "Bonfire & S\u2019mores" },
           ],
           images: [
             "/images/amenities-images/cabin-1.jpg",
@@ -1088,7 +1060,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Gigging Charter" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -1114,7 +1086,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Outdoor Movie" },
+            { text: "Explore Our Open Amenities & Evening Experiences" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-2.jpg",
@@ -1140,7 +1112,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Bonfire & S\u2019mores" },
+            { text: "Outdoor Movie" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -1166,7 +1138,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Bowfishing or Guided Night Ride" },
+            { text: "Guided Night Ride" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-2.jpg",
@@ -1192,7 +1164,7 @@ export const ITINERARY_DATA: Record<
               text: "Tier One Activity",
             },
             { text: "Dinner in Lodge" },
-            { text: "Guided Night Ride or Outdoor Movie" },
+            { text: "Explore Our Open Amenities & Evening Experiences" },
           ],
           images: [
             "/images/adventure-food-images/continental-breakfast-1.jpg",
@@ -1205,7 +1177,7 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "7",
-          header: "CHECKOUT DAY",
+          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },

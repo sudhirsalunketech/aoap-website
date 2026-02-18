@@ -168,9 +168,9 @@ const luxuryOneBedroomData: StayDetailData = {
         <>
           Polaris machines are{" "}
           <strong>rented and reserved for scheduled sessions only</strong>. Our
-          pre-arrival team coordinates ride times, safety check-ins, and
-          excursion scheduling before your stay. Both 2-seat and 4-seat machines
-          are available based on inventory.
+          pre arrival team coordinates ride times, safety check-ins, and
+          excursion scheduling before your stay. 4-seat machines are available
+          based on inventory.
         </>
       ),
     },

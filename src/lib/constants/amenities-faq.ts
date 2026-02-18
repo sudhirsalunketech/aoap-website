@@ -85,11 +85,11 @@ export const AMENITY_FAQS: Record<string, FAQItem[]> = {
       answer:
         "Yes. Cabanas are positioned to give you a more private, relaxed setting while still keeping you close to the pool and other park amenities.",
     },
-    {
-      question: "Do the cabanas include cooling fans?",
-      answer:
-        "Yes, select cabanas include cooling fans to help keep guests comfortable during warmer weather. Availability may vary depending on the cabana type.",
-    },
+    // {
+    //   question: "Do the cabanas include cooling fans?",
+    //   answer:
+    //     "No, select cabanas include cooling fans to help keep guests comfortable during warmer weather. Availability may vary depending on the cabana type.",
+    // },
   ],
 
   "pool-side-bar": [

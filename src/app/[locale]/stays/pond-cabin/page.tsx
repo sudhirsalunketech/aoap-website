@@ -56,10 +56,10 @@ const lakeCabinData: StayDetailData = {
   ],
   faqItems: [
     {
-      question: "Where is the Lake Cabin located within the park?",
+      question: "Where is the Pond Cabin located within the park?",
       answer: (
         <>
-          The Lake Cabin is located on the{" "}
+          The Pond Cabin is located on the{" "}
           <strong>banks of a lake on the property</strong> and includes a{" "}
           <strong>private deck over the water</strong>, described as a{" "}
           <strong>secluded lakeside space</strong>.
@@ -68,10 +68,10 @@ const lakeCabinData: StayDetailData = {
     },
     {
       question:
-        "What is the main difference between the Lake Cabin and other cabins?",
+        "What is the main difference between the Pond Cabin and other cabins?",
       answer: (
         <>
-          The Lake Cabin highlights a{" "}
+          The Pond Cabin highlights a{" "}
           <strong>secluded, peaceful log cabin setting by the lake</strong>,
           with <strong>panoramic views and a large deck over the water</strong>{" "}
           while still being part of the same all-inclusive off-road resort
@@ -80,7 +80,7 @@ const lakeCabinData: StayDetailData = {
       ),
     },
     {
-      question: "Does the Lake Cabin have a private outdoor space?",
+      question: "Does the Pond Cabin have a private outdoor space?",
       answer: (
         <>
           Yes. It includes a{" "}
@@ -91,7 +91,7 @@ const lakeCabinData: StayDetailData = {
       ),
     },
     {
-      question: "Does the Lake Cabin have a kitchenette or kitchen setup?",
+      question: "Does the Pond Cabin have a kitchenette or kitchen setup?",
       answer: (
         <>
           It includes an <strong>open concept kitchenette</strong> with a{" "}
@@ -100,7 +100,7 @@ const lakeCabinData: StayDetailData = {
       ),
     },
     {
-      question: "Does the Lake Cabin include a private bathroom?",
+      question: "Does the Pond Cabin include a private bathroom?",
       answer: (
         <>
           Yes. It includes a <strong>private bathroom with a shower</strong>.
@@ -108,7 +108,7 @@ const lakeCabinData: StayDetailData = {
       ),
     },
     {
-      question: "Is Wi-Fi available in the Lake Cabin?",
+      question: "Is Wi-Fi available in the Pond Cabin?",
       answer: (
         <>
           Yes. The cabin includes <strong>strong Wi-Fi</strong>, and the
@@ -118,7 +118,7 @@ const lakeCabinData: StayDetailData = {
       ),
     },
     {
-      question: "Does the Lake Cabin have air conditioning and heat?",
+      question: "Does the Pond Cabin have air conditioning and heat?",
       answer: (
         <>
           Yes. It includes <strong>air conditioning and heat</strong>.
@@ -138,10 +138,10 @@ const lakeCabinData: StayDetailData = {
     },
 
     {
-      question: "What is included with a Lake Cabin stay?",
+      question: "What is included with a Pond Cabin stay?",
       answer: (
         <>
-          The Lake Cabin is part of AOA Park&apos;s fully all-inclusive
+          The Pond Cabin is part of AOA Park&apos;s fully all-inclusive
           experience, which includes <strong>cabin lodging</strong>,{" "}
           <strong>meals</strong>, <strong>guided experiences/activities</strong>
           , and <strong>access to resort amenities</strong> included in a single
@@ -159,10 +159,10 @@ const lakeCabinData: StayDetailData = {
       ),
     },
     {
-      question: "Who typically chooses the Lake Cabin?",
+      question: "Who typically chooses the Pond Cabin?",
       answer: (
         <>
-          Guests choose the Lake Cabin for its{" "}
+          Guests choose the Pond Cabin for its{" "}
           <strong>secluded lakeside setting</strong>,{" "}
           <strong>private deck over the water</strong>, and the combination of
           peaceful views with the all-inclusive off-road adventure resort

@@ -123,7 +123,7 @@ const excursionDisneyData: ExperienceDetailData = {
     {
       question: "What is the minimum age for passengers?",
       answer:
-        "Passengers must be 12 years or older. Booster seats are available for those who need them.",
+        "Passengers must be 5+ years or older. Booster seats are available for those who need them.",
     },
     {
       question: "Is a vehicle included in the Excursion to Disney?",

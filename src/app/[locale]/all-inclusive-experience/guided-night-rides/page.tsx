@@ -55,7 +55,7 @@ const guidedNightRideData: ExperienceDetailData = {
     {
       title: "Dedicated Polaris RZR Side-by-Side",
       description:
-        "Enjoy your exclusive experience driving your own Polaris RZR SxS during the Racing Clinic.",
+        "Enjoy your exclusive experience driving your own Polaris RZR SxS during the Guided Night Ride.",
       image: {
         src: "/images/Polaris-rzr.png",
         type: "image",
@@ -102,7 +102,7 @@ const guidedNightRideData: ExperienceDetailData = {
     {
       question: "What is the minimum age for passengers?",
       answer:
-        "Passengers must be 6 years or older. Booster seats are available for younger passengers who need them.",
+        "Passengers must be 5 years or older. Booster seats are available for younger passengers who need them.",
     },
     {
       question: "Is a vehicle included in the Guided Night Ride?",

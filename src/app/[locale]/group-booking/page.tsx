@@ -12,13 +12,77 @@ import React, { useEffect, useState } from "react";
 import {
   categories,
   CategoryTypes,
-  faqData,
   FeatureCard,
   featureData,
   provenAtScaleData,
 } from "./data";
 import styles from "./groupbooking.module.scss";
 import RequestProposalSection from "./RequestProposalForm";
+
+const corporateFaqItems = [
+  {
+    question: "Do you offer all-inclusive corporate packages?",
+    answer: (
+      <p>
+        Yes! We offer fully customizable all-inclusive corporate packages
+        designed for team-building retreats, leadership summits, client
+        appreciation events, and company celebrations. Packages can include
+        lodging, guided excursions, meals, meeting space, and curated group
+        activities tailored to your organization&apos;s goals.
+      </p>
+    ),
+  },
+  {
+    question: "How far in advance should we book?",
+    answer: (
+      <p>
+        We recommend booking <strong>2–4 months in advance</strong> for
+        corporate groups to ensure preferred lodging, activity availability, and
+        private meeting space. Larger groups or peak-season bookings may require
+        additional lead time. However, we can occasionally accommodate shorter
+        timelines based on availability.
+      </p>
+    ),
+  },
+  {
+    question: "Can we customize the itinerary?",
+    answer: (
+      <p>
+        <strong>Yes — customization is one of our specialties.</strong>{" "}
+        Corporate groups can tailor their itinerary to include specific
+        excursions, racing clinics, culinary experiences, mixology classes,
+        guided SxS adventures, team-building challenges, or relaxation time. Our
+        team works directly with you to design a schedule that fits your
+        objectives and preferred pace.
+      </p>
+    ),
+  },
+  {
+    question: "What happens if weather affects activities?",
+    answer: (
+      <p>
+        <strong>Guest safety is our top priority.</strong> In the event of
+        inclement weather, certain outdoor activities may be adjusted,
+        rescheduled, or replaced with alternative experiences. We maintain
+        backup plans and indoor options to ensure your group still enjoys a full
+        and engaging experience.
+      </p>
+    ),
+  },
+  {
+    question: "Do you offer private spaces for meetings?",
+    answer: (
+      <p>
+        <strong>
+          Yes. We offer dedicated private meeting spaces suitable for
+          presentations, workshops, breakout sessions, and executive meetings.
+        </strong>{" "}
+        Spaces can be configured to fit your group size and can include AV
+        support, catering, and customized setups.
+      </p>
+    ),
+  },
+];
 
 const GroupBooking = () => {
   const isMobile = useMobile();
@@ -184,7 +248,7 @@ const GroupBooking = () => {
           </p>
         </div>
         <div className="max-w-4xl mx-auto">
-          <AccordionFAQ items={faqData} />
+          <AccordionFAQ items={corporateFaqItems} />
         </div>
       </section>
       <ScenicFooterBlock />
