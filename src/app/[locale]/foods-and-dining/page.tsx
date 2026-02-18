@@ -178,7 +178,7 @@ const FoodSection = () => {
         ))}
       </section>
 
-      <section className="flex flex-col justify-center items-center py-12 md:py-20 mb-14 gap-10">
+      <section className="flex flex-col justify-center items-center py-12 gap-10">
         {/* Note Area 2: Dining Information */}
         <div className={`${styles.noteBox} !font-semibold`}>
           <Image
@@ -206,60 +206,54 @@ const FoodSection = () => {
         </div>
 
         <div className="relative px-4 md:px-1 w-full max-w-[1920px]">
-          <div className="overflow-hidden rounded-3xl">
+          <div className="overflow-hidden relative">
             <Image
               src="/images/adventure-food-images/adventrue-food-group-image.bmp"
               alt="Adventure Group"
               height={833}
               width={1920}
-              className="object-cover min-h-[400px] md:min-h-auto"
+              className="object-cover !h-[500px] shadow-[0px_4px_44px_0px_#00000040]"
             />
-          </div>
-          <div className="relative md:absolute md:-bottom-24 md:left-[30%] w-full md:w-[550px] mt-[-50px] md:mt-0 z-20 flex justify-center md:items-center">
-            <div className=" relative w-[90%] md:w-full">
-              <div className="absolute top-0 left-0 w-full -translate-y-[95%] pointer-events-none">
-                <Image
-                  src="/images/maps-and-directions-images/top-map-border.png"
-                  alt=""
-                  width={550}
-                  height={100}
-                  className="w-full h-auto block"
-                />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 justify-between items-center p-6 md:px-12 md:py-8 bg-white shadow-xl">
-                {/* Left Side: Text Content */}
-                <div className="text-center md:text-left">
-                  <h4
-                    className={`font-['Syne'] font-semibold text-2xl leading-tight mb-2 ${styles.brandBlackText}`}
-                  >
-                    Dining Hours
-                    <br className="hidden md:block" /> & Location
-                  </h4>
-                  <p
-                    className={`font-normal text-sm leading-relaxed ${styles.brandBlackText}`}
-                  >
-                    All meals are served at our main dining area.
-                  </p>
-                </div>
-
-                {/* Right Side: Hours List */}
-                <div className="flex flex-col items-start">
-                  <div
-                    className={`inline-flex items-center gap-2 bg-[#FAF9F3] px-3 py-1.5 rounded-lg mb-3 w-full ${styles.gradient}`}
-                  >
-                    <span className="text-base">🕒</span>
-                    <span
-                      className={`text-xs font-bold uppercase tracking-widest ${styles.brandBlackText}`}
-                    >
-                      Hours of Operation
-                    </span>
+            <div className="absolute inset-0 bg-black/50 z-10"></div>
+            <div className="absolute inset-0 flex items-center justify-center z-20 px-4">
+              <div className="">
+                <div className="flex flex-col justify-between items-center p-6 shadow-xl">
+                  {/* Left Side: Text Content */}
+                  <div className="text-center">
+                    <h3 className={`lg:text-4xl text-3xl mb-2 text-white`}>
+                      Dining Hours of Operation
+                    </h3>
+                    <p className={`text-md  text-white mt-2 font-semibold`}>
+                      All meals are served at our main dining area. Hours <br />{" "}
+                      may vary by season and special events.
+                    </p>
                   </div>
 
-                  <ul className={`${styles.decimalList}`}>
-                    <li> Breakfast: 7 AM &ndash; 10 AM </li>
-                    <li> Lunch: Grab and Go starting at 10 am </li>
-                    <li> Dinner: 6 PM &ndash; 9 PM </li>
-                  </ul>
+                  {/* Right Side: Hours List */}
+                  <div className="flex flex-col items-start mt-2">
+                    <div
+                      className={`inline-flex items-center gap-2 px-3 py-3 rounded-lg mb-3 w-full ${styles.diningHoursBadge}`}
+                    >
+                      <Image
+                        src="/images/food-section-images/schedule.svg"
+                        alt="Clock icon"
+                        width={20}
+                        height={20}
+                        className="flex-shrink-0 w-6  h-6"
+                      />
+                      <span
+                        className={`text-md font-semibold tracking-widest ${styles.brandBlackText}`}
+                      >
+                        Hours of Operation
+                      </span>
+                    </div>
+
+                    <ul className={styles.diningHoursList}>
+                      <li> Breakfast: 7 AM &ndash; 10 AM </li>
+                      <li> Lunch: Grab and Go starting at 10 am </li>
+                      <li> Dinner: 6 PM &ndash; 9 PM </li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -267,7 +261,7 @@ const FoodSection = () => {
         </div>
       </section>
 
-      <section className="flex justify-center items-center w-full pb-20">
+      <section className="flex justify-center items-center w-full">
         <div className="flex flex-col justify-center items-center gap-6 md:gap-8 max-w-[1440px] w-full px-6">
           <h3 className="font-['Syne'] font-semibold text-3xl md:text-7xl text-center leading-tight">
             Come <span className={styles.brandOrange200Text}>Hungry.</span>
@@ -281,7 +275,7 @@ const FoodSection = () => {
             the full experience. Book your stay and enjoy all-inclusive dining.
           </p>
 
-          <div className="w-full flex items-center justify-center opacity-50 md:opacity-100 ">
+          <div className="w-[90%] flex items-center justify-center opacity-50 md:opacity-100 ">
             <Image
               src="/images/orange-line.png"
               alt=""
@@ -294,7 +288,7 @@ const FoodSection = () => {
             text={"Book My Experience"}
             hoverAnimation={smokeAnimation}
             showAnimation
-            className="h-[48px] px-8"
+            className="text-sm"
             onClick={onClick}
           />
         </div>

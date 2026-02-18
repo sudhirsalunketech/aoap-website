@@ -187,7 +187,13 @@ export default function AoapHomepageV2() {
               variant="white"
               className="!min-h-[30px] !py-1 !text-sm"
               onClick={() => {
-                router.push("/offers");
+                if (typeof window !== "undefined") {
+                  window.open(
+                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
+                    "_blank",
+                    "noopener,noreferrer"
+                  );
+                }
               }}
             />
 

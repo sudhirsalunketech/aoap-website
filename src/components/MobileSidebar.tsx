@@ -349,7 +349,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               </div>
 
               {/* Food & Dining */}
-              <div className={styles.accordionItem}>
+              {/* <div className={styles.accordionItem}>
                 <Link
                   href="/en/foods-and-dining"
                   onClick={onClose}
@@ -358,7 +358,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                   <span>Food &amp; Dining</span>
                 </Link>
                 <div className={styles.accordionDivider} />
-              </div>
+              </div> */}
 
               {/* Temporary: "Corporate Events" link replaces "Group Bookings" accordion */}
               {/* To restore original, see: src/lib/constants/disabled-features.ts */}
