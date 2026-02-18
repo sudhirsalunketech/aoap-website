@@ -25,7 +25,7 @@ export const AREA_OF_EXPERTISE_OPTIONS = [
   { value: "finance", label: "Finance" },
   { value: "hr", label: "HR" },
   { value: "general_management", label: "General Management" },
-  // { value: "other", label: "Other" },
+  { value: "other", label: "Other" },
 ];
 
 export const getExpertiseLabel = (value: string): string =>
