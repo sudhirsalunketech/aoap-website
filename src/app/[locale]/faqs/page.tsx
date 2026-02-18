@@ -52,7 +52,8 @@ export default function FAQPage() {
         // Filter items within this category
         const filteredItems = category.items.filter((item) => {
           const questionLower = item.question.toLowerCase();
-          const answerLower = item.answer.toLowerCase();
+          const answerLower =
+            typeof item.answer === "string" ? item.answer.toLowerCase() : "";
           const combinedText = `${questionLower} ${answerLower}`;
 
           // Check if all search words appear in either question or answer

@@ -108,8 +108,8 @@ const familyCabinData: StayDetailData = {
       answer: (
         <>
           Yes. All Family Cabins include <strong>outdoor patio space</strong>.{" "}
-          <strong>Some trim levels include a private hot tub and sauna</strong>,
-          while others feature patio furniture for lounging.
+          <strong>Some trim levels include a private hot tub</strong>, while
+          others feature patio furniture for lounging.
         </>
       ),
     },
@@ -151,8 +151,8 @@ const familyCabinData: StayDetailData = {
           Polaris machines are{" "}
           <strong>reserved and checked out for scheduled sessions</strong>. The{" "}
           <strong>pre-arrival team coordinates</strong> check-in times, ride
-          schedules, and excursions before your stay. Both 2-seat and 4-seat
-          machines are available based on inventory.
+          schedules, and excursions before your stay. 4-seat machines are
+          available based on inventory.
         </>
       ),
     },

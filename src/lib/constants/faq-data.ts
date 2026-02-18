@@ -1,7 +1,9 @@
 // Type-safe FAQ category
+import React from "react";
+
 export interface FAQItem {
   question: string;
-  answer: string;
+  answer: string | React.ReactNode;
 }
 
 export interface FAQCategory {
@@ -14,17 +16,17 @@ export interface FAQCategory {
 export const faqCategories: FAQCategory[] = [
   {
     id: "booking",
-    title: "Booking & Reservations",
+    title: "Booking and Reservations",
     items: [
       {
         question: "How do I book an experience with AOAP?",
         answer:
-          "Booking your adventure is simple. You can reserve your stay directly through our online booking portal on our website by selecting your preferred dates and accommodations. If you prefer personalized assistance, our concierge team is available to help with your booking. Once your reservation is confirmed, our concierge team will reach out to book your selected experiences and handcraft your itinerary for your stay.",
+          "Booking your adventure is simple! You can reserve your stay directly through our online booking portal on our website. Select your preferred dates, choose your accommodations. If you prefer personalized assistance, our concierge team is available and ready to assist you in your booking. Once booked our concierge team will be reaching out to you to book all experiences and hand craft your itinerary for your stay with us.",
       },
       {
         question: "Can I reserve an experience without making a full payment?",
         answer:
-          "In most cases, a deposit is required to secure your reservation.This allows us to hold your accommodations and selected experiences exclusively for you. Depending on the package or promotion, flexible payment options may be available. The remaining balance is typically due prior to arrival. For specific payment plan options, please contact our reservations team for details.",
+          "In most cases, a deposit is required to secure your reservation. This allows us to hold your accommodations and selected experiences exclusively for you. Depending on the package or promotion, flexible payment options may be available. The remaining balance is typically due prior to arrival. For specific payment plan options, please contact our reservations team for details.",
       },
       {
         question: "Will I get an instant confirmation after booking?",
@@ -50,8 +52,17 @@ export const faqCategories: FAQCategory[] = [
       },
       {
         question: "Is my payment secure on AOAP?",
-        answer:
-          "Yes. Your payment security is extremely important to us. All transactions at America’s Outdoor Adventure Park (AOAP) are processed through encrypted, secure payment gateways that protect your personal and financial information. We do not store sensitive payment details on our servers. You can book with confidence knowing your information is handled with the highest level of security.",
+        answer: React.createElement(
+          "p",
+          null,
+          "Yes. Your payment security is extremely important to us. All transactions at ",
+          React.createElement(
+            "strong",
+            null,
+            "America's Outdoor Adventure Park (AOAP)"
+          ),
+          " are processed through encrypted, secure payment gateways that protect your personal and financial information. We do not store sensitive payment details on our servers. You can book with confidence knowing your information is handled with the highest level of security."
+        ),
       },
       {
         question: "What is the cancellation & refund policy?",
@@ -77,8 +88,17 @@ export const faqCategories: FAQCategory[] = [
       },
       {
         question: "Are meals included?",
-        answer:
-          "Yes — meals are included as part of our all-inclusive experience. Each day of your stay includes a continental breakfast with pastries, fruit, cereals, yogurt, coffee, and juices; a grab-and-go lunch with high-quality prepared options designed to fuel your day of guided adventure; and a sit-down dinner at our on-site restaurant featuring thoughtfully prepared entrees in a relaxed, welcoming atmosphere. If you have dietary restrictions or special requests, please notify us in advance and we will do our best to accommodate your needs.",
+        answer: React.createElement(
+          "p",
+          null,
+          "Yes — meals are included as part of our all-inclusive experience. Each day of your stay includes a ",
+          React.createElement("strong", null, "Continental Breakfast"),
+          " with pastries, fruit, cereals, yogurt, coffee, and juices; a ",
+          React.createElement("strong", null, "Grab-and-Go Lunch"),
+          " with high-quality prepared options designed to fuel your day of guided adventure; and a ",
+          React.createElement("strong", null, "Sit-Down Dinner"),
+          " at our on-site restaurant featuring thoughtfully prepared entrees in a relaxed, welcoming atmosphere. If you have dietary restrictions or special requests, please notify us in advance and we will do our best to accommodate your needs."
+        ),
       },
       {
         question: "Do you offer group discounts?",
@@ -109,24 +129,77 @@ export const faqCategories: FAQCategory[] = [
       },
       {
         question: "Where can I find support?",
-        answer:
-          "Support is available in several ways. Our Reservations and Concierge Team can assist with booking support, itinerary changes, and general questions. Guest Services provides on-site support during your stay. Email support is available for non-urgent inquiries, and phone support is available for immediate assistance. Contact details can be found on our Contact Us page. We are committed to providing a seamless experience from booking to departure.",
+        answer: React.createElement(
+          React.Fragment,
+          null,
+          React.createElement(
+            "p",
+            null,
+            "Support is available in several ways:"
+          ),
+          React.createElement(
+            "ul",
+            {
+              style: {
+                listStyleType: "disc",
+                paddingLeft: "1.25rem",
+                marginTop: "0.5rem",
+                marginBottom: "0.5rem",
+              },
+            },
+            React.createElement(
+              "li",
+              null,
+              React.createElement(
+                "strong",
+                null,
+                "Reservations & Concierge Team"
+              ),
+              " – For booking assistance, itinerary changes, and general questions."
+            ),
+            React.createElement(
+              "li",
+              null,
+              React.createElement("strong", null, "Guest Services"),
+              " – For on-site support during your stay."
+            ),
+            React.createElement(
+              "li",
+              null,
+              React.createElement("strong", null, "Email Support"),
+              " – For non-urgent inquiries."
+            ),
+            React.createElement(
+              "li",
+              null,
+              React.createElement("strong", null, "Phone Support"),
+              " – For immediate assistance."
+            )
+          ),
+          React.createElement(
+            "p",
+            null,
+            "Contact details can be found on our ",
+            React.createElement("strong", null, "Contact Us"),
+            " page. We are committed to providing a seamless experience from booking to departure, and our team is always happy to assist."
+          )
+        ),
       },
     ],
   },
 
-  {
-    id: "general",
-    title: "General Help & Support",
-    items: [
-      {
-        question: "I need help with an existing booking.",
-        answer: "You can contact our support team anytime.",
-      },
-      {
-        question: "Where can I find support?",
-        answer: "Email or live chat support is available 24/7.",
-      },
-    ],
-  },
+  // {
+  //   id: "general",
+  //   title: "General Help & Support",
+  //   items: [
+  //     {
+  //       question: "I need help with an existing booking.",
+  //       answer: "You can contact our support team anytime.",
+  //     },
+  //     {
+  //       question: "Where can I find support?",
+  //       answer: "Email or live chat support is available 24/7.",
+  //     },
+  //   ],
+  // },
 ];

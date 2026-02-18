@@ -263,23 +263,54 @@ const pins: Pin[] = [
   },
 ];
 
-type FAQ = { q: string; a: string };
+type FAQ = { q: string; a: React.ReactNode };
 const FAQS: FAQ[] = [
   {
     q: "Where can I get a map of the resort and trail system?",
-    a: "Our resort and trail maps are conveniently located on our website for easy access prior to arrival. We recommend reviewing the layout before your stay so you can familiarize yourself with the property.",
+    a: (
+      <p>
+        Our resort and trail maps are conveniently located on our website for
+        easy access prior to arrival. We recommend reviewing the layout before
+        your stay so you can familiarize yourself with the property.
+      </p>
+    ),
   },
   {
     q: "Are the trails marked and rated for difficulty?",
-    a: "Our trail systems are clearly marked throughout the property for easy navigation. However, trails are not individually rated for difficulty, as all trail riding is conducted during guided excursions. Your experienced guide will select routes appropriate for your group\u2019s skill level and ensure a safe, enjoyable experience.",
+    a: (
+      <p>
+        Our trail systems are clearly marked throughout the property for easy
+        navigation. However, trails are{" "}
+        <strong>not individually rated for difficulty</strong>, as all trail
+        riding is conducted during guided excursions. Your experienced guide
+        will select routes appropriate for your group&apos;s skill level and
+        ensure a safe, enjoyable experience.
+      </p>
+    ),
   },
   {
     q: "How far is the pool complex from the Main Lodge?",
-    a: "The pool complex is just a short, convenient walk from the Main Lodge. Most guests can reach it in just a few minutes on foot.",
+    a: (
+      <p>
+        The pool complex is just a <strong>short, convenient walk</strong> from
+        the Main Lodge. Most guests can reach it in just a few minutes on foot.
+      </p>
+    ),
   },
   {
     q: "How is the WiFi and cell service at the resort?",
-    a: "WiFi is available in the Main Lodge and key common areas throughout the resort. Cell service may vary depending on your carrier and location on property, especially while out on the trails. Many guests enjoy the opportunity to unplug while still having access to connectivity when needed.",
+    a: (
+      <p>
+        <strong>
+          WiFi is available in the Main Lodge and key common areas throughout
+          the resort.
+        </strong>{" "}
+        Cell service may vary depending on your carrier and location on
+        property, especially while out on the trails. Many guests enjoy the
+        opportunity to unplug while still having access to connectivity when
+        needed.
+      </p>
+    ),
   },
 ];
 
