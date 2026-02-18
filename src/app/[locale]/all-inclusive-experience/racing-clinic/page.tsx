@@ -130,7 +130,8 @@ const racingClinicData: ExperienceDetailData = {
     },
     {
       question: "Can day-pass visitors use the pool?",
-      answer: "Pool access is reserved exclusively for overnight guests.",
+      answer:
+        "No, we do not offer day passes at this time. Pool access is exclusively available to registered resort guests.",
     },
     {
       question: "Do I need prior racing experience?",

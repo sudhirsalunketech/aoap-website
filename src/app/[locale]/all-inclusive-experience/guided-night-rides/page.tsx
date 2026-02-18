@@ -134,6 +134,11 @@ const guidedNightRideData: ExperienceDetailData = {
       answer:
         "No. Guided Night Rides are included with your stay as part of the all-inclusive experience.",
     },
+    {
+      question: "What is included with the Guided Night Ride booking?",
+      answer:
+        "Each Guided Night Ride booking includes a guided nighttime trail riding experience, a Polaris RZR vehicle for your group, and allows up to 5 passengers per vehicle. Please note that the dedicated Polaris RZR listed under the Racing Clinic applies specifically to the Racing Clinic and not the Guided Night Ride.",
+    },
   ],
   breadcrumbs: [
     { label: "Home", href: "/" },

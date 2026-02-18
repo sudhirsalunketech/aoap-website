@@ -42,6 +42,11 @@ export const AMENITY_FAQS: Record<string, FAQItem[]> = {
       answer:
         "We do not offer day passes. Pool access is exclusively available to registered overnight guests as part of their stay.",
     },
+    {
+      question: "Is food delivery available at the pool?",
+      answer:
+        "No, food delivery is not currently available poolside. We plan to introduce this option at a later date.",
+    },
   ],
 
   "cigar-and-vip-lounge": [
@@ -79,6 +84,11 @@ export const AMENITY_FAQS: Record<string, FAQItem[]> = {
         "Do the poolside cabanas offer privacy from the main pool area?",
       answer:
         "Yes. Cabanas are positioned to give you a more private, relaxed setting while still keeping you close to the pool and other park amenities.",
+    },
+    {
+      question: "Do the cabanas include cooling fans?",
+      answer:
+        "Yes, select cabanas include cooling fans to help keep guests comfortable during warmer weather. Availability may vary depending on the cabana type.",
     },
   ],
 
