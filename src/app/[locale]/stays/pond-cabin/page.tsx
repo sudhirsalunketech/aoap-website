@@ -121,7 +121,7 @@ const lakeCabinData: StayDetailData = {
       question: "Does the Lake Cabin have air conditioning and heat?",
       answer: (
         <>
-          Yes. It includes <strong>central air conditioning and heat</strong>.
+          Yes. It includes <strong>air conditioning and heat</strong>.
         </>
       ),
     },
