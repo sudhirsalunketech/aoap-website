@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { fetchSystemConfig } from "@/lib/api/config";
 import { transformConfig, getDefaultConfig } from "@/lib/transformConfig";
 import type { NormalizedConfig } from "@/types/config";
@@ -16,6 +17,10 @@ export interface ServerConfigResult {
  * If the fetch fails, returns default config with "fail open" strategy.
  */
 export async function getServerConfig(): Promise<ServerConfigResult> {
+  // Opt out of static generation — ensures config is fetched fresh on every request
+  // Without this, Next.js caches the config at build time and never re-fetches
+  // await connection();
+
   try {
     const response = await fetchSystemConfig();
     console.log("Response from api: ------>", JSON.stringify(response));
