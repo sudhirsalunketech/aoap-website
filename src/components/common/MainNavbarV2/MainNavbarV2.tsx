@@ -292,11 +292,11 @@ export default function MainNavbarV2({
           phone: "+1 (888) 660-4620",
         },
       },
-      {
-        label: "Food & Dining",
-        href: "/foods-and-dining",
-        activeRoutePrefixes: ["foods-and-dining"],
-      },
+      // {
+      //   label: "Food & Dining",
+      //   href: "/foods-and-dining",
+      //   activeRoutePrefixes: ["foods-and-dining"],
+      // },
       // Temporary: "Corporate Events" direct link replaces "Group Bookings" dropdown
       // To restore original dropdown, see: src/lib/constants/disabled-features.ts
       {
