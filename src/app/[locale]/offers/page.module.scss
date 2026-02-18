@@ -41,3 +41,20 @@
   background-color: #00000033; // rgba(0, 0, 0, 0.2)
   height: fit-content;
 }
+
+// Video overlay gradient
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    359.58deg,
+    rgba(0, 0, 0, 0) 0.36%,
+    rgba(0, 0, 0, 0.1) 15.25%,
+    rgba(0, 0, 0, 0.3) 30.14%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(23, 31, 31, 0.5) 69.85%,
+    rgba(0, 0, 0, 0.8) 99.63%
+  );
+}

@@ -423,6 +423,15 @@ export default function AOAPHero() {
                 className="item-center justify-center"
                 hoverAnimation={smokeAnimation}
                 showAnimation
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    window.open(
+                      "https://www.campspot.com/book/americas-outdoor-adventure-park",
+                      "_blank",
+                      "noopener,noreferrer"
+                    );
+                  }
+                }}
               />
             </div>
           </div>
