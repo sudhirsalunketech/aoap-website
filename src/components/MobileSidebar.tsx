@@ -163,11 +163,11 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               </span>
             </button>
 
-            <button type="button" aria-label="Account" className="p-0">
+            {/* <button type="button" aria-label="Account" className="p-0">
               <span className={styles.userCircle}>
                 <UserAvatarSmallIcon className={styles.userIcon} />
               </span>
-            </button>
+            </button> */}
           </div>
 
           {/* Close Button */}
