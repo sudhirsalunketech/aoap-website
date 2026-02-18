@@ -2,23 +2,23 @@
 
 export const dynamic = "force-dynamic";
 
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import { showToast } from "@/lib/toast";
-import Lottie from "lottie-react";
 import checkmarkAnimation from "@/assets/lottie/90904-check.json";
 import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
-import styles from "./page.module.scss";
 import Checkbox from "@/components/common/form-fields/Checkbox";
-import { useState, Suspense, useEffect, useRef } from "react";
-import { format, parseISO } from "date-fns";
-import { getFromLocalStorage, removeFromLocalStorage } from "@/lib/utils";
-import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
-import { useAppSelector } from "@/store/hooks";
-import { selectIsAuthed } from "@/store/features/authSlice";
-import { getCartItems } from "@/lib/api/catalogs";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import axiosAPI from "@/lib/api/axios";
+import { getCartItems } from "@/lib/api/catalogs";
 import { submitBookingRequest } from "@/lib/api/guests";
+import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
+import { showToast } from "@/lib/toast";
+import { getFromLocalStorage, removeFromLocalStorage } from "@/lib/utils";
+import { selectIsAuthed } from "@/store/features/authSlice";
+import { useAppSelector } from "@/store/hooks";
+import { format, parseISO } from "date-fns";
+import Lottie from "lottie-react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import styles from "./page.module.scss";
 
 // Helper function to format date for display (e.g., "Sat, Jan 4")
 const formatShortDate = (dateString?: string): string => {
@@ -493,6 +493,25 @@ const BookingConfirmationContent = () => {
                     </div>
                   </div>
                 </div> */}
+
+                {/* Mobile-only: Payment card shown inline */}
+                <div
+                  className={`${styles.deafultCard} ${styles.mobileOnlyPayment}`}
+                >
+                  <div className={styles.paidWrapper}>
+                    <h3 className={styles.paidHeader}>You have paid</h3>
+                  </div>
+                  <div className={styles.amountWraper}>
+                    <div className={styles.depositeLabel}>Deposit Amount</div>
+                    <div className={styles.depositeLabel}>
+                      $
+                      {totalAmount.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </div>
+                  </div>
+                </div>
 
                 <div className={styles.deafultCard}>
                   <h3 className={styles.cardHeader}>Take Actions</h3>

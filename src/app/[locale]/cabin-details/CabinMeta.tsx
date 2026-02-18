@@ -6,41 +6,49 @@ const CabinMeta = () => {
   const { subtitle, capacity } = cabinDetailsData;
 
   return (
-    <section className="px-2 md:pl-4 mt-3 md:mt-0">
-      <p
-        className={`${styles.sectionLabel} !mb-1 md:!mb-2 !text-lg md:!text-2xl`}
+    <section className="px-2 md:pl-4 mt-1 md:mt-4">
+      <h2
+        className={`${styles.sectionLabel} !mb-1.5 md:!mb-2 !text-base md:!text-xl text-center md:text-left`}
       >
         {subtitle}
-      </p>
+      </h2>
 
-      <div className="flex gap-2 items-start">
+      <div className="flex items-center gap-1.5 md:gap-2 justify-center md:justify-start">
         <Image
           src={capacity.icon}
           alt="Group icon"
-          width={24}
-          height={14}
-          className="w-5 h-3 md:w-6 md:h-3.5 mt-1"
+          width={18}
+          height={12}
+          className="w-4 h-auto md:w-[18px] flex-shrink-0"
         />
 
-        <div
-          className={`${styles.amentites} gap-1 md:gap-[8px] flex-wrap !text-sm md:!text-xl !my-0 md:!my-[18px]`}
-        >
-          <p className="whitespace-nowrap">
+        <p className="flex items-center gap-1 md:gap-1.5 flex-wrap font-[Poppins] font-medium text-xs md:text-sm text-gray-700">
+          <span className="whitespace-nowrap">
             Accommodates {capacity.guests} Guests
-            <span className="text-gray-300 text-lg md:text-2xl mx-1 md:mx-0">
-              {" "}
-              .{" "}
-            </span>
-          </p>
-          <p className="whitespace-nowrap">
+          </span>
+        </p>
+      </div>
+
+      {/* Secondary capacity line - centered on mobile */}
+      <p className="flex items-center gap-1 flex-wrap font-[Poppins] font-medium text-xs text-gray-500 mt-1 justify-center md:justify-start md:hidden">
+        <span className="whitespace-nowrap">{capacity.bedrooms} Bedrooms</span>
+        <span className="text-gray-400">·</span>
+        <span className="whitespace-nowrap">{capacity.bathrooms} Bathroom</span>
+        <span className="text-gray-400">·</span>
+        <span className="whitespace-nowrap">10+ Amenities</span>
+      </p>
+
+      {/* Desktop capacity line - all in one row */}
+      <div className="hidden md:block">
+        <p className="flex items-center gap-1.5 flex-wrap font-[Poppins] font-medium text-sm text-gray-700 mt-0.5">
+          <span className="whitespace-nowrap">
             {capacity.bedrooms} Bedrooms
-            <span className="text-gray-300 text-lg md:text-2xl mx-1 md:mx-0">
-              {" "}
-              .{" "}
-            </span>
-          </p>
-          <p className="whitespace-nowrap">{capacity.bathrooms} Bathroom</p>
-        </div>
+          </span>
+          <span className="text-gray-400">·</span>
+          <span className="whitespace-nowrap">
+            {capacity.bathrooms} Bathroom
+          </span>
+        </p>
       </div>
     </section>
   );

@@ -399,3 +399,259 @@
     margin-bottom: 2em;
   }
 }
+
+// Hidden on desktop, shown on mobile
+.mobileOnlyPayment {
+  display: none;
+}
+
+// ─── Mobile Responsive Styles ────────────────────────────────
+@media (max-width: 768px) {
+  .pagerWrapper {
+    padding: 0;
+
+    & .bodyContainer {
+      padding-inline: 1em;
+    }
+  }
+
+  .bookingParentWrapper {
+    border-radius: 1.6em;
+    margin: 1.5em auto 2em;
+    padding-block: 1.5em;
+    padding-inline: 1em;
+
+    & .headerText {
+      font-size: 1.6em;
+    }
+
+    & p.bookingDescription {
+      width: 100%;
+      font-size: 1.3em;
+      padding: 0.8em 0;
+
+      br {
+        display: none;
+      }
+    }
+
+    & .bookingId {
+      padding: 0.8em 1.4em;
+      margin-bottom: 2em;
+    }
+
+    & .bookingLabel,
+    & .bookingNo {
+      font-size: 1.4em;
+    }
+
+    & .bookingMainContent {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    & .bookingDetails {
+      flex: unset;
+      width: 100%;
+    }
+
+    & .paymentSideBar {
+      display: none;
+    }
+
+    & .mobileOnlyPayment {
+      display: block;
+    }
+
+    .cardHeader {
+      font-size: 1.8em;
+      padding-bottom: 1em;
+    }
+
+    & .requestWrapper {
+      flex-direction: column;
+      gap: 0.8em;
+      font-size: 1.4em;
+      padding-bottom: 1.4em;
+    }
+
+    & .additionalInfo {
+      padding-top: 1.4em;
+    }
+
+    & .subLabelTxt {
+      font-size: 1.4em;
+    }
+
+    & .memorableWrapper {
+      flex-direction: column;
+      gap: 1.4em;
+      padding: 1em 0 2em;
+    }
+
+    & .customMsgWrapper {
+      width: 100%;
+    }
+
+    & .customMsgTextArea {
+      min-height: 8em;
+    }
+
+    & .inputWrappers {
+      width: 100%;
+
+      & .innerWrapper:first-child {
+        padding-bottom: 1.4em;
+      }
+    }
+
+    & .memorableSubLabel {
+      font-size: 1.2em;
+      padding-bottom: 0.4em;
+      display: block;
+    }
+
+    & .btnWrapper {
+      padding-top: 0.5em;
+    }
+
+    & .bookingWrapper {
+      flex-wrap: wrap;
+      gap: 0.6em;
+
+      & .hrzCheckbox {
+        padding: 0.4em 1em 0.4em 0.4em;
+
+        & .cbLabel {
+          font-size: 1.4em;
+        }
+      }
+
+      & .hrzSeparator {
+        width: 4em;
+        margin: 0 0.6em;
+      }
+    }
+
+    & .actionWrapper {
+      flex-wrap: wrap;
+      gap: 0.8em;
+
+      & .actionButton {
+        padding: 0.8em 1em;
+
+        &:not(:last-child) {
+          margin: 0;
+        }
+
+        & .actionBtnIcon {
+          font-size: 1.6em;
+        }
+
+        & .actionButtonLabel {
+          font-size: 1.2em;
+        }
+      }
+    }
+
+    & .stayDetailsWrapper {
+      margin-bottom: 1.4em;
+
+      & .stayDatesWrapper {
+        padding: 0.6em 1.2em;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2em;
+
+        & .stayDetails {
+          font-size: 1.2em;
+        }
+      }
+
+      & .guestCounts {
+        padding: 0.6em 0;
+
+        & .countText {
+          font-size: 1.2em;
+        }
+      }
+    }
+
+    & .guestAccomadationWrapper {
+      flex-direction: column;
+      padding-bottom: 1.4em;
+      margin-bottom: 1.4em;
+
+      & .accomadationImage {
+        width: 100%;
+        height: 14em;
+        border-radius: 1.4em;
+        margin-bottom: 1em;
+      }
+
+      & .accomadationDetails {
+        padding-left: 0;
+      }
+
+      & .detailHeader {
+        font-size: 1.5em;
+      }
+
+      & .groupWrapper {
+        & .actionBtnIcon {
+          font-size: 1.6em;
+        }
+      }
+
+      & .guestTxt,
+      & .durationText {
+        font-size: 1.2em;
+      }
+
+      & .calendarIcon {
+        font-size: 1.6em;
+      }
+
+      & .checkInDetailsWrapper {
+        & .checkInDetails {
+          & .checkInLabel {
+            font-size: 1.1em;
+            min-width: 7em;
+          }
+
+          & .checkInAppliedText {
+            font-size: 1.1em;
+          }
+        }
+      }
+    }
+
+    & .durationWrapper {
+      padding: 0.6em 0;
+    }
+
+    & .noteDescription {
+      font-size: 1.2em;
+      padding-bottom: 1.4em;
+    }
+
+    & .paidWrapper {
+      padding-bottom: 1.2em;
+
+      & .paidHeader {
+        font-size: 1.6em;
+      }
+    }
+
+    & .amountWraper {
+      & .depositeLabel {
+        font-size: 1.3em;
+      }
+    }
+  }
+
+  .deafultCard {
+    border-radius: 1.4em;
+    padding: 1.4em 1.6em;
+  }
+}

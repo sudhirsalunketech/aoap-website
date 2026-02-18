@@ -171,10 +171,10 @@ export default function MainNavBar({
           phone: "+1 (888) 660-4620",
         },
       },
-      {
-        label: "Food & Dining",
-        href: "/foods-and-dining",
-      },
+      // {
+      //   label: "Food & Dining",
+      //   href: "/foods-and-dining",
+      // },
       // {
       //   label: "Adventure",
       //   feature: {

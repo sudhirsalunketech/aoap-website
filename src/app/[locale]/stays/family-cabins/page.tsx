@@ -61,7 +61,7 @@ const familyCabinData: StayDetailData = {
       question: "How many people can stay in the Family Cabin?",
       answer: (
         <>
-          The Family Cabin sleeps up to <strong>6 guests</strong> comfortably in{" "}
+          The Family Cabin sleeps up to <strong>5 guests</strong> comfortably in{" "}
           <strong>two real bedrooms, each with a king-size bed</strong>.
         </>
       ),

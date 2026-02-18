@@ -30,12 +30,17 @@ export const AMENITY_FAQS: Record<string, FAQItem[]> = {
     {
       question: "What amenities are available poolside?",
       answer:
-        "We have a full poolside bar, snacks, lounge chairs, and private cabanas. Food delivery is available at the cabanas for guests who want the full experience. For more dining options, visit our lodge restaurant and bar.",
+        "Our resort pool area is designed for comfort and relaxation. Guests can enjoy lounge seating, shaded areas, poolside towels, and a welcoming atmosphere perfect for unwinding between adventures.",
     },
     {
       question: "Is the pool open year-round?",
       answer:
         "No. Our pool operates seasonally—we open in spring and close for winter.",
+    },
+    {
+      question: "Can day-pass visitors use the pool?",
+      answer:
+        "We do not offer day passes. Pool access is exclusively available to registered overnight guests as part of their stay.",
     },
   ],
 
@@ -56,7 +61,7 @@ export const AMENITY_FAQS: Record<string, FAQItem[]> = {
     {
       question: "What amenities are included when you rent a poolside cabana?",
       answer:
-        "Each cabana includes shaded seating, cooling fans, towel service, and a storage area for your belongings. Food and beverage delivery is also available.",
+        "Poolside cabanas provide a shaded, semi-private space designed for comfort and relaxation. Each cabana includes comfortable seating and a dedicated area to unwind while enjoying the pool atmosphere.",
     },
     {
       question: "How many guests can each cabana accommodate?",
@@ -67,7 +72,7 @@ export const AMENITY_FAQS: Record<string, FAQItem[]> = {
     {
       question: "Are food and beverages available for cabana guests?",
       answer:
-        "Yes. You can bring whatever you want to the pool to drink or eat. Snacks are available at the pool house.",
+        "Food and beverages are available at designated resort dining locations. Please note that glass bottles are not permitted in the pool area to ensure guest safety.",
     },
     {
       question:

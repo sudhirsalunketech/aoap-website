@@ -6,7 +6,10 @@ import mapImage from "../../../../public/images/cabin-images/cabin-map.png";
 const MapComponent = () => {
   return (
     <>
-      <div className="p-2 md:p-8 mt-4 md:mt-4" id="map">
+      <div
+        className="p-4 md:p-8 mt-4 md:mt-4 md:ml-2 bg-white rounded-2xl md:rounded-none shadow-sm md:shadow-none"
+        id="map"
+      >
         <h1
           className={`${styles.sectionLabel} !text-lg md:!text-2xl mb-3 md:mb-4`}
         >

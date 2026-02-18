@@ -25,7 +25,7 @@ export async function fetchSystemConfig(): Promise<
         limit: 99999,
       },
     });
-    console.log("Config values from api: ->", response);
+    console.log("Config values from api: -> ", response);
     return response as unknown as
       | SystemConfigResponse
       | SimplifiedConfigResponse;

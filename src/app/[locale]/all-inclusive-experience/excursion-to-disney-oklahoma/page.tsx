@@ -53,7 +53,7 @@ const excursionDisneyData: ExperienceDetailData = {
     driversAge: "21+ or Permit with 21+ Guardian",
     vehicle: "1 Polaris RZR SxS included",
     cost: "Included with stay",
-    passengersAge: "12+",
+    passengersAge: "5+",
   },
 
   includedWithStay: [
@@ -85,7 +85,7 @@ const excursionDisneyData: ExperienceDetailData = {
     },
   ],
   rules: {
-    ageRequirement: "Drivers 21+ or permit with guardian. Passengers 12+.",
+    ageRequirement: "Drivers 21+ or permit with guardian. Passengers 5+.",
     hoursOfOperation: "NOON SESSIONS",
   },
 

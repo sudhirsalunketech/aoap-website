@@ -18,6 +18,7 @@ import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 import MobileWave from "../common/mobileWave";
 import styles from "./styles/ExpertAdviceSection.module.scss";
+import { COUNTRIES } from "@/lib/constants/countryCode";
 
 // import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -42,7 +43,7 @@ const HELP_CARDS = [
     title: "Looking for partnerships with AOAP?",
     linkText: "Connect with us",
     icon: "/icons/get-in-touch.svg",
-    href: "/invest-with-us",
+    href: "/contact-us",
   },
   {
     title: "Work with us - Careers at AOAP",
@@ -89,6 +90,19 @@ export default function ExpertAdviceSection() {
     return value.charAt(0).toUpperCase() + value.slice(1);
   };
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  const [charWarning, setCharWarning] = useState<string | null>(null);
+  const charWarningTimer = useRef<NodeJS.Timeout | null>(null);
+  const flashWarning = (field: string) => {
+    if (charWarningTimer.current) clearTimeout(charWarningTimer.current);
+    setCharWarning(field);
+    charWarningTimer.current = setTimeout(() => setCharWarning(null), 2000);
+  };
+
+  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
+  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  const desktopCodeRef = useRef<HTMLDivElement>(null);
+  const mobileCodeRef = useRef<HTMLDivElement>(null);
 
   const {
     control,
@@ -144,7 +158,7 @@ export default function ExpertAdviceSection() {
       smsConsent: data.smsConsent,
       privacyConsent: data.privacyConsent,
       ...(data.email ? { email: data.email } : {}),
-      ...(data.phone ? { phone: data.phone } : {}),
+      ...(data.phone ? { phone: `${selectedCountry.code}${data.phone}` } : {}),
     };
 
     return createExpertAdviceRequest(payload)
@@ -169,6 +183,20 @@ export default function ExpertAdviceSection() {
       return () => clearTimeout(timer);
     }
   }, [success, apiError, contactError]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        !desktopCodeRef.current?.contains(target) &&
+        !mobileCodeRef.current?.contains(target)
+      ) {
+        setIsCodeOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <section>
@@ -292,26 +320,35 @@ export default function ExpertAdviceSection() {
                       control={control}
                       rules={{ required: "Name is required" }}
                       render={({ field }) => (
-                        <input
-                          {...field}
-                          required
-                          pattern="[A-Za-z\s]+"
-                          title="Only letters and spaces allowed"
-                          className="bg-transparent border-b border-white/50 outline-none w-[416px]"
-                          maxLength={50}
-                          onInvalid={(e) =>
-                            e.currentTarget.setCustomValidity(
-                              "Name must contain letters only (max 50 characters)"
-                            )
-                          }
-                          onChange={(e) => {
-                            e.currentTarget.setCustomValidity("");
-                            const value = e.target.value;
-                            const formatted =
-                              value.charAt(0).toUpperCase() + value.slice(1);
-                            field.onChange(formatted);
-                          }}
-                        />
+                        <div className="relative">
+                          <input
+                            {...field}
+                            required
+                            pattern="[A-Za-z\s]+"
+                            title="Only letters and spaces allowed"
+                            className="bg-transparent border-b border-white/50 outline-none w-[416px]"
+                            maxLength={50}
+                            onInvalid={(e) =>
+                              e.currentTarget.setCustomValidity(
+                                "Name must contain letters only (max 50 characters)"
+                              )
+                            }
+                            onChange={(e) => {
+                              e.currentTarget.setCustomValidity("");
+                              const raw = e.target.value;
+                              const value = raw.replace(/[^A-Za-z\s]/g, "");
+                              if (raw !== value) flashWarning("name");
+                              const formatted =
+                                value.charAt(0).toUpperCase() + value.slice(1);
+                              field.onChange(formatted);
+                            }}
+                          />
+                          {charWarning === "name" && (
+                            <span className="absolute -bottom-[14px] left-0 text-[8px] text-[#FFD6A5] animate-pulse">
+                              Only letters allowed
+                            </span>
+                          )}
+                        </div>
                       )}
                     />
                   </div>
@@ -341,24 +378,87 @@ export default function ExpertAdviceSection() {
                       name="phone"
                       control={control}
                       render={({ field }) => (
-                        <input
-                          {...field}
-                          type="tel"
-                          placeholder="Phone number"
-                          pattern="^\+\d{7,16}$"
-                          maxLength={16}
-                          title="Phone number must be in the format with Country code."
-                          className="bg-transparent border-b border-white/50 outline-none  w-[163px] placeholder-white/50"
-                          onInvalid={(e) =>
-                            e.currentTarget.setCustomValidity(
-                              "Enter valid phone number with country code (e.g. +11234567890)"
-                            )
-                          }
-                          onChange={(e) => {
-                            e.currentTarget.setCustomValidity("");
-                            field.onChange(e.target.value);
-                          }}
-                        />
+                        <div
+                          className="relative flex items-center border-b border-white/50 w-[163px]"
+                          ref={desktopCodeRef}
+                        >
+                          <div className="relative flex-shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => setIsCodeOpen(!isCodeOpen)}
+                              className="bg-transparent text-white text-[9.8px] flex items-center pr-1 cursor-pointer outline-none whitespace-nowrap"
+                            >
+                              {selectedCountry.code} ({selectedCountry.short})
+                              <svg
+                                className={`w-2 h-2 ml-[2px] transition-transform ${isCodeOpen ? "rotate-180" : ""}`}
+                                fill="none"
+                                stroke="white"
+                                strokeWidth="2"
+                                viewBox="0 0 24 24"
+                              >
+                                <path d="M19 9l-7 7-7-7" />
+                              </svg>
+                            </button>
+                            {isCodeOpen && (
+                              <div className="absolute z-[99999] top-full mt-1 bg-white rounded-2xl shadow-xl py-2 min-w-[170px] max-h-[130px] overflow-y-auto">
+                                {COUNTRIES.map((c, idx) => {
+                                  const isSelected =
+                                    selectedCountry.code === c.code &&
+                                    selectedCountry.short === c.short;
+                                  return (
+                                    <div
+                                      key={`${c.name}-${c.code}`}
+                                      onClick={() => {
+                                        setSelectedCountry(c);
+                                        setIsCodeOpen(false);
+                                      }}
+                                      className={`
+                        px-3 py-[6px] text-[11px] cursor-pointer flex items-center justify-between gap-3
+                        ${isSelected ? "bg-[#FFEBD2] text-black font-medium" : "text-[#333] hover:bg-[#FFEBD2]"}
+                        ${idx === 0 ? "rounded-t-2xl" : ""}
+                        ${idx === COUNTRIES.length - 1 ? "rounded-b-2xl" : ""}
+                      `}
+                                    >
+                                      <span className="whitespace-nowrap">
+                                        {c.code} ({c.short})
+                                      </span>
+                                      <span className="text-[9px] text-gray-400 truncate">
+                                        {c.name}
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                          <input
+                            {...field}
+                            type="tel"
+                            placeholder="Phone number"
+                            pattern="^\d{7,12}$"
+                            maxLength={12}
+                            inputMode="numeric"
+                            title="Enter a valid phone number"
+                            className="bg-transparent outline-none flex-1 min-w-0 placeholder-white/50"
+                            onInvalid={(e) =>
+                              e.currentTarget.setCustomValidity(
+                                "Enter valid phone number (e.g. 1234567890)"
+                              )
+                            }
+                            onChange={(e) => {
+                              e.currentTarget.setCustomValidity("");
+                              const raw = e.target.value;
+                              const value = raw.replace(/\D/g, "");
+                              if (raw !== value) flashWarning("phone");
+                              field.onChange(value);
+                            }}
+                          />
+                          {charWarning === "phone" && (
+                            <span className="absolute -bottom-[14px] left-0 text-[8px] text-[#FFD6A5] animate-pulse">
+                              Only numbers allowed
+                            </span>
+                          )}
+                        </div>
                       )}
                     />
                   </div>
@@ -500,8 +600,10 @@ export default function ExpertAdviceSection() {
           <div className="relative overflow-hidden">
             {/* WAVE MASK */}
             <MobileWave />
+          </div>
 
-            {/* ACTUAL CARD */}
+          {/* ACTUAL CARD */}
+          <div className="relative">
             <div className={`${styles.mobileCard} relative z-10 pt-8`}>
               <div className={styles.polkaDotPattern} />
               <div className="relative p-1 pb-20 text-white">
@@ -629,26 +731,35 @@ export default function ExpertAdviceSection() {
                       control={control}
                       rules={{ required: "Name is required" }}
                       render={({ field }) => (
-                        <input
-                          {...field}
-                          required
-                          pattern="[A-Za-z\s]+"
-                          title="Only letters and spaces allowed"
-                          maxLength={50}
-                          onInvalid={(e) =>
-                            e.currentTarget.setCustomValidity(
-                              "Name must contain letters only (max 50 characters)"
-                            )
-                          }
-                          onChange={(e) => {
-                            e.currentTarget.setCustomValidity("");
-                            const value = e.target.value;
-                            const formatted =
-                              value.charAt(0).toUpperCase() + value.slice(1);
-                            field.onChange(formatted);
-                          }}
-                          className="bg-transparent border-b border-white outline-none flex-1 min-w-[140px] py-[2px]"
-                        />
+                        <div className="relative flex-1 min-w-[140px]">
+                          <input
+                            {...field}
+                            required
+                            pattern="[A-Za-z\s]+"
+                            title="Only letters and spaces allowed"
+                            maxLength={50}
+                            onInvalid={(e) =>
+                              e.currentTarget.setCustomValidity(
+                                "Name must contain letters only (max 50 characters)"
+                              )
+                            }
+                            onChange={(e) => {
+                              e.currentTarget.setCustomValidity("");
+                              const raw = e.target.value;
+                              const value = raw.replace(/[^A-Za-z\s]/g, "");
+                              if (raw !== value) flashWarning("name");
+                              const formatted =
+                                value.charAt(0).toUpperCase() + value.slice(1);
+                              field.onChange(formatted);
+                            }}
+                            className="bg-transparent border-b border-white outline-none w-full py-[2px]"
+                          />
+                          {charWarning === "name" && (
+                            <span className="absolute -bottom-[16px] left-0 text-[10px] text-[#FFD6A5] animate-pulse">
+                              Only letters allowed
+                            </span>
+                          )}
+                        </div>
                       )}
                     />
                   </div>
@@ -678,24 +789,87 @@ export default function ExpertAdviceSection() {
                       name="phone"
                       control={control}
                       render={({ field }) => (
-                        <input
-                          {...field}
-                          type="tel"
-                          placeholder="Phone number"
-                          pattern="^\+\d{7,16}$"
-                          maxLength={17}
-                          title="Phone number must be in the format with Country code."
-                          className="bg-transparent border-b border-white outline-none w-full placeholder-white/50"
-                          onInvalid={(e) =>
-                            e.currentTarget.setCustomValidity(
-                              "Enter valid phone number with country code (e.g. +11234567890)"
-                            )
-                          }
-                          onChange={(e) => {
-                            e.currentTarget.setCustomValidity("");
-                            field.onChange(e.target.value);
-                          }}
-                        />
+                        <div
+                          className="relative flex items-center border-b border-white w-full"
+                          ref={mobileCodeRef}
+                        >
+                          <div className="relative flex-shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => setIsCodeOpen(!isCodeOpen)}
+                              className="bg-transparent text-white text-lg flex items-center gap-1 pr-2 cursor-pointer outline-none whitespace-nowrap"
+                            >
+                              {selectedCountry.code} ({selectedCountry.short})
+                              <svg
+                                className={`w-3 h-3 ml-[2px] transition-transform ${isCodeOpen ? "rotate-180" : ""}`}
+                                fill="none"
+                                stroke="white"
+                                strokeWidth="2"
+                                viewBox="0 0 24 24"
+                              >
+                                <path d="M19 9l-7 7-7-7" />
+                              </svg>
+                            </button>
+                            {isCodeOpen && (
+                              <div className="absolute z-[99999] top-full mt-1 bg-white rounded-2xl shadow-xl py-2 min-w-[190px] max-h-[150px] overflow-y-auto">
+                                {COUNTRIES.map((c, idx) => {
+                                  const isSelected =
+                                    selectedCountry.code === c.code &&
+                                    selectedCountry.short === c.short;
+                                  return (
+                                    <div
+                                      key={`${c.name}-${c.code}`}
+                                      onClick={() => {
+                                        setSelectedCountry(c);
+                                        setIsCodeOpen(false);
+                                      }}
+                                      className={`
+                        px-3 py-2 text-sm cursor-pointer flex items-center justify-between gap-3
+                        ${isSelected ? "bg-[#FFEBD2] text-black font-medium" : "text-[#333] hover:bg-[#FFEBD2]"}
+                        ${idx === 0 ? "rounded-t-2xl" : ""}
+                        ${idx === COUNTRIES.length - 1 ? "rounded-b-2xl" : ""}
+                      `}
+                                    >
+                                      <span className="whitespace-nowrap">
+                                        {c.code} ({c.short})
+                                      </span>
+                                      <span className="text-[10px] text-gray-400 truncate">
+                                        {c.name}
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                          <input
+                            {...field}
+                            type="tel"
+                            placeholder="Phone number"
+                            pattern="^\d{7,15}$"
+                            maxLength={12}
+                            inputMode="numeric"
+                            title="Enter a valid phone number"
+                            className="bg-transparent outline-none flex-1 min-w-0 placeholder-white/50"
+                            onInvalid={(e) =>
+                              e.currentTarget.setCustomValidity(
+                                "Enter valid phone number (e.g. 1234567890)"
+                              )
+                            }
+                            onChange={(e) => {
+                              e.currentTarget.setCustomValidity("");
+                              const raw = e.target.value;
+                              const value = raw.replace(/\D/g, "");
+                              if (raw !== value) flashWarning("phone");
+                              field.onChange(value);
+                            }}
+                          />
+                          {charWarning === "phone" && (
+                            <span className="absolute -bottom-[16px] left-0 text-[10px] text-[#FFD6A5] animate-pulse">
+                              Only numbers allowed
+                            </span>
+                          )}
+                        </div>
                       )}
                     />
                   </div>

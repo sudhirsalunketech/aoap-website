@@ -7,39 +7,74 @@ const GuestFavouriteCard = () => {
   const { rating } = cabinDetailsData;
 
   return (
-    <section className="bg-white shadow-sm overflow-hidden rounded-md mt-4 md:mt-8 flex flex-col sm:flex-row justify-between p-2 md:p-3 mx-0 md:ml-2 gap-2 sm:gap-0">
-      {/* Left: Badge and text */}
-      <div className="flex gap-2 md:gap-4 p-1 md:p-2 items-center">
-        <Image
-          src={rating.badgeIcon}
-          alt="award badge"
-          width={44}
-          height={24}
-          className="w-8 h-5 md:w-11 md:h-6"
-        />
+    <>
+      {/* Mobile: Centered vertical layout matching Figma */}
+      <section className="md:hidden mt-3 mx-0">
+        <div className="flex items-center justify-between px-8">
+          {/* Star Rating with orange bg pill */}
+          <div className="flex items-center rounded-md bg-orange-50 py-1 px-2.5 gap-1">
+            <StarIcon width={14} height={14} color="#f97316" fill="#f97316" />
+            <span className="text-lg font-bold">{rating.value}</span>
+          </div>
 
-        <div className={styles.favLabel}>
-          <p className="font-semibold text-base md:text-xl">
-            {rating.badgeText}
-          </p>
-          <p className="text-xs md:text-sm text-gray-500">
-            One of the most loved cabins at AOAP
-          </p>
-        </div>
-      </div>
+          {/* Award Badge */}
+          <div className="flex flex-col items-center">
+            <Image
+              src={rating.badgeIcon}
+              alt="award badge"
+              width={36}
+              height={20}
+              className="w-16 h-auto"
+            />
+          </div>
 
-      {/* Right: Rating and reviews count */}
-      <div className="flex items-center gap-2 p-1 md:p-2 justify-between sm:justify-end">
-        <div className="flex items-center rounded-lg bg-orange-100 py-1.5 md:py-2 px-3 md:px-4 gap-1">
-          <StarIcon width={10} height={10} color="#f97316" fill="#f97316" />
-          <p className="text-sm md:text-base">{rating.value}</p>
+          {/* Reviews Count with underline */}
+          <div className="flex items-baseline gap-1">
+            <span className="text-lg font-bold">{rating.totalReviews}</span>
+            <span className="text-gray-500 text-base underline">Reviews</span>
+          </div>
         </div>
-        <div>
-          <span className="text-lg md:text-xl">{rating.totalReviews} </span>
-          <span className="text-gray-500 text-sm md:text-base">Reviews</span>
+
+        <p className="font-[Syne] font-semibold text-sm text-gray-900 text-center">
+          {rating.badgeText}
+        </p>
+        <p className="text-[11px] text-gray-500 font-[Poppins] text-center mt-0.5">
+          One of the most loved cabins at AOAP
+        </p>
+      </section>
+
+      {/* Desktop: Original horizontal bar layout */}
+      <section className="hidden md:flex bg-white shadow-sm overflow-hidden rounded-md mt-5 flex-row justify-between items-center p-3 mx-0">
+        <div className="flex gap-3 p-1 items-center">
+          <Image
+            src={rating.badgeIcon}
+            alt="award badge"
+            width={36}
+            height={20}
+            className="w-9 flex-shrink-0"
+          />
+          <div>
+            <p className="font-[Syne] font-semibold text-base text-gray-900">
+              {rating.badgeText}
+            </p>
+            <p className="text-xs text-gray-500 font-[Poppins]">
+              One of the most loved cabins at AOAP
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div className="flex items-center gap-3 p-1 justify-end">
+          <div className="flex items-center rounded-md bg-orange-50 py-1.5 px-3 gap-1">
+            <StarIcon width={12} height={12} color="#f97316" fill="#f97316" />
+            <span className="text-sm font-semibold">{rating.value}</span>
+          </div>
+          <div className="flex items-baseline gap-1">
+            <span className="text-lg font-semibold">{rating.totalReviews}</span>
+            <span className="text-gray-500 text-sm">Reviews</span>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 
