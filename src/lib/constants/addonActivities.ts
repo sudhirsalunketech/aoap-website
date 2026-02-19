@@ -14,6 +14,8 @@ export const HIDDEN_ADDON_ACTIVITIES = new Set<string>([
   "Pasta Making Class",
   "Sunrise Yoga",
   "Family Photo Session",
+  "Gigging Charter",
+  "Bowfishing Charter",
   "Jet Skiing",
   "Water Skiing/Wakeboarding",
   "Yocht or Sailboat Excursion",
@@ -30,13 +32,15 @@ export const ONSITE_ADDONS = [
   { name: "Pasta Making Class", price: "$80" },
   { name: "Sunrise Yoga", price: "$80" },
   { name: "Family Photo Session", price: "$80" },
-  { name: "Couples Massages", price: "$250" },
+  { name: "In-Cabin Massage", price: "$250" },
 ] as const;
 
 export const OFFSITE_ADDONS = [
   { name: "Gigging Charter", price: "$250" },
   { name: "Bowfishing Charter", price: "$250" },
   { name: "Fishing Charter", price: "$250" },
+  { name: "Gun-Shooting Experience", price: "$250" },
+  { name: "Fishing Experience", price: "$250" },
   { name: "Jet Skiing", price: "$80" },
   { name: "Water Skiing/Wakeboarding", price: "$80" },
   { name: "Yocht or Sailboat Excursion", price: "$80" },
