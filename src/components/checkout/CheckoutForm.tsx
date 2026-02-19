@@ -8,7 +8,7 @@ import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   addressDetails,
   personalDetails,
@@ -36,7 +36,7 @@ import {
 } from "@/store/features/authSlice";
 import { saveGuestDetails, createCheckoutSession } from "@/lib/api/catalogs";
 import { signInGuest } from "@/lib/api/guests";
-import { AUTH_TOKEN_KEY } from "@/lib/constants";
+import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
 import {
   generateSessionToken,
   getBaseUrl,
@@ -453,6 +453,7 @@ const CheckoutForm: React.FC = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isValid },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
@@ -473,6 +474,18 @@ const CheckoutForm: React.FC = () => {
     },
   });
 
+  useEffect(() => {
+    if (!profile) return;
+    reset((prev) => ({
+      ...prev,
+      firstName: profile.firstName || prev.firstName,
+      lastName: profile.lastName || prev.lastName,
+      email: profile.email || prev.email,
+      phone: profile.mobile?.replace(/^\+\d{1,3}/, "") || prev.phone,
+      dob: profile.dob || prev.dob,
+    }));
+  }, [profile, reset]);
+
   // Login form (for the login section)
   const {
     register: registerLogin,
@@ -491,6 +504,7 @@ const CheckoutForm: React.FC = () => {
       process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9191/api";
     const callbackUrl = `${window.location.origin}/callback`;
     const googleAuthUrl = `${apiBase}/auth/google/callback?state=${callbackUrl}&url=${callbackUrl}`;
+    localStorage.setItem(AUTH_RETURN_TO_KEY, window.location.pathname);
     window.location.href = googleAuthUrl;
   };
 

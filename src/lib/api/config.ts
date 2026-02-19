@@ -20,7 +20,7 @@ export async function fetchSystemConfig(): Promise<
       SystemConfigResponse | SimplifiedConfigResponse
     >("/master/system-config", {
       params: {
-        portalScope: "both",
+        portalScope: "web",
         page: 1,
         limit: 99999,
       },

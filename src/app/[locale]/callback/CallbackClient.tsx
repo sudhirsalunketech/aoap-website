@@ -9,7 +9,7 @@ import {
   fetchProfileThunk,
 } from "@/store/features/authSlice";
 import { refreshAccessToken } from "@/lib/api/auth";
-import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
+import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
 
 export default function CallbackClient({
   token,
@@ -53,8 +53,9 @@ export default function CallbackClient({
         // Non-blocking: profile will be fetched later via AuthBootstrap
       }
 
-      // Redirect to home page
-      router.replace("/");
+      const returnTo = localStorage.getItem(AUTH_RETURN_TO_KEY);
+      localStorage.removeItem(AUTH_RETURN_TO_KEY);
+      router.replace(returnTo || "/");
     };
 
     handleCallback();

@@ -28,7 +28,8 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
         stickyShowsNavLinks={false}
         stickyByDefault={true}
         showFiltersButton={true}
-        hideCtaAndAuth={true}
+        hideCta
+        hideAuth
         hideBookingWidget={true}
       />
 

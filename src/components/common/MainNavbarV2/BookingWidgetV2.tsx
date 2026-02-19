@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   useCallback,
 } from "react";
 import { useSearchParams } from "next/navigation";
@@ -196,6 +197,15 @@ export default function BookingWidgetV2({
     dispatch(setPets(count));
   };
 
+  // Guard against hydration mismatch: Redux may already hold values from a
+  // previous client-side navigation while the server always starts with defaults.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const safeAdults = mounted ? adults : 0;
+  const safeChildren = mounted ? children : 0;
+  const safePets = mounted ? pets : 0;
+  const safeDateRange = mounted ? dateRange : undefined;
+
   const widgetRef = useRef<HTMLDivElement>(null);
   const getBarRect = useCallback(() => {
     return widgetRef.current?.parentElement?.getBoundingClientRect() ?? null;
@@ -206,8 +216,8 @@ export default function BookingWidgetV2({
       ref={widgetRef}
       className={`flex items-center flex-1 min-w-0 ${styles.widgetRow}`}
     >
-      {/* Invisible prefetch link */}
-      {prefetchUrl && (
+      {/* Invisible prefetch link — deferred to avoid SSR/client mismatch */}
+      {mounted && prefetchUrl && (
         <Link href={prefetchUrl} prefetch className="sr-only">
           Prefetch listings
         </Link>
@@ -217,28 +227,32 @@ export default function BookingWidgetV2({
         isMobile={false}
         onDateRangeChange={handleDateRangeChange}
         getBarRect={getBarRect}
-        externalDateRange={dateRange}
+        externalDateRange={safeDateRange}
         initialDateRange={urlDateRange}
       />
 
       <div className={`h-12 w-px mx-4 ${styles.divider}`} />
 
       <GuestSelector
-        adults={adults}
-        childrenCount={children}
-        pets={pets}
+        adults={safeAdults}
+        childrenCount={safeChildren}
+        pets={safePets}
         onAdultsChange={handleAdultsChange}
         onChildrenChange={handleChildrenChange}
         onPetsChange={handlePetsChange}
       >
-        <AddGuests adults={adults} childrenCount={children} pets={pets} />
+        <AddGuests
+          adults={safeAdults}
+          childrenCount={safeChildren}
+          pets={safePets}
+        />
       </GuestSelector>
 
       {/* Same CTA button for both compact and full modes - ml-auto keeps it right-aligned */}
       <CTAButtonV2
         text="Check Availability"
         variant="dark"
-        disabled={adults + children + pets === 0}
+        disabled={safeAdults + safeChildren + safePets === 0}
         iconSrc="/images/svg/arrow-forward-white.svg"
         onClick={handleCheckAvailability}
         className={

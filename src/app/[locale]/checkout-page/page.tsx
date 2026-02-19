@@ -52,7 +52,7 @@ const CheckoutPageContent: React.FC = () => {
           hideBookingWidget
           showBackButton
           showSecureBadge
-          hideCtaAndAuth
+          hideCta
           isHomepage={false}
         />
 

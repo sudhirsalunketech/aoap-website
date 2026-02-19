@@ -19,7 +19,7 @@ import {
   resendOtp,
 } from "@/lib/api/guests";
 import { showToast } from "@/lib/toast";
-import { AUTH_TOKEN_KEY } from "@/lib/constants";
+import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
 import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { useRouter, Link } from "@/i18n/navigation";
@@ -374,7 +374,7 @@ export default function SignUpPopup({
       process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9191/api";
     const callbackUrl = `${window.location.origin}/callback`;
     const googleAuthUrl = `${apiBase}/auth/google/callback?state=${callbackUrl}&url=${callbackUrl}`;
-    console.log("googleAuthUrl", googleAuthUrl);
+    localStorage.setItem(AUTH_RETURN_TO_KEY, window.location.pathname);
     window.location.href = googleAuthUrl;
   };
 

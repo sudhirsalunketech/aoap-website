@@ -16,6 +16,13 @@ import CTAButton from "@/components/ui/CTAButton";
 import Logo from "@/components/ui/Logo";
 import NavMegaMenu from "@/components/ui/NavMegaMenu";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+
 import AnnouncementBarV2 from "./AnnouncementBarV2";
 import BookingWidgetV2 from "./BookingWidgetV2";
 import styles from "./MainNavbarV2.module.scss";
@@ -63,10 +70,13 @@ type MainNavbarV2Props = {
    */
   hideBookingWidget?: boolean;
   /**
-   * When true, hides the CTA button and auth (login/logout) button.
-   * Useful for pages like listings where these are not needed.
+   * When true, hides the CTA button (e.g. "Book My Experience").
    */
-  hideCtaAndAuth?: boolean;
+  hideCta?: boolean;
+  /**
+   * When true, hides the auth section (login/logout button).
+   */
+  hideAuth?: boolean;
   /**
    * When true, shows a "Back" button before the logo in the sticky header.
    * Clicking it navigates to the previous page (router.back()).
@@ -103,7 +113,8 @@ export default function MainNavbarV2({
   stickyShowsNavLinks = true,
   stickyByDefault = false,
   hideBookingWidget = false,
-  hideCtaAndAuth = false,
+  hideCta = false,
+  hideAuth = false,
   showBackButton = false,
   showSecureBadge = false,
   className = "",
@@ -118,7 +129,10 @@ export default function MainNavbarV2({
   const dispatch = useAppDispatch();
   const router = useRouter();
 
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+
   const handleLogout = async () => {
+    setShowLogoutConfirm(false);
     try {
       const token = localStorage.getItem(AUTH_TOKEN_KEY);
       if (token) await logoutUser(token);
@@ -559,7 +573,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {!hideCtaAndAuth && showLoginButton && !isAuthed && (
+              {!hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
                     className={`flex items-center gap-2 ${
@@ -578,9 +592,9 @@ export default function MainNavbarV2({
                   </button>
                 </SignUpPopup>
               )}
-              {!hideCtaAndAuth && showLoginButton && isAuthed && (
+              {!hideAuth && showLoginButton && isAuthed && (
                 <button
-                  onClick={handleLogout}
+                  onClick={() => setShowLogoutConfirm(true)}
                   className={`flex items-center gap-2 ${
                     isDropdownActive ? "text-[#1F1F1F]" : "text-white"
                   } ${styles.loginButton}`}
@@ -597,7 +611,7 @@ export default function MainNavbarV2({
                 </button>
               )}
 
-              {!hideCtaAndAuth && (
+              {!hideCta && (
                 <CTAButton
                   text={ctaConfig.text}
                   bgColor={ctaConfig.bgColor}
@@ -754,7 +768,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA - absolute right */}
             <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
-              {!hideCtaAndAuth && showLoginButton && !isAuthed && (
+              {!hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
                     className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
@@ -769,9 +783,9 @@ export default function MainNavbarV2({
                   </button>
                 </SignUpPopup>
               )}
-              {!hideCtaAndAuth && showLoginButton && isAuthed && (
+              {!hideAuth && showLoginButton && isAuthed && (
                 <button
-                  onClick={handleLogout}
+                  onClick={() => setShowLogoutConfirm(true)}
                   className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
                 >
                   <span
@@ -803,7 +817,7 @@ export default function MainNavbarV2({
                 </div>
               )}
 
-              {!hideCtaAndAuth && (
+              {!hideCta && (
                 <CTAButton
                   text={ctaConfig.text}
                   bgColor={ctaConfig.bgColor}
@@ -820,6 +834,44 @@ export default function MainNavbarV2({
 
       {/* Spacer to prevent content from going under fixed elements */}
       <div className={stickyByDefault ? "h-[70px]" : "h-[180px]"} />
+
+      {/* Logout confirmation dialog */}
+      <Dialog open={showLogoutConfirm} onOpenChange={setShowLogoutConfirm}>
+        <DialogContent className="max-w-sm rounded-2xl text-center">
+          <div className="flex flex-col items-center gap-4 py-2">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF3E0]">
+              <span
+                className="material-symbols-outlined"
+                style={{ fontSize: "28px", color: "#F5A039" }}
+              >
+                logout
+              </span>
+            </div>
+            <DialogTitle className="text-lg font-semibold text-[#1F1F1F]">
+              Log Out
+            </DialogTitle>
+            <DialogDescription className="text-sm text-[#666]">
+              Are you sure you want to log out?
+            </DialogDescription>
+            <div className="flex w-full gap-3 mt-2">
+              <button
+                type="button"
+                onClick={() => setShowLogoutConfirm(false)}
+                className="flex-1 rounded-lg border border-[#E0E0E0] py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:bg-[#F5F5F5]"
+              >
+                No
+              </button>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex-1 rounded-lg bg-[#F5A039] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#E8922E]"
+              >
+                Yes, Log Out
+              </button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
