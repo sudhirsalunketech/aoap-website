@@ -162,6 +162,11 @@ export type VerifyOtpPayload = {
   email: string;
 };
 
+export type VerifyOtpBatchPayload = {
+  emailOtp: string;
+  mobileOtp: string;
+};
+
 export type ResendOtpPayload = {
   type: "EMAIL" | "PHONE";
 };
@@ -173,6 +178,15 @@ export type ResendOtpPayload = {
  */
 export const verifyOtp = async (payload: VerifyOtpPayload) => {
   const response = await axiosAPI.post("/guest/verify/otp", payload);
+  return response;
+};
+
+/**
+ * Batch verify OTP for both mobile and email in a single call.
+ * Requires an auth token (from register or login response).
+ */
+export const verifyOtpBatch = async (payload: VerifyOtpBatchPayload) => {
+  const response = await axiosAPI.post("/guest/verify/otp/batch", payload);
   return response;
 };
 

@@ -15,7 +15,7 @@ import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import {
   signUpGuest,
   signInGuest,
-  verifyOtp,
+  verifyOtpBatch,
   resendOtp,
 } from "@/lib/api/guests";
 import { showToast } from "@/lib/toast";
@@ -87,6 +87,7 @@ export default function SignUpPopup({
   const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
 
   // OTP Verification state
+  const [otpOnlyMode, setOtpOnlyMode] = useState(false);
   const [showOtpVerification, setShowOtpVerification] = useState(false);
   const [registeredEmail, setRegisteredEmail] = useState("");
   const [registeredPhone, setRegisteredPhone] = useState("");
@@ -159,6 +160,7 @@ export default function SignUpPopup({
 
   const resetOtpState = useCallback(() => {
     setShowOtpVerification(false);
+    setOtpOnlyMode(false);
     setMobileOtp(["", "", "", "", "", ""]);
     setEmailOtp(["", "", "", "", "", ""]);
     setMobileTimer(60);
@@ -278,21 +280,27 @@ export default function SignUpPopup({
     setOtpSuccess(false);
 
     try {
-      await verifyOtp({
-        mobile: mobileOtp.join(""),
-        email: emailOtp.join(""),
+      await verifyOtpBatch({
+        emailOtp: emailOtp.join(""),
+        mobileOtp: mobileOtp.join(""),
       });
 
       setOtpSuccess(true);
+      showToast.success("Success!", "OTP verified successfully.");
 
-      // After 3 seconds, close popup and show success popup
+      try {
+        await dispatch(fetchProfileThunk()).unwrap();
+      } catch {
+        // Non-blocking: profile will be re-fetched on next page load
+      }
+
       otpSuccessTimerRef.current = setTimeout(() => {
-        const wasOpen = showOtpVerification;
+        const showSuccess = !otpOnlyMode;
         resetOtpState();
         setOpen(false);
         setActiveView(defaultView);
         resetAllForms();
-        if (wasOpen) {
+        if (showSuccess) {
           setShowSuccessPopup(true);
         }
       }, 3000);
@@ -308,7 +316,7 @@ export default function SignUpPopup({
   };
 
   const handleClose = () => {
-    const wasInOtpStep = showOtpVerification;
+    const wasInOtpStep = showOtpVerification && !otpOnlyMode;
     resetOtpState();
     setOpen(false);
     setActiveView(defaultView);
@@ -326,12 +334,22 @@ export default function SignUpPopup({
         password: data.password,
       });
 
-      // NOTE: Token is NOT stored after registration.
-      // It will only be stored after successful login.
+      // Store token from register response so the batch OTP verify call is authenticated
+      if (response.redirectUrl) {
+        try {
+          const url = new URL(response.redirectUrl);
+          const token = url.searchParams.get("token");
+          if (token) {
+            localStorage.setItem(AUTH_TOKEN_KEY, token);
+            dispatch(setTokenFromCallback(token));
+          }
+        } catch {
+          // redirectUrl might not be a valid URL; ignore
+        }
+      }
 
       showToast.success("Success!", "Account has been created successfully.");
 
-      // Store registered details for OTP step display
       setRegisteredEmail(data.email);
       setRegisteredPhone(`${countryCode}${data.phoneNumber}`);
       setShowOtpVerification(true);
@@ -377,9 +395,20 @@ export default function SignUpPopup({
         }
       }
 
-      // Fetch and store normalized profile in Redux (also stores guestId in localStorage)
+      // Fetch profile and check OTP verification status
       try {
-        await dispatch(fetchProfileThunk()).unwrap();
+        const profile = await dispatch(fetchProfileThunk()).unwrap();
+
+        if (!profile.isEmailVerified || !profile.isMobileVerified) {
+          setRegisteredEmail(profile.email);
+          setRegisteredPhone(profile.mobile || "");
+          setShowOtpVerification(true);
+          setOtpOnlyMode(true);
+          setMobileTimer(60);
+          setEmailTimer(60);
+          setActiveView("register");
+          return;
+        }
       } catch {
         // Non-blocking: profile will be fetched via AuthBootstrap on next page load
       }

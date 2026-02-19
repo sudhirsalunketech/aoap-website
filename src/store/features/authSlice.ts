@@ -14,6 +14,8 @@ export type GuestProfile = {
   profilePicUrl: string | null;
   gender: string | null;
   dob: string | null;
+  isEmailVerified: boolean;
+  isMobileVerified: boolean;
 };
 
 type AuthState = {
@@ -61,6 +63,8 @@ function normalizeProfile(apiData: any): GuestProfile {
     profilePicUrl: apiData?.profilePicUrl ?? null,
     gender: apiData?.gender ?? null,
     dob: apiData?.dob ?? null,
+    isEmailVerified: guest.isEmailVerified ?? false,
+    isMobileVerified: guest.isMobileVerified ?? false,
   };
 }
 
@@ -153,3 +157,8 @@ export const selectIsAuthed = (state: { auth: AuthState }) =>
 export const selectAuthLoading = (state: { auth: AuthState }) =>
   state.auth.loading;
 export const selectAuthError = (state: { auth: AuthState }) => state.auth.error;
+export const selectIsOtpFullyVerified = (state: { auth: AuthState }) => {
+  const profile = state.auth.profile;
+  if (!profile) return true;
+  return profile.isEmailVerified && profile.isMobileVerified;
+};
