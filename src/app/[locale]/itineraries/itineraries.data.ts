@@ -11,6 +11,7 @@ export interface ItineraryDay {
   times: string[];
   descriptions: ItineraryDescription[];
   images: string[];
+  checkoutNote?: string;
 }
 
 export interface Itinerary {
@@ -81,7 +82,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "3",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: [
             "8:00 \u2013 11:00 AM",
             "11:00 AM",
@@ -216,7 +219,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "5",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
@@ -393,7 +398,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "7",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
@@ -470,7 +477,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "3",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: [
             "8:00 \u2013 11:00 AM",
             "11:00 AM",
@@ -605,7 +614,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "5",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
@@ -785,7 +796,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "7",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
@@ -863,7 +876,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "3",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: [
             "8:00 \u2013 11:00 AM",
             "11:00 AM",
@@ -998,7 +1013,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "5",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "5:00 \u2013 9:00 PM"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
@@ -1177,7 +1194,9 @@ export const ITINERARY_DATA: Record<
         },
         {
           num: "7",
-          header: "CHECKOUT DAY (Checkout is at 11:00 AM)",
+          header: "CHECKOUT DAY",
+          checkoutNote:
+            "Checkout is at 11:00 AM. Guests are welcome to remain on property and enjoy activities for the rest of the day.",
           times: ["8:00 \u2013 11:00 AM", "Time Varies", "Rest of Day"],
           descriptions: [
             { text: "Breakfast & Grab Lunch" },
