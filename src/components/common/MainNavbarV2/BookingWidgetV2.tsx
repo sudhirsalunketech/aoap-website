@@ -19,7 +19,6 @@ import BookingCalendar from "@/components/ui/BookingCalendar";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import {
-  resetBooking,
   selectAdults,
   selectChildren,
   selectDateRange,
@@ -80,7 +79,9 @@ export default function BookingWidgetV2({
     hasSyncedRef.current = true;
 
     if (!hasUrlParams) {
-      dispatch(resetBooking());
+      dispatch(setAdults(0));
+      dispatch(setChildren(0));
+      dispatch(setPets(0));
       return;
     }
 
