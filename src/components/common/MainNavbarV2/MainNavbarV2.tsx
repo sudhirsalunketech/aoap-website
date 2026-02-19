@@ -122,7 +122,7 @@ const UserMenu: React.FC<{
       </PopoverTrigger>
       <PopoverContent
         className="w-52 p-2 rounded-xl"
-        align="end"
+        align="center"
         sideOffset={12}
       >
         <button
