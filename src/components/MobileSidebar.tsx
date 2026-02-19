@@ -498,7 +498,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           className={`px-4 py-4 flex items-center justify-around ${styles.footer}`}
         >
           {/* FAQs */}
-          <a href="#" className={styles.footerItem}>
+          <Link href="/faqs" className={styles.footerItem}>
             <span className={styles.footerIconBox} aria-hidden="true">
               <span
                 className={`material-symbols-outlined ${styles.footerMaterialIcon}`}
@@ -507,10 +507,10 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               </span>
             </span>
             <span className={styles.footerLinkText}>FAQS</span>
-          </a>
+          </Link>
 
           {/* MAPS */}
-          <a href="#" className={styles.footerItem}>
+          <Link href="/map" className={styles.footerItem}>
             <span className={styles.footerIconBox} aria-hidden="true">
               <MapsIcon
                 width={24}
@@ -519,10 +519,10 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               />
             </span>
             <span className={styles.footerLinkText}>MAPS</span>
-          </a>
+          </Link>
 
           {/* CONTACT */}
-          <a href="#" className={styles.footerItem}>
+          <Link href="/contact-us" className={styles.footerItem}>
             <span className={styles.footerIconBox} aria-hidden="true">
               <span
                 className={`material-symbols-outlined ${styles.footerMaterialIcon}`}
@@ -531,10 +531,10 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               </span>
             </span>
             <span className={styles.footerLinkText}>CONTACT</span>
-          </a>
+          </Link>
 
           {/* EVENTS */}
-          <a href="#" className={styles.footerItem}>
+          {/* <Link href="/faqs" className={styles.footerItem}>
             <span className={styles.footerIconBox} aria-hidden="true">
               <CalendarIcon
                 width={24}
@@ -543,10 +543,15 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               />
             </span>
             <span className={styles.footerLinkText}>EVENTS</span>
-          </a>
+          </Link> */}
 
           {/* WAIVER */}
-          <a href="#" className={styles.footerItem}>
+          <Link
+            href="https://waiver.smartwaiver.com/w/qoje9cocba28nabtjzgt6e/web"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.footerItem}
+          >
             <span className={styles.footerIconBox} aria-hidden="true">
               <WaiverIcon
                 width={24}
@@ -555,7 +560,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
               />
             </span>
             <span className={styles.footerLinkText}>WAIVER</span>
-          </a>
+          </Link>
         </footer>
       </aside>
     </>

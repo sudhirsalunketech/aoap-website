@@ -347,6 +347,14 @@
   justify-content: center;
   gap: 10px;
   min-width: 56px;
+  cursor: pointer;
+  border-radius: 0.125rem; // equivalent to Tailwind rounded-sm
+  transition: background-color 0.2s ease-in-out;
+  padding: 2px;
+
+  &:hover {
+    background-color: #694b3a; // match Sidebar nav hover color
+  }
 }
 
 .footerIconBox {
