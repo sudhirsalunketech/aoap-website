@@ -2,11 +2,7 @@
 
 import Image from "next/image";
 import React from "react";
-import {
-  ADULTS_MAX_COUNT,
-  CHILDREN_MAX_COUNT,
-  PETS_MAX_COUNT,
-} from "@/constants/configKeys";
+import { useBookingLimits } from "@/hooks/useBookingLimits";
 import styles from "./MobileBookingGuestSection.module.scss";
 
 export type MobileBookingGuestSectionProps = {
@@ -39,6 +35,8 @@ export default function MobileBookingGuestSection({
   onChildrenChange,
   onPetsChange,
 }: MobileBookingGuestSectionProps) {
+  const { maxGuests, maxChildren, maxPets } = useBookingLimits();
+
   const handleDecrement = (
     current: number,
     onChange: (count: number) => void
@@ -133,8 +131,7 @@ export default function MobileBookingGuestSection({
           count={adults}
           onDecrement={() => handleDecrement(adults, onAdultsChange)}
           onIncrement={() => {
-            if (adults < ADULTS_MAX_COUNT)
-              handleIncrement(adults, onAdultsChange);
+            if (adults < maxGuests) handleIncrement(adults, onAdultsChange);
           }}
         />
         <GuestCounter
@@ -142,7 +139,7 @@ export default function MobileBookingGuestSection({
           count={childrenCount}
           onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
           onIncrement={() => {
-            if (childrenCount < CHILDREN_MAX_COUNT)
+            if (childrenCount < maxChildren)
               handleIncrement(childrenCount, onChildrenChange);
           }}
         />
@@ -151,7 +148,7 @@ export default function MobileBookingGuestSection({
           count={pets}
           onDecrement={() => handleDecrement(pets, onPetsChange)}
           onIncrement={() => {
-            if (pets < PETS_MAX_COUNT) handleIncrement(pets, onPetsChange);
+            if (pets < maxPets) handleIncrement(pets, onPetsChange);
           }}
         />
       </div>

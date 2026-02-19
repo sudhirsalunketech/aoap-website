@@ -1,7 +1,13 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { ConfigState, NormalizedConfig } from "@/types/config";
 import type { ConfigKeyValue } from "@/constants/configKeys";
-import { DEFAULT_CONFIG_VALUES } from "@/constants/configKeys";
+import {
+  CONFIG_KEYS,
+  DEFAULT_CONFIG_VALUES,
+  ADULTS_MAX_COUNT,
+  CHILDREN_MAX_COUNT,
+  PETS_MAX_COUNT,
+} from "@/constants/configKeys";
 
 /** ---------------- Initial State ---------------- */
 
@@ -27,11 +33,12 @@ const configSlice = createSlice({
     },
 
     /**
-     * Hydrate config from server-side fetch
-     * This is called once on app initialization
+     * Hydrate config from server-side fetch.
+     * Merges DEFAULT_CONFIG_VALUES for any keys missing from the API response
+     * so consumers can read from the store without fallback logic.
      */
     hydrateConfig(state, action: PayloadAction<NormalizedConfig>) {
-      state.config = action.payload;
+      state.config = { ...DEFAULT_CONFIG_VALUES, ...action.payload };
       state.isLoaded = true;
       state.isLoading = false;
       state.error = null;
@@ -155,6 +162,19 @@ export const selectConfigFlag = (
 ): boolean => {
   const value = selectConfigValue(state, key);
   return Boolean(value);
+};
+
+/**
+ * Select booking guest/pet limits as numbers.
+ * Always returns valid numbers — API values override the static fallbacks.
+ */
+export const selectBookingLimits = (state: { config: ConfigState }) => {
+  const cfg = state.config.config;
+  return {
+    maxGuests: Number(cfg[CONFIG_KEYS.MAX_GUESTS]) || ADULTS_MAX_COUNT,
+    maxChildren: Number(cfg[CONFIG_KEYS.MAX_CHILDREN]) || CHILDREN_MAX_COUNT,
+    maxPets: Number(cfg[CONFIG_KEYS.MAX_PETS]) || PETS_MAX_COUNT,
+  };
 };
 
 export default configSlice.reducer;

@@ -6,11 +6,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  ADULTS_MAX_COUNT,
-  CHILDREN_MAX_COUNT,
-  PETS_MAX_COUNT,
-} from "@/constants/configKeys";
+import { useBookingLimits } from "@/hooks/useBookingLimits";
 
 type GuestSelectorProps = {
   adults: number;
@@ -31,6 +27,8 @@ export default function GuestSelector({
   onPetsChange,
   children,
 }: GuestSelectorProps) {
+  const { maxGuests, maxChildren, maxPets } = useBookingLimits();
+
   const handleDecrement = (
     current: number,
     onChange: (count: number) => void
@@ -104,8 +102,7 @@ export default function GuestSelector({
             count={adults}
             onDecrement={() => handleDecrement(adults, onAdultsChange)}
             onIncrement={() => {
-              if (adults < ADULTS_MAX_COUNT)
-                handleIncrement(adults, onAdultsChange);
+              if (adults < maxGuests) handleIncrement(adults, onAdultsChange);
             }}
           />
           <GuestCounter
@@ -113,7 +110,7 @@ export default function GuestSelector({
             count={childrenCount}
             onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
             onIncrement={() => {
-              if (childrenCount < CHILDREN_MAX_COUNT)
+              if (childrenCount < maxChildren)
                 handleIncrement(childrenCount, onChildrenChange);
             }}
           />
@@ -122,7 +119,7 @@ export default function GuestSelector({
             count={pets}
             onDecrement={() => handleDecrement(pets, onPetsChange)}
             onIncrement={() => {
-              if (pets < PETS_MAX_COUNT) handleIncrement(pets, onPetsChange);
+              if (pets < maxPets) handleIncrement(pets, onPetsChange);
             }}
           />
         </div>
