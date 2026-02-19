@@ -22,6 +22,11 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 import AnnouncementBarV2 from "./AnnouncementBarV2";
 import BookingWidgetV2 from "./BookingWidgetV2";
@@ -90,6 +95,71 @@ type MainNavbarV2Props = {
   showSecureBadge?: boolean;
   /** Additional CSS classes */
   className?: string;
+};
+
+const UserMenu: React.FC<{
+  firstName?: string | null;
+  triggerClassName: string;
+  onNavigateAccount: () => void;
+  onLogout: () => void;
+}> = ({ firstName, triggerClassName, onNavigateAccount, onLogout }) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button className={triggerClassName}>
+          <span
+            className="material-symbols-outlined"
+            style={{ fontSize: "20px" }}
+          >
+            person
+          </span>
+          <span className={styles.loginText}>
+            {firstName ? `Hi, ${firstName}` : "My Account"}
+          </span>
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        className="w-52 p-2 rounded-xl"
+        align="end"
+        sideOffset={12}
+      >
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(false);
+            onNavigateAccount();
+          }}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#1F1F1F] transition-colors hover:bg-[#F5F5F5]"
+        >
+          <span
+            className="material-symbols-outlined"
+            style={{ fontSize: "18px", color: "#666" }}
+          >
+            person
+          </span>
+          My Account
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(false);
+            onLogout();
+          }}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#1F1F1F] transition-colors hover:bg-[#F5F5F5]"
+        >
+          <span
+            className="material-symbols-outlined"
+            style={{ fontSize: "18px", color: "#666" }}
+          >
+            logout
+          </span>
+          Logout
+        </button>
+      </PopoverContent>
+    </Popover>
+  );
 };
 
 /**
@@ -593,22 +663,14 @@ export default function MainNavbarV2({
                 </SignUpPopup>
               )}
               {!hideAuth && showLoginButton && isAuthed && (
-                <button
-                  onClick={() => setShowLogoutConfirm(true)}
-                  className={`flex items-center gap-2 ${
+                <UserMenu
+                  firstName={profile?.firstName}
+                  triggerClassName={`flex items-center gap-2 ${
                     isDropdownActive ? "text-[#1F1F1F]" : "text-white"
                   } ${styles.loginButton}`}
-                >
-                  <span
-                    className="material-symbols-outlined"
-                    style={{ fontSize: "20px" }}
-                  >
-                    logout
-                  </span>
-                  <span className={styles.loginText}>
-                    {profile?.firstName ? `Hi, ${profile.firstName}` : "LOGOUT"}
-                  </span>
-                </button>
+                  onNavigateAccount={() => router.push("/account")}
+                  onLogout={() => setShowLogoutConfirm(true)}
+                />
               )}
 
               {!hideCta && (
@@ -784,20 +846,12 @@ export default function MainNavbarV2({
                 </SignUpPopup>
               )}
               {!hideAuth && showLoginButton && isAuthed && (
-                <button
-                  onClick={() => setShowLogoutConfirm(true)}
-                  className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
-                >
-                  <span
-                    className="material-symbols-outlined"
-                    style={{ fontSize: "20px" }}
-                  >
-                    logout
-                  </span>
-                  <span className={styles.loginText}>
-                    {profile?.firstName ? `Hi, ${profile.firstName}` : "LOGOUT"}
-                  </span>
-                </button>
+                <UserMenu
+                  firstName={profile?.firstName}
+                  triggerClassName={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
+                  onNavigateAccount={() => router.push("/account")}
+                  onLogout={() => setShowLogoutConfirm(true)}
+                />
               )}
 
               {showSecureBadge && stickyShowsNavLinks && (
