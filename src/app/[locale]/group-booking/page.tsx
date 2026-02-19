@@ -132,7 +132,9 @@ const GroupBooking = () => {
               >
                 Take your team beyond the boardroom. AOAP offers a one-of-a-kind
                 corporate event experience where outdoor adventure meets
-                resort-level comfort.
+                resort-level comfort — with all-inclusive dining, premium
+                amenities, and experiences built to energize, connect, and
+                inspire.
               </p>
             </div>
             <div>
@@ -159,7 +161,10 @@ const GroupBooking = () => {
               Why AOAP for Corporate Events?
             </h2>
             <p className="text-sm md:text-base opacity-90 max-w-lg mx-auto">
-              Planning made effortless for leadership retreats or team-building.
+              Whether you’re hosting a leadership retreat, team-building day, or
+              client experience, AOAP makes planning effortless — with immersive
+              activities, elevated hospitality, and a setting that feels like a
+              true escape.{" "}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mt-16 justify-items-center">
