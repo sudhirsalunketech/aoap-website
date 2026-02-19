@@ -284,8 +284,8 @@ export default function AOAPHero() {
                   Unparalleled Outdoor Experiences
                 </h4>
                 <p className="mt-2 text-sm text-white/90 max-w-[210px]">
-                  From RC tracks to ATV trails, enjoy unmatched adrenaline
-                  rides.
+                  From our RC Car Track to ATV trails, we offer the best
+                  adventure-packed activities.
                 </p>
               </div>
 
@@ -300,7 +300,8 @@ export default function AOAPHero() {
                   Luxury Meets Nature
                 </h4>
                 <p className="mt-2 text-sm text-white/90 max-w-[210px]">
-                  Premium pools, cozy cabins, and scenic lake-side camping.
+                  Resort-style pools, cozy cabins, and scenic camping
+                  spots.{" "}
                 </p>
               </div>
 
@@ -315,7 +316,8 @@ export default function AOAPHero() {
                   A Community of Adventurers
                 </h4>
                 <p className="mt-2 text-sm text-white/90 max-w-[210px]">
-                  Connect with people who share your passion for exploration.
+                  Whether solo, with friends, or with family, you’ll always feel
+                  welcome.{" "}
                 </p>
               </div>
 
@@ -330,8 +332,7 @@ export default function AOAPHero() {
                   Something for Everyone
                 </h4>
                 <p className="mt-2 text-sm text-white/90 max-w-[210px]">
-                  Adventure, relaxation, family fun, and celebration &ndash; all
-                  in one.
+                  Relaxation, excitement, and memories waiting to be made.
                 </p>
               </div>
 
@@ -346,7 +347,8 @@ export default function AOAPHero() {
                   5-Star Customer Service
                 </h4>
                 <p className="mt-2 text-sm text-white/90 max-w-[210px]">
-                  Hospitality trusted by thousands worldwide.
+                  5-star Google rating backed by hundreds of happy customers
+                  across USA and abroad.{" "}
                 </p>
               </div>
             </div>
