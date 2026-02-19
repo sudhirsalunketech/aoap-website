@@ -73,12 +73,25 @@ export default function WhatsIncludedSection({
           aria-label="Close"
         >
           <svg
-            viewBox="0 0 24 24"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path d="M18 6L6 18" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M6 6L18 18" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="14" cy="14" r="13" fill="#F1F1F1" />
+            <path
+              d="M18 10L10 18"
+              stroke="#494745"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M10 10L18 18"
+              stroke="#494745"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
           </svg>
         </button>
       )}

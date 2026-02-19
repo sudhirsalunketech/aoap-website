@@ -217,33 +217,29 @@ export default function BookNowPopup({
         {/* Close Button - Top Right */}
         <button
           onClick={() => setOpen(false)}
-          className="absolute right-4 top-4 z-50 p-2 hover:opacity-70 transition-opacity"
+          className="absolute right-1 top-4 z-50 p-2 hover:opacity-70 transition-opacity"
           aria-label="Close booking"
         >
           <svg
-            xmlns="http://www.w3.org/2000/svg"
             width="28"
             height="28"
             viewBox="0 0 28 28"
             fill="none"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            <mask
-              id="mask0_5702_111534"
-              style={{ maskType: "alpha" }}
-              maskUnits="userSpaceOnUse"
-              x="0"
-              y="0"
-              width="28"
-              height="28"
-            >
-              <rect width="28" height="28" fill="#D9D9D9" />
-            </mask>
-            <g mask="url(#mask0_5702_111534)">
-              <path
-                d="M8.39994 20.6536L7.34619 19.5998L12.9462 13.9998L7.34619 8.39982L8.39994 7.34607L13.9999 12.9461L19.5999 7.34607L20.6537 8.39982L15.0537 13.9998L20.6537 19.5998L19.5999 20.6536L13.9999 15.0536L8.39994 20.6536Z"
-                fill="#5D5D5D"
-              />
-            </g>
+            <circle cx="14" cy="14" r="13" fill="#F1F1F1" />
+            <path
+              d="M18 10L10 18"
+              stroke="#494745"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M10 10L18 18"
+              stroke="#494745"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
           </svg>
         </button>
         <div className="">
@@ -430,7 +426,7 @@ export default function BookNowPopup({
         </div>
 
         {/* Footer Buttons */}
-        <div className="px-5 pb-8 pt-4 flex justify-between gap-3 border-t shadow-md">
+        <div className="px-5 pb-4 pt-4 flex justify-between gap-3 border-t shadow-md">
           <button
             type="button"
             onClick={handleCancel}

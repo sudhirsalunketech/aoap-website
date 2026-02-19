@@ -184,18 +184,24 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
           aria-label="Close filters"
         >
           <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
+            <circle cx="14" cy="14" r="13" fill="#F1F1F1" />
             <path
-              d="M18 6L6 18M6 6L18 18"
-              stroke="#000"
-              strokeWidth="2"
+              d="M18 10L10 18"
+              stroke="#494745"
+              strokeWidth="1.2"
               strokeLinecap="round"
-              strokeLinejoin="round"
+            />
+            <path
+              d="M10 10L18 18"
+              stroke="#494745"
+              strokeWidth="1.2"
+              strokeLinecap="round"
             />
           </svg>
         </button>
@@ -482,7 +488,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
 
         <hr className="popup-hr" />
         {/* Footer Buttons */}
-        <div className="px-5 pb-8 pt-3 flex justify-between gap-3 shadow-md">
+        <div className="px-5 pb-4 pt-3 flex justify-between gap-3 shadow-md">
           <button
             type="button"
             onClick={handleClearAll}

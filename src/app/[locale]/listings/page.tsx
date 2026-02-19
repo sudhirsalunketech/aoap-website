@@ -300,17 +300,6 @@ function ListingsPageContent() {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <div className="bg-white shadow-sm">
-        {/* <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={{
-            text: "Book My Experience",
-            bgColor: "#F5A039",
-          }}
-          onOpenMobileMenu={() => {}}
-          showBookingWidget={!isMobile}
-          showFiltersButton={!isMobile}
-          isScrolledPastGearhead={true}
-        /> */}
         <MainNavbarV2
           stickyShowsNavLinks={false}
           stickyByDefault={true}

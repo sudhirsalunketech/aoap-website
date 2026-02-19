@@ -912,22 +912,29 @@ function FormInput<T extends FieldValues>({
                   e.preventDefault();
                 }
               }}
-              onChange={
-                type === "number" && maxLength
-                  ? (e) => {
-                      const val = e.target.value.slice(0, maxLength);
-                      field.onChange(val);
-                    }
-                  : casing
-                    ? (e) => {
-                        let val = e.target.value;
-                        if (casing === "titlecase") val = toTitleCase(val);
-                        else if (casing === "lowercase")
-                          val = val.toLowerCase();
-                        field.onChange(val);
-                      }
-                    : field.onChange
-              }
+              onChange={(e) => {
+                let val = e.target.value;
+
+                if (allowPattern) {
+                  const charClass = allowPattern.source.slice(1, -1);
+                  const disallowed = new RegExp(`[^${charClass}]`, "g");
+                  const cleaned = val.replace(disallowed, "");
+                  if (cleaned !== val) {
+                    showHint();
+                    if (cleaned === String(field.value ?? "")) return;
+                    val = cleaned;
+                  }
+                }
+
+                if (type === "number" && maxLength) {
+                  val = val.slice(0, maxLength);
+                }
+
+                if (casing === "titlecase") val = toTitleCase(val);
+                else if (casing === "lowercase") val = val.toLowerCase();
+
+                field.onChange(val);
+              }}
               onPaste={
                 allowPattern
                   ? (e) => {
