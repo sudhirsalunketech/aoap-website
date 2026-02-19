@@ -631,6 +631,13 @@
   font-size: 0.875rem;
 }
 
+.checkoutNote {
+  font-size: 0.75rem !important;
+  color: var(--brand-black) !important;
+  font-weight: normal !important;
+  margin-top: 2px;
+}
+
 .chevron {
   transition: transform 0.3s ease;
   &.rotated {
@@ -838,6 +845,12 @@
   font-weight: 600;
   color: $black;
   font-size: 0.875rem;
+}
+
+.checkoutNote {
+  font-size: 0.75rem !important;
+  color: var(--brand-black) !important;
+  font-weight: normal !important;
 }
 
 .chevron {

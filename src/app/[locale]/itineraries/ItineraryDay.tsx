@@ -13,6 +13,7 @@ interface DayData {
   times: string[];
   descriptions: Description[];
   images: string[];
+  checkoutNote?: string;
 }
 
 interface ItineraryDayProps {
@@ -42,6 +43,38 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
     if (isMobile) setIsOpen(!isOpen);
   };
 
+  // Parse header to separate checkout time with text-lg styling
+  const renderHeader = (header: string) => {
+    // Use checkoutNote field if available, otherwise parse from header
+    const checkoutText = day.checkoutNote;
+    const isCheckoutDay =
+      header === "CHECKOUT DAY" || header.match(/^CHECKOUT DAY/);
+
+    if (isCheckoutDay && checkoutText) {
+      return (
+        <div className="flex flex-col">
+          <span>{header}</span>
+          <span className={styles.checkoutNote}>({checkoutText})</span>
+        </div>
+      );
+    }
+
+    // Fallback: parse from header for backward compatibility
+    const checkoutMatch = header.match(/^(CHECKOUT DAY)\s*\((.+)\)$/);
+    if (checkoutMatch) {
+      const [, mainText, checkoutTextFromHeader] = checkoutMatch;
+      return (
+        <div className="flex flex-col">
+          <span>{mainText}</span>
+          <span className={styles.checkoutNote}>
+            ({checkoutTextFromHeader})
+          </span>
+        </div>
+      );
+    }
+    return header;
+  };
+
   return (
     <div className={styles.itineraryContainer}>
       {/* 1. MOBILE ONLY ACCORDION HEADER */}
@@ -52,7 +85,7 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
             {day.num}
           </div>
           <div className={styles.mobileTitleBox}>
-            {day.header}
+            <div style={{ flex: 1 }}>{renderHeader(day.header)}</div>
             <span
               className={`material-symbols-outlined ${styles.chevron} ${isOpen ? styles.rotated : ""}`}
             >
@@ -73,7 +106,9 @@ const ItineraryDay = ({ day, isMobile }: ItineraryDayProps) => {
           )}
 
           <div className={styles.itineraryDetails}>
-            {!isMobile && <div className={styles.headerTxt}>{day.header}</div>}
+            {!isMobile && (
+              <div className={styles.headerTxt}>{renderHeader(day.header)}</div>
+            )}
 
             <div className={styles.dayDetailsWrapper}>
               <div className={styles.detailsText}>
