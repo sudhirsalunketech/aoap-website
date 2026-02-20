@@ -156,19 +156,19 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           </Link>
 
           {/* Right actions - phone + user */}
-          <div className={styles.headerActions}>
-            <button type="button" aria-label="Call" className="p-0">
+          {/* <div className={styles.headerActions}> */}
+          {/* <button type="button" aria-label="Call" className="p-0">
               <span className={`material-symbols-outlined ${styles.phoneIcon}`}>
                 phone_in_talk
               </span>
-            </button>
+            </button> */}
 
-            {/* <button type="button" aria-label="Account" className="p-0">
+          {/* <button type="button" aria-label="Account" className="p-0">
               <span className={styles.userCircle}>
                 <UserAvatarSmallIcon className={styles.userIcon} />
               </span>
             </button> */}
-          </div>
+          {/* </div> */}
 
           {/* Close Button */}
           <button
@@ -463,12 +463,12 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
             <Link href="/map" className={styles.quickLink}>
               Maps and Directions
             </Link>
-            <Link href="/contact-us" className={styles.quickLink}>
+            {/* <Link href="/contact-us" className={styles.quickLink}>
               Report a Concern
             </Link>
             <Link href="/rules-and-policies" className={styles.quickLink}>
               Reservation Policies
-            </Link>
+            </Link> */}
           </div>
         </div>
 
