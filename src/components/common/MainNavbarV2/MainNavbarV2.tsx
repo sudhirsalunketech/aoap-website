@@ -815,15 +815,17 @@ export default function MainNavbarV2({
                 </div>
                 {/* Filters button - right next to the booking widget */}
                 {showFiltersButton && (
-                  <FiltersPopup>
-                    <button
-                      type="button"
-                      className="filter-button w-fit shrink-0"
-                    >
-                      <FilterIcon />
-                      <span className="filter-text">Filters</span>
-                    </button>
-                  </FiltersPopup>
+                  <Suspense>
+                    <FiltersPopup>
+                      <button
+                        type="button"
+                        className="filter-button w-fit shrink-0"
+                      >
+                        <FilterIcon />
+                        <span className="filter-text">Filters</span>
+                      </button>
+                    </FiltersPopup>
+                  </Suspense>
                 )}
               </div>
             )}

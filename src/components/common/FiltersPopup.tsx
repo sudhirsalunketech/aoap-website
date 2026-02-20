@@ -7,8 +7,10 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useMobile } from "@/hooks/useMobile";
+import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Range, getTrackBackground } from "react-range";
@@ -21,34 +23,62 @@ type FiltersPopupProps = {
 };
 
 export type FilterState = {
-  stayTypes: string[];
+  productCodes: string[];
   priceRange: [number, number];
   bedrooms: number | null;
   beds: number | null;
   bathrooms: number | null;
-  amenities: string[];
+  amenityIds: number[];
 };
 
+// TODO: Verify productCode values with backend
 const STAY_TYPES = [
-  "Duplex Cabins",
-  "Dry Cabins",
-  "Lakehouse Cabin",
-  "Family Cabins",
-  "Trackside Cabins",
-  "Luxury One Bedroom",
+  { label: "Duplex Cabins", productCode: "CABINS_DUP_FEN" },
+  { label: "Dry Cabins", productCode: "CABINS_DRY" },
+  { label: "Lakehouse Cabin", productCode: "CABINS_LAKEHOUSE" },
+  { label: "Family Cabins", productCode: "CABINS_FAMILY" },
+  { label: "Trackside Cabins", productCode: "CABINS_TRACKSIDE" },
+  { label: "Luxury One Bedroom", productCode: "CABINS_LUXURY_1BR" },
 ];
 
+// TODO: Verify amenityId values with backend
 const AMENITIES = [
   {
     id: "air-conditioning",
+    amenityId: 5,
     label: "Air Conditioning",
     icon: "/icons/air-conditioning.svg",
   },
-  { id: "electricity", label: "Electricity", icon: "/icons/power-cable.svg" },
-  { id: "heat", label: "Heat", icon: "/icons/thermometer.svg" },
-  { id: "wifi", label: "WiFi", icon: "/icons/wifi-rounded-border.svg" },
-  { id: "ceiling-fan", label: "Ceiling Fan", icon: "/icons/fan.svg" },
-  { id: "king-size-bed", label: "King Size Bed", icon: "/icons/bed.svg" },
+  {
+    id: "electricity",
+    amenityId: 6,
+    label: "Electricity",
+    icon: "/icons/power-cable.svg",
+  },
+  {
+    id: "heat",
+    amenityId: 7,
+    label: "Heat",
+    icon: "/icons/thermometer.svg",
+  },
+  {
+    id: "wifi",
+    amenityId: 8,
+    label: "WiFi",
+    icon: "/icons/wifi-rounded-border.svg",
+  },
+  {
+    id: "ceiling-fan",
+    amenityId: 9,
+    label: "Ceiling Fan",
+    icon: "/icons/fan.svg",
+  },
+  {
+    id: "king-size-bed",
+    amenityId: 10,
+    label: "King Size Bed",
+    icon: "/icons/bed.svg",
+  },
 ];
 
 const CABIN_VIEWS = [
@@ -63,13 +93,44 @@ const STEP = 100;
 
 export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
   const isMobile = useMobile();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
-  const [stayTypes, setStayTypes] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState<[number, number]>([1000, 10000]);
-  const [bedrooms, setBedrooms] = useState<number | null>(null);
-  const [beds, setBeds] = useState<number | null>(null);
-  const [bathrooms, setBathrooms] = useState<number | null>(null);
-  const [amenities, setAmenities] = useState<string[]>([]);
+
+  // Initialize state from URL search params
+  const urlProductCodes = searchParams.getAll("productCodes");
+  const urlAmenityIds = searchParams
+    .getAll("amenityIds")
+    .map(Number)
+    .filter(Boolean);
+  const urlMinPrice = searchParams.get("minPrice");
+  const urlMaxPrice = searchParams.get("maxPrice");
+  const urlBedrooms = searchParams.get("noOfBedrooms");
+  const urlBeds = searchParams.get("noOfBeds");
+  const urlBathrooms = searchParams.get("noOfBathrooms");
+
+  const [stayTypes, setStayTypes] = useState<string[]>(urlProductCodes);
+  const [priceRange, setPriceRange] = useState<[number, number]>([
+    urlMinPrice ? parseInt(urlMinPrice, 10) : MIN_PRICE,
+    urlMaxPrice ? parseInt(urlMaxPrice, 10) : MAX_PRICE,
+  ]);
+  const [bedrooms, setBedrooms] = useState<number | null>(
+    urlBedrooms ? parseInt(urlBedrooms, 10) : null
+  );
+  const [beds, setBeds] = useState<number | null>(
+    urlBeds ? parseInt(urlBeds, 10) : null
+  );
+  const [bathrooms, setBathrooms] = useState<number | null>(
+    urlBathrooms ? parseInt(urlBathrooms, 10) : null
+  );
+  const [amenities, setAmenities] = useState<string[]>(
+    urlAmenityIds
+      .map((id) => {
+        const match = AMENITIES.find((a) => a.amenityId === id);
+        return match?.id ?? "";
+      })
+      .filter(Boolean)
+  );
   const [cabinViews, setCabinViews] = useState<string[]>([]);
   const [isApplyHovered, setIsApplyHovered] = useState(false);
   const [stepFreeAccess, setStepFreeAccess] = useState(false);
@@ -86,9 +147,11 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
     }
   }, [isMobile, open]);
 
-  const handleStayTypeToggle = (type: string) => {
+  const handleStayTypeToggle = (productCode: string) => {
     setStayTypes((prev) =>
-      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
+      prev.includes(productCode)
+        ? prev.filter((t) => t !== productCode)
+        : [...prev, productCode]
     );
   };
 
@@ -155,21 +218,73 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
     setBeds(null);
     setBathrooms(null);
     setAmenities([]);
+    setCabinViews([]);
     setStepFreeAccess(false);
     setDisabilityParking(false);
     setWideEntrance(false);
+
+    // Remove filter params from URL, keep booking params
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("productCodes");
+    params.delete("amenityIds");
+    params.delete("minPrice");
+    params.delete("maxPrice");
+    params.delete("noOfBedrooms");
+    params.delete("noOfBeds");
+    params.delete("noOfBathrooms");
+    router.push(`/listings?${params.toString()}`, { scroll: false });
+    setOpen(false);
+  };
+
+  const buildFilterUrl = (filters: FilterState): string => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    // Remove existing filter params
+    params.delete("productCodes");
+    params.delete("amenityIds");
+    params.delete("minPrice");
+    params.delete("maxPrice");
+    params.delete("noOfBedrooms");
+    params.delete("noOfBeds");
+    params.delete("noOfBathrooms");
+
+    // Add new filter params (only if they have non-default values)
+    filters.productCodes.forEach((code) => params.append("productCodes", code));
+
+    filters.amenityIds.forEach((id) =>
+      params.append("amenityIds", id.toString())
+    );
+
+    if (filters.priceRange[0] > MIN_PRICE)
+      params.set("minPrice", filters.priceRange[0].toString());
+    if (filters.priceRange[1] < MAX_PRICE)
+      params.set("maxPrice", filters.priceRange[1].toString());
+
+    if (filters.bedrooms != null)
+      params.set("noOfBedrooms", filters.bedrooms.toString());
+    if (filters.beds != null) params.set("noOfBeds", filters.beds.toString());
+    if (filters.bathrooms != null)
+      params.set("noOfBathrooms", filters.bathrooms.toString());
+
+    return `/listings?${params.toString()}`;
   };
 
   const handleApply = () => {
+    const selectedAmenityIds = amenities
+      .map((id) => AMENITIES.find((a) => a.id === id)?.amenityId)
+      .filter((id): id is number => id != null);
+
     const filters: FilterState = {
-      stayTypes,
+      productCodes: stayTypes,
       priceRange,
       bedrooms,
       beds,
       bathrooms,
-      amenities,
+      amenityIds: selectedAmenityIds,
     };
+
     onApply?.(filters);
+    router.push(buildFilterUrl(filters), { scroll: false });
     setOpen(false);
   };
 
@@ -218,12 +333,12 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
               <h3 className="filter-section-title my-4 ">Type of Stay</h3>
               <div className="flex flex-wrap gap-3 mt-2.5">
                 {STAY_TYPES.map((type) => {
-                  const isSelected = stayTypes.includes(type);
+                  const isSelected = stayTypes.includes(type.productCode);
                   return (
                     <button
-                      key={type}
+                      key={type.productCode}
                       type="button"
-                      onClick={() => handleStayTypeToggle(type)}
+                      onClick={() => handleStayTypeToggle(type.productCode)}
                       className={cn(
                         "filter-pill",
                         isSelected
@@ -231,7 +346,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                           : "filter-pill-unselected"
                       )}
                     >
-                      {type}
+                      {type.label}
                     </button>
                   );
                 })}

@@ -6,6 +6,13 @@ export type BulkProductPricingParams = {
   numberOfGuests: number;
   page?: number;
   limit?: number;
+  productCodes?: string[];
+  amenityIds?: number[];
+  minPrice?: number;
+  maxPrice?: number;
+  noOfBedrooms?: number;
+  noOfBeds?: number;
+  noOfBathrooms?: number;
 };
 
 // API Response Types
@@ -125,11 +132,27 @@ export const fetchBulkProductPricing = async (
     limit: (params.limit || 10).toString(),
   });
 
+  if (params.minPrice != null)
+    queryParams.set("minPrice", params.minPrice.toString());
+  if (params.maxPrice != null)
+    queryParams.set("maxPrice", params.maxPrice.toString());
+  if (params.noOfBedrooms != null)
+    queryParams.set("noOfBedrooms", params.noOfBedrooms.toString());
+  if (params.noOfBeds != null)
+    queryParams.set("noOfBeds", params.noOfBeds.toString());
+  if (params.noOfBathrooms != null)
+    queryParams.set("noOfBathrooms", params.noOfBathrooms.toString());
+  params.productCodes?.forEach((code) =>
+    queryParams.append("productCodes", code)
+  );
+  params.amenityIds?.forEach((id) =>
+    queryParams.append("amenityIds", id.toString())
+  );
+
   const response = await axiosAPI.get<BulkProductPricingResponse>(
     `/pricing/bulk-product-pricing?${queryParams.toString()}`
   );
 
-  // Axios interceptor unwraps response.data, so response is already BulkProductPricingResponse
   return response as unknown as BulkProductPricingResponse;
 };
 
