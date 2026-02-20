@@ -9,10 +9,11 @@ import { CheckoutFormValues } from "@/components/checkout/CheckoutForm";
 
 interface InputFieldProps {
   field: FormField;
-  register: UseFormRegister<CheckoutFormValues>; // RHF register function
-  error: FieldErrors<CheckoutFormValues> | undefined; // RHF error object
+  register: UseFormRegister<CheckoutFormValues>;
+  error: FieldErrors<CheckoutFormValues> | undefined;
   allFields?: FormField[];
   currentIndex?: number;
+  readOnly?: boolean;
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -21,6 +22,7 @@ const InputField: React.FC<InputFieldProps> = ({
   error,
   allFields,
   currentIndex,
+  readOnly,
 }) => {
   const isSelect = field.type === "select";
   // RHF field name mapping: Maps the generic ID from config to the specific key in the Zod schema
@@ -64,9 +66,14 @@ const InputField: React.FC<InputFieldProps> = ({
             className={styles.formSelect}
             required={field.required}
             defaultValue=""
-            {...(name && register(name))} // Apply RHF registration
+            {...(name && register(name))}
+            disabled={readOnly}
             style={{
               borderColor: fieldError ? "#f00" : "#d2d8e4",
+              ...(readOnly && {
+                backgroundColor: "#f5f5f5",
+                cursor: "default",
+              }),
             }}
           >
             <option value="" disabled>
@@ -85,9 +92,14 @@ const InputField: React.FC<InputFieldProps> = ({
             placeholder={field.placeholder}
             className={styles.formInput}
             required={field.required}
-            {...(name && register(name))} // Apply RHF registration
+            {...(name && register(name))}
+            readOnly={readOnly}
             style={{
-              borderColor: fieldError ? "#f00" : "#d2d8e4", // Highlight field on error
+              borderColor: fieldError ? "#f00" : "#d2d8e4",
+              ...(readOnly && {
+                backgroundColor: "#f5f5f5",
+                cursor: "default",
+              }),
             }}
           />
         )}

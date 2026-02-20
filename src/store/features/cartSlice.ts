@@ -307,6 +307,8 @@ export const selectCartId = (state: { cart: CartState }) => {
   const cartData = state.cart.cartData;
   return (cartData?.cartId as string) || getFromLocalStorage<string>(CART_ID);
 };
+export const selectCartSessionToken = (state: { cart: CartState }) =>
+  (state.cart.cartData?.sessionToken as string) || null;
 export const selectCartTotalPrice = (state: { cart: CartState }) => {
   const items = selectCartItems(state);
   return items.reduce((sum, item) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { Unit } from "@/lib/api/catalogs";
 import {
   deleteCartItemThunk,
@@ -592,7 +592,22 @@ export default function BookingSummary({
             </button>
 
             {/* Same layout as desktop booking-summary-card */}
-            <p className="booking-summary-card__title">{t("bookingSummary")}</p>
+            <div className="flex items-center justify-between">
+              <p className="booking-summary-card__title">
+                {t("bookingSummary")}
+              </p>
+              {!showActions && (
+                <Link
+                  href="/listings"
+                  className="flex items-center gap-1 text-sm font-medium hover:opacity-80 text-[#c8622a]"
+                >
+                  <span className="material-symbols-outlined text-[16px]">
+                    edit
+                  </span>
+                  Edit
+                </Link>
+              )}
+            </div>
 
             <div className={styles.mobileDrawerContent}>
               {renderBookingSummaryContent(true)}
@@ -686,7 +701,22 @@ export default function BookingSummary({
   // Desktop view: standard card
   return (
     <div className="booking-summary-card">
-      <p className="booking-summary-card__title">{t("bookingSummary")}</p>
+      <div className={!showActions ? "flex items-center justify-around" : ""}>
+        <p className="booking-summary-card__title">{t("bookingSummary")}</p>
+        {!showActions && (
+          <Link
+            href="/listings"
+            className={`booking-summary-card__title flex items-center gap-1 ${styles.editLink}`}
+          >
+            <span
+              className={`material-symbols-outlined ${styles.editLinkIcon}`}
+            >
+              edit
+            </span>
+            Edit
+          </Link>
+        )}
+      </div>
       {renderBookingSummaryContent()}
     </div>
   );

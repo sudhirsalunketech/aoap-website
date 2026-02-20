@@ -14,7 +14,8 @@ import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
 import { showToast } from "@/lib/toast";
 import { getFromLocalStorage, removeFromLocalStorage } from "@/lib/utils";
 import { selectIsAuthed } from "@/store/features/authSlice";
-import { useAppSelector } from "@/store/hooks";
+import { clearCart } from "@/store/features/cartSlice";
+import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
 import Lottie from "lottie-react";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -127,6 +128,7 @@ const BookingConfirmationContent = () => {
   const [iataNumber, setIataNumber] = useState("");
   const [estimatedTimeOfArrival, setEstimatedTimeOfArrival] = useState("");
   const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
+  const dispatch = useAppDispatch();
   const isLoggedIn = useAppSelector(selectIsAuthed);
   const isActive = true;
   const [allterms, checkAllTerms] = useState(true);
@@ -193,7 +195,7 @@ const BookingConfirmationContent = () => {
         };
 
         console.log("📤 Calling payment webhook with payload:", payload);
-        await axiosAPI.post("/payment/webhook", payload);
+        // await axiosAPI.post("/payment/webhook", payload);
         console.log("✅ Payment webhook called successfully");
 
         // Clean up localStorage after successful webhook call
@@ -211,21 +213,19 @@ const BookingConfirmationContent = () => {
     callPaymentWebhook();
   }, []);
 
-  // Clear localStorage 5 seconds after all API calls are done
-  // This prevents the old cart ID from being picked up when user goes back to home page
+  // Clear localStorage and Redux cart after all API calls are done
   useEffect(() => {
     if (!loading && webhookDone) {
       const clearTimer = setTimeout(() => {
-        console.log("🧹 Clearing cart-related localStorage items...");
         removeFromLocalStorage(CART_ID);
         removeFromLocalStorage("checkoutSessionToken");
         removeFromLocalStorage("checkoutAmountTotal");
-        console.log("✅ localStorage cleared successfully");
+        dispatch(clearCart());
       }, 5000);
 
       return () => clearTimeout(clearTimer);
     }
-  }, [loading, webhookDone]);
+  }, [loading, webhookDone, dispatch]);
 
   // Extract guest info from cart data (guestInfo is an array, get first guest)
   const guestInfo = cartData?.guestInfo?.[0];

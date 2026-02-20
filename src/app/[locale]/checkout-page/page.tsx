@@ -3,7 +3,7 @@
 
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import Footer from "@/components/common/checkout-footer/page";
-import React, { Suspense, useEffect } from "react";
+import React, { useEffect, Suspense } from "react";
 import Amenities from "@/components/checkout/Amenities";
 import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
@@ -61,7 +61,9 @@ const CheckoutPageContent: React.FC = () => {
         >
           <section className={`${styles.leftSection}`}>
             <h1 className={styles.sectionTitle}>Checkout</h1>
-            <CheckoutForm />
+            <Suspense>
+              <CheckoutForm />
+            </Suspense>
             {/* Lower Sections - Server Components */}
             <div className={styles.checkoutDetailsWrapper}>
               <ThingsToKnow />

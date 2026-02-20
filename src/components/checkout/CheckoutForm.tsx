@@ -20,7 +20,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, UseFormRegister, FieldErrors } from "react-hook-form";
 import { z } from "zod";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
-import { selectCartId, selectCartTotalPrice } from "@/store/features/cartSlice";
+import {
+  selectCartId,
+  selectCartTotalPrice,
+  selectCartSessionToken,
+} from "@/store/features/cartSlice";
 import {
   setGuestDetails,
   setGuestRequestPayload,
@@ -37,12 +41,9 @@ import {
 import { saveGuestDetails, createCheckoutSession } from "@/lib/api/catalogs";
 import { signInGuest } from "@/lib/api/guests";
 import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
-import {
-  generateSessionToken,
-  getBaseUrl,
-  setToLocalStorage,
-} from "@/lib/utils";
+import { getBaseUrl, setToLocalStorage } from "@/lib/utils";
 import { useLocale } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { showToast } from "@/lib/toast";
 import { Link } from "@/i18n/navigation";
 
@@ -107,17 +108,23 @@ const PhoneField: React.FC<{
   register: UseFormRegister<CheckoutFormValues>;
   errors: FieldErrors<CheckoutFormValues> | undefined;
   countryCodeOptions: string[];
-}> = ({ register, errors, countryCodeOptions }) => {
+  readOnly?: boolean;
+}> = ({ register, errors, countryCodeOptions, readOnly }) => {
+  const readOnlyStyle = readOnly
+    ? { backgroundColor: "#f5f5f5", cursor: "default" as const }
+    : {};
   return (
     <div className={styles.formGroup}>
       <label className={styles.formLabel}>
         Phone Number<span className="text-red-600">*</span>
       </label>
-      <div className={styles.phoneWrapper}>
+      <div className={styles.phoneWrapper} style={readOnlyStyle}>
         <select
           {...register("countryCode")}
           className={styles.countrySelect}
           defaultValue="+1"
+          disabled={readOnly}
+          style={readOnlyStyle}
         >
           <option value="+1">+1</option>
           {countryCodeOptions.map((code) => (
@@ -132,6 +139,8 @@ const PhoneField: React.FC<{
           placeholder="Phone number"
           {...register("phone")}
           className={styles.phoneInput}
+          readOnly={readOnly}
+          style={readOnlyStyle}
         />
       </div>
       {errors?.phone && (
@@ -153,6 +162,7 @@ const PaymentDetails: React.FC<{
   totalPrice: number;
 }> = ({ totalPrice }) => {
   const cartId = useAppSelector(selectCartId);
+  const cartSessionToken = useAppSelector(selectCartSessionToken);
   const locale = useLocale();
   const [paymentOption, setPaymentOption] = useState<
     "full" | "deposit" | "custom"
@@ -174,55 +184,48 @@ const PaymentDetails: React.FC<{
       return;
     }
 
+    if (!cartSessionToken) {
+      console.error("Session token is not available from cart");
+      return;
+    }
+
     if (!agreeToTerms) {
-      // TODO: Show error message that user must agree to terms
       return;
     }
 
     setIsProcessingPayment(true);
 
     try {
-      const sessionToken = generateSessionToken();
       const baseUrl = getBaseUrl();
-      const successUrl = `${baseUrl}/booking-confirmation`;
-      const cancelUrl = baseUrl;
+      const successUrl = `${baseUrl}/${locale}/booking-confirmation`;
+      const cancelUrl = `${baseUrl}/${locale}/checkout-page?payment=failed`;
 
       const payload = {
         cartId,
-        sessionToken,
+        sessionToken: cartSessionToken,
         successUrl,
         cancelUrl,
       };
 
-      // Store sessionToken and totalPrice in localStorage for webhook call on confirmation page
-      setToLocalStorage("checkoutSessionToken", sessionToken);
+      setToLocalStorage("checkoutSessionToken", cartSessionToken);
       setToLocalStorage("checkoutAmountTotal", totalPrice);
 
       const response = await createCheckoutSession(payload);
-      console.log("✅ Checkout session created successfully:", response);
-      console.log("🔍 Response type:", typeof response);
-      console.log("🔍 Response keys:", Object.keys(response || {}));
-      console.log("🔍 Response checkoutUrl:", response?.checkoutUrl);
-      console.log(
-        "🔍 Response.checkoutUrl exists?",
-        "checkoutUrl" in (response || {})
-      );
 
-      // Redirect to checkout URL from the response
       if (response?.checkoutUrl) {
-        console.log("🔄 Redirecting to:", response.checkoutUrl);
-        // Use replace instead of href to avoid back button issues
-        // Don't set state after redirect as it won't execute
         window.location.replace(response.checkoutUrl);
-        return; // Exit early to prevent state updates
+        return;
       } else {
-        console.error("❌ No checkoutUrl found in response:", response);
+        console.error("No checkoutUrl found in response:", response);
         setIsProcessingPayment(false);
       }
     } catch (error) {
-      console.error("❌ Error creating checkout session:", error);
+      console.error("Error creating checkout session:", error);
       setIsProcessingPayment(false);
-      // TODO: Show error message to user
+      showToast.error(
+        "Payment Error",
+        "Failed to initiate payment. Please try again."
+      );
     }
   };
 
@@ -427,12 +430,33 @@ const CheckoutForm: React.FC = () => {
   // Get cartId and totalPrice from Redux
   const cartId = useAppSelector(selectCartId);
   const totalPrice = useAppSelector(selectCartTotalPrice);
-  const isAuthed = useAppSelector(selectIsAuthed);
+  const rawIsAuthed = useAppSelector(selectIsAuthed);
   const profile = useAppSelector(selectProfile);
   const dispatch = useAppDispatch();
 
-  // Tab state
-  const [activeTab, setActiveTab] = useState<"info" | "payment">("info");
+  const [authMounted, setAuthMounted] = useState(false);
+  useEffect(() => setAuthMounted(true), []);
+  const isAuthed = authMounted && rawIsAuthed;
+
+  const searchParams = useSearchParams();
+  const paymentStatus = searchParams.get("payment");
+
+  // Tab state — auto-open payment tab when returning from a failed payment
+  const [activeTab, setActiveTab] = useState<"info" | "payment">(
+    paymentStatus === "failed" ? "payment" : "info"
+  );
+
+  useEffect(() => {
+    if (paymentStatus === "failed") {
+      showToast.error(
+        "Payment Failed",
+        "Your payment could not be completed. Please try again."
+      );
+      const url = new URL(window.location.href);
+      url.searchParams.delete("payment");
+      window.history.replaceState({}, "", url.pathname + url.search);
+    }
+  }, [paymentStatus]);
 
   // Login mode toggle (email by default, like SignUpPopup)
   const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
@@ -679,15 +703,26 @@ const CheckoutForm: React.FC = () => {
 
       {activeTab === "info" ? (
         <>
-          <div>
-            <p className={styles.formSectionHeader}> Your Information </p>
-            <Image
-              src={line}
-              alt="line-svg"
-              width={4}
-              height={2}
-              className={styles.line}
-            />
+          <div className="flex items-center justify-between">
+            <div>
+              <p className={styles.formSectionHeader}> Your Information </p>
+              <Image
+                src={line}
+                alt="line-svg"
+                width={4}
+                height={2}
+                className={styles.line}
+              />
+            </div>
+            {isAuthed && (
+              <Link
+                href="/account"
+                className="text-sm font-medium underline hover:opacity-80"
+                style={{ color: "#c8622a" }}
+              >
+                Edit your details
+              </Link>
+            )}
           </div>
 
           {/* Only show toggle and login section if user is NOT logged in */}
@@ -950,36 +985,45 @@ const CheckoutForm: React.FC = () => {
 
           {/* Guest Form - Show when isGuest is true OR user is already logged in */}
           {(isGuest || isAuthed) && (
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form
+              onSubmit={
+                isAuthed
+                  ? (e) => {
+                      e.preventDefault();
+                      setActiveTab("payment");
+                    }
+                  : handleSubmit(onSubmit)
+              }
+            >
               {/* Personal Details Section */}
               <div className={`${styles.heading} mb-4`}>
                 PERSONAL INFORMATION
               </div>
               <div className={`${styles.formGrid} ${styles.cols3}`}>
-                {/* 1. Render all fields BEFORE phone */}
                 {fieldsBeforePhone.map((field) => (
                   <InputField
                     key={field.id}
                     field={field}
                     register={register}
                     error={errors}
+                    readOnly={isAuthed}
                   />
                 ))}
 
-                {/* Phone Field */}
                 <PhoneField
                   register={register}
                   errors={errors}
                   countryCodeOptions={countryCodeOptions}
+                  readOnly={isAuthed}
                 />
 
-                {/* 3. Render all fields AFTER phone */}
                 {fieldsAfterPhone.map((field) => (
                   <InputField
                     key={field.id}
                     field={field}
                     register={register}
                     error={errors}
+                    readOnly={isAuthed}
                   />
                 ))}
               </div>
@@ -993,6 +1037,7 @@ const CheckoutForm: React.FC = () => {
                     field={field}
                     register={register}
                     error={errors}
+                    readOnly={isAuthed}
                   />
                 ))}
               </div>
@@ -1004,29 +1049,24 @@ const CheckoutForm: React.FC = () => {
                     field={field}
                     register={register}
                     error={errors}
+                    readOnly={isAuthed}
                   />
                 ))}
               </div>
 
-              {/* Button is disabled if the form is invalid */}
               <div className="flex justify-center">
-                <button
-                  type="button"
-                  className="filter-apply-button w-64"
-                  style={{
-                    justifyContent: "center",
-                    position: "relative",
-                    opacity: isValid && !isSubmitting ? 1 : 0.6,
-                    cursor:
-                      isValid && !isSubmitting ? "pointer" : "not-allowed",
-                  }}
-                  onClick={!isSubmitting ? handleSubmit(onSubmit) : undefined}
-                  disabled={!isValid || isSubmitting}
-                >
-                  <span style={{ position: "relative", zIndex: 1 }}>
-                    {isSubmitting ? "Saving..." : "Save and Proceed"}
-                  </span>
-                  {!isSubmitting && (
+                {isAuthed ? (
+                  <button
+                    type="submit"
+                    className="filter-apply-button w-64"
+                    style={{
+                      justifyContent: "center",
+                      position: "relative",
+                    }}
+                  >
+                    <span style={{ position: "relative", zIndex: 1 }}>
+                      Proceed to Payment
+                    </span>
                     <div
                       className="filter-apply-button-icon"
                       style={{ position: "absolute", right: "0.75rem" }}
@@ -1040,8 +1080,41 @@ const CheckoutForm: React.FC = () => {
                         unoptimized
                       />
                     </div>
-                  )}
-                </button>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="filter-apply-button w-64"
+                    style={{
+                      justifyContent: "center",
+                      position: "relative",
+                      opacity: isValid && !isSubmitting ? 1 : 0.6,
+                      cursor:
+                        isValid && !isSubmitting ? "pointer" : "not-allowed",
+                    }}
+                    onClick={!isSubmitting ? handleSubmit(onSubmit) : undefined}
+                    disabled={!isValid || isSubmitting}
+                  >
+                    <span style={{ position: "relative", zIndex: 1 }}>
+                      {isSubmitting ? "Saving..." : "Save and Proceed"}
+                    </span>
+                    {!isSubmitting && (
+                      <div
+                        className="filter-apply-button-icon"
+                        style={{ position: "absolute", right: "0.75rem" }}
+                      >
+                        <Image
+                          src="/icons/orange-circle-arrow.svg"
+                          alt="Arrow in circle"
+                          width={28}
+                          height={28}
+                          className="w-7 h-7"
+                          unoptimized
+                        />
+                      </div>
+                    )}
+                  </button>
+                )}
               </div>
             </form>
           )}
