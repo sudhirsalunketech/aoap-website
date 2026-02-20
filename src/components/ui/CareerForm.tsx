@@ -707,7 +707,7 @@ export default function CareerForm() {
               <div className="flex flex-col items-start gap-4">
                 <p className={styles.noteText}>
                   <strong>Note:</strong> The information provided above will
-                  remain confidential with MyGromor
+                  remain confidential with AOAP
                 </p>
 
                 <Controller
