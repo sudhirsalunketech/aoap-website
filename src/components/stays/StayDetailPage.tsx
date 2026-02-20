@@ -13,7 +13,7 @@ import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import { STAY_MAP_PINS } from "@/lib/constants/stayMapPins";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import smokeAnimation from "../../../public/icons/smoke.json";
 import BackButton from "../common/BackButton";
 
@@ -31,6 +31,25 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
     useState<boolean>(false);
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  /* ── Drag-to-explore hint for Stay map (mirrors map/page.tsx) ── */
+  const stayMapRef = useRef<HTMLDivElement | null>(null);
+  const [stayMapScrollLeft, setStayMapScrollLeft] = useState(0);
+  const [showDragHint, setShowDragHint] = useState(true);
+  const scrollStopTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleStayMapScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    setStayMapScrollLeft(e.currentTarget.scrollLeft);
+    setShowDragHint(false);
+    if (scrollStopTimer.current) clearTimeout(scrollStopTimer.current);
+    scrollStopTimer.current = setTimeout(() => setShowDragHint(true), 150);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (scrollStopTimer.current) clearTimeout(scrollStopTimer.current);
+    };
+  }, []);
 
   // Prevent body scroll when sidebar is open
   useEffect(() => {
@@ -435,61 +454,98 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                   See this Stay on Map
                 </h2>
 
-                <div className="relative w-full h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
-                  <Image
-                    src="/images/maps-and-directions-images/bottom-map-border.png"
-                    alt=""
-                    width={1400}
-                    height={120}
-                    className="absolute top-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
-                  />
-                  <Image
-                    src="/images/maps-and-directions-images/Final-map.png"
-                    alt={data.mapAlt || "Resort Map"}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                  <Image
-                    src="/images/maps-and-directions-images/top-map-border.png"
-                    alt=""
-                    width={1400}
-                    height={20}
-                    className="absolute bottom-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
-                  />
-
-                  {/* Static cabin labels */}
-                  {STAY_MAP_PINS.map((pin, i) => (
-                    <Link
-                      key={i}
-                      href={pin.path}
-                      className="absolute z-10 cursor-pointer hover:scale-105 transition-transform duration-200"
+                {/* Scrollable wrapper – horizontal swipe on mobile, normal on desktop */}
+                <div
+                  ref={stayMapRef}
+                  onTouchStart={() => setShowDragHint(false)}
+                  onMouseDown={() => setShowDragHint(false)}
+                  onScroll={handleStayMapScroll}
+                  className="relative overflow-x-auto lg:overflow-x-visible overflow-y-hidden snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                >
+                  {/* Drag hint – mobile only, hides on scroll, reappears when stopped */}
+                  {showDragHint && (
+                    <div
+                      className="pointer-events-none absolute z-50 lg:hidden"
                       style={{
-                        left: pin.left,
-                        top: pin.top,
-                        transform: "translate(-50%, -100%)",
+                        left: stayMapScrollLeft,
+                        width: "100vw",
+                        top: "75%",
+                        transform: "translateY(-50%)",
                       }}
                     >
-                      <div className="relative flex flex-col items-center">
+                      <div className="flex flex-col items-center gap-1 mx-auto w-fit">
                         <Image
-                          src="/icons/location.svg"
-                          alt={pin.label}
-                          width={26}
-                          height={26}
-                          className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
+                          src="/images/drag.gif"
+                          alt="Drag to explore"
+                          width={150}
+                          height={150}
+                          unoptimized
                         />
-                        <div
-                          className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full uppercase whitespace-nowrap"
+                        <span className="text-white text-sm font-medium tracking-wide drop-shadow">
+                          Drag to Explore
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex min-w-max lg:min-w-0 lg:block snap-center">
+                    <div className="relative w-[1100px] lg:w-full h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
+                      <Image
+                        src="/images/maps-and-directions-images/bottom-map-border.png"
+                        alt=""
+                        width={1400}
+                        height={120}
+                        className="absolute top-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
+                      />
+                      <Image
+                        src="/images/maps-and-directions-images/Final-map.png"
+                        alt={data.mapAlt || "Resort Map"}
+                        fill
+                        className="object-cover"
+                        priority
+                      />
+                      <Image
+                        src="/images/maps-and-directions-images/top-map-border.png"
+                        alt=""
+                        width={1400}
+                        height={20}
+                        className="absolute bottom-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
+                      />
+
+                      {/* Static cabin labels */}
+                      {STAY_MAP_PINS.map((pin, i) => (
+                        <Link
+                          key={i}
+                          href={pin.path}
+                          className="absolute z-10 cursor-pointer hover:scale-105 transition-transform duration-200"
                           style={{
-                            backgroundColor: pin.color,
-                            boxShadow: `0 10px 25px ${pin.color}55`,
+                            left: pin.left,
+                            top: pin.top,
+                            transform: "translate(-50%, -100%)",
                           }}
                         >
-                          {pin.label}
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
+                          <div className="relative flex flex-col items-center">
+                            <Image
+                              src="/icons/location.svg"
+                              alt={pin.label}
+                              width={26}
+                              height={26}
+                              className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
+                            />
+                            <div
+                              className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full uppercase whitespace-nowrap"
+                              style={{
+                                backgroundColor: pin.color,
+                                boxShadow: `0 10px 25px ${pin.color}55`,
+                              }}
+                            >
+                              {pin.label}
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
