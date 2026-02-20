@@ -35,7 +35,12 @@ export interface ProposalFormValues {
   privacyConsent: boolean;
 }
 
-export const validateProposalForm = (data: Partial<ProposalFormValues>) => {
+export const validateProposalForm = (
+  data: Partial<ProposalFormValues>,
+  dynamicLimits?: { maxGuests?: number; maxChildren?: number }
+) => {
+  const adultsMax = dynamicLimits?.maxGuests ?? LIMITS.ADULTS_MAX;
+  const childrenMax = dynamicLimits?.maxChildren ?? LIMITS.CHILDREN_MAX;
   const errors: Partial<Record<keyof ProposalFormValues, string>> = {};
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -67,8 +72,8 @@ export const validateProposalForm = (data: Partial<ProposalFormValues>) => {
     errors.adults = "Must be a whole number";
   } else if (Number(data.adults) < 1) {
     errors.adults = "At least 1 adult is required";
-  } else if (Number(data.adults) > LIMITS.ADULTS_MAX) {
-    errors.adults = `Maximum ${LIMITS.ADULTS_MAX} guests allowed`;
+  } else if (Number(data.adults) > adultsMax) {
+    errors.adults = `Maximum ${adultsMax} guests allowed`;
   }
 
   // ── Children ──
@@ -77,8 +82,8 @@ export const validateProposalForm = (data: Partial<ProposalFormValues>) => {
       errors.children = "Must be a whole number";
     } else if (Number(data.children) < 0) {
       errors.children = "Cannot be a negative number";
-    } else if (Number(data.children) > LIMITS.CHILDREN_MAX) {
-      errors.children = `Maximum ${LIMITS.CHILDREN_MAX} guests allowed`;
+    } else if (Number(data.children) > childrenMax) {
+      errors.children = `Maximum ${childrenMax} guests allowed`;
     }
   }
 

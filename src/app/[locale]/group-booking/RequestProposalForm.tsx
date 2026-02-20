@@ -4,10 +4,13 @@ import {
   GroupBookingPayload,
   submitGroupBookingEnquiry,
 } from "@/lib/api/enquiry";
+import { format, startOfToday } from "date-fns";
 import Image from "next/image";
 import PhoneIcon from "public/icons/phone-icon.svg";
 import ClockIcon from "public/icons/schedule.svg";
 import React, { useEffect, useRef, useState } from "react";
+import { DateRange, DayPicker } from "react-day-picker";
+import "react-day-picker/style.css";
 import {
   Control,
   Controller,
@@ -16,12 +19,15 @@ import {
   useForm,
 } from "react-hook-form";
 import smokeAnimation from "../../../../public/icons/smoke.json";
+import calendarStyles from "../../../components/ui/styles/BookingCalendar.module.scss";
 import styles from "./groupbooking.module.scss";
 import EmailSvg from "/public/icons/email-2.svg";
 
 // Import validation logic and types
+import { useBookingLimits } from "@/hooks/useBookingLimits";
 import { useMobile } from "@/hooks/useMobile";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
+import { COUNTRIES } from "@/lib/constants/countryCode";
 import { showToast } from "@/lib/toast";
 import { openUrlWithFallback } from "@/lib/utils";
 import Link from "next/link";
@@ -55,10 +61,29 @@ const toTitleCase = (str: string) =>
 
 export default function RequestProposalSection() {
   const isMobile = useMobile();
+  const { maxGuests, maxChildren } = useBookingLimits();
   const [success, setSuccess] = useState(false);
   const [apiError, setApiError] = useState(false);
 
   const formRef = useRef<HTMLFormElement>(null);
+
+  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
+  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const [selectWidth, setSelectWidth] = useState<number>(72);
+
+  const today = startOfToday();
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [activeField, setActiveField] = useState<"start" | "end" | null>(null);
+  const [calendarRange, setCalendarRange] = useState<DateRange | undefined>(
+    undefined
+  );
+  const [editingRange, setEditingRange] = useState<DateRange | undefined>(
+    undefined
+  );
+  const calendarRef = useRef<HTMLDivElement>(null);
+  const calendarWrapperRef = useRef<HTMLDivElement>(null);
 
   const {
     control,
@@ -69,7 +94,7 @@ export default function RequestProposalSection() {
     trigger,
     formState: { isSubmitting, errors },
   } = useForm<ProposalFormValues>({
-    mode: "onChange",
+    mode: "onTouched",
     defaultValues: {
       privacyConsent: false,
       eventType: "",
@@ -80,6 +105,112 @@ export default function RequestProposalSection() {
       children: 0,
     },
   });
+
+  useEffect(() => {
+    if (measureRef.current) {
+      const text = `${selectedCountry.code} (${selectedCountry.short})`;
+      measureRef.current.textContent = text;
+      setSelectWidth(measureRef.current.offsetWidth + 28);
+    }
+  }, [selectedCountry]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsCodeOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Close calendar on outside click (desktop only — mobile uses backdrop onClick)
+  useEffect(() => {
+    if (isMobile || !calendarOpen) return;
+    const handleCalendarClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        calendarWrapperRef.current &&
+        !calendarWrapperRef.current.contains(target)
+      ) {
+        setCalendarOpen(false);
+        setEditingRange(undefined);
+      }
+    };
+    document.addEventListener("mousedown", handleCalendarClickOutside);
+    return () =>
+      document.removeEventListener("mousedown", handleCalendarClickOutside);
+  }, [calendarOpen, isMobile]);
+
+  // Desktop: range selection (pick start then end in one calendar)
+  const handleCalendarSelect = (range: DateRange | undefined) => {
+    if (editingRange?.from && editingRange?.to && range?.from) {
+      const isNewSelection =
+        range.from.getTime() !== editingRange.from.getTime() ||
+        (range.to && range.to.getTime() !== editingRange.to.getTime());
+      if (isNewSelection) {
+        const clickedDate =
+          range.to && range.to.getTime() !== editingRange.to?.getTime()
+            ? range.to
+            : range.from;
+        setEditingRange({ from: clickedDate, to: undefined });
+        return;
+      }
+    }
+
+    setEditingRange(range);
+
+    if (
+      range?.from &&
+      range?.to &&
+      range.from.getTime() !== range.to.getTime()
+    ) {
+      setCalendarRange(range);
+      setValue("startDate", format(range.from, "yyyy-MM-dd"), {
+        shouldValidate: true,
+      });
+      setValue("endDate", format(range.to, "yyyy-MM-dd"), {
+        shouldValidate: true,
+      });
+      setTimeout(() => {
+        setCalendarOpen(false);
+        setEditingRange(undefined);
+      }, 300);
+    }
+  };
+
+  // Mobile: single date selection — tap one date, it saves and closes
+  const handleMobileDateSelect = (selected: Date | undefined) => {
+    if (!selected) return;
+    const formatted = format(selected, "yyyy-MM-dd");
+
+    if (activeField === "start") {
+      setValue("startDate", formatted, { shouldValidate: true });
+      setCalendarRange((prev) => ({
+        from: selected,
+        to: prev?.to,
+      }));
+      if (endDate && new Date(endDate + "T00:00:00") < selected) {
+        setValue("endDate", "", { shouldValidate: true });
+        setCalendarRange((prev) => ({
+          from: prev?.from ?? selected,
+          to: undefined,
+        }));
+      }
+    } else if (activeField === "end") {
+      setValue("endDate", formatted, { shouldValidate: true });
+      setCalendarRange((prev) => ({
+        from: prev?.from ?? today,
+        to: selected,
+      }));
+    }
+
+    setCalendarOpen(false);
+    setActiveField(null);
+  };
 
   const descriptionValue = watch("description") || "";
   const charLimit = LIMITS.DESCRIPTION_MAX;
@@ -96,8 +227,7 @@ export default function RequestProposalSection() {
   const onSubmit = async (data: ProposalFormValues) => {
     setApiError(false);
     try {
-      // Format phone to E.164 (e.g., +11234567890) — static US code
-      const formattedPhone = `+1${data.phone.replace(/\D/g, "")}`;
+      const formattedPhone = `${selectedCountry.code}${data.phone.replace(/\D/g, "")}`;
 
       const payload: GroupBookingPayload = {
         startDate: data.startDate,
@@ -119,11 +249,10 @@ export default function RequestProposalSection() {
 
       await submitGroupBookingEnquiry(payload);
 
-      setSuccess(true);
-      showToast.success(
-        "Proposal Sent!",
-        "Thank you! We've received your proposal request and will get back to you shortly."
-      );
+      setSelectedCountry(COUNTRIES[0]);
+      setCalendarRange(undefined);
+      setEditingRange(undefined);
+      setActiveField(null);
       reset({
         firstName: "",
         lastName: "",
@@ -140,6 +269,7 @@ export default function RequestProposalSection() {
         adults: 0,
         children: 0,
       });
+      setSuccess(true);
     } catch (error) {
       console.error("Submission Error:", error);
       setApiError(true);
@@ -151,14 +281,13 @@ export default function RequestProposalSection() {
   };
 
   useEffect(() => {
-    if (success || apiError) {
+    if (apiError) {
       const timer = setTimeout(() => {
-        setSuccess(false);
         setApiError(false);
       }, 4000);
       return () => clearTimeout(timer);
     }
-  }, [success, apiError]);
+  }, [apiError]);
 
   // Handle contact card actions (call/email) – same logic as contact-us page
   const handleContactAction = (
@@ -199,10 +328,13 @@ export default function RequestProposalSection() {
       value: ProposalFormValues[keyof ProposalFormValues],
       formValues: ProposalFormValues
     ) => {
-      const allErrors = validateProposalForm({
-        ...formValues,
-        [fieldName]: value,
-      });
+      const allErrors = validateProposalForm(
+        {
+          ...formValues,
+          [fieldName]: value,
+        },
+        { maxGuests, maxChildren }
+      );
       return allErrors[fieldName] || true;
     },
   });
@@ -241,23 +373,195 @@ export default function RequestProposalSection() {
                 <h3 className={`${styles["form-subtitle"]} !my-6`}>
                   Your preferred dates of travel
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormInput
-                    control={control}
+                <div className="relative" ref={calendarWrapperRef}>
+                  {/* Hidden controllers to register validation rules */}
+                  <Controller
                     name="startDate"
-                    label="Start Date"
-                    type="date"
-                    required
-                    rules={schemaRule("startDate")}
-                  />
-                  <FormInput
                     control={control}
-                    name="endDate"
-                    label="End Date"
-                    type="date"
-                    required
-                    rules={schemaRule("endDate")}
+                    rules={schemaRule("startDate")}
+                    render={() => <input type="hidden" />}
                   />
+                  <Controller
+                    name="endDate"
+                    control={control}
+                    rules={schemaRule("endDate")}
+                    render={() => <input type="hidden" />}
+                  />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className={`text-[10px] font-bold ml-1 ${styles.label}`}
+                      >
+                        Start Date <span className={styles.red}>*</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveField("start");
+                          setCalendarOpen(true);
+                          if (!isMobile) setEditingRange(calendarRange);
+                        }}
+                        className={`w-full flex items-center gap-2 border rounded-md p-3 text-sm text-left outline-none transition-colors ${
+                          errors.startDate
+                            ? "border-red-500"
+                            : "border-gray-200 focus:border-orange-300"
+                        }`}
+                      >
+                        <span className="material-symbols-outlined text-[18px] text-[#3A3A3A]">
+                          calendar_month
+                        </span>
+                        <span
+                          className={
+                            startDate ? "text-[#3A3A3A]" : "text-[#9AA3B2]"
+                          }
+                        >
+                          {startDate
+                            ? format(
+                                new Date(startDate + "T00:00:00"),
+                                "EEE, MMM d, yyyy"
+                              )
+                            : "Select Start Date"}
+                        </span>
+                      </button>
+                      {errors.startDate && (
+                        <span className={`text-xs mt-1 italic ${styles.red}`}>
+                          {errors.startDate.message}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className={`text-[10px] font-bold ml-1 ${styles.label}`}
+                      >
+                        End Date <span className={styles.red}>*</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveField("end");
+                          setCalendarOpen(true);
+                          if (!isMobile) setEditingRange(calendarRange);
+                        }}
+                        className={`w-full flex items-center gap-2 border rounded-md p-3 text-sm text-left outline-none transition-colors ${
+                          errors.endDate
+                            ? "border-red-500"
+                            : "border-gray-200 focus:border-orange-300"
+                        }`}
+                      >
+                        <span className="material-symbols-outlined text-[18px] text-[#3A3A3A]">
+                          calendar_month
+                        </span>
+                        <span
+                          className={
+                            endDate ? "text-[#3A3A3A]" : "text-[#9AA3B2]"
+                          }
+                        >
+                          {endDate
+                            ? format(
+                                new Date(endDate + "T00:00:00"),
+                                "EEE, MMM d, yyyy"
+                              )
+                            : "Select End Date"}
+                        </span>
+                      </button>
+                      {errors.endDate && (
+                        <span className={`text-xs mt-1 italic ${styles.red}`}>
+                          {errors.endDate.message}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {calendarOpen &&
+                    (isMobile ? (
+                      <div
+                        className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-sm px-4"
+                        onClick={() => {
+                          setCalendarOpen(false);
+                          setActiveField(null);
+                        }}
+                      >
+                        <div
+                          className="relative bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] w-full max-w-sm p-4"
+                          ref={calendarRef}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCalendarOpen(false);
+                              setActiveField(null);
+                            }}
+                            className="absolute top-3 right-3 text-gray-400 hover:text-[var(--brand-orange)] text-xl transition z-10"
+                          >
+                            ✕
+                          </button>
+                          <h4 className="text-center text-sm font-semibold mb-3 text-[#3A3A3A]">
+                            {activeField === "start"
+                              ? "Select Start Date"
+                              : "Select End Date"}
+                          </h4>
+                          <div className="flex justify-center overflow-x-auto">
+                            <DayPicker
+                              mode="single"
+                              selected={
+                                activeField === "start" && startDate
+                                  ? new Date(startDate + "T00:00:00")
+                                  : activeField === "end" && endDate
+                                    ? new Date(endDate + "T00:00:00")
+                                    : undefined
+                              }
+                              onSelect={handleMobileDateSelect}
+                              numberOfMonths={1}
+                              disabled={
+                                activeField === "end" && startDate
+                                  ? {
+                                      before: new Date(startDate + "T00:00:00"),
+                                    }
+                                  : { before: today }
+                              }
+                              defaultMonth={
+                                activeField === "end" && startDate
+                                  ? new Date(startDate + "T00:00:00")
+                                  : activeField === "start" && startDate
+                                    ? new Date(startDate + "T00:00:00")
+                                    : today
+                              }
+                              weekStartsOn={1}
+                              formatters={{
+                                formatWeekdayName: (date: Date) =>
+                                  format(date, "EEE").toUpperCase(),
+                              }}
+                              className={calendarStyles.dayPicker}
+                              hideNavigation={false}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-white rounded-[30px] shadow-[0_6px_16px_0_rgba(0,0,0,0.16)] border border-white">
+                        <div className="p-5 flex justify-center overflow-x-auto">
+                          <DayPicker
+                            mode="range"
+                            selected={editingRange}
+                            onSelect={handleCalendarSelect}
+                            numberOfMonths={2}
+                            disabled={{ before: today }}
+                            defaultMonth={
+                              editingRange?.from || calendarRange?.from || today
+                            }
+                            weekStartsOn={1}
+                            formatters={{
+                              formatWeekdayName: (date: Date) =>
+                                format(date, "EEE").toUpperCase(),
+                            }}
+                            className={calendarStyles.dayPicker}
+                            hideNavigation={false}
+                          />
+                        </div>
+                      </div>
+                    ))}
                 </div>
 
                 <h3 className={`${styles["form-subtitle"]} !my-6`}>
@@ -273,7 +577,7 @@ export default function RequestProposalSection() {
                     required
                     rules={schemaRule("adults")}
                     min={1}
-                    max={LIMITS.ADULTS_MAX}
+                    max={maxGuests}
                   />
                   <FormInput
                     control={control}
@@ -283,7 +587,7 @@ export default function RequestProposalSection() {
                     type="number"
                     rules={schemaRule("children")}
                     min={0}
-                    max={LIMITS.CHILDREN_MAX}
+                    max={maxChildren}
                   />
                 </div>
 
@@ -305,8 +609,21 @@ export default function RequestProposalSection() {
                           className={`w-full rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black} ${styles["border-custom"]}`}
                         >
                           <option value="">Event Type</option>
-                          <option value="corporate">Corporate</option>
-                          <option value="wedding">Wedding</option>
+                          <option value="corporate-retreats">
+                            Corporate Retreats & Celebrations
+                          </option>
+                          <option value="team-building">
+                            Team-Building Experiences
+                          </option>
+                          <option value="leadership-summits">
+                            Leadership Summits
+                          </option>
+                          <option value="client-appreciation">
+                            Client Appreciation / VIP Days
+                          </option>
+                          <option value="incentive-trips">
+                            Incentive Trips
+                          </option>
                         </select>
                       )}
                     />
@@ -332,8 +649,30 @@ export default function RequestProposalSection() {
                           className={`w-full ${styles["border-custom"]} rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black}`}
                         >
                           <option value="">Interested Activities</option>
-                          <option value="hiking">Hiking</option>
-                          <option value="spa">Spa</option>
+                          <option value="racing-clinic">Racing Clinic</option>
+                          <option value="guided-trail-rides">
+                            Guided Trail Rides
+                          </option>
+                          <option value="guided-night-rides">
+                            Guided Night Rides
+                          </option>
+                          <option value="excursion-to-disney">
+                            Excursion to Disney, Oklahoma
+                          </option>
+                          <option value="archery-course">Archery Course</option>
+                          <option value="disc-golf">Disc Golf</option>
+                          <option value="pond-fishing">Pond Fishing</option>
+                          <option value="resort-pool">Resort Pool</option>
+                          <option value="go-karts">Go Karts</option>
+                          <option value="bonfire-and-smores">
+                            Bonfire and S&apos;more&apos;s
+                          </option>
+                          <option value="animal-encounter">
+                            Animal Encounter
+                          </option>
+                          <option value="outdoor-movie-nights">
+                            Outdoor Movie Nights
+                          </option>
                         </select>
                       )}
                     />
@@ -454,12 +793,69 @@ export default function RequestProposalSection() {
                           : "border-gray-200 focus-within:border-orange-300"
                       }`}
                     >
-                      {/* Static +1 country code */}
-                      <span className="h-full bg-white border-r border-r-[#D6E0F5] rounded-l-md flex items-center px-3 text-xs text-[#3A3A3A] select-none">
-                        +1
-                      </span>
+                      <span
+                        ref={measureRef}
+                        className="absolute invisible whitespace-nowrap text-xs pointer-events-none"
+                        aria-hidden="true"
+                      />
 
-                      {/* Phone Input controlled by Hook Form */}
+                      <div
+                        className="relative h-full flex-shrink-0"
+                        ref={dropdownRef}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setIsCodeOpen((prev) => !prev)}
+                          style={{ width: selectWidth }}
+                          className="h-full bg-white border-r border-r-[#D6E0F5] rounded-l-md appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-[#3A3A3A] flex items-center whitespace-nowrap"
+                        >
+                          <span className="text-xs">
+                            {selectedCountry.code} ({selectedCountry.short})
+                          </span>
+                        </button>
+
+                        <span
+                          className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black transition-transform duration-200"
+                          style={{
+                            transform: isCodeOpen
+                              ? "translateY(-50%) rotate(180deg)"
+                              : "translateY(-50%)",
+                          }}
+                        />
+
+                        {isCodeOpen && (
+                          <div className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[170px] bg-white rounded-md border border-gray-200 shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[200px] overflow-y-auto py-1">
+                            {COUNTRIES.map((c) => {
+                              const isSelected =
+                                selectedCountry.code === c.code &&
+                                selectedCountry.short === c.short;
+                              return (
+                                <button
+                                  key={`${c.name}-${c.code}`}
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedCountry(c);
+                                    setIsCodeOpen(false);
+                                  }}
+                                  className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-3 transition-colors duration-150 ${
+                                    isSelected
+                                      ? "bg-gradient-to-r from-[#fff7f1] to-[#f6e6d0] text-orange-600 font-semibold"
+                                      : "text-[#3A3A3A] hover:bg-[#fef7f0]"
+                                  }`}
+                                >
+                                  <span className="whitespace-nowrap text-xs">
+                                    {c.code} ({c.short})
+                                  </span>
+                                  <span className="text-[10px] text-[#9AA3B2] truncate">
+                                    {c.name}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+
                       <Controller
                         name="phone"
                         control={control}
@@ -593,23 +989,14 @@ export default function RequestProposalSection() {
               <div className="flex flex-col items-center gap-2">
                 <CTAButton
                   type="submit"
-                  text={
-                    isSubmitting
-                      ? "\u2003  Submitting..."
-                      : "\u2003 \u2003  Submit"
-                  }
+                  text={isSubmitting ? "Submitting..." : "\u2003 Submit"}
                   isMobile={isMobile}
                   bgColor="var(--brand-orange)"
                   textColor="var(--white)"
                   hoverAnimation={smokeAnimation}
                   showAnimation
-                  className="w-40 h-11 flex !items-center !justify-center"
+                  className="w-40 h-11 !text-lg"
                 />
-                {success && (
-                  <p className={`text-xs mt-1 italic ${styles.green}`}>
-                    ✔ Proposal request sent!
-                  </p>
-                )}
                 {apiError && (
                   <p className={`text-xs mt-1 italic ${styles.red}`}>
                     ❌ Error. Please try again.
@@ -653,6 +1040,54 @@ export default function RequestProposalSection() {
           </div>
         </div>
       </div>
+
+      {success && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-sm px-4">
+          <div className="relative bg-white text-[var(--brand-black)] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] max-w-md w-full p-8 text-center animate-fadeIn">
+            <button
+              onClick={() => setSuccess(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-[var(--brand-orange)] text-xl transition"
+            >
+              ✕
+            </button>
+
+            <div className="flex justify-center mb-5">
+              <div className="bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)] rounded-full w-16 h-16 flex items-center justify-center shadow-md">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-8 h-8 text-black"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={3}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <h3 className="text-xl font-semibold mb-3">
+              Proposal Request Sent!
+            </h3>
+
+            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+              Thank you! We&apos;ve received your proposal request and our
+              Events Team will get back to you shortly.
+            </p>
+
+            <button
+              onClick={() => setSuccess(false)}
+              className="bg-[var(--brand-orange)] hover:bg-[var(--brand-orange-200)] !text-white font-medium px-6 py-2 rounded-lg transition"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

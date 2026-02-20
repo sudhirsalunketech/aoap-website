@@ -241,7 +241,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                           alt="Marker"
                           width={60}
                           height={60}
-                          className="absolute left-[calc(50%+40px)] top-[-10px] w-[60px] h-[60px] z-20"
+                          className="absolute left-[calc(50%+40px)] top-[-40px] w-[60px] h-[60px] z-20"
                           unoptimized
                         />
                         <div className="rounded-xl pt-15 pb-4 border border-[var(--medium-gray)] overflow-hidden bg-[var(--brand-black)] h-full flex flex-col">
