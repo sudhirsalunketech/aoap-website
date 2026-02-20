@@ -193,11 +193,13 @@ export default function MainNavbarV2({
   const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
   const pathname = usePathname();
 
-  // Auth state
+  // Auth state — defer to avoid hydration mismatch (server has no auth, client may)
   const isAuthed = useAppSelector(selectIsAuthed);
   const profile = useAppSelector(selectProfile);
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const [authMounted, setAuthMounted] = useState(false);
+  useEffect(() => setAuthMounted(true), []);
 
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
@@ -643,7 +645,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {!hideAuth && showLoginButton && !isAuthed && (
+              {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
                     className={`flex items-center gap-2 ${
@@ -662,7 +664,7 @@ export default function MainNavbarV2({
                   </button>
                 </SignUpPopup>
               )}
-              {!hideAuth && showLoginButton && isAuthed && (
+              {authMounted && !hideAuth && showLoginButton && isAuthed && (
                 <UserMenu
                   firstName={profile?.firstName}
                   triggerClassName={`flex items-center gap-2 ${
@@ -832,7 +834,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA - absolute right */}
             <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
-              {!hideAuth && showLoginButton && !isAuthed && (
+              {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
                     className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
@@ -847,7 +849,7 @@ export default function MainNavbarV2({
                   </button>
                 </SignUpPopup>
               )}
-              {!hideAuth && showLoginButton && isAuthed && (
+              {authMounted && !hideAuth && showLoginButton && isAuthed && (
                 <UserMenu
                   firstName={profile?.firstName}
                   triggerClassName={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
