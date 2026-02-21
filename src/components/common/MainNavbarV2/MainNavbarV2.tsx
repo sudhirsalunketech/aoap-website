@@ -46,7 +46,6 @@ type BookingCTAConfig = {
   text: string;
   bgColor: string;
   onClick?: () => void;
-  smokeAnimation?: Record<string, unknown>;
   showSmokeOnHover?: boolean;
 };
 
@@ -681,7 +680,6 @@ export default function MainNavbarV2({
                   bgColor={ctaConfig.bgColor}
                   isMobile={false}
                   onClick={ctaConfig.onClick}
-                  smokeAnimation={ctaConfig.smokeAnimation}
                   showSmokeOnHover={ctaConfig.showSmokeOnHover}
                 />
               )}
@@ -881,7 +879,6 @@ export default function MainNavbarV2({
                   bgColor={ctaConfig.bgColor}
                   isMobile={false}
                   onClick={ctaConfig.onClick}
-                  smokeAnimation={ctaConfig.smokeAnimation}
                   showSmokeOnHover={ctaConfig.showSmokeOnHover}
                 />
               )}

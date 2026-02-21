@@ -10,7 +10,6 @@ import ReviewsSection from "@/components/ui/ReviewsSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useState } from "react";
-import smokeAnimation from "../../../public/icons/smoke.json";
 import ScenicFooterBlock from "../common/ScenicFooterBlock";
 import Panorama2D from "../map/Panorama2D";
 import homepageStyles from "./styles/AoapHomepage.module.scss";

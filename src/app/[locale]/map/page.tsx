@@ -3,7 +3,7 @@ import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import MapInfoCard from "@/components/common/MapInfoCard";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
@@ -386,6 +386,37 @@ export default function MapsPage() {
     path: pin.path ?? getPathFromActivities(pin.label),
   }));
 
+  /* ── Sync active pin with URL hash so back-button restores the card ── */
+  const selectPin = useCallback((pin: Pin | null) => {
+    setActivePin(pin);
+    if (pin) {
+      setActiveFilter(pin.category);
+      window.history.replaceState(
+        null,
+        "",
+        `#${encodeURIComponent(pin.label)}`
+      );
+    } else {
+      setActiveFilter("All");
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
+
+  // Restore active pin from URL hash on mount (e.g. after browser back)
+  useEffect(() => {
+    const hash = decodeURIComponent(window.location.hash.replace("#", ""));
+    if (!hash) return;
+    const matchedPin = enrichedPins.find((p) => p.label === hash);
+    if (matchedPin) {
+      setActivePin(matchedPin);
+      setActiveFilter(matchedPin.category);
+      if (mapRef.current) {
+        setScrollLeft(mapRef.current.scrollLeft);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const isSpotlightActive = activeFilter !== "All" || !!activePin;
 
   const filters = [
@@ -494,13 +525,11 @@ export default function MapsPage() {
                     onClick={() => {
                       if (activeFilter === label) {
                         setAllLabelsFlying({ animating: false });
-                        setActiveFilter("All");
-                        setActivePin(null);
+                        selectPin(null);
                         return;
                       }
 
                       setAllLabelsFlying(null);
-                      setActiveFilter(label);
 
                       const matchedPin = enrichedPins.find(
                         (pin) => pin.category === label && pin.amenities?.length
@@ -510,8 +539,9 @@ export default function MapsPage() {
                         if (mapRef.current) {
                           setScrollLeft(mapRef.current.scrollLeft);
                         }
-                        setActivePin(matchedPin);
+                        selectPin(matchedPin);
                       } else {
+                        setActiveFilter(label);
                         setActivePin(null);
                       }
                     }}
@@ -555,7 +585,7 @@ export default function MapsPage() {
                   onTouchStart={() => setShowDragHint(false)}
                   onMouseDown={() => setShowDragHint(false)}
                   onScroll={handleMapScroll}
-                  className={`relative w-full h-[700px] overflow-y-hidden bg-transparent overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${
+                  className={`relative w-full h-[1000px] sm:h-[700px] overflow-y-hidden bg-transparent overscroll-x-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${
                     activePin
                       ? "overflow-x-hidden touch-none sm:overflow-x-auto sm:touch-pan-x"
                       : "overflow-x-auto touch-pan-x"
@@ -605,8 +635,7 @@ export default function MapsPage() {
                               path={activePin.path}
                               onClose={() => {
                                 setAllLabelsFlying({ animating: false });
-                                setActivePin(null);
-                                setActiveFilter("All");
+                                selectPin(null);
                               }}
                             />
                           </div>
@@ -622,7 +651,7 @@ export default function MapsPage() {
                     className="absolute top-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
                   />
 
-                  <div className="relative w-[1400px] sm:w-[1200px] lg:w-full lg:max-w-[1100px] lg:mx-auto h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
+                  <div className="relative w-[1400px] sm:w-[1200px] lg:w-full lg:max-w-[1100px] lg:mx-auto h-[1000px] sm:h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
                     <Image
                       src="/images/maps-and-directions-images/Final-map.png"
                       alt="AOAP Resort Map"
@@ -634,9 +663,15 @@ export default function MapsPage() {
                     />
 
                     <div
-                      className={`absolute inset-0 rounded-md bg-black/30 pointer-events-none transition-opacity duration-300 ease-out z-[8] ${
+                      onClick={() => {
+                        if (activePin) {
+                          setAllLabelsFlying({ animating: false });
+                          selectPin(null);
+                        }
+                      }}
+                      className={`absolute inset-0 rounded-md bg-black/30 transition-opacity duration-300 ease-out z-[8] ${
                         isSpotlightActive ? "opacity-100" : "opacity-0"
-                      }`}
+                      } ${activePin ? "cursor-pointer" : "pointer-events-none"}`}
                     />
 
                     {activePin && (
@@ -652,8 +687,7 @@ export default function MapsPage() {
                             path={activePin.path}
                             onClose={() => {
                               setAllLabelsFlying({ animating: false });
-                              setActivePin(null);
-                              setActiveFilter("All");
+                              selectPin(null);
                             }}
                           />
                         </div>
@@ -709,8 +743,7 @@ export default function MapsPage() {
                                 if (mapRef.current) {
                                   setScrollLeft(mapRef.current.scrollLeft);
                                 }
-                                setActivePin(pin);
-                                setActiveFilter(pin.category);
+                                selectPin(pin);
                               }}
                             >
                               <div
@@ -735,8 +768,7 @@ export default function MapsPage() {
                                 if (mapRef.current) {
                                   setScrollLeft(mapRef.current.scrollLeft);
                                 }
-                                setActivePin(pin);
-                                setActiveFilter(pin.category);
+                                selectPin(pin);
                               }}
                               className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full cursor-pointer transition uppercase"
                               style={{

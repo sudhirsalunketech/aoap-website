@@ -80,7 +80,7 @@ export const activitiesSections: ActivitySection[] = [
           time: "5-6 hours",
           sessionTimes: "NOON",
           driversAge: "21+ or Permit with 21+ Guardian",
-          passengerAge: "12+",
+          passengerAge: "5+",
         },
         href: "/amenities/excursion-to-disney-oklahoma",
       },

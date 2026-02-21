@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import Lottie from "lottie-react";
 import styles from "./CTAButtonV2.module.scss";
+import { useSmokeAnimation } from "@/hooks/useSmokeAnimation";
 
 type CTAButtonV2Props = {
   text: string;
@@ -14,7 +15,6 @@ type CTAButtonV2Props = {
   iconWrapperClassName?: string;
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
-  hoverAnimation?: Record<string, unknown>; // Lottie JSON data
   showAnimation?: boolean;
 };
 
@@ -27,17 +27,22 @@ export default function CTAButtonV2({
   iconWrapperClassName = "",
   disabled = false,
   type = "button",
-  hoverAnimation,
   showAnimation = false,
 }: CTAButtonV2Props) {
   const [isHovered, setIsHovered] = useState(false);
+  const { animationData, preload } = useSmokeAnimation();
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    if (showAnimation) preload();
+  };
 
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      onMouseEnter={() => setIsHovered(true)}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setIsHovered(false)}
       className={`
         ${styles.ctaButton} 
@@ -51,10 +56,10 @@ export default function CTAButtonV2({
       <span className={styles.hoverOverlay} />
 
       {/* Hover animation overlay */}
-      {showAnimation && isHovered && hoverAnimation && (
+      {showAnimation && isHovered && animationData && (
         <span className={styles.animationOverlay}>
           <Lottie
-            animationData={hoverAnimation}
+            animationData={animationData}
             loop={true}
             className="w-full h-full"
             style={{ mixBlendMode: "multiply" }}

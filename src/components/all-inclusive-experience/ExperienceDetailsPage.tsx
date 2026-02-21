@@ -12,7 +12,6 @@ import styles from "@/styles/scss/ExperienceDetails.module.scss";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import smokeAnimation from "../../../public/icons/smoke.json";
 import { MainNavbarV2 } from "../common/MainNavbarV2";
 import DescriptionCard from "./DescriptionCard";
 
@@ -174,7 +173,6 @@ export default function ExperienceDetailPage({ data }: Props) {
                     bgColor="#F5A039"
                     isMobile={isMobile}
                     onClick={handleBookClick}
-                    smokeAnimation={smokeAnimation}
                     showSmokeOnHover
                   />
                 </div>

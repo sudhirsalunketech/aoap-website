@@ -9,7 +9,6 @@ import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import MobileSidebar from "@/components/MobileSidebar";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import smokeAnimation from "../../../../../public/icons/smoke.json";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { AMENITY_FAQS, amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
@@ -158,7 +157,6 @@ export default function Page() {
                           <CTAButtonV2
                             text="Book My Experience"
                             className="item-center justify-center !min-h-[36px] !text-sm"
-                            hoverAnimation={smokeAnimation}
                             showAnimation
                           />
                         </Link>
