@@ -240,6 +240,7 @@ const pins: Pin[] = [
     top: "80%",
     slug: "trails",
     images: MAP_PIN_IMAGES["LAKE HOUSE"],
+    path: "/accommodations/pond-cabin",
     amenities: [
       "Lake View Stay",
       "Peaceful Surroundings",
