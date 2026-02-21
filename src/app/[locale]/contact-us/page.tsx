@@ -36,7 +36,7 @@ const CONTACT_CARDS = [
   },
   {
     icon: "/images/contactus-page-images/mail-icon.png",
-    label: "E-mail Us",
+    label: "Email Us",
     lines: ["info@aoapark.com"],
     action: "email",
     actionValue: "mailto:info@aoapark.com",
