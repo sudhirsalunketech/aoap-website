@@ -63,6 +63,31 @@ definitions:
           - docker push $LATEST_TAG
           - echo "✓ Pushed DEV images $FULL_TAG and $LATEST_TAG"
 
+    - step: &build-and-push-docker-stage
+        name: Build and Push Docker Image (Stage)
+        services:
+          - docker
+        script:
+          # Create .env file from Bitbucket variables (STAGE environment)
+          - echo "NEXT_PUBLIC_API_BASE_URL=$STAGE_NEXT_PUBLIC_API_BASE_URL" > .env
+          - echo "NEXT_PUBLIC_BASE_URL=$STAGE_NEXT_PUBLIC_BASE_URL" >> .env
+          - echo "NEXT_PUBLIC_CAMPSPOT_URL=$STAGE_NEXT_PUBLIC_CAMPSPOT_URL" >> .env
+          - echo "NEXT_PUBLIC_S3_BASE_URL=$STAGE_NEXT_PUBLIC_S3_BASE_URL" >> .env
+          - echo "Created .env file with STAGE build-time variables"
+
+          # Login to Docker Hub
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
+
+          # Build and push with STAGE tags
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
+          - export FULL_TAG=$IMAGE_NAME:aoap-webportal-stage-$IMAGE_TAG
+          - export LATEST_TAG=$IMAGE_NAME:aoap-webportal-stage-latest
+          - docker build -t $FULL_TAG -t $LATEST_TAG .
+          - docker push $FULL_TAG
+          - docker push $LATEST_TAG
+          - echo "✓ Pushed STAGE images $FULL_TAG and $LATEST_TAG"
+
     - step: &build-and-push-docker-prod
         name: Build and Push Docker Image (Prod)
         services:
@@ -89,17 +114,35 @@ definitions:
           - echo "✓ Pushed PROD images $FULL_TAG and $LATEST_TAG"
 
 pipelines:
-  # Default pipeline for all branches
-  default:
-    - step: *install
-    - parallel:
-        - step: *format
-        - step: *lint
-    - step: *build
+  # Default pipeline for all branches (commented to save build time)
+  # default:
+  #   - step: *install
+  #   - parallel:
+  #       - step: *format
+  #       - step: *lint
+  #   - step: *build
 
   # Branch-specific pipelines
   branches:
-    # Main branch - build and push Docker image
+    # Dev branch - run checks, build, and push Docker image with DEV environment
+    dev:
+      - step: *install
+      - parallel:
+          - step: *format
+          - step: *lint
+      - step: *build
+      - step: *build-and-push-docker-dev
+
+    # Stage branch - run checks, build, and push Docker image with STAGE environment
+    stage:
+      - step: *install
+      - parallel:
+          - step: *format
+          - step: *lint
+      - step: *build
+      - step: *build-and-push-docker-stage
+
+    # Main branch (production) - run checks, build, and push Docker image with PROD environment
     main:
       - step: *install
       - parallel:
@@ -107,22 +150,3 @@ pipelines:
           - step: *lint
       - step: *build
       - step: *build-and-push-docker-prod
-
-    # Release Feature branch - build and push Docker images (DEV then PROD)
-    "feat/aoap-webportal*":
-      - step: *install
-      - parallel:
-          - step: *format
-          - step: *lint
-      - step: *build
-      - parallel:
-          - step: *build-and-push-docker-dev
-          - step: *build-and-push-docker-prod
-
-    # Dev branches - checks and build only (no Docker push)
-    "feat/*":
-      - step: *install
-      - parallel:
-          - step: *format
-          - step: *lint
-      - step: *build
