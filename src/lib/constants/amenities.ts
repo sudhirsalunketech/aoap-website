@@ -15,7 +15,7 @@ Trained lifeguards are on duty during all operating hours, so parents can relax 
 
     age: "All ages",
     hours:
-      "Open seasonally from 9 AM to 5 PM daily. Pool access is included for all overnight guests. Pool access is not available to non-staying visitors.",
+      "Open seasonally from 10 AM to 9 PM daily. Pool access is included for all overnight guests. Pool access is not available to non-staying visitors.",
     features: [
       "Two adult pools plus a kid-friendly splash zone with shallow depths",
       "Poolside bar, snacks, and food delivery to cabanas",

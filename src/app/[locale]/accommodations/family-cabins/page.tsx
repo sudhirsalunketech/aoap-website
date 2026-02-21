@@ -7,7 +7,7 @@ const familyCabinData: StayDetailData = {
   title: "Family Cabins",
   subtitle: "Vacation With The Whole Crew",
   description: [
-    "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to five guests, making your world-class adventure both memorable and affordable.",
+    "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",
   ],
   mediaItems: [
     {
@@ -61,7 +61,7 @@ const familyCabinData: StayDetailData = {
       question: "How many people can stay in the Family Cabin?",
       answer: (
         <>
-          The Family Cabin sleeps up to <strong>5 guests</strong> comfortably in{" "}
+          The Family Cabin sleeps up to <strong>6 guests</strong> comfortably in{" "}
           <strong>two real bedrooms, each with a king-size bed</strong>.
         </>
       ),

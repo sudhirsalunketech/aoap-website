@@ -87,10 +87,6 @@ const luxuryOneBedroomData: StayDetailData = {
       icon: "/icons/monitor.svg",
       text: "TV",
     },
-    {
-      icon: "/images/svg/hot-tub.svg",
-      text: "Hot Tub",
-    },
   ],
   faqItems: [
     {
