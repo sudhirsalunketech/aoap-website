@@ -18,7 +18,6 @@ type BookingCTAConfig = {
   text: string;
   bgColor: string;
   onClick?: () => void;
-  smokeAnimation?: Record<string, unknown>;
   showSmokeOnHover?: boolean;
 };
 
@@ -636,7 +635,6 @@ export default function MainNavBar({
                   bgColor={bookingCTAConfig.bgColor}
                   isMobile={false}
                   onClick={bookingCTAConfig.onClick}
-                  smokeAnimation={bookingCTAConfig.smokeAnimation}
                   showSmokeOnHover={bookingCTAConfig.showSmokeOnHover}
                 />
 

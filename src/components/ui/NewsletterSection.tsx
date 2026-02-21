@@ -4,7 +4,6 @@ import { useMobile } from "@/hooks/useMobile";
 import { subscribeToNewsletter } from "@/lib/api/newsLetter";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import smokeAnimation from "../../../public/icons/smoke.json";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 
 function NewsletterBadge() {
@@ -175,7 +174,6 @@ function NewsletterBox() {
             <CTAButtonV2
               type="submit"
               text={loading ? "Submitting..." : "Submit"}
-              hoverAnimation={smokeAnimation}
               showAnimation
               className={`${isMobile ? "!text-xl w-[140px] h-[44px] [&_span]:!text-center" : "px-6 py-2"}`}
             />

@@ -13,7 +13,6 @@ import OfferSection from "@/components/ui/OfferSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React from "react";
-import smokeAnimation from "../../../../public/icons/smoke.json";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
 import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
@@ -216,7 +215,6 @@ const Page = () => {
                   ? "!min-h-[44px] !py-2 !text-base"
                   : "!min-h-[30px] !py-1 !text-sm"
               }
-              hoverAnimation={smokeAnimation}
               showAnimation
               onClick={handleBookClick}
             />

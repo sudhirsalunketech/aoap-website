@@ -1,65 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
-  hydrateConfig,
-  setConfigError,
+  fetchConfig,
   selectConfigLoaded,
+  selectConfigLoading,
 } from "@/store/features/configSlice";
-import type { NormalizedConfig } from "@/types/config";
 
 interface ConfigProviderProps {
-  /** Pre-fetched and transformed config from server */
-  initialConfig: NormalizedConfig | null;
-  /** Error message if config fetch failed on server */
-  error?: string | null;
-  /** Children to render */
   children: React.ReactNode;
 }
 
 /**
- * ConfigProvider - Hydrates Redux store with server-fetched config
+ * ConfigProvider - Fetches system config once on app mount and stores it in Redux.
  *
- * This component receives pre-fetched config from a server component
- * and dispatches it to Redux store on initial mount.
- *
- * Usage in layout:
- * ```tsx
- * // In a server component (layout.tsx)
- * const config = await fetchAndTransformConfig();
- *
- * // Pass to ConfigProvider
- * <ConfigProvider initialConfig={config}>
- *   {children}
- * </ConfigProvider>
- * ```
+ * On subsequent navigations the config is already in the Redux store,
+ * so no additional API call is made. A full browser reload will re-fetch.
  */
-export function ConfigProvider({
-  initialConfig,
-  error,
-  children,
-}: ConfigProviderProps) {
+export function ConfigProvider({ children }: ConfigProviderProps) {
   const dispatch = useAppDispatch();
   const isLoaded = useAppSelector(selectConfigLoaded);
-  const hasHydrated = useRef(false);
+  const isLoading = useAppSelector(selectConfigLoading);
 
   useEffect(() => {
-    // Only hydrate once
-    if (hasHydrated.current || isLoaded) {
-      return;
+    if (!isLoaded && !isLoading) {
+      dispatch(fetchConfig());
     }
-
-    hasHydrated.current = true;
-
-    if (error || !initialConfig) {
-      // If there was an error, dispatch error action (will use defaults)
-      dispatch(setConfigError(error || "Failed to load configuration"));
-    } else {
-      // Hydrate with the fetched config
-      dispatch(hydrateConfig(initialConfig));
-    }
-  }, [dispatch, initialConfig, error, isLoaded]);
+  }, [dispatch, isLoaded, isLoading]);
 
   return <>{children}</>;
 }

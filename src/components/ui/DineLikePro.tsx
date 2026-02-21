@@ -7,7 +7,6 @@ import Link from "next/link";
 import { useMobile } from "@/hooks/useMobile";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { useRouter } from "@/i18n/navigation";
-import smokeAnimation from "../../../public/icons/smoke.json";
 import { FOOD_MENU_PDF } from "@/lib/constants/common";
 import styles from "./styles/DineLikePro.module.scss";
 
@@ -214,7 +213,6 @@ const DineLikePro = () => {
             variant="white"
             iconSrc="/images/svg/car.svg"
             showAnimation={true}
-            hoverAnimation={smokeAnimation}
             className="!text-xs !min-h-[10px] !pl-4 !bg-white !text-[var(--brand-black)] hover:!bg-[var(--brand-black)] hover:!text-white !border !border-[var(--brand-orange)]"
             onClick={() => {
               router.push("/lodge-restaurant-and-bar");

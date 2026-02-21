@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import Lottie from "lottie-react";
 import styles from "./styles/CTAButton.module.scss";
+import { useSmokeAnimation } from "@/hooks/useSmokeAnimation";
 
 type CTAButtonProps = {
   text?: string;
@@ -22,10 +23,9 @@ type CTAButtonProps = {
   iconWrapperClassName?: string;
   onClick?: () => void;
   disabled?: boolean;
-  type?: "button" | "submit" | "reset"; // ✅ MUST EXIST
-  smokeAnimation?: Record<string, unknown>; // Lottie JSON data for smoke effect
-  showSmokeOnHover?: boolean; // Enable smoke effect on hover
-  hoverColor?: string; // Custom hover background color
+  type?: "button" | "submit" | "reset";
+  showSmokeOnHover?: boolean;
+  hoverColor?: string;
 };
 
 export default function CTAButton({
@@ -45,12 +45,12 @@ export default function CTAButton({
   iconWrapperClassName = "",
   onClick,
   disabled = false,
-  type = "button", // ✅ SAFE DEFAULT
-  smokeAnimation,
+  type = "button",
   showSmokeOnHover = false,
   hoverColor,
 }: CTAButtonProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const { animationData, preload } = useSmokeAnimation();
   const normalize = (color?: string) => (color || "").trim().toLowerCase();
 
   const resolveHoverColor = (baseColor?: string) => {
@@ -103,7 +103,10 @@ export default function CTAButton({
     <button
       onClick={onClick}
       disabled={disabled}
-      onMouseEnter={() => setIsHovered(true)}
+      onMouseEnter={() => {
+        setIsHovered(true);
+        if (showSmokeOnHover) preload();
+      }}
       onMouseLeave={() => setIsHovered(false)}
       className={`group ${styles.button} ${isMobile ? styles.mobile : ""} ${className} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
       type={type}
@@ -120,10 +123,10 @@ export default function CTAButton({
     >
       <span aria-hidden="true" className={styles.hoverOverlay} />
       {/* Smoke animation - appears on top of orange hover background */}
-      {showSmokeOnHover && isHovered && smokeAnimation && (
+      {showSmokeOnHover && isHovered && animationData && (
         <span className={styles.smokeOverlay}>
           <Lottie
-            animationData={smokeAnimation}
+            animationData={animationData}
             loop={true}
             className="w-full h-full"
             style={{ mixBlendMode: "multiply" }}

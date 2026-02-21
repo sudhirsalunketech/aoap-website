@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 type Props = {
   title: string;
@@ -18,6 +18,8 @@ export default function MapInfoCard({
   onClose,
 }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
 
   const validImages = images.filter(
     (img): img is string => typeof img === "string" && img.startsWith("/")
@@ -26,6 +28,58 @@ export default function MapInfoCard({
   useEffect(() => {
     setActiveIndex(0);
   }, [images]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    const diff = touchStartX.current - touchEndX.current;
+    const threshold = 30;
+
+    if (Math.abs(diff) < threshold) return;
+
+    if (diff > 0) {
+      // Swiped left → next image
+      setActiveIndex((prev) =>
+        prev === validImages.length - 1 ? 0 : prev + 1
+      );
+    } else {
+      // Swiped right → previous image
+      setActiveIndex((prev) =>
+        prev === 0 ? validImages.length - 1 : prev - 1
+      );
+    }
+  };
+
+  // Horizontal mouse-scroll cycles images
+  const wheelTimer = useRef<NodeJS.Timeout | null>(null);
+  const handleWheel = (e: React.WheelEvent) => {
+    if (validImages.length <= 1) return;
+    // Only react to horizontal scroll (deltaX)
+    if (Math.abs(e.deltaX) < 5) return;
+    e.preventDefault();
+
+    // Debounce so one scroll gesture = one image change
+    if (wheelTimer.current) return;
+    wheelTimer.current = setTimeout(() => {
+      wheelTimer.current = null;
+    }, 300);
+
+    if (e.deltaX > 0) {
+      setActiveIndex((prev) =>
+        prev === validImages.length - 1 ? 0 : prev + 1
+      );
+    } else {
+      setActiveIndex((prev) =>
+        prev === 0 ? validImages.length - 1 : prev - 1
+      );
+    }
+  };
 
   return (
     <div className="relative w-[260px] sm:w-[320px] flex flex-col items-stretch">
@@ -57,12 +111,18 @@ export default function MapInfoCard({
           </button>
         </div>
 
-        <div className="relative w-full h-[100px] sm:h-[140px] overflow-hidden rounded-[8px]">
+        <div
+          className="relative w-full h-[100px] sm:h-[140px] overflow-hidden rounded-[8px] touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onWheel={handleWheel}
+        >
           <Image
             src={validImages[activeIndex] ?? "/images/placeholder.jpg"}
             alt={title}
             fill
-            className="object-cover"
+            className="object-cover transition-opacity duration-300"
             priority
           />
 

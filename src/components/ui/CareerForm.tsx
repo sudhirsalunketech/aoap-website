@@ -15,7 +15,6 @@ import {
   Path,
   useForm,
 } from "react-hook-form";
-import smokeAnimation from "../../../public/icons/smoke.json";
 import {
   AREA_OF_EXPERTISE_OPTIONS,
   CAREER_LIMITS,
@@ -764,7 +763,6 @@ export default function CareerForm() {
                   isMobile={isMobile}
                   bgColor="var(--brand-orange)"
                   textColor="var(--white)"
-                  hoverAnimation={smokeAnimation}
                   showAnimation
                   className="w-40 h-11 flex !items-center !justify-center !text-sm"
                 />
