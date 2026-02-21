@@ -359,7 +359,7 @@ export default function MainNavBar({
           },
         ],
         simpleList: [
-          { label: "Invest with us", href: "/invest-with-us" },
+          { label: "Invest with us", href: "/invest-in-aoap-survey" },
           { label: "Careers", href: "/career-page" },
           {
             label: "Terms & Conditions",

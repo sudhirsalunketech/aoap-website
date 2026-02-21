@@ -405,7 +405,7 @@ export default function MainNavbarV2({
           "about-us",
           "contact-us",
           "hours-of-operation",
-          "invest-with-us",
+          "invest-in-aoap-survey",
           "career-page",
           "terms-and-conditions",
           "privacy-policy",
@@ -432,7 +432,7 @@ export default function MainNavbarV2({
           },
         ],
         simpleList: [
-          // { label: "Invest with us", href: "/invest-with-us" },
+          // { label: "Invest with us", href: "/invest-in-aoap-survey" },
           { label: "Careers", href: "/career-page" },
           { label: "Terms & Conditions", href: "/terms-and-conditions" },
           { label: "Privacy Policy", href: "/privacy-policy" },

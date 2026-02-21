@@ -79,7 +79,7 @@ export default function BookingWidgetV2({
     hasSyncedRef.current = true;
 
     if (!hasUrlParams) {
-      dispatch(setAdults(0));
+      dispatch(setAdults(1));
       dispatch(setChildren(0));
       dispatch(setPets(0));
       return;
