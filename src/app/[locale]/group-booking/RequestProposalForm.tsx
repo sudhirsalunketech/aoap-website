@@ -995,7 +995,7 @@ export default function RequestProposalSection() {
                   textColor="var(--white)"
                   hoverAnimation={smokeAnimation}
                   showAnimation
-                  className="w-40 h-11 !text-lg"
+                  className={`${isSubmitting ? "w-42" : "w-40"} h-11 !text-lg`}
                 />
                 {apiError && (
                   <p className={`text-xs mt-1 italic ${styles.red}`}>
