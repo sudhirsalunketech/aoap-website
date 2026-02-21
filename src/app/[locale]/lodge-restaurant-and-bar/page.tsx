@@ -9,7 +9,6 @@ import { useMobile } from "@/hooks/useMobile";
 import styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import smokeAnimation from "../../../../public/icons/smoke.json";
 import FoodSectionData, {
   foodSections,
   foodSectionTypes,
@@ -286,7 +285,6 @@ const FoodSection = () => {
           </div>
           <CTAButtonV2
             text={"Book My Experience"}
-            hoverAnimation={smokeAnimation}
             showAnimation
             className="text-sm"
             onClick={onClick}

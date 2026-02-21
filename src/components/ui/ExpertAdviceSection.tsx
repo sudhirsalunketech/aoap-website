@@ -13,7 +13,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import smokeAnimation from "../../../public/icons/smoke.json";
 import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 import MobileWave from "../common/mobileWave";
@@ -549,7 +548,6 @@ export default function ExpertAdviceSection() {
                     isMobile={false}
                     bgColor="#FFFFFF"
                     textColor="#494745"
-                    hoverAnimation={smokeAnimation}
                     showAnimation
                   />
 
@@ -956,7 +954,6 @@ export default function ExpertAdviceSection() {
                     isMobile
                     bgColor="#FFFFFF"
                     textColor="#494745"
-                    hoverAnimation={smokeAnimation}
                     showAnimation
                     className="text-base"
                   />
@@ -1001,11 +998,7 @@ export default function ExpertAdviceSection() {
         </div>
 
         <Link href="/faqs" className="mt-8 inline-block">
-          <CTAButtonV2
-            text="View All FAQs"
-            hoverAnimation={smokeAnimation}
-            showAnimation
-          />
+          <CTAButtonV2 text="View All FAQs" showAnimation />
         </Link>
       </div>
 

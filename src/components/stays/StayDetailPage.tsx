@@ -14,7 +14,6 @@ import { STAY_MAP_PINS } from "@/lib/constants/stayMapPins";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
-import smokeAnimation from "../../../public/icons/smoke.json";
 import BackButton from "../common/BackButton";
 
 interface StayDetailPageProps {
@@ -333,7 +332,6 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                     text="Book My Experience"
                     variant="orange"
                     onClick={handleBookClick}
-                    hoverAnimation={smokeAnimation}
                     showAnimation={true}
                     className="!min-h-[40px] !py-2"
                   />

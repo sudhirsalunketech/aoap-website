@@ -13,7 +13,6 @@ import Link from "next/link";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import smokeAnimation from "../../../../public/icons/smoke.json";
 import { COUNTRIES } from "../../../lib/constants/countryCode";
 
 const CONTACT_CARDS = [
@@ -625,7 +624,6 @@ export default function ContactMidSection() {
               <CTAButtonV2
                 type="submit"
                 text={isSubmitting ? "Submitting..." : "Submit"}
-                hoverAnimation={smokeAnimation}
                 showAnimation
                 disabled={isSubmitting}
                 className="w-[120px] sm:w-[110px] !text-lg sm:!text-sm"

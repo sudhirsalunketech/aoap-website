@@ -6,7 +6,6 @@ import { useMobile } from "@/hooks/useMobile";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import MobileSidebar from "@/components/MobileSidebar";
-import smokeAnimation from "../../../../public/icons/smoke.json";
 import StayCard from "../../../components/stays/StayCard";
 import { stayCards } from "../../../lib/constants/stayCardsData";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
@@ -140,7 +139,6 @@ const Page = () => {
         <CTAButtonV2
           text="Book My Experience"
           variant="orange"
-          hoverAnimation={smokeAnimation}
           showAnimation={true}
           onClick={() => {
             window.open(

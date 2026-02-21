@@ -5,7 +5,6 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Syne } from "next/font/google";
 import Image from "next/image";
 import React from "react";
-import smokeAnimation from "../../../../public/icons/smoke.json";
 import styles from "./about.module.scss";
 
 const syne = Syne({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
@@ -423,7 +422,6 @@ export default function AOAPHero() {
               <CTAButtonV2
                 text={"Book My Experience"}
                 className="item-center justify-center"
-                hoverAnimation={smokeAnimation}
                 showAnimation
                 onClick={() => {
                   if (typeof window !== "undefined") {
@@ -521,7 +519,6 @@ export default function AOAPHero() {
                   <CTAButtonV2
                     text={"Book My Experience"}
                     className="item-center justify-center"
-                    hoverAnimation={smokeAnimation}
                     showAnimation
                     onClick={() => {
                       if (typeof window !== "undefined") {
