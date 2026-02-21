@@ -222,20 +222,113 @@ export default function InvestWithUsPage() {
     },
   ];
   const faqs = [
-    { question: "How Can You Write Off 100% Off Of Your Active Income?" },
-    { question: "What Makes This Investment Less Risky?" },
-    { question: "How Are We Using Your Funds?" },
-    { question: "What's The Minimum Investment And Who Qualifies?" },
-    { question: "What's an Accredited Investor?" },
-    { question: "Is My Money Locked Up Long-Term?" },
-    { question: "What Kind Of Returns Should I Expect?" },
-    { question: "How fast can I start earning?" },
+    {
+      question: "What Makes This Investment Lower Risk?",
+      answer: (
+        <p>
+          In this structure, your investment is backed by{" "}
+          <strong>real, tangible collateral</strong> because you own the{" "}
+          <strong>entire cabin</strong>, not a small percentage of a syndication
+          or a fund. That means your capital isn't just tied to someone else's
+          balance sheet; it's tied to an{" "}
+          <strong>asset you can sell, transfer, or recover if needed</strong>.
+          Most equity and bond investments are essentially{" "}
+          <strong>unsecured</strong> you're relying on management performance
+          and market conditions with{" "}
+          <strong>no direct claim to a specific asset</strong>. Here, you have{" "}
+          <strong>direct ownership</strong>, a{" "}
+          <strong>clearer path to getting your principal back</strong>, and a{" "}
+          <strong>defined exit timeline</strong>, which makes the payback period
+          simple and efficient.
+        </p>
+      ),
+    },
+    {
+      question: "How Are We Using Your Funds?",
+      answer: (
+        <p>
+          <strong>Cabin Expansion:</strong> Your capital will go directly to our
+          expansion of <strong>new family cabins</strong> on the resort (the one
+          you would own). We have seen <strong>high demand</strong> for families
+          wanting to book with us and we are{" "}
+          <strong>increasing our bandwidth</strong> to meet the demand.
+        </p>
+      ),
+    },
+    {
+      question: "What's The Minimum Investment And Who Qualifies?",
+      answer: (
+        <p>
+          Minimum investment is <strong>$225,000</strong> for one family cabin
+          and this offer is for <strong>accredited investors</strong> per{" "}
+          <strong>SEC regulations</strong>.
+        </p>
+      ),
+    },
+    {
+      question: "What is an Accredited Investor?",
+      answer: (
+        <div className="space-y-3">
+          <p>
+            <strong>a. Income:</strong> Having an individual income exceeding
+            <strong> $200,000</strong> in each of the two most recent years, or
+            a joint income with a spouse exceeding <strong>$300,000</strong> for
+            those years, and a reasonable expectation of reaching the same
+            income level in the current year.
+          </p>
+          <p>
+            <strong>b. Net Worth:</strong> Having a net worth exceeding{" "}
+            <strong>$1 million</strong>, either individually or jointly with a
+            spouse, excluding the value of their primary residence.
+          </p>
+          <p>
+            <strong>c. Professional Certifications and Designations:</strong>{" "}
+            Holding in good standing certain professional certifications,
+            designations, or credentials that demonstrate financial
+            sophistication (e.g.,{" "}
+            <strong>Series 7, Series 65, Series 82</strong> licenses).
+          </p>
+        </div>
+      ),
+    },
+    {
+      question: "Is My Money Locked Up Long-Term?",
+      answer: (
+        <p>
+          No. You'll have <strong>100% liquidity</strong> starting{" "}
+          <strong>after year 2</strong>, with{" "}
+          <strong>flexible exit options</strong> depending on your investment
+          agreement.
+        </p>
+      ),
+    },
+    {
+      question: "What Kind Of Returns Should I Expect?",
+      answer: (
+        <p>
+          <strong>10.7-12.2% Annual Cash flow</strong> and{" "}
+          <strong>IRR of 12-16%</strong> depending on the terms you select.
+        </p>
+      ),
+    },
+    {
+      question: "How Soon Do I start Earning?",
+      answer: (
+        <p>
+          Once you complete your investment, your payments begin{" "}
+          <strong>immediately</strong>.{" "}
+          <strong>Cash flow begins with your first payment</strong>, and you'll
+          receive all{" "}
+          <strong>agreements, proformas, and tax documentation up front</strong>{" "}
+          during the due diligence process.
+        </p>
+      ),
+    },
   ];
 
   const faqItems = faqs.map((faq) => ({
     question: faq.question,
-    answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    answer: faq.answer,
   }));
 
   interface TeamMember {
