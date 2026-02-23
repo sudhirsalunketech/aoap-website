@@ -422,7 +422,7 @@ export default function MapsPage() {
   const filters = [
     {
       label: "Pool Complex",
-      icon: "/images/maps-and-directions-images/pool-icon.png",
+      icon: "/images/maps-and-directions-images/pool-2-icon.png",
     },
     {
       label: "Cabin Area",
@@ -442,32 +442,32 @@ export default function MapsPage() {
     },
     {
       label: "Figure 8 Course",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      icon: "/images/maps-and-directions-images/race-track-bw.png",
     },
     {
       label: "Orion's Belt",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      icon: "/images/maps-and-directions-images/race-track-bw.png",
     },
     {
       label: "Short Course",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      icon: "/images/maps-and-directions-images/race-track-bw.png",
       path: "/amenities/race-tracks",
     },
     {
       label: "Boulder Alley",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      icon: "/images/maps-and-directions-images/race-track-bw.png",
     },
     {
       label: "Drag Strip",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      icon: "/images/maps-and-directions-images/race-track-bw.png",
     },
     {
       label: "RC Track",
-      icon: "/images/maps-and-directions-images/race-track-icon.png",
+      icon: "/images/maps-and-directions-images/rc-track-icon.png",
     },
     {
       label: "Go-Karts",
-      icon: "/images/maps-and-directions-images/duplex-trackside-dry-cabins.png",
+      icon: "/images/maps-and-directions-images/go-carts.png",
     },
     {
       label: "Entrance",
@@ -653,7 +653,7 @@ export default function MapsPage() {
 
                   <div className="relative w-[1400px] sm:w-[1200px] lg:w-full lg:max-w-[1100px] lg:mx-auto h-[1000px] sm:h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
                     <Image
-                      src="/images/maps-and-directions-images/Final-map.png"
+                      src="/images/maps-and-directions-images/map-final.png"
                       alt="AOAP Resort Map"
                       fill
                       className={`object-cover transition-transform duration-500 ease-out ${
