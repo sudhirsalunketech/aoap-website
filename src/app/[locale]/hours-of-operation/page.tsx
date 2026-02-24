@@ -19,7 +19,7 @@ const HoursOfOperation = () => {
           />
         </section>
         {/* content section */}
-        <section>
+        <section className="max-w-[68rem] mx-auto">
           <ParkHours />
         </section>
         {/* footer section */}
