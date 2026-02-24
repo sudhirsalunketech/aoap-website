@@ -25,7 +25,7 @@ export default function ParkHours() {
 
   return (
     <main
-      className={`${styles.container} max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:p-8 flex flex-col lg:flex-row gap-4 md:gap-10`}
+      className={`${styles.container} max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:p-8 flex flex-col lg:flex-row gap-4 md:gap-10 font-medium`}
     >
       {/* PRIMARY CONTENT */}
       <article className={`${styles.leftColumn} w-full -mt-10`}>
@@ -39,7 +39,9 @@ export default function ParkHours() {
             />{" "}
             Park Hours
           </h1>
-          <p className="text-sm sm:text-base text-gray-600 max-w-2xl">
+          <p
+            className={`text-sm sm:text-base text-gray-600 max-w-2xl ${styles.blackText}`}
+          >
             Our core operating hours vary seasonally to ensure the best
             experience for our guests. If you&apos;re planning a visit,
             here&apos;s when gates open and the adventure begins.
@@ -50,29 +52,22 @@ export default function ParkHours() {
         <section aria-labelledby="park-hours-heading" className="mb-10">
           <div className="space-y-3">
             <div
-              className={`${styles.labelBg} inline-flex items-center gap-2 font-bold text-sm sm:text-base w-full md:w-[50%]`}
+              className={`${styles.labelBg} inline-flex items-center gap-2 font-semibold text-sm sm:text-base w-full md:w-[50%]`}
             >
-              <Clock size={18} aria-hidden="true" /> General Park Hours
+              <Clock size={18} strokeWidth={1.5} aria-hidden="true" /> General
+              Park Hours
             </div>
 
             <ul
-              className={`list-disc list-inside space-y-1 pl-6 sm:pl-4 text-sm font-medium ${styles.listStyle}`}
+              className={`list-disc list-inside space-y-1 pl-6 sm:pl-4 text-sm font-normal ${styles.listStyle}`}
             >
               <li>Monday &#8209; Friday: 8 AM &#8209; 10 PM</li>
             </ul>
           </div>
         </section>
-        <div className="my-10">
-          <Image
-            src={"/images/orange-line.png"}
-            alt={"orange line png"}
-            width={100}
-            height={100}
-            className="md:hidden w-full h-1"
-          />
-        </div>
+        <div className={styles.orangeLine} />
         {/* Amenity Hours Section */}
-        <section aria-labelledby="amenity-hours-heading">
+        <section aria-labelledby="amenity-hours-heading" className={`mt-8`}>
           <h2
             id="amenity-hours-heading"
             className="text-xl sm:text-2xl font-semibold mb-3 flex items-center gap-2"
@@ -86,7 +81,7 @@ export default function ParkHours() {
             Amenity Hours
           </h2>
 
-          <p className="text-sm sm:text-base text-gray-600 mb-6">
+          <p className={`text-sm text-medium mb-6 ${styles.blackText}`}>
             Each attraction operates on its own schedule. Here&apos;s when your
             favorite amenities are available.
           </p>
@@ -95,12 +90,13 @@ export default function ParkHours() {
             <section>
               <h3 className="sr-only">Pool Complex Hours</h3>
               <div
-                className={`${styles.labelBg} flex items-center gap-2 font-bold mb-3 text-sm sm:text-base`}
+                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-3 text-sm sm:text-base`}
               >
-                <Clock size={18} aria-hidden="true" /> Pool Complex
+                <Clock size={18} strokeWidth={1.5} aria-hidden="true" /> Pool
+                Complex
               </div>
               <ul
-                className={`list-disc list-inside text-sm space-y-1 pl-6 px-10  ${styles.listStyle}`}
+                className={`list-disc list-inside text-sm space-y-1 pl-6 px-10 font-normal  ${styles.listStyle}`}
               >
                 <li>Closed seasonally (open hours based on sundown)</li>
                 <li>Lifeguards on duty during active swim hours.</li>
@@ -110,11 +106,14 @@ export default function ParkHours() {
             <section>
               <h3 className="sr-only">Restaurant Hours</h3>
               <div
-                className={`${styles.labelBg} flex items-center gap-2 font-bold mb-3 text-sm sm:text-base`}
+                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-3 text-sm sm:text-base`}
               >
-                <Clock size={18} aria-hidden="true" /> Restaurant
+                <Clock size={18} strokeWidth={1.5} aria-hidden="true" />{" "}
+                Restaurant
               </div>
-              <ul className={`text-sm space-y-1 pl-6  ${styles.listStyle}`}>
+              <ul
+                className={`text-sm space-y-1 pl-6 font-normal  ${styles.listStyle}`}
+              >
                 <li>Breakfast: 7 AM &#8209; 10 AM</li>
                 <li>Lunch: 12 PM &#8209; 3 PM</li>
                 <li>Dinner: 5 PM &#8209; 9 PM</li>
@@ -124,12 +123,13 @@ export default function ParkHours() {
             <section>
               <h3 className="sr-only">RC Rentals Hours</h3>
               <div
-                className={`${styles.labelBg} flex items-center gap-2 font-bold mb-3 text-sm sm:text-base`}
+                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-3 text-sm sm:text-base`}
               >
-                <Clock size={18} aria-hidden="true" /> RC Rentals
+                <Clock size={18} strokeWidth={1.5} aria-hidden="true" /> RC
+                Rentals
               </div>
               <ul
-                className={`list-disc list-inside text-sm pl-6  ${styles.listStyle}`}
+                className={`list-disc list-inside text-sm pl-6 font-normal ${styles.listStyle}`}
               >
                 <li>8 AM &#8209; 10 PM (included)</li>
               </ul>
@@ -138,45 +138,37 @@ export default function ParkHours() {
             <section>
               <h3 className="sr-only">Private Cabana Hours</h3>
               <div
-                className={`${styles.labelBg} flex items-center gap-2 font-bold mb-3 text-sm sm:text-base`}
+                className={`${styles.labelBg} flex items-center gap-2 mb-3 text-sm font-semibold`}
               >
-                <Clock size={18} aria-hidden="true" /> Private Cabanas
+                <Clock size={18} strokeWidth={1.5} aria-hidden="true" />
+                <span>Private Cabanas</span>
               </div>
               <ul
-                className={`list-disc list-inside text-sm pl-6 ${styles.listStyle}`}
+                className={`list-disc list-inside text-sm pl-6 font-normal  ${styles.listStyle}`}
               >
                 <li>Open only when pool is open (closed seasonally)</li>
               </ul>
             </section>
           </div>
         </section>
-      </article>
-
-      <div className="block md:hidden">
-        <Image
-          src={"/images/orange-line.png"}
-          alt={"orange line png"}
-          width={100}
-          height={100}
-          className="md:hidden w-full h-1"
-        />{" "}
-      </div>
+      </article>{" "}
+      <div className={`block md:hidden ${styles.orangeLine} !h-[0.5px]`} />
       {/* SIDEBAR / SUPPORTING CONTENT */}
       <div
-        className={`${styles.rightColumn} ${styles.blackText} w-full lg:max-w-sm px-4 md:px-0 flex flex-col gap-4`}
+        className={`${styles.rightColumn} ${styles.blackText} w-full lg:max-w-sm md:px-0 flex flex-col gap-4 font-bold -mt-12 md:mt-0 `}
         aria-labelledby="visit-tips-heading"
       >
-        <section className={`semibold ${styles.blackText}`}>
-          <h2 className="font-['Syne'] text-xl md:text-2xl mb-2">
+        <section className={`${styles.blackText}`}>
+          <h2 className="font-['Syne'] text-xl font-bold md:text-2xl mb-2">
             Know Before You Go
           </h2>
 
-          <p className="font-['Poppins'] text-sm md:text-base mb-3">
+          <p className="font-['Poppins'] font-base text-sm mb-3">
             A few helpful reminders to make your visit seamless:
           </p>
 
           <ul
-            className={`pl-6 font-['Poppins'] text-sm md:text-base space-y-2 mb-6  ${styles.listStyle}`}
+            className={`pl-6 font-['Poppins'] !font-normal text-sm space-y-2 mb-6  ${styles.listStyle}`}
           >
             <li>
               Hours may vary due to weather, maintenance, or private events.
@@ -195,11 +187,11 @@ export default function ParkHours() {
         </section>
 
         <section>
-          <h2 className="font-['Syne'] text-xl md:text-2xl mb-2">
+          <h2 className="font-['Syne'] text-xl md:text-2xl mb-2 font-bold">
             Ready to Plan Your Visit?
           </h2>
 
-          <p className="font-['Poppins'] text-sm md:text-base mb-5">
+          <p className={`font-['Poppins'] mb-5 text-sm`}>
             Your adventure begins the moment you arrive. Explore packages, book
             your stay, or dive deeper into the experiences waiting for you at
             AOAP.
