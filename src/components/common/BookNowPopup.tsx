@@ -268,7 +268,7 @@ export default function BookNowPopup({
                     <button
                       type="button"
                       onClick={() => handleCounterDecrement(adults, setAdults)}
-                      className="filter-counter-button"
+                      className={styles.counterButton}
                     >
                       <Image
                         src="/icons/minus.svg"
@@ -290,7 +290,7 @@ export default function BookNowPopup({
                             childrenCount
                           );
                       }}
-                      className="filter-counter-button"
+                      className={styles.counterButton}
                     >
                       <Image
                         src="/icons/plus.svg"
@@ -310,7 +310,7 @@ export default function BookNowPopup({
                       onClick={() =>
                         handleCounterDecrement(childrenCount, setChildrenCount)
                       }
-                      className="filter-counter-button"
+                      className={styles.counterButton}
                     >
                       <Image
                         src="/icons/minus.svg"
@@ -332,7 +332,7 @@ export default function BookNowPopup({
                             childrenCount
                           );
                       }}
-                      className="filter-counter-button"
+                      className={styles.counterButton}
                     >
                       <Image
                         src="/icons/plus.svg"
@@ -350,7 +350,7 @@ export default function BookNowPopup({
                     <button
                       type="button"
                       onClick={() => handleCounterDecrement(pets, setPets)}
-                      className="filter-counter-button"
+                      className={styles.counterButton}
                     >
                       <Image
                         src="/icons/minus.svg"
@@ -366,7 +366,7 @@ export default function BookNowPopup({
                       onClick={() => {
                         if (pets < PETS_MAX_COUNT) setPets(pets + 1);
                       }}
-                      className="filter-counter-button"
+                      className={styles.counterButton}
                     >
                       <Image
                         src="/icons/plus.svg"

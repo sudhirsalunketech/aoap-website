@@ -529,15 +529,15 @@ export default function BookingSummary({
 
           {/* Share Cart */}
           {showActions && (
-            <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
-              <span className="share-cart-text">{t("shareCart")}</span>
-              <div className="share-icon-container">
+            <div className={styles.shareCartAction}>
+              <span className={styles.shareCartText}>{t("shareCart")}</span>
+              <div className={styles.shareIconContainer}>
                 <Image
                   src="/images/svg/share.svg"
                   alt="Share Cart"
                   width={18}
                   height={18}
-                  className="w-4 h-4"
+                  className={styles.shareCartIcon}
                 />
               </div>
             </div>

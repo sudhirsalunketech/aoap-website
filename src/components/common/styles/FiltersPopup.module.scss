@@ -25,20 +25,29 @@
   // Mobile footer button overrides
   :global(.filter-apply-button) {
     width: auto;
-    min-width: 140px;
+    min-width: 130px;
     height: 2.5rem;
-    padding: 0 0.5rem 0 3.8rem;
+    padding: 0 0.75rem;
     font-size: 16px;
     border-radius: 2.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
+    position: relative;
+  }
+
+  :global(.filter-apply-button span) {
+    width: 100%;
+    text-align: center;
   }
 
   :global(.filter-apply-button-icon) {
     width: 24px !important;
     height: 24px !important;
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
 
     img {
       width: 24px !important;
@@ -48,19 +57,89 @@
   }
 }
 
-// Grunge border image on top of mobile bottom sheet
-.mobileTopBorder {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 25px;
-  z-index: 10;
-  background-color: rgba(0, 0, 0, 0.5);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-image: url("/images/grunge_white_background.png");
-  border-radius: 0;
+// // Grunge border image on top of mobile bottom sheet
+// .mobileTopBorder {
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   height: 25px;
+//   z-index: 10;
+//   background-color: rgba(0, 0, 0, 0.5);
+//   background-size: 100% 100%;
+//   background-repeat: no-repeat;
+//   background-image: url("/images/grunge_white_background.png");
+//   border-radius: 0;
+// }
+
+.counterButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid #e2e2e2;
+  color: $brand-black;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  img {
+    transition: filter 0.2s ease;
+  }
+
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    background: #fff5ea;
+    border-color: $brand-orange;
+    color: $brand-orange;
+
+    img {
+      filter: invert(66%) sepia(59%) saturate(1154%) hue-rotate(340deg)
+        brightness(101%) contrast(93%);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.footerButtons {
+  :global(.filter-apply-button) {
+    width: auto;
+    min-width: 120px;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    font-size: 16px;
+    border-radius: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  :global(.filter-apply-button span) {
+    width: 100%;
+    text-align: center;
+    margin-right: 12px;
+  }
+
+  :global(.filter-apply-button-icon) {
+    width: 24px !important;
+    height: 24px !important;
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+
+    img {
+      width: 24px !important;
+      height: 24px !important;
+      filter: brightness(0) invert(1) !important;
+    }
+  }
 }
 
 @keyframes fadeIn {
