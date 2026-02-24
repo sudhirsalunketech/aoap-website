@@ -76,6 +76,40 @@
   text-align: center;
 }
 
+.counterButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid #e2e2e2;
+  color: $brand-black;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  img {
+    transition: filter 0.2s ease;
+  }
+
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    background: #fff5ea;
+    border-color: $brand-orange;
+    color: $brand-orange;
+
+    img {
+      filter: invert(66%) sepia(59%) saturate(1154%) hue-rotate(340deg)
+        brightness(101%) contrast(93%);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
 .locationHeader {
   border-radius: 2.5rem;
   background: $light-orange-200;
