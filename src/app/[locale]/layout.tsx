@@ -8,7 +8,6 @@ import LangAttributeSetter from "@/components/LangAttributeSetter";
 import LocaleProvider from "./locale-provider";
 import AuthBootstrap from "./AuthBootstrap";
 import { ConfigProvider } from "@/components/common/ConfigProvider";
-import { getServerConfig } from "@/lib/getServerConfig";
 
 type Props = {
   children: ReactNode;
@@ -19,12 +18,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// Helper to get base URL (adjust based on your deployment)
 function getBaseUrl() {
   if (process.env.NEXT_PUBLIC_HOST_NAME) {
     return process.env.NEXT_PUBLIC_HOST_NAME;
   }
-  // Fallback for development - in production, this should be your actual domain
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
@@ -50,19 +47,13 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
 
-  // Fetch messages and config in parallel for better performance
-  const [messages, { config, error }] = await Promise.all([
-    getMessages(),
-    getServerConfig(),
-  ]);
+  const messages = await getMessages();
 
   return (
     <LocaleProvider locale={locale} messages={messages}>
       <LangAttributeSetter />
       <AuthBootstrap />
-      <ConfigProvider initialConfig={config} error={error}>
-        {children}
-      </ConfigProvider>
+      <ConfigProvider>{children}</ConfigProvider>
     </LocaleProvider>
   );
 }

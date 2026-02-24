@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import type { ConfigState, NormalizedConfig } from "@/types/config";
 import type { ConfigKeyValue } from "@/constants/configKeys";
 import {
@@ -8,6 +8,26 @@ import {
   CHILDREN_MAX_COUNT,
   PETS_MAX_COUNT,
 } from "@/constants/configKeys";
+import { fetchSystemConfig } from "@/lib/api/config";
+import { transformConfig } from "@/lib/transformConfig";
+
+/** Async thunk — fetches system config from the API once on app mount */
+export const fetchConfig = createAsyncThunk(
+  "config/fetchConfig",
+  async (_, { getState, rejectWithValue }) => {
+    const { config } = getState() as { config: ConfigState };
+    if (config.isLoaded) return config.config;
+
+    try {
+      const response = await fetchSystemConfig();
+      return transformConfig(response);
+    } catch (err) {
+      return rejectWithValue(
+        err instanceof Error ? err.message : "Failed to fetch config"
+      );
+    }
+  }
+);
 
 /** ---------------- Initial State ---------------- */
 
@@ -75,6 +95,27 @@ const configSlice = createSlice({
       state.isLoading = false;
       state.error = null;
     },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchConfig.pending, (state) => {
+        if (!state.isLoaded) {
+          state.isLoading = true;
+          state.error = null;
+        }
+      })
+      .addCase(fetchConfig.fulfilled, (state, action) => {
+        state.config = { ...DEFAULT_CONFIG_VALUES, ...action.payload };
+        state.isLoaded = true;
+        state.isLoading = false;
+        state.error = null;
+      })
+      .addCase(fetchConfig.rejected, (state, action) => {
+        state.config = { ...DEFAULT_CONFIG_VALUES };
+        state.isLoaded = true;
+        state.isLoading = false;
+        state.error = (action.payload as string) || "Failed to fetch config";
+      });
   },
 });
 

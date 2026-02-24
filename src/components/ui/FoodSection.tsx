@@ -5,7 +5,6 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import smokeAnimation from "../../../public/icons/smoke.json";
 
 export default function FoodSection() {
   const isMobile = useMobile();
@@ -68,7 +67,6 @@ export default function FoodSection() {
             text="Go to Food & Dining"
             variant="orange"
             iconSrc="/images/svg/car.svg"
-            hoverAnimation={smokeAnimation}
             showAnimation={true}
             onClick={() => router.push("/lodge-restaurant-and-bar")}
           />

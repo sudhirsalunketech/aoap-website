@@ -18,7 +18,6 @@ import {
   Path,
   useForm,
 } from "react-hook-form";
-import smokeAnimation from "../../../../public/icons/smoke.json";
 import calendarStyles from "../../../components/ui/styles/BookingCalendar.module.scss";
 import styles from "./groupbooking.module.scss";
 import EmailSvg from "/public/icons/email-2.svg";
@@ -993,9 +992,8 @@ export default function RequestProposalSection() {
                   isMobile={isMobile}
                   bgColor="var(--brand-orange)"
                   textColor="var(--white)"
-                  hoverAnimation={smokeAnimation}
                   showAnimation
-                  className="w-40 h-11 !text-lg"
+                  className={`${isSubmitting ? "w-42" : "w-40"} h-11 !text-lg`}
                 />
                 {apiError && (
                   <p className={`text-xs mt-1 italic ${styles.red}`}>

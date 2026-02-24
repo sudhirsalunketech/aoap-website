@@ -83,7 +83,7 @@ const racingClinicData: ExperienceDetailData = {
     driversAge: "21+ or Permit with 21+ Guardian",
     vehicle: "1 Polaris RZR SxS included",
     cost: "Included with stay",
-    passengersAge: "12+",
+    passengersAge: "5+",
   },
 
   includedWithStay: [
@@ -119,7 +119,7 @@ const racingClinicData: ExperienceDetailData = {
 
   rules: {
     ageRequirement:
-      "Drivers must be 21+ or hold a valid permit with a 21+ guardian present. Passengers must be 12+.",
+      "Drivers must be 21+ or hold a valid permit with a 21+ guardian present. Passengers must be 5+.",
     hoursOfOperation: "AM / NOON ACTIVITY",
   },
 

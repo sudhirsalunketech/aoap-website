@@ -17,7 +17,6 @@ import StickyNavBar from "@/components/ui/StickyNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import smokeAnimation from "../../../public/icons/smoke.json";
 import ScenicFooterBlock from "../common/ScenicFooterBlock";
 import Panorama2D from "../map/Panorama2D";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
@@ -47,7 +46,6 @@ export default function AoapHomepageCompressed() {
           );
         }
       },
-      smokeAnimation: smokeAnimation,
       showSmokeOnHover: true,
     }),
     [isMobile]
@@ -284,7 +282,6 @@ export default function AoapHomepageCompressed() {
               text={isMobile ? "Book Now" : "Book Now"}
               variant="white"
               iconSrc="/images/svg/car.svg"
-              hoverAnimation={smokeAnimation}
               showAnimation={true}
               className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
                 isMobile ? homepageStyles.heroCtaButtonMobile : ""

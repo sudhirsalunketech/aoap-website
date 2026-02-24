@@ -14,7 +14,6 @@ import ThrillSeekerIcon from "@/components/icons/itineraries/ThrillSeekerIcon";
 
 // CTA Button
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import smokeAnimation from "../../../../public/icons/smoke.json";
 
 import MobileSidebar from "@/components/MobileSidebar";
 import HeroHeadderSection from "@/components/common/HeroHeadderSection";
@@ -231,7 +230,6 @@ function ItinerariesPageContent() {
               <CTAButtonV2
                 text="Book My Experience"
                 variant="orange"
-                hoverAnimation={smokeAnimation}
                 showAnimation={true}
                 onClick={() =>
                   window.open(
@@ -244,7 +242,6 @@ function ItinerariesPageContent() {
               <CTAButtonV2
                 text="Get in Touch with us"
                 variant="white"
-                hoverAnimation={smokeAnimation}
                 showAnimation={true}
                 onClick={() => (window.location.href = "/contact-us")}
               />
@@ -257,7 +254,6 @@ function ItinerariesPageContent() {
               <CTAButtonV2
                 text="Book My Experience"
                 variant="orange"
-                hoverAnimation={smokeAnimation}
                 showAnimation={true}
                 onClick={() =>
                   window.open(
@@ -270,7 +266,6 @@ function ItinerariesPageContent() {
               <CTAButtonV2
                 text="Get in Touch with us"
                 variant="white"
-                hoverAnimation={smokeAnimation}
                 showAnimation={true}
                 onClick={() => (window.location.href = "/contact-us")}
               />
