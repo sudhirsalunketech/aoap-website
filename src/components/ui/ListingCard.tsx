@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -59,6 +60,20 @@ export default function ListingCard({
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isBookNowHovered, setIsBookNowHovered] = useState(false);
   const [showFullDescription, setShowFullDescription] = useState(false);
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [mouseStart, setMouseStart] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [mouseEnd, setMouseEnd] = useState<{ x: number; y: number } | null>(
+    null
+  );
+  const [isDragging, setIsDragging] = useState(false);
+  const minSwipeDistance = 30;
 
   // Check if this product is in the cart
   const isInCart = useAppSelector(selectIsProductInCart(id));
@@ -90,6 +105,151 @@ export default function ListingCard({
 
   const truncatedDescription = truncateDescription(description);
   const shouldTruncate = description.length > 160;
+
+  const goToNextImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setCurrentImageIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const goToPrevImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  };
+
+  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return;
+    setTouchEnd(null);
+    setTouchStart({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY,
+    });
+  };
+
+  const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStart) return;
+    const currentX = e.targetTouches[0].clientX;
+    const currentY = e.targetTouches[0].clientY;
+    const distanceX = Math.abs(touchStart.x - currentX);
+    const distanceY = Math.abs(touchStart.y - currentY);
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    if (totalDistance >= 10) {
+      setTouchEnd({
+        x: currentX,
+        y: currentY,
+      });
+      if (distanceX > distanceY) {
+        e.preventDefault();
+      }
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      return;
+    }
+
+    const distanceX = touchStart.x - touchEnd.x;
+    const distanceY = touchStart.y - touchEnd.y;
+    const totalDistance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    if (totalDistance < minSwipeDistance) {
+      setTouchStart(null);
+      setTouchEnd(null);
+      return;
+    }
+
+    const isLeftSwipe = distanceX > 0;
+    const isRightSwipe = distanceX < 0;
+    const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+    if (!isVerticalSwipe) {
+      if (isLeftSwipe) {
+        goToNextImage();
+      } else if (isRightSwipe) {
+        goToPrevImage();
+      }
+    }
+
+    setTouchStart(null);
+    setTouchEnd(null);
+  };
+
+  const onDesktopMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (images.length <= 1) return;
+    e.preventDefault();
+    setIsDragging(true);
+    setMouseEnd(null);
+    setMouseStart({
+      x: e.clientX,
+      y: e.clientY,
+    });
+  };
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!mouseStart) return;
+      setMouseEnd({
+        x: e.clientX,
+        y: e.clientY,
+      });
+    };
+
+    const handleMouseUp = () => {
+      if (!mouseStart) {
+        setIsDragging(false);
+        return;
+      }
+
+      if (!mouseEnd) {
+        setIsDragging(false);
+        setMouseStart(null);
+        return;
+      }
+
+      const distanceX = mouseStart.x - mouseEnd.x;
+      const distanceY = mouseStart.y - mouseEnd.y;
+      const totalDistance = Math.sqrt(
+        distanceX * distanceX + distanceY * distanceY
+      );
+
+      if (totalDistance >= minSwipeDistance) {
+        const isLeftSwipe = distanceX > 0;
+        const isRightSwipe = distanceX < 0;
+        const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX);
+
+        if (!isVerticalSwipe) {
+          if (isLeftSwipe) {
+            setCurrentImageIndex((prev) => (prev + 1) % images.length);
+          } else if (isRightSwipe) {
+            setCurrentImageIndex((prev) =>
+              prev === 0 ? images.length - 1 : prev - 1
+            );
+          }
+        }
+      }
+
+      setIsDragging(false);
+      setMouseStart(null);
+      setMouseEnd(null);
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging, mouseStart, mouseEnd, images.length]);
 
   const handleBook = (bookingData: BookingData) => {
     // Pass listing and booking data to parent
@@ -124,15 +284,24 @@ export default function ListingCard({
           className={`relative flex-shrink-0 ${
             isMobile ? "w-full h-[12.5rem]" : "w-full md:w-[20.625rem]"
           }`}
+          style={{ touchAction: "pan-y" }}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
         >
           {/* Main Image */}
-          <Image
-            src={images[currentImageIndex] || images[0]}
-            alt={title}
-            fill
-            className="object-cover"
-            unoptimized
-          />
+          <div
+            className="relative w-full h-full cursor-grab active:cursor-grabbing select-none"
+            onMouseDown={onDesktopMouseDown}
+          >
+            <Image
+              src={images[currentImageIndex] || images[0]}
+              alt={title}
+              fill
+              className="object-cover"
+              unoptimized
+            />
+          </div>
 
           {/* Tags - Top Left */}
           {tags.length > 0 && (
@@ -242,18 +411,27 @@ export default function ListingCard({
             />
           </button>
 
-          {/* Image Carousel Dots - Bottom Center */}
+          {/* Side Arrows */}
           {images.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-10 flex gap-2">
-              {images.map((_, idx) => (
-                <button
-                  key={idx}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    idx === currentImageIndex ? "bg-white w-6" : "bg-white/50"
-                  }`}
-                  aria-label={`Go to image ${idx + 1}`}
-                />
-              ))}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-3">
+              <button
+                onClick={(e) => goToPrevImage(e)}
+                className={`bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full transition-colors shadow-md ${
+                  isMobile ? "p-1.5" : "p-2"
+                }`}
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={isMobile ? 18 : 14} />
+              </button>
+              <button
+                onClick={(e) => goToNextImage(e)}
+                className={`bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full transition-colors shadow-md ${
+                  isMobile ? "p-1.5" : "p-2"
+                }`}
+                aria-label="Next image"
+              >
+                <ChevronRight size={isMobile ? 18 : 14} />
+              </button>
             </div>
           )}
         </div>

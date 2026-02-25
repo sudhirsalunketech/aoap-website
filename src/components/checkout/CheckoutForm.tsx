@@ -11,13 +11,22 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import {
   addressDetails,
+  type FormField,
   personalDetails,
 } from "../../../data/checkoutFormConfig";
+import { COUNTRIES } from "@/lib/constants/countryCode";
 import line from "../../../public/images/svg/line.svg";
 
 // 1. Import RHF and Zod dependencies
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, UseFormRegister, FieldErrors } from "react-hook-form";
+import {
+  useForm,
+  UseFormRegister,
+  FieldErrors,
+  Control,
+  Controller,
+  useWatch,
+} from "react-hook-form";
 import { z } from "zod";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import {
@@ -60,9 +69,32 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 
 // Define schema inline
 const MIN_AGE = 18;
+const NAME_MAX_LENGTH = 40;
+const ADDRESS_MAX_LENGTH = 100;
+const CITY_MAX_LENGTH = 90;
+const POSTAL_CODE_MIN_LENGTH = 3;
+const POSTAL_CODE_MAX_LENGTH = 10;
+const PHONE_MAX_LENGTH = 15;
+const VALIDATION_DELAY_MS = 900;
+type CountryOption = { name: string; code: string; short: string };
+
 const checkoutSchema = z.object({
-  firstName: z.string().min(1, "First Name is required."),
-  lastName: z.string().min(1, "Last Name is required."),
+  firstName: z
+    .string()
+    .min(1, "First Name is required.")
+    .max(
+      NAME_MAX_LENGTH,
+      `First Name must be at most ${NAME_MAX_LENGTH} characters.`
+    )
+    .regex(/^[A-Za-z\s-]+$/, "First Name can contain letters only."),
+  lastName: z
+    .string()
+    .min(1, "Last Name is required.")
+    .max(
+      NAME_MAX_LENGTH,
+      `Last Name must be at most ${NAME_MAX_LENGTH} characters.`
+    )
+    .regex(/^[A-Za-z\s-]+$/, "Last Name can contain letters only."),
   email: z
     .string()
     .min(1, "Email is required.")
@@ -70,8 +102,9 @@ const checkoutSchema = z.object({
   countryCode: z.string().min(1, "Select country code."),
   phone: z
     .string()
+    .regex(/^\d+$/, "Phone number can contain numbers only.")
     .min(10, "A valid phone number is required.")
-    .max(15, "Phone number is too long."),
+    .max(PHONE_MAX_LENGTH, "Phone number is too long."),
   dob: z
     .string()
     .optional()
@@ -93,11 +126,40 @@ const checkoutSchema = z.object({
       }
       return age >= MIN_AGE;
     }, `Must be at least ${MIN_AGE} years old to proceed.`),
-  address1: z.string().min(5, "Address Line 1 is required."),
-  address2: z.string().optional(),
-  city: z.string().min(1, "City is required."),
+  address1: z
+    .string()
+    .min(5, "Address Line 1 is required.")
+    .max(
+      ADDRESS_MAX_LENGTH,
+      `Address Line 1 must be at most ${ADDRESS_MAX_LENGTH} characters.`
+    ),
+  address2: z
+    .string()
+    .max(
+      ADDRESS_MAX_LENGTH,
+      `Address Line 2 must be at most ${ADDRESS_MAX_LENGTH} characters.`
+    )
+    .optional(),
+  city: z
+    .string()
+    .min(1, "City is required.")
+    .max(CITY_MAX_LENGTH, `City must be at most ${CITY_MAX_LENGTH} characters.`)
+    .regex(/^[A-Za-z\s]+$/, "City can contain letters and spaces only."),
   stateProvince: z.string().min(1, "State/Province is required."),
-  postalCode: z.string().min(3, "A valid Postal/Zip Code is required."),
+  postalCode: z
+    .string()
+    .min(
+      POSTAL_CODE_MIN_LENGTH,
+      `Postal/Zip Code must be at least ${POSTAL_CODE_MIN_LENGTH} characters.`
+    )
+    .max(
+      POSTAL_CODE_MAX_LENGTH,
+      `Postal/Zip Code must be at most ${POSTAL_CODE_MAX_LENGTH} characters.`
+    )
+    .regex(
+      /^[A-Za-z0-9\- ]+$/,
+      "Postal/Zip Code can contain letters, numbers, spaces and hyphens only."
+    ),
   country: z.string().min(1, "Country is required."),
 });
 
@@ -105,11 +167,59 @@ export type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
 // Phone Field Component
 const PhoneField: React.FC<{
+  control: Control<CheckoutFormValues>;
   register: UseFormRegister<CheckoutFormValues>;
   errors: FieldErrors<CheckoutFormValues> | undefined;
-  countryCodeOptions: string[];
+  countryOptions: CountryOption[];
   readOnly?: boolean;
-}> = ({ register, errors, countryCodeOptions, readOnly }) => {
+}> = ({ control, register, errors, countryOptions, readOnly }) => {
+  const [hint, setHint] = useState<string | null>(null);
+  const hintTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const countryCodeRef = React.useRef<HTMLDivElement>(null);
+  const measureRef = React.useRef<HTMLSpanElement>(null);
+  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  const usCountry =
+    countryOptions.find((country) => country.short === "US") ||
+    countryOptions[0];
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryOption>(usCountry);
+  const [selectWidth, setSelectWidth] = useState<number>(72);
+  const selectedCode = useWatch({ control, name: "countryCode" });
+
+  const showHint = (msg: string) => {
+    setHint(msg);
+    if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+    hintTimerRef.current = setTimeout(() => setHint(null), 2000);
+  };
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        countryCodeRef.current &&
+        !countryCodeRef.current.contains(event.target as Node)
+      ) {
+        setIsCodeOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  useEffect(() => {
+    if (!selectedCode) return;
+    const matched = countryOptions.find(
+      (country) => country.code === selectedCode
+    );
+    if (matched) setSelectedCountry(matched);
+  }, [selectedCode, countryOptions]);
+
+  useEffect(() => {
+    if (!measureRef.current) return;
+    const text = `${selectedCountry.code} (${selectedCountry.short})`;
+    measureRef.current.textContent = text;
+    setSelectWidth(Math.max(72, measureRef.current.offsetWidth + 16));
+  }, [selectedCountry]);
+
   const readOnlyStyle = readOnly
     ? { backgroundColor: "#f5f5f5", cursor: "default" as const }
     : {};
@@ -119,26 +229,108 @@ const PhoneField: React.FC<{
         Phone Number<span className="text-red-600">*</span>
       </label>
       <div className={styles.phoneWrapper} style={readOnlyStyle}>
-        <select
-          {...register("countryCode")}
-          className={styles.countrySelect}
-          defaultValue="+1"
-          disabled={readOnly}
-          style={readOnlyStyle}
-        >
-          <option value="+1">+1</option>
-          {countryCodeOptions.map((code) => (
-            <option key={code} value={code}>
-              {code}
-            </option>
-          ))}
-        </select>
+        <span
+          ref={measureRef}
+          className={styles.phoneCodeMeasure}
+          aria-hidden="true"
+        />
+        <Controller
+          name="countryCode"
+          control={control}
+          render={({ field }) => (
+            <div
+              ref={countryCodeRef}
+              className={styles.phoneCustomSelectWrapper}
+            >
+              <button
+                type="button"
+                className={`${styles.phoneCustomSelectTrigger} ${errors?.countryCode ? styles.customSelectError : ""}`}
+                onClick={() => !readOnly && setIsCodeOpen((prev) => !prev)}
+                disabled={readOnly}
+                aria-expanded={isCodeOpen}
+                aria-haspopup="listbox"
+                style={{ width: selectWidth, ...readOnlyStyle }}
+              >
+                <span>{`${selectedCountry.code} (${selectedCountry.short})`}</span>
+                <span
+                  className={`${styles.customSelectArrow} ${isCodeOpen ? styles.customSelectArrowOpen : ""}`}
+                >
+                  <Image
+                    src="/images/svg/BlackArrow-dropDown.svg"
+                    alt=""
+                    width={10}
+                    height={10}
+                  />
+                </span>
+              </button>
+              {isCodeOpen && (
+                <div
+                  className={styles.customSelectPanel}
+                  role="listbox"
+                  style={{ minWidth: 170 }}
+                >
+                  {countryOptions.map((country) => {
+                    const isSelected =
+                      selectedCountry.code === country.code &&
+                      selectedCountry.short === country.short;
+                    return (
+                      <button
+                        key={`${country.name}-${country.code}`}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        className={`${styles.customSelectOption} ${isSelected ? styles.customSelectOptionSelected : ""}`}
+                        onClick={() => {
+                          setSelectedCountry(country);
+                          field.onChange(country.code);
+                          field.onBlur();
+                          setIsCodeOpen(false);
+                        }}
+                      >
+                        <span className="whitespace-nowrap">
+                          {country.code} ({country.short})
+                        </span>
+                        <span className="text-[10px] text-placeholder-gray truncate">
+                          {country.name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+        />
         <div className={styles.divider}></div>
         <input
           type="text"
           placeholder="Phone number"
           {...register("phone")}
           className={styles.phoneInput}
+          inputMode="numeric"
+          pattern="[0-9]*"
+          maxLength={PHONE_MAX_LENGTH}
+          onKeyDown={(e) => {
+            if (
+              e.key.length === 1 &&
+              !/[0-9]/.test(e.key) &&
+              !e.ctrlKey &&
+              !e.metaKey
+            ) {
+              e.preventDefault();
+              showHint("Special characters are not allowed");
+            }
+          }}
+          onInput={(e) => {
+            const target = e.currentTarget;
+            const cleaned = target.value
+              .replace(/\D/g, "")
+              .slice(0, PHONE_MAX_LENGTH);
+            if (cleaned !== target.value) {
+              showHint("Special characters are not allowed");
+            }
+            target.value = cleaned;
+          }}
           readOnly={readOnly}
           style={readOnlyStyle}
         />
@@ -151,6 +343,11 @@ const PhoneField: React.FC<{
       {errors?.countryCode && (
         <p className="text-xs" style={{ color: "#f00", marginTop: "5px" }}>
           {errors.countryCode.message}
+        </p>
+      )}
+      {!errors?.phone && hint && (
+        <p className="text-xs" style={{ color: "#b45309", marginTop: "5px" }}>
+          {hint}
         </p>
       )}
     </div>
@@ -462,9 +659,12 @@ const CheckoutForm: React.FC = () => {
   // Login mode toggle (email by default, like SignUpPopup)
   const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
 
-  // Get country code options from config
-  const countryCodeField = personalDetails.find((f) => f.id === "countryCode");
-  const countryCodeOptions = countryCodeField?.options || [];
+  // Phone country code from shared countryCode constants
+  const countryOptions = COUNTRIES.filter(
+    (country, index, self) =>
+      self.findIndex((current) => current.code === country.code) === index
+  );
+  const countryCodeOptions = countryOptions.map((country) => country.code);
 
   // Split fields for rendering
   const phoneFieldIndex = personalDetails.findIndex(
@@ -472,17 +672,69 @@ const CheckoutForm: React.FC = () => {
   );
   const fieldsBeforePhone = personalDetails.slice(0, phoneFieldIndex);
   const fieldsAfterPhone = personalDetails.slice(phoneFieldIndex + 2);
+  const isPersonalFieldReadOnly = (fieldId: string) =>
+    isAuthed && fieldId !== "dob";
+
+  const getFieldValidationProps = (fieldId: FormField["id"]) => {
+    if (fieldId === "firstName" || fieldId === "lastName") {
+      return {
+        allowPattern: /[A-Za-z\s-]/,
+        maxLength: NAME_MAX_LENGTH,
+        hintMessage: "Special characters are not allowed",
+        casing: "titlecase" as const,
+      };
+    }
+
+    if (fieldId === "email") {
+      return {
+        allowPattern: /[A-Za-z0-9@._+\-']/,
+        maxLength: 120,
+        hintMessage: "Only English characters are allowed",
+        casing: "lowercase" as const,
+      };
+    }
+
+    if (fieldId === "address1" || fieldId === "address2") {
+      return {
+        allowPattern: /[A-Za-z0-9\s,.'#/\-]/,
+        maxLength: ADDRESS_MAX_LENGTH,
+        hintMessage: "Special characters are not allowed",
+      };
+    }
+
+    if (fieldId === "city") {
+      return {
+        allowPattern: /[A-Za-z\s]/,
+        maxLength: CITY_MAX_LENGTH,
+        hintMessage: "Special characters are not allowed",
+        casing: "titlecase" as const,
+      };
+    }
+
+    if (fieldId === "zip") {
+      return {
+        allowPattern: /[A-Za-z0-9\- ]/,
+        maxLength: POSTAL_CODE_MAX_LENGTH,
+        hintMessage: "Only letters, numbers, spaces and hyphens are allowed",
+      };
+    }
+
+    return {};
+  };
 
   // Initialize React Hook Form with Zod resolver
   // Pre-fill from profile if user is logged in
   const {
+    control,
     register,
     handleSubmit,
     reset,
     formState: { errors, isValid },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
-    mode: "onBlur",
+    mode: "onChange",
+    reValidateMode: "onChange",
+    delayError: VALIDATION_DELAY_MS,
     defaultValues: {
       firstName: profile?.firstName || "",
       lastName: profile?.lastName || "",
@@ -494,7 +746,7 @@ const CheckoutForm: React.FC = () => {
       city: "",
       stateProvince: "",
       postalCode: "",
-      country: "",
+      country: "United States",
       dob: profile?.dob || "",
     },
   });
@@ -819,7 +1071,6 @@ const CheckoutForm: React.FC = () => {
                               className={styles.countrySelect}
                               defaultValue="+1"
                             >
-                              <option value="+1">+1</option>
                               {countryCodeOptions.map((code) => (
                                 <option key={code} value={code}>
                                   {code}
@@ -1005,16 +1256,19 @@ const CheckoutForm: React.FC = () => {
                   <InputField
                     key={field.id}
                     field={field}
+                    control={control}
                     register={register}
                     error={errors}
-                    readOnly={isAuthed}
+                    readOnly={isPersonalFieldReadOnly(field.id)}
+                    {...getFieldValidationProps(field.id)}
                   />
                 ))}
 
                 <PhoneField
+                  control={control}
                   register={register}
                   errors={errors}
-                  countryCodeOptions={countryCodeOptions}
+                  countryOptions={countryOptions}
                   readOnly={isAuthed}
                 />
 
@@ -1022,9 +1276,11 @@ const CheckoutForm: React.FC = () => {
                   <InputField
                     key={field.id}
                     field={field}
+                    control={control}
                     register={register}
                     error={errors}
-                    readOnly={isAuthed}
+                    readOnly={isPersonalFieldReadOnly(field.id)}
+                    {...getFieldValidationProps(field.id)}
                   />
                 ))}
               </div>
@@ -1036,9 +1292,11 @@ const CheckoutForm: React.FC = () => {
                   <InputField
                     key={field.id}
                     field={field}
+                    control={control}
                     register={register}
                     error={errors}
-                    readOnly={isAuthed}
+                    // readOnly={isAuthed}
+                    {...getFieldValidationProps(field.id)}
                   />
                 ))}
               </div>
@@ -1048,9 +1306,11 @@ const CheckoutForm: React.FC = () => {
                   <InputField
                     key={field.id}
                     field={field}
+                    control={control}
                     register={register}
                     error={errors}
-                    readOnly={isAuthed}
+                    // readOnly={isAuthed}
+                    {...getFieldValidationProps(field.id)}
                   />
                 ))}
               </div>
