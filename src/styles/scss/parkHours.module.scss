@@ -48,7 +48,7 @@
     #fff8f1 54.14%,
     #f7ecd4 98.79%
   );
-
+  color: $brand-black;
   border-radius: 8px;
   padding: 0.75rem 1.25rem;
 }
@@ -62,4 +62,7 @@
 .orangeLine {
   height: 1px;
   background-color: $brand-orange;
+}
+.brandBlackText {
+  color: $brand-black;
 }
