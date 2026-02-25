@@ -241,8 +241,8 @@ const PaymentDetails: React.FC<{
       {/* Payment Options */}
       <div className={styles.paymentOptions}>
         <ToggleOption
-          heading="Full Amount"
-          description="Pay the full amount now and complete your booking"
+          heading="Amount"
+          description="Pay the amount now and complete your booking"
           isActive={paymentOption === "full"}
           onClick={() => setPaymentOption("full")}
         />
@@ -450,7 +450,8 @@ const CheckoutForm: React.FC = () => {
     if (paymentStatus === "failed") {
       showToast.error(
         "Payment Failed",
-        "Your payment could not be completed. Please try again."
+        "Your payment could not be completed. Please try again.",
+        { duration: 10000 }
       );
       const url = new URL(window.location.href);
       url.searchParams.delete("payment");
