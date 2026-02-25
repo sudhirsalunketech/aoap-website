@@ -157,9 +157,12 @@ export default function BookNowPopup({
     setSelectedUnitId(selectedUnitId === unitId ? null : unitId);
   };
 
+  const totalGuests = adults + childrenCount + pets;
+  const canBook = Boolean(selectedUnitId) && totalGuests > 0 && adults > 0;
+
   const handleBook = () => {
-    if (!selectedUnitId) {
-      return; // Don't allow booking without selecting a unit
+    if (!selectedUnitId || totalGuests < 1 || adults < 1) {
+      return;
     }
     const bookingData: BookingData = {
       adults,
@@ -437,10 +440,10 @@ export default function BookNowPopup({
           <button
             type="button"
             onClick={handleBook}
-            disabled={!selectedUnitId}
+            disabled={!canBook}
             className={cn(
               "filter-apply-button",
-              !selectedUnitId && "opacity-50 cursor-not-allowed"
+              !canBook && "opacity-50 cursor-not-allowed"
             )}
           >
             <span>{isEditMode ? "Update this cabin" : "Book this cabin"}</span>

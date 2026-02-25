@@ -99,6 +99,8 @@ export const updateGuestProfile = async (
 
 // Sign Up Types
 export type SignUpPayload = {
+  firstName: string;
+  lastName: string;
   email: string;
   mobile: string;
   password: string;
@@ -163,8 +165,8 @@ export type VerifyOtpPayload = {
 };
 
 export type VerifyOtpBatchPayload = {
-  emailOtp: string;
-  mobileOtp: string;
+  emailOtp?: string;
+  mobileOtp?: string;
 };
 
 export type ResendOtpPayload = {
@@ -197,6 +199,25 @@ export const verifyOtpBatch = async (payload: VerifyOtpBatchPayload) => {
  */
 export const resendOtp = async (payload: ResendOtpPayload) => {
   const response = await axiosAPI.post("/guest/resend/otp", payload);
+  return response;
+};
+
+// Edit Contact Types
+export type RequestEditContactPayload = {
+  email?: string;
+  mobile?: string;
+};
+
+/**
+ * Request to edit contact info (email/mobile).
+ * Validates the new value is not a duplicate before accepting.
+ * @param payload - The contact fields to update
+ * @returns Promise resolving to the response
+ */
+export const requestEditContact = async (
+  payload: RequestEditContactPayload
+) => {
+  const response = await axiosAPI.post("/guest/request-edit-contact", payload);
   return response;
 };
 

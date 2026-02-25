@@ -21,8 +21,8 @@ export interface PoliciesData {
 
 export const policiesData: PoliciesData = {
   checkInOut: [
-    { label: "Check-in", time: "02:00 PM" },
-    { label: "Check-out", time: "12:00 PM" },
+    { label: "Check-in", time: "03:00 PM" },
+    { label: "Check-out", time: "11:00 AM" },
   ],
   propertyPolicies: [
     {
