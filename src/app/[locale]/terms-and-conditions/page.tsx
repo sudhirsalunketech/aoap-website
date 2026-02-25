@@ -3,6 +3,7 @@
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import Link from "next/link";
 import styles from "./termsFaq.module.scss";
 
 const TERMS_SECTIONS = [
@@ -38,7 +39,27 @@ You agree to make only legitimate reservations in good faith for use by yourself
 
   {
     title: "Privacy",
-    content: `Your submission of information on the site is subject to the AOAPARK Privacy Statement for Guests, which is available in our Privacy Policy section. By using the site and submitting your information, you acknowledge that you have read and agree to the terms outlined in the Privacy Policy.`,
+    content: (
+      <>
+        Your submission of information on the site is subject to the AOAPARK
+        Privacy Statement for Guests, which is available in our{" "}
+        <Link
+          href="/privacy-policy"
+          style={{ fontWeight: "500", textDecoration: "underline" }}
+        >
+          Privacy Policy
+        </Link>{" "}
+        section. By using the site and submitting your information, you
+        acknowledge that you have read and agree to the terms outlined in the{" "}
+        <Link
+          href="/privacy-policy"
+          style={{ fontWeight: "500", textDecoration: "underline" }}
+        >
+          Privacy Policy
+        </Link>
+        .
+      </>
+    ),
   },
 
   {
@@ -172,9 +193,7 @@ export default function TermsAndConditionsPage() {
             &quot;AOAP Info&quot;. The downloading, reproduction, or
             re-transmission of AOAP OPERATIONS LLC Information, other than for
             non-commercial individual use, is strictly prohibited, except to the
-            extent permitted with prior written consent by AOAP OPERATIONS LLC
-            or by travel agents for business-only purposes in accordance with
-            the Travel Agent section below.
+            extent permitted with prior written consent by AOAP OPERATIONS LLC.
           </p>
 
           <div className="w-full h-[1px] bg-[#F5A623] my-10"></div>
@@ -227,8 +246,7 @@ export default function TermsAndConditionsPage() {
             portions of these Terms and Conditions at any time without notice
             and, unless otherwise indicated, such changes will become effective
             immediately upon posting; therefore, please check these Terms and
-            Conditions periodically for changes. We will display the effective
-            date of these Terms and Conditions at the top of this page.
+            Conditions periodically for changes.
           </p>
         </div>
       </section>
@@ -244,6 +262,21 @@ export default function TermsAndConditionsPage() {
             }))}
           />
         </div>
+        <p className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-14 font-semibold text-base">
+          If you have questions about these Terms and Conditions, please send an
+          email:{" "}
+          <span
+            className={`${styles.orangeText} cursor-pointer hover:opacity-80`}
+            onClick={() =>
+              window.open(
+                "https://mail.google.com/mail/u/0/?fs=1&to=info@aoapark.com&tf=cm",
+                "_blank"
+              )
+            }
+          >
+            info@aoapark.com
+          </span>
+        </p>
       </section>
 
       <ScenicFooterBlock />
