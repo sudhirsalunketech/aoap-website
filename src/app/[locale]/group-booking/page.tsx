@@ -36,7 +36,7 @@ const corporateFaqItems = [
     question: "How far in advance should we book?",
     answer: (
       <p>
-        We recommend booking <strong>2–4 months in advance</strong> for
+        We recommend booking <strong>2&ndash;4 months in advance</strong> for
         corporate groups to ensure preferred lodging, activity availability, and
         private meeting space. Larger groups or peak-season bookings may require
         additional lead time. However, we can occasionally accommodate shorter
@@ -87,6 +87,7 @@ const corporateFaqItems = [
 const GroupBooking = () => {
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
 
   // Prevent body scroll when sidebar is open
   useEffect(() => {
@@ -155,27 +156,48 @@ const GroupBooking = () => {
         className={`relative bg-[#2D4739] my-10 py-16 px-6 bg-[url('/images/svg/itineraries/lines.svg')]
           ${grundeBorderStyle.grungeContainer}`}
       >
-        <div className="flex flex-col max-w-7xl mx-auto">
+        <div className="flex flex-col max-w-[85%] mx-auto">
           <div className="flex flex-col gap-4 max-w-4xl mx-auto text-center text-white">
             <h2 className="font-['Syne'] font-medium text-2xl md:text-3xl">
               Why AOAP for Corporate Events?
             </h2>
-            <p className="text-sm md:text-base opacity-90 max-w-lg mx-auto">
-              Whether you’re hosting a leadership retreat, team-building day, or
-              client experience, AOAP makes planning effortless — with immersive
-              activities, elevated hospitality, and a setting that feels like a
-              true escape.{" "}
+            <p className="text-sm md:text-base opacity-90 max-w-2xl md:max-w-[59%] mx-auto">
+              Whether you&apos;re hosting a leadership retreat, team-building
+              day, or client experience, AOAP makes planning effortless — with
+              immersive activities, elevated hospitality, and a setting that
+              feels like a true escape.{" "}
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mt-16 justify-items-center">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_1fr] gap-12 mt-16 justify-items-center">
             {featureData.map((item: FeatureCard, index) => (
-              <div key={index} className="w-full max-w-[420px]">
-                <ActivityCard
-                  image={item.imageUrl}
-                  title={item.title}
-                  description={item.description}
-                  hideSubtitleAndCTA={true}
+              <div
+                key={index}
+                onMouseEnter={() => setHoveredId(index)}
+                onMouseLeave={() => setHoveredId(null)}
+                className="relative group w-full max-w-[420px] overflow-visible"
+              >
+                <div
+                  className={`absolute left-1/2 top-[58%] w-[120%] h-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ease-out pointer-events-none ${
+                    hoveredId === index
+                      ? "opacity-60 scale-100"
+                      : "opacity-0 scale-95"
+                  }`}
+                  style={{
+                    backgroundColor: "var(--brand-orange-200)",
+                    boxShadow: "0px 4px 120px 0px var(--brand-orange-200)",
+                    filter: "blur(24px)",
+                    zIndex: 5,
+                  }}
                 />
+
+                <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
+                  <ActivityCard
+                    image={item.imageUrl}
+                    title={item.title}
+                    description={item.description}
+                    hideSubtitleAndCTA={true}
+                  />
+                </div>
               </div>
             ))}
           </div>

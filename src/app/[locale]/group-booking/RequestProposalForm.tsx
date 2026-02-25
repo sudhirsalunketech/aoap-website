@@ -1008,9 +1008,9 @@ export default function RequestProposalSection() {
             className={`relative text-white p-10 mt-6 w-full lg:w-80 shadow-xl ${styles.blackBG}`}
           >
             <div className={styles.grungeHeader} />
-            <div className="relative z-10 py-4">
+            <div className="relative z-10 py-2 -mt-2">
               <h3 className="text-xl font-bold mb-8">Connect with us now</h3>
-              <div className="space-y-8">
+              <div className="space-y-8 mt-6">
                 <ContactItem
                   Icon={EmailSvg}
                   label="Email us"
