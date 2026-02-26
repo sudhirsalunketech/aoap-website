@@ -47,10 +47,10 @@ async function getPublishedProducts(): Promise<Product[]> {
   try {
     while (hasMore) {
       const url = `${apiBaseUrl}/catalog/basic-info?limit=${limit}&offset=${offset}`;
-      
+
       const response = await fetch(url, {
         next: { revalidate: sitemapConfig.api.revalidate },
-        headers: { 'Content-Type': 'application/json' },
+        headers: { "Content-Type": "application/json" },
         signal: AbortSignal.timeout(10000),
       });
 
@@ -85,7 +85,9 @@ async function getPublishedProducts(): Promise<Product[]> {
     return allProducts;
   } catch (error) {
     console.error("Error fetching products for sitemap:", error);
-    console.warn(`Sitemap will include ${allProducts.length} products (partial data)`);
+    console.warn(
+      `Sitemap will include ${allProducts.length} products (partial data)`
+    );
     return allProducts;
   }
 }
@@ -112,12 +114,14 @@ async function getPublishedEvents(): Promise<Event[]> {
 
       const response = await fetch(url.toString(), {
         next: { revalidate: sitemapConfig.api.revalidate },
-        headers: { 'Content-Type': 'application/json' },
+        headers: { "Content-Type": "application/json" },
         signal: AbortSignal.timeout(10000),
       });
 
       if (!response.ok) {
-        console.error(`Failed to fetch events: ${response.status} - ${url.toString()}`);
+        console.error(
+          `Failed to fetch events: ${response.status} - ${url.toString()}`
+        );
         break;
       }
 
@@ -147,7 +151,9 @@ async function getPublishedEvents(): Promise<Event[]> {
     return allEvents;
   } catch (error) {
     console.error("Error fetching events for sitemap:", error);
-    console.warn(`Sitemap will include ${allEvents.length} events (partial data)`);
+    console.warn(
+      `Sitemap will include ${allEvents.length} events (partial data)`
+    );
     return allEvents;
   }
 }
@@ -162,7 +168,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   console.log(`Sitemap generation started - ENV: ${env}, Base URL: ${baseUrl}`);
 
   if (baseUrl.includes("localhost") && env === "production") {
-    console.warn("WARNING: NEXT_PUBLIC_BASE_URL not set correctly in production!");
+    console.warn(
+      "WARNING: NEXT_PUBLIC_BASE_URL not set correctly in production!"
+    );
   }
 
   const staticRoutes = discoverStaticPages();
@@ -202,9 +210,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const totalUrls = staticPages.length + productPages.length + eventPages.length;
-  
-  console.log(`Sitemap generated: ${staticPages.length} static, ${productPages.length} products, ${eventPages.length} events = ${totalUrls} total URLs`);
+  const totalUrls =
+    staticPages.length + productPages.length + eventPages.length;
+
+  console.log(
+    `Sitemap generated: ${staticPages.length} static, ${productPages.length} products, ${eventPages.length} events = ${totalUrls} total URLs`
+  );
 
   return [...staticPages, ...productPages, ...eventPages];
 }
