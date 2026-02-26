@@ -3,18 +3,19 @@
 import {
   Dialog,
   DialogContent,
-  DialogTrigger,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
-import { Unit } from "@/lib/api/catalogs";
 import {
   ADULTS_MAX_COUNT,
   CHILDREN_MAX_COUNT,
   PETS_MAX_COUNT,
 } from "@/constants/configKeys";
+import { MAP_PIN_IMAGES } from "@/constants/mapPinImages";
 import { useMobile } from "@/hooks/useMobile";
+import { Unit } from "@/lib/api/catalogs";
 import showToast from "@/lib/toast";
+import { cn } from "@/lib/utils";
 import {
   selectAdults as selectWidgetAdults,
   selectChildren as selectWidgetChildren,
@@ -22,7 +23,7 @@ import {
 import { selectCartItems } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./styles/BookNowPopup.module.scss";
 
@@ -55,6 +56,7 @@ export type BookingData = {
 };
 
 const DEFAULT_MAX_GUESTS = 4;
+const CABIN_AREA_PIN_LEFT = "19%";
 
 export default function BookNowPopup({
   children,
@@ -155,6 +157,12 @@ export default function BookNowPopup({
 
   const handleUnitSelect = (unitId: string) => {
     setSelectedUnitId(selectedUnitId === unitId ? null : unitId);
+  };
+
+  const handleCabinAreaPinClick = () => {
+    if (!selectedUnitId && units.length > 0) {
+      setSelectedUnitId(units[0].unitId);
+    }
   };
 
   const totalGuests = adults + childrenCount + pets;
@@ -393,11 +401,37 @@ export default function BookNowPopup({
               </div>
               <div className={styles.mapContainer}>
                 <Image
-                  src="/images/green-bg-map.png"
+                  src="/images/maps-and-directions-images/map-enhanced.png"
                   alt="Location Map"
                   fill
                   className="object-cover"
                 />
+                <div
+                  className={styles.cabinAreaPinWrap}
+                  style={{
+                    left: CABIN_AREA_PIN_LEFT,
+                    top: isMobile ? "85%" : "95%",
+                  }}
+                >
+                  <button
+                    type="button"
+                    className={styles.cabinAreaPinTrigger}
+                    aria-label={`Select ${title}`}
+                  >
+                    <div className={styles.cabinAreaPinImage}>
+                      <Image
+                        src={
+                          MAP_PIN_IMAGES.CABINS[0] || "/images/placeholder.jpg"
+                        }
+                        alt={title}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className={styles.cabinAreaPinLine} />
+                    <div className={styles.cabinAreaPinLabel}>{title}</div>
+                  </button>
+                </div>
               </div>
             </div>
 

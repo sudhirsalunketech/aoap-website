@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
@@ -73,6 +73,7 @@ export default function ListingCard({
     null
   );
   const [isDragging, setIsDragging] = useState(false);
+  const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const minSwipeDistance = 30;
 
   // Check if this product is in the cart
@@ -251,6 +252,35 @@ export default function ListingCard({
     };
   }, [isDragging, mouseStart, mouseEnd, images.length]);
 
+  useEffect(() => {
+    return () => {
+      if (wheelTimer.current) {
+        clearTimeout(wheelTimer.current);
+      }
+    };
+  }, []);
+
+  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (isMobile || images.length <= 1) return;
+
+    const isHorizontalScroll = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    if (!isHorizontalScroll || Math.abs(e.deltaX) < 5) return;
+
+    e.preventDefault();
+
+    // Debounce so one trackpad swipe gesture maps to one image change
+    if (wheelTimer.current) return;
+    wheelTimer.current = setTimeout(() => {
+      wheelTimer.current = null;
+    }, 300);
+
+    if (e.deltaX > 0) {
+      goToNextImage();
+    } else {
+      goToPrevImage();
+    }
+  };
+
   const handleBook = (bookingData: BookingData) => {
     // Pass listing and booking data to parent
     const listing: ProductPricing = {
@@ -288,6 +318,7 @@ export default function ListingCard({
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
+          onWheel={onWheel}
         >
           {/* Main Image */}
           <div
@@ -352,11 +383,13 @@ export default function ListingCard({
             <div className="absolute bottom-0 left-0 z-10">
               <div
                 className={`${styles.allInclusiveBadge} text-white font-semibold bg-brand-orange rounded-tr-[1.25rem] ${
-                  isMobile ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-xs"
+                  isMobile ? "px-3 py-4 text-xs" : "px-3 py-4 text-xs"
                 }`}
               >
-                <p className="mb-0 text-center">ALL</p>
-                <p className="mb-0 text-center">INCLUSIVE</p>
+                {/* <p className="mb-0 text-center">ALL</p>
+                <p className="mb-0 text-center">INCLUSIVE</p> */}
+                <p className="m-0 leading-none text-center">ALL</p>
+                <p className="m-0 leading-none text-center">INCLUSIVE</p>
               </div>
             </div>
           )}
