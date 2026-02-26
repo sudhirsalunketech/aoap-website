@@ -46,18 +46,16 @@ async function getPublishedProducts(): Promise<Product[]> {
 
   try {
     while (hasMore) {
-      const response = await fetch(
-        `${apiBaseUrl}/catalog/basic-info?limit=${limit}&offset=${offset}`,
-        {
-          next: { revalidate: sitemapConfig.api.revalidate },
-        }
-      );
+      const url = `${apiBaseUrl}/catalog/basic-info?limit=${limit}&offset=${offset}`;
+      
+      const response = await fetch(url, {
+        next: { revalidate: sitemapConfig.api.revalidate },
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(10000),
+      });
 
       if (!response.ok) {
-        console.error(
-          `Failed to fetch products (offset ${offset}):`,
-          response.statusText
-        );
+        console.error(`Failed to fetch products: ${response.status} - ${url}`);
         break;
       }
 
@@ -83,10 +81,12 @@ async function getPublishedProducts(): Promise<Product[]> {
       }
     }
 
+    console.log(`Sitemap: Fetched ${allProducts.length} published products`);
     return allProducts;
   } catch (error) {
     console.error("Error fetching products for sitemap:", error);
-    return allProducts; // Return what we have so far
+    console.warn(`Sitemap will include ${allProducts.length} products (partial data)`);
+    return allProducts;
   }
 }
 
@@ -112,13 +112,12 @@ async function getPublishedEvents(): Promise<Event[]> {
 
       const response = await fetch(url.toString(), {
         next: { revalidate: sitemapConfig.api.revalidate },
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(10000),
       });
 
       if (!response.ok) {
-        console.error(
-          `Failed to fetch events (offset ${offset}):`,
-          response.statusText
-        );
+        console.error(`Failed to fetch events: ${response.status} - ${url.toString()}`);
         break;
       }
 
@@ -144,10 +143,12 @@ async function getPublishedEvents(): Promise<Event[]> {
       }
     }
 
+    console.log(`Sitemap: Fetched ${allEvents.length} published events`);
     return allEvents;
   } catch (error) {
     console.error("Error fetching events for sitemap:", error);
-    return allEvents; // Return what we have so far
+    console.warn(`Sitemap will include ${allEvents.length} events (partial data)`);
+    return allEvents;
   }
 }
 
@@ -156,49 +157,37 @@ async function getPublishedEvents(): Promise<Event[]> {
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const env = process.env.NODE_ENV || "development";
 
-  // 1. AUTO-DISCOVER static pages from file system
+  console.log(`Sitemap generation started - ENV: ${env}, Base URL: ${baseUrl}`);
+
+  if (baseUrl.includes("localhost") && env === "production") {
+    console.warn("WARNING: NEXT_PUBLIC_BASE_URL not set correctly in production!");
+  }
+
   const staticRoutes = discoverStaticPages();
+  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
+    url: `${baseUrl}${route === "/" ? "" : route}`,
+    lastModified: new Date(),
+    changeFrequency: getChangeFrequency(route),
+    priority: getRoutePriority(route),
+  }));
 
-  console.log(
-    `📄 Sitemap: Discovered ${staticRoutes.length} static pages automatically`
-  );
-
-  // 2. Generate URLs for static pages (no locale prefix)
-  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => {
-    const url = `${baseUrl}${route === "/" ? "" : route}`;
-
-    return {
-      url,
-      lastModified: new Date(),
-      changeFrequency: getChangeFrequency(route),
-      priority: getRoutePriority(route),
-    };
-  });
-
-  // 3. Fetch dynamic data from backend
   const [products, events] = await Promise.all([
     getPublishedProducts(),
     getPublishedEvents(),
   ]);
 
-  console.log(`📦 Sitemap: Found ${products.length} published products`);
-  console.log(`📅 Sitemap: Found ${events.length} published events`);
-
-  // 4. Generate dynamic product pages (no locale prefix)
   const productPages: MetadataRoute.Sitemap = products
     .map((product) => {
       const slug = sanitizeSlug(product.productCode);
-
       if (!slug) {
-        console.warn(
-          `Invalid product slug for productCode: ${product.productCode}`
-        );
+        console.warn(`Invalid product slug: ${product.productCode}`);
         return null;
       }
 
       return {
-        url: `${baseUrl}/accommodations/${slug}`,
+        url: `${baseUrl}/cabin-details/${slug}`,
         lastModified: new Date(product.updatedAt),
         changeFrequency: "weekly" as const,
         priority: 0.8,
@@ -206,32 +195,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     .filter((page): page is NonNullable<typeof page> => page !== null);
 
-  // 5. Generate dynamic event pages (no locale prefix)
-  const eventPages: MetadataRoute.Sitemap = events.map((event) => {
-    const slug = event.eventCode
-      ? sanitizeSlug(event.eventCode)
-      : event.eventId;
+  const eventPages: MetadataRoute.Sitemap = events.map((event) => ({
+    url: `${baseUrl}/events/${event.eventCode ? sanitizeSlug(event.eventCode) : event.eventId}`,
+    lastModified: new Date(event.updatedAt),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
 
-    return {
-      url: `${baseUrl}/events/${slug}`,
-      lastModified: new Date(event.updatedAt),
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    };
-  });
+  const totalUrls = staticPages.length + productPages.length + eventPages.length;
+  
+  console.log(`Sitemap generated: ${staticPages.length} static, ${productPages.length} products, ${eventPages.length} events = ${totalUrls} total URLs`);
 
-  const totalUrls =
-    staticPages.length + productPages.length + eventPages.length;
-
-  console.log(`
-    ✅ Sitemap Generation Complete:
-    - Static pages: ${staticPages.length}
-    - Product pages: ${productPages.length}
-    - Event pages: ${eventPages.length}
-    - Total URLs: ${totalUrls}
-  `);
-
-  // 6. Combine all pages
   return [...staticPages, ...productPages, ...eventPages];
 }
 
