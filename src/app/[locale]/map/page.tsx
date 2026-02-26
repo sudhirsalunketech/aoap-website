@@ -6,30 +6,14 @@ import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import { useState, useRef, useEffect, useCallback } from "react";
 import MapInfoCard from "@/components/common/MapInfoCard";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import { AMENITY_DATA } from "@/lib/constants/amenities";
 import { activitiesSections } from "@/lib/constants/activitiesData";
-import { MAP_PIN_IMAGES } from "@/constants/mapPinImages";
 import styles from "./MapsPage.module.scss";
-
-type Pin = {
-  label: string;
-  left: string;
-  top: string;
-  slug: string;
-  images: string[];
-  category: string;
-  amenities?: string[];
-  path?: string;
-};
-
-const AMENITY_SLUG_SET = new Set(
-  Object.values(AMENITY_DATA).map((a) => a.slug)
-);
-
-const getAmenityPath = (slug?: string) => {
-  if (!slug) return undefined;
-  return AMENITY_SLUG_SET.has(slug) ? `/amenities/${slug}` : undefined;
-};
+import {
+  MAP_PINS,
+  MAP_FILTERS,
+  CATEGORY_COLORS,
+  Pin,
+} from "@/lib/constants/mapPageData";
 
 const normalize = (str: string) => str.toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -50,219 +34,6 @@ const getPathFromActivities = (label: string) => {
 
   return undefined;
 };
-
-const pins: Pin[] = [
-  {
-    label: "Go-Karts",
-    category: "Go-Karts",
-    left: "26%",
-    top: "23%",
-    slug: "go-carts",
-    images: MAP_PIN_IMAGES["GO-KARTS"],
-    amenities: [
-      "Professional Go-Kart Track",
-      "Safety Gear Provided",
-      "Timed Racing Sessions",
-      "Spectator Viewing Area",
-    ],
-  },
-  {
-    label: "Trails",
-    category: "Trails",
-    left: "19%",
-    top: "36%",
-    slug: "trails",
-    images: [
-      "/images/amenities-images/trails-car.jpg",
-      "/images/amenities-images/hills-drone-trail.jpg",
-      "/images/contactus-page-images/contact-bg.png",
-      "/images/all-inclusive-experience/guided-trail-rides-3.png",
-      "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
-    ],
-    path: "/amenities/trails",
-    amenities: [
-      "ATV / UTV Trails",
-      "Beginner to Advanced Routes",
-      "Guided Trail Options",
-      "Scenic Nature Views",
-    ],
-  },
-  {
-    label: "RC Track",
-    category: "RC Track",
-    left: "35%",
-    top: "50%",
-    slug: "rc-track",
-    images: MAP_PIN_IMAGES["RC TRACK"],
-    path: "/amenities/rc-track",
-    amenities: [
-      "Custom RC Racing Track",
-      "Electric & Nitro Friendly",
-      "Practice Sessions Available",
-      "Event Hosting Area",
-    ],
-  },
-  {
-    label: "Short Course",
-    category: "Short Course",
-    left: "44%",
-    top: "40%",
-    slug: "race-tracks",
-    images: MAP_PIN_IMAGES["SHORT COURSE"],
-    amenities: [
-      "Short Track Racing",
-      "High-Speed Corners",
-      "Practice & Events",
-      "Spectator Zones",
-    ],
-  },
-  {
-    label: "Pool Complex",
-    category: "Pool Complex",
-    left: "29%",
-    top: "61%",
-    slug: "resort-pool",
-    images: MAP_PIN_IMAGES["POOL"],
-    path: "/amenities/resort-pool",
-    amenities: [
-      "Private Pool Cabanas",
-      "Poolside Bar",
-      "Family / Toddler Pool",
-      "Lazy River Access",
-    ],
-  },
-  {
-    label: "Cabin Area",
-    category: "Cabin Area",
-    left: "19%",
-    top: "68%",
-    slug: "cabin-area",
-    images: MAP_PIN_IMAGES["CABINS"],
-    path: "/accommodations",
-    amenities: [
-      "Private Cabins",
-      "Air-Conditioned Rooms",
-      "Parking Near Cabins",
-      "Peaceful Nature Stay",
-    ],
-  },
-  {
-    label: "Figure 8 Course",
-    category: "Figure 8 Course",
-    left: "38%",
-    top: "70%",
-    slug: "race-tracks",
-    images: MAP_PIN_IMAGES["FIGURE 8 COURSE"],
-    amenities: [
-      "Figure-8 Racing Track",
-      "High Adrenaline Turns",
-      "Professional Layout",
-      "Safety Marshals",
-    ],
-  },
-  {
-    label: "Orion's Belt",
-    category: "Orion's Belt",
-    left: "51%",
-    top: "62%",
-    slug: "atv-utv-trails",
-    images: MAP_PIN_IMAGES["ORION'S BELT"],
-    amenities: [
-      "Off-Road Adventure Track",
-      "Technical Terrain",
-      "Training Sessions",
-      "Event Ready Course",
-    ],
-  },
-  {
-    label: "Boulder Alley",
-    category: "Boulder Alley",
-    left: "70%",
-    top: "70%",
-    slug: "race-tracks",
-    images: MAP_PIN_IMAGES["DRAG STRIP"],
-    amenities: [
-      "Rock & Obstacle Course",
-      "Technical Driving Zone",
-      "Adventure Challenges",
-      "Photography Spots",
-    ],
-  },
-  {
-    label: "Drag Strip",
-    category: "Drag Strip",
-    left: "60%",
-    top: "81%",
-    slug: "drag-strip",
-    images: MAP_PIN_IMAGES["DRAG STRIP"],
-    path: "/amenities/drag-strip",
-    amenities: [
-      "Straight Line Drag Racing",
-      "Speed Testing Zone",
-      "Safety Crew Available",
-      "Event Racing Days",
-    ],
-  },
-  {
-    label: "Pavilion",
-    category: "Pavilion",
-    left: "29%",
-    top: "80%",
-    slug: "pavilion",
-    images: MAP_PIN_IMAGES["PAVILION"],
-    path: "/amenities/pavilion",
-    amenities: [
-      "Event Pavilion",
-      "Group Gatherings",
-      "Shaded Seating Area",
-      "Celebration Friendly Space",
-    ],
-  },
-  {
-    label: "The Lodge",
-    category: "The Lodge",
-    left: "14%",
-    top: "81%",
-    slug: "restaurant",
-    images: MAP_PIN_IMAGES["LODGE"],
-    path: "/amenities/restaurant",
-    amenities: [
-      "Restaurant & Dining",
-      "Indoor Seating",
-      "Relaxation Lounge",
-      "Central Park Access",
-    ],
-  },
-  {
-    label: "POND CABIN",
-    category: "Pond Cabin",
-    left: "85%",
-    top: "80%",
-    slug: "trails",
-    images: MAP_PIN_IMAGES["LAKE HOUSE"],
-    path: "/accommodations/pond-cabin",
-    amenities: [
-      "Lake View Stay",
-      "Peaceful Surroundings",
-      "Photography Spots",
-      "Relaxation Area",
-    ],
-  },
-  {
-    label: "Entrance",
-    category: "Entrance",
-    left: "11%",
-    top: "95%",
-    slug: "entrance",
-    images: MAP_PIN_IMAGES["ENTRANCE"],
-    amenities: [
-      "Main Park Entrance",
-      "Parking Area",
-      "Information Desk",
-      "Easy Access Point",
-    ],
-  },
-];
 
 type FAQ = { q: string; a: React.ReactNode };
 const FAQS: FAQ[] = [
@@ -315,25 +86,7 @@ const FAQS: FAQ[] = [
   },
 ];
 
-const CATEGORY_COLORS: Record<string, string> = {
-  "Go-Karts": "#0e1a79",
-  Trails: "#6B8E4E",
-  "RC Track": " #b92828",
-  "Short Course": "#000000",
-  "Pool Complex": "#1c6ce4",
-  "Cabin Area": " #e4b809",
-  "Figure 8 Course": "#000000",
-  "Orion's Belt": "#000000",
-  "Boulder Alley": "#000000",
-  "Drag Strip": "#000000",
-  Pavilion: "#AD0EA2",
-  "The Lodge": "#860d0d",
-  "Pond Cabin": "#653416",
-  Entrance: " #0d6831",
-};
-
 export default function MapsPage() {
-  const [pinsVisible, setPinsVisible] = useState(false);
   const [pinsMounted, setPinsMounted] = useState(false);
   const [activePin, setActivePin] = useState<Pin | null>(null);
   const [activeFilter, setActiveFilter] = useState<string>("All");
@@ -389,11 +142,6 @@ export default function MapsPage() {
 
       // Mount pins hidden
       setPinsMounted(true);
-
-      // Next frame → animate up
-      requestAnimationFrame(() => {
-        setPinsVisible(true);
-      });
     }, 1000);
     return () => clearTimeout(timer);
   }, [allLabelsFlying]);
@@ -402,8 +150,7 @@ export default function MapsPage() {
     question: faq.q,
     answer: faq.a,
   }));
-
-  const enrichedPins: Pin[] = pins.map((pin) => ({
+  const enrichedPins: Pin[] = MAP_PINS.map((pin) => ({
     ...pin,
     path: pin.path ?? getPathFromActivities(pin.label),
   }));
@@ -442,65 +189,7 @@ export default function MapsPage() {
   const isSpotlightActive = activeFilter !== "All" || !!activePin;
   const labelBaseClass =
     "mt-1 w-[90px] h-[22px] flex items-center justify-center text-white text-[10px] font-semibold rounded-sm uppercase leading-none";
-  const filters = [
-    {
-      label: "Pool Complex",
-      icon: "/images/svg/pool.svg",
-    },
-    {
-      label: "Cabin Area",
-      icon: "/images/svg/cabin.svg",
-    },
-    {
-      label: "Pond Cabin",
-      icon: "/images/svg/lakehouse.svg",
-    },
-    {
-      label: "Pavilion",
-      icon: "/images/svg/cabin.svg",
-    },
-    {
-      label: "The Lodge",
-      icon: "/images/svg/lodge.svg",
-    },
-    {
-      label: "Figure 8 Course",
-      icon: "/images/svg/race-track.svg",
-    },
-    {
-      label: "Orion's Belt",
-      icon: "/images/svg/race-track.svg",
-    },
-    {
-      label: "Short Course",
-      icon: "/images/svg/race-track.svg",
-      path: "/amenities/race-tracks",
-    },
-    {
-      label: "Boulder Alley",
-      icon: "/images/svg/race-track.svg",
-    },
-    {
-      label: "Drag Strip",
-      icon: "/images/svg/race-track.svg",
-    },
-    {
-      label: "RC Track",
-      icon: "/images/svg/track.svg",
-    },
-    {
-      label: "Go-Karts",
-      icon: "/images/svg/gocart.svg",
-    },
-    {
-      label: "Entrance",
-      icon: "/images/svg/park-entrance.svg",
-    },
-    {
-      label: "Trails",
-      icon: "/images/svg/entrance.svg",
-    },
-  ];
+
   const handleMapScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const currentScrollLeft = e.currentTarget.scrollLeft;
 
@@ -542,7 +231,7 @@ export default function MapsPage() {
                 Filters
               </p>
 
-              {filters.map(({ label, icon }) => {
+              {MAP_FILTERS.map(({ label, icon }) => {
                 const active = activeFilter === label;
                 const filterColor = CATEGORY_COLORS[label] || "#2D7FF9";
 
@@ -678,11 +367,7 @@ export default function MapsPage() {
                     />
 
                     {/* MAP CONTAINER */}
-                    <div
-                      className="relative w-full h-[1000px] sm:h-[700px]
-    border border-gray-300 rounded-md
-    bg-white overflow-hidden"
-                    >
+                    <div className="relative w-full h-[1000px] sm:h-[700px] border border-gray-300 rounded-md bg-white overflow-hidden">
                       <Image
                         src="/images/maps-and-directions-images/map-final.png"
                         alt="AOAP Resort Map"
@@ -746,13 +431,13 @@ export default function MapsPage() {
                           <div
                             key={i}
                             className={`absolute transition-opacity duration-300 ease-out ${styles.pinAnchor}
-          ${
-            isPinFocused
-              ? "z-20 opacity-100"
-              : isPinDimmed
-                ? "z-10 opacity-[0.3] pointer-events-none"
-                : "z-10 opacity-100"
-          }`}
+                                 ${
+                                   isPinFocused
+                                     ? "z-20 opacity-100"
+                                     : isPinDimmed
+                                       ? "z-10 opacity-[0.3] pointer-events-none"
+                                       : "z-10 opacity-100"
+                                 }`}
                             style={{
                               left: pin.left,
                               top: pin.top,
