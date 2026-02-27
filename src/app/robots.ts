@@ -20,17 +20,19 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   // In development, block all crawlers
-  if (env === "development") {
-    return {
-      rules: {
-        userAgent: "*",
-        disallow: "/",
-      },
-      sitemap: `${baseUrl}/sitemap.xml`,
-    };
-  }
+  // if (env === "development") {
+  //   return {
+  //     rules: {
+  //       userAgent: "*",
+  //       disallow: "/",
+  //     },
+  //     sitemap: `${baseUrl}/sitemap.xml`,
+  //   };
+  // }
 
-  // In production: allow crawling with exclusions
+  // // In production: allow crawling with exclusions
+  // Allow crawling with exclusions across environments.
+  // This avoids accidental full-site blocking from a Disallow: / rule.
   // Use /* for locale-prefixed paths (e.g. /en/account, /es/account)
   // Google supports * but NOT ** — use single asterisk only
   const disallowPaths = [
