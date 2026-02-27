@@ -16,7 +16,12 @@ export default function middleware(request: NextRequest) {
     }
   }
 
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+
+  // Ensure page responses remain indexable for search engines.
+  response.headers.set("x-robots-tag", "index, follow");
+
+  return response;
 }
 
 export const config = {
