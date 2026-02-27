@@ -19,7 +19,7 @@ export interface ServerConfigResult {
 export async function getServerConfig(): Promise<ServerConfigResult> {
   // Opt out of static generation — ensures config is fetched fresh on every request
   // Without this, Next.js caches the config at build time and never re-fetches
-  // await connection();
+  await connection();
 
   try {
     const response = await fetchSystemConfig();
