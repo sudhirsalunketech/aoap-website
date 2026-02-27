@@ -1,5 +1,13 @@
 import { MetadataRoute } from "next";
 
+/**
+ * Robots.txt configuration
+ *
+ * - Do NOT block /_next/ — Next.js needs it for JS/CSS; blocking breaks crawler rendering
+ * - Allow AhrefsBot and SemrushBot — blocking them prevents SEO audits
+ * - Use single * wildcard only (Google supports *, not **)
+ * - No duplicate rules
+ */
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
   const env = process.env.NODE_ENV;
@@ -22,45 +30,37 @@ export default function robots(): MetadataRoute.Robots {
     };
   }
 
-  // In production, allow crawling with exclusions
+  // In production: allow crawling with exclusions
+  // Use /* for locale-prefixed paths (e.g. /en/account, /es/account)
+  // Google supports * but NOT ** — use single asterisk only
+  const disallowPaths = [
+    "/api/",
+    "/account/",
+    "/*account/",
+    "/login/",
+    "/*login/",
+    "/register/",
+    "/*register/",
+    "/callback/",
+    "/*callback/",
+    "/checkout/",
+    "/*checkout/",
+    "/checkout-page/",
+    "/*checkout-page/",
+    "/admin/",
+    "/redux-demo/",
+  ];
+
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          // API routes
-          "/api/",
-          "/_next/",
-
-          // Private user pages (all locales)
-          "/account/",
-          "/**/account/",
-          "/login/",
-          "/**/login/",
-          "/register/",
-          "/**/register/",
-          "/callback/",
-          "/**/callback/",
-
-          // Checkout flows (all locales)
-          "/checkout/",
-          "/checkout-page/",
-          "/**/checkout/",
-          "/**/checkout-page/",
-
-          // Admin areas
-          "/admin/",
-
-          // Utility/demo pages
-          "/redux-demo/",
-        ],
+        disallow: disallowPaths,
       },
-      // Block aggressive crawlers and scrapers
+      // Block aggressive scrapers only — allow AhrefsBot/SemrushBot for SEO audits
       {
         userAgent: [
-          "AhrefsBot",
-          "SemrushBot",
           "MJ12bot",
           "DotBot",
           "MauiBot",
@@ -71,32 +71,6 @@ export default function robots(): MetadataRoute.Robots {
           "BLEXBot",
         ],
         disallow: "/",
-      },
-      // Allow good bots explicitly (SEO, social media)
-      {
-        userAgent: [
-          "Googlebot",
-          "Googlebot-Image",
-          "Googlebot-Video",
-          "Bingbot",
-          "Slurp", // Yahoo
-          "DuckDuckBot",
-          "Baiduspider",
-          "YandexBot",
-          "facebookexternalhit",
-          "Twitterbot",
-          "LinkedInBot",
-        ],
-        allow: "/",
-        disallow: [
-          "/api/",
-          "/account/",
-          "/**/account/",
-          "/checkout/",
-          "/**/checkout/",
-          "/checkout-page/",
-          "/**/checkout-page/",
-        ],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
