@@ -1,19 +1,46 @@
 /**
- * Centralized configuration for sitemap and SEO
- * This makes it easy to maintain and update settings without touching core logic
+ * Sitemap configuration
+ *
+ * Format: loc + lastmod only (no priority, no changefreq per Google spec)
+ * Valid sitemap XML: urlset > url > loc, lastmod
  */
 
-// Revalidation interval in seconds
-// NOTE: Next.js route segment configs cannot use imported values, so this is defined
-// here for reference but the actual sitemap.ts must use the literal value (3600)
 export const SITEMAP_REVALIDATE = 3600; // 1 hour
 
-export const sitemapConfig = {
-  // Locales supported by the application
-  locales: ["en", "es"] as const,
+/**
+ * Static pages — using actual app paths (no redirects needed).
+ */
+export const SEO_STATIC_ROUTES = [
+  "/",
+  "/about-us",
+  "/amenities",
+  "/map",
+  "/accommodations",
+  "/career-page",
+  "/faqs",
+  "/contact-us",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/rules-and-policies",
+  "/hours-of-operation",
+] as const;
 
-  // Pages/routes to exclude from sitemap
-  // Use exact segment names, not paths
+/**
+ * Accommodations sub-pages
+ */
+export const SEO_ACCOMMODATIONS_SUB_ROUTES = [
+  "/accommodations/luxury-one-bedrooms",
+  "/accommodations/pond-cabin",
+  "/accommodations/family-cabins",
+  "/accommodations/trackside-cabin",
+  "/accommodations/standard-one-bedrooms",
+] as const;
+
+export const sitemapConfig = {
+  staticRoutes: SEO_STATIC_ROUTES,
+  accommodationsSubRoutes: SEO_ACCOMMODATIONS_SUB_ROUTES,
+
+  // For discoverStaticPages (sitemap-utils) if used elsewhere
   excludedSegments: [
     "account",
     "login",
@@ -24,38 +51,10 @@ export const sitemapConfig = {
     "admin",
   ] as const,
 
-  // API configuration
   api: {
-    // Fetch batch size for pagination
     batchSize: 100,
-    // How often to revalidate sitemap (in seconds)
     revalidate: SITEMAP_REVALIDATE,
   },
-
-  // Route-based priority mapping
-  priorities: {
-    home: 1.0,
-    highPriority: 0.9, // stays, campgrounds, activities, events
-    medium: 0.8, // about, contact, amenities
-    low: 0.7, // default
-    veryLow: 0.5, // privacy, terms
-  },
-
-  // High priority route patterns
-  highPriorityPatterns: [
-    "accommodations",
-    "campgrounds",
-    "activities",
-    "events",
-    "amenities",
-  ],
-
-  // Medium priority route patterns
-  mediumPriorityPatterns: ["about", "contact", "amenities", "faqs"],
-
-  // Low priority route patterns
-  lowPriorityPatterns: ["privacy", "terms", "rules-and-policies"],
 } as const;
 
 export type SitemapConfig = typeof sitemapConfig;
-export type SupportedLocale = (typeof sitemapConfig.locales)[number];
