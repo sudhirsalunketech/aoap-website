@@ -3,18 +3,18 @@ import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 const sectionBadge =
-  "bg-[var(--light-orange-100-hex)] rounded-lg py-3 px-4 text-center text-brand-orange text-2xl leading-[100%] font-poppins font-bold mb-8";
+  "bg-light-orange-100 rounded-lg py-3 px-4 text-center text-brand-orange text-2xl leading-[100%] font-poppins font-bold mb-8";
 const contentText =
-  "flex flex-col gap-6 sm:gap-8 text-sm mt-4 sm:mt-5 sm:text-[15px] leading-7 tracking-[0.005em] text-[var(--gray-333-short)] text-justify";
+  "flex flex-col gap-6 sm:gap-8 text-sm mt-4 sm:mt-5 sm:text-body-15 leading-7 tracking-tight-005 text-neutral-333 text-justify";
 const labelBox =
-  "bg-[#FFF5EA] rounded-lg px-4 py-2 font-medium leading-6 text-black text-base sm:text-lg";
+  "bg-light-orange-100 rounded-lg px-4 py-2 font-medium leading-6 text-black text-base sm:text-lg";
 const subheadingClass =
   "font-poppins font-bold text-black text-base sm:text-lg";
 const sectionItemClass = "font-poppins space-y-2";
 const textBodyClass =
-  "font-poppins mt-2 text-sm leading-7 text-[var(--gray-333-short)]";
+  "font-poppins mt-2 text-sm leading-7 text-neutral-333";
 const textBodyBreakWordsClass =
-  "font-poppins mt-2 text-sm leading-7 break-words text-[var(--gray-333-short)]";
+  "font-poppins mt-2 text-sm leading-7 break-words text-neutral-333";
 const linkClass = "text-blue-600 underline";
 const boldLinkClass = "text-blue-600 underline font-bold";
 
@@ -69,7 +69,7 @@ function CompanyContactBlock() {
 
         <div>
           <div className={`flex items-center gap-2 ${labelBox}`}>Email Us</div>
-          <p className="mt-2 text-sm leading-7 break-all text-[var(--gray-333-short)]">
+          <p className="mt-2 text-sm leading-7 break-all text-neutral-333">
             <a href={companyInfo.emailHref} className={linkClass}>
               {companyInfo.email}
             </a>
@@ -402,7 +402,7 @@ const PrivacyPrioritySection = () => {
 
         <section className="max-w-[900px] mx-auto bg-white py-6 px-4">
           <h2 className={sectionBadge}>DISCLAIMER FOR CALIFORNIA USERS</h2>
-          <div className="flex flex-col gap-6 text-sm leading-7 text-[var(--gray-333-short)] text-justify">
+          <div className="flex flex-col gap-6 text-sm leading-7 text-neutral-333 text-justify">
             <p className="text-center text-black mt-4 sm:mt-5 text-base sm:text-lg underline decoration-1 underline-offset-4">
               Effective Date: March 5, 2025
             </p>
