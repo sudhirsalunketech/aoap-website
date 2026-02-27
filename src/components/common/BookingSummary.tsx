@@ -165,7 +165,7 @@ export default function BookingSummary({
             alt="No Content"
             width={55}
             height={49}
-            style={{ width: "3.4375rem", height: "3.0625rem" }}
+            style={{ width: "70px", height: "70px" }}
           />
           <p className="booking-summary-card__no-content-text">
             {t("noAccommodationsAdded")}
@@ -257,7 +257,9 @@ export default function BookingSummary({
                         />
                         <span className={styles.cartItemCapacityText}>
                           {guestsCount}
-                          {/* {item.unitId ? `, ${item.unitId as string}` : null} */}
+                          {item.unitName
+                            ? `, ${item.unitName as string}`
+                            : null}
                         </span>
                       </div>
                     </div>
@@ -529,15 +531,15 @@ export default function BookingSummary({
 
           {/* Share Cart */}
           {showActions && (
-            <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
-              <span className="share-cart-text">{t("shareCart")}</span>
-              <div className="share-icon-container">
+            <div className={styles.shareCartAction}>
+              <span className={styles.shareCartText}>{t("shareCart")}</span>
+              <div className={styles.shareIconContainer}>
                 <Image
                   src="/images/svg/share.svg"
                   alt="Share Cart"
                   width={18}
                   height={18}
-                  className="w-4 h-4"
+                  className={styles.shareCartIcon}
                 />
               </div>
             </div>

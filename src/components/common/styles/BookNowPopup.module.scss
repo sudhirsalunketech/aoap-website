@@ -76,6 +76,40 @@
   text-align: center;
 }
 
+.counterButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid #e2e2e2;
+  color: $brand-black;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  img {
+    transition: filter 0.2s ease;
+  }
+
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    background: #fff5ea;
+    border-color: $brand-orange;
+    color: $brand-orange;
+
+    img {
+      filter: invert(66%) sepia(59%) saturate(1154%) hue-rotate(340deg)
+        brightness(101%) contrast(93%);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
 .locationHeader {
   border-radius: 2.5rem;
   background: $light-orange-200;
@@ -95,10 +129,106 @@
 .mapContainer {
   position: relative;
   width: 100%;
-  height: 12rem;
+  height: 13rem;
   border-radius: 0.5rem;
   overflow: hidden;
-  background: url("/images/green-bg-map.png") lightgray 50% / cover no-repeat;
+}
+
+.cabinAreaPinWrap {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.cabinAreaPinTrigger {
+  position: relative;
+  width: 0;
+  height: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cabinAreaPinImage {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  top: -58px;
+  left: 50%;
+  transform: translateX(-50%) scale(1);
+  transform-origin: center;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid $white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+  z-index: 2;
+}
+
+.cabinAreaPinLabel {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 0;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.5rem;
+  background: #000;
+  color: #fff;
+  font-family: $font-poppins;
+  font-size: 0.56rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.2;
+  z-index: 3;
+}
+
+.cabinAreaPinLine {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 34px;
+  background: $white;
+  z-index: 1;
+}
+
+.cabinAreaPinTrigger:hover .cabinAreaPinImage {
+  transform: translateX(-50%) scale(1.9);
+}
+
+.cabinMapPin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid $white;
+  background: #2d403d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  // cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translate(-50%, -100%) scale(1.08);
+  }
+}
+
+.cabinMapPinSelected {
+  background: $brand-orange;
+}
+
+.cabinMapPinDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: $white;
 }
 
 .availableLocationsTitle {

@@ -99,6 +99,8 @@ export const updateGuestProfile = async (
 
 // Sign Up Types
 export type SignUpPayload = {
+  firstName: string;
+  lastName: string;
   email: string;
   mobile: string;
   password: string;
@@ -163,8 +165,8 @@ export type VerifyOtpPayload = {
 };
 
 export type VerifyOtpBatchPayload = {
-  emailOtp: string;
-  mobileOtp: string;
+  emailOtp?: string;
+  mobileOtp?: string;
 };
 
 export type ResendOtpPayload = {
@@ -185,8 +187,13 @@ export const verifyOtp = async (payload: VerifyOtpPayload) => {
  * Batch verify OTP for both mobile and email in a single call.
  * Requires an auth token (from register or login response).
  */
-export const verifyOtpBatch = async (payload: VerifyOtpBatchPayload) => {
-  const response = await axiosAPI.post("/guest/verify/otp/batch", payload);
+export const verifyOtpBatch = async (
+  payload: VerifyOtpBatchPayload,
+  authToken?: string
+) => {
+  const response = await axiosAPI.post("/guest/verify/otp/batch", payload, {
+    ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+  });
   return response;
 };
 
@@ -195,8 +202,35 @@ export const verifyOtpBatch = async (payload: VerifyOtpBatchPayload) => {
  * @param payload - The channel type to resend OTP to
  * @returns Promise resolving to the resend response
  */
-export const resendOtp = async (payload: ResendOtpPayload) => {
-  const response = await axiosAPI.post("/guest/resend/otp", payload);
+export const resendOtp = async (
+  payload: ResendOtpPayload,
+  authToken?: string
+) => {
+  const response = await axiosAPI.post("/guest/resend/otp", payload, {
+    ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+  });
+  return response;
+};
+
+// Edit Contact Types
+export type RequestEditContactPayload = {
+  email?: string;
+  mobile?: string;
+};
+
+/**
+ * Request to edit contact info (email/mobile).
+ * Validates the new value is not a duplicate before accepting.
+ * @param payload - The contact fields to update
+ * @returns Promise resolving to the response
+ */
+export const requestEditContact = async (
+  payload: RequestEditContactPayload,
+  authToken?: string
+) => {
+  const response = await axiosAPI.post("/guest/request-edit-contact", payload, {
+    ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+  });
   return response;
 };
 

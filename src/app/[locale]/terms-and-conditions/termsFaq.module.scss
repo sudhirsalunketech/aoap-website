@@ -1,3 +1,5 @@
+@use "../../../styles/scss/variables" as *;
+
 .termsFaq :global(button)::before,
 .termsFaq :global(button)::after {
   content: none !important;
@@ -9,4 +11,8 @@
 }
 .termsFaq :global(img[src*="/icons/help.svg"]) {
   display: none !important;
+}
+
+.orangeText {
+  color: $brand-orange;
 }

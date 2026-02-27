@@ -326,6 +326,8 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
           <div className="relative flex items-center justify-center pt-6 sm:m-0 mt-8 mb-4">
             <h2 className="filter-popup-title">Filters</h2>
           </div>
+          <hr className="popup-hr my-6" />
+
           {/* <hr className="popup-hr" /> */}
           <div className="space-y-4 min-h-[30vh] max-h-[60vh] overflow-y-auto px-6 pb-4 scrollbar-hide pt-4">
             {/* Type of Stay */}
@@ -478,7 +480,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                       <button
                         type="button"
                         onClick={() => handleCounterDecrement(value, setter)}
-                        className="filter-counter-button"
+                        className={styles.counterButton}
                       >
                         <Image
                           src="/icons/minus.svg"
@@ -494,7 +496,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                       <button
                         type="button"
                         onClick={() => handleCounterChange(value, setter)}
-                        className="filter-counter-button"
+                        className={styles.counterButton}
                       >
                         <Image
                           src="/icons/plus.svg"
@@ -603,7 +605,12 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
 
         <hr className="popup-hr" />
         {/* Footer Buttons */}
-        <div className="px-5 pb-4 pt-3 flex justify-between gap-3 shadow-md">
+        <div
+          className={cn(
+            "px-5 pb-4 pt-3 flex justify-between gap-3 shadow-md",
+            styles.footerButtons
+          )}
+        >
           <button
             type="button"
             onClick={handleClearAll}
