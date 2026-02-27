@@ -17,6 +17,7 @@ import {
   signInGuest,
   verifyOtpBatch,
   resendOtp,
+  requestEditContact,
 } from "@/lib/api/guests";
 import { showToast } from "@/lib/toast";
 import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
@@ -24,6 +25,7 @@ import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { useRouter, Link } from "@/i18n/navigation";
 import { useAppDispatch } from "@/store/hooks";
+import { fetchUserProfile } from "@/lib/api/auth";
 import {
   setTokenFromCallback,
   fetchProfileThunk,
@@ -37,6 +39,22 @@ type SignUpPopupProps = {
 
 const signUpSchema = z
   .object({
+    firstName: z
+      .string()
+      .min(1, "First name is required")
+      .max(50, "First name must be at most 50 characters")
+      .refine((value) => value.trim().length > 0, {
+        message: "First name cannot be only spaces",
+      })
+      .regex(/^[A-Za-z\s'-]+$/, "First name cannot contain numbers"),
+    lastName: z
+      .string()
+      .min(1, "Last name is required")
+      .max(50, "Last name must be at most 50 characters")
+      .refine((value) => value.trim().length > 0, {
+        message: "Last name cannot be only spaces",
+      })
+      .regex(/^[A-Za-z\s'-]+$/, "Last name cannot contain numbers"),
     phoneNumber: z
       .string()
       .min(1, "Phone number is required")
@@ -69,6 +87,13 @@ const loginSchema = z.object({
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
+
+type ProfileVerificationStatus = {
+  email: string;
+  mobile: string;
+  emailUnverified: boolean;
+  mobileUnverified: boolean;
+};
 
 export default function SignUpPopup({
   children,
@@ -104,6 +129,18 @@ export default function SignUpPopup({
   const [emailTimer, setEmailTimer] = useState(60);
   const [otpVerifying, setOtpVerifying] = useState(false);
   const [otpSuccess, setOtpSuccess] = useState(false);
+  const [signupOtpToken, setSignupOtpToken] = useState<string | null>(null);
+  // Track which channels need verification
+  const [needsEmailVerification, setNeedsEmailVerification] = useState(true);
+  const [needsMobileVerification, setNeedsMobileVerification] = useState(true);
+
+  // Edit contact state
+  const [editingEmail, setEditingEmail] = useState(false);
+  const [editingMobile, setEditingMobile] = useState(false);
+  const [editEmailValue, setEditEmailValue] = useState("");
+  const [editMobileValue, setEditMobileValue] = useState("");
+  const [editContactLoading, setEditContactLoading] = useState(false);
+
   const mobileOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const emailOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const otpSuccessTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -132,7 +169,14 @@ export default function SignUpPopup({
 
   const resetAllForms = () => {
     reset(
-      { phoneNumber: "", email: "", password: "", confirmPassword: "" },
+      {
+        firstName: "",
+        lastName: "",
+        phoneNumber: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      },
       {
         keepErrors: false,
         keepDirty: false,
@@ -169,6 +213,14 @@ export default function SignUpPopup({
     setOtpSuccess(false);
     setRegisteredEmail("");
     setRegisteredPhone("");
+    setSignupOtpToken(null);
+    setNeedsEmailVerification(true);
+    setNeedsMobileVerification(true);
+    setEditingEmail(false);
+    setEditingMobile(false);
+    setEditEmailValue("");
+    setEditMobileValue("");
+    setEditContactLoading(false);
     if (otpSuccessTimerRef.current) {
       clearTimeout(otpSuccessTimerRef.current);
       otpSuccessTimerRef.current = null;
@@ -196,8 +248,9 @@ export default function SignUpPopup({
     };
   }, []);
 
-  const isBothOtpComplete =
-    mobileOtp.every((d) => d !== "") && emailOtp.every((d) => d !== "");
+  const isOtpComplete =
+    (!needsMobileVerification || mobileOtp.every((d) => d !== "")) &&
+    (!needsEmailVerification || emailOtp.every((d) => d !== ""));
 
   const handleOtpChange = (
     index: number,
@@ -260,7 +313,7 @@ export default function SignUpPopup({
 
   const handleResendOtp = async (type: "EMAIL" | "PHONE") => {
     try {
-      await resendOtp({ type });
+      await resendOtp({ type }, getOtpRequestToken());
       showToast.success("Success!", "OTP has been sent successfully.");
       // Reset the specific timer
       if (type === "PHONE") {
@@ -273,17 +326,59 @@ export default function SignUpPopup({
     }
   };
 
+  const handleEditContact = async (type: "email" | "mobile") => {
+    const payload: { email?: string; mobile?: string } = {};
+    if (type === "email") {
+      if (!editEmailValue.trim()) return;
+      payload.email = editEmailValue.trim();
+    } else {
+      if (!editMobileValue.trim()) return;
+      payload.mobile = editMobileValue.trim();
+    }
+
+    setEditContactLoading(true);
+    try {
+      await requestEditContact(payload, getOtpRequestToken());
+
+      if (type === "email") {
+        setRegisteredEmail(payload.email!);
+        setEditingEmail(false);
+        setEmailOtp(["", "", "", "", "", ""]);
+        setEmailTimer(60);
+      } else {
+        setRegisteredPhone(payload.mobile!);
+        setEditingMobile(false);
+        setMobileOtp(["", "", "", "", "", ""]);
+        setMobileTimer(60);
+      }
+
+      showToast.success(
+        "Success!",
+        "Contact updated. A new OTP has been sent."
+      );
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      const message =
+        error?.response?.data?.message ||
+        "This contact is already in use. Please try a different one.";
+      showToast.error("Error!", message);
+    } finally {
+      setEditContactLoading(false);
+    }
+  };
+
   const handleVerifyOtp = async () => {
-    if (!isBothOtpComplete) return;
+    if (!isOtpComplete) return;
 
     setOtpVerifying(true);
     setOtpSuccess(false);
 
     try {
-      await verifyOtpBatch({
-        emailOtp: emailOtp.join(""),
-        mobileOtp: mobileOtp.join(""),
-      });
+      const payload: { emailOtp?: string; mobileOtp?: string } = {};
+      if (needsEmailVerification) payload.emailOtp = emailOtp.join("");
+      if (needsMobileVerification) payload.mobileOtp = mobileOtp.join("");
+
+      await verifyOtpBatch(payload, getOtpRequestToken());
 
       setOtpSuccess(true);
       showToast.success("Success!", "OTP verified successfully.");
@@ -316,42 +411,88 @@ export default function SignUpPopup({
   };
 
   const handleClose = () => {
-    const wasInOtpStep = showOtpVerification && !otpOnlyMode;
     resetOtpState();
     setOpen(false);
     setActiveView(defaultView);
     resetAllForms();
-    if (wasInOtpStep) {
-      setShowSuccessPopup(true);
-    }
   };
+
+  const getProfileVerificationStatus =
+    async (): Promise<ProfileVerificationStatus> => {
+      // Supports both shapes: { statusCode, data: {...} } and direct profile object.
+      const rawResponse = (await fetchUserProfile()) as {
+        data?: {
+          email?: string | null;
+          mobile?: string | null;
+          isEmailVerified?: boolean;
+          isMobileVerified?: boolean;
+          guest?: {
+            email?: string | null;
+            mobile?: string | null;
+            isEmailVerified?: boolean;
+            isMobileVerified?: boolean;
+          };
+        };
+        email?: string | null;
+        mobile?: string | null;
+        isEmailVerified?: boolean;
+        isMobileVerified?: boolean;
+        guest?: {
+          email?: string | null;
+          mobile?: string | null;
+          isEmailVerified?: boolean;
+          isMobileVerified?: boolean;
+        };
+      };
+
+      const profile = rawResponse?.data ?? rawResponse;
+      const guest = profile?.guest ?? {};
+      const email = (guest.email ?? profile?.email ?? "") || "";
+      const mobile = (guest.mobile ?? profile?.mobile ?? "") || "";
+      const emailVerified =
+        guest.isEmailVerified ?? profile?.isEmailVerified ?? false;
+      const mobileVerified =
+        guest.isMobileVerified ?? profile?.isMobileVerified ?? false;
+
+      return {
+        email,
+        mobile,
+        emailUnverified: !emailVerified,
+        mobileUnverified: !mobileVerified,
+      };
+    };
 
   const onSubmit = async (data: SignUpFormData) => {
     try {
       const response = await signUpGuest({
+        firstName: data.firstName.trim(),
+        lastName: data.lastName.trim(),
         email: data.email,
         mobile: `${countryCode}${data.phoneNumber}`,
         password: data.password,
       });
 
-      // Store token from register response so the batch OTP verify call is authenticated
       if (response.redirectUrl) {
         try {
           const url = new URL(response.redirectUrl);
           const token = url.searchParams.get("token");
-          if (token) {
-            localStorage.setItem(AUTH_TOKEN_KEY, token);
-            dispatch(setTokenFromCallback(token));
-          }
+          setSignupOtpToken(token);
         } catch {
-          // redirectUrl might not be a valid URL; ignore
+          setSignupOtpToken(null);
         }
+      } else {
+        setSignupOtpToken(null);
       }
 
       showToast.success("Success!", "Account has been created successfully.");
 
       setRegisteredEmail(data.email);
       setRegisteredPhone(`${countryCode}${data.phoneNumber}`);
+      // Do not create/persist session after signup.
+      // Keep OTP step visible in popup; if user closes, OTP will be handled on next login.
+      setNeedsEmailVerification(true);
+      setNeedsMobileVerification(true);
+      setOtpOnlyMode(false);
       setShowOtpVerification(true);
       setMobileTimer(60);
       setEmailTimer(60);
@@ -395,22 +536,74 @@ export default function SignUpPopup({
         }
       }
 
-      // Fetch profile and check OTP verification status
+      // Always resolve OTP gating from profile flags after login.
       try {
-        const profile = await dispatch(fetchProfileThunk()).unwrap();
+        const { emailUnverified, mobileUnverified, email, mobile } =
+          await getProfileVerificationStatus();
 
-        if (!profile.isEmailVerified || !profile.isMobileVerified) {
-          setRegisteredEmail(profile.email);
-          setRegisteredPhone(profile.mobile || "");
+        if (emailUnverified || mobileUnverified) {
+          setRegisteredEmail(email || data.loginEmail);
+          setRegisteredPhone(mobile || "");
+          setNeedsEmailVerification(emailUnverified);
+          setNeedsMobileVerification(mobileUnverified);
           setShowOtpVerification(true);
           setOtpOnlyMode(true);
-          setMobileTimer(60);
-          setEmailTimer(60);
           setActiveView("register");
+
+          // Trigger OTP resend for each unverified channel
+          const resendPromises: Promise<unknown>[] = [];
+          const authToken = getOtpRequestToken();
+          if (mobileUnverified) {
+            setMobileTimer(60);
+            resendPromises.push(resendOtp({ type: "PHONE" }, authToken));
+          }
+          if (emailUnverified) {
+            setEmailTimer(60);
+            resendPromises.push(resendOtp({ type: "EMAIL" }, authToken));
+          }
+          try {
+            await Promise.all(resendPromises);
+            if (resendPromises.length > 0) {
+              showToast.success("Success!", "OTP has been sent successfully.");
+            }
+          } catch {
+            showToast.error(
+              "Error!",
+              "Failed to send OTP. Please try resending."
+            );
+          }
           return;
         }
       } catch {
-        // Non-blocking: profile will be fetched via AuthBootstrap on next page load
+        setRegisteredEmail(data.loginEmail);
+        setRegisteredPhone("");
+        setNeedsEmailVerification(true);
+        setNeedsMobileVerification(true);
+        setShowOtpVerification(true);
+        setOtpOnlyMode(true);
+        setActiveView("register");
+        setMobileTimer(60);
+        setEmailTimer(60);
+        try {
+          const authToken = getOtpRequestToken();
+          await Promise.all([
+            resendOtp({ type: "PHONE" }, authToken),
+            resendOtp({ type: "EMAIL" }, authToken),
+          ]);
+          showToast.success("Success!", "OTP has been sent successfully.");
+        } catch {
+          showToast.error(
+            "Error!",
+            "Failed to send OTP. Please try resending."
+          );
+        }
+        return;
+      }
+
+      try {
+        await dispatch(fetchProfileThunk()).unwrap();
+      } catch {
+        // Non-blocking store sync.
       }
 
       handleClose();
@@ -421,6 +614,14 @@ export default function SignUpPopup({
         "Invalid email or password. Please try again.";
       showToast.error("Error!", message);
     }
+  };
+
+  const getOtpRequestToken = () => {
+    if (typeof window !== "undefined") {
+      const sessionToken = localStorage.getItem(AUTH_TOKEN_KEY);
+      if (sessionToken) return sessionToken;
+    }
+    return signupOtpToken ?? undefined;
   };
 
   return (
@@ -635,164 +836,248 @@ export default function SignUpPopup({
                       </span>
                     </div>
 
-                    {/* Mobile OTP Section */}
-                    <div className={styles.otpSection}>
-                      <div className={styles.otpTextWrapper}>
-                        <div className={styles.otpText}>
-                          Enter the OTP sent to your Mobile Number <br />
-                          <span className={styles.otpNumber}>
-                            {registeredPhone}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className={styles.otpInputBoxWrapper}>
-                        <div className={styles.otpTxt}>Enter OTP*</div>
-
-                        <div className={styles.otpInputWrapper}>
-                          {mobileOtp.map((digit, i) => (
-                            <div
-                              key={`mobile-otp-${i}`}
-                              className={`${styles.otpInput} ${digit ? styles.otpActive : ""}`}
-                            >
-                              <input
-                                ref={(el) => {
-                                  mobileOtpRefs.current[i] = el;
-                                }}
-                                type="text"
-                                inputMode="numeric"
-                                maxLength={1}
-                                value={digit}
-                                onChange={(e) =>
-                                  handleOtpChange(i, e.target.value, "mobile")
-                                }
-                                onKeyDown={(e) =>
-                                  handleOtpKeyDown(i, e, "mobile")
-                                }
-                                onPaste={(e) => handleOtpPaste(e, "mobile")}
-                              />
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className={styles.resendWrapper}>
-                          <div className={styles.counterTxtWrapper}>
-                            <span
-                              className={`${styles.clockIcon} material-symbols-outlined`}
-                            >
-                              schedule
-                            </span>
-                            <span className={styles.counterTxt}>
-                              {mobileTimer}s
-                            </span>
+                    {/* Mobile OTP Section - only when mobile needs verification */}
+                    {needsMobileVerification && (
+                      <div className={styles.otpSection}>
+                        <div className={styles.otpTextWrapper}>
+                          <div className={styles.otpText}>
+                            Enter the OTP sent to your Mobile Number <br />
+                            {!editingMobile ? (
+                              <span className={styles.otpContactRow}>
+                                <span className={styles.otpNumber}>
+                                  {registeredPhone}
+                                </span>
+                                <button
+                                  type="button"
+                                  className={styles.editContactBtn}
+                                  onClick={() => {
+                                    setEditingMobile(true);
+                                    setEditMobileValue(registeredPhone);
+                                  }}
+                                >
+                                  Edit
+                                </button>
+                              </span>
+                            ) : (
+                              <div className={styles.editContactRow}>
+                                <input
+                                  type="text"
+                                  value={editMobileValue}
+                                  onChange={(e) =>
+                                    setEditMobileValue(e.target.value)
+                                  }
+                                  placeholder="Enter new mobile number"
+                                  className={styles.editContactInput}
+                                />
+                                <button
+                                  type="button"
+                                  className={styles.editContactSaveBtn}
+                                  onClick={() => handleEditContact("mobile")}
+                                  disabled={editContactLoading}
+                                >
+                                  {editContactLoading ? "..." : "Save"}
+                                </button>
+                                <button
+                                  type="button"
+                                  className={styles.editContactCancelBtn}
+                                  onClick={() => setEditingMobile(false)}
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            )}
                           </div>
-                          <button
-                            type="button"
-                            disabled={mobileTimer > 0}
-                            onClick={() => handleResendOtp("PHONE")}
-                            className={styles.resendTxt}
-                            style={{
-                              opacity: mobileTimer > 0 ? 0.5 : 1,
-                              cursor:
-                                mobileTimer > 0 ? "not-allowed" : "pointer",
-                              background: "none",
-                              border: "none",
-                              padding: 0,
-                            }}
-                          >
-                            Re-Send OTP
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Email OTP Section */}
-                    <div className={styles.otpSection}>
-                      <div className={styles.otpTextWrapper}>
-                        <div className={styles.otpText}>
-                          Enter the OTP sent to your Email Address <br />
-                          <span className={styles.otpNumber}>
-                            {registeredEmail}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className={styles.otpInputBoxWrapper}>
-                        <div className={styles.otpTxt}>Enter OTP*</div>
-
-                        <div className={styles.otpInputWrapper}>
-                          {emailOtp.map((digit, i) => (
-                            <div
-                              key={`email-otp-${i}`}
-                              className={`${styles.otpInput} ${digit ? styles.otpActive : ""}`}
-                            >
-                              <input
-                                ref={(el) => {
-                                  emailOtpRefs.current[i] = el;
-                                }}
-                                type="text"
-                                inputMode="numeric"
-                                maxLength={1}
-                                value={digit}
-                                onChange={(e) =>
-                                  handleOtpChange(i, e.target.value, "email")
-                                }
-                                onKeyDown={(e) =>
-                                  handleOtpKeyDown(i, e, "email")
-                                }
-                                onPaste={(e) => handleOtpPaste(e, "email")}
-                              />
-                            </div>
-                          ))}
                         </div>
 
-                        <div className={styles.resendWrapper}>
-                          <div className={styles.counterTxtWrapper}>
-                            <span
-                              className={`${styles.clockIcon} material-symbols-outlined`}
-                            >
-                              schedule
-                            </span>
-                            <span className={styles.counterTxt}>
-                              {emailTimer}s
-                            </span>
+                        <div className={styles.otpInputBoxWrapper}>
+                          <div className={styles.otpTxt}>Enter OTP*</div>
+
+                          <div className={styles.otpInputWrapper}>
+                            {mobileOtp.map((digit, i) => (
+                              <div
+                                key={`mobile-otp-${i}`}
+                                className={`${styles.otpInput} ${digit ? styles.otpActive : ""}`}
+                              >
+                                <input
+                                  ref={(el) => {
+                                    mobileOtpRefs.current[i] = el;
+                                  }}
+                                  type="text"
+                                  inputMode="numeric"
+                                  maxLength={1}
+                                  value={digit}
+                                  onChange={(e) =>
+                                    handleOtpChange(i, e.target.value, "mobile")
+                                  }
+                                  onKeyDown={(e) =>
+                                    handleOtpKeyDown(i, e, "mobile")
+                                  }
+                                  onPaste={(e) => handleOtpPaste(e, "mobile")}
+                                />
+                              </div>
+                            ))}
                           </div>
-                          <button
-                            type="button"
-                            disabled={emailTimer > 0}
-                            onClick={() => handleResendOtp("EMAIL")}
-                            className={styles.resendTxt}
-                            style={{
-                              opacity: emailTimer > 0 ? 0.5 : 1,
-                              cursor:
-                                emailTimer > 0 ? "not-allowed" : "pointer",
-                              background: "none",
-                              border: "none",
-                              padding: 0,
-                            }}
-                          >
-                            Re-Send OTP
-                          </button>
+
+                          <div className={styles.resendWrapper}>
+                            <div className={styles.counterTxtWrapper}>
+                              <span
+                                className={`${styles.clockIcon} material-symbols-outlined`}
+                              >
+                                schedule
+                              </span>
+                              <span className={styles.counterTxt}>
+                                {mobileTimer}s
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={mobileTimer > 0}
+                              onClick={() => handleResendOtp("PHONE")}
+                              className={styles.resendTxt}
+                              style={{
+                                opacity: mobileTimer > 0 ? 0.5 : 1,
+                                cursor:
+                                  mobileTimer > 0 ? "not-allowed" : "pointer",
+                                background: "none",
+                                border: "none",
+                                padding: 0,
+                              }}
+                            >
+                              Re-Send OTP
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
+
+                    {/* Email OTP Section - only when email needs verification */}
+                    {needsEmailVerification && (
+                      <div className={styles.otpSection}>
+                        <div className={styles.otpTextWrapper}>
+                          <div className={styles.otpText}>
+                            Enter the OTP sent to your Email Address <br />
+                            {!editingEmail ? (
+                              <span className={styles.otpContactRow}>
+                                <span className={styles.otpNumber}>
+                                  {registeredEmail}
+                                </span>
+                                <button
+                                  type="button"
+                                  className={styles.editContactBtn}
+                                  onClick={() => {
+                                    setEditingEmail(true);
+                                    setEditEmailValue(registeredEmail);
+                                  }}
+                                >
+                                  Edit
+                                </button>
+                              </span>
+                            ) : (
+                              <div className={styles.editContactRow}>
+                                <input
+                                  type="email"
+                                  value={editEmailValue}
+                                  onChange={(e) =>
+                                    setEditEmailValue(e.target.value)
+                                  }
+                                  placeholder="Enter new email address"
+                                  className={styles.editContactInput}
+                                />
+                                <button
+                                  type="button"
+                                  className={styles.editContactSaveBtn}
+                                  onClick={() => handleEditContact("email")}
+                                  disabled={editContactLoading}
+                                >
+                                  {editContactLoading ? "..." : "Save"}
+                                </button>
+                                <button
+                                  type="button"
+                                  className={styles.editContactCancelBtn}
+                                  onClick={() => setEditingEmail(false)}
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className={styles.otpInputBoxWrapper}>
+                          <div className={styles.otpTxt}>Enter OTP*</div>
+
+                          <div className={styles.otpInputWrapper}>
+                            {emailOtp.map((digit, i) => (
+                              <div
+                                key={`email-otp-${i}`}
+                                className={`${styles.otpInput} ${digit ? styles.otpActive : ""}`}
+                              >
+                                <input
+                                  ref={(el) => {
+                                    emailOtpRefs.current[i] = el;
+                                  }}
+                                  type="text"
+                                  inputMode="numeric"
+                                  maxLength={1}
+                                  value={digit}
+                                  onChange={(e) =>
+                                    handleOtpChange(i, e.target.value, "email")
+                                  }
+                                  onKeyDown={(e) =>
+                                    handleOtpKeyDown(i, e, "email")
+                                  }
+                                  onPaste={(e) => handleOtpPaste(e, "email")}
+                                />
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className={styles.resendWrapper}>
+                            <div className={styles.counterTxtWrapper}>
+                              <span
+                                className={`${styles.clockIcon} material-symbols-outlined`}
+                              >
+                                schedule
+                              </span>
+                              <span className={styles.counterTxt}>
+                                {emailTimer}s
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={emailTimer > 0}
+                              onClick={() => handleResendOtp("EMAIL")}
+                              className={styles.resendTxt}
+                              style={{
+                                opacity: emailTimer > 0 ? 0.5 : 1,
+                                cursor:
+                                  emailTimer > 0 ? "not-allowed" : "pointer",
+                                background: "none",
+                                border: "none",
+                                padding: 0,
+                              }}
+                            >
+                              Re-Send OTP
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
                     {/* Single Verify OTP Button */}
                     <div className={styles.btnWrapper}>
                       <button
                         type="button"
                         className="ctaBtn ctaBtnFull"
-                        disabled={
-                          !isBothOtpComplete || otpVerifying || otpSuccess
-                        }
+                        disabled={!isOtpComplete || otpVerifying || otpSuccess}
                         onClick={handleVerifyOtp}
                         style={{
                           opacity:
-                            !isBothOtpComplete || otpVerifying || otpSuccess
+                            !isOtpComplete || otpVerifying || otpSuccess
                               ? 0.5
                               : 1,
                           cursor:
-                            !isBothOtpComplete || otpVerifying || otpSuccess
+                            !isOtpComplete || otpVerifying || otpSuccess
                               ? "not-allowed"
                               : "pointer",
                         }}
@@ -826,6 +1111,30 @@ export default function SignUpPopup({
                 {!showOtpVerification && (
                   <div className={styles.createAccountWrapper}>
                     <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                      <TextInput
+                        label="First Name"
+                        required
+                        placeholder="Enter First Name"
+                        error={errors.firstName?.message}
+                        formGroupClassName={styles.formGroup}
+                        labelClassName={checkoutStyles.formLabel}
+                        inputWrapperClassName={checkoutStyles.phoneWrapper}
+                        inputClassName={checkoutStyles.phoneInput}
+                        {...register("firstName")}
+                      />
+
+                      <TextInput
+                        label="Last Name"
+                        required
+                        placeholder="Enter Last Name"
+                        error={errors.lastName?.message}
+                        formGroupClassName={styles.formGroup}
+                        labelClassName={checkoutStyles.formLabel}
+                        inputWrapperClassName={checkoutStyles.phoneWrapper}
+                        inputClassName={checkoutStyles.phoneInput}
+                        {...register("lastName")}
+                      />
+
                       <PhoneInput
                         label="Phone Number"
                         required

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { GoogleTagManager } from "@next/third-parties/google";
 import Providers from "./providers";
 
 import "@/styles/scss/globals.scss";
@@ -88,6 +89,7 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} ${syne.variable} font-sans antialiased`}
       >
+        <GoogleTagManager gtmId="GTM-PNWWP56D" />
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -3,60 +3,10 @@
 import React, { useState, useMemo } from "react";
 import { amenitiesNameWithIcon } from "../../../data/amenitiesData";
 import { SectionChevronIcon } from "@/components/icons/SectionChevronIcon";
-import {
-  AirConditioningIcon,
-  HeatIcon,
-  CeilingFanIcon,
-  ElectricityIcon,
-  WifiIcon,
-  OneKingBedIcon,
-  MicrowaveIcon,
-  TVIcon,
-  PrivateShowerIcon,
-  MiniFridgeIcon,
-  CableIcon,
-  PrivateBathroomIcon,
-} from "@/components/icons/amenities";
+import { AmenityIcon } from "@/components/icons/amenities";
 import styles from "@/styles/scss/Checkout.module.scss";
 import { useAppSelector } from "@/store/hooks";
 import { selectCartItems } from "@/store/features/cartSlice";
-
-// Type for icon components
-type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
-
-// Icon mapping for amenities
-const amenityIconMap: Record<string, IconComponent> = {
-  AirConditioning: AirConditioningIcon,
-  Heat: HeatIcon,
-  CeilingFan: CeilingFanIcon,
-  Electricity: ElectricityIcon,
-  Wifi: WifiIcon,
-  OneKingBed: OneKingBedIcon,
-  PrivateBathroom: PrivateBathroomIcon,
-  Microwave: MicrowaveIcon,
-  TV: TVIcon,
-  PrivateShower: PrivateShowerIcon,
-  MiniFridge: MiniFridgeIcon,
-  Cable: CableIcon,
-};
-
-// Map from API amenityName to static iconKey
-// This handles naming differences (e.g. "Wi-Fi" from API vs "Wifi" in static data)
-const amenityNameToIconKey: Record<string, string> = {
-  "Air Conditioning": "AirConditioning",
-  Heat: "Heat",
-  "Ceiling Fan": "CeilingFan",
-  Electricity: "Electricity",
-  "Wi-Fi": "Wifi",
-  Wifi: "Wifi",
-  "One king bed": "OneKingBed",
-  "Private Bathroom": "PrivateBathroom",
-  "Private Shower": "PrivateShower",
-  Microwave: "Microwave",
-  "Mini Fridge": "MiniFridge",
-  TV: "TV",
-  Cable: "Cable",
-};
 
 // Build a lookup: amenityName (lowercase) -> categoryName from the static list
 const staticAmenityToCategory: Record<string, string> = {};
@@ -68,6 +18,10 @@ for (const category of amenitiesNameWithIcon) {
 
 type CartAmenity = {
   amenityId?: number;
+  code?: string;
+  name?: string;
+  description?: string | null;
+  categoryId?: string;
   amenityName?: string;
   propertyAmenityCode?: string;
   propertyAmenityDescription?: string | null;
@@ -79,15 +33,19 @@ type CartAmenity = {
  * Any amenity not in the static list goes into Essentials with a default icon.
  */
 function buildCategories(apiAmenities: CartAmenity[]) {
-  const essentials: { name: string; iconKey: string | undefined }[] = [];
-  const specials: { name: string; iconKey: string | undefined }[] = [];
+  const essentials: { name: string; code: string }[] = [];
+  const specials: { name: string; code: string }[] = [];
 
   for (const a of apiAmenities) {
-    const name = a.amenityName || "";
+    const name =
+      a.amenityName ||
+      a.name ||
+      a.propertyAmenityDescription ||
+      a.description ||
+      "";
+    const code = a.propertyAmenityCode || a.code || "";
     const category = staticAmenityToCategory[name.toLowerCase()];
-    const iconKey = amenityNameToIconKey[name];
-
-    const item = { name, iconKey };
+    const item = { name, code };
 
     if (category === "Specials") {
       specials.push(item);
@@ -99,7 +57,7 @@ function buildCategories(apiAmenities: CartAmenity[]) {
 
   const categories: {
     categoryName: string;
-    amenities: { name: string; iconKey: string | undefined }[];
+    amenities: { name: string; code: string }[];
   }[] = [];
 
   if (essentials.length > 0) {
@@ -173,22 +131,12 @@ const Amenities: React.FC = () => {
               </div>
               <div className={styles.amenitiesList}>
                 {category.amenities.map((amenity, i) => {
-                  const AmenityIcon = amenity.iconKey
-                    ? amenityIconMap[amenity.iconKey] || null
-                    : null;
                   return (
                     <div key={i} className={styles.amenityItem}>
-                      {AmenityIcon ? (
-                        <AmenityIcon className={styles.amenityItemIcon} />
-                      ) : (
-                        // Default icon for amenities not in the static list
-                        <span
-                          className={`material-symbols-outlined ${styles.amenityItemIcon}`}
-                          style={{ fontSize: "20px" }}
-                        >
-                          check_circle
-                        </span>
-                      )}
+                      <AmenityIcon
+                        code={amenity.code}
+                        className={styles.amenityItemIcon}
+                      />
                       <span>{amenity.name}</span>
                     </div>
                   );

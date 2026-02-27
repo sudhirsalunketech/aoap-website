@@ -42,7 +42,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Chef-Curated Dining",
-    desc: "Enjoy unlimited breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
+    desc: "Enjoy Continental Breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
     imageUrl: "/images/adventure-food-images/continental-2.png",
     imageUrls: [
       "/images/adventure-food-images/continental-2.png",

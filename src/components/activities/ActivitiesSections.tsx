@@ -93,7 +93,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     width="10"
                     height="10"
                   />
-                  <span className="text-xs font-semibold uppercase text-[#494745] tracking-wider">
+                  <span className="!text-xs font-medium uppercase text-black tracking-wider">
                     WHAT YOU GET AFTER YOU BOOK
                   </span>
                   <Image

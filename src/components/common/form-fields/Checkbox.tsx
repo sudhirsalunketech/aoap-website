@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import React from "react";
+import React, { useId } from "react";
 
 type CheckboxProps = {
   checked: boolean;
@@ -33,8 +33,8 @@ export default function Checkbox({
   id,
   name,
 }: CheckboxProps) {
-  const checkboxId =
-    id || `checkbox-${Math.random().toString(36).substr(2, 9)}`;
+  const generatedId = useId();
+  const checkboxId = id || `checkbox-${generatedId.replace(/:/g, "")}`;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange(e.target.checked);

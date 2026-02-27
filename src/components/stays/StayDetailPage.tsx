@@ -496,7 +496,7 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                         className="absolute top-0 left-0 w-full h-auto z-30 overflow-hidden pointer-events-none"
                       />
                       <Image
-                        src="/images/maps-and-directions-images/Final-map.png"
+                        src="/images/maps-and-directions-images/map-final.png"
                         alt={data.mapAlt || "Resort Map"}
                         fill
                         className="object-cover"

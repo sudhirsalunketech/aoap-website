@@ -1,9 +1,52 @@
+"use client";
+
+import { Media } from "@/components/common/MediaCarousel";
+import { MAP_PIN_IMAGES } from "@/constants/mapPinImages";
+import { cabinDetailsData } from "@/data/cabinDetailsData/cabinDetailsData";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import Image from "next/image";
-import React from "react";
-import mapImage from "../../../../public/images/cabin-images/cabin-map.png";
+import React, { useState } from "react";
+import mapImage from "../../../../public/images/maps-and-directions-images/map-enhanced.png";
 
 const MapComponent = () => {
+  const [isPinSelected, setIsPinSelected] = useState(false);
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const carouselMedia: Media[] = [
+    {
+      src: cabinDetailsData.images.main.src,
+      type: "image",
+      alt: "Main cabin view",
+    },
+    ...cabinDetailsData.images.gallery.map((img) => ({
+      src: img.src,
+      type: "image" as const,
+      alt: "Cabin gallery image",
+    })),
+  ];
+
+  const handlePinClick = () => {
+    setIsPinSelected(true);
+    setIsGalleryOpen(true);
+    setCurrentImageIndex(0);
+  };
+
+  const handleGalleryClose = () => {
+    setIsGalleryOpen(false);
+    setIsPinSelected(false);
+  };
+
+  const handleNextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % carouselMedia.length);
+  };
+
+  const handlePrevImage = () => {
+    setCurrentImageIndex(
+      (prev) => (prev - 1 + carouselMedia.length) % carouselMedia.length
+    );
+  };
+
   return (
     <>
       <div
@@ -15,12 +58,113 @@ const MapComponent = () => {
         >
           See this cabin on the Map
         </h1>
-        <div className="rounded-lg overflow-hidden">
-          <Image
-            src={mapImage}
-            alt="map image"
-            className="w-full h-auto max-h-[300px] md:max-h-[634px] object-cover"
-          />
+        <div className={`${styles.mapContainer} h-[300px] md:h-[360px]`}>
+          <Image src={mapImage} alt="map image" fill className="object-cover" />
+          <div
+            className={styles.cabinAreaPinWrap}
+            style={{ left: "19%", top: "80%" }}
+          >
+            <button
+              type="button"
+              onClick={handlePinClick}
+              className={styles.cabinAreaPinTrigger}
+              aria-label="Open cabin photos"
+              aria-pressed={isPinSelected}
+            >
+              <div
+                className={`${styles.cabinAreaPinImage} ${
+                  isPinSelected ? styles.cabinAreaPinImageSelected : ""
+                }`}
+              >
+                <Image
+                  src={MAP_PIN_IMAGES.CABINS[0] || "/images/placeholder.jpg"}
+                  alt="Cabin pin"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className={styles.cabinAreaPinLine} />
+              <div className={styles.cabinAreaPinLabel}>CABINS</div>
+            </button>
+          </div>
+
+          {isGalleryOpen && (
+            <div className="absolute inset-0 z-20">
+              <div className="absolute inset-0 bg-black/55" />
+              <div className="relative h-full w-full flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleGalleryClose();
+                  }}
+                  className="absolute top-4 right-4 z-30 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-transparent shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition hover:bg-black/90 hover:scale-110"
+                  aria-label="Close gallery"
+                >
+                  <Image
+                    src="/icons/close-x.svg"
+                    alt=""
+                    width={12}
+                    height={12}
+                    aria-hidden="true"
+                    unoptimized
+                  />
+                </button>
+
+                {carouselMedia.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevImage}
+                      className="absolute left-3 md:left-6 top-1/2 z-30 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-[#F1F1F1] shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition hover:scale-105"
+                      aria-label="Previous image"
+                    >
+                      <Image
+                        src="/icons/map-chevron-left.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                        aria-hidden="true"
+                        unoptimized
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextImage}
+                      className="absolute right-3 md:right-6 top-1/2 z-30 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-[#F1F1F1] shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition hover:scale-105"
+                      aria-label="Next image"
+                    >
+                      <Image
+                        src="/icons/map-chevron-left.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="rotate-180"
+                        aria-hidden="true"
+                        unoptimized
+                      />
+                    </button>
+                  </>
+                )}
+
+                <div className="relative z-20">
+                  <div className="relative w-[110px] h-[150px] md:w-[170px] md:h-[230px] overflow-hidden rounded-md shadow-2xl">
+                    <Image
+                      src={carouselMedia[currentImageIndex].src}
+                      alt={carouselMedia[currentImageIndex].alt}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="mt-3 flex justify-center">
+                    <span className="rounded-md bg-white px-3 py-1 text-[10px] md:text-xs font-semibold uppercase text-black">
+                      Cabins
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </>

@@ -400,3 +400,41 @@
 .editLinkIcon {
   font-size: 1.2rem !important;
 }
+
+.shareCartAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.shareCartText {
+  color: $brand-black;
+  text-align: center;
+  font-family: $font-syne;
+  font-size: 1rem;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  transition: text-decoration 0.2s ease;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.shareIconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: $brand-orange;
+}
+
+.shareCartIcon {
+  width: 1rem;
+  height: 1rem;
+  filter: brightness(0) invert(1);
+}

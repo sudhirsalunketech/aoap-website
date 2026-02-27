@@ -102,12 +102,12 @@ const ThingsToKnow: React.FC = () => {
               />
               <a href={`tel:${PHONE_NUMBER}`}>{PHONE_NUMBER}</a>
             </div>
-            <p className={styles.addressDescription}>
+            {/* <p className={styles.addressDescription}>
               Lorem ipsum dolor sit amet consectetur. Mauris facilisis vitae sit
               imperdiet. Enim vehicula sed arcu vulputate urna proin. Aliquet
               est nec sagittis nisl maecenas consequat convallis. Lacinia sed id
               imperdiet ultricies sit pellentesque tortor mauris.
-            </p>
+            </p> */}
           </div>
         </div>
       </div>
