@@ -257,7 +257,9 @@ export default function BookingSummary({
                         />
                         <span className={styles.cartItemCapacityText}>
                           {guestsCount}
-                          {/* {item.unitId ? `, ${item.unitId as string}` : null} */}
+                          {item.unitName
+                            ? `, ${item.unitName as string}`
+                            : null}
                         </span>
                       </div>
                     </div>
