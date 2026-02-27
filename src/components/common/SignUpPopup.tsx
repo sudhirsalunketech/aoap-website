@@ -25,6 +25,7 @@ import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { useRouter, Link } from "@/i18n/navigation";
 import { useAppDispatch } from "@/store/hooks";
+import { fetchUserProfile } from "@/lib/api/auth";
 import {
   setTokenFromCallback,
   fetchProfileThunk,
@@ -87,6 +88,13 @@ const loginSchema = z.object({
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
+type ProfileVerificationStatus = {
+  email: string;
+  mobile: string;
+  emailUnverified: boolean;
+  mobileUnverified: boolean;
+};
+
 export default function SignUpPopup({
   children,
   countryCodeOptions = [],
@@ -121,6 +129,7 @@ export default function SignUpPopup({
   const [emailTimer, setEmailTimer] = useState(60);
   const [otpVerifying, setOtpVerifying] = useState(false);
   const [otpSuccess, setOtpSuccess] = useState(false);
+  const [signupOtpToken, setSignupOtpToken] = useState<string | null>(null);
   // Track which channels need verification
   const [needsEmailVerification, setNeedsEmailVerification] = useState(true);
   const [needsMobileVerification, setNeedsMobileVerification] = useState(true);
@@ -204,6 +213,7 @@ export default function SignUpPopup({
     setOtpSuccess(false);
     setRegisteredEmail("");
     setRegisteredPhone("");
+    setSignupOtpToken(null);
     setNeedsEmailVerification(true);
     setNeedsMobileVerification(true);
     setEditingEmail(false);
@@ -303,7 +313,7 @@ export default function SignUpPopup({
 
   const handleResendOtp = async (type: "EMAIL" | "PHONE") => {
     try {
-      await resendOtp({ type });
+      await resendOtp({ type }, getOtpRequestToken());
       showToast.success("Success!", "OTP has been sent successfully.");
       // Reset the specific timer
       if (type === "PHONE") {
@@ -328,20 +338,18 @@ export default function SignUpPopup({
 
     setEditContactLoading(true);
     try {
-      await requestEditContact(payload);
+      await requestEditContact(payload, getOtpRequestToken());
 
       if (type === "email") {
         setRegisteredEmail(payload.email!);
         setEditingEmail(false);
         setEmailOtp(["", "", "", "", "", ""]);
         setEmailTimer(60);
-        await resendOtp({ type: "EMAIL" });
       } else {
         setRegisteredPhone(payload.mobile!);
         setEditingMobile(false);
         setMobileOtp(["", "", "", "", "", ""]);
         setMobileTimer(60);
-        await resendOtp({ type: "PHONE" });
       }
 
       showToast.success(
@@ -370,7 +378,7 @@ export default function SignUpPopup({
       if (needsEmailVerification) payload.emailOtp = emailOtp.join("");
       if (needsMobileVerification) payload.mobileOtp = mobileOtp.join("");
 
-      await verifyOtpBatch(payload);
+      await verifyOtpBatch(payload, getOtpRequestToken());
 
       setOtpSuccess(true);
       showToast.success("Success!", "OTP verified successfully.");
@@ -409,6 +417,51 @@ export default function SignUpPopup({
     resetAllForms();
   };
 
+  const getProfileVerificationStatus =
+    async (): Promise<ProfileVerificationStatus> => {
+      // Supports both shapes: { statusCode, data: {...} } and direct profile object.
+      const rawResponse = (await fetchUserProfile()) as {
+        data?: {
+          email?: string | null;
+          mobile?: string | null;
+          isEmailVerified?: boolean;
+          isMobileVerified?: boolean;
+          guest?: {
+            email?: string | null;
+            mobile?: string | null;
+            isEmailVerified?: boolean;
+            isMobileVerified?: boolean;
+          };
+        };
+        email?: string | null;
+        mobile?: string | null;
+        isEmailVerified?: boolean;
+        isMobileVerified?: boolean;
+        guest?: {
+          email?: string | null;
+          mobile?: string | null;
+          isEmailVerified?: boolean;
+          isMobileVerified?: boolean;
+        };
+      };
+
+      const profile = rawResponse?.data ?? rawResponse;
+      const guest = profile?.guest ?? {};
+      const email = (guest.email ?? profile?.email ?? "") || "";
+      const mobile = (guest.mobile ?? profile?.mobile ?? "") || "";
+      const emailVerified =
+        guest.isEmailVerified ?? profile?.isEmailVerified ?? false;
+      const mobileVerified =
+        guest.isMobileVerified ?? profile?.isMobileVerified ?? false;
+
+      return {
+        email,
+        mobile,
+        emailUnverified: !emailVerified,
+        mobileUnverified: !mobileVerified,
+      };
+    };
+
   const onSubmit = async (data: SignUpFormData) => {
     try {
       const response = await signUpGuest({
@@ -419,52 +472,30 @@ export default function SignUpPopup({
         password: data.password,
       });
 
-      // Store token from register response so the batch OTP verify call is authenticated
       if (response.redirectUrl) {
         try {
           const url = new URL(response.redirectUrl);
           const token = url.searchParams.get("token");
-          if (token) {
-            localStorage.setItem(AUTH_TOKEN_KEY, token);
-            dispatch(setTokenFromCallback(token));
-          }
+          setSignupOtpToken(token);
         } catch {
-          // redirectUrl might not be a valid URL; ignore
+          setSignupOtpToken(null);
         }
+      } else {
+        setSignupOtpToken(null);
       }
 
       showToast.success("Success!", "Account has been created successfully.");
 
       setRegisteredEmail(data.email);
       setRegisteredPhone(`${countryCode}${data.phoneNumber}`);
-
-      // Fetch profile right after signup token is stored to determine
-      // which channels still need OTP verification.
-      try {
-        const profile = await dispatch(fetchProfileThunk()).unwrap();
-        const emailUnverified = !profile.isEmailVerified;
-        const mobileUnverified = !profile.isMobileVerified;
-
-        setNeedsEmailVerification(emailUnverified);
-        setNeedsMobileVerification(mobileUnverified);
-
-        if (emailUnverified || mobileUnverified) {
-          setShowOtpVerification(true);
-          if (mobileUnverified) setMobileTimer(60);
-          if (emailUnverified) setEmailTimer(60);
-        } else {
-          // Fully verified already; no OTP step needed.
-          setOpen(false);
-          setShowSuccessPopup(true);
-        }
-      } catch {
-        // Fallback to both channels if profile fetch fails.
-        setNeedsEmailVerification(true);
-        setNeedsMobileVerification(true);
-        setShowOtpVerification(true);
-        setMobileTimer(60);
-        setEmailTimer(60);
-      }
+      // Do not create/persist session after signup.
+      // Keep OTP step visible in popup; if user closes, OTP will be handled on next login.
+      setNeedsEmailVerification(true);
+      setNeedsMobileVerification(true);
+      setOtpOnlyMode(false);
+      setShowOtpVerification(true);
+      setMobileTimer(60);
+      setEmailTimer(60);
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
       const message =
@@ -505,15 +536,14 @@ export default function SignUpPopup({
         }
       }
 
-      // Fetch profile and check OTP verification status
+      // Always resolve OTP gating from profile flags after login.
       try {
-        const profile = await dispatch(fetchProfileThunk()).unwrap();
-        const emailUnverified = !profile.isEmailVerified;
-        const mobileUnverified = !profile.isMobileVerified;
+        const { emailUnverified, mobileUnverified, email, mobile } =
+          await getProfileVerificationStatus();
 
         if (emailUnverified || mobileUnverified) {
-          setRegisteredEmail(profile.email);
-          setRegisteredPhone(profile.mobile || "");
+          setRegisteredEmail(email || data.loginEmail);
+          setRegisteredPhone(mobile || "");
           setNeedsEmailVerification(emailUnverified);
           setNeedsMobileVerification(mobileUnverified);
           setShowOtpVerification(true);
@@ -522,13 +552,14 @@ export default function SignUpPopup({
 
           // Trigger OTP resend for each unverified channel
           const resendPromises: Promise<unknown>[] = [];
+          const authToken = getOtpRequestToken();
           if (mobileUnverified) {
             setMobileTimer(60);
-            resendPromises.push(resendOtp({ type: "PHONE" }));
+            resendPromises.push(resendOtp({ type: "PHONE" }, authToken));
           }
           if (emailUnverified) {
             setEmailTimer(60);
-            resendPromises.push(resendOtp({ type: "EMAIL" }));
+            resendPromises.push(resendOtp({ type: "EMAIL" }, authToken));
           }
           try {
             await Promise.all(resendPromises);
@@ -544,7 +575,35 @@ export default function SignUpPopup({
           return;
         }
       } catch {
-        // Non-blocking: profile will be fetched via AuthBootstrap on next page load
+        setRegisteredEmail(data.loginEmail);
+        setRegisteredPhone("");
+        setNeedsEmailVerification(true);
+        setNeedsMobileVerification(true);
+        setShowOtpVerification(true);
+        setOtpOnlyMode(true);
+        setActiveView("register");
+        setMobileTimer(60);
+        setEmailTimer(60);
+        try {
+          const authToken = getOtpRequestToken();
+          await Promise.all([
+            resendOtp({ type: "PHONE" }, authToken),
+            resendOtp({ type: "EMAIL" }, authToken),
+          ]);
+          showToast.success("Success!", "OTP has been sent successfully.");
+        } catch {
+          showToast.error(
+            "Error!",
+            "Failed to send OTP. Please try resending."
+          );
+        }
+        return;
+      }
+
+      try {
+        await dispatch(fetchProfileThunk()).unwrap();
+      } catch {
+        // Non-blocking store sync.
       }
 
       handleClose();
@@ -555,6 +614,14 @@ export default function SignUpPopup({
         "Invalid email or password. Please try again.";
       showToast.error("Error!", message);
     }
+  };
+
+  const getOtpRequestToken = () => {
+    if (typeof window !== "undefined") {
+      const sessionToken = localStorage.getItem(AUTH_TOKEN_KEY);
+      if (sessionToken) return sessionToken;
+    }
+    return signupOtpToken ?? undefined;
   };
 
   return (

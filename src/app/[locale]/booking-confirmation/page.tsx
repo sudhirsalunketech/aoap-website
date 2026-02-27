@@ -495,7 +495,7 @@ const BookingConfirmationContent = () => {
                 </div> */}
 
                 {/* Mobile-only: Payment card shown inline */}
-                <div
+                {/* <div
                   className={`${styles.deafultCard} ${styles.mobileOnlyPayment}`}
                 >
                   <div className={styles.paidWrapper}>
@@ -511,7 +511,7 @@ const BookingConfirmationContent = () => {
                       })}
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 <div className={styles.deafultCard}>
                   <h3 className={styles.cardHeader}>Take Actions</h3>
@@ -681,8 +681,8 @@ const BookingConfirmationContent = () => {
                   nulla massa enim nibh est magna.
                 </div>
               </div>
-              <div className={styles.paymentSideBar}>
-                <div className={styles.deafultCard}>
+              {/* <div className={styles.paymentSideBar}> */}
+              {/* <div className={styles.deafultCard}>
                   <div className={styles.paidWrapper}>
                     <h3 className={styles.paidHeader}>You have paid</h3>
                   </div>
@@ -697,8 +697,8 @@ const BookingConfirmationContent = () => {
                       })}
                     </div>
                   </div>
-                </div>
-                {/* <div className={styles.deafultCard}>
+                </div> */}
+              {/* <div className={styles.deafultCard}>
                   <div className={styles.paidWrapper}>
                     <h3 className={styles.paidHeader}>Balance to be paid</h3>
                   </div>
@@ -774,7 +774,7 @@ const BookingConfirmationContent = () => {
                     </span>
                   </button>
                 </div> */}
-              </div>
+              {/* </div> */}
             </div>
             {isLoggedIn && (
               <div className={styles.btnWrapper}>
