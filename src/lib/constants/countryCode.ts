@@ -2,6 +2,7 @@ export const COUNTRIES = [
   { name: "United States", code: "+1", short: "US" },
   { name: "United Kingdom", code: "+44", short: "UK" },
   { name: "India", code: "+91", short: "IND" },
+  { name: "Mexico", code: "+52", short: "MX" },
 
   // Europe
   { name: "Germany", code: "+49", short: "DE" },

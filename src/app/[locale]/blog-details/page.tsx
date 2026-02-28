@@ -1,66 +1,13 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
-
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import MainNavBar from "@/components/ui/MainNavBar";
-import { useMobile } from "@/hooks/useMobile";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import Link from "next/link";
-
-type FAQ = { q: string; a: string };
-
-const relatedBlogs = [
-  {
-    id: 1,
-    image: "/images/blog-details-images/family-trip.png",
-    category: "Family Trips",
-    title: "How to Choose a Kid-Friendly Adventure Resort",
-    description:
-      "Learn how to find the perfect adventure destination that balances safety, excitement and comfort for the whole family.",
-    link: "/blog-details",
-  },
-  {
-    id: 2,
-    image: "/images/blog-details-images/swimming-pool.png",
-    category: "Family Trips",
-    title: "Best Resorts With Pools for Kids",
-    description:
-      "Discover family-friendly resorts that feature pools, lazy rivers and water fun for every age.",
-    link: "/blog-details",
-  },
-  {
-    id: 3,
-    image: "/images/blog-details-images/park-view.png",
-    category: "Family Trips",
-    title: "Top Outdoor Adventures for Families",
-    description:
-      "From trail rides to outdoor parks, explore the best experiences that bring families together.",
-    link: "/blog-details",
-  },
-];
-
-/* ---------------- FAQ ---------------- */
-
-const FAQS: FAQ[] = [
-  {
-    q: "What makes an adventure outdoor resort healthier than a regular resort?",
-    a: "Built-in nature exposure, consistent movement, and genuine social connection — all without losing the comfort and convenience that make vacations actually relaxing.",
-  },
-  {
-    q: "Are these trips family-friendly and beginner-friendly?",
-    a: "Absolutely. All-abilities guidance means instructors adapt to your skill level, graded terrain ensures you start at appropriate difficulty and progress naturally.",
-  },
-  {
-    q: "What activities actually stimulate kids' bodies and minds?",
-    a: "Side-by-side rides, ropes courses, RC track racing, scenic loops, and pool play provide movement + coordination + social interaction.",
-  },
-  {
-    q: "Why choose this over a passive vacation?",
-    a: "Active, shared experiences consistently beat screens and sedentary time for mood improvement, focus enhancement, and family connection.",
-  },
-];
+import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
+import ReadMoreLink from "@/components/news-listing/ReadMoreLink";
+import { FAQS, relatedBlogs, type FAQ } from "@/lib/constants/blogDetailsData";
 
 const toc = [
   { id: "intro", label: "Overview – Introduction" },
@@ -72,9 +19,51 @@ const toc = [
   { id: "faq", label: "FAQs" },
 ];
 
+const socialLinks = [
+  {
+    href: "https://x.com",
+    icon: "/images/blog-details-images/twitter-icon.png",
+    alt: "X",
+  },
+  {
+    href: "https://www.linkedin.com/",
+    icon: "/images/blog-details-images/linkedin-icon.png",
+    alt: "LinkedIn",
+  },
+  {
+    href: "https://www.facebook.com/aoapark/",
+    icon: "/images/blog-details-images/facebook-icon.png",
+    alt: "Facebook",
+  },
+  {
+    href: "https://www.instagram.com/aoapoffroad2/",
+    icon: "/images/blog-details-images/instagram-icon.png",
+    alt: "Instagram",
+  },
+];
+
 export default function BlogArticlePage() {
-  const isMobile = useMobile() ?? false;
   const [showNavbar, setShowNavbar] = useState(true);
+  const [activeSection, setActiveSection] = useState<string>("intro");
+
+  const handleTocClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    event.preventDefault();
+
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const navbarOffset = 100; // approximate sticky navbar height
+    const targetPosition =
+      target.getBoundingClientRect().top + window.scrollY - navbarOffset;
+
+    window.scrollTo({
+      top: targetPosition,
+      behavior: "smooth",
+    });
+  };
 
   useEffect(() => {
     let lastY = 0;
@@ -103,104 +92,78 @@ export default function BlogArticlePage() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const sectionIds = toc.map((item) => item.id);
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        root: null,
+        threshold: 0.4,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => {
+      sections.forEach((section) => observer.unobserve(section));
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-white text-gray-800 relative">
-      <div
-        className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ${
-          showNavbar ? "translate-y-0" : "-translate-y-full"
-        }`}
-      >
-        <div className="relative w-full bg-white shadow-none rounded-xl">
-          <div className="absolute bottom-0 left-4 right-4 bg-gray-border-light rounded-xl" />
-
-          <div className="w-full h-16 md:h-20 lg:h-24 [&_*]:!text-black">
-            <MainNavBar
-              isMobile={isMobile}
-              isScrolledPastGearhead={true}
-              bookingCTAConfig={{
-                text: "Book My Experience",
-                bgColor: "var(--blog-orange)",
-              }}
-              onOpenMobileMenu={() => {}}
-            />
-          </div>
-        </div>
+      <div className="w-full h-16 md:h-20 lg:h-24 [&_*]:!text-black">
+        <MainNavbarV2
+          bookingCTAConfig={{
+            text: "Book My Experience",
+            bgColor: "var(--blog-orange)",
+          }}
+          onOpenMobileMenu={() => {}}
+          stickyByDefault
+          hideBookingWidget
+        />
       </div>
-
-      <div className="h-16 md:h-20 lg:h-24" />
-      <section className="w-full bg-white border-b-0">
+      <div className="w-[90%] mx-auto">
+        <AccountBreadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Blogs", href: "/blogs" },
+            { label: "Blog Detail" },
+          ]}
+        />
+      </div>
+      <div className="mt-5" />
+      <section>
         <div className="w-full flex justify-center">
-          <div className="w-full max-w-4xl px-3 sm:px-4 md:px-5 lg:px-6 pt-3 sm:pt-4 md:pt-5 lg:pt-6 pb-6 sm:pb-8 md:pb-10 lg:pb-12 text-left">
-            <nav
-              aria-label="Breadcrumb"
-              className="-mt-1 mb-3 sm:mb-4 md:mb-8 lg:mb-20 flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-2.5 text-[10px] sm:text-xs tracking-tight text-gray-400 flex-wrap"
-            >
-              <Link
-                href="/blogs"
-                className="flex items-center gap-1 sm:gap-1.5"
-              >
-                <Image
-                  src="/images/blog-details-images/arrow-back.png"
-                  alt="Back"
-                  width={14}
-                  height={14}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5"
-                />
-                <span className="hover:text-gray-500 cursor-pointer">Back</span>
-              </Link>
-
-              <span className="text-gray-300">›</span>
-
-              <Link href="/" className="hover:text-gray-500 cursor-pointer">
-                Home
-              </Link>
-
-              <span className="text-gray-300">›</span>
-
-              <Link
-                href="/blogs"
-                className="hover:text-gray-500 cursor-pointer"
-              >
-                Blogs
-              </Link>
-
-              <span className="text-gray-300">›</span>
-
-              <span className="text-gray-text-dark font-medium">
-                Blog Detail
-              </span>
-            </nav>
-
-            <h1 className="mx-auto max-w-4xl text-center text-lg sm:text-xl md:text-2xl lg:text-3xl leading-tight font-semibold text-gray-text-secondary mt-3 sm:mt-4 md:mt-5 lg:mt-6 px-2 sm:px-0">
-              Why Outdoor Adventures for Families Could Work
-              <br className="hidden sm:block" />
-              <span className="sm:hidden"> </span>Better Than Therapy
+          <div className="px-3 md:px-5 lg:px-6 mt-4 text-left">
+            <h1 className="mx-auto max-w-4xl text-center text-4xl font-semibold text-[var(--brand-black)] px-2 sm:px-0">
+              Why Outdoor Adventures for Families Could Work Better Than Therapy
             </h1>
 
-            <div className="mt-2.5 sm:mt-3 md:mt-4 flex justify-center items-center gap-1.5 sm:gap-2 md:gap-3 text-[10px] sm:text-xs text-gray-400 flex-wrap">
+            <div className="flex justify-center mt-3 items-center gap-2 text-sm text-[var(--color-text)] flex-wrap">
               <span>NOV 14, 2025</span>
               <span>•</span>
               <span>9 MIN READ</span>
               <span>•</span>
-
               <Link
                 href={`/blogs?category=family-trips`}
                 className="no-underline text-inherit"
               >
                 <span
-                  className="
-  inline-flex
-  items-center
-  justify-center
-  bg-[#FFF3E5]
-  rounded-full
-  px-3 sm:px-4 md:px-5
-  py-1.5 sm:py-2
-  text-xs sm:text-sm
-  font-semibold
-  leading-none
-  text-[#F7931E]
-"
+                  className="inline-flex items-center justify-center bg-[var(--light-orange-100)] rounded-full px-3 py-1 text-xs sm:text-sm font-semibold
+                    leading-none text-[var(--brand-orange-200)]"
                 >
                   {" "}
                   Family Trips
@@ -208,72 +171,30 @@ export default function BlogArticlePage() {
               </Link>
             </div>
 
-            <div className="mt-3 sm:mt-4 md:mt-5 lg:mt-6 flex justify-center gap-1.5 sm:gap-2 md:gap-3 flex-wrap">
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
-              >
-                <Image
-                  src="/images/blog-details-images/twitter-icon.png"
-                  alt="X"
-                  width={14}
-                  height={14}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5"
-                />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
-              >
-                <Image
-                  src="/images/blog-details-images/linkedin-icon.png"
-                  alt="LinkedIn"
-                  width={14}
-                  height={14}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5"
-                />
-              </a>
-
-              <a
-                href="https://www.facebook.com/aoapark/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
-              >
-                <Image
-                  src="/images/blog-details-images/facebook-icon.png"
-                  alt="Facebook"
-                  width={14}
-                  height={14}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5"
-                />
-              </a>
-
-              <a
-                href="https://www.instagram.com/aoapoffroad2/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
-              >
-                <Image
-                  src="/images/blog-details-images/instagram-icon.png"
-                  alt="Instagram"
-                  width={14}
-                  height={14}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5"
-                />
-              </a>
+            <div className="mt-4 flex justify-center gap-1.5 sm:gap-2 md:gap-3 flex-wrap">
+              {socialLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center shadow-md hover:shadow-lg transition"
+                >
+                  <Image
+                    src={link.icon}
+                    alt={link.alt}
+                    width={14}
+                    height={14}
+                    className="w-4 h-4"
+                  />
+                </Link>
+              ))}
 
               <button
                 onClick={() =>
                   navigator.clipboard.writeText(window.location.href)
                 }
-                className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:shadow-md transition"
+                className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center shadow-md hover:shadow-lg transition"
                 aria-label="Copy link"
               >
                 <Image
@@ -281,52 +202,58 @@ export default function BlogArticlePage() {
                   alt="Copy link"
                   width={14}
                   height={14}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5"
+                  className="w-4 h-4"
                 />
               </button>
             </div>
           </div>
         </div>
-        <div className="flex justify-center px-3 sm:px-4 md:px-0">
-          <div className="w-full max-w-4xl h-0.5 bg-blog-orange/40" />
+        <div className="py-10 flex justify-center">
+          <div className="w-[90%] border-t border-[var(--brand-orange)]" />
         </div>
       </section>
 
-      <main className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-12">
-        <article className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 md:gap-8 lg:gap-10">
+      <main className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+        <article className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-24 md:top-32 lg:top-36 w-full lg:w-64 font-inter">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            <div className="sticky top-28 w-64">
+              <h2 className="text-xl text-[var(--brand-black)] font-semibold mb-4">
                 Table of Contents
               </h2>
 
-              <div className="space-y-4">
+              <div className="mt-4 text-[var(--brand-black)]">
                 {toc.map((item, index) => {
-                  const isActive = false;
+                  const isActive = item.id === activeSection;
 
                   return (
                     <a
                       key={item.id}
                       href={`#${item.id}`}
-                      className="group block"
+                      className="block"
+                      onClick={(event) => handleTocClick(event, item.id)}
                     >
-                      <div className="flex items-start gap-3">
+                      <div className="flex items-center gap-3">
                         <div
-                          className={`h-4 w-0.5 rounded-full ${
+                          className={`rounded-r-full transition-all py-4 duration-200 ${
                             isActive
-                              ? "bg-blog-orange-accent"
-                              : "bg-transparent"
+                              ? "h-8 w-1.5 bg-[var(--brand-orange)]"
+                              : "h-8 w-1.5 bg-transparent"
                           }`}
                         />
 
                         <div className="flex flex-col w-full">
-                          <p className="text-sm leading-5 text-gray-700 group-hover:text-blog-orange-accent">
+                          <p
+                            className={`text-sm leading-5 ${
+                              isActive
+                                ? "text-[var(--brand-orange)]"
+                                : "text-[var(--brand-black)]"
+                            }`}
+                          >
                             {index + 1}. {item.label}
                           </p>
-
-                          <div className="mt-3 h-0.5 w-full bg-gray-200" />
                         </div>
                       </div>
+                      <div className="my-3 h-0.5 w-full bg-gray-200" />
                     </a>
                   );
                 })}
@@ -929,78 +856,61 @@ export default function BlogArticlePage() {
           </section>
 
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-28 h-screen overflow-y-auto rounded-2xl bg-white p-4 [scrollbar-width:none] [-ms-overflow-style:none]">
-              <div className="no-scrollbar h-full">
-                <h3 className="mb-6 text-base font-semibold text-gray-500">
-                  Related Blogs
-                </h3>
+            <div className="sticky top-28">
+              <div className="overflow-y-auto rounded-2xl px-4 [scrollbar-width:none] [-ms-overflow-style:none]">
+                <div className="no-scrollbar h-full">
+                  <h3 className="mb-4 text-xl font-semibold text-[var(--brand-black)]">
+                    Related Blogs
+                  </h3>
 
-                <div className="space-y-6 md:space-y-8 lg:space-y-10">
-                  {relatedBlogs.map((blog) => (
-                    <div key={blog.id} className="group">
-                      <div className="mb-4 overflow-hidden rounded-xl">
+                  <div className="mt-6 space-y-5">
+                    {relatedBlogs.map((blog) => (
+                      <div
+                        key={blog.id}
+                        className="bg-white rounded-xl md:rounded-2xl p-2 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col"
+                      >
                         <Image
                           src={blog.image}
                           alt={blog.title}
                           width={340}
                           height={170}
-                          className="w-full h-32 md:h-36 lg:h-40 object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="w-full h-32 md:h-36 lg:h-40 object-cover rounded-lg"
                         />
-                      </div>
 
-                      <Link
-                        href={`/blogs?category=family-trips`}
-                        className="mb-2 inline-block no-underline"
-                      >
-                        <span
-                          className="
-      inline-flex
-      items-center
-      justify-center
-      bg-[#FFF3E5]
-      rounded-full
-      px-3 sm:px-4 md:px-5
-      py-1.5 sm:py-2
-      text-xs sm:text-sm
-      font-semibold
-      leading-none
-      text-[#F7931E]
-    "
-                        >
-                          {blog.category}
-                        </span>
-                      </Link>
+                        <div className="py-2 flex flex-col gap-2">
+                          <span className="inline-block bg-[var(--light-orange-100)] text-xs text-[var(--brand-orange-200)] font-semibold px-3 py-1 rounded-full w-fit">
+                            {blog.category}
+                          </span>
 
-                      <div className="mb-3 text-xs uppercase tracking-wide text-gray-400">
-                        NOV 7, 2025 | MARCUS WIESNER
-                      </div>
+                          <p className="text-[var(--color-text)] text-[10px] tracking-wide uppercase leading-tight">
+                            NOV 7, 2025 | MARCUS WIESNER
+                          </p>
 
-                      <h4 className="mb-3 text-sm font-semibold leading-snug text-gray-900">
-                        {blog.title}
-                      </h4>
+                          <h4
+                            className="text-sm !font-bold line-clamp-2 font-poppins"
+                            style={{
+                              fontFamily:
+                                "var(--font-poppins), system-ui, sans-serif",
+                            }}
+                          >
+                            {blog.title}
+                          </h4>
 
-                      <p className="mb-4 text-xs leading-relaxed text-gray-600">
-                        {blog.description}
-                      </p>
+                          <p className="text-xs line-clamp-3">
+                            {blog.description}
+                          </p>
 
-                      <a
-                        href={blog.link}
-                        className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-blog-orange transition-all hover:gap-3"
-                      >
-                        <span className="text-blog-orange">READ MORE</span>
-
-                        <span className="flex h-6 w-6 items-center justify-center">
-                          <Image
-                            src="/images/blog-details-images/arrow-forward.png"
-                            alt="arrow"
-                            width={10}
-                            height={10}
-                            className="w-3 h-3"
+                          <ReadMoreLink
+                            href={blog.link}
+                            label="Read More"
+                            labelClassName="group-hover:underline text-[var(--brand-orange-200)] font-semibold"
+                            arrowWrapperClassName="group-hover:bg-transparent !w-4 !h-4"
+                            arrowClassName="scale-75"
                           />
-                        </span>
-                      </a>
-                    </div>
-                  ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
