@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
+import Image from "next/image";
 
 type GuestSelectorProps = {
   adults: number;
@@ -15,6 +15,8 @@ type GuestSelectorProps = {
   onAdultsChange: (count: number) => void;
   onChildrenChange: (count: number) => void;
   onPetsChange: (count: number) => void;
+  onOpenChange?: (open: boolean) => void;
+  alignOffset?: number;
   children: React.ReactNode;
 };
 
@@ -25,6 +27,8 @@ export default function GuestSelector({
   onAdultsChange,
   onChildrenChange,
   onPetsChange,
+  onOpenChange,
+  alignOffset = 0,
   children,
 }: GuestSelectorProps) {
   const { maxGuests, maxChildren, maxPets } = useBookingLimits();
@@ -92,9 +96,14 @@ export default function GuestSelector({
   );
 
   return (
-    <Popover>
+    <Popover onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>{children}</PopoverTrigger>
-      <PopoverContent className="w-80 p-4 mt-1.5" align="start" sideOffset={8}>
+      <PopoverContent
+        className="w-80 p-4 mt-1.5"
+        align="start"
+        alignOffset={alignOffset}
+        sideOffset={8}
+      >
         <h3 className="guest-selector-title">No. of Guests</h3>
         <div className="space-y-4 mt-4">
           <GuestCounter
