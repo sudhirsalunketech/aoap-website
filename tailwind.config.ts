@@ -71,6 +71,9 @@ const config: Config = {
         lg: "16px",
         card: "16px",
       },
+      maxWidth: {
+        content: "900px",
+      },
       fontFamily: {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
         poppins: ["var(--font-poppins)", "system-ui", "sans-serif"],

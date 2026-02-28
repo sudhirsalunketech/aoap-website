@@ -3,16 +3,15 @@ import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 
 const sectionBadge =
-  "bg-light-orange-100 rounded-lg py-3 px-4 text-center text-brand-orange text-2xl leading-[100%] font-poppins font-bold mb-8";
+  "bg-[var(--light-orange-100)] rounded-lg py-3 px-4 text-center text-[var(--brand-orange-200)] text-2xl leading-none !font-poppins font-bold mb-8";
 const contentText =
   "flex flex-col gap-6 sm:gap-8 text-sm mt-4 sm:mt-5 sm:text-body-15 leading-7 tracking-tight-005 text-neutral-333 text-justify";
 const labelBox =
-  "bg-light-orange-100 rounded-lg px-4 py-2 font-medium leading-6 text-black text-base sm:text-lg";
+  "bg-[var(--light-orange-100)] rounded-lg px-4 py-2 font-medium leading-6 text-black text-base sm:text-lg";
 const subheadingClass =
   "font-poppins font-bold text-black text-base sm:text-lg";
 const sectionItemClass = "font-poppins space-y-2";
-const textBodyClass =
-  "font-poppins mt-2 text-sm leading-7 text-neutral-333";
+const textBodyClass = "font-poppins mt-2 text-sm leading-7 text-neutral-333";
 const textBodyBreakWordsClass =
   "font-poppins mt-2 text-sm leading-7 break-words text-neutral-333";
 const linkClass = "text-blue-600 underline";
@@ -98,10 +97,10 @@ function CompanyContactBlock() {
 function PersonalInfoBlock() {
   return (
     <section>
-      <h2 className={sectionBadge}>PERSONAL INFORMATION COLLECTED</h2>
+      <div className={sectionBadge}>PERSONAL INFORMATION COLLECTED</div>
       <div className={contentText}>
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>Identifiers.</h3>
+          <div className={subheadingClass}>Identifiers.</div>
           <p>
             A real name or alias, postal address, signature, home phone number
             or mobile phone number, bank account number, credit card number,
@@ -114,18 +113,18 @@ function PersonalInfoBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>Commercial Information.</h3>
+          <div className={subheadingClass}>Commercial Information.</div>
           <p>
-            . Records of personal property, products or services purchased,
+            Records of personal property, products or services purchased,
             obtained, considered, or other purchasing or consuming histories or
             tendencies.
           </p>
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>
+          <div className={subheadingClass}>
             Inferences Drawn From Other Personal Information.
-          </h3>
+          </div>
           <p>
             Profile reflecting a person’s preferences, characteristics,
             psychological trends, predispositions, behavior, attitudes,
@@ -134,9 +133,9 @@ function PersonalInfoBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>
+          <div className={subheadingClass}>
             Internet or Other Similar Network Activity.
-          </h3>
+          </div>
           <p>
             Browsing history, search history, and information regarding a
             consumer’s interaction with a website, application, or
@@ -145,7 +144,7 @@ function PersonalInfoBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>Geolocation Data.</h3>
+          <div className={subheadingClass}>Geolocation Data.</div>
           <p>
             Physical location or movements, such as city, state, country, and
             ZIP code associated with your IP address or derived through Wi-Fi
@@ -156,7 +155,7 @@ function PersonalInfoBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>Emergency Contact Information.</h3>
+          <div className={subheadingClass}>Emergency Contact Information.</div>
           <p>
             Such as the name, phone number, address, and email address of
             another person provided as an emergency contact.
@@ -164,9 +163,9 @@ function PersonalInfoBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>
+          <div className={subheadingClass}>
             Personal Information of Related Individuals.
-          </h3>
+          </div>
           <p>
             Information necessary to administer benefits or services for you and
             another person relating to you (for example, a spouse, domestic
@@ -186,10 +185,10 @@ function PersonalInfoBlock() {
 function SourcesBlock() {
   return (
     <section>
-      <h2 className={sectionBadge}>SOURCES OF INFORMATION WE COLLECT</h2>
+      <div className={sectionBadge}>SOURCES OF INFORMATION WE COLLECT</div>
       <div className={contentText}>
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>Using the website.</h3>
+          <div className={subheadingClass}>Using the website.</div>
           <p>
             We collect certain information from your activity on our website,
             starting when you first arrive and access it on an electronic
@@ -206,9 +205,9 @@ function SourcesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>
+          <div className={subheadingClass}>
             Creating a User Profile or Account.
-          </h3>
+          </div>
           <p>
             We may collect information directly from you or from an agent
             authorized to act on your behalf. For example, if you or someone
@@ -229,7 +228,7 @@ function SourcesBlock() {
 function CookiesBlock() {
   return (
     <section>
-      <h2 className={sectionBadge}>COOKIES POLICY</h2>
+      <div className={sectionBadge}>COOKIES POLICY</div>
       <div className={contentText}>
         <p>
           Currently, our website use cookies to provide you with the best
@@ -242,7 +241,7 @@ function CookiesBlock() {
         </p>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>a.) “Cookies” Defined.</h3>
+          <div className={subheadingClass}>a.) “Cookies” Defined.</div>
           <p>
             Cookies act as data that is communicated between a user’s web
             browser and a website or application. They are stored on your device
@@ -258,7 +257,7 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>b.) 1-Pixel Images.</h3>
+          <div className={subheadingClass}>b.) 1-Pixel Images.</div>
           <p>
             Clear GIFs, pixel tags, or web beacons are generally 1-pixel
             transparent images located on a webpage, email, or other trackable
@@ -272,7 +271,7 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>c.) Flash Cookies.</h3>
+          <div className={subheadingClass}>c.) Flash Cookies.</div>
           <p>
             Local Shared Objects, sometimes known as “flash cookies,” may be
             stored on your device using a media player or other software. Flash
@@ -282,9 +281,9 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>
+          <div className={subheadingClass}>
             d.) First (1st) Party & Third (3rd) Party Cookies.
-          </h3>
+          </div>
           <p>
             First party cookies are stored by the domain you are visiting
             directly and allow us to collect analytics data, remember
@@ -299,7 +298,7 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>e.) Essential Cookies.</h3>
+          <div className={subheadingClass}>e.) Essential Cookies.</div>
           <p>
             Essential cookies are technically necessary to provide website and
             functionality. They act as a basic form of memory and are required
@@ -309,9 +308,9 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>
+          <div className={subheadingClass}>
             f.) Performance and Function Cookies.
-          </h3>
+          </div>
           <p>
             These cookies are used to enhance performance and functionality but
             are not essential to basic use. Without these cookies, certain
@@ -321,7 +320,7 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <h3 className={subheadingClass}>g.) Advertising Cookies.</h3>
+          <div className={subheadingClass}>g.) Advertising Cookies.</div>
           <p>
             Advertising cookies are used to customize a user’s advertising
             experience and prevent repetitive ads. These cookies may be used to
@@ -353,7 +352,7 @@ function CookiesBlock() {
 function AdsBlock() {
   return (
     <section>
-      <h2 className={sectionBadge}>ADVERTISEMENTS</h2>
+      <div className={sectionBadge}>ADVERTISEMENTS</div>
       <div className={contentText}>
         <p>
           Our website has advertisements. You may see advertisements by use of
@@ -396,12 +395,12 @@ const PrivacyPrioritySection = () => {
         vectorText="Privacy Policy"
       />
       <section className="mb-20 px-3 sm:px-4 [&_p]:text-sm">
-        <h2 className="font-syne text-3xl leading-tight tracking-[0.01em] text-center sm:text-4xl font-semibold text-brand-black mb-6">
+        <h2 className="font-syne text-3xl leading-tight tracking-tight-005 text-center sm:text-4xl font-semibold text-brand-black mb-6">
           Your Privacy, Our Priority
         </h2>
 
         <section className="max-w-[900px] mx-auto bg-white py-6 px-4">
-          <h2 className={sectionBadge}>DISCLAIMER FOR CALIFORNIA USERS</h2>
+          <div className={sectionBadge}>DISCLAIMER FOR CALIFORNIA USERS</div>
           <div className="flex flex-col gap-6 text-sm leading-7 text-neutral-333 text-justify">
             <p className="text-center text-black mt-4 sm:mt-5 text-base sm:text-lg underline decoration-1 underline-offset-4">
               Effective Date: March 5, 2025
@@ -424,12 +423,12 @@ const PrivacyPrioritySection = () => {
         </section>
 
         <section className="max-w-[900px] mx-auto bg-white px-4 py-3">
-          <h2 className={sectionBadge}>SMS TERMS & CONSENT</h2>
+          <div className={sectionBadge}>SMS TERMS & CONSENT</div>
           <div className={contentText}>
             <div className={sectionItemClass}>
-              <h3 className={subheadingClass}>
+              <div className={subheadingClass}>
                 1. SMS for Consent Communication.
-              </h3>
+              </div>
               <p>
                 The phone numbers obtained as part of the SMS consent process
                 will not be shared with third parties for marketing purposes.
@@ -437,9 +436,9 @@ const PrivacyPrioritySection = () => {
             </div>
 
             <div className={sectionItemClass}>
-              <h3 className={subheadingClass}>
+              <div className={subheadingClass}>
                 2. Types of SMS Communications.
-              </h3>
+              </div>
               <p>
                 If you have consented to receive text messages from AOAP
                 Operations LLC, you may receive text messages related to
@@ -455,7 +454,7 @@ const PrivacyPrioritySection = () => {
             </div>
 
             <div className={sectionItemClass}>
-              <h3 className={subheadingClass}>3. Message Frequency.</h3>
+              <div className={subheadingClass}>3. Message Frequency.</div>
               <p>
                 Our SMS message frequency may range from 50 to 1000 messages
                 daily across all users.
@@ -463,9 +462,9 @@ const PrivacyPrioritySection = () => {
             </div>
 
             <div className={sectionItemClass}>
-              <h3 className={subheadingClass}>
+              <div className={subheadingClass}>
                 4. Potential Fees for SMS Messaging.
-              </h3>
+              </div>
               <p>
                 Many carriers charge a fee for each message sent or received.
                 These charges may vary depending on your carrier and whether
@@ -474,7 +473,7 @@ const PrivacyPrioritySection = () => {
             </div>
 
             <div className={sectionItemClass}>
-              <h3 className={subheadingClass}>5. Opt-In Method.</h3>
+              <div className={subheadingClass}>5. Opt-In Method.</div>
               <p>
                 Customers may opt in for SMS messaging from AOAP Operations LLC
                 through intake forms available on our website a Customers may
@@ -494,7 +493,7 @@ const PrivacyPrioritySection = () => {
             </div>
 
             <div className={sectionItemClass}>
-              <h3 className={subheadingClass}>6. Opt-Out.</h3>
+              <div className={subheadingClass}>6. Opt-Out.</div>
               <p>
                 Customers may opt out of SMS messaging at any time by replying
                 STOP to any received message. Once opted out, no further SMS
