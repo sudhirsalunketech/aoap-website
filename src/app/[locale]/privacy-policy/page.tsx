@@ -11,8 +11,7 @@ const labelBox =
 const subheadingClass =
   "font-poppins font-bold text-black text-base sm:text-lg";
 const sectionItemClass = "font-poppins space-y-2";
-const textBodyClass =
-  "font-poppins mt-2 text-sm leading-7 text-neutral-333";
+const textBodyClass = "font-poppins mt-2 text-sm leading-7 text-neutral-333";
 const textBodyBreakWordsClass =
   "font-poppins mt-2 text-sm leading-7 break-words text-neutral-333";
 const linkClass = "text-blue-600 underline";
