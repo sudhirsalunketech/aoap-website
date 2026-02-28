@@ -189,18 +189,18 @@ export default function BlogArticlePage() {
               >
                 <span
                   className="
-  inline-flex
-  items-center
-  justify-center
-  bg-[#FFF3E5]
-  rounded-full
-  px-3 sm:px-4 md:px-5
-  py-1.5 sm:py-2
-  text-xs sm:text-sm
-  font-semibold
-  leading-none
-  text-[#F7931E]
-"
+                    inline-flex
+                    items-center
+                    justify-center
+                    bg-[#FFF3E5]
+                    rounded-full
+                    px-3 sm:px-4 md:px-5
+                    py-1.5 sm:py-2
+                    text-xs sm:text-sm
+                    font-semibold
+                    leading-none
+                    text-[#F7931E]
+                  "
                 >
                   {" "}
                   Family Trips
@@ -954,18 +954,18 @@ export default function BlogArticlePage() {
                       >
                         <span
                           className="
-      inline-flex
-      items-center
-      justify-center
-      bg-[#FFF3E5]
-      rounded-full
-      px-3 sm:px-4 md:px-5
-      py-1.5 sm:py-2
-      text-xs sm:text-sm
-      font-semibold
-      leading-none
-      text-[#F7931E]
-    "
+                            inline-flex
+                            items-center
+                            justify-center
+                            bg-[#FFF3E5]
+                            rounded-full
+                            px-3 sm:px-4 md:px-5
+                            py-1.5 sm:py-2
+                            text-xs sm:text-sm
+                            font-semibold
+                            leading-none
+                            text-[#F7931E]
+                          "
                         >
                           {blog.category}
                         </span>
