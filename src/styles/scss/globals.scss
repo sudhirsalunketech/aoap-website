@@ -1307,14 +1307,27 @@ a {
   border-radius: 50%;
   border: 1px solid #e2e2e2;
   background: #fff;
+  color: $brand-black;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
 
-  &:hover:not(:disabled) {
-    border-color: $brand-black;
+  img {
+    transition: filter 0.2s ease;
+  }
+
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    background: #fff5ea;
+    border-color: $brand-orange;
+    color: $brand-orange;
+
+    img {
+      filter: invert(66%) sepia(59%) saturate(1154%) hue-rotate(340deg)
+        brightness(101%) contrast(93%);
+    }
   }
 
   &:disabled {
