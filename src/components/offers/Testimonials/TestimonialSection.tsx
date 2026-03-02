@@ -6,16 +6,24 @@ import {
   REVIEW_CARDS_DATA,
 } from "@/lib/constants/offers-testimonials-data";
 import { useMobile } from "@/hooks/useMobile";
-import React from "react";
+import React, { useState } from "react";
 import ReviewBadge from "./RatingBage";
 import ReviewCard from "./ratingCard";
 import styles from "./TestimonialSection.module.scss";
+
+type HoverStateProps = {
+  hoveredId: number | null;
+  setHoveredId: React.Dispatch<React.SetStateAction<number | null>>;
+};
 
 /* ================================================================== */
 /*  Desktop View                                                       */
 /* ================================================================== */
 
-const DesktopTestimonialSection = () => (
+const DesktopTestimonialSection = ({
+  hoveredId,
+  setHoveredId,
+}: HoverStateProps) => (
   <>
     {/* ─── Activity Section ─── */}
     <section className={`${styles.grungeContainer} !mt-10 pb-30`}>
@@ -41,17 +49,34 @@ const DesktopTestimonialSection = () => (
 
         {/* Activity Cards — 3 per row, last row centered */}
         <div className="flex flex-wrap justify-center gap-6">
-          {ACTIVITY_CARDS_DATA.map((card) => (
+          {ACTIVITY_CARDS_DATA.map((card, index) => (
             <div
               key={card.id}
-              className="flex flex-col rounded-2xl overflow-hidden w-[calc(33.333%-16px)]"
+              onMouseEnter={() => setHoveredId(index)}
+              onMouseLeave={() => setHoveredId(null)}
+              className="relative group flex flex-col rounded-2xl overflow-visible w-[calc(33.333%-16px)]"
             >
-              <ActivityCard
-                image={card.image}
-                title={card.title}
-                description={card.description}
-                hideSubtitleAndCTA={true}
+              <div
+                className={`absolute left-1/2 top-[58%] w-[120%] h-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ease-out pointer-events-none ${
+                  hoveredId === index
+                    ? "opacity-60 scale-100"
+                    : "opacity-0 scale-95"
+                }`}
+                style={{
+                  backgroundColor: "var(--brand-orange-200)",
+                  boxShadow: "0px 4px 120px 0px var(--brand-orange-200)",
+                  filter: "blur(24px)",
+                  zIndex: 5,
+                }}
               />
+              <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
+                <ActivityCard
+                  image={card.image}
+                  title={card.title}
+                  description={card.description}
+                  hideSubtitleAndCTA={true}
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -93,7 +118,10 @@ const DesktopTestimonialSection = () => (
 /*  Mobile View                                                        */
 /* ================================================================== */
 
-const MobileTestimonialSection = () => (
+const MobileTestimonialSection = ({
+  hoveredId,
+  setHoveredId,
+}: HoverStateProps) => (
   <>
     {/* ─── Activity Section ─── */}
     <section className={`${styles.grungeContainer} !mt-10 pb-16`}>
@@ -126,16 +154,33 @@ const MobileTestimonialSection = () => (
             return (
               <div
                 key={card.id}
-                className={`flex flex-col rounded-2xl overflow-hidden ${
+                onMouseEnter={() => setHoveredId(index)}
+                onMouseLeave={() => setHoveredId(null)}
+                className={`relative group flex flex-col rounded-2xl overflow-visible ${
                   isLastAlone ? "col-span-2 w-[85%] mx-auto" : ""
                 }`}
               >
-                <ActivityCard
-                  image={card.image}
-                  title={card.title}
-                  description={card.description}
-                  hideSubtitleAndCTA={true}
+                <div
+                  className={`absolute left-1/2 top-[58%] w-[120%] h-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ease-out pointer-events-none ${
+                    hoveredId === index
+                      ? "opacity-60 scale-100"
+                      : "opacity-0 scale-95"
+                  }`}
+                  style={{
+                    backgroundColor: "var(--brand-orange-200)",
+                    boxShadow: "0px 4px 120px 0px var(--brand-orange-200)",
+                    filter: "blur(24px)",
+                    zIndex: 5,
+                  }}
                 />
+                <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
+                  <ActivityCard
+                    image={card.image}
+                    title={card.title}
+                    description={card.description}
+                    hideSubtitleAndCTA={true}
+                  />
+                </div>
               </div>
             );
           })}
@@ -183,10 +228,17 @@ const MobileTestimonialSection = () => (
 
 const TestimonialSection = () => {
   const isMobile = useMobile();
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
   return isMobile ? (
-    <MobileTestimonialSection />
+    <MobileTestimonialSection
+      hoveredId={hoveredId}
+      setHoveredId={setHoveredId}
+    />
   ) : (
-    <DesktopTestimonialSection />
+    <DesktopTestimonialSection
+      hoveredId={hoveredId}
+      setHoveredId={setHoveredId}
+    />
   );
 };
 

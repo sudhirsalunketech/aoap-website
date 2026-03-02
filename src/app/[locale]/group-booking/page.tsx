@@ -190,7 +190,9 @@ const GroupBooking = () => {
                   }}
                 />
 
-                <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
+                <div
+                  className={`relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] ${styles.groupBookingActivityCard}`}
+                >
                   <ActivityCard
                     image={item.imageUrl}
                     title={item.title}
