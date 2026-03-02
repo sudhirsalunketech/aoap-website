@@ -121,22 +121,20 @@ export default function AoapHomepageV2() {
             } text-white z-10`}
           >
             <p
-              className={`${isMobile ? "text-sm" : "text-md"} opacity-90 resort-pool`}
+              className={`${isMobile ? "text-md" : "text-md"} opacity-90 resort-pool`}
             >
-              WHERE NATURE MEETS LUXURY
+              OPENING APRIL 2026
             </p>
             <h1
               className={`${
                 isMobile
-                  ? "text-3xl leading-snug"
+                  ? "text-3xl leading-snug !px-2"
                   : "text-2xl md:text-4xl leading-tight"
               } font-bold`}
             >
               {/* Mobile Version */}
               <span className="flex md:hidden justify-center">
                 {" "}
-                {/* Get a $1,000{" "} */}
-                {/* The Ultimate All-Inclusive {" "} */}
                 <span className="relative inline-block px-2 py-1">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -146,7 +144,7 @@ export default function AoapHomepageV2() {
                   />
                   {/* <span className="relative z-10 block">Fishing Trip Free</span> */}
                   <span className="relative z-10 block whitespace-nowrap">
-                    The Ultimate All-Inclusive
+                    Be the First to Experience
                   </span>
                 </span>
               </span>
@@ -160,17 +158,20 @@ export default function AoapHomepageV2() {
                 />
                 <span className="relative z-10 whitespace-nowrap">
                   {/* Get a $1,000 Fishing Trip Free */}
-                  The Ultimate All-Inclusive
+                  Be the First to Experience
                 </span>
               </span>
-              <span>Adventure Resort</span>
+              <span>
+                <br className="hidden md:inline" />
+                the Ultimate Adventure
+              </span>
             </h1>
 
             <p
-              className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
+              className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-base 2xl:text-lg w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
             >
               {
-                "Due to record-breaking demand, our standard rates will increase by 10% on March 1st. Secure your 2026 dates by February 28th to lock in our current all-inclusive pricing before the update."
+                "Celebrate our opening month with an exclusive 10% discount. Secure your April dates with code APRIL10 before they’re gone."
               }
             </p>
             {/* <p
@@ -180,9 +181,9 @@ export default function AoapHomepageV2() {
             </p> */}
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="Lock In Current Pricing"
+              text="Book April Now & Save 10%"
               variant="white"
-              className="!min-h-[30px] !py-1 !text-sm"
+              className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg"
               onClick={() => {
                 if (typeof window !== "undefined") {
                   window.open(
@@ -203,14 +204,14 @@ export default function AoapHomepageV2() {
                 className={`object-contain w-[100px] h-auto ${isMobile ? "" : "ml-[-10px]"}`}
                 unoptimized
               />
-              <p
-                className={`${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
+              {/* <p
+                className={`${isMobile ? "text-sm" : "text-base 2xl:text-lg leading-relaxed"} opacity-90 font-syne`}
               >
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
                   "Secure your 2026 stay by midnight, Feb 28th, to avoid the 10% rate increase."
                 }
-              </p>
+              </p> */}
             </div>
           </div>
 

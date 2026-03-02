@@ -2,29 +2,62 @@
 
 import styles from "@/styles/scss/Checkout.module.scss";
 import React from "react";
+import Image from "next/image";
 import { FormField } from "../../../data/checkoutFormConfig";
 // Import RHF and Zod types
-import { FieldErrors, UseFormRegister } from "react-hook-form";
+import {
+  Control,
+  Controller,
+  FieldErrors,
+  UseFormRegister,
+} from "react-hook-form";
 import { CheckoutFormValues } from "@/components/checkout/CheckoutForm";
 
 interface InputFieldProps {
   field: FormField;
+  control: Control<CheckoutFormValues>;
   register: UseFormRegister<CheckoutFormValues>;
   error: FieldErrors<CheckoutFormValues> | undefined;
   allFields?: FormField[];
   currentIndex?: number;
   readOnly?: boolean;
+  allowPattern?: RegExp;
+  maxLength?: number;
+  hintMessage?: string;
+  casing?: "titlecase" | "lowercase";
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
 }
 
 const InputField: React.FC<InputFieldProps> = ({
   field,
+  control,
   register,
   error,
   allFields,
   currentIndex,
   readOnly,
+  allowPattern,
+  maxLength,
+  hintMessage = "Special characters are not allowed",
+  casing,
+  inputMode,
 }) => {
+  const [hint, setHint] = React.useState<string | null>(null);
+  const hintTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const selectRef = React.useRef<HTMLDivElement>(null);
+  const [isSelectOpen, setIsSelectOpen] = React.useState(false);
+
+  const showHint = (msg?: string) => {
+    setHint(msg || hintMessage);
+    if (hintTimer.current) clearTimeout(hintTimer.current);
+    hintTimer.current = setTimeout(() => setHint(null), 2000);
+  };
+
+  const toTitleCase = (str: string) =>
+    str.replace(/(^|\s|-)\S/g, (c) => c.toUpperCase());
+
   const isSelect = field.type === "select";
+  const options = field.options || [];
   // RHF field name mapping: Maps the generic ID from config to the specific key in the Zod schema
   const fieldNameMap: { [key: string]: keyof CheckoutFormValues } = {
     firstName: "firstName",
@@ -42,6 +75,21 @@ const InputField: React.FC<InputFieldProps> = ({
   };
 
   const name = fieldNameMap[field.id];
+  const registeredField = name ? register(name) : undefined;
+
+  React.useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        selectRef.current &&
+        !selectRef.current.contains(event.target as Node)
+      ) {
+        setIsSelectOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
   // Check for an error corresponding to this field's name
   const fieldError =
     error && name
@@ -61,30 +109,76 @@ const InputField: React.FC<InputFieldProps> = ({
       </label>
       <div style={{ position: "relative" }}>
         {isSelect ? (
-          <select
-            id={field.id}
-            className={styles.formSelect}
-            required={field.required}
-            defaultValue=""
-            {...(name && register(name))}
-            disabled={readOnly}
-            style={{
-              borderColor: fieldError ? "#f00" : "#d2d8e4",
-              ...(readOnly && {
-                backgroundColor: "#f5f5f5",
-                cursor: "default",
-              }),
-            }}
-          >
-            <option value="" disabled>
-              Select {field.label}
-            </option>
-            {field.options?.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          name ? (
+            <Controller
+              name={name}
+              control={control}
+              render={({ field: controllerField }) => {
+                const selectedOption = (controllerField.value as string) || "";
+                return (
+                  <div ref={selectRef} className={styles.customSelectWrapper}>
+                    <button
+                      type="button"
+                      className={`${styles.customSelectTrigger} ${fieldError ? styles.customSelectError : ""}`}
+                      onClick={() =>
+                        !readOnly && setIsSelectOpen((prev) => !prev)
+                      }
+                      disabled={readOnly}
+                      aria-expanded={isSelectOpen}
+                      aria-haspopup="listbox"
+                      style={{
+                        ...(readOnly && {
+                          backgroundColor: "#f5f5f5",
+                          cursor: "default",
+                        }),
+                      }}
+                    >
+                      <span
+                        className={
+                          selectedOption
+                            ? styles.customSelectValue
+                            : styles.customSelectPlaceholder
+                        }
+                      >
+                        {selectedOption || `Select ${field.label}`}
+                      </span>
+                      <span
+                        className={`${styles.customSelectArrow} ${isSelectOpen ? styles.customSelectArrowOpen : ""}`}
+                      >
+                        <Image
+                          src="/images/svg/BlackArrow-dropDown.svg"
+                          alt=""
+                          width={10}
+                          height={10}
+                        />
+                      </span>
+                    </button>
+
+                    {isSelectOpen && (
+                      <div className={styles.customSelectPanel} role="listbox">
+                        {options.map((option) => (
+                          <button
+                            key={option}
+                            type="button"
+                            className={`${styles.customSelectOption} ${selectedOption === option ? styles.customSelectOptionSelected : ""}`}
+                            onClick={() => {
+                              controllerField.onChange(option);
+                              controllerField.onBlur();
+                              setIsSelectOpen(false);
+                            }}
+                            role="option"
+                            aria-selected={selectedOption === option}
+                          >
+                            {option}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }}
+            />
+          ) : null
         ) : (
           <input
             id={field.id}
@@ -92,7 +186,58 @@ const InputField: React.FC<InputFieldProps> = ({
             placeholder={field.placeholder}
             className={styles.formInput}
             required={field.required}
-            {...(name && register(name))}
+            inputMode={inputMode}
+            maxLength={maxLength}
+            onKeyDown={(e) => {
+              if (
+                allowPattern &&
+                e.key.length === 1 &&
+                !allowPattern.test(e.key) &&
+                !e.ctrlKey &&
+                !e.metaKey
+              ) {
+                e.preventDefault();
+                showHint();
+              }
+            }}
+            onInput={(e) => {
+              if (!allowPattern) return;
+              const target = e.currentTarget;
+              const charClass = allowPattern.source.slice(1, -1);
+              const disallowed = new RegExp(`[^${charClass}]`, "g");
+              let val = target.value;
+              const cleaned = val.replace(disallowed, "");
+              if (cleaned !== val) {
+                showHint();
+                val = cleaned;
+              }
+              if (typeof maxLength === "number") {
+                val = val.slice(0, maxLength);
+              }
+              if (casing === "titlecase") {
+                val = toTitleCase(val);
+              } else if (casing === "lowercase") {
+                val = val.toLowerCase();
+              }
+              target.value = val;
+            }}
+            onPaste={
+              allowPattern
+                ? (e) => {
+                    const pasted = e.clipboardData.getData("text");
+                    const charClass = allowPattern.source.slice(1, -1);
+                    const disallowed = new RegExp(`[^${charClass}]`, "g");
+                    if (disallowed.test(pasted)) {
+                      e.preventDefault();
+                      showHint();
+                      const cleaned = pasted.replace(disallowed, "");
+                      if (cleaned)
+                        document.execCommand("insertText", false, cleaned);
+                    }
+                  }
+                : undefined
+            }
+            {...registeredField}
             readOnly={readOnly}
             style={{
               borderColor: fieldError ? "#f00" : "#d2d8e4",
@@ -113,6 +258,11 @@ const InputField: React.FC<InputFieldProps> = ({
             </p>
           )}
         </div>
+      )}
+      {!fieldError && hint && (
+        <p className="text-xs" style={{ color: "#b45309", marginTop: "5px" }}>
+          {hint}
+        </p>
       )}
     </div>
   );

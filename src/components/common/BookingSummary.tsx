@@ -165,7 +165,7 @@ export default function BookingSummary({
             alt="No Content"
             width={55}
             height={49}
-            style={{ width: "3.4375rem", height: "3.0625rem" }}
+            style={{ width: "70px", height: "70px" }}
           />
           <p className="booking-summary-card__no-content-text">
             {t("noAccommodationsAdded")}
@@ -257,7 +257,9 @@ export default function BookingSummary({
                         />
                         <span className={styles.cartItemCapacityText}>
                           {guestsCount}
-                          {/* {item.unitId ? `, ${item.unitId as string}` : null} */}
+                          {item.unitName
+                            ? `, ${item.unitName as string}`
+                            : null}
                         </span>
                       </div>
                     </div>

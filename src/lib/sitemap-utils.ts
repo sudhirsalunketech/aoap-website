@@ -57,61 +57,6 @@ export function isDynamicRoute(route: string): boolean {
 }
 
 /**
- * Determine SEO priority based on route using configuration
- */
-export function getRoutePriority(route: string): number {
-  if (route === "/") return sitemapConfig.priorities.home;
-
-  // Check high priority patterns
-  if (
-    sitemapConfig.highPriorityPatterns.some((pattern) =>
-      route.includes(pattern)
-    )
-  ) {
-    return sitemapConfig.priorities.highPriority;
-  }
-
-  // Check medium priority patterns
-  if (
-    sitemapConfig.mediumPriorityPatterns.some((pattern) =>
-      route.includes(pattern)
-    )
-  ) {
-    return sitemapConfig.priorities.medium;
-  }
-
-  // Check low priority patterns
-  if (
-    sitemapConfig.lowPriorityPatterns.some((pattern) => route.includes(pattern))
-  ) {
-    return sitemapConfig.priorities.veryLow;
-  }
-
-  return sitemapConfig.priorities.low;
-}
-
-/**
- * Determine change frequency based on route
- */
-export function getChangeFrequency(
-  route: string
-): "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never" {
-  if (route === "/") return "daily";
-  if (route.includes("accommodations") || route.includes("events"))
-    return "weekly";
-  if (
-    route.includes("privacy") ||
-    route.includes("terms") ||
-    route.includes("rules-and-policies")
-  )
-    return "yearly";
-  if (route.includes("blogs") || route.includes("news")) return "weekly";
-  if (route.includes("activities") || route.includes("amenities"))
-    return "monthly";
-  return "monthly";
-}
-
-/**
  * Sanitize string to URL-friendly slug
  * Handles special characters, spaces, and edge cases
  */

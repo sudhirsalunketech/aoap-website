@@ -1,4 +1,10 @@
 // /data/checkoutFormConfig.ts
+import { COUNTRIES } from "@/lib/constants/countryCode";
+import { CHECKOUT_REGION_OPTIONS } from "./checkoutRegions";
+
+const CHECKOUT_COUNTRY_OPTIONS = COUNTRIES.map(
+  (country) => country.name
+).filter((value, index, self) => self.indexOf(value) === index);
 
 export interface FormField {
   id: string;
@@ -44,7 +50,7 @@ export const personalDetails: FormField[] = [
     placeholder: "Code",
     required: true,
     type: "select",
-    options: ["+91"], // "+92", "+44", "+61"
+    options: [],
   },
   {
     id: "phone",
@@ -99,7 +105,7 @@ export const addressDetails: FormField[] = [
     placeholder: "State",
     required: true,
     type: "select",
-    options: ["California", "New York", "Texas"],
+    options: CHECKOUT_REGION_OPTIONS,
   },
   {
     id: "country",
@@ -107,6 +113,6 @@ export const addressDetails: FormField[] = [
     placeholder: "Country",
     required: true,
     type: "select",
-    options: ["United States", "Canada", "Mexico"],
+    options: CHECKOUT_COUNTRY_OPTIONS,
   },
 ];

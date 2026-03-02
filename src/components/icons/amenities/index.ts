@@ -1,12 +1,1 @@
-export { AirConditioningIcon } from "./AirConditioningIcon";
-export { HeatIcon } from "./HeatIcon";
-export { CeilingFanIcon } from "./CeilingFanIcon";
-export { ElectricityIcon } from "./ElectricityIcon";
-export { WifiIcon } from "./WifiIcon";
-export { OneKingBedIcon } from "./OneKingBedIcon";
-export { PrivateBathroomIcon } from "./PrivateBathroomIcon";
-export { MicrowaveIcon } from "./MicrowaveIcon";
-export { TVIcon } from "./TVIcon";
-export { PrivateShowerIcon } from "./PrivateShowerIcon";
-export { MiniFridgeIcon } from "./MiniFridgeIcon";
-export { CableIcon } from "./CableIcon";
+export { AmenityIcon } from "./AmenityIcon";

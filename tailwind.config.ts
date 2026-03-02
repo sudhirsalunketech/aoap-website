@@ -37,7 +37,9 @@ const config: Config = {
         "divider-gray": "#e3e3e3",
         // Text and border colors
         "text-dark": "#3a3a3a",
+        "neutral-333": "#333",
         "link-blue": "#0066cc",
+        "border-soft": "#e2e2e2",
         "focus-blue": "#8fa7ff",
         "placeholder-gray": "#9aa3b2",
         "border-light": "#e7e6e2",
@@ -49,6 +51,7 @@ const config: Config = {
         "gradient-cream-hover": "#edd9c0",
         "gradient-beige-hover": "#f5eae2",
         "gradient-mint-hover": "#e4ecdb",
+        "surface-primary": "#fefff6",
         // Legacy colors (keeping for backward compatibility)
         primary: {
           DEFAULT: "#1d4ed8", // blue-700
@@ -66,7 +69,9 @@ const config: Config = {
         sm: "4px",
         md: "8px",
         lg: "16px",
+        card: "16px",
       },
+
       fontFamily: {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
         poppins: ["var(--font-poppins)", "system-ui", "sans-serif"],
@@ -75,6 +80,7 @@ const config: Config = {
       },
       fontSize: {
         base: "14px",
+        "body-15": "15px",
         h1: "46px",
         h2: "42px",
         h3: "24px",
@@ -90,6 +96,9 @@ const config: Config = {
         "card-title": "24px",
         cta: "24px",
         body: "21px",
+      },
+      letterSpacing: {
+        "tight-005": "0.005em",
       },
       keyframes: {
         "arrow-slide": {

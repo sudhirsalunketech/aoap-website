@@ -589,7 +589,7 @@
 .formLabel {
   color: $black;
   font-family: $font-poppins;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-style: normal;
   font-weight: $font-weight-medium;
   line-height: normal;
@@ -659,6 +659,89 @@
     background-color: white;
   }
 }
+
+.customSelectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.customSelectTrigger {
+  width: 100%;
+  height: 44px;
+  border-radius: 0.625rem;
+  border: 1px solid #d2d8e4;
+  background: #fff;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-weight: $font-weight-regular;
+  cursor: pointer;
+}
+
+.customSelectPlaceholder {
+  color: $medium-gray;
+}
+
+.customSelectValue {
+  color: $black;
+}
+
+.customSelectArrow {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.customSelectArrowOpen {
+  transform: rotate(180deg);
+}
+
+.customSelectPanel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  border-radius: 0.625rem;
+  border: 1px solid #d2d8e4;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+}
+
+.customSelectOption {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 10px 12px;
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  cursor: pointer;
+
+  &:hover {
+    background: #fef7f0;
+  }
+}
+
+.customSelectOptionSelected {
+  background: linear-gradient(90deg, #fff7f1 0%, #f6e6d0 100%);
+  color: $brand-black;
+  font-weight: $font-weight-medium;
+}
+
+.customSelectError {
+  border-color: #f00 !important;
+}
 .phoneWrapper {
   display: flex;
   align-items: center;
@@ -673,24 +756,63 @@
 .countrySelect {
   border: none;
   background: transparent;
-  font-size: 1rem;
+  font-size: 16px;
   padding-right: 8px;
   outline: none;
+  color: $gray-medium-dark;
   cursor: pointer;
   color: $black;
   font-family: $font-poppins;
   font-weight: $font-weight-regular;
+  @media (max-width: 769px) {
+    font-size: 10px;
+  }
 
   option {
     color: $black;
     background-color: white;
+    @media (max-width: 769px) {
+      font-size: 10px;
+    }
   }
+}
+
+.phoneCustomSelectWrapper {
+  position: relative;
+  min-width: 72px;
+  flex-shrink: 0;
+}
+
+.phoneCodeMeasure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-weight: $font-weight-regular;
+}
+
+.phoneCustomSelectTrigger {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: self-start;
+  gap: 6px;
+  cursor: pointer;
+  color: $black;
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-weight: $font-weight-regular;
+  white-space: nowrap;
+  line-height: 1;
 }
 
 .divider {
   width: 1px;
   height: 24px;
-  background: #d2d8e4;
+  background: $border-light-blue;
   margin: 0 12px;
 }
 
@@ -701,11 +823,15 @@
   background: transparent;
   color: $black;
   font-family: $font-poppins;
+  padding-left: 10px;
   font-size: 1rem;
   font-weight: $font-weight-regular;
 
   &::placeholder {
     color: $medium-gray;
+    @media (max-width: 769px) {
+      font-size: 10px;
+    }
   }
   border: none;
   outline: none;
@@ -1429,9 +1555,9 @@
 .phoneInfoText {
   color: #000;
   font-family: $font-poppins;
-  font-size: 0.75rem;
-  font-style: normal;
-  font-weight: 400;
+  font-size: 12px;
+  font-style: medium;
+  font-weight: 500;
   line-height: 1rem; /* 133.333% */
   margin: 0;
 }
@@ -1460,10 +1586,10 @@
   color: #4e4e4e;
   text-align: center;
   font-family: "Figtree", sans-serif;
-  font-size: 0.6875rem;
+  font-size: 11px;
   font-style: normal;
   font-weight: 400;
-  line-height: 1.21875rem; /* 177.273% */
+  line-height: 19.5px;
   margin: 0;
   margin-top: 1rem;
 }
@@ -1553,8 +1679,8 @@
 .signUpText {
   color: $brand-black;
   font-family: $font-poppins;
-  font-size: 0.875rem;
-  font-weight: $font-weight-regular;
+  font-size: 13px;
+  font-weight: $font-weight-medium;
   margin: 0;
 }
 
@@ -1668,6 +1794,7 @@
 
   .phoneWrapper {
     height: 2.5rem;
+    border: 1px solid $border-light-blue;
   }
 
   /* --- Login Toggle --- */

@@ -29,8 +29,10 @@ export default function ParkHours() {
     >
       {/* PRIMARY CONTENT */}
       <article className={`${styles.leftColumn} w-full -mt-10`}>
-        <section className="mb-10 lg:mb-12">
-          <h1 className="text-xl sm:text-2xl font-semibold mb-3 flex items-center gap-2">
+        <section className="mb-10 md:mb-4">
+          <h1
+            className={`text-[22px] font-semibold mb-3 flex items-center gap-2 ${styles.brandBlackText}`}
+          >
             <Image
               src={"/images/forward-arrow-icon-2.png"}
               alt={"forward arrow"}
@@ -39,9 +41,7 @@ export default function ParkHours() {
             />{" "}
             Park Hours
           </h1>
-          <p
-            className={`text-sm sm:text-base text-gray-600 max-w-2xl ${styles.blackText}`}
-          >
+          <p className={`text-sm sm:text-base max-w-2xl ${styles.blackText}`}>
             Our core operating hours vary seasonally to ensure the best
             experience for our guests. If you&apos;re planning a visit,
             here&apos;s when gates open and the adventure begins.
@@ -52,7 +52,7 @@ export default function ParkHours() {
         <section aria-labelledby="park-hours-heading" className="mb-10">
           <div className="space-y-3">
             <div
-              className={`${styles.labelBg} inline-flex items-center gap-2 font-semibold text-sm sm:text-base w-full md:w-[50%]`}
+              className={`${styles.labelBg} inline-flex items-center gap-2 font-bold mb-6 md:mb-3 text-lg w-full md:w-[50%]`}
             >
               <Clock size={18} strokeWidth={1.5} aria-hidden="true" /> General
               Park Hours
@@ -67,10 +67,10 @@ export default function ParkHours() {
         </section>
         <div className={styles.orangeLine} />
         {/* Amenity Hours Section */}
-        <section aria-labelledby="amenity-hours-heading" className={`mt-8`}>
+        <section aria-labelledby="amenity-hours-heading" className={`mt-2`}>
           <h2
             id="amenity-hours-heading"
-            className="text-xl sm:text-2xl font-semibold mb-3 flex items-center gap-2"
+            className={`text-[22px] font-semibold mb-3 flex items-center gap-2 ${styles.brandBlackText}`}
           >
             <Image
               src={"/images/forward-arrow-icon-2.png"}
@@ -81,16 +81,16 @@ export default function ParkHours() {
             Amenity Hours
           </h2>
 
-          <p className={`text-sm text-medium mb-6 ${styles.blackText}`}>
+          <p className={`text-sm text-medium mb-4 ${styles.blackText}`}>
             Each attraction operates on its own schedule. Here&apos;s when your
             favorite amenities are available.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 lg:gap-x-12 gap-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 lg:gap-x-12 gap-y-12 md:gap-y-5 ">
             <section>
               <h3 className="sr-only">Pool Complex Hours</h3>
               <div
-                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-3 text-sm sm:text-base`}
+                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-6 md:mb-3 text-lg `}
               >
                 <Clock size={18} strokeWidth={1.5} aria-hidden="true" /> Pool
                 Complex
@@ -106,7 +106,7 @@ export default function ParkHours() {
             <section>
               <h3 className="sr-only">Restaurant Hours</h3>
               <div
-                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-3 text-sm sm:text-base`}
+                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-6 md:mb-3 text-lg`}
               >
                 <Clock size={18} strokeWidth={1.5} aria-hidden="true" />{" "}
                 Restaurant
@@ -123,7 +123,7 @@ export default function ParkHours() {
             <section>
               <h3 className="sr-only">RC Rentals Hours</h3>
               <div
-                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-3 text-sm sm:text-base`}
+                className={`${styles.labelBg} flex items-center gap-2 font-semibold mb-6 md:mb-3 text-lg`}
               >
                 <Clock size={18} strokeWidth={1.5} aria-hidden="true" /> RC
                 Rentals
@@ -138,7 +138,7 @@ export default function ParkHours() {
             <section>
               <h3 className="sr-only">Private Cabana Hours</h3>
               <div
-                className={`${styles.labelBg} flex items-center gap-2 mb-3 text-sm font-semibold`}
+                className={`${styles.labelBg} flex items-center gap-2 mb-6 md:mb-3 text-lg font-semibold`}
               >
                 <Clock size={18} strokeWidth={1.5} aria-hidden="true" />
                 <span>Private Cabanas</span>
@@ -159,11 +159,13 @@ export default function ParkHours() {
         aria-labelledby="visit-tips-heading"
       >
         <section className={`${styles.blackText}`}>
-          <h2 className="font-['Syne'] text-xl font-bold md:text-2xl mb-2">
+          <h2
+            className={`font-['Syne'] text-xl font-bold md:text-2xl mb-2 ${styles.brandBlackText}`}
+          >
             Know Before You Go
           </h2>
 
-          <p className="font-['Poppins'] font-base text-sm mb-3">
+          <p className="font-['Poppins']  mt-2 font-base text-sm mb-3">
             A few helpful reminders to make your visit seamless:
           </p>
 
@@ -187,11 +189,13 @@ export default function ParkHours() {
         </section>
 
         <section>
-          <h2 className="font-['Syne'] text-xl md:text-2xl mb-2 font-bold">
+          <h2
+            className={`font-['Syne'] text-xl md:text-2xl font-bold  ${styles.brandBlackText}`}
+          >
             Ready to Plan Your Visit?
           </h2>
 
-          <p className={`font-['Poppins'] mb-5 text-sm`}>
+          <p className={`font-['Poppins'] mt-2 mb-5 text-sm`}>
             Your adventure begins the moment you arrive. Explore packages, book
             your stay, or dive deeper into the experiences waiting for you at
             AOAP.

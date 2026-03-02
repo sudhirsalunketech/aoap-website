@@ -1,10 +1,5 @@
 import { sitemapConfig } from "@/lib/sitemap-config";
-import {
-  discoverStaticPages,
-  getChangeFrequency,
-  getRoutePriority,
-  sanitizeSlug,
-} from "@/lib/sitemap-utils";
+import { sanitizeSlug } from "@/lib/sitemap-utils";
 import { MetadataRoute } from "next";
 
 // Type definitions based on actual API responses
@@ -12,15 +7,6 @@ interface Product {
   productId: number;
   productCode: string;
   name: string;
-  updatedAt: string;
-  isPublished: number;
-  isActive: boolean;
-}
-
-interface Event {
-  eventId: string;
-  eventCode: string;
-  title: string;
   updatedAt: string;
   isPublished: number;
   isActive: boolean;
@@ -46,18 +32,16 @@ async function getPublishedProducts(): Promise<Product[]> {
 
   try {
     while (hasMore) {
-      const response = await fetch(
-        `${apiBaseUrl}/catalog/basic-info?limit=${limit}&offset=${offset}`,
-        {
-          next: { revalidate: sitemapConfig.api.revalidate },
-        }
-      );
+      const url = `${apiBaseUrl}/catalog/basic-info?limit=${limit}&offset=${offset}`;
+
+      const response = await fetch(url, {
+        next: { revalidate: sitemapConfig.api.revalidate },
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(10000),
+      });
 
       if (!response.ok) {
-        console.error(
-          `Failed to fetch products (offset ${offset}):`,
-          response.statusText
-        );
+        console.error(`Failed to fetch products: ${response.status} - ${url}`);
         break;
       }
 
@@ -68,14 +52,12 @@ async function getPublishedProducts(): Promise<Product[]> {
         break;
       }
 
-      // Filter only published and active products
       const validProducts = result.data.filter(
         (product) => product.isPublished === 1 && product.isActive
       );
 
       allProducts.push(...validProducts);
 
-      // Check if we've fetched all items
       if (result.data.length < limit || allProducts.length >= result.total) {
         hasMore = false;
       } else {
@@ -83,158 +65,74 @@ async function getPublishedProducts(): Promise<Product[]> {
       }
     }
 
+    console.log(`Sitemap: Fetched ${allProducts.length} published products`);
     return allProducts;
   } catch (error) {
     console.error("Error fetching products for sitemap:", error);
-    return allProducts; // Return what we have so far
+    console.warn(
+      `Sitemap will include ${allProducts.length} products (partial data)`
+    );
+    return allProducts;
   }
 }
 
 /**
- * Fetch all published events from backend API with pagination
- */
-async function getPublishedEvents(): Promise<Event[]> {
-  const apiBaseUrl =
-    process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090/api";
-
-  const allEvents: Event[] = [];
-  const limit = sitemapConfig.api.batchSize;
-  let offset = 0;
-  let hasMore = true;
-
-  try {
-    while (hasMore) {
-      const url = new URL(`${apiBaseUrl}/events`);
-      url.searchParams.append("limit", limit.toString());
-      if (offset > 0) {
-        url.searchParams.append("offset", offset.toString());
-      }
-
-      const response = await fetch(url.toString(), {
-        next: { revalidate: sitemapConfig.api.revalidate },
-      });
-
-      if (!response.ok) {
-        console.error(
-          `Failed to fetch events (offset ${offset}):`,
-          response.statusText
-        );
-        break;
-      }
-
-      const result: ApiResponse<Event> = await response.json();
-
-      if (!result.data || result.data.length === 0) {
-        hasMore = false;
-        break;
-      }
-
-      // Filter only published and active events
-      const validEvents = result.data.filter(
-        (event) => event.isPublished === 1 && event.isActive
-      );
-
-      allEvents.push(...validEvents);
-
-      // Check if we've fetched all items
-      if (result.data.length < limit || allEvents.length >= result.total) {
-        hasMore = false;
-      } else {
-        offset += limit;
-      }
-    }
-
-    return allEvents;
-  } catch (error) {
-    console.error("Error fetching events for sitemap:", error);
-    return allEvents; // Return what we have so far
-  }
-}
-
-/**
- * Generate sitemap with multi-language support
+ * Generate sitemap — aligned with SEO-provided sitemap.xml
+ *
+ * Format (valid XML only):
+ * - urlset > url > loc, lastmod
+ * - NO priority, NO changefreq (Google ignores; reduces invalid markup risk)
+ *
+ * Structure from SEO config:
+ * 1. Static core pages
+ * 2. Accommodations sub-pages (static)
+ * 3. Cabin detail pages (from API)
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://aoapark.com";
+  const env = process.env.NODE_ENV || "development";
 
-  // 1. AUTO-DISCOVER static pages from file system
-  const staticRoutes = discoverStaticPages();
+  console.log(`Sitemap generation started - ENV: ${env}, Base URL: ${baseUrl}`);
 
-  console.log(
-    `📄 Sitemap: Discovered ${staticRoutes.length} static pages automatically`
-  );
+  if (baseUrl.includes("localhost") && env === "production") {
+    console.warn(
+      "WARNING: NEXT_PUBLIC_BASE_URL not set correctly in production!"
+    );
+  }
 
-  // 2. Generate URLs for static pages (no locale prefix)
-  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => {
-    const url = `${baseUrl}${route === "/" ? "" : route}`;
+  // 1. Static core pages — from SEO sitemap.xml (loc + lastmod only)
+  const staticPages: MetadataRoute.Sitemap = [
+    ...sitemapConfig.staticRoutes,
+    ...sitemapConfig.accommodationsSubRoutes,
+  ].map((route) => ({
+    url: `${baseUrl}${route === "/" ? "" : route}`,
+    lastModified: new Date(),
+  }));
 
-    return {
-      url,
-      lastModified: new Date(),
-      changeFrequency: getChangeFrequency(route),
-      priority: getRoutePriority(route),
-    };
-  });
-
-  // 3. Fetch dynamic data from backend
-  const [products, events] = await Promise.all([
-    getPublishedProducts(),
-    getPublishedEvents(),
-  ]);
-
-  console.log(`📦 Sitemap: Found ${products.length} published products`);
-  console.log(`📅 Sitemap: Found ${events.length} published events`);
-
-  // 4. Generate dynamic product pages (no locale prefix)
+  // 2. Cabin detail pages — from API
+  const products = await getPublishedProducts();
   const productPages: MetadataRoute.Sitemap = products
     .map((product) => {
       const slug = sanitizeSlug(product.productCode);
-
       if (!slug) {
-        console.warn(
-          `Invalid product slug for productCode: ${product.productCode}`
-        );
+        console.warn(`Invalid product slug: ${product.productCode}`);
         return null;
       }
 
       return {
-        url: `${baseUrl}/accommodations/${slug}`,
+        url: `${baseUrl}/cabin-details/${slug}`,
         lastModified: new Date(product.updatedAt),
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
       };
     })
     .filter((page): page is NonNullable<typeof page> => page !== null);
 
-  // 5. Generate dynamic event pages (no locale prefix)
-  const eventPages: MetadataRoute.Sitemap = events.map((event) => {
-    const slug = event.eventCode
-      ? sanitizeSlug(event.eventCode)
-      : event.eventId;
+  const totalUrls = staticPages.length + productPages.length;
 
-    return {
-      url: `${baseUrl}/events/${slug}`,
-      lastModified: new Date(event.updatedAt),
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    };
-  });
+  console.log(
+    `Sitemap generated: ${staticPages.length} static, ${productPages.length} cabin-details = ${totalUrls} total URLs`
+  );
 
-  const totalUrls =
-    staticPages.length + productPages.length + eventPages.length;
-
-  console.log(`
-    ✅ Sitemap Generation Complete:
-    - Static pages: ${staticPages.length}
-    - Product pages: ${productPages.length}
-    - Event pages: ${eventPages.length}
-    - Total URLs: ${totalUrls}
-  `);
-
-  // 6. Combine all pages
-  return [...staticPages, ...productPages, ...eventPages];
+  return [...staticPages, ...productPages];
 }
 
-// ISR Configuration - regenerate sitemap every hour
-// Note: This MUST be a literal value, Next.js cannot resolve imported constants
 export const revalidate = 3600;
