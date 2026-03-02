@@ -103,6 +103,7 @@ export type { DateRange };
 interface BookingCalendarProps {
   isMobile?: boolean;
   onDateRangeChange?: (dateRange: DateRange | undefined) => void;
+  onOpenChange?: (open: boolean) => void;
   /** Returns the booking bar rect so the popover can match its width and left edge. */
   getBarRect?: () => DOMRect | null;
   /** When set and isMobile, trigger click opens this instead of the inline calendar dropdown. */
@@ -116,6 +117,7 @@ interface BookingCalendarProps {
 const BookingCalendar = ({
   isMobile = false,
   onDateRangeChange,
+  onOpenChange,
   getBarRect,
   onOpenMobilePopup,
   externalDateRange,
@@ -188,6 +190,10 @@ const BookingCalendar = ({
     };
   }, [isOpen, getBarRect]);
 
+  useEffect(() => {
+    onOpenChange?.(isOpen);
+  }, [isOpen, onOpenChange]);
+
   const handleDateSelect = (range: DateRange | undefined) => {
     // If user already has a complete range selected (both from and to),
     // and clicks a new date, start fresh with that date as the new 'from'
@@ -259,9 +265,7 @@ const BookingCalendar = ({
   };
 
   const handleTriggerClick = () => {
-    console.log("handleTriggerClick", isMobile, onOpenMobilePopup);
     if (isMobile && onOpenMobilePopup) {
-      console.log("handleTriggerClick", isMobile, onOpenMobilePopup);
       onOpenMobilePopup();
       return;
     }
