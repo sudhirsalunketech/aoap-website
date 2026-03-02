@@ -74,21 +74,7 @@ function CompanyContactBlock() {
             </a>
           </p>
         </div>
-        <div>
-          <div className={`flex items-center gap-2 ${labelBox}`}>Website</div>
-          <p className={textBodyBreakWordsClass}>
-            <a
-              href={companyInfo.websiteHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={boldLinkClass}
-            >
-              {companyInfo.websiteLabel}
-            </a>
-            <br />
-            Website Name: America&apos;s Outdoor Adventure Park
-          </p>
-        </div>
+        <div></div>
       </div>
     </section>
   );
