@@ -2047,25 +2047,6 @@ a {
   transform: translateY(-0.5rem) scale(1.03);
 }
 
-// Variant for blocks with floating content below the image.
-.aoap-glow-card--extended {
-  --aoap-glow-top: 72%;
-  --aoap-glow-width: 145%;
-  --aoap-glow-height: 145%;
-  --aoap-glow-blur: 32px;
-  --aoap-glow-shadow: 0 10px 160px 10px var(--aoap-glow-color);
-  --aoap-glow-active-opacity: 0.75;
-}
-
-.aoap-glow-card--final-upgrade {
-  --aoap-glow-top: 88%;
-  --aoap-glow-width: 560px;
-  --aoap-glow-height: 360px;
-  --aoap-glow-blur: 42px;
-  --aoap-glow-shadow: 0 14px 200px 22px var(--aoap-glow-color);
-  --aoap-glow-active-opacity: 0.82;
-}
-
 .aoap-glow-card--light {
   --aoap-glow-color: #fefff6;
 }

@@ -202,36 +202,31 @@ const DesktopOfferHighlights = ({
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-8">
-          <p
-            className="text-xs font-bold uppercase tracking-widest"
-            style={{ color: COLORS.brandBlack }}
-          >
-            AND THE FINAL UPGRADE ($400 VALUE!)
-          </p>
-        </div>
-
-        {/* Fishing Image */}
-        <div className="relative w-full max-w-3xl mx-auto h-[400px] rounded-2xl mb-50">
-          <Image
-            src="/images/offers/fishing-image.png"
-            alt="Free Fishing Charter"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute -bottom-20 left-35 bg-white max-w-xl mx-auto rounded-xl p-6">
-            <h3 className="text-xl text-center">
-              AND THE FINAL UPGRADE ($1,000 VALUE)
-            </h3>
-            <h4 className={`text-xl text-center ${Styles.brandOrange200Text}`}>
-              The Free Fishing Charter
-            </h4>
-            <p className="text-sm text-center">
-              On top of everything above, you get a private, 4-hour High-Tech
-              Spoonbill Hunt. We provide the boat, the pro-guide, and the
-              Live-Scope technology for free.
-            </p>
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 mt-10">
+        <div className=" aoap-glow-card aoap-glow-card--light max-w-3xl">
+          {/* Fishing Image */}
+          <div className="relative w-full max-w-3xl mx-auto h-[400px] rounded-2xl mb-50 z-10">
+            <Image
+              src="/images/offers/fishing-image.png"
+              alt="Free Fishing Charter"
+              fill
+              className="object-cover"
+            />
+            <div className="absolute -bottom-20 left-35 bg-white max-w-xl mx-auto rounded-xl p-6">
+              <h3 className="text-xl text-center">
+                AND THE FINAL UPGRADE ($1,000 VALUE)
+              </h3>
+              <h4
+                className={`text-xl text-center ${Styles.brandOrange200Text}`}
+              >
+                The Free Fishing Charter
+              </h4>
+              <p className="text-sm text-center">
+                On top of everything above, you get a private, 4-hour High-Tech
+                Spoonbill Hunt. We provide the boat, the pro-guide, and the
+                Live-Scope technology for free.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -417,17 +412,17 @@ const MobileOfferHighlights = ({
             onTouchStart={() => setIsFinalUpgradeHovered(true)}
             onTouchEnd={() => setIsFinalUpgradeHovered(false)}
             onTouchCancel={() => setIsFinalUpgradeHovered(false)}
-            className={`relative group aoap-glow-card aoap-glow-card--light aoap-glow-card--extended aoap-glow-card--final-upgrade w-full max-w-3xl mx-auto h-[220px] rounded-2xl mb-50 ${
+            className={`relative group aoap-glow-card aoap-glow-card--light  w-full max-w-3xl mx-auto h-[220px] rounded-2xl mb-50 ${
               isFinalUpgradeHovered ? "is-active" : ""
             }`}
           >
             <div className="aoap-glow-content h-full">
-              <Image
+              {/* <Image
                 src="/images/offers/fishing-image.png"
                 alt="Free Fishing Charter"
                 fill
                 className="object-cover rounded-2xl"
-              />
+              /> */}
               <div className="absolute -bottom-45 mx-6 bg-white rounded-xl p-6">
                 <h3 className="text-xl text-center">
                   AND THE FINAL UPGRADE ($1,000 VALUE)
