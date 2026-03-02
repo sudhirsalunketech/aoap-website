@@ -159,7 +159,7 @@ export default function BookingSummary({
           <p>Loading...</p>
         </div>
       ) : cartItems.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-8">
+        <div className="flex flex-col items-center justify-center">
           <Image
             src="/images/svg/empty-cart.svg"
             alt="No Content"
@@ -702,7 +702,7 @@ export default function BookingSummary({
 
   // Desktop view: standard card
   return (
-    <div className="booking-summary-card">
+    <div className="booking-summary-card py-3">
       <div className={!showActions ? "flex items-center justify-around" : ""}>
         <p className="booking-summary-card__title">{t("bookingSummary")}</p>
         {!showActions && (
