@@ -1,7 +1,7 @@
 @use "../../styles/scss/variables" as *;
 
 .dialogContent {
-  max-width: 900px;
+  max-width: 760px;
   width: 100%;
   max-height: 85vh;
   height: auto;
@@ -11,7 +11,7 @@
   // box-shadow:
   //   0 10px 15px -3px rgba(0, 0, 0, 0.1),
   //   0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
+  overflow: visible;
   background-color: transparent !important;
   :global(> button) {
     display: none;
@@ -19,49 +19,163 @@
 }
 
 .container {
-  display: flex;
-  height: 100%;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  height: min(520px, 82vh);
+  min-height: 470px;
+  align-items: stretch;
+  position: relative;
+  overflow: visible;
+
+  // Grunge sits on top/bottom edge of right panel (outside form surface)
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 45%;
+    width: 55%;
+    height: 14px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  &::before {
+    top: -7px;
+    background-image: url("/images/grunge_white_background.png");
+  }
+
+  &::after {
+    bottom: -7px;
+    background-image: url("/images/grunge-bottom-white-background.png");
+  }
+
+  @media (max-width: 769px) {
+    grid-template-columns: 1fr;
+    height: 50%;
+    width: 100%;
+    overflow: visible;
+
+    // Hide the left image panel on mobile if necessary
+    & > div:first-child {
+      display: none;
+    }
+
+    &::before,
+    &::after {
+      width: 90%; /* Span across the entire form */
+      left: 5%;
+      height: 12px; /* Adjust height to match the grunge thickness */
+    }
+
+    &::before {
+      top: -8px; /* Pull up slightly to overlap the top edge */
+    }
+
+    &::after {
+      bottom: -8px; /* Pull down slightly to overlap the bottom edge */
+    }
+
+    .rightPanel {
+      padding: 2em 1em; /* Ensure enough breathing room inside the white area */
+    }
+  }
 }
 
 .imageContainer {
-  width: 45%;
+  width: 100%;
   position: relative;
+  height: 100%;
   overflow: hidden;
-  border-radius: 20px 0 0 20px;
-  background: url("/images/signup-form-poster.png") lightgray 50% / cover
-    no-repeat;
+  border-radius: 16px 0 0 16px;
+  display: block;
+  background-color: #d3d3d3;
+  background-image: url("/images/signup-form-poster.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  @media (max-width: 769px) {
+    display: none;
+  }
 }
 
 .formContent {
-  flex: 1;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  padding: 2rem;
+  height: 98%;
+  margin: auto;
+  padding: 2rem 2.7rem;
   background-color: $white;
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overflow-x: hidden;
+
+  @media (max-width: 769px) {
+    width: 90%;
+    height: 100%;
+    padding: 1rem;
+    padding-top: 2rem;
+    margin: 0 auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-bottom: 2rem;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .closeButton {
   position: absolute;
-  right: 1rem;
-  top: 1rem;
+  right: 0;
+  top: 0.75rem;
   padding: 0.5rem;
   z-index: 10;
   transition: opacity 0.2s;
+  border: none;
+  background: transparent;
+  line-height: 1;
+  cursor: pointer;
+  color: $dark-gray-1;
+  opacity: 0.7;
 
   &:hover {
-    opacity: 0.7;
+    opacity: 0.5;
   }
+  @media (max-width: 769px) {
+    color: $dark-gray-1;
+    top: 0.25rem;
+    right: -10px;
+  }
+}
+
+.topActionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.registerCloseButton {
+  position: static;
+  padding: 0;
+  opacity: 0.8;
 }
 
 .title {
   color: #000;
   text-align: center;
-  margin-bottom: 1.5rem;
-  font-family: "Syne", sans-serif;
-  font-size: 1.5rem;
+  margin-bottom: 1.05rem;
+  font-family: $font-syne;
+  font-size: 24px;
   font-style: normal;
   font-weight: 600;
   line-height: normal;
+  @media (max-width: 769px) {
+    font-size: 20px;
+  }
 }
 
 .continueButtonSpan {
@@ -77,7 +191,7 @@
 .separatorContainer {
   display: flex;
   align-items: center;
-  margin: 1.5rem 0;
+  margin: 1rem 0 0.95rem;
   width: 100%;
 }
 
@@ -93,281 +207,392 @@
 }
 
 .contentWrapper {
-  display: flex;
-  font-size: 10px;
-  font-family: var(--font-syne), sans-serif;
-
-  & .modalImageWapper {
-    width: 45%;
-    border-radius: 20px 0 0 20px;
-    background: url("/images/signup-form-poster.png") lightgray 50% / cover
-      no-repeat;
-  }
-  & .modalContentContainer {
-    background-color: #fff;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  height: min(520px, 82vh);
+  min-height: 470px;
+  align-items: stretch;
+  position: relative;
+  // Same grunge behavior for register/OTP flow
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 45%;
     width: 55%;
-    overflow-y: auto;
-    max-height: 85vh;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 6;
   }
 
-  & .modalContentContainer {
-    font-size: 1em;
-    padding: 2em 4.9em 2em 6em;
+  &::before {
+    top: -7px;
+    background-image: url("/images/grunge_white_background.png");
+  }
 
-    & .accountWrapper {
+  &::after {
+    bottom: -7px;
+    background-image: url("/images/grunge-bottom-white-background.png");
+  }
+
+  @media (max-width: 769px) {
+    grid-template-columns: 1fr;
+    height: 50%;
+    width: 90%;
+    margin: auto;
+    left: 0;
+    background-color: $white;
+    border-radius: 4px;
+    &::before,
+    &::after {
+      left: 0;
+      width: 100%;
+      height: 18px;
+    }
+
+    &::before {
+      top: -9px;
+      background-image: url("/images/grunge_white_background.png");
+    }
+
+    &::after {
+      position: absolute;
+      bottom: -10px;
+      background-image: url("/images/grunge-bottom-white-background.png");
+    }
+
+    // Hide the left image panel on mobile
+    & > div:first-child {
       display: none;
     }
-    & .modalHeading {
+  }
+}
+
+.modalImageWapper {
+  display: block;
+  width: 100%;
+  border-radius: 16px 0 0 16px;
+  background-color: #d3d3d3;
+  background-image: url("/images/signup-form-poster.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  @media (max-width: 769px) {
+    display: none;
+  }
+}
+.modalContentContainer {
+  width: 100%;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  height: 97%;
+  min-height: 97%;
+  margin-top: 7px;
+  padding: 2rem 2.7rem;
+  background-color: $white;
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overflow-x: hidden;
+
+  @media (max-width: 769px) {
+    width: 90%;
+    height: 100%;
+    margin: 0 auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-bottom: 2rem;
+    -webkit-overflow-scrolling: touch;
+    &::before,
+    &::after {
+      left: 0;
+      width: 100%;
+      height: 18px;
+    }
+
+    &::before {
+      top: -9px;
+      background-image: url("/images/grunge_white_background.png");
+    }
+
+    &::after {
+      position: absolute;
+      bottom: -10px;
+      background-image: url("/images/grunge-bottom-white-background.png");
+    }
+  }
+}
+
+.modalContentContainer {
+  font-size: 1em;
+  & .accountWrapper {
+    display: none;
+  }
+  & .modalHeading {
+    font-weight: 600;
+    text-align: center;
+    line-height: 2.4em;
+    padding-bottom: 2.2em;
+    & .headingText {
+      display: inline-block;
+      font-size: 24px;
       font-weight: 600;
-      text-align: center;
-      line-height: 2.4em;
-      padding-bottom: 2.2em;
-      padding-top: 3em;
-      & .headingText {
-        display: inline-block;
-        font-size: 2.4em;
+      @media (max-width: 769px) {
+        font-size: 20px;
       }
     }
+  }
 
-    & .phoneInfoText {
-      padding-top: 1.2em;
-      line-height: 1.2em;
-      font-weight: 400;
-      font-size: 1.2em;
-      & .privacyLink {
-        font-weight: 500;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-      }
+  & .phoneInfoText {
+    padding-top: 1.2em;
+    line-height: 1.2em;
+    font-weight: 400;
+    font-size: 1.2em;
+    & .privacyLink {
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
-    & .btnWrapper {
-      padding: 2em 0;
-    }
+  }
+  & .btnWrapper {
+    padding: 2em 0;
+  }
 
-    & .termsText {
-      font-size: 1.1em;
-      text-align: center;
-      & .termsLink {
-        color: $brand-orange-200;
-        font-weight: 500;
-        font-family: $font-poppins;
-      }
-    }
-
-    & .separatorText {
-      padding: 0 1rem;
-      white-space: nowrap;
-      color: #000;
-      text-align: center;
-      font-weight: 600;
+  & .termsText {
+    font-size: 1.1em;
+    text-align: center;
+    & .termsLink {
+      color: $brand-orange-200;
+      font-weight: 500;
       font-family: $font-poppins;
-      font-size: 1.1em;
     }
+  }
 
-    & .socialBtnWrapper {
-      display: flex;
-      align-items: center;
-      padding: 0 3em;
-      justify-content: space-between;
-    }
+  & .separatorText {
+    padding: 0 1rem;
+    white-space: nowrap;
+    color: $black;
+    text-align: center;
+    font-weight: 600;
+    font-family: $font-poppins;
+    font-size: 11px;
+  }
 
-    & .emailFullWidth {
-      padding: 1.6em 3em 3em;
-    }
+  & .socialBtnWrapper {
+    display: flex;
+    align-items: center;
+    padding: 0 3em;
+    justify-content: space-between;
+  }
 
-    & .signUpTextWrapper {
-      text-align: center;
-      padding-bottom: 3em;
+  & .emailFullWidth {
+    padding: 1.6em 3em 3em;
+  }
 
-      & .signUpText {
-        font-size: 1.3em;
-        font-weight: 500;
-        font-family: $font-poppins;
+  & .signUpTextWrapper {
+    text-align: center;
+    padding-bottom: 3em;
 
-        & .signUpLink {
-          color: $brand-orange-200;
-          text-decoration: underline;
-          text-underline-offset: 0.2em;
-        }
-      }
-    }
+    & .signUpText {
+      font-size: 13px;
+      font-weight: 500;
+      font-family: $font-poppins;
 
-    & .otpVerficationWrapper {
-      padding-bottom: 2em;
-
-      & .otpSection {
-        margin-bottom: 1.5em;
-      }
-
-      & .otpTextWrapper {
-        text-align: center;
-
-        & .otpText {
-          font-size: 1.4em;
-          font-weight: 400;
-          & .otpNumber {
-            font-weight: 600;
-            font-family: $font-poppins;
-          }
-        }
-      }
-      & .otpContactRow {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6em;
-      }
-
-      & .editContactBtn {
-        background: none;
-        border: none;
-        padding: 0;
+      & .signUpLink {
         color: $brand-orange-200;
-        font-weight: 600;
-        font-family: $font-poppins;
-        font-size: 0.85em;
-        cursor: pointer;
         text-decoration: underline;
         text-underline-offset: 0.2em;
-
-        &:hover {
-          opacity: 0.8;
-        }
       }
+    }
+  }
 
-      & .editContactRow {
-        display: flex;
-        align-items: center;
-        gap: 0.6em;
-        margin-top: 0.6em;
-      }
+  & .otpVerficationWrapper {
+    padding-bottom: 2em;
 
-      & .editContactInput {
-        flex: 1;
-        border: 1px solid $gray-medium-dark;
-        border-radius: 0.4em;
-        padding: 0.5em 0.8em;
-        font-size: 1em;
-        font-family: $font-poppins;
+    & .otpSection {
+      margin-bottom: 1.5em;
+    }
 
-        &:focus {
-          outline: none;
-          border-color: $brand-orange;
-        }
-      }
+    & .otpTextWrapper {
+      text-align: center;
 
-      & .editContactSaveBtn {
-        background: $brand-orange;
-        color: #fff;
-        border: none;
-        border-radius: 0.4em;
-        padding: 0.5em 1em;
-        font-size: 0.9em;
-        font-weight: 600;
-        font-family: $font-poppins;
-        cursor: pointer;
-        white-space: nowrap;
-
-        &:hover {
-          opacity: 0.9;
-        }
-
-        &:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
-      }
-
-      & .editContactCancelBtn {
-        background: none;
-        border: 1px solid $gray-medium-dark;
-        border-radius: 0.4em;
-        padding: 0.5em 1em;
-        font-size: 0.9em;
-        font-weight: 500;
-        font-family: $font-poppins;
-        cursor: pointer;
-        white-space: nowrap;
-
-        &:hover {
-          background: #f5f5f5;
-        }
-      }
-
-      & .otpInputBoxWrapper {
-        background-color: $light-orange;
-        padding: 2.4em 3em;
-        border-radius: 0.6em;
-        margin: 1em 0 4em 0;
-        & .otpTxt {
-          font-size: 1.4em;
-        }
-
-        & .otpInputWrapper {
-          display: flex;
-          padding-top: 0.8em;
-          justify-content: space-between;
-          & .otpInput {
-            input[type="text"] {
-              border-radius: 0.6em;
-              width: 2.5em;
-              height: 2.5em;
-              border: 1px solid $gray-medium-dark;
-              font-size: 2em;
-              text-align: center;
-              &:focus,
-              &:active,
-              &.otpActive {
-                border: 1px solid $brand-orange !important;
-              }
-            }
-          }
-        }
-      }
-      & .resendWrapper {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-top: 1.8em;
-
-        & .counterTxtWrapper {
-          display: flex;
-          align-items: center;
-
-          & .clockIcon {
-            font-size: 1.4em;
-          }
-        }
-        & .counterTxt {
-          font-size: 1.4em;
-        }
-        & .resendTxt {
-          font-size: 1.4em;
-          color: $brand-orange;
+      & .otpText {
+        font-size: 1.4em;
+        font-weight: 400;
+        & .otpNumber {
           font-weight: 600;
           font-family: $font-poppins;
         }
       }
+    }
+    & .otpContactRow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6em;
+    }
 
-      & .btnWrapper {
-        padding: 0 2em 2em;
+    & .editContactBtn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: $brand-orange-200;
+      font-weight: 600;
+      font-family: $font-poppins;
+      font-size: 0.85em;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        opacity: 0.8;
       }
     }
 
-    & .formGroup {
-      padding-bottom: 1.6em;
+    & .editContactRow {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      margin-top: 0.6em;
     }
 
-    & .cbLabel {
-      font-size: 1.3em;
-      color: #000;
-      font-weight: 400;
-      margin: 0.8em 0;
+    & .editContactInput {
+      flex: 1;
+      border: 1px solid $gray-medium-dark;
+      border-radius: 0.4em;
+      padding: 0.5em 0.8em;
+      font-size: 1em;
+      font-family: $font-poppins;
+
+      &:focus {
+        outline: none;
+        border-color: $brand-orange;
+      }
     }
 
-    & .createAccountWrapper {
-      & .termsText {
-        text-align: left;
-        font-size: 1.1em;
+    & .editContactSaveBtn {
+      background: $brand-orange;
+      color: #fff;
+      border: none;
+      border-radius: 0.4em;
+      padding: 0.5em 1em;
+      font-size: 0.9em;
+      font-weight: 600;
+      font-family: $font-poppins;
+      cursor: pointer;
+      white-space: nowrap;
+
+      &:hover {
+        opacity: 0.9;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    & .editContactCancelBtn {
+      background: none;
+      border: 1px solid $gray-medium-dark;
+      border-radius: 0.4em;
+      padding: 0.5em 1em;
+      font-size: 0.9em;
+      font-weight: 500;
+      font-family: $font-poppins;
+      cursor: pointer;
+      white-space: nowrap;
+
+      &:hover {
+        background: #f5f5f5;
+      }
+    }
+
+    & .otpInputBoxWrapper {
+      background-color: $light-orange;
+      padding: 2.4em 3em;
+      border-radius: 0.6em;
+      margin: 1em 0 4em 0;
+      & .otpTxt {
+        font-size: 1.4em;
+      }
+
+      & .otpInputWrapper {
+        display: flex;
+        padding-top: 0.8em;
+        justify-content: space-between;
+        & .otpInput {
+          input[type="text"] {
+            border-radius: 0.6em;
+            width: 2.5em;
+            height: 2.5em;
+            border: 1px solid $gray-medium-dark;
+            font-size: 2em;
+            text-align: center;
+            &:focus,
+            &:active,
+            &.otpActive {
+              border: 1px solid $brand-orange !important;
+            }
+          }
+        }
+      }
+    }
+    & .resendWrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.8em;
+
+      & .counterTxtWrapper {
+        display: flex;
+        align-items: center;
+
+        & .clockIcon {
+          font-size: 1.4em;
+        }
+      }
+      & .counterTxt {
+        font-size: 1.4em;
+      }
+      & .resendTxt {
+        font-size: 1.4em;
+        color: $brand-orange;
+        font-weight: 600;
+        font-family: $font-poppins;
+      }
+    }
+
+    & .btnWrapper {
+      padding: 0 2em 2em;
+    }
+  }
+
+  & .formGroup {
+    padding-bottom: 1.6em;
+  }
+
+  & .cbLabel {
+    font-size: 13px;
+    line-height: 1;
+    color: $black;
+    font-weight: 400;
+    margin: 0.8em 0;
+    @media (max-width: 769px) {
+      line-height: 1.25;
+    }
+  }
+
+  & .createAccountWrapper {
+    & .termsText {
+      margin-top: 20px;
+      text-align: left;
+      font-size: 11px;
+      line-height: 1;
+      @media (max-width: 769px) {
+        line-height: 1.5;
       }
     }
   }
@@ -380,4 +605,153 @@
   span span:first-child {
     text-align: center !important;
   }
+}
+
+.ctaArrowCompact {
+  width: 1.6rem !important;
+  height: 1.6rem !important;
+
+  img {
+    width: 0.95rem !important;
+    height: 0.95rem !important;
+  }
+}
+
+@media (max-width: 769px) {
+  // 1. Center the dialog content on the screen
+  .dialogContent {
+    max-width: 100% !important;
+    height: 60vh !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent !important;
+    overflow: visible !important; // Crucial for grunge visibility
+    &::before,
+    &::after {
+      left: 0;
+      width: 100%;
+      height: 18px;
+    }
+
+    &::before {
+      top: -9px;
+      background-image: url("/images/grunge_white_background.png");
+    }
+
+    &::after {
+      position: absolute;
+      bottom: 0px;
+      background-image: url("/images/grunge-bottom-white-background.png");
+    }
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    height: 50%;
+    width: 90%;
+    margin: auto;
+    left: 0;
+    background-color: $white;
+    border-radius: 4px;
+    &::before,
+    &::after {
+      left: 0;
+      width: 100%;
+      height: 18px;
+    }
+
+    &::before {
+      top: -9px;
+      background-image: url("/images/grunge_white_background.png");
+    }
+
+    &::after {
+      position: absolute;
+      bottom: -10px;
+      background-image: url("/images/grunge-bottom-white-background.png");
+    }
+
+    // Hide the left image panel on mobile
+    & > div:first-child {
+      display: none;
+    }
+  }
+
+  .rightPanel {
+    padding: 3.5rem 1.5rem; // Creates the height and spacing inside the card
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+}
+.continueBtnCustom {
+  // Button Dimensions & Positioning
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  max-width: 374px;
+  height: 44px;
+  margin: 0 auto;
+
+  // Visual Styles
+  background-color: #f5a039;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    opacity 0.2s ease;
+
+  // Text Styles
+  color: $white;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  text-align: center;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  // Arrow Circle
+  .arrowCircle {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 28px;
+    height: 28px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Arrow Icon Specs
+    .arrowIcon {
+      width: 9px;
+      height: 9.6px;
+      font-size: 18px; // Scale icon to fit 10.88px look
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+.backBtn {
+  position: static !important;
+  width: auto;
+  transform: none;
+  z-index: 10;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center;
 }

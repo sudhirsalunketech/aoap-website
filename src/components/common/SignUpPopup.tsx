@@ -1,35 +1,37 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import Image from "next/image";
-import { useState, useRef, useEffect, useCallback } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import checkoutStyles from "@/styles/scss/Checkout.module.scss";
-import styles from "./SignUpPopup.module.scss";
-import Checkbox from "@/components/common/form-fields/Checkbox";
-import TextInput from "@/components/common/form-fields/TextInput";
-import PasswordInput from "@/components/common/form-fields/PasswordInput";
-import PhoneInput from "@/components/common/form-fields/PhoneInput";
-import {
-  signUpGuest,
-  signInGuest,
-  verifyOtpBatch,
-  resendOtp,
-  requestEditContact,
-} from "@/lib/api/guests";
-import { showToast } from "@/lib/toast";
-import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
 import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import { useRouter, Link } from "@/i18n/navigation";
-import { useAppDispatch } from "@/store/hooks";
+import Checkbox from "@/components/common/form-fields/Checkbox";
+import PasswordInput from "@/components/common/form-fields/PasswordInput";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import TextInput from "@/components/common/form-fields/TextInput";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Link, useRouter } from "@/i18n/navigation";
 import { fetchUserProfile } from "@/lib/api/auth";
 import {
-  setTokenFromCallback,
+  requestEditContact,
+  resendOtp,
+  signInGuest,
+  signUpGuest,
+  verifyOtpBatch,
+} from "@/lib/api/guests";
+import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
+import { COUNTRIES } from "@/lib/constants/countryCode";
+import { showToast } from "@/lib/toast";
+import {
   fetchProfileThunk,
+  setTokenFromCallback,
 } from "@/store/features/authSlice";
+import { useAppDispatch } from "@/store/hooks";
+import checkoutStyles from "@/styles/scss/Checkout.module.scss";
+import { zodResolver } from "@hookform/resolvers/zod";
+import Image from "next/image";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import BackButton from "./BackButton";
+import styles from "./SignUpPopup.module.scss";
 
 type SignUpPopupProps = {
   children: React.ReactNode;
@@ -100,6 +102,17 @@ export default function SignUpPopup({
   countryCodeOptions = [],
   defaultView = "login",
 }: SignUpPopupProps) {
+  const mergedCountryCodeOptions = useMemo(
+    () =>
+      Array.from(
+        new Set([
+          ...COUNTRIES.map((country) => country.code),
+          ...countryCodeOptions,
+        ])
+      ),
+    [countryCodeOptions]
+  );
+
   const [open, setOpen] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [activeView, setActiveView] = useState<"register" | "login">(
@@ -641,29 +654,34 @@ export default function SignUpPopup({
           {/* REGISTER */}
           {activeView === "register" && (
             <div className={styles.contentWrapper}>
-              <div className={styles.modalImageWapper}></div>
-              <div className={styles.modalContentContainer}>
-                <button
-                  onClick={handleClose}
-                  className={styles.closeButton}
-                  aria-label="Close sign up"
-                >
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
+              <div className={`${styles.modalImageWapper}`}></div>
+              <div className={`${styles.modalContentContainer}`}>
+                <div className={`${styles.topActionRow} !-mt-4`}>
+                  <span className={`${styles.backBtn} -ml-10 md:!-ml-6`}>
+                    <BackButton />{" "}
+                  </span>
+                  <button
+                    onClick={handleClose}
+                    className={`${styles.closeButton} ${styles.registerCloseButton} !-mr-10`}
+                    aria-label="Close sign up"
                   >
-                    <path
-                      d="M18 6L6 18M6 6L18 18"
-                      stroke="#5D5D5D"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M18 6L6 18M6 6L18 18"
+                        stroke="#5D5D5D"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
                 {!showOtpVerification && (
                   <>
                     <div className={styles.modalHeading}>
@@ -673,33 +691,22 @@ export default function SignUpPopup({
                     </div>
 
                     <div className={styles.accountWrapper}>
-                      <div className={styles.formGroup}>
-                        <label className={checkoutStyles.formLabel}>
-                          Phone Number<span className="text-red-600">*</span>
-                        </label>
-                        <div className={checkoutStyles.phoneWrapper}>
-                          <select
-                            className={checkoutStyles.countrySelect}
-                            value={countryCode}
-                            onChange={(e) => setCountryCode(e.target.value)}
-                          >
-                            <option value="+1">+1</option>
-                            {countryCodeOptions.map((code) => (
-                              <option key={code} value={code}>
-                                {code}
-                              </option>
-                            ))}
-                          </select>
-                          <div className={checkoutStyles.divider}></div>
-                          <input
-                            type="text"
-                            placeholder="Enter Phone Number"
-                            value={phoneNumber}
-                            onChange={(e) => setPhoneNumber(e.target.value)}
-                            className={checkoutStyles.phoneInput}
-                          />
-                        </div>
-                      </div>
+                      <PhoneInput
+                        label="Phone Number"
+                        required
+                        placeholder="Enter Phone Number"
+                        countryCode={countryCode}
+                        onCountryCodeChange={setCountryCode}
+                        countryCodeOptions={mergedCountryCodeOptions}
+                        formGroupClassName={styles.formGroup}
+                        labelClassName={checkoutStyles.formLabel}
+                        inputWrapperClassName={checkoutStyles.phoneWrapper}
+                        inputClassName={checkoutStyles.phoneInput}
+                        countrySelectClassName={checkoutStyles.countrySelect}
+                        dividerClassName={checkoutStyles.divider}
+                        value={phoneNumber}
+                        onChange={(e) => setPhoneNumber(e.target.value)}
+                      />
 
                       <p className={styles.phoneInfoText}>
                         We&apos;ll call or text you to confirm your number.
@@ -713,16 +720,16 @@ export default function SignUpPopup({
                       </p>
 
                       <div className={styles.btnWrapper}>
-                        {/* <div className="btnContainer"> */}
-                        <button className="ctaBtn ctaBtnFull">
-                          <span className="ctaText">Continue</span>
-                          <span className="ctaIconWrapper">
-                            <span className="material-symbols-outlined ctIcon">
+                        <button className={styles.continueBtnCustom}>
+                          <span>Continue</span>
+                          <div className={styles.arrowCircle}>
+                            <span
+                              className={`material-symbols-outlined ${styles.arrowIcon}`}
+                            >
                               arrow_forward
                             </span>
-                          </span>
+                          </div>
                         </button>
-                        {/* </div> */}
                       </div>
 
                       <p className={styles.termsText}>
@@ -1141,14 +1148,13 @@ export default function SignUpPopup({
                         placeholder="Enter Phone Number"
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
-                        countryCodeOptions={countryCodeOptions}
+                        countryCodeOptions={mergedCountryCodeOptions}
                         error={errors.phoneNumber?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
                         countrySelectClassName={checkoutStyles.countrySelect}
-                        dividerClassName={checkoutStyles.divider}
                         inputMode="numeric"
                         {...register("phoneNumber")}
                       />
@@ -1224,20 +1230,15 @@ export default function SignUpPopup({
                       </p>
 
                       <div className={styles.btnWrapper}>
-                        <button
+                        <CTAButtonV2
+                          text={isSubmitting ? "Creating..." : "Create Account"}
+                          variant="orange"
                           type="submit"
-                          className="ctaBtn ctaBtnFull"
                           disabled={isSubmitting}
-                        >
-                          <span className="ctaText">
-                            {isSubmitting ? "Creating..." : "Create Account"}
-                          </span>
-                          <span className="ctaIconWrapper">
-                            <span className="material-symbols-outlined ctIcon">
-                              arrow_forward
-                            </span>
-                          </span>
-                        </button>
+                          iconSrc="/images/svg/arrow-forward.svg"
+                          className={styles.fullWidthCta}
+                          iconWrapperClassName={styles.ctaArrowCompact}
+                        />
                       </div>
 
                       <div className={styles.signUpTextWrapper}>
@@ -1291,56 +1292,42 @@ export default function SignUpPopup({
                   </svg>
                 </button>
 
-                <h2 className={styles.title}>Login or Create your account</h2>
+                <h2 className={`${styles.title} px-0 md:!px-10`}>
+                  Login or <br className="hidden md:block" /> Create your
+                  account
+                </h2>
 
                 {loginMode === "phone" && (
                   <>
-                    <div className={`${checkoutStyles.formGroup} mb-4`}>
-                      <label className={checkoutStyles.formLabel}>
-                        Phone Number<span className="text-red-600">*</span>
-                      </label>
-                      <div className={checkoutStyles.phoneWrapper}>
-                        <select
-                          className={checkoutStyles.countrySelect}
-                          value={countryCode}
-                          onChange={(e) => setCountryCode(e.target.value)}
-                        >
-                          <option value="+1">+1</option>
-                          {countryCodeOptions.map((code) => (
-                            <option key={code} value={code}>
-                              {code}
-                            </option>
-                          ))}
-                        </select>
-                        <div className={checkoutStyles.divider}></div>
-                        <input
-                          type="text"
-                          placeholder="Enter Phone Number"
-                          value={phoneNumber}
-                          onChange={(e) => setPhoneNumber(e.target.value)}
-                          className={checkoutStyles.phoneInput}
-                        />
-                      </div>
-                    </div>
+                    <PhoneInput
+                      label="Phone Number"
+                      required
+                      placeholder="Enter Phone Number"
+                      countryCode={countryCode}
+                      onCountryCodeChange={setCountryCode}
+                      countryCodeOptions={mergedCountryCodeOptions}
+                      formGroupClassName={`${checkoutStyles.formGroup} mb-4 !px-0 md:!px-4`}
+                      labelClassName={checkoutStyles.formLabel}
+                      inputWrapperClassName={checkoutStyles.phoneWrapper}
+                      inputClassName={checkoutStyles.phoneInput}
+                      countrySelectClassName={checkoutStyles.countrySelect}
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                    />
 
-                    <p className={`${checkoutStyles.phoneInfoText}`}>
+                    <p className={`${checkoutStyles.phoneInfoText} !px-6`}>
                       We&apos;ll call or text you to confirm your number.
                       Standard message and data rates apply.{" "}
-                      <Link
-                        href="/privacy-policy"
-                        className={checkoutStyles.privacyLink}
-                      >
-                        Privacy Policy
-                      </Link>
                     </p>
 
-                    <div className={`${styles.btnWrapper} mt-4`}>
+                    <div className={`${styles.btnWrapper} mt-4 px-4`}>
                       <CTAButtonV2
                         text="Continue"
                         variant="orange"
                         onClick={handleContinue}
                         iconSrc="/images/svg/arrow-forward.svg"
                         className={styles.fullWidthCta}
+                        iconWrapperClassName={styles.ctaArrowCompact}
                       />
                     </div>
 
@@ -1365,7 +1352,10 @@ export default function SignUpPopup({
                 )}
 
                 {loginMode === "email" && (
-                  <form onSubmit={handleLoginSubmit(onLoginSubmit)}>
+                  <form
+                    onSubmit={handleLoginSubmit(onLoginSubmit)}
+                    className="px-4"
+                  >
                     <TextInput
                       label="Email Address"
                       required
@@ -1397,6 +1387,7 @@ export default function SignUpPopup({
                         onClick={handleLoginSubmit(onLoginSubmit)}
                         iconSrc="/images/svg/arrow-forward.svg"
                         className={styles.fullWidthCta}
+                        iconWrapperClassName={styles.ctaArrowCompact}
                         disabled={isLoginSubmitting}
                       />
                     </div>
@@ -1423,7 +1414,9 @@ export default function SignUpPopup({
 
                 <div className={styles.separatorContainer}>
                   <div className={styles.separatorLine} />
-                  <span className={styles.separatorText}>Or Continue</span>
+                  <span className={`${styles.separatorText} !font-semibold`}>
+                    Or Continue
+                  </span>
                   <div className={styles.separatorLine} />
                 </div>
 
@@ -1463,7 +1456,7 @@ export default function SignUpPopup({
 
                 <button
                   type="button"
-                  className={`${checkoutStyles.emailButton} w-full mt-[1.5rem] mb-4`}
+                  className={`${checkoutStyles.emailButton} w-full mt-[1.5rem] mb-4 mx-4`}
                   onClick={() => {
                     if (loginMode === "phone") {
                       setLoginMode("email");
@@ -1523,7 +1516,7 @@ export default function SignUpPopup({
                   </span>
                 </button>
 
-                <p className={checkoutStyles.signUpText}>
+                <p className={`${checkoutStyles.signUpText} !text-center`}>
                   Don&apos;t have an account?{" "}
                   <a
                     href="#"

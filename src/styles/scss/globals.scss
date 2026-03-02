@@ -1221,13 +1221,14 @@ a {
     &::after {
       content: "";
       position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%) rotate(45deg);
-      width: 0.375rem;
-      height: 0.625rem;
+      /* Adjusted positioning for optical centering */
+      left: 35%;
+      top: 15%;
+      width: 0.35rem;
+      height: 0.65rem;
       border: solid white;
-      border-width: 0 0.125rem 0.125rem 0;
+      border-width: 0 0.15rem 0.15rem 0;
+      transform: rotate(45deg);
     }
   }
 
