@@ -1,11 +1,11 @@
 "use client";
 
 import ActivityCard from "@/components/amenities/ActivityCard";
+import { useMobile } from "@/hooks/useMobile";
 import {
   ACTIVITY_CARDS_DATA,
   REVIEW_CARDS_DATA,
 } from "@/lib/constants/offers-testimonials-data";
-import { useMobile } from "@/hooks/useMobile";
 import React, { useState } from "react";
 import ReviewBadge from "./RatingBage";
 import ReviewCard from "./ratingCard";
@@ -48,28 +48,17 @@ const DesktopTestimonialSection = ({
         </div>
 
         {/* Activity Cards — 3 per row, last row centered */}
-        <div className="flex flex-wrap justify-center gap-6">
+        <div className="flex flex-wrap justify-center items-stretch gap-6">
           {ACTIVITY_CARDS_DATA.map((card, index) => (
             <div
               key={card.id}
               onMouseEnter={() => setHoveredId(index)}
               onMouseLeave={() => setHoveredId(null)}
-              className="relative group flex flex-col rounded-2xl overflow-visible w-[calc(33.333%-16px)]"
+              className={`relative group aoap-glow-card flex flex-col rounded-2xl w-[calc(33.333%-16px)] h-full ${
+                hoveredId === index ? "is-active" : ""
+              }`}
             >
-              <div
-                className={`absolute left-1/2 top-[58%] w-[120%] h-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ease-out pointer-events-none ${
-                  hoveredId === index
-                    ? "opacity-60 scale-100"
-                    : "opacity-0 scale-95"
-                }`}
-                style={{
-                  backgroundColor: "var(--brand-orange-200)",
-                  boxShadow: "0px 4px 120px 0px var(--brand-orange-200)",
-                  filter: "blur(24px)",
-                  zIndex: 5,
-                }}
-              />
-              <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
+              <div className="aoap-glow-content h-full">
                 <ActivityCard
                   image={card.image}
                   title={card.title}
@@ -146,7 +135,7 @@ const MobileTestimonialSection = ({
         </div>
 
         {/* Activity Cards — 2 per row, last card centered if odd */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 auto-rows-fr gap-4">
           {ACTIVITY_CARDS_DATA.map((card, index) => {
             const isLastAlone =
               index === ACTIVITY_CARDS_DATA.length - 1 &&
@@ -156,24 +145,13 @@ const MobileTestimonialSection = ({
                 key={card.id}
                 onMouseEnter={() => setHoveredId(index)}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`relative group flex flex-col rounded-2xl overflow-visible ${
-                  isLastAlone ? "col-span-2 w-[85%] mx-auto" : ""
-                }`}
+                className={`relative group aoap-glow-card flex flex-col rounded-2xl ${
+                  isLastAlone ? "col-span-2 w-[85%] mx-auto h-auto" : "h-full"
+                } ${hoveredId === index ? "is-active" : ""}`}
               >
                 <div
-                  className={`absolute left-1/2 top-[58%] w-[120%] h-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ease-out pointer-events-none ${
-                    hoveredId === index
-                      ? "opacity-60 scale-100"
-                      : "opacity-0 scale-95"
-                  }`}
-                  style={{
-                    backgroundColor: "var(--brand-orange-200)",
-                    boxShadow: "0px 4px 120px 0px var(--brand-orange-200)",
-                    filter: "blur(24px)",
-                    zIndex: 5,
-                  }}
-                />
-                <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
+                  className={`aoap-glow-content ${isLastAlone ? "" : "h-full"}`}
+                >
                   <ActivityCard
                     image={card.image}
                     title={card.title}

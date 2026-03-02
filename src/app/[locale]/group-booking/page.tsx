@@ -174,24 +174,15 @@ const GroupBooking = () => {
                 key={index}
                 onMouseEnter={() => setHoveredId(index)}
                 onMouseLeave={() => setHoveredId(null)}
-                className="relative group w-full max-w-[420px] overflow-visible"
+                onTouchStart={() => setHoveredId(index)}
+                onTouchEnd={() => setHoveredId(null)}
+                onTouchCancel={() => setHoveredId(null)}
+                className={`relative group aoap-glow-card aoap-glow-card--light w-full max-w-[420px] ${
+                  hoveredId === index ? "is-active" : ""
+                }`}
               >
                 <div
-                  className={`absolute left-1/2 top-[58%] w-[120%] h-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ease-out pointer-events-none ${
-                    hoveredId === index
-                      ? "opacity-60 scale-100"
-                      : "opacity-0 scale-95"
-                  }`}
-                  style={{
-                    backgroundColor: "var(--brand-orange-200)",
-                    boxShadow: "0px 4px 120px 0px var(--brand-orange-200)",
-                    filter: "blur(24px)",
-                    zIndex: 5,
-                  }}
-                />
-
-                <div
-                  className={`relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] ${styles.groupBookingActivityCard}`}
+                  className={`aoap-glow-content ${styles.groupBookingActivityCard}`}
                 >
                   <ActivityCard
                     image={item.imageUrl}
