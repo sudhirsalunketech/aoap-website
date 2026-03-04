@@ -32,30 +32,30 @@ const accommodations: AccommodationType[] = [
     guests: "Up to 6 guests",
     description:
       "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",
-    image: "/images/stays/family-cabin-1.jpg",
+    image: "/images/webp-images/family-cabin-webp/family-cabin-1.jpeg",
     images: [
       {
-        src: "/images/stays/family-cabin-1.jpg",
+        src: "/images/webp-images/family-cabin-webp/family-cabin-1.jpeg",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-2.jpg",
+        src: "/images/webp-images/family-cabin-webp/family-cabin-2.jpeg",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-3.jpg",
+        src: "/images/webp-images/family-cabin-webp/family-cabin-3.jpeg",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-4.jpg",
+        src: "/images/webp-images/family-cabin-webp/family-cabin-4.jpeg",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-5.jpg",
+        src: "/images/webp-images/family-cabin-webp/family-cabin-bathroom.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
@@ -112,7 +112,7 @@ const accommodations: AccommodationType[] = [
         alt: "Blue Duplex D Cabins Entrance",
       },
       {
-        src: "/images/cabin-images/cabin-image-2.png",
+        src: "/images/webp-images/luxury-bedroom.jpeg",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
@@ -158,7 +158,7 @@ const accommodations: AccommodationType[] = [
         alt: "Trackside cabin interior",
       },
       {
-        src: "/images/stays/trackside-cabin-4.jpg",
+        src: "/images/webp-images/pond-cabin-webp/trackside-cabin-4.jpg",
         type: "image",
         alt: "Trackside cabin bedroom",
       },
@@ -265,22 +265,22 @@ const accommodations: AccommodationType[] = [
         alt: "Lakehouse cabin exterior",
       },
       {
-        src: "/images/stays/lake-cabin-image.png",
+        src: "/images/webp-images/pond-cabin-webp/pond-cabin-room.png",
         type: "image",
         alt: "Lakehouse cabin interior",
       },
       {
-        src: "/images/stays/lakehouse-cabin-1.jpg",
+        src: "/images/webp-images/pond-cabin-webp/pond-cabin.png",
         type: "image",
         alt: "Lakehouse cabin interior",
       },
       {
-        src: "/images/stays/lakehouse-cabin-2.png",
+        src: "/images/webp-images/pond-cabin-webp/pond-cabin-door.png",
         type: "image",
         alt: "Lakehouse cabin living area",
       },
       {
-        src: "/images/stays/lakehouse-cabin-3.jpg",
+        src: "/images/webp-images/pond-cabin-webp/pond-cabin-porch.jpeg",
         type: "image",
         alt: "Lakehouse cabin bedroom",
       },
@@ -690,12 +690,6 @@ export default function DiscoverWaysToStay() {
                       ))}
                     </div>
 
-                    {/* <div
-                      className={`${styles.includesBadge} px-2 w-fit text-center mx-auto mt-4`}
-                    >
-                      INCLUDES: 20+ Amenities
-                    </div> */}
-
                     <div className="text-center justify-center flex pt-1">
                       <ReadMoreLink
                         href={acc.href}
@@ -868,14 +862,6 @@ export default function DiscoverWaysToStay() {
                 </div>
               ))}
             </div>
-
-            {/* <div
-              className={`rounded-md px-2 w-fit text-center mx-auto mt-2 ${styles.includesBadge}`}
-            >
-              <span className="text-[10px] font-semibold text-black">
-                INCLUDES: 10+ Amenities
-              </span>
-            </div> */}
 
             <div className="text-center mx-auto">
               <ReadMoreLink

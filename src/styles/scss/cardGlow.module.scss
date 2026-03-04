@@ -1,0 +1,58 @@
+.glowCard {
+  position: relative;
+  overflow: visible;
+  --aoap-glow-color: var(--brand-orange-200);
+  --aoap-glow-top: 58%;
+  --aoap-glow-width: 120%;
+  --aoap-glow-height: 80%;
+  --aoap-glow-blur: 24px;
+  --aoap-glow-shadow: 0 4px 120px 0 var(--aoap-glow-color);
+  --aoap-glow-active-opacity: 0.6;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: var(--aoap-glow-top);
+    width: var(--aoap-glow-width);
+    height: var(--aoap-glow-height);
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0;
+    border-radius: 9999px;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.3s ease-out;
+    background-color: var(--aoap-glow-color);
+    box-shadow: var(--aoap-glow-shadow);
+    filter: blur(var(--aoap-glow-blur));
+    z-index: 5;
+  }
+
+  &:hover::before,
+  &:active::before,
+  &.glowCardActive::before {
+    opacity: var(--aoap-glow-active-opacity);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  &:hover .glowContent,
+  &:active .glowContent,
+  &.glowCardActive .glowContent {
+    transform: translateY(-0.5rem) scale(1.03);
+  }
+}
+
+.glowCardActive {
+  --aoap-glow-active: 1;
+}
+
+.glowCardLight {
+  --aoap-glow-color: #fefff6;
+}
+
+.glowContent {
+  position: relative;
+  z-index: 10;
+  transition: transform 0.3s ease-out;
+}

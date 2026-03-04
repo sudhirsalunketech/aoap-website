@@ -3,90 +3,14 @@ import { Suspense, useState } from "react";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Image from "next/image";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
-import Link from "next/link";
-const BLOGS = [
-  {
-    category: "Family Trips",
-    date: "Nov 3, 2023",
-    author: "Marcus Wiesner",
-    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
-    description:
-      "Discover why outdoor adventure could deliver better mental health results than traditional vacations. They combine nature, movement, and bonding.",
-    image: "/images/blog-page-images/blog-box-image.png",
-  },
-  {
-    category: "Family Trips",
-    date: "Nov 7, 2023",
-    author: "Marcus Wiesner",
-    title:
-      "Best All-Inclusive Family Vacations for Outdoor Adventure: A Stress-Free Guide",
-    description:
-      "A guide to getting the best all-inclusive family vacation with outdoor adventure. From resorts to mountain parks, it's all here.",
-    image: "/images/blog-page-images/family-trip.png",
-  },
-  {
-    category: "Family Trips",
-    date: "Nov 13, 2023",
-    author: "Marcus Wiesner",
-    title:
-      "What All-Inclusive Resort Experience Really Means on an Adventure Park",
-    description:
-      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
-    image: "/images/blog-page-images/park-view.png",
-  },
-  {
-    category: "Family Trips",
-    date: "Nov 3, 2023",
-    author: "Marcus Wiesner",
-    title:
-      "One of the Largest Outdoor Adventure Parks in the Nation Now Has a New Name – MidAmerica Outdoors",
-    description:
-      "MidAmerica Adventure Park (AOAP) Outdoor Adventure Destination: a family outdoor adventure resort for people of all ages.",
-    image: "/images/blog-page-images/swimming-pool-blog.png",
-  },
-  {
-    category: "Family Trips",
-    date: "Nov 3, 2023",
-    author: "Marcus Wiesner",
-    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
-    description:
-      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
-    image: "/images/blog-page-images/blog-box-image.png",
-  },
-  {
-    category: "Family Trips",
-    date: "Nov 3, 2023",
-    author: "Marcus Wiesner",
-    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
-    description:
-      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
-    image: "/images/blog-page-images/blog-box-image.png",
-  },
-  {
-    category: "Family Trips",
-    date: "Nov 3, 2023",
-    author: "Marcus Wiesner",
-    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
-    description:
-      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
-    image: "/images/blog-page-images/blog-box-image.png",
-  },
-  {
-    category: "Family Trips",
-    date: "Nov 3, 2023",
-    author: "Marcus Wiesner",
-    title: "Why Outdoor Adventures for Families Could Work Better Than Therapy",
-    description:
-      "Discover why luxury family all-inclusive resorts focused on outdoor adventure could deliver better mental health results than traditional vacations.",
-    image: "/images/blog-page-images/blog-box-image.png",
-  },
-];
+import ReadMoreLink from "@/components/news-listing/ReadMoreLink";
+import { BLOGS } from "../../../lib/constants/blogsData";
 export default function BlogListingPage() {
   const [open, setOpen] = useState(false);
   const [sort, setSort] = useState("Newest First");
 
   return (
-    <Suspense>
+    <section>
       <main className="relative w-full min-h-screen bg-white overflow-hidden">
         <HeroHeaderV2
           bgImage="/images/blog-page-images/blog-hero-bg.png"
@@ -95,17 +19,17 @@ export default function BlogListingPage() {
           description="Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet."
         />
 
-        <section className="py-12 md:py-20 lg:py-32 px-4 md:px-6">
-          <div className="mx-auto max-w-[1080px]">
-            <div className="mb-8 md:mb-12 lg:mb-16 flex flex-col gap-4 md:gap-6 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-[20px] sm:text-[24px] md:text-[28px] lg:text-[32px] font-bold leading-tight">
+        <section className="mx-auto max-w-[1100px] px-5 md:mx-auto">
+          <div className="">
+            <div className="mb-8 flex flex-col gap-4 md:gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="text-3xl text-[var(--brand-black)]">
                 Insights for Every Adventurer
               </h2>
               <div className="relative w-full sm:w-[220px]">
                 <button
                   onClick={() => setOpen(!open)}
                   className="w-full flex items-center justify-between border border-[#E5E5E5]
-               rounded-md px-4 md:px-5 py-2.5 text-[12px] md:text-[13px] bg-white"
+               rounded-md px-4 md:px-5 py-2.5 text-sm bg-white"
                 >
                   <span className="text-[#111]">
                     <span className="font-normal opacity-70">Sort By:</span>{" "}
@@ -138,8 +62,8 @@ export default function BlogListingPage() {
                           setSort(item);
                           setOpen(false);
                         }}
-                        className={`w-full text-left px-4 md:px-5 py-2.5 text-[12px] md:text-[13px] hover:bg-[#F5F5F5]
-${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
+                        className={`w-full text-left px-4 md:px-5 py-2.5 text-sm hover:bg-[var(--very-light-gray)]
+                        ${sort === item ? "font-semibold text-[var(--brand-black)]" : "font-medium text-[var(--medium-gray)]"}`}
                       >
                         {item}
                       </button>
@@ -150,12 +74,12 @@ ${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
             </div>
 
             {/* Blog Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-x-8 lg:gap-y-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-x-6 lg:gap-y-16">
               {BLOGS.map((blog, index) => (
                 <div
                   key={index}
-                  className="bg-white rounded-xl md:rounded-2xl overflow-hidden hover:shadow-md transition-all duration-300 
-                flex flex-col h-full"
+                  className="bg-white rounded-xl md:rounded-2xl p-2 overflow-hidden hover:shadow-md transition-all duration-300 
+                  flex flex-col h-full"
                 >
                   {/* IMAGE */}
                   <Image
@@ -163,71 +87,40 @@ ${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
                     alt="blog"
                     width={400}
                     height={260}
-                    className="w-full h-[180px] md:h-[200px] lg:h-[200px] object-cover rounded-t-xl md:rounded-t-2xl"
+                    className="w-full h-[180px] md:h-[200px] object-cover rounded-lg"
                   />
 
-                  <div className="px-3 py-4 md:px-4 md:py-5 flex flex-col flex-1">
+                  <div className="py-2 flex flex-col gap-2 flex-1">
                     {/* CATEGORY */}
-                    <span className="inline-block bg-[#FFF1E1] text-[#F5A623] text-[11px] md:text-[12px] font-semibold px-2.5 md:px-3 py-[2px] md:py-[3px] rounded-full w-fit">
+                    <span className="inline-block bg-[var(--light-orange-100)] text-xs text-[var(--brand-orange-200)] font-semibold px-3 py-1 rounded-full w-fit">
                       {blog.category}
                     </span>
 
                     {/* DATE + AUTHOR */}
-                    <p className="mt-2 text-[#8A8A8A] text-[10px] md:text-[11px] tracking-wide uppercase leading-tight">
+                    <p className="text-[var(--color-text)] text-xs tracking-wide uppercase leading-tight">
                       {blog.date} | MARCUS WIESNER
                     </p>
 
                     {/* TITLE */}
-                    <h3
-                      className="text-[14px] md:text-[15px] font-semibold leading-[20px] md:leading-[22px] mt-2 text-[#222]
-               line-clamp-2"
+                    <h2
+                      className="text-sm !font-bold line-clamp-2 font-poppins"
+                      style={{
+                        fontFamily:
+                          "var(--font-poppins), system-ui, sans-serif",
+                      }}
                     >
                       {blog.title}
-                    </h3>
+                    </h2>
 
-                    <p
-                      className="text-[12px] md:text-[13px] text-[#5A5A5A] leading-[20px] md:leading-[22px] mt-2
-              line-clamp-3"
-                    >
-                      {blog.description}
-                    </p>
+                    <p className="text-xs line-clamp-3">{blog.description}</p>
 
-                    <Link href="/blog-details" className="inline-block">
-                      <button className="group flex items-center gap-2">
-                        <span className="text-[#E48109] text-[12px] font-semibold uppercase underline">
-                          Read More
-                        </span>
-
-                        <span className="relative w-[18px] h-[18px] overflow-hidden flex items-center justify-center">
-                          {/* Arrow going forward */}
-                          <Image
-                            src="/images/svg/arrow-forward.png"
-                            alt=""
-                            width={14}
-                            height={14}
-                            className="
-          transition-all duration-300 ease-out
-          group-hover:translate-x-4
-          group-hover:opacity-0
-        "
-                          />
-
-                          {/* Arrow coming back */}
-                          <Image
-                            src="/images/invest-with-us-images/arrow-for-btn.png"
-                            alt="arrow-btn"
-                            width={14}
-                            height={14}
-                            className="
-          absolute opacity-0 -translate-x-3
-          transition-all duration-300 ease-out
-          group-hover:opacity-100
-          group-hover:translate-x-0
-        "
-                          />
-                        </span>
-                      </button>
-                    </Link>
+                    <ReadMoreLink
+                      href={`/blogs/blog-details`}
+                      label="Read More"
+                      labelClassName="group-hover:underline text-[var(--brand-orange-200)] font-semibold"
+                      arrowWrapperClassName="group-hover:bg-transparent !w-4 !h-4"
+                      arrowClassName="scale-75"
+                    />
                   </div>
                 </div>
               ))}
@@ -237,6 +130,6 @@ ${sort === item ? "font-semibold text-[#111]" : "font-medium text-[#444]"}`}
 
         <ScenicFooterBlock />
       </main>
-    </Suspense>
+    </section>
   );
 }

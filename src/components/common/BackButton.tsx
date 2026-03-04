@@ -8,7 +8,7 @@ const BackButton = () => {
     <div>
       <button
         onClick={() => router.back()}
-        className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm md:hidden"
+        className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm"
       >
         <Image
           src="/icons/back-arrow.svg"

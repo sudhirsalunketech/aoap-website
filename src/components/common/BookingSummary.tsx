@@ -19,6 +19,7 @@ import { format, parseISO } from "date-fns";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import BookNowPopup from "./BookNowPopup";
 import PriceBreakdownPopover from "./PriceBreakdownPopover";
 import Checkbox from "./form-fields/Checkbox";
@@ -53,6 +54,7 @@ export default function BookingSummary({
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const cartItems = useAppSelector(selectCartItems);
   const totalPrice = useAppSelector(selectCartTotalPrice);
   const loading = useAppSelector(selectCartLoading);
@@ -72,6 +74,13 @@ export default function BookingSummary({
 
   const [skipRemainingGuests, setSkipRemainingGuests] = useState(false);
   const prevRemainingGuestsRef = useRef(0);
+  const currentQueryString = searchParams.toString();
+  const checkoutHref = currentQueryString
+    ? `/checkout-page?${currentQueryString}`
+    : "/checkout-page";
+  const listingsHref = currentQueryString
+    ? `/listings?${currentQueryString}`
+    : "/listings";
 
   // Mobile expanded state
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
@@ -118,12 +127,11 @@ export default function BookingSummary({
   };
 
   const handleProceedToPayment = () => {
-    router.push(`/checkout-page`);
-    // if (onProceedToPayment) {
-    //   onProceedToPayment();
-    // } else {
-
-    // }
+    if (onProceedToPayment) {
+      onProceedToPayment();
+      return;
+    }
+    router.push(checkoutHref);
   };
 
   // Format dates for display
@@ -159,7 +167,7 @@ export default function BookingSummary({
           <p>Loading...</p>
         </div>
       ) : cartItems.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-8">
+        <div className="flex flex-col items-center justify-center">
           <Image
             src="/images/svg/empty-cart.svg"
             alt="No Content"
@@ -600,7 +608,7 @@ export default function BookingSummary({
               </p>
               {!showActions && (
                 <Link
-                  href="/listings"
+                  href={listingsHref}
                   className="flex items-center gap-1 text-sm font-medium hover:opacity-80 text-[#c8622a]"
                 >
                   <span className="material-symbols-outlined text-[16px]">
@@ -702,12 +710,12 @@ export default function BookingSummary({
 
   // Desktop view: standard card
   return (
-    <div className="booking-summary-card">
+    <div className="booking-summary-card py-3">
       <div className={!showActions ? "flex items-center justify-around" : ""}>
         <p className="booking-summary-card__title">{t("bookingSummary")}</p>
         {!showActions && (
           <Link
-            href="/listings"
+            href={listingsHref}
             className={`booking-summary-card__title flex items-center gap-1 ${styles.editLink}`}
           >
             <span

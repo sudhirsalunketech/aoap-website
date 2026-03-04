@@ -18,8 +18,12 @@ export default function MapInfoCard({
   onClose,
 }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMouseDragging, setIsMouseDragging] = useState(false);
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
+  const mouseStartX = useRef(0);
+  const mouseEndX = useRef(0);
+  const hasMouseMoved = useRef(false);
 
   const validImages = images.filter(
     (img): img is string => typeof img === "string" && img.startsWith("/")
@@ -28,6 +32,14 @@ export default function MapInfoCard({
   useEffect(() => {
     setActiveIndex(0);
   }, [images]);
+
+  const goToNext = () => {
+    setActiveIndex((prev) => (prev === validImages.length - 1 ? 0 : prev + 1));
+  };
+
+  const goToPrev = () => {
+    setActiveIndex((prev) => (prev === 0 ? validImages.length - 1 : prev - 1));
+  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -38,6 +50,7 @@ export default function MapInfoCard({
   };
 
   const handleTouchEnd = () => {
+    if (validImages.length <= 1) return;
     const diff = touchStartX.current - touchEndX.current;
     const threshold = 30;
 
@@ -45,14 +58,10 @@ export default function MapInfoCard({
 
     if (diff > 0) {
       // Swiped left → next image
-      setActiveIndex((prev) =>
-        prev === validImages.length - 1 ? 0 : prev + 1
-      );
+      goToNext();
     } else {
       // Swiped right → previous image
-      setActiveIndex((prev) =>
-        prev === 0 ? validImages.length - 1 : prev - 1
-      );
+      goToPrev();
     }
   };
 
@@ -70,15 +79,72 @@ export default function MapInfoCard({
       wheelTimer.current = null;
     }, 300);
 
-    if (e.deltaX > 0) {
-      setActiveIndex((prev) =>
-        prev === validImages.length - 1 ? 0 : prev + 1
-      );
-    } else {
-      setActiveIndex((prev) =>
-        prev === 0 ? validImages.length - 1 : prev - 1
-      );
+    if (e.deltaX > 0) goToNext();
+    else goToPrev();
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (validImages.length <= 1) return;
+    if (e.button !== 0) return;
+    setIsMouseDragging(true);
+    hasMouseMoved.current = false;
+    mouseStartX.current = e.clientX;
+    mouseEndX.current = e.clientX;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isMouseDragging) return;
+    mouseEndX.current = e.clientX;
+    if (Math.abs(mouseStartX.current - mouseEndX.current) > 4) {
+      hasMouseMoved.current = true;
     }
+  };
+
+  const handleMouseDragEnd = () => {
+    if (!isMouseDragging) return;
+
+    const diff = mouseStartX.current - mouseEndX.current;
+    const threshold = 30;
+    setIsMouseDragging(false);
+
+    if (Math.abs(diff) < threshold) return;
+    if (diff > 0) goToNext();
+    else goToPrev();
+  };
+
+  useEffect(() => {
+    if (!isMouseDragging) return;
+
+    const handleWindowMouseUp = () => {
+      const diff = mouseStartX.current - mouseEndX.current;
+      const threshold = 30;
+      setIsMouseDragging(false);
+
+      if (Math.abs(diff) < threshold) return;
+      if (diff > 0) goToNext();
+      else goToPrev();
+    };
+
+    window.addEventListener("mouseup", handleWindowMouseUp);
+    return () => window.removeEventListener("mouseup", handleWindowMouseUp);
+  }, [isMouseDragging, validImages.length]);
+
+  const handleImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (validImages.length <= 1) return;
+    if (hasMouseMoved.current) {
+      hasMouseMoved.current = false;
+      return;
+    }
+
+    const target = e.target as HTMLElement;
+    if (target.closest("button")) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const isLeftHalf = clickX < rect.width / 2;
+
+    if (isLeftHalf) goToPrev();
+    else goToNext();
   };
 
   return (
@@ -112,11 +178,22 @@ export default function MapInfoCard({
         </div>
 
         <div
-          className="relative w-full h-[100px] sm:h-[140px] overflow-hidden rounded-[8px] touch-pan-y"
+          className={`relative w-full h-[100px] sm:h-[140px] overflow-hidden rounded-[8px] touch-pan-y select-none ${
+            validImages.length > 1
+              ? isMouseDragging
+                ? "cursor-grabbing"
+                : "cursor-grab"
+              : ""
+          }`}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           onWheel={handleWheel}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseDragEnd}
+          onMouseLeave={handleMouseDragEnd}
+          onClick={handleImageClick}
         >
           <Image
             src={validImages[activeIndex] ?? "/images/placeholder.jpg"}
@@ -124,30 +201,37 @@ export default function MapInfoCard({
             fill
             className="object-cover transition-opacity duration-300"
             priority
+            draggable={false}
           />
 
           {validImages.length > 1 && (
             <>
               <button
-                onClick={() =>
-                  setActiveIndex((prev) =>
-                    prev === 0 ? validImages.length - 1 : prev - 1
-                  )
-                }
-                className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/50 text-white w-7 h-7 rounded-full flex items-center justify-center"
+                onClick={goToPrev}
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 shadow-lg w-8 h-8 rounded-full flex items-center justify-center z-10 hover:bg-white transition-colors"
               >
-                ‹
+                <Image
+                  src="/icons/back-arrow.svg"
+                  alt="Previous image"
+                  width={14}
+                  height={14}
+                  style={{
+                    filter:
+                      "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
+                  }}
+                />
               </button>
 
               <button
-                onClick={() =>
-                  setActiveIndex((prev) =>
-                    prev === validImages.length - 1 ? 0 : prev + 1
-                  )
-                }
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/50 text-white w-7 h-7 rounded-full flex items-center justify-center"
+                onClick={goToNext}
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 shadow-lg w-8 h-8 rounded-full flex items-center justify-center z-10 hover:bg-white transition-colors"
               >
-                ›
+                <Image
+                  src="/icons/arrow-forward.svg"
+                  alt="Next image"
+                  width={14}
+                  height={14}
+                />
               </button>
             </>
           )}
