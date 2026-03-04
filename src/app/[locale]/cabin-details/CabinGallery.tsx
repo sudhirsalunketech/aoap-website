@@ -28,6 +28,24 @@ const CabinGallery = ({
     setOpenModal(true);
   };
 
+  const handleShare = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    const shareUrl = window.location.href;
+    const shareData = {
+      title: cabinDetailsData.title,
+      text: `Check out ${cabinDetailsData.title} at AOAP!`,
+      url: shareUrl,
+    };
+
+    if (navigator.share) {
+      navigator.share(shareData).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        alert("Link copied to clipboard!");
+      });
+    }
+  };
+
   const allImages = [
     cabinDetailsData.images.main,
     ...cabinDetailsData.images.gallery,
@@ -60,7 +78,10 @@ const CabinGallery = ({
             <Image src={heartIcon} alt="save" width={14} height={14} />
             <span className={`${styles.TextLabel} !text-sm`}>save</span>
           </button>
-          <button className="flex items-center gap-1 text-sm cursor-pointer">
+          <button
+            className="flex items-center gap-1 text-sm cursor-pointer"
+            onClick={handleShare}
+          >
             <Image src={shareIcon} alt="share" width={14} height={14} />
             <span className={`${styles.TextLabel} !text-sm`}>share</span>
           </button>
@@ -100,7 +121,7 @@ const CabinGallery = ({
               </button>
               <div className="flex items-center gap-3">
                 <button
-                  onClick={(e) => e.stopPropagation()}
+                  onClick={handleShare}
                   className="w-8 h-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm"
                 >
                   <Image

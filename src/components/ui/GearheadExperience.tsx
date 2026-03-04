@@ -43,12 +43,15 @@ const FEATURES: Feature[] = [
   {
     title: "Chef-Curated Dining",
     desc: "Enjoy Continental Breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
-    imageUrl: "/images/adventure-food-images/continental-2.png",
+    imageUrl: "/images/webp-images/food-webp/nuggets.png",
+
     imageUrls: [
-      "/images/adventure-food-images/continental-2.png",
+      "/images/webp-images/food-webp/nuggets.png",
+
       "/images/adventure-food-images/sit-down-dinner-1.jpg",
       "/images/adventure-food-images/sit-down-dinner-2.jpg",
-      "/images/adventure-food-images/to-go-dinner-1.png",
+      "/images/adventure-food-images/continental-2.png",
+
       "/images/adventure-food-images/to-go-dinner-2.png",
       "/images/adventure-food-images/to-go-lunch-3.png",
     ],
@@ -87,11 +90,13 @@ const FEATURES: Feature[] = [
     imageUrl: "/images/gearhead-section-images/trails-7.JPG",
     imageUrls: [
       "/images/gearhead-section-images/trails-7.JPG",
-      "/images/gearhead-section-images/trails-2.JPG",
+      "images/webp-images/offroad-web-p/gearhead-straight-road.webp",
+
+      "images/webp-images/offroad-web-p/offroad-hill.webp",
+
       "/images/gearhead-section-images/trails-3.jpg",
       "/images/gearhead-section-images/trails-4.jpg",
       "/images/gearhead-section-images/trails-5.jpg",
-      "/images/gearhead-section-images/trails-6.jpg",
       "/images/gearhead-section-images/trails-1.JPG",
     ],
     icon: (
@@ -149,13 +154,13 @@ const FEATURES: Feature[] = [
     desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
     imageUrl: "/images/gearhead-section-images/toddle-1.jpg",
     imageUrls: [
-      "/images/gearhead-section-images/toddle-1.jpg",
-      "/images/gearhead-section-images/toddle-2.jpg",
-      "/images/gearhead-section-images/toddle-3.jpg",
-      "/images/gearhead-section-images/toddle-4.jpg",
-      "/images/gearhead-section-images/toddle-5.jpg",
-      "/images/gearhead-section-images/toddle-6.jpg",
-      "/images/gearhead-section-images/toddle-7.jpg",
+      "images/webp-images/gearhead-toddler/toddler-1.webp",
+      "images/webp-images/gearhead-toddler/toddler-2.webp",
+      "images/webp-images/gearhead-toddler/toddler-3.webp",
+      "images/webp-images/gearhead-toddler/toddler-4.webp",
+      "images/webp-images/gearhead-toddler/toddler-5.webp",
+      "images/webp-images/gearhead-toddler/toddler-6.webp",
+      "images/webp-images/gearhead-toddler/toddler-7.webp",
     ],
     icon: (
       <Image
@@ -169,8 +174,8 @@ const FEATURES: Feature[] = [
   {
     title: "Full-Service Concierge",
     desc: "Our dedicated team handles everything from itinerary reservations to seamless check-in and checkout. We make your stay effortless.",
-    imageUrl: "/images/call-to-action.png",
-    imageUrls: ["/images/call-to-action.png"],
+    imageUrl: "/images/cta-checkout.png",
+    imageUrls: ["/images/cta-checkout.png"],
     icon: (
       <Image
         src="/images/svg/employee-1.svg"
