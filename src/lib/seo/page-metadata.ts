@@ -1,3 +1,5 @@
+import { getSiteBaseUrl } from "./site-url";
+
 type SeoEntry = {
   title: string;
   description: string;
@@ -102,18 +104,10 @@ export function getSeoMetadata(pathname: string): SeoEntry {
   return SEO_BY_PATH[pathname] ?? HOME_SEO;
 }
 
-function getBaseUrl(): string {
-  const envBaseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  if (envBaseUrl) {
-    return envBaseUrl.replace(/\/$/, "");
-  }
-  return "https://aoapark.com";
-}
-
 export function getCanonicalUrl(pathname: string): string {
   const normalizedPath =
     pathname === "/" ? "/" : `/${pathname.replace(/^\/+/, "")}`;
-  return `${getBaseUrl()}${normalizedPath === "/" ? "" : normalizedPath}`;
+  return `${getSiteBaseUrl()}${normalizedPath === "/" ? "" : normalizedPath}`;
 }
 
 const AMENITY_SEO_BY_SLUG: Record<string, SeoEntry> = {
