@@ -7,6 +7,7 @@ import {
   AMENITY_CARDS,
   LOCK_IN_STEPS,
 } from "@/lib/constants/offers-highlights-data";
+import glowStyles from "@/styles/scss/cardGlow.module.scss";
 import Styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
 import React, { useState } from "react";
@@ -185,11 +186,11 @@ const DesktopOfferHighlights = ({
               onTouchStart={() => setHoveredId(index)}
               onTouchEnd={() => setHoveredId(null)}
               onTouchCancel={() => setHoveredId(null)}
-              className={`relative group aoap-glow-card aoap-glow-card--light w-[calc(33.333%-16px)] h-full ${
-                hoveredId === index ? "is-active" : ""
+              className={`relative group w-[calc(33.333%-16px)] h-full ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+                hoveredId === index ? glowStyles.glowCardActive : ""
               }`}
             >
-              <div className="aoap-glow-content h-full">
+              <div className={`${glowStyles.glowContent} h-full`}>
                 <OfferActivityCard
                   image={card.image}
                   title={card.title}
@@ -203,7 +204,9 @@ const DesktopOfferHighlights = ({
       </div>
 
       <div className="max-w-5xl mx-auto px-6 lg:px-8 mt-10">
-        <div className=" aoap-glow-card aoap-glow-card--light max-w-3xl">
+        <div
+          className={`${glowStyles.glowCard} ${glowStyles.glowCardLight} max-w-3xl`}
+        >
           {/* Fishing Image */}
           <div className="relative w-full max-w-3xl mx-auto h-[400px] rounded-2xl mb-50 z-10">
             <Image
@@ -375,12 +378,12 @@ const MobileOfferHighlights = ({
                   onTouchStart={() => setHoveredId(index)}
                   onTouchEnd={() => setHoveredId(null)}
                   onTouchCancel={() => setHoveredId(null)}
-                  className={`relative group aoap-glow-card aoap-glow-card--light ${
+                  className={`relative group ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
                     isLastAlone ? "col-span-2 w-[85%] mx-auto h-auto" : "h-full"
-                  } ${hoveredId === index ? "is-active" : ""}`}
+                  } ${hoveredId === index ? glowStyles.glowCardActive : ""}`}
                 >
                   <div
-                    className={`aoap-glow-content ${isLastAlone ? "" : "h-full"}`}
+                    className={`${glowStyles.glowContent} ${isLastAlone ? "" : "h-full"}`}
                   >
                     <OfferActivityCard
                       image={card.image}
@@ -412,11 +415,11 @@ const MobileOfferHighlights = ({
             onTouchStart={() => setIsFinalUpgradeHovered(true)}
             onTouchEnd={() => setIsFinalUpgradeHovered(false)}
             onTouchCancel={() => setIsFinalUpgradeHovered(false)}
-            className={`relative group aoap-glow-card aoap-glow-card--light  w-full max-w-3xl mx-auto h-[220px] rounded-2xl mb-50 ${
-              isFinalUpgradeHovered ? "is-active" : ""
+            className={`relative group w-full max-w-3xl mx-auto h-[220px] rounded-2xl mb-50 ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+              isFinalUpgradeHovered ? glowStyles.glowCardActive : ""
             }`}
           >
-            <div className="aoap-glow-content h-full">
+            <div className={`${glowStyles.glowContent} h-full`}>
               {/* <Image
                 src="/images/offers/fishing-image.png"
                 alt="Free Fishing Charter"

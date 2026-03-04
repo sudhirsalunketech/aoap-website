@@ -7,6 +7,7 @@ import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import grundeBorderStyle from "@/styles/scss/foodSection.module.scss";
+import glowStyles from "@/styles/scss/cardGlow.module.scss";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import {
@@ -177,12 +178,12 @@ const GroupBooking = () => {
                 onTouchStart={() => setHoveredId(index)}
                 onTouchEnd={() => setHoveredId(null)}
                 onTouchCancel={() => setHoveredId(null)}
-                className={`relative group aoap-glow-card aoap-glow-card--light w-full max-w-[420px] ${
-                  hoveredId === index ? "is-active" : ""
+                className={`relative group w-full max-w-[420px] ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+                  hoveredId === index ? glowStyles.glowCardActive : ""
                 }`}
               >
                 <div
-                  className={`aoap-glow-content ${styles.groupBookingActivityCard}`}
+                  className={`${glowStyles.glowContent} ${styles.groupBookingActivityCard}`}
                 >
                   <ActivityCard
                     image={item.imageUrl}

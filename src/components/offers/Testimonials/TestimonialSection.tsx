@@ -6,6 +6,7 @@ import {
   ACTIVITY_CARDS_DATA,
   REVIEW_CARDS_DATA,
 } from "@/lib/constants/offers-testimonials-data";
+import glowStyles from "@/styles/scss/cardGlow.module.scss";
 import React, { useState } from "react";
 import ReviewBadge from "./RatingBage";
 import ReviewCard from "./ratingCard";
@@ -54,11 +55,11 @@ const DesktopTestimonialSection = ({
               key={card.id}
               onMouseEnter={() => setHoveredId(index)}
               onMouseLeave={() => setHoveredId(null)}
-              className={`relative group aoap-glow-card flex flex-col rounded-2xl w-[calc(33.333%-16px)] h-full ${
-                hoveredId === index ? "is-active" : ""
+              className={`relative group flex flex-col rounded-2xl w-[calc(33.333%-16px)] h-full ${glowStyles.glowCard} ${
+                hoveredId === index ? glowStyles.glowCardActive : ""
               }`}
             >
-              <div className="aoap-glow-content h-full">
+              <div className={`${glowStyles.glowContent} h-full`}>
                 <ActivityCard
                   image={card.image}
                   title={card.title}
@@ -145,12 +146,12 @@ const MobileTestimonialSection = ({
                 key={card.id}
                 onMouseEnter={() => setHoveredId(index)}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`relative group aoap-glow-card flex flex-col rounded-2xl ${
+                className={`relative group flex flex-col rounded-2xl ${glowStyles.glowCard} ${
                   isLastAlone ? "col-span-2 w-[85%] mx-auto h-auto" : "h-full"
-                } ${hoveredId === index ? "is-active" : ""}`}
+                } ${hoveredId === index ? glowStyles.glowCardActive : ""}`}
               >
                 <div
-                  className={`aoap-glow-content ${isLastAlone ? "" : "h-full"}`}
+                  className={`${glowStyles.glowContent} ${isLastAlone ? "" : "h-full"}`}
                 >
                   <ActivityCard
                     image={card.image}
