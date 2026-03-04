@@ -494,10 +494,12 @@ function ListingsPageContent() {
                     units: listing.units,
                   }))}
                   onProceedToPayment={() => {
-                    const cartParams = new URLSearchParams();
-                    if (checkIn) cartParams.set("checkIn", checkIn);
-                    if (checkOut) cartParams.set("checkOut", checkOut);
-                    router.push(`/addons?${cartParams.toString()}`);
+                    const currentQueryString = searchParams.toString();
+                    router.push(
+                      currentQueryString
+                        ? `/checkout-page?${currentQueryString}`
+                        : "/checkout-page"
+                    );
                   }}
                 />
 
@@ -528,10 +530,12 @@ function ListingsPageContent() {
           }))}
           isMobile
           onProceedToPayment={() => {
-            const cartParams = new URLSearchParams();
-            if (checkIn) cartParams.set("checkIn", checkIn);
-            if (checkOut) cartParams.set("checkOut", checkOut);
-            router.push(`/addons?${cartParams.toString()}`);
+            const currentQueryString = searchParams.toString();
+            router.push(
+              currentQueryString
+                ? `/checkout-page?${currentQueryString}`
+                : "/checkout-page"
+            );
           }}
         />
       ) : (

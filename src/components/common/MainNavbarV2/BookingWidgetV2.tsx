@@ -141,7 +141,7 @@ export default function BookingWidgetV2({
   // Handle check availability button click
   const handleCheckAvailability = () => {
     if (adults + children + pets === 0) return;
-
+    console.log("enableBookingEngine", enableBookingEngine);
     if (enableBookingEngine) {
       // Internal navigation to listings page
       if (prefetchUrl) {
