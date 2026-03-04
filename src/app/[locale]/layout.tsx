@@ -19,8 +19,8 @@ export function generateStaticParams() {
 }
 
 function getBaseUrl() {
-  if (process.env.NEXT_PUBLIC_HOST_NAME) {
-    return process.env.NEXT_PUBLIC_HOST_NAME;
+  if (process.env.NEXT_PUBLIC_BASE_URL) {
+    return process.env.NEXT_PUBLIC_BASE_URL;
   }
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
