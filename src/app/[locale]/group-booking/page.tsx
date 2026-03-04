@@ -7,6 +7,7 @@ import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import grundeBorderStyle from "@/styles/scss/foodSection.module.scss";
+import glowStyles from "@/styles/scss/cardGlow.module.scss";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import {
@@ -36,7 +37,7 @@ const corporateFaqItems = [
     question: "How far in advance should we book?",
     answer: (
       <p>
-        We recommend booking <strong>2–4 months in advance</strong> for
+        We recommend booking <strong>2&ndash;4 months in advance</strong> for
         corporate groups to ensure preferred lodging, activity availability, and
         private meeting space. Larger groups or peak-season bookings may require
         additional lead time. However, we can occasionally accommodate shorter
@@ -87,6 +88,7 @@ const corporateFaqItems = [
 const GroupBooking = () => {
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
 
   // Prevent body scroll when sidebar is open
   useEffect(() => {
@@ -155,27 +157,41 @@ const GroupBooking = () => {
         className={`relative bg-[#2D4739] my-10 py-16 px-6 bg-[url('/images/svg/itineraries/lines.svg')]
           ${grundeBorderStyle.grungeContainer}`}
       >
-        <div className="flex flex-col max-w-7xl mx-auto">
+        <div className="flex flex-col max-w-[85%] mx-auto">
           <div className="flex flex-col gap-4 max-w-4xl mx-auto text-center text-white">
             <h2 className="font-['Syne'] font-medium text-2xl md:text-3xl">
               Why AOAP for Corporate Events?
             </h2>
-            <p className="text-sm md:text-base opacity-90 max-w-lg mx-auto">
-              Whether you’re hosting a leadership retreat, team-building day, or
-              client experience, AOAP makes planning effortless — with immersive
-              activities, elevated hospitality, and a setting that feels like a
-              true escape.{" "}
+            <p className="text-sm md:text-base opacity-90 max-w-2xl md:max-w-[59%] mx-auto">
+              Whether you&apos;re hosting a leadership retreat, team-building
+              day, or client experience, AOAP makes planning effortless — with
+              immersive activities, elevated hospitality, and a setting that
+              feels like a true escape.{" "}
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mt-16 justify-items-center">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_1fr] gap-12 mt-16 justify-items-center">
             {featureData.map((item: FeatureCard, index) => (
-              <div key={index} className="w-full max-w-[420px]">
-                <ActivityCard
-                  image={item.imageUrl}
-                  title={item.title}
-                  description={item.description}
-                  hideSubtitleAndCTA={true}
-                />
+              <div
+                key={index}
+                onMouseEnter={() => setHoveredId(index)}
+                onMouseLeave={() => setHoveredId(null)}
+                onTouchStart={() => setHoveredId(index)}
+                onTouchEnd={() => setHoveredId(null)}
+                onTouchCancel={() => setHoveredId(null)}
+                className={`relative group w-full max-w-[420px] ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+                  hoveredId === index ? glowStyles.glowCardActive : ""
+                }`}
+              >
+                <div
+                  className={`${glowStyles.glowContent} ${styles.groupBookingActivityCard}`}
+                >
+                  <ActivityCard
+                    image={item.imageUrl}
+                    title={item.title}
+                    description={item.description}
+                    hideSubtitleAndCTA={true}
+                  />
+                </div>
               </div>
             ))}
           </div>

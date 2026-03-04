@@ -7,9 +7,10 @@ import {
   AMENITY_CARDS,
   LOCK_IN_STEPS,
 } from "@/lib/constants/offers-highlights-data";
+import glowStyles from "@/styles/scss/cardGlow.module.scss";
 import Styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import OfferActivityCard from "./OfferActivityCard";
 
 const CAMPSPOT_URL =
@@ -137,7 +138,15 @@ const StepCard = ({
 /*  Desktop View                                                       */
 /* ================================================================== */
 
-const DesktopOfferHighlights = () => (
+type HoverStateProps = {
+  hoveredId: number | null;
+  setHoveredId: React.Dispatch<React.SetStateAction<number | null>>;
+};
+
+const DesktopOfferHighlights = ({
+  hoveredId,
+  setHoveredId,
+}: HoverStateProps) => (
   <>
     {/* ─── More Than a Room ─── */}
     <section
@@ -168,50 +177,59 @@ const DesktopOfferHighlights = () => (
         </div>
 
         {/* Amenity Cards — 3 per row, last row centered */}
-        <div className="flex flex-wrap justify-center gap-6">
-          {AMENITY_CARDS.map((card) => (
-            <div key={card.id} className="w-[calc(33.333%-16px)]">
-              <OfferActivityCard
-                image={card.image}
-                title={card.title}
-                description={card.description}
-                list={card.list}
-              />
+        <div className="flex flex-wrap justify-center items-stretch gap-6">
+          {AMENITY_CARDS.map((card, index) => (
+            <div
+              key={card.id}
+              onMouseEnter={() => setHoveredId(index)}
+              onMouseLeave={() => setHoveredId(null)}
+              onTouchStart={() => setHoveredId(index)}
+              onTouchEnd={() => setHoveredId(null)}
+              onTouchCancel={() => setHoveredId(null)}
+              className={`relative group w-[calc(33.333%-16px)] h-full ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+                hoveredId === index ? glowStyles.glowCardActive : ""
+              }`}
+            >
+              <div className={`${glowStyles.glowContent} h-full`}>
+                <OfferActivityCard
+                  image={card.image}
+                  title={card.title}
+                  description={card.description}
+                  list={card.list}
+                />
+              </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-8">
-          <p
-            className="text-xs font-bold uppercase tracking-widest"
-            style={{ color: COLORS.brandBlack }}
-          >
-            AND THE FINAL UPGRADE ($400 VALUE!)
-          </p>
-        </div>
-
-        {/* Fishing Image */}
-        <div className="relative w-full max-w-3xl mx-auto h-[400px] rounded-2xl mb-50">
-          <Image
-            src="/images/offers/fishing-image.png"
-            alt="Free Fishing Charter"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute -bottom-20 left-35 bg-white max-w-xl mx-auto rounded-xl p-6">
-            <h3 className="text-xl text-center">
-              AND THE FINAL UPGRADE ($1,000 VALUE)
-            </h3>
-            <h4 className={`text-xl text-center ${Styles.brandOrange200Text}`}>
-              The Free Fishing Charter
-            </h4>
-            <p className="text-sm text-center">
-              On top of everything above, you get a private, 4-hour High-Tech
-              Spoonbill Hunt. We provide the boat, the pro-guide, and the
-              Live-Scope technology for free.
-            </p>
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 mt-10">
+        <div
+          className={`${glowStyles.glowCard} ${glowStyles.glowCardLight} max-w-3xl`}
+        >
+          {/* Fishing Image */}
+          <div className="relative w-full max-w-3xl mx-auto h-[400px] rounded-2xl mb-50 z-10">
+            <Image
+              src="/images/offers/fishing-image.png"
+              alt="Free Fishing Charter"
+              fill
+              className="object-cover"
+            />
+            <div className="absolute -bottom-20 left-35 bg-white max-w-xl mx-auto rounded-xl p-6">
+              <h3 className="text-xl text-center">
+                AND THE FINAL UPGRADE ($1,000 VALUE)
+              </h3>
+              <h4
+                className={`text-xl text-center ${Styles.brandOrange200Text}`}
+              >
+                The Free Fishing Charter
+              </h4>
+              <p className="text-sm text-center">
+                On top of everything above, you get a private, 4-hour High-Tech
+                Spoonbill Hunt. We provide the boat, the pro-guide, and the
+                Live-Scope technology for free.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -310,182 +328,213 @@ const DesktopOfferHighlights = () => (
 /*  Mobile View                                                        */
 /* ================================================================== */
 
-const MobileOfferHighlights = () => (
-  <>
-    {/* ─── More Than a Room ─── */}
-    <section
-      className={`w-full py-10 ${Styles.grungeContainer}`}
-      style={{
-        backgroundColor: COLORS.dARKMOSSGREEN,
-        backgroundImage: `url('/images/svg/itineraries/lines.svg')`,
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-white">
-            More Than a Room.{" "}
-            <span style={{ color: COLORS.brandOrange }}>
-              A Million-Dollar Playground.
-            </span>
-          </h2>
-          <p className="mt-3 text-xs max-w-3xl mx-auto leading-relaxed text-white">
-            Most resorts charge you for every meal and every ride. At
-            America&apos;s Outdoor Adventure Park, your stay covers it all.
-            Whether you are in a cozy couple&apos;s cabin starting at $500 per
-            night or a family cabin for six starting at $800 per night, the
-            value you get back is massive.
-          </p>
-          <p className="mt-4 text-xl font-semibold text-white font-[syne]">
-            Here is everything waiting for you at AOAP:
-          </p>
-        </div>
+const MobileOfferHighlights = ({
+  hoveredId,
+  setHoveredId,
+}: HoverStateProps) => {
+  const [isFinalUpgradeHovered, setIsFinalUpgradeHovered] = useState(false);
 
-        {/* Amenity Cards — 2-column grid, last card centered */}
-        <div className="grid grid-cols-2 gap-4">
-          {AMENITY_CARDS.map((card, index) => {
-            const isLastAlone =
-              index === AMENITY_CARDS.length - 1 &&
-              AMENITY_CARDS.length % 2 !== 0;
-            return (
-              <div
-                key={card.id}
-                className={isLastAlone ? "col-span-2 w-[85%] mx-auto" : ""}
-              >
-                <OfferActivityCard
-                  image={card.image}
-                  title={card.title}
-                  description={card.description}
-                  list={card.list}
-                />
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="text-center mb-6">
-          <p
-            className="text-[10px] font-bold uppercase tracking-widest"
-            style={{ color: COLORS.brandBlack }}
-          >
-            AND THE FINAL UPGRADE ($400 VALUE!)
-          </p>
-        </div>
-
-        {/* Fishing Image */}
-        <div className="relative w-full max-w-3xl mx-auto h-[220px] rounded-2xl mb-50">
-          <Image
-            src="/images/offers/fishing-image.png"
-            alt="Free Fishing Charter"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute -bottom-45 mx-6 bg-white rounded-xl p-6">
-            <h3 className="text-xl text-center">
-              AND THE FINAL UPGRADE ($1,000 VALUE)
-            </h3>
-            <h4 className={`text-xl text-center ${Styles.brandOrange200Text}`}>
-              The Free Fishing Charter
-            </h4>
-            <p className="text-sm text-center">
-              On top of everything above, you get a private, 4-hour High-Tech
-              Spoonbill Hunt. We provide the boat, the pro-guide, and the
-              Live-Scope technology for free.
-            </p>
-          </div>
-        </div>
-
-        {/* Callout Box */}
-        <div
-          className="mt-8 w-full max-w-4xl mx-auto rounded-xl border px-4 py-4"
-          style={{
-            backgroundColor: COLORS.lightOrange100,
-            borderColor: COLORS.brandOrange,
-          }}
-        >
-          <div className="flex items-start gap-3">
-            <Image
-              src="/images/megaphone.gif"
-              alt="Megaphone"
-              width={40}
-              height={40}
-              className="w-7 h-7 shrink-0 mt-0.5"
-              unoptimized
-            />
-            <p
-              className="text-[11px] font-medium leading-relaxed"
-              style={{ color: COLORS.brandBlack }}
-            >
-              <span
-                className="font-bold"
-                style={{ color: COLORS.brandOrange200 }}
-              >
-                The Math is Simple:{" "}
-              </span>
-              For the price of a standard luxury hotel, you are getting
-              thousands of dollars in racing, riding, dining, and world-class
-              fishing. You aren&apos;t just booking a vacation—you are claiming
-              an experience you&apos;ll talk about for years.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* ─── Lock In Your Offer ─── */}
-    <section
-      className="max-w-5xl mt-20 p-0 rounded-3xl pl-3 pb-3 mx-4"
-      style={{ backgroundColor: COLORS.accent2 }}
-    >
-      <div>
-        <div
-          className="rounded-3xl border-[1px] px-6 py-10 shadow-lg"
-          style={{
-            backgroundColor: COLORS.white,
-            borderColor: COLORS.accent2,
-          }}
-        >
-          <div className="text-center mb-10">
-            <h2
-              className="text-2xl font-bold"
-              style={{ color: COLORS.brandBlack }}
-            >
-              3 Simple Steps to{" "}
+  return (
+    <>
+      {/* ─── More Than a Room ─── */}
+      <section
+        className={`w-full py-10 ${Styles.grungeContainer}`}
+        style={{
+          backgroundColor: COLORS.dARKMOSSGREEN,
+          backgroundImage: `url('/images/svg/itineraries/lines.svg')`,
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-white">
+              More Than a Room.{" "}
               <span style={{ color: COLORS.brandOrange }}>
-                Lock&nbsp;In Your Offer.
+                A Million-Dollar Playground.
               </span>
             </h2>
-            <p
-              className="mt-2 text-xs max-w-2xl mx-auto leading-relaxed"
-              style={{ color: COLORS.textMuted }}
-            >
-              We&apos;ve simplified the process so you can focus on the fight.
-              As long as you see this page, spots are still available!
+            <p className="mt-3 text-xs max-w-3xl mx-auto leading-relaxed text-white">
+              Most resorts charge you for every meal and every ride. At
+              America&apos;s Outdoor Adventure Park, your stay covers it all.
+              Whether you are in a cozy couple&apos;s cabin starting at $500 per
+              night or a family cabin for six starting at $800 per night, the
+              value you get back is massive.
+            </p>
+            <p className="mt-4 text-xl font-semibold text-white font-[syne]">
+              Here is everything waiting for you at AOAP:
             </p>
           </div>
 
-          {/* Steps — single column on mobile */}
-          <div className="grid grid-cols-1 gap-y-20">
-            {LOCK_IN_STEPS.map((card, index) => (
-              <StepCard key={index} card={card} isMobile={true} />
-            ))}
-          </div>
-
-          {/* CTA Button */}
-          <div className="flex justify-center mt-14">
-            <CTAButtonV2
-              text="Claim 1 Of The 30 Free Charters Now"
-              variant="orange"
-              className="!text-sm"
-              onClick={handleBookClick}
-            />
+          {/* Amenity Cards — 2-column grid, last card centered */}
+          <div className="grid grid-cols-2 auto-rows-fr gap-4">
+            {AMENITY_CARDS.map((card, index) => {
+              const isLastAlone =
+                index === AMENITY_CARDS.length - 1 &&
+                AMENITY_CARDS.length % 2 !== 0;
+              return (
+                <div
+                  key={card.id}
+                  onMouseEnter={() => setHoveredId(index)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  onTouchStart={() => setHoveredId(index)}
+                  onTouchEnd={() => setHoveredId(null)}
+                  onTouchCancel={() => setHoveredId(null)}
+                  className={`relative group ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+                    isLastAlone ? "col-span-2 w-[85%] mx-auto h-auto" : "h-full"
+                  } ${hoveredId === index ? glowStyles.glowCardActive : ""}`}
+                >
+                  <div
+                    className={`${glowStyles.glowContent} ${isLastAlone ? "" : "h-full"}`}
+                  >
+                    <OfferActivityCard
+                      image={card.image}
+                      title={card.title}
+                      description={card.description}
+                      list={card.list}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      </div>
-    </section>
-  </>
-);
+
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="text-center mb-6">
+            <p
+              className="text-[10px] font-bold uppercase tracking-widest"
+              style={{ color: COLORS.brandBlack }}
+            >
+              AND THE FINAL UPGRADE ($400 VALUE!)
+            </p>
+          </div>
+
+          {/* Fishing Image */}
+          <div
+            onMouseEnter={() => setIsFinalUpgradeHovered(true)}
+            onMouseLeave={() => setIsFinalUpgradeHovered(false)}
+            onTouchStart={() => setIsFinalUpgradeHovered(true)}
+            onTouchEnd={() => setIsFinalUpgradeHovered(false)}
+            onTouchCancel={() => setIsFinalUpgradeHovered(false)}
+            className={`relative group w-full max-w-3xl mx-auto h-[220px] rounded-2xl mb-50 ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+              isFinalUpgradeHovered ? glowStyles.glowCardActive : ""
+            }`}
+          >
+            <div className={`${glowStyles.glowContent} h-full`}>
+              {/* <Image
+                src="/images/offers/fishing-image.png"
+                alt="Free Fishing Charter"
+                fill
+                className="object-cover rounded-2xl"
+              /> */}
+              <div className="absolute -bottom-45 mx-6 bg-white rounded-xl p-6">
+                <h3 className="text-xl text-center">
+                  AND THE FINAL UPGRADE ($1,000 VALUE)
+                </h3>
+                <h4
+                  className={`text-xl text-center ${Styles.brandOrange200Text}`}
+                >
+                  The Free Fishing Charter
+                </h4>
+                <p className="text-sm text-center">
+                  On top of everything above, you get a private, 4-hour
+                  High-Tech Spoonbill Hunt. We provide the boat, the pro-guide,
+                  and the Live-Scope technology for free.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Callout Box */}
+          <div
+            className="mt-8 w-full max-w-4xl mx-auto rounded-xl border px-4 py-4"
+            style={{
+              backgroundColor: COLORS.lightOrange100,
+              borderColor: COLORS.brandOrange,
+            }}
+          >
+            <div className="flex items-start gap-3">
+              <Image
+                src="/images/megaphone.gif"
+                alt="Megaphone"
+                width={40}
+                height={40}
+                className="w-7 h-7 shrink-0 mt-0.5"
+                unoptimized
+              />
+              <p
+                className="text-[11px] font-medium leading-relaxed"
+                style={{ color: COLORS.brandBlack }}
+              >
+                <span
+                  className="font-bold"
+                  style={{ color: COLORS.brandOrange200 }}
+                >
+                  The Math is Simple:{" "}
+                </span>
+                For the price of a standard luxury hotel, you are getting
+                thousands of dollars in racing, riding, dining, and world-class
+                fishing. You aren&apos;t just booking a vacation—you are
+                claiming an experience you&apos;ll talk about for years.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Lock In Your Offer ─── */}
+      <section
+        className="max-w-5xl mt-20 p-0 rounded-3xl pl-3 pb-3 mx-4"
+        style={{ backgroundColor: COLORS.accent2 }}
+      >
+        <div>
+          <div
+            className="rounded-3xl border-[1px] px-6 py-10 shadow-lg"
+            style={{
+              backgroundColor: COLORS.white,
+              borderColor: COLORS.accent2,
+            }}
+          >
+            <div className="text-center mb-10">
+              <h2
+                className="text-2xl font-bold"
+                style={{ color: COLORS.brandBlack }}
+              >
+                3 Simple Steps to{" "}
+                <span style={{ color: COLORS.brandOrange }}>
+                  Lock&nbsp;In Your Offer.
+                </span>
+              </h2>
+              <p
+                className="mt-2 text-xs max-w-2xl mx-auto leading-relaxed"
+                style={{ color: COLORS.textMuted }}
+              >
+                We&apos;ve simplified the process so you can focus on the fight.
+                As long as you see this page, spots are still available!
+              </p>
+            </div>
+
+            {/* Steps — single column on mobile */}
+            <div className="grid grid-cols-1 gap-y-20">
+              {LOCK_IN_STEPS.map((card, index) => (
+                <StepCard key={index} card={card} isMobile={true} />
+              ))}
+            </div>
+
+            {/* CTA Button */}
+            <div className="flex justify-center mt-14">
+              <CTAButtonV2
+                text="Claim 1 Of The 30 Free Charters Now"
+                variant="orange"
+                className="!text-sm"
+                onClick={handleBookClick}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
 
 /* ================================================================== */
 /*  Main Component                                                     */
@@ -493,7 +542,12 @@ const MobileOfferHighlights = () => (
 
 const OfferHighlights = () => {
   const isMobile = useMobile();
-  return isMobile ? <MobileOfferHighlights /> : <DesktopOfferHighlights />;
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  return isMobile ? (
+    <MobileOfferHighlights hoveredId={hoveredId} setHoveredId={setHoveredId} />
+  ) : (
+    <DesktopOfferHighlights hoveredId={hoveredId} setHoveredId={setHoveredId} />
+  );
 };
 
 export default OfferHighlights;

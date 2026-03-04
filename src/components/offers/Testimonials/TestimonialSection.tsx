@@ -1,21 +1,30 @@
 "use client";
 
 import ActivityCard from "@/components/amenities/ActivityCard";
+import { useMobile } from "@/hooks/useMobile";
 import {
   ACTIVITY_CARDS_DATA,
   REVIEW_CARDS_DATA,
 } from "@/lib/constants/offers-testimonials-data";
-import { useMobile } from "@/hooks/useMobile";
-import React from "react";
+import glowStyles from "@/styles/scss/cardGlow.module.scss";
+import React, { useState } from "react";
 import ReviewBadge from "./RatingBage";
 import ReviewCard from "./ratingCard";
 import styles from "./TestimonialSection.module.scss";
+
+type HoverStateProps = {
+  hoveredId: number | null;
+  setHoveredId: React.Dispatch<React.SetStateAction<number | null>>;
+};
 
 /* ================================================================== */
 /*  Desktop View                                                       */
 /* ================================================================== */
 
-const DesktopTestimonialSection = () => (
+const DesktopTestimonialSection = ({
+  hoveredId,
+  setHoveredId,
+}: HoverStateProps) => (
   <>
     {/* ─── Activity Section ─── */}
     <section className={`${styles.grungeContainer} !mt-10 pb-30`}>
@@ -40,18 +49,24 @@ const DesktopTestimonialSection = () => (
         </div>
 
         {/* Activity Cards — 3 per row, last row centered */}
-        <div className="flex flex-wrap justify-center gap-6">
-          {ACTIVITY_CARDS_DATA.map((card) => (
+        <div className="flex flex-wrap justify-center items-stretch gap-6">
+          {ACTIVITY_CARDS_DATA.map((card, index) => (
             <div
               key={card.id}
-              className="flex flex-col rounded-2xl overflow-hidden w-[calc(33.333%-16px)]"
+              onMouseEnter={() => setHoveredId(index)}
+              onMouseLeave={() => setHoveredId(null)}
+              className={`relative group flex flex-col rounded-2xl w-[calc(33.333%-16px)] h-full ${glowStyles.glowCard} ${
+                hoveredId === index ? glowStyles.glowCardActive : ""
+              }`}
             >
-              <ActivityCard
-                image={card.image}
-                title={card.title}
-                description={card.description}
-                hideSubtitleAndCTA={true}
-              />
+              <div className={`${glowStyles.glowContent} h-full`}>
+                <ActivityCard
+                  image={card.image}
+                  title={card.title}
+                  description={card.description}
+                  hideSubtitleAndCTA={true}
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -93,7 +108,10 @@ const DesktopTestimonialSection = () => (
 /*  Mobile View                                                        */
 /* ================================================================== */
 
-const MobileTestimonialSection = () => (
+const MobileTestimonialSection = ({
+  hoveredId,
+  setHoveredId,
+}: HoverStateProps) => (
   <>
     {/* ─── Activity Section ─── */}
     <section className={`${styles.grungeContainer} !mt-10 pb-16`}>
@@ -118,7 +136,7 @@ const MobileTestimonialSection = () => (
         </div>
 
         {/* Activity Cards — 2 per row, last card centered if odd */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 auto-rows-fr gap-4">
           {ACTIVITY_CARDS_DATA.map((card, index) => {
             const isLastAlone =
               index === ACTIVITY_CARDS_DATA.length - 1 &&
@@ -126,16 +144,22 @@ const MobileTestimonialSection = () => (
             return (
               <div
                 key={card.id}
-                className={`flex flex-col rounded-2xl overflow-hidden ${
-                  isLastAlone ? "col-span-2 w-[85%] mx-auto" : ""
-                }`}
+                onMouseEnter={() => setHoveredId(index)}
+                onMouseLeave={() => setHoveredId(null)}
+                className={`relative group flex flex-col rounded-2xl ${glowStyles.glowCard} ${
+                  isLastAlone ? "col-span-2 w-[85%] mx-auto h-auto" : "h-full"
+                } ${hoveredId === index ? glowStyles.glowCardActive : ""}`}
               >
-                <ActivityCard
-                  image={card.image}
-                  title={card.title}
-                  description={card.description}
-                  hideSubtitleAndCTA={true}
-                />
+                <div
+                  className={`${glowStyles.glowContent} ${isLastAlone ? "" : "h-full"}`}
+                >
+                  <ActivityCard
+                    image={card.image}
+                    title={card.title}
+                    description={card.description}
+                    hideSubtitleAndCTA={true}
+                  />
+                </div>
               </div>
             );
           })}
@@ -183,10 +207,17 @@ const MobileTestimonialSection = () => (
 
 const TestimonialSection = () => {
   const isMobile = useMobile();
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
   return isMobile ? (
-    <MobileTestimonialSection />
+    <MobileTestimonialSection
+      hoveredId={hoveredId}
+      setHoveredId={setHoveredId}
+    />
   ) : (
-    <DesktopTestimonialSection />
+    <DesktopTestimonialSection
+      hoveredId={hoveredId}
+      setHoveredId={setHoveredId}
+    />
   );
 };
 
