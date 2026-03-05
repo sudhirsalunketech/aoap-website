@@ -8,7 +8,7 @@ type SeoEntry = {
 const HOME_SEO: SeoEntry = {
   title: "Ultimate All-Inclusive Outdoor Adventure Resort in Jay, OK",
   description:
-    "Have fun with outdoor adventure and an all inclusive resort experience. Plan your visit today for excitement, relaxation, and unforgettable moments!",
+    "All inclusive outdoor adventure resort included with unlimited food, beverages, SXS excursions and activities. VIP Service. Quick & Easy Booking.",
 };
 
 const SEO_BY_PATH: Record<string, SeoEntry> = {
@@ -16,32 +16,32 @@ const SEO_BY_PATH: Record<string, SeoEntry> = {
   "/about-us": {
     title: "Your Ultimate Outdoor Adventure Park in Oklahoma City",
     description:
-      "Explore our outdoor adventure park for all ages. Don't miss the top adventure park Oklahoma City has to offer. Reserve your spot today for thrills and fun.",
+      "Explore our outdoor adventure park for all ages. Don't miss the top adventure park near Oklahoma City. Enjoy best all-inclusive rates with SXS excursions.",
   },
   "/accommodations": {
     title: "Best All Inclusive Resort Accommodations at AOA Park",
     description:
-      "Spend your getaway in all inclusive resort accommodations at AOA Park. Comfortable cabins and resorts offer adventure and memories that last. Book now!",
+      "AOA Park near OKC is perfect for your all inclusive family vacation. Resort offering comfortable cabins, outdoor adventure, memories for a lifetime. Book now!",
   },
   "/amenities": {
     title: "Experience Best Resort Facilities and Amenities at AOA Park",
     description:
-      "Enjoy the thrill of an adventure park with cabins at AOA Park. Enjoy resort-style amenities like pools, dining, and more. Book your adventure today!",
+      "Embark on a seamless offroad adventure vacation with Food, Beverage, Excursion and Activities All Inclusive Offer. Resort with pools, dining, and more!",
   },
   "/lodge-restaurant-and-bar": {
     title: "Family-Friendly Lodge, Restaurant & Bar at AOA Park",
     description:
-      "Visit AOA Park's lodge restaurant and bar for delicious meals. Dine at a bar and restaurant with live music for an unforgettable night. Reserve your table now!",
+      "AOA Park's lodge restaurant and bar: delicious meals, live music, and unforgettable dining experiences. Reserve your table for an exceptional night.",
   },
   "/map": {
     title: "Explore Our Adventure Resort Map for Thrills & Amenities",
     description:
-      "Easily navigate our adventure resort with the detailed map. Find attractions, dining, and more to enhance your outdoor experience. Download the map now!",
+      "AOA Park adventure resort map: easily navigate attractions, dining, and amenities to enhance your outdoor experience. Download your guide now.",
   },
   "/privacy-policy": {
     title: "AOA Park Privacy Policy | Your Safety and Privacy First",
     description:
-      "Protecting visitor information is a priority at AOA Park. Review our privacy policy for transparency, security, and safe handling of personal data.",
+      "AOA Park is committed to protecting visitor information with transparent security practices and safe handling of personal data. Review our privacy policy to learn more!",
   },
   "/rules-and-policies": {
     title: "Read Our Rules & Policies | Visitor Guidelines Simplified",
@@ -71,17 +71,17 @@ const SEO_BY_PATH: Record<string, SeoEntry> = {
   "/contact-us": {
     title: "Reach Out to AOA Park - Your Adventure Starts Here",
     description:
-      "Need help or info about AOA Park? Contact us today - plan your visit, customize your adventure, ask questions, and get ready for endless fun and excitement!",
+      "Get in touch with AOA Park for all your inquiries about all-inclusive accommodations and SXS excursions in Jay, Oklahoma. Contact us today to learn more.",
   },
   "/faq": {
     title: "Frequently Asked Questions for AOA Park Guests and Visitors",
     description:
-      "Discover frequently asked questions on extended stay discounts, family adventure park tickets, special offers, membership benefits, day pass rules, and more.",
+      "Frequently asked questions: How to get to America's Outdoor Adventure Park, rates, excursions, family-friendly details, and more for your SXS getaway!",
   },
   "/faqs": {
     title: "Frequently Asked Questions for AOA Park Guests and Visitors",
     description:
-      "Discover frequently asked questions on extended stay discounts, family adventure park tickets, special offers, membership benefits, day pass rules, and more.",
+      "Frequently asked questions: How to get to America's Outdoor Adventure Park, rates, excursions, family-friendly details, and more for your SXS getaway!",
   },
   "/invest-in-aoap-survey": {
     title: "Join AOA Park Investor Survey for Exclusive Benefits",
@@ -111,6 +111,16 @@ export function getCanonicalUrl(pathname: string): string {
 }
 
 const AMENITY_SEO_BY_SLUG: Record<string, SeoEntry> = {
+  "rc-track": {
+    title: "Experience the Best Outdoor RC Car Race Track at AOA Park",
+    description:
+      "Speed through sharp turns on one of the largest outdoor RC race tracks in Oklahoma at an all-inclusive resort with fast RC racing, activities and excursions.",
+  },
+  "exclusive-cabanas": {
+    title: "Take a Break Between Thrills in Private Poolside Cabanas",
+    description:
+      "Amidst Oklahoma's lush Green Country, America's Outdoor Adventure Park redefines luxurious adventure travel with its private poolside cabanas.",
+  },
   "atv-utv-trails": {
     title: "Off Road Trails at AOA Park for ATV and UTV Riders",
     description:
@@ -160,6 +170,11 @@ const AMENITY_SEO_BY_SLUG: Record<string, SeoEntry> = {
     title: "Poolside Bar Drinks and Sun Deck Views at AOA Park",
     description:
       "Sip cold drinks at the resort pool bar at AOA Park and enjoy light bites by the water. Take a calm break during your visit. Plan your stop now.",
+  },
+  "resort-pool": {
+    title: "Enjoy Sun and Fun at AOA Park, a Luxury Resort with Pool",
+    description:
+      "Luxury resort pool access: swim, unwind, and enjoy modern amenities designed for comfort and relaxation. Book your stay today.",
   },
 };
 
