@@ -77,17 +77,17 @@ const DesktopTestimonialSection = ({
           ))}
         </div>
 
-        <div className="mt-20 flex flex-col items-center gap-3">
+        <div className="mt-20 flex flex-col items-center">
           <CTAButtonV2
             text="Claim my $1,000 Free Charter"
             variant="orange"
-            className="!text-base !px-3 !py-3"
+            className="!text-base"
             onClick={() =>
               window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer")
             }
           />
-          <p className="text-sm md:text-base font-semibold text-white/90">
-            Just use code &quot;FISH&quot; at checkout
+          <p className="text-center text-sm mt-4 text-white">
+            Just use code &apos;FISH&apos; at checkout
           </p>
         </div>
       </div>
@@ -104,13 +104,11 @@ const DesktopTestimonialSection = ({
             <span className={styles.orange}>Hear from Our Adventurers.</span>
           </h2>
         </div>
-        <div className="shrink-0">
-          <ReviewBadge />
-        </div>
+        <div className="shrink-0">{/* <ReviewBadge /> */}</div>
       </div>
 
       {/* Review Cards — wrapped row, 4 per row on lg, 2 on md */}
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-24 pt-8 mt-30">
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-24 pt-8 mt-24">
         {REVIEW_CARDS_DATA.map((review) => (
           <div
             key={review.id}
@@ -183,7 +181,7 @@ const MobileTestimonialSection = ({
           <CTAButtonV2
             text="Claim my $1,000 Free Charter"
             variant="orange"
-            className="!text-base !px-1 !py-3"
+            className="!text-base"
             onClick={() =>
               window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer")
             }

@@ -310,14 +310,14 @@ const DesktopOfferHighlights = ({
           {/* CTA Button */}
           <div className="flex justify-center mt-16">
             <CTAButtonV2
-              text="Claim 1 Of The 30 Free Charters Now"
+              text="Claim my $1,000 Free Charter"
               variant="orange"
               className="!text-base"
               onClick={handleBookClick}
             />
           </div>{" "}
           <p
-            className="text-center text-base mt-4"
+            className="text-center text-sm mt-4"
             style={{ color: COLORS.brandBlack }}
           >
             Just use code &apos;FISH&apos; at checkout
@@ -523,7 +523,7 @@ const MobileOfferHighlights = ({
             {/* CTA Button */}
             <div className="flex justify-center mt-14">
               <CTAButtonV2
-                text="Claim 1 Of The 30 Free Charters Now"
+                text="Claim my $1,000 Free Charter"
                 variant="orange"
                 className="!text-sm"
                 onClick={handleBookClick}
