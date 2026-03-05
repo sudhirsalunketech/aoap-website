@@ -10,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import type { FAQCategory, FAQItem } from "@/lib/constants/faq-data";
+import type { FAQItem } from "@/lib/constants/faq-data";
 import { offersFaqCategories } from "@/lib/constants/offers-faq-data";
 
 // Two-column accordion layout for offers page
@@ -127,7 +127,7 @@ const OffersFaq: React.FC = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-[var(--brand-black)]">
             Everything You Need to Know Before You Hit the Water.
           </h2>
-          <p className="mt-2 text-xs md:text-sm text-gray-600 max-w-2xl mx-auto">
+          <p className="mt-2 text-xs md:text-base text-gray-600 max-w-2xl mx-auto">
             We want you to arrive ready for the hunt. Here&apos;s exactly how we
             handle the logistics of your free $1,000 fishing adventure and
             answers to the questions we hear most.

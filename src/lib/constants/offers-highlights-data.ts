@@ -73,7 +73,7 @@ export const LOCK_IN_STEPS: LockInStepType[] = [
     icon: "/icons/offer-icon/choose-your-date-icon.png",
     heading: "Book 4+ Nights.",
     instruction:
-      "Simply select any stay of 4 nights or longer. That's it! No promo codes or complex add-ons required.",
+      "Simply stay 4 nights or longer, and that’s it! Use promo code 'FISH' at checkout",
   },
   {
     step: 3,
