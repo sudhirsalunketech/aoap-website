@@ -172,7 +172,7 @@ const DesktopOfferHighlights = ({
             value you get back is massive.
           </p>
           <p className="mt-4 text-3xl font-semibold text-white font-[syne]">
-            Here is everything waiting for you at AOAP:
+            Here&apos;s all the other things you get at AOAP included:
           </p>
         </div>
 
@@ -205,7 +205,7 @@ const DesktopOfferHighlights = ({
 
       <div className="max-w-5xl mx-auto px-6 lg:px-8 mt-10">
         <div
-          className={`${glowStyles.glowCard} ${glowStyles.glowCardLight} max-w-3xl`}
+          className={`${glowStyles.glowCard} ${glowStyles.glowCardLight} max-w-3xl mx-auto`}
         >
           {/* Fishing Image */}
           <div className="relative w-full max-w-3xl mx-auto h-[400px] rounded-2xl mb-50 z-10">
@@ -215,7 +215,7 @@ const DesktopOfferHighlights = ({
               fill
               className="object-cover"
             />
-            <div className="absolute -bottom-20 left-35 bg-white max-w-xl mx-auto rounded-xl p-6">
+            <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 bg-white w-[90%] max-w-xl rounded-xl p-6">
               <h3 className="text-xl text-center">
                 AND THE FINAL UPGRADE ($1,000 VALUE)
               </h3>
@@ -301,14 +301,12 @@ const DesktopOfferHighlights = ({
               As long as you see this page, spots are still available!
             </p>
           </div>
-
           {/* Steps Grid — 3 columns on desktop */}
           <div className="grid grid-cols-3 gap-x-6 gap-y-20">
             {LOCK_IN_STEPS.map((card, index) => (
               <StepCard key={index} card={card} isMobile={false} />
             ))}
           </div>
-
           {/* CTA Button */}
           <div className="flex justify-center mt-16">
             <CTAButtonV2
@@ -317,7 +315,13 @@ const DesktopOfferHighlights = ({
               className="!text-base"
               onClick={handleBookClick}
             />
-          </div>
+          </div>{" "}
+          <p
+            className="text-center text-base mt-4"
+            style={{ color: COLORS.brandBlack }}
+          >
+            Just use code &apos;FISH&apos; at checkout
+          </p>
         </div>
       </div>
     </section>
@@ -364,12 +368,9 @@ const MobileOfferHighlights = ({
             </p>
           </div>
 
-          {/* Amenity Cards — 2-column grid, last card centered */}
-          <div className="grid grid-cols-2 auto-rows-fr gap-4">
+          {/* Amenity Cards — single card per row */}
+          <div className="grid grid-cols-1 auto-rows-fr gap-4">
             {AMENITY_CARDS.map((card, index) => {
-              const isLastAlone =
-                index === AMENITY_CARDS.length - 1 &&
-                AMENITY_CARDS.length % 2 !== 0;
               return (
                 <div
                   key={card.id}
@@ -378,13 +379,11 @@ const MobileOfferHighlights = ({
                   onTouchStart={() => setHoveredId(index)}
                   onTouchEnd={() => setHoveredId(null)}
                   onTouchCancel={() => setHoveredId(null)}
-                  className={`relative group ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
-                    isLastAlone ? "col-span-2 w-[85%] mx-auto h-auto" : "h-full"
-                  } ${hoveredId === index ? glowStyles.glowCardActive : ""}`}
+                  className={`relative group h-full ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+                    hoveredId === index ? glowStyles.glowCardActive : ""
+                  }`}
                 >
-                  <div
-                    className={`${glowStyles.glowContent} ${isLastAlone ? "" : "h-full"}`}
-                  >
+                  <div className={`${glowStyles.glowContent} h-full`}>
                     <OfferActivityCard
                       image={card.image}
                       title={card.title}
@@ -415,18 +414,19 @@ const MobileOfferHighlights = ({
             onTouchStart={() => setIsFinalUpgradeHovered(true)}
             onTouchEnd={() => setIsFinalUpgradeHovered(false)}
             onTouchCancel={() => setIsFinalUpgradeHovered(false)}
-            className={`relative group w-full max-w-3xl mx-auto h-[220px] rounded-2xl mb-50 ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+            className={`relative group w-full max-w-3xl mx-auto rounded-2xl ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
               isFinalUpgradeHovered ? glowStyles.glowCardActive : ""
             }`}
           >
-            <div className={`${glowStyles.glowContent} h-full`}>
-              {/* <Image
+            <div className={`${glowStyles.glowContent} p-4`}>
+              <Image
                 src="/images/offers/fishing-image.png"
                 alt="Free Fishing Charter"
-                fill
-                className="object-cover rounded-2xl"
-              /> */}
-              <div className="absolute -bottom-45 mx-6 bg-white rounded-xl p-6">
+                width={1200}
+                height={700}
+                className="w-full h-[220px] object-cover rounded-2xl"
+              />
+              <div className="-mt-8 relative z-10 mx-2 bg-white rounded-xl p-6 shadow-md">
                 <h3 className="text-xl text-center">
                   AND THE FINAL UPGRADE ($1,000 VALUE)
                 </h3>
@@ -529,6 +529,12 @@ const MobileOfferHighlights = ({
                 onClick={handleBookClick}
               />
             </div>
+            <p
+              className="text-center text-sm mt-2"
+              style={{ color: COLORS.brandBlack }}
+            >
+              Just use code &apos;FISH&apos; at checkout
+            </p>
           </div>
         </div>
       </section>
