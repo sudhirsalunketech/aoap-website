@@ -7,6 +7,7 @@ import BoatOfferSection from "@/components/offers/BoatOfferSection";
 import ClockTiking from "@/components/offers/ClockTiking";
 import HandleAdventure from "@/components/offers/HandleAdventure";
 import OffersFaq from "@/components/offers/OffersFaq";
+import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
 import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
 import FishingHeroSection from "@/components/ui/FishingHeroSection";
 import OfferSection from "@/components/ui/OfferSection";
@@ -15,7 +16,6 @@ import Image from "next/image";
 import React from "react";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
-import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
 
 const BENEFITS = [
   {
@@ -110,7 +110,7 @@ const Page = () => {
   };
 
   return (
-    <>
+    <div className="w-full overflow-x-hidden">
       <MainNavbarV2 stickyShowsNavLinks={false} isHomepage={false} />
 
       {/* ===== HERO SECTION ===== */}
@@ -326,7 +326,7 @@ const Page = () => {
       <BoatOfferSection />
       <ClockTiking />
       <ScenicFooterBlock />
-    </>
+    </div>
   );
 };
 

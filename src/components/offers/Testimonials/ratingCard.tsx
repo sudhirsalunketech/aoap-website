@@ -92,7 +92,7 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
           <div className="flex-1">
             <p
               ref={textRef}
-              className="text-xs sm:text-sm text-white/90 leading-relaxed line-clamp-6"
+              className="text-md sm:text-sm text-white/90 leading-relaxed line-clamp-6"
             >
               {review.headline}
             </p>

@@ -1,6 +1,6 @@
-import React from "react";
-import Image from "next/image";
 import { COLORS } from "@/constants/colors";
+import Image from "next/image";
+import React from "react";
 
 // Type definition for card data
 type CardData = {
@@ -40,7 +40,7 @@ const cardsData: CardData[] = [
     icon: "/icons/free-ride.svg", // Change this to a different icon component or image path
     heading: "The Free Ride", // Change this heading
     instruction:
-      "You don’t have to worry about driving or directions. On the day of your trip, we will pick you up at the resort and transport you straight to the marina. After the 4-hour trip is done, we’ll be there to pick you up and take you back to your cabin.", // Change this paragraph
+      "You don’t need to worry about driving or directions. On the day of your trip, we’ll pick you up at the resort and take you to the marina. After the 4-hour trip, we’ll bring you back to your cabin.", // Change this paragraph
   },
   {
     step: 3,
