@@ -110,7 +110,7 @@ const Page = () => {
   };
 
   return (
-    <>
+    <div className="w-full overflow-x-hidden">
       <MainNavbarV2 stickyShowsNavLinks={false} isHomepage={false} />
 
       {/* ===== HERO SECTION ===== */}
@@ -336,7 +336,7 @@ const Page = () => {
       <BoatOfferSection />
       <ClockTiking />
       <ScenicFooterBlock />
-    </>
+    </div>
   );
 };
 

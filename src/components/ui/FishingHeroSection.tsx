@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import React from "react";
+import CTAButtonV2 from "../common/CTAButtonV2";
 
 const FISHING_CARDS = [
   {
@@ -40,6 +41,7 @@ const ADVANTAGE_ITEMS = [
 ] as const;
 
 const brandOrangeColor = { color: "var(--brand-orange)" } as const;
+const headingAccentReadableTone = { color: "#e48109" } as const;
 const brandOrangeBorder = { borderColor: "var(--brand-orange)" } as const;
 const accentGreenBg = { backgroundColor: "var(--accent-green)" } as const;
 const creamBg = { backgroundColor: "#F5F1E6" } as const;
@@ -88,9 +90,9 @@ function GreenOverlayCard({
   label,
   title,
   description,
-  labelSize = "text-xs",
-  titleSize = "text-base",
-  descSize = "text-xs leading-relaxed",
+  labelSize = "text-sm",
+  titleSize = "text-lg",
+  descSize = "text-sm leading-relaxed",
   padding = "px-5 py-5",
 }: OverlayCardProps) {
   return (
@@ -168,9 +170,9 @@ export default function FishingHeroSection() {
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 text-center text-white">
         <div className="lg:hidden mt-28 flex flex-col items-center">
-          <h1 className="text-4xl text-[var(--brand-black)] font-semibold leading-tight text-center px-6">
+          <h1 className="text-3xl md:text-4xl text-[var(--brand-black)] font-semibold">
             Catch a Real-Life Monster in the{" "}
-            <span style={brandOrangeColor}>
+            <span style={headingAccentReadableTone}>
               Best
               <br />
               Spot on Earth.
@@ -217,7 +219,7 @@ export default function FishingHeroSection() {
             ))}
           </div>
 
-          <div className="w-full max-w-sm sm:max-w-lg mt-6 px-2">
+          <div className="w-full max-w-sm sm:max-w-lg mt-10 px-2">
             <div
               className="rounded-2xl border px-5 py-5"
               style={{ ...creamBg, ...brandOrangeBorder }}
@@ -265,7 +267,7 @@ export default function FishingHeroSection() {
                         </div>
                       )}
                       <p
-                        className={`text-xs font-semibold text-gray-800 mt-2 leading-relaxed ${
+                        className={`text-sm font-semibold text-gray-800 mt-2 leading-relaxed ${
                           i === 0 ? "ml-12" : ""
                         }`}
                       >
@@ -279,8 +281,8 @@ export default function FishingHeroSection() {
           </div>
         </div>
 
-        <div className="hidden lg:flex justify-center items-start mt-20 gap-8">
-          <article className="relative w-80 pb-60 mt-4 -ml-24 group">
+        <div className="hidden lg:flex flex-nowrap justify-center items-start mt-20 gap-10 xl:gap-14">
+          <article className="relative w-80 pb-60 mt-38 group">
             <div
               className="relative z-10 overflow-hidden rounded-xl border-2 h-48 w-full"
               style={brandOrangeBorder}
@@ -301,21 +303,22 @@ export default function FishingHeroSection() {
                 label={FISHING_CARDS[0].label}
                 title={FISHING_CARDS[0].title}
                 description={FISHING_CARDS[0].description}
-                labelSize="text-xs"
-                titleSize="text-base"
-                descSize="text-xs leading-relaxed"
+                labelSize="text-sm"
+                titleSize="text-lg"
+                descSize="text-sm leading-relaxed"
                 padding="px-5 py-5"
               />
             </div>
           </article>
 
           <div className="flex flex-col items-center justify-start text-center max-w-md -mt-16">
-            <h1 className="text-2xl md:text-3xl text-[var(--brand-black)] font-semibold leading-snug">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl text-[var(--brand-black)] font-semibold leading-tight">
               <span className="whitespace-nowrap">
                 Catch a Real-Life Monster in
               </span>
               <br />
-              the <span style={brandOrangeColor}>Best Spot on Earth.</span>
+              the{" "}
+              <span style={headingAccentReadableTone}>Best Spot on Earth.</span>
             </h1>
             <p className="mt-3 text-xs font-light tracking-wide text-black whitespace-nowrap">
               You aren&apos;t just going fishing &mdash; you&apos;re going on a
@@ -323,7 +326,7 @@ export default function FishingHeroSection() {
             </p>
           </div>
 
-          <article className="relative w-80 pb-60 mt-36 -mr-24 group">
+          <article className="relative w-80 pb-60 mt-38 group">
             <div
               className="relative z-10 overflow-hidden rounded-xl border-2 h-48 w-full"
               style={brandOrangeBorder}
@@ -344,16 +347,16 @@ export default function FishingHeroSection() {
                 label={FISHING_CARDS[1].label}
                 title={FISHING_CARDS[1].title}
                 description={FISHING_CARDS[1].description}
-                labelSize="text-xs"
-                titleSize="text-base"
-                descSize="text-xs leading-relaxed"
+                labelSize="text-sm"
+                titleSize="text-lg"
+                descSize="text-sm leading-relaxed"
                 padding="px-5 py-5"
               />
             </div>
           </article>
         </div>
 
-        <div className="hidden lg:flex mt-16 justify-center px-4">
+        <div className="hidden lg:flex mt-30 justify-center px-4">
           <div
             className="w-full max-w-5xl rounded-2xl border px-10 py-5 transition-shadow duration-300 hover:shadow-lg"
             style={{ ...creamBg, ...brandOrangeBorder }}

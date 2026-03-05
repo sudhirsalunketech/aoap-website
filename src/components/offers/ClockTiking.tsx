@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import Image from "next/image";
+import React from "react";
 
 const CAMPSPOT_URL =
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
@@ -80,7 +80,7 @@ const ClockTiking: React.FC = () => {
             />
             <div className="relative z-10">
               <CTAButtonV2
-                text="Claim 1 Of The 30 Free Charters Now"
+                text="Claim 1 Of The 30 'Free' Charters Now"
                 variant="orange"
                 onClick={handleBookNow}
               />
