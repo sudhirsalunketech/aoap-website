@@ -170,7 +170,7 @@ export default function FishingHeroSection() {
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 text-center text-white">
         <div className="lg:hidden mt-28 flex flex-col items-center">
-          <h1 className="text-5xl text-[var(--brand-black)] font-semibold leading-tight text-center px-6">
+          <h1 className="text-3xl md:text-4xl text-[var(--brand-black)] font-semibold">
             Catch a Real-Life Monster in the{" "}
             <span style={headingAccentReadableTone}>
               Best
@@ -312,7 +312,7 @@ export default function FishingHeroSection() {
           </article>
 
           <div className="flex flex-col items-center justify-start text-center max-w-md -mt-16">
-            <h1 className="text-2xl md:text-3xl text-[var(--brand-black)] font-semibold leading-snug">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl text-[var(--brand-black)] font-semibold leading-tight">
               <span className="whitespace-nowrap">
                 Catch a Real-Life Monster in
               </span>
