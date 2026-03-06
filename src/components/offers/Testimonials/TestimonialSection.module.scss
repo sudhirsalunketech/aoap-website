@@ -6,10 +6,15 @@
 
 .reviewCard {
   position: relative;
-  background-color: $accent-2 !important;
+  background-color: $brand-black !important;
   background-image: url("/images/svg/itineraries/lines.svg");
   background-size: cover;
   background-position: center;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: $accent-2 !important;
+  }
 }
 
 .grungeContainer {

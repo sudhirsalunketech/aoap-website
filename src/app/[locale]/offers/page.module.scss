@@ -42,6 +42,10 @@
   height: fit-content;
 }
 
+.mobileSpecialOfferContainer {
+  background-color: #00000080; // rgba(0, 0, 0, 0.5)
+}
+
 // Video overlay gradient
 .videoOverlay {
   position: absolute;

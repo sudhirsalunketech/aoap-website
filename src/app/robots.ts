@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { getSiteBaseUrl } from "@/lib/seo/site-url";
 
 /**
  * Robots.txt configuration
@@ -9,7 +10,7 @@ import { MetadataRoute } from "next";
  * - No duplicate rules
  */
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const baseUrl = getSiteBaseUrl();
   const env = process.env.NODE_ENV;
 
   // Warn if base URL is not set in production

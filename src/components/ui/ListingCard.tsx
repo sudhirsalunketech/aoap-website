@@ -306,7 +306,7 @@ export default function ListingCard({
 
   return (
     <div
-      className={`bg-white border border-gray-200 overflow-hidden listing-card ${isBookNowHovered ? "book-now-hovered" : ""}`}
+      className={`bg-white border border-gray-200 overflow-hidden listing-card transition-shadow duration-300 hover:shadow-lg  ${isBookNowHovered ? "book-now-hovered" : ""}`}
     >
       <div className={`flex ${isMobile ? "flex-col" : "flex-col md:flex-row"}`}>
         {/* Image Slider Section */}
@@ -666,7 +666,7 @@ export default function ListingCard({
 
             {/* Action Buttons */}
             <div className="flex gap-3">
-              <Link href={`/cabin-details/${id}`} target="_blank">
+              <Link href={`/cabin-details/${id}`}>
                 <button
                   className={styles.viewDetailsButton}
                   style={

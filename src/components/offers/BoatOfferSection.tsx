@@ -5,7 +5,7 @@ import Image from "next/image";
 const BULLET_ITEMS = [
   "The $1,000 Private Charter (Free for the next 30 bookings).",
   'The "All-Inclusive" Freedom (Meals, racing, and trails are all covered).',
-  "The Price Lock (Save 10% before our rates increase on [Date]).",
+  "Limited Time Offer For Grand Opening ( Offer expires April 1st.).",
 ];
 
 const orangeGlowStyle = {
@@ -83,14 +83,14 @@ export default function DontMissBoatSection() {
               Literally.
             </h2>
 
-            <p className="text-base md:text-sm text-white leading-relaxed">
+            <p className="text-base md:text-sm 2xl:text-base text-white leading-relaxed">
               Opportunities like this don&rsquo;t happen often. You have a
               choice to make. You can book a &ldquo;standard&rdquo; vacation
               somewhere else and pay for every meal, every ride, and every
               memory. Or, you can join us at AOAP.
             </p>
 
-            <p className="font-bold text-sm sm:text-base leading-relaxed mt-1 text-left">
+            <p className="font-bold text-md sm:text-base leading-relaxed mt-1 text-left">
               By booking your 4-night stay today, you aren&rsquo;t just getting
               a luxury cabin. You are securing:
             </p>

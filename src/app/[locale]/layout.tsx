@@ -8,6 +8,7 @@ import LangAttributeSetter from "@/components/LangAttributeSetter";
 import LocaleProvider from "./locale-provider";
 import AuthBootstrap from "./AuthBootstrap";
 import { ConfigProvider } from "@/components/common/ConfigProvider";
+import { getSiteBaseUrl } from "@/lib/seo/site-url";
 
 type Props = {
   children: ReactNode;
@@ -18,25 +19,13 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-function getBaseUrl() {
-  if (process.env.NEXT_PUBLIC_HOST_NAME) {
-    return process.env.NEXT_PUBLIC_HOST_NAME;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return "http://localhost:3000";
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const baseUrl = getBaseUrl();
-
   return {
-    metadataBase: new URL(baseUrl),
+    metadataBase: new URL(getSiteBaseUrl()),
   };
 }
 

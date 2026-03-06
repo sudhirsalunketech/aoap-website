@@ -1,5 +1,5 @@
-import React from "react";
 import Image from "next/image";
+import React from "react";
 
 const audienceCards = [
   {
@@ -67,11 +67,11 @@ const FishingAudienceSection: React.FC = () => {
             </div>
           ))}
           <div className="text-center mt-3">
-            <p className="text-base font-semibold text-[#000000]">
+            <p className="text-lg font-semibold text-[#000000]">
               If you are looking to have fun, try something new, and make a
               memory that sticks,
             </p>
-            <p className="text-sm sm:text-base font-semibold text-[#F5A623] mt-1">
+            <p className="text-lg sm:text-base font-semibold text-[#F5A623] mt-1">
               This boat is for you.
             </p>
           </div>

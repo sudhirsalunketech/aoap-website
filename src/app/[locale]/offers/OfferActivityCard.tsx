@@ -31,12 +31,14 @@ const OfferActivityCard: React.FC<OfferActivityCardProps> = ({
 
         {/* Overlapping Content Card */}
         <div className="relative flex flex-col items-center gap-2 -mt-16 mx-4 bg-white rounded-xl px-4 py-4 text-center z-10 shadow-md flex-1 w-[90%] mx-auto">
-          <p className="text-base sm:text-xl font-bold text-black font-[syne] leading-snug">
+          <p className="text-lg sm:text-xl font-bold text-black font-[syne] leading-snug">
             {title}
           </p>
 
           {description && (
-            <p className="text-xs leading-relaxed text-black">{description}</p>
+            <p className="text-sm md:text-xs leading-relaxed text-black">
+              {description}
+            </p>
           )}
 
           {list && list.length > 0 && (
