@@ -42,7 +42,7 @@ const OffersAccordionFAQ: React.FC<{ items: FAQItem[] }> = ({ items }) => {
           <AccordionTrigger className="group flex w-full items-center justify-between py-3 text-base font-medium hover:no-underline">
             <div className="flex items-center gap-2 md:gap-4">
               <Image src="/icons/help.svg" alt="" width={26} height={26} />
-              <span className="md:text-base text-sm font-semibold font-[poppins]">
+              <span className="text-lg md:text-base 2xl:text-lg font-semibold font-[poppins]">
                 {item.question}
               </span>
             </div>
@@ -65,7 +65,7 @@ const OffersAccordionFAQ: React.FC<{ items: FAQItem[] }> = ({ items }) => {
             </div>
           </AccordionTrigger>
 
-          <AccordionContent className="pb-4 text-sm text-black">
+          <AccordionContent className="pb-4 text-base md:text-sm 2xl:text-base text-black">
             {item.answer}
           </AccordionContent>
         </AccordionItem>
@@ -124,10 +124,10 @@ const OffersFaq: React.FC = () => {
     <section className="pb-4">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center mb-8 md:mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-[var(--brand-black)]">
+          <h2 className="text-3xl font-bold text-[var(--brand-black)]">
             Everything You Need to Know Before You Hit the Water.
           </h2>
-          <p className="mt-2 text-xs md:text-base text-gray-600 max-w-2xl mx-auto">
+          <p className="mt-2 text-base text-gray-600 max-w-2xl mx-auto">
             We want you to arrive ready for the hunt. Here&apos;s exactly how we
             handle the logistics of your free $1,000 fishing adventure and
             answers to the questions we hear most.
@@ -156,7 +156,7 @@ const OffersFaq: React.FC = () => {
                     sectionRefs.current[cat.id] = el;
                   }}
                 >
-                  <h3 className="text-lg sm:text-xl font-semibold text-black font-[poppins]">
+                  <h3 className="text-xl font-semibold text-black font-[poppins]">
                     {cat.title}
                   </h3>
                   <OffersAccordionFAQ items={cat.items} />

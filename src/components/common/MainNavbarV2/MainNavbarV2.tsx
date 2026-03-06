@@ -400,23 +400,22 @@ export default function MainNavbarV2({
       },
       {
         label: "Premium Experiences",
-        activeRoutePrefixes: ["premium-experiences"],
+        activeRoutePrefixes: ["offers"],
         feature: {
           heading: "Premium Experiences\nat AOAP",
           ctaLabel: "View Premium Experiences",
           video: `${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`,
-          ctaHref: "/offers",
         },
         cards: [
           {
-            title: "VIP Lodging Packages",
-            image: "/images/stays/luxury-one-bedroom.png",
-            href: "/premium-experiences#lodging",
+            title: "best of fishing",
+            image: "/images/offers/activity/testimonials-activity-4.png",
+            href: "/offers",
           },
           {
-            title: "Trackside Experiences",
-            image: "/images/stays/family-cabin-1.jpg",
-            href: "/premium-experiences#trackside",
+            title: "Coming soon",
+            image: "/images/offers/shooting.jpg",
+            // href: "/premium-experiences#trackside",
           },
         ],
         linksColumn: [

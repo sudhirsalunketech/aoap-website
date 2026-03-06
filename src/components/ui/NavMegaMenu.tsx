@@ -30,7 +30,7 @@ export type NavMegaMenuProps = {
   feature?: {
     heading: string;
     description?: string;
-    ctaLabel: string;
+    ctaLabel?: string;
     ctaHref?: string;
     image?: string;
     video?: string;
@@ -432,7 +432,7 @@ export default function NavMegaMenu({
                         <div className="relative z-10 flex h-full flex-col justify-between px-8 py-5 text-white">
                           <div>
                             <p
-                              className={`text-[2rem] px-16 font-medium leading-tight whitespace-pre-line ${styles.featureHeading}`}
+                              className={`text-[2rem] px-4 pt-10 2xl:px-16 font-medium leading-tight whitespace-pre-line ${styles.featureHeading}`}
                             >
                               {feature.heading}
                             </p>
@@ -442,25 +442,25 @@ export default function NavMegaMenu({
                               </p>
                             )}
                           </div>
-                          <div className="flex justify-end py-1">
-                            <div className="h-9">
-                              <CTAButton
-                                text={feature.ctaLabel}
-                                bgColor="#FFFFFF"
-                                textColor="#1F1F1F"
-                                isMobile={false}
-                                iconSrc="/images/svg/car.svg"
-                                iconBackgroundColor="#FFFFFF"
-                                iconWrapperClassName="border-1 border-[#F5A039]"
-                                className="h-full"
-                                onClick={() => {
-                                  if (feature.ctaHref) {
-                                    window.location.href = feature.ctaHref;
-                                  }
-                                }}
-                              />
+                          {feature.ctaHref && feature.ctaLabel && (
+                            <div className="flex justify-end py-1">
+                              <div className="h-9">
+                                <CTAButton
+                                  text={feature.ctaLabel}
+                                  bgColor="#FFFFFF"
+                                  textColor="#1F1F1F"
+                                  isMobile={false}
+                                  iconSrc="/images/svg/car.svg"
+                                  iconBackgroundColor="#FFFFFF"
+                                  iconWrapperClassName="border-1 border-[#F5A039]"
+                                  className="h-full"
+                                  onClick={() => {
+                                    window.location.href = feature.ctaHref!;
+                                  }}
+                                />
+                              </div>
                             </div>
-                          </div>
+                          )}
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-black/20" />
                       </div>
@@ -511,46 +511,64 @@ export default function NavMegaMenu({
                                     : "grid-cols-3"
                         } flex-1`}
                       >
-                        {cards.map((card) => (
-                          <Link
-                            key={card.title}
-                            href={card.href || "#"}
-                            className="group relative overflow-hidden rounded-2xl h-full min-h-[125px]"
-                          >
-                            <Image
-                              src={card.image}
-                              alt={card.title}
-                              fill
-                              className="object-cover transition-transform duration-300 group-hover:scale-105"
-                              sizes="300px"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                            {/* Title - positioned at bottom */}
-                            <div className="absolute bottom-4 left-0 right-0 flex justify-center transition-all duration-300 group-hover:bottom-12">
-                              <span className={styles.cardTitle}>
-                                {card.title}
-                              </span>
-                            </div>
-                            {/* Hover button - separate absolute positioning */}
-                            <div className="absolute bottom-3 left-0 right-0 flex justify-center opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-500">
-                              <div className="w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
-                                <svg
-                                  className="w-4 h-4 text-white"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  viewBox="0 0 24 24"
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                                  />
-                                </svg>
+                        {cards.map((card) => {
+                          const commonClasses =
+                            "group relative overflow-hidden rounded-2xl h-full min-h-[125px]";
+
+                          const content = (
+                            <>
+                              <Image
+                                src={card.image}
+                                alt={card.title}
+                                fill
+                                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                sizes="300px"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                              {/* Title - positioned at bottom */}
+                              <div className="absolute bottom-4 left-0 right-0 flex justify-center transition-all duration-300 group-hover:bottom-12">
+                                <span className={styles.cardTitle}>
+                                  {card.title}
+                                </span>
                               </div>
+                              {/* Hover button - separate absolute positioning */}
+                              <div className="absolute bottom-3 left-0 right-0 flex justify-center opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-500">
+                                <div className="w-8 h-8 rounded-full bg-[#F5A039] flex items-center justify-center">
+                                  <svg
+                                    className="w-4 h-4 text-white"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}
+                                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                                    />
+                                  </svg>
+                                </div>
+                              </div>
+                            </>
+                          );
+
+                          return card.href ? (
+                            <Link
+                              key={card.title}
+                              href={card.href}
+                              className={`${commonClasses} cursor-pointer`}
+                            >
+                              {content}
+                            </Link>
+                          ) : (
+                            <div
+                              key={card.title}
+                              className={`${commonClasses} cursor-default`}
+                            >
+                              {content}
                             </div>
-                          </Link>
-                        ))}
+                          );
+                        })}
                       </div>
 
                       {simpleList && (

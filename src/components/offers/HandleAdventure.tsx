@@ -95,7 +95,7 @@ const HowItWork = () => {
         <div className="w-full lg:w-[80%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto relative pt-8 md:pt-12">
           {/* Heading */}
           <div className="w-full px-4 md:px-6">
-            <h2 className="text-3xl text-[var(--brand-black)] font-bold text-center">
+            <h2 className="text-3xl md:text-4xl 2xl:text-5xl text-[var(--brand-black)] font-bold text-center">
               We Handle the Details.
               <br />{" "}
               <span className="text-[var(--brand-orange)]">
@@ -103,7 +103,7 @@ const HowItWork = () => {
                 You Handle the Adventure.
               </span>
             </h2>
-            <p className="text-sm text-center mt-2">
+            <p className="text-base text-center mt-2">
               {" "}
               We want your trip to be as smooth as the water at sunrise. From
               the moment you book your 4-night stay, <br /> our team goes to
@@ -157,17 +157,7 @@ const HowItWork = () => {
                       </div>
 
                       {/* Heading */}
-                      <h3
-                        className="text-[var(--brand-black)] text-center mb-4"
-                        style={{
-                          fontFamily: "Poppins, sans-serif",
-                          fontSize: "1rem",
-                          fontWeight: 900,
-                          WebkitTextStroke: "0.2px",
-                          textShadow: "0.2px 0.2px 0px rgba(0,0,0,0.1)",
-                          letterSpacing: "0.01em",
-                        }}
-                      >
+                      <h3 className="text-[var(--brand-black)] text-center mb-4 text-xl md:text-lg !font-bold 2xl:text-xl drop-shadow-[0.2px_0.2px_0_rgba(0,0,0,0.1)]">
                         {card.heading}
                       </h3>
 
@@ -192,7 +182,9 @@ const HowItWork = () => {
                             />
                           </div>
                         </div>
-                        <p className="text-xs flex-1">{card.instruction}</p>
+                        <p className="text-lg md:text-sm 2xl:text-lg flex-1">
+                          {card.instruction}
+                        </p>
                       </div>
                     </div>
 
