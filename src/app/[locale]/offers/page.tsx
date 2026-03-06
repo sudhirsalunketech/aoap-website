@@ -7,6 +7,7 @@ import BoatOfferSection from "@/components/offers/BoatOfferSection";
 import ClockTiking from "@/components/offers/ClockTiking";
 import HandleAdventure from "@/components/offers/HandleAdventure";
 import OffersFaq from "@/components/offers/OffersFaq";
+import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
 import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
 import FishingHeroSection from "@/components/ui/FishingHeroSection";
 import OfferSection from "@/components/ui/OfferSection";
@@ -15,7 +16,6 @@ import Image from "next/image";
 import React from "react";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
-import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
 
 const BENEFITS = [
   {
@@ -39,7 +39,7 @@ const CAMPSPOT_URL =
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
 
 const HERO_DESCRIPTION =
-  "We are giving away our most legendary AOAP experience. For a limited time, every 4-night stay includes a private, 4-hour Spoonbill Fishing Charter for your group. Experience the \u201CSpoonbill Capital of the World\u201D with the best high-tech gear in the game. No experience is required\u2014just a craving for an 80-pound adrenaline rush that you will never forget.";
+  "For a limited time, every 4-night stay includes a 4-hour Spoonbill Fishing Charter for your group. No experience is required—just a craving for an up to 100 pound adrenaline rush that you will never forget.";
 
 /* ------------------------------------------------------------------ */
 /*  Helper Components                                                 */
@@ -110,7 +110,7 @@ const Page = () => {
   };
 
   return (
-    <>
+    <div className="w-full overflow-x-hidden">
       <MainNavbarV2 stickyShowsNavLinks={false} isHomepage={false} />
 
       {/* ===== HERO SECTION ===== */}
@@ -165,7 +165,7 @@ const Page = () => {
           >
             <p
               className={`opacity-90 resort-pool ${
-                isMobile ? "text-base" : "text-md"
+                isMobile ? "text-base" : "text-lg"
               }`}
             >
               THE ULTIMATE ALL-INCLUSIVE UPGRADE
@@ -174,8 +174,8 @@ const Page = () => {
             <h1
               className={`font-bold ${
                 isMobile
-                  ? "text-[26px] leading-snug"
-                  : "text-2xl md:text-4xl leading-tight"
+                  ? "text-[28px] leading-snug"
+                  : "text-3xl md:text-5xl  leading-tight"
               }`}
             >
               <span className="whitespace-nowrap">
@@ -190,11 +190,13 @@ const Page = () => {
                   aria-hidden="true"
                 />
                 <span className="relative z-10 whitespace-nowrap">
-                  Private Fishing Charter
+                  4-hour Spoonbill
                 </span>
               </span>
               <br />
-              <span className="relative z-10 whitespace-nowrap">For Free</span>
+              <span className="relative z-10 whitespace-nowrap">
+                Fishing Charter For Free
+              </span>
             </h1>
 
             <p
@@ -220,7 +222,7 @@ const Page = () => {
             />
 
             <div className={isMobile ? "flex flex-col items-center mt-2" : ""}>
-              <Image
+              {/* <Image
                 src="/images/limited-offer.gif"
                 alt="Limited Offer"
                 width={150}
@@ -229,7 +231,15 @@ const Page = () => {
                   isMobile ? "w-[140px]" : "w-[100px] ml-[-10px]"
                 }`}
                 unoptimized
-              />
+              /> */}
+              <p
+                className={`${isMobile ? "text-sm" : "text-base 2xl:text-lg leading-relaxed"} opacity-90 font-syne mt-2`}
+              >
+                {
+                  // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
+                  "Just use code 'FISH' at checkout"
+                }
+              </p>{" "}
             </div>
           </div>
 
@@ -243,11 +253,11 @@ const Page = () => {
                 alt="Marker"
                 width={60}
                 height={60}
-                className="absolute left-[calc(50%+90px)] top-[-10px] w-[60px] h-[60px] z-20"
+                className="absolute left-[calc(50%+110px)] top-[-10px] w-[60px] h-[60px] z-20"
                 unoptimized
               />
               <div className="flex flex-col">
-                <span className="text-xl text-center font-bold text-white">
+                <span className="text-2xl text-center font-bold text-white">
                   Why This Offer is Special
                 </span>
                 <div className="flex items-center gap-2 mt-2">
@@ -286,7 +296,7 @@ const Page = () => {
       {isMobile && (
         <section className="relative z-20 w-full px-5 -mt-[7rem]">
           <div
-            className={`${styles.specialOfferContainer} relative rounded-lg px-4 py-4 max-w-[320px] mx-auto backdrop-blur-sm overflow-visible`}
+            className={`${styles.specialOfferContainer} ${styles.mobileSpecialOfferContainer} relative rounded-lg px-4 py-4 max-w-[320px] mx-auto backdrop-blur-sm overflow-visible`}
           >
             <div className="flex flex-col">
               <span className="text-lg text-center font-bold text-white relative inline-block">
@@ -326,7 +336,7 @@ const Page = () => {
       <BoatOfferSection />
       <ClockTiking />
       <ScenicFooterBlock />
-    </>
+    </div>
   );
 };
 

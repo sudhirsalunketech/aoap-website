@@ -5,7 +5,7 @@ import Image from "next/image";
 const BULLET_ITEMS = [
   "The $1,000 Private Charter (Free for the next 30 bookings).",
   'The "All-Inclusive" Freedom (Meals, racing, and trails are all covered).',
-  "The Price Lock (Save 10% before our rates increase on [Date]).",
+  "Limited Time Offer For Grand Opening ( Offer expires April 1st.).",
 ];
 
 const orangeGlowStyle = {

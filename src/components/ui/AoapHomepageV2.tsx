@@ -4,7 +4,6 @@ import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
 import ExpertAdviceSection from "@/components/ui/ExpertAdviceSection";
-import FoodSection from "@/components/ui/FoodSection";
 import GearheadExperience from "@/components/ui/GearheadExperience";
 import ReviewsSection from "@/components/ui/ReviewsSection";
 import { useMobile } from "@/hooks/useMobile";
@@ -12,15 +11,14 @@ import Image from "next/image";
 import React, { useState } from "react";
 import ScenicFooterBlock from "../common/ScenicFooterBlock";
 import Panorama2D from "../map/Panorama2D";
-import homepageStyles from "./styles/AoapHomepage.module.scss";
-import { useRouter } from "@/i18n/navigation";
 import HowItWork from "./HowItWork";
+import homepageStyles from "./styles/AoapHomepage.module.scss";
 
 // Import the new MainNavbarV2
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ChooseYourAdventure from "../common/ChooseYourAdventure";
 import CTAButtonV2 from "../common/CTAButtonV2";
 import DineLikePro from "./DineLikePro";
-import ChooseYourAdventure from "../common/ChooseYourAdventure";
 
 /**
  * AoapHomepageV2 - Homepage using the new MainNavbarV2 component
@@ -31,7 +29,6 @@ import ChooseYourAdventure from "../common/ChooseYourAdventure";
 export default function AoapHomepageV2() {
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const router = useRouter();
 
   // Prevent body scroll when sidebar is open
   React.useEffect(() => {
@@ -171,7 +168,7 @@ export default function AoapHomepageV2() {
               className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-base 2xl:text-lg w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
             >
               {
-                "Celebrate our opening month with an exclusive 10% discount. Secure your April dates with code APRIL10 before they’re gone."
+                "Celebrate our opening month with an exclusive 10% discount. Secure your 2026 dates with code EARLY10 before they’re gone."
               }
             </p>
             {/* <p
@@ -181,7 +178,7 @@ export default function AoapHomepageV2() {
             </p> */}
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="Book April Now & Save 10%"
+              text="BOOK YOUR 2026 VACATION"
               variant="white"
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg"
               onClick={() => {
@@ -196,22 +193,22 @@ export default function AoapHomepageV2() {
             />
 
             <div className={isMobile ? "flex flex-col items-center" : ""}>
-              <Image
+              {/* <Image
                 src="/images/limited-offer.gif"
                 alt="Limited Offer"
                 width={150}
                 height={100}
                 className={`object-contain w-[100px] h-auto ${isMobile ? "" : "ml-[-10px]"}`}
                 unoptimized
-              />
-              {/* <p
-                className={`${isMobile ? "text-sm" : "text-base 2xl:text-lg leading-relaxed"} opacity-90 font-syne`}
+              /> */}
+              <p
+                className={`${isMobile ? "text-sm" : "text-base 2xl:text-lg leading-relaxed"} opacity-90 font-syne mt-2`}
               >
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "Secure your 2026 stay by midnight, Feb 28th, to avoid the 10% rate increase."
+                  "Just use code 'EARLY10' at checkout."
                 }
-              </p> */}
+              </p>
             </div>
           </div>
 

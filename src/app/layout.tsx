@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { GoogleTagManager } from "@next/third-parties/google";
+import GTMRouteChangeTracker from "@/components/analytics/GTMRouteChangeTracker";
+import { Suspense } from "react";
 import Providers from "./providers";
 
 import "@/styles/scss/globals.scss";
@@ -89,7 +91,12 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} ${syne.variable} font-sans antialiased`}
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          <Suspense fallback={null}>
+            <GTMRouteChangeTracker />
+          </Suspense>
+          {children}
+        </Providers>
         <GoogleTagManager gtmId="GTM-PNWWP56D" />
       </body>
     </html>
