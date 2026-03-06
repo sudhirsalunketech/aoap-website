@@ -11,9 +11,10 @@ import TestimonialSection from "@/components/offers/Testimonials/TestimonialSect
 import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
 import FishingHeroSection from "@/components/ui/FishingHeroSection";
 import OfferSection from "@/components/ui/OfferSection";
+import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import OfferHighlights from "./OfferHighlights";
 import styles from "./page.module.scss";
 
@@ -78,9 +79,7 @@ function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
               </h4>
               <p
                 className={`m-0 ${
-                  isDesktop
-                    ? "text-xs"
-                    : "text-sm text-white/85 leading-relaxed"
+                  isDesktop ? "text-xs" : "text-sm text-white leading-relaxed"
                 }`}
               >
                 {benefit.description}
@@ -104,6 +103,23 @@ function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
 
 const Page = () => {
   const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open (match AoapHomepageV2 behavior)
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   const handleBookClick = () => {
     window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
@@ -111,7 +127,17 @@ const Page = () => {
 
   return (
     <div className="w-full overflow-x-hidden">
-      <MainNavbarV2 stickyShowsNavLinks={false} isHomepage={false} />
+      {/* Mobile Sidebar - Always render but only show on mobile */}
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
+      <MainNavbarV2
+        stickyShowsNavLinks={false}
+        isHomepage={false}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+      />
 
       {/* ===== HERO SECTION ===== */}
       <section
@@ -156,13 +182,7 @@ const Page = () => {
           } text-white z-10`}
         >
           {/* ---- Left Column: Copy ---- */}
-          <div
-            className={
-              isMobile
-                ? "w-full px-6 max-w-[460px] text-center"
-                : "max-w-[580px]"
-            }
-          >
+          <div className={isMobile ? "w-full text-center" : "max-w-[580px]"}>
             <p
               className={`opacity-90 resort-pool ${
                 isMobile ? "text-base" : "text-lg"
@@ -174,8 +194,8 @@ const Page = () => {
             <h1
               className={`font-bold ${
                 isMobile
-                  ? "text-[28px] leading-snug"
-                  : "text-3xl md:text-5xl  leading-tight"
+                  ? "text-3xl leading-snug"
+                  : "text-3xl md:text-4xl 2xl:text-5xl"
               }`}
             >
               <span className="whitespace-nowrap">
@@ -201,9 +221,7 @@ const Page = () => {
 
             <p
               className={`mt-2 opacity-90 font-syne ${
-                isMobile
-                  ? "mb-5 text-[15px] leading-[1.7]"
-                  : "mb-2 text-xs leading-relaxed w-[80%]"
+                isMobile ? "mb-5 text-base" : "mb-2 text-base w-[80%]"
               }`}
             >
               {HERO_DESCRIPTION}
@@ -233,7 +251,7 @@ const Page = () => {
                 unoptimized
               /> */}
               <p
-                className={`${isMobile ? "text-sm" : "text-base 2xl:text-lg leading-relaxed"} opacity-90 font-syne mt-2`}
+                className={`${isMobile ? "text-base" : "text-base 2xl:text-lg leading-relaxed"} opacity-90 font-syne mt-2`}
               >
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."

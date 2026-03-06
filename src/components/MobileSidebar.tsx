@@ -21,11 +21,11 @@ type MobileSidebarProps = {
 
 export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const [openAccordion, setOpenAccordion] = useState<
-    "stays" | "allInclusive" | "groups" | "more" | null
+    "stays" | "allInclusive" | "premium" | "groups" | "more" | null
   >(null);
 
   const toggleAccordion = (
-    key: "stays" | "allInclusive" | "groups" | "more"
+    key: "stays" | "allInclusive" | "premium" | "groups" | "more"
   ) => {
     setOpenAccordion((prev) => (prev === key ? null : key));
   };
@@ -90,6 +90,25 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
       title: "Example Itineraries",
       image: "/images/activities/example-itineraries.png",
       href: "/itineraries",
+    },
+  ];
+
+  const premiumFeature = {
+    ctaLabel: "View Premium Experiences",
+    video: `${process.env.NEXT_PUBLIC_S3_BASE_URL ?? ""}/offers-video.mp4`,
+    ctaHref: "/offers",
+  };
+
+  const premiumCards = [
+    {
+      title: "Best of Fishing",
+      image: "/images/offers/activity/testimonials-activity-4.png",
+      href: "/offers",
+    },
+    {
+      title: "Coming soon",
+      image: "/images/offers/shooting.jpg",
+      // href: "/offers#trackside",
     },
   ];
 
@@ -370,6 +389,99 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                 >
                   <span>Corporate Events</span>
                 </Link>
+                <div className={styles.accordionDivider} />
+              </div>
+
+              {/* Premium Experiences */}
+              <div className={styles.accordionItem}>
+                <button
+                  onClick={() => toggleAccordion("premium")}
+                  className={`${styles.accordionButton} ${
+                    openAccordion === "premium"
+                      ? styles.accordionButtonOpen
+                      : ""
+                  }`}
+                  type="button"
+                >
+                  <span>Premium Experiences</span>
+                  <ArrowDropDown
+                    className={`transition-transform ${
+                      openAccordion === "premium" ? "rotate-180" : ""
+                    } ${styles.accordionArrow} ${
+                      openAccordion === "premium"
+                        ? styles.accordionArrowOpen
+                        : ""
+                    }`}
+                  />
+                </button>
+                {openAccordion === "premium" && (
+                  <div className={styles.staysExpanded}>
+                    <div className={styles.staysFeatureCard}>
+                      <video
+                        className={styles.staysFeatureVideo}
+                        src={premiumFeature.video}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                      />
+                    </div>
+
+                    <div className={styles.staysCardsGrid}>
+                      {premiumCards.map((card) =>
+                        card.href ? (
+                          <Link
+                            key={card.title}
+                            href={card.href}
+                            onClick={onClose}
+                            className={styles.staysCard}
+                          >
+                            <Image
+                              src={card.image}
+                              alt=""
+                              fill
+                              sizes="(max-width: 768px) 50vw, 160px"
+                              className={styles.staysCardImage}
+                              unoptimized
+                            />
+                            <span className={styles.staysCardText}>
+                              {card.title}
+                            </span>
+                            <span
+                              className={styles.staysCardAction}
+                              aria-hidden="true"
+                            >
+                              <span
+                                className={`material-symbols-outlined ${styles.staysCardActionIcon}`}
+                              >
+                                arrow_forward
+                              </span>
+                            </span>
+                          </Link>
+                        ) : (
+                          <div
+                            key={card.title}
+                            className={styles.staysCard}
+                            style={{ cursor: "default" }}
+                          >
+                            <Image
+                              src={card.image}
+                              alt=""
+                              fill
+                              sizes="(max-width: 768px) 50vw, 160px"
+                              className={styles.staysCardImage}
+                              unoptimized
+                            />
+                            <span className={styles.staysCardText}>
+                              {card.title}
+                            </span>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
                 <div className={styles.accordionDivider} />
               </div>
 

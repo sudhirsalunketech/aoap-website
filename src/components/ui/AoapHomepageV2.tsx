@@ -120,18 +120,17 @@ export default function AoapHomepageV2() {
             <p
               className={`${isMobile ? "text-md" : "text-md"} opacity-90 resort-pool`}
             >
-              OPENING APRIL 2026
+              THE ULTIMATE ALL-INCLUSIVE UPGRADE
             </p>
             <h1
               className={`${
                 isMobile
                   ? "text-3xl leading-snug !px-2"
                   : "text-2xl md:text-4xl leading-tight"
-              } font-bold`}
+              } font-bold m-0`}
             >
               {/* Mobile Version */}
-              <span className="flex md:hidden justify-center">
-                {" "}
+              <span className="flex md:hidden flex-col items-center">
                 <span className="relative inline-block px-2 py-1">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -139,28 +138,28 @@ export default function AoapHomepageV2() {
                     fill
                     className="object-contain"
                   />
-                  {/* <span className="relative z-10 block">Fishing Trip Free</span> */}
-                  <span className="relative z-10 block whitespace-nowrap">
-                    Be the First to Experience
+                  <span className="relative z-10 block whitespace-nowrap px-4">
+                    Book 4 Nights. Get a $1,000
                   </span>
+                </span>
+                <span className="block mt-1">
+                  4-hour Spoonbill Fishing Charter For Free{" "}
                 </span>
               </span>
               {/* Desktop Version */}
-              <span className="hidden md:inline-block relative px-4 py-2">
-                <Image
-                  src="/icons/home-heading-bg.svg"
-                  alt="heading-bg"
-                  fill
-                  className="object-contain"
-                />
-                <span className="relative z-10 whitespace-nowrap">
-                  {/* Get a $1,000 Fishing Trip Free */}
-                  Be the First to Experience
+              <span className="hidden md:block">
+                <span className="relative inline-block px-4 py-4">
+                  <Image
+                    src="/icons/home-heading-bg.svg"
+                    alt="heading-bg"
+                    fill
+                    className="object-contain"
+                  />
+                  <span className="relative z-10 whitespace-nowrap">
+                    Book 4 Nights. Get a $1,000 4-hour Spoonbill
+                  </span>
                 </span>
-              </span>
-              <span>
-                <br className="hidden md:inline" />
-                the Ultimate Adventure
+                <span className="block mt-1">Fishing Charter For Free</span>
               </span>
             </h1>
 
@@ -168,7 +167,7 @@ export default function AoapHomepageV2() {
               className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-base 2xl:text-lg w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
             >
               {
-                "Celebrate our opening month with an exclusive 10% discount. Secure your 2026 dates with code EARLY10 before they’re gone."
+                "For a limited time, every 4-night stay includes a 4-hour Spoonbill Fishing Charter for your group. No experience is required—just a craving for an up to 100 pound adrenaline rush that you will never forget."
               }
             </p>
             {/* <p
@@ -183,11 +182,7 @@ export default function AoapHomepageV2() {
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg"
               onClick={() => {
                 if (typeof window !== "undefined") {
-                  window.open(
-                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                    "_blank",
-                    "noopener,noreferrer"
-                  );
+                  window.location.href = "/offers";
                 }
               }}
             />
@@ -206,7 +201,7 @@ export default function AoapHomepageV2() {
               >
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "Just use code 'EARLY10' at checkout."
+                  "Just use code 'FISH' at checkout."
                 }
               </p>
             </div>
