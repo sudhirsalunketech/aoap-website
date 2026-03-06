@@ -103,7 +103,7 @@ export default function OfferSection() {
             <CTAButtonV2
               text="Claim my $1,000 Free Charter"
               variant="orange"
-              className="!text-base !px-3 !py-3"
+              className="!text-base"
               onClick={() =>
                 window.open(
                   "https://www.campspot.com/book/americas-outdoor-adventure-park",
@@ -112,8 +112,8 @@ export default function OfferSection() {
                 )
               }
             />
-            <p className="text-sm md:text-base font-semibold text-black">
-              Just use code &quot;FISH&quot; at checkout
+            <p className="text-sm md:text-sm font-semibold text-[var(--brand-black)]">
+              Just use code &apos;FISH&apos; at checkout
             </p>
           </div>
         </div>

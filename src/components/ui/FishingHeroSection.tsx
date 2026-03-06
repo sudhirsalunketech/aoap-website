@@ -40,6 +40,9 @@ const ADVANTAGE_ITEMS = [
   },
 ] as const;
 
+const CAMPSPOT_URL =
+  "https://www.campspot.com/book/americas-outdoor-adventure-park";
+
 const brandOrangeColor = { color: "var(--brand-orange)" } as const;
 const headingAccentReadableTone = { color: "#e48109" } as const;
 const brandOrangeBorder = { borderColor: "var(--brand-orange)" } as const;
@@ -64,7 +67,7 @@ const markerGifMobile = {
 } as const;
 
 const SCOPED_STYLES = `
-  .fishing-hero { min-height: 1600px; }
+  .fishing-hero { min-height: 1660px; }
   .fishing-hero-cloud { height: 60vh; }
   @media (min-width: 768px) {
     .fishing-hero { min-height: 1100px; }
@@ -72,7 +75,7 @@ const SCOPED_STYLES = `
   }
   @media (min-width: 1024px) {
     .fishing-hero { min-height: 1020px; }
-    .fishing-hero-cloud { height: 45vh; }
+    .fishing-hero-cloud { height: 75vh; }
   }
 `;
 
@@ -139,6 +142,12 @@ function GreenOverlayCard({
 }
 
 export default function FishingHeroSection() {
+  const handleBookNow = () => {
+    if (typeof window !== "undefined") {
+      window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <section
       className="fishing-hero relative w-full overflow-hidden"
@@ -168,7 +177,7 @@ export default function FishingHeroSection() {
         />
       </div>
 
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 text-center text-white">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 lg:pt-8 lg:pb-0 text-center text-white">
         <div className="lg:hidden mt-28 flex flex-col items-center">
           <h1 className="text-3xl md:text-4xl text-[var(--brand-black)] font-semibold">
             Catch a Real-Life Monster in the{" "}
@@ -419,6 +428,20 @@ export default function FishingHeroSection() {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center">
+          <CTAButtonV2
+            text="Claim my $1,000 Free Charter"
+            variant="orange"
+            className="!text-base"
+            onClick={() =>
+              window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer")
+            }
+          />
+          <p className="text-center text-sm mt-4 text-white">
+            Just use code &apos;FISH&apos; at checkout
+          </p>
         </div>
       </div>
     </section>
