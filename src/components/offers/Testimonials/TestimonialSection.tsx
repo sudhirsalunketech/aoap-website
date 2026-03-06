@@ -8,6 +8,7 @@ import {
   REVIEW_CARDS_DATA,
 } from "@/lib/constants/offers-testimonials-data";
 import glowStyles from "@/styles/scss/cardGlow.module.scss";
+import Image from "next/image";
 import React, { useState } from "react";
 import ReviewBadge from "./RatingBage";
 import ReviewCard from "./ratingCard";
@@ -31,7 +32,7 @@ const DesktopTestimonialSection = ({
 }: HoverStateProps) => (
   <>
     {/* ─── Activity Section ─── */}
-    <section className={`${styles.grungeContainer} !mt-10 pb-30`}>
+    <section className={`${styles.grungeContainer} !mt-10 pb-8`}>
       <div
         className={`${styles.sectionContent} flex flex-col max-w-7xl xl:max-w-[85%] mx-auto px-6 lg:px-8 !justify-center !items-center`}
       >
@@ -86,8 +87,19 @@ const DesktopTestimonialSection = ({
               window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer")
             }
           />
-          <p className="text-center text-sm mt-4 text-white">
-            Just use code &apos;FISH&apos; at checkout
+          <p className="mt-2 text-base md:text-lg font-semibold text-white">
+            <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+              <Image
+                src="/icons/home-heading-bg.svg"
+                alt=""
+                fill
+                className="object-contain"
+                aria-hidden="true"
+              />
+              <span className="relative z-10 whitespace-nowrap">
+                Just use code &apos;FISH&apos; at checkout
+              </span>
+            </span>
           </p>
         </div>
       </div>
@@ -132,7 +144,7 @@ const MobileTestimonialSection = ({
 }: HoverStateProps) => (
   <>
     {/* ─── Activity Section ─── */}
-    <section className={`${styles.grungeContainer} !mt-10 pb-16`}>
+    <section className={`${styles.grungeContainer} !mt-10 pb-8`}>
       <div
         className={`${styles.sectionContent} flex flex-col max-w-7xl mx-auto px-4 !justify-center !items-center`}
       >
@@ -177,7 +189,7 @@ const MobileTestimonialSection = ({
             );
           })}
         </div>
-        <div className="mt-10 flex flex-col items-center gap-3">
+        <div className="mt-12 flex flex-col items-center">
           <CTAButtonV2
             text="Claim my $1,000 Free Charter"
             variant="orange"
@@ -186,8 +198,19 @@ const MobileTestimonialSection = ({
               window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer")
             }
           />
-          <p className="text-xs font-semibold text-white/90">
-            Just use code &quot;FISH&quot; at checkout
+          <p className="mt-2 text-base md:text-lg font-semibold text-white">
+            <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+              <Image
+                src="/icons/home-heading-bg.svg"
+                alt=""
+                fill
+                className="object-contain"
+                aria-hidden="true"
+              />
+              <span className="relative z-10 whitespace-nowrap">
+                Just use code &apos;FISH&apos; at checkout
+              </span>
+            </span>
           </p>
         </div>
       </div>
@@ -204,9 +227,7 @@ const MobileTestimonialSection = ({
             <span className={styles.orange}>Hear from Our Adventurers.</span>
           </h2>
         </div>
-        <div className="shrink-0">
-          <ReviewBadge />
-        </div>
+        <div className="shrink-0">{/* <ReviewBadge /> */}</div>
       </div>
 
       {/* Review Cards — horizontal scroll on mobile */}

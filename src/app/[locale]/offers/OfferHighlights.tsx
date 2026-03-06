@@ -119,7 +119,9 @@ const StepCard = ({
             />
           </div>
         </div>
-        <p className="text-xs flex-1">{card.instruction}</p>
+        <p className="text-base md:text-xs 2xl:text-base flex-1">
+          {card.instruction}
+        </p>
       </div>
     </div>
 
@@ -315,12 +317,20 @@ const DesktopOfferHighlights = ({
               className="!text-base"
               onClick={handleBookClick}
             />
-          </div>{" "}
-          <p
-            className="text-center text-sm mt-4"
-            style={{ color: COLORS.brandBlack }}
-          >
-            Just use code &apos;FISH&apos; at checkout
+          </div>
+          <p className="text-center mt-2 text-base md:text-lg font-semibold text-[var(--brand-black)]">
+            <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+              <Image
+                src="/icons/home-heading-bg.svg"
+                alt=""
+                fill
+                className="object-contain"
+                aria-hidden="true"
+              />
+              <span className="relative z-10 whitespace-nowrap">
+                Just use code &apos;FISH&apos; at checkout
+              </span>
+            </span>
           </p>
         </div>
       </div>
@@ -356,7 +366,7 @@ const MobileOfferHighlights = ({
                 A Million-Dollar Playground.
               </span>
             </h2>
-            <p className="mt-3 text-xs max-w-3xl mx-auto leading-relaxed text-white">
+            <p className="mt-3 text-base  max-w-3xl mx-auto leading-relaxed text-white">
               Most resorts charge you for every meal and every ride. At
               America&apos;s Outdoor Adventure Park, your stay covers it all.
               Whether you are in a cozy couple&apos;s cabin starting at $500 per
@@ -364,7 +374,7 @@ const MobileOfferHighlights = ({
               value you get back is massive.
             </p>
             <p className="mt-4 text-xl font-semibold text-white font-[syne]">
-              Here is everything waiting for you at AOAP:
+              Here&apos;s all the other things you get at AOAP included:
             </p>
           </div>
 
@@ -462,7 +472,7 @@ const MobileOfferHighlights = ({
                 unoptimized
               />
               <p
-                className="text-[11px] font-medium leading-relaxed"
+                className="text-base font-medium leading-relaxed"
                 style={{ color: COLORS.brandBlack }}
               >
                 <span
@@ -505,7 +515,7 @@ const MobileOfferHighlights = ({
                 </span>
               </h2>
               <p
-                className="mt-2 text-xs max-w-2xl mx-auto leading-relaxed"
+                className="mt-2 text-base max-w-2xl mx-auto leading-relaxed"
                 style={{ color: COLORS.textMuted }}
               >
                 We&apos;ve simplified the process so you can focus on the fight.
@@ -529,11 +539,19 @@ const MobileOfferHighlights = ({
                 onClick={handleBookClick}
               />
             </div>
-            <p
-              className="text-center text-sm mt-2"
-              style={{ color: COLORS.brandBlack }}
-            >
-              Just use code &apos;FISH&apos; at checkout
+            <p className="text-center mt-2 text-base font-semibold text-[var(--brand-black)]">
+              <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+                <Image
+                  src="/icons/home-heading-bg.svg"
+                  alt=""
+                  fill
+                  className="object-contain"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 whitespace-nowrap">
+                  Just use code &apos;FISH&apos; at checkout
+                </span>
+              </span>
             </p>
           </div>
         </div>

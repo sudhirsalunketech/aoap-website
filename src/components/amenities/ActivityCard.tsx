@@ -120,7 +120,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
             </div>
           )}
 
-          <p className="mt-1 text-sm leading-relaxed md:line-clamp-3 lg:line-clamp-4 flex-1">
+          <p className="mt-1 text-base md:text-sm 2xl:text-base leading-relaxed md:line-clamp-3 lg:line-clamp-4 flex-1">
             {description}
           </p>
         </div>

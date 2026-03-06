@@ -93,13 +93,13 @@ export default function OfferSection() {
         </div>
 
         {/* ===== Booking CTA Row ===== */}
-        <div className="mt-8 lg:mt-[38px] flex flex-col items-center gap-[14px] pb-4">
+        <div className="mt-8 lg:mt-[38px] flex flex-col items-center pb-4">
           <p className="max-w-[759px] text-[14px] md:text-[17px] lg:text-[18px] font-semibold text-[var(--brand-black)] leading-[27px]">
             If you book today, you lock in the lower price and get the $1,000
             fishing trip for free.
           </p>
 
-          <div className="mt-12 flex flex-col items-center gap-3">
+          <div className="mt-6 flex flex-col items-center gap-3">
             <CTAButtonV2
               text="Claim my $1,000 Free Charter"
               variant="orange"
@@ -112,8 +112,22 @@ export default function OfferSection() {
                 )
               }
             />
-            <p className="text-sm md:text-sm font-semibold text-[var(--brand-black)]">
+            {/* <p className="text-sm md:text-sm font-semibold text-[var(--brand-black)]">
               Just use code &apos;FISH&apos; at checkout
+            </p> */}
+            <p className="text-base md:text-lg font-semibold text-[var(--brand-black)]">
+              <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+                <Image
+                  src="/icons/home-heading-bg.svg"
+                  alt=""
+                  fill
+                  className="object-contain"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 whitespace-nowrap">
+                  Just use code &apos;FISH&apos; at checkout
+                </span>
+              </span>
             </p>
           </div>
         </div>
