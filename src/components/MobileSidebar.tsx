@@ -101,7 +101,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
 
   const premiumCards = [
     {
-      title: "best of fishing",
+      title: "Best of Fishing",
       image: "/images/offers/activity/testimonials-activity-4.png",
       href: "/offers",
     },

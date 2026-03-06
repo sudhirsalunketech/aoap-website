@@ -408,7 +408,7 @@ export default function MainNavbarV2({
         },
         cards: [
           {
-            title: "best of fishing",
+            title: "Best of Fishing",
             image: "/images/offers/activity/testimonials-activity-4.png",
             href: "/offers",
           },
