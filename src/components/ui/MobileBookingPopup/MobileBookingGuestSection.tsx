@@ -1,8 +1,8 @@
 "use client";
 
+import { useBookingLimits } from "@/hooks/useBookingLimits";
 import Image from "next/image";
 import React from "react";
-import { useBookingLimits } from "@/hooks/useBookingLimits";
 import styles from "./MobileBookingGuestSection.module.scss";
 
 export type MobileBookingGuestSectionProps = {
@@ -36,6 +36,7 @@ export default function MobileBookingGuestSection({
   onPetsChange,
 }: MobileBookingGuestSectionProps) {
   const { maxGuests, maxChildren, maxPets } = useBookingLimits();
+  const [pressedButton, setPressedButton] = React.useState<string | null>(null);
 
   const handleDecrement = (
     current: number,
@@ -55,11 +56,13 @@ export default function MobileBookingGuestSection({
   const hasGuests = adults + childrenCount + pets > 0;
 
   const GuestCounter = ({
+    keyName,
     label,
     count,
     onDecrement,
     onIncrement,
   }: {
+    keyName: string;
     label: string;
     count: number;
     onDecrement: () => void;
@@ -72,7 +75,11 @@ export default function MobileBookingGuestSection({
           type="button"
           onClick={onDecrement}
           disabled={count === 0}
-          className="guest-selector-button"
+          className={`${styles.counterButton} ${pressedButton === `${keyName}-dec` ? styles.counterButtonActive : ""}`}
+          onPointerDown={() => setPressedButton(`${keyName}-dec`)}
+          onPointerUp={() => setPressedButton(null)}
+          onPointerLeave={() => setPressedButton(null)}
+          onPointerCancel={() => setPressedButton(null)}
           aria-label={`Decrease ${label}`}
         >
           <Image
@@ -87,7 +94,11 @@ export default function MobileBookingGuestSection({
         <button
           type="button"
           onClick={onIncrement}
-          className="guest-selector-button"
+          className={`${styles.counterButton} ${pressedButton === `${keyName}-inc` ? styles.counterButtonActive : ""}`}
+          onPointerDown={() => setPressedButton(`${keyName}-inc`)}
+          onPointerUp={() => setPressedButton(null)}
+          onPointerLeave={() => setPressedButton(null)}
+          onPointerCancel={() => setPressedButton(null)}
           aria-label={`Increase ${label}`}
         >
           <Image
@@ -127,6 +138,7 @@ export default function MobileBookingGuestSection({
 
       <div className={styles.guestRows}>
         <GuestCounter
+          keyName="adults"
           label="Adults"
           count={adults}
           onDecrement={() => handleDecrement(adults, onAdultsChange)}
@@ -135,6 +147,7 @@ export default function MobileBookingGuestSection({
           }}
         />
         <GuestCounter
+          keyName="children"
           label="Children"
           count={childrenCount}
           onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
@@ -144,6 +157,7 @@ export default function MobileBookingGuestSection({
           }}
         />
         <GuestCounter
+          keyName="pets"
           label="Pets"
           count={pets}
           onDecrement={() => handleDecrement(pets, onPetsChange)}

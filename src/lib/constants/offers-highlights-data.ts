@@ -18,23 +18,15 @@ export const AMENITY_CARDS: AmenityCardType[] = [
   {
     id: "daily-adventure",
     title: "Daily Adventure Sessions",
-    description:
-      "Every day of your stay includes a seat in our elite adventures. This includes our Professional Racing Clinics, Guided Trail Rides through scenic creeks, and high-adrenaline Night Rides.",
+    // description:
+    //   "Every day of your stay includes a seat in our elite adventures. This includes our Professional Racing Clinics, Guided Trail Rides through scenic creeks, and high-adrenaline Night Rides.",
+    list: [
+      "Every day of your stay includes a seat in our elite adventures.",
+      "This includes our Professional Racing Clinics and Guided Trail Rides through scenic creeks.",
+      "You’ll also experience our high-adrenaline Night Rides.",
+    ],
+
     image: "/images/activities/racing-clinic.png",
-  },
-  {
-    id: "aoap-fleet",
-    title: "The AOAP Fleet",
-    description:
-      "You don't need to own a machine to ride like a pro. Your stay includes the use of a Polaris RZR Side-by-Side during your scheduled adventures.",
-    image: "/images/amenities-images/trails-car.jpg",
-  },
-  {
-    id: "chef-dining",
-    title: "Chef-Prepared Dining",
-    description:
-      "Stop worrying about the bill. All your meals, snacks, and non-alcoholic drinks are included in your stay.",
-    image: "/images/activities/food-and-dining.png",
   },
   {
     id: "action-zone",
@@ -58,6 +50,20 @@ export const AMENITY_CARDS: AmenityCardType[] = [
     ],
     image: "/images/amenities/resort-pool.png",
   },
+  {
+    id: "aoap-fleet",
+    title: "The AOAP Fleet",
+    description:
+      "You don't need to own a machine to ride like a pro. Your stay includes the use of a Polaris RZR Side-by-Side during your scheduled adventures.",
+    image: "/images/amenities-images/trails-car.jpg",
+  },
+  {
+    id: "chef-dining",
+    title: "Chef-Prepared Dining",
+    description:
+      "Stop worrying about the bill. All your meals, snacks, and non-alcoholic drinks are included in your stay.",
+    image: "/images/activities/food-and-dining.png",
+  },
 ];
 
 export const LOCK_IN_STEPS: LockInStepType[] = [
@@ -73,7 +79,7 @@ export const LOCK_IN_STEPS: LockInStepType[] = [
     icon: "/icons/offer-icon/choose-your-date-icon.png",
     heading: "Book 4+ Nights.",
     instruction:
-      "Simply select any stay of 4 nights or longer. That's it! No promo codes or complex add-ons required.",
+      "Simply stay 4 nights or longer, and that’s it! Use promo code 'FISH' at checkout",
   },
   {
     step: 3,

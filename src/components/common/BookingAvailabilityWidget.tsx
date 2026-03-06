@@ -66,7 +66,7 @@ export default function BookingAvailabilityWidget({
         ? format(dateRange.from, "yyyy-MM-dd")
         : "";
       const endDate = dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "";
-      const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
+      const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/search/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
       window.open(campspotUrl, "_blank", "noopener,noreferrer");
     }
   };

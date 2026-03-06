@@ -2,7 +2,6 @@
 
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
-import NoRecordsFound from "@/components/common/NoRecordsFound";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import { DateRange } from "@/components/ui/BookingCalendar";
@@ -381,8 +380,36 @@ function ListingsPageContent() {
               {loading ? (
                 <LoadingSpinner message="Loading listings..." />
               ) : error ? (
-                <div className="py-12 text-center">
-                  <p className="text-red-600 mb-4">{error}</p>
+                <div
+                  className={`mx-auto flex flex-col items-center text-center ${
+                    isMobile ? "py-10 px-4" : "py-14 px-6"
+                  }`}
+                >
+                  <Image
+                    src="/images/faq/no-result-found.svg"
+                    alt="No listings available"
+                    width={isMobile ? 190 : 250}
+                    height={isMobile ? 150 : 200}
+                    className="mb-5"
+                    priority={false}
+                  />
+                  <h3
+                    className={`font-semibold text-brand-black ${
+                      isMobile ? "text-lg mb-2" : "text-2xl mb-3"
+                    }`}
+                  >
+                    Your perfect stay is just one refresh away
+                  </h3>
+                  <p
+                    className={`text-[#5D5D5D] ${
+                      isMobile
+                        ? "text-sm mb-4 max-w-[20rem]"
+                        : "text-base mb-5 max-w-[30rem]"
+                    }`}
+                  >
+                    We could not load cabins right now. Please refresh listings
+                    to continue your booking journey.
+                  </p>
                   <button
                     onClick={() => {
                       if (checkIn && checkOut) {
@@ -395,13 +422,45 @@ function ListingsPageContent() {
                         });
                       }
                     }}
-                    className="px-4 py-2 bg-[#F5A039] text-white rounded-lg hover:opacity-90 transition-opacity"
+                    className={`bg-[#F5A039] text-white rounded-lg hover:opacity-90 transition-opacity ${
+                      isMobile ? "px-4 py-2 text-sm" : "px-5 py-2.5 text-base"
+                    }`}
                   >
-                    Retry
+                    Refresh Listings
                   </button>
                 </div>
               ) : listings.length === 0 ? (
-                <NoRecordsFound message="No listings found for your search criteria" />
+                <div
+                  className={`mx-auto flex flex-col items-center text-center ${
+                    isMobile ? "py-10 px-4" : "py-14 px-6"
+                  }`}
+                >
+                  <Image
+                    src="/images/faq/no-result-found.svg"
+                    alt="No listings found"
+                    width={isMobile ? 190 : 250}
+                    height={isMobile ? 150 : 200}
+                    className="mb-5"
+                    priority={false}
+                  />
+                  <h3
+                    className={`font-semibold text-brand-black ${
+                      isMobile ? "text-lg mb-2" : "text-2xl mb-3"
+                    }`}
+                  >
+                    No stays match this trip yet
+                  </h3>
+                  <p
+                    className={`text-[#5D5D5D] ${
+                      isMobile
+                        ? "text-sm max-w-[20rem]"
+                        : "text-base max-w-[30rem]"
+                    }`}
+                  >
+                    Try adjusting dates, guest count, or filters to unlock more
+                    all-inclusive cabin options.
+                  </p>
+                </div>
               ) : (
                 <div className={isMobile ? "space-y-4" : "space-y-6"}>
                   {listings.map((listing) => (
@@ -435,10 +494,12 @@ function ListingsPageContent() {
                     units: listing.units,
                   }))}
                   onProceedToPayment={() => {
-                    const cartParams = new URLSearchParams();
-                    if (checkIn) cartParams.set("checkIn", checkIn);
-                    if (checkOut) cartParams.set("checkOut", checkOut);
-                    router.push(`/addons?${cartParams.toString()}`);
+                    const currentQueryString = searchParams.toString();
+                    router.push(
+                      currentQueryString
+                        ? `/checkout-page?${currentQueryString}`
+                        : "/checkout-page"
+                    );
                   }}
                 />
 
@@ -469,10 +530,12 @@ function ListingsPageContent() {
           }))}
           isMobile
           onProceedToPayment={() => {
-            const cartParams = new URLSearchParams();
-            if (checkIn) cartParams.set("checkIn", checkIn);
-            if (checkOut) cartParams.set("checkOut", checkOut);
-            router.push(`/addons?${cartParams.toString()}`);
+            const currentQueryString = searchParams.toString();
+            router.push(
+              currentQueryString
+                ? `/checkout-page?${currentQueryString}`
+                : "/checkout-page"
+            );
           }}
         />
       ) : (

@@ -129,6 +129,7 @@ a {
   --accent-2: #{$accent-2};
   --accent-green: #{$accent-green};
   --light-orange-100: #{$light-orange-100};
+  --light-orange-100-hex: #{$light-orange-100-hex};
   --accent-dark: #{$accent-dark};
   --brand-orange-200: #{$brand-orange-200};
   --light-orange-200: #{$light-orange-200};
@@ -859,7 +860,7 @@ a {
   border-radius: 1.25rem;
   background: #fff;
   box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
-  padding-top: 1.25rem;
+  // padding-top: 1.25rem;
   margin-bottom: 1.25rem;
 
   &__title {
@@ -1220,13 +1221,14 @@ a {
     &::after {
       content: "";
       position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%) rotate(45deg);
-      width: 0.375rem;
-      height: 0.625rem;
+      /* Adjusted positioning for optical centering */
+      left: 35%;
+      top: 15%;
+      width: 0.35rem;
+      height: 0.65rem;
       border: solid white;
-      border-width: 0 0.125rem 0.125rem 0;
+      border-width: 0 0.15rem 0.15rem 0;
+      transform: rotate(45deg);
     }
   }
 
@@ -1306,14 +1308,27 @@ a {
   border-radius: 50%;
   border: 1px solid #e2e2e2;
   background: #fff;
+  color: $brand-black;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
 
-  &:hover:not(:disabled) {
-    border-color: $brand-black;
+  img {
+    transition: filter 0.2s ease;
+  }
+
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    background: #fff5ea;
+    border-color: $brand-orange;
+    color: $brand-orange;
+
+    img {
+      filter: invert(66%) sepia(59%) saturate(1154%) hue-rotate(340deg)
+        brightness(101%) contrast(93%);
+    }
   }
 
   &:disabled {

@@ -73,7 +73,9 @@ const CheckoutPageContent: React.FC = () => {
             </div>
           </section>
           <section className={`${styles.rightSection} mt-12 ml-40 `}>
-            <BookingSummary showActions={false} />
+            <Suspense fallback={null}>
+              <BookingSummary showActions={false} />
+            </Suspense>
           </section>
         </main>
       </div>
@@ -89,7 +91,9 @@ const CheckoutPageContent: React.FC = () => {
       {/* Mobile: Sticky bottom BookingSummary (only when cart has items) */}
       {hasCartItems && (
         <div className="block md:hidden">
-          <BookingSummary showActions={false} isMobile />
+          <Suspense fallback={null}>
+            <BookingSummary showActions={false} isMobile />
+          </Suspense>
         </div>
       )}
     </>

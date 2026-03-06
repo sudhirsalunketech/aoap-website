@@ -1,6 +1,5 @@
-import React from "react";
-import Image from "next/image";
 import { COLORS } from "@/constants/colors";
+import Image from "next/image";
 
 // Type definition for card data
 type CardData = {
@@ -27,37 +26,66 @@ const renderIcon = (icon: React.ReactNode | string) => {
 };
 
 // Easy to modify card data - change any field here
+// const cardsData: CardData[] = [
+//   {
+//     step: 1,
+//     icon: "/icons/planning-call.svg",
+//     heading: "The Planning Call",
+//     instruction:
+//       "One of our pre-arrival reps will call you personally. We will help you build your perfect itinerary. We’ll look at our schedule together and lock in the exact day and time for your 4-hour fishing hunt.",
+//   },
+//   {
+//     step: 2,
+//     icon: "/icons/free-ride.svg", // Change this to a different icon component or image path
+//     heading: "The Free Ride", // Change this heading
+//     instruction:
+//       "You don’t need to worry about driving or directions. On the day of your trip, we’ll pick you up at the resort and take you to the marina. After the 4-hour trip, we’ll bring you back to your cabin.", // Change this paragraph
+//   },
+//   {
+//     step: 3,
+//     icon: "/icons/foods-drinks.svg", // Change this to a different icon component or image path
+//     heading: "Food & Drinks on the Boat", // Change this heading
+//     instruction:
+//       "Since you are at an all-inclusive resort, your meals are already covered. We will provide snacks and drinks from our chef-prepared meal plan so you can stay energized while you fight the giants.", // Change this paragraph
+//   },
+//   {
+//     step: 4,
+//     icon: "/icons/hunt.svg", // Change this to a different icon component or image path
+//     heading: "The Hunt Itself", // Change this heading
+//     instruction:
+//       "Your first 10 minutes are all about meeting your pro-guide and getting off the dock. Then, you spend over 4 hours on the water. We do several sessions of 'Scoping' and 'Trolling' to make sure everyone in your group gets a chance to feel the rush of the catch.", // Change this paragraph
+//   },
+// ];
 const cardsData: CardData[] = [
   {
     step: 1,
     icon: "/icons/planning-call.svg",
     heading: "The Planning Call",
     instruction:
-      "One of our pre-arrival reps will call you personally. We will help you build your perfect itinerary. We’ll look at our schedule together and lock in the exact day and time for your 4-hour fishing hunt.",
+      "One of our pre-arrival reps will call you personally to plan your itinerary and schedule the exact day and time for your 4-hour fishing hunt.",
   },
   {
     step: 2,
-    icon: "/icons/free-ride.svg", // Change this to a different icon component or image path
-    heading: "The Free Ride", // Change this heading
+    icon: "/icons/free-ride.svg",
+    heading: "The Free Ride",
     instruction:
-      "You don’t have to worry about driving or directions. On the day of your trip, we will pick you up at the resort and transport you straight to the marina. After the 4-hour trip is done, we’ll be there to pick you up and take you back to your cabin.", // Change this paragraph
+      "No need to worry about driving. On the day of your trip, we’ll pick you up from the resort, take you to the marina, and bring you back after the 4-hour adventure.",
   },
   {
     step: 3,
-    icon: "/icons/foods-drinks.svg", // Change this to a different icon component or image path
-    heading: "Food & Drinks on the Boat", // Change this heading
+    icon: "/icons/foods-drinks.svg",
+    heading: "Food & Drinks on the Boat",
     instruction:
-      "Since you are at an all-inclusive resort, your meals are already covered. We will provide snacks and drinks from our chef-prepared meal plan so you can stay energized while you fight the giants.", // Change this paragraph
+      "Since you're at an all-inclusive resort, meals are covered. We’ll provide snacks and drinks from our chef-prepared plan to keep you energized on the water.",
   },
   {
     step: 4,
-    icon: "/icons/hunt.svg", // Change this to a different icon component or image path
-    heading: "The Hunt Itself", // Change this heading
+    icon: "/icons/hunt.svg",
+    heading: "The Hunt Itself",
     instruction:
-      "Your first 10 minutes are all about meeting your pro-guide and getting off the dock. Then, you spend over 4 hours on the water. We do several sessions of 'Scoping' and 'Trolling' to make sure everyone in your group gets a chance to feel the rush of the catch.", // Change this paragraph
+      "Meet your pro-guide, head out from the dock, and spend over 4 hours on the water. We’ll run multiple scoping and trolling sessions so everyone gets a chance to feel the thrill of the catch.",
   },
 ];
-
 const HowItWork = () => {
   return (
     <section className="relative w-full">
@@ -66,7 +94,7 @@ const HowItWork = () => {
         <div className="w-full lg:w-[80%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto relative pt-8 md:pt-12">
           {/* Heading */}
           <div className="w-full px-4 md:px-6">
-            <h2 className="text-3xl text-[var(--brand-black)] font-bold text-center">
+            <h2 className="text-3xl md:text-4xl 2xl:text-5xl text-[var(--brand-black)] font-bold text-center">
               We Handle the Details.
               <br />{" "}
               <span className="text-[var(--brand-orange)]">
@@ -74,7 +102,7 @@ const HowItWork = () => {
                 You Handle the Adventure.
               </span>
             </h2>
-            <p className="text-sm text-center mt-2">
+            <p className="text-base text-center mt-2">
               {" "}
               We want your trip to be as smooth as the water at sunrise. From
               the moment you book your 4-night stay, <br /> our team goes to
@@ -128,17 +156,7 @@ const HowItWork = () => {
                       </div>
 
                       {/* Heading */}
-                      <h3
-                        className="text-[var(--brand-black)] text-center mb-4"
-                        style={{
-                          fontFamily: "Poppins, sans-serif",
-                          fontSize: "1rem",
-                          fontWeight: 900,
-                          WebkitTextStroke: "0.2px",
-                          textShadow: "0.2px 0.2px 0px rgba(0,0,0,0.1)",
-                          letterSpacing: "0.01em",
-                        }}
-                      >
+                      <h3 className="text-[var(--brand-black)] text-center mb-4 text-xl md:text-lg !font-bold 2xl:text-xl drop-shadow-[0.2px_0.2px_0_rgba(0,0,0,0.1)]">
                         {card.heading}
                       </h3>
 
@@ -163,7 +181,9 @@ const HowItWork = () => {
                             />
                           </div>
                         </div>
-                        <p className="text-xs flex-1">{card.instruction}</p>
+                        <p className="text-lg md:text-sm 2xl:text-lg flex-1">
+                          {card.instruction}
+                        </p>
                       </div>
                     </div>
 

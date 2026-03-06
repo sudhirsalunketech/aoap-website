@@ -1,8 +1,8 @@
 "use client";
 
-import * as React from "react";
-import Image from "next/image";
 import styles from "@/components/ui/styles/AddGuests.module.scss";
+import Image from "next/image";
+import * as React from "react";
 
 interface AddGuestsProps extends React.HTMLAttributes<HTMLDivElement> {
   isMobile?: boolean;
@@ -62,10 +62,10 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
     return (
       <div
         ref={ref}
-        className={`flex flex-col gap-1 cursor-pointer ${isMobile ? "min-w-0" : "min-w-[160px]"} ${styles.container}`}
+        className={`flex flex-col gap-1 cursor-pointer min-w-0 ${styles.container}`}
         {...props}
       >
-        <div className="flex items-start gap-3 flex-shrink-0">
+        <div className="flex items-start gap-3 min-w-0">
           <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
             group
           </span>
@@ -75,10 +75,14 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
             height="18"
             alt="calendar"
           /> */}
-          <div className={`flex flex-col`}>
-            <span className={`uppercase text-sm`}>No. of Guests</span>
+          <div className="flex flex-col min-w-0">
             <span
-              className={`text-[13px] whitespace-nowrap ${hasGuests ? "font-medium" : styles.addGuestsPlaceholder}`}
+              className={`uppercase text-[12px] text-[var(--brand-black)] font-medium`}
+            >
+              No. of Guests
+            </span>
+            <span
+              className={`block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[13px] ${hasGuests ? "font-medium" : styles.addGuestsPlaceholder}`}
             >
               {displayText}
             </span>

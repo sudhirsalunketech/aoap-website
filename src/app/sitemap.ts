@@ -1,5 +1,6 @@
 import { sitemapConfig } from "@/lib/sitemap-config";
 import { sanitizeSlug } from "@/lib/sitemap-utils";
+import { getSiteBaseUrl } from "@/lib/seo/site-url";
 import { MetadataRoute } from "next";
 
 // Type definitions based on actual API responses
@@ -89,7 +90,7 @@ async function getPublishedProducts(): Promise<Product[]> {
  * 3. Cabin detail pages (from API)
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://aoapark.com";
+  const baseUrl = getSiteBaseUrl();
   const env = process.env.NODE_ENV || "development";
 
   console.log(`Sitemap generation started - ENV: ${env}, Base URL: ${baseUrl}`);

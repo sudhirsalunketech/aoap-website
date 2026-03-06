@@ -654,7 +654,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
               onClick={() => setOpen(false)}
             >
               <div
-                className={styles.mobileBottomSheet}
+                className={cn(styles.mobileBottomSheet, "rounded-t-[12px]")}
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Grunge border image on top */}
@@ -672,7 +672,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg [&>button]:hidden">
+      <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg rounded-xl [&>button]:hidden">
         <DialogTitle className="sr-only">Filters</DialogTitle>
         {popupContent}
       </DialogContent>

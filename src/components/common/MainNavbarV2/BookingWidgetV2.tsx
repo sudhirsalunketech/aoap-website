@@ -2,15 +2,15 @@
 
 import { Link, useRouter } from "@/i18n/navigation";
 import { format, parseISO } from "date-fns";
+import { useSearchParams } from "next/navigation";
 import {
   startTransition,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
-  useCallback,
 } from "react";
-import { useSearchParams } from "next/navigation";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import GuestSelector from "@/components/common/GuestSelector";
@@ -141,7 +141,7 @@ export default function BookingWidgetV2({
   // Handle check availability button click
   const handleCheckAvailability = () => {
     if (adults + children + pets === 0) return;
-
+    console.log("enableBookingEngine", enableBookingEngine);
     if (enableBookingEngine) {
       // Internal navigation to listings page
       if (prefetchUrl) {
@@ -155,7 +155,7 @@ export default function BookingWidgetV2({
         ? format(dateRange.from, "yyyy-MM-dd")
         : "";
       const endDate = dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "";
-      const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
+      const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/search/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
       window.open(campspotUrl, "_blank", "noopener,noreferrer");
     }
   };
@@ -208,6 +208,13 @@ export default function BookingWidgetV2({
   const safeDateRange = mounted ? dateRange : undefined;
 
   const widgetRef = useRef<HTMLDivElement>(null);
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [isGuestsOpen, setIsGuestsOpen] = useState(false);
+  const [isCalendarHovered, setIsCalendarHovered] = useState(false);
+  const [isGuestsHovered, setIsGuestsHovered] = useState(false);
+  const hideDivider =
+    isCalendarOpen || isGuestsOpen || isCalendarHovered || isGuestsHovered;
+
   const getBarRect = useCallback(() => {
     return widgetRef.current?.parentElement?.getBoundingClientRect() ?? null;
   }, []);
@@ -224,30 +231,47 @@ export default function BookingWidgetV2({
         </Link>
       )}
 
-      <BookingCalendar
-        isMobile={false}
-        onDateRangeChange={handleDateRangeChange}
-        getBarRect={getBarRect}
-        externalDateRange={safeDateRange}
-        initialDateRange={urlDateRange}
+      <div
+        className={`${styles.interactiveSegment} ${styles.calendarSegment} ${isCalendarOpen ? styles.interactiveSegmentActive : ""}`}
+        onMouseEnter={() => setIsCalendarHovered(true)}
+        onMouseLeave={() => setIsCalendarHovered(false)}
+      >
+        <BookingCalendar
+          isMobile={false}
+          onDateRangeChange={handleDateRangeChange}
+          getBarRect={getBarRect}
+          externalDateRange={safeDateRange}
+          initialDateRange={urlDateRange}
+          onOpenChange={setIsCalendarOpen}
+        />
+      </div>
+
+      <div
+        className={`h-12 w-px mx-4 ml-26 ${styles.divider} ${hideDivider ? styles.dividerHidden : ""}`}
       />
 
-      <div className={`h-12 w-px mx-4 ${styles.divider}`} />
-
-      <GuestSelector
-        adults={safeAdults}
-        childrenCount={safeChildren}
-        pets={safePets}
-        onAdultsChange={handleAdultsChange}
-        onChildrenChange={handleChildrenChange}
-        onPetsChange={handlePetsChange}
+      <div
+        className={`${styles.interactiveSegment} ${styles.guestSegment} ${compact ? styles.guestSegmentCompact : ""} ${isGuestsOpen ? styles.interactiveSegmentActive : ""}`}
+        onMouseEnter={() => setIsGuestsHovered(true)}
+        onMouseLeave={() => setIsGuestsHovered(false)}
       >
-        <AddGuests
+        <GuestSelector
           adults={safeAdults}
           childrenCount={safeChildren}
           pets={safePets}
-        />
-      </GuestSelector>
+          onAdultsChange={handleAdultsChange}
+          onChildrenChange={handleChildrenChange}
+          onPetsChange={handlePetsChange}
+          onOpenChange={setIsGuestsOpen}
+          alignOffset={-15}
+        >
+          <AddGuests
+            adults={safeAdults}
+            childrenCount={safeChildren}
+            pets={safePets}
+          />
+        </GuestSelector>
+      </div>
 
       {/* Same CTA button for both compact and full modes - ml-auto keeps it right-aligned */}
       <CTAButtonV2

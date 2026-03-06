@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import Image from "next/image";
+import React from "react";
 
 const CAMPSPOT_URL =
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
@@ -59,32 +59,36 @@ const ClockTiking: React.FC = () => {
             The clock is ticking.
           </h2>
 
-          <p className="text-sm md:text-base leading-relaxed opacity-90 max-w-3xl">
+          <p className="text-base md:text-base 2xl:text-base leading-relaxed opacity-90 max-w-3xl">
             Between our 10% price increase and our 30-booking limit, these spots
             are filling up fast. Once the 30th spot is gone, the $1,000 fishing
             trip goes back to full price.
           </p>
-          <p className="text-sm md:text-base leading-relaxed opacity-90 max-w-3xl">
+          <p className="text-base md:text-base 2xl:text-base leading-relaxed opacity-90 max-w-3xl">
             Secure your cabin, grab your 4 free tickets to the lake, and get
             ready for the hunt of a lifetime.
           </p>
 
-          <div className="relative mt-2 md:mt-4 w-full flex justify-center">
-            <div
-              className="absolute inset-0 -inset-x-6 -inset-y-4 rounded-full blur-2xl opacity-50 animate-pulse pointer-events-none"
-              style={smokeGlowInner}
+          <div className="relative z-10">
+            <CTAButtonV2
+              text="Claim my $1,000 Free Charter"
+              variant="orange"
+              onClick={handleBookNow}
             />
-            <div
-              className="absolute inset-0 -inset-x-10 -inset-y-6 rounded-full blur-3xl opacity-30 animate-pulse pointer-events-none"
-              style={smokeGlowOuter}
-            />
-            <div className="relative z-10">
-              <CTAButtonV2
-                text="Claim 1 Of The 30 Free Charters Now"
-                variant="orange"
-                onClick={handleBookNow}
-              />
-            </div>
+            <p className="mt-2 text-base md:text-lg font-semibold text-[var(--brand-black)]">
+              <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+                <Image
+                  src="/icons/home-heading-bg.svg"
+                  alt=""
+                  fill
+                  className="object-contain"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 whitespace-nowrap">
+                  Just use code &apos;FISH&apos; at checkout
+                </span>
+              </span>
+            </p>
           </div>
         </div>
       </div>
