@@ -1,10 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import CalendarSimpleIcon from "../icons/CalendarSimpleIcon";
 import styles from "./styles/ActiveBookingsView.module.scss";
-import CTAButton from "@/components/ui/CTAButton";
-import { useMobile } from "@/hooks/useMobile";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { useActiveBookings } from "@/hooks/useActiveBookings";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
@@ -18,7 +16,21 @@ export default function ActiveBookingsView({
   type = "active",
 }: ActiveBookingsViewProps) {
   const { bookings, loading } = useActiveBookings(type);
-  const isMobile = useMobile();
+
+  // Temporary dummy data to match provided design when there are no bookings
+  const dummyBooking = {
+    id: 2145638,
+    status: "Confirmed",
+    paymentStatus: "Balance Payment Completed",
+    image: "",
+    title:
+      "Trackside Bunk House, Blue Duplex D Cabin – D3, Polaris RZR 4-Seater",
+    nights: 3,
+    checkIn: "Fri, Nov 7, 2025 | 4:00 PM",
+    checkOut: "Tue, Nov 10, 2025 | 11:00 AM",
+    depositPaid: "5,000.00",
+    balanceDue: "10,232.00",
+  };
 
   if (loading) {
     return (
@@ -28,21 +40,9 @@ export default function ActiveBookingsView({
     );
   }
 
-  if (bookings.length === 0) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <p className={styles["booking-id"]}>
-            No {type === "active" ? "Active" : "Past"} Bookings
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className={styles.container}>
-      {bookings.map((booking) => {
+      {(bookings.length > 0 ? bookings : [dummyBooking]).map((booking) => {
         return (
           <div key={booking.id} className={styles.bookingWrapper}>
             {/* Header */}
@@ -61,7 +61,7 @@ export default function ActiveBookingsView({
                 </span>
                 <div className={styles["progress-divider"]}></div>
                 <span className={styles["progress-text-secondary"]}>
-                  Payment Status: {booking.paymentStatus}
+                  {booking.paymentStatus}
                 </span>
               </div>
             </div>
@@ -71,27 +71,40 @@ export default function ActiveBookingsView({
               {/* Main Booking Card */}
               <div className={styles["booking-card"]}>
                 <div className={styles["card-content"]}>
-                  {/* Image Collage - simplified for now */}
+                  {/* Image Collage - reused from OverviewView */}
                   <div className={styles["image-collage"]}>
                     <div className={styles["image-grid"]}>
                       <div
                         className={`${styles["image-item"]} ${styles["image-item-full"]}`}
                       >
-                        {booking.image ? (
-                          <Image
-                            src={booking.image}
-                            alt={booking.title || "Booking Image"}
-                            fill
-                            className="object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-gray-200" />
-                        )}
+                        <Image
+                          src="/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg"
+                          alt="Cabins"
+                          fill
+                          className="object-cover"
+                        />
                       </div>
-                      {/* Add more images if available */}
+                      <div className={styles["image-item"]}>
+                        <Image
+                          src="/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg"
+                          alt="Blue Cabin"
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className={styles["image-item"]}>
+                        <Image
+                          src="/images/2-seater-vehicle.png"
+                          alt="Polaris RZR"
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
                     </div>
                     <div className={styles["all-inclusive-badge"]}>
-                      ALL INCLUSIVE
+                      ALL
+                      <br />
+                      INCLUSIVE
                     </div>
                   </div>
 
@@ -138,12 +151,22 @@ export default function ActiveBookingsView({
               </div>
 
               {/* Payment Summary */}
-              <div className={styles["payment-column"]}>
-                <div className={styles["payment-card"]}>
-                  <div className={styles["payment-content"]}>
-                    <div className={styles["payment-section"]}>
+              <div
+                className={`${styles["payment-column"]} flex w-full lg:w-auto`}
+              >
+                <div
+                  className={`${styles["payment-card"]} w-full flex flex-col`}
+                >
+                  <div
+                    className={`${styles["payment-content"]} flex flex-col gap-4`}
+                  >
+                    <div
+                      className={`${styles["payment-section"]} flex flex-col`}
+                    >
                       <h4 className={styles["payment-title"]}>You have paid</h4>
-                      <div className={styles["payment-details"]}>
+                      <div
+                        className={`${styles["payment-details"]} flex items-center justify-between gap-2 flex-wrap`}
+                      >
                         <p className={styles["payment-label"]}>
                           Deposit Amount
                         </p>
@@ -153,13 +176,18 @@ export default function ActiveBookingsView({
                       </div>
                     </div>
 
+                    {/* Center divider between "You have paid" and "Balance to be paid" */}
+                    <div className={styles["payment-divider"]} />
+
                     <div
-                      className={`${styles["payment-section"]} ${styles["payment-divider"]}`}
+                      className={`${styles["payment-section"]} flex flex-col`}
                     >
                       <h4 className={styles["payment-title"]}>
                         Balance to be paid
                       </h4>
-                      <div className={styles["payment-details-with-margin"]}>
+                      <div
+                        className={`${styles["payment-details-with-margin"]} flex items-center justify-between gap-2 flex-wrap`}
+                      >
                         <p className={styles["payment-label-deposit"]}>
                           Balance Amount
                         </p>
@@ -167,69 +195,30 @@ export default function ActiveBookingsView({
                           ${booking.balanceDue}
                         </p>
                       </div>
-                      <CTAButton
-                        text="Pay Balance Due"
-                        bgColor="var(--brand-orange)"
-                        textColor="white"
-                        isMobile={isMobile}
-                        icon={
-                          <svg
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            className={`w-3.5 h-3.5 ${styles["pay-arrow-animation"]} transition-colors duration-300`}
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 12h14M12 5l7 7-7 7"
-                            />
-                          </svg>
-                        }
-                        iconBackgroundColor="transparent"
-                        iconWrapperClassName={`border ${
-                          styles["pay-icon-wrapper"]
-                        } rounded-full transition-all duration-300 ${
-                          isMobile ? "w-4 h-4" : "w-6 h-6"
-                        } flex items-center justify-center`}
-                        className={styles["pay-button"]}
-                      />
+                      <div className="w-full flex justify-center">
+                        <CTAButtonV2
+                          text="Pay Balance Due"
+                          variant="orange"
+                          iconSrc="/images/svg/arrow-forward-white.svg"
+                          className={`${styles["pay-button"]} ${styles["pay-cta-small"]} mt-2 !w-fit`}
+                          iconWrapperClassName={`${styles["pay-icon-wrapper"]} ${styles["pay-cta-icon-small"]}`}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-
-            {/* Footer Button - Per booking */}
-            <div className={styles.footer}>
-              <CTAButton
+            {/* Divider above bottom CTA */}
+            <div className="w-full border-t border-pale-gray my-8" />
+            <div className="w-full flex justify-center">
+              <CTAButtonV2
                 text="View Booking Details"
-                bgColor="white"
-                textColor="var(--brand-orange)"
-                isMobile={isMobile}
-                icon={
-                  <svg
-                    width="11"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={`w-3.5 h-3.5 ${styles["arrow-animation"]} transition-colors duration-300`}
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                }
-                iconBackgroundColor="transparent"
-                iconWrapperClassName={`border ${
-                  styles["icon-wrapper"]
-                } rounded-full transition-all duration-300 ${
-                  isMobile ? "w-4 h-4" : "w-6 h-6"
-                } flex items-center justify-center`}
-                className={styles["view-button"]}
+                variant="white"
+                iconSrc="/images/svg/book-your-section-image/arrow_forward.svg"
+                className={`${styles["pay-button"]} ${styles["pay-cta-small"]} w-fit`}
+                textClassName={styles["pay-button-text-orange"]}
+                iconWrapperClassName={`${styles["pay-bottom-icon-wrapper"]} ${styles["pay-cta-icon-small"]}`}
               />
             </div>
           </div>
