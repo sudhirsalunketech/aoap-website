@@ -93,9 +93,9 @@ function GreenOverlayCard({
   label,
   title,
   description,
-  labelSize = "text-sm",
-  titleSize = "text-lg",
-  descSize = "text-sm leading-relaxed",
+  labelSize = "text-lg md:text-base 2xl:text-base",
+  titleSize = "text-lg md:text-base 2xl:text-base",
+  descSize = "text-base  md:text-base 2xl:text-base leading-relaxed",
   padding = "px-5 py-5",
 }: OverlayCardProps) {
   return (
@@ -177,8 +177,8 @@ export default function FishingHeroSection() {
         />
       </div>
 
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 lg:pt-8 lg:pb-0 text-center text-white">
-        <div className="lg:hidden mt-28 flex flex-col items-center">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 lg:pt-8 lg:pb-0 text-center text-white">
+        <div className="lg:hidden mt-16 flex flex-col items-center">
           <h1 className="text-3xl md:text-4xl text-[var(--brand-black)] font-semibold">
             Catch a Real-Life Monster in the{" "}
             <span style={headingAccentReadableTone}>
@@ -228,7 +228,7 @@ export default function FishingHeroSection() {
             ))}
           </div>
 
-          <div className="w-full max-w-sm sm:max-w-lg mt-10 px-2">
+          <div className="w-full max-w-sm sm:max-w-lg mt-30 px-2">
             <div
               className="rounded-2xl border px-5 py-5"
               style={{ ...creamBg, ...brandOrangeBorder }}
@@ -251,7 +251,7 @@ export default function FishingHeroSection() {
                             unoptimized
                           />
                           <h4
-                            className={`text-sm font-semibold ${item.headingColor}`}
+                            className={`text-lg 2xl:text-base font-semibold ${item.headingColor}`}
                           >
                             {item.heading}
                           </h4>
@@ -276,7 +276,7 @@ export default function FishingHeroSection() {
                         </div>
                       )}
                       <p
-                        className={`text-sm font-semibold text-gray-800 mt-2 leading-relaxed ${
+                        className={`text-base 2xl:text-base font-semibold text-gray-800 mt-2 leading-relaxed ${
                           i === 0 ? "ml-12" : ""
                         }`}
                       >
@@ -439,8 +439,19 @@ export default function FishingHeroSection() {
               window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer")
             }
           />
-          <p className="text-center text-sm mt-4 text-white">
-            Just use code &apos;FISH&apos; at checkout
+          <p className="mt-2 text-base md:text-lg font-semibold text-white">
+            <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+              <Image
+                src="/icons/home-heading-bg.svg"
+                alt=""
+                fill
+                className="object-contain"
+                aria-hidden="true"
+              />
+              <span className="relative z-10 whitespace-nowrap">
+                Just use code &apos;FISH&apos; at checkout
+              </span>
+            </span>
           </p>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import { COLORS } from "@/constants/colors";
 import Image from "next/image";
-import React from "react";
 
 // Type definition for card data
 type CardData = {
