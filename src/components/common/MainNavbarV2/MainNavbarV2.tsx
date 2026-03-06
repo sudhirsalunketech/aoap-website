@@ -399,6 +399,36 @@ export default function MainNavbarV2({
         },
       },
       {
+        label: "Premium Experiences",
+        activeRoutePrefixes: ["premium-experiences"],
+        feature: {
+          heading: "Premium Experiences\nat AOAP",
+          ctaLabel: "View Premium Experiences",
+          video: `${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`,
+          ctaHref: "/offers",
+        },
+        cards: [
+          {
+            title: "VIP Lodging Packages",
+            image: "/images/stays/luxury-one-bedroom.png",
+            href: "/premium-experiences#lodging",
+          },
+          {
+            title: "Trackside Experiences",
+            image: "/images/stays/family-cabin-1.jpg",
+            href: "/premium-experiences#trackside",
+          },
+        ],
+        linksColumn: [
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/map" },
+        ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
+      },
+      {
         label: "More",
         activeRoutePrefixes: [
           "about-us",

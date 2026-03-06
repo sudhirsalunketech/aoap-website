@@ -504,9 +504,11 @@ export default function NavMegaMenu({
                               ? "grid-cols-5"
                               : cards.length === 4
                                 ? "grid-cols-2"
-                                : simpleList
+                                : cards.length === 2 && !simpleList
                                   ? "grid-cols-2"
-                                  : "grid-cols-3"
+                                  : simpleList
+                                    ? "grid-cols-2"
+                                    : "grid-cols-3"
                         } flex-1`}
                       >
                         {cards.map((card) => (
