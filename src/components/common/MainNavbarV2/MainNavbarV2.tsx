@@ -399,6 +399,35 @@ export default function MainNavbarV2({
         },
       },
       {
+        label: "Premium Experiences",
+        activeRoutePrefixes: ["offers"],
+        feature: {
+          heading: "Premium Experiences\nat AOAP",
+          ctaLabel: "View Premium Experiences",
+          video: `${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`,
+        },
+        cards: [
+          {
+            title: "Best of Fishing",
+            image: "/images/offers/activity/testimonials-activity-4.png",
+            href: "/offers",
+          },
+          {
+            title: "Coming soon",
+            image: "/images/offers/shooting.jpg",
+            // href: "/premium-experiences#trackside",
+          },
+        ],
+        linksColumn: [
+          { label: "FAQs", href: "/faqs" },
+          { label: "Maps and Directions", href: "/map" },
+        ],
+        contact: {
+          question: "Need to contact us but don't know who to call?",
+          phone: "+1 (888) 660-4620",
+        },
+      },
+      {
         label: "More",
         activeRoutePrefixes: [
           "about-us",
