@@ -72,6 +72,7 @@ const DesktopTestimonialSection = ({
                   title={card.title}
                   description={card.description}
                   hideSubtitleAndCTA={true}
+                  objectPosition="top"
                 />
               </div>
             </div>
@@ -183,6 +184,7 @@ const MobileTestimonialSection = ({
                     title={card.title}
                     description={card.description}
                     hideSubtitleAndCTA={true}
+                    objectPosition="top"
                   />
                 </div>
               </div>
