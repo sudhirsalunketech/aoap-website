@@ -7,7 +7,16 @@ import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import TextInput from "@/components/common/form-fields/TextInput";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Link, useRouter } from "@/i18n/navigation";
+import {
+  loginSchema,
+  normalizeEmail,
+  normalizeLettersOnly,
+  normalizePhoneDigits,
+  signUpSchema,
+  type LoginFormData,
+  type SignUpFormData,
+} from "@/data/signUpPopupSchemas";
+import { Link } from "@/i18n/navigation";
 import { fetchUserProfile } from "@/lib/api/auth";
 import {
   requestEditContact,
@@ -29,7 +38,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import BackButton from "./BackButton";
 import styles from "./SignUpPopup.module.scss";
 
@@ -38,57 +46,6 @@ type SignUpPopupProps = {
   countryCodeOptions?: string[];
   defaultView?: "register" | "login";
 };
-
-const signUpSchema = z
-  .object({
-    firstName: z
-      .string()
-      .min(1, "First name is required")
-      .max(50, "First name must be at most 50 characters")
-      .refine((value) => value.trim().length > 0, {
-        message: "First name cannot be only spaces",
-      })
-      .regex(/^[A-Za-z\s'-]+$/, "First name cannot contain numbers"),
-    lastName: z
-      .string()
-      .min(1, "Last name is required")
-      .max(50, "Last name must be at most 50 characters")
-      .refine((value) => value.trim().length > 0, {
-        message: "Last name cannot be only spaces",
-      })
-      .regex(/^[A-Za-z\s'-]+$/, "Last name cannot contain numbers"),
-    phoneNumber: z
-      .string()
-      .min(1, "Phone number is required")
-      .regex(/^\d+$/, "Phone number must contain only digits"),
-    email: z
-      .string()
-      .min(1, "Email address is required")
-      .email("Please enter a valid email address"),
-    password: z
-      .string()
-      .min(8, "Password must be at least 8 characters")
-      .regex(/[A-Z]/, "Must contain at least one uppercase letter")
-      .regex(/[0-9]/, "Must contain at least one number")
-      .regex(/[^a-zA-Z0-9]/, "Must contain at least one special character"),
-    confirmPassword: z.string().min(1, "Please confirm your password"),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-  });
-
-type SignUpFormData = z.infer<typeof signUpSchema>;
-
-const loginSchema = z.object({
-  loginEmail: z
-    .string()
-    .min(1, "Email address is required")
-    .email("Please enter a valid email address"),
-  loginPassword: z.string().min(1, "Password is required"),
-});
-
-type LoginFormData = z.infer<typeof loginSchema>;
 
 type ProfileVerificationStatus = {
   email: string;
@@ -120,6 +77,12 @@ export default function SignUpPopup({
   );
   const [phoneNumber, setPhoneNumber] = useState("");
   const [countryCode, setCountryCode] = useState("+1");
+  const [loginPhoneError, setLoginPhoneError] = useState("");
+  const [liveFieldErrors, setLiveFieldErrors] = useState<{
+    firstName?: string;
+    lastName?: string;
+    phoneNumber?: string;
+  }>({});
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
   const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
@@ -158,7 +121,6 @@ export default function SignUpPopup({
   const emailOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const otpSuccessTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const router = useRouter();
   const dispatch = useAppDispatch();
 
   const {
@@ -166,9 +128,10 @@ export default function SignUpPopup({
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-    clearErrors,
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
+    mode: "onBlur",
+    reValidateMode: "onBlur",
   });
 
   const {
@@ -178,6 +141,8 @@ export default function SignUpPopup({
     reset: resetLogin,
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    mode: "onBlur",
+    reValidateMode: "onBlur",
   });
 
   const resetAllForms = () => {
@@ -212,7 +177,16 @@ export default function SignUpPopup({
     );
     setPhoneNumber("");
     setCountryCode("+1");
+    setLoginPhoneError("");
+    setLiveFieldErrors({});
     setLoginMode("email");
+  };
+
+  const updateLiveFieldError = (
+    field: "firstName" | "lastName" | "phoneNumber",
+    message?: string
+  ) => {
+    setLiveFieldErrors((prev) => ({ ...prev, [field]: message }));
   };
 
   const resetOtpState = useCallback(() => {
@@ -477,11 +451,12 @@ export default function SignUpPopup({
 
   const onSubmit = async (data: SignUpFormData) => {
     try {
+      const normalizedEmail = normalizeEmail(data.email);
       const response = await signUpGuest({
-        firstName: data.firstName.trim(),
-        lastName: data.lastName.trim(),
-        email: data.email,
-        mobile: `${countryCode}${data.phoneNumber}`,
+        firstName: normalizeLettersOnly(data.firstName.trim()),
+        lastName: normalizeLettersOnly(data.lastName.trim()),
+        email: normalizedEmail,
+        mobile: `${countryCode}${normalizePhoneDigits(data.phoneNumber)}`,
         password: data.password,
       });
 
@@ -499,8 +474,10 @@ export default function SignUpPopup({
 
       showToast.success("Success!", "Account has been created successfully.");
 
-      setRegisteredEmail(data.email);
-      setRegisteredPhone(`${countryCode}${data.phoneNumber}`);
+      setRegisteredEmail(normalizedEmail);
+      setRegisteredPhone(
+        `${countryCode}${normalizePhoneDigits(data.phoneNumber)}`
+      );
       // Do not create/persist session after signup.
       // Keep OTP step visible in popup; if user closes, OTP will be handled on next login.
       setNeedsEmailVerification(true);
@@ -519,6 +496,11 @@ export default function SignUpPopup({
   };
 
   const handleContinue = () => {
+    if (phoneNumber.length !== 10) {
+      setLoginPhoneError("Phone number must be 10 digits");
+      return;
+    }
+    setLoginPhoneError("");
     // TODO: Implement continue logic
     console.log("Continue clicked", { countryCode, phoneNumber });
   };
@@ -536,8 +518,9 @@ export default function SignUpPopup({
 
   const onLoginSubmit = async (data: LoginFormData) => {
     try {
+      const normalizedEmail = normalizeEmail(data.loginEmail);
       const response = await signInGuest({
-        email: data.loginEmail,
+        email: normalizedEmail,
         password: data.loginPassword,
       });
 
@@ -557,7 +540,7 @@ export default function SignUpPopup({
           await getProfileVerificationStatus();
 
         if (emailUnverified || mobileUnverified) {
-          setRegisteredEmail(email || data.loginEmail);
+          setRegisteredEmail(email || normalizedEmail);
           setRegisteredPhone(mobile || "");
           setNeedsEmailVerification(emailUnverified);
           setNeedsMobileVerification(mobileUnverified);
@@ -590,7 +573,7 @@ export default function SignUpPopup({
           return;
         }
       } catch {
-        setRegisteredEmail(data.loginEmail);
+        setRegisteredEmail(normalizedEmail);
         setRegisteredPhone("");
         setNeedsEmailVerification(true);
         setNeedsMobileVerification(true);
@@ -658,13 +641,13 @@ export default function SignUpPopup({
             <div className={styles.contentWrapper}>
               <div className={`${styles.modalImageWapper}`}></div>
               <div className={`${styles.modalContentContainer}`}>
-                <div className={`${styles.topActionRow} !-mt-4`}>
-                  <span className={`${styles.backBtn} -ml-10 md:!-ml-6`}>
+                <div className={styles.topActionRow}>
+                  <span className={styles.backBtn}>
                     <BackButton />{" "}
                   </span>
                   <button
                     onClick={handleClose}
-                    className={`${styles.closeButton} ${styles.registerCloseButton} !-mr-10`}
+                    className={`${styles.closeButton} ${styles.registerCloseButton}`}
                     aria-label="Close sign up"
                   >
                     <svg
@@ -707,7 +690,10 @@ export default function SignUpPopup({
                         countrySelectClassName={checkoutStyles.countrySelect}
                         dividerClassName={checkoutStyles.divider}
                         value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(e.target.value)}
+                        maxLength={10}
+                        onChange={(e) =>
+                          setPhoneNumber(normalizePhoneDigits(e.target.value))
+                        }
                       />
 
                       <p className={styles.phoneInfoText}>
@@ -1124,11 +1110,26 @@ export default function SignUpPopup({
                         label="First Name"
                         required
                         placeholder="Enter First Name"
-                        error={errors.firstName?.message}
+                        maxLength={50}
+                        error={
+                          liveFieldErrors.firstName || errors.firstName?.message
+                        }
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
+                        onInput={(e) => {
+                          const target = e.currentTarget;
+                          const raw = target.value;
+                          const normalized = normalizeLettersOnly(raw);
+                          target.value = normalized;
+                          updateLiveFieldError(
+                            "firstName",
+                            raw !== normalized
+                              ? "First name can only contain letters"
+                              : undefined
+                          );
+                        }}
                         {...register("firstName")}
                       />
 
@@ -1136,11 +1137,26 @@ export default function SignUpPopup({
                         label="Last Name"
                         required
                         placeholder="Enter Last Name"
-                        error={errors.lastName?.message}
+                        maxLength={50}
+                        error={
+                          liveFieldErrors.lastName || errors.lastName?.message
+                        }
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
+                        onInput={(e) => {
+                          const target = e.currentTarget;
+                          const raw = target.value;
+                          const normalized = normalizeLettersOnly(raw);
+                          target.value = normalized;
+                          updateLiveFieldError(
+                            "lastName",
+                            raw !== normalized
+                              ? "Last name can only contain letters"
+                              : undefined
+                          );
+                        }}
                         {...register("lastName")}
                       />
 
@@ -1151,13 +1167,29 @@ export default function SignUpPopup({
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
                         countryCodeOptions={mergedCountryCodeOptions}
-                        error={errors.phoneNumber?.message}
+                        error={
+                          liveFieldErrors.phoneNumber ||
+                          errors.phoneNumber?.message
+                        }
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
                         countrySelectClassName={checkoutStyles.countrySelect}
                         inputMode="numeric"
+                        maxLength={10}
+                        onInput={(e) => {
+                          const target = e.currentTarget;
+                          const raw = target.value;
+                          const normalized = normalizePhoneDigits(raw);
+                          target.value = normalized;
+                          updateLiveFieldError(
+                            "phoneNumber",
+                            raw !== normalized
+                              ? "Phone number can only contain numbers"
+                              : undefined
+                          );
+                        }}
                         {...register("phoneNumber")}
                       />
 
@@ -1165,6 +1197,7 @@ export default function SignUpPopup({
                         label="Email Address"
                         required
                         placeholder="Enter Email Address"
+                        maxLength={254}
                         error={errors.email?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
@@ -1177,6 +1210,7 @@ export default function SignUpPopup({
                         label="Password"
                         required
                         placeholder="Password"
+                        maxLength={128}
                         error={errors.password?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
@@ -1189,11 +1223,13 @@ export default function SignUpPopup({
                         label="Confirm Password"
                         required
                         placeholder="Confirm Password"
+                        maxLength={128}
                         error={errors.confirmPassword?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
+                        onPaste={(e) => e.preventDefault()}
                         {...register("confirmPassword")}
                       />
 
@@ -1295,8 +1331,7 @@ export default function SignUpPopup({
                 </button>
 
                 <h2 className={`${styles.title} px-0 md:!px-10`}>
-                  Login or <br className="hidden md:block" /> Create your
-                  account
+                  Login or <br /> Create your account
                 </h2>
 
                 {loginMode === "phone" && (
@@ -1308,13 +1343,37 @@ export default function SignUpPopup({
                       countryCode={countryCode}
                       onCountryCodeChange={setCountryCode}
                       countryCodeOptions={mergedCountryCodeOptions}
+                      error={loginPhoneError}
                       formGroupClassName={`${checkoutStyles.formGroup} mb-4 !px-0 md:!px-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputWrapperClassName={checkoutStyles.phoneWrapper}
                       inputClassName={checkoutStyles.phoneInput}
                       countrySelectClassName={checkoutStyles.countrySelect}
                       value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
+                      maxLength={10}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        const normalized = normalizePhoneDigits(raw);
+                        setPhoneNumber(normalized);
+                        if (raw !== normalized) {
+                          setLoginPhoneError(
+                            "Phone number can only contain numbers"
+                          );
+                          return;
+                        }
+                        if (normalized.length > 10) {
+                          setLoginPhoneError("Phone number must be 10 digits");
+                          return;
+                        }
+                        setLoginPhoneError("");
+                      }}
+                      onBlur={() => {
+                        if (phoneNumber.length > 0 && phoneNumber.length < 10) {
+                          setLoginPhoneError("Phone number must be 10 digits");
+                          return;
+                        }
+                        setLoginPhoneError("");
+                      }}
                     />
 
                     <p className={`${checkoutStyles.phoneInfoText} !px-6`}>
@@ -1354,15 +1413,13 @@ export default function SignUpPopup({
                 )}
 
                 {loginMode === "email" && (
-                  <form
-                    onSubmit={handleLoginSubmit(onLoginSubmit)}
-                    className="px-4"
-                  >
+                  <form onSubmit={handleLoginSubmit(onLoginSubmit)}>
                     <TextInput
                       label="Email Address"
                       required
                       type="email"
                       placeholder="Enter Email Address"
+                      maxLength={254}
                       formGroupClassName={`${checkoutStyles.formGroup} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputClassName={checkoutStyles.formInput}
@@ -1374,6 +1431,7 @@ export default function SignUpPopup({
                       label="Password"
                       required
                       placeholder="Enter Password"
+                      maxLength={128}
                       formGroupClassName={`${checkoutStyles.formGroup} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputWrapperClassName={checkoutStyles.phoneWrapper}
@@ -1458,7 +1516,7 @@ export default function SignUpPopup({
 
                 <button
                   type="button"
-                  className={`${checkoutStyles.emailButton} w-full mt-[1.5rem] mb-4 mx-4`}
+                  className={`${checkoutStyles.emailButton} w-full mt-[1.5rem] mb-4 mx-auto`}
                   onClick={() => {
                     if (loginMode === "phone") {
                       setLoginMode("email");
