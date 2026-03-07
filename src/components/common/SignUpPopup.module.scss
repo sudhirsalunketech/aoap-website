@@ -1,5 +1,8 @@
 @use "../../styles/scss/variables" as *;
 
+/* =======================================
+   Dialog Shell
+======================================= */
 .dialogContent {
   max-width: 760px;
   width: 100%;
@@ -7,10 +10,6 @@
   height: auto;
   padding: 0;
   box-shadow: none;
-  // background: white;
-  // box-shadow:
-  //   0 10px 15px -3px rgba(0, 0, 0, 0.1),
-  //   0 4px 6px -2px rgba(0, 0, 0, 0.05);
   overflow: visible;
   background-color: transparent !important;
   :global(> button) {
@@ -18,6 +17,9 @@
   }
 }
 
+/* =======================================
+   Login View
+======================================= */
 .container {
   display: grid;
   grid-template-columns: 45% 55%;
@@ -151,17 +153,36 @@
   }
 }
 
+/* =======================================
+   Shared Header / Title
+======================================= */
 .topActionRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
+  position: absolute;
+  left: 14px;
+  top: 4px;
+  width: calc(100% - 28px);
+  z-index: 15;
+  @media (max-width: 769px) {
+    width: 97%;
+    left: 10px;
+  }
 }
 
 .registerCloseButton {
   position: static;
   padding: 0;
   opacity: 0.8;
+
+  @media (max-width: 769px) {
+    position: static;
+    width: 24px;
+    height: 24px;
+    opacity: 1;
+    color: #5d5d5d;
+  }
 }
 
 .title {
@@ -206,6 +227,9 @@
   position: relative;
 }
 
+/* =======================================
+   Register / OTP View
+======================================= */
 .contentWrapper {
   display: grid;
   grid-template-columns: 45% 55%;
@@ -239,10 +263,12 @@
 
   @media (max-width: 769px) {
     grid-template-columns: 1fr;
-    height: 50%;
     width: 90%;
+    overflow: visible;
     margin: auto;
     left: 0;
+    height: 50%;
+    padding: 0;
     background-color: $white;
     border-radius: 4px;
     &::before,
@@ -260,6 +286,7 @@
     &::after {
       position: absolute;
       bottom: -10px;
+      width: 100%;
       background-image: url("/images/grunge-bottom-white-background.png");
     }
 
@@ -285,7 +312,6 @@
 }
 .modalContentContainer {
   width: 100%;
-  height: 50%;
   display: flex;
   flex-direction: column;
   height: 97%;
@@ -302,26 +328,15 @@
     width: 90%;
     height: 100%;
     margin: 0 auto;
+    padding: 76px 15px 22px;
     overflow-y: auto;
     scrollbar-width: none;
-    padding-bottom: 2rem;
+    padding-bottom: 22px;
     -webkit-overflow-scrolling: touch;
+    background: #ffffff;
     &::before,
     &::after {
-      left: 0;
-      width: 100%;
-      height: 18px;
-    }
-
-    &::before {
-      top: -9px;
-      background-image: url("/images/grunge_white_background.png");
-    }
-
-    &::after {
-      position: absolute;
-      bottom: -10px;
-      background-image: url("/images/grunge-bottom-white-background.png");
+      display: none;
     }
   }
 }
@@ -336,12 +351,25 @@
     text-align: center;
     line-height: 2.4em;
     padding-bottom: 2.2em;
+    @media (max-width: 769px) {
+      position: absolute;
+      top: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      line-height: 24px;
+      padding-bottom: 0;
+      z-index: 14;
+    }
     & .headingText {
       display: inline-block;
       font-size: 24px;
       font-weight: 600;
       @media (max-width: 769px) {
+        font-family: $font-syne;
+        margin-top: 0;
         font-size: 20px;
+        line-height: 24px;
       }
     }
   }
@@ -586,24 +614,60 @@
   }
 
   & .createAccountWrapper {
+    @media (max-width: 769px) {
+      margin-top: 0;
+    }
+
+    form {
+      @media (max-width: 769px) {
+        width: 345px;
+        max-width: 100%;
+        margin: 0 auto;
+      }
+    }
+
+    & .conditionWrapper {
+      @media (max-width: 769px) {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 6px;
+      }
+    }
+
     & .termsText {
       margin-top: 20px;
       text-align: left;
       font-size: 11px;
       line-height: 1;
       @media (max-width: 769px) {
+        max-width: 312px;
+        margin: 10px auto 0;
+        text-align: center;
+        color: #333333;
         line-height: 1.5;
       }
     }
   }
 }
 
+/* =======================================
+   CTA Utilities
+======================================= */
 .fullWidthCta {
   width: 100% !important;
 
   // Center the text inside CTAButtonV2
   span span:first-child {
     text-align: center !important;
+  }
+
+  @media (max-width: 769px) {
+    width: 345px !important;
+    max-width: 100%;
+    height: 44px !important;
+    border-radius: 40px !important;
+    margin-inline: auto;
   }
 }
 
@@ -617,8 +681,10 @@
   }
 }
 
+/* =======================================
+   Global Mobile Overrides
+======================================= */
 @media (max-width: 769px) {
-  // 1. Center the dialog content on the screen
   .dialogContent {
     max-width: 100% !important;
     height: 60vh !important;
@@ -679,14 +745,17 @@
   }
 
   .rightPanel {
-    padding: 3.5rem 1.5rem; // Creates the height and spacing inside the card
+    padding: 3.5rem 1.5rem;
     display: flex;
     flex-direction: column;
     width: 100%;
   }
 }
+
+/* =======================================
+   Continue Button + Back Button
+======================================= */
 .continueBtnCustom {
-  // Button Dimensions & Positioning
   display: flex;
   align-items: center;
   justify-content: center;
@@ -696,7 +765,6 @@
   height: 44px;
   margin: 0 auto;
 
-  // Visual Styles
   background-color: #f5a039;
   border-radius: 40px;
   border: none;
@@ -705,7 +773,6 @@
     transform 0.1s ease,
     opacity 0.2s ease;
 
-  // Text Styles
   color: $white;
   font-family: "Poppins", sans-serif;
   font-weight: 500;
@@ -721,7 +788,6 @@
     transform: scale(0.98);
   }
 
-  // Arrow Circle
   .arrowCircle {
     position: absolute;
     right: 8px;
@@ -734,11 +800,10 @@
     align-items: center;
     justify-content: center;
 
-    // Arrow Icon Specs
     .arrowIcon {
       width: 9px;
       height: 9.6px;
-      font-size: 18px; // Scale icon to fit 10.88px look
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -754,4 +819,23 @@
   cursor: pointer;
   display: flex !important;
   align-items: center;
+
+  @media (max-width: 769px) {
+    width: 46px;
+    height: 14px;
+
+    > div > button {
+      display: flex;
+      align-items: center;
+      gap: 3px !important;
+      font-size: 12px !important;
+      line-height: 14px;
+      color: #5d5d5d;
+    }
+
+    img {
+      width: 10px !important;
+      height: 10px !important;
+    }
+  }
 }
