@@ -400,7 +400,7 @@ export default function MainNavbarV2({
       },
       {
         label: "Premium Experiences",
-        activeRoutePrefixes: ["offers"],
+        activeRoutePrefixes: ["fishing-experience"],
         feature: {
           heading: "Premium Experiences\nat AOAP",
           ctaLabel: "View Premium Experiences",
@@ -409,8 +409,8 @@ export default function MainNavbarV2({
         cards: [
           {
             title: "Best of Fishing",
-            image: "/images/offers/activity/testimonials-activity-4.png",
-            href: "/offers",
+            image: "/images/offers/offers-navbar.jpg",
+            href: "/fishing-experience",
           },
           {
             title: "Coming soon",

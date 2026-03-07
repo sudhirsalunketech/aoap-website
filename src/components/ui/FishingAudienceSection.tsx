@@ -12,13 +12,13 @@ const audienceCards = [
     title: "For Families",
     description:
       "Give the kids a story they will tell for the rest of their lives. Our guides make the catch easy to use, so even a 10-year-old can land a fish twice their size. It's the ultimate 'big fish' story.",
-    image: "/images/offers/families.png",
+    image: "/images/offers/fishing-experience-5.jpg",
   },
   {
     title: "For Groups & Friends",
     description:
       "Bring your best friends for a high-intensity morning on the water. It's the perfect way to kick off the day before heading back to the resort for a chef-prepared lunch and your next adventure.",
-    image: "/images/offers/friend-groups.png",
+    image: "/images/offers/fishing-experience-4.jpg",
   },
 ];
 
@@ -51,7 +51,7 @@ const FishingAudienceSection: React.FC = () => {
                   src={card.image}
                   alt={card.title}
                   fill
-                  className="object-cover rounded-lg"
+                  className="object-cover object-top rounded-lg"
                 />
               </div>
 

@@ -62,7 +62,7 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
               src={review.profileImage}
               alt={review.name}
               fill
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
           <h4
@@ -123,7 +123,7 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
                   src={review.profileImage}
                   alt={review.name}
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
               <h4

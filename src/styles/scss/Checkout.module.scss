@@ -830,7 +830,7 @@
   &::placeholder {
     color: $medium-gray;
     @media (max-width: 769px) {
-      font-size: 10px;
+      font-size: 14px;
     }
   }
   border: none;
@@ -1793,7 +1793,7 @@
   }
 
   .phoneWrapper {
-    height: 2.5rem;
+    height: 2.9rem;
     border: 1px solid $border-light-blue;
   }
 

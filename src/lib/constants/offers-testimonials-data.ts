@@ -41,7 +41,7 @@ export const ACTIVITY_CARDS_DATA: ActivityCardType[] = [
     title: "Action for Everyone",
     description:
       'Because we find the fish instantly with screens and sonar, we delete the "boring" parts of fishing. You go straight to the adrenaline.',
-    image: "/images/offers/activity/testimonials-activity-4.png",
+    image: "/images/offers/fishing-experience-1.jpg",
   },
   {
     id: "the-result",
@@ -61,7 +61,7 @@ export const REVIEW_CARDS_DATA: ReviewCardType[] = [
       "I was worried my kids would get bored fishing, but the 'Live-Scope' screen changed everything. They were glued to the TV watching the fish move. When my 12-year-old hooked an 80-pounder, the whole boat went crazy. Best family memory ever!",
     fullReview:
       "I was worried my kids would get bored fishing, but the 'Live-Scope' screen changed everything. They were glued to the TV watching the fish move. When my 12-year-old hooked an 80-pounder, the whole boat went crazy. Best family memory ever!",
-    profileImage: "/images/offers/families.png",
+    profileImage: "/images/offers/fishing-experience-2.jpg",
   },
   {
     id: "Sarah L.",
@@ -71,7 +71,7 @@ export const REVIEW_CARDS_DATA: ReviewCardType[] = [
       "I've never fished a day in my life, but the guides made it so easy. It really does feel like a video game. I landed a giant Spoonbill in the first hour. The resort picked us up, fed us, and took us back to our cabin. 10/10 experience.",
     fullReview:
       "I've never fished a day in my life, but the guides made it so easy. It really does feel like a video game. I landed a giant Spoonbill in the first hour. The resort picked us up, fed us, and took us back to our cabin. 10/10 experience.",
-    profileImage: "/images/offers/friend-groups.png",
+    profileImage: "/images/offers/fishing-experience-3.jpg",
   },
   {
     id: "The Miller Family",

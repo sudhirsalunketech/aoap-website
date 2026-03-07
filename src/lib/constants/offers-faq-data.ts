@@ -24,7 +24,7 @@ export const offersFaqCategories: FAQCategory[] = [
       {
         question: "Are there any hidden upsells?",
         answer:
-          "No. AOAP covers the boat, the fuel, the guide, the gear, and the food. The only things you pay for are your fishing license, fish processing (if you want to keep the meat), or if you add a 5th person to your boat.",
+          "No. AOAP covers the boat, the fuel, the guide, the gear, and the food. The only things you pay for are your fishing license, fish processing (if you want to keep the meat), or if you add a 5th person to your boat. Guides are professionals and work hard to bring satisfaction to the customers on the trip. Tips are not included in the cost of the trip, but they are greatly appreciated.",
       },
       {
         question: "What if I book multiple cabins?",
@@ -48,7 +48,7 @@ export const offersFaqCategories: FAQCategory[] = [
       },
       {
         question: "How big are paddlefish?",
-        answer: "Sizes range from 25 lbs to 80 lbs or more!",
+        answer: "25 pounds to 100 pounds or more.",
       },
       {
         question: "How many people fit on a boat?",
@@ -103,7 +103,7 @@ export const offersFaqCategories: FAQCategory[] = [
       {
         question: "Are there exemptions?",
         answer:
-          "Yes. Permanently disabled non-ambulatory OK residents and OK Resident disabled veterans (60% rating or more) are exempt from fishing license purchases.",
+          "Yes. Permanently disabled non-ambulatory OK residents and OK Resident disabled veterans (60% rating or more) are exempt from fishing license purchases. However, everyone including veterans and disabled individuals, is required to have the free paddlefish permit.",
       },
       {
         question: "Will I be keeping fish?",
@@ -117,9 +117,9 @@ export const offersFaqCategories: FAQCategory[] = [
     title: "Rules & Gear",
     items: [
       {
-        question: "Can we bring drinks and snacks?",
+        question: "Can we bring snacks and drinks?",
         answer:
-          "Yes, snacks and drinks (including alcohol) are welcome, but please no glass bottles. If drinking becomes a safety issue, we reserve the right to end the trip.",
+          " Hard liquor is prohibited by law. Only individuals that are 21 and over can consume beer or wine in non glass containers.Marijuana is prohibited.",
       },
       {
         question: "What should I wear?",

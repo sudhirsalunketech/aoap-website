@@ -20,6 +20,7 @@ interface ActivityCardProps {
   hideSubtitleAndCTA?: boolean;
   hideCTA?: boolean;
   href?: string;
+  objectPosition?: "top" | "center" | "bottom";
 }
 
 const ActivityCard: React.FC<ActivityCardProps> = ({
@@ -34,6 +35,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
   hideSubtitleAndCTA = false,
   hideCTA = false,
   href,
+  objectPosition = "center",
 }) => {
   const cardContent = (
     <div className="flex flex-col flex-1">
@@ -43,7 +45,13 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
           src={image}
           alt={title}
           fill
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+          className={`object-cover ${
+            objectPosition === "top"
+              ? "object-top"
+              : objectPosition === "bottom"
+                ? "object-bottom"
+                : "object-center"
+          } transition-transform duration-500 ease-out group-hover:scale-110`}
           priority
         />
       </div>
