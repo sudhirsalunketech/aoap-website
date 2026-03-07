@@ -96,14 +96,14 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const premiumFeature = {
     ctaLabel: "View Premium Experiences",
     video: `${process.env.NEXT_PUBLIC_S3_BASE_URL ?? ""}/offers-video.mp4`,
-    ctaHref: "/offers",
+    ctaHref: "/fishing-experience",
   };
 
   const premiumCards = [
     {
       title: "Best of Fishing",
-      image: "/images/offers/activity/testimonials-activity-4.png",
-      href: "/offers",
+      image: "/images/offers/offers-navbar.jpg",
+      href: "/fishing-experience",
     },
     {
       title: "Coming soon",

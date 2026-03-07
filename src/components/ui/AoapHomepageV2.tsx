@@ -125,13 +125,14 @@ export default function AoapHomepageV2() {
             <h1
               className={`${
                 isMobile
-                  ? "text-3xl leading-snug !px-2"
-                  : "text-2xl md:text-4xl leading-tight"
+                  ? "!text-3xl leading-snug !px-2"
+                  : "text-2xl md:text-4xl 2xl:text-5xl"
               } font-bold m-0`}
             >
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
-                <span className="relative inline-block px-2 py-1">
+                <span className="block">Book 4 Nights.</span>
+                <span className="relative inline-block px-2">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
@@ -139,15 +140,14 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 block whitespace-nowrap px-4">
-                    Book 4 Nights. Get a $1,000
+                    Get a $1000 4 hrs Spoonbill
                   </span>
                 </span>
-                <span className="block mt-1">
-                  4-hour Spoonbill Fishing Charter For Free{" "}
-                </span>
+                <span className="block">Fishing Charter For Free </span>
               </span>
               {/* Desktop Version */}
               <span className="hidden md:block">
+                <span className="block">Book 4 Nights.</span>
                 <span className="relative inline-block px-4 py-4">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -156,10 +156,10 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
-                    Book 4 Nights. Get a $1,000 4-hour Spoonbill
+                    Get a $1000 4-hours Spoonbill
                   </span>
                 </span>
-                <span className="block mt-1">Fishing Charter For Free</span>
+                <span className="block mt-0.5">Fishing Charter For Free</span>
               </span>
             </h1>
 
@@ -167,7 +167,7 @@ export default function AoapHomepageV2() {
               className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-base 2xl:text-lg w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
             >
               {
-                "For a limited time, every 4-night stay includes a 4-hour Spoonbill Fishing Charter for your group. No experience is required—just a craving for an up to 100 pound adrenaline rush that you will never forget."
+                "For a limited time, every 4-night stay includes a 4-hour Spoonbill Fishing Charter for your group. No experience is required just a craving for an up to 100 pound adrenaline rush that you will never forget."
               }
             </p>
             {/* <p
@@ -177,7 +177,7 @@ export default function AoapHomepageV2() {
             </p> */}
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="BOOK YOUR 2026 VACATION"
+              text="LEARN MORE"
               variant="white"
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg"
               onClick={() => {
@@ -201,7 +201,7 @@ export default function AoapHomepageV2() {
               >
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "Just use code 'FISH' at checkout."
+                  "Limited Time, Only First 30 Bookings"
                 }
               </p>
             </div>
