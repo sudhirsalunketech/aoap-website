@@ -117,22 +117,22 @@ export default function AoapHomepageV2() {
                 : "left-6 top-6 sm:left-10 sm:top-60 md:pl-25 max-w-[580px]"
             } text-white z-10`}
           >
-            <p
+            {/* <p
               className={`${isMobile ? "text-md" : "text-md"} opacity-90 resort-pool`}
             >
               THE ULTIMATE ALL-INCLUSIVE UPGRADE
-            </p>
+            </p> */}
             <h1
               className={`${
                 isMobile
-                  ? "!text-3xl leading-snug !px-2"
-                  : "text-2xl md:text-4xl 2xl:text-5xl"
+                  ? "!text-4xl leading-snug !px-2"
+                  : "text-2xl md:text-5xl 2xl:text-6xl"
               } font-bold m-0`}
             >
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
                 <span className="block">Book 4 Nights.</span>
-                <span className="relative inline-block px-2">
+                <span className="relative inline-block px-3">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
@@ -140,15 +140,15 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 block whitespace-nowrap px-4">
-                    Get a $1000 4 hrs Spoonbill
+                    Get a $1000 Free
                   </span>
                 </span>
-                <span className="block">Fishing Charter For Free </span>
+                <span className="block">Fishing Charter</span>
               </span>
               {/* Desktop Version */}
               <span className="hidden md:block">
                 <span className="block">Book 4 Nights.</span>
-                <span className="relative inline-block px-4 py-4">
+                <span className="relative inline-block px-5 py-3">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
@@ -156,20 +156,20 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
-                    Get a $1000 4-hours Spoonbill
+                    Get a $1000 Free
                   </span>
                 </span>
-                <span className="block mt-0.5">Fishing Charter For Free</span>
+                <span className="block mt-0.5">Fishing Charter</span>
               </span>
             </h1>
 
-            <p
+            {/* <p
               className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-base 2xl:text-lg w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
             >
               {
                 "For a limited time, every 4-night stay includes a 4-hour Spoonbill Fishing Charter for your group. No experience is required just a craving for an up to 100 pound adrenaline rush that you will never forget."
               }
-            </p>
+            </p> */}
             {/* <p
               className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
             >
@@ -179,10 +179,10 @@ export default function AoapHomepageV2() {
             <CTAButtonV2
               text="LEARN MORE"
               variant="white"
-              className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg"
+              className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
               onClick={() => {
                 if (typeof window !== "undefined") {
-                  window.location.href = "/offers";
+                  window.location.href = "/fishing-experience";
                 }
               }}
             />
