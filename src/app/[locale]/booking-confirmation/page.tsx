@@ -380,7 +380,7 @@ const BookingConfirmationContent = () => {
                     <Checkbox
                       checked={specialOccassionReq}
                       onChange={setSpecialOccassionRequest}
-                      label="Special Occassion"
+                      label="Special Occasion"
                       labelClassName={styles.loyaltyPointsLabel}
                     />
                     <Checkbox

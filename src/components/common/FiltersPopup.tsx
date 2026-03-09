@@ -548,7 +548,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
             </div>
 
             <div>
-              <h3 className="filter-section-title">Cabin Viiew</h3>
+              <h3 className="filter-section-title">Cabin View</h3>
               <div className="flex flex-wrap gap-1.5 mt-2.5">
                 {CABIN_VIEWS.map((view) => {
                   const isSelected = cabinViews.includes(view.id);

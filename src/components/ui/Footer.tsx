@@ -374,7 +374,7 @@ export default function Footer() {
           {/* Quick Links */}
           <FooterColumn title="Quick Links" links={quickLinks} />
           {/* Accommodations */}
-          <FooterColumn title="Accomodations" links={accommodations} />
+          <FooterColumn title="Accommodation" links={accommodations} />
           {/* Resources */}
           <FooterColumn title="Resources" links={resources} />
           {/* Legal */}
