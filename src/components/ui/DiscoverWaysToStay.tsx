@@ -86,7 +86,7 @@ const accommodations: AccommodationType[] = [
     name: "Luxury One Bedroom",
     subtitle: "Sleep in Comfort",
     title: "Luxury One Bedroom",
-    guests: "Maximun 2 guests",
+    guests: "Maximum 2 guests",
     description:
       "Experience the thrill of the track without sacrificing luxury. Our modern-rustic one-bedroom units offer easy access to every adventure while providing a peaceful, private sanctuary to recharge after a day of play.",
     image: "/images/luxury-one-bedroom.png",

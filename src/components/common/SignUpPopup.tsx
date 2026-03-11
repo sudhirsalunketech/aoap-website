@@ -1244,7 +1244,7 @@ export default function SignUpPopup({
                         <Checkbox
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
-                          label="I would like to get WhatsaApp notifications"
+                          label="I would like to get WhatsApp notifications"
                           labelClassName={styles.cbLabel}
                         />
                       </div>

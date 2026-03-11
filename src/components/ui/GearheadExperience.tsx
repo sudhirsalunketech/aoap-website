@@ -47,11 +47,9 @@ const FEATURES: Feature[] = [
 
     imageUrls: [
       "/images/webp-images/food-webp/nuggets.png",
-
       "/images/adventure-food-images/sit-down-dinner-1.jpg",
       "/images/adventure-food-images/sit-down-dinner-2.jpg",
       "/images/adventure-food-images/continental-2.png",
-
       "/images/adventure-food-images/to-go-dinner-2.png",
       "/images/adventure-food-images/to-go-lunch-3.png",
     ],
@@ -77,7 +75,7 @@ const FEATURES: Feature[] = [
     ],
     icon: (
       <Image
-        src="/images/gearhead-section-images/mountain-bike.png"
+        src="/images/svg/quad-racing-icon.svg"
         alt="Racing"
         width={24}
         height={24}
@@ -91,9 +89,6 @@ const FEATURES: Feature[] = [
     imageUrls: [
       "/images/gearhead-section-images/trails-7.JPG",
       "images/webp-images/offroad-web-p/gearhead-straight-road.webp",
-
-      "images/webp-images/offroad-web-p/offroad-hill.webp",
-
       "/images/gearhead-section-images/trails-3.jpg",
       "/images/gearhead-section-images/trails-4.jpg",
       "/images/gearhead-section-images/trails-5.jpg",
@@ -101,7 +96,7 @@ const FEATURES: Feature[] = [
     ],
     icon: (
       <Image
-        src="/images/svg/beach-cabana-1.svg"
+        src="/images/svg/mountain-bike.svg"
         alt="Off-Road"
         width={24}
         height={24}
@@ -164,7 +159,7 @@ const FEATURES: Feature[] = [
     ],
     icon: (
       <Image
-        src="/images/svg/camping-tent-1.svg"
+        src="/images/svg/bonfire.svg"
         alt="Family"
         width={24}
         height={24}
@@ -817,7 +812,11 @@ export default function GearheadExperience() {
                             </div>
                             <ChevronRight
                               size={16}
-                              className={`shrink-0 self-center ${isSelected ? "text-white" : "text-gray-400 group-hover:text-[var(--gearhead-accent-green)]"}`}
+                              className={`shrink-0 self-center transition-all duration-200 ${
+                                isSelected
+                                  ? "text-white scale-y-125 translate-x-1"
+                                  : "text-gray-400 group-hover:text-[var(--gearhead-accent-green)] group-hover:scale-y-125 group-hover:translate-x-1"
+                              }`}
                             />
                           </button>
                         )}
