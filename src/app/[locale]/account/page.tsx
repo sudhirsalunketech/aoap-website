@@ -1,6 +1,5 @@
 "use client";
 
-import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import AccountHeader from "@/components/account/AccountHeader";
 import AccountSidebar from "@/components/account/AccountSidebar";
 import ActiveBookingsView from "@/components/account/ActiveBookingsView";
@@ -12,15 +11,18 @@ import OverviewView from "@/components/account/OverviewView";
 import SavedGuestsView from "@/components/account/SavedGuestsView";
 import SendUpdateRequestView from "@/components/account/SendUpdateRequestView";
 import YourDetailsView from "@/components/account/YourDetailsView";
-import MainNavBar from "@/components/ui/MainNavBar";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { useMobile } from "@/hooks/useMobile";
+import { Link } from "@/i18n/navigation";
+import { setTokenFromCallback } from "@/store/features/authSlice";
+import { useAppDispatch } from "@/store/hooks";
 import type { NavItem } from "@/types/account";
 import { AccountSection, BookingSubSection } from "@/types/accountSections";
 import { useTranslations } from "next-intl";
-import { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { useAppDispatch } from "@/store/hooks";
-import { setTokenFromCallback } from "@/store/features/authSlice";
+import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import styles from "./page.module.scss";
 
 // Brand orange color from SCSS variables - matches $brand-orange
@@ -29,6 +31,7 @@ const BRAND_ORANGE = "#f5a039";
 function AccountPageContent() {
   const t = useTranslations("Account");
   const isMobile = useMobile();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const dispatch = useAppDispatch();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
@@ -183,24 +186,49 @@ function AccountPageContent() {
         backgroundImage: "url('/images/account/main-background.jpg')",
       }}
     >
-      <div
-        className={`${styles.bookingCTAWrapper} ${isMobile ? styles.mobile : styles.desktop}`}
-      >
-        <MainNavBar
-          isMobile={isMobile}
-          bookingCTAConfig={bookingCTAConfig}
-          onOpenMobileMenu={() => {}}
-          isScrolledPastGearhead={true}
-          activeMenu={activeMenu}
-          onActiveMenuChange={setActiveMenu}
-        />
-      </div>
+      <MainNavbarV2 stickyByDefault={true} hideCta={true} />
 
       <div className={styles.contentWrapper}>
-        <AccountBreadcrumb />
+        <div className={styles.backNav}>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className={styles.backButton}
+          >
+            <Image
+              src="/images/svg/arrow_back.svg"
+              alt="Back"
+              width={20}
+              height={20}
+              className={styles.backArrow}
+            />
+            <span>Back</span>
+          </button>
+          <span className={styles.backDivider}>|</span>
+          <div className={styles.backTrail}>
+            <Link href="/" className={styles.trailLink}>
+              Home
+            </Link>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className={styles.trailSeparator}
+            >
+              <path
+                d="M9 5L16 12L9 19"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className={styles.currentTrail}>My Account</span>
+          </div>
+        </div>
 
         {/* Main Content */}
-        <div className={styles.mainContent}>
+        <div className={`${styles.mainContent} mx-auto`}>
           <h1 className={styles.pageTitle}>{t("pageTitle")}</h1>
 
           <div className={styles.layout}>
@@ -225,7 +253,9 @@ function AccountPageContent() {
                     activeSubSection === BookingSubSection.ACTIVE_BOOKINGS ||
                     activeSubSection === BookingSubSection.PAST_BOOKINGS
                       ? styles.mainContentAreaActiveBookings
-                      : styles.mainContentArea
+                      : activeSection === AccountSection.YOUR_DETAILS
+                        ? styles.mainContentAreaYourDetails
+                        : styles.mainContentArea
                   }
                 >
                   {renderContent()}
@@ -234,6 +264,7 @@ function AccountPageContent() {
             </div>
           </div>
         </div>
+        <ScenicFooterBlock />
       </div>
     </div>
   );

@@ -25,7 +25,9 @@ export default function AccountBreadcrumb({
   return (
     <div>
       <div>
-        <div className={`${styles.link} flex items-center gap-2 text-sm`}>
+        <div
+          className={`${styles.link} flex items-center gap-2 text-sm lg:px-[135px]`}
+        >
           <button
             onClick={() => router.back()}
             className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm"

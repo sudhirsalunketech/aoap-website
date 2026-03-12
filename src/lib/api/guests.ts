@@ -46,7 +46,8 @@ export type UpdateGuestProfilePayload = {
   lastName: string;
   gender: "MALE" | "FEMALE" | "OTHER";
   dob: string; // ISO date format YYYY-MM-DD
-  profilePicUrl: string; // Consistent with GuestProfile
+  // mobile: string;
+  profilePic: string;
   addressLine1: string;
   addressLine2: string;
   city: string;
@@ -62,6 +63,23 @@ export type UpdateGuestProfileResponse = {
   data?: GuestData;
 };
 
+export type ChangeGuestPasswordPayload = {
+  currentPassword: string;
+  newPassword: string;
+};
+
+export type ChangeGuestPasswordResponse = {
+  success?: boolean;
+  message?: string;
+  statusCode?: number;
+};
+
+export type DeleteGuestAccountResponse = {
+  success?: boolean;
+  message?: string;
+  statusCode?: number;
+};
+
 /**
  * Fetch guest by ID from the API
  * @param id - The guest ID
@@ -74,6 +92,17 @@ export const getGuestById = async (
   const response = await axiosAPI.get<GetGuestByIdResponse>(
     `/master/guests/${id}`
   );
+
+  // Axios interceptor unwraps response.data, so response is already GetGuestByIdResponse
+  return response as unknown as GetGuestByIdResponse;
+};
+
+/**
+ * Fetch authenticated guest profile data.
+ * Uses JWT token from localStorage (handled by axios interceptor).
+ */
+export const getGuestProfile = async (): Promise<GetGuestByIdResponse> => {
+  const response = await axiosAPI.get<GetGuestByIdResponse>("/guest/profile");
 
   // Axios interceptor unwraps response.data, so response is already GetGuestByIdResponse
   return response as unknown as GetGuestByIdResponse;
@@ -96,6 +125,43 @@ export const updateGuestProfile = async (
   // Axios interceptor unwraps response.data, so response is already UpdateGuestProfileResponse
   return response as unknown as UpdateGuestProfileResponse;
 };
+
+/**
+ * Change authenticated guest password
+ * Uses JWT token from localStorage (handled by axios interceptor)
+ * @param payload - The current and new password values
+ * @returns Promise resolving to the change password response
+ */
+export const changeGuestPassword = async (
+  payload: ChangeGuestPasswordPayload
+): Promise<ChangeGuestPasswordResponse> => {
+  // Send both key shapes to support backend contract differences.
+  const requestPayload = {
+    currentPassword: payload.currentPassword,
+    oldPassword: payload.currentPassword,
+    newPassword: payload.newPassword,
+  };
+  const response = await axiosAPI.post<ChangeGuestPasswordResponse>(
+    "/guest/change-password",
+    requestPayload
+  );
+
+  // Axios interceptor unwraps response.data, so response is already ChangeGuestPasswordResponse
+  return response as unknown as ChangeGuestPasswordResponse;
+};
+
+/**
+ * Soft delete authenticated guest account.
+ * Sets account as inactive on the server.
+ */
+export const deleteGuestAccount =
+  async (): Promise<DeleteGuestAccountResponse> => {
+    const response =
+      await axiosAPI.delete<DeleteGuestAccountResponse>("/guest/account");
+
+    // Axios interceptor unwraps response.data, so response is already DeleteGuestAccountResponse
+    return response as unknown as DeleteGuestAccountResponse;
+  };
 
 // Sign Up Types
 export type SignUpPayload = {
