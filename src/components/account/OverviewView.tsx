@@ -4,7 +4,7 @@ import Image from "next/image";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ClockIcon from "@/components/icons/ClockIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import CTAButton from "@/components/ui/CTAButton";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 import styles from "./styles/OverviewView.module.scss";
 
@@ -102,28 +102,17 @@ export default function OverviewView({
               </div>
             </div>
 
-            <CTAButton
+            <CTAButtonV2
               text="View Booking Details"
-              bgColor="white"
-              textColor="var(--brand-orange)"
-              isMobile={false}
+              variant="white"
+              iconSrc="/images/svg/arrow-forward-white.svg"
+              className={styles.viewBookingBtn}
+              iconWrapperClassName={styles.viewBookingIconWrapper}
               onClick={() => {
                 if (onViewBookingDetails) {
                   onViewBookingDetails();
                 }
               }}
-              icon={
-                <Image
-                  src="/images/svg/book-your-section-image/arrow_forward.svg"
-                  alt="Arrow forward"
-                  width={50}
-                  height={12}
-                  className="w-3 h-3 booking-arrow-animation"
-                />
-              }
-              iconBackgroundColor="transparent"
-              iconWrapperClassName={`${styles.bookingIconWrapper} booking-icon-wrapper transition-all duration-300 w-6 h-6`}
-              className={`my-2 ${styles.ctaButtonViewBooking}`}
             />
           </div>
         </div>
@@ -169,22 +158,12 @@ export default function OverviewView({
               </svg>
             </li>
           </ul>
-          <CTAButton
-            text="Pay Balance"
-            textColor="white"
-            isMobile={false}
-            icon={
-              <Image
-                src="/images/svg/book-your-section-image/arrow_forward.svg"
-                alt="Arrow forward"
-                width={40}
-                height={12}
-                className="w-3 h-3 booking-arrow-animation"
-              />
-            }
-            iconBackgroundColor="transparent"
-            iconWrapperClassName={`border border-white/40 booking-icon-wrapper transition-all duration-300 w-6 h-6`}
-            className={`my-2 ${styles.ctaButtonDesktop}`}
+          <CTAButtonV2
+            text="Pay Balance Due"
+            variant="orange"
+            iconSrc="/images/svg/arrow-forward-white.svg"
+            iconWrapperClassName={styles.payBalanceIconWrapper}
+            className={styles.payBalanceBtn}
           />
         </div>
 

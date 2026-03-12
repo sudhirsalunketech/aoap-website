@@ -34,10 +34,79 @@
   z-index: 1;
 }
 
+.backNav {
+  max-width: 1050px;
+  margin-left: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 16px;
+  color: #6a6a6a;
+
+  // @media (min-width: 1024px) {
+  //   padding-left: 0.5rem;
+  //   padding-right: 2rem;
+  // }
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: $gray-medium-dark;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #111827;
+  }
+}
+
+.backArrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.backDivider {
+  color: #d2d8e4;
+}
+
+.backTrail {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.trailLink {
+  color: $gray-medium-dark;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: black;
+  }
+}
+
+.trailSeparator {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: $gray-medium-dark;
+  flex-shrink: 0;
+}
+
+.currentTrail {
+  color: black;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .mainContent {
   max-width: 1050px;
-  margin-left: auto;
-  margin-right: auto;
 
   @media (min-width: 640px) {
     padding-left: 1.5rem;
@@ -51,10 +120,10 @@
 }
 
 .pageTitle {
-  font-size: 1.7rem;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 1.2rem;
+  font-size: 22px;
+  font-weight: 600;
+  color: black;
+  margin-bottom: 0.5rem;
 }
 
 .layout {
@@ -83,6 +152,17 @@
   border: 1px solid #e5e7eb;
 }
 
+.mainContentAreaYourDetails {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.mainContentAreaOverview {
+  border-radius: 1rem;
+}
+
 .mainContentAreaActiveBookings {
   background-color: white;
   border-radius: 1rem;
@@ -109,7 +189,7 @@
   }
 }
 
-// Booking CTA Wrapper - for conditional styling based on device
+// Booking CTA Wrapper - for conditional styling based on devices (mobile and desktop)
 .bookingCTAWrapper {
   --booking-cta-bg-color: #{$brand-orange};
   position: relative;
