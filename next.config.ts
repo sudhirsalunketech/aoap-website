@@ -3,10 +3,19 @@ import createNextIntlPlugin from "next-intl/plugin";
 import path from "path";
 
 const nextConfig: NextConfig = {
+  // Standalone output: Next.js traces only the files actually needed at runtime
+  // and bundles them into .next/standalone — no full node_modules copy required.
+  // This cuts Docker image size significantly and speeds up cold starts.
+  output: "standalone",
   // Set the tracing root to the monorepo root to avoid incorrect root inference
   devIndicators: false,
   outputFileTracingRoot: path.resolve(__dirname, ".."),
   images: {
+    // Auto-serve AVIF (best compression) with WebP fallback.
+    // Next.js negotiates via Accept header — no code changes needed per image.
+    formats: ["image/avif", "image/webp"],
+    // Aggressive caching: revalidate optimized images every 30 days
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: "https",
@@ -23,6 +32,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "storage.googleapis.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.amazonaws.com",
       },
     ],
   },

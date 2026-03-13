@@ -11,7 +11,7 @@ const duplexCabinData: StayDetailData = {
   ],
   mediaItems: [
     {
-      src: "/images/stays/duplex-one-bedroom.png",
+      src: "/images/stays/duplex-one-bedroom.webp",
       type: "image",
       alt: "Duplex One Bedroom exterior view",
     },
@@ -36,7 +36,7 @@ const duplexCabinData: StayDetailData = {
       alt: "Duplex One Bedroom living area",
     },
     {
-      src: "/images/stays/details-image-3.jpg",
+      src: "/images/stays/details-image-3.webp",
       type: "image",
       alt: "Duplex One Bedroom bedroom",
     },

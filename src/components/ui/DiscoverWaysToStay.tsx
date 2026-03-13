@@ -199,7 +199,7 @@ const accommodations: AccommodationType[] = [
     image: "/images/stays/duplex-one-bedroom-1.jpg",
     images: [
       {
-        src: "/images/stays/duplex-one-bedroom.png",
+        src: "/images/stays/duplex-one-bedroom.webp",
         type: "image",
         alt: "Duplex One Bedroom exterior view",
       },
@@ -224,7 +224,7 @@ const accommodations: AccommodationType[] = [
         alt: "Duplex One Bedroom living area",
       },
       {
-        src: "/images/stays/details-image-3.jpg",
+        src: "/images/stays/details-image-3.webp",
         type: "image",
         alt: "Duplex One Bedroom bedroom",
       },
@@ -257,10 +257,10 @@ const accommodations: AccommodationType[] = [
     guests: "Maximum 2 guests",
     description:
       "The perfect escape for couples seeking privacy and scenery. Enjoy your own personal pond and a spacious deck that offers both serene water views and exciting glimpses of the track. This modern-rustic retreat features a king-sized bed and a full kitchen, providing everything you need for an intimate, self-contained adventure.",
-    image: "/images/lakehouse-cabin.png",
+    image: "/images/lakehouse-cabin.webp",
     images: [
       {
-        src: "/images/lakehouse-cabin.png",
+        src: "/images/lakehouse-cabin.webp",
         type: "image",
         alt: "Lakehouse cabin exterior",
       },

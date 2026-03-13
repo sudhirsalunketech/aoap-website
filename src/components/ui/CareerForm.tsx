@@ -20,7 +20,7 @@ import {
   CAREER_LIMITS,
   CareerFormValues,
   getExpertiseLabel,
-  LOCATION_REGEX,
+  // LOCATION_REGEX,
   validateCareerForm,
 } from "../../schemas/careerFormSchema";
 import styles from "@/components/ui/styles/careerform.module.scss";
@@ -65,7 +65,18 @@ export default function CareerForm() {
 
   // Area of Expertise custom dropdown
   const [isExpertiseOpen, setIsExpertiseOpen] = useState(false);
+  const [expertiseSearch, setExpertiseSearch] = useState<string | null>(null);
+  const [expertiseHint, setExpertiseHint] = useState<string | null>(null);
   const expertiseDropdownRef = useRef<HTMLDivElement>(null);
+  const expertiseInputRef = useRef<HTMLInputElement>(null);
+  const expertiseHintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const expertiseOptions = AREA_OF_EXPERTISE_OPTIONS.filter(
+    (opt) => opt.value !== ""
+  );
+  const expertiseSearchTerm = (expertiseSearch ?? "").trim().toLowerCase();
+  const filteredExpertiseOptions = expertiseOptions.filter((opt) =>
+    opt.label.toLowerCase().includes(expertiseSearchTerm)
+  );
 
   useEffect(() => {
     if (measureRef.current) {
@@ -89,6 +100,7 @@ export default function CareerForm() {
         !expertiseDropdownRef.current.contains(e.target as Node)
       ) {
         setIsExpertiseOpen(false);
+        setExpertiseSearch(null);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -179,6 +191,18 @@ export default function CareerForm() {
       return () => clearTimeout(timer);
     }
   }, [apiError]);
+
+  useEffect(() => {
+    if (!isExpertiseOpen) return;
+    const timer = setTimeout(() => expertiseInputRef.current?.focus(), 0);
+    return () => clearTimeout(timer);
+  }, [isExpertiseOpen]);
+
+  const showExpertiseHint = useCallback(() => {
+    setExpertiseHint("Special characters are not allowed");
+    if (expertiseHintTimer.current) clearTimeout(expertiseHintTimer.current);
+    expertiseHintTimer.current = setTimeout(() => setExpertiseHint(null), 2000);
+  }, []);
 
   // ─── File handling ───
   const handleFileSelect = useCallback(
@@ -461,30 +485,83 @@ export default function CareerForm() {
                         const selectedLabel =
                           AREA_OF_EXPERTISE_OPTIONS.find(
                             (opt) => opt.value === field.value
-                          )?.label || "Choose an area";
+                          )?.label || "";
+                        const expertiseInputValue =
+                          expertiseSearch === null
+                            ? selectedLabel
+                            : expertiseSearch;
                         return (
                           <div
                             ref={expertiseDropdownRef}
                             className={styles.customSelectWrapper}
                           >
-                            <button
-                              type="button"
+                            <div
                               className={`${styles.customSelectTrigger} ${errors.areaOfExpertise ? styles.inputError : ""}`}
-                              onClick={() =>
-                                setIsExpertiseOpen((prev) => !prev)
-                              }
+                              onClick={() => {
+                                if (!isExpertiseOpen) {
+                                  setIsExpertiseOpen(true);
+                                }
+                              }}
+                              role="combobox"
                               aria-expanded={isExpertiseOpen}
                               aria-haspopup="listbox"
+                              aria-controls="expertise-options"
                             >
-                              <span
-                                className={
-                                  field.value
-                                    ? styles.customSelectValue
-                                    : styles.customSelectPlaceholder
-                                }
-                              >
-                                {selectedLabel}
-                              </span>
+                              <input
+                                ref={expertiseInputRef}
+                                type="text"
+                                value={expertiseInputValue}
+                                onFocus={(e) => {
+                                  setIsExpertiseOpen(true);
+                                  if (
+                                    expertiseSearch === null &&
+                                    selectedLabel
+                                  ) {
+                                    e.currentTarget.setSelectionRange(
+                                      e.currentTarget.value.length,
+                                      e.currentTarget.value.length
+                                    );
+                                  }
+                                }}
+                                onChange={(e) => {
+                                  if (!isExpertiseOpen)
+                                    setIsExpertiseOpen(true);
+                                  const cleaned = e.target.value.replace(
+                                    /[^A-Za-z\s]/g,
+                                    ""
+                                  );
+                                  if (cleaned !== e.target.value) {
+                                    showExpertiseHint();
+                                  }
+                                  setExpertiseSearch(cleaned);
+                                }}
+                                onKeyDown={(e) => {
+                                  if (
+                                    e.key.length === 1 &&
+                                    !/[A-Za-z\s]/.test(e.key) &&
+                                    !e.ctrlKey &&
+                                    !e.metaKey
+                                  ) {
+                                    e.preventDefault();
+                                    showExpertiseHint();
+                                    return;
+                                  }
+                                  if (e.key === "Escape") {
+                                    setIsExpertiseOpen(false);
+                                    setExpertiseSearch(null);
+                                  }
+                                }}
+                                onPaste={(e) => {
+                                  const pasted =
+                                    e.clipboardData.getData("text");
+                                  if (/[^A-Za-z\s]/.test(pasted)) {
+                                    showExpertiseHint();
+                                  }
+                                }}
+                                placeholder="Choose an area"
+                                className={styles.customSelectInput}
+                                aria-label="Search area of expertise"
+                              />
                               <span
                                 className={`${styles.customSelectArrow} ${isExpertiseOpen ? styles.arrowOpen : ""}`}
                               >
@@ -495,16 +572,15 @@ export default function CareerForm() {
                                   height={10}
                                 />
                               </span>
-                            </button>
+                            </div>
 
                             {isExpertiseOpen && (
                               <div
+                                id="expertise-options"
                                 className={styles.customSelectPanel}
                                 role="listbox"
                               >
-                                {AREA_OF_EXPERTISE_OPTIONS.filter(
-                                  (opt) => opt.value !== ""
-                                ).map((opt) => {
+                                {filteredExpertiseOptions.map((opt) => {
                                   const isSelected = field.value === opt.value;
                                   return (
                                     <button
@@ -515,6 +591,7 @@ export default function CareerForm() {
                                       onClick={() => {
                                         field.onChange(opt.value);
                                         setIsExpertiseOpen(false);
+                                        setExpertiseSearch(null);
                                       }}
                                       className={`${styles.customSelectOption} ${isSelected ? styles.customSelectOptionSelected : ""}`}
                                     >
@@ -522,6 +599,11 @@ export default function CareerForm() {
                                     </button>
                                   );
                                 })}
+                                {filteredExpertiseOptions.length === 0 && (
+                                  <div className="px-3 py-2 text-xs text-[#777]">
+                                    No matching expertise found
+                                  </div>
+                                )}
                               </div>
                             )}
                           </div>
@@ -531,6 +613,11 @@ export default function CareerForm() {
                     {errors.areaOfExpertise && (
                       <span className={styles.errorText}>
                         {errors.areaOfExpertise.message}
+                      </span>
+                    )}
+                    {expertiseHint && !errors.areaOfExpertise && (
+                      <span className="text-amber-600 text-xs mt-1 animate-pulse">
+                        {expertiseHint}
                       </span>
                     )}
                   </div>

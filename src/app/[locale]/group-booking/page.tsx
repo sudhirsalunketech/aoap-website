@@ -169,7 +169,7 @@ const GroupBooking = () => {
               feels like a true escape.{" "}
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_1fr] gap-12 mt-16 justify-items-center">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_1fr] gap-12 mt-16 justify-items-center auto-rows-fr">
             {featureData.map((item: FeatureCard, index) => (
               <div
                 key={index}
@@ -178,12 +178,12 @@ const GroupBooking = () => {
                 onTouchStart={() => setHoveredId(index)}
                 onTouchEnd={() => setHoveredId(null)}
                 onTouchCancel={() => setHoveredId(null)}
-                className={`relative group w-full max-w-[420px] ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+                className={`relative group w-full max-w-[420px] h-full ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
                   hoveredId === index ? glowStyles.glowCardActive : ""
                 }`}
               >
                 <div
-                  className={`${glowStyles.glowContent} ${styles.groupBookingActivityCard}`}
+                  className={`${glowStyles.glowContent} ${styles.groupBookingActivityCard} h-full`}
                 >
                   <ActivityCard
                     image={item.imageUrl}
@@ -229,7 +229,7 @@ const GroupBooking = () => {
 
         {/* Mobile: stacked image + stats | Desktop: overlay layout */}
         <div className="sm:hidden w-[92%] mx-auto my-14 rounded-xl overflow-hidden">
-          <div className="w-full h-[220px] bg-[url('/images/perfect-for-image.png')] bg-cover bg-center" />
+          <div className="w-full h-[220px] bg-[url('/images/perfect-for-image.webp')] bg-cover bg-center" />
           <div className={`${styles.sidebarGrunge} p-6`}>
             <h3 className={styles.sidebarTitle}>Proven at Scale</h3>
             <div className="space-y-6 mt-4 relative z-10">
@@ -243,7 +243,7 @@ const GroupBooking = () => {
           </div>
         </div>
 
-        <div className="hidden sm:block relative sm:w-full md:w-[95%] min-h-80 lg:w-[85%] mx-auto p-6 md:p-14 my-14 bg-[url('/images/perfect-for-image.png')] bg-cover bg-center rounded-xl overflow-hidden">
+        <div className="hidden sm:block relative sm:w-full md:w-[95%] min-h-80 lg:w-[85%] mx-auto p-6 md:p-14 my-14 bg-[url('/images/perfect-for-image.webp')] bg-cover bg-center rounded-xl overflow-hidden">
           <div className="w-[80%]">
             <div className={`${styles.sidebarGrunge} `}>
               <h3 className={styles.sidebarTitle}>Proven at Scale</h3>

@@ -40,7 +40,7 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
       title: "Resort Pool",
     },
     {
-      src: "/images/map/pool-1.jpg",
+      src: "/images/map/pool-1.webp",
       type: "image",
       alt: "Pool aerial view",
       title: "Resort Pool",

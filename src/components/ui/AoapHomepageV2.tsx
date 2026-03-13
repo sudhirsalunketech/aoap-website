@@ -2,23 +2,61 @@
 
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
-import DiscoverWaysToStay from "@/components/ui/DiscoverWaysToStay";
-import ExpertAdviceSection from "@/components/ui/ExpertAdviceSection";
-import GearheadExperience from "@/components/ui/GearheadExperience";
-import ReviewsSection from "@/components/ui/ReviewsSection";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import CTAButtonV2 from "../common/CTAButtonV2";
+import HowItWork from "./HowItWork";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useState } from "react";
-import ScenicFooterBlock from "../common/ScenicFooterBlock";
-import Panorama2D from "../map/Panorama2D";
-import HowItWork from "./HowItWork";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
+import dynamic from "next/dynamic";
 
-// Import the new MainNavbarV2
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import ChooseYourAdventure from "../common/ChooseYourAdventure";
-import CTAButtonV2 from "../common/CTAButtonV2";
-import DineLikePro from "./DineLikePro";
+// Below-fold sections: lazy loaded so they don't block the initial paint.
+// Each gets a lightweight skeleton placeholder while the JS chunk loads.
+const GearheadExperience = dynamic(
+  () => import("@/components/ui/GearheadExperience"),
+  {
+    loading: () => (
+      <div className="w-full h-[400px] bg-gray-100 animate-pulse" />
+    ),
+  }
+);
+const ChooseYourAdventure = dynamic(
+  () => import("../common/ChooseYourAdventure"),
+  {
+    loading: () => (
+      <div className="w-full h-[300px] bg-gray-100 animate-pulse" />
+    ),
+  }
+);
+const DiscoverWaysToStay = dynamic(
+  () => import("@/components/ui/DiscoverWaysToStay"),
+  {
+    loading: () => (
+      <div className="w-full h-[400px] bg-gray-100 animate-pulse" />
+    ),
+  }
+);
+const ReviewsSection = dynamic(() => import("@/components/ui/ReviewsSection"), {
+  loading: () => <div className="w-full h-[300px] bg-gray-100 animate-pulse" />,
+});
+const Panorama2D = dynamic(() => import("../map/Panorama2D"), {
+  loading: () => <div className="w-full h-[400px] bg-gray-100 animate-pulse" />,
+});
+const DineLikePro = dynamic(() => import("./DineLikePro"), {
+  loading: () => <div className="w-full h-[300px] bg-gray-100 animate-pulse" />,
+});
+const ExpertAdviceSection = dynamic(
+  () => import("@/components/ui/ExpertAdviceSection"),
+  {
+    loading: () => (
+      <div className="w-full h-[300px] bg-gray-100 animate-pulse" />
+    ),
+  }
+);
+const ScenicFooterBlock = dynamic(() => import("../common/ScenicFooterBlock"), {
+  loading: () => <div className="w-full h-[200px] bg-gray-100 animate-pulse" />,
+});
 
 /**
  * AoapHomepageV2 - Homepage using the new MainNavbarV2 component
@@ -90,11 +128,12 @@ export default function AoapHomepageV2() {
               muted
               loop
               playsInline
-              preload="auto"
+              preload="metadata"
+              poster="/images/hero-poster.webp"
               aria-hidden="true"
             />
           )}
-          {/* Video background - Mobile */}
+          {/* Video background - Mobile: defer load until after paint */}
           {isMobile && (
             <video
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
@@ -104,7 +143,8 @@ export default function AoapHomepageV2() {
               muted
               loop
               playsInline
-              preload="auto"
+              preload="none"
+              poster="/images/hero-poster-mobile.webp"
               aria-hidden="true"
             />
           )}
