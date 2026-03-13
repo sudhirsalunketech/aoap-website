@@ -9,7 +9,7 @@ WORKDIR /usr/src/app
 RUN apk add --no-cache libc6-compat
 
 COPY package*.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm install
 
 # ============================================================
 # Stage 2: Build the Next.js app (standalone output)

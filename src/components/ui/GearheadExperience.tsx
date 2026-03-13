@@ -1,12 +1,12 @@
 "use client";
-import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
-import Image from "next/image";
-import React, { useState, useEffect, useRef } from "react";
-import styles from "./styles/GearheadExperience.module.scss";
-import { useRouter } from "next/navigation";
-import { useMobile } from "@/hooks/useMobile";
-import CTAButtonV2 from "../common/CTAButtonV2";
 import { COLORS } from "@/constants/colors";
+import { useMobile } from "@/hooks/useMobile";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
+import CTAButtonV2 from "../common/CTAButtonV2";
+import styles from "./styles/GearheadExperience.module.scss";
 
 type Feature = {
   title: string;
@@ -22,13 +22,13 @@ const FEATURES: Feature[] = [
     title: "Premium Custom Cabins",
     desc: "Relax in private cabins for 2 to 6 guests. These rustic-modern home bases keep you steps from the action.",
     active: true,
-    imageUrl: "/images/stays/track-cabin-2.JPG",
+    imageUrl: "/images/stays/track-cabin-2.webp",
     imageUrls: [
-      "/images/stays/track-cabin-2.JPG",
+      "/images/stays/track-cabin-2.webp",
       "/images/gearhead-section-images/cabin-gearhead.webp",
       "/images/stays/details-image-3.webp",
       "/images/stays/duplex-one-bedroom.webp",
-      "/images/stays/duplex-one-bedroom-1.jpg",
+      "/images/stays/duplex-one-bedroom-1.webp",
       "/images/stays/lake-cabin-image.webp",
     ],
     icon: (
@@ -71,7 +71,7 @@ const FEATURES: Feature[] = [
       "/images/gearhead-section-images/racing-clinic-3.webp",
       "/images/gearhead-section-images/racing-clinic-1.webp",
       "/images/gearhead-section-images/racing-clinic-2.webp",
-      "/images/gearhead-section-images/racing-clinic-4.jpg",
+      "/images/gearhead-section-images/racing-clinic-4.webp",
     ],
     icon: (
       <Image
@@ -89,10 +89,10 @@ const FEATURES: Feature[] = [
     imageUrls: [
       "/images/gearhead-section-images/trails-7.webp",
       "/images/webp-images/offroad-web-p/gearhead-straight-road.webp",
-      "/images/gearhead-section-images/trails-3.jpg",
-      "/images/gearhead-section-images/trails-4.jpg",
-      "/images/gearhead-section-images/trails-5.jpg",
-      "/images/gearhead-section-images/trails-1.JPG",
+      "/images/gearhead-section-images/trails-3.webp",
+      "/images/gearhead-section-images/trails-4.webp",
+      "/images/gearhead-section-images/trails-5.webp",
+      "/images/gearhead-section-images/trails-1.webp",
     ],
     icon: (
       <Image
@@ -130,10 +130,10 @@ const FEATURES: Feature[] = [
       "/images/map/pool-2.webp",
       "/images/map/pool-3.webp",
       "/images/map/pool-4.webp",
-      "/images/map/pool-5.jpg",
-      "/images/map/pool-6.JPG",
-      "/images/map/pool-7.jpg",
-      "/images/map/pool-8.JPG",
+      "/images/map/pool-5.webp",
+      "/images/map/pool-6.webp",
+      "/images/map/pool-7.webp",
+      "/images/map/pool-8.webp",
     ],
     icon: (
       <Image
@@ -182,7 +182,7 @@ const FEATURES: Feature[] = [
   },
 ];
 
-const HERO_BG_URL = "/images/gearhead-bg.jpeg";
+const HERO_BG_URL = "/images/gearhead-bg.webp";
 const DEFAULT_FEATURE_IMAGE_URL =
   "/images/gearhead-section-images/accordion-1.webp";
 
