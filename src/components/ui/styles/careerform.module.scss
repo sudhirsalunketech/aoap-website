@@ -361,6 +361,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: calc($spacing-unit / 2);
   border: 1px solid $border-light-blue;
   border-radius: $radius-md;
   padding: calc($spacing-unit * 0.75);
@@ -380,6 +381,21 @@
 
   &.inputError {
     border-color: $error-red;
+  }
+}
+
+.customSelectInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: $font-poppins;
+  font-size: $font-size-body;
+  color: $black;
+
+  &::placeholder {
+    color: $placeholder-gray;
   }
 }
 
