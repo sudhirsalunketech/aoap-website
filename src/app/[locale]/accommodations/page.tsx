@@ -53,7 +53,7 @@ const Page = () => {
         <MainNavbarV2 onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
       </div>
 
-      <section className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center bg-[url('/images/lakehouse-cabin.png')] bg-cover bg-center">
+      <section className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center bg-[url('/images/lakehouse-cabin.webp')] bg-cover bg-center">
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/30"></div>
         <Image
@@ -97,7 +97,7 @@ const Page = () => {
           className="absolute inset-0 z-10"
           style={{
             backgroundColor: "#4b4947",
-            backgroundImage: "url('/images/what-happining-bg.png')",
+            backgroundImage: "url('/images/what-happining-bg.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundBlendMode: "multiply",

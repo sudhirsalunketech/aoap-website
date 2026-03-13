@@ -103,7 +103,7 @@ export default function EventsSection() {
       className="relative"
       style={{
         backgroundColor: "#4b4947",
-        backgroundImage: "url('/images/what-happining-bg.png')",
+        backgroundImage: "url('/images/what-happining-bg.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundBlendMode: "multiply",
