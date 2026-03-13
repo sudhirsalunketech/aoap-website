@@ -11,20 +11,20 @@ export const allOtherActivitiesData = [
     title: "Polaris RZR 2-Seater",
     description:
       "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-    image: "/images/Polaris-rzr.png",
+    image: "/images/Polaris-rzr.webp",
   },
   {
     id: 2,
     title: "Polaris RZR 4-Seater",
     description:
       "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-    image: "/images/Polaris-rzr.png",
+    image: "/images/Polaris-rzr.webp",
   },
   {
     id: 3,
     title: "Polaris RZR 4-Seater",
     description:
       "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-    image: "/images/Polaris-rzr.png",
+    image: "/images/Polaris-rzr.webp",
   },
 ];

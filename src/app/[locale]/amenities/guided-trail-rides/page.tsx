@@ -15,32 +15,32 @@ const guidedTrailRidesData: ExperienceDetailData = {
 
   mediaItems: [
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-1.jpg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-1.webp",
       type: "image",
       alt: "Nature trails",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-2.jpeg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-2.webp",
       type: "image",
       alt: "Trail adventure",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-3.png",
+      src: "/images/all-inclusive-experience/guided-trail-rides-3.webp",
       type: "image",
       alt: "Spring views",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-4.webp",
       type: "image",
       alt: "Nature trails",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-5.jpg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-5.webp",
       type: "image",
       alt: "Trail adventure",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-6.jpeg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-6.webp",
       type: "image",
       alt: "Spring views",
     },
@@ -72,7 +72,7 @@ const guidedTrailRidesData: ExperienceDetailData = {
       description:
         "Enjoy your exclusive experience driving your own Polaris RZR SxS during the Racing Clinic.",
       image: {
-        src: "/images/Polaris-rzr.png",
+        src: "/images/Polaris-rzr.webp",
         type: "image",
         alt: "Polaris RZR",
       },
@@ -82,7 +82,7 @@ const guidedTrailRidesData: ExperienceDetailData = {
       description:
         "Our concierge team will contact you after booking to ensure your experience is perfectly scheduled.",
       image: {
-        src: "/images/24-hrs-support.png",
+        src: "/images/24-hrs-support.webp",
         type: "image",
         alt: "Concierge service",
       },

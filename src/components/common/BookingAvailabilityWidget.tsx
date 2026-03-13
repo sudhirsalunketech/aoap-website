@@ -112,7 +112,7 @@ export default function BookingAvailabilityWidget({
         externalDateRange={dateRange}
       />
 
-      <div className={`h-12 w-px mx-4 ${styles.dividerColor}`} />
+      <div className={`h-14 w-px mx-2 ${styles.dividerColor}`} />
 
       {isMobile ? (
         // Mobile: open the combined MobileBookingPopup (calendar + guests)

@@ -27,7 +27,7 @@ export default function Logo({
   const getLogoSrc = () => {
     switch (variant) {
       case "black":
-        return "/images/AOA-icon-blk-text-transparent.png";
+        return "/images/AOA-icon-blk-text-transparent.webp";
       case "dark":
         return "/images/AOA-icon-black-text-transparent.png";
       case "light":

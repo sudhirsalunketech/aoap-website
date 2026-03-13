@@ -62,7 +62,7 @@ const ViewAllActivities = () => {
           HeroHeaderSectionV2 - Clean hero section
           ======================================== */}
       <HeroHeaderSectionV2
-        bgImage="/images/activities-header-bg.png"
+        bgImage="/images/activities-header-bg.webp"
         heading="All Activities That Turn Up the Thrill & Fun"
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       >

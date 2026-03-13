@@ -196,7 +196,7 @@ export default function MapInfoCard({
           onClick={handleImageClick}
         >
           <Image
-            src={validImages[activeIndex] ?? "/images/placeholder.jpg"}
+            src={validImages[activeIndex] ?? "/images/default-booking.webp"}
             alt={title}
             fill
             className="object-cover transition-opacity duration-300"

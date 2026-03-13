@@ -1,0 +1,9 @@
+# WebP Migration Rules
+
+When migrating images to WebP or fixing broken references:
+
+- **Never reduce image count** — If original has 2+ images (e.g. carousel, pin arrays), keep the same count.
+- **Never substitute with a different subject** — Don't use wrong image (e.g. wrong event poster, wrong venue photo).
+- **Format conversion only** — `.png` → `.webp` is fine when it's the same image.
+- **Case sensitivity** — Match exact filename case (e.g. `cabin-4.JPG` not `cabin-4.jpg`).
+- **Missing assets** — Restore original path; add to `docs/MISSING_ASSETS_NEEDED.md`; do not replace with unrelated image.

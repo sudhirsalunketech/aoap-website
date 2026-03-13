@@ -55,7 +55,7 @@ function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
         <div key={benefit.title}>
           <div className="flex items-start gap-4">
             <Image
-              src="/images/offers/bullets.png"
+              src="/images/offers/bullets.webp"
               alt=""
               width={isDesktop ? 32 : 36}
               height={isDesktop ? 32 : 36}
@@ -154,7 +154,8 @@ const Page = () => {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
+            poster="/images/offers-video-poster.webp"
             aria-hidden="true"
           />
         )}
@@ -167,7 +168,8 @@ const Page = () => {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
+            poster="/images/offers-video-poster-mobile.webp"
             aria-hidden="true"
           />
         )}
@@ -300,7 +302,7 @@ const Page = () => {
         {/* Hero Bottom Border */}
         <div className="absolute bottom-0 left-0 w-full z-10 pointer-events-none">
           <Image
-            src="/images/offers/offer-hero-bottom-border.png"
+            src="/images/offers/offer-hero-bottom-border.webp"
             alt=""
             width={1600}
             height={100}

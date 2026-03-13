@@ -89,25 +89,25 @@ const accommodations: AccommodationType[] = [
     guests: "Maximum 2 guests",
     description:
       "Experience the thrill of the track without sacrificing luxury. Our modern-rustic one-bedroom units offer easy access to every adventure while providing a peaceful, private sanctuary to recharge after a day of play.",
-    image: "/images/luxury-one-bedroom.png",
+    image: "/images/luxury-one-bedroom.webp",
     images: [
       {
-        src: "/images/cabin-images/cabin-image-7.png",
+        src: "/images/cabin-images/cabin-image-7.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
       {
-        src: "/images/cabin-images/cabin-image-5.png",
+        src: "/images/cabin-images/cabin-image-5.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
       {
-        src: "/images/discover-ways-to-stay.jpg",
+        src: "/images/discover-ways-to-stay.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
       {
-        src: "/images/cabin-images/cabin-image-1.png",
+        src: "/images/cabin-images/cabin-image-1.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
@@ -145,25 +145,25 @@ const accommodations: AccommodationType[] = [
     guests: "Up to 4 guests",
     description:
       " Great for groups of couples or friend circles looking to stay close to the action. These cabins provide a comfortable, private retreat for four, perfectly situated so your whole group can get right into the action.",
-    image: "/images/stays/track-cabin-1.png",
+    image: "/images/stays/track-cabin-1.webp",
     images: [
       {
-        src: "/images/stays/track-cabin-1.png",
+        src: "/images/stays/track-cabin-1.webp",
         type: "image",
         alt: "Trackside cabin exterior near track",
       },
       {
-        src: "/images/stays/trackside-cabin-2.jpg",
+        src: "/images/stays/trackside-cabin-2.webp",
         type: "image",
         alt: "Trackside cabin interior",
       },
       {
-        src: "/images/webp-images/pond-cabin-webp/trackside-cabin-4.jpg",
+        src: "/images/webp-images/pond-cabin-webp/trackside-cabin-4.webp",
         type: "image",
         alt: "Trackside cabin bedroom",
       },
       {
-        src: "/images/stays/trackside-cabin-5.jpg",
+        src: "/images/stays/trackside-cabin-5.webp",
         type: "image",
         alt: "Trackside cabin bedroom",
       },
@@ -196,7 +196,7 @@ const accommodations: AccommodationType[] = [
     guests: "Maximum 2 guests",
     description:
       "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",
-    image: "/images/stays/duplex-one-bedroom-1.jpg",
+    image: "/images/stays/duplex-one-bedroom-1.webp",
     images: [
       {
         src: "/images/stays/duplex-one-bedroom.webp",
@@ -204,22 +204,22 @@ const accommodations: AccommodationType[] = [
         alt: "Duplex One Bedroom exterior view",
       },
       {
-        src: "/images/stays/duplex-one-bedroom-1.jpg",
+        src: "/images/stays/duplex-one-bedroom-1.webp",
         type: "image",
         alt: "Duplex One Bedroom living area",
       },
       {
-        src: "/images/stays/details-image-1.png",
+        src: "/images/stays/details-image-1.webp",
         type: "image",
         alt: "Duplex One Bedroom exterior view",
       },
       {
-        src: "/images/stays/details-image-2.png",
+        src: "/images/stays/details-image-2.webp",
         type: "image",
         alt: "Duplex One Bedroom interior",
       },
       {
-        src: "/images/stays/duplex-one-bedroom-2.jpg",
+        src: "/images/stays/duplex-one-bedroom-2.webp",
         type: "image",
         alt: "Duplex One Bedroom living area",
       },

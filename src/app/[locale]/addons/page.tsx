@@ -151,7 +151,7 @@ function AddonsPageContent() {
     },
     {
       title: "24 hours Support",
-      image: "/images/24-hrs-support.png",
+      image: "/images/24-hrs-support.webp",
     },
   ];
 

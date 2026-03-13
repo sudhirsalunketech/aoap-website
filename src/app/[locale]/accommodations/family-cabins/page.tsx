@@ -11,27 +11,27 @@ const familyCabinData: StayDetailData = {
   ],
   mediaItems: [
     {
-      src: "/images/stays/family-cabin-1.jpg",
+      src: "/images/stays/family-cabin-1.webp",
       type: "image",
       alt: "Family cabin exterior",
     },
     {
-      src: "/images/stays/family-cabin-2.jpg",
+      src: "/images/stays/family-cabin-2.webp",
       type: "image",
       alt: "Family cabin exterior",
     },
     {
-      src: "/images/stays/family-cabin-3.jpg",
+      src: "/images/stays/family-cabin-3.webp",
       type: "image",
       alt: "Family cabin exterior",
     },
     {
-      src: "/images/stays/family-cabin-4.jpg",
+      src: "/images/stays/family-cabin-4.webp",
       type: "image",
       alt: "Family cabin exterior",
     },
     {
-      src: "/images/stays/family-cabin-5.jpg",
+      src: "/images/stays/family-cabin-5.webp",
       type: "image",
       alt: "Family cabin exterior",
     },
@@ -189,7 +189,7 @@ const familyCabinData: StayDetailData = {
       ),
     },
   ],
-  mapImage: "/images/map_image_new.png",
+  mapImage: "/images/map_image_new.webp",
   mapAlt: "Centrally located close to tracks, pool, and dining",
   highlights: [
     {

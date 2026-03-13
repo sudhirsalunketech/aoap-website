@@ -1,10 +1,10 @@
 import { AmenityCode } from "@/config/amenityIconMap";
 import awardIcon from "../../../public/images/award-badge-heart.jpg";
-import cabinImage1 from "../../../public/images/cabin-images/cabin-image-1.png";
-import cabinImage2 from "../../../public/images/cabin-images/cabin-image-2.png";
+import cabinImage1 from "../../../public/images/cabin-images/cabin-image-1.webp";
+import cabinImage2 from "../../../public/images/cabin-images/cabin-image-2.webp";
 import cabinImage3 from "../../../public/images/cabin-images/cabin-image-3.png";
-import cabinImage4 from "../../../public/images/cabin-images/cabin-image-4.png";
-import cabinImage5 from "../../../public/images/cabin-images/cabin-image-5.png";
+import cabinImage4 from "../../../public/images/cabin-images/cabin-image-4.webp";
+import cabinImage5 from "../../../public/images/cabin-images/cabin-image-5.webp";
 import groupIcon from "../../../public/images/svg/groups-icon.svg";
 
 export const cabinDetailsData = {

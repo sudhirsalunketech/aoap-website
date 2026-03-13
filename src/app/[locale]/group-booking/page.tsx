@@ -113,7 +113,7 @@ const GroupBooking = () => {
         onClose={() => setIsMobileMenuOpen(false)}
       />
       <HeroHeaderSectionV2
-        bgImage="/images/group-booking-image.png"
+        bgImage="/images/group-booking-image.webp"
         heading="Corporate Events at AOAP"
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       >

@@ -465,7 +465,8 @@ export default function MapsPage() {
                                 <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-md">
                                   <Image
                                     src={
-                                      pin.images[0] || "/images/placeholder.jpg"
+                                      pin.images[0] ||
+                                      "/images/default-booking.webp"
                                     }
                                     alt={pin.label}
                                     fill
