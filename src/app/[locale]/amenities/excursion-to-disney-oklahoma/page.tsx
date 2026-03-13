@@ -15,22 +15,22 @@ const excursionDisneyData: ExperienceDetailData = {
 
   mediaItems: [
     {
-      src: "/images/all-inclusive-experience/excursion-to-disney-1.png",
+      src: "/images/all-inclusive-experience/excursion-to-disney-1.webp",
       type: "image",
       alt: "Disney OK trails",
     },
     {
-      src: "/images/all-inclusive-experience/excursion-to-disney-2.png",
+      src: "/images/all-inclusive-experience/excursion-to-disney-2.webp",
       type: "image",
       alt: "Rugged terrain",
     },
     {
-      src: "/images/all-inclusive-experience/excursion-to-disney-3.png",
+      src: "/images/all-inclusive-experience/excursion-to-disney-3.webp",
       type: "image",
       alt: "Trail views",
     },
     {
-      src: "/images/all-inclusive-experience/excursion-to-disney-4.png",
+      src: "/images/all-inclusive-experience/excursion-to-disney-4.webp",
       type: "image",
       alt: "Arch dam",
     },
@@ -68,7 +68,7 @@ const excursionDisneyData: ExperienceDetailData = {
       description:
         "Enjoy your exclusive experience driving your own Polaris RZR SxS during the Racing Clinic.",
       image: {
-        src: "/images/Polaris-rzr.png",
+        src: "/images/Polaris-rzr.webp",
         type: "image",
         alt: "Polaris RZR",
       },
@@ -78,7 +78,7 @@ const excursionDisneyData: ExperienceDetailData = {
       description:
         "Our concierge team will contact you after booking to ensure your experience is perfectly scheduled.",
       image: {
-        src: "/images/24-hrs-support.png",
+        src: "/images/24-hrs-support.webp",
         type: "image",
         alt: "Concierge service",
       },

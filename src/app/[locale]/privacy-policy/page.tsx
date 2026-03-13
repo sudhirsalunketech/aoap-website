@@ -19,7 +19,7 @@ const boldLinkClass = "text-blue-600 underline font-bold";
 
 const companyInfo = {
   companyName: "AOAP Operations LLC",
-  // companyLogoHref: "/images/AOA-icon-blk-text-transparent.png",
+  // companyLogoHref: "/images/AOA-icon-blk-text-transparent.webp",
   websiteHref: "https://aoapark.com",
   websiteLabel: "aoapark.com",
   location: " 42162 State Highway 127, Jay, Oklahoma, 74346",

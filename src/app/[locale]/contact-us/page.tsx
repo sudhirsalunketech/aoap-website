@@ -253,7 +253,7 @@ export default function ContactMidSection() {
   return (
     <>
       <HeroHeaderV2
-        bgImage="/images/contactus-page-images/contact-bg.png"
+        bgImage="/images/contactus-page-images/contact-bg.webp"
         vectorText="Let's Connect"
         heading="We'd Love to Hear From You"
         description="Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!"

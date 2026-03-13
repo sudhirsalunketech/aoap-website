@@ -153,6 +153,7 @@ function NewsletterBox() {
               type="email"
               required
               placeholder="Email ID"
+              suppressHydrationWarning
               value={email}
               onChange={(e) => {
                 e.currentTarget.setCustomValidity("");

@@ -25,7 +25,7 @@ export const getFromLocalStorage = <T>(key: string): T | null => {
   if (typeof window === "undefined") return null;
   try {
     const item = localStorage.getItem(key);
-    if (item === null) return null;
+    if (item === null || item === "") return null;
 
     // Try to parse as JSON, if it fails return the raw string
     try {
@@ -139,10 +139,13 @@ export const formatDate = (dateString: string): string => {
 // Helper function to extract guestId from JWT token
 export const getGuestIdFromToken = (): string => {
   const token = getFromLocalStorage<string>("token");
-  if (!token) return "";
+  if (!token || typeof token !== "string") return "";
+
+  const parts = token.split(".");
+  if (parts.length < 2 || !parts[1]) return "";
 
   try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
+    const payload = JSON.parse(atob(parts[1]));
     return payload.sub || "";
   } catch {
     return "";

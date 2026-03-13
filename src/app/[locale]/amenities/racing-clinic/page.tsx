@@ -19,52 +19,52 @@ const racingClinicData: ExperienceDetailData = {
 
   mediaItems: [
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-8.png",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-8.webp",
       type: "image",
       alt: "Aerial view of the racing facility",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-1.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-1.webp",
       type: "image",
       alt: "Group of off-road vehicles on track",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-2.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-2.webp",
       type: "image",
       alt: "UTV jumping over a dirt mound",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-3.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-3.webp",
       type: "image",
       alt: "Side-by-side vehicle drifting on dirt",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-4.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-4.webp",
       type: "image",
       alt: "Racing clinic instruction on the field",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-5.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-5.webp",
       type: "image",
       alt: "Blue Polaris RZR on the track",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-6.JPG",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-6.webp",
       type: "image",
       alt: "Wide shot of off-road track action",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-7.JPG",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-7.webp",
       type: "image",
       alt: "Vehicle kicking up dust on a turn",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-9.png",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-9.webp",
       type: "image",
       alt: "Straightaway dirt track from above",
     },
     {
-      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-10.jpg",
+      src: "/images/all-inclusive-experience/racing-clinic/racing-clinic-10.webp",
       type: "image",
       alt: "Vehicles passing the observation tower",
     },
@@ -100,7 +100,7 @@ const racingClinicData: ExperienceDetailData = {
       description:
         "Enjoy your exclusive experience driving your own Polaris RZR SxS during the Racing Clinic.",
       image: {
-        src: "/images/Polaris-rzr.png",
+        src: "/images/Polaris-rzr.webp",
         type: "image",
         alt: "Polaris RZR",
       },
@@ -110,7 +110,7 @@ const racingClinicData: ExperienceDetailData = {
       description:
         "Our concierge team will contact you after booking to ensure your experience is perfectly scheduled.",
       image: {
-        src: "/images/24-hrs-support.png",
+        src: "/images/24-hrs-support.webp",
         type: "image",
         alt: "Concierge service",
       },

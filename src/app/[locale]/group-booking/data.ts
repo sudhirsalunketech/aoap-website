@@ -18,35 +18,35 @@ export const featureData: FeatureCard[] = [
     title: "Built-In Team-Building",
     description:
       "Adventure experiences that naturally create connection, energy, and teamwork.",
-    imageUrl: "/images/team-building.png",
+    imageUrl: "/images/team-building.webp",
   },
   {
     id: 3,
     title: "Flexible Spaces & Experiences",
     description:
       "From casual gatherings to structured retreats — we design it around your goals.",
-    imageUrl: "/images/all-inclusive-experience/guided-trail-rides-2.jpeg",
+    imageUrl: "/images/all-inclusive-experience/guided-trail-rides-2.webp",
   },
   {
     id: 4,
     title: "Concierge-Level Planning Support",
     description:
       "Our team helps organize every detail from arrival to farewell.",
-    imageUrl: "/images/full-concierge.png",
+    imageUrl: "/images/full-concierge.webp",
   },
   {
     id: 5,
     title: "A Destination that Wows",
     description:
       "Your team won't just attend — they'll remember it and cherish it.",
-    imageUrl: "/images/pool-new.jpeg",
+    imageUrl: "/images/pool-new.webp",
   },
   {
     id: 6,
     title: "On-Site Stays (Cabins Included)",
     description:
       "Premium cabins on-site — so your team can stay, recharge, and keep the momentum going.",
-    imageUrl: "/images/amenities-images/lakehouse.jpg",
+    imageUrl: "/images/amenities-images/lakehouse.webp",
   },
 ];
 /* ---------------- Categories  ---------------- */
@@ -71,14 +71,14 @@ export const categories: CategoryTypes[] = [
     id: "team-building",
     title: "Team-Building Experiences",
     icon: "handshake-star",
-    image: "/images/invest-with-us-images/leader-icon.png",
+    image: "/images/invest-with-us-images/leader-icon.webp",
     lastModified: "22-01-2026",
   },
   {
     id: "leadership-summits",
     title: "Leadership Summits",
     icon: "chart-line",
-    image: "/images/invest-with-us-images/growth-icon.png",
+    image: "/images/invest-with-us-images/growth-icon.webp",
     lastModified: "22-01-2026",
   },
   {
@@ -92,7 +92,7 @@ export const categories: CategoryTypes[] = [
     id: "incentive-trips",
     title: "Incentive Trips",
     icon: "mountains",
-    image: "/images/invest-with-us-images/low-management-icon.png",
+    image: "/images/invest-with-us-images/low-management-icon.webp",
     lastModified: "22-01-2026",
   },
 ];

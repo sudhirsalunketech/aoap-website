@@ -1,7 +1,7 @@
 import { StaticImageData } from "next/image";
-import cabinImage1 from "../../../../../public/images/cabin-images/cabin-image-2.png";
+import cabinImage1 from "../../../../../public/images/cabin-images/cabin-image-2.webp";
 import cabinImage2 from "../../../../../public/images/cabin-images/cabin-image-3.png";
-import cabinImage3 from "../../../../../public/images/cabin-images/cabin-image-4.png";
+import cabinImage3 from "../../../../../public/images/cabin-images/cabin-image-4.webp";
 
 // 1. Define the sub-interfaces
 interface SleepingArrangement {

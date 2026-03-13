@@ -69,7 +69,7 @@ const Page = () => {
           <h1 className="text-white text-4xl font-semibold">
             Discover{" "}
             <span className="relative inline-block py-1">
-              <span className="absolute inset-0 bg-[url('/images/amenities/heading-bg.png')] bg-no-repeat bg-contain bg-center"></span>
+              <span className="absolute inset-0 bg-[url('/images/amenities/heading-bg.webp')] bg-no-repeat bg-contain bg-center"></span>
               <span className="relative z-10 text-white">Ways to Stay</span>
             </span>{" "}
             at AOAP
@@ -108,7 +108,7 @@ const Page = () => {
         {/* Top Border - behind background */}
         <div className="absolute left-0 w-full z-0 top-[-5px] sm:top-[-10px] md:top-[-15px] lg:top-[-25px] xl:top-[-25px] pointer-events-none">
           <Image
-            src="/images/what-happen-border-top.png"
+            src="/images/what-happen-border-top.webp"
             alt=""
             width={1920}
             height={100}
@@ -126,7 +126,7 @@ const Page = () => {
         {/* Bottom Border - behind background */}
         <div className="absolute left-0 w-full z-0 bottom-[-5px] sm:bottom-[-10px] md:bottom-[-15px] lg:bottom-[-25px] xl:bottom-[-25px] pointer-events-none">
           <Image
-            src="/images/what-happen-border-bottom.png"
+            src="/images/what-happen-border-bottom.webp"
             alt=""
             width={1920}
             height={100}

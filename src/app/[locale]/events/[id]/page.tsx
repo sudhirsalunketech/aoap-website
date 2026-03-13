@@ -21,6 +21,7 @@ export default function EventDetailPage() {
   const locale = params.locale as string;
   const event = getEventBySlug(eventSlug);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [posterError, setPosterError] = useState(false);
 
   // Prevent body scroll when sidebar is open
   useEffect(() => {
@@ -106,15 +107,22 @@ export default function EventDetailPage() {
         </div>
 
         {/* MAIN IMAGE */}
-        <div className="w-full h-auto md:h-[500px] rounded-xl overflow-hidden mb-8 shadow-lg">
-          <Image
-            src={event.poster}
-            alt={event.title}
-            width={1200}
-            height={600}
-            className="w-full h-full object-cover"
-            priority
-          />
+        <div className="w-full h-auto md:h-[500px] rounded-xl overflow-hidden mb-8 shadow-lg bg-gray-200">
+          {posterError ? (
+            <div className="w-full h-full min-h-[200px] md:min-h-[500px] flex items-center justify-center text-gray-500 text-sm">
+              Event poster image not found. Add the poster asset for this event.
+            </div>
+          ) : (
+            <Image
+              src={event.poster}
+              alt={event.title}
+              width={1200}
+              height={600}
+              className="w-full h-full object-cover"
+              priority
+              onError={() => setPosterError(true)}
+            />
+          )}
         </div>
 
         {/* EVENT DETAILS */}

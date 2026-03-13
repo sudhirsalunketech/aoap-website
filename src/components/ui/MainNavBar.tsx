@@ -74,34 +74,34 @@ export default function MainNavBar({
         feature: {
           heading: "Discover Ways to\nStay at AOAP",
           ctaLabel: "View all Stay Options",
-          image: "/images/dropdown-section-images/stay/main-img.png",
+          image: "/images/dropdown-section-images/stay/main-img.webp",
           ctaHref: "/accommodations",
         },
         cards: [
           {
             title: "Luxury One Bedroom",
-            image: "/images/stays/luxury-one-bedroom.png",
+            image: "/images/stays/luxury-one-bedroom.webp",
             href: "/accommodations/luxury-one-bedrooms",
           },
 
           {
             title: "Pond Cabin",
-            image: "/images/dropdown-section-images/stay/modern-cabins.png",
+            image: "/images/dropdown-section-images/stay/modern-cabins.webp",
             href: "/accommodations/pond-cabin",
           },
           {
             title: "Family Cabins",
-            image: "/images/stays/family-cabin-1.jpg",
+            image: "/images/stays/family-cabin-1.webp",
             href: "/accommodations/family-cabins",
           },
           {
             title: "Trackside Cabins",
-            image: "/images/dropdown-section-images/stay/dry-cabin.png",
+            image: "/images/dropdown-section-images/stay/dry-cabin.webp",
             href: "/accommodations/trackside-cabin",
           },
           {
             title: "Standard One Bedrooms",
-            image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+            image: "/images/dropdown-section-images/stay/duplex-cabin.webp",
             href: "/accommodations/standard-one-bedrooms",
           },
           // {
@@ -139,22 +139,22 @@ export default function MainNavBar({
         cards: [
           {
             title: "All Inclusive Adventures",
-            image: "/images/itineraries/itinerary-2.png",
+            image: "/images/itineraries/itinerary-2.webp",
             href: "/amenities#all-inclusive-adventures",
           },
           {
             title: "All Inclusive Amenities",
-            image: "/images/blog-details-images/swimming-pool.png",
+            image: "/images/blog-details-images/swimming-pool.webp",
             href: "/amenities#all-inclusive-amenities",
           },
           {
             title: "Food & Dining",
-            image: "/images/activities/food-and-dining.png",
+            image: "/images/activities/food-and-dining.webp",
             href: "/lodge-restaurant-and-bar",
           },
           {
             title: "Example Itineraries",
-            image: "/images/activities/example-itineraries.png",
+            image: "/images/activities/example-itineraries.webp",
             href: "/itineraries",
           },
         ],
@@ -341,19 +341,19 @@ export default function MainNavBar({
         cards: [
           {
             title: "About us",
-            image: "/images/dropdown-section-images/more/about-us.png",
+            image: "/images/dropdown-section-images/more/about-us.webp",
             href: "/about-us",
           },
           {
             title: "Contact us",
-            image: "/images/dropdown-section-images/more/contact-us.png",
+            image: "/images/dropdown-section-images/more/contact-us.webp",
             href: "/contact-us",
           },
 
           {
             title: "Hours of Operation",
             image:
-              "/images/dropdown-section-images/more/newsroom-&-announcement.png",
+              "/images/dropdown-section-images/more/newsroom-&-announcement.webp",
             href: "/hours-of-operation",
           },
         ],

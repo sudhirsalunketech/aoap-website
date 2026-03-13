@@ -83,7 +83,7 @@ export default function Page() {
                 {data.features.map((feature) => (
                   <div key={feature} className="flex items-center gap-2">
                     <Image
-                      src="/images/amenities/replaced-bullet.png"
+                      src="/images/amenities/replaced-bullet.webp"
                       alt="check"
                       width={40}
                       height={40}

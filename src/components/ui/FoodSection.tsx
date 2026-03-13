@@ -13,7 +13,7 @@ export default function FoodSection() {
   const foodImages = [
     { src: "/images/food-section-images/image-1.jpg", alt: "Salad Bar" },
     {
-      src: "/images/food-section-images/image-2.png",
+      src: "/images/food-section-images/image-2.webp",
       alt: "Grilled Chicken and Potatoes",
     },
     {

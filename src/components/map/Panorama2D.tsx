@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Pin2D from "./Pin2D";
 
 interface Pin {
@@ -30,7 +30,7 @@ export default function Panorama2D() {
       images: [
         "/images/map/common-area.jpg",
         "/images/map/lodge-1.jpg",
-        "/images/map/lodge-2.jpg",
+        "/images/map/lodge-2.webp",
         "/images/map/lodge-3.jpg",
         "/images/map/entrance.jpg",
       ],
@@ -39,7 +39,7 @@ export default function Panorama2D() {
       label: "Go-Karts",
       left: "15%",
       top: "25%",
-      images: ["/images/activities/go-karts.png"],
+      images: ["/images/activities/go-karts.webp"],
     },
     {
       label: "CABINS",
@@ -52,14 +52,14 @@ export default function Panorama2D() {
         "/images/map/cabin-2.JPG",
         "/images/map/cabin-3.jpg",
         "/images/map/cabin-4.JPG",
-        "/images/stays/trackside-cabin-5.jpg",
+        "/images/stays/trackside-cabin-5.webp",
       ],
     },
     {
       label: "RC TRACK",
       left: "35%",
       top: "27%",
-      images: ["/images/map/rc-track.png", "/images/map/rc-track-1.png"],
+      images: ["/images/map/rc-track.webp", "/images/map/rc-track-1.webp"],
     },
     {
       label: "POOL",
@@ -71,10 +71,10 @@ export default function Panorama2D() {
         "/images/map/pool-2.webp",
         "/images/map/pool-3.webp",
         "/images/map/pool-4.webp",
-        "/images/map/pool-5.jpg",
-        "/images/map/pool-6.JPG",
-        "/images/map/pool-7.jpg",
-        "/images/map/pool-8.JPG",
+        "/images/map/pool-5.webp",
+        "/images/map/pool-6.webp",
+        "/images/map/pool-7.webp",
+        "/images/map/pool-8.webp",
       ],
     },
     {
@@ -113,13 +113,19 @@ export default function Panorama2D() {
       label: "ORION'S BELT",
       left: "64%",
       top: "23%",
-      images: ["/images/map/orions-belt.png", "/images/map/orions-belt.jpg"],
+      images: [
+        "/images/map/orions-belt.webp",
+        "/images/map/orions-belt-2.webp",
+      ],
     },
     {
       label: "DRAG STRIP",
       left: "80%",
       top: "20%",
-      images: ["/images/map/drag-strip-1.jpg", "/images/map/drag-strip-2.jpg"],
+      images: [
+        "/images/map/drag-strip-1.webp",
+        "/images/map/drag-strip-2.webp",
+      ],
     },
     // {
     //   label: "TRAILS",

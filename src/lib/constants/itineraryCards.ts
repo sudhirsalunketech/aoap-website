@@ -14,7 +14,7 @@ export const itineraryCards: ItineraryCardData[] = [
     id: "thrill-seekers",
     title: "For Thrill Seekers",
     imageSrc:
-      "/images/all-inclusive-experience/racing-clinic/racing-clinic-10.jpg",
+      "/images/all-inclusive-experience/racing-clinic/racing-clinic-10.webp",
     bestFor: "Racing Clinics + Technical Trail Missions",
     energyLevel: "🔥🔥🔥🔥🔥",
     vibe: "High-Speed & High-Octane",

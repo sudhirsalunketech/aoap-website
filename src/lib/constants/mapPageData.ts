@@ -33,11 +33,11 @@ export const MAP_PINS: Pin[] = [
     top: "36%",
     slug: "trails",
     images: [
-      "/images/amenities-images/trails-car.jpg",
-      "/images/amenities-images/hills-drone-trail.jpg",
-      "/images/contactus-page-images/contact-bg.png",
-      "/images/all-inclusive-experience/guided-trail-rides-3.png",
-      "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
+      "/images/amenities-images/trails-car.webp",
+      "/images/amenities-images/hills-drone-trail.webp",
+      "/images/contactus-page-images/contact-bg.webp",
+      "/images/all-inclusive-experience/guided-trail-rides-3.webp",
+      "/images/all-inclusive-experience/guided-trail-rides-4.webp",
     ],
     path: "/amenities/trails",
     amenities: [

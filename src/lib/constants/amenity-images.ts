@@ -46,7 +46,7 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
       title: "Resort Pool",
     },
     {
-      src: "/images/activities/playground.png",
+      src: "/images/activities/playground.webp",
       type: "image",
       alt: "Play area near pool",
       title: "Resort Pool",
@@ -62,7 +62,7 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
       title: "Pavilion",
     },
     {
-      src: "/images/map/pavilion-1.jpg",
+      src: "/images/map/pavilion-1.JPG",
       type: "image",
       alt: "Pavilion venue",
       title: "Pavilion",
@@ -84,43 +84,43 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
   /* 🌄 Trails */
   trails: [
     {
-      src: "/images/all-inclusive-experience/guided-night-rides-3.png",
+      src: "/images/all-inclusive-experience/guided-night-rides-3.webp",
       type: "image",
       alt: "Night trail ride",
       title: "Trails",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-1.jpg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-1.webp",
       type: "image",
       alt: "Trail ride",
       title: "Trails",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-2.jpeg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-2.webp",
       type: "image",
       alt: "Off-road trail",
       title: "Trails",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-3.png",
+      src: "/images/all-inclusive-experience/guided-trail-rides-3.webp",
       type: "image",
       alt: "Mountain trail ride",
       title: "Trails",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-4.jpeg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-4.webp",
       type: "image",
       alt: "ATV trail ride",
       title: "Trails",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-5.jpg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-5.webp",
       type: "image",
       alt: "Group trail ride",
       title: "Trails",
     },
     {
-      src: "/images/all-inclusive-experience/guided-trail-rides-6.jpeg",
+      src: "/images/all-inclusive-experience/guided-trail-rides-6.webp",
       type: "image",
       alt: "Forest trail ride",
       title: "Trails",
@@ -136,13 +136,13 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
       title: "Race Track",
     },
     {
-      src: "/images/map/short-course-1.jpg",
+      src: "/images/map/short-course-1.JPG",
       type: "image",
       alt: "Short course",
       title: "Race Track",
     },
     {
-      src: "/images/map/short-course-2.jpg",
+      src: "/images/map/short-course-2.JPG",
       type: "image",
       alt: "Track action",
       title: "Race Track",
@@ -152,13 +152,13 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
   /* 🚗 RC Track */
   "rc-track": [
     {
-      src: "/images/map/rc-track.png",
+      src: "/images/map/rc-track.webp",
       type: "image",
       alt: "RC track",
       title: "RC Track",
     },
     {
-      src: "/images/map/rc-track-1.png",
+      src: "/images/map/rc-track-1.webp",
       type: "image",
       alt: "RC racing",
       title: "RC Track",
@@ -180,7 +180,7 @@ export const AMENITY_IMAGES: Record<string, Media[]> = {
       title: "The Lodge & Restaurant",
     },
     {
-      src: "/images/map/lodge-2.jpg",
+      src: "/images/map/lodge-2.webp",
       type: "image",
       alt: "Restaurant space",
       title: "The Lodge & Restaurant",

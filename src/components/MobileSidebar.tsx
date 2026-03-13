@@ -32,34 +32,34 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
 
   const staysFeature = {
     ctaLabel: "View all Stay Options",
-    image: "/images/dropdown-section-images/stay/stays-main-mobile.png",
+    image: "/images/dropdown-section-images/stay/stays-main-mobile.webp",
     ctaHref: "/accommodations",
   };
 
   const staysCards = [
     {
       title: "Luxury One Bedroom",
-      image: "/images/stays/luxury-one-bedroom.png",
+      image: "/images/stays/luxury-one-bedroom.webp",
       href: "/accommodations/luxury-one-bedrooms",
     },
     {
       title: "Pond Cabin",
-      image: "/images/dropdown-section-images/stay/modern-cabins.png",
+      image: "/images/dropdown-section-images/stay/modern-cabins.webp",
       href: "/accommodations/pond-cabin",
     },
     {
       title: "Family Cabins",
-      image: "/images/stays/family-cabin-1.jpg",
+      image: "/images/stays/family-cabin-1.webp",
       href: "/accommodations/family-cabins",
     },
     {
       title: "Trackside Cabins",
-      image: "/images/dropdown-section-images/stay/dry-cabin.png",
+      image: "/images/dropdown-section-images/stay/dry-cabin.webp",
       href: "/accommodations/trackside-cabin",
     },
     {
       title: "Standard One Bedrooms",
-      image: "/images/dropdown-section-images/stay/duplex-cabin.png",
+      image: "/images/dropdown-section-images/stay/duplex-cabin.webp",
       href: "/accommodations/standard-one-bedrooms",
     },
   ];
@@ -67,28 +67,29 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const allInclusiveFeature = {
     ctaLabel: "View all Activities",
     video: `${process.env.NEXT_PUBLIC_S3_BASE_URL ?? ""}/adventure-video-square.mp4`,
+    poster: "/images/adventure-video-square-poster.webp",
     ctaHref: "/amenities",
   };
 
   const allInclusiveCards = [
     {
       title: "All Inclusive Adventures",
-      image: "/images/itineraries/itinerary-2.png",
+      image: "/images/itineraries/itinerary-2.webp",
       href: "/amenities#all-inclusive-adventures",
     },
     {
       title: "All Inclusive Amenities",
-      image: "/images/blog-details-images/swimming-pool.png",
+      image: "/images/blog-details-images/swimming-pool.webp",
       href: "/amenities#all-inclusive-amenities",
     },
     {
       title: "Food & Dining",
-      image: "/images/activities/food-and-dining.png",
+      image: "/images/activities/food-and-dining.webp",
       href: "/lodge-restaurant-and-bar",
     },
     {
       title: "Example Itineraries",
-      image: "/images/activities/example-itineraries.png",
+      image: "/images/activities/example-itineraries.webp",
       href: "/itineraries",
     },
   ];
@@ -96,18 +97,19 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const premiumFeature = {
     ctaLabel: "View Premium Experiences",
     video: `${process.env.NEXT_PUBLIC_S3_BASE_URL ?? ""}/offers-video.mp4`,
+    poster: "/images/offers-video-poster.webp",
     ctaHref: "/fishing-experience",
   };
 
   const premiumCards = [
     {
       title: "Best of Fishing",
-      image: "/images/offers/offers-navbar.jpg",
+      image: "/images/offers/offers-navbar.webp",
       href: "/fishing-experience",
     },
     {
       title: "Coming soon",
-      image: "/images/offers/shooting.jpg",
+      image: "/images/offers/shooting.webp",
       // href: "/offers#trackside",
     },
   ];
@@ -117,17 +119,18 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const moreCards = [
     {
       title: "About us",
-      image: "/images/dropdown-section-images/more/about-us.png",
+      image: "/images/dropdown-section-images/more/about-us.webp",
       href: "/about-us",
     },
     {
       title: "Contact us",
-      image: "/images/dropdown-section-images/more/contact-us.png",
+      image: "/images/dropdown-section-images/more/contact-us.webp",
       href: "/contact-us",
     },
     {
       title: "Hours of Operation",
-      image: "/images/dropdown-section-images/more/newsroom-&-announcement.png",
+      image:
+        "/images/dropdown-section-images/more/newsroom-&-announcement.webp",
       href: "/hours-of-operation",
     },
   ];
@@ -165,7 +168,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* Logo - left */}
           <Link href="/" onClick={onClose} aria-label="Go to homepage">
             <Image
-              src="/images/AOA-icon-blk-text-transparent.png"
+              src="/images/AOA-icon-blk-text-transparent.webp"
               alt="America's Outdoor Adventure Park"
               width={120}
               height={38}
@@ -312,6 +315,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                       <video
                         className={styles.staysFeatureVideo}
                         src={allInclusiveFeature.video}
+                        poster={allInclusiveFeature.poster}
                         autoPlay
                         muted
                         loop
@@ -420,6 +424,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                       <video
                         className={styles.staysFeatureVideo}
                         src={premiumFeature.video}
+                        poster={premiumFeature.poster}
                         autoPlay
                         muted
                         loop
