@@ -54,7 +54,7 @@ export default function MobileBookingPopup({
         {/* Sticky header: logo center, close right */}
         <header className={styles.header}>
           <Image
-            src="/images/AOA-icon-blk-text-transparent.png"
+            src="/images/AOA-icon-blk-text-transparent.webp"
             alt="America's Outdoor Adventure Park"
             width={220}
             height={44}

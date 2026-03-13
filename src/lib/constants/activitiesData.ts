@@ -29,7 +29,7 @@ export const activitiesSections: ActivitySection[] = [
     title: "Racing Clinic",
     cards: [
       {
-        image: "/images/activities/racing-clinic.png",
+        image: "/images/activities/racing-clinic.webp",
         title: "Racing Clinic",
         subtitle: "Feel the Rush, Own the Track",
         description:
@@ -43,7 +43,7 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/racing-clinic",
       },
       {
-        image: "/images/itineraries/itineraries-hero.png",
+        image: "/images/itineraries/itineraries-hero.webp",
         title: "Guided Trail Rides",
         subtitle: "Discover Nature's Hidden Gems",
         description:
@@ -57,7 +57,7 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/guided-trail-rides",
       },
       {
-        image: "/images/activities/guided-night-rides.png",
+        image: "/images/activities/guided-night-rides.webp",
         title: "Guided Night Rides",
         subtitle: "Ride Into the Night",
         description:
@@ -71,7 +71,7 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/guided-night-rides",
       },
       {
-        image: "/images/activities/excursion-to-disney.png",
+        image: "/images/activities/excursion-to-disney.webp",
         title: "Excursion to Disney, Oklahoma",
         subtitle: "For Trail and Off-Roading Enthusiasts",
         description:
@@ -85,12 +85,12 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/excursion-to-disney-oklahoma",
       },
       {
-        image: "/images/activities/dirt-bike-clinic.png",
+        image: "/images/activities/dirt-bike-clinic.webp",
         title: "Dirt Bike Clinic",
         subtitle: "Feel the Rush, Own the Track",
         description:
           "Push your limits on our racetracks, crafted for all skill levels. Whether you're a casual rider or a speed enthusiast, there's a track ready to deliver excitement and fun for everyone.",
-        comingSoonImage: "/images/activities/coming-soon.png",
+        comingSoonImage: "/images/activities/coming-soon.webp",
       },
     ],
   },
@@ -107,14 +107,14 @@ export const activitiesSections: ActivitySection[] = [
       //   hideSubtitleAndCTA: true,
       // },
       {
-        image: "/images/activities/archery-course.png",
+        image: "/images/activities/archery-course.webp",
         title: "Archery Course",
         subtitle: "Aim for Excellence",
         description: "Practice your aim on our safe, supervised archery range.",
         hideSubtitleAndCTA: true,
       },
       {
-        image: "/images/activities/disc-golf.png",
+        image: "/images/activities/disc-golf.webp",
         title: "Disc Golf",
         subtitle: "Outdoor Fun",
         description:
@@ -138,7 +138,7 @@ export const activitiesSections: ActivitySection[] = [
       //   hideSubtitleAndCTA: true,
       // },
       // {
-      //   image: "/images/activities/bushcraft.png",
+      //   image: "/images/activities/bushcraft.webp",
       //   title: "Bushcraft / Survival Skills",
       //   subtitle: "Wilderness Mastery",
       //   description:
@@ -146,7 +146,7 @@ export const activitiesSections: ActivitySection[] = [
       //   hideSubtitleAndCTA: true,
       // },
       // {
-      //   image: "/images/activities/hiking.png",
+      //   image: "/images/activities/hiking.webp",
       //   title: "Hiking",
       //   subtitle: "Explore Nature",
       //   description:
@@ -154,7 +154,7 @@ export const activitiesSections: ActivitySection[] = [
       //   hideSubtitleAndCTA: true,
       // },
       // {
-      //   image: "/images/activities/geocaching.png",
+      //   image: "/images/activities/geocaching.webp",
       //   title: "Geocaching",
       //   subtitle: "Treasure Hunt",
       //   description:
@@ -162,7 +162,7 @@ export const activitiesSections: ActivitySection[] = [
       //   hideSubtitleAndCTA: true,
       // },
       {
-        image: "/images/activities/pond-fishing.png",
+        image: "/images/activities/pond-fishing.webp",
         title: "Pond Fishing",
         subtitle: "Relaxing Waters",
         description:
@@ -176,7 +176,7 @@ export const activitiesSections: ActivitySection[] = [
     title: "All-Inclusive Amenities",
     cards: [
       {
-        image: "/images/amenities/resort-pool.png",
+        image: "/images/amenities/resort-pool.webp",
         title: "Resort Pool (Seasonal)",
         subtitle: "Make a Splash in Our Resort Pool!",
         description:
@@ -184,7 +184,7 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/resort-pool",
       },
       {
-        image: "/images/activities/cabanas.png",
+        image: "/images/activities/cabanas.webp",
         title: "Cabanas",
         subtitle: "Your Private Oasis Awaits",
         description:
@@ -192,7 +192,7 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/exclusive-cabanas",
       },
       {
-        image: "/images/activities/playground.png",
+        image: "/images/activities/playground.webp",
         title: "Playground",
         subtitle: "Endless Fun for Kids of All Ages",
         description:
@@ -200,7 +200,7 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/playground",
       },
       {
-        image: "/images/activities/custom-rc-track.png",
+        image: "/images/activities/custom-rc-track.webp",
         title: "Custom RC Track",
         subtitle: "Big Fun in Miniature Size",
         description:
@@ -208,7 +208,7 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/rc-track",
       },
       {
-        image: "/images/activities/laundromat.png",
+        image: "/images/activities/laundromat.webp",
         title: "Laundromat",
         subtitle: "Fresh and Clean, Anytime You Need",
         description:
@@ -217,7 +217,7 @@ export const activitiesSections: ActivitySection[] = [
         href: "/amenities/laundromat",
       },
       {
-        image: "/images/activities/speakeasy.png",
+        image: "/images/activities/speakeasy.webp",
         title: "Speakeasy\n(Opening in June)",
         subtitle: "Luxury, Comfort, and Relaxation",
         description:
@@ -226,7 +226,7 @@ export const activitiesSections: ActivitySection[] = [
         hideSubtitleAndCTA: true,
       },
       {
-        image: "/images/activities/bonfire-and-smore.png",
+        image: "/images/activities/bonfire-and-smore.webp",
         title: "Bonfire and Smore's",
         subtitle: "Evening Gatherings",
         description:
@@ -234,7 +234,7 @@ export const activitiesSections: ActivitySection[] = [
         hideSubtitleAndCTA: true,
       },
       {
-        image: "/images/activities/animal-encounter.png",
+        image: "/images/activities/animal-encounter.webp",
         title: "Animal Encounter",
         subtitle: "Meet Our Animals",
         description:
@@ -242,7 +242,7 @@ export const activitiesSections: ActivitySection[] = [
         hideSubtitleAndCTA: true,
       },
       {
-        image: "/images/activities/go-karts.png",
+        image: "/images/activities/go-karts.webp",
         title: "Go Karts",
         subtitle: "Race to Victory",
         description:
@@ -250,7 +250,7 @@ export const activitiesSections: ActivitySection[] = [
         hideSubtitleAndCTA: true,
       },
       {
-        image: "/images/activities/jumbo-lawn-games.png",
+        image: "/images/activities/jumbo-lawn-games.webp",
         title: "Jumbo Lawn Games",
         subtitle: "Oversized Fun for All",
         description:
@@ -258,7 +258,7 @@ export const activitiesSections: ActivitySection[] = [
         hideSubtitleAndCTA: true,
       },
       {
-        image: "/images/activities/outdoor-movie-nights.png",
+        image: "/images/activities/outdoor-movie-nights.webp",
         title: "Outdoor Movie Nights",
         subtitle: "Cinema Under the Stars",
         description:
@@ -266,7 +266,7 @@ export const activitiesSections: ActivitySection[] = [
         hideSubtitleAndCTA: true,
       },
       {
-        image: "/images/activities/board-games-room.png",
+        image: "/images/activities/board-games-room.webp",
         title: "Board Game Room",
         subtitle: "Strategy and Socializing",
         description:

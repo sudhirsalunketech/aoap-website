@@ -96,7 +96,7 @@ export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
 
   // Provide fallback values when items array is empty
   const title = mainItem.title || `Booking #${booking.bookingId}`;
-  const imageUrl = mainItem.imageUrl || "/images/default-booking.jpg"; // You can replace with actual default image path
+  const imageUrl = mainItem.imageUrl || "/images/default-booking.webp";
   const nights = booking.nights || 0;
   const days = booking.days || 0;
 

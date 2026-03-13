@@ -68,7 +68,7 @@ Each cabana is designed for comfort with comfortable seating, cooling fans, and 
     ],
     media: [
       {
-        src: "/images/activities/cabanas.png",
+        src: "/images/activities/cabanas.webp",
         type: "image" as const,
         alt: "Poolside Cabanas",
       },

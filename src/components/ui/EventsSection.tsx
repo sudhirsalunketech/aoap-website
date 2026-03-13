@@ -113,7 +113,7 @@ export default function EventsSection() {
       {/* Top Border */}
       <div className="absolute left-0 w-full z-20 top-[-5px] sm:top-[-10px] md:top-[-15px] lg:top-[-25px] xl:top-[-35px] pointer-events-none">
         <Image
-          src="/images/what-happen-border-top.png"
+          src="/images/what-happen-border-top.webp"
           alt=""
           width={1920}
           height={100}
@@ -245,7 +245,7 @@ export default function EventsSection() {
       {/* Bottom Border */}
       <div className="absolute left-0 w-full z-30 bottom-[-5px] sm:bottom-[-10px] md:bottom-[-15px] lg:bottom-[-25px] xl:bottom-[-35px] pointer-events-none">
         <Image
-          src="/images/what-happen-border-bottom.png"
+          src="/images/what-happen-border-bottom.webp"
           alt=""
           width={1920}
           height={100}

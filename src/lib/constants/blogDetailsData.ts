@@ -24,7 +24,7 @@ export const relatedBlogs: RelatedBlog[] = [
   },
   {
     id: 2,
-    image: "/images/blog-details-images/swimming-pool.png",
+    image: "/images/blog-details-images/swimming-pool.webp",
     category: "Family Trips",
     title: "Best Resorts With Pools for Kids",
     description:

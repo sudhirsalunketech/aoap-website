@@ -12,7 +12,7 @@ export default function ScenicFooterBlock() {
           relative w-[100%] md:w-full overflow-visible h-[800px] sm:h-[450px] md:h-[520px] mt-[60px] sm:mt-[70px] md:mt-[80px] flex items-center justify-center"
       >
         <Image
-          src="/images/contactus-page-images/adventure-park-view.png"
+          src="/images/contactus-page-images/adventure-park-view.webp"
           alt="Scenic Background"
           fill
           className="object-cover"
@@ -21,7 +21,7 @@ export default function ScenicFooterBlock() {
 
         <div className="absolute -top-4 md:top-0 left-0 w-full pointer-events-none z-10">
           <Image
-            src="/images/contactus-page-images/clouds-background.png"
+            src="/images/contactus-page-images/clouds-background.webp"
             alt="Cloud overlay"
             width={1600}
             height={200}
@@ -31,7 +31,7 @@ export default function ScenicFooterBlock() {
 
         <div className="absolute top-[-35px] md:top-[48px] left-1/2 -translate-x-1/2 z-20 w-full flex justify-center">
           <Image
-            src="/images/contactus-page-images/adventure-begins-text.png"
+            src="/images/contactus-page-images/adventure-begins-text.webp"
             alt="Let The Adventure Begin"
             width={600}
             height={300}
@@ -47,7 +47,7 @@ export default function ScenicFooterBlock() {
 
       <div className="relative">
         <Image
-          src="/images/contactus-page-images/footer-top-border.png"
+          src="/images/contactus-page-images/footer-top-border.webp"
           alt="Footer border"
           width={1600}
           height={40}

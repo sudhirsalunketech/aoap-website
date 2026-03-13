@@ -47,11 +47,11 @@ const FEATURES: Feature[] = [
 
     imageUrls: [
       "/images/webp-images/food-webp/nuggets.png",
-      "/images/adventure-food-images/sit-down-dinner-1.jpg",
-      "/images/adventure-food-images/sit-down-dinner-2.jpg",
-      "/images/adventure-food-images/continental-2.png",
-      "/images/adventure-food-images/to-go-dinner-2.png",
-      "/images/adventure-food-images/to-go-lunch-3.png",
+      "/images/adventure-food-images/sit-down-dinner-1.webp",
+      "/images/adventure-food-images/sit-down-dinner-2.webp",
+      "/images/adventure-food-images/continental-2.webp",
+      "/images/adventure-food-images/to-go-dinner-2.webp",
+      "/images/adventure-food-images/to-go-lunch-3.webp",
     ],
     icon: (
       <Image
