@@ -1,8 +1,8 @@
 "use client";
 
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import { ChangeEvent, Fragment, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import styles from "./styles/GuestDetailsModal.module.scss";
 
 interface GuestDetailsModalProps {
@@ -340,6 +340,22 @@ export default function GuestDetailsModal({
                             />
                           </svg>
                         </button>
+                        <div className={styles["guest-editor-mobile-actions"]}>
+                          <button
+                            type="button"
+                            className={`${styles["guest-editor-mobile-action-button"]} ${styles["guest-editor-mobile-action-button-active"]}`}
+                          >
+                            Add New Guest
+                          </button>
+                          <button
+                            type="button"
+                            className={
+                              styles["guest-editor-mobile-action-button"]
+                            }
+                          >
+                            Open Saved Guest List
+                          </button>
+                        </div>
                         <div className={styles["guest-editor-grid"]}>
                           <div className={styles["guest-editor-field"]}>
                             <label className={styles["guest-editor-label"]}>
