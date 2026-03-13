@@ -2,12 +2,26 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
 
-const BackButton = () => {
+type BackButtonProps = {
+  onClick?: () => void;
+};
+
+const BackButton = ({ onClick }: BackButtonProps) => {
   const router = useRouter();
+
+  const handleBackClick = () => {
+    if (onClick) {
+      onClick();
+      return;
+    }
+    router.back();
+  };
+
   return (
     <div>
       <button
-        onClick={() => router.back()}
+        type="button"
+        onClick={handleBackClick}
         className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm"
       >
         <Image

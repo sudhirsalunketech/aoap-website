@@ -169,7 +169,7 @@ const GroupBooking = () => {
               feels like a true escape.{" "}
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_1fr] gap-12 mt-16 justify-items-center">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_1fr_1fr] gap-12 mt-16 justify-items-center auto-rows-fr">
             {featureData.map((item: FeatureCard, index) => (
               <div
                 key={index}
@@ -178,12 +178,12 @@ const GroupBooking = () => {
                 onTouchStart={() => setHoveredId(index)}
                 onTouchEnd={() => setHoveredId(null)}
                 onTouchCancel={() => setHoveredId(null)}
-                className={`relative group w-full max-w-[420px] ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
+                className={`relative group w-full max-w-[420px] h-full ${glowStyles.glowCard} ${glowStyles.glowCardLight} ${
                   hoveredId === index ? glowStyles.glowCardActive : ""
                 }`}
               >
                 <div
-                  className={`${glowStyles.glowContent} ${styles.groupBookingActivityCard}`}
+                  className={`${glowStyles.glowContent} ${styles.groupBookingActivityCard} h-full`}
                 >
                   <ActivityCard
                     image={item.imageUrl}

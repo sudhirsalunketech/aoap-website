@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
   loginSchema,
   normalizeEmail,
-  normalizeLettersOnly,
+  normalizeNameWithInitialCaps,
   normalizePhoneDigits,
   signUpSchema,
   type LoginFormData,
@@ -19,10 +19,13 @@ import {
 import { Link } from "@/i18n/navigation";
 import { fetchUserProfile } from "@/lib/api/auth";
 import {
+  loginGuestWithMobile,
   requestEditContact,
   resendOtp,
   signInGuest,
   signUpGuest,
+  type MobileLoginResponse,
+  verifyMobileLoginOtp,
   verifyOtpBatch,
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
@@ -86,6 +89,7 @@ export default function SignUpPopup({
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
   const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
+  const [phoneLoginSubmitting, setPhoneLoginSubmitting] = useState(false);
 
   // OTP Verification state
   const [otpOnlyMode, setOtpOnlyMode] = useState(false);
@@ -106,6 +110,7 @@ export default function SignUpPopup({
   const [otpVerifying, setOtpVerifying] = useState(false);
   const [otpSuccess, setOtpSuccess] = useState(false);
   const [signupOtpToken, setSignupOtpToken] = useState<string | null>(null);
+  const [mobileLoginOtpMode, setMobileLoginOtpMode] = useState(false);
   // Track which channels need verification
   const [needsEmailVerification, setNeedsEmailVerification] = useState(true);
   const [needsMobileVerification, setNeedsMobileVerification] = useState(true);
@@ -201,6 +206,7 @@ export default function SignUpPopup({
     setRegisteredEmail("");
     setRegisteredPhone("");
     setSignupOtpToken(null);
+    setMobileLoginOtpMode(false);
     setNeedsEmailVerification(true);
     setNeedsMobileVerification(true);
     setEditingEmail(false);
@@ -361,11 +367,26 @@ export default function SignUpPopup({
     setOtpSuccess(false);
 
     try {
-      const payload: { emailOtp?: string; mobileOtp?: string } = {};
-      if (needsEmailVerification) payload.emailOtp = emailOtp.join("");
-      if (needsMobileVerification) payload.mobileOtp = mobileOtp.join("");
+      if (mobileLoginOtpMode) {
+        const response = await verifyMobileLoginOtp(
+          {
+            mobile: registeredPhone,
+            otp: mobileOtp.join(""),
+          },
+          getOtpRequestToken()
+        );
+        const token = extractTokenFromAuthResponse(response);
+        if (token) {
+          localStorage.setItem(AUTH_TOKEN_KEY, token);
+          dispatch(setTokenFromCallback(token));
+        }
+      } else {
+        const payload: { emailOtp?: string; mobileOtp?: string } = {};
+        if (needsEmailVerification) payload.emailOtp = emailOtp.join("");
+        if (needsMobileVerification) payload.mobileOtp = mobileOtp.join("");
 
-      await verifyOtpBatch(payload, getOtpRequestToken());
+        await verifyOtpBatch(payload, getOtpRequestToken());
+      }
 
       setOtpSuccess(true);
       showToast.success("Success!", "OTP verified successfully.");
@@ -402,6 +423,23 @@ export default function SignUpPopup({
     setOpen(false);
     setActiveView(defaultView);
     resetAllForms();
+  };
+
+  const handleRegisterBack = () => {
+    if (showOtpVerification) {
+      const shouldReturnToLogin = otpOnlyMode;
+      resetOtpState();
+      if (shouldReturnToLogin) {
+        setActiveView("login");
+        resetAllForms();
+      } else {
+        setActiveView("register");
+      }
+      return;
+    }
+
+    resetAllForms();
+    setActiveView("login");
   };
 
   const getProfileVerificationStatus =
@@ -451,10 +489,11 @@ export default function SignUpPopup({
 
   const onSubmit = async (data: SignUpFormData) => {
     try {
+      setMobileLoginOtpMode(false);
       const normalizedEmail = normalizeEmail(data.email);
       const response = await signUpGuest({
-        firstName: normalizeLettersOnly(data.firstName.trim()),
-        lastName: normalizeLettersOnly(data.lastName.trim()),
+        firstName: normalizeNameWithInitialCaps(data.firstName.trim()),
+        lastName: normalizeNameWithInitialCaps(data.lastName.trim()),
         email: normalizedEmail,
         mobile: `${countryCode}${normalizePhoneDigits(data.phoneNumber)}`,
         password: data.password,
@@ -471,8 +510,6 @@ export default function SignUpPopup({
       } else {
         setSignupOtpToken(null);
       }
-
-      showToast.success("Success!", "Account has been created successfully.");
 
       setRegisteredEmail(normalizedEmail);
       setRegisteredPhone(
@@ -495,14 +532,71 @@ export default function SignUpPopup({
     }
   };
 
-  const handleContinue = () => {
+  const extractTokenFromAuthResponse = (
+    response?: MobileLoginResponse | null
+  ): string | null => {
+    if (!response) return null;
+
+    const directToken = response.token ?? response.data?.token;
+    if (directToken) return directToken;
+
+    const redirectUrl = response.redirectUrl ?? response.data?.redirectUrl;
+    if (!redirectUrl) return null;
+
+    try {
+      const parsed = new URL(redirectUrl);
+      return parsed.searchParams.get("token");
+    } catch {
+      return null;
+    }
+  };
+
+  const handleContinue = async () => {
+    if (phoneLoginSubmitting) return;
+
     if (phoneNumber.length !== 10) {
       setLoginPhoneError("Phone number must be 10 digits");
       return;
     }
     setLoginPhoneError("");
-    // TODO: Implement continue logic
-    console.log("Continue clicked", { countryCode, phoneNumber });
+    setPhoneLoginSubmitting(true);
+
+    try {
+      const fullMobile = `${countryCode}${normalizePhoneDigits(phoneNumber)}`;
+      const response = await loginGuestWithMobile({ mobile: fullMobile });
+
+      const token = extractTokenFromAuthResponse(response);
+      if (token) {
+        localStorage.setItem(AUTH_TOKEN_KEY, token);
+        dispatch(setTokenFromCallback(token));
+        setSignupOtpToken(token);
+      } else {
+        setSignupOtpToken(null);
+      }
+
+      setRegisteredPhone(fullMobile);
+      setRegisteredEmail("");
+      setNeedsMobileVerification(true);
+      setNeedsEmailVerification(false);
+      setOtpOnlyMode(true);
+      setMobileLoginOtpMode(true);
+      setShowOtpVerification(true);
+      setActiveView("register");
+      setMobileOtp(["", "", "", "", "", ""]);
+      setEmailOtp(["", "", "", "", "", ""]);
+      setMobileTimer(60);
+      setEmailTimer(0);
+      showToast.success("Success!", "OTP has been sent successfully.");
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      const message =
+        error?.response?.data?.message ||
+        "Failed to send OTP. Please try again.";
+      setLoginPhoneError(message);
+      showToast.error("Error!", message);
+    } finally {
+      setPhoneLoginSubmitting(false);
+    }
   };
 
   const handleGoogleLogin = () => {
@@ -518,6 +612,7 @@ export default function SignUpPopup({
 
   const onLoginSubmit = async (data: LoginFormData) => {
     try {
+      setMobileLoginOtpMode(false);
       const normalizedEmail = normalizeEmail(data.loginEmail);
       const response = await signInGuest({
         email: normalizedEmail,
@@ -643,7 +738,7 @@ export default function SignUpPopup({
               <div className={`${styles.modalContentContainer}`}>
                 <div className={styles.topActionRow}>
                   <span className={styles.backBtn}>
-                    <BackButton />{" "}
+                    <BackButton onClick={handleRegisterBack} />{" "}
                   </span>
                   <button
                     onClick={handleClose}
@@ -826,8 +921,10 @@ export default function SignUpPopup({
                 {showOtpVerification && (
                   <div className={styles.otpVerficationWrapper}>
                     <div className={styles.modalHeading}>
-                      <span className={styles.headingText}>
-                        Verify Your Account
+                      <span
+                        className={`${styles.headingText} ${styles.otpHeadingText}`}
+                      >
+                        Verify your Account
                       </span>
                     </div>
 
@@ -1061,32 +1158,34 @@ export default function SignUpPopup({
 
                     {/* Single Verify OTP Button */}
                     <div className={styles.btnWrapper}>
-                      <button
+                      <CTAButtonV2
+                        text={otpVerifying ? "Verifying..." : "Verify OTP"}
+                        variant="orange"
                         type="button"
-                        className="ctaBtn ctaBtnFull"
                         disabled={!isOtpComplete || otpVerifying || otpSuccess}
                         onClick={handleVerifyOtp}
-                        style={{
-                          opacity:
-                            !isOtpComplete || otpVerifying || otpSuccess
-                              ? 0.5
-                              : 1,
-                          cursor:
-                            !isOtpComplete || otpVerifying || otpSuccess
-                              ? "not-allowed"
-                              : "pointer",
-                        }}
-                      >
-                        <span className="ctaText">
-                          {otpVerifying ? "Verifying..." : "Verify OTP"}
-                        </span>
-                        <span className="ctaIconWrapper">
-                          <span className="material-symbols-outlined ctIcon">
-                            arrow_forward
-                          </span>
-                        </span>
-                      </button>
+                        iconSrc="/images/svg/arrow-forward.svg"
+                        className={styles.fullWidthCta}
+                        iconWrapperClassName={styles.ctaArrowCompact}
+                      />
                     </div>
+                    <p className={checkoutStyles.termsText}>
+                      By verifying, you accept the{" "}
+                      <Link
+                        href="/terms-and-conditions"
+                        className={checkoutStyles.termsLink}
+                      >
+                        Terms & Conditions
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        href="/privacy-policy"
+                        className={checkoutStyles.termsLink}
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
 
                     {/* Success message */}
                     {otpSuccess && (
@@ -1105,11 +1204,16 @@ export default function SignUpPopup({
                 {/* Create Account Form - hidden during OTP verification */}
                 {!showOtpVerification && (
                   <div className={styles.createAccountWrapper}>
-                    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                    <form
+                      onSubmit={handleSubmit(onSubmit)}
+                      noValidate
+                      autoComplete="off"
+                    >
                       <TextInput
                         label="First Name"
                         required
                         placeholder="Enter First Name"
+                        autoComplete="off"
                         maxLength={50}
                         error={
                           liveFieldErrors.firstName || errors.firstName?.message
@@ -1121,7 +1225,7 @@ export default function SignUpPopup({
                         onInput={(e) => {
                           const target = e.currentTarget;
                           const raw = target.value;
-                          const normalized = normalizeLettersOnly(raw);
+                          const normalized = normalizeNameWithInitialCaps(raw);
                           target.value = normalized;
                           updateLiveFieldError(
                             "firstName",
@@ -1137,6 +1241,7 @@ export default function SignUpPopup({
                         label="Last Name"
                         required
                         placeholder="Enter Last Name"
+                        autoComplete="off"
                         maxLength={50}
                         error={
                           liveFieldErrors.lastName || errors.lastName?.message
@@ -1148,7 +1253,7 @@ export default function SignUpPopup({
                         onInput={(e) => {
                           const target = e.currentTarget;
                           const raw = target.value;
-                          const normalized = normalizeLettersOnly(raw);
+                          const normalized = normalizeNameWithInitialCaps(raw);
                           target.value = normalized;
                           updateLiveFieldError(
                             "lastName",
@@ -1164,6 +1269,7 @@ export default function SignUpPopup({
                         label="Phone Number"
                         required
                         placeholder="Enter Phone Number"
+                        autoComplete="off"
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
                         countryCodeOptions={mergedCountryCodeOptions}
@@ -1197,6 +1303,8 @@ export default function SignUpPopup({
                         label="Email Address"
                         required
                         placeholder="Enter Email Address"
+                        autoComplete="off"
+                        autoCorrect="off"
                         maxLength={254}
                         error={errors.email?.message}
                         formGroupClassName={styles.formGroup}
@@ -1210,6 +1318,7 @@ export default function SignUpPopup({
                         label="Password"
                         required
                         placeholder="Password"
+                        autoComplete="off"
                         maxLength={128}
                         error={errors.password?.message}
                         formGroupClassName={styles.formGroup}
@@ -1223,6 +1332,7 @@ export default function SignUpPopup({
                         label="Confirm Password"
                         required
                         placeholder="Confirm Password"
+                        autoComplete="off"
                         maxLength={128}
                         error={errors.confirmPassword?.message}
                         formGroupClassName={styles.formGroup}
@@ -1244,7 +1354,7 @@ export default function SignUpPopup({
                         <Checkbox
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
-                          label="I would like to get WhatsApp notifications"
+                          label="I would like to get WhatsaApp notifications"
                           labelClassName={styles.cbLabel}
                         />
                       </div>
@@ -1310,7 +1420,7 @@ export default function SignUpPopup({
               <div className={styles.formContent}>
                 <button
                   onClick={handleClose}
-                  className={styles.closeButton}
+                  className={`${styles.closeButton} ${styles.loginCloseButton}`}
                   aria-label="Close sign up"
                 >
                   <svg
@@ -1340,11 +1450,12 @@ export default function SignUpPopup({
                       label="Phone Number"
                       required
                       placeholder="Enter Phone Number"
+                      autoComplete="off"
                       countryCode={countryCode}
                       onCountryCodeChange={setCountryCode}
                       countryCodeOptions={mergedCountryCodeOptions}
                       error={loginPhoneError}
-                      formGroupClassName={`${checkoutStyles.formGroup} mb-4 !px-0 md:!px-4`}
+                      formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputWrapperClassName={checkoutStyles.phoneWrapper}
                       inputClassName={checkoutStyles.phoneInput}
@@ -1376,24 +1487,26 @@ export default function SignUpPopup({
                       }}
                     />
 
-                    <p className={`${checkoutStyles.phoneInfoText} !px-6`}>
-                      We&apos;ll call or text you to confirm your number.
-                      Standard message and data rates apply.{" "}
-                    </p>
-
-                    <div className={`${styles.btnWrapper} mt-4 px-4`}>
+                    <div
+                      className={`${styles.btnWrapper} ${styles.loginFieldWidth} mt-4 !px-0`}
+                    >
                       <CTAButtonV2
-                        text="Continue"
+                        text={
+                          phoneLoginSubmitting ? "Sending OTP..." : "Continue"
+                        }
                         variant="orange"
                         onClick={handleContinue}
                         iconSrc="/images/svg/arrow-forward.svg"
                         className={styles.fullWidthCta}
                         iconWrapperClassName={styles.ctaArrowCompact}
+                        disabled={phoneLoginSubmitting}
                       />
                     </div>
 
-                    <p className={checkoutStyles.termsText}>
-                      By verifying, you accept the{" "}
+                    <p
+                      className={`${checkoutStyles.termsText} ${styles.loginFieldWidth}`}
+                    >
+                      By signing in, you accept the{" "}
                       <Link
                         href="/terms-and-conditions"
                         className={checkoutStyles.termsLink}
@@ -1413,14 +1526,18 @@ export default function SignUpPopup({
                 )}
 
                 {loginMode === "email" && (
-                  <form onSubmit={handleLoginSubmit(onLoginSubmit)}>
+                  <form
+                    onSubmit={handleLoginSubmit(onLoginSubmit)}
+                    autoComplete="off"
+                  >
                     <TextInput
                       label="Email Address"
                       required
                       type="email"
                       placeholder="Enter Email Address"
+                      autoComplete="off"
                       maxLength={254}
-                      formGroupClassName={`${checkoutStyles.formGroup} mb-4`}
+                      formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputClassName={checkoutStyles.formInput}
                       error={loginErrors.loginEmail?.message}
@@ -1431,8 +1548,9 @@ export default function SignUpPopup({
                       label="Password"
                       required
                       placeholder="Enter Password"
+                      autoComplete="off"
                       maxLength={128}
-                      formGroupClassName={`${checkoutStyles.formGroup} mb-4`}
+                      formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputWrapperClassName={checkoutStyles.phoneWrapper}
                       inputClassName={checkoutStyles.phoneInput}
@@ -1440,7 +1558,9 @@ export default function SignUpPopup({
                       {...registerLogin("loginPassword")}
                     />
 
-                    <div className={`${styles.btnWrapper} mt-4`}>
+                    <div
+                      className={`${styles.btnWrapper} ${styles.loginFieldWidth} mt-4 !px-0`}
+                    >
                       <CTAButtonV2
                         text={isLoginSubmitting ? "Signing in..." : "Continue"}
                         variant="orange"
@@ -1452,7 +1572,9 @@ export default function SignUpPopup({
                       />
                     </div>
 
-                    <p className={checkoutStyles.termsText}>
+                    <p
+                      className={`${checkoutStyles.termsText} ${styles.loginFieldWidth}`}
+                    >
                       By signing in, you accept the{" "}
                       <Link
                         href="/terms-and-conditions"
