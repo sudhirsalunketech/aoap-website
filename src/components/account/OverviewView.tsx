@@ -1,38 +1,199 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ClockIcon from "@/components/icons/ClockIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
+import { Booking, getMyBookings } from "@/lib/api/bookings";
+import {
+  CONTACT_INFO,
+  GMAIL_COMPOSE_URL,
+  getEmailHref,
+  getPhoneHref,
+} from "@/lib/constants/contact";
+import { showToast } from "@/lib/toast";
+import { openUrlWithFallback } from "@/lib/utils";
+import { selectProfile } from "@/store/features/authSlice";
+import { useAppSelector } from "@/store/hooks";
 import styles from "./styles/OverviewView.module.scss";
 
 interface OverviewViewProps {
   onViewBookingDetails?: () => void;
 }
 
+const SHOW_OVERVIEW_SIDEBAR = false;
+
+const FALLBACK_BOOKING_IMAGES = [
+  "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
+  "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
+  "/images/2-seater-vehicle.png",
+];
+
+const formatBookingDateTime = (dateString?: string) => {
+  if (!dateString) return "N/A";
+
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return "N/A";
+
+  return date.toLocaleString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+};
+
+const getDaysToGoLabel = (checkInDate?: string) => {
+  if (!checkInDate) return "";
+
+  const checkIn = new Date(checkInDate);
+  if (Number.isNaN(checkIn.getTime())) return "";
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  checkIn.setHours(0, 0, 0, 0);
+
+  const daysToGo = Math.ceil(
+    (checkIn.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
+  );
+
+  if (daysToGo <= 0) return "Today";
+  if (daysToGo === 1) return "1 Day To Go";
+  return `${daysToGo} Days To Go`;
+};
+
+const isUpcomingBooking = (booking: Booking) => {
+  const status = booking.status?.toLowerCase() || "";
+  if (status.includes("upcoming")) return true;
+
+  const checkIn = new Date(booking.checkInDate);
+  if (Number.isNaN(checkIn.getTime())) return false;
+
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  checkIn.setHours(0, 0, 0, 0);
+
+  return checkIn.getTime() >= now.getTime();
+};
+
 export default function OverviewView({
   onViewBookingDetails,
 }: OverviewViewProps) {
+  const profile = useAppSelector(selectProfile);
+  const [firstNameFromBookings, setFirstNameFromBookings] = useState("");
+  const [upcomingBooking, setUpcomingBooking] = useState<Booking | null>(null);
+
+  useEffect(() => {
+    const fetchUpcoming = async () => {
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const response = (await getMyBookings()) as any;
+        const data = response?.data ?? response;
+        const activeBookings: Booking[] = data?.active ?? [];
+
+        const upcoming = activeBookings
+          .filter(isUpcomingBooking)
+          .sort(
+            (a, b) =>
+              new Date(a.checkInDate).getTime() -
+              new Date(b.checkInDate).getTime()
+          );
+
+        setUpcomingBooking(upcoming[0] ?? null);
+
+        const bookingLevelFirstName =
+          data?.firstName ??
+          data?.guest?.firstName ??
+          data?.user?.firstName ??
+          data?.profile?.firstName ??
+          "";
+
+        if (bookingLevelFirstName) {
+          setFirstNameFromBookings(bookingLevelFirstName);
+        }
+      } catch (error) {
+        console.error("Failed to fetch upcoming booking:", error);
+      }
+    };
+
+    fetchUpcoming();
+  }, []);
+
+  const greetingName = profile?.firstName || firstNameFromBookings || "Guest";
+
+  const bookingImages = useMemo(() => {
+    const apiImages =
+      upcomingBooking?.items
+        ?.map((item) => item.imageUrl)
+        .filter((image): image is string => Boolean(image)) || [];
+
+    return [...apiImages, ...FALLBACK_BOOKING_IMAGES].slice(0, 3);
+  }, [upcomingBooking]);
+
+  const bookingTitle = useMemo(() => {
+    if (!upcomingBooking) return "No upcoming booking found";
+
+    const titles =
+      upcomingBooking.items?.map((item) => item.title).filter(Boolean) || [];
+
+    if (!titles.length) return `Booking #${upcomingBooking.bookingId}`;
+    return titles.join(", ");
+  }, [upcomingBooking]);
+
+  const bookingDurationText = upcomingBooking
+    ? `${upcomingBooking.nights} NIGHT${upcomingBooking.nights > 1 ? "S" : ""} ${
+        upcomingBooking.days
+      } DAY${upcomingBooking.days > 1 ? "S" : ""}`
+    : "No upcoming booking";
+
+  const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+
+    openUrlWithFallback(getEmailHref(), {
+      onSuccess: () => {
+        showToast.success("Success!", "Email app opened!");
+      },
+      onFallback: () => {
+        window.open(GMAIL_COMPOSE_URL, "_blank", "noopener,noreferrer");
+        showToast.success(
+          "Opening Email",
+          "Gmail has been opened in your browser."
+        );
+      },
+    });
+  };
+
   return (
     <div className={styles.container}>
       {/* Greeting Section */}
       <div className={styles.greetingSection}>
-        <h2 className={styles.greetingTitle}>👋 Hello, Adrian</h2>
+        <h2 className={`${styles.greetingTitle}`}>👋 Hello, {greetingName}</h2>
         <p className={styles.greetingSubtitle}>
           Your next adventure begins soon. Let&apos;s get everything ready!
         </p>
       </div>
 
       {/* Your Next Adventure Card */}
-      <div className={styles.adventureCard}>
+      <div
+        className={`${styles.adventureCard} ${
+          !SHOW_OVERVIEW_SIDEBAR ? styles.adventureCardFull : ""
+        }`}
+      >
         <div className={styles.cardHeader}>
-          <h3 className={styles.cardTitle}>Your Next Adventure</h3>
-          <span className={styles.badge}>
-            <ClockIcon width={16} height={16} />
-            10 Days To Go
-          </span>
+          <h3 className="text-base md:text-lg">Your Next Adventure</h3>
+          {upcomingBooking && (
+            <span className={`${styles.badge} text-xs`}>
+              <ClockIcon width={16} height={16} />
+              {getDaysToGoLabel(upcomingBooking.checkInDate)}
+            </span>
+          )}
         </div>
 
         <div className={styles.cardContent}>
@@ -41,7 +202,7 @@ export default function OverviewView({
             <div className={styles.imageGrid}>
               <div className={`${styles.imageItem} ${styles.imageItemFull}`}>
                 <Image
-                  src="/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg"
+                  src={bookingImages[0]}
                   alt="Cabins"
                   fill
                   className="object-cover"
@@ -49,7 +210,7 @@ export default function OverviewView({
               </div>
               <div className={styles.imageItem}>
                 <Image
-                  src="/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg"
+                  src={bookingImages[1]}
                   alt="Blue Cabin"
                   fill
                   className="object-cover"
@@ -57,35 +218,38 @@ export default function OverviewView({
               </div>
               <div className={styles.imageItem}>
                 <Image
-                  src="/images/2-seater-vehicle.png"
+                  src={bookingImages[2]}
                   alt="Polaris RZR"
                   fill
                   className="object-cover"
                 />
               </div>
             </div>
-            <div className={styles.allInclusiveBadge}>ALL INCLUSIVE</div>
+            <div className="absolute bottom-0 left-0 z-10 hidden md:block">
+              <div className="text-white font-semibold bg-brand-orange rounded-tr-[1.25rem] px-1 py-3 text-xs">
+                <p className="m-0 leading-none text-center">ALL</p>
+                <p className="m-0 leading-none text-center">INCLUSIVE</p>
+              </div>
+            </div>
           </div>
 
           <div className={styles.contentSection}>
-            <h4 className={styles.title}>
-              Trackside Bunk House, Blue Duplex D Cabin - D3, Polaris RZR
-              4-Seater
-            </h4>
+            <h4 className={styles.title}>{bookingTitle}</h4>
             <p className={styles.subtitle}>
-              <CalendarDaysIcon width={9} height={9} />3 NIGHTS 4 DAYS
+              <CalendarDaysIcon width={8} height={8} />
+              {bookingDurationText}
             </p>
             <div className={styles.checkInOut}>
               <div className={styles.checkInOutItem}>
                 <span className={styles.checkInOutLabel}>CHECK IN</span>
                 <span className={styles.checkInOutValue}>
-                  Fri, Nov 7, 2025 | 4:00 PM
+                  {formatBookingDateTime(upcomingBooking?.checkInDate)}
                 </span>
               </div>
               <div className={styles.checkInOutItem}>
                 <span className={styles.checkInOutLabel}>CHECK OUT</span>
                 <span className={styles.checkInOutValue}>
-                  Tue, Nov 10, 2025 | 11:00 AM
+                  {formatBookingDateTime(upcomingBooking?.checkOutDate)}
                 </span>
               </div>
             </div>
@@ -118,102 +282,106 @@ export default function OverviewView({
         </div>
       </div>
 
-      {/* Your Pending Items Card */}
-      <div className={styles.sidebar}>
-        <div className={styles.sidebarCard}>
-          <h3 className={styles.sidebarTitle}>Your Pending Items</h3>
-          <ul className={styles.list}>
-            <li className={styles.listItem}>
-              <span className={styles.listNumber}>1.</span>
-              <span className={styles.listText}>Make Final Payment</span>
-              <svg
-                className={styles.listArrow}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 12h14M12 5l7 7-7 7"
-                />
-              </svg>
-            </li>
-            <li className={styles.listItem}>
-              <span className={styles.listNumber}>2.</span>
-              <span className={styles.listText}>Download and Sign Waiver</span>
-              <svg
-                className={styles.listArrow}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 12h14M12 5l7 7-7 7"
-                />
-              </svg>
-            </li>
-          </ul>
-          <CTAButtonV2
-            text="Pay Balance Due"
-            variant="orange"
-            iconSrc="/images/svg/arrow-forward-white.svg"
-            iconWrapperClassName={styles.payBalanceIconWrapper}
-            className={styles.payBalanceBtn}
-          />
-        </div>
+      {SHOW_OVERVIEW_SIDEBAR && (
+        <div className={styles.sidebar}>
+          <div className={styles.sidebarCard}>
+            <h3 className={styles.sidebarTitle}>Your Pending Items</h3>
+            <ul className={styles.list}>
+              <li className={styles.listItem}>
+                <span className={styles.listNumber}>1.</span>
+                <span className={styles.listText}>Make Final Payment</span>
+                <svg
+                  className={styles.listArrow}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 12h14M12 5l7 7-7 7"
+                  />
+                </svg>
+              </li>
+              <li className={styles.listItem}>
+                <span className={styles.listNumber}>2.</span>
+                <span className={styles.listText}>
+                  Download and Sign Waiver
+                </span>
+                <svg
+                  className={styles.listArrow}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 12h14M12 5l7 7-7 7"
+                  />
+                </svg>
+              </li>
+            </ul>
+            <CTAButtonV2
+              text="Pay Balance Due"
+              variant="orange"
+              iconSrc="/images/svg/arrow-forward-white.svg"
+              iconWrapperClassName={styles.payBalanceIconWrapper}
+              className={styles.payBalanceBtn}
+            />
+          </div>
 
-        {/* Your Next Steps Card */}
-        <div className={styles.sidebarCard}>
-          <h3 className={styles.sidebarTitle}>Your Next Steps</h3>
-          <ul className={styles.list}>
-            <li className={styles.listItem}>
-              <span className={styles.listNumber}>1.</span>
-              <span className={styles.listText}>Update Guest Info</span>
-              <svg
-                className={styles.listArrow}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 12h14M12 5l7 7-7 7"
-                />
-              </svg>
-            </li>
-            <li className={styles.listItem}>
-              <span className={styles.listNumber}>2.</span>
-              <span className={styles.listText}>Download Booking Receipt</span>
-              <svg
-                className={styles.listArrow}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 12h14M12 5l7 7-7 7"
-                />
-              </svg>
-            </li>
-          </ul>
+          <div className={styles.sidebarCard}>
+            <h3 className={styles.sidebarTitle}>Your Next Steps</h3>
+            <ul className={styles.list}>
+              <li className={styles.listItem}>
+                <span className={styles.listNumber}>1.</span>
+                <span className={styles.listText}>Update Guest Info</span>
+                <svg
+                  className={styles.listArrow}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 12h14M12 5l7 7-7 7"
+                  />
+                </svg>
+              </li>
+              <li className={styles.listItem}>
+                <span className={styles.listNumber}>2.</span>
+                <span className={styles.listText}>
+                  Download Booking Receipt
+                </span>
+                <svg
+                  className={styles.listArrow}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 12h14M12 5l7 7-7 7"
+                  />
+                </svg>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Help Center */}
       <div className={styles.helpCenter}>
         <h3 className={styles.helpCenterTitle}>Help Center</h3>
         <div className={styles.helpCenterGrid}>
-          <a href="tel:+18886604620" className={styles.helpLink}>
+          <a href={getPhoneHref()} className={styles.helpLink}>
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
@@ -228,10 +396,14 @@ export default function OverviewView({
               />
             </svg>
             <span className={styles.helpLinkText}>
-              Call us @+1 (888) 660-4620
+              Call us @{CONTACT_INFO.phone.display}
             </span>
           </a>
-          <a href="#" className={styles.helpLink}>
+          <a
+            href={getEmailHref()}
+            className={styles.helpLink}
+            onClick={handleEmailClick}
+          >
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
@@ -247,7 +419,7 @@ export default function OverviewView({
             </svg>
             <span className={styles.helpLinkText}>Write to us</span>
           </a>
-          <a href="#" className={styles.helpLink}>
+          <Link href="/account/send-update-request" className={styles.helpLink}>
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
@@ -262,8 +434,13 @@ export default function OverviewView({
               />
             </svg>
             <span className={styles.helpLinkText}>Send an Update Request</span>
-          </a>
-          <a href="#" className={styles.helpLink}>
+          </Link>
+          <a
+            href={`https://wa.me/${CONTACT_INFO.phone.tel.replace("+", "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.helpLink}
+          >
             <WhatsAppIcon
               className={`${styles.helpLinkIcon} ${styles.iconGreen}`}
             />
@@ -271,7 +448,7 @@ export default function OverviewView({
               Chat with us on WhatsApp
             </span>
           </a>
-          <a href="#" className={styles.helpLink}>
+          <Link href="/faqs" className={styles.helpLink}>
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
@@ -285,8 +462,8 @@ export default function OverviewView({
                 d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <span className={styles.helpLinkText}>? FAQs</span>
-          </a>
+            <span className={styles.helpLinkText}>FAQs</span>
+          </Link>
         </div>
       </div>
     </div>
