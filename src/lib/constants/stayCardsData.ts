@@ -185,7 +185,7 @@ export const stayCards: StayCardData[] = [
     imageAlt: "Standard One Bedrooms",
     images: [
       {
-        src: "/images/stays/duplex-one-bedroom.png",
+        src: "/images/stays/duplex-one-bedroom.webp",
         type: "image",
         alt: "Duplex One Bedroom exterior view",
       },
@@ -210,7 +210,7 @@ export const stayCards: StayCardData[] = [
         alt: "Duplex One Bedroom living area",
       },
       {
-        src: "/images/stays/details-image-3.jpg",
+        src: "/images/stays/details-image-3.webp",
         type: "image",
         alt: "Duplex One Bedroom bedroom",
       },
@@ -247,16 +247,16 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "5",
-    image: "/images/lakehouse-cabin.png",
+    image: "/images/lakehouse-cabin.webp",
     imageAlt: "Pond Cabin",
     images: [
       {
-        src: "/images/lakehouse-cabin.png",
+        src: "/images/lakehouse-cabin.webp",
         type: "image",
         alt: "Lakehouse cabin exterior",
       },
       {
-        src: "/images/stays/lake-cabin-image.png",
+        src: "/images/stays/lake-cabin-image.webp",
         type: "image",
         alt: "Lakehouse cabin interior",
       },
