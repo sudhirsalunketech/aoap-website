@@ -11,12 +11,12 @@ const lakeCabinData: StayDetailData = {
   ],
   mediaItems: [
     {
-      src: "/images/lakehouse-cabin.png",
+      src: "/images/lakehouse-cabin.webp",
       type: "image",
       alt: "Lakehouse cabin exterior",
     },
     {
-      src: "/images/stays/lake-cabin-image.png",
+      src: "/images/stays/lake-cabin-image.webp",
       type: "image",
       alt: "Lakehouse cabin interior",
     },
