@@ -560,7 +560,7 @@ export default function MainNavbarV2({
 
         {/* Mobile Booking Widget - wrapper adds space from top/left/right; inner bar is the white pill */}
         {!hideBookingWidget && (
-          <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-4">
+          <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-2">
             <div
               className={`flex items-center w-full ${styles.mobileBookingBar}`}
             >

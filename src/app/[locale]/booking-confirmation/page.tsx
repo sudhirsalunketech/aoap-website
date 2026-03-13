@@ -18,6 +18,7 @@ import { clearCart } from "@/store/features/cartSlice";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
 import Lottie from "lottie-react";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import styles from "./page.module.scss";
 
@@ -134,6 +135,10 @@ const BookingConfirmationContent = () => {
   const [allterms, checkAllTerms] = useState(true);
   const webhookCalledRef = useRef(false);
   const cartFetchedRef = useRef(false);
+  const searchParams = useSearchParams();
+  const bookingId = (searchParams.get("booking_id") || "")
+    .replace(/^#/, "")
+    .trim();
 
   // Fetch cart data on page load
   useEffect(() => {
@@ -362,7 +367,7 @@ const BookingConfirmationContent = () => {
               <div className={styles.bookingId}>
                 <span className={styles.bookingLabel}>Booking ID: </span>
                 <span className={`${styles.bookingNo} font-bold`}>
-                  #2145638
+                  {bookingId ? `#${bookingId}` : "—"}
                 </span>
               </div>
             </div>

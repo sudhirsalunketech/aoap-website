@@ -1,3 +1,4 @@
+import { isValid, parseISO, startOfToday, subYears } from "date-fns";
 import { z } from "zod";
 
 const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
@@ -44,6 +45,19 @@ const phoneFieldSchema = z
   .min(10, "Phone number must be 10 digits")
   .max(10, "Phone number must be 10 digits");
 
+const dobFieldSchema = z
+  .string()
+  .min(1, "Date of birth is required")
+  .refine((value) => isValid(parseISO(value)), {
+    message: "Please select a valid date of birth",
+  })
+  .refine((value) => parseISO(value) <= startOfToday(), {
+    message: "Date of birth cannot be in the future",
+  })
+  .refine((value) => parseISO(value) <= subYears(startOfToday(), 18), {
+    message: "You must be at least 18 years old",
+  });
+
 const passwordFieldSchema = z
   .string()
   .min(8, "Password must be at least 8 characters")
@@ -65,6 +79,7 @@ export const signUpSchema = z
     lastName: nameFieldSchema("Last"),
     phoneNumber: phoneFieldSchema,
     email: emailFieldSchema,
+    dob: dobFieldSchema,
     password: passwordFieldSchema,
     confirmPassword: z
       .string()
