@@ -207,6 +207,25 @@ export type SignInResponse = {
   redirectUrl: string;
 };
 
+export type MobileLoginPayload = {
+  mobile: string;
+};
+
+export type MobileLoginResponse = {
+  redirectUrl?: string;
+  token?: string;
+  message?: string;
+  data?: {
+    redirectUrl?: string;
+    token?: string;
+  };
+};
+
+export type VerifyMobileLoginOtpPayload = {
+  mobile: string;
+  otp: string;
+};
+
 /**
  * Sign in a guest with email and password
  * @param payload - The signin data (email, password)
@@ -222,6 +241,40 @@ export const signInGuest = async (
 
   // Axios interceptor unwraps response.data, so response is already SignInResponse
   return response as unknown as SignInResponse;
+};
+
+/**
+ * Start mobile login and trigger OTP delivery.
+ */
+export const loginGuestWithMobile = async (
+  payload: MobileLoginPayload
+): Promise<MobileLoginResponse> => {
+  const response = await axiosAPI.post<MobileLoginResponse>(
+    "/guest/login-mobile",
+    payload
+  );
+
+  return response as unknown as MobileLoginResponse;
+};
+
+/**
+ * Verify mobile OTP for login flow.
+ */
+export const verifyMobileLoginOtp = async (
+  payload: VerifyMobileLoginOtpPayload,
+  authToken?: string
+): Promise<MobileLoginResponse> => {
+  const response = await axiosAPI.post<MobileLoginResponse>(
+    "/guest/login-mobile/verify",
+    payload,
+    {
+      ...(authToken
+        ? { headers: { Authorization: `Bearer ${authToken}` } }
+        : {}),
+    }
+  );
+
+  return response as unknown as MobileLoginResponse;
 };
 
 // OTP Verification Types

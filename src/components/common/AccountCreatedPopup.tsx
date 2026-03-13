@@ -1,10 +1,11 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import Lottie from "lottie-react";
 import checkmarkAnimation from "@/assets/lottie/90904-check.json";
 import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import Lottie from "lottie-react";
+import { useRouter } from "next/navigation";
 import styles from "./AccountCreatedPopup.module.scss";
 
 type AccountCreatedPopupProps = {
@@ -16,11 +17,15 @@ type AccountCreatedPopupProps = {
 export default function AccountCreatedPopup({
   open,
   onOpenChange,
+  onGoToAccount,
 }: AccountCreatedPopupProps) {
-  // const handleGoToAccount = () => {
-  //   onOpenChange(false);
-  //   onGoToAccount?.();
-  // };
+  const router = useRouter();
+
+  const handleGoToAccount = () => {
+    onOpenChange(false);
+    onGoToAccount?.();
+    router.push("/account");
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -82,18 +87,18 @@ export default function AccountCreatedPopup({
           </p>
 
           <div className={styles.buttonWrapper}>
-            <CTAButtonV2
+            {/* <CTAButtonV2
               text="Close"
               variant="orange"
               onClick={() => onOpenChange(false)}
               iconSrc="/images/svg/arrow-forward.svg"
-            />
-            {/* <CTAButtonV2
+            /> */}
+            <CTAButtonV2
               text="Go to your Account"
               variant="orange"
               onClick={handleGoToAccount}
               iconSrc="/images/svg/arrow-forward.svg"
-            /> */}
+            />
           </div>
         </div>
       </DialogContent>
