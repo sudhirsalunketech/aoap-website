@@ -10,27 +10,14 @@ import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 
 interface ActiveBookingsViewProps {
   type?: "active" | "past";
+  onViewBookingDetails?: (bookingId: number) => void;
 }
 
 export default function ActiveBookingsView({
   type = "active",
+  onViewBookingDetails,
 }: ActiveBookingsViewProps) {
   const { bookings, loading } = useActiveBookings(type);
-
-  // Temporary dummy data to match provided design when there are no bookings
-  const dummyBooking = {
-    id: 2145638,
-    status: "Confirmed",
-    paymentStatus: "Balance Payment Completed",
-    image: "",
-    title:
-      "Trackside Bunk House, Blue Duplex D Cabin – D3, Polaris RZR 4-Seater",
-    nights: 3,
-    checkIn: "Fri, Nov 7, 2025 | 4:00 PM",
-    checkOut: "Tue, Nov 10, 2025 | 11:00 AM",
-    depositPaid: "5,000.00",
-    balanceDue: "10,232.00",
-  };
 
   if (loading) {
     return (
@@ -40,9 +27,22 @@ export default function ActiveBookingsView({
     );
   }
 
+  // Empty state when there are no bookings returned from the API
+  if (bookings.length === 0) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <p className={styles["booking-id"]}>
+            No {type === "active" ? "Active" : "Past"} Bookings
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.container}>
-      {(bookings.length > 0 ? bookings : [dummyBooking]).map((booking) => {
+      {bookings.map((booking) => {
         return (
           <div key={booking.id} className={styles.bookingWrapper}>
             {/* Header */}
@@ -200,7 +200,7 @@ export default function ActiveBookingsView({
                           text="Pay Balance Due"
                           variant="orange"
                           iconSrc="/images/svg/arrow-forward-white.svg"
-                          className={`${styles["pay-button"]} ${styles["pay-cta-small"]} mt-2 !w-fit`}
+                          className={`${styles["pay-button"]} ${styles["pay-cta-small"]} mt-2 w-fit!`}
                           iconWrapperClassName={`${styles["pay-icon-wrapper"]} ${styles["pay-cta-icon-small"]}`}
                         />
                       </div>
@@ -219,6 +219,7 @@ export default function ActiveBookingsView({
                 className={`${styles["pay-button"]} ${styles["pay-cta-small"]} w-fit`}
                 textClassName={styles["pay-button-text-orange"]}
                 iconWrapperClassName={`${styles["pay-bottom-icon-wrapper"]} ${styles["pay-cta-icon-small"]}`}
+                onClick={() => onViewBookingDetails?.(booking.id)}
               />
             </div>
           </div>
