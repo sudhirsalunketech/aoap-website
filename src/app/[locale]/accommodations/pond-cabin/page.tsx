@@ -21,17 +21,17 @@ const lakeCabinData: StayDetailData = {
       alt: "Lakehouse cabin interior",
     },
     {
-      src: "/images/stays/lakehouse-cabin-1.jpg",
+      src: "/images/stays/lakehouse-cabin-1.webp",
       type: "image",
       alt: "Lakehouse cabin interior",
     },
     {
-      src: "/images/stays/lakehouse-cabin-2.png",
+      src: "/images/stays/lakehouse-cabin-2.webp",
       type: "image",
       alt: "Lakehouse cabin living area",
     },
     {
-      src: "/images/stays/lakehouse-cabin-3.jpg",
+      src: "/images/stays/lakehouse-cabin-3.webp",
       type: "image",
       alt: "Lakehouse cabin bedroom",
     },
@@ -182,7 +182,7 @@ const lakeCabinData: StayDetailData = {
       ),
     },
   ],
-  mapImage: "/images/map_image_new.png",
+  mapImage: "/images/map_image_new.webp",
   mapAlt: "Located on the banks of a lake",
   highlights: [
     {

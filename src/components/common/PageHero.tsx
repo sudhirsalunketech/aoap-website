@@ -13,7 +13,7 @@ export default function Hero({ className = "" }: { className?: string }) {
     >
       {/* BACKGROUND */}
       <div
-        className="absolute inset-0 bg-[url('/images/contactus-page-images/contact-bg.png')] bg-cover bg-center bg-no-repeat brightness-[1.15]"
+        className="absolute inset-0 bg-[url('/images/contactus-page-images/contact-bg.webp')] bg-cover bg-center bg-no-repeat brightness-[1.15]"
         aria-hidden
       >
         <div className="absolute inset-0 bg-black/30" />

@@ -77,7 +77,9 @@ const MapComponent = () => {
                 }`}
               >
                 <Image
-                  src={MAP_PIN_IMAGES.CABINS[0] || "/images/placeholder.jpg"}
+                  src={
+                    MAP_PIN_IMAGES.CABINS[0] || "/images/default-booking.webp"
+                  }
                   alt="Cabin pin"
                   fill
                   className="object-cover"

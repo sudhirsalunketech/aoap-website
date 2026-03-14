@@ -110,7 +110,7 @@ function ItinerariesPageContent() {
       />
       <main>
         <HeroHeaderSectionV2
-          bgImage="/images/itineraries/itineraries-hero.png"
+          bgImage="/images/itineraries/itineraries-hero.webp"
           heading="Example Itineraries for Every Kind of Explorer"
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         >

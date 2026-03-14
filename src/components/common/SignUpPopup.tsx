@@ -26,7 +26,7 @@ import {
   signUpGuest,
   type MobileLoginResponse,
   verifyMobileLoginOtp,
-  verifyOtpBatch,
+  verifyOtp,
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/constants/countryCode";
@@ -38,10 +38,14 @@ import {
 import { useAppDispatch } from "@/store/hooks";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { format, startOfToday, subYears } from "date-fns";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { DayPicker } from "react-day-picker";
+import "react-day-picker/style.css";
 import BackButton from "./BackButton";
+import calendarStyles from "../ui/styles/BookingCalendar.module.scss";
 import styles from "./SignUpPopup.module.scss";
 
 type SignUpPopupProps = {
@@ -89,6 +93,7 @@ export default function SignUpPopup({
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
   const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
+  const [isDobCalendarOpen, setIsDobCalendarOpen] = useState(false);
   const [phoneLoginSubmitting, setPhoneLoginSubmitting] = useState(false);
 
   // OTP Verification state
@@ -125,6 +130,8 @@ export default function SignUpPopup({
   const mobileOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const emailOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const otpSuccessTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const dobCalendarRef = useRef<HTMLDivElement | null>(null);
+  const maxDobDate = useMemo(() => subYears(startOfToday(), 18), []);
 
   const dispatch = useAppDispatch();
 
@@ -133,11 +140,14 @@ export default function SignUpPopup({
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
+    setValue,
+    watch,
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
     mode: "onBlur",
     reValidateMode: "onBlur",
   });
+  const selectedDob = watch("dob");
 
   const {
     register: registerLogin,
@@ -157,6 +167,7 @@ export default function SignUpPopup({
         lastName: "",
         phoneNumber: "",
         email: "",
+        dob: "",
         password: "",
         confirmPassword: "",
       },
@@ -182,10 +193,27 @@ export default function SignUpPopup({
     );
     setPhoneNumber("");
     setCountryCode("+1");
+    setIsDobCalendarOpen(false);
     setLoginPhoneError("");
     setLiveFieldErrors({});
     setLoginMode("email");
   };
+
+  useEffect(() => {
+    if (!isDobCalendarOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dobCalendarRef.current &&
+        !dobCalendarRef.current.contains(event.target as Node)
+      ) {
+        setIsDobCalendarOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isDobCalendarOpen]);
 
   const updateLiveFieldError = (
     field: "firstName" | "lastName" | "phoneNumber",
@@ -381,11 +409,32 @@ export default function SignUpPopup({
           dispatch(setTokenFromCallback(token));
         }
       } else {
-        const payload: { emailOtp?: string; mobileOtp?: string } = {};
-        if (needsEmailVerification) payload.emailOtp = emailOtp.join("");
-        if (needsMobileVerification) payload.mobileOtp = mobileOtp.join("");
+        const verificationPromises: Promise<unknown>[] = [];
+        const authToken = getOtpRequestToken();
+        if (needsMobileVerification) {
+          verificationPromises.push(
+            verifyOtp(
+              {
+                type: "MOBILE",
+                otp: mobileOtp.join(""),
+              },
+              authToken
+            )
+          );
+        }
+        if (needsEmailVerification) {
+          verificationPromises.push(
+            verifyOtp(
+              {
+                type: "EMAIL",
+                otp: emailOtp.join(""),
+              },
+              authToken
+            )
+          );
+        }
 
-        await verifyOtpBatch(payload, getOtpRequestToken());
+        await Promise.all(verificationPromises);
       }
 
       setOtpSuccess(true);
@@ -495,8 +544,11 @@ export default function SignUpPopup({
         firstName: normalizeNameWithInitialCaps(data.firstName.trim()),
         lastName: normalizeNameWithInitialCaps(data.lastName.trim()),
         email: normalizedEmail,
+        dob: data.dob,
         mobile: `${countryCode}${normalizePhoneDigits(data.phoneNumber)}`,
         password: data.password,
+        isPromotionsOptIn: promotions,
+        isWhatsappOptIn: whtsappNotifications,
       });
 
       if (response.redirectUrl) {
@@ -730,7 +782,11 @@ export default function SignUpPopup({
         }}
       >
         <DialogTrigger asChild>{children}</DialogTrigger>
-        <DialogContent className={styles.dialogContent} popupWithImage>
+        <DialogContent
+          className={styles.dialogContent}
+          popupWithImage
+          closeOnOutsideClick={false}
+        >
           {/* REGISTER */}
           {activeView === "register" && (
             <div className={styles.contentWrapper}>
@@ -1313,6 +1369,92 @@ export default function SignUpPopup({
                         inputClassName={checkoutStyles.phoneInput}
                         {...register("email")}
                       />
+
+                      <div
+                        className={`${styles.formGroup} ${styles.dobFieldWrapper}`}
+                        ref={dobCalendarRef}
+                      >
+                        <label className={checkoutStyles.formLabel}>
+                          Date of Birth <span>*</span>
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setIsDobCalendarOpen((previous) => !previous)
+                          }
+                          className={checkoutStyles.phoneWrapper}
+                          style={{
+                            width: "100%",
+                            minHeight: "48px",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <span
+                            className={checkoutStyles.phoneInput}
+                            style={{
+                              color: selectedDob ? "#3A3A3A" : "#9AA3B2",
+                              textAlign: "left",
+                            }}
+                          >
+                            {selectedDob ? selectedDob : "Select Date of Birth"}
+                          </span>
+                          <span
+                            className={`material-symbols-outlined ${styles.dobCalendarIcon}`}
+                          >
+                            calendar_month
+                          </span>
+                        </button>
+                        <input type="hidden" {...register("dob")} />
+                        {errors.dob?.message && (
+                          <p
+                            style={{
+                              color: "#dc2626",
+                              fontSize: "12px",
+                              marginTop: "4px",
+                            }}
+                          >
+                            {errors.dob.message}
+                          </p>
+                        )}
+                        {isDobCalendarOpen && (
+                          <div className={styles.dobCalendarPopover}>
+                            <DayPicker
+                              mode="single"
+                              selected={
+                                selectedDob
+                                  ? new Date(`${selectedDob}T00:00:00`)
+                                  : undefined
+                              }
+                              onSelect={(selectedDate) => {
+                                if (!selectedDate) return;
+                                setValue(
+                                  "dob",
+                                  format(selectedDate, "yyyy-MM-dd"),
+                                  {
+                                    shouldValidate: true,
+                                    shouldDirty: true,
+                                    shouldTouch: true,
+                                  }
+                                );
+                                setIsDobCalendarOpen(false);
+                              }}
+                              disabled={{ after: maxDobDate }}
+                              defaultMonth={
+                                selectedDob
+                                  ? new Date(`${selectedDob}T00:00:00`)
+                                  : maxDobDate
+                              }
+                              weekStartsOn={1}
+                              formatters={{
+                                formatWeekdayName: (date: Date) =>
+                                  format(date, "EEE").toUpperCase(),
+                              }}
+                              className={`${calendarStyles.dayPicker} ${styles.dobDayPicker}`}
+                              hideNavigation={false}
+                            />
+                          </div>
+                        )}
+                      </div>
 
                       <PasswordInput
                         label="Password"

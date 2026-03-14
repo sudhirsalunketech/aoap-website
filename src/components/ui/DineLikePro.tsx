@@ -25,7 +25,7 @@ const DineLikePro = () => {
 
   const foodCards: CardData[] = [
     {
-      image: "/images/adventure-food-images/continental-2.png",
+      image: "/images/adventure-food-images/continental-2.webp",
       title: "Fuel Up",
       optionalLine: "(Breakfast)",
       subtitle: "Easy Morning Starts",
@@ -35,7 +35,7 @@ const DineLikePro = () => {
       hideCTA: true,
     },
     {
-      image: "/images/food-section-images/image-2.png",
+      image: "/images/food-section-images/image-2.webp",
       title: "Stay Moving",
       optionalLine: "(To-Go Lunch)",
       subtitle: "Trail-Ready Nutrition",
@@ -45,7 +45,7 @@ const DineLikePro = () => {
       hideCTA: true,
     },
     {
-      image: "/images/adventure-food-images/sit-down-dinner-5.jpg",
+      image: "/images/adventure-food-images/sit-down-dinner-5.webp",
       title: "Reward the Ride",
       optionalLine: "(3-Course Dinner)",
       subtitle: "Signature Sit-Down Experience",
@@ -192,7 +192,7 @@ const DineLikePro = () => {
       </div>
       <div className="relative w-screen md:mt-8">
         <Image
-          src="/images/activities/food-and-dining.png"
+          src="/images/activities/food-and-dining.webp"
           alt="Food and Dining"
           width={1920}
           height={1080}

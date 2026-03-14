@@ -114,7 +114,7 @@ export default function Page() {
                     className="flex items-center gap-2 md:gap-2"
                   >
                     <Image
-                      src="/images/amenities/replaced-bullet.png"
+                      src="/images/amenities/replaced-bullet.webp"
                       alt="check"
                       width={24}
                       height={24}

@@ -96,7 +96,7 @@ export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
 
   // Provide fallback values when items array is empty
   const title = mainItem.title || `Booking #${booking.bookingId}`;
-  const imageUrl = mainItem.imageUrl || "/images/default-booking.jpg"; // You can replace with actual default image path
+  const imageUrl = mainItem.imageUrl || "/images/default-booking.webp";
   const nights = booking.nights || 0;
   const days = booking.days || 0;
 
@@ -134,8 +134,7 @@ export const bookingService = {
   fetchUserBookings: async (): Promise<MyBookingsResponse> => {
     try {
       const response = await getMyBookings();
-      // The Axios interceptor already returns 'response.data', but we cast to be safe
-      return response as unknown as MyBookingsResponse;
+      return response;
     } catch (error) {
       console.error("Error fetching user bookings:", error);
       throw error;

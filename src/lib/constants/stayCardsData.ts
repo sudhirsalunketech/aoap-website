@@ -3,31 +3,31 @@ import { type StayCardData } from "../../components/stays/StayCard";
 export const stayCards: StayCardData[] = [
   {
     id: "1",
-    image: "/images/stays/family-cabin-1.jpg",
+    image: "/images/stays/family-cabin-1.webp",
     imageAlt: "Family Cabins",
     images: [
       {
-        src: "/images/stays/family-cabin-1.jpg",
+        src: "/images/stays/family-cabin-1.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-2.jpg",
+        src: "/images/stays/family-cabin-2.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-3.jpg",
+        src: "/images/stays/family-cabin-3.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-4.jpg",
+        src: "/images/stays/family-cabin-4.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-5.jpg",
+        src: "/images/stays/family-cabin-5.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
@@ -64,31 +64,31 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "2",
-    image: "/images/luxury-one-bedroom.png",
+    image: "/images/luxury-one-bedroom.webp",
     imageAlt: "Luxury One Bedrooms",
     images: [
       {
-        src: "/images/cabin-images/cabin-image-7.png",
+        src: "/images/cabin-images/cabin-image-7.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
       {
-        src: "/images/cabin-images/cabin-image-5.png",
+        src: "/images/cabin-images/cabin-image-5.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
       {
-        src: "/images/discover-ways-to-stay.jpg",
+        src: "/images/discover-ways-to-stay.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
       {
-        src: "/images/cabin-images/cabin-image-1.png",
+        src: "/images/cabin-images/cabin-image-1.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
       {
-        src: "/images/cabin-images/cabin-image-2.png",
+        src: "/images/cabin-images/cabin-image-2.webp",
         type: "image",
         alt: "Blue Duplex D Cabins Entrance",
       },
@@ -125,26 +125,26 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "3",
-    image: "/images/stays/track-cabin-1.png",
+    image: "/images/stays/track-cabin-1.webp",
     imageAlt: "Trackside Cabins",
     images: [
       {
-        src: "/images/stays/track-cabin-1.png",
+        src: "/images/stays/track-cabin-1.webp",
         type: "image",
         alt: "Trackside cabin exterior near track",
       },
       {
-        src: "/images/stays/trackside-cabin-2.jpg",
+        src: "/images/stays/trackside-cabin-2.webp",
         type: "image",
         alt: "Trackside cabin interior",
       },
       {
-        src: "/images/stays/trackside-cabin-4.jpg",
+        src: "/images/stays/trackside-cabin-4.webp",
         type: "image",
         alt: "Trackside cabin bedroom",
       },
       {
-        src: "/images/stays/trackside-cabin-5.jpg",
+        src: "/images/stays/trackside-cabin-5.webp",
         type: "image",
         alt: "Trackside cabin bedroom",
       },
@@ -181,7 +181,7 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "4",
-    image: "/images/stays/duplex-one-bedroom-1.jpg",
+    image: "/images/stays/duplex-one-bedroom-1.webp",
     imageAlt: "Standard One Bedrooms",
     images: [
       {
@@ -190,22 +190,22 @@ export const stayCards: StayCardData[] = [
         alt: "Duplex One Bedroom exterior view",
       },
       {
-        src: "/images/stays/duplex-one-bedroom-1.jpg",
+        src: "/images/stays/duplex-one-bedroom-1.webp",
         type: "image",
         alt: "Duplex One Bedroom living area",
       },
       {
-        src: "/images/stays/details-image-1.png",
+        src: "/images/stays/details-image-1.webp",
         type: "image",
         alt: "Duplex One Bedroom exterior view",
       },
       {
-        src: "/images/stays/details-image-2.png",
+        src: "/images/stays/details-image-2.webp",
         type: "image",
         alt: "Duplex One Bedroom interior",
       },
       {
-        src: "/images/stays/duplex-one-bedroom-2.jpg",
+        src: "/images/stays/duplex-one-bedroom-2.webp",
         type: "image",
         alt: "Duplex One Bedroom living area",
       },
@@ -261,17 +261,17 @@ export const stayCards: StayCardData[] = [
         alt: "Lakehouse cabin interior",
       },
       {
-        src: "/images/stays/lakehouse-cabin-1.jpg",
+        src: "/images/stays/lakehouse-cabin-1.webp",
         type: "image",
         alt: "Lakehouse cabin interior",
       },
       {
-        src: "/images/stays/lakehouse-cabin-2.png",
+        src: "/images/stays/lakehouse-cabin-2.webp",
         type: "image",
         alt: "Lakehouse cabin living area",
       },
       {
-        src: "/images/stays/lakehouse-cabin-3.jpg",
+        src: "/images/stays/lakehouse-cabin-3.webp",
         type: "image",
         alt: "Lakehouse cabin bedroom",
       },

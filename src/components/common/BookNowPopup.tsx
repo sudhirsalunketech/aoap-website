@@ -421,7 +421,8 @@ export default function BookNowPopup({
                     <div className={styles.cabinAreaPinImage}>
                       <Image
                         src={
-                          MAP_PIN_IMAGES.CABINS[0] || "/images/placeholder.jpg"
+                          MAP_PIN_IMAGES.CABINS[0] ||
+                          "/images/default-booking.webp"
                         }
                         alt={title}
                         fill

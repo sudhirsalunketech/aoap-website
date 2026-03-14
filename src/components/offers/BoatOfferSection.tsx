@@ -100,7 +100,7 @@ export default function DontMissBoatSection() {
                 <li key={index} className="flex items-start gap-3">
                   <div className="shrink-0 w-6 h-6 mt-0.5">
                     <Image
-                      src="/images/offers/bullets.png"
+                      src="/images/offers/bullets.webp"
                       alt="checkmark"
                       width={22}
                       height={22}

@@ -1,5 +1,3 @@
-"use client";
-
 import CarButton from "@/components/common/CarButton";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
@@ -79,7 +77,7 @@ export default function CareersPage() {
           <div className="flex w-full flex-row gap-4 items-center md:w-auto md:flex-col md:items-end md:self-stretch md:pb-12">
             <div className="relative h-40 w-1/2 md:h-64 md:w-72 overflow-hidden rounded-2xl md:rounded-3xl">
               <Image
-                src="/images/amenities/resort-pool.png"
+                src="/images/amenities/resort-pool.webp"
                 alt="Pool"
                 fill
                 className="object-cover"
@@ -250,12 +248,12 @@ export default function CareersPage() {
           <div className=" mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
             {[
               {
-                icon: "/images/invest-with-us-images/leader-icon.png",
+                icon: "/images/invest-with-us-images/leader-icon.webp",
                 title: "Team-First Environment",
                 desc: "Join a supportive, energetic crew that works together, lifts each other up, and celebrates wins as one.",
               },
               {
-                icon: "/images/invest-with-us-images/growth-icon.png",
+                icon: "/images/invest-with-us-images/growth-icon.webp",
                 title: "Competitive Pay & Perks",
                 desc: "Enjoy solid pay, resort discounts, and access to select AOAP experiences as part of the team.",
               },
