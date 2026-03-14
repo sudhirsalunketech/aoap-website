@@ -11,24 +11,24 @@ const tracksideCabinData: StayDetailData = {
   ],
   mediaItems: [
     {
-      src: "/images/stays/track-cabin-1.png",
+      src: "/images/stays/track-cabin-1.webp",
       type: "image",
       alt: "Trackside cabin exterior near track",
     },
     {
-      src: "/images/stays/trackside-cabin-2.jpg",
+      src: "/images/stays/trackside-cabin-2.webp",
       type: "image",
       alt: "Trackside cabin interior",
     },
 
     {
-      src: "/images/stays/trackside-cabin-4.jpg",
+      src: "/images/stays/trackside-cabin-4.webp",
       type: "image",
       alt: "Trackside cabin bedroom",
     },
 
     {
-      src: "/images/stays/trackside-cabin-5.jpg",
+      src: "/images/stays/trackside-cabin-5.webp",
       type: "image",
       alt: "Trackside cabin bedroom",
     },
@@ -147,7 +147,7 @@ const tracksideCabinData: StayDetailData = {
       ),
     },
   ],
-  mapImage: "/images/map_image_new.png",
+  mapImage: "/images/map_image_new.webp",
   mapAlt: "Located right next to the dirt race tracks",
   highlights: [
     {

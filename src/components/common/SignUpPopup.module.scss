@@ -680,6 +680,53 @@
     padding-bottom: 1.6em;
   }
 
+  & .dobFieldWrapper {
+    position: relative;
+    padding-bottom: 0.5em;
+    margin-bottom: 1.6em;
+  }
+
+  & .dobCalendarPopover {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 120;
+    width: max-content;
+    max-width: calc(100vw - 48px);
+    background: $white;
+    border: 1px solid $white;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.16);
+    box-sizing: border-box;
+  }
+
+  & .dobCalendarIcon {
+    font-size: 18px;
+    color: #888;
+  }
+
+  & .dobDayPicker:global(.rdp-root) {
+    --rdp-day-width: 32px;
+    --rdp-day-height: 32px;
+    --rdp-months-gap: 0;
+
+    :global(.rdp-months) {
+      display: block !important;
+    }
+
+    :global(.rdp-weekday) {
+      font-size: 11px;
+      line-height: 13px;
+      width: 32px;
+      padding: 0.35rem 0;
+    }
+
+    :global(.rdp-day_button) {
+      font-size: 12px;
+    }
+  }
+
   & .cbLabel {
     font-size: 13px;
     line-height: 1;

@@ -34,6 +34,7 @@ export type NavMegaMenuProps = {
     ctaHref?: string;
     image?: string;
     video?: string;
+    poster?: string;
   };
   cards?: StaysCard[];
   amenitiesList?: AmenityItem[];
@@ -414,10 +415,12 @@ export default function NavMegaMenu({
                         {feature.video ? (
                           <video
                             src={feature.video}
+                            poster={feature.poster}
                             autoPlay
                             loop
                             muted
                             playsInline
+                            preload="metadata"
                             className={`absolute inset-0 h-full w-full ${styles.video}`}
                           />
                         ) : feature.image ? (

@@ -41,7 +41,7 @@ type HeroHeaderV2Props = {
  * Usage:
  * ```tsx
  * <HeroHeaderV2
- *   bgImage="/images/hero.png"
+ *   bgImage="/images/group-booking-image.webp"
  *   vectorText="About Us"
  *   heading="Where Adventure Meets Unforgettable Experiences"
  *   description="More than just a destination..."

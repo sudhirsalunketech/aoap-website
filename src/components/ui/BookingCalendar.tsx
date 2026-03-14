@@ -307,7 +307,9 @@ const BookingCalendar = ({
         onClick={handleTriggerClick}
         className="flex flex-col gap-1 cursor-pointer"
       >
-        <div className="flex items-start gap-3 flex-shrink-0">
+        <div
+          className={`flex items-start ${isMobile ? "gap-1.5" : "gap-3"} flex-shrink-0`}
+        >
           <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
             calendar_month
           </span>
@@ -317,12 +319,12 @@ const BookingCalendar = ({
             height="12"
             alt="calendar"
           /> */}
-          <div className={`flex flex-col`}>
+          <div className={`flex flex-col gap-1`}>
             <span className={`${styles.nightsPlaceholderText}`}>
               {nights} {nights === 1 ? "night" : "nights"}
             </span>
             <span
-              className={`font-medium text-[13px] ${isMobile ? "whitespace-nowrap overflow-hidden text-ellipsis block" : ""}`}
+              className={`font-medium ${isMobile ? "whitespace-nowrap overflow-hidden text-ellipsis block text-[12px]" : "text-[13px]"}`}
             >
               {formatDateRange()}
             </span>

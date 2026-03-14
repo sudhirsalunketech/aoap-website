@@ -26,7 +26,7 @@ export const AMENITY_CARDS: AmenityCardType[] = [
       "You’ll also experience our high-adrenaline Night Rides.",
     ],
 
-    image: "/images/activities/racing-clinic.png",
+    image: "/images/activities/racing-clinic.webp",
   },
   {
     id: "action-zone",
@@ -37,7 +37,7 @@ export const AMENITY_CARDS: AmenityCardType[] = [
       "Axe Throwing and a professional Archery Course.",
       "Our modern Arcade and the exclusive Gaming Room.",
     ],
-    image: "/images/activities/go-karts.png",
+    image: "/images/activities/go-karts.webp",
   },
   {
     id: "recreation",
@@ -48,21 +48,21 @@ export const AMENITY_CARDS: AmenityCardType[] = [
       "Enjoy nightly bonfires with free s'mores under the stars.",
       "Explore our playground, splash pad, and disc golf course.",
     ],
-    image: "/images/amenities/resort-pool.png",
+    image: "/images/amenities/resort-pool.webp",
   },
   {
     id: "aoap-fleet",
     title: "The AOAP Fleet",
     description:
       "You don't need to own a machine to ride like a pro. Your stay includes the use of a Polaris RZR Side-by-Side during your scheduled adventures.",
-    image: "/images/amenities-images/trails-car.jpg",
+    image: "/images/amenities-images/trails-car.webp",
   },
   {
     id: "chef-dining",
     title: "Chef-Prepared Dining",
     description:
       "Stop worrying about the bill. All your meals, snacks, and non-alcoholic drinks are included in your stay.",
-    image: "/images/activities/food-and-dining.png",
+    image: "/images/activities/food-and-dining.webp",
   },
 ];
 

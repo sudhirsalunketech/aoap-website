@@ -113,7 +113,7 @@ const GroupBooking = () => {
         onClose={() => setIsMobileMenuOpen(false)}
       />
       <HeroHeaderSectionV2
-        bgImage="/images/group-booking-image.png"
+        bgImage="/images/group-booking-image.webp"
         heading="Corporate Events at AOAP"
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       >
@@ -229,7 +229,7 @@ const GroupBooking = () => {
 
         {/* Mobile: stacked image + stats | Desktop: overlay layout */}
         <div className="sm:hidden w-[92%] mx-auto my-14 rounded-xl overflow-hidden">
-          <div className="w-full h-[220px] bg-[url('/images/perfect-for-image.png')] bg-cover bg-center" />
+          <div className="w-full h-[220px] bg-[url('/images/perfect-for-image.webp')] bg-cover bg-center" />
           <div className={`${styles.sidebarGrunge} p-6`}>
             <h3 className={styles.sidebarTitle}>Proven at Scale</h3>
             <div className="space-y-6 mt-4 relative z-10">
@@ -243,7 +243,7 @@ const GroupBooking = () => {
           </div>
         </div>
 
-        <div className="hidden sm:block relative sm:w-full md:w-[95%] min-h-80 lg:w-[85%] mx-auto p-6 md:p-14 my-14 bg-[url('/images/perfect-for-image.png')] bg-cover bg-center rounded-xl overflow-hidden">
+        <div className="hidden sm:block relative sm:w-full md:w-[95%] min-h-80 lg:w-[85%] mx-auto p-6 md:p-14 my-14 bg-[url('/images/perfect-for-image.webp')] bg-cover bg-center rounded-xl overflow-hidden">
           <div className="w-[80%]">
             <div className={`${styles.sidebarGrunge} `}>
               <h3 className={styles.sidebarTitle}>Proven at Scale</h3>

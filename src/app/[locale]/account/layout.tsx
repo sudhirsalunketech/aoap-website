@@ -226,7 +226,11 @@ export default function AccountLayout({
       className={styles.page}
       style={{ backgroundImage: "url('/images/account/main-background.jpg')" }}
     >
-      <MainNavbarV2 stickyByDefault={true} hideCta={true} />
+      <MainNavbarV2
+        stickyByDefault={true}
+        hideCta={true}
+        hideBookingWidget={true}
+      />
 
       <div className={styles.contentWrapper}>
         <div className={styles.backNav}>
@@ -290,19 +294,37 @@ export default function AccountLayout({
           </div>
         </div>
 
-        <div className={`${styles.mainContent} mx-auto`}>
+        <div className={`${styles.mainContent} mx-auto mt-[80px] md:mt-0`}>
           <h1 className={styles.pageTitle}>{t("pageTitle")}</h1>
 
           <div className={styles.layout}>
-            <AccountSidebar
-              navItems={navItems}
-              expandedBookings={expandedBookings}
-              activeSubSection={activeSubSection}
-              onItemClick={handleNavItemClick}
-              onSubItemClick={handleSubItemClick}
-            />
+            <div className={styles.sidebarDesktop}>
+              <AccountSidebar
+                navItems={navItems}
+                expandedBookings={expandedBookings}
+                activeSubSection={activeSubSection}
+                onItemClick={handleNavItemClick}
+                onSubItemClick={handleSubItemClick}
+              />
+            </div>
 
             <div className={styles.mainColumn}>
+              <div className={styles.mobileBackNav}>
+                <button
+                  type="button"
+                  onClick={() => router.back()}
+                  className={styles.backButton}
+                >
+                  <Image
+                    src="/images/svg/arrow_back.svg"
+                    alt="Back"
+                    width={20}
+                    height={20}
+                    className={styles.backArrow}
+                  />
+                  <span>Back</span>
+                </button>
+              </div>
               {headerTitle ? <AccountHeader title={headerTitle} /> : null}
               {contentClassName ? (
                 <main className={contentClassName}>
