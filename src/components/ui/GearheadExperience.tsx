@@ -88,7 +88,7 @@ const FEATURES: Feature[] = [
     imageUrl: "/images/gearhead-section-images/trails-7.webp",
     imageUrls: [
       "/images/gearhead-section-images/trails-7.webp",
-      "/images/webp-images/offroad-web-p/gearhead-straight-road.webp",
+      "/images/webp-images/offroad-webp/gearhead-straight-road.webp",
       "/images/gearhead-section-images/trails-3.webp",
       "/images/gearhead-section-images/trails-4.webp",
       "/images/gearhead-section-images/trails-5.webp",
