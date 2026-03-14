@@ -134,8 +134,7 @@ export const bookingService = {
   fetchUserBookings: async (): Promise<MyBookingsResponse> => {
     try {
       const response = await getMyBookings();
-      // The Axios interceptor already returns 'response.data', but we cast to be safe
-      return response as unknown as MyBookingsResponse;
+      return response;
     } catch (error) {
       console.error("Error fetching user bookings:", error);
       throw error;

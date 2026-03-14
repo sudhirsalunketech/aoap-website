@@ -26,7 +26,7 @@ import {
   signUpGuest,
   type MobileLoginResponse,
   verifyMobileLoginOtp,
-  verifyOtpBatch,
+  verifyOtp,
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/constants/countryCode";
@@ -409,11 +409,32 @@ export default function SignUpPopup({
           dispatch(setTokenFromCallback(token));
         }
       } else {
-        const payload: { emailOtp?: string; mobileOtp?: string } = {};
-        if (needsEmailVerification) payload.emailOtp = emailOtp.join("");
-        if (needsMobileVerification) payload.mobileOtp = mobileOtp.join("");
+        const verificationPromises: Promise<unknown>[] = [];
+        const authToken = getOtpRequestToken();
+        if (needsMobileVerification) {
+          verificationPromises.push(
+            verifyOtp(
+              {
+                type: "MOBILE",
+                otp: mobileOtp.join(""),
+              },
+              authToken
+            )
+          );
+        }
+        if (needsEmailVerification) {
+          verificationPromises.push(
+            verifyOtp(
+              {
+                type: "EMAIL",
+                otp: emailOtp.join(""),
+              },
+              authToken
+            )
+          );
+        }
 
-        await verifyOtpBatch(payload, getOtpRequestToken());
+        await Promise.all(verificationPromises);
       }
 
       setOtpSuccess(true);

@@ -282,13 +282,8 @@ export const verifyMobileLoginOtp = async (
 
 // OTP Verification Types
 export type VerifyOtpPayload = {
-  mobile: string;
-  email: string;
-};
-
-export type VerifyOtpBatchPayload = {
-  emailOtp?: string;
-  mobileOtp?: string;
+  type: "EMAIL" | "MOBILE";
+  otp: string;
 };
 
 export type ResendOtpPayload = {
@@ -296,24 +291,15 @@ export type ResendOtpPayload = {
 };
 
 /**
- * Verify OTP for both mobile and email
- * @param payload - The OTP codes for mobile and email
+ * Verify OTP for a single channel (EMAIL or MOBILE)
+ * @param payload - The OTP payload for the selected channel
  * @returns Promise resolving to the verify response
  */
-export const verifyOtp = async (payload: VerifyOtpPayload) => {
-  const response = await axiosAPI.post("/guest/verify/otp", payload);
-  return response;
-};
-
-/**
- * Batch verify OTP for both mobile and email in a single call.
- * Requires an auth token (from register or login response).
- */
-export const verifyOtpBatch = async (
-  payload: VerifyOtpBatchPayload,
+export const verifyOtp = async (
+  payload: VerifyOtpPayload,
   authToken?: string
 ) => {
-  const response = await axiosAPI.post("/guest/verify/otp/batch", payload, {
+  const response = await axiosAPI.post("/guest/verify/otp", payload, {
     ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
   });
   return response;

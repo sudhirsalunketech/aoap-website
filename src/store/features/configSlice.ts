@@ -1,4 +1,9 @@
-import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
+import {
+  createSlice,
+  createAsyncThunk,
+  createSelector,
+  PayloadAction,
+} from "@reduxjs/toolkit";
 import type { ConfigState, NormalizedConfig } from "@/types/config";
 import type { ConfigKeyValue } from "@/constants/configKeys";
 import {
@@ -207,15 +212,13 @@ export const selectConfigFlag = (
 
 /**
  * Select booking guest/pet limits as numbers.
- * Always returns valid numbers — API values override the static fallbacks.
+ * Memoized so the same object reference is returned when config values
+ * haven't changed — prevents unnecessary rerenders in useSelector.
  */
-export const selectBookingLimits = (state: { config: ConfigState }) => {
-  const cfg = state.config.config;
-  return {
-    maxGuests: Number(cfg[CONFIG_KEYS.MAX_GUESTS]) || ADULTS_MAX_COUNT,
-    maxChildren: Number(cfg[CONFIG_KEYS.MAX_CHILDREN]) || CHILDREN_MAX_COUNT,
-    maxPets: Number(cfg[CONFIG_KEYS.MAX_PETS]) || PETS_MAX_COUNT,
-  };
-};
+export const selectBookingLimits = createSelector([selectConfig], (cfg) => ({
+  maxGuests: Number(cfg[CONFIG_KEYS.MAX_GUESTS]) || ADULTS_MAX_COUNT,
+  maxChildren: Number(cfg[CONFIG_KEYS.MAX_CHILDREN]) || CHILDREN_MAX_COUNT,
+  maxPets: Number(cfg[CONFIG_KEYS.MAX_PETS]) || PETS_MAX_COUNT,
+}));
 
 export default configSlice.reducer;

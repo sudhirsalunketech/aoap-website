@@ -1,4 +1,5 @@
 import api from "./axios";
+import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 import { getGuestIdFromToken } from "@/lib/utils";
 
 export type Booking = {
@@ -55,14 +56,42 @@ export const getBookingById = (id: string) => {
   return api.get(`/bookings/${id}`);
 };
 
-export const getMyBookings = () => {
-  const guestId = getGuestIdFromToken();
-
-  return api.get(`/booking/my-bookings`, {
-    headers: {
-      "X-AOAP-SUB": guestId,
-    },
+export const getMyBookings = async (
+  token?: string,
+  guestId?: string
+): Promise<MyBookingsResponse> => {
+  const queryParams = new URLSearchParams({
+    filter: "all",
+    page: "1",
+    limit: "10",
   });
+
+  const effectiveToken =
+    token ??
+    (typeof window !== "undefined"
+      ? (localStorage.getItem(AUTH_TOKEN_KEY) ?? undefined)
+      : undefined);
+  const effectiveGuestId =
+    guestId ??
+    (typeof window !== "undefined"
+      ? (localStorage.getItem(GUEST_ID_KEY) ?? undefined)
+      : undefined) ??
+    getGuestIdFromToken() ??
+    undefined;
+
+  const response = await api.get<MyBookingsResponse>(
+    `/booking/my-bookings?${queryParams.toString()}`,
+    {
+      headers: {
+        ...(effectiveToken
+          ? { Authorization: `Bearer ${effectiveToken}` }
+          : {}),
+        ...(effectiveGuestId ? { "x-aoap-sub": effectiveGuestId } : {}),
+      },
+    }
+  );
+
+  return response as unknown as MyBookingsResponse;
 };
 
 export const getBookings = async (

@@ -85,11 +85,9 @@ const FEATURES: Feature[] = [
   {
     title: "Off-Road Expeditions",
     desc: "Experience guided trail and adrenaline-packed night rides through scenic creeks. We provide all gear and guides for your adventure.",
-    imageUrl: "/images/gearhead-section-images/trails-7.webp",
+    imageUrl: "/images/webp-images/offroad-webp/gearhead-straight-road.webp",
+
     imageUrls: [
-      "/images/gearhead-section-images/trails-7.webp",
-      "/images/webp-images/offroad-web-p/gearhead-straight-road.webp",
-      "/images/gearhead-section-images/trails-3.webp",
       "/images/gearhead-section-images/trails-4.webp",
       "/images/gearhead-section-images/trails-5.webp",
       "/images/gearhead-section-images/trails-1.webp",
@@ -125,8 +123,6 @@ const FEATURES: Feature[] = [
     desc: "Recharge at our seasonal pool complex featuring a scenic lazy river. It is the perfect spot to cool off between adventures.",
     imageUrl: "/images/map/pool-1.webp",
     imageUrls: [
-      "/images/map/pool-1.webp",
-      "/images/map/pool-1.webp",
       "/images/map/pool-2.webp",
       "/images/map/pool-3.webp",
       "/images/map/pool-4.webp",
@@ -155,7 +151,6 @@ const FEATURES: Feature[] = [
       "/images/webp-images/gearhead-toddler/toddler-4.webp",
       "/images/webp-images/gearhead-toddler/toddler-5.webp",
       "/images/webp-images/gearhead-toddler/toddler-6.webp",
-      "/images/webp-images/gearhead-toddler/toddler-7.webp",
     ],
     icon: (
       <Image
