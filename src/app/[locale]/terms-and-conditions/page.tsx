@@ -1,5 +1,3 @@
-"use client";
-
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
@@ -265,17 +263,14 @@ export default function TermsAndConditionsPage() {
         <p className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-14 font-semibold text-base">
           If you have questions about these Terms and Conditions, please send an
           email:{" "}
-          <span
+          <a
+            href="https://mail.google.com/mail/u/0/?fs=1&to=info@aoapark.com&tf=cm"
+            target="_blank"
+            rel="noopener noreferrer"
             className={`${styles.orangeText} cursor-pointer hover:opacity-80`}
-            onClick={() =>
-              window.open(
-                "https://mail.google.com/mail/u/0/?fs=1&to=info@aoapark.com&tf=cm",
-                "_blank"
-              )
-            }
           >
             info@aoapark.com
-          </span>
+          </a>
         </p>
       </section>
 
