@@ -99,9 +99,16 @@ type MainNavbarV2Props = {
 const UserMenu: React.FC<{
   firstName?: string | null;
   triggerClassName: string;
+  isAccountActive: boolean;
   onNavigateAccount: () => void;
   onLogout: () => void;
-}> = ({ firstName, triggerClassName, onNavigateAccount, onLogout }) => {
+}> = ({
+  firstName,
+  triggerClassName,
+  isAccountActive,
+  onNavigateAccount,
+  onLogout,
+}) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -130,11 +137,18 @@ const UserMenu: React.FC<{
             setOpen(false);
             onNavigateAccount();
           }}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#1F1F1F] transition-colors hover:bg-[#F5F5F5]"
+          className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+            isAccountActive
+              ? "bg-[#FFF3E0] text-[var(--brand-orange)]"
+              : "text-[#1F1F1F] hover:bg-[#F5F5F5]"
+          }`}
         >
           <span
             className="material-symbols-outlined"
-            style={{ fontSize: "18px", color: "#666" }}
+            style={{
+              fontSize: "18px",
+              color: isAccountActive ? "var(--brand-orange)" : "#666",
+            }}
           >
             person
           </span>
@@ -191,6 +205,7 @@ export default function MainNavbarV2({
   const isMobile = useMobile();
   const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
   const pathname = usePathname();
+  const isAccountActive = pathname.includes("/account");
 
   // Auth state — defer to avoid hydration mismatch (server has no auth, client may)
   const isAuthed = useAppSelector(selectIsAuthed);
@@ -700,6 +715,7 @@ export default function MainNavbarV2({
                   triggerClassName={`flex items-center gap-2 ${
                     isDropdownActive ? "text-[#1F1F1F]" : "text-white"
                   } ${styles.loginButton}`}
+                  isAccountActive={isAccountActive}
                   onNavigateAccount={() => router.push("/account")}
                   onLogout={() => setShowLogoutConfirm(true)}
                 />
@@ -882,6 +898,7 @@ export default function MainNavbarV2({
                 <UserMenu
                   firstName={profile?.firstName}
                   triggerClassName={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
+                  isAccountActive={isAccountActive}
                   onNavigateAccount={() => router.push("/account")}
                   onLogout={() => setShowLogoutConfirm(true)}
                 />
