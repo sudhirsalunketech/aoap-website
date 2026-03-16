@@ -12,14 +12,19 @@ import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2";
 
 const getStatusClass = (status: string) => {
-  if (!status) return "bg-[#dcf8e9] text-[#1c874f]";
+  if (!status)
+    return "bg-[var(--status-submitted-bg)] text-[var(--status-submitted-text)]";
   const normalizedStatus = status.toUpperCase().replace(/\s+/g, "_");
 
-  if (normalizedStatus === "SUBMITTED") return "bg-[#dcf8e9] text-[#1c874f]";
-  if (normalizedStatus === "IN_PROGRESS") return "bg-[#fff1e3] text-[#d07d2e]";
-  if (normalizedStatus === "COMPLETED") return "bg-[#e8f4fb] text-[#2a87ad]";
-  if (normalizedStatus === "REJECTED") return "bg-[#fee2e2] text-[#991b1b]";
-  return "bg-[#dcf8e9] text-[#1c874f]";
+  if (normalizedStatus === "SUBMITTED")
+    return "bg-[var(--status-submitted-bg)] text-[var(--status-submitted-text)]";
+  if (normalizedStatus === "IN_PROGRESS")
+    return "bg-[var(--status-in-progress-bg)] text-[var(--status-in-progress-text)]";
+  if (normalizedStatus === "COMPLETED")
+    return "bg-[var(--status-completed-bg)] text-[var(--status-completed-text)]";
+  if (normalizedStatus === "REJECTED")
+    return "bg-[var(--status-rejected-bg)] text-[var(--status-rejected-text)]";
+  return "bg-[var(--status-submitted-bg)] text-[var(--status-submitted-text)]";
 };
 
 const DUMMY_REQUESTS: UpdateRequest[] = [
@@ -116,9 +121,9 @@ export default function SendUpdateRequestView() {
   const [message, setMessage] = useState("");
   const perPage = 10;
   const mobileLabelClass =
-    "font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.02em] text-[#6f6f6f]";
+    "text-sm font-semibold uppercase tracking-[0.02em] text-[var(--request-mobile-label-text)]";
   const mobileValueClass =
-    "font-['Poppins'] text-sm font-normal text-[#111111]";
+    "text-sm font-normal text-[var(--request-mobile-value-text)]";
 
   const paginatedRequests = useMemo(() => {
     const startIndex = (currentPage - 1) * perPage;
@@ -157,9 +162,9 @@ export default function SendUpdateRequestView() {
         </h3>
         <CTAButton
           text="Create New Request"
-          bgColor="#F5A039"
-          textColor="#FFFFFF"
-          iconBackgroundColor="#FFFFFF"
+          bgColor="var(--brand-orange)"
+          textColor="var(--white)"
+          iconBackgroundColor="var(--white)"
           isMobile={false}
           onClick={() => setIsModalOpen(true)}
           icon={
@@ -177,9 +182,9 @@ export default function SendUpdateRequestView() {
         </h3>
         <CTAButton
           text="Create New Request"
-          bgColor="#F5A039"
-          textColor="#FFFFFF"
-          iconBackgroundColor="#FFFFFF"
+          bgColor="var(--brand-orange)"
+          textColor="var(--white)"
+          iconBackgroundColor="var(--white)"
           isMobile={false}
           onClick={() => setIsModalOpen(true)}
           icon={
@@ -195,14 +200,14 @@ export default function SendUpdateRequestView() {
         {paginatedRequests.map((request) => (
           <article
             key={`${request.bookingId}-${request.srNo}`}
-            className="rounded-[22px] border border-[#dedede] bg-white px-4 py-3"
+            className="rounded-2xl border border-[var(--pale-gray)] bg-white px-4 py-3"
           >
-            <div className="flex items-center justify-between border-b border-[#ececec] pb-2">
+            <div className="flex items-center justify-between border-b border-[var(--pale-gray)] pb-2">
               <p className={mobileLabelClass}>SR. NO.</p>
               <p className={`${mobileValueClass} text-right`}>{request.srNo}</p>
             </div>
 
-            <div className="mt-2 flex items-start justify-between gap-3 border-b border-[#ececec] pb-2">
+            <div className="mt-2 flex items-start justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
               <div>
                 <p className={mobileLabelClass}>ACTIONS</p>
               </div>
@@ -213,21 +218,21 @@ export default function SendUpdateRequestView() {
               </span>
             </div>
 
-            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[#ececec] pb-2">
+            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
               <p className={mobileLabelClass}>BOOKING ID</p>
               <p className={`${mobileValueClass} text-right`}>
                 {request.bookingId}
               </p>
             </div>
 
-            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[#ececec] pb-2">
+            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
               <p className={mobileLabelClass}>REQUESTED DATE</p>
               <p className={`${mobileValueClass} text-right`}>
                 {request.requestedDate}
               </p>
             </div>
 
-            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[#ececec] pb-2">
+            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
               <p className={mobileLabelClass}>SUBJECT</p>
               <p className={`${mobileValueClass} text-right`}>
                 {request.subject}
@@ -312,7 +317,7 @@ export default function SendUpdateRequestView() {
         createPortal(
           <div className="fixed inset-0 z-[9999] flex items-end bg-black/55 md:block">
             <div className="absolute bottom-0 left-0 right-0 z-[10000] flex w-full max-w-full flex-col overflow-visible rounded-t-[22px] bg-white md:relative md:ml-auto md:h-full md:rounded-none md:rounded-tl-3xl md:max-w-[35%] md:min-w-[360px] lg:max-w-[33%]">
-              <div className="flex items-center justify-between border-b border-[#d7d7d7] px-6 py-5">
+              <div className="flex items-center justify-between border-b border-[var(--pale-gray)] px-6 py-5">
                 <h2 className="font-['Syne'] text-2xl font-semibold leading-[1.05] text-[var(--brand-black)]">
                   Create New Request
                 </h2>
@@ -336,7 +341,10 @@ export default function SendUpdateRequestView() {
                 className="flex flex-1 flex-col px-6 pb-8 pt-5"
               >
                 <label className="mb-2 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
-                  Booking ID <span className="text-[#d90000]">*</span>
+                  Booking ID{" "}
+                  <span className="text-[var(--required-field-asterisk)]">
+                    *
+                  </span>
                 </label>
                 <div className="relative hidden md:block">
                   <select
@@ -400,7 +408,10 @@ export default function SendUpdateRequestView() {
                 </div>
 
                 <label className="mb-2 mt-6 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
-                  Subject <span className="text-[#d90000]">*</span>
+                  Subject{" "}
+                  <span className="text-[var(--required-field-asterisk)]">
+                    *
+                  </span>
                 </label>
                 <input
                   type="text"
@@ -412,7 +423,10 @@ export default function SendUpdateRequestView() {
                 />
 
                 <label className="mb-2 mt-6 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
-                  Message <span className="text-[#d90000]">*</span>
+                  Message{" "}
+                  <span className="text-[var(--required-field-asterisk)]">
+                    *
+                  </span>
                 </label>
                 <textarea
                   value={message}

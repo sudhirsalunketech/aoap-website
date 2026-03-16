@@ -86,7 +86,7 @@ export default function AccountSidebar({
             )}
 
             {/* Your Details Info - Show under Your Details item */}
-            {item.label === "Your Details" && (
+            {/* {item.label === "Your Details" && (
               <div className={styles["reward-card"]}>
                 <div className={styles["reward-row"]}>
                   <p className={styles["reward-label"]}>Reward Level:</p>
@@ -105,7 +105,7 @@ export default function AccountSidebar({
                   <span className={styles["reward-value"]}>34,900</span>
                 </div>
               </div>
-            )}
+            )} */}
           </div>
         ))}
       </nav>
