@@ -1,483 +1,443 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Types
 import type { UpdateRequest } from "../../types/account";
 
 // Components
-import Table, { type TableColumn } from "../common/Table";
-import CTAButton from "../common/CTAButton";
 import Pagination from "@/components/common/pagination";
-
-// API
-import {
-  getBookingRequests,
-  createBookingRequest,
-  type BookingRequest,
-} from "@/lib/api/bookingRequests";
-
-// Utils
-import { getErrorMessage, formatDate, getGuestIdFromToken } from "@/lib/utils";
-
-// Styles
-import styles from "./styles/SendUpdateRequestView.module.scss";
-
-// Helper function to map API status to display status
-const mapStatus = (status: string): { label: string; className: string } => {
-  const upperStatus = status.toUpperCase();
-  switch (upperStatus) {
-    case "SUBMITTED":
-      return { label: "Submitted", className: "statusSubmitted" };
-    case "IN_PROGRESS":
-    case "INPROGRESS":
-      return { label: "In Progress", className: "statusInProgress" };
-    case "COMPLETED":
-      return { label: "Completed", className: "statusCompleted" };
-    case "CANCELLED":
-    case "REJECTED":
-      // Capitalize first letter, rest lowercase
-      const formatted =
-        status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
-      return { label: formatted, className: "statusRejected" };
-    default:
-      return { label: status, className: "statusSubmitted" };
-  }
-};
+import CTAButton from "../common/CTAButton";
+import CTAButtonV2 from "../common/CTAButtonV2";
 
 const getStatusClass = (status: string) => {
-  if (!status) return styles.statusSubmitted;
-  const normalizedStatus = status.toUpperCase();
+  if (!status) return "bg-[#dcf8e9] text-[#1c874f]";
+  const normalizedStatus = status.toUpperCase().replace(/\s+/g, "_");
 
-  if (normalizedStatus === "SUBMITTED") return styles.statusSubmitted;
-  if (normalizedStatus === "IN_PROGRESS") return styles.statusInProgress;
-  if (normalizedStatus === "COMPLETED") return styles.statusCompleted;
-  if (normalizedStatus === "REJECTED") return styles.statusRejected;
-  return styles.statusSubmitted;
+  if (normalizedStatus === "SUBMITTED") return "bg-[#dcf8e9] text-[#1c874f]";
+  if (normalizedStatus === "IN_PROGRESS") return "bg-[#fff1e3] text-[#d07d2e]";
+  if (normalizedStatus === "COMPLETED") return "bg-[#e8f4fb] text-[#2a87ad]";
+  if (normalizedStatus === "REJECTED") return "bg-[#fee2e2] text-[#991b1b]";
+  return "bg-[#dcf8e9] text-[#1c874f]";
 };
 
-const columns: TableColumn<UpdateRequest>[] = [
-  { key: "srNo", label: "SR. NO." },
-  { key: "bookingId", label: "BOOKING ID" },
-  { key: "bookingDate", label: "BOOKING DATE" },
-  { key: "requestedDate", label: "REQUESTED DATE" },
-  { key: "subject", label: "SUBJECT" },
-  { key: "message", label: "MESSAGE" },
+const DUMMY_REQUESTS: UpdateRequest[] = [
   {
-    key: "status",
-    label: "ACTIONS",
-    minWidth: "120px",
-    render: (status: unknown) => (
-      <div className={styles.statusBadgeContainer}>
-        <span
-          className={`${styles.statusBadge} ${getStatusClass(status as string)}`}
-        >
-          {status as string}
-        </span>
-      </div>
-    ),
+    srNo: 1,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "I would like to change the dates from Nov 7 to Nov 10.",
+    status: "Submitted",
+    statusColor: "",
+  },
+  {
+    srNo: 2,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+    status: "In Progress",
+    statusColor: "",
+  },
+  {
+    srNo: 3,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+    status: "Completed",
+    statusColor: "",
+  },
+  {
+    srNo: 1,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "I would like to change the dates from Nov 7 to Nov 10.",
+    status: "Submitted",
+    statusColor: "",
+  },
+  {
+    srNo: 2,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+    status: "In Progress",
+    statusColor: "",
+  },
+  {
+    srNo: 3,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+    status: "Completed",
+    statusColor: "",
+  },
+  {
+    srNo: 1,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "I would like to change the dates from Nov 7 to Nov 10.",
+    status: "Submitted",
+    statusColor: "",
+  },
+  {
+    srNo: 2,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+    status: "In Progress",
+    statusColor: "",
+  },
+  {
+    srNo: 3,
+    bookingId: "#2145638",
+    requestedDate: "04 Aug 2024",
+    subject: "Date change request",
+    message: "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+    status: "Completed",
+    statusColor: "",
   },
 ];
 
-type UpdateRequestWithId = UpdateRequest & {
-  id: string;
-  bookingDate?: string; // Store formatted booking dates
-};
-
 export default function SendUpdateRequestView() {
-  const [requests, setRequests] = useState<UpdateRequestWithId[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [perPage] = useState(10);
-  const [formData, setFormData] = useState({
-    bookingId: "",
-    subject: "",
-    message: "",
-  });
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const [isBookingIdDropdownOpen, setIsBookingIdDropdownOpen] = useState(false);
+  const [bookingId, setBookingId] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const perPage = 10;
+  const mobileLabelClass =
+    "font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.02em] text-[#6f6f6f]";
+  const mobileValueClass =
+    "font-['Poppins'] text-sm font-normal text-[#111111]";
 
-  // Fetch booking requests from API
-  const fetchBookingRequests = async () => {
-    try {
-      setIsLoading(true);
-      setError(null);
-
-      const guestId = getGuestIdFromToken();
-      if (!guestId) {
-        setError("Please log in to view booking requests.");
-        setIsLoading(false);
-        return;
-      }
-
-      // Fetch all booking requests with a large limit for client-side pagination
-      const response = await getBookingRequests(guestId, 1, 100);
-      console.log("Booking Requests API Response:", response);
-
-      // Axios interceptor unwraps response.data, so response is the data object directly
-      if (response && response.data) {
-        const mappedRequests: UpdateRequestWithId[] = response.data.map(
-          (request, index) => {
-            // Format booking dates if available
-            let bookingDate = "";
-            if (request.booking) {
-              const checkIn = formatDate(request.booking.checkInDate);
-              const checkOut = formatDate(request.booking.checkOutDate);
-              bookingDate = `${checkIn} - ${checkOut}`;
-            }
-
-            return {
-              id: request.bookingRequestId,
-              srNo: index + 1,
-              bookingId: request.bookingId,
-              bookingDate,
-              requestedDate: formatDate(
-                request.bookingRequestDate || request.createdAt
-              ),
-              subject: request.bookingRequestSubject,
-              message: request.bookingRequestMessage,
-              status: mapStatus(request.bookingRequestStatus).label,
-              statusColor: "",
-            };
-          }
-        );
-
-        console.log("Mapped Requests:", mappedRequests);
-        setRequests(mappedRequests);
-      }
-    } catch (err: unknown) {
-      setError(getErrorMessage(err, "Failed to load booking requests"));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchBookingRequests();
-  }, []);
-
-  // Close dropdown when clicking outside
-  const handleClickOutside = useCallback((event: MouseEvent) => {
-    const dropdown = document.getElementById("booking-dropdown");
-    const trigger = event.target as HTMLElement;
-    if (
-      dropdown &&
-      !dropdown.contains(trigger) &&
-      !trigger.closest("[data-dropdown-trigger]")
-    ) {
-      dropdown.classList.add("hidden");
-    }
-  }, []);
-
-  useEffect(() => {
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
-  }, [handleClickOutside]);
-
-  // Extract unique booking IDs with their dates from requests for the dropdown
-  const bookingOptions = useMemo(() => {
-    const bookingMap = new Map<string, string>();
-    requests.forEach((request) => {
-      if (request.bookingId && !bookingMap.has(request.bookingId)) {
-        bookingMap.set(request.bookingId, request.bookingDate || "");
-      }
-    });
-    return Array.from(bookingMap.entries()).map(([id, date]) => ({
-      id,
-      date,
-    }));
-  }, [requests]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    try {
-      setIsSubmitting(true);
-      setError(null);
-
-      const payload = {
-        bookingId: formData.bookingId,
-        bookingRequestSubject: formData.subject,
-        bookingRequestMessage: formData.message,
-      };
-
-      const response = await createBookingRequest(payload);
-
-      console.log("Create Booking Request Response:", response);
-
-      if (response.statusCode === 200 || response.statusCode === 201) {
-        // Success - refresh the list and close modal
-        setSuccessMessage(
-          response.message || "Booking request created successfully"
-        );
-        await fetchBookingRequests();
-        setIsModalOpen(false);
-        setFormData({
-          bookingId: "",
-          subject: "",
-          message: "",
-        });
-        // Clear success message after 3 seconds
-        setTimeout(() => setSuccessMessage(null), 3000);
-      } else {
-        setError(response.message || "Failed to create booking request");
-      }
-    } catch (err: unknown) {
-      setError(getErrorMessage(err, "Failed to create booking request"));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  // Client-side pagination
   const paginatedRequests = useMemo(() => {
     const startIndex = (currentPage - 1) * perPage;
     const endIndex = startIndex + perPage;
-    return requests.slice(startIndex, endIndex).map((request, index) => ({
+    return DUMMY_REQUESTS.slice(startIndex, endIndex).map((request, index) => ({
       ...request,
       srNo: startIndex + index + 1,
     }));
-  }, [requests, currentPage, perPage]);
+  }, [currentPage, perPage]);
 
-  if (isLoading && requests.length === 0) {
-    return (
-      <div className={styles.container}>
-        <p>Loading booking requests...</p>
-      </div>
-    );
-  }
+  const bookingIdOptions = useMemo(
+    () =>
+      Array.from(new Set(DUMMY_REQUESTS.map((request) => request.bookingId))),
+    []
+  );
+
+  const handleRequestSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!bookingId) return;
+    setIsModalOpen(false);
+    setIsBookingIdDropdownOpen(false);
+    setBookingId("");
+    setSubject("");
+    setMessage("");
+  };
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   return (
-    <>
-      <div className={styles.container}>
-        {successMessage && (
-          <div className={styles.successMessage}>✓ {successMessage}</div>
-        )}
-
-        {error && <div className={styles.errorMessage}>Error: {error}</div>}
-
-        {/* Header with Create Button */}
-        <div className={styles.header}>
-          <h3 className={styles.headerTitle}>Request Status</h3>
-          <CTAButton
-            text="Create New Request"
-            bgColor={styles.brandOrange}
-            textColor={styles.white}
-            iconBackgroundColor={styles.white}
-            isMobile={false}
-            onClick={() => setIsModalOpen(true)}
-            icon={
-              <svg
-                className={styles.brandOrangeStroke}
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            }
-            className={`${styles.ctaButton} ${
-              isLoading || isSubmitting ? styles.ctaButtonDisabled : ""
-            }`}
-          />
-        </div>
-
-        {/* Table */}
-        <Table columns={columns} data={paginatedRequests} />
-
-        {/* Pagination */}
-        <Pagination
-          page={currentPage}
-          setPage={setCurrentPage}
-          total={requests.length}
-          perPage={perPage}
+    <div className="flex flex-col gap-4">
+      <div className="hidden items-center justify-between md:flex">
+        <h3 className="font-['Syne'] text-lg font-semibold text-[var(--brand-black)]">
+          Request Status
+        </h3>
+        <CTAButton
+          text="Create New Request"
+          bgColor="#F5A039"
+          textColor="#FFFFFF"
+          iconBackgroundColor="#FFFFFF"
+          isMobile={false}
+          onClick={() => setIsModalOpen(true)}
+          icon={
+            <span className="material-symbols-outlined text-xs leading-none text-[var(--brand-orange)]">
+              add
+            </span>
+          }
+          className="rounded-full px-4 text-xs font-semibold"
         />
       </div>
 
-      {/* Modal Overlay */}
-      {isModalOpen && (
-        <div
-          className={`fixed inset-0 bg-black/50 flex justify-end animate-[fadeIn_0.3s_ease-out] ${styles.modalOverlay}`}
-          onClick={() => setIsModalOpen(false)}
-        >
-          {/* Modal Content */}
-          <div
-            className="w-[30%] h-full bg-white flex flex-col shadow-xl animate-[slideInRight_0.3s_ease-out] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
+      <div className="flex flex-col gap-3 md:hidden">
+        <h3 className="font-['Syne'] text-lg font-semibold leading-[1.1] text-[var(--brand-black)]">
+          Request Status
+        </h3>
+        <CTAButton
+          text="Create New Request"
+          bgColor="#F5A039"
+          textColor="#FFFFFF"
+          iconBackgroundColor="#FFFFFF"
+          isMobile={false}
+          onClick={() => setIsModalOpen(true)}
+          icon={
+            <span className="material-symbols-outlined text-xs leading-none text-[var(--brand-orange)]">
+              add
+            </span>
+          }
+          className="w-fit py-6 rounded-full px-5 text-base font-semibold"
+        />
+      </div>
+
+      <div className="space-y-3 md:hidden">
+        {paginatedRequests.map((request) => (
+          <article
+            key={`${request.bookingId}-${request.srNo}`}
+            className="rounded-[22px] border border-[#dedede] bg-white px-4 py-3"
           >
-            {/* Header */}
-            <div className="flex justify-between items-center px-4 py-3 border-b border-gray-200">
-              <h2 className="text-lg font-bold text-gray-900">
-                Create New Request
-              </h2>
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-              >
-                <svg
-                  className="w-5 h-5 text-gray-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
+            <div className="flex items-center justify-between border-b border-[#ececec] pb-2">
+              <p className={mobileLabelClass}>SR. NO.</p>
+              <p className={`${mobileValueClass} text-right`}>{request.srNo}</p>
             </div>
 
-            {/* Form */}
-            <form
-              onSubmit={handleSubmit}
-              className="flex-1 flex flex-col p-4 space-y-4"
-            >
-              {/* Booking ID Dropdown */}
+            <div className="mt-2 flex items-start justify-between gap-3 border-b border-[#ececec] pb-2">
               <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Booking ID <span className="text-red-500">*</span>
-                </label>
-                <div className="relative">
-                  <div
-                    data-dropdown-trigger
-                    onClick={() => {
-                      const dropdown =
-                        document.getElementById("booking-dropdown");
-                      if (dropdown) {
-                        dropdown.classList.toggle("hidden");
-                      }
-                    }}
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent bg-white cursor-pointer flex justify-between items-center"
-                  >
-                    <span
-                      className={
-                        formData.bookingId ? "text-gray-900" : "text-gray-400"
-                      }
-                    >
-                      {formData.bookingId
-                        ? `#${formData.bookingId}${bookingOptions.find((b) => b.id === formData.bookingId)?.date ? ` (${bookingOptions.find((b) => b.id === formData.bookingId)?.date})` : ""}`
-                        : "Select Booking ID"}
-                    </span>
-                    <svg
-                      className="w-5 h-5 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </div>
+                <p className={mobileLabelClass}>ACTIONS</p>
+              </div>
+              <span
+                className={`inline-flex min-w-[102px] items-center justify-center rounded-full px-3 py-1 text-[13px] font-semibold ${getStatusClass(request.status)}`}
+              >
+                {request.status}
+              </span>
+            </div>
 
-                  {/* Dropdown Options */}
-                  <div
-                    id="booking-dropdown"
-                    className="hidden absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-48 overflow-y-auto"
+            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[#ececec] pb-2">
+              <p className={mobileLabelClass}>BOOKING ID</p>
+              <p className={`${mobileValueClass} text-right`}>
+                {request.bookingId}
+              </p>
+            </div>
+
+            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[#ececec] pb-2">
+              <p className={mobileLabelClass}>REQUESTED DATE</p>
+              <p className={`${mobileValueClass} text-right`}>
+                {request.requestedDate}
+              </p>
+            </div>
+
+            <div className="mt-2 flex items-center justify-between gap-3 border-b border-[#ececec] pb-2">
+              <p className={mobileLabelClass}>SUBJECT</p>
+              <p className={`${mobileValueClass} text-right`}>
+                {request.subject}
+              </p>
+            </div>
+
+            <div className="mt-2">
+              <p className={mobileLabelClass}>MESSAGE</p>
+              <p className={mobileValueClass}>{request.message}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-md bg-white md:block">
+        <table className="w-full table-fixed border-collapse">
+          <thead className="bg-[var(--light-orange-100)]">
+            <tr>
+              <th className="w-[8%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                SR. NO.
+              </th>
+              <th className="whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                BOOKING ID
+              </th>
+              <th className="w-[14%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                REQUESTED DATE
+              </th>
+              <th className="w-[20%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                SUBJECT
+              </th>
+              <th className="w-[31%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                MESSAGE
+              </th>
+              <th className="w-[15%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                STATUS
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {paginatedRequests.map((request) => (
+              <tr
+                key={`${request.bookingId}-${request.srNo}`}
+                className="border-b border-[var(--pale-gray)]"
+              >
+                <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                  {request.srNo}
+                </td>
+                <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                  {request.bookingId}
+                </td>
+                <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                  {request.requestedDate}
+                </td>
+                <td className="whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-sm font-normal text-black">
+                  {request.subject}
+                </td>
+                <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-sm font-normal text-black">
+                  {request.message}
+                </td>
+                <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                  <span
+                    className={`inline-flex min-w-[90px] items-center justify-center rounded-full px-2 py-1 text-sm font-semibold ${getStatusClass(request.status)}`}
                   >
-                    {bookingOptions.map((booking) => (
-                      <div
-                        key={booking.id}
-                        onClick={() => {
-                          setFormData({ ...formData, bookingId: booking.id });
-                          document
-                            .getElementById("booking-dropdown")
-                            ?.classList.add("hidden");
-                        }}
-                        className="px-3 py-1.5 hover:bg-gray-100 cursor-pointer"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">#{booking.id}</span>
-                          {booking.date && (
-                            <span className="text-xs text-gray-500">
-                              ({booking.date})
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                    {request.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <Pagination
+        page={currentPage}
+        setPage={setCurrentPage}
+        total={DUMMY_REQUESTS.length}
+        perPage={perPage}
+      />
+
+      {isMounted &&
+        isModalOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-[9999] flex items-end bg-black/55 md:block">
+            <div className="absolute bottom-0 left-0 right-0 z-[10000] flex w-full max-w-full flex-col overflow-visible rounded-t-[22px] bg-white md:relative md:ml-auto md:h-full md:rounded-none md:rounded-tl-3xl md:max-w-[35%] md:min-w-[360px] lg:max-w-[33%]">
+              <div className="flex items-center justify-between border-b border-[#d7d7d7] px-6 py-5">
+                <h2 className="font-['Syne'] text-2xl font-semibold leading-[1.05] text-[var(--brand-black)]">
+                  Create New Request
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsModalOpen(false);
+                    setIsBookingIdDropdownOpen(false);
+                  }}
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--off-white)] md:rounded-none md:bg-transparent"
+                  aria-label="Close request modal"
+                >
+                  <span className="material-symbols-outlined text-2xl leading-none">
+                    close
+                  </span>
+                </button>
               </div>
 
-              {/* Subject Input */}
-              <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Subject <span className="text-red-500">*</span>
+              <form
+                onSubmit={handleRequestSubmit}
+                className="flex flex-1 flex-col px-6 pb-8 pt-5"
+              >
+                <label className="mb-2 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
+                  Booking ID <span className="text-[#d90000]">*</span>
+                </label>
+                <div className="relative hidden md:block">
+                  <select
+                    value={bookingId}
+                    onChange={(event) => {
+                      setBookingId(event.target.value);
+                      setIsBookingIdDropdownOpen(false);
+                    }}
+                    className="h-[45px] w-full appearance-none rounded-[10px] border border-border-light-blue bg-white px-4 pr-10 font-['Poppins'] text-base text-[var(--brand-black)] outline-none transition-colors focus:border-[var(--brand-black)]"
+                  >
+                    <option value="" disabled>
+                      Select Booking ID
+                    </option>
+                    {bookingIdOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-2xl">
+                    arrow_drop_down
+                  </span>
+                </div>
+
+                <div className="relative md:hidden">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setIsBookingIdDropdownOpen((previous) => !previous)
+                    }
+                    className="flex h-[45px] w-full items-center justify-between rounded-[10px] border border-border-light-blue bg-white px-4 text-left font-['Poppins'] text-sm text-[var(--brand-black)]"
+                    aria-haspopup="listbox"
+                    aria-expanded={isBookingIdDropdownOpen}
+                  >
+                    <span>{bookingId || "Select Booking ID"}</span>
+                    <span className="material-symbols-outlined text-2xl text-[var(--brand-black)]">
+                      arrow_drop_down
+                    </span>
+                  </button>
+
+                  {isBookingIdDropdownOpen && (
+                    <div
+                      className="absolute left-0 top-[calc(100%+6px)] z-[10020] w-full rounded-[10px] border border-[var(--border-light-blue)] bg-white shadow-md"
+                      role="listbox"
+                    >
+                      {bookingIdOptions.map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => {
+                            setBookingId(option);
+                            setIsBookingIdDropdownOpen(false);
+                          }}
+                          className="flex h-[45px] w-full items-center px-4 text-left font-['Poppins'] text-sm text-[var(--brand-black)] first:rounded-t-[10px] last:rounded-b-[10px] hover:bg-[var(--light-orange-100)]"
+                        >
+                          {option}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <label className="mb-2 mt-6 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
+                  Subject <span className="text-[#d90000]">*</span>
                 </label>
                 <input
                   type="text"
-                  value={formData.subject}
-                  onChange={(e) =>
-                    setFormData({ ...formData, subject: e.target.value })
-                  }
-                  required
+                  value={subject}
+                  onChange={(event) => setSubject(event.target.value)}
                   placeholder="Enter the Subject for your Request"
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent"
+                  className="h-[45px] w-full rounded-[10px] border border-[var(--border-light-blue)] bg-white px-4 font-['Poppins'] text-sm text-[var(--brand-black)] outline-none transition-colors focus:border-[var(--brand-black)]"
+                  required
                 />
-              </div>
 
-              {/* Message Textarea */}
-              <div className="flex-1 flex flex-col">
-                <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Message <span className="text-red-500">*</span>
+                <label className="mb-2 mt-6 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
+                  Message <span className="text-[#d90000]">*</span>
                 </label>
                 <textarea
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  required
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
                   placeholder="Enter the Message for your Request"
-                  rows={6}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent resize-none"
+                  className="min-h-[106px] w-full resize-none rounded-[10px] border border-[var(--border-light-blue)] bg-white px-4 py-3 font-['Poppins'] text-sm text-[var(--brand-black)] outline-none transition-colors focus:border-[var(--brand-black)]"
+                  required
                 />
-              </div>
 
-              {/* Submit Button */}
-              <div className="flex justify-center pt-4">
-                <CTAButton
-                  text="Submit Request"
-                  bgColor={styles.brandOrange}
-                  textColor={styles.white}
-                  iconBackgroundColor={styles.white}
-                  isMobile={false}
-                  onClick={() => setIsModalOpen(true)}
-                  icon={
-                    <svg
-                      className={styles.brandOrangeStroke}
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M12 4v16m8-8H4" />
-                    </svg>
-                  }
-                  className={`${styles.ctaButton} ${
-                    isLoading || isSubmitting ? styles.ctaButtonDisabled : ""
-                  }`}
-                />
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-    </>
+                <div className="mt-8 flex justify-center">
+                  <CTAButtonV2
+                    text="Submit Request"
+                    type="submit"
+                    variant="orange"
+                    iconSrc="/images/svg/arrow-forward.svg"
+                    className="h-[35px] pl-6 pr-1 text-xl font-semibold"
+                    textClassName="text-base font-semibold"
+                    iconWrapperClassName="h-8 w-8"
+                  />
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
+    </div>
   );
 }
