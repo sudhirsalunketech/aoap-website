@@ -20,7 +20,7 @@ import { Link } from "@/i18n/navigation";
 const Page = () => {
   const MEDIA_ITEMS_DATA: Media[] = [
     {
-      src: "/images/amenities/resort-pool.png",
+      src: "/images/amenities/resort-pool.webp",
       type: "image",
       alt: "Resort Pool",
     },

@@ -46,7 +46,8 @@ export type UpdateGuestProfilePayload = {
   lastName: string;
   gender: "MALE" | "FEMALE" | "OTHER";
   dob: string; // ISO date format YYYY-MM-DD
-  profilePicUrl: string; // Consistent with GuestProfile
+  // mobile: string;
+  profilePic: string;
   addressLine1: string;
   addressLine2: string;
   city: string;
@@ -62,6 +63,23 @@ export type UpdateGuestProfileResponse = {
   data?: GuestData;
 };
 
+export type ChangeGuestPasswordPayload = {
+  currentPassword: string;
+  newPassword: string;
+};
+
+export type ChangeGuestPasswordResponse = {
+  success?: boolean;
+  message?: string;
+  statusCode?: number;
+};
+
+export type DeleteGuestAccountResponse = {
+  success?: boolean;
+  message?: string;
+  statusCode?: number;
+};
+
 /**
  * Fetch guest by ID from the API
  * @param id - The guest ID
@@ -74,6 +92,17 @@ export const getGuestById = async (
   const response = await axiosAPI.get<GetGuestByIdResponse>(
     `/master/guests/${id}`
   );
+
+  // Axios interceptor unwraps response.data, so response is already GetGuestByIdResponse
+  return response as unknown as GetGuestByIdResponse;
+};
+
+/**
+ * Fetch authenticated guest profile data.
+ * Uses JWT token from localStorage (handled by axios interceptor).
+ */
+export const getGuestProfile = async (): Promise<GetGuestByIdResponse> => {
+  const response = await axiosAPI.get<GetGuestByIdResponse>("/guest/profile");
 
   // Axios interceptor unwraps response.data, so response is already GetGuestByIdResponse
   return response as unknown as GetGuestByIdResponse;
@@ -97,13 +126,53 @@ export const updateGuestProfile = async (
   return response as unknown as UpdateGuestProfileResponse;
 };
 
+/**
+ * Change authenticated guest password
+ * Uses JWT token from localStorage (handled by axios interceptor)
+ * @param payload - The current and new password values
+ * @returns Promise resolving to the change password response
+ */
+export const changeGuestPassword = async (
+  payload: ChangeGuestPasswordPayload
+): Promise<ChangeGuestPasswordResponse> => {
+  // Send both key shapes to support backend contract differences.
+  const requestPayload = {
+    currentPassword: payload.currentPassword,
+    oldPassword: payload.currentPassword,
+    newPassword: payload.newPassword,
+  };
+  const response = await axiosAPI.post<ChangeGuestPasswordResponse>(
+    "/guest/change-password",
+    requestPayload
+  );
+
+  // Axios interceptor unwraps response.data, so response is already ChangeGuestPasswordResponse
+  return response as unknown as ChangeGuestPasswordResponse;
+};
+
+/**
+ * Soft delete authenticated guest account.
+ * Sets account as inactive on the server.
+ */
+export const deleteGuestAccount =
+  async (): Promise<DeleteGuestAccountResponse> => {
+    const response =
+      await axiosAPI.delete<DeleteGuestAccountResponse>("/guest/account");
+
+    // Axios interceptor unwraps response.data, so response is already DeleteGuestAccountResponse
+    return response as unknown as DeleteGuestAccountResponse;
+  };
+
 // Sign Up Types
 export type SignUpPayload = {
   firstName: string;
   lastName: string;
   email: string;
+  dob: string;
   mobile: string;
   password: string;
+  isPromotionsOptIn: boolean;
+  isWhatsappOptIn: boolean;
 };
 
 export type SignUpResponse = {
@@ -141,6 +210,25 @@ export type SignInResponse = {
   redirectUrl: string;
 };
 
+export type MobileLoginPayload = {
+  mobile: string;
+};
+
+export type MobileLoginResponse = {
+  redirectUrl?: string;
+  token?: string;
+  message?: string;
+  data?: {
+    redirectUrl?: string;
+    token?: string;
+  };
+};
+
+export type VerifyMobileLoginOtpPayload = {
+  mobile: string;
+  otp: string;
+};
+
 /**
  * Sign in a guest with email and password
  * @param payload - The signin data (email, password)
@@ -158,15 +246,44 @@ export const signInGuest = async (
   return response as unknown as SignInResponse;
 };
 
-// OTP Verification Types
-export type VerifyOtpPayload = {
-  mobile: string;
-  email: string;
+/**
+ * Start mobile login and trigger OTP delivery.
+ */
+export const loginGuestWithMobile = async (
+  payload: MobileLoginPayload
+): Promise<MobileLoginResponse> => {
+  const response = await axiosAPI.post<MobileLoginResponse>(
+    "/guest/login-mobile",
+    payload
+  );
+
+  return response as unknown as MobileLoginResponse;
 };
 
-export type VerifyOtpBatchPayload = {
-  emailOtp?: string;
-  mobileOtp?: string;
+/**
+ * Verify mobile OTP for login flow.
+ */
+export const verifyMobileLoginOtp = async (
+  payload: VerifyMobileLoginOtpPayload,
+  authToken?: string
+): Promise<MobileLoginResponse> => {
+  const response = await axiosAPI.post<MobileLoginResponse>(
+    "/guest/login-mobile/verify",
+    payload,
+    {
+      ...(authToken
+        ? { headers: { Authorization: `Bearer ${authToken}` } }
+        : {}),
+    }
+  );
+
+  return response as unknown as MobileLoginResponse;
+};
+
+// OTP Verification Types
+export type VerifyOtpPayload = {
+  type: "EMAIL" | "MOBILE";
+  otp: string;
 };
 
 export type ResendOtpPayload = {
@@ -174,24 +291,15 @@ export type ResendOtpPayload = {
 };
 
 /**
- * Verify OTP for both mobile and email
- * @param payload - The OTP codes for mobile and email
+ * Verify OTP for a single channel (EMAIL or MOBILE)
+ * @param payload - The OTP payload for the selected channel
  * @returns Promise resolving to the verify response
  */
-export const verifyOtp = async (payload: VerifyOtpPayload) => {
-  const response = await axiosAPI.post("/guest/verify/otp", payload);
-  return response;
-};
-
-/**
- * Batch verify OTP for both mobile and email in a single call.
- * Requires an auth token (from register or login response).
- */
-export const verifyOtpBatch = async (
-  payload: VerifyOtpBatchPayload,
+export const verifyOtp = async (
+  payload: VerifyOtpPayload,
   authToken?: string
 ) => {
-  const response = await axiosAPI.post("/guest/verify/otp/batch", payload, {
+  const response = await axiosAPI.post("/guest/verify/otp", payload, {
     ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
   });
   return response;

@@ -1,6 +1,7 @@
+import { isValid, parseISO, startOfToday, subYears } from "date-fns";
 import { z } from "zod";
 
-const NAME_REGEX = /^[A-Za-z]+$/;
+const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
 const PHONE_DIGITS_REGEX = /^\d+$/;
 const PASSWORD_UPPERCASE_REGEX = /[A-Z]/;
 const PASSWORD_LOWERCASE_REGEX = /[a-z]/;
@@ -11,7 +12,14 @@ export const normalizeEmail = (value: string) => value.trim().toLowerCase();
 export const normalizePhoneDigits = (value: string) =>
   value.replace(/\D/g, "").slice(0, 10);
 export const normalizeLettersOnly = (value: string) =>
-  value.replace(/[^A-Za-z]/g, "");
+  value
+    .replace(/[^A-Za-z\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trimStart();
+export const normalizeNameWithInitialCaps = (value: string) =>
+  normalizeLettersOnly(value)
+    .toLowerCase()
+    .replace(/\b[a-z]/g, (char) => char.toUpperCase());
 
 const nameFieldSchema = (label: "First" | "Last") =>
   z
@@ -19,7 +27,7 @@ const nameFieldSchema = (label: "First" | "Last") =>
     .trim()
     .min(1, `${label} name is required`)
     .max(50, `${label} name must be at most 50 characters`)
-    .regex(NAME_REGEX, `${label} name can only contain letters`);
+    .regex(NAME_REGEX, `${label} name can only contain letters and spaces`);
 
 const emailFieldSchema = z
   .string()
@@ -36,6 +44,19 @@ const phoneFieldSchema = z
   .regex(PHONE_DIGITS_REGEX, "Phone number must contain only digits")
   .min(10, "Phone number must be 10 digits")
   .max(10, "Phone number must be 10 digits");
+
+const dobFieldSchema = z
+  .string()
+  .min(1, "Date of birth is required")
+  .refine((value) => isValid(parseISO(value)), {
+    message: "Please select a valid date of birth",
+  })
+  .refine((value) => parseISO(value) <= startOfToday(), {
+    message: "Date of birth cannot be in the future",
+  })
+  .refine((value) => parseISO(value) <= subYears(startOfToday(), 18), {
+    message: "You must be at least 18 years old",
+  });
 
 const passwordFieldSchema = z
   .string()
@@ -58,6 +79,7 @@ export const signUpSchema = z
     lastName: nameFieldSchema("Last"),
     phoneNumber: phoneFieldSchema,
     email: emailFieldSchema,
+    dob: dobFieldSchema,
     password: passwordFieldSchema,
     confirmPassword: z
       .string()

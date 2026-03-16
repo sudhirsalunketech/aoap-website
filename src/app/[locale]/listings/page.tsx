@@ -6,7 +6,6 @@ import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
-import MainNavBar from "@/components/ui/MainNavBar";
 import { useRouter } from "@/i18n/navigation";
 // import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import BookingSummary from "@/components/common/BookingSummary";
@@ -309,7 +308,7 @@ function ListingsPageContent() {
     },
     {
       title: "24 hours Support",
-      image: "/images/24-hrs-support.png",
+      image: "/images/24-hrs-support.webp",
       details: {
         title: "All-You-Can-Eat Dining",
         description:

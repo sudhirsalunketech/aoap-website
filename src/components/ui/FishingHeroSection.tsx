@@ -6,7 +6,7 @@ import CTAButtonV2 from "../common/CTAButtonV2";
 
 const FISHING_CARDS = [
   {
-    image: "/images/offers/spoonbill-fish.jpeg",
+    image: "/images/offers/spoonbill-fish.webp",
     imageAlt: "Spoonbill fish caught on Grand Lake",
     label: "The Legend",
     title: "The Spoonbill",
@@ -14,7 +14,7 @@ const FISHING_CARDS = [
       "The Spoonbill is a giant fish that has been around since the time of the dinosaurs! They can grow up to 100 pounds and have a very cool \u201Cpaddle\u201D snout. They are massive, they are strong, and they are one of the most unique creatures in the water.",
   },
   {
-    image: "/images/activities/pond-fishing.png",
+    image: "/images/activities/pond-fishing.webp",
     imageAlt: "Grand Lake Oklahoma scenic waterfront",
     label: "The Location",
     title: "Grand Lake, Oklahoma",
@@ -101,7 +101,7 @@ function GreenOverlayCard({
   return (
     <>
       <Image
-        src="/images/offers/top-vector-border.png"
+        src="/images/offers/top-vector-border.webp"
         alt=""
         width={310}
         height={28}
@@ -130,7 +130,7 @@ function GreenOverlayCard({
       </div>
 
       <Image
-        src="/images/offers/bottom-vector-border.png"
+        src="/images/offers/bottom-vector-border.webp"
         alt=""
         width={310}
         height={28}
@@ -156,7 +156,7 @@ export default function FishingHeroSection() {
       <style>{SCOPED_STYLES}</style>
 
       <Image
-        src="/images/offers/fishing-bg.png"
+        src="/images/offers/fishing-bg.webp"
         alt="Scenic lake background"
         fill
         priority
@@ -169,7 +169,7 @@ export default function FishingHeroSection() {
         aria-hidden="true"
       >
         <Image
-          src="/images/contactus-page-images/cloudbg.png"
+          src="/images/contactus-page-images/cloudbg.webp"
           alt=""
           width={1600}
           height={200}

@@ -9,27 +9,27 @@ const luxuryOneBedroomData: StayDetailData = {
     "Experience the thrill of the track without sacrificing luxury. Our modern-rustic one-bedroom units offer easy access to every adventure while providing a peaceful, private sanctuary to recharge after a day of play.",
   mediaItems: [
     {
-      src: "/images/cabin-images/cabin-image-7.png",
+      src: "/images/cabin-images/cabin-image-7.webp",
       type: "image",
       alt: "Blue Duplex D Cabins Entrance",
     },
     {
-      src: "/images/cabin-images/cabin-image-5.png",
+      src: "/images/cabin-images/cabin-image-5.webp",
       type: "image",
       alt: "Blue Duplex D Cabins Entrance",
     },
     {
-      src: "/images/discover-ways-to-stay.jpg",
+      src: "/images/discover-ways-to-stay.webp",
       type: "image",
       alt: "Blue Duplex D Cabins Entrance",
     },
     {
-      src: "/images/cabin-images/cabin-image-1.png",
+      src: "/images/cabin-images/cabin-image-1.webp",
       type: "image",
       alt: "Blue Duplex D Cabins Entrance",
     },
     {
-      src: "/images/cabin-images/cabin-image-2.png",
+      src: "/images/cabin-images/cabin-image-2.webp",
       type: "image",
       alt: "Blue Duplex D Cabins Entrance",
     },
@@ -200,7 +200,7 @@ const luxuryOneBedroomData: StayDetailData = {
       ),
     },
   ],
-  mapImage: "/images/map_image_new.png",
+  mapImage: "/images/map_image_new.webp",
   mapAlt: "Map",
   highlights: [
     {

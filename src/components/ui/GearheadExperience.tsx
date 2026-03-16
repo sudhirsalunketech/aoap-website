@@ -1,12 +1,12 @@
 "use client";
-import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
-import Image from "next/image";
-import React, { useState, useEffect, useRef } from "react";
-import styles from "./styles/GearheadExperience.module.scss";
-import { useRouter } from "next/navigation";
-import { useMobile } from "@/hooks/useMobile";
-import CTAButtonV2 from "../common/CTAButtonV2";
 import { COLORS } from "@/constants/colors";
+import { useMobile } from "@/hooks/useMobile";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
+import CTAButtonV2 from "../common/CTAButtonV2";
+import styles from "./styles/GearheadExperience.module.scss";
 
 type Feature = {
   title: string;
@@ -22,14 +22,14 @@ const FEATURES: Feature[] = [
     title: "Premium Custom Cabins",
     desc: "Relax in private cabins for 2 to 6 guests. These rustic-modern home bases keep you steps from the action.",
     active: true,
-    imageUrl: "/images/stays/track-cabin-2.JPG",
+    imageUrl: "/images/stays/track-cabin-2.webp",
     imageUrls: [
-      "/images/stays/track-cabin-2.JPG",
-      "/images/gearhead-section-images/cabin-gearhead.png",
-      "/images/stays/details-image-3.jpg",
-      "/images/stays/duplex-one-bedroom.png",
-      "/images/stays/duplex-one-bedroom-1.jpg",
-      "/images/stays/lake-cabin-image.png",
+      "/images/stays/track-cabin-2.webp",
+      "/images/gearhead-section-images/cabin-gearhead.webp",
+      "/images/stays/details-image-3.webp",
+      "/images/stays/duplex-one-bedroom.webp",
+      "/images/stays/duplex-one-bedroom-1.webp",
+      "/images/stays/lake-cabin-image.webp",
     ],
     icon: (
       <Image
@@ -47,13 +47,11 @@ const FEATURES: Feature[] = [
 
     imageUrls: [
       "/images/webp-images/food-webp/nuggets.png",
-
-      "/images/adventure-food-images/sit-down-dinner-1.jpg",
-      "/images/adventure-food-images/sit-down-dinner-2.jpg",
-      "/images/adventure-food-images/continental-2.png",
-
-      "/images/adventure-food-images/to-go-dinner-2.png",
-      "/images/adventure-food-images/to-go-lunch-3.png",
+      "/images/adventure-food-images/sit-down-dinner-1.webp",
+      "/images/adventure-food-images/sit-down-dinner-2.webp",
+      "/images/adventure-food-images/continental-2.webp",
+      "/images/adventure-food-images/to-go-dinner-2.webp",
+      "/images/adventure-food-images/to-go-lunch-3.webp",
     ],
     icon: (
       <Image
@@ -67,17 +65,17 @@ const FEATURES: Feature[] = [
   {
     title: "Pro-Level Racing Clinics",
     desc: "Master our professional tracks with a Polaris RZR SxS. Your stay includes daily, expert-led 4-hour high-octane sessions.",
-    imageUrl: "/images/gearhead-section-images/water-atv-gearhead.png",
+    imageUrl: "/images/gearhead-section-images/water-atv-gearhead.webp",
     imageUrls: [
-      "/images/gearhead-section-images/water-atv-gearhead.png",
-      "/images/gearhead-section-images/racing-clinic-3.jpg",
-      "/images/gearhead-section-images/racing-clinic-1.png",
-      "/images/gearhead-section-images/racing-clinic-2.jpg",
-      "/images/gearhead-section-images/racing-clinic-4.jpg",
+      "/images/gearhead-section-images/water-atv-gearhead.webp",
+      "/images/gearhead-section-images/racing-clinic-3.webp",
+      "/images/gearhead-section-images/racing-clinic-1.webp",
+      "/images/gearhead-section-images/racing-clinic-2.webp",
+      "/images/gearhead-section-images/racing-clinic-4.webp",
     ],
     icon: (
       <Image
-        src="/images/gearhead-section-images/mountain-bike.png"
+        src="/images/svg/quad-racing-icon.svg"
         alt="Racing"
         width={24}
         height={24}
@@ -87,21 +85,16 @@ const FEATURES: Feature[] = [
   {
     title: "Off-Road Expeditions",
     desc: "Experience guided trail and adrenaline-packed night rides through scenic creeks. We provide all gear and guides for your adventure.",
-    imageUrl: "/images/gearhead-section-images/trails-7.JPG",
+    imageUrl: "/images/webp-images/offroad-webp/gearhead-straight-road.webp",
+
     imageUrls: [
-      "/images/gearhead-section-images/trails-7.JPG",
-      "images/webp-images/offroad-web-p/gearhead-straight-road.webp",
-
-      "images/webp-images/offroad-web-p/offroad-hill.webp",
-
-      "/images/gearhead-section-images/trails-3.jpg",
-      "/images/gearhead-section-images/trails-4.jpg",
-      "/images/gearhead-section-images/trails-5.jpg",
-      "/images/gearhead-section-images/trails-1.JPG",
+      "/images/gearhead-section-images/trails-4.webp",
+      "/images/gearhead-section-images/trails-5.webp",
+      "/images/gearhead-section-images/trails-1.webp",
     ],
     icon: (
       <Image
-        src="/images/svg/beach-cabana-1.svg"
+        src="/images/svg/mountain-bike.svg"
         alt="Off-Road"
         width={24}
         height={24}
@@ -111,10 +104,10 @@ const FEATURES: Feature[] = [
   {
     title: "The Adventure Hub",
     desc: "Fuel your competitive side with high-speed Go-Karts, a custom RC track, and an Arcade. Test your skill with Archery and Axe Throwing.",
-    imageUrl: "/images/map/go-karts.jpg",
+    imageUrl: "/images/map/go-karts.webp",
     imageUrls: [
-      "/images/map/go-karts.jpg",
-      "/images/gearhead-section-images/accordion-4.png",
+      "/images/map/go-karts.webp",
+      "/images/gearhead-section-images/accordion-4.webp",
     ],
     icon: (
       <Image
@@ -128,17 +121,15 @@ const FEATURES: Feature[] = [
   {
     title: "Pool & Lazy River",
     desc: "Recharge at our seasonal pool complex featuring a scenic lazy river. It is the perfect spot to cool off between adventures.",
-    imageUrl: "/images/map/pool-1.jpg",
+    imageUrl: "/images/map/pool-1.webp",
     imageUrls: [
-      "/images/map/pool-1.jpg",
-      "/images/map/pool-1.jpg",
-      "/images/map/pool-2.JPG",
-      "/images/map/pool-3.jpg",
-      "/images/map/pool-4.JPG",
-      "/images/map/pool-5.jpg",
-      "/images/map/pool-6.JPG",
-      "/images/map/pool-7.jpg",
-      "/images/map/pool-8.JPG",
+      "/images/map/pool-2.webp",
+      "/images/map/pool-3.webp",
+      "/images/map/pool-4.webp",
+      "/images/map/pool-5.webp",
+      "/images/map/pool-6.webp",
+      "/images/map/pool-7.webp",
+      "/images/map/pool-8.webp",
     ],
     icon: (
       <Image
@@ -152,19 +143,18 @@ const FEATURES: Feature[] = [
   {
     title: "Family-Focused Amenities",
     desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
-    imageUrl: "/images/gearhead-section-images/toddle-1.jpg",
+    imageUrl: "/images/gearhead-section-images/toddle-1.webp",
     imageUrls: [
-      "images/webp-images/gearhead-toddler/toddler-1.webp",
-      "images/webp-images/gearhead-toddler/toddler-2.webp",
-      "images/webp-images/gearhead-toddler/toddler-3.webp",
-      "images/webp-images/gearhead-toddler/toddler-4.webp",
-      "images/webp-images/gearhead-toddler/toddler-5.webp",
-      "images/webp-images/gearhead-toddler/toddler-6.webp",
-      "images/webp-images/gearhead-toddler/toddler-7.webp",
+      "/images/webp-images/gearhead-toddler/toddler-1.webp",
+      "/images/webp-images/gearhead-toddler/toddler-2.webp",
+      "/images/webp-images/gearhead-toddler/toddler-3.webp",
+      "/images/webp-images/gearhead-toddler/toddler-4.webp",
+      "/images/webp-images/gearhead-toddler/toddler-5.webp",
+      "/images/webp-images/gearhead-toddler/toddler-6.webp",
     ],
     icon: (
       <Image
-        src="/images/svg/camping-tent-1.svg"
+        src="/images/svg/bonfire.svg"
         alt="Family"
         width={24}
         height={24}
@@ -174,8 +164,8 @@ const FEATURES: Feature[] = [
   {
     title: "Full-Service Concierge",
     desc: "Our dedicated team handles everything from itinerary reservations to seamless check-in and checkout. We make your stay effortless.",
-    imageUrl: "/images/cta-checkout.png",
-    imageUrls: ["/images/cta-checkout.png"],
+    imageUrl: "/images/cta-checkout.webp",
+    imageUrls: ["/images/cta-checkout.webp"],
     icon: (
       <Image
         src="/images/svg/employee-1.svg"
@@ -187,9 +177,9 @@ const FEATURES: Feature[] = [
   },
 ];
 
-const HERO_BG_URL = "/images/gearhead-bg.jpeg";
+const HERO_BG_URL = "/images/gearhead-bg.webp";
 const DEFAULT_FEATURE_IMAGE_URL =
-  "/images/gearhead-section-images/accordion-1.png";
+  "/images/gearhead-section-images/accordion-1.webp";
 
 export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(0);
@@ -716,7 +706,6 @@ export default function GearheadExperience() {
                                       fill
                                       sizes="100vw"
                                       className="object-cover object-center transition-opacity duration-300"
-                                      unoptimized
                                     />
 
                                     {/* Mobile Slider Navigation */}
@@ -817,7 +806,11 @@ export default function GearheadExperience() {
                             </div>
                             <ChevronRight
                               size={16}
-                              className={`shrink-0 self-center ${isSelected ? "text-white" : "text-gray-400 group-hover:text-[var(--gearhead-accent-green)]"}`}
+                              className={`shrink-0 self-center transition-all duration-200 ${
+                                isSelected
+                                  ? "text-white scale-y-125 translate-x-1"
+                                  : "text-gray-400 group-hover:text-[var(--gearhead-accent-green)] group-hover:scale-y-125 group-hover:translate-x-1"
+                              }`}
                             />
                           </button>
                         )}
@@ -927,7 +920,6 @@ export default function GearheadExperience() {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 62vw, 868px"
                   className="object-cover object-center transition-opacity duration-300"
-                  unoptimized
                 />
 
                 {/* Slider Navigation - Only show if multiple images */}

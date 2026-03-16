@@ -1,5 +1,4 @@
-"use client";
-import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import BookExperienceButton from "./BookExperienceButton";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Syne } from "next/font/google";
@@ -14,12 +13,15 @@ export default function AOAPHero() {
     <>
       <div>
         <HeroHeaderV2
-          bgImage="/images/all-inclusive-experience/guided-trail-rides-1.jpg"
+          bgImage="/images/all-inclusive-experience/guided-trail-rides-1.webp"
           vectorText="About Us"
           heading="Where Adventure Meets Unforgettable Experiences"
           description="More than just a destination, we’re a community created for thrill-seekers, nature lovers, and families who crave meaningful outdoor escapes. From peaceful moments in nature to adrenaline-filled adventures, every experience here is designed to help you reconnect, unwind, and create memories that last long after the journey ends."
           bookingCTAText="Book My Experience"
-          bookingCTALink="https://www.campspot.com/book/americas-outdoor-adventure-park"
+          bookingCTALink={
+            process.env.NEXT_PUBLIC_CAMPSPOT_URL ??
+            "https://www.campspot.com/book/americas-outdoor-adventure-park"
+          }
           stickyShowsNavLinks={false}
         />
       </div>
@@ -39,7 +41,7 @@ export default function AOAPHero() {
           className="absolute top-0 left-0 w-full h-[550px] sm:h-[350px] bg-no-repeat bg-center z-[2]"
           style={{
             backgroundImage:
-              "url('/images/contactus-page-images/clouds-background.png')",
+              "url('/images/contactus-page-images/clouds-background.webp')",
             backgroundSize: "cover",
           }}
         />
@@ -419,20 +421,7 @@ export default function AOAPHero() {
                 always something new to discover.
               </p>
 
-              <CTAButtonV2
-                text={"Book My Experience"}
-                className="item-center justify-center"
-                showAnimation
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.open(
-                      "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                      "_blank",
-                      "noopener,noreferrer"
-                    );
-                  }
-                }}
-              />
+              <BookExperienceButton />
             </div>
           </div>
         </div>
@@ -516,20 +505,7 @@ export default function AOAPHero() {
                 </p>
 
                 <div className="flex justify-center">
-                  <CTAButtonV2
-                    text={"Book My Experience"}
-                    className="item-center justify-center"
-                    showAnimation
-                    onClick={() => {
-                      if (typeof window !== "undefined") {
-                        window.open(
-                          "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                          "_blank",
-                          "noopener,noreferrer"
-                        );
-                      }
-                    }}
-                  />
+                  <BookExperienceButton />
                 </div>
               </div>
             </div>

@@ -11,32 +11,32 @@ const duplexCabinData: StayDetailData = {
   ],
   mediaItems: [
     {
-      src: "/images/stays/duplex-one-bedroom.png",
+      src: "/images/stays/duplex-one-bedroom.webp",
       type: "image",
       alt: "Duplex One Bedroom exterior view",
     },
     {
-      src: "/images/stays/duplex-one-bedroom-1.jpg",
+      src: "/images/stays/duplex-one-bedroom-1.webp",
       type: "image",
       alt: "Duplex One Bedroom living area",
     },
     {
-      src: "/images/stays/details-image-1.png",
+      src: "/images/stays/details-image-1.webp",
       type: "image",
       alt: "Duplex One Bedroom exterior view",
     },
     {
-      src: "/images/stays/details-image-2.png",
+      src: "/images/stays/details-image-2.webp",
       type: "image",
       alt: "Duplex One Bedroom interior",
     },
     {
-      src: "/images/stays/duplex-one-bedroom-2.jpg",
+      src: "/images/stays/duplex-one-bedroom-2.webp",
       type: "image",
       alt: "Duplex One Bedroom living area",
     },
     {
-      src: "/images/stays/details-image-3.jpg",
+      src: "/images/stays/details-image-3.webp",
       type: "image",
       alt: "Duplex One Bedroom bedroom",
     },
@@ -163,7 +163,7 @@ const duplexCabinData: StayDetailData = {
       ),
     },
   ],
-  mapImage: "/images/map_image_new.png",
+  mapImage: "/images/map_image_new.webp",
   mapAlt: "Located near the restaurant and tracks",
   highlights: [
     {

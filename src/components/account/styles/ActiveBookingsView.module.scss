@@ -14,6 +14,13 @@
   justify-content: space-between;
   border-bottom: 1px solid #e5e7eb;
   padding-bottom: 1rem;
+
+  // Mobile: stack Booking ID and status on separate lines
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
 }
 
 .booking-id {
@@ -53,6 +60,11 @@
   display: grid;
   grid-template-columns: 2.5fr 1fr;
   gap: 1rem;
+
+  // Mobile / tablet: stack booking card and payment summary vertically
+  @media (max-width: 1023px) {
+    grid-template-columns: 1fr;
+  }
 
   @media (min-width: 1024px) {
     flex-direction: row;
@@ -139,7 +151,7 @@
 }
 
 .title {
-  font-size: 12px;
+  font-size: 1.1rem;
   font-weight: 700;
   color: $brand-black;
   line-height: 1.15;
@@ -150,7 +162,7 @@
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.634rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: $medium-gray;
   margin: 0;
@@ -159,6 +171,65 @@
     width: 12px;
     height: 14px;
     color: #111827;
+  }
+}
+
+// Increase typography on smaller screens for better readability
+@media (max-width: 767px) {
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+  }
+
+  .booking-id {
+    font-size: 1rem;
+  }
+
+  .booking-id-number {
+    font-size: 1rem;
+  }
+
+  .included-title {
+    font-size: 0.9rem;
+  }
+
+  .included-tag {
+    font-size: 0.85rem;
+  }
+
+  .payment-title {
+    font-size: 1.1rem;
+  }
+
+  .payment-label,
+  .payment-label-deposit,
+  .payment-amount,
+  .payment-amount-deposit {
+    font-size: 0.9rem;
+  }
+
+  .pay-cta-small {
+    font-size: 0.9rem !important;
+  }
+
+  .payment-column {
+    margin-top: 1rem;
+  }
+
+  .check-in-out-label {
+    font-size: 0.8rem;
+  }
+
+  .check-in-out-value {
+    font-size: 0.9rem;
+  }
+
+  .progress-text,
+  .progress-text-secondary {
+    font-size: 0.9rem;
   }
 }
 

@@ -23,6 +23,10 @@ $calendar-nav-color: $brand-black; // #494745
   &.mobileContainer {
     flex: 3;
     min-width: 0;
+
+    .bookingIcon {
+      font-size: 1.5em;
+    }
   }
 }
 

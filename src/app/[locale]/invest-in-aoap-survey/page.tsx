@@ -54,19 +54,19 @@ export default function InvestWithUsPage() {
   ];
   const featuresData = [
     {
-      icon: "/images/invest-with-us-images/leader-icon.png",
+      icon: "/images/invest-with-us-images/leader-icon.webp",
       title: "Major Tax Savings",
       description:
         "Use the Big Beautiful Bill to potentially offset active income — which may include income generated through this asset, if structured properly.",
     },
     {
-      icon: "/images/invest-with-us-images/growth-icon.png",
+      icon: "/images/invest-with-us-images/growth-icon.webp",
       title: "Real Ownership, Real Cash Flow",
       description:
         "You own a luxury cabin placed at a booming resort — not shares, not syndicates. Just real income and direct ownership.",
     },
     {
-      icon: "/images/invest-with-us-images/low-management-icon.png",
+      icon: "/images/invest-with-us-images/low-management-icon.webp",
       title: "Low Management",
       description:
         "We handle everything. The guests, the bookings, the operations. You collect income and just oversee our work.",
@@ -75,19 +75,19 @@ export default function InvestWithUsPage() {
 
   const greenCardContent = [
     {
-      icon: "/images/invest-with-us-images/leader-icon.png",
+      icon: "/images/invest-with-us-images/leader-icon.webp",
       title: "Manager of Managers Role",
       description:
         "We define your position in the management contract as an active participant — with clear oversight responsibilities.",
     },
     {
-      icon: "/images/invest-with-us-images/leader-icon.png",
+      icon: "/images/invest-with-us-images/leader-icon.webp",
       title: "Minimum Monthly Payment",
       description:
         "Even with active structuring, you'll receive a minimum income, or upside from shared revenue. Whichever one is greater.",
     },
     {
-      icon: "/images/invest-with-us-images/leader-icon.png",
+      icon: "/images/invest-with-us-images/leader-icon.webp",
       title: "The Big Beautiful Bill",
       description:
         "You may be able to file as an active business — unlocking 100% bonus depreciation and business deductions.",
@@ -944,7 +944,7 @@ export default function InvestWithUsPage() {
                   className="flex items-start gap-2 md:gap-2.5 max-w-[260px] md:max-w-[280px]"
                 >
                   <Image
-                    src="/images/amenities/replaced-bullet.png"
+                    src="/images/amenities/replaced-bullet.webp"
                     width={18}
                     height={18}
                     alt="Checkmark"

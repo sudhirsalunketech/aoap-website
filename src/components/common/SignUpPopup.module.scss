@@ -110,6 +110,7 @@
   height: 98%;
   margin: auto;
   padding: 2rem 2.7rem;
+  padding-top: 1.5em;
   background-color: $white;
   position: relative;
   overflow-y: auto;
@@ -117,11 +118,12 @@
   overflow-x: hidden;
 
   @media (max-width: 769px) {
-    width: 90%;
+    width: 100%;
     height: 100%;
     padding: 1rem;
     padding-top: 2rem;
-    margin: 0 auto;
+    margin: 0;
+    background-color: transparent;
     overflow-y: auto;
     scrollbar-width: none;
     padding-bottom: 2rem;
@@ -182,6 +184,17 @@
     height: 24px;
     opacity: 1;
     color: #5d5d5d;
+  }
+}
+
+.loginCloseButton {
+  top: 4px;
+  right: 4px;
+  z-index: 15;
+
+  @media (max-width: 769px) {
+    top: 4px;
+    right: 10px;
   }
 }
 
@@ -440,26 +453,50 @@
   & .otpVerficationWrapper {
     padding-bottom: 2em;
 
+    & .otpHeadingText {
+      font-family: "Syne", sans-serif;
+      font-weight: 600;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 100%;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
     & .otpSection {
       margin-bottom: 1.5em;
     }
 
     & .otpTextWrapper {
+      display: flex;
+      justify-content: center;
       text-align: center;
 
       & .otpText {
-        font-size: 1.4em;
+        font-family: "Poppins", sans-serif;
         font-weight: 400;
+        font-style: normal;
+        font-size: 14px;
+        line-height: 21px;
+        letter-spacing: 0;
+        text-align: center;
         & .otpNumber {
+          width: auto;
           font-weight: 600;
-          font-family: $font-poppins;
+          font-family: inherit;
+          font-size: inherit;
+          line-height: inherit;
+          letter-spacing: inherit;
+          text-align: center;
         }
       }
     }
     & .otpContactRow {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 0.6em;
+      justify-content: center;
+      width: 100%;
+      gap: 0.35em;
     }
 
     & .editContactBtn {
@@ -540,66 +577,154 @@
 
     & .otpInputBoxWrapper {
       background-color: $light-orange;
-      padding: 2.4em 3em;
-      border-radius: 0.6em;
-      margin: 1em 0 4em 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 433px;
+      min-height: 165px;
+      padding: 24px 30px;
+      gap: 30px;
+      border-radius: 6px;
+      margin: 12px auto 24px;
+
       & .otpTxt {
-        font-size: 1.4em;
+        font-family: "Poppins", sans-serif;
+        font-weight: 500;
+        font-style: normal;
+        font-size: 14px;
+        line-height: 21px;
+        color: #000;
+        width: 100%;
+        text-align: left;
       }
 
       & .otpInputWrapper {
         display: flex;
-        padding-top: 0.8em;
-        justify-content: space-between;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        gap: 11px;
+
         & .otpInput {
+          flex: 1 1 0;
+          min-width: 0;
+          max-width: 63px;
+
           input[type="text"] {
-            border-radius: 0.6em;
-            width: 2.5em;
-            height: 2.5em;
-            border: 1px solid $gray-medium-dark;
-            font-size: 2em;
+            border-radius: 6px;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            border: 1px solid #686868;
+            font-family: "Poppins", sans-serif;
+            font-weight: 500;
+            font-size: 20px;
+            line-height: 30px;
             text-align: center;
             &:focus,
-            &:active,
-            &.otpActive {
-              border: 1px solid $brand-orange !important;
+            &:active {
+              border: 1px solid #e48109 !important;
+              outline: none;
             }
           }
+
+          &.otpActive input[type="text"] {
+            border: 1px solid #e48109 !important;
+          }
         }
+      }
+
+      @media (max-width: 769px) {
+        padding: 20px 16px;
       }
     }
     & .resendWrapper {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 1.8em;
+      width: 100%;
 
       & .counterTxtWrapper {
         display: flex;
         align-items: center;
+        gap: 4px;
 
         & .clockIcon {
-          font-size: 1.4em;
+          font-size: 14px;
         }
       }
       & .counterTxt {
-        font-size: 1.4em;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 18px;
+        color: #000;
       }
       & .resendTxt {
-        font-size: 1.4em;
-        color: $brand-orange;
+        font-family: "Poppins", sans-serif;
+        font-size: 12px;
+        line-height: 18px;
+        color: #e48109;
         font-weight: 600;
-        font-family: $font-poppins;
+        text-align: center;
       }
     }
 
     & .btnWrapper {
-      padding: 0 2em 2em;
+      padding: 0 2em;
     }
   }
 
   & .formGroup {
     padding-bottom: 1.6em;
+  }
+
+  & .dobFieldWrapper {
+    position: relative;
+    padding-bottom: 0.5em;
+    margin-bottom: 1.6em;
+  }
+
+  & .dobCalendarPopover {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 120;
+    width: max-content;
+    max-width: calc(100vw - 48px);
+    background: $white;
+    border: 1px solid $white;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.16);
+    box-sizing: border-box;
+  }
+
+  & .dobCalendarIcon {
+    font-size: 18px;
+    color: #888;
+  }
+
+  & .dobDayPicker:global(.rdp-root) {
+    --rdp-day-width: 32px;
+    --rdp-day-height: 32px;
+    --rdp-months-gap: 0;
+
+    :global(.rdp-months) {
+      display: block !important;
+    }
+
+    :global(.rdp-weekday) {
+      font-size: 11px;
+      line-height: 13px;
+      width: 32px;
+      padding: 0.35rem 0;
+    }
+
+    :global(.rdp-day_button) {
+      font-size: 12px;
+    }
   }
 
   & .cbLabel {
@@ -679,6 +804,12 @@
     width: 0.95rem !important;
     height: 0.95rem !important;
   }
+}
+
+.loginFieldWidth {
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* =======================================

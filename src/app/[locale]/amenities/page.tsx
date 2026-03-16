@@ -229,7 +229,7 @@ const Page = () => {
         {/* Background image that extends behind announcement bar and hero */}
         <div className="absolute top-0 left-0 right-0 h-[360px] md:h-[510px] z-0 overflow-hidden">
           <Image
-            src="/images/activities-header-bg.png"
+            src="/images/activities-header-bg.webp"
             alt=""
             fill
             className="object-cover object-center"
@@ -243,7 +243,7 @@ const Page = () => {
           <section className="relative w-full h-[400px] md:h-[510px] flex items-center justify-center">
             <div className="absolute inset-0">
               <Image
-                src="/images/activities-header-bg.png"
+                src="/images/activities-header-bg.webp"
                 alt=""
                 fill
                 className="object-cover"
@@ -269,7 +269,7 @@ const Page = () => {
             <div className="relative text-center">
               <h1 className="sm:pt-14 text-white text-3xl md:text-4xl font-semibold">
                 <span className="relative inline-block py-1">
-                  <span className="mt- absolute left-0 top-0 bottom-0 right-0 bg-[url('/images/amenities/heading-bg.png')] bg-no-repeat bg-contain bg-left"></span>
+                  <span className="mt- absolute left-0 top-0 bottom-0 right-0 bg-[url('/images/amenities/heading-bg.webp')] bg-no-repeat bg-contain bg-left"></span>
                   <span className="relative z-10 text-white pl-0 pr-4">
                     The All - Inclusive Experience
                   </span>

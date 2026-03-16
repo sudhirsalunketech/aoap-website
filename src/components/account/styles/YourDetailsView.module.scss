@@ -33,8 +33,8 @@
   gap: 0.5rem;
   background: none;
   border: none;
-  color: #111827;
-  font-size: 0.875rem;
+  color: $brand-black;
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
   padding: 0.25rem 0.5rem;
@@ -45,27 +45,49 @@
     height: 16px;
   }
 
-  &:hover {
-    color: $brand-orange;
-  }
+  // &:hover {
+  //   color: $brand-orange;
+  // }
+}
+
+.headerCancelButton {
+  border: none;
+  background: transparent;
+  color: $brand-black;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .profileContainer {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: 0;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .profileImage {
   width: 5rem;
   height: 5rem;
   border-radius: 9999px;
-  background-color: #e5e7eb;
+  background: linear-gradient(135deg, #fff7f1 0%, #f8e2ca 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.profileInitial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 2rem;
+  font-weight: 700;
+  color: $brand-black;
+  text-transform: uppercase;
 }
 
 .profileImageIcon {
@@ -75,14 +97,32 @@
 }
 
 .changePhotoButton {
-  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid $brand-orange;
+  border-radius: 30px;
+  padding: 0.15rem 0.65rem;
+  background-color: white;
+  font-size: 0.65rem;
   color: $brand-orange;
   font-weight: 500;
-  transition: color 0.2s;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
 
   &:hover {
-    color: $brand-orange;
+    background-color: #fff4e6;
+    border-color: #f0bc80;
   }
+}
+
+.hiddenFileInput {
+  display: none;
 }
 
 .rewardInfo {
@@ -164,6 +204,34 @@
   }
 }
 
+.formGridTwoColumns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.formGridTwoInThree {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gridSpacer {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+  }
+}
+
 .formField {
   display: flex;
   flex-direction: column;
@@ -171,27 +239,325 @@
 
 .label {
   display: block;
-  font-size: 0.69rem;
-  font-weight: 700;
-  color: #3a3b3cbb;
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #848484;
+  margin-bottom: 0.375rem;
+}
+
+.requiredMark {
+  color: #dc2626;
 }
 
 .input {
   width: 100%;
   border: 1px solid #d1d5db;
   border-radius: 0.5rem;
-  padding: 0.625rem 1rem;
+  padding: 0.5rem 0.95rem;
+  min-height: 2.55rem;
   font-size: 0.875rem;
+  line-height: 1.25;
   outline: none;
-  transition: all 0.2s;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: #111827;
+  }
 
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 2px $brand-orange;
-    border-color: transparent;
+    box-shadow: none;
+    border-color: #111827;
   }
+}
+
+.dateFieldWrapper {
+  position: relative;
+}
+
+.dateInput {
+  padding-right: 2.5rem;
+
+  &::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    cursor: pointer;
+  }
+
+  &::-webkit-inner-spin-button {
+    display: none;
+  }
+}
+
+.datePlaceholder {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.dateIconButton {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoneWrapper {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: stretch;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  min-height: 2.55rem;
+  overflow: visible;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: #111827;
+  }
+
+  &:focus-within {
+    border-color: #111827;
+  }
+}
+
+.countryDropdown {
+  position: relative;
+  min-height: 100%;
+  flex-shrink: 0;
+  border-right: 1px solid #d1d5db;
+  z-index: 31;
+}
+
+.countryTrigger {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  background-color: #fff;
+  cursor: pointer;
+  padding-left: 0.65rem;
+  padding-right: 0.5rem;
+  font-size: 0.875rem;
+  color: #111827;
+  border: none;
+  outline: none;
+  white-space: nowrap;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+}
+
+.countryPanel {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 60;
+  min-width: 190px;
+  max-height: 220px;
+  overflow-y: auto;
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  padding: 0.2rem 0;
+}
+
+.countryOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  color: #111827;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    background-color: #fef7f0;
+  }
+}
+
+.countryOptionSelected {
+  background: linear-gradient(90deg, #fff7f1, #f6e6d0);
+  color: #111827;
+  font-weight: 600;
+}
+
+.countryOptionCode {
+  white-space: nowrap;
+}
+
+.countryOptionName {
+  font-size: 0.66rem;
+  color: #6b7280;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.phoneInput {
+  width: 100%;
+  min-height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.875rem;
+  color: #111827;
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+.selectInput {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231f2937' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+}
+
+.customSelectWrapper {
+  position: relative;
+}
+
+.customSelectTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  background: #fff;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border-color: #111827;
+  }
+}
+
+.customSelectTrigger > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customSelectArrow {
+  width: 0.8rem;
+  height: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.customSelectArrowOpen {
+  transform: rotate(180deg);
+}
+
+.countryArrow {
+  width: 0.8rem;
+  height: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.customSelectPanel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 30;
+  max-height: 14rem;
+  min-width: 100%;
+  overflow-y: auto;
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.customSelectOption {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+  color: #1f2937;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #fff5ea;
+  }
+}
+
+.customSelectOptionSelected {
+  background-color: #fff5ea;
+  color: #111827;
+  font-weight: 600;
+}
+
+.customOptionMeta {
+  font-size: 0.68rem;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.formGridSingleColumn {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.formGridOneInThree {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.countrySelect {
+  width: 100%;
 }
 
 .select {
@@ -205,6 +571,16 @@
   line-height: 1.5;
 }
 
+.passwordDisplayCompact .label {
+  margin-bottom: 0.125rem;
+}
+
+.passwordDotsText {
+  letter-spacing: 0.3rem;
+  font-size: 28px;
+  line-height: 1;
+}
+
 .errorText {
   font-size: 0.75rem;
   color: #dc2626;
@@ -212,26 +588,131 @@
   margin-bottom: 0;
 }
 
+.passwordValidationText {
+  white-space: nowrap;
+}
+
+.hintText {
+  font-size: 0.75rem;
+  color: #d97706;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  font-style: italic;
+}
+
 .actionButtons {
   display: flex;
   gap: 0.75rem;
   padding-top: 1rem;
+  justify-content: center;
 }
 
-.saveButton {
-  flex: 1;
-  background-color: $brand-orange;
-  color: white;
-  padding: 0.625rem;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: background-color 0.2s;
+.ctaRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.ctaRowLeft {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.75rem;
+}
+
+.securityEditContainer {
+  width: 100%;
+  max-width: 17rem;
+}
+
+.securityLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.forgotPasswordButton {
   border: none;
+  background: transparent;
+  color: $brand-black;
+  font-size: 9px;
+  font-weight: 500;
   cursor: pointer;
+}
+
+.passwordInputWrapper {
+  position: relative;
+}
+
+.passwordInput {
+  padding-right: 2.5rem;
+}
+
+.passwordToggleButton {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
 
   &:hover {
-    background-color: $brand-orange;
+    color: #111827;
+  }
+}
+
+.saveCta {
+  min-width: 14rem;
+}
+
+.saveDetailsButton {
+  width: 100%;
+  max-width: 21rem;
+  font-size: 14px !important;
+  font-weight: medium !important;
+
+  > span:last-child > span:first-child {
+    text-align: center;
+  }
+
+  > span:last-child > span:last-child {
+    background-color: $brand-orange !important;
+    border: 1px solid white;
+  }
+
+  > span:last-child > span:last-child img {
+    filter: brightness(0) saturate(100%) invert(100%);
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+}
+
+.savePasswordButton {
+  width: auto;
+  font-size: 12px !important;
+  // font-weight: 500 !important;
+
+  > span:last-child > span:first-child {
+    text-align: center;
+  }
+
+  > span:last-child > span:last-child {
+    background-color: $brand-orange !important;
+    border: 1px solid white;
+  }
+
+  > span:last-child > span:last-child img {
+    filter: brightness(0) saturate(100%) invert(100%);
+    width: 0.95rem;
+    height: 0.95rem;
   }
 }
 
@@ -273,5 +754,371 @@
   &:hover {
     background-color: #fee2e2;
     border-color: #dc2626;
+  }
+}
+
+.deleteModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.35);
+  // backdrop-filter: blur(4px);
+  padding: 1rem;
+}
+
+.deleteModalCard {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+  padding: 30px;
+  padding-top: 10px;
+  text-align: center;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+.deleteModalClose {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: #111827;
+  }
+}
+
+.deleteIconWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.deleteIcon {
+  width: 5rem;
+  height: 5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deleteIconImage {
+  width: 100%;
+  height: 100%;
+}
+
+.deleteModalHeading {
+  margin: 0 0 0.45rem;
+  color: #cf3434;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: $font-poppins;
+  line-height: 1.2;
+}
+
+.deleteModalMessage {
+  margin: 0 auto 0.9rem;
+  max-width: 21rem;
+  color: #000;
+  font-size: 0.8rem;
+  font-family: $font-poppins;
+}
+
+.deleteModalActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.deleteConfirmButton {
+  width: 100%;
+  font-size: 1rem !important;
+  border-color: #cf3434 !important;
+
+  > span:last-child > span:first-child {
+    color: #cf3434;
+    text-align: center;
+  }
+
+  > span:first-child {
+    background-color: #cf3434 !important;
+  }
+
+  > span:last-child > span:last-child {
+    background-color: #fff !important;
+    border: 1px solid #cf3434;
+  }
+
+  > span:last-child > span:last-child img {
+    filter: brightness(0) saturate(100%) invert(26%) sepia(98%) saturate(1809%)
+      hue-rotate(342deg) brightness(88%) contrast(92%);
+  }
+
+  &:hover {
+    border-color: #cf3434 !important;
+
+    > span:last-child > span:first-child {
+      color: #fff;
+    }
+  }
+}
+
+.keepAccountButton {
+  width: 100%;
+  font-size: 1rem !important;
+
+  > span:last-child > span:first-child {
+    text-align: center;
+  }
+
+  > span:last-child > span:last-child {
+    background-color: #fff !important;
+    border: 1px solid #f4a340;
+  }
+
+  > span:last-child > span:last-child img {
+    filter: brightness(0) saturate(100%) invert(63%) sepia(62%) saturate(669%)
+      hue-rotate(346deg) brightness(97%) contrast(92%);
+  }
+}
+
+.cropOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  padding: 1rem;
+}
+
+.cropModal {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+}
+
+.cropHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.cropTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.cropCloseButton {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.cropperArea {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #111827;
+}
+
+.cropControls {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #4b5563;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: $brand-orange;
+  }
+}
+
+.cropActionRow {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.cropCancelButton {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.cropApplyButton {
+  border: none;
+  background: $brand-orange;
+  color: #fff;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  padding: 0 1rem;
+}
+
+.modalCard {
+  position: relative;
+  background-color: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+  max-width: 420px;
+  width: 100%;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+.modalClose {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  color: #6b7280;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $brand-orange;
+  }
+}
+
+.modalIconWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.modalIcon {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 176, 88, 0.2) 0%,
+    rgba(255, 149, 0, 0.25) 55%,
+    rgba(25, 135, 84, 0.2) 100%
+  );
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $brand-black;
+  box-shadow: 0 4px 16px rgba(255, 149, 0, 0.22);
+}
+
+.modalHeading {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: $brand-black;
+  margin-bottom: 0.5rem;
+}
+
+.modalMessage {
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+}
+
+.modalCta {
+  background-color: $brand-orange;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 1.4rem;
+  border-radius: 0.6rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #e08d33;
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .passwordValidationText {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .deleteModalCard {
+    max-width: 360px;
+    border-radius: 0.65rem;
+    padding: 0.95rem 0.9rem 0.85rem;
+  }
+
+  .deleteModalHeading {
+    font-size: 1.3rem;
+  }
+
+  .deleteModalMessage {
+    font-size: 0.85rem;
+  }
+
+  .deleteConfirmButton,
+  .keepAccountButton {
+    font-size: 0.82rem !important;
   }
 }

@@ -1,7 +1,7 @@
 // What's included in all-inclusive bookings
 export const WHATS_INCLUDED_ITEMS = [
   "Food & Beverage",
-  "Accomodation",
+  "Accommodation",
   "All Activities",
   "Transportation",
   "Adventure Planner",

@@ -88,9 +88,9 @@ export const REVIEW_CARDS_DATA: ReviewCardType[] = [
     name: "Eric Nelson",
     rating: 5.0,
     headline:
-      "We had a blast at the lazer and light show and because of the young gentleman at the front gate and the abundant ray of information that I ask from him he made me want to come this summer. I look forward to it.",
+      "We had a blast at the laser and light show and because of the young gentleman at the front gate and the abundant ray of information that I ask from him he made me want to come this summer. I look forward to it.",
     fullReview:
-      "We had a blast at the lazer and light show and because of the young gentleman at the front gate and the abundant ray of information that I ask from him he made me want to come this summer. I look forward to it.",
+      "We had a blast at the laser and light show and because of the young gentleman at the front gate and the abundant ray of information that I ask from him he made me want to come this summer. I look forward to it.",
     profileImage: "/images/review-4.png",
   },
 ];
