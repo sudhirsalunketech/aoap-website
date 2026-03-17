@@ -74,7 +74,6 @@ export default function RequestProposalSection() {
 
   const today = startOfToday();
   const [calendarOpen, setCalendarOpen] = useState(false);
-  const [activeField, setActiveField] = useState<"start" | "end" | null>(null);
   const [calendarRange, setCalendarRange] = useState<DateRange | undefined>(
     undefined
   );
@@ -181,36 +180,6 @@ export default function RequestProposalSection() {
     }
   };
 
-  // Mobile: single date selection — tap one date, it saves and closes
-  const handleMobileDateSelect = (selected: Date | undefined) => {
-    if (!selected) return;
-    const formatted = format(selected, "yyyy-MM-dd");
-
-    if (activeField === "start") {
-      setValue("startDate", formatted, { shouldValidate: true });
-      setCalendarRange((prev) => ({
-        from: selected,
-        to: prev?.to,
-      }));
-      if (endDate && new Date(endDate + "T00:00:00") < selected) {
-        setValue("endDate", "", { shouldValidate: true });
-        setCalendarRange((prev) => ({
-          from: prev?.from ?? selected,
-          to: undefined,
-        }));
-      }
-    } else if (activeField === "end") {
-      setValue("endDate", formatted, { shouldValidate: true });
-      setCalendarRange((prev) => ({
-        from: prev?.from ?? today,
-        to: selected,
-      }));
-    }
-
-    setCalendarOpen(false);
-    setActiveField(null);
-  };
-
   const descriptionValue = watch("description") || "";
   const charLimit = LIMITS.DESCRIPTION_MAX;
   const startDate = watch("startDate");
@@ -251,7 +220,6 @@ export default function RequestProposalSection() {
       setSelectedCountry(COUNTRIES[0]);
       setCalendarRange(undefined);
       setEditingRange(undefined);
-      setActiveField(null);
       reset({
         firstName: "",
         lastName: "",
@@ -386,90 +354,44 @@ export default function RequestProposalSection() {
                     rules={schemaRule("endDate")}
                     render={() => <input type="hidden" />}
                   />
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className={`text-[10px] font-bold ml-1 ${styles.label}`}
+                  <div className="flex flex-col gap-1">
+                    <label
+                      className={`text-[10px] font-bold ml-1 ${styles.label}`}
+                    >
+                      Select Date <span className={styles.red}>*</span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCalendarOpen(true);
+                        setEditingRange(calendarRange);
+                      }}
+                      className={`w-full flex items-center gap-2 border rounded-md p-3 text-sm text-left outline-none transition-colors ${
+                        errors.startDate || errors.endDate
+                          ? "border-red-500"
+                          : "border-gray-200 focus:border-orange-300"
+                      }`}
+                    >
+                      <span className="material-symbols-outlined text-[18px] text-[#3A3A3A]">
+                        calendar_month
+                      </span>
+                      <span
+                        className={
+                          startDate && endDate
+                            ? "text-[#3A3A3A]"
+                            : "text-[#9AA3B2]"
+                        }
                       >
-                        Start Date <span className={styles.red}>*</span>
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveField("start");
-                          setCalendarOpen(true);
-                          if (!isMobile) setEditingRange(calendarRange);
-                        }}
-                        className={`w-full flex items-center gap-2 border rounded-md p-3 text-sm text-left outline-none transition-colors ${
-                          errors.startDate
-                            ? "border-red-500"
-                            : "border-gray-200 focus:border-orange-300"
-                        }`}
-                      >
-                        <span className="material-symbols-outlined text-[18px] text-[#3A3A3A]">
-                          calendar_month
-                        </span>
-                        <span
-                          className={
-                            startDate ? "text-[#3A3A3A]" : "text-[#9AA3B2]"
-                          }
-                        >
-                          {startDate
-                            ? format(
-                                new Date(startDate + "T00:00:00"),
-                                "EEE, MMM d, yyyy"
-                              )
-                            : "Select Start Date"}
-                        </span>
-                      </button>
-                      {errors.startDate && (
-                        <span className={`text-xs mt-1 italic ${styles.red}`}>
-                          {errors.startDate.message}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className={`text-[10px] font-bold ml-1 ${styles.label}`}
-                      >
-                        End Date <span className={styles.red}>*</span>
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveField("end");
-                          setCalendarOpen(true);
-                          if (!isMobile) setEditingRange(calendarRange);
-                        }}
-                        className={`w-full flex items-center gap-2 border rounded-md p-3 text-sm text-left outline-none transition-colors ${
-                          errors.endDate
-                            ? "border-red-500"
-                            : "border-gray-200 focus:border-orange-300"
-                        }`}
-                      >
-                        <span className="material-symbols-outlined text-[18px] text-[#3A3A3A]">
-                          calendar_month
-                        </span>
-                        <span
-                          className={
-                            endDate ? "text-[#3A3A3A]" : "text-[#9AA3B2]"
-                          }
-                        >
-                          {endDate
-                            ? format(
-                                new Date(endDate + "T00:00:00"),
-                                "EEE, MMM d, yyyy"
-                              )
-                            : "Select End Date"}
-                        </span>
-                      </button>
-                      {errors.endDate && (
-                        <span className={`text-xs mt-1 italic ${styles.red}`}>
-                          {errors.endDate.message}
-                        </span>
-                      )}
-                    </div>
+                        {startDate && endDate
+                          ? `${format(new Date(startDate + "T00:00:00"), "EEE, MMM d, yyyy")} - ${format(new Date(endDate + "T00:00:00"), "EEE, MMM d, yyyy")}`
+                          : "Select Date"}
+                      </span>
+                    </button>
+                    {(errors.startDate || errors.endDate) && (
+                      <span className={`text-xs mt-1 italic ${styles.red}`}>
+                        {errors.startDate?.message || errors.endDate?.message}
+                      </span>
+                    )}
                   </div>
 
                   {calendarOpen &&
@@ -478,7 +400,7 @@ export default function RequestProposalSection() {
                         className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-sm px-4"
                         onClick={() => {
                           setCalendarOpen(false);
-                          setActiveField(null);
+                          setEditingRange(undefined);
                         }}
                       >
                         <div
@@ -490,42 +412,26 @@ export default function RequestProposalSection() {
                             type="button"
                             onClick={() => {
                               setCalendarOpen(false);
-                              setActiveField(null);
+                              setEditingRange(undefined);
                             }}
                             className="absolute top-3 right-3 text-gray-400 hover:text-[var(--brand-orange)] text-xl transition z-10"
                           >
                             ✕
                           </button>
                           <h4 className="text-center text-sm font-semibold mb-3 text-[#3A3A3A]">
-                            {activeField === "start"
-                              ? "Select Start Date"
-                              : "Select End Date"}
+                            Select Date Range
                           </h4>
                           <div className="flex justify-center overflow-x-auto">
                             <DayPicker
-                              mode="single"
-                              selected={
-                                activeField === "start" && startDate
-                                  ? new Date(startDate + "T00:00:00")
-                                  : activeField === "end" && endDate
-                                    ? new Date(endDate + "T00:00:00")
-                                    : undefined
-                              }
-                              onSelect={handleMobileDateSelect}
+                              mode="range"
+                              selected={editingRange}
+                              onSelect={handleCalendarSelect}
                               numberOfMonths={1}
-                              disabled={
-                                activeField === "end" && startDate
-                                  ? {
-                                      before: new Date(startDate + "T00:00:00"),
-                                    }
-                                  : { before: today }
-                              }
+                              disabled={{ before: today }}
                               defaultMonth={
-                                activeField === "end" && startDate
-                                  ? new Date(startDate + "T00:00:00")
-                                  : activeField === "start" && startDate
-                                    ? new Date(startDate + "T00:00:00")
-                                    : today
+                                editingRange?.from ||
+                                calendarRange?.from ||
+                                today
                               }
                               weekStartsOn={1}
                               formatters={{
@@ -533,7 +439,7 @@ export default function RequestProposalSection() {
                                   format(date, "EEE").toUpperCase(),
                               }}
                               className={calendarStyles.dayPicker}
-                              hideNavigation={false}
+                              hideNavigation
                             />
                           </div>
                         </div>
@@ -556,7 +462,7 @@ export default function RequestProposalSection() {
                                 format(date, "EEE").toUpperCase(),
                             }}
                             className={calendarStyles.dayPicker}
-                            hideNavigation={false}
+                            hideNavigation
                           />
                         </div>
                       </div>
