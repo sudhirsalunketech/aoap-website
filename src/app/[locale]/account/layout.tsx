@@ -36,6 +36,9 @@ const LABEL_TO_ROUTE: Record<string, string | null> = {
 
 function getAccountPathKey(pathname: string): AccountPathKey {
   const normalizedPath = pathname.replace(/\/$/, "");
+  if (normalizedPath.includes("/account/booking-details")) {
+    return "booking-details";
+  }
   const match = normalizedPath.match(/\/account(?:\/([^/]+))?$/);
   const segment = match?.[1];
 

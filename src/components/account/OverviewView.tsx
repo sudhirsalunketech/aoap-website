@@ -23,7 +23,7 @@ import { useEffect, useMemo, useState } from "react";
 import styles from "./styles/OverviewView.module.scss";
 
 interface OverviewViewProps {
-  onViewBookingDetails?: () => void;
+  onViewBookingDetails?: (bookingIdentifier: string) => void;
 }
 
 const SHOW_OVERVIEW_SIDEBAR = false;
@@ -130,20 +130,6 @@ const getDaysToGoLabel = (checkInDate?: string) => {
   if (daysToGo <= 0) return "Today";
   if (daysToGo === 1) return "1 Day To Go";
   return `${daysToGo} Days To Go`;
-};
-
-const isUpcomingBooking = (booking: Booking) => {
-  const status = booking.status?.toLowerCase() || "";
-  if (status.includes("upcoming")) return true;
-
-  const checkIn = new Date(booking.checkInDate);
-  if (Number.isNaN(checkIn.getTime())) return false;
-
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  checkIn.setHours(0, 0, 0, 0);
-
-  return checkIn.getTime() >= now.getTime();
 };
 
 export default function OverviewView({
@@ -375,8 +361,8 @@ export default function OverviewView({
               className={styles.viewBookingBtn}
               iconWrapperClassName={styles.viewBookingIconWrapper}
               onClick={() => {
-                if (onViewBookingDetails) {
-                  onViewBookingDetails();
+                if (onViewBookingDetails && upcomingBooking) {
+                  onViewBookingDetails(String(upcomingBooking.bookingId));
                 }
               }}
             />
