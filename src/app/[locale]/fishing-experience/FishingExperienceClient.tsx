@@ -138,7 +138,6 @@ export default function FishingExperienceClient() {
         {!isMobile && (
           <video
             className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
-            src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`}
             autoPlay
             muted
             loop
@@ -146,13 +145,21 @@ export default function FishingExperienceClient() {
             preload="metadata"
             poster="/images/offers-video-poster.webp"
             aria-hidden="true"
-          />
+          >
+            <source
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.webm`}
+              type="video/webm"
+            />
+            <source
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`}
+              type="video/mp4"
+            />
+          </video>
         )}
         {isMobile && (
           <video
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
             style={{ height: "100%", minHeight: "100%" }}
-            src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`}
             autoPlay
             muted
             loop
@@ -160,7 +167,16 @@ export default function FishingExperienceClient() {
             preload="none"
             poster="/images/offers-video-poster-mobile.webp"
             aria-hidden="true"
-          />
+          >
+            <source
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.webm`}
+              type="video/webm"
+            />
+            <source
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/offers-video.mp4`}
+              type="video/mp4"
+            />
+          </video>
         )}
 
         <div className={styles.videoOverlay} aria-hidden="true" />
