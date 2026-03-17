@@ -10,9 +10,7 @@ export default function PostBookingSummary() {
           <span className={styles["post-booking-action-label"]}>
             Send Update Request
           </span>
-          <span
-            className={styles["post-booking-action-icon"] + " text-xl border"}
-          >
+          <span className={styles["post-booking-action-icon"] + " text-xl"}>
             ➜
           </span>
         </button>
@@ -30,7 +28,7 @@ export default function PostBookingSummary() {
         </button>
       </div>
 
-      <div className={styles["post-booking-summary"]}>
+      {/* <div className={styles["post-booking-summary"]}>
         <div className="flex flex-col gap-2 text-lg md:text-sm">
           <div className="font-bold">Payment Method</div>
           <div className="font-semibold">Stripe</div>
@@ -53,7 +51,7 @@ export default function PostBookingSummary() {
           <div className="font-bold">10/16 Waivers Signed</div>
           <div>Your Waiver Status</div>
         </div>
-      </div>
+      </div> */}
     </>
   );
 }

@@ -102,3 +102,18 @@
     top: 0.75rem !important;
   }
 }
+
+.reviewModalContent {
+  // Enable scrolling but hide scrollbar
+  // Firefox
+  scrollbar-width: none !important;
+  // IE and Edge
+  -ms-overflow-style: none !important;
+
+  &::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+}

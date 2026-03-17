@@ -1,28 +1,27 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState, ReactNode } from "react";
-import GuestDetailsModal from "./GuestDetailsModal";
-import PostBookingSummary from "./PostBookingSummary";
-import styles from "./styles/BookingDetailsView.module.scss";
-import { bookingService, FormattedBooking } from "@/services/bookingService";
-import { useMobile } from "@/hooks/useMobile";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
-import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
 import Amenities from "@/components/checkout/Amenities";
 import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
+import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { bookingService, FormattedBooking } from "@/services/bookingService";
+import Image from "next/image";
+import { ReactNode, useCallback, useEffect, useState } from "react";
+import GuestDetailsModal from "./GuestDetailsModal";
+import PostBookingSummary from "./PostBookingSummary";
+import styles from "./styles/BookingDetailsView.module.scss";
 
 interface BookingDetailsViewProps {
   onBack: () => void;
-  bookingId?: number;
+  bookingIdentifier?: string;
   type?: "active" | "past";
   thingsToKnowContent?: ReactNode;
 }
 
 export default function BookingDetailsView({
   onBack,
-  bookingId,
+  bookingIdentifier,
   type = "active",
   thingsToKnowContent,
 }: BookingDetailsViewProps) {
@@ -33,38 +32,32 @@ export default function BookingDetailsView({
   );
   const [bookings, setBookings] = useState<FormattedBooking[]>([]);
   const [loading, setLoading] = useState(true);
-  const isMobile = useMobile();
 
-  const fetchBookings = async () => {
+  const fetchBookings = useCallback(async () => {
     setLoading(true);
     try {
-      let formattedBookings = await bookingService.getFormattedBookings(type);
-
-      // If a specific bookingId was provided, prioritise it
-      if (bookingId) {
-        const selected = formattedBookings.find(
-          (booking) => booking.id === bookingId
-        );
-
-        if (selected) {
-          formattedBookings = [
-            selected,
-            ...formattedBookings.filter((booking) => booking.id !== bookingId),
-          ];
-        }
+      if (bookingIdentifier) {
+        const booking =
+          await bookingService.getFormattedBookingByIdentifier(
+            bookingIdentifier
+          );
+        setBookings([booking]);
+      } else {
+        const formattedBookings =
+          await bookingService.getFormattedBookings(type);
+        setBookings(formattedBookings);
       }
-
-      setBookings(formattedBookings);
     } catch (error) {
       console.error("Failed to fetch bookings:", error);
+      setBookings([]);
     } finally {
       setLoading(false);
     }
-  };
+  }, [bookingIdentifier, type]);
 
   useEffect(() => {
     fetchBookings();
-  }, []);
+  }, [fetchBookings]);
 
   if (loading) {
     return (
@@ -75,6 +68,53 @@ export default function BookingDetailsView({
   }
 
   const bookingItems = bookings; // Directly use formatted items
+  const primaryBooking = bookingItems[0];
+
+  const formatBookingInfoDate = (dateValue?: string) => {
+    if (!dateValue) return "-";
+    const datePart = dateValue.split("|")[0]?.trim() || dateValue;
+    const parsedDate = new Date(datePart);
+
+    if (!Number.isNaN(parsedDate.getTime())) {
+      return parsedDate.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+      });
+    }
+
+    return datePart;
+  };
+
+  const bookingInfoCheckIn = formatBookingInfoDate(primaryBooking?.checkIn);
+  const bookingInfoCheckOut = formatBookingInfoDate(primaryBooking?.checkOut);
+  const bookingInfoNights = primaryBooking?.nights ?? 0;
+  const bookingInfoGuestCount = primaryBooking?.totalGuests ?? 0;
+  const bookingFinancials = primaryBooking?.financials;
+  const bookingSubtotal = bookingFinancials?.subtotal ?? 0;
+  const bookingTaxAmount = bookingFinancials?.taxAmount ?? 0;
+  const bookingServiceFee = bookingFinancials?.serviceFee ?? 0;
+  const bookingDiscountAmount = bookingFinancials?.discountAmount ?? 0;
+  const bookingTotal = bookingFinancials?.totalAmount ?? 0;
+  const formatAmount = (amount: number) => `$${amount.toFixed(2)}`;
+
+  if (!primaryBooking) {
+    return (
+      <div className={`${styles.container} text-sm md:text-base`}>
+        <div className={styles.header}>
+          <button
+            onClick={onBack}
+            className={`${styles["back-button"]} text-xs md:text-sm`}
+          >
+            Back
+          </button>
+        </div>
+        <div className={`${styles["white-section"]} p-6`}>
+          No booking details found for this identifier.
+        </div>
+      </div>
+    );
+  }
 
   // ... rest of the component largely remains the same, but using the dynamic bookingItems
   // Note: The structure below assumes bookingItems is now populated from API
@@ -89,7 +129,7 @@ export default function BookingDetailsView({
         <p
           className={`${styles["booking-id"]} text-base md:text-lg font-semibold`}
         >
-          Booking ID: #{bookings[0]?.id}
+          Booking ID: #{primaryBooking.id}
         </p>
         <button
           onClick={onBack}
@@ -120,7 +160,7 @@ export default function BookingDetailsView({
           <div className={`${styles.grid} grid gap-6 lg:grid-cols-[1.7fr,1fr]`}>
             {/* Left Column - Booking Status & Info */}
             <div
-              className={`${styles["left-column"]} flex flex-col gap-4 md:gap-6 lg:pr-40`}
+              className={`${styles["left-column"]} flex flex-col gap-4 md:gap-6`}
             >
               {/* Booking Status */}
               <div className={`${styles["section-block"]} flex flex-col gap-2`}>
@@ -166,7 +206,7 @@ export default function BookingDetailsView({
                       </p>
                     </div>
                   </div>
-                  <div className={styles["status-item"]}>
+                  {/* <div className={styles["status-item"]}>
                     <div className={styles["status-left"]}>
                       <div
                         className={`${styles["status-icon"]} ${styles["status-icon-pending"]}`}
@@ -198,7 +238,7 @@ export default function BookingDetailsView({
                         To be updated
                       </p>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               </div>
 
@@ -212,25 +252,26 @@ export default function BookingDetailsView({
                 <div
                   className={`${styles["info-container"]} flex flex-col gap-2`}
                 >
-                  <div className={styles["info-field"]}>
+                  <div className="border border-gray-200 rounded-lg overflow-hidden">
                     <p
-                      className={`${styles["info-text"]}text-lg md:text-sm font-medium`}
+                      className={`${styles["info-text"]} py-2 px-2 flex items-center justify-between gap-3 text-lg md:text-sm font-medium w-full`}
                     >
-                      {/* Dynamic dates would go here */}
-                      Fri, Nov 7 - Tue, Nov 10
+                      <span className="truncate">
+                        {bookingInfoCheckIn} - {bookingInfoCheckOut}
+                      </span>
+                      <span className="whitespace-nowrap">
+                        {bookingInfoNights}{" "}
+                        {bookingInfoNights === 1 ? "Night" : "Nights"}
+                      </span>
                     </p>
-                    <p
-                      className={`${styles["info-subtext"]} text-lg md:text-xs`}
-                    >
-                      3 Nights
-                    </p>
-                  </div>
-                  <div className={styles["info-field"]}>
-                    <p
-                      className={`${styles["info-text-guests"]} text-base md:text-sm font-medium`}
-                    >
-                      For {bookings[0]?.totalGuests || 0} Guests
-                    </p>
+                    <div className="border-t border-gray-200 py-2 px-2">
+                      <p
+                        className={`${styles["info-text-guests"]} text-base md:text-sm font-medium`}
+                      >
+                        For {bookingInfoGuestCount}{" "}
+                        {bookingInfoGuestCount === 1 ? "Guest" : "Guests"}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -251,13 +292,12 @@ export default function BookingDetailsView({
                   className={`${styles["summary-container"]} flex flex-col gap-2`}
                 >
                   {/* Reward Points */}
-                  <div
+                  {/* <div
                     className={`${styles["reward-points"]} text-base md:text-xs`}
                   >
                     <span>
                       You have earned{" "}
                       <span className={styles["reward-icon"]}>
-                        {/* Material-style crown icon (workspace_premium-like) */}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -274,7 +314,7 @@ export default function BookingDetailsView({
                       </span>{" "}
                       on this booking.
                     </span>
-                  </div>
+                  </div> */}
 
                   {/* Financial Breakdown */}
                   <div
@@ -284,9 +324,29 @@ export default function BookingDetailsView({
                       className={`${styles["financial-row"]} text-base md:text-xs`}
                     >
                       <span>Subtotal</span>
-                      <span>$15,364.00</span>
+                      <span>{formatAmount(bookingSubtotal)}</span>
                     </div>
                     <div
+                      className={`${styles["financial-row"]} text-base md:text-xs`}
+                    >
+                      <span>Tax</span>
+                      <span>{formatAmount(bookingTaxAmount)}</span>
+                    </div>
+                    <div
+                      className={`${styles["financial-row"]} text-base md:text-xs`}
+                    >
+                      <span>Service Fee</span>
+                      <span>{formatAmount(bookingServiceFee)}</span>
+                    </div>
+                    {bookingDiscountAmount > 0 && (
+                      <div
+                        className={`${styles["financial-row"]} ${styles["financial-row-negative"]} text-base md:text-xs`}
+                      >
+                        <span>Discount</span>
+                        <span>-{formatAmount(bookingDiscountAmount)}</span>
+                      </div>
+                    )}
+                    {/* <div
                       className={`${styles["financial-row"]} ${styles["financial-row-negative"]} text-base md:text-xs`}
                     >
                       <span>Loyalty Points</span>
@@ -312,12 +372,12 @@ export default function BookingDetailsView({
                         Promo Code Discount
                       </span>
                       <span>-$100.00</span>
-                    </div>
+                    </div> */}
                     <div
                       className={`${styles["financial-total"]} text-base md:text-sm`}
                     >
                       <span>Total Amount</span>
-                      <span>$15,232.00</span>
+                      <span>{formatAmount(bookingTotal)}</span>
                     </div>
                   </div>
 
@@ -325,7 +385,7 @@ export default function BookingDetailsView({
                   <div
                     className={`${styles["payment-details"]} flex flex-col gap-3`}
                   >
-                    <div className={styles["payment-section"]}>
+                    {/* <div className={styles["payment-section"]}>
                       <p
                         className={`${styles["payment-label"]} text-sm md:text-xs`}
                       >
@@ -345,8 +405,8 @@ export default function BookingDetailsView({
                           $5,000.00
                         </p>
                       </div>
-                    </div>
-                    <div
+                    </div> */}
+                    {/* <div
                       className={`${styles["payment-section"]} ${styles["payment-divider"]}`}
                     >
                       <p
@@ -368,14 +428,14 @@ export default function BookingDetailsView({
                           $10,232.00
                         </p>
                       </div>
-                      {/* <CTAButtonV2
+                      <CTAButtonV2
                         text="Pay Balance Due"
                         variant="orange"
                         iconSrc="/images/svg/arrow-forward.svg"
                         className={`${styles["pay-button"]} ${styles["pay-cta-small"]} mt-2`}
                         textClassName="text-center"
-                      /> */}
-                    </div>
+                      />
+                    </div> */}
                   </div>
                 </div>
               </div>
@@ -423,7 +483,9 @@ export default function BookingDetailsView({
               <div className="w-full">
                 <div>
                   <div className="flex justify-between items-center">
-                    <h4 className="text-lg font-bold">Trackside Bunk House</h4>
+                    <h4 className="text-lg font-bold">
+                      {bookingItems[0]?.title ?? "Booking"}
+                    </h4>
                     <span
                       className={`text-base font-bold underline ${styles["stay-summary-booked-text"]}`}
                     >
@@ -443,7 +505,7 @@ export default function BookingDetailsView({
                       <p
                         className={`text-xs font-medium ${styles["stay-summary-booked-text"]}`}
                       >
-                        Booked for 12 Guests
+                        Booked for {bookingItems[0]?.totalGuests ?? 0} Guests
                       </p>
                     </div>
                     <div className="flex items-center gap-3 mt-2">
@@ -457,7 +519,10 @@ export default function BookingDetailsView({
                       <p
                         className={`text-xs ${styles["stay-summary-booked-text"]}`}
                       >
-                        3 Nights 4 Days
+                        {bookingItems[0]?.nights ?? 0} Nights{" "}
+                        {bookingItems[0]?.days ??
+                          (bookingItems[0]?.nights ?? 0) + 1}{" "}
+                        Days
                       </p>
                     </div>
                   </div>

@@ -42,10 +42,9 @@ import { format, startOfToday, subYears } from "date-fns";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { DayPicker } from "react-day-picker";
+import { DayPicker, MonthCaptionProps, useDayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
 import BackButton from "./BackButton";
-import calendarStyles from "../ui/styles/BookingCalendar.module.scss";
 import styles from "./SignUpPopup.module.scss";
 
 type SignUpPopupProps = {
@@ -59,6 +58,103 @@ type ProfileVerificationStatus = {
   mobile: string;
   emailUnverified: boolean;
   mobileUnverified: boolean;
+};
+
+const DobMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
+  const { goToMonth, previousMonth, nextMonth } = useDayPicker();
+  const currentMonth = calendarMonth.date;
+  const today = startOfToday();
+  const canGoNext =
+    currentMonth.getFullYear() < today.getFullYear() ||
+    (currentMonth.getFullYear() === today.getFullYear() &&
+      currentMonth.getMonth() < today.getMonth());
+
+  const moveMonth = (offset: -1 | 1) => {
+    const target = new Date(
+      currentMonth.getFullYear(),
+      currentMonth.getMonth() + offset,
+      1
+    );
+    goToMonth(target);
+  };
+
+  return (
+    <div className={styles.dobMonthCaption}>
+      <span className={styles.dobMonthLabel}>
+        {format(currentMonth, "MMMM")}
+        <span className={styles.dobYearControl}>
+          <input
+            type="number"
+            min={1920}
+            max={startOfToday().getFullYear()}
+            value={currentMonth.getFullYear()}
+            onChange={(event) => {
+              const value = Number(event.target.value);
+              if (Number.isNaN(value)) return;
+              const clampedYear = Math.min(
+                Math.max(value, 1920),
+                startOfToday().getFullYear()
+              );
+              goToMonth(new Date(clampedYear, currentMonth.getMonth(), 1));
+            }}
+            className={styles.dobYearInput}
+            aria-label="Select year"
+          />
+          <span className={styles.dobYearStepper}>
+            <button
+              type="button"
+              aria-label="Increase year"
+              onClick={() => {
+                const nextYear = Math.min(
+                  currentMonth.getFullYear() + 1,
+                  startOfToday().getFullYear()
+                );
+                goToMonth(new Date(nextYear, currentMonth.getMonth(), 1));
+              }}
+            >
+              ▲
+            </button>
+            <button
+              type="button"
+              aria-label="Decrease year"
+              onClick={() => {
+                const prevYear = Math.max(currentMonth.getFullYear() - 1, 1920);
+                goToMonth(new Date(prevYear, currentMonth.getMonth(), 1));
+              }}
+            >
+              ▼
+            </button>
+          </span>
+        </span>
+      </span>
+      <div className={styles.dobMonthNav}>
+        {previousMonth && (
+          <button
+            type="button"
+            onClick={() => moveMonth(-1)}
+            className={styles.dobNavButton}
+            aria-label="Previous month"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 6L9 12L15 18" />
+            </svg>
+          </button>
+        )}
+        {nextMonth && canGoNext && (
+          <button
+            type="button"
+            onClick={() => moveMonth(1)}
+            className={styles.dobNavButton}
+            aria-label="Next month"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" />
+            </svg>
+          </button>
+        )}
+      </div>
+    </div>
+  );
 };
 
 export default function SignUpPopup({
@@ -544,7 +640,7 @@ export default function SignUpPopup({
         firstName: normalizeNameWithInitialCaps(data.firstName.trim()),
         lastName: normalizeNameWithInitialCaps(data.lastName.trim()),
         email: normalizedEmail,
-        dob: data.dob,
+        ...(data.dob ? { dob: data.dob } : {}),
         mobile: `${countryCode}${normalizePhoneDigits(data.phoneNumber)}`,
         password: data.password,
         isPromotionsOptIn: promotions,
@@ -708,9 +804,6 @@ export default function SignUpPopup({
           }
           try {
             await Promise.all(resendPromises);
-            if (resendPromises.length > 0) {
-              showToast.success("Success!", "OTP has been sent successfully.");
-            }
           } catch {
             showToast.error(
               "Error!",
@@ -735,7 +828,6 @@ export default function SignUpPopup({
             resendOtp({ type: "PHONE" }, authToken),
             resendOtp({ type: "EMAIL" }, authToken),
           ]);
-          showToast.success("Success!", "OTP has been sent successfully.");
         } catch {
           showToast.error(
             "Error!",
@@ -1375,7 +1467,7 @@ export default function SignUpPopup({
                         ref={dobCalendarRef}
                       >
                         <label className={checkoutStyles.formLabel}>
-                          Date of Birth <span>*</span>
+                          Date of Birth
                         </label>
                         <button
                           type="button"
@@ -1438,19 +1530,22 @@ export default function SignUpPopup({
                                 );
                                 setIsDobCalendarOpen(false);
                               }}
-                              disabled={{ after: maxDobDate }}
+                              disabled={{ after: startOfToday() }}
                               defaultMonth={
                                 selectedDob
                                   ? new Date(`${selectedDob}T00:00:00`)
-                                  : maxDobDate
+                                  : startOfToday()
                               }
+                              startMonth={new Date(1920, 0)}
+                              endMonth={startOfToday()}
+                              components={{ MonthCaption: DobMonthCaption }}
                               weekStartsOn={1}
                               formatters={{
                                 formatWeekdayName: (date: Date) =>
                                   format(date, "EEE").toUpperCase(),
                               }}
-                              className={`${calendarStyles.dayPicker} ${styles.dobDayPicker}`}
-                              hideNavigation={false}
+                              className={styles.dobDayPicker}
+                              hideNavigation
                             />
                           </div>
                         )}
