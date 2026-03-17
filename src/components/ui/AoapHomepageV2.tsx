@@ -123,7 +123,6 @@ export default function AoapHomepageV2() {
           {!isMobile && (
             <video
               className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.mp4`}
               autoPlay
               muted
               loop
@@ -131,14 +130,22 @@ export default function AoapHomepageV2() {
               preload="metadata"
               poster="/images/hero-poster.webp"
               aria-hidden="true"
-            />
+            >
+              <source
+                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.webm`}
+                type="video/webm"
+              />
+              <source
+                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.mp4`}
+                type="video/mp4"
+              />
+            </video>
           )}
           {/* Video background - Mobile: defer load until after paint */}
           {isMobile && (
             <video
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
               style={{ height: "100%", minHeight: "100%" }}
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.mp4`}
               autoPlay
               muted
               loop
@@ -146,7 +153,16 @@ export default function AoapHomepageV2() {
               preload="none"
               poster="/images/hero-poster-mobile.webp"
               aria-hidden="true"
-            />
+            >
+              <source
+                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.webm`}
+                type="video/webm"
+              />
+              <source
+                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.mp4`}
+                type="video/mp4"
+              />
+            </video>
           )}
 
           {/* Copy, positioned over the video */}
