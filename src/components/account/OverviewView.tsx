@@ -225,6 +225,18 @@ export default function OverviewView({
         upcomingBooking.days
       } DAY${upcomingBooking.days > 1 ? "S" : ""}`
     : "No upcoming booking";
+  const sendUpdateRequestHref = useMemo(() => {
+    if (!upcomingBooking) return "/account/send-update-request";
+
+    const bookingCode =
+      upcomingBooking.bookingCode?.trim() || String(upcomingBooking.bookingId);
+    const params = new URLSearchParams({
+      openRequestModal: "1",
+      bookingCode,
+    });
+
+    return `/account/send-update-request?${params.toString()}`;
+  }, [upcomingBooking]);
 
   const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -507,7 +519,7 @@ export default function OverviewView({
             </svg>
             <span className={styles.helpLinkText}>Write to us</span>
           </a>
-          <Link href="/account/send-update-request" className={styles.helpLink}>
+          <Link href={sendUpdateRequestHref} className={styles.helpLink}>
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"
