@@ -10,7 +10,7 @@
 }
 
 .tableHeader {
-  background-color: $table-header-bg;
+  background-color: $light-orange-100;
 }
 
 .tableHeaderCell {
@@ -18,12 +18,12 @@
   text-align: left;
   font-size: 0.7rem;
   font-weight: 600;
-  color: $gray-900;
+  color: $brand-black;
 }
 
 .tableRow {
   background-color: $white;
-  border-bottom: 1px solid $gray-200;
+  border-bottom: 1px solid $divider-gray;
 }
 
 .tableCell {

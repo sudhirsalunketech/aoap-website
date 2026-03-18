@@ -1,447 +1,139 @@
 "use client";
 
-import { useEffect, useState, useMemo, useCallback } from "react";
-
-// Types
-import type { Guest } from "../../types/account";
-import type { ApiError } from "@/types/error";
+import { useEffect, useState } from "react";
 
 // Components
 import Table, { type TableColumn } from "../common/Table";
 import CTAButton from "../common/CTAButton";
-import Pagination from "@/components/common/pagination";
-import AddGuestModal from "./AddGuestModal";
-import ConfirmationModal from "../common/ConfirmationModal";
+import SavedGuestFormModal from "./SavedGuestFormModal";
 
 // API
 import {
   createGuestContact,
-  deleteGuestContact,
-  updateGuestContact,
   getGuestContacts,
+  updateGuestContact,
 } from "@/lib/api/guestsContactManagement";
-
-// Utils
-import {
-  getErrorMessage,
-  convertToISODate,
-  convertFromISODate,
-  getGuestIdFromToken,
-  setToLocalStorage,
-} from "@/lib/utils";
+import { deleteSavedGuest } from "@/lib/api/savedGuests";
 
 // Styles
 import styles from "./styles/SavedGuestsView.module.scss";
 
-// Extended Guest type with ID for API operations
-type GuestWithId = Guest & {
+export type GuestRow = {
   id: string;
-};
-
-const calculateAge = (dateOfBirth: string): number => {
-  if (!dateOfBirth) return 0;
-  const dob = new Date(dateOfBirth);
-  const today = new Date();
-  let age = today.getFullYear() - dob.getFullYear();
-  const monthDiff = today.getMonth() - dob.getMonth();
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
-    age--;
-  }
-  return age;
-};
-
-const formatPhoneNumber = (phoneCode: string, phoneNumber: string): string => {
-  if (!phoneNumber || phoneNumber === "NA") return "NA";
-  return `${phoneCode} ${phoneNumber}`;
-};
-
-// Helper function to check if token exists
-const hasValidToken = (): boolean => {
-  return typeof window !== "undefined" && !!localStorage.getItem("token");
-};
-
-// Helper function to handle authentication errors
-const handleAuthError = (err: unknown, fallbackMessage: string): string => {
-  const error = err as ApiError;
-  if (error.response?.status === 401) {
-    return "Unauthorized. Please ensure you are logged in and have a valid authentication token.";
-  }
-  return getErrorMessage(err, fallbackMessage);
+  srNo: number;
+  fullName: string;
+  type: string;
+  phoneNumber: string;
+  emailId: string;
 };
 
 export default function SavedGuestsView() {
-  const [guests, setGuests] = useState<GuestWithId[]>([]);
+  const [guests, setGuests] = useState<GuestRow[]>([]);
+  const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
+  const [editingGuest, setEditingGuest] = useState<GuestRow | null>(null);
+  const [guestToDelete, setGuestToDelete] = useState<GuestRow | null>(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingGuest, setEditingGuest] = useState<GuestWithId | null>(null);
-  const [deleteGuest, setDeleteGuest] = useState<GuestWithId | null>(null);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [perPage] = useState(10);
-
-  // Function to fetch guests data from API
-  const fetchGuestsData = async () => {
-    try {
-      setIsLoading(true);
-      setError(null);
-
-      // Fetch all guest contacts with a large limit to get all records for client-side pagination
-      // The API returns paginated data, so we request a large limit to get all guests at once
-      const response = await getGuestContacts(undefined, 1, 1000);
-
-      if (response.statusCode === 200 && response.data) {
-        const mappedGuests: GuestWithId[] = response.data.map(
-          (contact, index) => ({
-            id: contact.guestContactId,
-            srNo: index + 1,
-            fullName:
-              contact.displayName || `${contact.firstName} ${contact.lastName}`,
-            age: contact.dob ? calculateAge(contact.dob) : 0,
-            phoneNumber: contact.mobile || "NA",
-            emailId: contact.email || "NA",
-            dob: contact.dob, // Store the actual date of birth
-          })
-        );
-
-        setGuests(mappedGuests);
-      }
-    } catch (err: unknown) {
-      setError(getErrorMessage(err, "Failed to load guests data"));
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const [toast, setToast] = useState<{
+    message: string;
+    type: "success" | "error";
+  } | null>(null);
 
   useEffect(() => {
-    // Extract token from URL query parameter
-    const urlParams = new URLSearchParams(window.location.search);
-    const tokenFromUrl = urlParams.get("token");
+    setIsMounted(true);
 
-    if (tokenFromUrl) {
-      // Store token in localStorage
-      setToLocalStorage("token", tokenFromUrl);
-
-      // Optional: Remove token from URL for security
-      const newUrl = window.location.pathname;
-      window.history.replaceState({}, "", newUrl);
-    }
-
-    fetchGuestsData();
-  }, []);
-
-  const handleCreateGuest = async (formData: {
-    firstName: string;
-    lastName: string;
-    phoneCode: string;
-    phoneNumber: string;
-    dateOfBirth: string;
-    emailAddress: string;
-  }) => {
-    try {
-      setIsSubmitting(true);
-      setError(null);
-      setSuccessMessage(null);
-
-      const mobile = formatPhoneNumber(
-        formData.phoneCode,
-        formData.phoneNumber
-      );
-
-      const guestOwnerId = getGuestIdFromToken();
-      const isoDate = convertToISODate(formData.dateOfBirth);
-
-      if (!isoDate) {
-        setError("Invalid date format. Please use MM/DD/YYYY format.");
-        setIsSubmitting(false);
-        return;
-      }
-
-      const payload = {
-        guestOwnerId,
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.emailAddress,
-        mobile: mobile === "NA" ? "" : mobile,
-        dob: isoDate,
-        displayName: `${formData.firstName} ${formData.lastName}`,
-      };
-
+    const loadGuests = async () => {
       try {
-        const response = await createGuestContact(payload);
-
-        if (response.statusCode === 200 && response.data) {
-          const newGuest: GuestWithId = {
-            id: response.data.guestContactId,
-            srNo: guests.length + 1,
-            fullName: response.data.displayName,
-            age: calculateAge(response.data.dob),
-            phoneNumber: response.data.mobile,
-            emailId: response.data.email,
-          };
-
-          setGuests([...guests, newGuest]);
-          setIsModalOpen(false);
-          setEditingGuest(null);
-          setSuccessMessage("Guest created successfully!");
-          setTimeout(() => setSuccessMessage(null), 3000);
-        } else {
-          setError(response.message || "Failed to create guest");
+        setIsLoading(true);
+        setError(null);
+        const response = await getGuestContacts(undefined, 1, 100);
+        if (response.statusCode === 200 && Array.isArray(response.data)) {
+          const mapped: GuestRow[] = response.data.map((g, index) => ({
+            id: g.guestContactId,
+            srNo: index + 1,
+            fullName: g.displayName || `${g.firstName} ${g.lastName}`.trim(),
+            type: "Adult", // API does not provide type; default
+            phoneNumber: g.mobile || "NA",
+            emailId: g.email || "NA",
+          }));
+          setGuests(mapped);
         }
-      } catch (apiError) {
-        const newGuest: GuestWithId = {
-          id: Date.now().toString(),
-          srNo: guests.length + 1,
-          fullName: `${formData.firstName} ${formData.lastName}`,
-          age: calculateAge(formData.dateOfBirth),
-          phoneNumber: mobile,
-          emailId: formData.emailAddress,
-        };
-
-        setGuests([...guests, newGuest]);
-        setIsModalOpen(false);
-        setEditingGuest(null);
-      }
-    } catch (err: unknown) {
-      setError(handleAuthError(err, "Failed to create guest"));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleUpdateGuest = async (
-    guestId: string,
-    formData: {
-      firstName: string;
-      lastName: string;
-      phoneCode: string;
-      phoneNumber: string;
-      dateOfBirth: string;
-      emailAddress: string;
-    }
-  ) => {
-    try {
-      setIsSubmitting(true);
-      setError(null);
-      setSuccessMessage(null);
-
-      if (!hasValidToken()) {
-        setError("Please log in to update a guest.");
-        setIsSubmitting(false);
-        return;
-      }
-
-      const mobile = formatPhoneNumber(
-        formData.phoneCode,
-        formData.phoneNumber
-      );
-      const isoDate = convertToISODate(formData.dateOfBirth);
-
-      if (!isoDate) {
-        setError("Invalid date format. Please use MM/DD/YYYY format.");
-        setIsSubmitting(false);
-        return;
-      }
-
-      const payload = {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.emailAddress,
-        mobile: mobile === "NA" ? "" : mobile,
-        dob: isoDate,
-        displayName: `${formData.firstName} ${formData.lastName}`,
-        isActive: true,
-      };
-
-      console.log("Update Guest Payload:", payload);
-
-      const response = await updateGuestContact(guestId, payload);
-
-      if (response.statusCode === 200) {
-        setGuests((prevGuests) =>
-          prevGuests.map((guest) =>
-            guest.id === guestId
-              ? {
-                  ...guest,
-                  fullName: `${formData.firstName} ${formData.lastName}`,
-                  age: calculateAge(formData.dateOfBirth),
-                  phoneNumber: mobile,
-                  emailId: formData.emailAddress,
-                }
-              : guest
-          )
-        );
-        setIsModalOpen(false);
-        setEditingGuest(null);
-        setSuccessMessage("Guest updated successfully!");
-        setTimeout(() => setSuccessMessage(null), 3000);
-      } else {
-        setError(response.message || "Failed to update guest");
-      }
-    } catch (err: unknown) {
-      setError(handleAuthError(err, "Failed to update guest"));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleDeleteClick = useCallback((guest: GuestWithId) => {
-    setDeleteGuest(guest);
-    setIsDeleteModalOpen(true);
-  }, []);
-
-  const handleConfirmDelete = async () => {
-    if (!deleteGuest) return;
-
-    try {
-      setIsLoading(true);
-      setError(null);
-      setSuccessMessage(null);
-
-      if (!hasValidToken()) {
-        setError("Please log in to delete a guest.");
+      } catch (err) {
+        console.error("Failed to load guests", err);
+        setError("Failed to load guests");
+      } finally {
         setIsLoading(false);
-        setIsDeleteModalOpen(false);
-        return;
       }
+    };
 
-      const response = await deleteGuestContact(deleteGuest.id);
-
-      if (response.statusCode === 200) {
-        setGuests((prevGuests) =>
-          prevGuests
-            .filter((g) => g.id !== deleteGuest.id)
-            .map((g, index) => ({ ...g, srNo: index + 1 }))
-        );
-        setIsDeleteModalOpen(false);
-        setDeleteGuest(null);
-        setSuccessMessage("Guest deleted successfully!");
-        setTimeout(() => setSuccessMessage(null), 3000);
-      } else {
-        setError(response.message || "Failed to delete guest");
-      }
-    } catch (err: unknown) {
-      setError(handleAuthError(err, "Failed to delete guest"));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleEdit = useCallback((guest: GuestWithId) => {
-    setEditingGuest(guest);
-    setIsModalOpen(true);
+    void loadGuests();
   }, []);
 
-  const handleModalClose = useCallback(() => {
-    setIsModalOpen(false);
-    setEditingGuest(null);
-    setError(null);
-  }, []);
-
-  const handleModalSubmit = (formData: {
-    firstName: string;
-    lastName: string;
-    phoneCode: string;
-    phoneNumber: string;
-    dateOfBirth: string;
-    emailAddress: string;
-  }) => {
-    if (editingGuest) {
-      handleUpdateGuest(editingGuest.id, formData);
-    } else {
-      handleCreateGuest(formData);
-    }
-  };
-
-  const columns: TableColumn<GuestWithId>[] = useMemo(
-    () => [
-      { key: "srNo", label: "SR. NO." },
-      { key: "fullName", label: "FULL NAME" },
-      { key: "age", label: "AGE" },
-      { key: "phoneNumber", label: "PHONE NUMBER" },
-      { key: "emailId", label: "EMAIL ID" },
-      {
-        key: "actions",
-        label: "ACTIONS",
-        render: (_value: unknown, row: GuestWithId) => (
-          <div className={styles.actionsContainer}>
-            <button
-              className={styles.actionButton}
-              onClick={() => handleEdit(row)}
-              disabled={isLoading || isSubmitting}
+  const columns: TableColumn<GuestRow>[] = [
+    { key: "srNo", label: "SR. NO." },
+    { key: "fullName", label: "FULL NAME" },
+    { key: "type", label: "TYPE" },
+    { key: "phoneNumber", label: "PHONE NUMBER" },
+    { key: "emailId", label: "EMAIL ID" },
+    {
+      key: "actions",
+      label: "ACTIONS",
+      render: (_value, row) => (
+        <div className={styles.actionsContainer}>
+          <button
+            className={styles.actionButton}
+            type="button"
+            onClick={() => {
+              setEditingGuest(row);
+              setIsGuestModalOpen(true);
+            }}
+          >
+            <svg
+              className={styles.actionButtonIcon}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <svg
-                className={styles.actionButtonIcon}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                />
-              </svg>
-            </button>
-            <button
-              className={styles.actionButton}
-              onClick={() => handleDeleteClick(row)}
-              disabled={isLoading || isSubmitting}
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+              />
+            </svg>
+          </button>
+          <button
+            className={styles.actionButton}
+            type="button"
+            onClick={() => {
+              setGuestToDelete(row);
+              setIsDeleteModalOpen(true);
+            }}
+          >
+            <svg
+              className={styles.actionButtonIcon}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <svg
-                className={styles.actionButtonIcon}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                />
-              </svg>
-            </button>
-          </div>
-        ),
-      },
-    ],
-    [isLoading, isSubmitting, handleEdit, handleDeleteClick, styles]
-  );
-
-  // Client-side pagination: slice guests array for current page
-  const paginatedGuests = useMemo(() => {
-    const startIndex = (currentPage - 1) * perPage;
-    const endIndex = startIndex + perPage;
-    return guests.slice(startIndex, endIndex).map((guest, index) => ({
-      ...guest,
-      srNo: startIndex + index + 1, // Recalculate serial number for display
-    }));
-  }, [guests, currentPage, perPage]);
-
-  if (isLoading && guests.length === 0) {
-    return (
-      <div className={styles.container}>
-        <p>Loading guests...</p>
-      </div>
-    );
-  }
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              />
+            </svg>
+          </button>
+        </div>
+      ),
+    },
+  ];
 
   return (
     <>
       <div className={styles.container}>
-        {successMessage && (
-          <div className={styles.textSuccess}>
-            <span className={styles.successIcon}>✓</span>
-            {successMessage}
-          </div>
-        )}
-        {error && <div className={styles.textError}>Error: {error}</div>}
-
-        {/* Header with Add Button */}
         <div className={styles.header}>
           <h3 className={styles.headerTitle}>Guests List</h3>
           <CTAButton
@@ -450,7 +142,7 @@ export default function SavedGuestsView() {
             textColor={styles.white}
             iconBackgroundColor={styles.white}
             isMobile={false}
-            onClick={() => setIsModalOpen(true)}
+            onClick={() => setIsGuestModalOpen(true)}
             icon={
               <svg
                 className={styles.brandOrangeStroke}
@@ -465,55 +157,248 @@ export default function SavedGuestsView() {
                 <path d="M12 4v16m8-8H4" />
               </svg>
             }
-            style={{
-              opacity: isLoading || isSubmitting ? 0.6 : 1,
-              pointerEvents: isLoading || isSubmitting ? "none" : "auto",
-            }}
           />
         </div>
 
-        {/* Table */}
-        <Table columns={columns} data={paginatedGuests} />
-
-        {/* Pagination */}
-        <Pagination
-          page={currentPage}
-          setPage={setCurrentPage}
-          total={guests.length}
-          perPage={perPage}
-        />
+        {error && <p className={styles.textError}>{error}</p>}
+        <Table columns={columns} data={guests} />
       </div>
 
-      {/* Add Guest Modal */}
-      <AddGuestModal
-        isOpen={isModalOpen}
-        onClose={handleModalClose}
-        onSubmit={handleModalSubmit}
-        initialData={
-          editingGuest
-            ? {
-                firstName: editingGuest.fullName.split(" ")[0] || "",
-                lastName:
-                  editingGuest.fullName.split(" ").slice(1).join(" ") || "",
-                phoneNumber: editingGuest.phoneNumber,
-                dateOfBirth: editingGuest.dob
-                  ? convertFromISODate(editingGuest.dob)
-                  : "",
-                emailAddress: editingGuest.emailId,
-              }
-            : null
-        }
-      />
+      {toast && (
+        <div
+          className={`fixed right-4 top-4 z-[10050] rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg ${
+            toast.type === "success" ? "bg-green-600" : "bg-red-600"
+          }`}
+        >
+          {toast.message}
+        </div>
+      )}
 
-      <ConfirmationModal
-        isOpen={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
-        onConfirm={handleConfirmDelete}
-        title="Delete Guest"
-        message={`Are you sure you want to delete ${deleteGuest?.fullName}? This action cannot be undone.`}
-        confirmLabel="Delete"
-        cancelLabel="Cancel"
-      />
+      {isDeleteModalOpen && guestToDelete && (
+        <div
+          className="fixed inset-0 z-[10060] flex items-center justify-center bg-black/40"
+          onClick={() => {
+            if (!isLoading) {
+              setIsDeleteModalOpen(false);
+              setGuestToDelete(null);
+            }
+          }}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-lg font-semibold text-gray-900">
+              Delete Guest
+            </h2>
+            <p className="mt-3 text-sm text-gray-700">
+              Are you sure you want to delete{" "}
+              <span className="font-semibold">{guestToDelete.fullName}</span>?
+              This action cannot be undone.
+            </p>
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                disabled={isLoading}
+                className="rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+                onClick={() => {
+                  setIsDeleteModalOpen(false);
+                  setGuestToDelete(null);
+                }}
+              >
+                No, Keep Guest
+              </button>
+              <button
+                type="button"
+                disabled={isLoading}
+                className="rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-red-400"
+                onClick={async () => {
+                  if (!guestToDelete) return;
+                  try {
+                    setIsLoading(true);
+                    await deleteSavedGuest(guestToDelete.id);
+                    setGuests((prev) =>
+                      prev
+                        .filter((g) => g.id !== guestToDelete.id)
+                        .map((g, index) => ({ ...g, srNo: index + 1 }))
+                    );
+                    setToast({
+                      type: "success",
+                      message: "Guest deleted successfully.",
+                    });
+                    setTimeout(() => setToast(null), 3000);
+                  } catch (err) {
+                    console.error("Failed to delete guest", err);
+                    setToast({
+                      type: "error",
+                      message: "Failed to delete guest. Please try again.",
+                    });
+                    setTimeout(() => setToast(null), 3000);
+                  } finally {
+                    setIsLoading(false);
+                    setIsDeleteModalOpen(false);
+                    setGuestToDelete(null);
+                  }
+                }}
+              >
+                Yes, Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isMounted && isGuestModalOpen && (
+        <SavedGuestFormModal
+          mode={editingGuest ? "edit" : "create"}
+          initialGuest={editingGuest}
+          onClose={() => {
+            setIsGuestModalOpen(false);
+            setEditingGuest(null);
+          }}
+          onSubmit={async ({
+            id,
+            firstName,
+            lastName,
+            type,
+            phoneCode,
+            phoneNumber,
+            email,
+            dob,
+          }) => {
+            setError(null);
+            const mobile =
+              phoneNumber.trim() === ""
+                ? ""
+                : `${phoneCode} ${phoneNumber}`.trim();
+
+            if (id) {
+              // OPTIMISTIC UPDATE: update table first, then sync with API
+              setGuests((prev) =>
+                prev.map((g) =>
+                  g.id === id
+                    ? {
+                        ...g,
+                        fullName: `${firstName} ${lastName}`.trim(),
+                        type,
+                        phoneNumber: mobile || "NA",
+                        emailId: email || "NA",
+                      }
+                    : g
+                )
+              );
+
+              try {
+                await updateGuestContact(id, {
+                  firstName,
+                  lastName,
+                  email,
+                  mobile,
+                  dob,
+                  displayName: `${firstName} ${lastName}`.trim(),
+                  isActive: true,
+                });
+
+                setToast({
+                  type: "success",
+                  message: "Guest updated successfully.",
+                });
+                setTimeout(() => setToast(null), 3000);
+              } catch (apiErr) {
+                console.error("Failed to update guest on server", apiErr);
+                setToast({
+                  type: "error",
+                  message:
+                    "Guest updated locally but failed to save on server.",
+                });
+                setTimeout(() => setToast(null), 3000);
+              }
+            } else {
+              // CREATE: optimistic update – show immediately in table, then sync with API
+              const tempId = `temp-${Date.now()}`;
+              const optimisticGuest: GuestRow = {
+                id: tempId,
+                srNo: guests.length + 1,
+                fullName: `${firstName} ${lastName}`.trim(),
+                type,
+                phoneNumber: mobile || "NA",
+                emailId: email || "NA",
+              };
+
+              setGuests((prev) => [...prev, optimisticGuest]);
+
+              try {
+                const response = await createGuestContact({
+                  guestOwnerId: localStorage.getItem("guestId") ?? "",
+                  firstName,
+                  lastName,
+                  email,
+                  mobile,
+                  // dob,
+                  displayName: `${firstName} ${lastName}`.trim(),
+                });
+
+                if (response.statusCode === 200 && response.data) {
+                  const apiGuest = response.data;
+                  setGuests((prev) =>
+                    prev.map((g) =>
+                      g.id === tempId
+                        ? {
+                            ...g,
+                            id: apiGuest.guestContactId,
+                            fullName:
+                              apiGuest.displayName ||
+                              `${apiGuest.firstName} ${apiGuest.lastName}`.trim(),
+                            phoneNumber: apiGuest.mobile || "NA",
+                            emailId: apiGuest.email || "NA",
+                          }
+                        : g
+                    )
+                  );
+                  setToast({
+                    type: "success",
+                    message: "Guest saved successfully.",
+                  });
+                  setTimeout(() => setToast(null), 3000);
+                } else if (
+                  response.statusCode === 409 ||
+                  response.message.toLowerCase().includes("already")
+                ) {
+                  // Duplicate or validation error – remove optimistic row
+                  setGuests((prev) =>
+                    prev
+                      .filter((g) => g.id !== tempId)
+                      .map((g, index) => ({ ...g, srNo: index + 1 }))
+                  );
+                  setToast({
+                    type: "error",
+                    message:
+                      "Guest already exists. Please use a different contact.",
+                  });
+                  setTimeout(() => setToast(null), 3000);
+                }
+              } catch (apiErr) {
+                console.error("Failed to save guest", apiErr);
+                // remove optimistic row on failure
+                setGuests((prev) =>
+                  prev
+                    .filter((g) => g.id !== tempId)
+                    .map((g, index) => ({ ...g, srNo: index + 1 }))
+                );
+                setToast({
+                  type: "error",
+                  message: "Unable to save guest right now. Please try again.",
+                });
+                setTimeout(() => setToast(null), 3000);
+              }
+            }
+
+            setIsGuestModalOpen(false);
+            setEditingGuest(null);
+          }}
+        />
+      )}
     </>
   );
 }
