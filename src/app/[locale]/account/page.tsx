@@ -8,7 +8,9 @@ export default function AccountOverviewPage() {
 
   return (
     <OverviewView
-      onViewBookingDetails={() => router.push("/account/booking-details")}
+      onViewBookingDetails={(bookingIdentifier) =>
+        router.push(`/account/booking-details/${bookingIdentifier}`)
+      }
     />
   );
 }
