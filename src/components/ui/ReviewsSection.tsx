@@ -393,9 +393,11 @@ function ReviewCard({ review }: { review: Review }) {
       {/* Review Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent
-          className={`max-w-[310px] md:max-w-[520px] bg-white p-0 rounded-lg overflow-hidden shadow-2xl [&>div]:overflow-hidden [&>div]:max-h-[85vh] [&>div]:min-h-0 [&>div]:rounded-lg [&>div>div:nth-child(2)]:overflow-y-scroll [&>div>div:nth-child(2)]:max-h-[85vh] [&>div>div:nth-child(2)]:md:max-h-[calc(85vh-50px)] [&>div>div:first-child]:hidden [&>div>div:last-child]:hidden [&>div>div:last-child]:md:!hidden ${styles.reviewModal}`}
+          className={`max-w-[310px] md:max-w-[520px] bg-white p-0 rounded-lg overflow-hidden shadow-2xl max-h-[85vh] flex flex-col ${styles.reviewModal}`}
         >
-          <div className="p-6 md:p-8">
+          <div
+            className={`p-6 md:p-8 overflow-y-auto max-h-[75vh] ${styles.reviewModalContent}`}
+          >
             {/* Profile Section */}
             <div className="flex flex-col items-center mb-8">
               <div className="bg-white pt-2 pb-4 px-2 rounded-md shadow-lg w-[160px] relative">

@@ -168,7 +168,7 @@ export type SignUpPayload = {
   firstName: string;
   lastName: string;
   email: string;
-  dob: string;
+  dob?: string;
   mobile: string;
   password: string;
   isPromotionsOptIn: boolean;

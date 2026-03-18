@@ -691,14 +691,23 @@
     top: 100%;
     left: 0;
     z-index: 120;
-    width: max-content;
-    max-width: calc(100vw - 48px);
+    width: fit-content;
+    max-width: min(420px, calc(100vw - 24px));
     background: $white;
     border: 1px solid $white;
     border-radius: 20px;
     padding: 12px;
     box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.16);
     box-sizing: border-box;
+
+    @media (max-width: 769px) {
+      left: 0;
+      right: 0;
+      transform: none;
+      width: 100%;
+      max-width: 100%;
+      padding: 10px;
+    }
   }
 
   & .dobCalendarIcon {
@@ -706,10 +715,128 @@
     color: #888;
   }
 
+  & .dobMonthCaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  & .dobMonthLabel {
+    font-family: $font-syne;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f1f1f;
+    line-height: 1;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  & .dobYearInput {
+    width: 64px;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1;
+    text-align: left;
+    padding: 0;
+    appearance: textfield;
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  & .dobYearControl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  & .dobYearStepper {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+
+    button {
+      width: 14px;
+      height: 10px;
+      border: none;
+      background: transparent;
+      color: #444;
+      font-size: 8px;
+      line-height: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+  }
+
+  & .dobYearControl:hover .dobYearStepper,
+  & .dobYearControl:focus-within .dobYearStepper {
+    display: inline-flex;
+  }
+
+  & .dobMonthNav {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  & .dobNavButton {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: #000;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      stroke: #000;
+      stroke-width: 1.7;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
   & .dobDayPicker:global(.rdp-root) {
     --rdp-day-width: 32px;
     --rdp-day-height: 32px;
     --rdp-months-gap: 0;
+    --rdp-accent-color: #2563eb;
+    --rdp-accent-background-color: #dbeafe;
 
     :global(.rdp-months) {
       display: block !important;
@@ -724,6 +851,22 @@
 
     :global(.rdp-day_button) {
       font-size: 12px;
+    }
+
+    :global(.rdp-selected .rdp-day_button) {
+      background-color: #2563eb !important;
+      color: #fff !important;
+      border-color: #2563eb !important;
+    }
+
+    :global(.rdp-today:not(.rdp-selected) .rdp-day_button) {
+      border: 1px solid #2563eb;
+      color: #2563eb;
+    }
+
+    @media (max-width: 769px) {
+      --rdp-day-width: 36px;
+      --rdp-day-height: 36px;
     }
   }
 
