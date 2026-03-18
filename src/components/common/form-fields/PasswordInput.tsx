@@ -22,6 +22,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
       labelClassName,
       inputWrapperClassName,
       inputClassName,
+      style,
       ...props
     },
     ref
@@ -34,11 +35,15 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           {label}
           {required && <span className="text-red-600">*</span>}
         </label>
-        <div className={inputWrapperClassName}>
+        <div className={inputWrapperClassName} style={{ position: "relative" }}>
           <input
             ref={ref}
             type={visible ? "text" : "password"}
             className={inputClassName}
+            style={{
+              ...style,
+              paddingRight: style?.paddingRight ?? "44px",
+            }}
             {...props}
           />
           <button
@@ -51,9 +56,13 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
               border: "none",
               cursor: "pointer",
               padding: 0,
-              marginLeft: "8px",
+              position: "absolute",
+              right: "14px",
+              top: "50%",
+              transform: "translateY(-50%)",
               display: "flex",
               alignItems: "center",
+              justifyContent: "center",
             }}
           >
             <span
