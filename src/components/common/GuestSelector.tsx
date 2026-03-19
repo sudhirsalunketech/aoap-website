@@ -32,6 +32,7 @@ export default function GuestSelector({
   children,
 }: GuestSelectorProps) {
   const { maxGuests, maxChildren, maxPets } = useBookingLimits();
+  const MIN_ADULTS = 1;
 
   const handleDecrement = (
     current: number,
@@ -54,11 +55,13 @@ export default function GuestSelector({
     count,
     onDecrement,
     onIncrement,
+    disableDecrement = false,
   }: {
     label: string;
     count: number;
     onDecrement: () => void;
     onIncrement: () => void;
+    disableDecrement?: boolean;
   }) => (
     <div className="flex items-center justify-between guest-selector-row">
       <span className="guest-selector-label">{label}</span>
@@ -66,7 +69,7 @@ export default function GuestSelector({
         <button
           type="button"
           onClick={onDecrement}
-          disabled={count === 0}
+          disabled={disableDecrement || count === 0}
           className="guest-selector-button"
         >
           <Image
@@ -109,10 +112,13 @@ export default function GuestSelector({
           <GuestCounter
             label="Adults"
             count={adults}
-            onDecrement={() => handleDecrement(adults, onAdultsChange)}
+            onDecrement={() => {
+              if (adults > MIN_ADULTS) handleDecrement(adults, onAdultsChange);
+            }}
             onIncrement={() => {
               if (adults < maxGuests) handleIncrement(adults, onAdultsChange);
             }}
+            disableDecrement={adults <= MIN_ADULTS}
           />
           <GuestCounter
             label="Children"
