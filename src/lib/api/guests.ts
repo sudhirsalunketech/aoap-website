@@ -311,10 +311,39 @@ export const verifyOtp = async (
   payload: VerifyOtpPayload,
   authToken?: string
 ) => {
-  const response = await axiosAPI.post("/guest/verify/otp", payload, {
-    ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+  const headers = authToken
+    ? { headers: { Authorization: `Bearer ${authToken}` } }
+    : {};
+
+  const buildVerifyPayload = (
+    verificationType: "EMAIL" | "MOBILE" | "PHONE"
+  ) => ({
+    // Keep legacy key names and add backend-friendly aliases.
+    type: verificationType,
+    otp: payload.otp,
+    verificationType,
+    verification_type: verificationType,
+    otpCode: payload.otp,
+    otp_code: payload.otp,
   });
-  return response;
+
+  try {
+    return await axiosAPI.post(
+      "/guest/verify/otp",
+      buildVerifyPayload(payload.type),
+      headers
+    );
+  } catch (error) {
+    // Some environments accept PHONE instead of MOBILE.
+    if (payload.type === "MOBILE") {
+      return axiosAPI.post(
+        "/guest/verify/otp",
+        buildVerifyPayload("PHONE"),
+        headers
+      );
+    }
+    throw error;
+  }
 };
 
 /**
