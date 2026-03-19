@@ -616,6 +616,7 @@ export default function SignUpPopup({
       };
 
       const profile = rawResponse?.data ?? rawResponse;
+      console.log(profile);
       const guest = profile?.guest ?? {};
       const email = (guest.email ?? profile?.email ?? "") || "";
       const mobile = (guest.mobile ?? profile?.mobile ?? "") || "";
@@ -768,16 +769,47 @@ export default function SignUpPopup({
       });
 
       // Extract token from redirectUrl
-      if (response.redirectUrl) {
-        const url = new URL(response.redirectUrl);
-        const token = url.searchParams.get("token");
-        if (token) {
-          localStorage.setItem(AUTH_TOKEN_KEY, token);
-          dispatch(setTokenFromCallback(token));
+      const redirectUrl = response.redirectUrl ?? response.data?.redirectUrl;
+      if (redirectUrl) {
+        try {
+          const url = new URL(redirectUrl);
+          const token = url.searchParams.get("token");
+          if (token) {
+            localStorage.setItem(AUTH_TOKEN_KEY, token);
+            dispatch(setTokenFromCallback(token));
+          }
+        } catch {
+          // Ignore invalid redirect URL and continue.
         }
       }
 
-      // Always resolve OTP gating from profile flags after login.
+      // Prefer verification payload returned by /guest/signin.
+      const verification = response.verification ?? response.data?.verification;
+      if (verification) {
+        const emailUnverified = !verification.emailVerified;
+        const mobileUnverified = !verification.mobileVerified;
+
+        if (emailUnverified || mobileUnverified) {
+          // Do not call profile APIs here; auth refresh redirect on failure can
+          // close the popup before OTP UI renders.
+          setRegisteredEmail(normalizedEmail);
+          setRegisteredPhone("");
+          setNeedsEmailVerification(emailUnverified);
+          setNeedsMobileVerification(mobileUnverified);
+          setShowOtpVerification(true);
+          setOtpOnlyMode(true);
+          setActiveView("register");
+
+          setMobileTimer(
+            mobileUnverified && verification.mobileOtpSent ? 60 : 0
+          );
+          setEmailTimer(emailUnverified && verification.emailOtpSent ? 60 : 0);
+
+          return;
+        }
+      }
+
+      // Backward-compatible fallback for older sign-in responses.
       try {
         const { emailUnverified, mobileUnverified, email, mobile } =
           await getProfileVerificationStatus();
@@ -791,7 +823,6 @@ export default function SignUpPopup({
           setOtpOnlyMode(true);
           setActiveView("register");
 
-          // Trigger OTP resend for each unverified channel
           const resendPromises: Promise<unknown>[] = [];
           const authToken = getOtpRequestToken();
           if (mobileUnverified) {

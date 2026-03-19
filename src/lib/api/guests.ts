@@ -206,8 +206,20 @@ export type SignInPayload = {
   password: string;
 };
 
+export type SignInVerification = {
+  emailVerified: boolean;
+  mobileVerified: boolean;
+  emailOtpSent: boolean;
+  mobileOtpSent: boolean;
+};
+
 export type SignInResponse = {
-  redirectUrl: string;
+  redirectUrl?: string;
+  verification?: SignInVerification;
+  data?: {
+    redirectUrl?: string;
+    verification?: SignInVerification;
+  };
 };
 
 export type MobileLoginPayload = {
