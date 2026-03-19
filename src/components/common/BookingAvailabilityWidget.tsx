@@ -28,7 +28,7 @@ export default function BookingAvailabilityWidget({
   const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
 
   const [dateRange, setDateRange] = useState<DateRange>();
-  const [adults, setAdults] = useState(0);
+  const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
   const [pets, setPets] = useState(0);
   const [isMobilePopupOpen, setIsMobilePopupOpen] = useState(false);

@@ -8,7 +8,7 @@
   width: 100%;
   max-height: 85vh;
   height: auto;
-  padding: 0;
+  padding: 0 !important;
   box-shadow: none;
   overflow: visible;
   background-color: transparent !important;
@@ -44,18 +44,18 @@
   }
 
   &::before {
-    top: -7px;
+    top: -12px;
     background-image: url("/images/grunge_white_background.png");
   }
 
   &::after {
-    bottom: -7px;
+    bottom: -12px;
     background-image: url("/images/grunge-bottom-white-background.png");
   }
 
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     grid-template-columns: 1fr;
-    height: 50%;
+    height: 100%;
     width: 100%;
     overflow: visible;
 
@@ -98,7 +98,7 @@
   background-size: cover;
   background-repeat: no-repeat;
 
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     display: none;
   }
 }
@@ -107,7 +107,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  height: 98%;
+  height: 100%;
   margin: auto;
   padding: 2rem 2.7rem;
   padding-top: 1.5em;
@@ -117,7 +117,7 @@
   scrollbar-width: none;
   overflow-x: hidden;
 
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     width: 100%;
     height: 100%;
     padding: 1rem;
@@ -129,6 +129,35 @@
     padding-bottom: 2rem;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+.panelLogoImage {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  transform: translateX(-50%);
+  z-index: 2;
+  filter: drop-shadow(0px 4px 32px rgba(0, 0, 0, 0.16));
+
+  @media (max-width: 767px) {
+    top: 50px;
+  }
+}
+
+.loginSocialButtons {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.loginSwitchModeButton {
+  max-width: 400px !important;
+}
+
+.loginSignupText {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
 }
 
 .closeButton {
@@ -143,13 +172,12 @@
   line-height: 1;
   cursor: pointer;
   color: $dark-gray-1;
-  opacity: 0.7;
+  opacity: 0;
 
   &:hover {
-    opacity: 0.5;
+    color: $brand-orange;
   }
-  @media (max-width: 769px) {
-    color: $dark-gray-1;
+  @media (max-width: 767px) {
     top: 0.25rem;
     right: -10px;
   }
@@ -167,7 +195,7 @@
   top: 4px;
   width: calc(100% - 28px);
   z-index: 15;
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     width: 97%;
     left: 10px;
   }
@@ -178,12 +206,12 @@
   padding: 0;
   opacity: 0.8;
 
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     position: static;
     width: 24px;
     height: 24px;
     opacity: 1;
-    color: #5d5d5d;
+    color: $dark-gray-1;
   }
 }
 
@@ -192,7 +220,7 @@
   right: 4px;
   z-index: 15;
 
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     top: 4px;
     right: 10px;
   }
@@ -207,8 +235,73 @@
   font-style: normal;
   font-weight: 600;
   line-height: normal;
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     font-size: 20px;
+  }
+}
+
+.loginTitle {
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.mobileBackButton {
+  display: none;
+
+  @media (max-width: 767px) {
+    box-sizing: border-box;
+    position: absolute;
+    width: 40.25px;
+    height: 40.25px;
+    left: 20px;
+    top: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: $white;
+    border: 0.981746px solid $border-light-soft-blue;
+    border-radius: 11.7809px;
+    color: $mobile-back-button-text;
+    cursor: pointer;
+    z-index: 30;
+    padding: 0;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    &:hover {
+      opacity: 0.92;
+    }
+  }
+}
+
+.mobileFormLogo {
+  display: none;
+
+  @media (max-width: 767px) {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin: 18px auto 8px;
+    margin-bottom: 30px;
+    filter: drop-shadow(0px 4px 16px rgba(0, 0, 0, 0.12));
+  }
+}
+
+.mobileLogoHeading {
+  @media (max-width: 767px) {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    padding-bottom: 0 !important;
+    margin: 0 auto 16px !important;
+    text-align: center;
   }
 }
 
@@ -250,7 +343,7 @@
   min-height: 470px;
   align-items: stretch;
   position: relative;
-  // Same grunge behavior for register/OTP flow
+  // Register/OTP shell
   &::before,
   &::after {
     content: "";
@@ -265,42 +358,31 @@
   }
 
   &::before {
-    top: -7px;
+    top: -12px;
     background-image: url("/images/grunge_white_background.png");
   }
 
   &::after {
-    bottom: -7px;
+    bottom: -12px;
     background-image: url("/images/grunge-bottom-white-background.png");
   }
 
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     grid-template-columns: 1fr;
-    width: 90%;
-    overflow: visible;
-    margin: auto;
+    width: 100dvw;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    margin: 0;
     left: 0;
-    height: 50%;
+    min-height: 100dvh;
     padding: 0;
     background-color: $white;
-    border-radius: 4px;
+    border-radius: 0;
+
     &::before,
     &::after {
-      left: 0;
-      width: 100%;
-      height: 18px;
-    }
-
-    &::before {
-      top: -9px;
-      background-image: url("/images/grunge_white_background.png");
-    }
-
-    &::after {
-      position: absolute;
-      bottom: -10px;
-      width: 100%;
-      background-image: url("/images/grunge-bottom-white-background.png");
+      display: none;
     }
 
     // Hide the left image panel on mobile
@@ -313,13 +395,14 @@
 .modalImageWapper {
   display: block;
   width: 100%;
-  border-radius: 16px 0 0 16px;
+  position: relative;
+  overflow: hidden;
   background-color: #d3d3d3;
   background-image: url("/images/signup-form-poster.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     display: none;
   }
 }
@@ -327,9 +410,8 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  height: 97%;
-  min-height: 97%;
-  margin-top: 7px;
+  height: 100%;
+  min-height: 100%;
   padding: 2rem 2.7rem;
   background-color: $white;
   position: relative;
@@ -337,16 +419,39 @@
   scrollbar-width: none;
   overflow-x: hidden;
 
-  @media (max-width: 769px) {
-    width: 90%;
-    height: 100%;
+  @media (max-width: 767px) {
+    width: 100%;
+    height: auto;
+    min-height: unset;
     margin: 0 auto;
     padding: 76px 15px 22px;
-    overflow-y: auto;
-    scrollbar-width: none;
+    padding-top: 30px !important;
+    border-radius: 30px;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: $scrollbar-thumb transparent;
     padding-bottom: 22px;
     -webkit-overflow-scrolling: touch;
-    background: #ffffff;
+    background: $white;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $scrollbar-thumb;
+      border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: $scrollbar-thumb-hover;
+    }
+
     &::before,
     &::after {
       display: none;
@@ -364,7 +469,7 @@
     text-align: center;
     line-height: 2.4em;
     padding-bottom: 2.2em;
-    @media (max-width: 769px) {
+    @media (max-width: 767px) {
       position: absolute;
       top: 36px;
       left: 50%;
@@ -378,7 +483,7 @@
       display: inline-block;
       font-size: 24px;
       font-weight: 600;
-      @media (max-width: 769px) {
+      @media (max-width: 767px) {
         font-family: $font-syne;
         margin-top: 0;
         font-size: 20px;
@@ -635,7 +740,7 @@
         }
       }
 
-      @media (max-width: 769px) {
+      @media (max-width: 767px) {
         padding: 20px 16px;
       }
     }
@@ -691,8 +796,8 @@
     top: 100%;
     left: 0;
     z-index: 120;
-    width: fit-content;
-    max-width: min(420px, calc(100vw - 24px));
+    width: 100%;
+    max-width: 100%;
     background: $white;
     border: 1px solid $white;
     border-radius: 20px;
@@ -700,7 +805,7 @@
     box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.16);
     box-sizing: border-box;
 
-    @media (max-width: 769px) {
+    @media (max-width: 767px) {
       left: 0;
       right: 0;
       transform: none;
@@ -733,6 +838,124 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+  }
+
+  & .dobDropdownGroup {
+    position: relative;
+  }
+
+  & .dobDropdownTrigger {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: $text-primary;
+    font-family: $font-syne;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 20px 8px 8px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  & .dobDropdownTriggerActive {
+    border-color: $brand-orange;
+    background: $white;
+  }
+
+  & .dobDropdownCaret {
+    position: absolute;
+    right: 12px;
+    bottom: 2px;
+    width: 8px;
+    height: 8px;
+    background: $brand-orange;
+    clip-path: polygon(0% 100%, 100% 0%, 100% 100%);
+    border-radius: 0 3px 3px 3px;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  & .dobDropdownMenu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    max-height: 180px;
+    overflow-y: auto;
+    background: $white;
+    border: 1px solid $border-light-blue;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    z-index: 20;
+    scrollbar-width: thin;
+    scrollbar-color: $scrollbar-thumb transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $scrollbar-thumb;
+      border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: $scrollbar-thumb-hover;
+    }
+  }
+
+  & .dobMonthMenu {
+    min-width: 132px;
+  }
+
+  & .dobYearMenu {
+    min-width: 102px;
+  }
+
+  & .dobDropdownOption {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-family: $font-poppins;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: $text-primary;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: $light-orange-100;
+    }
+  }
+
+  & .dobDropdownOptionActive {
+    color: $brand-orange-200;
+    background: $light-orange-100;
+    font-weight: 500;
+  }
+
+  & .dobDropdownOptionDisabled {
+    color: $placeholder-gray;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
   }
 
   & .dobYearInput {
@@ -835,8 +1058,8 @@
     --rdp-day-width: 32px;
     --rdp-day-height: 32px;
     --rdp-months-gap: 0;
-    --rdp-accent-color: #2563eb;
-    --rdp-accent-background-color: #dbeafe;
+    --rdp-accent-color: $ui-highlight-peach;
+    --rdp-accent-background-color: $ui-highlight-peach;
 
     :global(.rdp-months) {
       display: block !important;
@@ -854,17 +1077,17 @@
     }
 
     :global(.rdp-selected .rdp-day_button) {
-      background-color: #2563eb !important;
-      color: #fff !important;
-      border-color: #2563eb !important;
+      background-color: $ui-highlight-peach !important;
+      color: $text-dark !important;
+      border-color: $ui-highlight-peach !important;
     }
 
     :global(.rdp-today:not(.rdp-selected) .rdp-day_button) {
-      border: 1px solid #2563eb;
-      color: #2563eb;
+      border: 1px solid $ui-highlight-peach;
+      color: $brand-orange-200;
     }
 
-    @media (max-width: 769px) {
+    @media (max-width: 767px) {
       --rdp-day-width: 36px;
       --rdp-day-height: 36px;
     }
@@ -876,18 +1099,18 @@
     color: $black;
     font-weight: 400;
     margin: 0.8em 0;
-    @media (max-width: 769px) {
+    @media (max-width: 767px) {
       line-height: 1.25;
     }
   }
 
   & .createAccountWrapper {
-    @media (max-width: 769px) {
+    @media (max-width: 767px) {
       margin-top: 0;
     }
 
     form {
-      @media (max-width: 769px) {
+      @media (max-width: 767px) {
         width: 345px;
         max-width: 100%;
         margin: 0 auto;
@@ -895,7 +1118,7 @@
     }
 
     & .conditionWrapper {
-      @media (max-width: 769px) {
+      @media (max-width: 767px) {
         display: flex;
         flex-direction: column;
         gap: 6px;
@@ -908,11 +1131,11 @@
       text-align: left;
       font-size: 11px;
       line-height: 1;
-      @media (max-width: 769px) {
+      @media (max-width: 767px) {
         max-width: 312px;
         margin: 10px auto 0;
         text-align: center;
-        color: #333333;
+        color: $gray-333;
         line-height: 1.5;
       }
     }
@@ -930,9 +1153,9 @@
     text-align: center !important;
   }
 
-  @media (max-width: 769px) {
-    width: 345px !important;
-    max-width: 100%;
+  @media (max-width: 767px) {
+    width: 100% !important;
+    max-width: none;
     height: 44px !important;
     border-radius: 40px !important;
     margin-inline: auto;
@@ -950,7 +1173,7 @@
 }
 
 .loginFieldWidth {
-  width: 90%;
+  width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
@@ -958,10 +1181,11 @@
 /* =======================================
    Global Mobile Overrides
 ======================================= */
-@media (max-width: 769px) {
+@media (max-width: 767px) {
   .dialogContent {
-    max-width: 100% !important;
-    height: 60vh !important;
+    max-width: 100dvw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -986,10 +1210,21 @@
     }
   }
 
+  .loginDialogContent {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+  }
+
   .container {
     grid-template-columns: 1fr;
-    height: 50%;
-    width: 90%;
+    height: 100%;
+    width: 100%;
     margin: auto;
     left: 0;
     background-color: $white;
@@ -998,17 +1233,17 @@
     &::after {
       left: 0;
       width: 100%;
-      height: 18px;
+      height: 20px;
     }
 
     &::before {
-      top: -9px;
+      top: -12px;
       background-image: url("/images/grunge_white_background.png");
     }
 
     &::after {
       position: absolute;
-      bottom: -10px;
+      bottom: -12px;
       background-image: url("/images/grunge-bottom-white-background.png");
     }
 
@@ -1023,6 +1258,268 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+  }
+
+  .loginContainer {
+    width: 100dvw;
+    height: 100dvh;
+    max-height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    border-radius: 0;
+    overflow: hidden;
+    background: $white;
+    transition: grid-template-rows 0.28s ease;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    > div:first-child {
+      display: block;
+    }
+  }
+
+  .loginContainerExpanded {
+    grid-template-rows: 0fr 1fr;
+  }
+
+  .otpMobileContainer {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    border-radius: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    background: $white;
+    transition: grid-template-rows 0.28s ease;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    > div:first-child {
+      display: block;
+    }
+  }
+
+  .otpMobileContainerExpanded {
+    grid-template-rows: 0fr 1fr;
+  }
+
+  .otpMobileImageContainer {
+    display: block !important;
+    height: auto;
+    min-height: 0;
+    border-radius: 0;
+    background-position: center top;
+    position: relative;
+    z-index: 1;
+    transition: opacity 0.28s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(180deg, $black 0%, rgba($black, 0) 85%);
+      z-index: 1;
+      pointer-events: none;
+    }
+  }
+
+  .otpMobileContainerExpanded .otpMobileImageContainer {
+    opacity: 0;
+  }
+
+  .otpMobileContentContainer {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    background: $white;
+    border-radius: 30px 30px 0 0;
+    border: 1px solid $surface-border-light;
+    padding: 44px 20px 22px;
+    margin-top: -20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: $scrollbar-thumb transparent;
+    transition:
+      margin-top 0.28s ease,
+      border-radius 0.28s ease;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $scrollbar-thumb;
+      border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: $scrollbar-thumb-hover;
+    }
+  }
+
+  .otpMobileContentContainerExpanded {
+    margin-top: 0;
+    border-radius: 0;
+  }
+
+  .otpTopHandle {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 134px;
+    height: 5px;
+    transform: translateX(-50%);
+    border: none;
+    border-radius: 100px;
+    background: $gray-333;
+    padding: 0;
+    margin: 0;
+    cursor: ns-resize;
+    touch-action: none;
+    z-index: 20;
+  }
+
+  .loginImageContainer {
+    display: block !important;
+    height: auto;
+    min-height: 0;
+    border-radius: 0;
+    background-position: center top;
+    position: relative;
+    z-index: 1;
+    transition: opacity 0.28s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(180deg, $black 0%, rgba($black, 0) 85%);
+      z-index: 1;
+      pointer-events: none;
+    }
+  }
+
+  .loginContainerExpanded .loginImageContainer {
+    opacity: 0;
+  }
+
+  .loginFormContent {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    background: $white;
+    border-radius: 30px 30px 0 0;
+    box-shadow: none;
+    padding: 32px 20px 20px;
+    margin-top: -20px;
+    z-index: 3;
+    box-sizing: border-box;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: $scrollbar-thumb transparent;
+    transition:
+      margin-top 0.28s ease,
+      border-radius 0.28s ease,
+      box-shadow 0.28s ease;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $scrollbar-thumb;
+      border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: $scrollbar-thumb-hover;
+    }
+
+    .title {
+      width: 80%;
+      max-width: 80%;
+      margin: 0 auto 20px;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      font-size: 24px;
+      line-height: 29px;
+      text-align: center;
+    }
+  }
+
+  .loginFormContentExpanded {
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .loginTopHandle {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 134px;
+    height: 5px;
+    transform: translateX(-50%);
+    border: none;
+    border-radius: 100px;
+    background: $gray-333;
+    padding: 0;
+    margin: 0;
+    cursor: ns-resize;
+    touch-action: none;
+    z-index: 6;
+  }
+
+  .loginCloseButton {
+    top: 10px;
+    right: 12px;
+    opacity: 1;
+  }
+
+  .loginFieldWidth,
+  .separatorContainer,
+  .loginSocialButtons,
+  .loginSwitchModeButton,
+  .loginSignupText {
+    width: 100%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .fullWidthCta {
+    width: 100% !important;
+    max-width: none;
   }
 }
 
@@ -1094,7 +1591,7 @@
   display: flex !important;
   align-items: center;
 
-  @media (max-width: 769px) {
+  @media (max-width: 767px) {
     width: 46px;
     height: 14px;
 
@@ -1104,7 +1601,7 @@
       gap: 3px !important;
       font-size: 12px !important;
       line-height: 14px;
-      color: #5d5d5d;
+      color: $dark-gray-1;
     }
 
     img {

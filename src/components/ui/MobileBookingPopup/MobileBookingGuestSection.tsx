@@ -93,6 +93,7 @@ export default function MobileBookingGuestSection({
   onPetsChange,
 }: MobileBookingGuestSectionProps) {
   const { maxGuests, maxChildren, maxPets } = useBookingLimits();
+  const MIN_ADULTS = 1;
 
   const handleDecrement = (
     current: number,
@@ -138,11 +139,13 @@ export default function MobileBookingGuestSection({
         <GuestCounter
           label="Adults"
           count={adults}
-          onDecrement={() => handleDecrement(adults, onAdultsChange)}
+          onDecrement={() => {
+            if (adults > MIN_ADULTS) handleDecrement(adults, onAdultsChange);
+          }}
           onIncrement={() => {
             if (adults < maxGuests) handleIncrement(adults, onAdultsChange);
           }}
-          disableDecrement={adults === 0}
+          disableDecrement={adults <= MIN_ADULTS}
           disableIncrement={adults >= maxGuests}
         />
         <GuestCounter

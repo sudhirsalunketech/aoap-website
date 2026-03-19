@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import styles from "./MobileBookingPopup.module.scss";
@@ -21,6 +22,13 @@ export default function MobileBookingPopup({
   onCheckAvailability,
   isCheckAvailabilityDisabled = false,
 }: MobileBookingPopupProps) {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    return () => setIsMounted(false);
+  }, []);
+
   // Prevent body scroll when popup is open
   useEffect(() => {
     if (!isOpen) return;
@@ -36,9 +44,9 @@ export default function MobileBookingPopup({
     if (e.target === e.currentTarget) onClose();
   };
 
-  if (!isOpen) return null;
+  if (!isMounted || !isOpen) return null;
 
-  return (
+  return createPortal(
     <>
       <div
         className={styles.overlay}
@@ -95,6 +103,7 @@ export default function MobileBookingPopup({
           </div>
         </footer>
       </div>
-    </>
+    </>,
+    document.body
   );
 }
