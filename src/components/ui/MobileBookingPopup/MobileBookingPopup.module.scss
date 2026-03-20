@@ -5,7 +5,7 @@
   position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.5);
-  z-index: 9998;
+  z-index: 100000;
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -15,11 +15,10 @@
   left: 0;
   right: 0;
   bottom: 0;
-  // Leave space from top (e.g. ~12% of viewport) so popup doesn't cover full screen
-  top: 12vh;
+  top: 0;
   background: #fff;
   border-radius: 20px 20px 0 0;
-  z-index: 9999;
+  z-index: 100001;
   display: flex;
   flex-direction: column;
   animation: slideUp 0.3s ease-out;

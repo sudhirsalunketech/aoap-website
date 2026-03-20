@@ -473,7 +473,7 @@
   border-radius: 9999px;
   padding: 0.4rem 1rem;
   font-size: 0.8rem;
-  font-weight: 400;
+  font-weight: 600;
   color: $brand-black;
   border: 1px solid transparent;
   background-color: transparent;
@@ -491,6 +491,10 @@
 }
 
 .post-booking-action-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid #d1d5db;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -661,6 +665,12 @@
   color: $black;
 }
 
+.booking-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem; // increase vertical gap between rows
+}
+
 .booking-details-row {
   gap: 1.5rem;
   width: 100%;
@@ -679,6 +689,8 @@
 }
 
 .booking-detail-key {
+  min-width: 4.5rem; // fixed label column so values align
+  margin-right: 0.75rem;
   font-weight: 500;
 }
 
