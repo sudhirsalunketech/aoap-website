@@ -72,6 +72,10 @@
   }
 }
 
+.booking-row-no-payment {
+  grid-template-columns: 1fr;
+}
+
 .booking-card {
   background-color: white;
   border-radius: 1rem;
