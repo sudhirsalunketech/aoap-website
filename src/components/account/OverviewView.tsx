@@ -7,7 +7,10 @@ import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 import { Link } from "@/i18n/navigation";
 import { Booking, getMyBookings } from "@/lib/api/bookings";
-import { AUTH_TOKEN_KEY } from "@/lib/constants";
+import {
+  AUTH_TOKEN_KEY,
+  SEND_UPDATE_REQUEST_PREFILL_KEY,
+} from "@/lib/constants";
 import {
   CONTACT_INFO,
   GMAIL_COMPOSE_URL,
@@ -123,13 +126,39 @@ const getDaysToGoLabel = (checkInDate?: string) => {
   today.setHours(0, 0, 0, 0);
   checkIn.setHours(0, 0, 0, 0);
 
-  const daysToGo = Math.ceil(
-    (checkIn.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
-  );
+  if (checkIn.getTime() <= today.getTime()) return "Today";
 
-  if (daysToGo <= 0) return "Today";
-  if (daysToGo === 1) return "1 Day To Go";
-  return `${daysToGo} Days To Go`;
+  let yearsToGo = checkIn.getFullYear() - today.getFullYear();
+  let monthsToGo = checkIn.getMonth() - today.getMonth();
+  let daysToGo = checkIn.getDate() - today.getDate();
+
+  if (daysToGo < 0) {
+    monthsToGo -= 1;
+    daysToGo += new Date(
+      checkIn.getFullYear(),
+      checkIn.getMonth(),
+      0
+    ).getDate();
+  }
+
+  if (monthsToGo < 0) {
+    yearsToGo -= 1;
+    monthsToGo += 12;
+  }
+
+  const parts: string[] = [];
+  if (yearsToGo > 0) {
+    parts.push(`${yearsToGo} Year${yearsToGo > 1 ? "s" : ""}`);
+  }
+  if (monthsToGo > 0) {
+    parts.push(`${monthsToGo} Month${monthsToGo > 1 ? "s" : ""}`);
+  }
+  if (daysToGo > 0) {
+    parts.push(`${daysToGo} Day${daysToGo > 1 ? "s" : ""}`);
+  }
+
+  if (!parts.length) return "Today";
+  return `${parts.join(" ")} To Go`;
 };
 
 export default function OverviewView({
@@ -225,18 +254,25 @@ export default function OverviewView({
         upcomingBooking.days
       } DAY${upcomingBooking.days > 1 ? "S" : ""}`
     : "No upcoming booking";
-  const sendUpdateRequestHref = useMemo(() => {
-    if (!upcomingBooking) return "/account/send-update-request";
+  const sendUpdateRequestHref = "/account/send-update-request";
+  const handleSendUpdateRequestClick = () => {
+    if (typeof window === "undefined" || !upcomingBooking) return;
 
     const bookingCode =
       upcomingBooking.bookingCode?.trim() || String(upcomingBooking.bookingId);
-    const params = new URLSearchParams({
-      openRequestModal: "1",
-      bookingCode,
-    });
 
-    return `/account/send-update-request?${params.toString()}`;
-  }, [upcomingBooking]);
+    try {
+      window.sessionStorage.setItem(
+        SEND_UPDATE_REQUEST_PREFILL_KEY,
+        JSON.stringify({
+          openRequestModal: true,
+          bookingCode,
+        })
+      );
+    } catch {
+      // Ignore storage failures and continue navigation.
+    }
+  };
 
   const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -519,7 +555,11 @@ export default function OverviewView({
             </svg>
             <span className={styles.helpLinkText}>Write to us</span>
           </a>
-          <Link href={sendUpdateRequestHref} className={styles.helpLink}>
+          <Link
+            href={sendUpdateRequestHref}
+            className={styles.helpLink}
+            onClick={handleSendUpdateRequestClick}
+          >
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"

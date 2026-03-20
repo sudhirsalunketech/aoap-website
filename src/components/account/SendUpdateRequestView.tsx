@@ -3,6 +3,7 @@
 import careerStyles from "@/components/ui/styles/careerform.module.scss";
 import api from "@/lib/api/axios";
 import { getMyBookings } from "@/lib/api/bookings";
+import { SEND_UPDATE_REQUEST_PREFILL_KEY } from "@/lib/constants";
 import { showToast } from "@/lib/toast";
 import Image from "next/image";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -52,6 +53,11 @@ type ApiSpecialRequest = {
   bookingRequestDate?: string;
   createdAt?: string;
   updatedAt?: string;
+};
+
+type SendUpdateRequestPrefill = {
+  openRequestModal?: boolean;
+  bookingCode?: string;
 };
 
 const formatRequestedDate = (value?: string): string => {
@@ -280,13 +286,29 @@ export default function SendUpdateRequestView() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    let shouldOpenModal = false;
+    let bookingCodeFromStorage = "";
+
+    try {
+      const prefillRaw = window.sessionStorage.getItem(
+        SEND_UPDATE_REQUEST_PREFILL_KEY
+      );
+      if (prefillRaw) {
+        const parsed = JSON.parse(prefillRaw) as SendUpdateRequestPrefill;
+        shouldOpenModal = Boolean(parsed.openRequestModal);
+        bookingCodeFromStorage =
+          typeof parsed.bookingCode === "string" ? parsed.bookingCode : "";
+      }
+      window.sessionStorage.removeItem(SEND_UPDATE_REQUEST_PREFILL_KEY);
+    } catch {
+      // Ignore storage parsing/access issues and fallback to URL params.
+    }
+
     const params = new URLSearchParams(window.location.search);
-    const shouldOpenModal = params.get("openRequestModal") === "1";
-    const bookingCode = (
-      params.get("bookingCode") ||
-      params.get("bookingId") ||
-      ""
-    )
+    const shouldOpenModalFromParams = params.get("openRequestModal") === "1";
+    const bookingCodeFromParams =
+      params.get("bookingCode") || params.get("bookingId") || "";
+    const bookingCode = (bookingCodeFromStorage || bookingCodeFromParams)
       .trim()
       .replace(BOOKING_ID_CLEAN_REGEX, "")
       .slice(0, BOOKING_ID_MAX_LENGTH);
@@ -296,7 +318,7 @@ export default function SendUpdateRequestView() {
       setPrefilledBookingId(bookingCode);
     }
 
-    if (shouldOpenModal) {
+    if (shouldOpenModal || shouldOpenModalFromParams) {
       setIsModalOpen(true);
       setIsBookingIdDropdownOpen(false);
     }
