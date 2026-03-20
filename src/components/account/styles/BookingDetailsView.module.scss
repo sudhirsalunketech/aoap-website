@@ -484,6 +484,12 @@
   }
 }
 
+.post-booking-action-disabled:hover,
+.post-booking-action-disabled:focus-visible {
+  cursor: not-allowed !important;
+  background-color: transparent;
+}
+
 .post-booking-action-label {
   display: flex;
   align-items: center;

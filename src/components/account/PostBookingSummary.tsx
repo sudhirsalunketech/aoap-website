@@ -1,12 +1,46 @@
 "use client";
 
+import { Link } from "@/i18n/navigation";
 import styles from "./styles/BookingDetailsView.module.scss";
 
-export default function PostBookingSummary() {
+interface PostBookingSummaryProps {
+  onSendUpdateRequest?: () => void;
+  onBlockedSendUpdateRequest?: () => void;
+  isSendUpdateRequestDisabled?: boolean;
+  blockedReasonTitle?: string;
+}
+
+export default function PostBookingSummary({
+  onSendUpdateRequest,
+  onBlockedSendUpdateRequest,
+  isSendUpdateRequestDisabled = false,
+  blockedReasonTitle = "Send Update Request is only available for active bookings.",
+}: PostBookingSummaryProps) {
   return (
     <>
       <div className={styles["post-booking-actions"]}>
-        <button className={styles["post-booking-action"]}>
+        <button
+          type="button"
+          className={`${styles["post-booking-action"]} ${
+            isSendUpdateRequestDisabled
+              ? styles["post-booking-action-disabled"]
+              : ""
+          }`}
+          onClick={() => {
+            if (isSendUpdateRequestDisabled) {
+              onBlockedSendUpdateRequest?.();
+              return;
+            }
+            onSendUpdateRequest?.();
+          }}
+          aria-disabled={isSendUpdateRequestDisabled}
+          title={isSendUpdateRequestDisabled ? blockedReasonTitle : undefined}
+          aria-label={
+            isSendUpdateRequestDisabled
+              ? blockedReasonTitle
+              : "Send Update Request"
+          }
+        >
           <span className={styles["post-booking-action-label"]}>
             Send Update Request
           </span>
@@ -20,12 +54,12 @@ export default function PostBookingSummary() {
           </span>
           <span className={styles["post-booking-action-icon"]}>➜</span>
         </button>
-        <button className={styles["post-booking-action"]}>
+        <Link href="/contact-us" className={styles["post-booking-action"]}>
           <span className={styles["post-booking-action-label"]}>
             Need Help?
           </span>
           <span className={styles["post-booking-action-icon"]}>?</span>
-        </button>
+        </Link>
       </div>
 
       {/* <div className={styles["post-booking-summary"]}>
