@@ -2,13 +2,22 @@
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import {
+  addBookingUnitGuests,
+  formatPhoneForBookingGuestApi,
+  getBookingUnitGuests,
+  type BookingUnitGuestRecord,
+  unwrapBookingUnitGuestsResponse,
+  updateBookingUnitGuest,
+} from "@/lib/api/bookingUnitGuests";
+import { showToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import {
   getGuestFormFieldErrors,
   guestFormSchema,
   type GuestFormFieldErrors,
 } from "@/schemas/guestDetailsForm";
-import { ChangeEvent, Fragment, useEffect, useState } from "react";
+import { ChangeEvent, Fragment, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./styles/GuestDetailsModal.module.scss";
 
@@ -19,6 +28,12 @@ interface GuestDetailsModalProps {
   onClose: () => void;
   bookingTitle: string;
   guestsCount: number;
+  /** Required for live API load/save (e.g. from booking details). */
+  bookingCode?: string;
+  /** Fallback query param if backend accepts bookingId without code. */
+  bookingId?: number;
+  /** Called after a guest is saved via API so the parent can refetch booking. */
+  onGuestsSaved?: () => void;
 }
 
 interface GuestFormData {
@@ -30,6 +45,13 @@ interface GuestFormData {
   email: string;
 }
 
+type GuestSlotState = {
+  data: GuestFormData | null;
+  bookingGuestId?: string;
+  /** Target unit for POST; from GET or primary unit. */
+  bookingUnitId: string;
+};
+
 const EMPTY_GUEST_FORM: GuestFormData = {
   firstName: "",
   lastName: "",
@@ -39,11 +61,81 @@ const EMPTY_GUEST_FORM: GuestFormData = {
   email: "",
 };
 
+const DEMO_GUESTS: GuestFormData[] = [
+  {
+    firstName: "Adrian",
+    lastName: "Capling",
+    guestType: "adult",
+    phoneCode: "+1",
+    phone: "5126703358",
+    email: "adriancapling@gmail.com",
+  },
+  {
+    firstName: "Hannah",
+    lastName: "Capling",
+    guestType: "adult",
+    phoneCode: "+1",
+    phone: "5126703353",
+    email: "hanahcapling@gmail.com",
+  },
+];
+
+function splitE164ForForm(full?: string | null): {
+  phoneCode: string;
+  phone: string;
+} {
+  const t = (full ?? "").trim();
+  if (!t) return { phoneCode: "+1", phone: "" };
+  if (!t.startsWith("+")) {
+    return { phoneCode: "+1", phone: t.replace(/\D/g, "") };
+  }
+  const m = t.match(/^\+(\d{1,3})([\d\s\-().]+)$/);
+  if (m) {
+    return { phoneCode: `+${m[1]}`, phone: m[2].replace(/\D/g, "") };
+  }
+  return { phoneCode: "+1", phone: t.replace(/\D/g, "") };
+}
+
+function recordToForm(r: BookingUnitGuestRecord): GuestFormData {
+  const { phoneCode, phone } = splitE164ForForm(r.phone);
+  return {
+    firstName: r.firstName || "",
+    lastName: r.lastName || "",
+    guestType: r.type === "CHILD" ? "child" : "adult",
+    phoneCode,
+    phone,
+    email: r.email || "",
+  };
+}
+
+function buildEmptySlots(
+  count: number,
+  bookingUnitId: string
+): GuestSlotState[] {
+  return Array.from({ length: count }, () => ({
+    data: null,
+    bookingUnitId,
+  }));
+}
+
+function getApiErrorMessage(err: unknown): string {
+  if (err && typeof err === "object" && "response" in err) {
+    const data = (err as { response?: { data?: { message?: string } } })
+      .response?.data;
+    if (data && typeof data.message === "string") return data.message;
+  }
+  if (err instanceof Error && err.message) return err.message;
+  return "Something went wrong. Please try again.";
+}
+
 export default function GuestDetailsModal({
   isOpen,
   onClose,
   bookingTitle,
   guestsCount,
+  bookingCode,
+  bookingId,
+  onGuestsSaved,
 }: GuestDetailsModalProps) {
   const [mounted, setMounted] = useState(false);
   const [activeGuestNumber, setActiveGuestNumber] = useState<number | null>(
@@ -54,31 +146,74 @@ export default function GuestDetailsModal({
     {}
   );
   const [cardsPerRow, setCardsPerRow] = useState(1);
+  const [guestSlots, setGuestSlots] = useState<GuestSlotState[]>([]);
+  const [primaryUnitId, setPrimaryUnitId] = useState("");
+  const [isLoadingGuests, setIsLoadingGuests] = useState(false);
+  const [isSavingGuest, setIsSavingGuest] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [guestDetails, setGuestDetails] = useState<(GuestFormData | null)[]>([
-    {
-      firstName: "Adrian",
-      lastName: "Capling",
-      guestType: "adult",
-      phoneCode: "+1",
-      phone: "512-670-3358",
-      email: "adriancapling@gmail.com",
-    },
-    {
-      firstName: "Hannah",
-      lastName: "Capling",
-      guestType: "adult",
-      phoneCode: "+1",
-      phone: "512-670-3353",
-      email: "hanahcapling@gmail.com",
-    },
-  ]);
+  const isLiveBooking = Boolean(bookingCode?.trim()) || bookingId != null;
 
-  const handleGuestTypeChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const value = event.target.value as GuestType;
-    setGuestForm((prev) => ({ ...prev, guestType: value }));
-    setGuestFormErrors((prev) => ({ ...prev, guestType: undefined }));
-  };
+  const loadGuestsFromApi = useCallback(async () => {
+    if (!isLiveBooking) return;
+
+    setIsLoadingGuests(true);
+    setLoadError(null);
+    try {
+      const raw = await getBookingUnitGuests({
+        bookingCode: bookingCode?.trim() || undefined,
+        bookingId: bookingId ?? undefined,
+      });
+      const data =
+        unwrapBookingUnitGuestsResponse(raw) ??
+        unwrapBookingUnitGuestsResponse({ data: raw });
+
+      if (!data?.units?.length) {
+        setPrimaryUnitId("");
+        setGuestSlots(buildEmptySlots(guestsCount, ""));
+        setLoadError("No units found for this booking.");
+        return;
+      }
+
+      const firstUnitId = String(data.units[0].bookingUnitId ?? "");
+      setPrimaryUnitId(firstUnitId);
+
+      const flattened: {
+        record: BookingUnitGuestRecord;
+        unitId: string;
+      }[] = [];
+      for (const u of data.units) {
+        const unitId = String(u.bookingUnitId ?? "");
+        for (const g of u.guests || []) {
+          if (g.isActive === false) continue;
+          flattened.push({ record: g, unitId });
+        }
+      }
+
+      const slots: GuestSlotState[] = Array.from(
+        { length: guestsCount },
+        (_, i) => {
+          const fg = flattened[i];
+          if (!fg) {
+            return { data: null, bookingUnitId: firstUnitId };
+          }
+          return {
+            data: recordToForm(fg.record),
+            bookingGuestId: String(fg.record.bookingGuestId),
+            bookingUnitId: fg.unitId || firstUnitId,
+          };
+        }
+      );
+      setGuestSlots(slots);
+    } catch (e) {
+      console.error("getBookingUnitGuests failed", e);
+      setLoadError(getApiErrorMessage(e));
+      setGuestSlots(buildEmptySlots(guestsCount, ""));
+      setPrimaryUnitId("");
+    } finally {
+      setIsLoadingGuests(false);
+    }
+  }, [bookingCode, bookingId, guestsCount, isLiveBooking]);
 
   useEffect(() => {
     setMounted(true);
@@ -86,15 +221,37 @@ export default function GuestDetailsModal({
   }, []);
 
   useEffect(() => {
-    setGuestDetails((prev) => {
-      if (prev.length === guestsCount) return prev;
-      if (guestsCount <= prev.length) return prev.slice(0, guestsCount);
-      return [
-        ...prev,
-        ...Array.from({ length: guestsCount - prev.length }, () => null),
-      ];
-    });
-  }, [guestsCount]);
+    if (!isOpen || !mounted) return;
+
+    if (!isLiveBooking) {
+      setLoadError(null);
+      setIsLoadingGuests(false);
+      setPrimaryUnitId("");
+      setGuestSlots(
+        Array.from({ length: guestsCount }, (_, i) => ({
+          data: DEMO_GUESTS[i] ?? null,
+          bookingUnitId: "",
+        }))
+      );
+      return;
+    }
+
+    void loadGuestsFromApi();
+  }, [isOpen, mounted, isLiveBooking, guestsCount, loadGuestsFromApi]);
+
+  useEffect(() => {
+    if (!isLiveBooking && isOpen) {
+      setGuestSlots((prev) => {
+        if (prev.length === guestsCount) return prev;
+        if (guestsCount <= prev.length) return prev.slice(0, guestsCount);
+        const next = [...prev];
+        while (next.length < guestsCount) {
+          next.push({ data: null, bookingUnitId: "" });
+        }
+        return next;
+      });
+    }
+  }, [guestsCount, isOpen, isLiveBooking]);
 
   useEffect(() => {
     if (!mounted || !isOpen) return;
@@ -163,13 +320,13 @@ export default function GuestDetailsModal({
   const pointerLeftPercent = ((activeColumnIndex + 0.5) / cardsPerRow) * 100;
 
   const openGuestEditor = (guestNumber: number) => {
-    const detail = guestDetails[guestNumber - 1];
+    const detail = guestSlots[guestNumber - 1]?.data;
     setActiveGuestNumber(guestNumber);
     setGuestForm(detail ?? EMPTY_GUEST_FORM);
     setGuestFormErrors({});
   };
 
-  const handleSaveGuest = () => {
+  const handleSaveGuest = async () => {
     if (!activeGuestNumber) return;
 
     const parsed = guestFormSchema.safeParse(guestForm);
@@ -179,12 +336,73 @@ export default function GuestDetailsModal({
     }
 
     setGuestFormErrors({});
-    setGuestDetails((prev) => {
-      const updated = [...prev];
-      updated[activeGuestNumber - 1] = guestForm;
-      return updated;
-    });
-    setActiveGuestNumber(null);
+    const idx = activeGuestNumber - 1;
+    const slot = guestSlots[idx];
+    if (!slot) return;
+
+    if (!isLiveBooking) {
+      setGuestSlots((prev) => {
+        const updated = [...prev];
+        updated[idx] = {
+          ...updated[idx],
+          data: guestForm,
+          bookingGuestId: undefined,
+          bookingUnitId: "",
+        };
+        return updated;
+      });
+      setActiveGuestNumber(null);
+      showToast.success("Saved", "Guest details updated (preview only).");
+      return;
+    }
+
+    const unitId = slot.bookingUnitId || primaryUnitId;
+    if (!unitId) {
+      showToast.error(
+        "Cannot save",
+        "Booking unit is missing. Try closing and reopening the modal."
+      );
+      return;
+    }
+
+    const phoneApi = formatPhoneForBookingGuestApi(
+      guestForm.phoneCode,
+      guestForm.phone
+    );
+    const apiType = guestForm.guestType === "adult" ? "ADULT" : "CHILD";
+
+    setIsSavingGuest(true);
+    try {
+      if (slot.bookingGuestId) {
+        await updateBookingUnitGuest({
+          bookingGuestId: slot.bookingGuestId,
+          firstName: guestForm.firstName.trim(),
+          lastName: guestForm.lastName.trim(),
+          email: guestForm.email.trim(),
+          phone: phoneApi,
+          type: apiType,
+        });
+      } else {
+        await addBookingUnitGuests({
+          bookingUnitId: unitId,
+          firstName: guestForm.firstName.trim(),
+          lastName: guestForm.lastName.trim(),
+          email: guestForm.email.trim(),
+          phone: phoneApi,
+          type: apiType,
+        });
+      }
+
+      showToast.success("Saved", "Guest details were saved.");
+      await loadGuestsFromApi();
+      onGuestsSaved?.();
+      setActiveGuestNumber(null);
+    } catch (e) {
+      console.error("save guest failed", e);
+      showToast.error("Save failed", getApiErrorMessage(e));
+    } finally {
+      setIsSavingGuest(false);
+    }
   };
 
   const closeGuestEditor = () => {
@@ -255,10 +473,19 @@ export default function GuestDetailsModal({
           </div>
         </div>
 
+        {loadError ? (
+          <p className="px-4 py-2 text-sm text-red-600" role="alert">
+            {loadError}
+          </p>
+        ) : null}
+        {isLoadingGuests ? (
+          <p className="px-4 py-3 text-sm text-neutral-600">Loading guests…</p>
+        ) : null}
+
         <div id="guest-modal-grid" className={styles["guest-modal-grid"]}>
           {Array.from({ length: guestsCount }).map((_, index) => {
             const guestNumber = index + 1;
-            const detail = guestDetails[index];
+            const detail = guestSlots[index]?.data ?? null;
             const isFilled = Boolean(detail);
             const fullName = detail
               ? `${detail.firstName} ${detail.lastName}`.trim()
@@ -298,6 +525,7 @@ export default function GuestDetailsModal({
                         ? styles["edit-details-button"]
                         : styles["add-details-button"]
                     }
+                    disabled={isLoadingGuests}
                   >
                     {isFilled ? "EDIT DETAILS" : "ADD DETAILS"}
                     <svg
@@ -447,7 +675,17 @@ export default function GuestDetailsModal({
                             <select
                               id="guest-editor-guest-type"
                               value={guestForm.guestType}
-                              onChange={handleGuestTypeChange}
+                              onChange={(event) => {
+                                const value = event.target.value as GuestType;
+                                setGuestForm((prev) => ({
+                                  ...prev,
+                                  guestType: value,
+                                }));
+                                setGuestFormErrors((prev) => ({
+                                  ...prev,
+                                  guestType: undefined,
+                                }));
+                              }}
                               className={cn(
                                 styles["guest-editor-input"],
                                 guestFormErrors.guestType &&
@@ -549,11 +787,14 @@ export default function GuestDetailsModal({
                         <div className={styles["guest-editor-actions"]}>
                           <button
                             type="button"
-                            onClick={handleSaveGuest}
+                            onClick={() => void handleSaveGuest()}
                             className={styles["guest-editor-save"]}
+                            disabled={isSavingGuest || isLoadingGuests}
                           >
                             <span className={styles["guest-editor-save-label"]}>
-                              Save {activeGuestLabel} Details
+                              {isSavingGuest
+                                ? "Saving…"
+                                : `Save ${activeGuestLabel} Details`}
                             </span>
                             <span className={styles["guest-editor-save-icon"]}>
                               +

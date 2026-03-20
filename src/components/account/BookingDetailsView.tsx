@@ -653,6 +653,14 @@ export default function BookingDetailsView({
             bookingItems.find((item) => item.id === selectedBookingItem)
               ?.guests || 0
           }
+          bookingCode={
+            bookingItems.find((item) => item.id === selectedBookingItem)
+              ?.bookingCode
+          }
+          bookingId={
+            bookingItems.find((item) => item.id === selectedBookingItem)?.id
+          }
+          onGuestsSaved={fetchBookings}
         />
       )}
     </div>
