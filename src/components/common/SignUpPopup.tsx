@@ -267,10 +267,6 @@ export default function SignUpPopup({
   countryCodeOptions = [],
   defaultView = "login",
 }: SignUpPopupProps) {
-  const defaultDobValue = useMemo(
-    () => format(startOfToday(), "yyyy-MM-dd"),
-    []
-  );
   const mergedCountryCodeOptions = useMemo(
     () =>
       Array.from(
@@ -345,6 +341,7 @@ export default function SignUpPopup({
   const otpHandleTouchStartYRef = useRef<number | null>(null);
   const otpHandleTouchDeltaYRef = useRef(0);
   const otpFormTouchStartYRef = useRef<number | null>(null);
+  const otpContentContainerRef = useRef<HTMLDivElement | null>(null);
   const dismissTouchStartYRef = useRef<number | null>(null);
   const maxDobDate = useMemo(() => subYears(startOfToday(), 18), []);
 
@@ -366,7 +363,7 @@ export default function SignUpPopup({
       lastName: "",
       phoneNumber: "",
       email: "",
-      dob: defaultDobValue,
+      dob: "",
       password: "",
       confirmPassword: "",
     },
@@ -391,7 +388,7 @@ export default function SignUpPopup({
         lastName: "",
         phoneNumber: "",
         email: "",
-        dob: defaultDobValue,
+        dob: "",
         password: "",
         confirmPassword: "",
       },
@@ -417,11 +414,6 @@ export default function SignUpPopup({
     );
     setPhoneNumber("");
     setCountryCode("+1");
-    setValue("dob", defaultDobValue, {
-      shouldValidate: false,
-      shouldDirty: false,
-      shouldTouch: false,
-    });
     setIsDobCalendarOpen(false);
     setLoginPhoneError("");
     setLiveFieldErrors({});
@@ -468,6 +460,27 @@ export default function SignUpPopup({
       setIsOtpSheetExpanded(false);
     }
   }, [open, activeView, showOtpVerification]);
+
+  useEffect(() => {
+    if (
+      !open ||
+      activeView !== "register" ||
+      !showOtpVerification ||
+      !isPhoneViewport
+    ) {
+      return;
+    }
+
+    // Ensure OTP mobile sheet always starts from the top when opened/collapsed.
+    setIsOtpSheetExpanded(false);
+    const rafId = window.requestAnimationFrame(() => {
+      if (otpContentContainerRef.current) {
+        otpContentContainerRef.current.scrollTop = 0;
+      }
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [open, activeView, showOtpVerification, isPhoneViewport]);
 
   const updateLiveFieldError = (
     field: "firstName" | "lastName" | "phoneNumber",
@@ -1304,6 +1317,7 @@ export default function SignUpPopup({
                 />
               </div>
               <div
+                ref={otpContentContainerRef}
                 className={`${styles.modalContentContainer} ${
                   isOtpMobileLayout ? styles.otpMobileContentContainer : ""
                 } ${
@@ -2032,7 +2046,7 @@ export default function SignUpPopup({
                               selected={
                                 selectedDob
                                   ? new Date(`${selectedDob}T00:00:00`)
-                                  : undefined
+                                  : startOfToday()
                               }
                               onSelect={(selectedDate) => {
                                 if (!selectedDate) return;
