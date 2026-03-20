@@ -267,10 +267,6 @@ export default function SignUpPopup({
   countryCodeOptions = [],
   defaultView = "login",
 }: SignUpPopupProps) {
-  const defaultDobValue = useMemo(
-    () => format(startOfToday(), "yyyy-MM-dd"),
-    []
-  );
   const mergedCountryCodeOptions = useMemo(
     () =>
       Array.from(
@@ -366,7 +362,7 @@ export default function SignUpPopup({
       lastName: "",
       phoneNumber: "",
       email: "",
-      dob: defaultDobValue,
+      dob: "",
       password: "",
       confirmPassword: "",
     },
@@ -391,7 +387,7 @@ export default function SignUpPopup({
         lastName: "",
         phoneNumber: "",
         email: "",
-        dob: defaultDobValue,
+        dob: "",
         password: "",
         confirmPassword: "",
       },
@@ -417,11 +413,6 @@ export default function SignUpPopup({
     );
     setPhoneNumber("");
     setCountryCode("+1");
-    setValue("dob", defaultDobValue, {
-      shouldValidate: false,
-      shouldDirty: false,
-      shouldTouch: false,
-    });
     setIsDobCalendarOpen(false);
     setLoginPhoneError("");
     setLiveFieldErrors({});
@@ -2032,7 +2023,7 @@ export default function SignUpPopup({
                               selected={
                                 selectedDob
                                   ? new Date(`${selectedDob}T00:00:00`)
-                                  : undefined
+                                  : startOfToday()
                               }
                               onSelect={(selectedDate) => {
                                 if (!selectedDate) return;
