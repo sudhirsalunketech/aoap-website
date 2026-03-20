@@ -606,17 +606,17 @@
 .formInput,
 .formSelect {
   width: 100%;
-  padding: 10px 12px;
+  padding: 14px 23px;
   height: 44px;
-  border-radius: 0.625rem;
+  border-radius: 10px;
   border: 1px solid #d2d8e4;
   background: #fff;
   color: $black;
   font-family: $font-poppins;
-  font-size: 1rem;
+  font-size: 16px;
   font-style: normal;
   font-weight: $font-weight-regular;
-  line-height: normal;
+  line-height: 24px;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -625,10 +625,10 @@
   &::placeholder {
     color: $medium-gray;
     font-family: $font-poppins;
-    font-size: 1rem;
+    font-size: 16px;
     font-style: normal;
     font-weight: $font-weight-regular;
-    line-height: normal;
+    line-height: 24px;
   }
 
   /* Transitions for smoother focus effect */
@@ -668,10 +668,10 @@
 .customSelectTrigger {
   width: 100%;
   height: 44px;
-  border-radius: 0.625rem;
+  border-radius: 10px;
   border: 1px solid #d2d8e4;
   background: #fff;
-  padding: 0 12px;
+  padding: 0 23px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -749,14 +749,15 @@
   height: 44px;
   background: #fff;
   border: 1px solid #d2d8e4;
-  border-radius: 8px;
-  padding: 0 12px;
+  border-radius: 10px;
+  padding: 0 16px;
 }
 
 .countrySelect {
   border: none;
   background: transparent;
   font-size: 16px;
+  line-height: 24px;
   padding-right: 8px;
   outline: none;
   color: $gray-medium-dark;
@@ -824,18 +825,19 @@
   color: $black;
   font-family: $font-poppins;
   padding-left: 10px;
-  font-size: 1rem;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: $font-weight-regular;
 
   &::placeholder {
-    color: $medium-gray;
+    color: #848484;
     @media (max-width: 769px) {
-      font-size: 14px;
+      font-size: 16px;
     }
   }
   border: none;
   outline: none;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .phoneInput::placeholder {
@@ -1882,18 +1884,19 @@
 
   .formInput,
   .formSelect {
-    height: 2.5rem;
-    font-size: 0.875rem;
-    padding: 0.5rem 0.75rem;
+    height: 44px;
+    font-size: 16px;
+    padding: 14px 23px;
 
     &::placeholder {
-      font-size: 0.875rem;
+      font-size: 16px;
     }
   }
 
   .phoneWrapper {
-    height: 2.9rem;
+    height: 44px;
     border: 1px solid $border-light-blue;
+    border-radius: 10px;
   }
 
   /* --- Login Toggle --- */

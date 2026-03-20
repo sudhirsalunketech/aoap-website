@@ -24,9 +24,9 @@ import {
   resendOtp,
   signInGuest,
   signUpGuest,
-  type MobileLoginResponse,
   verifyMobileLoginOtp,
   verifyOtp,
+  type MobileLoginResponse,
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/constants/countryCode";
@@ -41,9 +41,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { format, startOfToday, subYears } from "date-fns";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
 import { DayPicker, MonthCaptionProps, useDayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
+import { useForm } from "react-hook-form";
 import BackButton from "./BackButton";
 import styles from "./SignUpPopup.module.scss";
 
@@ -64,10 +64,52 @@ const DobMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
   const { goToMonth, previousMonth, nextMonth } = useDayPicker();
   const currentMonth = calendarMonth.date;
   const today = startOfToday();
+  const todayYear = today.getFullYear();
+  const todayMonthIndex = today.getMonth();
+  const [isMonthOpen, setIsMonthOpen] = useState(false);
+  const [isYearOpen, setIsYearOpen] = useState(false);
+  const monthDropdownRef = useRef<HTMLDivElement | null>(null);
+  const yearDropdownRef = useRef<HTMLDivElement | null>(null);
+  const monthOptions = useMemo(
+    () =>
+      Array.from({ length: 12 }, (_, monthIndex) =>
+        format(new Date(2020, monthIndex, 1), "MMMM")
+      ),
+    []
+  );
+  const yearOptions = useMemo(
+    () =>
+      Array.from(
+        { length: todayYear - 1920 + 1 },
+        (_, index) => todayYear - index
+      ),
+    [todayYear]
+  );
   const canGoNext =
-    currentMonth.getFullYear() < today.getFullYear() ||
-    (currentMonth.getFullYear() === today.getFullYear() &&
-      currentMonth.getMonth() < today.getMonth());
+    currentMonth.getFullYear() < todayYear ||
+    (currentMonth.getFullYear() === todayYear &&
+      currentMonth.getMonth() < todayMonthIndex);
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (
+        monthDropdownRef.current &&
+        !monthDropdownRef.current.contains(target)
+      ) {
+        setIsMonthOpen(false);
+      }
+      if (
+        yearDropdownRef.current &&
+        !yearDropdownRef.current.contains(target)
+      ) {
+        setIsYearOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
 
   const moveMonth = (offset: -1 | 1) => {
     const target = new Date(
@@ -78,55 +120,118 @@ const DobMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
     goToMonth(target);
   };
 
+  const handleSelectMonth = (monthIndex: number) => {
+    const maxMonthForCurrentYear =
+      currentMonth.getFullYear() === todayYear ? todayMonthIndex : 11;
+    const safeMonth = Math.min(monthIndex, maxMonthForCurrentYear);
+    goToMonth(new Date(currentMonth.getFullYear(), safeMonth, 1));
+    setIsMonthOpen(false);
+  };
+
+  const handleSelectYear = (year: number) => {
+    const maxMonthForYear = year === todayYear ? todayMonthIndex : 11;
+    const safeMonth = Math.min(currentMonth.getMonth(), maxMonthForYear);
+    goToMonth(new Date(year, safeMonth, 1));
+    setIsYearOpen(false);
+  };
+
   return (
     <div className={styles.dobMonthCaption}>
-      <span className={styles.dobMonthLabel}>
-        {format(currentMonth, "MMMM")}
-        <span className={styles.dobYearControl}>
-          <input
-            type="number"
-            min={1920}
-            max={startOfToday().getFullYear()}
-            value={currentMonth.getFullYear()}
-            onChange={(event) => {
-              const value = Number(event.target.value);
-              if (Number.isNaN(value)) return;
-              const clampedYear = Math.min(
-                Math.max(value, 1920),
-                startOfToday().getFullYear()
-              );
-              goToMonth(new Date(clampedYear, currentMonth.getMonth(), 1));
+      <div className={styles.dobMonthLabel}>
+        <div className={styles.dobDropdownGroup} ref={monthDropdownRef}>
+          <button
+            type="button"
+            className={`${styles.dobDropdownTrigger} ${
+              isMonthOpen ? styles.dobDropdownTriggerActive : ""
+            }`}
+            aria-label="Open month dropdown"
+            aria-expanded={isMonthOpen}
+            onClick={() => {
+              setIsMonthOpen((prev) => !prev);
+              setIsYearOpen(false);
             }}
-            className={styles.dobYearInput}
-            aria-label="Select year"
-          />
-          <span className={styles.dobYearStepper}>
-            <button
-              type="button"
-              aria-label="Increase year"
-              onClick={() => {
-                const nextYear = Math.min(
-                  currentMonth.getFullYear() + 1,
-                  startOfToday().getFullYear()
+          >
+            {format(currentMonth, "MMMM")}
+            <span
+              className={styles.dobDropdownCaret}
+              aria-hidden="true"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setIsMonthOpen((prev) => !prev);
+                setIsYearOpen(false);
+              }}
+            />
+          </button>
+          {isMonthOpen && (
+            <div className={`${styles.dobDropdownMenu} ${styles.dobMonthMenu}`}>
+              {monthOptions.map((monthLabel, monthIndex) => {
+                const isFutureMonth =
+                  currentMonth.getFullYear() === todayYear &&
+                  monthIndex > todayMonthIndex;
+                const isSelected = monthIndex === currentMonth.getMonth();
+                return (
+                  <button
+                    key={monthLabel}
+                    type="button"
+                    className={`${styles.dobDropdownOption} ${
+                      isSelected ? styles.dobDropdownOptionActive : ""
+                    } ${isFutureMonth ? styles.dobDropdownOptionDisabled : ""}`}
+                    disabled={isFutureMonth}
+                    onClick={() => handleSelectMonth(monthIndex)}
+                  >
+                    {monthLabel}
+                  </button>
                 );
-                goToMonth(new Date(nextYear, currentMonth.getMonth(), 1));
+              })}
+            </div>
+          )}
+        </div>
+        <div className={styles.dobDropdownGroup} ref={yearDropdownRef}>
+          <button
+            type="button"
+            className={`${styles.dobDropdownTrigger} ${
+              isYearOpen ? styles.dobDropdownTriggerActive : ""
+            }`}
+            aria-label="Open year dropdown"
+            aria-expanded={isYearOpen}
+            onClick={() => {
+              setIsYearOpen((prev) => !prev);
+              setIsMonthOpen(false);
+            }}
+          >
+            {currentMonth.getFullYear()}
+            <span
+              className={styles.dobDropdownCaret}
+              aria-hidden="true"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setIsYearOpen((prev) => !prev);
+                setIsMonthOpen(false);
               }}
-            >
-              ▲
-            </button>
-            <button
-              type="button"
-              aria-label="Decrease year"
-              onClick={() => {
-                const prevYear = Math.max(currentMonth.getFullYear() - 1, 1920);
-                goToMonth(new Date(prevYear, currentMonth.getMonth(), 1));
-              }}
-            >
-              ▼
-            </button>
-          </span>
-        </span>
-      </span>
+            />
+          </button>
+          {isYearOpen && (
+            <div className={`${styles.dobDropdownMenu} ${styles.dobYearMenu}`}>
+              {yearOptions.map((year) => (
+                <button
+                  key={year}
+                  type="button"
+                  className={`${styles.dobDropdownOption} ${
+                    year === currentMonth.getFullYear()
+                      ? styles.dobDropdownOptionActive
+                      : ""
+                  }`}
+                  onClick={() => handleSelectYear(year)}
+                >
+                  {year}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
       <div className={styles.dobMonthNav}>
         {previousMonth && (
           <button
@@ -189,6 +294,9 @@ export default function SignUpPopup({
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
   const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
+  const [isPhoneViewport, setIsPhoneViewport] = useState(false);
+  const [isLoginSheetExpanded, setIsLoginSheetExpanded] = useState(false);
+  const [isOtpSheetExpanded, setIsOtpSheetExpanded] = useState(false);
   const [isDobCalendarOpen, setIsDobCalendarOpen] = useState(false);
   const [phoneLoginSubmitting, setPhoneLoginSubmitting] = useState(false);
 
@@ -227,6 +335,14 @@ export default function SignUpPopup({
   const emailOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const otpSuccessTimerRef = useRef<NodeJS.Timeout | null>(null);
   const dobCalendarRef = useRef<HTMLDivElement | null>(null);
+  const loginHandleTouchStartYRef = useRef<number | null>(null);
+  const loginHandleTouchDeltaYRef = useRef(0);
+  const loginFormTouchStartYRef = useRef<number | null>(null);
+  const otpHandleTouchStartYRef = useRef<number | null>(null);
+  const otpHandleTouchDeltaYRef = useRef(0);
+  const otpFormTouchStartYRef = useRef<number | null>(null);
+  const otpContentContainerRef = useRef<HTMLDivElement | null>(null);
+  const dismissTouchStartYRef = useRef<number | null>(null);
   const maxDobDate = useMemo(() => subYears(startOfToday(), 18), []);
 
   const dispatch = useAppDispatch();
@@ -242,6 +358,15 @@ export default function SignUpPopup({
     resolver: zodResolver(signUpSchema),
     mode: "onBlur",
     reValidateMode: "onBlur",
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      phoneNumber: "",
+      email: "",
+      dob: "",
+      password: "",
+      confirmPassword: "",
+    },
   });
   const selectedDob = watch("dob");
 
@@ -310,6 +435,52 @@ export default function SignUpPopup({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isDobCalendarOpen]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const updateViewportFlag = () => {
+      setIsPhoneViewport(mediaQuery.matches);
+    };
+
+    updateViewportFlag();
+    mediaQuery.addEventListener("change", updateViewportFlag);
+    return () => mediaQuery.removeEventListener("change", updateViewportFlag);
+  }, []);
+
+  useEffect(() => {
+    if (!open || activeView !== "login") {
+      setIsLoginSheetExpanded(false);
+    }
+  }, [open, activeView]);
+
+  useEffect(() => {
+    if (!open || activeView !== "register" || !showOtpVerification) {
+      setIsOtpSheetExpanded(false);
+    }
+  }, [open, activeView, showOtpVerification]);
+
+  useEffect(() => {
+    if (
+      !open ||
+      activeView !== "register" ||
+      !showOtpVerification ||
+      !isPhoneViewport
+    ) {
+      return;
+    }
+
+    // Ensure OTP mobile sheet always starts from the top when opened/collapsed.
+    setIsOtpSheetExpanded(false);
+    const rafId = window.requestAnimationFrame(() => {
+      if (otpContentContainerRef.current) {
+        otpContentContainerRef.current.scrollTop = 0;
+      }
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [open, activeView, showOtpVerification, isPhoneViewport]);
 
   const updateLiveFieldError = (
     field: "firstName" | "lastName" | "phoneNumber",
@@ -542,16 +713,14 @@ export default function SignUpPopup({
         // Non-blocking: profile will be re-fetched on next page load
       }
 
-      otpSuccessTimerRef.current = setTimeout(() => {
-        const showSuccess = !otpOnlyMode;
-        resetOtpState();
-        setOpen(false);
-        setActiveView(defaultView);
-        resetAllForms();
-        if (showSuccess) {
-          setShowSuccessPopup(true);
-        }
-      }, 3000);
+      const showSuccess = !otpOnlyMode;
+      resetOtpState();
+      setOpen(false);
+      setActiveView(defaultView);
+      resetAllForms();
+      if (showSuccess) {
+        setShowSuccessPopup(true);
+      }
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
       const message =
@@ -567,7 +736,209 @@ export default function SignUpPopup({
     resetOtpState();
     setOpen(false);
     setActiveView(defaultView);
+    setIsLoginSheetExpanded(false);
+    setIsOtpSheetExpanded(false);
     resetAllForms();
+  };
+
+  const handleLoginHandleTouchStart = (
+    event: React.TouchEvent<HTMLButtonElement>
+  ) => {
+    loginHandleTouchStartYRef.current = event.touches[0]?.clientY ?? null;
+    loginHandleTouchDeltaYRef.current = 0;
+  };
+
+  const handleLoginHandleTouchMove = (
+    event: React.TouchEvent<HTMLButtonElement>
+  ) => {
+    const startY = loginHandleTouchStartYRef.current;
+    if (startY == null) return;
+    loginHandleTouchDeltaYRef.current = event.touches[0].clientY - startY;
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+  };
+
+  const handleLoginHandleTouchEnd = () => {
+    const dragDistance = loginHandleTouchDeltaYRef.current;
+    const dragThreshold = 35;
+
+    if (dragDistance <= -dragThreshold) {
+      setIsLoginSheetExpanded(true);
+    } else if (dragDistance >= dragThreshold) {
+      setIsLoginSheetExpanded(false);
+    }
+
+    loginHandleTouchStartYRef.current = null;
+    loginHandleTouchDeltaYRef.current = 0;
+  };
+
+  const handleLoginFormWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    if (!isPhoneViewport) return;
+    if (activeView !== "login" || Math.abs(event.deltaY) <= 3) return;
+    const isAtTop = event.currentTarget.scrollTop <= 0;
+
+    if (!isLoginSheetExpanded) {
+      if (event.deltaY < -3) {
+        setIsLoginSheetExpanded(true);
+      }
+      return;
+    }
+
+    if (event.deltaY > 3 && isAtTop) {
+      setIsLoginSheetExpanded(false);
+    }
+  };
+
+  const handleLoginFormTouchStart = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    loginFormTouchStartYRef.current = event.touches[0]?.clientY ?? null;
+  };
+
+  const handleLoginFormTouchMove = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    if (!isPhoneViewport) return;
+    if (activeView !== "login") return;
+    const startY = loginFormTouchStartYRef.current;
+    if (startY == null) return;
+    const isAtTop = event.currentTarget.scrollTop <= 0;
+
+    const deltaY = event.touches[0].clientY - startY;
+    if (!isLoginSheetExpanded && deltaY < -14) {
+      setIsLoginSheetExpanded(true);
+      loginFormTouchStartYRef.current = null;
+      return;
+    }
+
+    if (!isLoginSheetExpanded && deltaY > 64 && isAtTop) {
+      handleClose();
+      loginFormTouchStartYRef.current = null;
+      return;
+    }
+
+    if (isLoginSheetExpanded && deltaY > 14 && isAtTop) {
+      setIsLoginSheetExpanded(false);
+      loginFormTouchStartYRef.current = null;
+    }
+  };
+
+  const handleLoginFormTouchEnd = () => {
+    loginFormTouchStartYRef.current = null;
+  };
+
+  const handleOtpHandleTouchStart = (
+    event: React.TouchEvent<HTMLButtonElement>
+  ) => {
+    otpHandleTouchStartYRef.current = event.touches[0]?.clientY ?? null;
+    otpHandleTouchDeltaYRef.current = 0;
+  };
+
+  const handleOtpHandleTouchMove = (
+    event: React.TouchEvent<HTMLButtonElement>
+  ) => {
+    const startY = otpHandleTouchStartYRef.current;
+    if (startY == null) return;
+    otpHandleTouchDeltaYRef.current = event.touches[0].clientY - startY;
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+  };
+
+  const handleOtpHandleTouchEnd = () => {
+    const dragDistance = otpHandleTouchDeltaYRef.current;
+    const dragThreshold = 35;
+
+    if (dragDistance <= -dragThreshold) {
+      setIsOtpSheetExpanded(true);
+    } else if (dragDistance >= dragThreshold) {
+      setIsOtpSheetExpanded(false);
+    }
+
+    otpHandleTouchStartYRef.current = null;
+    otpHandleTouchDeltaYRef.current = 0;
+  };
+
+  const handleOtpContentWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    if (!isPhoneViewport || activeView !== "register" || !showOtpVerification)
+      return;
+    if (Math.abs(event.deltaY) <= 3) return;
+    const isAtTop = event.currentTarget.scrollTop <= 0;
+
+    if (!isOtpSheetExpanded) {
+      if (event.deltaY < -3) {
+        setIsOtpSheetExpanded(true);
+      }
+      return;
+    }
+
+    if (event.deltaY > 3 && isAtTop) {
+      setIsOtpSheetExpanded(false);
+    }
+  };
+
+  const handleOtpContentTouchStart = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    otpFormTouchStartYRef.current = event.touches[0]?.clientY ?? null;
+  };
+
+  const handleOtpContentTouchMove = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    if (!isPhoneViewport || activeView !== "register" || !showOtpVerification)
+      return;
+    const startY = otpFormTouchStartYRef.current;
+    if (startY == null) return;
+    const isAtTop = event.currentTarget.scrollTop <= 0;
+
+    const deltaY = event.touches[0].clientY - startY;
+    if (!isOtpSheetExpanded && deltaY < -14) {
+      setIsOtpSheetExpanded(true);
+      otpFormTouchStartYRef.current = null;
+      return;
+    }
+
+    if (!isOtpSheetExpanded && deltaY > 64 && isAtTop) {
+      handleClose();
+      otpFormTouchStartYRef.current = null;
+      return;
+    }
+
+    if (isOtpSheetExpanded && deltaY > 14 && isAtTop) {
+      setIsOtpSheetExpanded(false);
+      otpFormTouchStartYRef.current = null;
+    }
+  };
+
+  const handleOtpContentTouchEnd = () => {
+    otpFormTouchStartYRef.current = null;
+  };
+
+  const handleDismissTouchStart = (event: React.TouchEvent<HTMLElement>) => {
+    dismissTouchStartYRef.current = event.touches[0]?.clientY ?? null;
+  };
+
+  const handleDismissTouchMove = (event: React.TouchEvent<HTMLElement>) => {
+    if (!isPhoneViewport) return;
+    if (activeView !== "register") return;
+    const startY = dismissTouchStartYRef.current;
+    if (startY == null) return;
+
+    // Keep touch tracking only; do not close on scroll/swipe.
+    void event;
+  };
+
+  const handleDismissTouchEnd = () => {
+    dismissTouchStartYRef.current = null;
+  };
+
+  const handleRegisterWheelDismiss = (
+    event: React.WheelEvent<HTMLDivElement>
+  ) => {
+    if (!isPhoneViewport || activeView !== "register") return;
+    // Intentionally no close-on-scroll behavior.
   };
 
   const handleRegisterBack = () => {
@@ -616,6 +987,7 @@ export default function SignUpPopup({
       };
 
       const profile = rawResponse?.data ?? rawResponse;
+      console.log(profile);
       const guest = profile?.guest ?? {};
       const email = (guest.email ?? profile?.email ?? "") || "";
       const mobile = (guest.mobile ?? profile?.mobile ?? "") || "";
@@ -768,16 +1140,47 @@ export default function SignUpPopup({
       });
 
       // Extract token from redirectUrl
-      if (response.redirectUrl) {
-        const url = new URL(response.redirectUrl);
-        const token = url.searchParams.get("token");
-        if (token) {
-          localStorage.setItem(AUTH_TOKEN_KEY, token);
-          dispatch(setTokenFromCallback(token));
+      const redirectUrl = response.redirectUrl ?? response.data?.redirectUrl;
+      if (redirectUrl) {
+        try {
+          const url = new URL(redirectUrl);
+          const token = url.searchParams.get("token");
+          if (token) {
+            localStorage.setItem(AUTH_TOKEN_KEY, token);
+            dispatch(setTokenFromCallback(token));
+          }
+        } catch {
+          // Ignore invalid redirect URL and continue.
         }
       }
 
-      // Always resolve OTP gating from profile flags after login.
+      // Prefer verification payload returned by /guest/signin.
+      const verification = response.verification ?? response.data?.verification;
+      if (verification) {
+        const emailUnverified = !verification.emailVerified;
+        const mobileUnverified = !verification.mobileVerified;
+
+        if (emailUnverified || mobileUnverified) {
+          // Do not call profile APIs here; auth refresh redirect on failure can
+          // close the popup before OTP UI renders.
+          setRegisteredEmail(normalizedEmail);
+          setRegisteredPhone("");
+          setNeedsEmailVerification(emailUnverified);
+          setNeedsMobileVerification(mobileUnverified);
+          setShowOtpVerification(true);
+          setOtpOnlyMode(true);
+          setActiveView("register");
+
+          setMobileTimer(
+            mobileUnverified && verification.mobileOtpSent ? 60 : 0
+          );
+          setEmailTimer(emailUnverified && verification.emailOtpSent ? 60 : 0);
+
+          return;
+        }
+      }
+
+      // Backward-compatible fallback for older sign-in responses.
       try {
         const { emailUnverified, mobileUnverified, email, mobile } =
           await getProfileVerificationStatus();
@@ -791,7 +1194,6 @@ export default function SignUpPopup({
           setOtpOnlyMode(true);
           setActiveView("register");
 
-          // Trigger OTP resend for each unverified channel
           const resendPromises: Promise<unknown>[] = [];
           const authToken = getOtpRequestToken();
           if (mobileUnverified) {
@@ -854,12 +1256,18 @@ export default function SignUpPopup({
   };
 
   const getOtpRequestToken = () => {
+    // In signup/otp flows, always prefer the token returned for that OTP session.
+    if (signupOtpToken) return signupOtpToken;
+
     if (typeof window !== "undefined") {
       const sessionToken = localStorage.getItem(AUTH_TOKEN_KEY);
       if (sessionToken) return sessionToken;
     }
-    return signupOtpToken ?? undefined;
+    return undefined;
   };
+
+  const isOtpMobileLayout =
+    activeView === "register" && showOtpVerification && isPhoneViewport;
 
   return (
     <>
@@ -875,44 +1283,135 @@ export default function SignUpPopup({
       >
         <DialogTrigger asChild>{children}</DialogTrigger>
         <DialogContent
-          className={styles.dialogContent}
+          className={`${styles.dialogContent} ${
+            activeView === "login" ||
+            (activeView === "register" && isPhoneViewport)
+              ? styles.loginDialogContent
+              : ""
+          }`}
           popupWithImage
           closeOnOutsideClick={false}
         >
           {/* REGISTER */}
           {activeView === "register" && (
-            <div className={styles.contentWrapper}>
-              <div className={`${styles.modalImageWapper}`}></div>
-              <div className={`${styles.modalContentContainer}`}>
-                <div className={styles.topActionRow}>
-                  <span className={styles.backBtn}>
-                    <BackButton onClick={handleRegisterBack} />{" "}
-                  </span>
+            <div
+              className={`${styles.contentWrapper} ${
+                isOtpMobileLayout ? styles.otpMobileContainer : ""
+              } ${
+                isOtpMobileLayout && isOtpSheetExpanded
+                  ? styles.otpMobileContainerExpanded
+                  : ""
+              }`}
+            >
+              <div
+                className={`${styles.modalImageWapper} ${
+                  isOtpMobileLayout ? styles.otpMobileImageContainer : ""
+                }`}
+              >
+                <Image
+                  src="/images/AOA-icon-white-text-transparent.png"
+                  alt="AOA"
+                  width={120}
+                  height={55.31}
+                  className={styles.panelLogoImage}
+                />
+              </div>
+              <div
+                ref={otpContentContainerRef}
+                className={`${styles.modalContentContainer} ${
+                  isOtpMobileLayout ? styles.otpMobileContentContainer : ""
+                } ${
+                  isOtpMobileLayout && isOtpSheetExpanded
+                    ? styles.otpMobileContentContainerExpanded
+                    : ""
+                }`}
+                onWheel={
+                  isOtpMobileLayout
+                    ? handleOtpContentWheel
+                    : handleRegisterWheelDismiss
+                }
+                onTouchStart={
+                  isOtpMobileLayout
+                    ? handleOtpContentTouchStart
+                    : handleDismissTouchStart
+                }
+                onTouchMove={
+                  isOtpMobileLayout
+                    ? handleOtpContentTouchMove
+                    : handleDismissTouchMove
+                }
+                onTouchEnd={
+                  isOtpMobileLayout
+                    ? handleOtpContentTouchEnd
+                    : handleDismissTouchEnd
+                }
+              >
+                {isPhoneViewport && (
                   <button
-                    onClick={handleClose}
-                    className={`${styles.closeButton} ${styles.registerCloseButton}`}
-                    aria-label="Close sign up"
+                    type="button"
+                    className={styles.mobileBackButton}
+                    onClick={handleRegisterBack}
+                    aria-label="Go back"
                   >
                     <svg
-                      width="24"
-                      height="24"
+                      width="20"
+                      height="20"
                       viewBox="0 0 24 24"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <path
-                        d="M18 6L6 18M6 6L18 18"
-                        stroke="#5D5D5D"
+                        d="M15 6L9 12L15 18"
+                        stroke="currentColor"
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
                     </svg>
                   </button>
+                )}
+                <div className={styles.topActionRow}>
+                  {!isPhoneViewport && (
+                    <>
+                      <span className={styles.backBtn}>
+                        <BackButton onClick={handleRegisterBack} />{" "}
+                      </span>
+                      <button
+                        onClick={handleClose}
+                        className={`${styles.closeButton} ${styles.registerCloseButton}`}
+                        aria-label="Close sign up"
+                      >
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M18 6L6 18M6 6L18 18"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </>
+                  )}
                 </div>
                 {!showOtpVerification && (
                   <>
-                    <div className={styles.modalHeading}>
+                    <Image
+                      src="/images/AOA-icon-black-text-transparent.png"
+                      alt="AOA"
+                      width={120}
+                      height={55.31}
+                      className={styles.mobileFormLogo}
+                    />
+                    <div
+                      className={`${styles.modalHeading} ${styles.mobileLogoHeading} max-w-[80%] mx-auto`}
+                    >
                       <span className={styles.headingText}>
                         Create an Account
                       </span>
@@ -1068,11 +1567,43 @@ export default function SignUpPopup({
                 {/* OTP Verification Step */}
                 {showOtpVerification && (
                   <div className={styles.otpVerficationWrapper}>
-                    <div className={styles.modalHeading}>
+                    {isPhoneViewport && (
+                      <button
+                        type="button"
+                        className={styles.otpTopHandle}
+                        aria-label={
+                          isOtpSheetExpanded
+                            ? "Collapse OTP form"
+                            : "Expand OTP form"
+                        }
+                        onClick={() =>
+                          setIsOtpSheetExpanded(
+                            (previousState) => !previousState
+                          )
+                        }
+                        onTouchStart={handleOtpHandleTouchStart}
+                        onTouchMove={handleOtpHandleTouchMove}
+                        onTouchEnd={handleOtpHandleTouchEnd}
+                      />
+                    )}
+                    <Image
+                      src="/images/AOA-icon-black-text-transparent.png"
+                      alt="AOA"
+                      width={120}
+                      height={55.31}
+                      className={styles.mobileFormLogo}
+                    />
+                    <div
+                      className={`${styles.modalHeading} ${styles.mobileLogoHeading} max-w-[80%] mx-auto`}
+                    >
                       <span
                         className={`${styles.headingText} ${styles.otpHeadingText}`}
                       >
-                        Verify your Account
+                        {needsMobileVerification && needsEmailVerification
+                          ? "Verify your Account"
+                          : needsMobileVerification
+                            ? "Verify your Phone Number"
+                            : "Verify your Email"}
                       </span>
                     </div>
 
@@ -1515,7 +2046,7 @@ export default function SignUpPopup({
                               selected={
                                 selectedDob
                                   ? new Date(`${selectedDob}T00:00:00`)
-                                  : undefined
+                                  : startOfToday()
                               }
                               onSelect={(selectedDate) => {
                                 if (!selectedDate) return;
@@ -1651,34 +2182,92 @@ export default function SignUpPopup({
           {/* REGISTER ENDS */}
           {/* LOGIN */}
           {activeView === "login" && (
-            <div className={styles.container}>
-              <div className={styles.imageContainer}></div>
+            <div
+              className={`${styles.container} ${
+                styles.loginContainer
+              } ${isPhoneViewport && isLoginSheetExpanded ? styles.loginContainerExpanded : ""}`}
+            >
+              <div
+                className={`${styles.imageContainer} ${
+                  styles.loginImageContainer
+                }`}
+              >
+                <Image
+                  src="/images/AOA-icon-white-text-transparent.png"
+                  alt="AOA"
+                  width={120}
+                  height={55.31}
+                  className={styles.panelLogoImage}
+                />
+              </div>
 
-              <div className={styles.formContent}>
-                <button
-                  onClick={handleClose}
-                  className={`${styles.closeButton} ${styles.loginCloseButton}`}
-                  aria-label="Close sign up"
+              <div
+                className={`${styles.formContent} ${styles.loginFormContent} ${
+                  isPhoneViewport && isLoginSheetExpanded
+                    ? styles.loginFormContentExpanded
+                    : ""
+                }`}
+                onWheel={handleLoginFormWheel}
+                onTouchStart={handleLoginFormTouchStart}
+                onTouchMove={handleLoginFormTouchMove}
+                onTouchEnd={handleLoginFormTouchEnd}
+              >
+                {!isPhoneViewport && (
+                  <div className={styles.topActionRow}>
+                    <span className={styles.backBtn}>
+                      <BackButton onClick={handleClose} />
+                    </span>
+                    <button
+                      onClick={handleClose}
+                      className={`${styles.closeButton} ${styles.registerCloseButton}`}
+                      aria-label="Close sign up"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M18 6L6 18M6 6L18 18"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                )}
+                {isPhoneViewport && (
+                  <button
+                    type="button"
+                    className={styles.loginTopHandle}
+                    aria-label={
+                      isLoginSheetExpanded ? "Collapse form" : "Expand form"
+                    }
+                    onClick={() =>
+                      setIsLoginSheetExpanded((previousState) => !previousState)
+                    }
+                    onTouchStart={handleLoginHandleTouchStart}
+                    onTouchMove={handleLoginHandleTouchMove}
+                    onTouchEnd={handleLoginHandleTouchEnd}
+                  />
+                )}
+                <Image
+                  src="/images/AOA-icon-black-text-transparent.png"
+                  alt="AOA"
+                  width={120}
+                  height={55.31}
+                  className={styles.mobileFormLogo}
+                />
+                <h2
+                  className={`${styles.title} ${styles.loginTitle} max-w-[80%] mx-auto`}
                 >
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M18 6L6 18M6 6L18 18"
-                      stroke="#000"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-
-                <h2 className={`${styles.title} px-0 md:!px-10`}>
-                  Login or <br /> Create your account
+                  {loginMode === "phone"
+                    ? "Log In with Phone Number"
+                    : "Log In with Email"}
                 </h2>
 
                 {loginMode === "phone" && (
@@ -1725,7 +2314,7 @@ export default function SignUpPopup({
                     />
 
                     <div
-                      className={`${styles.btnWrapper} ${styles.loginFieldWidth} mt-4 !px-0`}
+                      className={`${styles.btnWrapper} ${styles.loginFieldWidth} mt-4`}
                     >
                       <CTAButtonV2
                         text={
@@ -1739,7 +2328,6 @@ export default function SignUpPopup({
                         disabled={phoneLoginSubmitting}
                       />
                     </div>
-
                     <p
                       className={`${checkoutStyles.termsText} ${styles.loginFieldWidth}`}
                     >
@@ -1796,7 +2384,7 @@ export default function SignUpPopup({
                     />
 
                     <div
-                      className={`${styles.btnWrapper} ${styles.loginFieldWidth} mt-4 !px-0`}
+                      className={`${styles.btnWrapper} ${styles.loginFieldWidth} mt-4`}
                     >
                       <CTAButtonV2
                         text={isLoginSubmitting ? "Signing in..." : "Continue"}
@@ -1839,7 +2427,9 @@ export default function SignUpPopup({
                   <div className={styles.separatorLine} />
                 </div>
 
-                <div className={checkoutStyles.socialButtons}>
+                <div
+                  className={`${checkoutStyles.socialButtons} ${styles.loginSocialButtons}`}
+                >
                   <button
                     type="button"
                     className={checkoutStyles.socialButton}
@@ -1875,7 +2465,7 @@ export default function SignUpPopup({
 
                 <button
                   type="button"
-                  className={`${checkoutStyles.emailButton} w-full mt-[1.5rem] mb-4 mx-auto`}
+                  className={`${checkoutStyles.emailButton} ${styles.loginSwitchModeButton} w-full mt-[1.5rem] mb-4 mx-auto`}
                   onClick={() => {
                     if (loginMode === "phone") {
                       setLoginMode("email");
@@ -1935,7 +2525,9 @@ export default function SignUpPopup({
                   </span>
                 </button>
 
-                <p className={`${checkoutStyles.signUpText} !text-center`}>
+                <p
+                  className={`${checkoutStyles.signUpText} ${styles.loginSignupText} !text-center`}
+                >
                   Don&apos;t have an account?{" "}
                   <a
                     href="#"
