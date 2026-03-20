@@ -7,9 +7,11 @@ type PhoneInputProps = {
   label: string;
   required?: boolean;
   error?: string;
+  errorClassName?: string;
   countryCode: string;
   onCountryCodeChange: (value: string) => void;
   countryCodeOptions?: string[];
+  showCountryShortInSelector?: boolean;
   formGroupClassName?: string;
   labelClassName?: string;
   inputWrapperClassName?: string;
@@ -24,9 +26,11 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       label,
       required,
       error,
+      errorClassName,
       countryCode,
       onCountryCodeChange,
       countryCodeOptions = [],
+      showCountryShortInSelector = true,
       formGroupClassName,
       labelClassName,
       inputWrapperClassName,
@@ -70,7 +74,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       countryOptions[0] ??
       COUNTRIES[0];
 
-    const selectedLabel = `${selectedCountry.code} (${selectedCountry.short})`;
+    const selectedLabel = showCountryShortInSelector
+      ? `${selectedCountry.code} (${selectedCountry.short})`
+      : selectedCountry.code;
 
     useEffect(() => {
       if (selectedCountry.code !== countryCode) {
@@ -153,12 +159,12 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             className="absolute invisible whitespace-nowrap pointer-events-none text-base"
             aria-hidden="true"
           />
-          <div className="relative h-full flex-shrink-0" ref={dropdownRef}>
+          <div className="relative h-full shrink-0" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setIsCodeOpen((prev) => !prev)}
               style={{ width: selectWidth }}
-              className={`${countrySelectClassName ?? ""} !h-full !border-r !border-r-[#D6E0F5] !rounded-l-md !pr-5 !pl-2 !text-left !flex !items-center`}
+              className={`${countrySelectClassName ?? ""} h-full! border-r! border-r-[#D6E0F5]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!`}
               aria-haspopup="listbox"
               aria-expanded={isCodeOpen}
             >
@@ -166,7 +172,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             </button>
 
             <span
-              className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black transition-transform duration-200"
+              className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-black transition-transform duration-200"
               style={{
                 transform: isCodeOpen
                   ? "translateY(-50%) rotate(180deg)"
@@ -177,7 +183,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             {isCodeOpen &&
               (isMobileViewport ? (
                 <div
-                  className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4"
+                  className="fixed inset-0 z-70 flex items-center justify-center bg-black/60 p-4"
                   onClick={() => setIsCodeOpen(false)}
                   onWheel={(event) => event.stopPropagation()}
                   onTouchStart={(event) => event.stopPropagation()}
@@ -245,7 +251,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                         }}
                         className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between gap-3 transition-colors duration-150 ${
                           isSelected
-                            ? "bg-gradient-to-r from-[#fff7f1] to-[#f6e6d0] text-orange-600 font-semibold"
+                            ? "bg-linear-to-r from-[#fff7f1] to-[#f6e6d0] text-orange-600 font-semibold"
                             : "text-[#3A3A3A] hover:bg-[#fef7f0]"
                         }`}
                         role="option"
@@ -267,7 +273,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           <input ref={ref} type="text" className={inputClassName} {...props} />
         </div>
         {error && (
-          <span className="text-red-500 text-xs mt-1 block">{error}</span>
+          <span className={errorClassName ?? "text-red-500 text-xs mt-1 block"}>
+            {error}
+          </span>
         )}
       </div>
     );
