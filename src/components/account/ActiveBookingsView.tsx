@@ -1,12 +1,12 @@
 "use client";
 
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
+import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
+import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
+import { useActiveBookings } from "@/hooks/useActiveBookings";
 import Image from "next/image";
 import styles from "./styles/ActiveBookingsView.module.scss";
-import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import { useActiveBookings } from "@/hooks/useActiveBookings";
-import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
-import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 
 interface ActiveBookingsViewProps {
   type?: "active" | "past";
