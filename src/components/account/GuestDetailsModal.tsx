@@ -1,9 +1,18 @@
 "use client";
 
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import { cn } from "@/lib/utils";
+import {
+  getGuestFormFieldErrors,
+  guestFormSchema,
+  type GuestFormFieldErrors,
+} from "@/schemas/guestDetailsForm";
 import { ChangeEvent, Fragment, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./styles/GuestDetailsModal.module.scss";
+
+type GuestType = "adult" | "child";
 
 interface GuestDetailsModalProps {
   isOpen: boolean;
@@ -15,7 +24,7 @@ interface GuestDetailsModalProps {
 interface GuestFormData {
   firstName: string;
   lastName: string;
-  dateOfBirth: string;
+  guestType: GuestType;
   phoneCode: string;
   phone: string;
   email: string;
@@ -24,7 +33,7 @@ interface GuestFormData {
 const EMPTY_GUEST_FORM: GuestFormData = {
   firstName: "",
   lastName: "",
-  dateOfBirth: "",
+  guestType: "adult",
   phoneCode: "+1",
   phone: "",
   email: "",
@@ -41,13 +50,16 @@ export default function GuestDetailsModal({
     null
   );
   const [guestForm, setGuestForm] = useState<GuestFormData>(EMPTY_GUEST_FORM);
+  const [guestFormErrors, setGuestFormErrors] = useState<GuestFormFieldErrors>(
+    {}
+  );
   const [cardsPerRow, setCardsPerRow] = useState(1);
 
   const [guestDetails, setGuestDetails] = useState<(GuestFormData | null)[]>([
     {
       firstName: "Adrian",
       lastName: "Capling",
-      dateOfBirth: "1990-01-01",
+      guestType: "adult",
       phoneCode: "+1",
       phone: "512-670-3358",
       email: "adriancapling@gmail.com",
@@ -55,12 +67,18 @@ export default function GuestDetailsModal({
     {
       firstName: "Hannah",
       lastName: "Capling",
-      dateOfBirth: "1996-01-01",
+      guestType: "adult",
       phoneCode: "+1",
       phone: "512-670-3353",
       email: "hanahcapling@gmail.com",
     },
   ]);
+
+  const handleGuestTypeChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const value = event.target.value as GuestType;
+    setGuestForm((prev) => ({ ...prev, guestType: value }));
+    setGuestFormErrors((prev) => ({ ...prev, guestType: undefined }));
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -118,23 +136,17 @@ export default function GuestDetailsModal({
 
   const handleGuestFieldChange =
     (field: keyof GuestFormData) => (event: ChangeEvent<HTMLInputElement>) => {
+      const { value } = event.target;
       setGuestForm((prev) => ({
         ...prev,
-        [field]: event.target.value,
+        [field]: value,
       }));
+      setGuestFormErrors((prev) =>
+        prev[field] ? { ...prev, [field]: undefined } : prev
+      );
     };
 
-  const calculateAge = (dateOfBirth: string) => {
-    if (!dateOfBirth) return "";
-    const dob = new Date(dateOfBirth);
-    const now = new Date();
-    let age = now.getFullYear() - dob.getFullYear();
-    const monthDiff = now.getMonth() - dob.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < dob.getDate())) {
-      age -= 1;
-    }
-    return `${age} years`;
-  };
+  const guestTypeLabel = (t: GuestType) => (t === "adult" ? "Adult" : "Child");
 
   const activeGuestLabel = activeGuestNumber
     ? `Guest ${activeGuestNumber}`
@@ -154,11 +166,19 @@ export default function GuestDetailsModal({
     const detail = guestDetails[guestNumber - 1];
     setActiveGuestNumber(guestNumber);
     setGuestForm(detail ?? EMPTY_GUEST_FORM);
+    setGuestFormErrors({});
   };
 
   const handleSaveGuest = () => {
     if (!activeGuestNumber) return;
 
+    const parsed = guestFormSchema.safeParse(guestForm);
+    if (!parsed.success) {
+      setGuestFormErrors(getGuestFormFieldErrors(parsed.error));
+      return;
+    }
+
+    setGuestFormErrors({});
     setGuestDetails((prev) => {
       const updated = [...prev];
       updated[activeGuestNumber - 1] = guestForm;
@@ -167,8 +187,9 @@ export default function GuestDetailsModal({
     setActiveGuestNumber(null);
   };
 
-  const handleClearGuestForm = () => {
-    setGuestForm(EMPTY_GUEST_FORM);
+  const closeGuestEditor = () => {
+    setGuestFormErrors({});
+    setActiveGuestNumber(null);
   };
 
   return createPortal(
@@ -259,8 +280,8 @@ export default function GuestDetailsModal({
                     <strong>Name:</strong> {isFilled ? fullName : ""}
                   </p>
                   <p className={styles["guest-card-field"]}>
-                    <strong>Age:</strong>{" "}
-                    {isFilled ? calculateAge(detail?.dateOfBirth || "") : ""}
+                    <strong>Type:</strong>{" "}
+                    {isFilled && detail ? guestTypeLabel(detail.guestType) : ""}
                   </p>
                   <p className={styles["guest-card-field"]}>
                     <strong>Phone:</strong>{" "}
@@ -321,7 +342,7 @@ export default function GuestDetailsModal({
                       <div className={styles["guest-editor"]}>
                         <button
                           type="button"
-                          onClick={() => setActiveGuestNumber(null)}
+                          onClick={closeGuestEditor}
                           className={styles["guest-editor-close"]}
                           aria-label="Close guest editor"
                         >
@@ -363,9 +384,28 @@ export default function GuestDetailsModal({
                             <input
                               value={guestForm.firstName}
                               onChange={handleGuestFieldChange("firstName")}
-                              className={styles["guest-editor-input"]}
+                              className={cn(
+                                styles["guest-editor-input"],
+                                guestFormErrors.firstName &&
+                                  styles["guest-editor-input--error"]
+                              )}
                               placeholder="Enter First Name"
+                              aria-invalid={Boolean(guestFormErrors.firstName)}
+                              aria-describedby={
+                                guestFormErrors.firstName
+                                  ? "guest-editor-firstName-error"
+                                  : undefined
+                              }
                             />
+                            {guestFormErrors.firstName ? (
+                              <p
+                                id="guest-editor-firstName-error"
+                                className={styles["guest-editor-error"]}
+                                role="alert"
+                              >
+                                {guestFormErrors.firstName}
+                              </p>
+                            ) : null}
                           </div>
                           <div className={styles["guest-editor-field"]}>
                             <label className={styles["guest-editor-label"]}>
@@ -374,32 +414,82 @@ export default function GuestDetailsModal({
                             <input
                               value={guestForm.lastName}
                               onChange={handleGuestFieldChange("lastName")}
-                              className={styles["guest-editor-input"]}
+                              className={cn(
+                                styles["guest-editor-input"],
+                                guestFormErrors.lastName &&
+                                  styles["guest-editor-input--error"]
+                              )}
                               placeholder="Enter Last Name"
+                              aria-invalid={Boolean(guestFormErrors.lastName)}
+                              aria-describedby={
+                                guestFormErrors.lastName
+                                  ? "guest-editor-lastName-error"
+                                  : undefined
+                              }
                             />
+                            {guestFormErrors.lastName ? (
+                              <p
+                                id="guest-editor-lastName-error"
+                                className={styles["guest-editor-error"]}
+                                role="alert"
+                              >
+                                {guestFormErrors.lastName}
+                              </p>
+                            ) : null}
                           </div>
                           <div className={styles["guest-editor-field"]}>
-                            <label className={styles["guest-editor-label"]}>
-                              Date of Birth <span>*</span>
+                            <label
+                              className={styles["guest-editor-label"]}
+                              htmlFor="guest-editor-guest-type"
+                            >
+                              Guest type <span>*</span>
                             </label>
-                            <input
-                              type="date"
-                              value={guestForm.dateOfBirth}
-                              onChange={handleGuestFieldChange("dateOfBirth")}
-                              className={styles["guest-editor-input"]}
-                            />
+                            <select
+                              id="guest-editor-guest-type"
+                              value={guestForm.guestType}
+                              onChange={handleGuestTypeChange}
+                              className={cn(
+                                styles["guest-editor-input"],
+                                guestFormErrors.guestType &&
+                                  styles["guest-editor-input--error"]
+                              )}
+                              aria-invalid={Boolean(guestFormErrors.guestType)}
+                              aria-describedby={
+                                guestFormErrors.guestType
+                                  ? "guest-editor-guestType-error"
+                                  : undefined
+                              }
+                            >
+                              <option value="adult">Adult</option>
+                              <option value="child">Child</option>
+                            </select>
+                            {guestFormErrors.guestType ? (
+                              <p
+                                id="guest-editor-guestType-error"
+                                className={styles["guest-editor-error"]}
+                                role="alert"
+                              >
+                                {guestFormErrors.guestType}
+                              </p>
+                            ) : null}
                           </div>
                           <div className={styles["guest-editor-field"]}>
                             <PhoneInput
                               label="Phone No."
                               required
+                              error={guestFormErrors.phone}
                               countryCode={guestForm.phoneCode}
-                              onCountryCodeChange={(value) =>
+                              onCountryCodeChange={(value) => {
                                 setGuestForm((prev) => ({
                                   ...prev,
                                   phoneCode: value,
-                                }))
-                              }
+                                }));
+                                setGuestFormErrors((prev) => ({
+                                  ...prev,
+                                  phoneCode: undefined,
+                                  phone: undefined,
+                                }));
+                              }}
                               value={guestForm.phone}
                               onChange={handleGuestFieldChange("phone")}
                               placeholder="512-670-3352"
@@ -407,9 +497,11 @@ export default function GuestDetailsModal({
                                 styles["guest-editor-phone-group"]
                               }
                               labelClassName={styles["guest-editor-label"]}
-                              inputWrapperClassName={
-                                styles["guest-editor-phone-wrapper"]
-                              }
+                              inputWrapperClassName={cn(
+                                styles["guest-editor-phone-wrapper"],
+                                guestFormErrors.phone &&
+                                  styles["guest-editor-phone-wrapper--error"]
+                              )}
                               countrySelectClassName={
                                 styles["guest-editor-phone-select"]
                               }
@@ -426,27 +518,43 @@ export default function GuestDetailsModal({
                               Email Address <span>*</span>
                             </label>
                             <input
+                              type="email"
+                              autoComplete="email"
                               value={guestForm.email}
                               onChange={handleGuestFieldChange("email")}
-                              className={styles["guest-editor-input"]}
+                              className={cn(
+                                styles["guest-editor-input"],
+                                guestFormErrors.email &&
+                                  styles["guest-editor-input--error"]
+                              )}
                               placeholder="dcap@gmail.com"
+                              aria-invalid={Boolean(guestFormErrors.email)}
+                              aria-describedby={
+                                guestFormErrors.email
+                                  ? "guest-editor-email-error"
+                                  : undefined
+                              }
                             />
+                            {guestFormErrors.email ? (
+                              <p
+                                id="guest-editor-email-error"
+                                className={styles["guest-editor-error"]}
+                                role="alert"
+                              >
+                                {guestFormErrors.email}
+                              </p>
+                            ) : null}
                           </div>
                         </div>
                         <div className={styles["guest-editor-actions"]}>
                           <button
                             type="button"
-                            onClick={handleClearGuestForm}
-                            className={styles["guest-editor-clear"]}
-                          >
-                            Clear all
-                          </button>
-                          <button
-                            type="button"
                             onClick={handleSaveGuest}
                             className={styles["guest-editor-save"]}
                           >
-                            Save {activeGuestLabel} Details
+                            <span className={styles["guest-editor-save-label"]}>
+                              Save {activeGuestLabel} Details
+                            </span>
                             <span className={styles["guest-editor-save-icon"]}>
                               +
                             </span>
@@ -463,22 +571,15 @@ export default function GuestDetailsModal({
 
         {!activeGuestNumber && (
           <div className={styles["guest-modal-footer"]}>
-            <button className={styles["save-all-button"]}>
-              Save all Details
-              <svg
-                className={styles["save-arrow-icon"]}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
+            <CTAButtonV2
+              text="Close"
+              variant="orange"
+              iconSrc="/images/svg/arrow-forward.svg"
+              className="max-w-full w-full md:w-auto"
+              iconWrapperClassName="!h-[22px] !min-h-[22px] !min-w-[22px] !w-[22px]"
+              iconClassName="!h-[10px] !w-[10px] object-contain"
+              onClick={onClose}
+            />
           </div>
         )}
       </div>
