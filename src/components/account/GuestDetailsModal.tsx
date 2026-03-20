@@ -197,7 +197,6 @@ export default function GuestDetailsModal({
             </svg>
           </button>
         </div>
-
         <div className={styles["guest-modal-booking-info"]}>
           <svg
             className={styles["house-icon"]}

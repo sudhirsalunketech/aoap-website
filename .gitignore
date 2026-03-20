@@ -65,6 +65,10 @@ typings/
 
 package-lock.json
 
+# Local S3 asset reference copies (downloaded for optimization only)
+public/s3-assets-dev/
+public/s3-assets-prod/
+
 # macOS system files
 .DS_Store
 .DS_Store?

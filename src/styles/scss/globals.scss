@@ -29,7 +29,7 @@ body {
   font-family: $font-poppins;
   font-size: $font-size-base;
   line-height: $line-height-body;
-  color: $text-color;
+  color: $text-primary;
   background-color: #fff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -135,6 +135,19 @@ a {
   --light-orange-200: #{$light-orange-200};
   --surface-bg-1: #{$surface-bg-1};
   --pale-gray: #{$pale-gray};
+  --white: #{$white};
+  --status-submitted-bg: #{$status-submitted-bg};
+  --status-submitted-text: #{$status-submitted-text};
+  --status-in-progress-bg: #{$status-in-progress-bg};
+  --status-in-progress-text: #{$status-in-progress-text};
+  --status-completed-bg: #{$status-completed-bg};
+  --status-completed-text: #{$status-completed-text};
+  --status-rejected-bg: #{$status-rejected-bg};
+  --status-rejected-text: #{$status-rejected-text};
+  --request-mobile-label-text: #{$request-mobile-label-text};
+  --request-mobile-value-text: #{$request-mobile-value-text};
+  --request-card-border: #{$request-card-border};
+  --required-field-asterisk: #{$required-field-asterisk};
   --dark-gray-1: #{$dark-gray-1};
   --light-gray-70: #{$light-gray-70};
   --medium-gray: #{$medium-gray};

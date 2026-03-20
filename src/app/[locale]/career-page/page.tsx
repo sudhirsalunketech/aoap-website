@@ -1,5 +1,3 @@
-"use client";
-
 import CarButton from "@/components/common/CarButton";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";

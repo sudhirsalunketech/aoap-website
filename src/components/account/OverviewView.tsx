@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ClockIcon from "@/components/icons/ClockIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
+import { Link } from "@/i18n/navigation";
 import { Booking, getMyBookings } from "@/lib/api/bookings";
+import { AUTH_TOKEN_KEY } from "@/lib/constants";
 import {
   CONTACT_INFO,
   GMAIL_COMPOSE_URL,
@@ -19,19 +18,83 @@ import { showToast } from "@/lib/toast";
 import { openUrlWithFallback } from "@/lib/utils";
 import { selectProfile } from "@/store/features/authSlice";
 import { useAppSelector } from "@/store/hooks";
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./styles/OverviewView.module.scss";
 
 interface OverviewViewProps {
-  onViewBookingDetails?: () => void;
+  onViewBookingDetails?: (bookingIdentifier: string) => void;
 }
 
 const SHOW_OVERVIEW_SIDEBAR = false;
 
-const FALLBACK_BOOKING_IMAGES = [
-  "/images/0fe6784c31d28f5ebba85eb2d946e84d4f7ca4ac.jpg",
-  "/images/32a9744bc25206764bc6430f01c74ea6a28c34ca.jpg",
-  "/images/2-seater-vehicle.png",
-];
+const FALLBACK_BOOKING_IMAGE = "/images/2-seater-vehicle.png";
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+const getResponseContainers = (payload: unknown): Record<string, unknown>[] => {
+  if (!isRecord(payload)) return [];
+
+  const root = payload;
+  const data = isRecord(root.data) ? root.data : null;
+  const nestedData = data && isRecord(data.data) ? data.data : null;
+
+  return [root, data, nestedData].filter(Boolean) as Record<string, unknown>[];
+};
+
+const extractUpcomingBookings = (payload: unknown): Booking[] => {
+  const containers = getResponseContainers(payload);
+
+  for (const container of containers) {
+    const upcoming = Array.isArray(container.upcoming)
+      ? container.upcoming
+      : null;
+    if (upcoming) return upcoming as Booking[];
+  }
+
+  return [];
+};
+
+const extractFirstName = (payload: unknown): string => {
+  const containers = getResponseContainers(payload);
+
+  for (const container of containers) {
+    const firstName =
+      typeof container.firstName === "string" ? container.firstName.trim() : "";
+    if (firstName) return firstName;
+
+    const guest = isRecord(container.guest) ? container.guest : null;
+    if (
+      guest &&
+      typeof guest.firstName === "string" &&
+      guest.firstName.trim()
+    ) {
+      return guest.firstName.trim();
+    }
+  }
+
+  return "";
+};
+
+type BookingItemWithImageUrls = Booking["items"][number] & {
+  imageUrls?: string[];
+};
+
+const getItemImage = (item: Booking["items"][number]) => {
+  const imageUrl = item.imageUrl?.trim();
+  if (imageUrl) return imageUrl;
+
+  const imageUrls = (item as BookingItemWithImageUrls).imageUrls;
+  if (Array.isArray(imageUrls)) {
+    const firstValidImage = imageUrls.find(
+      (img) => typeof img === "string" && img.trim().length > 0
+    );
+    if (firstValidImage) return firstValidImage;
+  }
+
+  return "";
+};
 
 const formatBookingDateTime = (dateString?: string) => {
   if (!dateString) return "N/A";
@@ -69,51 +132,57 @@ const getDaysToGoLabel = (checkInDate?: string) => {
   return `${daysToGo} Days To Go`;
 };
 
-const isUpcomingBooking = (booking: Booking) => {
-  const status = booking.status?.toLowerCase() || "";
-  if (status.includes("upcoming")) return true;
-
-  const checkIn = new Date(booking.checkInDate);
-  if (Number.isNaN(checkIn.getTime())) return false;
-
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  checkIn.setHours(0, 0, 0, 0);
-
-  return checkIn.getTime() >= now.getTime();
-};
-
 export default function OverviewView({
   onViewBookingDetails,
 }: OverviewViewProps) {
   const profile = useAppSelector(selectProfile);
   const [firstNameFromBookings, setFirstNameFromBookings] = useState("");
   const [upcomingBooking, setUpcomingBooking] = useState<Booking | null>(null);
+  const [isAuthReady, setIsAuthReady] = useState(false);
+
+  useEffect(() => {
+    const hasToken = () =>
+      typeof window !== "undefined" &&
+      Boolean(localStorage.getItem(AUTH_TOKEN_KEY));
+
+    if (hasToken()) {
+      setIsAuthReady(true);
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      if (hasToken()) {
+        setIsAuthReady(true);
+        window.clearInterval(intervalId);
+      }
+    }, 400);
+
+    const timeoutId = window.setTimeout(() => {
+      window.clearInterval(intervalId);
+      setIsAuthReady(true);
+    }, 12000);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.clearTimeout(timeoutId);
+    };
+  }, []);
 
   useEffect(() => {
     const fetchUpcoming = async () => {
       try {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const response = (await getMyBookings()) as any;
-        const data = response?.data ?? response;
-        const activeBookings: Booking[] = data?.active ?? [];
+        const response = await getMyBookings();
+        const activeBookings = extractUpcomingBookings(response);
 
-        const upcoming = activeBookings
-          .filter(isUpcomingBooking)
-          .sort(
-            (a, b) =>
-              new Date(a.checkInDate).getTime() -
-              new Date(b.checkInDate).getTime()
-          );
+        const upcoming = activeBookings.sort(
+          (a, b) =>
+            new Date(a.checkInDate).getTime() -
+            new Date(b.checkInDate).getTime()
+        );
 
         setUpcomingBooking(upcoming[0] ?? null);
 
-        const bookingLevelFirstName =
-          data?.firstName ??
-          data?.guest?.firstName ??
-          data?.user?.firstName ??
-          data?.profile?.firstName ??
-          "";
+        const bookingLevelFirstName = extractFirstName(response);
 
         if (bookingLevelFirstName) {
           setFirstNameFromBookings(bookingLevelFirstName);
@@ -124,18 +193,22 @@ export default function OverviewView({
     };
 
     fetchUpcoming();
-  }, []);
+  }, [isAuthReady, profile?.guestId]);
 
   const greetingName = profile?.firstName || firstNameFromBookings || "Guest";
 
   const bookingImages = useMemo(() => {
     const apiImages =
       upcomingBooking?.items
-        ?.map((item) => item.imageUrl)
+        ?.map((item) => getItemImage(item))
         .filter((image): image is string => Boolean(image)) || [];
 
-    return [...apiImages, ...FALLBACK_BOOKING_IMAGES].slice(0, 3);
+    if (apiImages.length >= 3) return apiImages.slice(0, 3);
+    if (apiImages.length >= 1) return [apiImages[0]];
+    return [FALLBACK_BOOKING_IMAGE];
   }, [upcomingBooking]);
+
+  const shouldUseThreeImageLayout = bookingImages.length >= 3;
 
   const bookingTitle = useMemo(() => {
     if (!upcomingBooking) return "No upcoming booking found";
@@ -152,6 +225,18 @@ export default function OverviewView({
         upcomingBooking.days
       } DAY${upcomingBooking.days > 1 ? "S" : ""}`
     : "No upcoming booking";
+  const sendUpdateRequestHref = useMemo(() => {
+    if (!upcomingBooking) return "/account/send-update-request";
+
+    const bookingCode =
+      upcomingBooking.bookingCode?.trim() || String(upcomingBooking.bookingId);
+    const params = new URLSearchParams({
+      openRequestModal: "1",
+      bookingCode,
+    });
+
+    return `/account/send-update-request?${params.toString()}`;
+  }, [upcomingBooking]);
 
   const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -200,30 +285,45 @@ export default function OverviewView({
           {/* Image Collage */}
           <div className={styles.imageCollage}>
             <div className={styles.imageGrid}>
-              <div className={`${styles.imageItem} ${styles.imageItemFull}`}>
-                <Image
-                  src={bookingImages[0]}
-                  alt="Cabins"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className={styles.imageItem}>
-                <Image
-                  src={bookingImages[1]}
-                  alt="Blue Cabin"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className={styles.imageItem}>
-                <Image
-                  src={bookingImages[2]}
-                  alt="Polaris RZR"
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              {shouldUseThreeImageLayout ? (
+                <>
+                  <div
+                    className={`${styles.imageItem} ${styles.imageItemFull}`}
+                  >
+                    <Image
+                      src={bookingImages[0]}
+                      alt="Cabins"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className={styles.imageItem}>
+                    <Image
+                      src={bookingImages[1]}
+                      alt="Blue Cabin"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className={styles.imageItem}>
+                    <Image
+                      src={bookingImages[2]}
+                      alt="Polaris RZR"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                </>
+              ) : (
+                <div className={`${styles.imageItem} ${styles.imageItemSolo}`}>
+                  <Image
+                    src={bookingImages[0]}
+                    alt="Upcoming booking"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              )}
             </div>
             <div className="absolute bottom-0 left-0 z-10 hidden md:block">
               <div className="text-white font-semibold bg-brand-orange rounded-tr-[1.25rem] px-1 py-3 text-xs">
@@ -273,8 +373,8 @@ export default function OverviewView({
               className={styles.viewBookingBtn}
               iconWrapperClassName={styles.viewBookingIconWrapper}
               onClick={() => {
-                if (onViewBookingDetails) {
-                  onViewBookingDetails();
+                if (onViewBookingDetails && upcomingBooking) {
+                  onViewBookingDetails(String(upcomingBooking.bookingId));
                 }
               }}
             />
@@ -419,7 +519,7 @@ export default function OverviewView({
             </svg>
             <span className={styles.helpLinkText}>Write to us</span>
           </a>
-          <Link href="/account/send-update-request" className={styles.helpLink}>
+          <Link href={sendUpdateRequestHref} className={styles.helpLink}>
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
               fill="none"

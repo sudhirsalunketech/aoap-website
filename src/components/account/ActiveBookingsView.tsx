@@ -10,7 +10,7 @@ import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 
 interface ActiveBookingsViewProps {
   type?: "active" | "past";
-  onViewBookingDetails?: (bookingId: number) => void;
+  onViewBookingDetails?: (bookingIdentifier: string) => void;
 }
 
 export default function ActiveBookingsView({
@@ -213,13 +213,13 @@ export default function ActiveBookingsView({
             <div className="w-full border-t border-pale-gray my-8" />
             <div className="w-full flex justify-center">
               <CTAButtonV2
+                onClick={() => onViewBookingDetails?.(String(booking.id))}
                 text="View Booking Details"
                 variant="white"
                 iconSrc="/images/svg/book-your-section-image/arrow_forward.svg"
                 className={`${styles["pay-button"]} ${styles["pay-cta-small"]} w-fit`}
                 textClassName={styles["pay-button-text-orange"]}
                 iconWrapperClassName={`${styles["pay-bottom-icon-wrapper"]} ${styles["pay-cta-icon-small"]}`}
-                onClick={() => onViewBookingDetails?.(booking.id)}
               />
             </div>
           </div>
