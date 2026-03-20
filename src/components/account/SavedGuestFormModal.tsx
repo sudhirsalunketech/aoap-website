@@ -7,7 +7,7 @@ import CTAButtonV2 from "../common/CTAButtonV2";
 import { COUNTRIES } from "@/lib/constants/countryCode";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import { z } from "zod";
-import Select from "../../../../aoap-admin-webportal/src/components/form/Select";
+import Select from "@/components/common/form-fields/Select";
 
 const NAME_ALLOWED_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
 const NAME_CLEAN_REGEX = /[^A-Za-z\s]/g;
