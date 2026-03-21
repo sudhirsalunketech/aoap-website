@@ -266,7 +266,7 @@ function ReviewCard({ review }: { review: Review }) {
             />
             <h4
               className="text-center md:text-2xl text-[#1F1F1F] pt-2"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
+              style={{ fontFamily: "var(--font-dancing-script), cursive" }}
             >
               {review.name}
             </h4>
@@ -382,7 +382,7 @@ function ReviewCard({ review }: { review: Review }) {
             />
             <h4
               className="text-center text-2xl text-[#1F1F1F] pt-2"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
+              style={{ fontFamily: "var(--font-dancing-script), cursive" }}
             >
               {review.name}
             </h4>
@@ -411,7 +411,7 @@ function ReviewCard({ review }: { review: Review }) {
                 />
                 <h4
                   className="text-center text-xl md:text-xxl pt-2"
-                  style={{ fontFamily: "'Dancing Script', cursive" }}
+                  style={{ fontFamily: "var(--font-dancing-script), cursive" }}
                 >
                   {review.name}
                 </h4>

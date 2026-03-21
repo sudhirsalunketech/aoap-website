@@ -188,11 +188,12 @@ export default function AoapHomepageV2() {
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
                 <span className="block">Book 4 Nights.</span>
-                <span className="relative inline-block px-3">
+                <span className="relative inline-block px-3 min-h-[3rem] w-full max-w-[340px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
                     fill
+                    sizes="(max-width: 768px) 90vw, 400px"
                     className="object-contain"
                   />
                   <span className="relative z-10 block whitespace-nowrap px-4">
@@ -204,11 +205,12 @@ export default function AoapHomepageV2() {
               {/* Desktop Version */}
               <span className="hidden md:block">
                 <span className="block">Book 4 Nights.</span>
-                <span className="relative inline-block px-5 py-3">
+                <span className="relative inline-block px-5 py-3 min-h-[3.5rem] min-w-[280px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
                     fill
+                    sizes="(max-width: 1024px) 85vw, 480px"
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">

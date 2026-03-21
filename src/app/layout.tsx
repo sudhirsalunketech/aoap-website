@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Dancing_Script } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import GTMRouteChangeTracker from "@/components/analytics/GTMRouteChangeTracker";
 import { Suspense } from "react";
@@ -29,25 +30,18 @@ const poppins = localFont({
   display: "swap",
 });
 
+// Single latin variable file (400–800): fewer requests than three static cuts, matches Google Syne latin.
 const syne = localFont({
-  src: [
-    {
-      path: "../../public/fonts/syne-regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/syne-medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/syne-semiBold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-  ],
+  src: "../../public/fonts/syne-latin-variable.woff2",
   variable: "--font-syne",
+  display: "swap",
+  weight: "400 800",
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dancing-script",
   display: "swap",
 });
 
@@ -65,31 +59,8 @@ export default function RootLayout({
   // Using suppressHydrationWarning to allow client-side updates
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-          rel="stylesheet"
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body
-        className={`${poppins.variable} ${syne.variable} font-sans antialiased`}
+        className={`${poppins.variable} ${syne.variable} ${dancingScript.variable} font-sans antialiased`}
       >
         <Providers>
           <Suspense fallback={null}>

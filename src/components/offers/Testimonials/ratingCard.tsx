@@ -67,7 +67,7 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
           </div>
           <h4
             className="text-lg sm:text-2xl text-black mt-1.5 sm:mt-3"
-            style={{ fontFamily: "'Dancing Script', cursive" }}
+            style={{ fontFamily: "var(--font-dancing-script), cursive" }}
           >
             {review.name}
           </h4>
@@ -128,7 +128,7 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
               </div>
               <h4
                 className="text-lg sm:text-xl text-black mt-1.5 sm:mt-2"
-                style={{ fontFamily: "'Dancing Script', cursive" }}
+                style={{ fontFamily: "var(--font-dancing-script), cursive" }}
               >
                 {review.name}
               </h4>

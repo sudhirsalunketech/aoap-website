@@ -15,6 +15,7 @@ export default function ScenicFooterBlock() {
           src="/images/contactus-page-images/adventure-park-view.webp"
           alt="Scenic Background"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />
@@ -25,6 +26,7 @@ export default function ScenicFooterBlock() {
             alt="Cloud overlay"
             width={1600}
             height={200}
+            sizes="100vw"
             className="w-full h-[100px] sm:h-[140px] md:h-[200px] object-cover"
           />
         </div>
@@ -35,6 +37,7 @@ export default function ScenicFooterBlock() {
             alt="Let The Adventure Begin"
             width={600}
             height={300}
+            sizes="(max-width: 640px) 90vw, (max-width: 768px) 240px, 380px"
             priority
             className="w-[90%] sm:w-[240px] md:w-[380px] h-auto object-contain"
           />
@@ -51,6 +54,7 @@ export default function ScenicFooterBlock() {
           alt="Footer border"
           width={1600}
           height={40}
+          sizes="100vw"
           className="w-full h-[40px] sm:h-[40px] md:h-[100px] absolute bottom-0 sm:bottom-0"
         />
       </div>

@@ -1,9 +1,6 @@
 "use client";
 
-import { Syne } from "next/font/google";
 import Image from "next/image";
-
-const syne = Syne({ subsets: ["latin"], weight: ["600"] });
 
 export default function HeroSection({
   className = "",
@@ -45,10 +42,7 @@ export default function HeroSection({
               className="w-[330px] object-contain"
             />
 
-            <span
-              className={`${syne.className} absolute inset-0 flex items-center justify-start pl-8 
-              text-white text-[30px] md:text-[36px] leading-[40px]`}
-            >
+            <span className="font-syne font-semibold absolute inset-0 flex items-center justify-start pl-8 text-white text-[30px] md:text-[36px] leading-[40px]">
               Let’s Connect
             </span>
           </div>
