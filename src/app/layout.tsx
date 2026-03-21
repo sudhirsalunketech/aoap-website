@@ -55,10 +55,24 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const s3BaseUrl = process.env.NEXT_PUBLIC_S3_BASE_URL;
+  const s3Origin =
+    s3BaseUrl && /^https?:\/\//.test(s3BaseUrl)
+      ? new URL(s3BaseUrl).origin
+      : null;
+
   // Note: lang attribute will be set dynamically by the locale layout
   // Using suppressHydrationWarning to allow client-side updates
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {s3Origin ? (
+          <>
+            <link rel="preconnect" href={s3Origin} crossOrigin="" />
+            <link rel="dns-prefetch" href={s3Origin} />
+          </>
+        ) : null}
+      </head>
       <body
         className={`${poppins.variable} ${syne.variable} ${dancingScript.variable} font-sans antialiased`}
       >

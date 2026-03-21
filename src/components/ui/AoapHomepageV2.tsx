@@ -4,12 +4,11 @@ import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import CTAButtonV2 from "../common/CTAButtonV2";
-import HowItWork from "./HowItWork";
+import dynamic from "next/dynamic";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
-import dynamic from "next/dynamic";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
 // Each gets a lightweight skeleton placeholder while the JS chunk loads.
@@ -29,6 +28,9 @@ const ChooseYourAdventure = dynamic(
     ),
   }
 );
+const HowItWork = dynamic(() => import("./HowItWork"), {
+  loading: () => <div className="w-full h-[280px] bg-gray-100 animate-pulse" />,
+});
 const DiscoverWaysToStay = dynamic(
   () => import("@/components/ui/DiscoverWaysToStay"),
   {
@@ -57,6 +59,45 @@ const ExpertAdviceSection = dynamic(
 const ScenicFooterBlock = dynamic(() => import("../common/ScenicFooterBlock"), {
   loading: () => <div className="w-full h-[200px] bg-gray-100 animate-pulse" />,
 });
+
+function MountWhenInView({
+  children,
+  minHeightClass = "min-h-[400px]",
+}: {
+  children: React.ReactNode;
+  minHeightClass?: string;
+}) {
+  const [shouldMount, setShouldMount] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node || shouldMount) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMount(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldMount]);
+
+  return (
+    <div ref={containerRef} className={minHeightClass}>
+      {shouldMount ? (
+        children
+      ) : (
+        <div className="w-full h-full bg-gray-100 animate-pulse" />
+      )}
+    </div>
+  );
+}
 
 /**
  * AoapHomepageV2 - Homepage using the new MainNavbarV2 component
@@ -287,7 +328,9 @@ export default function AoapHomepageV2() {
         <ReviewsSection />
 
         {/* Interactive Map Tour Section */}
-        <Panorama2D />
+        <MountWhenInView minHeightClass="min-h-[420px]">
+          <Panorama2D />
+        </MountWhenInView>
         <DineLikePro />
 
         {/* Food Section */}
