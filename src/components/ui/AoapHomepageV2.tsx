@@ -5,7 +5,8 @@ import Sidebar from "@/components/Sidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import CTAButtonV2 from "../common/CTAButtonV2";
 import dynamic from "next/dynamic";
-import { useMobile } from "@/hooks/useMobile";
+import { useMobileLayoutState } from "@/hooks/useMobile";
+import Logo from "@/components/ui/Logo";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
@@ -106,8 +107,21 @@ function MountWhenInView({
  * with the homepage layout.
  */
 export default function AoapHomepageV2() {
-  const isMobile = useMobile();
+  const { isMobile, isLayoutReady } = useMobileLayoutState();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Avoid background scroll on real mobile while the layout gate is up
+  React.useEffect(() => {
+    if (isLayoutReady) return;
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 768px)");
+    if (!mq.matches) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isLayoutReady]);
 
   // Prevent body scroll when sidebar is open
   React.useEffect(() => {
@@ -127,6 +141,24 @@ export default function AoapHomepageV2() {
 
   return (
     <div className="min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
+      {!isLayoutReady && (
+        <div
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center gap-4 bg-white md:hidden"
+          role="status"
+          aria-live="polite"
+          aria-busy="true"
+        >
+          <Logo
+            variant="black"
+            wrapInLink={false}
+            width={200}
+            height={54}
+            priority
+          />
+          <p className="font-syne text-sm text-neutral-600">Loading...</p>
+        </div>
+      )}
+
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
@@ -170,6 +202,7 @@ export default function AoapHomepageV2() {
               playsInline
               preload="metadata"
               poster="/images/hero-poster.webp"
+              fetchPriority="high"
               aria-hidden="true"
             >
               <source
@@ -193,6 +226,7 @@ export default function AoapHomepageV2() {
               playsInline
               preload="none"
               poster="/images/hero-poster-mobile.webp"
+              fetchPriority="high"
               aria-hidden="true"
             >
               <source
