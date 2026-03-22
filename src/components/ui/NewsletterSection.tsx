@@ -13,6 +13,8 @@ function NewsletterBadge() {
       <img
         src="/images/NewsLetter.gif"
         alt="Newsletter"
+        width={280}
+        height={400}
         className="w-full h-full object-contain"
       />
     </div>

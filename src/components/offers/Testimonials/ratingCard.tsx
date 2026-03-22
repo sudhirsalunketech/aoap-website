@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./TestimonialSection.module.scss";
+import { dancingScript } from "@/lib/fonts/dancing-script";
 
 export interface ReviewCardType {
   name: string;
@@ -53,7 +54,7 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
   );
 
   return (
-    <>
+    <div className={dancingScript.variable} style={{ display: "contents" }}>
       <div className="flex flex-col relative w-full">
         {/* Polaroid Container */}
         <div className="absolute -top-24 md:-top-30 left-1/2 -translate-x-1/2 z-10 bg-white p-1.5 pb-2.5 sm:p-2 sm:pb-4 rounded-xl shadow-xl w-[140px] sm:w-[210px] flex flex-col items-center">
@@ -169,6 +170,6 @@ export default function ReviewCard({ review }: { review: ReviewCardType }) {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

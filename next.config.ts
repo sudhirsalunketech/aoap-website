@@ -3,6 +3,12 @@ import createNextIntlPlugin from "next-intl/plugin";
 import path from "path";
 
 const nextConfig: NextConfig = {
+  // Inline imported CSS into HTML in production (App Router) so first paint is
+  // not blocked on multiple render-blocking <link rel="stylesheet"> round trips.
+  // Tradeoff: larger HTML; improves FCP/LCP on slow networks in Lighthouse.
+  experimental: {
+    inlineCss: true,
+  },
   // Standalone output: Next.js traces only the files actually needed at runtime
   // and bundles them into .next/standalone — no full node_modules copy required.
   // This cuts Docker image size significantly and speeds up cold starts.
