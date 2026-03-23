@@ -168,7 +168,7 @@ export type SignUpPayload = {
   firstName: string;
   lastName: string;
   email: string;
-  dob: string;
+  dob?: string;
   mobile: string;
   password: string;
   isPromotionsOptIn: boolean;
@@ -206,8 +206,20 @@ export type SignInPayload = {
   password: string;
 };
 
+export type SignInVerification = {
+  emailVerified: boolean;
+  mobileVerified: boolean;
+  emailOtpSent: boolean;
+  mobileOtpSent: boolean;
+};
+
 export type SignInResponse = {
-  redirectUrl: string;
+  redirectUrl?: string;
+  verification?: SignInVerification;
+  data?: {
+    redirectUrl?: string;
+    verification?: SignInVerification;
+  };
 };
 
 export type MobileLoginPayload = {
@@ -299,10 +311,34 @@ export const verifyOtp = async (
   payload: VerifyOtpPayload,
   authToken?: string
 ) => {
-  const response = await axiosAPI.post("/guest/verify/otp", payload, {
-    ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+  const headers = authToken
+    ? { headers: { Authorization: `Bearer ${authToken}` } }
+    : {};
+
+  const buildVerifyPayload = (
+    verificationType: VerifyOtpPayload["type"] | "PHONE"
+  ) => ({
+    type: verificationType,
+    otp: payload.otp,
   });
-  return response;
+
+  try {
+    return await axiosAPI.post(
+      "/guest/verify/otp",
+      buildVerifyPayload(payload.type),
+      headers
+    );
+  } catch (error) {
+    // Some environments accept PHONE instead of MOBILE.
+    if (payload.type === "MOBILE") {
+      return axiosAPI.post(
+        "/guest/verify/otp",
+        buildVerifyPayload("PHONE"),
+        headers
+      );
+    }
+    throw error;
+  }
 };
 
 /**

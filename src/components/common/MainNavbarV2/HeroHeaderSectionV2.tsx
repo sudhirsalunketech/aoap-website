@@ -1,14 +1,8 @@
 "use client";
 
-import { Syne } from "next/font/google";
 import Image from "next/image";
 import React from "react";
 import MainNavbarV2 from "./MainNavbarV2";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600"],
-});
 
 type HeroHeaderSectionV2Props = {
   bgImage: string;
@@ -37,6 +31,7 @@ export default function HeroHeaderSectionV2({
             src={bgImage}
             alt="Hero background"
             fill
+            sizes="100vw"
             priority
             className="object-cover"
           />
@@ -62,9 +57,7 @@ export default function HeroHeaderSectionV2({
   max-w-none
 "
             />
-            <span
-              className={`${syne.className} relative z-10 block text-[20px] sm:text-[30px] md:text-[36px] text-white whitespace-normal md:whitespace-nowrap uppercase tracking-tight whitespace-break-spaces`}
-            >
+            <span className="font-syne font-semibold relative z-10 block text-[20px] sm:text-[30px] md:text-[36px] text-white whitespace-normal md:whitespace-nowrap uppercase tracking-tight whitespace-break-spaces">
               {heading}
             </span>
           </div>

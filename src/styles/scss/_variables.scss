@@ -94,6 +94,20 @@ $surface-bg-light: #fffcf7;
 $pale-gray: #e2e2e2;
 $light-orange: #fff5ea;
 $light-grey-1: #d3d3d3;
+$light-gray-2: #d9d9d9;
+$status-submitted-bg: #ebffe5;
+$status-submitted-text: #36921f;
+$status-in-progress-bg: #fff1e5;
+$status-in-progress-text: #c06335;
+$status-completed-bg: #e5faff;
+$status-completed-text: #1f5392;
+$status-rejected-bg: #fee2e2;
+$status-rejected-text: #991b1b;
+$request-mobile-label-text: #6f6f6f;
+$request-mobile-value-text: #000000;
+$request-card-border: #dedede;
+$required-field-asterisk: #ff0000;
+
 // Additional colors from Figma palette
 $white: #ffffff;
 $dark-gray-1: #5d5d5d;
@@ -165,7 +179,8 @@ $toast-warning-text: #494745; // Same as $brand-black
 // Legacy color variables (keeping for backward compatibility)
 $primary: #1d4ed8;
 $secondary: #9333ea;
-$text-color: #171717;
+$text-primary: #171717;
+$text-color: $text-primary; // Deprecated alias; use $text-primary
 
 $spacing-unit: 1rem;
 
@@ -184,6 +199,12 @@ $link-blue: #0066cc;
 $focus-blue: #8fa7ff;
 $placeholder-gray: #9aa3b2;
 $border-light: #e7e6e2;
+$border-light-soft-blue: #e8ecf4;
+$surface-border-light: #e8e8e8;
+$mobile-back-button-text: #1e232c;
+$scrollbar-thumb: #c2c2c2;
+$scrollbar-thumb-hover: #a9a9a9;
+$ui-highlight-peach: #ffd09f;
 
 // Card gradient colors
 $gradient-cream: #f6e6d0;

@@ -47,16 +47,20 @@ const phoneFieldSchema = z
 
 const dobFieldSchema = z
   .string()
-  .min(1, "Date of birth is required")
-  .refine((value) => isValid(parseISO(value)), {
+  .trim()
+  .optional()
+  .refine((value) => !value || isValid(parseISO(value)), {
     message: "Please select a valid date of birth",
   })
-  .refine((value) => parseISO(value) <= startOfToday(), {
+  .refine((value) => !value || parseISO(value) <= startOfToday(), {
     message: "Date of birth cannot be in the future",
   })
-  .refine((value) => parseISO(value) <= subYears(startOfToday(), 18), {
-    message: "You must be at least 18 years old",
-  });
+  .refine(
+    (value) => !value || parseISO(value) <= subYears(startOfToday(), 18),
+    {
+      message: "You must be at least 18 years old",
+    }
+  );
 
 const passwordFieldSchema = z
   .string()

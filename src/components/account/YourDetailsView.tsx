@@ -2092,7 +2092,7 @@ export default function YourDetailsView({
         </div>
       )}
 
-      {showDeleteModal && (
+      {/* {showDeleteModal && (
         <div
           className={styles.deleteModalOverlay}
           onClick={handleCloseDeleteModal}
@@ -2158,6 +2158,82 @@ export default function YourDetailsView({
                 className={styles.keepAccountButton}
                 onClick={handleCloseDeleteModal}
                 disabled={isDeletingAccount}
+              />
+            </div>
+          </div>
+        </div>
+      )} */}
+
+      {showDeleteModal && (
+        <div
+          className={styles.deleteModalOverlay}
+          onClick={handleCloseDeleteModal}
+          role="presentation"
+        >
+          <div
+            className={styles.deleteModalCard}
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-account-heading"
+          >
+            <button
+              type="button"
+              onClick={handleCloseDeleteModal}
+              className={styles.deleteModalClose}
+              aria-label="Close delete account confirmation"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+
+            <div className={styles.deleteGifWrapper} aria-hidden="true">
+              <Image
+                src="/images/deleteAccount.gif"
+                alt=""
+                width={220}
+                height={220}
+                className={styles.deleteGifImage}
+                unoptimized
+              />
+            </div>
+
+            <h3
+              id="delete-account-heading"
+              className={styles.deleteModalHeading}
+            >
+              Delete your account permanently
+            </h3>
+            <p className={styles.deleteModalMessage}>
+              This action will delete your entire account, including all your
+              saved data and preferences. This cannot be undone!
+            </p>
+
+            {deleteError && <p className={styles.errorText}>{deleteError}</p>}
+
+            <div className={styles.deleteModalDivider} aria-hidden="true" />
+
+            <div className={styles.deleteModalActions}>
+              <CTAButtonV2
+                type="button"
+                text={isDeletingAccount ? "Deleting..." : "Delete Account"}
+                iconSrc="/images/svg/arrow-forward.svg"
+                variant="white"
+                className={styles.deleteConfirmButton}
+                onClick={() => {
+                  if (isDeletingAccount) return;
+                  void handleConfirmDeleteAccount();
+                }}
+                disabled={isDeletingAccount}
+              />
+              <CTAButtonV2
+                type="button"
+                text="Keep Account"
+                iconSrc="/images/svg/arrow-forward.svg"
+                variant="white"
+                className={styles.keepAccountButton}
+                onClick={() => {
+                  handleCloseDeleteModal();
+                }}
               />
             </div>
           </div>

@@ -1,4 +1,8 @@
-import { getMyBookings } from "@/lib/api/bookings";
+import {
+  BookingDetailsResponse,
+  getBookingByIdentifier,
+  getMyBookings,
+} from "@/lib/api/bookings";
 
 // Define Types (Ideally these would be in a types definition file like @/types/bookings.ts)
 // For now, defining here for clarity and strictness
@@ -30,6 +34,7 @@ export interface BookingFinancials {
 
 export interface APIBooking {
   bookingId: number;
+  bookingCode?: string;
   status: string;
   checkInDate: string;
   checkOutDate: string;
@@ -49,6 +54,7 @@ export interface MyBookingsResponse {
 
 export interface FormattedBooking {
   id: number;
+  bookingCode?: string;
   title: string;
   image: string;
   nights: number;
@@ -99,30 +105,144 @@ export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
   const imageUrl = mainItem.imageUrl || "/images/default-booking.webp";
   const nights = booking.nights || 0;
   const days = booking.days || 0;
+  const subtotal = parseApiAmount(booking.financials?.subtotal);
+  const taxAmount = parseApiAmount(booking.financials?.taxAmount);
+  const serviceFee = parseApiAmount(booking.financials?.serviceFee);
+  const discountAmount = parseApiAmount(booking.financials?.discountAmount);
+  const loyaltyPoints = parseApiAmount(booking.financials?.loyaltyPoints);
+  const totalAmount = parseApiAmount(booking.financials?.totalAmount);
+  const paidAmount = parseApiAmount(booking.financials?.paidAmount);
+  const balanceDue = parseApiAmount(booking.financials?.balanceDue);
+  const currency =
+    typeof booking.financials?.currency === "string"
+      ? booking.financials.currency
+      : "USD";
 
   return {
     id: booking.bookingId,
+    bookingCode: booking.bookingCode,
     title: title,
     image: imageUrl,
     nights: nights,
     days: days,
-    financials: booking.financials,
+    financials: {
+      subtotal,
+      taxAmount,
+      serviceFee,
+      discountAmount,
+      loyaltyPoints,
+      totalAmount,
+      paidAmount,
+      balanceDue,
+      currency,
+    },
     checkIn: formatBookingDate(booking.checkInDate),
     checkOut: formatBookingDate(booking.checkOutDate),
-    depositPaid: booking.financials?.paidAmount || 0,
-    balanceDue: booking.financials?.balanceDue || 0,
+    depositPaid: paidAmount,
+    balanceDue,
     status: booking.status,
     paymentStatus: booking.isBalancePaid ? "Paid" : "Balance Due",
     guests: booking.totalGuests || 0,
     adults: mainItem.adultsCount || 0,
     children: mainItem.childrenCount || 0,
-    price: booking.financials?.totalAmount
-      ? `$${booking.financials.totalAmount}`
-      : null,
+    price: totalAmount ? `$${totalAmount.toFixed(2)}` : null,
     totalGuests: booking.totalGuests || 0,
     items: booking.items || [],
     guestsAdded: 0,
     quantity: mainItem.quantity || 1,
+  };
+};
+
+const parseApiAmount = (value: unknown, fallback = 0): number => {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value;
+  }
+
+  if (typeof value === "string") {
+    const numericValue = Number(value.replace(/[^0-9.-]/g, ""));
+    return Number.isFinite(numericValue) ? numericValue : fallback;
+  }
+
+  if (value && typeof value === "object") {
+    const nestedValues = Object.values(value as Record<string, unknown>);
+    for (const nestedValue of nestedValues) {
+      const parsed = parseApiAmount(nestedValue, Number.NaN);
+      if (Number.isFinite(parsed)) {
+        return parsed;
+      }
+    }
+  }
+
+  return fallback;
+};
+
+const isNumericIdentifier = (value: string) => /^\d+$/.test(value.trim());
+
+const getBookingDetailsImage = (booking: BookingDetailsResponse) => {
+  const firstUnit = booking.units?.[0];
+  const imageCandidate = firstUnit?.productImages?.[0];
+  const imageUrl = imageCandidate?.imageUrl || imageCandidate?.url;
+  return imageUrl || "/images/default-booking.webp";
+};
+
+export const mapBookingDetailsToUI = (
+  booking: BookingDetailsResponse
+): FormattedBooking => {
+  const firstUnit = booking.units?.[0];
+  const adults =
+    booking.guestCountBreakdown?.adult ?? firstUnit?.attribute?.adult ?? 0;
+  const children =
+    booking.guestCountBreakdown?.child ?? firstUnit?.attribute?.child ?? 0;
+  const nights =
+    firstUnit?.rateSnapshot?.stayNight ??
+    Math.max(
+      0,
+      Math.round(
+        (new Date(booking.checkOutDate).getTime() -
+          new Date(booking.checkInDate).getTime()) /
+          (1000 * 60 * 60 * 24)
+      )
+    );
+  const subtotal = parseApiAmount(booking.pricing?.subtotal);
+  const taxAmount = parseApiAmount(booking.pricing?.taxAmount);
+  const serviceFee = parseApiAmount(booking.pricing?.serviceFee);
+  const discountAmount = parseApiAmount(booking.pricing?.discountAmount);
+  const totalAmount = parseApiAmount(
+    booking.pricing?.totalAmount,
+    parseApiAmount(booking.totalAmount)
+  );
+
+  return {
+    id: Number(booking.bookingId),
+    bookingCode: booking.bookingCode,
+    title: firstUnit?.product?.name || `Booking #${booking.bookingId}`,
+    image: getBookingDetailsImage(booking),
+    nights,
+    days: nights + 1,
+    checkIn: formatBookingDate(booking.checkInDate),
+    checkOut: formatBookingDate(booking.checkOutDate),
+    depositPaid: 0,
+    balanceDue: 0,
+    status: booking.status,
+    paymentStatus: booking.status,
+    guests: booking.totalGuests ?? 0,
+    adults,
+    children,
+    price: totalAmount ? `$${totalAmount.toFixed(2)}` : null,
+    totalGuests: booking.totalGuests ?? 0,
+    guestsAdded: firstUnit?.guests?.length ?? 0,
+    quantity: firstUnit?.quantity ?? 1,
+    financials: {
+      subtotal,
+      taxAmount,
+      serviceFee,
+      discountAmount,
+      loyaltyPoints: 0,
+      totalAmount,
+      paidAmount: 0,
+      balanceDue: 0,
+      currency: booking.pricing?.currency || "USD",
+    },
   };
 };
 
@@ -159,5 +279,59 @@ export const bookingService = {
     console.log(`${type} bookings formatted:`, formatted);
 
     return formatted;
+  },
+
+  getFormattedBookingByIdentifier: async (
+    identifier: string
+  ): Promise<FormattedBooking> => {
+    const parseBookingResponse = (
+      payload: BookingDetailsResponse | { data?: BookingDetailsResponse }
+    ): BookingDetailsResponse =>
+      ("data" in payload && payload.data
+        ? payload.data
+        : payload) as BookingDetailsResponse;
+
+    const fetchBooking = async (
+      value: string
+    ): Promise<BookingDetailsResponse> => {
+      const response = (await getBookingByIdentifier(value)) as
+        | BookingDetailsResponse
+        | { data?: BookingDetailsResponse };
+      return parseBookingResponse(response);
+    };
+
+    const normalizedIdentifier = identifier.trim();
+
+    try {
+      // Always try booking ID first.
+      const booking = await fetchBooking(normalizedIdentifier);
+      return mapBookingDetailsToUI(booking);
+    } catch (primaryError) {
+      // If ID lookup fails, resolve booking code from list and retry by code.
+      if (!isNumericIdentifier(normalizedIdentifier)) {
+        throw primaryError;
+      }
+
+      try {
+        const userBookings = await bookingService.fetchUserBookings();
+        const allBookings = [
+          ...(userBookings.active || []),
+          ...(userBookings.past || []),
+        ];
+        const matchedBooking = allBookings.find(
+          (item) => String(item.bookingId) === normalizedIdentifier
+        );
+        const fallbackBookingCode = matchedBooking?.bookingCode?.trim();
+
+        if (!fallbackBookingCode) {
+          throw primaryError;
+        }
+
+        const bookingByCode = await fetchBooking(fallbackBookingCode);
+        return mapBookingDetailsToUI(bookingByCode);
+      } catch {
+        throw primaryError;
+      }
+    }
   },
 };

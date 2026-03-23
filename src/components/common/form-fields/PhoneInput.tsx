@@ -7,9 +7,11 @@ type PhoneInputProps = {
   label: string;
   required?: boolean;
   error?: string;
+  errorClassName?: string;
   countryCode: string;
   onCountryCodeChange: (value: string) => void;
   countryCodeOptions?: string[];
+  showCountryShortInSelector?: boolean;
   formGroupClassName?: string;
   labelClassName?: string;
   inputWrapperClassName?: string;
@@ -24,9 +26,11 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       label,
       required,
       error,
+      errorClassName,
       countryCode,
       onCountryCodeChange,
       countryCodeOptions = [],
+      showCountryShortInSelector = true,
       formGroupClassName,
       labelClassName,
       inputWrapperClassName,
@@ -38,9 +42,14 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     ref
   ) => {
     const [isCodeOpen, setIsCodeOpen] = useState(false);
+    const [isMobileViewport, setIsMobileViewport] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
+    const inputWrapperRef = useRef<HTMLDivElement>(null);
     const measureRef = useRef<HTMLSpanElement>(null);
     const [selectWidth, setSelectWidth] = useState<number>(72);
+    const [dropdownWidth, setDropdownWidth] = useState<number>(400);
+    const [desktopDropdownOffsetLeft, setDesktopDropdownOffsetLeft] =
+      useState<number>(0);
 
     const countryOptions = useMemo(() => {
       const fallbackCodes = COUNTRIES.map((country) => country.code);
@@ -65,7 +74,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       countryOptions[0] ??
       COUNTRIES[0];
 
-    const selectedLabel = `${selectedCountry.code} (${selectedCountry.short})`;
+    const selectedLabel = showCountryShortInSelector
+      ? `${selectedCountry.code} (${selectedCountry.short})`
+      : selectedCountry.code;
 
     useEffect(() => {
       if (selectedCountry.code !== countryCode) {
@@ -95,24 +106,65 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
         document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
+    useEffect(() => {
+      const mediaQuery = window.matchMedia("(max-width: 767px)");
+      const updateViewport = () => setIsMobileViewport(mediaQuery.matches);
+      updateViewport();
+      mediaQuery.addEventListener("change", updateViewport);
+      return () => mediaQuery.removeEventListener("change", updateViewport);
+    }, []);
+
+    useEffect(() => {
+      const wrapper = inputWrapperRef.current;
+      if (!wrapper) return;
+
+      const updateWidth = () => {
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const width = wrapperRect.width;
+        if (width > 0) {
+          setDropdownWidth(width);
+        }
+
+        const triggerRect = dropdownRef.current?.getBoundingClientRect();
+        if (triggerRect) {
+          setDesktopDropdownOffsetLeft(triggerRect.left - wrapperRect.left);
+        }
+      };
+
+      updateWidth();
+      const observer = new ResizeObserver(updateWidth);
+      observer.observe(wrapper);
+      window.addEventListener("resize", updateWidth);
+
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("resize", updateWidth);
+      };
+    }, []);
+
     return (
       <div className={formGroupClassName}>
         <label className={labelClassName}>
           {label}
           {required && <span className="text-red-600">*</span>}
         </label>
-        <div className={inputWrapperClassName}>
+        <div
+          className={`relative box-border w-full h-[53px] rounded-[10px] border border-[#D2D8E4] bg-white ${
+            inputWrapperClassName ?? ""
+          }`}
+          ref={inputWrapperRef}
+        >
           <span
             ref={measureRef}
             className="absolute invisible whitespace-nowrap pointer-events-none text-base"
             aria-hidden="true"
           />
-          <div className="relative h-full flex-shrink-0" ref={dropdownRef}>
+          <div className="relative h-full shrink-0" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setIsCodeOpen((prev) => !prev)}
               style={{ width: selectWidth }}
-              className={`${countrySelectClassName ?? ""} !h-full !border-r !border-r-[#D6E0F5] !rounded-l-md !pr-5 !pl-2 !text-left !flex !items-center`}
+              className={`${countrySelectClassName ?? ""} h-full! border-r! border-r-[#D6E0F5]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!`}
               aria-haspopup="listbox"
               aria-expanded={isCodeOpen}
             >
@@ -120,7 +172,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             </button>
 
             <span
-              className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black transition-transform duration-200"
+              className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-black transition-transform duration-200"
               style={{
                 transform: isCodeOpen
                   ? "translateY(-50%) rotate(180deg)"
@@ -128,46 +180,102 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
               }}
             />
 
-            {isCodeOpen && (
-              <div
-                className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[88px] bg-white rounded-md border border-gray-200 shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[220px] overflow-y-auto py-1"
-                role="listbox"
-              >
-                {countryOptions.map((country) => {
-                  const isSelected = selectedCountry.code === country.code;
-                  return (
-                    <button
-                      key={`${country.name}-${country.code}`}
-                      type="button"
-                      onClick={() => {
-                        onCountryCodeChange(country.code);
-                        setIsCodeOpen(false);
-                      }}
-                      className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between gap-3 transition-colors duration-150 ${
-                        isSelected
-                          ? "bg-gradient-to-r from-[#fff7f1] to-[#f6e6d0] text-orange-600 font-semibold"
-                          : "text-[#3A3A3A] hover:bg-[#fef7f0]"
-                      }`}
-                      role="option"
-                      aria-selected={isSelected}
-                    >
-                      <span className="whitespace-nowrap text-sm">
-                        {country.code} ({country.short})
-                      </span>
-                      <span className="text-[10px] text-[#9AA3B2] truncate ml-2">
-                        {country.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+            {isCodeOpen &&
+              (isMobileViewport ? (
+                <div
+                  className="fixed inset-0 z-70 flex items-center justify-center bg-black/60 p-4"
+                  onClick={() => setIsCodeOpen(false)}
+                  onWheel={(event) => event.stopPropagation()}
+                  onTouchStart={(event) => event.stopPropagation()}
+                  onTouchMove={(event) => event.stopPropagation()}
+                  onTouchEnd={(event) => event.stopPropagation()}
+                >
+                  <div
+                    className="h-[448px] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.10)] [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
+                    style={{
+                      width: `${dropdownWidth}px`,
+                      maxWidth: "calc(100vw - 32px)",
+                    }}
+                    role="listbox"
+                    onClick={(event) => event.stopPropagation()}
+                    onWheel={(event) => event.stopPropagation()}
+                    onTouchStart={(event) => event.stopPropagation()}
+                    onTouchMove={(event) => event.stopPropagation()}
+                    onTouchEnd={(event) => event.stopPropagation()}
+                  >
+                    {countryOptions.map((country) => {
+                      const isSelected = selectedCountry.code === country.code;
+                      return (
+                        <button
+                          key={`${country.name}-${country.code}`}
+                          type="button"
+                          onClick={() => {
+                            onCountryCodeChange(country.code);
+                            setIsCodeOpen(false);
+                          }}
+                          className="flex h-16 w-full items-center justify-between px-5 text-left"
+                          role="option"
+                          aria-selected={isSelected}
+                        >
+                          <span className="truncate text-base font-normal leading-6 text-black">
+                            {country.name} ({country.code})
+                          </span>
+                          <span className="relative h-5 w-5 shrink-0 rounded-full border border-black">
+                            {isSelected && (
+                              <span className="absolute inset-0 rounded-full border-4 border-[#F5A039]" />
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className="absolute top-[calc(100%+4px)] left-0 z-50 bg-white rounded-md border border-gray-200 shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[220px] overflow-y-auto py-1 [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
+                  style={{
+                    width: `${dropdownWidth}px`,
+                    left: `${-desktopDropdownOffsetLeft}px`,
+                  }}
+                  role="listbox"
+                >
+                  {countryOptions.map((country) => {
+                    const isSelected = selectedCountry.code === country.code;
+                    return (
+                      <button
+                        key={`${country.name}-${country.code}`}
+                        type="button"
+                        onClick={() => {
+                          onCountryCodeChange(country.code);
+                          setIsCodeOpen(false);
+                        }}
+                        className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between gap-3 transition-colors duration-150 ${
+                          isSelected
+                            ? "bg-linear-to-r from-[#fff7f1] to-[#f6e6d0] text-orange-600 font-semibold"
+                            : "text-[#3A3A3A] hover:bg-[#fef7f0]"
+                        }`}
+                        role="option"
+                        aria-selected={isSelected}
+                      >
+                        <span className="whitespace-nowrap text-sm">
+                          {country.code} ({country.short})
+                        </span>
+                        <span className="text-[10px] text-[#9AA3B2] truncate ml-2">
+                          {country.name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
           </div>
           <div className={dividerClassName}></div>
           <input ref={ref} type="text" className={inputClassName} {...props} />
         </div>
         {error && (
-          <span className="text-red-500 text-xs mt-1 block">{error}</span>
+          <span className={errorClassName ?? "text-red-500 text-xs mt-1 block"}>
+            {error}
+          </span>
         )}
       </div>
     );

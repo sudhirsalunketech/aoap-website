@@ -1,16 +1,10 @@
 import { useMobile } from "@/hooks/useMobile";
-import { Syne } from "next/font/google";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 
 import BookingAvailabilityWidget from "../common/BookingAvailabilityWidget";
 import MainNavBar from "../ui/MainNavBar";
 import styles from "../ui/styles/MainNavBar.module.scss";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600"],
-});
 
 type HeroHeaderProps = {
   bgImage: string;
@@ -137,9 +131,7 @@ const HeroHeadderSection = ({
             className="absolute left-0 bottom-0 object-contain"
           />
 
-          <span
-            className={`${syne.className} relative z-10 px-6 py-2 text-[24px] sm:text-[30px] md:text-[36px] text-white whitespace-nowrap`}
-          >
+          <span className="font-syne font-semibold relative z-10 px-6 py-2 text-[24px] sm:text-[30px] md:text-[36px] text-white whitespace-nowrap">
             {heading}
           </span>
         </div>
