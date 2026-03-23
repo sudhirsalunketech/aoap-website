@@ -11,138 +11,124 @@ interface Pin {
   images: string[];
 }
 
+/** Module-level so Pin2D receives a stable `allPins` reference across renders. */
+const PARK_MAP_PINS: Pin[] = [
+  {
+    label: "ENTRANCE",
+    left: "73%",
+    top: "87%",
+    images: ["/images/map/entrance.jpg"],
+  },
+  {
+    label: "LODGE",
+    left: "44%",
+    top: "64%",
+    images: [
+      "/images/map/common-area.jpg",
+      "/images/map/lodge-1.jpg",
+      "/images/map/lodge-2.webp",
+      "/images/map/lodge-3.jpg",
+      "/images/map/entrance.jpg",
+    ],
+  },
+  {
+    label: "Go-Karts",
+    left: "15%",
+    top: "25%",
+    images: ["/images/activities/go-karts.webp"],
+  },
+  {
+    label: "CABINS",
+    left: "27%",
+    top: "39%",
+    images: [
+      "/images/map/cabins.png",
+      "/images/stays/trackside-cabin-3.png",
+      "/images/map/cabin-1.JPG",
+      "/images/map/cabin-2.JPG",
+      "/images/map/cabin-3.jpg",
+      "/images/map/cabin-4.JPG",
+      "/images/stays/trackside-cabin-5.webp",
+    ],
+  },
+  {
+    label: "RC TRACK",
+    left: "35%",
+    top: "27%",
+    images: ["/images/map/rc-track.webp", "/images/map/rc-track-1.webp"],
+  },
+  {
+    label: "POOL",
+    left: "45%",
+    top: "35%",
+    images: [
+      "/images/map/pool.jpg",
+      "/images/map/pool-1.webp",
+      "/images/map/pool-2.webp",
+      "/images/map/pool-3.webp",
+      "/images/map/pool-4.webp",
+      "/images/map/pool-5.webp",
+      "/images/map/pool-6.webp",
+      "/images/map/pool-7.webp",
+      "/images/map/pool-8.webp",
+    ],
+  },
+  {
+    label: "SHORT COURSE",
+    left: "44%",
+    top: "22%",
+    images: [
+      "/images/map/track.jpg",
+      "/images/map/short-course-1.JPG",
+      "/images/map/short-course-2.JPG",
+    ],
+  },
+  {
+    label: "PAVILION",
+    left: "50%",
+    top: "42%",
+    images: [
+      "/images/map/pavillion.jpeg",
+      "/images/map/pavilion-1.JPG",
+      "/images/map/pavilion-3.jpg",
+      "/images/map/pavilion-4.JPG",
+      "/images/map/pavilion-5.jpg",
+    ],
+  },
+  {
+    label: "FIGURE 8 COURSE",
+    left: "55%",
+    top: "30%",
+    images: [
+      "/images/map/figure-8-course.png",
+      "/images/map/figure-8-course-1.jpg",
+      "/images/map/figure-8-course-2.png",
+    ],
+  },
+  {
+    label: "ORION'S BELT",
+    left: "64%",
+    top: "23%",
+    images: ["/images/map/orions-belt.webp", "/images/map/orions-belt-2.webp"],
+  },
+  {
+    label: "DRAG STRIP",
+    left: "80%",
+    top: "20%",
+    images: ["/images/map/drag-strip-1.webp", "/images/map/drag-strip-2.webp"],
+  },
+  // {
+  //   label: "TRAILS",
+  //   left: "80%",
+  //   top: "36%",
+  //   images: ["/images/map/trails.jpeg"],
+  // },
+];
+
 export default function Panorama2D() {
   const [zoom, setZoom] = useState<number>(1);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
-
-  const pins: Pin[] = [
-    {
-      label: "ENTRANCE",
-      left: "73%",
-      top: "87%",
-      images: ["/images/map/entrance.jpg"],
-    },
-    {
-      label: "LODGE",
-      left: "44%",
-      top: "64%",
-      images: [
-        "/images/map/common-area.jpg",
-        "/images/map/lodge-1.jpg",
-        "/images/map/lodge-2.webp",
-        "/images/map/lodge-3.jpg",
-        "/images/map/entrance.jpg",
-      ],
-    },
-    {
-      label: "Go-Karts",
-      left: "15%",
-      top: "25%",
-      images: ["/images/activities/go-karts.webp"],
-    },
-    {
-      label: "CABINS",
-      left: "27%",
-      top: "39%",
-      images: [
-        "/images/map/cabins.png",
-        "/images/stays/trackside-cabin-3.png",
-        "/images/map/cabin-1.JPG",
-        "/images/map/cabin-2.JPG",
-        "/images/map/cabin-3.jpg",
-        "/images/map/cabin-4.JPG",
-        "/images/stays/trackside-cabin-5.webp",
-      ],
-    },
-    {
-      label: "RC TRACK",
-      left: "35%",
-      top: "27%",
-      images: ["/images/map/rc-track.webp", "/images/map/rc-track-1.webp"],
-    },
-    {
-      label: "POOL",
-      left: "45%",
-      top: "35%",
-      images: [
-        "/images/map/pool.jpg",
-        "/images/map/pool-1.webp",
-        "/images/map/pool-2.webp",
-        "/images/map/pool-3.webp",
-        "/images/map/pool-4.webp",
-        "/images/map/pool-5.webp",
-        "/images/map/pool-6.webp",
-        "/images/map/pool-7.webp",
-        "/images/map/pool-8.webp",
-      ],
-    },
-    {
-      label: "SHORT COURSE",
-      left: "44%",
-      top: "22%",
-      images: [
-        "/images/map/track.jpg",
-        "images/map/short-course-1.JPG",
-        "images/map/short-course-2.JPG",
-      ],
-    },
-    {
-      label: "PAVILION",
-      left: "50%",
-      top: "42%",
-      images: [
-        "/images/map/pavillion.jpeg",
-        "/images/map/pavilion-1.JPG",
-        "/images/map/pavilion-3.jpg",
-        "/images/map/pavilion-4.JPG",
-        "/images/map/pavilion-5.jpg",
-      ],
-    },
-    {
-      label: "FIGURE 8 COURSE",
-      left: "55%",
-      top: "30%",
-      images: [
-        "/images/map/figure-8-course.png",
-        "/images/map/figure-8-course-1.jpg",
-        "/images/map/figure-8-course-2.png",
-      ],
-    },
-    {
-      label: "ORION'S BELT",
-      left: "64%",
-      top: "23%",
-      images: [
-        "/images/map/orions-belt.webp",
-        "/images/map/orions-belt-2.webp",
-      ],
-    },
-    {
-      label: "DRAG STRIP",
-      left: "80%",
-      top: "20%",
-      images: [
-        "/images/map/drag-strip-1.webp",
-        "/images/map/drag-strip-2.webp",
-      ],
-    },
-    // {
-    //   label: "TRAILS",
-    //   left: "80%",
-    //   top: "36%",
-    //   images: ["/images/map/trails.jpeg"],
-    // },
-  ];
-
-  useEffect(() => {
-    pins.forEach((pin) =>
-      pin.images.forEach((src) => {
-        const img = new window.Image();
-        img.src = src;
-      })
-    );
-  }, []);
 
   // Check if mobile and setup auto-scroll animation
   useEffect(() => {
@@ -289,14 +275,6 @@ export default function Panorama2D() {
     });
     container.addEventListener("touchend", constrainScroll, { passive: true });
 
-    // Also continuously check scroll position to prevent any drift
-    let rafId: number;
-    const continuousCheck = () => {
-      constrainScroll();
-      rafId = requestAnimationFrame(continuousCheck);
-    };
-    rafId = requestAnimationFrame(continuousCheck);
-
     // Also center and constrain on resize
     const handleResize = () => {
       centerMap();
@@ -306,9 +284,6 @@ export default function Panorama2D() {
 
     return () => {
       clearTimeout(timeoutId);
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-      }
       container.removeEventListener("scroll", constrainScroll);
       container.removeEventListener("touchmove", handleTouchMove);
       container.removeEventListener("touchend", constrainScroll);
@@ -419,7 +394,7 @@ export default function Panorama2D() {
               alt="AOA Park Map 3D Walkthrough"
               width={1400}
               height={630}
-              priority
+              sizes="100vw"
               className="pointer-events-none block"
               style={{
                 width: "1400px",
@@ -429,8 +404,8 @@ export default function Panorama2D() {
             />
 
             {/* PINS */}
-            {pins.map((p, i) => (
-              <Pin2D key={i} {...p} allPins={pins} />
+            {PARK_MAP_PINS.map((p) => (
+              <Pin2D key={p.label} {...p} allPins={PARK_MAP_PINS} />
             ))}
 
             {/* ALL SPOTS BUTTON - Centered in map */}
@@ -476,6 +451,7 @@ export default function Panorama2D() {
               width={2000}
               height={900}
               alt="AOA Park Map 3D Walkthrough"
+              sizes="(max-width: 1023px) 100vw, min(100vw, 2000px)"
               className="pointer-events-none object-contain relative w-full md:w-screen h-[400px] md:h-auto"
               style={{
                 objectFit: "contain",
@@ -483,8 +459,8 @@ export default function Panorama2D() {
             />
 
             {/* PINS */}
-            {pins.map((p, i) => (
-              <Pin2D key={i} {...p} allPins={pins} />
+            {PARK_MAP_PINS.map((p) => (
+              <Pin2D key={p.label} {...p} allPins={PARK_MAP_PINS} />
             ))}
 
             {/* ALL SPOTS BUTTON - Centered in map */}

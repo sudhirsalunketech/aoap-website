@@ -4,19 +4,31 @@ import { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 
 /**
- * Custom hook to detect mobile viewport
- * Returns true when viewport width is <= 768px (mobile breakpoint)
+ * Mobile breakpoint + whether client layout has been resolved.
+ * Until `isLayoutReady` is true, `isMobile` stays false (SSR / first paint),
+ * which can briefly show the wrong branch — use `isLayoutReady` to gate UI.
  */
-export function useMobile() {
+export function useMobileLayoutState() {
   const [hasMounted, setHasMounted] = useState(false);
-  const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
+  const isMobileQuery = useMediaQuery({ query: "(max-width: 768px)" });
 
   useEffect(() => {
     setHasMounted(true);
   }, []);
 
-  // Only return true after component has mounted to avoid hydration mismatch
-  return hasMounted && isMobile;
+  return {
+    isMobile: hasMounted && isMobileQuery,
+    isLayoutReady: hasMounted,
+  };
+}
+
+/**
+ * Custom hook to detect mobile viewport
+ * Returns true when viewport width is <= 768px (mobile breakpoint)
+ */
+export function useMobile() {
+  const { isMobile } = useMobileLayoutState();
+  return isMobile;
 }
 
 /**

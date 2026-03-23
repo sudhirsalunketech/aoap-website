@@ -1,14 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, memo } from "react";
 import { useMobile } from "@/hooks/useMobile";
 
 let allSpotsOpen = false; // ✅ ONLY ADDITION
-
-interface GlobalSlide {
-  src: string;
-  label?: string;
-}
 
 interface PinProps {
   left: string;
@@ -18,7 +13,7 @@ interface PinProps {
   allPins: { images: string[]; label?: string }[];
 }
 
-export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
+function Pin2DComponent({ left, top, label, images, allPins }: PinProps) {
   const [hover, setHover] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -27,21 +22,29 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const globalSlides: GlobalSlide[] = allPins.flatMap((p) =>
-    p.images.map((src) => ({
-      src,
-      label: p.label,
-    }))
+  const globalSlides = useMemo(
+    () =>
+      allPins.flatMap((p) =>
+        p.images.map((src) => ({
+          src,
+          label: p.label,
+        }))
+      ),
+    [allPins]
   );
 
-  // Current pin's slides only
-  const pinSlides: GlobalSlide[] = images.map((src) => ({
-    src,
-    label: label,
-  }));
+  const pinSlides = useMemo(
+    () =>
+      images.map((src) => ({
+        src,
+        label,
+      })),
+    [images, label]
+  );
 
-  // Use all slides when "All Spots" is clicked, otherwise use only this pin's slides
   const currentSlides = showAllSpots ? globalSlides : pinSlides;
+
+  const previewSrc = images[0] || "/images/map/panoroma-img.jpg";
 
   // 🔹 OPEN FROM "ALL SPOTS"
   useEffect(() => {
@@ -63,7 +66,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
   // 🔹 Zoom circle canvas
   useEffect(() => {
     const img = new Image();
-    img.src = images[0] || "/images/map/panoroma-img.jpg";
+    img.src = previewSrc;
 
     img.onload = () => {
       const canvas = canvasRef.current;
@@ -100,7 +103,7 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
 
       ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
     };
-  }, [images, left, top]);
+  }, [previewSrc]);
 
   const next = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
@@ -389,3 +392,6 @@ export default function Pin2D({ left, top, label, images, allPins }: PinProps) {
     </>
   );
 }
+
+const Pin2D = memo(Pin2DComponent);
+export default Pin2D;

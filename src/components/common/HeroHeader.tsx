@@ -1,18 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { Syne } from "next/font/google";
 import React, { useEffect, useRef, useState } from "react";
 import MainNavBar from "@/components/ui/MainNavBar";
 import { useMobile } from "@/hooks/useMobile";
 import MobileBookingWidget from "@/components/ui/MobileBookingWidget";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import styles from "@/components/ui/styles/MainNavBar.module.scss";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600"],
-});
 
 type HeroHeaderProps = {
   bgImage: string;
@@ -175,9 +169,7 @@ export default function HeroHeader({
                   className="w-[260px] sm:w-[300px] md:w-[330px] object-contain"
                 />
 
-                <span
-                  className={`${syne.className} absolute inset-0 flex items-center justify-start pl-8 text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white whitespace-nowrap`}
-                >
+                <span className="font-syne font-semibold absolute inset-0 flex items-center justify-start pl-8 text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white whitespace-nowrap">
                   {vectorText}
                 </span>
               </div>

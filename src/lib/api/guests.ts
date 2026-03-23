@@ -316,15 +316,10 @@ export const verifyOtp = async (
     : {};
 
   const buildVerifyPayload = (
-    verificationType: "EMAIL" | "MOBILE" | "PHONE"
+    verificationType: VerifyOtpPayload["type"] | "PHONE"
   ) => ({
-    // Keep legacy key names and add backend-friendly aliases.
     type: verificationType,
     otp: payload.otp,
-    verificationType,
-    verification_type: verificationType,
-    otpCode: payload.otp,
-    otp_code: payload.otp,
   });
 
   try {
