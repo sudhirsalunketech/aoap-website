@@ -55,9 +55,10 @@
 .blackText {
   color: #000000;
 }
+/* Preflight / globals reset ul { list-style: none }; keep discs where this class is used */
 .listStyle {
-  list-style-type: disc;
-  padding-left: 20px;
+  list-style-type: disc !important;
+  padding-left: 20px !important;
 }
 .orangeLine {
   height: 1px;
