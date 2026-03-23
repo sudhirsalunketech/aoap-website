@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/accordion";
 
 import Image from "next/image";
-import { FAQItem } from "../../lib/constants/faq-data";
 import React from "react";
 
 interface AccordionFAQProps {
@@ -16,9 +15,14 @@ interface AccordionFAQProps {
     question: string;
     answer: string | React.ReactNode;
   }>;
+  /** Default true. Set false for Rules & Policies (title + plus only). */
+  showHelpIcon?: boolean;
 }
 
-export default function AccordionFAQ({ items }: AccordionFAQProps) {
+export default function AccordionFAQ({
+  items,
+  showHelpIcon = true,
+}: AccordionFAQProps) {
   return (
     <Accordion type="single" collapsible className="space-y-4 mt-2">
       {items.map((item, index) => (
@@ -29,9 +33,11 @@ export default function AccordionFAQ({ items }: AccordionFAQProps) {
         >
           <AccordionTrigger className="group flex w-full items-center justify-between py-3 text-base font-medium hover:no-underline">
             {/* LEFT ICON + TEXT */}
-            <div className="flex items-center gap-2 md:gap-4">
-              <Image src="/icons/help.svg" alt="" width={26} height={26} />
-              <span className="md:text-base text-sm font-semibold font-[poppins]">
+            <div className="flex min-w-0 flex-1 items-center gap-2 md:gap-4">
+              {showHelpIcon ? (
+                <Image src="/icons/help.svg" alt="" width={26} height={26} />
+              ) : null}
+              <span className="text-left text-sm font-semibold text-black md:text-base font-[poppins]">
                 {item.question}
               </span>
             </div>
