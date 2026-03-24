@@ -1,5 +1,4 @@
 // Type-safe FAQ category
-import { bookingCancellationPoliciesCategory } from "@/lib/constants/booking-cancellation-policies-accordion-data";
 import React from "react";
 
 export interface FAQItem {
@@ -15,7 +14,6 @@ export interface FAQCategory {
 
 // Export all categories
 export const faqCategories: FAQCategory[] = [
-  bookingCancellationPoliciesCategory,
   {
     id: "booking",
     title: "Booking and Reservations",
@@ -69,7 +67,7 @@ export const faqCategories: FAQCategory[] = [
       {
         question: "What is the cancellation & refund policy?",
         answer:
-          "Full booking, billing, cancellation, re-rent recovery, transfers, on-site deposits, fleet rules, amenities, and park rules are covered in detail in the Booking & Cancellation Policies section at the top of this FAQ page. Open that section in the sidebar and expand the topics you need.",
+          "Full booking, billing, cancellation, re-rent recovery, transfers, on-site deposits, fleet rules, amenities, and park rules are covered in detail on our Rules & Policies page. Open the Booking & Cancellation Policies section there and expand the topics you need.",
       },
       {
         question: "How long does it take to process refunds?",
