@@ -1,11 +1,6 @@
+import BookingPoliciesAccordion from "@/components/booking-policies/BookingPoliciesAccordion";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import AccordionFAQ from "@/components/faqs/AccordionFAQ";
-import {
-  bookingCancellationPoliciesAccordionItems,
-  bookingCancellationPoliciesCategory,
-  bookingCancellationPoliciesIntro,
-} from "@/lib/constants/booking-cancellation-policies-accordion-data";
 import { Suspense } from "react";
 
 const sections = [
@@ -192,26 +187,7 @@ export default function Policies() {
               to every policy outlined in this document.
             </p>
           </div>
-          <section
-            className="mt-10"
-            aria-labelledby="booking-cancellation-policies-heading"
-          >
-            <p
-              id="booking-cancellation-policies-heading"
-              className="rounded-xl bg-[var(--light-orange-100)] px-4 py-4 text-center font-poppins text-xl font-bold text-[var(--brand-orange-200)] shadow-sm sm:text-2xl"
-            >
-              {bookingCancellationPoliciesCategory.title}
-            </p>
-            <div className="mt-4 flex flex-col gap-5">
-              <div className="font-poppins text-sm leading-relaxed text-[var(--gray-333)]">
-                {bookingCancellationPoliciesIntro}
-              </div>
-              <AccordionFAQ
-                items={bookingCancellationPoliciesAccordionItems}
-                showHelpIcon={false}
-              />
-            </div>
-          </section>
+          <BookingPoliciesAccordion />
 
           {sections.map((section, index) => (
             <div key={index} className="mt-8 mb-16">
