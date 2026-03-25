@@ -1,5 +1,6 @@
 "use client";
 
+import EmptyState from "@/components/account/EmptyState";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
@@ -58,16 +59,18 @@ export default function ActiveBookingsView({
     );
   }
 
-  // Empty state when there are no bookings returned from the API
+  // ✅ EMPTY STATE FULL SCREEN (NO OTHER UI)
   if (bookings.length === 0) {
     return (
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <p className={styles["booking-id"]}>
-            No {type === "active" ? "Active" : "Past"} Bookings
-          </p>
-        </div>
-      </div>
+      <EmptyState
+        imageSrc="/images/account/Booking.gif"
+        title="You haven’t planned your trip yet."
+        subtitle="Once you make a booking, it will appear here in your account."
+        ctaText="Book Now"
+        onClick={() => {
+          window.location.href = "/";
+        }}
+      />
     );
   }
 

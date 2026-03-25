@@ -24,6 +24,8 @@ import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import styles from "./styles/OverviewView.module.scss";
+import EmptyState from "@/components/account/EmptyState";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 interface OverviewViewProps {
   onViewBookingDetails?: (bookingIdentifier: string) => void;
@@ -290,7 +292,20 @@ export default function OverviewView({
       },
     });
   };
-
+  // ⛔ STOP rendering until auth is ready
+  if (!isAuthReady) return <LoadingSpinner />;
+  // ✅ EMPTY STATE FULL SCREEN (NO OTHER UI)
+  if (!upcomingBooking && isAuthReady) {
+    return (
+      <EmptyState
+        imageSrc="/images/account/Booking.gif"
+        title="You haven’t planned your trip yet."
+        subtitle="Once you make a booking, it will appear here in your account."
+        ctaText="Book Now"
+        onClick={() => (window.location.href = "/")}
+      />
+    );
+  }
   return (
     <div className={styles.container}>
       {/* Greeting Section */}
