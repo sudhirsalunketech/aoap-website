@@ -16,6 +16,7 @@ import type { UpdateRequest } from "../../types/account";
 import Pagination from "@/components/common/pagination";
 import CTAButton from "../common/CTAButton";
 import CTAButtonV2 from "../common/CTAButtonV2";
+import EmptyState from "./EmptyState";
 
 const BOOKING_ID_ALLOWED_REGEX = /^[A-Za-z0-9#]+$/;
 const SUBJECT_ALLOWED_REGEX = /^[A-Za-z0-9 ]+$/;
@@ -369,189 +370,214 @@ export default function SendUpdateRequestView() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // ✅ EMPTY STATE FULL SCREEN (NO OTHER UI)
+  // if (requests.length === 0) {
+  //   return (
+  //     <EmptyState
+  //       imageSrc="/images/account/update-request.gif"
+  //       title="You haven’t raised any requests yet."
+  //       subtitle="Need to update your booking? Create a request and we’ll take care of it."
+  //       ctaText="Request Now"
+  //       onClick={() => setIsModalOpen(true)}
+  //     />
+  //   );
+  // }
+
   return (
     <div className="flex flex-col gap-4">
-      <div className="hidden items-center justify-between md:flex">
-        <h3 className="font-['Syne'] text-lg font-semibold text-[var(--brand-black)]">
-          Request Status
-        </h3>
-        <CTAButton
-          text="Create New Request"
-          bgColor="var(--brand-orange)"
-          textColor="var(--white)"
-          iconBackgroundColor="var(--white)"
-          isMobile={false}
+      {requests.length === 0 ? (
+        <EmptyState
+          imageSrc="/images/account/update-request.gif"
+          title="No requests yet."
+          subtitle="Create a request to update your booking."
+          ctaText="Request Now"
           onClick={() => setIsModalOpen(true)}
-          icon={
-            <span className="material-symbols-outlined text-xs leading-none text-[var(--brand-orange)]">
-              add
-            </span>
-          }
-          className="rounded-full px-4 text-xs font-semibold"
         />
-      </div>
-
-      <div className="flex flex-col gap-3 md:hidden">
-        <h3 className="font-['Syne'] text-lg font-semibold leading-[1.1] text-[var(--brand-black)]">
-          Request Status
-        </h3>
-        <CTAButton
-          text="Create New Request"
-          bgColor="var(--brand-orange)"
-          textColor="var(--white)"
-          iconBackgroundColor="var(--white)"
-          isMobile={false}
-          onClick={() => setIsModalOpen(true)}
-          icon={
-            <span className="material-symbols-outlined text-xs leading-none text-[var(--brand-orange)]">
-              add
-            </span>
-          }
-          className="w-fit py-6 rounded-full px-5 text-base font-semibold"
-        />
-      </div>
-
-      <div className="space-y-3 md:hidden">
-        {!isRequestsLoading &&
-          !requestsError &&
-          paginatedRequests.map((request) => (
-            <article
-              key={`${request.bookingId}-${request.srNo}`}
-              className="rounded-2xl border border-[var(--pale-gray)] bg-white px-4 py-3"
-            >
-              <div className="flex items-center justify-between border-b border-[var(--pale-gray)] pb-2">
-                <p className={mobileLabelClass}>SR. NO.</p>
-                <p className={`${mobileValueClass} text-right`}>
-                  {request.srNo}
-                </p>
-              </div>
-
-              <div className="mt-2 flex items-start justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
-                <div>
-                  <p className={mobileLabelClass}>ACTIONS</p>
-                </div>
-                <span
-                  className={`inline-flex min-w-[102px] items-center justify-center rounded-full px-3 py-1 text-[13px] font-semibold ${getStatusClass(request.status)}`}
-                >
-                  {request.status}
+      ) : (
+        <>
+          <div className="hidden items-center justify-between md:flex">
+            <h3 className="font-['Syne'] text-lg font-semibold text-[var(--brand-black)]">
+              Request Status
+            </h3>
+            <CTAButton
+              text="Create New Request"
+              bgColor="var(--brand-orange)"
+              textColor="var(--white)"
+              iconBackgroundColor="var(--white)"
+              isMobile={false}
+              onClick={() => setIsModalOpen(true)}
+              icon={
+                <span className="material-symbols-outlined text-xs leading-none text-[var(--brand-orange)]">
+                  add
                 </span>
-              </div>
+              }
+              className="rounded-full px-4 text-xs font-semibold"
+            />
+          </div>
 
-              <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
-                <p className={mobileLabelClass}>BOOKING ID</p>
-                <p className={`${mobileValueClass} text-right`}>
-                  {request.bookingId}
-                </p>
-              </div>
+          <div className="flex flex-col gap-3 md:hidden">
+            <h3 className="font-['Syne'] text-lg font-semibold leading-[1.1] text-[var(--brand-black)]">
+              Request Status
+            </h3>
+            <CTAButton
+              text="Create New Request"
+              bgColor="var(--brand-orange)"
+              textColor="var(--white)"
+              iconBackgroundColor="var(--white)"
+              isMobile={false}
+              onClick={() => setIsModalOpen(true)}
+              icon={
+                <span className="material-symbols-outlined text-xs leading-none text-[var(--brand-orange)]">
+                  add
+                </span>
+              }
+              className="w-fit py-6 rounded-full px-5 text-base font-semibold"
+            />
+          </div>
 
-              <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
-                <p className={mobileLabelClass}>REQUESTED DATE</p>
-                <p className={`${mobileValueClass} text-right`}>
-                  {request.requestedDate}
-                </p>
-              </div>
-
-              <div className="mt-2 border-b border-[var(--pale-gray)] pb-2">
-                <p className={mobileLabelClass}>SUBJECT</p>
-                <p className={mobileValueClass}>{request.subject}</p>
-              </div>
-
-              <div className="mt-2">
-                <p className={mobileLabelClass}>MESSAGE</p>
-                <p className={mobileValueClass}>{request.message}</p>
-              </div>
-            </article>
-          ))}
-      </div>
-
-      <div className="hidden md:block">
-        <div className="overflow-hidden rounded-md bg-white">
-          <table className="w-full table-fixed border-collapse">
-            <thead className="bg-[var(--light-orange-100)]">
-              <tr>
-                <th className="w-[8%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
-                  SR. NO.
-                </th>
-                <th className="whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
-                  BOOKING ID
-                </th>
-                <th className="w-[14%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
-                  REQUESTED DATE
-                </th>
-                <th className="w-[20%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
-                  SUBJECT
-                </th>
-                <th className="w-[31%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
-                  MESSAGE
-                </th>
-                <th className="w-[15%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
-                  STATUS
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {!isRequestsLoading &&
-                !requestsError &&
-                paginatedRequests.map((request) => (
-                  <tr
-                    key={`${request.bookingId}-${request.srNo}`}
-                    className="cursor-pointer border-b border-[var(--pale-gray)] transition-colors hover:bg-[var(--off-white)] focus-within:bg-[var(--off-white)]"
-                    onClick={() => setSelectedRequest(request)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        setSelectedRequest(request);
-                      }
-                    }}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`View full request ${request.srNo}`}
-                  >
-                    <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+          <div className="space-y-3 md:hidden">
+            {!isRequestsLoading &&
+              !requestsError &&
+              paginatedRequests.map((request) => (
+                <article
+                  key={`${request.bookingId}-${request.srNo}`}
+                  className="rounded-2xl border border-[var(--pale-gray)] bg-white px-4 py-3"
+                >
+                  <div className="flex items-center justify-between border-b border-[var(--pale-gray)] pb-2">
+                    <p className={mobileLabelClass}>SR. NO.</p>
+                    <p className={`${mobileValueClass} text-right`}>
                       {request.srNo}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
-                      {request.bookingId}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
-                      {request.requestedDate}
-                    </td>
-                    <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-sm font-normal text-black">
-                      <span
-                        className="block overflow-hidden text-ellipsis whitespace-nowrap"
-                        title={request.subject}
-                      >
-                        {request.subject}
-                      </span>
-                    </td>
-                    <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-sm font-normal text-black">
-                      <span
-                        className="block overflow-hidden text-ellipsis whitespace-nowrap"
-                        title={request.message}
-                      >
-                        {request.message}
-                      </span>
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
-                      <span
-                        className={`inline-flex min-w-[90px] items-center justify-center rounded-full px-2 py-1 text-sm font-semibold ${getStatusClass(request.status)}`}
-                      >
-                        {request.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                    </p>
+                  </div>
 
-      <Pagination
-        page={currentPage}
-        setPage={setCurrentPage}
-        total={requests.length}
-        perPage={perPage}
-      />
+                  <div className="mt-2 flex items-start justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
+                    <div>
+                      <p className={mobileLabelClass}>ACTIONS</p>
+                    </div>
+                    <span
+                      className={`inline-flex min-w-[102px] items-center justify-center rounded-full px-3 py-1 text-[13px] font-semibold ${getStatusClass(request.status)}`}
+                    >
+                      {request.status}
+                    </span>
+                  </div>
+
+                  <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
+                    <p className={mobileLabelClass}>BOOKING ID</p>
+                    <p className={`${mobileValueClass} text-right`}>
+                      {request.bookingId}
+                    </p>
+                  </div>
+
+                  <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
+                    <p className={mobileLabelClass}>REQUESTED DATE</p>
+                    <p className={`${mobileValueClass} text-right`}>
+                      {request.requestedDate}
+                    </p>
+                  </div>
+
+                  <div className="mt-2 border-b border-[var(--pale-gray)] pb-2">
+                    <p className={mobileLabelClass}>SUBJECT</p>
+                    <p className={mobileValueClass}>{request.subject}</p>
+                  </div>
+
+                  <div className="mt-2">
+                    <p className={mobileLabelClass}>MESSAGE</p>
+                    <p className={mobileValueClass}>{request.message}</p>
+                  </div>
+                </article>
+              ))}
+          </div>
+
+          <div className="hidden md:block">
+            <div className="overflow-hidden rounded-md bg-white">
+              <table className="w-full table-fixed border-collapse">
+                <thead className="bg-[var(--light-orange-100)]">
+                  <tr>
+                    <th className="w-[8%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                      SR. NO.
+                    </th>
+                    <th className="whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                      BOOKING ID
+                    </th>
+                    <th className="w-[14%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                      REQUESTED DATE
+                    </th>
+                    <th className="w-[20%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                      SUBJECT
+                    </th>
+                    <th className="w-[31%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                      MESSAGE
+                    </th>
+                    <th className="w-[15%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                      STATUS
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {!isRequestsLoading &&
+                    !requestsError &&
+                    paginatedRequests.map((request) => (
+                      <tr
+                        key={`${request.bookingId}-${request.srNo}`}
+                        className="cursor-pointer border-b border-[var(--pale-gray)] transition-colors hover:bg-[var(--off-white)] focus-within:bg-[var(--off-white)]"
+                        onClick={() => setSelectedRequest(request)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            setSelectedRequest(request);
+                          }
+                        }}
+                        tabIndex={0}
+                        role="button"
+                        aria-label={`View full request ${request.srNo}`}
+                      >
+                        <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                          {request.srNo}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                          {request.bookingId}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                          {request.requestedDate}
+                        </td>
+                        <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-sm font-normal text-black">
+                          <span
+                            className="block overflow-hidden text-ellipsis whitespace-nowrap"
+                            title={request.subject}
+                          >
+                            {request.subject}
+                          </span>
+                        </td>
+                        <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-sm font-normal text-black">
+                          <span
+                            className="block overflow-hidden text-ellipsis whitespace-nowrap"
+                            title={request.message}
+                          >
+                            {request.message}
+                          </span>
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                          <span
+                            className={`inline-flex min-w-[90px] items-center justify-center rounded-full px-2 py-1 text-sm font-semibold ${getStatusClass(request.status)}`}
+                          >
+                            {request.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <Pagination
+            page={currentPage}
+            setPage={setCurrentPage}
+            total={requests.length}
+            perPage={perPage}
+          />
+        </>
+      )}
 
       {isMounted &&
         isModalOpen &&
