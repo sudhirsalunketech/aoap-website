@@ -15,6 +15,7 @@ type PhoneInputProps = {
   formGroupClassName?: string;
   labelClassName?: string;
   inputWrapperClassName?: string;
+  countryTextClassName?: string;
   inputClassName?: string;
   countrySelectClassName?: string;
   dividerClassName?: string;
@@ -36,6 +37,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       inputWrapperClassName,
       inputClassName,
       countrySelectClassName,
+      countryTextClassName,
       dividerClassName,
       ...props
     },
@@ -164,11 +166,13 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
               type="button"
               onClick={() => setIsCodeOpen((prev) => !prev)}
               style={{ width: selectWidth }}
-              className={`${countrySelectClassName ?? ""} h-full! border-r! border-r-[#D6E0F5]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!`}
+              className={`${countrySelectClassName ?? "h-full! border-r! border-r-[#D6E0F5]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!"}`}
               aria-haspopup="listbox"
               aria-expanded={isCodeOpen}
             >
-              <span className="text-sm">{selectedLabel}</span>
+              <span className={`${countryTextClassName ?? "text-sm"}`}>
+                {selectedLabel}
+              </span>
             </button>
 
             <span

@@ -18,6 +18,7 @@ import {
   Path,
   useForm,
 } from "react-hook-form";
+import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
 import calendarStyles from "../../../components/ui/styles/BookingCalendar.module.scss";
 import styles from "./groupbooking.module.scss";
 import EmailSvg from "/public/icons/email-2.svg";
@@ -421,7 +422,7 @@ export default function RequestProposalSection() {
                           <h4 className="text-center text-sm font-semibold mb-3 text-[#3A3A3A]">
                             Select Date Range
                           </h4>
-                          <div className="flex justify-center overflow-x-auto">
+                          <div className="flex justify-center overflow-x-visible">
                             <DayPicker
                               mode="range"
                               selected={editingRange}
@@ -440,13 +441,16 @@ export default function RequestProposalSection() {
                               }}
                               className={calendarStyles.dayPicker}
                               hideNavigation
+                              components={{
+                                MonthCaption: BookingCalendarMonthCaption,
+                              }}
                             />
                           </div>
                         </div>
                       </div>
                     ) : (
                       <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-white rounded-[30px] shadow-[0_6px_16px_0_rgba(0,0,0,0.16)] border border-white">
-                        <div className="p-5 flex justify-center overflow-x-auto">
+                        <div className="p-5 flex justify-center overflow-x-visible">
                           <DayPicker
                             mode="range"
                             selected={editingRange}
@@ -463,6 +467,9 @@ export default function RequestProposalSection() {
                             }}
                             className={calendarStyles.dayPicker}
                             hideNavigation
+                            components={{
+                              MonthCaption: BookingCalendarMonthCaption,
+                            }}
                           />
                         </div>
                       </div>

@@ -1,39 +1,64 @@
+import {
+  EMAIL_REGEX,
+  LIMITS,
+  NAME_REGEX,
+} from "@/app/[locale]/group-booking/proposalSchema";
 import { z } from "zod";
 
-const nameRegex = /^[A-Za-z][A-Za-z\s'-]*$/;
+/** National number (digits only); length bounds allow common E.164 local lengths. */
+const GUEST_PHONE_DIGITS_MIN = 7;
+export const GUEST_PHONE_NATIONAL_MAX = 15;
+
+/** Shown on invalid name input (schema + blocked-key feedback in the guest modal). */
+export const GUEST_NAME_NO_SPECIAL_CHARS_MESSAGE =
+  "No special characters are allowed. Only letters, spaces, and hyphens.";
 
 export const guestFormSchema = z.object({
   firstName: z
     .string()
     .trim()
     .min(1, "First name is required")
-    .max(60, "First name is too long")
-    .regex(nameRegex, "Use only letters, spaces, apostrophes, and hyphens"),
+    .max(
+      LIMITS.NAME_MAX,
+      `First name must be ${LIMITS.NAME_MAX} characters or less`
+    )
+    .regex(NAME_REGEX, GUEST_NAME_NO_SPECIAL_CHARS_MESSAGE),
   lastName: z
     .string()
     .trim()
     .min(1, "Last name is required")
-    .max(60, "Last name is too long")
-    .regex(nameRegex, "Use only letters, spaces, apostrophes, and hyphens"),
+    .max(
+      LIMITS.NAME_MAX,
+      `Last name must be ${LIMITS.NAME_MAX} characters or less`
+    )
+    .regex(NAME_REGEX, GUEST_NAME_NO_SPECIAL_CHARS_MESSAGE),
   guestType: z.enum(["adult", "child"]),
   phoneCode: z.string().min(1, "Country code is required"),
   phone: z
     .string()
     .trim()
-    .min(1, "Phone number is required")
+    .refine((v) => v === "" || /^\d+$/.test(v), {
+      message: "Only numbers are allowed",
+    })
     .refine(
-      (v) => {
-        const digits = v.replace(/\D/g, "");
-        return digits.length >= 7 && digits.length <= 15;
-      },
-      { message: "Enter a valid phone number (7–15 digits)" }
+      (v) =>
+        v === "" ||
+        (v.length >= GUEST_PHONE_DIGITS_MIN &&
+          v.length <= GUEST_PHONE_NATIONAL_MAX),
+      {
+        message: `Phone number must be ${GUEST_PHONE_DIGITS_MIN}–${GUEST_PHONE_NATIONAL_MAX} digits`,
+      }
     ),
   email: z
     .string()
     .trim()
-    .min(1, "Email is required")
-    .email("Enter a valid email address")
-    .max(120, "Email is too long"),
+    .max(
+      LIMITS.EMAIL_MAX,
+      `Email must be ${LIMITS.EMAIL_MAX} characters or less`
+    )
+    .refine((v) => v === "" || EMAIL_REGEX.test(v), {
+      message: "Please enter a valid email address",
+    }),
 });
 
 export type GuestFormSchemaIn = z.infer<typeof guestFormSchema>;
@@ -54,4 +79,18 @@ export function getGuestFormFieldErrors(
     phone: fe.phone?.[0],
     email: fe.email?.[0],
   };
+}
+
+function getGuestFormErrors(form: GuestFormSchemaIn): GuestFormFieldErrors {
+  const parsed = guestFormSchema.safeParse(form);
+  if (parsed.success) return {};
+  return getGuestFormFieldErrors(parsed.error);
+}
+
+/** Error message for a single field using current full form state (group-booking style). */
+export function getGuestFormFieldError(
+  field: keyof GuestFormSchemaIn,
+  form: GuestFormSchemaIn
+): string | undefined {
+  return getGuestFormErrors(form)[field];
 }
