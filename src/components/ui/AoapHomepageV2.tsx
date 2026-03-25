@@ -4,12 +4,12 @@ import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import CTAButtonV2 from "../common/CTAButtonV2";
-import HowItWork from "./HowItWork";
-import { useMobile } from "@/hooks/useMobile";
-import Image from "next/image";
-import React, { useState } from "react";
-import homepageStyles from "./styles/AoapHomepage.module.scss";
 import dynamic from "next/dynamic";
+import { useMobileLayoutState } from "@/hooks/useMobile";
+import Logo from "@/components/ui/Logo";
+import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
+import homepageStyles from "./styles/AoapHomepage.module.scss";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
 // Each gets a lightweight skeleton placeholder while the JS chunk loads.
@@ -29,6 +29,9 @@ const ChooseYourAdventure = dynamic(
     ),
   }
 );
+const HowItWork = dynamic(() => import("./HowItWork"), {
+  loading: () => <div className="w-full h-[280px] bg-gray-100 animate-pulse" />,
+});
 const DiscoverWaysToStay = dynamic(
   () => import("@/components/ui/DiscoverWaysToStay"),
   {
@@ -58,6 +61,45 @@ const ScenicFooterBlock = dynamic(() => import("../common/ScenicFooterBlock"), {
   loading: () => <div className="w-full h-[200px] bg-gray-100 animate-pulse" />,
 });
 
+function MountWhenInView({
+  children,
+  minHeightClass = "min-h-[400px]",
+}: {
+  children: React.ReactNode;
+  minHeightClass?: string;
+}) {
+  const [shouldMount, setShouldMount] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node || shouldMount) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMount(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldMount]);
+
+  return (
+    <div ref={containerRef} className={minHeightClass}>
+      {shouldMount ? (
+        children
+      ) : (
+        <div className="w-full h-full bg-gray-100 animate-pulse" />
+      )}
+    </div>
+  );
+}
+
 /**
  * AoapHomepageV2 - Homepage using the new MainNavbarV2 component
  *
@@ -65,8 +107,21 @@ const ScenicFooterBlock = dynamic(() => import("../common/ScenicFooterBlock"), {
  * with the homepage layout.
  */
 export default function AoapHomepageV2() {
-  const isMobile = useMobile();
+  const { isMobile, isLayoutReady } = useMobileLayoutState();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Avoid background scroll on real mobile while the layout gate is up
+  React.useEffect(() => {
+    if (isLayoutReady) return;
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 768px)");
+    if (!mq.matches) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isLayoutReady]);
 
   // Prevent body scroll when sidebar is open
   React.useEffect(() => {
@@ -86,6 +141,24 @@ export default function AoapHomepageV2() {
 
   return (
     <div className="min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
+      {!isLayoutReady && (
+        <div
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center gap-4 bg-white md:hidden"
+          role="status"
+          aria-live="polite"
+          aria-busy="true"
+        >
+          <Logo
+            variant="black"
+            wrapInLink={false}
+            width={200}
+            height={54}
+            priority
+          />
+          <p className="font-syne text-sm text-neutral-600">Loading...</p>
+        </div>
+      )}
+
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
@@ -129,6 +202,7 @@ export default function AoapHomepageV2() {
               playsInline
               preload="metadata"
               poster="/images/hero-poster.webp"
+              fetchPriority="high"
               aria-hidden="true"
             >
               <source
@@ -152,6 +226,7 @@ export default function AoapHomepageV2() {
               playsInline
               preload="none"
               poster="/images/hero-poster-mobile.webp"
+              fetchPriority="high"
               aria-hidden="true"
             >
               <source
@@ -188,11 +263,12 @@ export default function AoapHomepageV2() {
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
                 <span className="block">Book 4 Nights.</span>
-                <span className="relative inline-block px-3">
+                <span className="relative inline-block px-3 min-h-[3rem] w-full max-w-[340px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
                     fill
+                    sizes="(max-width: 768px) 90vw, 400px"
                     className="object-contain"
                   />
                   <span className="relative z-10 block whitespace-nowrap px-4">
@@ -204,11 +280,12 @@ export default function AoapHomepageV2() {
               {/* Desktop Version */}
               <span className="hidden md:block">
                 <span className="block">Book 4 Nights.</span>
-                <span className="relative inline-block px-5 py-3">
+                <span className="relative inline-block px-5 py-3 min-h-[3.5rem] min-w-[280px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
                     fill
+                    sizes="(max-width: 1024px) 85vw, 480px"
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
@@ -285,7 +362,9 @@ export default function AoapHomepageV2() {
         <ReviewsSection />
 
         {/* Interactive Map Tour Section */}
-        <Panorama2D />
+        <MountWhenInView minHeightClass="min-h-[420px]">
+          <Panorama2D />
+        </MountWhenInView>
         <DineLikePro />
 
         {/* Food Section */}

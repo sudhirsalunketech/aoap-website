@@ -6,7 +6,12 @@ import Checkbox from "@/components/common/form-fields/Checkbox";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import TextInput from "@/components/common/form-fields/TextInput";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   loginSchema,
   normalizeEmail,
@@ -1139,7 +1144,6 @@ export default function SignUpPopup({
         password: data.loginPassword,
       });
 
-      // Extract token from redirectUrl
       const redirectUrl = response.redirectUrl ?? response.data?.redirectUrl;
       if (redirectUrl) {
         try {
@@ -1148,21 +1152,19 @@ export default function SignUpPopup({
           if (token) {
             localStorage.setItem(AUTH_TOKEN_KEY, token);
             dispatch(setTokenFromCallback(token));
+            setSignupOtpToken(token);
           }
         } catch {
           // Ignore invalid redirect URL and continue.
         }
       }
 
-      // Prefer verification payload returned by /guest/signin.
       const verification = response.verification ?? response.data?.verification;
       if (verification) {
         const emailUnverified = !verification.emailVerified;
         const mobileUnverified = !verification.mobileVerified;
 
         if (emailUnverified || mobileUnverified) {
-          // Do not call profile APIs here; auth refresh redirect on failure can
-          // close the popup before OTP UI renders.
           setRegisteredEmail(normalizedEmail);
           setRegisteredPhone("");
           setNeedsEmailVerification(emailUnverified);
@@ -1175,6 +1177,12 @@ export default function SignUpPopup({
             mobileUnverified && verification.mobileOtpSent ? 60 : 0
           );
           setEmailTimer(emailUnverified && verification.emailOtpSent ? 60 : 0);
+
+          try {
+            await dispatch(fetchProfileThunk()).unwrap();
+          } catch {
+            // Profile may still reflect pending verification; OTP flow continues.
+          }
 
           return;
         }
@@ -1292,6 +1300,9 @@ export default function SignUpPopup({
           popupWithImage
           closeOnOutsideClick={false}
         >
+          <DialogTitle className="sr-only">
+            {activeView === "login" ? "Sign in" : "Sign up"}
+          </DialogTitle>
           {/* REGISTER */}
           {activeView === "register" && (
             <div

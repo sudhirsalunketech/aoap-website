@@ -67,7 +67,7 @@ export const faqCategories: FAQCategory[] = [
       {
         question: "What is the cancellation & refund policy?",
         answer:
-          "Our cancellation and refund policy is designed to balance flexibility with the planning required for guided outdoor experiences. Cancellations made within the approved cancellation window may qualify for a refund or resort credit. Cancellations made outside of the designated window may result in forfeiture of the deposit or a partial refund. No-shows and same-day cancellations are typically non-refundable. Because many of our guided excursions require staffing, equipment preparation, and limited capacity planning, we encourage guests to review the cancellation terms listed in their confirmation email at the time of booking. For exact details regarding your reservation, please contact our team directly.",
+          "Full booking, billing, cancellation, re-rent recovery, transfers, on-site deposits, fleet rules, amenities, and park rules are covered in detail on our Rules & Policies page. Open the Booking & Cancellation Policies section there and expand the topics you need.",
       },
       {
         question: "How long does it take to process refunds?",

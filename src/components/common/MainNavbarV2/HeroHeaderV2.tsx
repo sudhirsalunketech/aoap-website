@@ -3,14 +3,8 @@
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
-import { Syne } from "next/font/google";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600"],
-});
 
 type HeroHeaderV2Props = {
   /** Background image URL for the hero section */
@@ -125,6 +119,7 @@ export default function HeroHeaderV2({
               src="/images/hero-header-images/top-grunge-border.png"
               alt="top border"
               fill
+              sizes="100vw"
               className="object-fill"
             />
           </div>
@@ -148,9 +143,7 @@ export default function HeroHeaderV2({
                   className="w-fit object-contain"
                 />
 
-                <span
-                  className={`${syne.className} absolute inset-0 flex items-center justify-center text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white whitespace-nowrap`}
-                >
+                <span className="font-syne font-semibold absolute inset-0 flex items-center justify-center text-[26px] sm:text-[30px] md:text-[36px] leading-[40px] text-white whitespace-nowrap">
                   {vectorText}
                 </span>
               </div>

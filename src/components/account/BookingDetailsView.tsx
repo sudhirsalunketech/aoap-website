@@ -5,6 +5,9 @@ import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
 import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { useRouter } from "@/i18n/navigation";
+import { SEND_UPDATE_REQUEST_PREFILL_KEY } from "@/lib/constants";
+import { showToast } from "@/lib/toast";
 import { bookingService, FormattedBooking } from "@/services/bookingService";
 import Image from "next/image";
 import { ReactNode, useCallback, useEffect, useState } from "react";
@@ -25,6 +28,7 @@ export default function BookingDetailsView({
   type = "active",
   thingsToKnowContent,
 }: BookingDetailsViewProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"stay" | "things">("stay");
   const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
   const [selectedBookingItem, setSelectedBookingItem] = useState<number | null>(
@@ -97,6 +101,38 @@ export default function BookingDetailsView({
   const bookingDiscountAmount = bookingFinancials?.discountAmount ?? 0;
   const bookingTotal = bookingFinancials?.totalAmount ?? 0;
   const formatAmount = (amount: number) => `$${amount.toFixed(2)}`;
+  const isPastBooking = (() => {
+    if (type === "past") return true;
+    if (!primaryBooking?.checkOut) return false;
+
+    const checkOutDate = new Date(primaryBooking.checkOut);
+    if (Number.isNaN(checkOutDate.getTime())) return false;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    checkOutDate.setHours(0, 0, 0, 0);
+    return checkOutDate < today;
+  })();
+
+  const handleSendUpdateRequest = () => {
+    if (isPastBooking || !primaryBooking) return;
+
+    const bookingCode =
+      primaryBooking.bookingCode?.trim() || String(primaryBooking.id);
+    try {
+      window.sessionStorage.setItem(
+        SEND_UPDATE_REQUEST_PREFILL_KEY,
+        JSON.stringify({
+          openRequestModal: true,
+          bookingCode,
+        })
+      );
+    } catch {
+      // Continue navigation even if storage fails.
+    }
+
+    router.push("/account/send-update-request");
+  };
 
   const guestModalBookingImageUrl = (() => {
     if (!selectedBookingItem) return undefined;
@@ -640,7 +676,17 @@ export default function BookingDetailsView({
                   <Amenities />
                   <Policies />
                   <Terms />
-                  <PostBookingSummary />
+                  <PostBookingSummary
+                    onSendUpdateRequest={handleSendUpdateRequest}
+                    onBlockedSendUpdateRequest={() =>
+                      showToast.error(
+                        "Update request not allowed",
+                        "Update request is only available for active & upcoming bookings."
+                      )
+                    }
+                    isSendUpdateRequestDisabled={isPastBooking}
+                    blockedReasonTitle="Update request not allowed for past bookings."
+                  />
                 </>
               )}
             </div>

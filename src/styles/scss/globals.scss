@@ -1,8 +1,13 @@
 @use "variables" as *;
 @use "mixins" as *;
 
-// Material Symbols - Self-hosted (prevents FOUT - Flash of Unstyled Text)
-@import "material-symbols/outlined.css";
+// Material Symbols — loaded via Google Fonts subset in root layout (~few KiB vs multi‑MB self‑hosted variable font).
+// Keep non-webkit / smoothing tweaks; base rules come from the stylesheet.
+.material-symbols-outlined {
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "liga";
+}
 
 // ============================================
 // CSS Reset / Normalize
@@ -134,8 +139,10 @@ a {
   --brand-orange-200: #{$brand-orange-200};
   --light-orange-200: #{$light-orange-200};
   --surface-bg-1: #{$surface-bg-1};
+  --surface-bg-soft: #{$surface-bg-soft};
   --pale-gray: #{$pale-gray};
   --white: #{$white};
+  --black: #{$black};
   --status-submitted-bg: #{$status-submitted-bg};
   --status-submitted-text: #{$status-submitted-text};
   --status-in-progress-bg: #{$status-in-progress-bg};

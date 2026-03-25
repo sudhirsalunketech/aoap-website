@@ -8,6 +8,7 @@ import { Dialog, DialogContent } from "./dialog";
 import { reviews, type Review } from "../../lib/constants/reviewsData";
 import styles from "./styles/ReviewsSection.module.scss";
 import { useMobile } from "@/hooks/useMobile";
+import { dancingScript } from "@/lib/fonts/dancing-script";
 
 export default function ReviewsSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -98,7 +99,7 @@ export default function ReviewsSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-white pb-14 lg:pb-24 relative overflow-visible"
+      className={`${dancingScript.variable} bg-white pb-14 lg:pb-24 relative overflow-visible`}
     >
       <div className={`mx-auto max-w-[1400px] px-6 ${isMobile ? "" : "pl-90"}`}>
         <div className="flex flex-col md:grid md:grid-cols-[1fr_200px_1fr] lg:grid-cols-[1fr_380px_1fr] md:gap-4 lg:gap-10 items-start">
@@ -266,7 +267,7 @@ function ReviewCard({ review }: { review: Review }) {
             />
             <h4
               className="text-center md:text-2xl text-[#1F1F1F] pt-2"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
+              style={{ fontFamily: "var(--font-dancing-script), cursive" }}
             >
               {review.name}
             </h4>
@@ -382,7 +383,7 @@ function ReviewCard({ review }: { review: Review }) {
             />
             <h4
               className="text-center text-2xl text-[#1F1F1F] pt-2"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
+              style={{ fontFamily: "var(--font-dancing-script), cursive" }}
             >
               {review.name}
             </h4>
@@ -411,7 +412,7 @@ function ReviewCard({ review }: { review: Review }) {
                 />
                 <h4
                   className="text-center text-xl md:text-xxl pt-2"
-                  style={{ fontFamily: "'Dancing Script', cursive" }}
+                  style={{ fontFamily: "var(--font-dancing-script), cursive" }}
                 >
                   {review.name}
                 </h4>

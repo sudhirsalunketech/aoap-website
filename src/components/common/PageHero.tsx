@@ -2,9 +2,6 @@
 
 import Image from "next/image";
 import React from "react";
-import { Syne } from "next/font/google";
-
-const syne = Syne({ subsets: ["latin"], weight: ["600"] });
 
 export default function Hero({ className = "" }: { className?: string }) {
   return (
@@ -38,9 +35,7 @@ export default function Hero({ className = "" }: { className?: string }) {
               className="w-[330px] object-contain"
             />
 
-            <span
-              className={`${syne.className} absolute inset-0 flex items-center justify-start pl-8 text-white text-[30px] md:text-[36px] leading-[40px]`}
-            >
+            <span className="font-syne font-semibold absolute inset-0 flex items-center justify-start pl-8 text-white text-[30px] md:text-[36px] leading-[40px]">
               Let’s Connect
             </span>
           </div>

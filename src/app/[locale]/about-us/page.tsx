@@ -1,12 +1,9 @@
 import BookExperienceButton from "./BookExperienceButton";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import { Syne } from "next/font/google";
 import Image from "next/image";
 import React from "react";
 import styles from "./about.module.scss";
-
-const syne = Syne({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
 
 export default function AOAPHero() {
   return (
@@ -47,7 +44,7 @@ export default function AOAPHero() {
         />
         <div className="hidden sm:block absolute inset-x-0 z-[10] text-center px-12 pt-16">
           {/* <h1
-              className={`${syne.className} font-extrabold text-[96px] leading-[1] text-[#494745] whitespace-nowrap`}
+              className="font-syne font-extrabold text-[96px] leading-[1] text-[#494745] whitespace-nowrap"
             >
               This is <span>AO</span>
               <span className="text-[#F5A623]">A</span>
@@ -55,7 +52,7 @@ export default function AOAPHero() {
             </h1> */}
 
           <h1
-            className={`${syne.className} font-bold text-[120px] leading-[0.9] whitespace-nowrap ${styles.primaryText}`}
+            className={`font-syne font-bold text-[120px] leading-[0.9] whitespace-nowrap ${styles.primaryText}`}
           >
             This is <span>AO</span>
             <span className={styles.accentText}>A</span>
@@ -71,9 +68,7 @@ export default function AOAPHero() {
 
         {/* Mobile Text */}
         <div className="absolute items-center justify-center z-[10] px-6 text-center sm:hidden top-1">
-          <h1
-            className={`${syne.className} font-bold text-[#494745] leading-[1.05] text-[65px] min-[375px]:text-[65px] min-[390px]:text-[68px] min-[412px]:text-[76px]`}
-          >
+          <h1 className="font-syne font-bold text-[#494745] leading-[1.05] text-[65px] min-[375px]:text-[65px] min-[390px]:text-[68px] min-[412px]:text-[76px]">
             <span>This is</span>
             <span className="whitespace-nowrap inline-block">
               <span>AO</span>
