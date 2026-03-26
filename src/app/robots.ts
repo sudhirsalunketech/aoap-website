@@ -1,5 +1,7 @@
 import { MetadataRoute } from "next";
 import { getSiteBaseUrl } from "@/lib/seo/site-url";
+import { readFile } from "fs/promises";
+import path from "path";
 
 /**
  * Robots.txt configuration
@@ -9,7 +11,58 @@ import { getSiteBaseUrl } from "@/lib/seo/site-url";
  * - Use single * wildcard only (Google supports *, not **)
  * - No duplicate rules
  */
-export default function robots(): MetadataRoute.Robots {
+const BLOCKED_BOTS = [
+  "MJ12bot",
+  "DotBot",
+  "MauiBot",
+  "AlphaBot",
+  "SiteBot",
+  "Barkrowler",
+  "PetalBot",
+  "BLEXBot",
+] as const;
+
+async function parseRobotsTxt(): Promise<{
+  disallowPaths: string[];
+  allowPaths: string[];
+}> {
+  const robotsPath = path.join(process.cwd(), "src/seo/robots.source.txt");
+  const content = await readFile(robotsPath, "utf8");
+  const lines = content
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"));
+
+  let inWildcardSection = false;
+  const disallowPaths: string[] = [];
+  const allowPaths: string[] = [];
+
+  for (const line of lines) {
+    const [rawKey, ...rest] = line.split(":");
+    if (!rawKey || rest.length === 0) continue;
+
+    const key = rawKey.trim().toLowerCase();
+    const value = rest.join(":").trim();
+
+    if (key === "user-agent") {
+      inWildcardSection = value === "*";
+      continue;
+    }
+
+    if (!inWildcardSection) continue;
+
+    if (key === "allow") {
+      allowPaths.push(value);
+    }
+    if (key === "disallow") {
+      disallowPaths.push(value);
+    }
+  }
+
+  return { disallowPaths, allowPaths };
+}
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
   const baseUrl = getSiteBaseUrl();
   const env = process.env.NODE_ENV;
 
@@ -20,23 +73,7 @@ export default function robots(): MetadataRoute.Robots {
     );
   }
 
-  // In development, block all crawlers
-  // if (env === "development") {
-  //   return {
-  //     rules: {
-  //       userAgent: "*",
-  //       disallow: "/",
-  //     },
-  //     sitemap: `${baseUrl}/sitemap.xml`,
-  //   };
-  // }
-
-  // // In production: allow crawling with exclusions
-  // Allow crawling with exclusions across environments.
-  // This avoids accidental full-site blocking from a Disallow: / rule.
-  // Use /* for locale-prefixed paths (e.g. /en/account, /es/account)
-  // Google supports * but NOT ** — use single asterisk only
-  const disallowPaths = [
+  const fallbackDisallowPaths = [
     "/api/",
     "/account/",
     "/*account/",
@@ -52,27 +89,37 @@ export default function robots(): MetadataRoute.Robots {
     "/*checkout-page/",
     "/admin/",
     "/redux-demo/",
+    "/cdn-cgi/l/email-protection",
   ];
+
+  let disallowPaths = fallbackDisallowPaths;
+  let allowPaths = ["/"];
+
+  try {
+    const parsed = await parseRobotsTxt();
+    if (parsed.disallowPaths.length > 0) {
+      disallowPaths = parsed.disallowPaths;
+    }
+    if (parsed.allowPaths.length > 0) {
+      allowPaths = parsed.allowPaths;
+    }
+  } catch (error) {
+    console.warn(
+      "Failed to parse src/seo/robots.source.txt, using fallback robots config.",
+      error
+    );
+  }
 
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: allowPaths,
         disallow: disallowPaths,
       },
       // Block aggressive scrapers only — allow AhrefsBot/SemrushBot for SEO audits
       {
-        userAgent: [
-          "MJ12bot",
-          "DotBot",
-          "MauiBot",
-          "AlphaBot",
-          "SiteBot",
-          "Barkrowler",
-          "PetalBot",
-          "BLEXBot",
-        ],
+        userAgent: [...BLOCKED_BOTS],
         disallow: "/",
       },
     ],
