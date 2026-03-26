@@ -1,60 +1,60 @@
 "use client";
 
-import InputField from "@/components/common/InputField";
-import ToggleOption from "@/components/common/ToggleOption";
 import Checkbox from "@/components/common/form-fields/Checkbox";
-import TextInput from "@/components/common/form-fields/TextInput";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
+import TextInput from "@/components/common/form-fields/TextInput";
+import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
+import ToggleOption from "@/components/common/ToggleOption";
+import { COUNTRIES } from "@/lib/constants/countryCode";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import {
   addressDetails,
-  type FormField,
   personalDetails,
+  type FormField,
 } from "../../../data/checkoutFormConfig";
-import { COUNTRIES } from "@/lib/constants/countryCode";
 import line from "../../../public/images/svg/line.svg";
 
 // 1. Import RHF and Zod dependencies
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Link } from "@/i18n/navigation";
+import { createCheckoutSession, saveGuestDetails } from "@/lib/api/catalogs";
+import { signInGuest } from "@/lib/api/guests";
+import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
+import { showToast } from "@/lib/toast";
+import { getBaseUrl, setToLocalStorage } from "@/lib/utils";
 import {
-  useForm,
-  UseFormRegister,
-  FieldErrors,
-  Control,
-  Controller,
-  useWatch,
-} from "react-hook-form";
-import { z } from "zod";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
-import {
-  selectCartId,
-  selectCartTotalPrice,
-  selectCartSessionToken,
-} from "@/store/features/cartSlice";
-import {
-  setGuestDetails,
-  setGuestRequestPayload,
-  setGuestLoading,
-  setGuestError,
-  type GuestDetails,
-} from "@/store/features/guestSlice";
-import {
+  fetchProfileThunk,
   selectIsAuthed,
   selectProfile,
   setTokenFromCallback,
-  fetchProfileThunk,
 } from "@/store/features/authSlice";
-import { saveGuestDetails, createCheckoutSession } from "@/lib/api/catalogs";
-import { signInGuest } from "@/lib/api/guests";
-import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
-import { getBaseUrl, setToLocalStorage } from "@/lib/utils";
+import {
+  selectCartId,
+  selectCartSessionToken,
+  selectCartTotalPrice,
+} from "@/store/features/cartSlice";
+import {
+  setGuestDetails,
+  setGuestError,
+  setGuestLoading,
+  setGuestRequestPayload,
+  type GuestDetails,
+} from "@/store/features/guestSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { showToast } from "@/lib/toast";
-import { Link } from "@/i18n/navigation";
+import {
+  Control,
+  Controller,
+  FieldErrors,
+  useForm,
+  UseFormRegister,
+  useWatch,
+} from "react-hook-form";
+import { z } from "zod";
 
 // Login form schema
 const loginSchema = z.object({
@@ -183,7 +183,7 @@ const PhoneField: React.FC<{
     countryOptions[0];
   const [selectedCountry, setSelectedCountry] =
     useState<CountryOption>(usCountry);
-  const [selectWidth, setSelectWidth] = useState<number>(72);
+  const [selectWidth, setSelectWidth] = useState<number>(60);
   const selectedCode = useWatch({ control, name: "countryCode" });
 
   const showHint = (msg: string) => {
@@ -217,7 +217,8 @@ const PhoneField: React.FC<{
     if (!measureRef.current) return;
     const text = `${selectedCountry.code} (${selectedCountry.short})`;
     measureRef.current.textContent = text;
-    setSelectWidth(Math.max(72, measureRef.current.offsetWidth + 16));
+    // Keep country-code trigger compact so phone input gets enough room on small desktops.
+    setSelectWidth(Math.max(60, measureRef.current.offsetWidth + 10));
   }, [selectedCountry]);
 
   const readOnlyStyle = readOnly
@@ -251,7 +252,7 @@ const PhoneField: React.FC<{
                 aria-haspopup="listbox"
                 style={{ width: selectWidth, ...readOnlyStyle }}
               >
-                <span>{`${selectedCountry.code} (${selectedCountry.short})`}</span>
+                <span className="text-sm md:text-xs 2xl:text-sm">{`${selectedCountry.code} (${selectedCountry.short})`}</span>
                 <span
                   className={`${styles.customSelectArrow} ${isCodeOpen ? styles.customSelectArrowOpen : ""}`}
                 >
