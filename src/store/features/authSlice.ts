@@ -48,6 +48,21 @@ const setToken = (token: string | null) => {
 
 /** ---------------- Profile normalizer ---------------- */
 
+/** API may return ISO datetimes; HTML date inputs need YYYY-MM-DD. */
+function normalizeDobForProfile(raw: unknown): string | null {
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  if (!s) return null;
+  const ymd = s.slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd;
+  const d = new Date(s);
+  if (Number.isNaN(d.getTime())) return null;
+  const y = d.getFullYear();
+  const mo = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${mo}-${day}`;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function normalizeProfile(apiData: any): GuestProfile {
   // apiData is the inner `data` object from the API response
@@ -62,7 +77,7 @@ function normalizeProfile(apiData: any): GuestProfile {
     lastName: apiData?.lastName ?? null,
     profilePicUrl: apiData?.profilePicUrl ?? null,
     gender: apiData?.gender ?? null,
-    dob: apiData?.dob ?? null,
+    dob: normalizeDobForProfile(apiData?.dob),
     isEmailVerified: guest.isEmailVerified ?? false,
     isMobileVerified: guest.isMobileVerified ?? false,
   };

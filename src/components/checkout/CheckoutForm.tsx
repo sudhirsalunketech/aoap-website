@@ -820,6 +820,7 @@ const CheckoutForm: React.FC = () => {
   };
 
   const onSubmit = async (data: CheckoutFormValues) => {
+    console.log("onSubmit data: -> ", data);
     if (!cartId) {
       console.error("Cart ID is not available");
       return;
@@ -1237,16 +1238,7 @@ const CheckoutForm: React.FC = () => {
 
           {/* Guest Form - Show when isGuest is true OR user is already logged in */}
           {(isGuest || isAuthed) && (
-            <form
-              onSubmit={
-                isAuthed
-                  ? (e) => {
-                      e.preventDefault();
-                      setActiveTab("payment");
-                    }
-                  : handleSubmit(onSubmit)
-              }
-            >
+            <form onSubmit={handleSubmit(onSubmit)}>
               {/* Personal Details Section */}
               <div className={`${styles.heading} mb-4`}>
                 PERSONAL INFORMATION
@@ -1316,18 +1308,26 @@ const CheckoutForm: React.FC = () => {
               </div>
 
               <div className="flex justify-center">
-                {isAuthed ? (
-                  <button
-                    type="submit"
-                    className="filter-apply-button w-64"
-                    style={{
-                      justifyContent: "center",
-                      position: "relative",
-                    }}
-                  >
-                    <span style={{ position: "relative", zIndex: 1 }}>
-                      Proceed to Payment
-                    </span>
+                <button
+                  type="submit"
+                  className="filter-apply-button w-64"
+                  style={{
+                    justifyContent: "center",
+                    position: "relative",
+                    opacity: isValid && !isSubmitting ? 1 : 0.6,
+                    cursor:
+                      isValid && !isSubmitting ? "pointer" : "not-allowed",
+                  }}
+                  disabled={!isValid || isSubmitting}
+                >
+                  <span style={{ position: "relative", zIndex: 1 }}>
+                    {isSubmitting
+                      ? "Saving..."
+                      : isAuthed
+                        ? "Proceed to Payment"
+                        : "Save and Proceed"}
+                  </span>
+                  {!isSubmitting && (
                     <div
                       className="filter-apply-button-icon"
                       style={{ position: "absolute", right: "0.75rem" }}
@@ -1341,41 +1341,8 @@ const CheckoutForm: React.FC = () => {
                         unoptimized
                       />
                     </div>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="filter-apply-button w-64"
-                    style={{
-                      justifyContent: "center",
-                      position: "relative",
-                      opacity: isValid && !isSubmitting ? 1 : 0.6,
-                      cursor:
-                        isValid && !isSubmitting ? "pointer" : "not-allowed",
-                    }}
-                    onClick={!isSubmitting ? handleSubmit(onSubmit) : undefined}
-                    disabled={!isValid || isSubmitting}
-                  >
-                    <span style={{ position: "relative", zIndex: 1 }}>
-                      {isSubmitting ? "Saving..." : "Save and Proceed"}
-                    </span>
-                    {!isSubmitting && (
-                      <div
-                        className="filter-apply-button-icon"
-                        style={{ position: "absolute", right: "0.75rem" }}
-                      >
-                        <Image
-                          src="/icons/orange-circle-arrow.svg"
-                          alt="Arrow in circle"
-                          width={28}
-                          height={28}
-                          className="w-7 h-7"
-                          unoptimized
-                        />
-                      </div>
-                    )}
-                  </button>
-                )}
+                  )}
+                </button>
               </div>
             </form>
           )}
