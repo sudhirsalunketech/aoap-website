@@ -257,6 +257,16 @@
   margin-left: 12px;
 }
 
+.logoutConfirmYesButton {
+  color: $white !important;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    color: $white !important;
+  }
+}
+
 .headerPositionFixed {
   position: absolute;
   background-color: $sticky-header-bg-color;

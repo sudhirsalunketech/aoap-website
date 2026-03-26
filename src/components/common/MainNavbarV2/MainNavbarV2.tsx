@@ -19,8 +19,8 @@ import NavMegaMenu from "@/components/ui/NavMegaMenu";
 import {
   Dialog,
   DialogContent,
-  DialogTitle,
   DialogDescription,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import {
   Popover,
@@ -35,6 +35,7 @@ import styles from "./MainNavbarV2.module.scss";
 import { useRouter } from "@/i18n/navigation";
 import { logoutUser } from "@/lib/api/auth";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
+import { showToast } from "@/lib/toast";
 import {
   logout as logoutAction,
   selectIsAuthed,
@@ -216,6 +217,7 @@ export default function MainNavbarV2({
   useEffect(() => setAuthMounted(true), []);
 
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const isAuthEnabledForViewport = showLoginButton || isMobile;
 
   const handleLogout = async () => {
     setShowLogoutConfirm(false);
@@ -228,6 +230,7 @@ export default function MainNavbarV2({
     localStorage.removeItem(AUTH_TOKEN_KEY);
     localStorage.removeItem(GUEST_ID_KEY);
     dispatch(logoutAction());
+    showToast.warning("Logged out", "You've been signed out successfully.");
     router.push("/");
   };
 
@@ -555,21 +558,26 @@ export default function MainNavbarV2({
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                   </svg>
                 </a>
-                {/* <SignUpPopup>
-                  <button
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
-                    aria-label="User account"
-                  >
-                    <Image
-                      src="/images/svg/person.svg"
-                      alt="Login icon"
-                      width={20}
-                      height={20}
-                      className="h-5 w-5"
-                      unoptimized
-                    />
-                  </button>
-                </SignUpPopup> */}
+                {authMounted &&
+                  !hideAuth &&
+                  isAuthEnabledForViewport &&
+                  !isAuthed && (
+                    <SignUpPopup>
+                      <button
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
+                        aria-label="User account"
+                      >
+                        <Image
+                          src="/images/svg/person.svg"
+                          alt="Login icon"
+                          width={20}
+                          height={20}
+                          className="h-5 w-5"
+                          unoptimized
+                        />
+                      </button>
+                    </SignUpPopup>
+                  )}
               </div>
             </div>
           </div>
@@ -690,36 +698,42 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {authMounted && !hideAuth && showLoginButton && !isAuthed && (
-                <SignUpPopup>
-                  <button
-                    className={`flex items-center gap-2 ${
+              {authMounted &&
+                !hideAuth &&
+                isAuthEnabledForViewport &&
+                !isAuthed && (
+                  <SignUpPopup>
+                    <button
+                      className={`flex items-center gap-2 ${
+                        isDropdownActive ? "text-[#1F1F1F]" : "text-white"
+                      } ${styles.loginButton}`}
+                    >
+                      <Image
+                        src="/images/svg/person.svg"
+                        alt="Login icon"
+                        width={20}
+                        height={20}
+                        className="h-5 w-5"
+                        unoptimized
+                      />
+                      <span className={styles.loginText}>LOGIN</span>
+                    </button>
+                  </SignUpPopup>
+                )}
+              {authMounted &&
+                !hideAuth &&
+                isAuthEnabledForViewport &&
+                isAuthed && (
+                  <UserMenu
+                    firstName={profile?.firstName}
+                    triggerClassName={`flex items-center gap-2 ${
                       isDropdownActive ? "text-[#1F1F1F]" : "text-white"
                     } ${styles.loginButton}`}
-                  >
-                    <Image
-                      src="/images/svg/person.svg"
-                      alt="Login icon"
-                      width={20}
-                      height={20}
-                      className="h-5 w-5"
-                      unoptimized
-                    />
-                    <span className={styles.loginText}>LOGIN</span>
-                  </button>
-                </SignUpPopup>
-              )}
-              {authMounted && !hideAuth && showLoginButton && isAuthed && (
-                <UserMenu
-                  firstName={profile?.firstName}
-                  triggerClassName={`flex items-center gap-2 ${
-                    isDropdownActive ? "text-[#1F1F1F]" : "text-white"
-                  } ${styles.loginButton}`}
-                  isAccountActive={isAccountActive}
-                  onNavigateAccount={() => router.push("/account")}
-                  onLogout={() => setShowLogoutConfirm(true)}
-                />
-              )}
+                    isAccountActive={isAccountActive}
+                    onNavigateAccount={() => router.push("/account")}
+                    onLogout={() => setShowLogoutConfirm(true)}
+                  />
+                )}
 
               {!hideCta && (
                 <CTAButton
@@ -967,7 +981,7 @@ export default function MainNavbarV2({
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex-1 rounded-lg bg-[#F5A039] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#E8922E]"
+                className={`flex-1 rounded-lg bg-[#F5A039] py-2.5 text-sm font-medium transition-colors hover:bg-[#E8922E] ${styles.logoutConfirmYesButton}`}
               >
                 Yes, Log Out
               </button>

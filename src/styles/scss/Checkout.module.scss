@@ -2008,6 +2008,12 @@
 .termsLink {
   color: #e97737;
   text-decoration: none;
+
+  &:hover {
+    color: $brand-orange-200;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 .loginDivider {
@@ -2097,8 +2103,11 @@
 
 .signUpLink {
   color: $brand-orange;
-  text-decoration: underline;
-  font-weight: $font-weight-medium;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+    font-weight: $font-weight-medium;
+  }
 }
 
 .signUpLinkButton {
