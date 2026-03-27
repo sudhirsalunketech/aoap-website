@@ -7,6 +7,7 @@ $size-mobile: 20px;
 $color-text: #333333;
 $font-size: 24px;
 $font-size-mobile: 16px;
+$mobile-overlay-icon-bg: rgba(73, 71, 69, 0.65);
 
 // Breakpoints
 $breakpoint-sm: 640px;
@@ -322,4 +323,19 @@ $breakpoint-xl: 1280px;
 
 .cabinAreaPinTrigger:hover .cabinAreaPinImage {
   transform: translateX(-50%) scale(1.9);
+}
+
+.cabin-scroll {
+  scroll-margin-top: 160px;
+}
+
+.mobileOverlayIconButton {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: $mobile-overlay-icon-bg;
+  backdrop-filter: blur(4px);
 }

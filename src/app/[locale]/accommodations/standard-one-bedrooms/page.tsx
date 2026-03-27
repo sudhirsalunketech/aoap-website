@@ -21,7 +21,7 @@ const duplexCabinData: StayDetailData = {
       alt: "Duplex One Bedroom living area",
     },
     {
-      src: "/images/stays/details-image-1.webp",
+      src: "/images/stays/standard-one-bedrooms.webp",
       type: "image",
       alt: "Duplex One Bedroom exterior view",
     },

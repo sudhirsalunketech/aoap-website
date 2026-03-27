@@ -1,7 +1,11 @@
 "use client";
 
 import { COUNTRIES } from "@/lib/constants/countryCode";
+import { cn } from "@/lib/utils";
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from "react";
+
+const DEFAULT_COUNTRY_SELECT_CLASSNAME =
+  "h-full! border-r! border-r-[#D6E0F5]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!";
 
 type PhoneInputProps = {
   label: string;
@@ -15,6 +19,7 @@ type PhoneInputProps = {
   formGroupClassName?: string;
   labelClassName?: string;
   inputWrapperClassName?: string;
+  countryTextClassName?: string;
   inputClassName?: string;
   countrySelectClassName?: string;
   dividerClassName?: string;
@@ -36,6 +41,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       inputWrapperClassName,
       inputClassName,
       countrySelectClassName,
+      countryTextClassName,
       dividerClassName,
       ...props
     },
@@ -165,11 +171,16 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
               type="button"
               onClick={() => setIsCodeOpen((prev) => !prev)}
               style={{ width: selectWidth }}
-              className={`${countrySelectClassName ?? ""} h-full! border-r! border-r-[#D6E0F5]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!`}
+              className={cn(
+                DEFAULT_COUNTRY_SELECT_CLASSNAME,
+                countrySelectClassName
+              )}
               aria-haspopup="listbox"
               aria-expanded={isCodeOpen}
             >
-              <span className="text-sm">{selectedLabel}</span>
+              <span className={cn("text-sm", countryTextClassName)}>
+                {selectedLabel}
+              </span>
             </button>
 
             <span
