@@ -3,6 +3,10 @@
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import TextInput from "@/components/common/form-fields/TextInput";
+import {
+  FormDatePicker,
+  formDatePickerStyles,
+} from "@/components/common/form-fields/FormDatePicker";
 import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import ToggleOption from "@/components/common/ToggleOption";
@@ -23,6 +27,7 @@ import { Link } from "@/i18n/navigation";
 import { createCheckoutSession, saveGuestDetails } from "@/lib/api/catalogs";
 import { signInGuest } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
+import { FORM_DATE_PICKER_EARLIEST_YEAR } from "@/lib/constants";
 import { showToast } from "@/lib/toast";
 import { getBaseUrl, setToLocalStorage } from "@/lib/utils";
 import {
@@ -48,8 +53,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { format, startOfToday } from "date-fns";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { DayPicker, MonthCaptionProps, useDayPicker } from "react-day-picker";
-import "react-day-picker/style.css";
 import {
   Control,
   Controller,
@@ -82,208 +85,6 @@ const POSTAL_CODE_MAX_LENGTH = 10;
 const PHONE_MAX_LENGTH = 15;
 const VALIDATION_DELAY_MS = 900;
 type CountryOption = { name: string; code: string; short: string };
-
-const DobMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
-  const { goToMonth, previousMonth, nextMonth } = useDayPicker();
-  const currentMonth = calendarMonth.date;
-  const today = startOfToday();
-  const todayYear = today.getFullYear();
-  const todayMonthIndex = today.getMonth();
-  const [isMonthOpen, setIsMonthOpen] = useState(false);
-  const [isYearOpen, setIsYearOpen] = useState(false);
-  const monthDropdownRef = React.useRef<HTMLDivElement | null>(null);
-  const yearDropdownRef = React.useRef<HTMLDivElement | null>(null);
-  const monthOptions = React.useMemo(
-    () =>
-      Array.from({ length: 12 }, (_, monthIndex) =>
-        format(new Date(2020, monthIndex, 1), "MMMM")
-      ),
-    []
-  );
-  const yearOptions = React.useMemo(
-    () =>
-      Array.from(
-        { length: todayYear - 1920 + 1 },
-        (_, index) => todayYear - index
-      ),
-    [todayYear]
-  );
-  const canGoNext =
-    currentMonth.getFullYear() < todayYear ||
-    (currentMonth.getFullYear() === todayYear &&
-      currentMonth.getMonth() < todayMonthIndex);
-
-  useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (
-        monthDropdownRef.current &&
-        !monthDropdownRef.current.contains(target)
-      ) {
-        setIsMonthOpen(false);
-      }
-      if (
-        yearDropdownRef.current &&
-        !yearDropdownRef.current.contains(target)
-      ) {
-        setIsYearOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, []);
-
-  const moveMonth = (offset: -1 | 1) => {
-    const target = new Date(
-      currentMonth.getFullYear(),
-      currentMonth.getMonth() + offset,
-      1
-    );
-    goToMonth(target);
-  };
-
-  const handleSelectMonth = (monthIndex: number) => {
-    const maxMonthForCurrentYear =
-      currentMonth.getFullYear() === todayYear ? todayMonthIndex : 11;
-    const safeMonth = Math.min(monthIndex, maxMonthForCurrentYear);
-    goToMonth(new Date(currentMonth.getFullYear(), safeMonth, 1));
-    setIsMonthOpen(false);
-  };
-
-  const handleSelectYear = (year: number) => {
-    const maxMonthForYear = year === todayYear ? todayMonthIndex : 11;
-    const safeMonth = Math.min(currentMonth.getMonth(), maxMonthForYear);
-    goToMonth(new Date(year, safeMonth, 1));
-    setIsYearOpen(false);
-  };
-
-  return (
-    <div className={styles.dobMonthCaption}>
-      <div className={styles.dobMonthLabel}>
-        <div className={styles.dobDropdownGroup} ref={monthDropdownRef}>
-          <button
-            type="button"
-            className={`${styles.dobDropdownTrigger} ${
-              isMonthOpen ? styles.dobDropdownTriggerActive : ""
-            }`}
-            aria-label="Open month dropdown"
-            aria-expanded={isMonthOpen}
-            onClick={() => {
-              setIsMonthOpen((prev) => !prev);
-              setIsYearOpen(false);
-            }}
-          >
-            {format(currentMonth, "MMMM")}
-            <span
-              className={styles.dobDropdownCaret}
-              aria-hidden="true"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setIsMonthOpen((prev) => !prev);
-                setIsYearOpen(false);
-              }}
-            />
-          </button>
-          {isMonthOpen && (
-            <div className={`${styles.dobDropdownMenu} ${styles.dobMonthMenu}`}>
-              {monthOptions.map((monthLabel, monthIndex) => {
-                const isFutureMonth =
-                  currentMonth.getFullYear() === todayYear &&
-                  monthIndex > todayMonthIndex;
-                const isSelected = monthIndex === currentMonth.getMonth();
-                return (
-                  <button
-                    key={monthLabel}
-                    type="button"
-                    className={`${styles.dobDropdownOption} ${
-                      isSelected ? styles.dobDropdownOptionActive : ""
-                    } ${isFutureMonth ? styles.dobDropdownOptionDisabled : ""}`}
-                    disabled={isFutureMonth}
-                    onClick={() => handleSelectMonth(monthIndex)}
-                  >
-                    {monthLabel}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-        <div className={styles.dobDropdownGroup} ref={yearDropdownRef}>
-          <button
-            type="button"
-            className={`${styles.dobDropdownTrigger} ${
-              isYearOpen ? styles.dobDropdownTriggerActive : ""
-            }`}
-            aria-label="Open year dropdown"
-            aria-expanded={isYearOpen}
-            onClick={() => {
-              setIsYearOpen((prev) => !prev);
-              setIsMonthOpen(false);
-            }}
-          >
-            {currentMonth.getFullYear()}
-            <span
-              className={styles.dobDropdownCaret}
-              aria-hidden="true"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setIsYearOpen((prev) => !prev);
-                setIsMonthOpen(false);
-              }}
-            />
-          </button>
-          {isYearOpen && (
-            <div className={`${styles.dobDropdownMenu} ${styles.dobYearMenu}`}>
-              {yearOptions.map((year) => (
-                <button
-                  key={year}
-                  type="button"
-                  className={`${styles.dobDropdownOption} ${
-                    year === currentMonth.getFullYear()
-                      ? styles.dobDropdownOptionActive
-                      : ""
-                  }`}
-                  onClick={() => handleSelectYear(year)}
-                >
-                  {year}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-      <div className={styles.dobMonthNav}>
-        {previousMonth && (
-          <button
-            type="button"
-            onClick={() => moveMonth(-1)}
-            className={styles.dobNavButton}
-            aria-label="Previous month"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 6L9 12L15 18" />
-            </svg>
-          </button>
-        )}
-        {nextMonth && canGoNext && (
-          <button
-            type="button"
-            onClick={() => moveMonth(1)}
-            className={styles.dobNavButton}
-            aria-label="Next month"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 6L15 12L9 18" />
-            </svg>
-          </button>
-        )}
-      </div>
-    </div>
-  );
-};
 
 const checkoutSchema = z.object({
   firstName: z
@@ -384,7 +185,7 @@ const PhoneField: React.FC<{
   const hintTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const countryCodeRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLSpanElement>(null);
-  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  const [isCodeOpen, setIsCodeOpen] = useState<boolean>(false);
   const usCountry =
     countryOptions.find((country) => country.short === "US") ||
     countryOptions[0];
@@ -428,15 +229,14 @@ const PhoneField: React.FC<{
     setSelectWidth(Math.max(60, measureRef.current.offsetWidth + 10));
   }, [selectedCountry]);
 
-  const readOnlyStyle = readOnly
-    ? { backgroundColor: "#f5f5f5", cursor: "default" as const }
-    : {};
   return (
     <div className={styles.formGroup}>
       <label className={styles.formLabel}>
         Phone Number<span className="text-red-600">*</span>
       </label>
-      <div className={styles.phoneWrapper} style={readOnlyStyle}>
+      <div
+        className={`${styles.phoneWrapper} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
+      >
         <span
           ref={measureRef}
           className={styles.phoneCodeMeasure}
@@ -452,12 +252,12 @@ const PhoneField: React.FC<{
             >
               <button
                 type="button"
-                className={`${styles.phoneCustomSelectTrigger} ${errors?.countryCode ? styles.customSelectError : ""}`}
+                className={`${styles.phoneCustomSelectTrigger} ${errors?.countryCode ? styles.customSelectError : ""} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
                 onClick={() => !readOnly && setIsCodeOpen((prev) => !prev)}
                 disabled={readOnly}
                 aria-expanded={isCodeOpen}
                 aria-haspopup="listbox"
-                style={{ width: selectWidth, ...readOnlyStyle }}
+                style={{ width: selectWidth }}
               >
                 <span className="text-sm md:text-xs 2xl:text-sm">{`${selectedCountry.code} (${selectedCountry.short})`}</span>
                 <span
@@ -514,7 +314,7 @@ const PhoneField: React.FC<{
           type="text"
           placeholder="Phone number"
           {...register("phone")}
-          className={styles.phoneInput}
+          className={`${styles.phoneInput} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
           inputMode="numeric"
           pattern="[0-9]*"
           maxLength={PHONE_MAX_LENGTH}
@@ -540,24 +340,15 @@ const PhoneField: React.FC<{
             target.value = cleaned;
           }}
           readOnly={readOnly}
-          style={readOnlyStyle}
         />
       </div>
       {errors?.phone && (
-        <p className="text-xs" style={{ color: "#dc2626", marginTop: "5px" }}>
-          {errors.phone.message}
-        </p>
+        <p className={styles.fieldErrorText}>{errors.phone.message}</p>
       )}
       {errors?.countryCode && (
-        <p className="text-xs" style={{ color: "#dc2626", marginTop: "5px" }}>
-          {errors.countryCode.message}
-        </p>
+        <p className={styles.fieldErrorText}>{errors.countryCode.message}</p>
       )}
-      {!errors?.phone && hint && (
-        <p className="text-xs" style={{ color: "#b45309", marginTop: "5px" }}>
-          {hint}
-        </p>
-      )}
+      {!errors?.phone && hint && <p className={styles.fieldHintText}>{hint}</p>}
     </div>
   );
 };
@@ -568,7 +359,7 @@ const DobField: React.FC<{
   setValue: UseFormSetValue<CheckoutFormValues>;
   errors: FieldErrors<CheckoutFormValues> | undefined;
 }> = ({ control, register, setValue, errors }) => {
-  const [isDobCalendarOpen, setIsDobCalendarOpen] = useState(false);
+  const [isDobCalendarOpen, setIsDobCalendarOpen] = useState<boolean>(false);
   const dobCalendarRef = React.useRef<HTMLDivElement | null>(null);
   const selectedDob = useWatch({ control, name: "dob" });
 
@@ -588,7 +379,7 @@ const DobField: React.FC<{
   }, [isDobCalendarOpen]);
 
   return (
-    <div className={styles.dobFieldWrapper} ref={dobCalendarRef}>
+    <div className={formDatePickerStyles.fieldWrapper} ref={dobCalendarRef}>
       <label className={styles.formLabel}>
         Date of Birth<span className="text-red-600">*</span>
       </label>
@@ -603,33 +394,30 @@ const DobField: React.FC<{
         }}
       >
         <span
-          className={styles.phoneInput}
-          style={{
-            color: selectedDob ? "#3A3A3A" : "#9AA3B2",
-            textAlign: "left",
-          }}
+          className={`${styles.phoneInput} ${selectedDob ? styles.dobTriggerTextFilled : styles.dobTriggerTextPlaceholder}`}
+          style={{ textAlign: "left" }}
         >
           {selectedDob ? selectedDob : "Select Date of Birth"}
         </span>
-        <span className={`material-symbols-outlined ${styles.dobCalendarIcon}`}>
+        <span
+          className={`material-symbols-outlined ${formDatePickerStyles.calendarIcon}`}
+        >
           calendar_month
         </span>
       </button>
       <input type="hidden" {...register("dob")} />
       {errors?.dob?.message && (
-        <p className="text-xs" style={{ color: "#dc2626", marginTop: "5px" }}>
-          {errors.dob.message}
-        </p>
+        <p className={styles.fieldErrorText}>{errors.dob.message}</p>
       )}
 
       {isDobCalendarOpen && (
-        <div className={styles.dobCalendarPopover}>
-          <DayPicker
+        <div className={formDatePickerStyles.calendarPopover}>
+          <FormDatePicker
             mode="single"
             selected={
               selectedDob ? new Date(`${selectedDob}T00:00:00`) : startOfToday()
             }
-            onSelect={(selectedDate) => {
+            onSelect={(selectedDate: Date | undefined) => {
               if (!selectedDate) return;
               setValue("dob", format(selectedDate, "yyyy-MM-dd"), {
                 shouldValidate: true,
@@ -642,15 +430,9 @@ const DobField: React.FC<{
             defaultMonth={
               selectedDob ? new Date(`${selectedDob}T00:00:00`) : startOfToday()
             }
-            startMonth={new Date(1920, 0)}
+            startMonth={new Date(FORM_DATE_PICKER_EARLIEST_YEAR, 0)}
             endMonth={startOfToday()}
-            components={{ MonthCaption: DobMonthCaption }}
             weekStartsOn={1}
-            formatters={{
-              formatWeekdayName: (date: Date) =>
-                format(date, "EEE").toUpperCase(),
-            }}
-            className={styles.dobDayPicker}
             hideNavigation
           />
         </div>
@@ -669,12 +451,13 @@ const PaymentDetails: React.FC<{
   const [paymentOption, setPaymentOption] = useState<
     "full" | "deposit" | "custom"
   >("full");
-  const [customAmount, setCustomAmount] = useState("");
-  const [useLoyaltyPoints, setUseLoyaltyPoints] = useState(true);
-  const [promoCode, setPromoCode] = useState("");
-  const [agreeToTerms, setAgreeToTerms] = useState(true);
-  const [emailUpdates, setEmailUpdates] = useState(true);
-  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [customAmount, setCustomAmount] = useState<string>("");
+  const [useLoyaltyPoints, setUseLoyaltyPoints] = useState<boolean>(true);
+  const [promoCode, setPromoCode] = useState<string>("");
+  const [agreeToTerms, setAgreeToTerms] = useState<boolean>(true);
+  const [emailUpdates, setEmailUpdates] = useState<boolean>(true);
+  const [isProcessingPayment, setIsProcessingPayment] =
+    useState<boolean>(false);
 
   const depositAmount = 5000;
   const loyaltyDiscount = 32;
@@ -936,7 +719,7 @@ const CheckoutForm: React.FC = () => {
   const profile = useAppSelector(selectProfile);
   const dispatch = useAppDispatch();
 
-  const [authMounted, setAuthMounted] = useState(false);
+  const [authMounted, setAuthMounted] = useState<boolean>(false);
   useEffect(() => setAuthMounted(true), []);
   const isAuthed = authMounted && rawIsAuthed;
 
@@ -1096,8 +879,8 @@ const CheckoutForm: React.FC = () => {
     mode: "onBlur",
   });
 
-  const [isGuest, setIsGuest] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGuest, setIsGuest] = useState<boolean>(true);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const handleGoogleLogin = () => {
     const apiBase =
@@ -1294,8 +1077,7 @@ const CheckoutForm: React.FC = () => {
             {isAuthed && (
               <Link
                 href="/account"
-                className="text-sm font-medium underline hover:opacity-80"
-                style={{ color: "#c8622a" }}
+                className={`text-sm font-medium underline hover:opacity-80 ${styles.accountEditLink}`}
               >
                 Edit your details
               </Link>
