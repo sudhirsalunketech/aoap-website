@@ -134,6 +134,14 @@ export default function BookingDetailsView({
     router.push("/account/send-update-request");
   };
 
+  const guestModalBookingImageUrl = (() => {
+    if (!selectedBookingItem) return undefined;
+    const sel = bookingItems.find((item) => item.id === selectedBookingItem);
+    const img = sel?.image?.trim();
+    if (!img || img === "/images/default-booking.webp") return undefined;
+    return img;
+  })();
+
   if (!primaryBooking) {
     return (
       <div className={`${styles.container} text-sm md:text-base`}>
@@ -699,6 +707,15 @@ export default function BookingDetailsView({
             bookingItems.find((item) => item.id === selectedBookingItem)
               ?.guests || 0
           }
+          bookingImageUrl={guestModalBookingImageUrl}
+          bookingCode={
+            bookingItems.find((item) => item.id === selectedBookingItem)
+              ?.bookingCode
+          }
+          bookingId={
+            bookingItems.find((item) => item.id === selectedBookingItem)?.id
+          }
+          onGuestsSaved={fetchBookings}
         />
       )}
     </div>
