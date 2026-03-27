@@ -8,7 +8,10 @@ import {
 // For now, defining here for clarity and strictness
 export interface BookingItem {
   title: string;
-  imageUrl: string;
+  /** Legacy single image */
+  imageUrl?: string;
+  /** API may return multiple gallery URLs; first is used as primary */
+  imageUrls?: string[];
   guestsCount: number;
   nights: number;
   days: number;
@@ -102,7 +105,14 @@ export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
 
   // Provide fallback values when items array is empty
   const title = mainItem.title || `Booking #${booking.bookingId}`;
-  const imageUrl = mainItem.imageUrl || "/images/default-booking.webp";
+  const firstFromGallery =
+    Array.isArray(mainItem.imageUrls) && mainItem.imageUrls.length > 0
+      ? mainItem.imageUrls[0]
+      : undefined;
+  const imageUrl =
+    (typeof firstFromGallery === "string" && firstFromGallery.trim()) ||
+    (typeof mainItem.imageUrl === "string" && mainItem.imageUrl.trim()) ||
+    "/images/default-booking.webp";
   const nights = booking.nights || 0;
   const days = booking.days || 0;
   const subtotal = parseApiAmount(booking.financials?.subtotal);
