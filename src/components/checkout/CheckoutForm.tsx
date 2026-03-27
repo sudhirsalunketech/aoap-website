@@ -24,7 +24,6 @@ import { signInGuest } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import { showToast } from "@/lib/toast";
 import { getBaseUrl, setToLocalStorage } from "@/lib/utils";
-import { format, startOfToday } from "date-fns";
 import {
   fetchProfileThunk,
   selectIsAuthed,
@@ -45,6 +44,7 @@ import {
 } from "@/store/features/guestSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { format, startOfToday } from "date-fns";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { DayPicker, MonthCaptionProps, useDayPicker } from "react-day-picker";
@@ -53,9 +53,9 @@ import {
   Control,
   Controller,
   FieldErrors,
-  UseFormSetValue,
   useForm,
   UseFormRegister,
+  UseFormSetValue,
   useWatch,
 } from "react-hook-form";
 import { z } from "zod";
@@ -543,12 +543,12 @@ const PhoneField: React.FC<{
         />
       </div>
       {errors?.phone && (
-        <p className="text-xs" style={{ color: "#f00", marginTop: "5px" }}>
+        <p className="text-xs" style={{ color: "#dc2626", marginTop: "5px" }}>
           {errors.phone.message}
         </p>
       )}
       {errors?.countryCode && (
-        <p className="text-xs" style={{ color: "#f00", marginTop: "5px" }}>
+        <p className="text-xs" style={{ color: "#dc2626", marginTop: "5px" }}>
           {errors.countryCode.message}
         </p>
       )}
@@ -616,7 +616,7 @@ const DobField: React.FC<{
       </button>
       <input type="hidden" {...register("dob")} />
       {errors?.dob?.message && (
-        <p className="text-xs" style={{ color: "#f00", marginTop: "5px" }}>
+        <p className="text-xs" style={{ color: "#dc2626", marginTop: "5px" }}>
           {errors.dob.message}
         </p>
       )}
