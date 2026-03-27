@@ -36,9 +36,25 @@ export const SEO_ACCOMMODATIONS_SUB_ROUTES = [
   "/accommodations/standard-one-bedrooms",
 ] as const;
 
+/**
+ * Amenity detail pages
+ */
+export const SEO_AMENITIES_SUB_ROUTES = [
+  "/amenities/racing-clinic",
+  "/amenities/guided-trail-rides",
+  "/amenities/guided-night-rides",
+  "/amenities/excursion-to-disney-oklahoma",
+  "/amenities/resort-pool",
+  "/amenities/exclusive-cabanas",
+  "/amenities/playground",
+  "/amenities/rc-track",
+  "/amenities/laundromat",
+] as const;
+
 export const sitemapConfig = {
   staticRoutes: SEO_STATIC_ROUTES,
   accommodationsSubRoutes: SEO_ACCOMMODATIONS_SUB_ROUTES,
+  amenitiesSubRoutes: SEO_AMENITIES_SUB_ROUTES,
 
   // For discoverStaticPages (sitemap-utils) if used elsewhere
   excludedSegments: [
