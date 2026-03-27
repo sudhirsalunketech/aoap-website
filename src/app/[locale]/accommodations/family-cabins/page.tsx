@@ -11,27 +11,43 @@ const familyCabinData: StayDetailData = {
   ],
   mediaItems: [
     {
+      src: "/images/stays/luxury-family-cabins-1.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+
+    {
+      src: "/images/stays/luxury-family-cabins-2.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+    {
+      src: "/images/stays/luxury-family-cabins-3.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+    {
+      src: "/images/stays/luxury-family-cabins-4.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+    {
+      src: "/images/stays/luxury-family-cabins-5.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+    {
+      src: "/images/stays/luxury-family-cabins-6.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+    {
+      src: "/images/stays/luxury-family-cabins-7.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+    {
       src: "/images/stays/family-cabin-1.webp",
-      type: "image",
-      alt: "Family cabin exterior",
-    },
-    {
-      src: "/images/stays/family-cabin-2.webp",
-      type: "image",
-      alt: "Family cabin exterior",
-    },
-    {
-      src: "/images/stays/family-cabin-3.webp",
-      type: "image",
-      alt: "Family cabin exterior",
-    },
-    {
-      src: "/images/stays/family-cabin-4.webp",
-      type: "image",
-      alt: "Family cabin exterior",
-    },
-    {
-      src: "/images/stays/family-cabin-5.webp",
       type: "image",
       alt: "Family cabin exterior",
     },

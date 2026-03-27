@@ -142,7 +142,7 @@ export default function FishingExperienceClient() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             poster="/images/offers-video-poster.webp"
             aria-hidden="true"
           >

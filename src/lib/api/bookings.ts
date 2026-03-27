@@ -26,7 +26,8 @@ export type Booking = {
   rewardPointsEarned: number;
   items: {
     title: string;
-    imageUrl: string;
+    imageUrl?: string;
+    imageUrls?: string[];
     guestsCount: number;
     nights: number;
     days: number;

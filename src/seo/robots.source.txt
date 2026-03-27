@@ -1,0 +1,30 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /account/
+Disallow: /*account/
+Disallow: /login/
+Disallow: /*login/
+Disallow: /register/
+Disallow: /*register/
+Disallow: /callback/
+Disallow: /*callback/
+Disallow: /checkout/
+Disallow: /*checkout/
+Disallow: /checkout-page/
+Disallow: /*checkout-page/
+Disallow: /admin/
+Disallow: /redux-demo/
+Disallow: /cdn-cgi/l/email-protection
+
+User-Agent: MJ12bot
+User-Agent: DotBot
+User-Agent: MauiBot
+User-Agent: AlphaBot
+User-Agent: SiteBot
+User-Agent: Barkrowler
+User-Agent: PetalBot
+User-Agent: BLEXBot
+Disallow: /
+
+Sitemap: https://aoapark.com/sitemap.xml
