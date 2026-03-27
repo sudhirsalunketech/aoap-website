@@ -2,6 +2,8 @@ import { sitemapConfig } from "@/lib/sitemap-config";
 import { sanitizeSlug } from "@/lib/sitemap-utils";
 import { getSiteBaseUrl } from "@/lib/seo/site-url";
 import { MetadataRoute } from "next";
+import { readFile } from "fs/promises";
+import path from "path";
 
 // Type definitions based on actual API responses
 interface Product {
@@ -17,6 +19,50 @@ interface ApiResponse<T> {
   success?: boolean;
   data: T[];
   total: number;
+}
+
+async function getStaticPagesFromXml(
+  baseUrl: string
+): Promise<MetadataRoute.Sitemap> {
+  const sitemapPath = path.join(process.cwd(), "src/seo/sitemap.source.xml");
+  const content = await readFile(sitemapPath, "utf8");
+
+  const urlBlocks = content.match(/<url>[\s\S]*?<\/url>/gi) ?? [];
+
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const block of urlBlocks) {
+    const locMatch = block.match(/<loc>([\s\S]*?)<\/loc>/i);
+    if (!locMatch) continue;
+
+    const lastModMatch = block.match(/<lastmod>([\s\S]*?)<\/lastmod>/i);
+    const rawLoc = locMatch[1].trim();
+
+    try {
+      const parsedUrl = new URL(rawLoc);
+      const normalizedPath = `${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
+      const normalizedLoc = `${baseUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
+
+      entries.push({
+        url: normalizedLoc,
+        ...(lastModMatch?.[1]
+          ? { lastModified: new Date(lastModMatch[1].trim()) }
+          : {}),
+      });
+    } catch {
+      // Fallback: if XML has a relative URL for any reason.
+      const normalizedPath = rawLoc.startsWith("/") ? rawLoc : `/${rawLoc}`;
+      const normalizedLoc = `${baseUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
+      entries.push({
+        url: normalizedLoc,
+        ...(lastModMatch?.[1]
+          ? { lastModified: new Date(lastModMatch[1].trim()) }
+          : {}),
+      });
+    }
+  }
+
+  return entries;
 }
 
 /**
@@ -101,10 +147,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
-  // 1. Static core pages — from SEO sitemap.xml (loc + lastmod only)
-  const staticPages: MetadataRoute.Sitemap = [
+  // 1. Static pages from source XML
+  let staticPages: MetadataRoute.Sitemap = [];
+  try {
+    staticPages = await getStaticPagesFromXml(baseUrl);
+  } catch (error) {
+    console.warn(
+      "Failed to parse src/seo/sitemap.source.xml, falling back to sitemapConfig routes.",
+      error
+    );
+    staticPages = [
+      ...sitemapConfig.staticRoutes,
+      ...sitemapConfig.accommodationsSubRoutes,
+      ...sitemapConfig.amenitiesSubRoutes,
+    ].map((route) => ({
+      url: `${baseUrl}${route === "/" ? "" : route}`,
+      lastModified: new Date(),
+    }));
+  }
+
+  // Always include configured core routes to avoid accidental omissions if source XML changes.
+  const configuredPages: MetadataRoute.Sitemap = [
     ...sitemapConfig.staticRoutes,
     ...sitemapConfig.accommodationsSubRoutes,
+    ...sitemapConfig.amenitiesSubRoutes,
   ].map((route) => ({
     url: `${baseUrl}${route === "/" ? "" : route}`,
     lastModified: new Date(),
@@ -127,13 +193,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     .filter((page): page is NonNullable<typeof page> => page !== null);
 
-  const totalUrls = staticPages.length + productPages.length;
+  const combinedPages = [...configuredPages, ...staticPages, ...productPages];
+  const uniquePages = Array.from(
+    new Map(combinedPages.map((entry) => [entry.url, entry])).values()
+  );
+  const totalUrls = uniquePages.length;
 
   console.log(
-    `Sitemap generated: ${staticPages.length} static, ${productPages.length} cabin-details = ${totalUrls} total URLs`
+    `Sitemap generated: ${configuredPages.length} configured, ${staticPages.length} static, ${productPages.length} cabin-details = ${totalUrls} total URLs`
   );
 
-  return [...staticPages, ...productPages];
+  return uniquePages;
 }
 
 export const revalidate = 3600;

@@ -25,15 +25,9 @@ const LinkComponent = () => {
       isScrolling.current = true;
       setActiveId(id); // Immediate UI feedback
 
-      const offset = 100; // Adjust based on your header height
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
+      element.scrollIntoView({
         behavior: "smooth",
+        block: "start",
       });
 
       // Duration should match your smooth scroll time
@@ -122,7 +116,7 @@ const LinkComponent = () => {
           ref={activeId === link.id ? activeButtonRef : null}
           onClick={() => scrollToSection(link.id)}
           className={`
-            ${styles.navItem} 
+            ${styles.navItem}
             ${activeId === link.id ? styles.active : ""}
             flex-shrink-0
             text-xs md:text-sm

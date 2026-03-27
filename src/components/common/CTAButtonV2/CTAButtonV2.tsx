@@ -13,6 +13,7 @@ type CTAButtonV2Props = {
   className?: string;
   iconSrc?: string;
   iconWrapperClassName?: string;
+  iconClassName?: string;
   textClassName?: string;
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
@@ -26,6 +27,7 @@ export default function CTAButtonV2({
   className = "",
   iconSrc = "/images/svg/car.svg",
   iconWrapperClassName = "",
+  iconClassName = "",
   textClassName = "",
   disabled = false,
   type = "button",
@@ -78,7 +80,7 @@ export default function CTAButtonV2({
             alt=""
             width={24}
             height={24}
-            className={styles.icon}
+            className={`${styles.icon} ${iconClassName}`.trim()}
             unoptimized
           />
         </span>

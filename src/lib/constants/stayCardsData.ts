@@ -3,31 +3,46 @@ import { type StayCardData } from "../../components/stays/StayCard";
 export const stayCards: StayCardData[] = [
   {
     id: "1",
-    image: "/images/stays/family-cabin-1.webp",
+    image: "/images/stays/luxury-family-cabins-1.webp",
     imageAlt: "Family Cabins",
     images: [
       {
+        src: "/images/stays/luxury-family-cabins-1.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-cabins-2.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-cabins-3.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-cabins-4.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-cabins-5.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-cabins-6.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-cabins-7.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
         src: "/images/stays/family-cabin-1.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/family-cabin-2.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/family-cabin-3.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/family-cabin-4.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/family-cabin-5.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
@@ -195,7 +210,7 @@ export const stayCards: StayCardData[] = [
         alt: "Duplex One Bedroom living area",
       },
       {
-        src: "/images/stays/details-image-1.webp",
+        src: "/images/stays/standard-one-bedrooms.webp",
         type: "image",
         alt: "Duplex One Bedroom exterior view",
       },

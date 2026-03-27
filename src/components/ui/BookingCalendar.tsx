@@ -54,8 +54,10 @@ const ChevronRight = () => (
   </svg>
 );
 
-// Custom MonthCaption component with navigation arrows for each month
-const CustomMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
+/** Month header with prev/next — shared by booking widget and group-booking form */
+export function BookingCalendarMonthCaption({
+  calendarMonth,
+}: MonthCaptionProps) {
   const { goToMonth, previousMonth, nextMonth } = useDayPicker();
 
   const handlePreviousClick = () => {
@@ -96,7 +98,7 @@ const CustomMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
       </button>
     </div>
   );
-};
+}
 
 export type { DateRange };
 
@@ -359,7 +361,7 @@ const BookingCalendar = ({
               className={styles.dayPicker}
               hideNavigation
               components={{
-                MonthCaption: CustomMonthCaption,
+                MonthCaption: BookingCalendarMonthCaption,
               }}
             />
           </div>

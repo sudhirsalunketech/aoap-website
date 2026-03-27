@@ -3,12 +3,12 @@ import CabinImageGallery from "@/components/common/cabinDetails/CabinImageGaller
 import MediaCarousel, { Media } from "@/components/common/MediaCarousel";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import heartIcon from "../../../../public/images/svg/heart-icon.svg";
 import shareIcon from "../../../../public/images/svg/share-icon.svg";
 import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
 import HeroCarousel from "./HeroCarousel";
-import { useRouter } from "next/navigation";
 
 type CabinGalleryProps = {
   mobileMetaSlot?: React.ReactNode;
@@ -100,29 +100,21 @@ const CabinGallery = ({
                   e.stopPropagation();
                   router.back();
                 }}
-                className="flex items-center gap-1.5 text-white text-sm font-medium drop-shadow-md"
+                className="flex items-center gap-1.5"
               >
-                <svg
-                  width="8"
-                  height="14"
-                  viewBox="0 0 8 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M7 1L1 7L7 13"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span>Back</span>
+                <Image
+                  src="/images/svg/arrow_back.svg"
+                  alt="Back"
+                  width={18}
+                  height={18}
+                  className="brightness-0 invert"
+                />
+                <span className="text-white text-sm">Back</span>
               </button>
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleShare}
-                  className="w-8 h-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm"
+                  className={styles.mobileOverlayIconButton}
                 >
                   <Image
                     src={heartIcon}
@@ -134,7 +126,7 @@ const CabinGallery = ({
                 </button>
                 <button
                   onClick={(e) => e.stopPropagation()}
-                  className="w-8 h-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm"
+                  className={styles.mobileOverlayIconButton}
                 >
                   <Image
                     src={shareIcon}
@@ -160,7 +152,7 @@ const CabinGallery = ({
       </div>
 
       {/* Desktop: 5-Image Grid (>=768px) */}
-      <div className="hidden md:block">
+      {/* <div className="hidden md:block">
         <CabinImageGallery
           media={allImages}
           renderImage={(src, index, image) => (
@@ -173,16 +165,67 @@ const CabinGallery = ({
             </div>
           )}
         />
-      </div>
+      </div> */}
+      <div className="hidden md:block relative">
+        <CabinImageGallery
+          media={allImages}
+          renderImage={(src, index, image) => (
+            <div
+              key={index}
+              onClick={() => OpenModalfn(index)}
+              className="cursor-pointer"
+            >
+              {image}
+            </div>
+          )}
+        />
 
-      {/* On click carousel will open */}
-      <MediaCarousel
-        mediaItems={CarouselMedia}
-        isOpen={openModal}
-        onClose={() => setOpenModal(false)}
-        initialIndex={initialIndex}
-        isEmbedded={false}
-      />
+        {/* OVERLAY MODAL (LIKE MAP) */}
+        {openModal && (
+          <div className="absolute inset-2 z-40 overflow-hidden rounded-lg md:inset-4">
+            {/* Dim layer only over image grid (inset matches CabinImageGallery p-2 / md:p-4) */}
+            <div className="absolute inset-0 bg-black/55" />
+
+            {/* Content */}
+            <div className="relative w-full h-full flex items-center justify-center">
+              {/* Close button (same style as map) */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpenModal(false);
+                }}
+                className="
+    absolute top-4 right-4 z-50 
+    flex h-8 w-8 items-center justify-center 
+    rounded-full 
+    border-2 border-white 
+    bg-transparent 
+    text-white 
+    shadow-md
+    hover:bg-black/80 
+    transition
+  "
+              >
+                <span className="text-white text-lg font-bold leading-none">
+                  ✕
+                </span>
+              </button>
+              {/* ✅ MAIN GALLERY */}
+              <div className="relative w-full h-full flex items-center justify-center">
+                <div className="w-[90%] h-[90%]">
+                  <MediaCarousel
+                    mediaItems={CarouselMedia}
+                    isOpen={true}
+                    onClose={() => setOpenModal(false)}
+                    initialIndex={initialIndex}
+                    isEmbedded={true}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   );
 };

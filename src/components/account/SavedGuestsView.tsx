@@ -17,6 +17,7 @@ import { deleteSavedGuest } from "@/lib/api/savedGuests";
 
 // Styles
 import styles from "./styles/SavedGuestsView.module.scss";
+import EmptyState from "./EmptyState";
 
 export type GuestRow = {
   id: string;
@@ -133,37 +134,48 @@ export default function SavedGuestsView() {
 
   return (
     <>
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <h3 className={styles.headerTitle}>Guests List</h3>
-          <CTAButton
-            text="Add New Guest"
-            bgColor={styles.brandOrange}
-            textColor={styles.white}
-            iconBackgroundColor={styles.white}
-            isMobile={false}
-            onClick={() => setIsGuestModalOpen(true)}
-            icon={
-              <svg
-                className={styles.brandOrangeStroke}
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 4v16m8-8H4" />
-              </svg>
-            }
-          />
-        </div>
+      {guests.length === 0 ? (
+        <EmptyState
+          imageSrc="/images/account/saved-guest.gif"
+          title="No guests saved yet."
+          subtitle="Add guest details once and book faster for your next trip."
+          ctaText="Add New Guest"
+          onClick={() => setIsGuestModalOpen(true)}
+        />
+      ) : (
+        <>
+          <div className={styles.container}>
+            <div className={styles.header}>
+              <h3 className={styles.headerTitle}>Guests List</h3>
+              <CTAButton
+                text="Add New Guest"
+                bgColor={styles.brandOrange}
+                textColor={styles.white}
+                iconBackgroundColor={styles.white}
+                isMobile={false}
+                onClick={() => setIsGuestModalOpen(true)}
+                icon={
+                  <svg
+                    className={styles.brandOrangeStroke}
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 4v16m8-8H4" />
+                  </svg>
+                }
+              />
+            </div>
 
-        {error && <p className={styles.textError}>{error}</p>}
-        <Table columns={columns} data={guests} />
-      </div>
-
+            {error && <p className={styles.textError}>{error}</p>}
+            <Table columns={columns} data={guests} />
+          </div>
+        </>
+      )}
       {toast && (
         <div
           className={`fixed right-4 top-4 z-[10050] rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg ${
