@@ -314,14 +314,25 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                     <div className={styles.staysFeatureCard}>
                       <video
                         className={styles.staysFeatureVideo}
-                        src={allInclusiveFeature.video}
                         poster={allInclusiveFeature.poster}
                         autoPlay
                         muted
                         loop
                         playsInline
-                        preload="metadata"
-                      />
+                        preload="none"
+                      >
+                        <source
+                          src={allInclusiveFeature.video.replace(
+                            /\.mp4$/,
+                            ".webm"
+                          )}
+                          type="video/webm"
+                        />
+                        <source
+                          src={allInclusiveFeature.video}
+                          type="video/mp4"
+                        />
+                      </video>
                       <div className={styles.staysFeatureCta}>
                         <CTAButtonV2
                           text={allInclusiveFeature.ctaLabel}
@@ -423,14 +434,19 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                     <div className={styles.staysFeatureCard}>
                       <video
                         className={styles.staysFeatureVideo}
-                        src={premiumFeature.video}
                         poster={premiumFeature.poster}
                         autoPlay
                         muted
                         loop
                         playsInline
-                        preload="metadata"
-                      />
+                        preload="none"
+                      >
+                        <source
+                          src={premiumFeature.video.replace(/\.mp4$/, ".webm")}
+                          type="video/webm"
+                        />
+                        <source src={premiumFeature.video} type="video/mp4" />
+                      </video>
                     </div>
 
                     <div className={styles.staysCardsGrid}>

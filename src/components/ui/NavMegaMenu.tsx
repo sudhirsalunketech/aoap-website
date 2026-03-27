@@ -414,15 +414,20 @@ export default function NavMegaMenu({
                       <div className="relative h-full overflow-hidden rounded-bl-3xl ">
                         {feature.video ? (
                           <video
-                            src={feature.video}
                             poster={feature.poster}
                             autoPlay
                             loop
                             muted
                             playsInline
-                            preload="metadata"
+                            preload="none"
                             className={`absolute inset-0 h-full w-full ${styles.video}`}
-                          />
+                          >
+                            <source
+                              src={feature.video.replace(/\.mp4$/, ".webm")}
+                              type="video/webm"
+                            />
+                            <source src={feature.video} type="video/mp4" />
+                          </video>
                         ) : feature.image ? (
                           <Image
                             src={feature.image}

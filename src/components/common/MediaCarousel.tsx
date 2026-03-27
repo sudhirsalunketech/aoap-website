@@ -327,7 +327,10 @@ export default function MediaCarousel({
       </div>
 
       {/* THUMBNAILS STRIP */}
-      <div className="mt-4 w-full flex justify-center">
+      <div
+        className={`mt-4 w-full flex justify-center ${isEmbedded ? "hidden" : ""}`}
+      >
+        {" "}
         <div
           ref={thumbnailsRef}
           className="flex gap-3 overflow-x-auto md:overflow-x-visible pb-2 scrollbar-hide max-w-[calc(3*80px+2*12px)] md:max-w-none"

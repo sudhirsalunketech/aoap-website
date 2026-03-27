@@ -15,6 +15,7 @@ import {
   personalDetails,
 } from "../../../data/checkoutFormConfig";
 import { COUNTRIES } from "@/lib/constants/countryCode";
+import { splitProfileMobile } from "@/lib/utils/profilePhone";
 import line from "../../../public/images/svg/line.svg";
 
 // 1. Import RHF and Zod dependencies
@@ -729,39 +730,54 @@ const CheckoutForm: React.FC = () => {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid },
+    watch,
+    formState: { errors },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
     mode: "onChange",
     reValidateMode: "onChange",
     delayError: VALIDATION_DELAY_MS,
-    defaultValues: {
-      firstName: profile?.firstName || "",
-      lastName: profile?.lastName || "",
-      email: profile?.email || "",
-      phone: profile?.mobile?.replace(/^\+\d{1,3}/, "") || "",
-      countryCode: "+1",
-      address1: "",
-      address2: "",
-      city: "",
-      stateProvince: "",
-      postalCode: "",
-      country: "United States",
-      dob: profile?.dob || "",
-    },
+    defaultValues: (() => {
+      const { countryCode: profileDial, nationalNumber } = splitProfileMobile(
+        profile?.mobile
+      );
+      return {
+        firstName: profile?.firstName || "",
+        lastName: profile?.lastName || "",
+        email: profile?.email || "",
+        phone: nationalNumber,
+        countryCode: profileDial,
+        address1: "",
+        address2: "",
+        city: "",
+        stateProvince: "",
+        postalCode: "",
+        country: "United States",
+        dob: profile?.dob || "",
+      };
+    })(),
   });
 
   useEffect(() => {
     if (!profile) return;
-    reset((prev) => ({
-      ...prev,
-      firstName: profile.firstName || prev.firstName,
-      lastName: profile.lastName || prev.lastName,
-      email: profile.email || prev.email,
-      phone: profile.mobile?.replace(/^\+\d{1,3}/, "") || prev.phone,
-      dob: profile.dob || prev.dob,
-    }));
+    reset((prev) => {
+      const { countryCode: dial, nationalNumber } = splitProfileMobile(
+        profile.mobile
+      );
+      return {
+        ...prev,
+        firstName: profile.firstName || prev.firstName,
+        lastName: profile.lastName || prev.lastName,
+        email: profile.email || prev.email,
+        ...(profile.mobile ? { phone: nationalNumber, countryCode: dial } : {}),
+        dob: profile.dob || prev.dob,
+      };
+    });
   }, [profile, reset]);
+
+  /** RHF `isValid` can stay false with `delayError` + resolver; mirror Zod for the CTA. */
+  const formValues = watch();
+  const isFormSubmittable = checkoutSchema.safeParse(formValues).success;
 
   // Login form (for the login section)
   const {
@@ -820,6 +836,7 @@ const CheckoutForm: React.FC = () => {
   };
 
   const onSubmit = async (data: CheckoutFormValues) => {
+    console.log("onSubmit data: -> ", data);
     if (!cartId) {
       console.error("Cart ID is not available");
       return;
@@ -1237,16 +1254,7 @@ const CheckoutForm: React.FC = () => {
 
           {/* Guest Form - Show when isGuest is true OR user is already logged in */}
           {(isGuest || isAuthed) && (
-            <form
-              onSubmit={
-                isAuthed
-                  ? (e) => {
-                      e.preventDefault();
-                      setActiveTab("payment");
-                    }
-                  : handleSubmit(onSubmit)
-              }
-            >
+            <form onSubmit={handleSubmit(onSubmit)}>
               {/* Personal Details Section */}
               <div className={`${styles.heading} mb-4`}>
                 PERSONAL INFORMATION
@@ -1316,18 +1324,28 @@ const CheckoutForm: React.FC = () => {
               </div>
 
               <div className="flex justify-center">
-                {isAuthed ? (
-                  <button
-                    type="submit"
-                    className="filter-apply-button w-64"
-                    style={{
-                      justifyContent: "center",
-                      position: "relative",
-                    }}
-                  >
-                    <span style={{ position: "relative", zIndex: 1 }}>
-                      Proceed to Payment
-                    </span>
+                <button
+                  type="submit"
+                  className="filter-apply-button w-64"
+                  style={{
+                    justifyContent: "center",
+                    position: "relative",
+                    opacity: isFormSubmittable && !isSubmitting ? 1 : 0.6,
+                    cursor:
+                      isFormSubmittable && !isSubmitting
+                        ? "pointer"
+                        : "not-allowed",
+                  }}
+                  disabled={!isFormSubmittable || isSubmitting}
+                >
+                  <span style={{ position: "relative", zIndex: 1 }}>
+                    {isSubmitting
+                      ? "Saving..."
+                      : isAuthed
+                        ? "Proceed to Payment"
+                        : "Save and Proceed"}
+                  </span>
+                  {!isSubmitting && (
                     <div
                       className="filter-apply-button-icon"
                       style={{ position: "absolute", right: "0.75rem" }}
@@ -1341,41 +1359,8 @@ const CheckoutForm: React.FC = () => {
                         unoptimized
                       />
                     </div>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="filter-apply-button w-64"
-                    style={{
-                      justifyContent: "center",
-                      position: "relative",
-                      opacity: isValid && !isSubmitting ? 1 : 0.6,
-                      cursor:
-                        isValid && !isSubmitting ? "pointer" : "not-allowed",
-                    }}
-                    onClick={!isSubmitting ? handleSubmit(onSubmit) : undefined}
-                    disabled={!isValid || isSubmitting}
-                  >
-                    <span style={{ position: "relative", zIndex: 1 }}>
-                      {isSubmitting ? "Saving..." : "Save and Proceed"}
-                    </span>
-                    {!isSubmitting && (
-                      <div
-                        className="filter-apply-button-icon"
-                        style={{ position: "absolute", right: "0.75rem" }}
-                      >
-                        <Image
-                          src="/icons/orange-circle-arrow.svg"
-                          alt="Arrow in circle"
-                          width={28}
-                          height={28}
-                          className="w-7 h-7"
-                          unoptimized
-                        />
-                      </div>
-                    )}
-                  </button>
-                )}
+                  )}
+                </button>
               </div>
             </form>
           )}
