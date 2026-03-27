@@ -33,12 +33,13 @@ const CabinDetailsPage = () => {
           <div className="hidden md:block mb-4">
             <BackButton />
           </div>
-
-          {/* Hero Gallery - Full width on all screens */}
-          <CabinGallery
-            mobileMetaSlot={<CabinMeta />}
-            mobileGuestFavSlot={<GuestFavouriteCard />}
-          />
+          <div id="photos" className={styles["cabin-scroll"]}>
+            {/* Hero Gallery - Full width on all screens */}
+            <CabinGallery
+              mobileMetaSlot={<CabinMeta />}
+              mobileGuestFavSlot={<GuestFavouriteCard />}
+            />
+          </div>
 
           {/* Two-column layout: Main content + Booking Sidebar */}
           <div className="lg:grid lg:grid-cols-[1fr_380px] lg:gap-8">
@@ -58,16 +59,22 @@ const CabinDetailsPage = () => {
               <CabinSections />
 
               {/* Highlights and All Inclusive Section */}
-              <AmenitiesSection />
+              <div id="highlights" className={styles["cabin-scroll"]}>
+                <AmenitiesSection />
+              </div>
 
               {/* About This Cabin Section */}
-              <AboutCabin />
+              <div id="about" className={styles["cabin-scroll"]}>
+                <AboutCabin />
+              </div>
 
               {/* Reviews */}
-              <ReviewsComponent />
+              <div id="reviews" className={styles["cabin-scroll"]}>
+                <ReviewsComponent />
+              </div>
 
               {/* Map */}
-              <div>
+              <div id="map" className={styles["cabin-scroll"]}>
                 <MapComponent />
               </div>
             </div>

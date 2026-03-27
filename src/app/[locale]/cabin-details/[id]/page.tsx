@@ -1,7 +1,9 @@
 "use client";
 import BackButton from "@/components/common/BackButton";
+import MainNavbarV2 from "@/components/common/MainNavbarV2/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import styles from "@/styles/scss/cabindetails.module.scss";
+import { use } from "react";
 import AboutCabin from "../aboutThisCabins/page";
 import AmenitiesSection from "../AmenitiesSection";
 import CabinGallery from "../CabinGallery";
@@ -11,8 +13,6 @@ import CabinSections from "../LinkComponent";
 import MapComponent from "../MapComponent";
 import ReviewsComponent from "../ReviewsComponent";
 import StickyCTA from "../StickyCTA";
-import { use } from "react";
-import MainNavbarV2 from "@/components/common/MainNavbarV2/MainNavbarV2";
 
 type CabinDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -41,11 +41,13 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
             <BackButton />
           </div>
 
-          {/* Hero Gallery - Full width on all screens */}
-          <CabinGallery
-            mobileMetaSlot={<CabinMeta />}
-            mobileGuestFavSlot={<GuestFavouriteCard />}
-          />
+          <div id="photos" className={styles["cabin-scroll"]}>
+            {/* Hero Gallery - Full width on all screens */}
+            <CabinGallery
+              mobileMetaSlot={<CabinMeta />}
+              mobileGuestFavSlot={<GuestFavouriteCard />}
+            />
+          </div>
 
           {/* Two-column layout: Main content + Booking Sidebar */}
           <div className="lg:grid lg:grid-cols-[1fr_380px] lg:gap-8">
@@ -65,18 +67,22 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
               <CabinSections />
 
               {/* Highlights and All Inclusive Section */}
-              <AmenitiesSection />
+              <div id="highlights" className={styles["cabin-scroll"]}>
+                <AmenitiesSection />
+              </div>
 
               {/* About This Cabin Section */}
-              <AboutCabin />
-
-              {/* Amenities in this Cabin */}
+              <div id="about" className={styles["cabin-scroll"]}>
+                <AboutCabin />
+              </div>
 
               {/* Reviews */}
-              <ReviewsComponent />
+              <div id="reviews" className={styles["cabin-scroll"]}>
+                <ReviewsComponent />
+              </div>
 
               {/* Map */}
-              <div>
+              <div id="map" className={styles["cabin-scroll"]}>
                 <MapComponent />
               </div>
             </div>

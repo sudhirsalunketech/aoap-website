@@ -48,19 +48,34 @@ const setToken = (token: string | null) => {
 
 /** ---------------- Profile normalizer ---------------- */
 
-/** API may return ISO datetimes; HTML date inputs need YYYY-MM-DD. */
+/**
+ * API may return ISO datetimes, "DD-MM-YYYY", "DD/MM/YYYY", etc.
+ * HTML date inputs need YYYY-MM-DD (see YourDetailsView normalizeDobForInput).
+ */
 function normalizeDobForProfile(raw: unknown): string | null {
   if (raw == null) return null;
   const s = String(raw).trim();
   if (!s) return null;
-  const ymd = s.slice(0, 10);
-  if (/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd;
-  const d = new Date(s);
-  if (Number.isNaN(d.getTime())) return null;
-  const y = d.getFullYear();
-  const mo = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${mo}-${day}`;
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+
+  const yearFirstMatch = s.match(
+    /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:\s|T|$)/
+  );
+  if (yearFirstMatch) {
+    const [, year, month, day] = yearFirstMatch;
+    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+  }
+
+  const dayFirstMatch = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+  if (dayFirstMatch) {
+    const [, day, month, year] = dayFirstMatch;
+    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+  }
+
+  const parsed = Date.parse(s);
+  if (Number.isNaN(parsed)) return null;
+  return new Date(parsed).toISOString().slice(0, 10);
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -77,7 +92,7 @@ function normalizeProfile(apiData: any): GuestProfile {
     lastName: apiData?.lastName ?? null,
     profilePicUrl: apiData?.profilePicUrl ?? null,
     gender: apiData?.gender ?? null,
-    dob: normalizeDobForProfile(apiData?.dob),
+    dob: normalizeDobForProfile(apiData?.dob ?? guest.dob),
     isEmailVerified: guest.isEmailVerified ?? false,
     isMobileVerified: guest.isMobileVerified ?? false,
   };
