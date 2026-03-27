@@ -159,11 +159,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     staticPages = [
       ...sitemapConfig.staticRoutes,
       ...sitemapConfig.accommodationsSubRoutes,
+      ...sitemapConfig.amenitiesSubRoutes,
     ].map((route) => ({
       url: `${baseUrl}${route === "/" ? "" : route}`,
       lastModified: new Date(),
     }));
   }
+
+  // Always include configured core routes to avoid accidental omissions if source XML changes.
+  const configuredPages: MetadataRoute.Sitemap = [
+    ...sitemapConfig.staticRoutes,
+    ...sitemapConfig.accommodationsSubRoutes,
+    ...sitemapConfig.amenitiesSubRoutes,
+  ].map((route) => ({
+    url: `${baseUrl}${route === "/" ? "" : route}`,
+    lastModified: new Date(),
+  }));
 
   // 2. Cabin detail pages — from API
   const products = await getPublishedProducts();
@@ -182,14 +193,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     .filter((page): page is NonNullable<typeof page> => page !== null);
 
-  const combinedPages = [...staticPages, ...productPages];
+  const combinedPages = [...configuredPages, ...staticPages, ...productPages];
   const uniquePages = Array.from(
     new Map(combinedPages.map((entry) => [entry.url, entry])).values()
   );
   const totalUrls = uniquePages.length;
 
   console.log(
-    `Sitemap generated: ${staticPages.length} static, ${productPages.length} cabin-details = ${totalUrls} total URLs`
+    `Sitemap generated: ${configuredPages.length} configured, ${staticPages.length} static, ${productPages.length} cabin-details = ${totalUrls} total URLs`
   );
 
   return uniquePages;

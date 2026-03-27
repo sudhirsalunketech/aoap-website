@@ -8,7 +8,7 @@ type SeoEntry = {
 const HOME_SEO: SeoEntry = {
   title: "Ultimate All-Inclusive Outdoor Adventure Resort in Jay, OK",
   description:
-    "All inclusive outdoor adventure resort included with unlimited food, beverages, SXS excursions and activities. VIP Service. Quick & Easy Booking.",
+    "All-inclusive stay at an outdoor adventure resort. Food, beverages, SXS rides, and activities included. VIP service. Simple, quick booking for your getaway.",
 };
 
 const SEO_BY_PATH: Record<string, SeoEntry> = {
@@ -77,6 +77,11 @@ const SEO_BY_PATH: Record<string, SeoEntry> = {
     title: "Frequently Asked Questions for AOA Park Guests and Visitors",
     description:
       "Frequently asked questions: How to get to America's Outdoor Adventure Park, rates, excursions, family-friendly details, and more for your SXS getaway!",
+  },
+  "/fishing-experience": {
+    title: "Free Spoonbill Fishing Charter With 4 Night Stay at AOAP",
+    description:
+      "Stay 4 nights at AOAP and receive a $1,000 private spoonbill fishing charter on Grand Lake Oklahoma. Limited to 30 bookings only. Lock your spot now.",
   },
   "/faqs": {
     title: "Frequently Asked Questions for AOA Park Guests and Visitors",
@@ -175,6 +180,11 @@ const AMENITY_SEO_BY_SLUG: Record<string, SeoEntry> = {
     title: "Enjoy Sun and Fun at AOA Park, a Luxury Resort with Pool",
     description:
       "Luxury resort pool access: swim, unwind, and enjoy modern amenities designed for comfort and relaxation. Book your stay today.",
+  },
+  laundromat: {
+    title: "Free Washers and Dryers Available at Our AOA Park Laundromat",
+    description:
+      "24-hour laundromat at AOA Park: free washers and dryers for guests, with reliable access during your adventure stay. Plan your visit now.",
   },
 };
 
