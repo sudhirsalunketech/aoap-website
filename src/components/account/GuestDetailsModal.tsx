@@ -1,5 +1,6 @@
 "use client";
 
+import { LIMITS } from "@/app/[locale]/group-booking/proposalSchema";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import {
@@ -10,21 +11,26 @@ import {
   updateBookingUnitGuest,
   type BookingUnitGuestRecord,
 } from "@/lib/api/bookingUnitGuests";
-import { LIMITS } from "@/app/[locale]/group-booking/proposalSchema";
+import {
+  getGuestContacts,
+  type GuestContact,
+} from "@/lib/api/guestsContactManagement";
 import { showToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import {
   getGuestFormFieldError,
   getGuestFormFieldErrors,
-  guestFormSchema,
   GUEST_NAME_NO_SPECIAL_CHARS_MESSAGE,
   GUEST_PHONE_NATIONAL_MAX,
+  guestFormSchema,
   type GuestFormFieldErrors,
 } from "@/schemas/guestDetailsForm";
+import { CirclePlus, Home, Pencil, Users, X } from "lucide-react";
 import Image from "next/image";
 import {
   ChangeEvent,
   ClipboardEvent,
+  Fragment,
   KeyboardEvent,
   useCallback,
   useEffect,
@@ -180,18 +186,21 @@ export default function GuestDetailsModal({
   const [isLoadingGuests, setIsLoadingGuests] = useState(false);
   const [isSavingGuest, setIsSavingGuest] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [editorPosition, setEditorPosition] = useState({ top: 0 });
   const [guestTypeOpen, setGuestTypeOpen] = useState(false);
+  const [savedGuestOpen, setSavedGuestOpen] = useState(false);
   const [isGuestTypeMobileViewport, setIsGuestTypeMobileViewport] =
     useState(false);
   const [guestTypeDropdownWidth, setGuestTypeDropdownWidth] = useState(400);
+  const [savedGuestDropdownWidth, setSavedGuestDropdownWidth] = useState(400);
+  const [savedGuests, setSavedGuests] = useState<GuestContact[]>([]);
+  const [isLoadingSavedGuests, setIsLoadingSavedGuests] = useState(false);
+  const [selectedSavedGuestId, setSelectedSavedGuestId] = useState("");
 
   // Refs
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const editorRef = useRef<HTMLDivElement>(null);
   const guestTypeComboRef = useRef<HTMLDivElement>(null);
   const guestTypeWrapperRef = useRef<HTMLDivElement>(null);
+  const savedGuestComboRef = useRef<HTMLDivElement>(null);
+  const savedGuestWrapperRef = useRef<HTMLDivElement>(null);
   const guestFormRef = useRef<GuestFormData>(guestForm);
 
   const isLiveBooking = Boolean(bookingCode?.trim()) || bookingId != null;
@@ -229,25 +238,6 @@ export default function GuestDetailsModal({
       resizeObserver.disconnect();
       window.removeEventListener("resize", updateGridColumns);
     };
-  };
-
-  const updateEditorPosition = () => {
-    if (
-      activeGuestNumber &&
-      cardRefs.current[activeGuestNumber - 1] &&
-      gridRef.current
-    ) {
-      const cardElement = cardRefs.current[activeGuestNumber - 1];
-      const gridElement = gridRef.current;
-      const cardRect = cardElement?.getBoundingClientRect();
-      const gridRect = gridElement?.getBoundingClientRect();
-
-      if (cardRect && gridRect) {
-        setEditorPosition({
-          top: cardRect.bottom - gridRect.top,
-        });
-      }
-    }
   };
 
   const loadDemoGuests = () => {
@@ -465,10 +455,13 @@ export default function GuestDetailsModal({
     setActiveGuestNumber(guestNumber);
     setGuestForm(detail ?? EMPTY_GUEST_FORM);
     setGuestFormErrors({});
+    setSelectedSavedGuestId("");
+    setSavedGuestOpen(false);
   };
 
   const closeGuestEditor = () => {
     setGuestFormErrors({});
+    setSavedGuestOpen(false);
     setActiveGuestNumber(null);
   };
 
@@ -530,12 +523,27 @@ export default function GuestDetailsModal({
 
   // Computed values
   const guestTypeLabel = (t: GuestType) => (t === "adult" ? "Adult" : "Child");
+  const selectedSavedGuest = savedGuests.find(
+    (g) => g.guestContactId === selectedSavedGuestId
+  );
+  const selectedSavedGuestName = selectedSavedGuest
+    ? `${selectedSavedGuest.firstName || ""} ${
+        selectedSavedGuest.lastName || ""
+      }`.trim()
+    : "";
   const activeGuestLabel = activeGuestNumber
     ? `Guest ${activeGuestNumber}`
     : "";
   const activeColumnIndex = activeGuestNumber
     ? (activeGuestNumber - 1) % cardsPerRow
     : 0;
+  const activeRowEndIndex = activeGuestNumber
+    ? Math.min(
+        guestsCount - 1,
+        (Math.floor((activeGuestNumber - 1) / cardsPerRow) + 1) * cardsPerRow -
+          1
+      )
+    : -1;
   const pointerLeftPercent = ((activeColumnIndex + 0.5) / cardsPerRow) * 100;
 
   const trimmedBookingImageUrl = bookingImageUrl?.trim() ?? "";
@@ -568,34 +576,22 @@ export default function GuestDetailsModal({
     adjustGuestSlotsForDemo();
   }, [guestsCount, isOpen, isLiveBooking]);
 
-  // Handle body scroll lock
+  // Handle body scroll lock + grid column tracking
   useEffect(() => {
     if (!mounted || !isOpen) return;
-    const cleanup = setupBodyScrollLock();
-    return cleanup;
+    const cleanupBodyLock = setupBodyScrollLock();
+    const cleanupGridObserver = setupGridObserver();
+    return () => {
+      cleanupGridObserver();
+      cleanupBodyLock();
+    };
   }, [mounted, isOpen]);
 
-  // Handle grid column tracking
   useEffect(() => {
-    if (!mounted || !isOpen) return;
-    const cleanup = setupGridObserver();
-    return cleanup;
-  }, [mounted, isOpen]);
-
-  // Handle editor position updates
-  useEffect(() => {
-    updateEditorPosition();
-  }, [activeGuestNumber]);
-
-  // Handle editor height updates
-  useEffect(() => {
-    if (editorRef.current) {
-      editorRef.current.offsetHeight; // Trigger height calculation
+    if (!activeGuestNumber) {
+      setGuestTypeOpen(false);
+      setSavedGuestOpen(false);
     }
-  }, [guestForm, activeGuestNumber]);
-
-  useEffect(() => {
-    if (!activeGuestNumber) setGuestTypeOpen(false);
   }, [activeGuestNumber]);
 
   useEffect(() => {
@@ -605,6 +601,12 @@ export default function GuestDetailsModal({
         !guestTypeComboRef.current.contains(e.target as Node)
       ) {
         setGuestTypeOpen(false);
+      }
+      if (
+        savedGuestComboRef.current &&
+        !savedGuestComboRef.current.contains(e.target as Node)
+      ) {
+        setSavedGuestOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -621,19 +623,58 @@ export default function GuestDetailsModal({
   }, []);
 
   useEffect(() => {
-    const wrapper = guestTypeWrapperRef.current;
-    if (!wrapper) return;
-    const updateWidth = () => {
-      const w = wrapper.getBoundingClientRect().width;
-      if (w > 0) setGuestTypeDropdownWidth(w);
+    const guestTypeWrapper = guestTypeWrapperRef.current;
+    const savedGuestWrapper = savedGuestWrapperRef.current;
+    if (!guestTypeWrapper && !savedGuestWrapper) return;
+
+    const updateWidths = () => {
+      if (guestTypeWrapper) {
+        const guestTypeWidth = guestTypeWrapper.getBoundingClientRect().width;
+        if (guestTypeWidth > 0) setGuestTypeDropdownWidth(guestTypeWidth);
+      }
+      if (savedGuestWrapper) {
+        const savedGuestWidth = savedGuestWrapper.getBoundingClientRect().width;
+        if (savedGuestWidth > 0) setSavedGuestDropdownWidth(savedGuestWidth);
+      }
     };
-    updateWidth();
-    const observer = new ResizeObserver(updateWidth);
-    observer.observe(wrapper);
-    window.addEventListener("resize", updateWidth);
+
+    updateWidths();
+    const observer = new ResizeObserver(updateWidths);
+    if (guestTypeWrapper) observer.observe(guestTypeWrapper);
+    if (savedGuestWrapper) observer.observe(savedGuestWrapper);
+    window.addEventListener("resize", updateWidths);
+
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", updateWidth);
+      window.removeEventListener("resize", updateWidths);
+    };
+  }, [activeGuestNumber]);
+
+  useEffect(() => {
+    if (!activeGuestNumber) return;
+    let cancelled = false;
+
+    const loadSavedGuests = async () => {
+      setIsLoadingSavedGuests(true);
+      try {
+        const response = await getGuestContacts(undefined, 1, 100);
+        if (cancelled) return;
+        setSavedGuests(
+          (response.data || []).filter((g) => g.isActive !== false)
+        );
+      } catch (error) {
+        if (!cancelled) {
+          setSavedGuests([]);
+          console.error("Failed to load saved guests", error);
+        }
+      } finally {
+        if (!cancelled) setIsLoadingSavedGuests(false);
+      }
+    };
+
+    void loadSavedGuests();
+    return () => {
+      cancelled = true;
     };
   }, [activeGuestNumber]);
 
@@ -642,7 +683,7 @@ export default function GuestDetailsModal({
   return createPortal(
     <div className={styles["guest-modal-overlay"]} onClick={onClose}>
       <div
-        className={`${styles["guest-modal"]}`}
+        className={styles["guest-modal"]}
         onClick={(e) => e.stopPropagation()}
       >
         <div className={styles["guest-modal-header"]}>
@@ -650,19 +691,9 @@ export default function GuestDetailsModal({
             Add Guest&apos;s Details
           </h2>
           <button className={styles["guest-modal-close"]} onClick={onClose}>
-            <svg
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              className={styles["close-icon"]}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <span className="material-symbols-outlined text-2xl leading-none">
+              close
+            </span>
           </button>
         </div>
 
@@ -679,39 +710,14 @@ export default function GuestDetailsModal({
               />
             </div>
           ) : (
-            <svg
-              className={styles["house-icon"]}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-              />
-            </svg>
+            <Home className={styles["house-icon"]} aria-hidden />
           )}
           <div>
             <p className={styles["guest-modal-booking-title"]}>
               {bookingTitle}
             </p>
             <div className={styles["guest-modal-booking-subtitle"]}>
-              <svg
-                className={styles["people-icon"]}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                />
-              </svg>
+              <Users className={styles["people-icon"]} aria-hidden />
               <span>Booked for {guestsCount} Guests</span>
             </div>
           </div>
@@ -727,11 +733,7 @@ export default function GuestDetailsModal({
           <p className="px-4 py-3 text-sm text-neutral-600">Loading guests…</p>
         )}
 
-        <div
-          id="guest-modal-grid"
-          ref={gridRef}
-          className={styles["guest-modal-grid"]}
-        >
+        <div id="guest-modal-grid" className={styles["guest-modal-grid"]}>
           {Array.from({ length: guestsCount }).map((_, index) => {
             const guestNumber = index + 1;
             const detail = guestSlots[index]?.data ?? null;
@@ -741,447 +743,621 @@ export default function GuestDetailsModal({
               : "";
 
             return (
-              <div
-                key={`card-${guestNumber}`}
-                ref={(el) => {
-                  cardRefs.current[index] = el;
-                }}
-                className={`${styles["guest-card"]} ${
-                  activeGuestNumber === guestNumber
-                    ? styles["guest-card-active"]
-                    : ""
-                }`}
-              >
-                <h3 className={styles["guest-card-title"]}>
-                  Guest {guestNumber}
-                </h3>
-                <p className={styles["guest-card-field"]}>
-                  <strong>Name:</strong> {isFilled ? fullName : ""}
-                </p>
-                <p className={styles["guest-card-field"]}>
-                  <strong>Type:</strong>{" "}
-                  {isFilled && detail ? guestTypeLabel(detail.guestType) : ""}
-                </p>
-                <p className={styles["guest-card-field"]}>
-                  <strong>Phone:</strong>{" "}
-                  {isFilled ? `${detail?.phoneCode} ${detail?.phone}` : ""}
-                </p>
-                <p className={styles["guest-card-field"]}>
-                  <strong>Email:</strong> {isFilled ? detail?.email : ""}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => openGuestEditor(guestNumber)}
-                  className={
-                    isFilled
-                      ? styles["edit-details-button"]
-                      : styles["add-details-button"]
-                  }
-                  disabled={isLoadingGuests}
-                >
-                  {isFilled ? "EDIT DETAILS" : "ADD DETAILS"}
-                  <svg
-                    className={
-                      isFilled ? styles["edit-icon"] : styles["add-icon"]
-                    }
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    {isFilled ? (
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                      />
-                    ) : (
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 4v16m8-8H4"
-                      />
-                    )}
-                  </svg>
-                </button>
-              </div>
-            );
-          })}
-
-          {activeGuestNumber && (
-            <div
-              ref={editorRef}
-              className={styles["guest-editor-absolute"]}
-              style={{
-                position: "absolute",
-                top: `${editorPosition.top}px`,
-                left: "0",
-                right: "0",
-                zIndex: 10,
-              }}
-            >
-              <div className={styles["guest-editor-wrap"]}>
+              <Fragment key={`card-${guestNumber}`}>
                 <div
-                  className={styles["guest-editor-pointer"]}
-                  style={{
-                    left: `${pointerLeftPercent}%`,
-                  }}
-                />
-                <div className={styles["guest-editor"]}>
+                  className={`${styles["guest-card"]} ${
+                    activeGuestNumber === guestNumber
+                      ? styles["guest-card-active"]
+                      : ""
+                  } ${!isFilled ? styles["guest-card-empty"] : ""}`}
+                >
+                  <h3 className={styles["guest-card-title"]}>
+                    Guest {guestNumber}
+                  </h3>
+                  {isFilled && (
+                    <>
+                      <p className={styles["guest-card-field"]}>{fullName}</p>
+                      <p className={styles["guest-card-field"]}>
+                        {detail ? guestTypeLabel(detail.guestType) : ""}
+                      </p>
+                      <p className={styles["guest-card-field"]}>
+                        {`${detail?.phoneCode} ${detail?.phone}`}
+                      </p>
+                      <p className={styles["guest-card-field"]}>
+                        {detail?.email}
+                      </p>
+                    </>
+                  )}
                   <button
                     type="button"
-                    onClick={closeGuestEditor}
-                    className={styles["guest-editor-close"]}
-                    aria-label="Close guest editor"
+                    onClick={() => openGuestEditor(guestNumber)}
+                    className={
+                      isFilled
+                        ? styles["edit-details-button"]
+                        : styles["add-details-button"]
+                    }
+                    disabled={isLoadingGuests}
                   >
-                    <svg
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      className={styles["guest-editor-close-icon"]}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M6 18L18 6M6 6l12 12"
-                      />
-                    </svg>
+                    {isFilled ? "EDIT DETAILS" : "ADD DETAILS"}
+                    {isFilled ? (
+                      <Pencil className={styles["edit-icon"]} aria-hidden />
+                    ) : (
+                      <CirclePlus className={styles["add-icon"]} aria-hidden />
+                    )}
                   </button>
+                </div>
 
-                  <div className={styles["guest-editor-mobile-actions"]}>
-                    <button
-                      type="button"
-                      className={`${styles["guest-editor-mobile-action-button"]} ${styles["guest-editor-mobile-action-button-active"]}`}
-                    >
-                      Add New Guest
-                    </button>
-                    <button
-                      type="button"
-                      className={styles["guest-editor-mobile-action-button"]}
-                    >
-                      Open Saved Guest List
-                    </button>
-                  </div>
-
-                  <div className={styles["guest-editor-grid"]}>
-                    <div className={styles["guest-editor-field"]}>
-                      <label className={styles["guest-editor-label"]}>
-                        First Name <span>*</span>
-                      </label>
-                      <input
-                        value={guestForm.firstName}
-                        onChange={handleGuestFirstNameChange}
-                        onBlur={() => handleGuestFieldBlur("firstName")}
-                        onKeyDown={handleGuestNameKeyDown("firstName")}
-                        onPaste={handleGuestNamePaste("firstName")}
-                        maxLength={LIMITS.NAME_MAX}
-                        autoComplete="given-name"
-                        className={cn(
-                          styles["guest-editor-input"],
-                          guestFormErrors.firstName &&
-                            styles["guest-editor-input--error"]
-                        )}
-                        placeholder="Enter First Name"
-                        aria-invalid={Boolean(guestFormErrors.firstName)}
-                      />
-                      {guestFormErrors.firstName && (
-                        <p
-                          className={styles["guest-editor-error"]}
-                          role="alert"
-                        >
-                          {guestFormErrors.firstName}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className={styles["guest-editor-field"]}>
-                      <label className={styles["guest-editor-label"]}>
-                        Last Name <span>*</span>
-                      </label>
-                      <input
-                        value={guestForm.lastName}
-                        onChange={handleGuestLastNameChange}
-                        onBlur={() => handleGuestFieldBlur("lastName")}
-                        onKeyDown={handleGuestNameKeyDown("lastName")}
-                        onPaste={handleGuestNamePaste("lastName")}
-                        maxLength={LIMITS.NAME_MAX}
-                        autoComplete="family-name"
-                        className={cn(
-                          styles["guest-editor-input"],
-                          guestFormErrors.lastName &&
-                            styles["guest-editor-input--error"]
-                        )}
-                        placeholder="Enter Last Name"
-                        aria-invalid={Boolean(guestFormErrors.lastName)}
-                      />
-                      {guestFormErrors.lastName && (
-                        <p
-                          className={styles["guest-editor-error"]}
-                          role="alert"
-                        >
-                          {guestFormErrors.lastName}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className={styles["guest-editor-field"]}>
-                      <label
-                        className={styles["guest-editor-label"]}
-                        htmlFor="guest-editor-guest-type"
-                      >
-                        Guest type <span>*</span>
-                      </label>
+                {activeGuestNumber && index === activeRowEndIndex && (
+                  <div className={styles["guest-editor-absolute"]}>
+                    <div className={styles["guest-editor-wrap"]}>
                       <div
-                        ref={guestTypeWrapperRef}
-                        className={styles["guest-editor-type-combo"]}
-                      >
-                        <div
-                          className={styles["guest-editor-type-combo-inner"]}
-                          ref={guestTypeComboRef}
+                        className={styles["guest-editor-pointer"]}
+                        style={{
+                          left: `${pointerLeftPercent}%`,
+                        }}
+                      />
+                      <div className={styles["guest-editor"]}>
+                        <button
+                          type="button"
+                          onClick={closeGuestEditor}
+                          className={styles["guest-editor-close"]}
+                          aria-label="Close guest editor"
                         >
-                          <button
-                            id="guest-editor-guest-type"
-                            type="button"
-                            onClick={() => setGuestTypeOpen((prev) => !prev)}
-                            aria-haspopup="listbox"
-                            aria-expanded={guestTypeOpen}
-                            className={cn(
-                              styles["guest-editor-input"],
-                              styles["guest-editor-type-trigger"],
-                              guestFormErrors.guestType &&
-                                styles["guest-editor-input--error"]
-                            )}
-                          >
-                            <span
-                              className={
-                                styles["guest-editor-type-trigger-label"]
-                              }
-                            >
-                              {guestTypeLabel(guestForm.guestType)}
-                            </span>
-                            <span
-                              className="pointer-events-none absolute right-[10px] top-1/2 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-black transition-transform duration-200"
-                              style={{
-                                transform: guestTypeOpen
-                                  ? "translateY(-50%) rotate(180deg)"
-                                  : "translateY(-50%)",
-                              }}
-                              aria-hidden
-                            />
-                          </button>
+                          <X
+                            className={styles["guest-editor-close-icon"]}
+                            aria-hidden
+                          />
+                        </button>
 
-                          {guestTypeOpen &&
-                            (isGuestTypeMobileViewport ? (
+                        <div className={styles["guest-editor-grid"]}>
+                          <div className={styles["guest-editor-field"]}>
+                            <label className={styles["guest-editor-label"]}>
+                              Select Guest
+                            </label>
+                            <div className="flex flex-col gap-2">
                               <div
-                                className="fixed inset-0 z-70 flex items-center justify-center bg-black/60 p-4"
-                                onClick={() => setGuestTypeOpen(false)}
-                                onWheel={(event) => event.stopPropagation()}
-                                onTouchStart={(event) =>
-                                  event.stopPropagation()
-                                }
-                                onTouchMove={(event) => event.stopPropagation()}
-                                onTouchEnd={(event) => event.stopPropagation()}
+                                ref={savedGuestWrapperRef}
+                                className={styles["guest-editor-type-combo"]}
                               >
                                 <div
-                                  className="max-h-[min(448px,70vh)] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.10)] [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
-                                  style={{
-                                    width: `${guestTypeDropdownWidth}px`,
-                                    maxWidth: "calc(100vw - 32px)",
-                                  }}
-                                  role="listbox"
-                                  onClick={(event) => event.stopPropagation()}
-                                  onWheel={(event) => event.stopPropagation()}
-                                  onTouchStart={(event) =>
-                                    event.stopPropagation()
+                                  className={
+                                    styles["guest-editor-type-combo-inner"]
                                   }
-                                  onTouchMove={(event) =>
-                                    event.stopPropagation()
-                                  }
-                                  onTouchEnd={(event) =>
-                                    event.stopPropagation()
-                                  }
+                                  ref={savedGuestComboRef}
                                 >
-                                  {GUEST_TYPE_OPTIONS.map((opt) => {
-                                    const isSelected =
-                                      guestForm.guestType === opt.value;
-                                    return (
-                                      <button
-                                        key={opt.value}
-                                        type="button"
-                                        onClick={() => {
-                                          setGuestForm((prev) => ({
-                                            ...prev,
-                                            guestType: opt.value,
-                                          }));
-                                          setGuestFormErrors((prev) => ({
-                                            ...prev,
-                                            guestType: undefined,
-                                          }));
-                                          setGuestTypeOpen(false);
-                                        }}
-                                        className="flex h-16 w-full items-center justify-between px-5 text-left"
-                                        role="option"
-                                        aria-selected={isSelected}
+                                  <button
+                                    id="guest-editor-saved-guest"
+                                    type="button"
+                                    onClick={() =>
+                                      setSavedGuestOpen((prev) => !prev)
+                                    }
+                                    aria-haspopup="listbox"
+                                    aria-expanded={savedGuestOpen}
+                                    className={cn(
+                                      styles["guest-editor-input"],
+                                      styles["guest-editor-type-trigger"]
+                                    )}
+                                    disabled={isLoadingSavedGuests}
+                                  >
+                                    <span
+                                      className={
+                                        styles[
+                                          "guest-editor-type-trigger-label"
+                                        ]
+                                      }
+                                    >
+                                      {isLoadingSavedGuests
+                                        ? "Loading saved guests..."
+                                        : selectedSavedGuestName ||
+                                          "Select from Saved guests"}
+                                    </span>
+                                    <span
+                                      className="pointer-events-none absolute right-[10px] top-1/2 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-black transition-transform duration-200"
+                                      style={{
+                                        transform: savedGuestOpen
+                                          ? "translateY(-50%) rotate(180deg)"
+                                          : "translateY(-50%)",
+                                      }}
+                                      aria-hidden
+                                    />
+                                  </button>
+
+                                  {savedGuestOpen &&
+                                    (isGuestTypeMobileViewport ? (
+                                      <div
+                                        className="fixed inset-0 z-70 flex items-center justify-center bg-black/60 p-4"
+                                        onClick={() => setSavedGuestOpen(false)}
                                       >
-                                        <span className="truncate text-base font-normal leading-6 text-black">
-                                          {opt.label}
-                                        </span>
-                                        <span className="relative h-5 w-5 shrink-0 rounded-full border border-black">
-                                          {isSelected && (
-                                            <span className="absolute inset-0 rounded-full border-4 border-[#F5A039]" />
+                                        <div
+                                          className="max-h-[min(448px,70vh)] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.10)] [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
+                                          style={{
+                                            width: `${savedGuestDropdownWidth}px`,
+                                            maxWidth: "calc(100vw - 32px)",
+                                          }}
+                                          role="listbox"
+                                          onClick={(event) =>
+                                            event.stopPropagation()
+                                          }
+                                        >
+                                          {savedGuests.length === 0 ? (
+                                            <div className="px-5 py-4 text-sm text-[#666]">
+                                              No saved guests found
+                                            </div>
+                                          ) : (
+                                            savedGuests.map((guest) => {
+                                              const guestName =
+                                                `${guest.firstName || ""} ${guest.lastName || ""}`.trim();
+                                              const isSelected =
+                                                selectedSavedGuestId ===
+                                                guest.guestContactId;
+                                              return (
+                                                <button
+                                                  key={guest.guestContactId}
+                                                  type="button"
+                                                  onClick={() => {
+                                                    setSelectedSavedGuestId(
+                                                      guest.guestContactId
+                                                    );
+                                                    const { phoneCode, phone } =
+                                                      splitE164ForForm(
+                                                        guest.mobile
+                                                      );
+                                                    setGuestForm((prev) => ({
+                                                      ...prev,
+                                                      firstName:
+                                                        guest.firstName || "",
+                                                      lastName:
+                                                        guest.lastName || "",
+                                                      guestType: "adult",
+                                                      phoneCode,
+                                                      phone,
+                                                      email: guest.email || "",
+                                                    }));
+                                                    setGuestFormErrors({});
+                                                    setSavedGuestOpen(false);
+                                                  }}
+                                                  className="flex h-16 w-full items-center justify-between px-5 text-left"
+                                                  role="option"
+                                                  aria-selected={isSelected}
+                                                >
+                                                  <span className="truncate text-base font-normal leading-6 text-black">
+                                                    {guestName}
+                                                  </span>
+                                                  <span className="relative h-5 w-5 shrink-0 rounded-full border border-black">
+                                                    {isSelected && (
+                                                      <span className="absolute inset-0 rounded-full border-4 border-[#F5A039]" />
+                                                    )}
+                                                  </span>
+                                                </button>
+                                              );
+                                            })
                                           )}
-                                        </span>
-                                      </button>
-                                    );
-                                  })}
+                                        </div>
+                                      </div>
+                                    ) : (
+                                      <div
+                                        className="absolute top-[calc(100%+4px)] left-0 z-50 w-full max-h-[220px] overflow-y-auto rounded-md border border-gray-200 bg-white py-1 shadow-[0_8px_24px_rgba(0,0,0,0.10)] [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
+                                        style={{
+                                          width: `${savedGuestDropdownWidth}px`,
+                                        }}
+                                        role="listbox"
+                                      >
+                                        {savedGuests.length === 0 ? (
+                                          <div className="px-3 py-2 text-sm text-[#666]">
+                                            No saved guests found
+                                          </div>
+                                        ) : (
+                                          savedGuests.map((guest) => {
+                                            const guestName =
+                                              `${guest.firstName || ""} ${guest.lastName || ""}`.trim();
+                                            const isSelected =
+                                              selectedSavedGuestId ===
+                                              guest.guestContactId;
+                                            return (
+                                              <button
+                                                key={guest.guestContactId}
+                                                type="button"
+                                                onClick={() => {
+                                                  setSelectedSavedGuestId(
+                                                    guest.guestContactId
+                                                  );
+                                                  const { phoneCode, phone } =
+                                                    splitE164ForForm(
+                                                      guest.mobile
+                                                    );
+                                                  setGuestForm((prev) => ({
+                                                    ...prev,
+                                                    firstName:
+                                                      guest.firstName || "",
+                                                    lastName:
+                                                      guest.lastName || "",
+                                                    guestType: "adult",
+                                                    phoneCode,
+                                                    phone,
+                                                    email: guest.email || "",
+                                                  }));
+                                                  setGuestFormErrors({});
+                                                  setSavedGuestOpen(false);
+                                                }}
+                                                className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors duration-150 ${
+                                                  isSelected
+                                                    ? "bg-linear-to-r from-[#fff7f1] to-[#f6e6d0] font-semibold text-orange-600"
+                                                    : "text-[#3A3A3A] hover:bg-[#fef7f0]"
+                                                }`}
+                                                role="option"
+                                                aria-selected={isSelected}
+                                              >
+                                                <span className="whitespace-nowrap text-sm">
+                                                  {guestName}
+                                                </span>
+                                              </button>
+                                            );
+                                          })
+                                        )}
+                                      </div>
+                                    ))}
                                 </div>
                               </div>
-                            ) : (
-                              <div
-                                className="absolute top-[calc(100%+4px)] left-0 z-50 w-full max-h-[220px] overflow-y-auto rounded-md border border-gray-200 bg-white py-1 shadow-[0_8px_24px_rgba(0,0,0,0.10)] [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
-                                style={{
-                                  width: `${guestTypeDropdownWidth}px`,
-                                }}
-                                role="listbox"
+                              {selectedSavedGuestId && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedSavedGuestId("");
+                                    setGuestForm(EMPTY_GUEST_FORM);
+                                    setGuestFormErrors({});
+                                    setSavedGuestOpen(false);
+                                  }}
+                                  className="h-11 self-start rounded-md border border-[#d8d8d8] px-3 text-sm font-medium text-[#4a4a4a] hover:bg-[#f8f8f8]"
+                                >
+                                  Remove Selected Guest
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                          <div
+                            className={styles["guest-editor-field"]}
+                            aria-hidden
+                          />
+
+                          <div className={styles["guest-editor-field"]}>
+                            <label className={styles["guest-editor-label"]}>
+                              First Name <span>*</span>
+                            </label>
+                            <input
+                              value={guestForm.firstName}
+                              onChange={handleGuestFirstNameChange}
+                              onBlur={() => handleGuestFieldBlur("firstName")}
+                              onKeyDown={handleGuestNameKeyDown("firstName")}
+                              onPaste={handleGuestNamePaste("firstName")}
+                              maxLength={LIMITS.NAME_MAX}
+                              autoComplete="given-name"
+                              className={cn(
+                                styles["guest-editor-input"],
+                                guestFormErrors.firstName &&
+                                  styles["guest-editor-input--error"]
+                              )}
+                              placeholder="Enter First Name"
+                              aria-invalid={Boolean(guestFormErrors.firstName)}
+                            />
+                            {guestFormErrors.firstName && (
+                              <p
+                                className={styles["guest-editor-error"]}
+                                role="alert"
                               >
-                                {GUEST_TYPE_OPTIONS.map((opt) => {
-                                  const isSelected =
-                                    guestForm.guestType === opt.value;
-                                  return (
-                                    <button
-                                      key={opt.value}
-                                      type="button"
-                                      onClick={() => {
-                                        setGuestForm((prev) => ({
-                                          ...prev,
-                                          guestType: opt.value,
-                                        }));
-                                        setGuestFormErrors((prev) => ({
-                                          ...prev,
-                                          guestType: undefined,
-                                        }));
-                                        setGuestTypeOpen(false);
-                                      }}
-                                      className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors duration-150 ${
-                                        isSelected
-                                          ? "bg-linear-to-r from-[#fff7f1] to-[#f6e6d0] font-semibold text-orange-600"
-                                          : "text-[#3A3A3A] hover:bg-[#fef7f0]"
-                                      }`}
-                                      role="option"
-                                      aria-selected={isSelected}
+                                {guestFormErrors.firstName}
+                              </p>
+                            )}
+                          </div>
+
+                          <div className={styles["guest-editor-field"]}>
+                            <label className={styles["guest-editor-label"]}>
+                              Last Name <span>*</span>
+                            </label>
+                            <input
+                              value={guestForm.lastName}
+                              onChange={handleGuestLastNameChange}
+                              onBlur={() => handleGuestFieldBlur("lastName")}
+                              onKeyDown={handleGuestNameKeyDown("lastName")}
+                              onPaste={handleGuestNamePaste("lastName")}
+                              maxLength={LIMITS.NAME_MAX}
+                              autoComplete="family-name"
+                              className={cn(
+                                styles["guest-editor-input"],
+                                guestFormErrors.lastName &&
+                                  styles["guest-editor-input--error"]
+                              )}
+                              placeholder="Enter Last Name"
+                              aria-invalid={Boolean(guestFormErrors.lastName)}
+                            />
+                            {guestFormErrors.lastName && (
+                              <p
+                                className={styles["guest-editor-error"]}
+                                role="alert"
+                              >
+                                {guestFormErrors.lastName}
+                              </p>
+                            )}
+                          </div>
+
+                          <div className={styles["guest-editor-field"]}>
+                            <label
+                              className={styles["guest-editor-label"]}
+                              htmlFor="guest-editor-guest-type"
+                            >
+                              Guest type <span>*</span>
+                            </label>
+                            <div
+                              ref={guestTypeWrapperRef}
+                              className={styles["guest-editor-type-combo"]}
+                            >
+                              <div
+                                className={
+                                  styles["guest-editor-type-combo-inner"]
+                                }
+                                ref={guestTypeComboRef}
+                              >
+                                <button
+                                  id="guest-editor-guest-type"
+                                  type="button"
+                                  onClick={() =>
+                                    setGuestTypeOpen((prev) => !prev)
+                                  }
+                                  aria-haspopup="listbox"
+                                  aria-expanded={guestTypeOpen}
+                                  className={cn(
+                                    styles["guest-editor-input"],
+                                    styles["guest-editor-type-trigger"],
+                                    guestFormErrors.guestType &&
+                                      styles["guest-editor-input--error"]
+                                  )}
+                                >
+                                  <span
+                                    className={
+                                      styles["guest-editor-type-trigger-label"]
+                                    }
+                                  >
+                                    {guestTypeLabel(guestForm.guestType)}
+                                  </span>
+                                  <span
+                                    className="pointer-events-none absolute right-[10px] top-1/2 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-black transition-transform duration-200"
+                                    style={{
+                                      transform: guestTypeOpen
+                                        ? "translateY(-50%) rotate(180deg)"
+                                        : "translateY(-50%)",
+                                    }}
+                                    aria-hidden
+                                  />
+                                </button>
+
+                                {guestTypeOpen &&
+                                  (isGuestTypeMobileViewport ? (
+                                    <div
+                                      className="fixed inset-0 z-70 flex items-center justify-center bg-black/60 p-4"
+                                      onClick={() => setGuestTypeOpen(false)}
+                                      onWheel={(event) =>
+                                        event.stopPropagation()
+                                      }
+                                      onTouchStart={(event) =>
+                                        event.stopPropagation()
+                                      }
+                                      onTouchMove={(event) =>
+                                        event.stopPropagation()
+                                      }
+                                      onTouchEnd={(event) =>
+                                        event.stopPropagation()
+                                      }
                                     >
-                                      <span className="whitespace-nowrap text-sm">
-                                        {opt.label}
-                                      </span>
-                                    </button>
-                                  );
-                                })}
+                                      <div
+                                        className="max-h-[min(448px,70vh)] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.10)] [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
+                                        style={{
+                                          width: `${guestTypeDropdownWidth}px`,
+                                          maxWidth: "calc(100vw - 32px)",
+                                        }}
+                                        role="listbox"
+                                        onClick={(event) =>
+                                          event.stopPropagation()
+                                        }
+                                        onWheel={(event) =>
+                                          event.stopPropagation()
+                                        }
+                                        onTouchStart={(event) =>
+                                          event.stopPropagation()
+                                        }
+                                        onTouchMove={(event) =>
+                                          event.stopPropagation()
+                                        }
+                                        onTouchEnd={(event) =>
+                                          event.stopPropagation()
+                                        }
+                                      >
+                                        {GUEST_TYPE_OPTIONS.map((opt) => {
+                                          const isSelected =
+                                            guestForm.guestType === opt.value;
+                                          return (
+                                            <button
+                                              key={opt.value}
+                                              type="button"
+                                              onClick={() => {
+                                                setGuestForm((prev) => ({
+                                                  ...prev,
+                                                  guestType: opt.value,
+                                                }));
+                                                setGuestFormErrors((prev) => ({
+                                                  ...prev,
+                                                  guestType: undefined,
+                                                }));
+                                                setGuestTypeOpen(false);
+                                              }}
+                                              className="flex h-16 w-full items-center justify-between px-5 text-left"
+                                              role="option"
+                                              aria-selected={isSelected}
+                                            >
+                                              <span className="truncate text-base font-normal leading-6 text-black">
+                                                {opt.label}
+                                              </span>
+                                              <span className="relative h-5 w-5 shrink-0 rounded-full border border-black">
+                                                {isSelected && (
+                                                  <span className="absolute inset-0 rounded-full border-4 border-[#F5A039]" />
+                                                )}
+                                              </span>
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+                                  ) : (
+                                    <div
+                                      className="absolute top-[calc(100%+4px)] left-0 z-50 w-full max-h-[220px] overflow-y-auto rounded-md border border-gray-200 bg-white py-1 shadow-[0_8px_24px_rgba(0,0,0,0.10)] [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
+                                      style={{
+                                        width: `${guestTypeDropdownWidth}px`,
+                                      }}
+                                      role="listbox"
+                                    >
+                                      {GUEST_TYPE_OPTIONS.map((opt) => {
+                                        const isSelected =
+                                          guestForm.guestType === opt.value;
+                                        return (
+                                          <button
+                                            key={opt.value}
+                                            type="button"
+                                            onClick={() => {
+                                              setGuestForm((prev) => ({
+                                                ...prev,
+                                                guestType: opt.value,
+                                              }));
+                                              setGuestFormErrors((prev) => ({
+                                                ...prev,
+                                                guestType: undefined,
+                                              }));
+                                              setGuestTypeOpen(false);
+                                            }}
+                                            className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors duration-150 ${
+                                              isSelected
+                                                ? "bg-linear-to-r from-[#fff7f1] to-[#f6e6d0] font-semibold text-orange-600"
+                                                : "text-[#3A3A3A] hover:bg-[#fef7f0]"
+                                            }`}
+                                            role="option"
+                                            aria-selected={isSelected}
+                                          >
+                                            <span className="whitespace-nowrap text-sm">
+                                              {opt.label}
+                                            </span>
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  ))}
                               </div>
-                            ))}
+                            </div>
+                            {guestFormErrors.guestType && (
+                              <p
+                                className={styles["guest-editor-error"]}
+                                role="alert"
+                              >
+                                {guestFormErrors.guestType}
+                              </p>
+                            )}
+                          </div>
+
+                          <div className={styles["guest-editor-field"]}>
+                            <PhoneInput
+                              label="Phone No."
+                              error={guestFormErrors.phone}
+                              countryCode={guestForm.phoneCode}
+                              onCountryCodeChange={(value) => {
+                                setGuestForm((prev) => ({
+                                  ...prev,
+                                  phoneCode: value,
+                                }));
+                                setGuestFormErrors((prev) => ({
+                                  ...prev,
+                                  phoneCode: undefined,
+                                  phone: undefined,
+                                }));
+                              }}
+                              value={guestForm.phone}
+                              onChange={handleGuestPhoneChange}
+                              onBlur={() => handleGuestFieldBlur("phone")}
+                              maxLength={GUEST_PHONE_NATIONAL_MAX}
+                              inputMode="numeric"
+                              placeholder="512-670-3352"
+                              formGroupClassName={
+                                styles["guest-editor-phone-group"]
+                              }
+                              labelClassName={styles["guest-editor-label"]}
+                              inputWrapperClassName={cn(
+                                styles["guest-editor-phone-wrapper"],
+                                guestFormErrors.phone &&
+                                  styles["guest-editor-phone-wrapper--error"]
+                              )}
+                              countrySelectClassName={
+                                styles["guest-editor-phone-select"]
+                              }
+                              dividerClassName={
+                                styles["guest-editor-phone-divider"]
+                              }
+                              inputClassName={
+                                styles["guest-editor-phone-input"]
+                              }
+                              countryTextClassName="text-sm md:text-[10px]"
+                            />
+                          </div>
+
+                          <div className={styles["guest-editor-field"]}>
+                            <label className={styles["guest-editor-label"]}>
+                              Email Address
+                            </label>
+                            <input
+                              type="email"
+                              autoComplete="email"
+                              value={guestForm.email}
+                              onChange={handleGuestEmailChange}
+                              onBlur={() => handleGuestFieldBlur("email")}
+                              onKeyDown={handleGuestEmailKeyDown}
+                              maxLength={LIMITS.EMAIL_MAX}
+                              className={cn(
+                                styles["guest-editor-input"],
+                                guestFormErrors.email &&
+                                  styles["guest-editor-input--error"]
+                              )}
+                              placeholder="dcap@gmail.com"
+                              aria-invalid={Boolean(guestFormErrors.email)}
+                            />
+                            {guestFormErrors.email && (
+                              <p
+                                className={styles["guest-editor-error"]}
+                                role="alert"
+                              >
+                                {guestFormErrors.email}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className={styles["guest-editor-actions"]}>
+                          <button
+                            type="button"
+                            onClick={() => void handleSaveGuest()}
+                            className={styles["guest-editor-save"]}
+                            disabled={isSavingGuest || isLoadingGuests}
+                          >
+                            <span className={styles["guest-editor-save-label"]}>
+                              {isSavingGuest
+                                ? "Saving…"
+                                : `Save ${activeGuestLabel} Details`}
+                            </span>
+                            <span className={styles["guest-editor-save-icon"]}>
+                              +
+                            </span>
+                          </button>
                         </div>
                       </div>
-                      {guestFormErrors.guestType && (
-                        <p
-                          className={styles["guest-editor-error"]}
-                          role="alert"
-                        >
-                          {guestFormErrors.guestType}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className={styles["guest-editor-field"]}>
-                      <PhoneInput
-                        label="Phone No."
-                        error={guestFormErrors.phone}
-                        countryCode={guestForm.phoneCode}
-                        onCountryCodeChange={(value) => {
-                          setGuestForm((prev) => ({
-                            ...prev,
-                            phoneCode: value,
-                          }));
-                          setGuestFormErrors((prev) => ({
-                            ...prev,
-                            phoneCode: undefined,
-                            phone: undefined,
-                          }));
-                        }}
-                        value={guestForm.phone}
-                        onChange={handleGuestPhoneChange}
-                        onBlur={() => handleGuestFieldBlur("phone")}
-                        maxLength={GUEST_PHONE_NATIONAL_MAX}
-                        inputMode="numeric"
-                        placeholder="512-670-3352"
-                        formGroupClassName={styles["guest-editor-phone-group"]}
-                        labelClassName={styles["guest-editor-label"]}
-                        inputWrapperClassName={cn(
-                          styles["guest-editor-phone-wrapper"],
-                          guestFormErrors.phone &&
-                            styles["guest-editor-phone-wrapper--error"]
-                        )}
-                        countrySelectClassName={
-                          styles["guest-editor-phone-select"]
-                        }
-                        dividerClassName={styles["guest-editor-phone-divider"]}
-                        inputClassName={styles["guest-editor-phone-input"]}
-                        countryTextClassName="text-sm md:text-[10px]"
-                      />
-                    </div>
-
-                    <div className={styles["guest-editor-field"]}>
-                      <label className={styles["guest-editor-label"]}>
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        autoComplete="email"
-                        value={guestForm.email}
-                        onChange={handleGuestEmailChange}
-                        onBlur={() => handleGuestFieldBlur("email")}
-                        onKeyDown={handleGuestEmailKeyDown}
-                        maxLength={LIMITS.EMAIL_MAX}
-                        className={cn(
-                          styles["guest-editor-input"],
-                          guestFormErrors.email &&
-                            styles["guest-editor-input--error"]
-                        )}
-                        placeholder="dcap@gmail.com"
-                        aria-invalid={Boolean(guestFormErrors.email)}
-                      />
-                      {guestFormErrors.email && (
-                        <p
-                          className={styles["guest-editor-error"]}
-                          role="alert"
-                        >
-                          {guestFormErrors.email}
-                        </p>
-                      )}
                     </div>
                   </div>
-
-                  <div className={styles["guest-editor-actions"]}>
-                    <button
-                      type="button"
-                      onClick={() => void handleSaveGuest()}
-                      className={styles["guest-editor-save"]}
-                      disabled={isSavingGuest || isLoadingGuests}
-                    >
-                      <span className={styles["guest-editor-save-label"]}>
-                        {isSavingGuest
-                          ? "Saving…"
-                          : `Save ${activeGuestLabel} Details`}
-                      </span>
-                      <span className={styles["guest-editor-save-icon"]}>
-                        +
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+                )}
+              </Fragment>
+            );
+          })}
         </div>
 
         {!activeGuestNumber && (
@@ -1190,7 +1366,7 @@ export default function GuestDetailsModal({
               text="Close"
               variant="orange"
               iconSrc="/images/svg/arrow-forward.svg"
-              className="max-w-full w-full md:w-auto"
+              className="max-w-full w-full md:w-xs !text-base"
               iconWrapperClassName="!h-[22px] !min-h-[22px] !min-w-[22px] !w-[22px]"
               iconClassName="!h-[10px] !w-[10px] object-contain"
               onClick={onClose}
