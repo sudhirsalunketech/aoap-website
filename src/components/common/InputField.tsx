@@ -240,7 +240,7 @@ const InputField: React.FC<InputFieldProps> = ({
             {...registeredField}
             readOnly={readOnly}
             style={{
-              borderColor: fieldError ? "#f00" : "#d2d8e4",
+              borderColor: fieldError ? "var(--error-red)" : "#d2d8e4",
               ...(readOnly && {
                 backgroundColor: "#f5f5f5",
                 cursor: "default",
@@ -253,7 +253,7 @@ const InputField: React.FC<InputFieldProps> = ({
       {fieldError && (
         <div style={{ minHeight: "1.2rem", marginTop: "5px" }}>
           {fieldError && (
-            <p className="text-xs" style={{ color: "#f00" }}>
+            <p className="text-xs" style={{ color: "var(--error-red)" }}>
               {fieldError.message as string}
             </p>
           )}
