@@ -9,8 +9,8 @@ import TextInput from "@/components/common/form-fields/TextInput";
 import {
   Dialog,
   DialogContent,
-  DialogTitle,
   DialogTrigger,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import {
   loginSchema,
@@ -64,21 +64,6 @@ type ProfileVerificationStatus = {
   emailUnverified: boolean;
   mobileUnverified: boolean;
 };
-
-const AUTH_TOAST_COPY = {
-  loginFailed: {
-    title: "Login failed",
-    message: "Please check your email and password and try again.",
-  },
-  loggedIn: {
-    title: "Logged in successfully",
-    message: "Welcome back! You're now signed in.",
-  },
-  loggedOut: {
-    title: "Logged out",
-    message: "You've been signed out successfully.",
-  },
-} as const;
 
 const DobMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
   const { goToMonth, previousMonth, nextMonth } = useDayPicker();
@@ -725,10 +710,7 @@ export default function SignUpPopup({
       }
 
       setOtpSuccess(true);
-      showToast.success(
-        AUTH_TOAST_COPY.loggedIn.title,
-        AUTH_TOAST_COPY.loggedIn.message
-      );
+      showToast.success("Success!", "OTP verified successfully.");
 
       try {
         await dispatch(fetchProfileThunk()).unwrap();
@@ -1271,20 +1253,13 @@ export default function SignUpPopup({
         // Non-blocking store sync.
       }
 
-      showToast.success(
-        AUTH_TOAST_COPY.loggedIn.title,
-        AUTH_TOAST_COPY.loggedIn.message
-      );
       handleClose();
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
-      showToast.error(
-        AUTH_TOAST_COPY.loginFailed.title,
-        AUTH_TOAST_COPY.loginFailed.message,
-        {
-          duration: 10000,
-        }
-      );
+      const message =
+        error?.response?.data?.message ||
+        "Invalid email or password. Please try again.";
+      showToast.error("Error!", message);
     }
   };
 
@@ -1531,7 +1506,7 @@ export default function SignUpPopup({
                           onClick={handleGoogleLogin}
                         >
                           <Image
-                            src="/public/images/svg/google.svg"
+                            src="/images/svg/google.svg"
                             alt="Google"
                             width={24}
                             height={24}
@@ -2067,7 +2042,7 @@ export default function SignUpPopup({
                         {errors.dob?.message && (
                           <p
                             style={{
-                              color: "var(--error-red)",
+                              color: "#dc2626",
                               fontSize: "12px",
                               marginTop: "4px",
                             }}
@@ -2123,7 +2098,7 @@ export default function SignUpPopup({
                         required
                         placeholder="Password"
                         autoComplete="off"
-                        maxLength={15}
+                        maxLength={128}
                         error={errors.password?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
@@ -2137,7 +2112,7 @@ export default function SignUpPopup({
                         required
                         placeholder="Confirm Password"
                         autoComplete="off"
-                        maxLength={15}
+                        maxLength={128}
                         error={errors.confirmPassword?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
@@ -2158,10 +2133,28 @@ export default function SignUpPopup({
                         <Checkbox
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
-                          label="I would like to get WhatsApp notifications."
+                          label="I would like to get WhatsaApp notifications"
                           labelClassName={styles.cbLabel}
                         />
                       </div>
+
+                      <p className={styles.termsText}>
+                        By creating an account, you agree to AOAP&apos;s{" "}
+                        <Link
+                          href="/terms-and-conditions"
+                          className={styles.termsLink}
+                        >
+                          Terms & Conditions
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                          href="/privacy-policy"
+                          className={styles.termsLink}
+                        >
+                          Privacy Policy
+                        </Link>
+                        .
+                      </p>
 
                       <div className={styles.btnWrapper}>
                         <CTAButtonV2
@@ -2176,7 +2169,7 @@ export default function SignUpPopup({
                       </div>
 
                       <div className={styles.signUpTextWrapper}>
-                        <p className={`${styles.signUpText} !cursor-pointer`}>
+                        <p className={styles.signUpText}>
                           Already have an account?{" "}
                           <a
                             href="#"
@@ -2189,23 +2182,6 @@ export default function SignUpPopup({
                           >
                             Sign In
                           </a>
-                        </p>
-                        <p className={`${styles.termsText} !text-center`}>
-                          By creating an account, you agree to AOAP&apos;s{" "}
-                          <Link
-                            href="/terms-and-conditions"
-                            className={styles.termsLink}
-                          >
-                            Terms & Conditions
-                          </Link>{" "}
-                          and{" "}
-                          <Link
-                            href="/privacy-policy"
-                            className={styles.termsLink}
-                          >
-                            Privacy Policy
-                          </Link>
-                          .
                         </p>
                       </div>
                     </form>
@@ -2409,7 +2385,7 @@ export default function SignUpPopup({
                       required
                       placeholder="Enter Password"
                       autoComplete="off"
-                      maxLength={15}
+                      maxLength={128}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputWrapperClassName={checkoutStyles.phoneWrapper}
@@ -2561,7 +2537,7 @@ export default function SignUpPopup({
                 </button>
 
                 <p
-                  className={`${checkoutStyles.signUpText} ${styles.loginSignupText} !text-center !cursor-pointer`}
+                  className={`${checkoutStyles.signUpText} ${styles.loginSignupText} !text-center`}
                 >
                   Don&apos;t have an account?{" "}
                   <a

@@ -1,7 +1,6 @@
 "use client";
 
 import styles from "@/styles/scss/Toast.module.scss";
-import { useState } from "react";
 
 export type ToastVariant = "success" | "error" | "warning";
 
@@ -10,7 +9,6 @@ interface CustomToastProps {
   message: string;
   variant: ToastVariant;
   onClose: () => void;
-  durationMs?: number;
 }
 
 /**
@@ -50,12 +48,7 @@ export const CustomToast = ({
   message,
   variant,
   onClose,
-  durationMs,
 }: CustomToastProps) => {
-  const [isVisible, setIsVisible] = useState(true);
-
-  if (!isVisible) return null;
-
   return (
     <div className={`${styles.toastWrapper} ${styles[variant]}`}>
       <div className={styles.toastBorder} />
@@ -66,22 +59,12 @@ export const CustomToast = ({
         </div>
         <button
           className={styles.toastCloseButton}
-          onClick={() => {
-            setIsVisible(false);
-            onClose();
-          }}
+          onClick={onClose}
           aria-label="Close toast"
           type="button"
         >
           <CloseIcon />
         </button>
-        {durationMs ? (
-          <span
-            className={styles.toastProgressLine}
-            style={{ animationDuration: `${durationMs}ms` }}
-            aria-hidden="true"
-          />
-        ) : null}
       </div>
     </div>
   );

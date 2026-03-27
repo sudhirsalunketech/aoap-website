@@ -9,7 +9,6 @@
   border-radius: 0.25rem;
   overflow: hidden;
   font-family: $font-poppins;
-  pointer-events: auto;
 }
 
 // Left Border Accent
@@ -26,9 +25,7 @@
   align-items: flex-start;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  padding-bottom: 1.25rem;
   gap: 1rem;
-  position: relative;
 }
 
 // Text Content
@@ -56,28 +53,6 @@
   font-weight: $font-weight-regular;
   line-height: normal;
   margin: 0;
-}
-
-.toastProgressLine {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  border-radius: 0;
-  transform-origin: left center;
-  animation-name: toastProgressReverse;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
-@keyframes toastProgressReverse {
-  from {
-    transform: scaleX(1);
-  }
-  to {
-    transform: scaleX(0);
-  }
 }
 
 // Close Button
@@ -125,10 +100,6 @@
   .toastCloseButton svg path {
     stroke: $black;
   }
-
-  .toastProgressLine {
-    background: $toast-success-border;
-  }
 }
 
 // Error Toast
@@ -151,10 +122,6 @@
   .toastCloseButton svg path {
     stroke: $toast-error-text;
   }
-
-  .toastProgressLine {
-    background: $toast-error-border;
-  }
 }
 
 // Warning Toast
@@ -176,9 +143,5 @@
 
   .toastCloseButton svg path {
     stroke: $black;
-  }
-
-  .toastProgressLine {
-    background: $toast-warning-border;
   }
 }

@@ -22,42 +22,21 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       labelClassName,
       inputWrapperClassName,
       inputClassName,
-      style,
       ...props
     },
     ref
   ) => {
-    const hasWrapperClass = Boolean(inputWrapperClassName);
-
     return (
       <div className={formGroupClassName}>
         <label className={labelClassName}>
           {label}
           {required && <span className="text-red-600">*</span>}
         </label>
-        <div
-          className={inputWrapperClassName}
-          style={error ? { borderColor: "var(--error-red)" } : undefined}
-        >
-          <input
-            ref={ref}
-            className={inputClassName}
-            style={{
-              ...style,
-              ...(!hasWrapperClass && error
-                ? { borderColor: "var(--error-red)" }
-                : {}),
-            }}
-            {...props}
-          />
+        <div className={inputWrapperClassName}>
+          <input ref={ref} className={inputClassName} {...props} />
         </div>
         {error && (
-          <span
-            className="text-xs mt-1 block"
-            style={{ color: "var(--error-red)" }}
-          >
-            {error}
-          </span>
+          <span className="text-red-500 text-xs mt-1 block">{error}</span>
         )}
       </div>
     );

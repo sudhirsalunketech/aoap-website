@@ -1,7 +1,6 @@
 "use client";
 
 import React, { forwardRef, useState } from "react";
-import { Eye, EyeClosed } from "lucide-react";
 
 type PasswordInputProps = {
   label: string;
@@ -29,8 +28,6 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     ref
   ) => {
     const [visible, setVisible] = useState(false);
-    const [isHoveringToggle, setIsHoveringToggle] = useState(false);
-    const toggleColor = isHoveringToggle ? "#e48109" : "#888";
 
     return (
       <div className={formGroupClassName}>
@@ -38,13 +35,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           {label}
           {required && <span className="text-red-600">*</span>}
         </label>
-        <div
-          className={inputWrapperClassName}
-          style={{
-            position: "relative",
-            ...(error ? { borderColor: "var(--error-red)" } : {}),
-          }}
-        >
+        <div className={inputWrapperClassName} style={{ position: "relative" }}>
           <input
             ref={ref}
             type={visible ? "text" : "password"}
@@ -58,8 +49,6 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           <button
             type="button"
             onClick={() => setVisible(!visible)}
-            onMouseEnter={() => setIsHoveringToggle(true)}
-            onMouseLeave={() => setIsHoveringToggle(false)}
             tabIndex={-1}
             aria-label={visible ? "Hide password" : "Show password"}
             style={{
@@ -74,23 +63,18 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: toggleColor,
             }}
           >
-            {!visible ? (
-              <EyeClosed size={18} color={toggleColor} strokeWidth={2} />
-            ) : (
-              <Eye size={18} color={toggleColor} strokeWidth={2} />
-            )}
+            <span
+              className="material-symbols-outlined"
+              style={{ fontSize: "20px", color: "#888" }}
+            >
+              {visible ? "visibility" : "visibility_off"}
+            </span>
           </button>
         </div>
         {error && (
-          <span
-            className="text-xs mt-1 block"
-            style={{ color: "var(--error-red)" }}
-          >
-            {error}
-          </span>
+          <span className="text-red-500 text-xs mt-1 block">{error}</span>
         )}
       </div>
     );

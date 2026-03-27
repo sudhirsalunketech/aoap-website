@@ -7,28 +7,28 @@ minBirthDate.setFullYear(today.getFullYear() - 13);
 
 export const RegisterFormSchema = z
   .object({
-    firstName: z.string().min(1, "First Name is required"),
-    lastName: z.string().min(1, "Last Name is required"),
+    firstName: z.string().min(1, "First name is required"),
+    lastName: z.string().min(1, "Last name is required"),
 
     gender: z
       .string()
       .min(1, "Gender is required")
       .refine((val) => ["MALE", "FEMALE", "OTHER"].includes(val), {
-        message: "Please select a valid Gender",
+        message: "Please select a valid gender",
       }),
 
     dob: z.coerce
       .date()
-      .refine((d) => !isNaN(d.getTime()), "Date of Birth is required")
+      .refine((d) => !isNaN(d.getTime()), "Date of birth is required")
       .refine((d) => d <= today, "Date cannot be in the future")
       .refine((d) => d <= minBirthDate, "You must be at least 13 years old"),
 
     mobile: z
       .string()
       .min(1, "Mobile is required")
-      .regex(/^\+?[0-9\s\-()]{7,}$/, "Invalid Phone Number"),
+      .regex(/^\+?[0-9\s\-()]{7,}$/, "Invalid phone number"),
 
-    email: z.string().email("Invalid Email Address"),
+    email: z.string().email("Invalid email address"),
     password: z.string().min(6, "Password must be at least 6 characters"),
     confirmPassword: z
       .string()
@@ -42,6 +42,6 @@ export const RegisterFormSchema = z
   });
 
 export const LoginFormSchema = z.object({
-  email: z.string().email("Invalid Email Address"),
+  email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });

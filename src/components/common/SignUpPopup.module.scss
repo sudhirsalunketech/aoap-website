@@ -112,7 +112,6 @@
   padding: 2rem 2.7rem;
   padding-top: 1.5em;
   background-color: $white;
-  border-radius: 0;
   position: relative;
   overflow-y: auto;
   scrollbar-width: none;
@@ -159,54 +158,6 @@
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
-  margin-bottom: 5px;
-}
-
-// Desktop compact mode for login popup so content fits without internal scroll.
-@media (min-width: 768px) {
-  .container {
-    height: min(500px, 84vh);
-    min-height: 440px;
-  }
-
-  .formContent {
-    padding: 1.1rem 2rem 0.95rem;
-  }
-
-  .title {
-    margin-bottom: 0.7rem;
-    font-size: 21px;
-    line-height: 1.15;
-  }
-
-  .loginFieldWidth {
-    max-width: 380px;
-  }
-
-  .separatorContainer {
-    margin: 0.65rem 0 0.7rem;
-  }
-
-  .loginSwitchModeButton {
-    margin-top: 0.8rem !important;
-    margin-bottom: 0.65rem !important;
-    min-height: 42px;
-  }
-
-  .fullWidthCta {
-    min-height: 42px !important;
-  }
-
-  .loginSocialButtons {
-    :global(button) {
-      width: 40px;
-      height: 40px;
-    }
-  }
-
-  .loginSignupText {
-    font-size: 12px;
-  }
 }
 
 .closeButton {
@@ -392,7 +343,6 @@
   min-height: 470px;
   align-items: stretch;
   position: relative;
-  border-radius: 16px;
   // Register/OTP shell
   &::before,
   &::after {
@@ -447,7 +397,6 @@
   width: 100%;
   position: relative;
   overflow: hidden;
-  border-radius: 16px 0 0 16px;
   background-color: #d3d3d3;
   background-image: url("/images/signup-form-poster.png");
   background-position: center;
@@ -467,26 +416,8 @@
   background-color: $white;
   position: relative;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: $scrollbar-thumb transparent;
+  scrollbar-width: none;
   overflow-x: hidden;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: $scrollbar-thumb;
-    border-radius: 999px;
-  }
-
-  &::-webkit-scrollbar-thumb:hover {
-    background: $scrollbar-thumb-hover;
-  }
 
   @media (max-width: 767px) {
     width: 100%;
@@ -537,8 +468,7 @@
     font-weight: 600;
     text-align: center;
     line-height: 2.4em;
-    padding-bottom: 1.05rem;
-    font-family: $font-syne;
+    padding-bottom: 2.2em;
     @media (max-width: 767px) {
       position: absolute;
       top: 36px;
@@ -584,12 +514,6 @@
       color: $brand-orange-200;
       font-weight: 500;
       font-family: $font-poppins;
-
-      &:hover {
-        color: $brand-orange-200;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-      }
     }
   }
 
@@ -625,11 +549,8 @@
 
       & .signUpLink {
         color: $brand-orange-200;
-        text-decoration: none;
-        &:hover {
-          text-decoration: underline;
-          text-underline-offset: 0.2em;
-        }
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
     }
   }
@@ -861,13 +782,13 @@
   }
 
   & .formGroup {
-    padding-bottom: 10px;
+    padding-bottom: 1.6em;
   }
 
   & .dobFieldWrapper {
     position: relative;
     padding-bottom: 0.5em;
-    margin-bottom: 5px;
+    margin-bottom: 1.6em;
   }
 
   & .dobCalendarPopover {
@@ -927,7 +848,7 @@
     border: 1px solid transparent;
     border-radius: 8px;
     background: transparent;
-    color: $text-color;
+    color: $text-primary;
     font-family: $font-syne;
     font-weight: 600;
     font-style: normal;
@@ -1012,7 +933,7 @@
     font-size: 16px;
     line-height: 100%;
     letter-spacing: 0;
-    color: $text-color;
+    color: $text-primary;
     padding: 8px 12px;
     cursor: pointer;
     transition: background-color 0.15s ease;
@@ -1105,9 +1026,8 @@
   }
 
   & .dobNavButton {
-    width: 30px;
-    height: 30px;
-    border-radius: 999px;
+    width: 24px;
+    height: 24px;
     border: none;
     background: transparent;
     color: #000;
@@ -1117,29 +1037,15 @@
     align-items: center;
     justify-content: center;
     pointer-events: auto;
-    transition:
-      background-color 0.18s ease,
-      color 0.18s ease,
-      transform 0.12s ease;
 
     svg {
-      width: 18px;
-      height: 18px;
+      width: 14px;
+      height: 14px;
       stroke: #000;
       stroke-width: 1.7;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-    }
-
-    &:hover:not(:disabled) {
-      background: $light-orange-100;
-      color: $brand-orange-200;
-      transform: scale(1.03);
-
-      svg {
-        stroke: $brand-orange-200;
-      }
     }
 
     &:disabled {
@@ -1238,7 +1144,7 @@
       margin-top: 20px;
       text-align: left;
       font-size: 11px;
-      line-height: 1.3;
+      line-height: 1;
       @media (max-width: 767px) {
         max-width: 312px;
         margin: 10px auto 0;
@@ -1284,7 +1190,6 @@
   width: 100%;
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: 5px !important;
 }
 
 /* =======================================
