@@ -158,6 +158,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           className={`relative box-border w-full h-[53px] rounded-[10px] border border-[#D2D8E4] bg-white ${
             inputWrapperClassName ?? ""
           }`}
+          style={error ? { borderColor: "var(--error-red)" } : undefined}
           ref={inputWrapperRef}
         >
           <span
@@ -284,7 +285,10 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           <input ref={ref} type="text" className={inputClassName} {...props} />
         </div>
         {error && (
-          <span className={errorClassName ?? "text-red-500 text-xs mt-1 block"}>
+          <span
+            className={errorClassName ?? "text-xs mt-1 block"}
+            style={!errorClassName ? { color: "var(--error-red)" } : undefined}
+          >
             {error}
           </span>
         )}

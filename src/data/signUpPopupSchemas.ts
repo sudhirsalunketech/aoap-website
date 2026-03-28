@@ -25,35 +25,35 @@ const nameFieldSchema = (label: "First" | "Last") =>
   z
     .string()
     .trim()
-    .min(1, `${label} name is required`)
-    .max(50, `${label} name must be at most 50 characters`)
-    .regex(NAME_REGEX, `${label} name can only contain letters and spaces`);
+    .min(1, `${label} Name is required`)
+    .max(50, `${label} Name must be at most 50 characters`)
+    .regex(NAME_REGEX, `${label} Name can only contain letters and spaces`);
 
 const emailFieldSchema = z
   .string()
   .trim()
-  .min(1, "Email address is required")
-  .max(254, "Email address must be at most 254 characters")
-  .email("Please enter a valid email address")
+  .min(1, "Email Address is required")
+  .max(254, "Email Address must be at most 254 characters")
+  .email("Please enter a valid Email Address")
   .transform(normalizeEmail);
 
 const phoneFieldSchema = z
   .string()
   .trim()
-  .min(1, "Phone number is required")
-  .regex(PHONE_DIGITS_REGEX, "Phone number must contain only digits")
-  .min(10, "Phone number must be 10 digits")
-  .max(10, "Phone number must be 10 digits");
+  .min(1, "Phone Number is required")
+  .regex(PHONE_DIGITS_REGEX, "Phone Number must contain only digits")
+  .min(10, "Phone Number must be 10 digits")
+  .max(10, "Phone Number must be 10 digits");
 
 const dobFieldSchema = z
   .string()
   .trim()
   .optional()
   .refine((value) => !value || isValid(parseISO(value)), {
-    message: "Please select a valid date of birth",
+    message: "Please select a valid Date of Birth",
   })
   .refine((value) => !value || parseISO(value) <= startOfToday(), {
-    message: "Date of birth cannot be in the future",
+    message: "Date of Birth cannot be in the future",
   })
   .refine(
     (value) => !value || parseISO(value) <= subYears(startOfToday(), 18),
@@ -65,7 +65,7 @@ const dobFieldSchema = z
 const passwordFieldSchema = z
   .string()
   .min(8, "Password must be at least 8 characters")
-  .max(128, "Password must be at most 128 characters")
+  .max(15, "Password must be at most 15 characters")
   .regex(PASSWORD_UPPERCASE_REGEX, "Must contain at least one uppercase letter")
   .regex(PASSWORD_LOWERCASE_REGEX, "Must contain at least one lowercase letter")
   .regex(PASSWORD_NUMBER_REGEX, "Must contain at least one number")
@@ -87,8 +87,8 @@ export const signUpSchema = z
     password: passwordFieldSchema,
     confirmPassword: z
       .string()
-      .min(1, "Please confirm your password")
-      .max(128, "Confirm password must be at most 128 characters"),
+      .min(1, "Please confirm your Password")
+      .max(15, "Confirm Password must be at most 15 characters"),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
@@ -100,7 +100,7 @@ export const loginSchema = z.object({
   loginPassword: z
     .string()
     .min(1, "Password is required")
-    .max(128, "Password must be at most 128 characters")
+    .max(15, "Password must be at most 15 characters")
     .refine((value) => value.trim().length > 0, {
       message: "Password is required",
     }),

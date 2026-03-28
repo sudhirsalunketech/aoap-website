@@ -32,30 +32,45 @@ const accommodations: AccommodationType[] = [
     guests: "Up to 6 guests",
     description:
       "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",
-    image: "/images/webp-images/family-cabin-webp/family-cabin-1.jpeg",
+    image: "/images/stays/luxury-family-cabins-1.webp",
     images: [
       {
-        src: "/images/webp-images/family-cabin-webp/family-cabin-1.jpeg",
+        src: "/images/stays/luxury-family-cabins-1.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/webp-images/family-cabin-webp/family-cabin-2.jpeg",
+        src: "/images/stays/luxury-family-cabins-2.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/webp-images/family-cabin-webp/family-cabin-3.jpeg",
+        src: "/images/stays/luxury-family-cabins-3.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/webp-images/family-cabin-webp/family-cabin-4.jpeg",
+        src: "/images/stays/luxury-family-cabins-4.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/webp-images/family-cabin-webp/family-cabin-bathroom.webp",
+        src: "/images/stays/luxury-family-cabins-5.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-cabins-6.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-cabins-7.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/family-cabin-1.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
@@ -209,7 +224,7 @@ const accommodations: AccommodationType[] = [
         alt: "Duplex One Bedroom living area",
       },
       {
-        src: "/images/stays/details-image-1.webp",
+        src: "/images/stays/standard-one-bedrooms.webp",
         type: "image",
         alt: "Duplex One Bedroom exterior view",
       },
