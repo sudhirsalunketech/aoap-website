@@ -1906,7 +1906,10 @@ export default function SignUpPopup({
                     {otpSuccess && (
                       <p
                         className="text-sm text-center mt-3"
-                        style={{ color: "#16a34a", fontFamily: "Poppins" }}
+                        style={{
+                          color: "var(--success-green)",
+                          fontFamily: "Poppins",
+                        }}
                       >
                         OTP verified successfully! Redirecting...
                       </p>
@@ -2051,7 +2054,9 @@ export default function SignUpPopup({
                           <span
                             className={checkoutStyles.phoneInput}
                             style={{
-                              color: selectedDob ? "#3A3A3A" : "#9AA3B2",
+                              color: selectedDob
+                                ? "var(--text-dark)"
+                                : "var(--placeholder-gray)",
                               textAlign: "left",
                             }}
                           >
