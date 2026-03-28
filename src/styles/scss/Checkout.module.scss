@@ -565,12 +565,18 @@
   display: grid;
   gap: 20px;
 
+  /* minmax(0, 1fr) + min-width on children avoids one column (e.g. phone + nowrap
+     country code) forcing min-content width and squeezing middle columns on desktop. */
   &.cols3 {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   &.cols2 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > * {
+    min-width: 0;
   }
 }
 
@@ -578,6 +584,7 @@
   display: flex;
   flex-direction: column;
   width: 100%; // Adjusted to be responsive
+  min-width: 0;
   height: auto; // Let content define height
   // margin-top: 15px;
   opacity: 1;
@@ -606,6 +613,8 @@
 .formInput,
 .formSelect {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 14px 23px;
   height: 44px;
   border-radius: 10px;
@@ -663,6 +672,7 @@
 .customSelectWrapper {
   position: relative;
   width: 100%;
+  min-width: 0;
 }
 
 .customSelectTrigger {
@@ -746,6 +756,7 @@
   display: flex;
   align-items: center;
   width: 100%;
+  min-width: 0;
   height: 44px;
   background: #fff;
   border: 1px solid #d2d8e4;
@@ -780,7 +791,7 @@
 
 .phoneCustomSelectWrapper {
   position: relative;
-  min-width: 72px;
+  min-width: 60px;
   flex-shrink: 0;
 }
 
@@ -819,6 +830,7 @@
 
 .phoneInput {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
@@ -831,23 +843,321 @@
 
   &::placeholder {
     color: #848484;
-    @media (max-width: 769px) {
-      font-size: 16px;
-    }
   }
-  border: none;
-  outline: none;
-  font-size: 16px;
 }
 
 .phoneInput::placeholder {
   color: #a0a0a0;
 }
 
+/* Compact form text only for desktop widths up to 1300px */
+@media (min-width: 769px) and (max-width: 1300px) {
+  .formInput,
+  .formSelect {
+    font-size: 12px;
+    line-height: 20px;
+
+    &::placeholder {
+      font-size: 12px;
+      line-height: 20px;
+    }
+  }
+
+  .customSelectTrigger {
+    font-size: 12px;
+  }
+
+  .countrySelect {
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .phoneCodeMeasure {
+    font-size: 12px;
+  }
+
+  .phoneCustomSelectTrigger {
+    font-size: 12px;
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .phoneInput {
+    font-size: 12px;
+    line-height: 20px;
+    padding-left: 6px;
+  }
+
+  .phoneCustomSelectWrapper {
+    flex: 0 0 auto;
+    min-width: 60px;
+    max-width: 72px;
+  }
+
+  .phoneWrapper {
+    padding: 0 10px;
+  }
+
+  .divider {
+    margin: 0;
+  }
+}
+
 .phoneIcon {
   font-size: 18px;
   color: #555;
   margin-left: 8px;
+}
+
+.dobFieldWrapper {
+  position: relative;
+  overflow: visible;
+  padding-bottom: 0.5em;
+  margin-bottom: 1.6em;
+}
+
+.dobCalendarPopover {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 120;
+  width: max-content;
+  min-width: 320px;
+  max-width: none;
+  background: $white;
+  border: 1px solid $white;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.16);
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .dobCalendarPopover {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px;
+  }
+}
+
+.dobCalendarIcon {
+  font-size: 18px;
+  color: #888;
+}
+
+.dobMonthCaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.dobMonthLabel {
+  font-family: $font-syne;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f1f1f;
+  line-height: 1;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dobDropdownGroup {
+  position: relative;
+}
+
+.dobDropdownTrigger {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: $text-primary;
+  font-family: $font-syne;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 20px 8px 8px;
+  position: relative;
+  cursor: pointer;
+}
+
+.dobDropdownTriggerActive {
+  border-color: $brand-orange;
+  background: $white;
+}
+
+.dobDropdownCaret {
+  position: absolute;
+  right: 12px;
+  bottom: 2px;
+  width: 8px;
+  height: 8px;
+  background: $brand-orange;
+  clip-path: polygon(0% 100%, 100% 0%, 100% 100%);
+  border-radius: 0 3px 3px 3px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.dobDropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: 180px;
+  overflow-y: auto;
+  background: $white;
+  border: 1px solid $border-light-blue;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+  scrollbar-width: thin;
+  scrollbar-color: $scrollbar-thumb transparent;
+}
+
+.dobDropdownMenu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dobDropdownMenu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dobDropdownMenu::-webkit-scrollbar-thumb {
+  background: $scrollbar-thumb;
+  border-radius: 999px;
+}
+
+.dobDropdownMenu::-webkit-scrollbar-thumb:hover {
+  background: $scrollbar-thumb-hover;
+}
+
+.dobMonthMenu {
+  min-width: 132px;
+}
+
+.dobYearMenu {
+  min-width: 102px;
+}
+
+.dobDropdownOption {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: $font-poppins;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+  color: $text-primary;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dobDropdownOption:hover {
+  background: $light-orange-100;
+}
+
+.dobDropdownOptionActive {
+  color: $brand-orange-200;
+  background: $light-orange-100;
+  font-weight: 500;
+}
+
+.dobDropdownOptionDisabled {
+  color: $placeholder-gray;
+  cursor: not-allowed;
+}
+
+.dobDropdownOptionDisabled:hover {
+  background: transparent;
+}
+
+.dobMonthNav {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.dobNavButton {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: #000;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.dobNavButton svg {
+  width: 14px;
+  height: 14px;
+  stroke: #000;
+  stroke-width: 1.7;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dobNavButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.dobDayPicker:global(.rdp-root) {
+  --rdp-day-width: 32px;
+  --rdp-day-height: 32px;
+  --rdp-months-gap: 0;
+  --rdp-accent-color: #f9e7cf;
+  --rdp-accent-background-color: #f9e7cf;
+}
+
+.dobDayPicker:global(.rdp-root) :global(.rdp-months) {
+  display: block !important;
+}
+
+.dobDayPicker:global(.rdp-root) :global(.rdp-weekday) {
+  font-family: $font-poppins;
+  font-weight: 500;
+  font-size: 12.68px;
+  line-height: 14.42px;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+  color: $dark-gray-1;
+  width: 32px;
+  padding: 0.35rem 0;
+}
+
+.dobDayPicker:global(.rdp-root) :global(.rdp-day_button) {
+  font-family: $font-poppins;
+  font-weight: 600;
+  font-size: 15.21px;
+  line-height: 100%;
+  text-align: center;
+  color: $brand-black;
+}
+
+.dobDayPicker:global(.rdp-root) :global(.rdp-selected .rdp-day_button) {
+  background-color: #f9e7cf !important;
+  color: #1f1f1f !important;
+  border-color: #f9e7cf !important;
 }
 
 .saveButton {
@@ -1698,6 +2008,12 @@
 .termsLink {
   color: #e97737;
   text-decoration: none;
+
+  &:hover {
+    color: $brand-orange-200;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 .loginDivider {
@@ -1787,8 +2103,11 @@
 
 .signUpLink {
   color: $brand-orange;
-  text-decoration: underline;
-  font-weight: $font-weight-medium;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+    font-weight: $font-weight-medium;
+  }
 }
 
 .signUpLinkButton {
