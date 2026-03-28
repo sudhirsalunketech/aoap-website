@@ -56,10 +56,6 @@ export default function TaxStrategy() {
   const pathname = usePathname();
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
 
-  // CSS variable typing for local font-size bump
-  type SectionStyle = React.CSSProperties & { ["--ts-bump"]: string };
-  const sectionStyle: SectionStyle = { ["--ts-bump"]: "5px" };
-
   const handleBookCallClick = () => {
     const segments = pathname.split("/").filter(Boolean);
     const locale = segments[0];
@@ -68,17 +64,7 @@ export default function TaxStrategy() {
   };
 
   return (
-    <section
-      className="mx-auto w-full max-w-sm bg-background px-4 py-6 md:max-w-7xl md:px-8 md:py-12"
-      // Local CSS custom property to control the bump amount without global edits
-      style={sectionStyle}
-    >
-      <style jsx>{`
-        /* Scope the font bump to only this component */
-        section {
-          font-size: calc(1em + var(--ts-bump));
-        }
-      `}</style>
+    <section className="mx-auto w-full max-w-sm bg-background px-4 py-6 md:max-w-7xl md:px-8 md:py-12">
       <div className="space-y-5 md:space-y-8">
         <h2
           className={`${textStyles.title} w-full text-center text-h2 leading-h2`}
