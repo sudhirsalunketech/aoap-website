@@ -156,6 +156,7 @@ a {
   --request-card-border: #{$request-card-border};
   --required-field-asterisk: #{$required-field-asterisk};
   --error-red: #{$error-red};
+  --success-green: #{$success-green};
   --dark-gray-1: #{$dark-gray-1};
   --light-gray-70: #{$light-gray-70};
   --medium-gray: #{$medium-gray};
@@ -190,6 +191,14 @@ a {
   --gradient-mint-hover: #{$gradient-mint-hover};
   --accent-light: #{$accent-light};
   --offers-accent: #{$offers-accent};
+  --brand-orange-hover: #{$brand-orange-hover};
+  --border-periwinkle: #{$border-periwinkle};
+  --nav-icon-muted: #{$nav-icon-muted};
+  --form-field-hint-amber: #{$form-field-hint-amber};
+  --divider-gray: #{$divider-gray};
+  --scrollbar-thumb: #{$scrollbar-thumb};
+  --scrollbar-thumb-hover: #{$scrollbar-thumb-hover};
+  --shadow-elevated-md: 0 8px 24px #{rgba($black, 0.1)};
 
   --rating-1: #df3232;
   --rating-unselected: #e6e6e6;
