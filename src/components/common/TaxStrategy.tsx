@@ -3,7 +3,6 @@
 import Image from "next/image";
 import React, { useState } from "react";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   textStyles,
@@ -12,7 +11,7 @@ import {
   valuePanelContent,
   valuePoints,
   type StrategyCard,
-} from "./TaxStrategy.constants";
+} from "../../constants/TaxStrategy.constants";
 
 function StrategyItemCard({
   card,
@@ -52,8 +51,8 @@ function StrategyItemCard({
 }
 
 export default function TaxStrategy() {
-  const router = useRouter();
   const pathname = usePathname();
+  const router = useRouter();
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
 
   const handleBookCallClick = () => {
@@ -147,7 +146,7 @@ export default function TaxStrategy() {
       </div>
 
       <div className="mt-8 flex flex-col items-center md:mt-10">
-        {/* <CTAButtonV2
+        <CTAButtonV2
           text="See What Checks The Boxes-Book Your Call"
           variant="orange"
           iconSrc="/icons/arrow_forward.svg"
@@ -155,18 +154,7 @@ export default function TaxStrategy() {
           textClassName="text-center text-xs md:text-sm md:font-semibold"
           onClick={handleBookCallClick}
           showAnimation
-        /> */}
-        <Link href="/contact-us">
-          <CTAButtonV2
-            text="See What Checks The Boxes-Book Your Call"
-            variant="orange"
-            iconSrc="/icons/arrow_forward.svg"
-            className="w-full md:w-auto md:min-w-80 md:py-2 md:px-4 md:min-h-9"
-            textClassName="text-center text-xs md:text-sm md:font-semibold"
-            onClick={handleBookCallClick}
-            showAnimation
-          />
-        </Link>
+        />
         <p className="mt-4 text-center text-sm font-medium text-muted-foreground">
           Accredited investors only · $250K minimum
         </p>
