@@ -7,11 +7,9 @@ export type CreateBookingTestimonialDto = {
   rating: number;
   reviewTitle: string;
   reviewText: string;
-  imageUrls?: string[];
+  imageUrls?: string[] | string;
   isActive?: boolean;
 };
-
-export type UpdateBookingTestimonialDto = Partial<CreateBookingTestimonialDto>;
 
 // API Response Types
 export type BookingTestimonial = {
@@ -42,13 +40,15 @@ export type TestimonialResponse = {
   data: BookingTestimonial;
 };
 
+const testimonialPathId = (id: string) => encodeURIComponent(String(id).trim());
+
 /**
  * Create a new testimonial
  * @param payload - The testimonial data
  * @returns Promise resolving to the created testimonial
  */
 export const createTestimonial = async (
-  payload: CreateBookingTestimonialDto
+  payload: CreateBookingTestimonialDto | FormData
 ): Promise<TestimonialResponse> => {
   const response = await api.post<TestimonialResponse>(
     "/booking/testimonial",
@@ -87,24 +87,7 @@ export const getTestimonialById = async (
   id: string
 ): Promise<TestimonialResponse> => {
   const response = await api.get<TestimonialResponse>(
-    `/booking/testimonial/${id}`
-  );
-  return response as unknown as TestimonialResponse;
-};
-
-/**
- * Update a testimonial
- * @param id - The testimonial ID
- * @param payload - The data to update
- * @returns Promise resolving to the updated testimonial
- */
-export const updateTestimonial = async (
-  id: string,
-  payload: UpdateBookingTestimonialDto
-): Promise<TestimonialResponse> => {
-  const response = await api.patch<TestimonialResponse>(
-    `/booking/testimonial/${id}`,
-    payload
+    `/booking/testimonial/${testimonialPathId(id)}`
   );
   return response as unknown as TestimonialResponse;
 };
@@ -118,7 +101,7 @@ export const deleteTestimonial = async (
   id: string
 ): Promise<TestimonialResponse> => {
   const response = await api.delete<TestimonialResponse>(
-    `/booking/testimonial/${id}`
+    `/booking/testimonial/${testimonialPathId(id)}`
   );
   return response as unknown as TestimonialResponse;
 };
