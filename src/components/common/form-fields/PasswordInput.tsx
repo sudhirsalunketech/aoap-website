@@ -30,7 +30,9 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
   ) => {
     const [visible, setVisible] = useState(false);
     const [isHoveringToggle, setIsHoveringToggle] = useState(false);
-    const toggleColor = isHoveringToggle ? "#e48109" : "#888";
+    const toggleColor = isHoveringToggle
+      ? "var(--brand-orange-200)"
+      : "var(--medium-gray)";
 
     return (
       <div className={formGroupClassName}>
