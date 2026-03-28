@@ -1,7 +1,7 @@
 "use client";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
-import IntroCarousel from "@/components/Invest-with-us-components/IntroCarousel";
+import IntroCarousel from "@/components/invest-with-us/IntroCarousel";
 import {
   INTRO_CALL_MEDIA,
   INTRO_CALL_STAR_COUNT,
