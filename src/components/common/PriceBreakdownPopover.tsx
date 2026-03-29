@@ -15,6 +15,15 @@ type PriceBreakdownPopoverProps = {
   children: React.ReactNode;
 };
 
+/** Show API numeric values without rounding or padding (no toFixed). */
+function formatApiAmount(value: unknown): string {
+  if (value === null || value === undefined) return "0";
+  if (typeof value === "string") return value;
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  const n = Number(value);
+  return Number.isFinite(n) ? String(n) : "0";
+}
+
 export default function PriceBreakdownPopover({
   productName,
   item,
@@ -22,28 +31,19 @@ export default function PriceBreakdownPopover({
   children,
 }: PriceBreakdownPopoverProps) {
   const [open, setOpen] = useState(false);
-  // Extract data from item
-  const stayNights = (item.stayNights as number) || nights;
-  const guestsCount = (item.guestsCount as number) || 0;
-  const totalMinPrice = (item.totalMinPrice as number) || 0;
   const rateSnapshot = (item.rateSnapshot as Record<string, unknown>) || {};
 
-  // Calculate breakdown (these values would ideally come from API)
-  // For now, we'll calculate approximate values
-  const basePricePerNight = rateSnapshot.totalMinPrice
-    ? ((rateSnapshot.totalMinPrice as number) / stayNights) * 0.1 // Approximate 10% of total
-    : totalMinPrice / stayNights / 1.1; // Rough estimate
-  const basePrice = basePricePerNight * stayNights;
-  const campgroundFees = 3.5; // This should come from API
-  const taxes = totalMinPrice * 0.0615; // Approximate 6.15% tax
-  const allInclusivePerNight = rateSnapshot.totalMinPrice
-    ? ((rateSnapshot.totalMinPrice as number) / stayNights) * 0.9 // Approximate 90% of total
-    : (totalMinPrice / stayNights) * 0.9;
-  const allInclusiveTotal = allInclusivePerNight * stayNights * guestsCount;
-  const discountPercent = 10; // This should come from API
-  const discountAmount = allInclusiveTotal * (discountPercent / 100);
-  const finalTotal =
-    basePrice + campgroundFees + taxes + allInclusiveTotal - discountAmount;
+  const stayNightRaw = rateSnapshot.stayNight ?? item.stayNights ?? nights ?? 0;
+  const stayNight =
+    typeof stayNightRaw === "string"
+      ? parseInt(stayNightRaw, 10) || 0
+      : Number(stayNightRaw) || 0;
+
+  const totalMinPrice = rateSnapshot.totalMinPrice ?? item.totalMinPrice;
+  const taxAmount = rateSnapshot.taxAmount;
+  const totalWithTax = rateSnapshot.totalWithTax;
+
+  const nightLabel = stayNight === 1 ? "night" : "nights";
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -68,41 +68,16 @@ export default function PriceBreakdownPopover({
           <div className={styles.breakdownSection}>
             <div className={styles.breakdownRow}>
               <span className={styles.breakdownLabel}>
-                ${basePricePerNight.toFixed(2)} x {stayNights} nights
+                ${formatApiAmount(totalMinPrice)} x {stayNight} {nightLabel}
               </span>
               <span className={styles.breakdownValue}>
-                ${basePrice.toFixed(2)}
-              </span>
-            </div>
-            <div className={styles.breakdownRow}>
-              <span className={styles.breakdownLabel}>Campground Fees</span>
-              <span className={styles.breakdownValue}>
-                ${campgroundFees.toFixed(2)}
+                ${formatApiAmount(totalMinPrice)}
               </span>
             </div>
             <div className={styles.breakdownRow}>
               <span className={styles.breakdownLabel}>Taxes</span>
-              <span className={styles.breakdownValue}>${taxes.toFixed(2)}</span>
-            </div>
-          </div>
-
-          <div className={styles.allInclusiveSection}>
-            <h4 className={styles.allInclusiveTitle}>All Inclusive Package</h4>
-            <div className={styles.breakdownRow}>
-              <span className={styles.breakdownLabel}>
-                ${allInclusivePerNight.toFixed(2)} x {stayNights} nights x{" "}
-                {guestsCount}
-              </span>
               <span className={styles.breakdownValue}>
-                ${allInclusiveTotal.toFixed(2)}
-              </span>
-            </div>
-            <div className={styles.breakdownRow}>
-              <span className={styles.breakdownLabel}>
-                Discount {discountPercent}%
-              </span>
-              <span className={styles.discountValue}>
-                -${discountAmount.toFixed(2)}
+                ${formatApiAmount(taxAmount)}
               </span>
             </div>
           </div>
@@ -111,7 +86,7 @@ export default function PriceBreakdownPopover({
             <div className={styles.breakdownRow}>
               <span className={styles.productTitle}>Total</span>
               <span className={styles.productTitle}>
-                ${finalTotal.toFixed(2)}
+                ${formatApiAmount(totalWithTax)}
               </span>
             </div>
           </div>

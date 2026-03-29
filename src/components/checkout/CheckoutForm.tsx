@@ -16,7 +16,11 @@ import {
   type FormField,
 } from "../../../data/checkoutFormConfig";
 import { splitProfileMobile } from "@/lib/utils/profilePhone";
-import line from "../../../public/images/svg/line.svg";
+import {
+  formatDobAsMmDdYyyy,
+  mmDdYyyyToIso,
+  parseMmDdYyyyToDate,
+} from "@/lib/utils/dobFormat";
 
 // 1. Import RHF and Zod dependencies
 import { Link } from "@/i18n/navigation";
@@ -314,15 +318,14 @@ const checkoutSchema = z.object({
     .max(PHONE_MAX_LENGTH, "Phone number is too long."),
   dob: z
     .string()
-    .optional()
-    .or(z.literal(""))
+    .min(1, "Date of birth is required.")
     .refine(
-      (val) => !val || new Date(val).toString() !== "Invalid Date",
-      "Please enter a valid date of birth."
+      (val) => parseMmDdYyyyToDate(val) !== null,
+      "Please enter date as MM-DD-YYYY."
     )
     .refine((val) => {
-      if (!val || val === "") return true;
-      const dob = new Date(val);
+      const dob = parseMmDdYyyyToDate(val);
+      if (!dob) return false;
       const today = new Date();
       let age = today.getFullYear() - dob.getFullYear();
       if (
@@ -979,8 +982,6 @@ const CheckoutForm: React.FC = () => {
     .slice(0, phoneFieldIndex)
     .filter((field) => field.id !== "dob");
   const fieldsAfterPhone = personalDetails.slice(phoneFieldIndex + 2);
-  const isPersonalFieldReadOnly = (fieldId: string) =>
-    isAuthed && fieldId !== "dob";
 
   const getFieldValidationProps = (fieldId: FormField["id"]) => {
     if (fieldId === "firstName" || fieldId === "lastName") {
@@ -989,6 +990,14 @@ const CheckoutForm: React.FC = () => {
         maxLength: NAME_MAX_LENGTH,
         hintMessage: "Special characters are not allowed",
         casing: "titlecase" as const,
+      };
+    }
+
+    if (fieldId === "dob") {
+      return {
+        allowPattern: /[0-9-]/,
+        maxLength: 10,
+        hintMessage: "Use MM-DD-YYYY",
       };
     }
 
@@ -1060,7 +1069,7 @@ const CheckoutForm: React.FC = () => {
         stateProvince: "",
         postalCode: "",
         country: "United States",
-        dob: profile?.dob || "",
+        dob: formatDobAsMmDdYyyy(profile?.dob ?? ""),
       };
     })(),
   });
@@ -1077,7 +1086,7 @@ const CheckoutForm: React.FC = () => {
         lastName: profile.lastName || prev.lastName,
         email: profile.email || prev.email,
         ...(profile.mobile ? { phone: nationalNumber, countryCode: dial } : {}),
-        dob: profile.dob || prev.dob,
+        dob: profile.dob ? formatDobAsMmDdYyyy(profile.dob) : prev.dob,
       };
     });
   }, [profile, reset]);
@@ -1157,12 +1166,8 @@ const CheckoutForm: React.FC = () => {
       // Format phone number: combine countryCode + phone
       const fullPhone = `${data.countryCode}${data.phone}`;
 
-      // Format DOB if provided (convert to YYYY-MM-DD format)
-      let formattedDob = "";
-      if (data.dob) {
-        const dobDate = new Date(data.dob);
-        formattedDob = dobDate.toISOString().split("T")[0];
-      }
+      // API expects YYYY-MM-DD; form collects MM-DD-YYYY
+      const formattedDob = data.dob ? mmDdYyyyToIso(data.dob.trim()) : "";
 
       // Map form data to API payload structure
       const apiPayload: GuestDetails & { cart_guest_info_id?: number } = {
@@ -1281,26 +1286,20 @@ const CheckoutForm: React.FC = () => {
       {activeTab === "info" ? (
         <>
           <div className="flex items-center justify-between">
-            <div>
-              <p className={styles.formSectionHeader}> Your Information </p>
-              <Image
-                src={line}
-                alt="line-svg"
-                width={4}
-                height={2}
-                className={styles.line}
-              />
-            </div>
+            <p className={styles.formSectionHeader}> Your Information </p>
             {isAuthed && (
               <Link
-                href="/account"
-                className="text-sm font-medium underline hover:opacity-80"
-                style={{ color: "#c8622a" }}
+                href="/account/profile"
+                className={`flex items-center gap-1`}
               >
-                Edit your details
+                <span className={`material-symbols-outlined text-20`}>
+                  edit
+                </span>
+                Edit
               </Link>
             )}
           </div>
+          <hr className={styles.line} />
 
           {/* Only show toggle and login section if user is NOT logged in */}
           {!isAuthed && (
@@ -1574,7 +1573,7 @@ const CheckoutForm: React.FC = () => {
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isPersonalFieldReadOnly(field.id)}
+                    readOnly={isAuthed}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
@@ -1601,7 +1600,7 @@ const CheckoutForm: React.FC = () => {
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isPersonalFieldReadOnly(field.id)}
+                    readOnly={isAuthed}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
@@ -1683,14 +1682,7 @@ const CheckoutForm: React.FC = () => {
         <>
           <div>
             <p className={styles.formSectionHeader}> Payment Details </p>
-            <Image
-              src={line}
-              alt="line-svg"
-              width={4}
-              height={2}
-              className={styles.line}
-              style={{ marginBottom: "0" }}
-            />
+            <hr className={`${styles.line} mb-0`} />
           </div>
           <PaymentDetails totalPrice={totalPrice} />
         </>
