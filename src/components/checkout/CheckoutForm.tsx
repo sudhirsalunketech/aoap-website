@@ -8,6 +8,7 @@ import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import ToggleOption from "@/components/common/ToggleOption";
 import { COUNTRIES } from "@/lib/constants/countryCode";
+import { splitProfileMobile } from "@/lib/utils/profilePhone";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -16,7 +17,6 @@ import {
   personalDetails,
   type FormField,
 } from "../../../data/checkoutFormConfig";
-import { splitProfileMobile } from "@/lib/utils/profilePhone";
 import line from "../../../public/images/svg/line.svg";
 
 // 1. Import RHF and Zod dependencies
@@ -186,7 +186,7 @@ const PhoneField: React.FC<{
   const hintTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const countryCodeRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLSpanElement>(null);
-  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  const [isCodeOpen, setIsCodeOpen] = useState<boolean>(false);
   const usCountry =
     countryOptions.find((country) => country.short === "US") ||
     countryOptions[0];
@@ -230,15 +230,14 @@ const PhoneField: React.FC<{
     setSelectWidth(Math.max(60, measureRef.current.offsetWidth + 10));
   }, [selectedCountry]);
 
-  const readOnlyStyle = readOnly
-    ? { backgroundColor: "#f5f5f5", cursor: "default" as const }
-    : {};
   return (
     <div className={styles.formGroup}>
       <label className={styles.formLabel}>
         Phone Number<span className="text-red-600">*</span>
       </label>
-      <div className={styles.phoneWrapper} style={readOnlyStyle}>
+      <div
+        className={`${styles.phoneWrapper} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
+      >
         <span
           ref={measureRef}
           className={styles.phoneCodeMeasure}
@@ -254,12 +253,12 @@ const PhoneField: React.FC<{
             >
               <button
                 type="button"
-                className={`${styles.phoneCustomSelectTrigger} ${errors?.countryCode ? styles.customSelectError : ""}`}
+                className={`${styles.phoneCustomSelectTrigger} ${errors?.countryCode ? styles.customSelectError : ""} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
                 onClick={() => !readOnly && setIsCodeOpen((prev) => !prev)}
                 disabled={readOnly}
                 aria-expanded={isCodeOpen}
                 aria-haspopup="listbox"
-                style={{ width: selectWidth, ...readOnlyStyle }}
+                style={{ width: selectWidth }}
               >
                 <span className="text-sm md:text-xs 2xl:text-sm">{`${selectedCountry.code} (${selectedCountry.short})`}</span>
                 <span
@@ -316,7 +315,7 @@ const PhoneField: React.FC<{
           type="text"
           placeholder="Phone number"
           {...register("phone")}
-          className={styles.phoneInput}
+          className={`${styles.phoneInput} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
           inputMode="numeric"
           pattern="[0-9]*"
           maxLength={PHONE_MAX_LENGTH}
@@ -342,24 +341,15 @@ const PhoneField: React.FC<{
             target.value = cleaned;
           }}
           readOnly={readOnly}
-          style={readOnlyStyle}
         />
       </div>
       {errors?.phone && (
-        <p className="text-xs" style={{ color: "#dc2626", marginTop: "5px" }}>
-          {errors.phone.message}
-        </p>
+        <p className={styles.fieldErrorText}>{errors.phone.message}</p>
       )}
       {errors?.countryCode && (
-        <p className="text-xs" style={{ color: "#dc2626", marginTop: "5px" }}>
-          {errors.countryCode.message}
-        </p>
+        <p className={styles.fieldErrorText}>{errors.countryCode.message}</p>
       )}
-      {!errors?.phone && hint && (
-        <p className="text-xs" style={{ color: "#b45309", marginTop: "5px" }}>
-          {hint}
-        </p>
-      )}
+      {!errors?.phone && hint && <p className={styles.fieldHintText}>{hint}</p>}
     </div>
   );
 };
@@ -413,12 +403,13 @@ const PaymentDetails: React.FC<{
   const [paymentOption, setPaymentOption] = useState<
     "full" | "deposit" | "custom"
   >("full");
-  const [customAmount, setCustomAmount] = useState("");
-  const [useLoyaltyPoints, setUseLoyaltyPoints] = useState(true);
-  const [promoCode, setPromoCode] = useState("");
-  const [agreeToTerms, setAgreeToTerms] = useState(true);
-  const [emailUpdates, setEmailUpdates] = useState(true);
-  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [customAmount, setCustomAmount] = useState<string>("");
+  const [useLoyaltyPoints, setUseLoyaltyPoints] = useState<boolean>(true);
+  const [promoCode, setPromoCode] = useState<string>("");
+  const [agreeToTerms, setAgreeToTerms] = useState<boolean>(true);
+  const [emailUpdates, setEmailUpdates] = useState<boolean>(true);
+  const [isProcessingPayment, setIsProcessingPayment] =
+    useState<boolean>(false);
 
   const depositAmount = 5000;
   const loyaltyDiscount = 32;
@@ -680,7 +671,7 @@ const CheckoutForm: React.FC = () => {
   const profile = useAppSelector(selectProfile);
   const dispatch = useAppDispatch();
 
-  const [authMounted, setAuthMounted] = useState(false);
+  const [authMounted, setAuthMounted] = useState<boolean>(false);
   useEffect(() => setAuthMounted(true), []);
   const isAuthed = authMounted && rawIsAuthed;
 
@@ -840,8 +831,8 @@ const CheckoutForm: React.FC = () => {
     mode: "onBlur",
   });
 
-  const [isGuest, setIsGuest] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGuest, setIsGuest] = useState<boolean>(true);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const handleGoogleLogin = () => {
     const apiBase =
@@ -1037,8 +1028,7 @@ const CheckoutForm: React.FC = () => {
             {isAuthed && (
               <Link
                 href="/account"
-                className="text-sm font-medium underline hover:opacity-80"
-                style={{ color: "#c8622a" }}
+                className={`text-sm font-medium underline hover:opacity-80 ${styles.accountEditLink}`}
               >
                 Edit your details
               </Link>
