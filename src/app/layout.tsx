@@ -9,7 +9,7 @@ import "@/styles/scss/globals.scss";
 
 /** Alphabetical `icon_names` is required by the Google Fonts API. Re-sort when adding icons. */
 const MATERIAL_SYMBOLS_ICON_NAMES =
-  "add,arrow_forward,article_person,calendar_month,check_circle,chevron_forward,chevron_right,close,contact_support,edit,expand_more,group,groups_2,lightbulb_2,logout,person,phone_in_talk,radio_button_unchecked,receipt_long,schedule,upload,visibility,visibility_off";
+  "add,arrow_forward,article_person,calendar_month,check_circle,chevron_forward,chevron_left,chevron_right,close,contact_support,edit,expand_more,group,groups_2,lightbulb_2,logout,person,phone_in_talk,radio_button_unchecked,receipt_long,schedule,upload,visibility,visibility_off";
 
 const MATERIAL_SYMBOLS_STYLESHEET_HREF = `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap&icon_names=${MATERIAL_SYMBOLS_ICON_NAMES}`;
 
