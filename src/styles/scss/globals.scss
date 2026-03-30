@@ -1584,13 +1584,6 @@ a {
       filter: brightness(0) invert(1);
       transition: filter 0.3s ease;
     }
-
-    svg {
-      width: 100%;
-      height: 100%;
-      color: #fff;
-      flex-shrink: 0;
-    }
   }
 
   &:hover {
@@ -1609,10 +1602,6 @@ a {
 
       img {
         filter: brightness(0) invert(1);
-      }
-
-      svg {
-        color: #fff;
       }
     }
 

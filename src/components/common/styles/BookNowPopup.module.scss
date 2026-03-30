@@ -186,9 +186,22 @@
   font-size: 0.56rem;
   font-weight: 600;
   text-transform: uppercase;
-  white-space: nowrap;
   line-height: 1.2;
   z-index: 3;
+  text-align: center;
+  // Keep map labels uniform across devices (consistent width/height)
+  width: clamp(120px, 40vw, 180px);
+  white-space: normal;
+  overflow: hidden;
+  line-clamp: 2;
+  min-height: calc(2 * 1.2em);
+  margin-left: 0.55rem;
+}
+
+@media (max-width: 640px) {
+  .cabinAreaPinLabel {
+    width: 130px;
+  }
 }
 
 .cabinAreaPinLine {
@@ -326,12 +339,6 @@
       width: 28px !important;
       height: 28px !important;
       filter: brightness(0) invert(1) !important;
-    }
-
-    svg {
-      width: 28px !important;
-      height: 28px !important;
-      color: $white !important;
     }
   }
 }
