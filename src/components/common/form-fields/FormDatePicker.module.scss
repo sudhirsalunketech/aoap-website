@@ -1,0 +1,277 @@
+@use "@/styles/scss/variables" as *;
+
+.fieldWrapper {
+  position: relative;
+  overflow: visible;
+  padding-bottom: 0.5em;
+}
+
+.calendarPopover {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 120;
+  width: max-content;
+  min-width: 320px;
+  max-width: none;
+  background: $white;
+  border: 1px solid $white;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 6px 16px 0 rgba($black, 0.16);
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .calendarPopover {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px;
+  }
+}
+
+.calendarIcon {
+  font-size: 18px;
+  color: $medium-gray;
+}
+
+.monthCaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.monthLabel {
+  font-family: $font-syne;
+  font-size: 18px;
+  font-weight: 600;
+  color: $dark-ink;
+  line-height: 1;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dropdownGroup {
+  position: relative;
+}
+
+.dropdownTrigger {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: $text-primary;
+  font-family: $font-syne;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 20px 8px 8px;
+  position: relative;
+  cursor: pointer;
+}
+
+.dropdownTriggerActive {
+  border-color: $brand-orange;
+  background: $white;
+}
+
+.dropdownCaret {
+  position: absolute;
+  right: 12px;
+  bottom: 2px;
+  width: 8px;
+  height: 8px;
+  background: $brand-orange;
+  clip-path: polygon(0% 100%, 100% 0%, 100% 100%);
+  border-radius: 0 3px 3px 3px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: 180px;
+  overflow-y: auto;
+  background: $white;
+  border: 1px solid $border-light-blue;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba($black, 0.1);
+  z-index: 20;
+  scrollbar-width: thin;
+  scrollbar-color: $scrollbar-thumb transparent;
+}
+
+.dropdownMenu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdownMenu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dropdownMenu::-webkit-scrollbar-thumb {
+  background: $scrollbar-thumb;
+  border-radius: 999px;
+}
+
+.dropdownMenu::-webkit-scrollbar-thumb:hover {
+  background: $scrollbar-thumb-hover;
+}
+
+.monthMenu {
+  min-width: 132px;
+}
+
+.yearMenu {
+  min-width: 102px;
+}
+
+.dropdownOption {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: $font-poppins;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+  color: $text-primary;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dropdownOption:hover {
+  background: $light-orange-100;
+}
+
+.dropdownOptionActive {
+  color: $brand-orange-200;
+  background: $light-orange-100;
+  font-weight: 500;
+}
+
+.dropdownOptionDisabled {
+  color: $placeholder-gray;
+  cursor: not-allowed;
+}
+
+.dropdownOptionDisabled:hover {
+  background: transparent;
+}
+
+.monthNav {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.navButton {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: $black;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.12s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: $black;
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover:not(:disabled) {
+    background: $light-orange-100;
+    color: $brand-orange-200;
+    transform: scale(1.03);
+
+    svg {
+      stroke: $brand-orange-200;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.dayPicker:global(.rdp-root) {
+  --rdp-day-width: 32px;
+  --rdp-day-height: 32px;
+  --rdp-months-gap: 0;
+  --rdp-accent-color: #{$ui-highlight-peach};
+  --rdp-accent-background-color: #{$ui-highlight-peach};
+
+  :global(.rdp-months) {
+    display: block !important;
+  }
+
+  :global(.rdp-weekday) {
+    font-family: $font-poppins;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 12.68px;
+    line-height: 14.42px;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-transform: uppercase;
+    color: $dark-gray-1;
+    width: 32px;
+    padding: 0.35rem 0;
+  }
+
+  :global(.rdp-day_button) {
+    font-family: $font-poppins;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 15.21px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    color: $brand-black;
+  }
+
+  :global(.rdp-selected .rdp-day_button) {
+    background-color: $ui-highlight-peach !important;
+    color: $text-dark !important;
+    border-color: $ui-highlight-peach !important;
+  }
+
+  :global(.rdp-today:not(.rdp-selected) .rdp-day_button) {
+    border: 1px solid $ui-highlight-peach;
+    color: $brand-orange-200;
+  }
+
+  @media (max-width: 767px) {
+    --rdp-day-width: 36px;
+    --rdp-day-height: 36px;
+  }
+}

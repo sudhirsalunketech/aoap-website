@@ -3,6 +3,7 @@
 import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import Checkbox from "@/components/common/form-fields/Checkbox";
+import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import TextInput from "@/components/common/form-fields/TextInput";
@@ -35,6 +36,7 @@ import {
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/constants/countryCode";
+import { dobFormValueToApiIso } from "@/lib/dobFormFormat";
 import { showToast } from "@/lib/toast";
 import {
   fetchProfileThunk,
@@ -43,11 +45,9 @@ import {
 import { useAppDispatch } from "@/store/hooks";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { format, startOfToday, subYears } from "date-fns";
+import { startOfToday, subYears } from "date-fns";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { DayPicker, MonthCaptionProps, useDayPicker } from "react-day-picker";
-import "react-day-picker/style.css";
 import { useForm } from "react-hook-form";
 import BackButton from "./BackButton";
 import styles from "./SignUpPopup.module.scss";
@@ -79,208 +79,6 @@ const AUTH_TOAST_COPY = {
     message: "You've been signed out successfully.",
   },
 } as const;
-
-const DobMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
-  const { goToMonth, previousMonth, nextMonth } = useDayPicker();
-  const currentMonth = calendarMonth.date;
-  const today = startOfToday();
-  const todayYear = today.getFullYear();
-  const todayMonthIndex = today.getMonth();
-  const [isMonthOpen, setIsMonthOpen] = useState(false);
-  const [isYearOpen, setIsYearOpen] = useState(false);
-  const monthDropdownRef = useRef<HTMLDivElement | null>(null);
-  const yearDropdownRef = useRef<HTMLDivElement | null>(null);
-  const monthOptions = useMemo(
-    () =>
-      Array.from({ length: 12 }, (_, monthIndex) =>
-        format(new Date(2020, monthIndex, 1), "MMMM")
-      ),
-    []
-  );
-  const yearOptions = useMemo(
-    () =>
-      Array.from(
-        { length: todayYear - 1920 + 1 },
-        (_, index) => todayYear - index
-      ),
-    [todayYear]
-  );
-  const canGoNext =
-    currentMonth.getFullYear() < todayYear ||
-    (currentMonth.getFullYear() === todayYear &&
-      currentMonth.getMonth() < todayMonthIndex);
-
-  useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (
-        monthDropdownRef.current &&
-        !monthDropdownRef.current.contains(target)
-      ) {
-        setIsMonthOpen(false);
-      }
-      if (
-        yearDropdownRef.current &&
-        !yearDropdownRef.current.contains(target)
-      ) {
-        setIsYearOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, []);
-
-  const moveMonth = (offset: -1 | 1) => {
-    const target = new Date(
-      currentMonth.getFullYear(),
-      currentMonth.getMonth() + offset,
-      1
-    );
-    goToMonth(target);
-  };
-
-  const handleSelectMonth = (monthIndex: number) => {
-    const maxMonthForCurrentYear =
-      currentMonth.getFullYear() === todayYear ? todayMonthIndex : 11;
-    const safeMonth = Math.min(monthIndex, maxMonthForCurrentYear);
-    goToMonth(new Date(currentMonth.getFullYear(), safeMonth, 1));
-    setIsMonthOpen(false);
-  };
-
-  const handleSelectYear = (year: number) => {
-    const maxMonthForYear = year === todayYear ? todayMonthIndex : 11;
-    const safeMonth = Math.min(currentMonth.getMonth(), maxMonthForYear);
-    goToMonth(new Date(year, safeMonth, 1));
-    setIsYearOpen(false);
-  };
-
-  return (
-    <div className={styles.dobMonthCaption}>
-      <div className={styles.dobMonthLabel}>
-        <div className={styles.dobDropdownGroup} ref={monthDropdownRef}>
-          <button
-            type="button"
-            className={`${styles.dobDropdownTrigger} ${
-              isMonthOpen ? styles.dobDropdownTriggerActive : ""
-            }`}
-            aria-label="Open month dropdown"
-            aria-expanded={isMonthOpen}
-            onClick={() => {
-              setIsMonthOpen((prev) => !prev);
-              setIsYearOpen(false);
-            }}
-          >
-            {format(currentMonth, "MMMM")}
-            <span
-              className={styles.dobDropdownCaret}
-              aria-hidden="true"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setIsMonthOpen((prev) => !prev);
-                setIsYearOpen(false);
-              }}
-            />
-          </button>
-          {isMonthOpen && (
-            <div className={`${styles.dobDropdownMenu} ${styles.dobMonthMenu}`}>
-              {monthOptions.map((monthLabel, monthIndex) => {
-                const isFutureMonth =
-                  currentMonth.getFullYear() === todayYear &&
-                  monthIndex > todayMonthIndex;
-                const isSelected = monthIndex === currentMonth.getMonth();
-                return (
-                  <button
-                    key={monthLabel}
-                    type="button"
-                    className={`${styles.dobDropdownOption} ${
-                      isSelected ? styles.dobDropdownOptionActive : ""
-                    } ${isFutureMonth ? styles.dobDropdownOptionDisabled : ""}`}
-                    disabled={isFutureMonth}
-                    onClick={() => handleSelectMonth(monthIndex)}
-                  >
-                    {monthLabel}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-        <div className={styles.dobDropdownGroup} ref={yearDropdownRef}>
-          <button
-            type="button"
-            className={`${styles.dobDropdownTrigger} ${
-              isYearOpen ? styles.dobDropdownTriggerActive : ""
-            }`}
-            aria-label="Open year dropdown"
-            aria-expanded={isYearOpen}
-            onClick={() => {
-              setIsYearOpen((prev) => !prev);
-              setIsMonthOpen(false);
-            }}
-          >
-            {currentMonth.getFullYear()}
-            <span
-              className={styles.dobDropdownCaret}
-              aria-hidden="true"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setIsYearOpen((prev) => !prev);
-                setIsMonthOpen(false);
-              }}
-            />
-          </button>
-          {isYearOpen && (
-            <div className={`${styles.dobDropdownMenu} ${styles.dobYearMenu}`}>
-              {yearOptions.map((year) => (
-                <button
-                  key={year}
-                  type="button"
-                  className={`${styles.dobDropdownOption} ${
-                    year === currentMonth.getFullYear()
-                      ? styles.dobDropdownOptionActive
-                      : ""
-                  }`}
-                  onClick={() => handleSelectYear(year)}
-                >
-                  {year}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-      <div className={styles.dobMonthNav}>
-        {previousMonth && (
-          <button
-            type="button"
-            onClick={() => moveMonth(-1)}
-            className={styles.dobNavButton}
-            aria-label="Previous month"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 6L9 12L15 18" />
-            </svg>
-          </button>
-        )}
-        {nextMonth && canGoNext && (
-          <button
-            type="button"
-            onClick={() => moveMonth(1)}
-            className={styles.dobNavButton}
-            aria-label="Next month"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 6L15 12L9 18" />
-            </svg>
-          </button>
-        )}
-      </div>
-    </div>
-  );
-};
 
 export default function SignUpPopup({
   children,
@@ -317,7 +115,6 @@ export default function SignUpPopup({
   const [isPhoneViewport, setIsPhoneViewport] = useState(false);
   const [isLoginSheetExpanded, setIsLoginSheetExpanded] = useState(false);
   const [isOtpSheetExpanded, setIsOtpSheetExpanded] = useState(false);
-  const [isDobCalendarOpen, setIsDobCalendarOpen] = useState(false);
   const [phoneLoginSubmitting, setPhoneLoginSubmitting] = useState(false);
 
   // OTP Verification state
@@ -354,7 +151,6 @@ export default function SignUpPopup({
   const mobileOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const emailOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const otpSuccessTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const dobCalendarRef = useRef<HTMLDivElement | null>(null);
   const loginHandleTouchStartYRef = useRef<number | null>(null);
   const loginHandleTouchDeltaYRef = useRef(0);
   const loginFormTouchStartYRef = useRef<number | null>(null);
@@ -434,27 +230,10 @@ export default function SignUpPopup({
     );
     setPhoneNumber("");
     setCountryCode("+1");
-    setIsDobCalendarOpen(false);
     setLoginPhoneError("");
     setLiveFieldErrors({});
     setLoginMode("email");
   };
-
-  useEffect(() => {
-    if (!isDobCalendarOpen) return;
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dobCalendarRef.current &&
-        !dobCalendarRef.current.contains(event.target as Node)
-      ) {
-        setIsDobCalendarOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isDobCalendarOpen]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -1031,11 +810,14 @@ export default function SignUpPopup({
     try {
       setMobileLoginOtpMode(false);
       const normalizedEmail = normalizeEmail(data.email);
+      const signupDobIso = data.dob?.trim()
+        ? dobFormValueToApiIso(data.dob)
+        : null;
       const response = await signUpGuest({
         firstName: normalizeNameWithInitialCaps(data.firstName.trim()),
         lastName: normalizeNameWithInitialCaps(data.lastName.trim()),
         email: normalizedEmail,
-        ...(data.dob ? { dob: data.dob } : {}),
+        ...(signupDobIso ? { dob: signupDobIso } : {}),
         mobile: `${countryCode}${normalizePhoneDigits(data.phoneNumber)}`,
         password: data.password,
         isPromotionsOptIn: promotions,
@@ -2029,94 +1811,29 @@ export default function SignUpPopup({
                         {...register("email")}
                       />
 
-                      <div
-                        className={`${styles.formGroup} ${styles.dobFieldWrapper}`}
-                        ref={dobCalendarRef}
+                      <FormDatePicker
+                        value={selectedDob}
+                        onChange={(next) =>
+                          setValue("dob", next, {
+                            shouldValidate: true,
+                            shouldDirty: true,
+                            shouldTouch: true,
+                          })
+                        }
+                        label="Date of Birth"
+                        labelClassName={checkoutStyles.formLabel}
+                        fieldWrapperClassName={styles.formGroup}
+                        triggerButtonClassName={checkoutStyles.phoneWrapper}
+                        triggerButtonStyle={{
+                          width: "100%",
+                          minHeight: "48px",
+                          justifyContent: "space-between",
+                        }}
+                        displayTextClassName={checkoutStyles.phoneInput}
+                        errorMessage={errors.dob?.message}
                       >
-                        <label className={checkoutStyles.formLabel}>
-                          Date of Birth
-                        </label>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setIsDobCalendarOpen((previous) => !previous)
-                          }
-                          className={checkoutStyles.phoneWrapper}
-                          style={{
-                            width: "100%",
-                            minHeight: "48px",
-                            justifyContent: "space-between",
-                          }}
-                        >
-                          <span
-                            className={checkoutStyles.phoneInput}
-                            style={{
-                              color: selectedDob ? "#3A3A3A" : "#9AA3B2",
-                              textAlign: "left",
-                            }}
-                          >
-                            {selectedDob ? selectedDob : "Select Date of Birth"}
-                          </span>
-                          <span
-                            className={`material-symbols-outlined ${styles.dobCalendarIcon}`}
-                          >
-                            calendar_month
-                          </span>
-                        </button>
                         <input type="hidden" {...register("dob")} />
-                        {errors.dob?.message && (
-                          <p
-                            style={{
-                              color: "var(--error-red)",
-                              fontSize: "12px",
-                              marginTop: "4px",
-                            }}
-                          >
-                            {errors.dob.message}
-                          </p>
-                        )}
-                        {isDobCalendarOpen && (
-                          <div className={styles.dobCalendarPopover}>
-                            <DayPicker
-                              mode="single"
-                              selected={
-                                selectedDob
-                                  ? new Date(`${selectedDob}T00:00:00`)
-                                  : startOfToday()
-                              }
-                              onSelect={(selectedDate) => {
-                                if (!selectedDate) return;
-                                setValue(
-                                  "dob",
-                                  format(selectedDate, "yyyy-MM-dd"),
-                                  {
-                                    shouldValidate: true,
-                                    shouldDirty: true,
-                                    shouldTouch: true,
-                                  }
-                                );
-                                setIsDobCalendarOpen(false);
-                              }}
-                              disabled={{ after: startOfToday() }}
-                              defaultMonth={
-                                selectedDob
-                                  ? new Date(`${selectedDob}T00:00:00`)
-                                  : startOfToday()
-                              }
-                              startMonth={new Date(1920, 0)}
-                              endMonth={startOfToday()}
-                              components={{ MonthCaption: DobMonthCaption }}
-                              weekStartsOn={1}
-                              formatters={{
-                                formatWeekdayName: (date: Date) =>
-                                  format(date, "EEE").toUpperCase(),
-                              }}
-                              className={styles.dobDayPicker}
-                              hideNavigation
-                            />
-                          </div>
-                        )}
-                      </div>
+                      </FormDatePicker>
 
                       <PasswordInput
                         label="Password"
