@@ -1,4 +1,5 @@
-import { isValid, parseISO, startOfToday, subYears } from "date-fns";
+import { startOfToday, subYears } from "date-fns";
+import { parseDobFormValue } from "@/lib/constants/dobFormat";
 import { z } from "zod";
 
 const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
@@ -49,14 +50,25 @@ const dobFieldSchema = z
   .string()
   .trim()
   .optional()
-  .refine((value) => !value || isValid(parseISO(value)), {
+  .refine((value) => !value || parseDobFormValue(value) !== null, {
     message: "Please select a valid Date of Birth",
   })
-  .refine((value) => !value || parseISO(value) <= startOfToday(), {
-    message: "Date of Birth cannot be in the future",
-  })
   .refine(
-    (value) => !value || parseISO(value) <= subYears(startOfToday(), 18),
+    (value) => {
+      if (!value) return true;
+      const d = parseDobFormValue(value);
+      return !d || d <= startOfToday();
+    },
+    {
+      message: "Date of Birth cannot be in the future",
+    }
+  )
+  .refine(
+    (value) => {
+      if (!value) return true;
+      const d = parseDobFormValue(value);
+      return !d || d <= subYears(startOfToday(), 18);
+    },
     {
       message: "You must be at least 18 years old",
     }
