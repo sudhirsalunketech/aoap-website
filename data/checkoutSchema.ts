@@ -1,5 +1,5 @@
+import { parseMmDdYyyyToDate } from "@/lib/constants/dobFormat";
 import { z } from "zod";
-import { parseMmDdYyyyToDate } from "@/lib/utils/dobFormat";
 
 const MIN_AGE = 18;
 // 1. Define the Zod Schema
