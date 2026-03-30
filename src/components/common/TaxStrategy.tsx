@@ -11,7 +11,7 @@ import {
   valuePanelContent,
   valuePoints,
   type StrategyCard,
-} from "../../constants/TaxStrategy.constants";
+} from "../../lib/constants/taxstrategy";
 
 function StrategyItemCard({
   card,
