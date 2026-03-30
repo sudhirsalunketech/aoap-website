@@ -387,11 +387,11 @@ export type BookingRequestPayload = {
   bookingRequestRaiseType: string;
   bookingRequestRaiseBy: string;
   bookingDate: string;
-  earlyArrival: boolean;
-  specialOccasion: boolean;
-  dietarySpecifications: boolean;
-  iataNumber: string;
-  estimatedTimeOfArrival: string;
+  specialRequestEarlyArrival: boolean;
+  specialRequestSpecialOccasion: boolean;
+  specialRequestDietary: boolean;
+  specialRequestIataNumber: string;
+  specialRequestEstimatedArrival: string;
 };
 
 /**

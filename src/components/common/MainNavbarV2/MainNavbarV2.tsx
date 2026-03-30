@@ -562,26 +562,43 @@ export default function MainNavbarV2({
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                   </svg>
                 </a>
-                {authMounted &&
-                  !hideAuth &&
-                  isAuthEnabledForViewport &&
-                  !isAuthed && (
-                    <SignUpPopup>
-                      <button
+                {authMounted && !hideAuth && isAuthEnabledForViewport && (
+                  <>
+                    {isAuthed ? (
+                      <Link
+                        href="/account"
                         className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand-orange)]"
-                        aria-label="User account"
+                        aria-label="My account"
                       >
                         <Image
                           src="/images/svg/person.svg"
-                          alt="Login icon"
+                          alt=""
                           width={20}
                           height={20}
                           className="h-5 w-5"
                           unoptimized
                         />
-                      </button>
-                    </SignUpPopup>
-                  )}
+                      </Link>
+                    ) : (
+                      <SignUpPopup>
+                        <button
+                          type="button"
+                          className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand-orange)]"
+                          aria-label="Sign in or create account"
+                        >
+                          <Image
+                            src="/images/svg/person.svg"
+                            alt=""
+                            width={20}
+                            height={20}
+                            className="h-5 w-5"
+                            unoptimized
+                          />
+                        </button>
+                      </SignUpPopup>
+                    )}
+                  </>
+                )}
               </div>
             </div>
           </div>
