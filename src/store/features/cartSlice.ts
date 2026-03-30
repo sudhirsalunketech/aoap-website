@@ -49,7 +49,10 @@ export const addToCartThunk = createAsyncThunk<
 >("cart/addToCart", async (payload, { rejectWithValue, getState }) => {
   try {
     const state = getState();
-    const existingCartId = (state.cart.cartData?.cartId as string) || null;
+    const existingCartId =
+      (state.cart.cartData?.cartId as string) ||
+      getFromLocalStorage<string>(CART_ID) ||
+      null;
 
     const guestsCount =
       payload.bookingData.adults +
@@ -77,14 +80,20 @@ export const addToCartThunk = createAsyncThunk<
       unknown
     >;
 
-    // Store response.cart as-is, or fallback to response itself
-    const cartData =
+    const cartFromAdd =
       (response?.cart as Record<string, unknown>) || response || {};
 
-    const cartId = (cartData?.cartId as string) || "";
+    const cartId = ((cartFromAdd?.cartId as string) || existingCartId || "")
+      .toString()
+      .trim();
     if (cartId) {
       setToLocalStorage(CART_ID, cartId);
     }
+
+    // GET /cart/:id — same as after delete/update so summary/items stay in sync
+    const cartData = cartId
+      ? ((await getCartItems(cartId)) as unknown as Record<string, unknown>)
+      : cartFromAdd;
 
     return { cartData };
   } catch (error) {
@@ -313,8 +322,8 @@ export const selectCartSessionToken = (state: { cart: CartState }) =>
 export const selectCartTotalPrice = (state: { cart: CartState }) => {
   const items = selectCartItems(state);
   return items.reduce((sum, item) => {
-    const price = (item.totalMinPrice as number) || 0;
-    return sum + price;
+    const priceRaw = item.totalMinPrice as unknown;
+    return sum + parseCartSummaryNumber(priceRaw);
   }, 0);
 };
 

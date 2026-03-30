@@ -19,8 +19,8 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
 import BookNowPopup from "./BookNowPopup";
 import PriceBreakdownPopover from "./PriceBreakdownPopover";
 import Checkbox from "./form-fields/Checkbox";
@@ -584,51 +584,56 @@ export default function BookingSummary({
         {isMobileExpanded ? (
           /* ── Expanded: full booking-summary-card styled drawer ── */
           <div className={styles.mobileDrawer}>
-            {/* Close (X) button */}
-            <button
-              className={styles.mobileDrawerClose}
-              onClick={() => setIsMobileExpanded(false)}
-              aria-label="Close"
-            >
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 28 28"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+            <div className={styles.mobileDrawerHeader}>
+              <div className={styles.mobileDrawerHeaderSpacer} aria-hidden />
+              <p
+                className={`booking-summary-card__title ${styles.mobileDrawerTitle}`}
               >
-                <circle cx="14" cy="14" r="13" fill="#F1F1F1" />
-                <path
-                  d="M18 10L10 18"
-                  stroke="#494745"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M10 10L18 18"
-                  stroke="#494745"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-
-            {/* Same layout as desktop booking-summary-card */}
-            <div className="flex items-center justify-between">
-              <p className="booking-summary-card__title">
                 {t("bookingSummary")}
               </p>
-              {!showActions && (
-                <Link
-                  href={listingsHref}
-                  className="flex items-center gap-1 text-sm font-medium hover:opacity-80 text-[#c8622a]"
+              <div className={styles.mobileDrawerHeaderRight}>
+                {!showActions && (
+                  <Link
+                    href={listingsHref}
+                    className={styles.mobileDrawerEditLink}
+                  >
+                    <span
+                      className={`material-symbols-outlined ${styles.mobileDrawerEditLinkIcon}`}
+                    >
+                      edit
+                    </span>
+                    Edit
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className={styles.mobileDrawerClose}
+                  onClick={() => setIsMobileExpanded(false)}
+                  aria-label="Close"
                 >
-                  <span className="material-symbols-outlined text-[16px]">
-                    edit
-                  </span>
-                  Edit
-                </Link>
-              )}
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle cx="14" cy="14" r="13" fill="#F1F1F1" />
+                    <path
+                      d="M18 10L10 18"
+                      stroke="#494745"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M10 10L18 18"
+                      stroke="#494745"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <div className={styles.mobileDrawerContent}>
