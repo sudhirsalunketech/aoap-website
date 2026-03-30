@@ -1,4 +1,4 @@
-import { parseMmDdYyToDate } from "@/lib/utils/dobFormat";
+import { parseMmDdYyyyToDate } from "@/lib/constants/dobFormat";
 import { z } from "zod";
 
 const MIN_AGE = 18;
@@ -25,11 +25,11 @@ export const checkoutSchema = z.object({
     .string()
     .min(1, "Date of birth is required.")
     .refine(
-      (val) => parseMmDdYyToDate(val) !== null,
-      "Please enter date as MM-DD-YY."
+      (val) => parseMmDdYyyyToDate(val) !== null,
+      "Please enter date as MM-DD-YYYY."
     )
     .refine((val) => {
-      const dob = parseMmDdYyToDate(val);
+      const dob = parseMmDdYyyyToDate(val);
       if (!dob) return false;
       const today = new Date();
       let age = today.getFullYear() - dob.getFullYear();

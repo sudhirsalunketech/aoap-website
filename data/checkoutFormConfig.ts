@@ -40,7 +40,7 @@ export const personalDetails: FormField[] = [
   {
     id: "dob",
     label: "Date of Birth",
-    placeholder: "MM-DD-YY",
+    placeholder: "MM-DD-YYYY",
     required: true,
     type: "text",
   },

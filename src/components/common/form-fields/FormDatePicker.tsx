@@ -5,7 +5,7 @@ import {
   FORM_DATE_PICKER_MONTH_LABEL_REFERENCE_YEAR,
   formatDobFormValue,
   parseDobFormValue,
-} from "@/lib/dobFormFormat";
+} from "@/lib/constants/dobFormat";
 import { cn } from "@/lib/utils";
 import { format, isValid, startOfToday } from "date-fns";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -274,7 +274,7 @@ export default function FormDatePicker({
   displayTextClassName,
   displayTextStyle,
   calendarIconClassName,
-  placeholder = "MM-DD-YY",
+  placeholder = "MM-DD-YYYY",
   errorMessage,
   children,
   isFieldRequired,

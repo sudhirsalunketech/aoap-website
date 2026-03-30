@@ -1,5 +1,5 @@
 import { startOfToday, subYears } from "date-fns";
-import { parseDobFormValue } from "@/lib/dobFormFormat";
+import { parseDobFormValue } from "@/lib/constants/dobFormat";
 import { z } from "zod";
 
 const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;

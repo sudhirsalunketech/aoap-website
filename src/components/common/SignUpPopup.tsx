@@ -36,7 +36,7 @@ import {
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/constants/countryCode";
-import { dobFormValueToApiIso } from "@/lib/dobFormFormat";
+import { dobFormValueToApiIso } from "@/lib/constants/dobFormat";
 import { showToast } from "@/lib/toast";
 import {
   fetchProfileThunk,
