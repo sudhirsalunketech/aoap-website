@@ -10,8 +10,9 @@ import {
   selectCartItems,
   selectCartLoading,
   selectCartNights,
+  selectCartSummarySubTotalAmount,
+  selectCartSummaryTotalAmount,
   selectCartTotalCapacity,
-  selectCartTotalPrice,
   updateCartItemThunk,
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -24,6 +25,15 @@ import BookNowPopup from "./BookNowPopup";
 import PriceBreakdownPopover from "./PriceBreakdownPopover";
 import Checkbox from "./form-fields/Checkbox";
 import styles from "./styles/BookingSummary.module.scss";
+
+/** US grouping only; do not pad or round API amounts. */
+function formatUsdFromApi(value: number): string {
+  return value.toLocaleString("en-US", {
+    useGrouping: true,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 20,
+  });
+}
 
 type BookingSummaryProps = {
   checkIn?: string | null;
@@ -56,7 +66,8 @@ export default function BookingSummary({
   const router = useRouter();
   const searchParams = useSearchParams();
   const cartItems = useAppSelector(selectCartItems);
-  const totalPrice = useAppSelector(selectCartTotalPrice);
+  const summarySubTotal = useAppSelector(selectCartSummarySubTotalAmount);
+  const summaryTotal = useAppSelector(selectCartSummaryTotalAmount);
   const loading = useAppSelector(selectCartLoading);
   const cartId = useAppSelector(selectCartId);
 
@@ -216,7 +227,20 @@ export default function BookingSummary({
               const cartItemId = item.cartItemId as string;
               const productName = item.productName as string;
               const productImage = item.productImage as string;
-              const totalMinPrice = (item.totalMinPrice as number) || 0;
+              const snap = item.rateSnapshot as
+                | Record<string, unknown>
+                | undefined;
+              const lineTotalWithTaxRaw =
+                snap?.totalWithTax ?? item.totalMinPrice;
+              const lineTotalWithTaxParsed =
+                typeof lineTotalWithTaxRaw === "string"
+                  ? parseFloat(lineTotalWithTaxRaw)
+                  : Number(lineTotalWithTaxRaw);
+              const lineTotalWithTaxNum = Number.isFinite(
+                lineTotalWithTaxParsed
+              )
+                ? lineTotalWithTaxParsed
+                : 0;
               const guestsCount = (item.guestsCount as number) || 0;
               const attribute =
                 (item.attribute as {
@@ -246,11 +270,7 @@ export default function BookingSummary({
                           nights={nights}
                         >
                           <span className={styles.cartItemPrice}>
-                            $
-                            {totalMinPrice.toLocaleString("en-US", {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2,
-                            })}
+                            ${formatUsdFromApi(lineTotalWithTaxNum)}
                           </span>
                         </PriceBreakdownPopover>
                       </div>
@@ -403,13 +423,13 @@ export default function BookingSummary({
           )}
 
           {/* Reward Points - only on checkout (showActions=false) */}
-          {/* {!showActions && totalPrice > 0 && (
+          {/* {!showActions && summaryTotal > 0 && (
             <div className={styles.rewardPointsSection}>
               <p className={styles.rewardPointsText}>
                 You will earn{" "}
                 <span className={styles.rewardPointsCrown}>👑</span>{" "}
                 <span className={styles.rewardPointsValue}>
-                  {(totalPrice * 0.1).toLocaleString("en-US", {
+                  {(summaryTotal * 0.1).toLocaleString("en-US", {
                     minimumFractionDigits: 1,
                     maximumFractionDigits: 1,
                   })}{" "}
@@ -441,11 +461,7 @@ export default function BookingSummary({
                     : "text-sm font-semibold text-gray-900"
                 }
               >
-                $
-                {totalPrice.toLocaleString("en-US", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                })}
+                ${formatUsdFromApi(summarySubTotal)}
               </span>
             </div>
             <div
@@ -467,11 +483,7 @@ export default function BookingSummary({
                     : "text-base font-semibold text-gray-900"
                 }
               >
-                $
-                {totalPrice.toLocaleString("en-US", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                })}
+                ${formatUsdFromApi(summaryTotal)}
               </span>
             </div>
           </div>
@@ -664,11 +676,7 @@ export default function BookingSummary({
                   {t("totalAmount")}
                 </span>
                 <span className={styles.mobileBottomBarTotalPrice}>
-                  $
-                  {totalPrice.toLocaleString("en-US", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}
+                  ${formatUsdFromApi(summaryTotal)}
                 </span>
               </div>
               <button

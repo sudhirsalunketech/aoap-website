@@ -211,7 +211,6 @@ const normalizeDobForInput = (dob?: string): string => {
     return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
   }
 
-  // dd-mm-yyyy / dd/mm/yyyy
   const dayFirstMatch = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
   if (dayFirstMatch) {
     const [, day, month, year] = dayFirstMatch;

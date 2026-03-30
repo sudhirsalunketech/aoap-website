@@ -25,7 +25,7 @@ const BackButton = ({ onClick }: BackButtonProps) => {
         onClick={handleBackClick}
         onMouseEnter={() => setIsHover(true)}
         onMouseLeave={() => setIsHover(false)}
-        className="group flex gap-2 items-center text-gray-400 hover:text-[#e48109] transition-colors text-sm"
+        className="group flex gap-2 items-center text-gray-400 hover:text-[var(--brand-orange-200)] transition-colors text-sm"
       >
         <Image
           src="/icons/back-arrow.svg"
@@ -40,7 +40,7 @@ const BackButton = ({ onClick }: BackButtonProps) => {
               : "none",
           }}
         />
-        <span className="group-hover:text-[#e48109] group-hover:underline group-hover:underline-offset-2">
+        <span className="group-hover:text-[var(--brand-orange-200)] group-hover:underline group-hover:underline-offset-2">
           Back
         </span>
       </button>

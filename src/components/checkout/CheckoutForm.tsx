@@ -115,8 +115,7 @@ const checkoutSchema = z.object({
     .max(PHONE_MAX_LENGTH, "Phone number is too long."),
   dob: z
     .string()
-    .optional()
-    .or(z.literal(""))
+    .min(1, "Date of birth is required.")
     .refine(
       (val) => !val || val === "" || parseDobFormValue(val) !== null,
       "Please enter a valid date of birth."
@@ -714,8 +713,6 @@ const CheckoutForm: React.FC = () => {
     .slice(0, phoneFieldIndex)
     .filter((field) => field.id !== "dob");
   const fieldsAfterPhone = personalDetails.slice(phoneFieldIndex + 2);
-  const isPersonalFieldReadOnly = (fieldId: string) =>
-    isAuthed && fieldId !== "dob";
 
   const getFieldValidationProps = (fieldId: FormField["id"]) => {
     if (fieldId === "firstName" || fieldId === "lastName") {
@@ -724,6 +721,14 @@ const CheckoutForm: React.FC = () => {
         maxLength: NAME_MAX_LENGTH,
         hintMessage: "Special characters are not allowed",
         casing: "titlecase" as const,
+      };
+    }
+
+    if (fieldId === "dob") {
+      return {
+        allowPattern: /[0-9-]/,
+        maxLength: 10,
+        hintMessage: "Use MM-DD-YYYY",
       };
     }
 
@@ -1015,25 +1020,20 @@ const CheckoutForm: React.FC = () => {
       {activeTab === "info" ? (
         <>
           <div className="flex items-center justify-between">
-            <div>
-              <p className={styles.formSectionHeader}> Your Information </p>
-              <Image
-                src={line}
-                alt="line-svg"
-                width={4}
-                height={2}
-                className={styles.line}
-              />
-            </div>
+            <p className={styles.formSectionHeader}> Your Information </p>
             {isAuthed && (
               <Link
                 href="/account"
                 className={`text-sm font-medium underline hover:opacity-80 ${styles.accountEditLink}`}
               >
-                Edit your details
+                <span className={`material-symbols-outlined text-20`}>
+                  edit
+                </span>
+                Edit
               </Link>
             )}
           </div>
+          <hr className={styles.line} />
 
           {/* Only show toggle and login section if user is NOT logged in */}
           {!isAuthed && (
@@ -1307,7 +1307,7 @@ const CheckoutForm: React.FC = () => {
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isPersonalFieldReadOnly(field.id)}
+                    readOnly={isAuthed}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
@@ -1334,7 +1334,7 @@ const CheckoutForm: React.FC = () => {
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isPersonalFieldReadOnly(field.id)}
+                    readOnly={isAuthed}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
@@ -1416,14 +1416,7 @@ const CheckoutForm: React.FC = () => {
         <>
           <div>
             <p className={styles.formSectionHeader}> Payment Details </p>
-            <Image
-              src={line}
-              alt="line-svg"
-              width={4}
-              height={2}
-              className={styles.line}
-              style={{ marginBottom: "0" }}
-            />
+            <hr className={`${styles.line} mb-0`} />
           </div>
           <PaymentDetails totalPrice={totalPrice} />
         </>

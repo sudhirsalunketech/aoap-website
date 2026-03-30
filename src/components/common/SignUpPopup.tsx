@@ -943,7 +943,7 @@ export default function SignUpPopup({
         email: normalizedEmail,
         password: data.loginPassword,
       });
-
+      console.log("response -----", JSON.stringify(response));
       const redirectUrl = response.redirectUrl ?? response.data?.redirectUrl;
       if (redirectUrl) {
         try {
@@ -1688,7 +1688,10 @@ export default function SignUpPopup({
                     {otpSuccess && (
                       <p
                         className="text-sm text-center mt-3"
-                        style={{ color: "#16a34a", fontFamily: "Poppins" }}
+                        style={{
+                          color: "var(--success-green)",
+                          fontFamily: "Poppins",
+                        }}
                       >
                         OTP verified successfully! Redirecting...
                       </p>
