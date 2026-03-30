@@ -1161,7 +1161,7 @@ export default function SignUpPopup({
         email: normalizedEmail,
         password: data.loginPassword,
       });
-
+      console.log("response -----", JSON.stringify(response));
       const redirectUrl = response.redirectUrl ?? response.data?.redirectUrl;
       if (redirectUrl) {
         try {
