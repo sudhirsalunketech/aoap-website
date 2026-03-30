@@ -9,6 +9,9 @@
   font-weight: $font-weight-semibold;
   line-height: normal;
   margin: 0 0 1.5rem 0; // mb-2 equivalent (0.5rem = 8px)
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .selectAccommodation {
@@ -88,8 +91,11 @@
   cursor: pointer;
   transition: all 0.2s ease;
 
-  img {
-    transition: filter 0.2s ease;
+  img,
+  svg {
+    transition:
+      color 0.2s ease,
+      filter 0.2s ease;
   }
 
   &:hover:not(:disabled),
@@ -320,6 +326,12 @@
       width: 28px !important;
       height: 28px !important;
       filter: brightness(0) invert(1) !important;
+    }
+
+    svg {
+      width: 28px !important;
+      height: 28px !important;
+      color: $white !important;
     }
   }
 }
