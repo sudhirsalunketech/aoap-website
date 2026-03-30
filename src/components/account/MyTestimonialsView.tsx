@@ -379,6 +379,8 @@ export default function MyTestimonialsView() {
             iconBackgroundColor="white"
             isMobile={false}
             onClick={() => setIsModalOpen(true)}
+            className="h-[30px]"
+            iconWrapperClassName="h-6! w-6!"
             icon={
               <svg
                 width="14"

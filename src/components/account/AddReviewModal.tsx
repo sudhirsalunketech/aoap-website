@@ -172,6 +172,20 @@ export default function AddReviewModal({
     }
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!mounted) return;
+
+    const originalOverflow = document.body.style.overflow;
+
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    }
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isOpen, mounted]);
+
   const newPhotoPreviewUrls = useMemo(
     () => formData.photos.map((file) => URL.createObjectURL(file)),
     [formData.photos]
@@ -325,7 +339,7 @@ export default function AddReviewModal({
       >
         {/* Modal Content */}
         <div
-          className="w-[48%] h-full bg-white flex flex-col shadow-xl animate-[slideInRight_0.3s_ease-out] overflow-y-auto"
+          className="w-[98%] md:w-[48%] h-full bg-white flex flex-col shadow-xl animate-[slideInRight_0.3s_ease-out] overflow-y-auto"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -688,9 +702,10 @@ export default function AddReviewModal({
                 text={loading ? "Submitting..." : "Submit"}
                 variant="orange"
                 iconSrc="/images/svg/arrow-forward.svg"
-                className="my-2 h-[44px] pl-6 pr-1 text-sm font-semibold"
+                iconClassName="h-4! w-4!"
+                className="my-2 h-[20px] pl-6 pr-1 text-sm font-semibold"
                 textClassName="text-sm font-semibold"
-                iconWrapperClassName="h-8 w-8"
+                iconWrapperClassName="h-7! w-7!"
                 disabled={loading}
               />
             </div>
