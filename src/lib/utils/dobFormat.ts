@@ -1,49 +1,47 @@
 /**
- * Checkout DOB display format: MM-DD-YYYY (US-style, hyphen-separated).
+ * Checkout DOB: single display format MM-DD-YY (see `FORM_DOB_DISPLAY_DATE_FNS` in dobFormFormat).
+ * API uses YYYY-MM-DD — normalize at boundaries only.
  */
 
-const MDY_DISPLAY = /^(\d{2})-(\d{2})-(\d{4})$/;
+import { format, isValid, parse } from "date-fns";
+
+const MM_DD_YY = "MM-dd-yy";
+const API_YYYY_MM_DD = "yyyy-MM-dd";
+
+/** Parse MM-dd-yy into a local calendar Date, or null if invalid. */
+export function parseMmDdYyToDate(s: string): Date | null {
+  const trimmed = s?.trim();
+  if (!trimmed) return null;
+  const d = parse(trimmed, MM_DD_YY, new Date());
+  return isValid(d) ? d : null;
+}
+
+/** @deprecated Use parseMmDdYyToDate — kept for existing imports */
+export const parseMmDdYyyyToDate = parseMmDdYyToDate;
+
+/** Convert MM-dd-yy → YYYY-MM-DD for APIs. */
+export function mmDdYyToIso(s: string): string {
+  const d = parseMmDdYyToDate(s);
+  if (!d) return "";
+  return format(d, API_YYYY_MM_DD);
+}
+
+/** @deprecated Use mmDdYyToIso */
+export const mmDdYyyyToIso = mmDdYyToIso;
+
+const MDY_YY = /^(\d{2})-(\d{2})-(\d{2})$/;
 const ISO_DATE_PREFIX = /^(\d{4})-(\d{2})-(\d{2})(?:T|\s|$)/;
 
-/** Parse MM-DD-YYYY into a local calendar Date, or null if invalid. */
-export function parseMmDdYyyyToDate(s: string): Date | null {
-  const m = MDY_DISPLAY.exec(s.trim());
-  if (!m) return null;
-  const month = Number(m[1]);
-  const day = Number(m[2]);
-  const year = Number(m[3]);
-  if (month < 1 || month > 12) return null;
-  const d = new Date(year, month - 1, day);
-  if (
-    d.getFullYear() !== year ||
-    d.getMonth() !== month - 1 ||
-    d.getDate() !== day
-  ) {
-    return null;
-  }
-  return d;
-}
-
-/** Convert MM-DD-YYYY → YYYY-MM-DD for APIs. */
-export function mmDdYyyyToIso(s: string): string {
-  const d = parseMmDdYyyyToDate(s);
-  if (!d) return "";
-  const y = d.getFullYear();
-  const mo = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${mo}-${day}`;
-}
-
 /**
- * Normalize profile/API values (e.g. YYYY-MM-DD) to MM-DD-YYYY for the form.
- * Leaves a valid MM-DD-YYYY string unchanged.
+ * Normalize profile/API values (YYYY-MM-DD) to MM-dd-yy for the form.
+ * Leaves a valid MM-dd-yy string unchanged.
  */
-export function formatDobAsMmDdYyyy(raw: string | null | undefined): string {
+export function formatDobAsMmDdYy(raw: string | null | undefined): string {
   if (raw == null || typeof raw !== "string") return "";
   const t = raw.trim();
   if (!t) return "";
 
-  if (MDY_DISPLAY.test(t) && parseMmDdYyyyToDate(t)) return t;
+  if (MDY_YY.test(t) && parseMmDdYyToDate(t)) return t;
 
   const iso = ISO_DATE_PREFIX.exec(t);
   if (iso) {
@@ -56,11 +54,14 @@ export function formatDobAsMmDdYyyy(raw: string | null | undefined): string {
       d.getMonth() === month - 1 &&
       d.getDate() === day
     ) {
-      return `${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}-${year}`;
+      return format(d, MM_DD_YY);
     }
   }
 
   const parsed = new Date(t);
   if (Number.isNaN(parsed.getTime())) return t;
-  return `${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}-${parsed.getFullYear()}`;
+  return format(parsed, MM_DD_YY);
 }
+
+/** @deprecated Use formatDobAsMmDdYy */
+export const formatDobAsMmDdYyyy = formatDobAsMmDdYy;

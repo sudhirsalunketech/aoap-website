@@ -371,12 +371,9 @@ const DobField: React.FC<{
           shouldTouch: true,
         })
       }
-      label={
-        <>
-          Date of Birth<span className="text-red-600">*</span>
-        </>
-      }
+      label={"Date of Birth"}
       labelClassName={styles.formLabel}
+      isFieldRequired={true}
       fieldWrapperClassName={styles.checkoutDobFieldWrapper}
       triggerButtonClassName={styles.phoneWrapper}
       triggerButtonStyle={{
@@ -728,7 +725,7 @@ const CheckoutForm: React.FC = () => {
       return {
         allowPattern: /[0-9-]/,
         maxLength: 10,
-        hintMessage: "Use MM-DD-YYYY",
+        hintMessage: "Use MM-DD-YY",
       };
     }
 
@@ -897,7 +894,7 @@ const CheckoutForm: React.FC = () => {
       // Format phone number: combine countryCode + phone
       const fullPhone = `${data.countryCode}${data.phone}`;
 
-      // Form state is MM-dd-yyyy; API expects yyyy-MM-dd
+      // Form state is MM-dd-yy; API expects yyyy-MM-dd
       let formattedDob = "";
       if (data.dob) {
         formattedDob = dobFormValueToApiIso(data.dob) ?? "";

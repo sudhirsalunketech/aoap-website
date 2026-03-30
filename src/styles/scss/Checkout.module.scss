@@ -1808,7 +1808,8 @@
   display: flex;
   width: 6.875rem;
   height: 2.75rem;
-  padding: 0.6875rem 1.625rem;
+  padding: 0; // prevent inherited/default padding from shifting/clipping icon
+  box-sizing: border-box;
   justify-content: center;
   align-items: center;
   gap: 0.625rem;

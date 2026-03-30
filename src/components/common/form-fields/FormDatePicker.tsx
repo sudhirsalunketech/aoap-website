@@ -17,7 +17,14 @@ import {
 import "react-day-picker/style.css";
 import styles from "./FormDatePicker.module.scss";
 
-const FormDatePickerMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
+const FormDatePickerMonthCaption = ({
+  calendarMonth,
+  className,
+  style,
+  displayIndex: _displayIndex,
+  children: _defaultCaptionFromDayPicker,
+  ...divProps
+}: MonthCaptionProps) => {
   const { goToMonth, previousMonth, nextMonth } = useDayPicker();
   const currentMonth = calendarMonth.date;
   const today = startOfToday();
@@ -96,7 +103,11 @@ const FormDatePickerMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
   };
 
   return (
-    <div className={styles.monthCaption}>
+    <div
+      className={cn(styles.monthCaption, className)}
+      style={style}
+      {...divProps}
+    >
       <div className={styles.monthLabel}>
         <div className={styles.dropdownGroup} ref={monthDropdownRef}>
           <button
@@ -204,9 +215,12 @@ const FormDatePickerMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
             className={styles.navButton}
             aria-label="Previous month"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 6L9 12L15 18" />
-            </svg>
+            <span
+              className={cn("material-symbols-outlined", styles.navIcon)}
+              aria-hidden="true"
+            >
+              chevron_left
+            </span>
           </button>
         )}
         {nextMonth && canGoNext && (
@@ -216,9 +230,12 @@ const FormDatePickerMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
             className={styles.navButton}
             aria-label="Next month"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 6L15 12L9 18" />
-            </svg>
+            <span
+              className={cn("material-symbols-outlined", styles.navIcon)}
+              aria-hidden="true"
+            >
+              chevron_right
+            </span>
           </button>
         )}
       </div>
@@ -241,6 +258,7 @@ export type FormDatePickerProps = {
   placeholder?: string;
   errorMessage?: string | null;
   children?: React.ReactNode;
+  isFieldRequired?: boolean;
   minYear?: number;
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
 };
@@ -256,9 +274,10 @@ export default function FormDatePicker({
   displayTextClassName,
   displayTextStyle,
   calendarIconClassName,
-  placeholder = "MM-DD-YYYY",
+  placeholder = "MM-DD-YY",
   errorMessage,
   children,
+  isFieldRequired,
   minYear = FORM_DATE_PICKER_EARLIEST_YEAR,
   weekStartsOn = 1,
 }: FormDatePickerProps) {
@@ -294,11 +313,10 @@ export default function FormDatePicker({
       ref={containerRef}
       className={cn(styles.fieldWrapper, fieldWrapperClassName)}
     >
-      {labelClassName ? (
-        <label className={labelClassName}>{label}</label>
-      ) : (
-        label
-      )}
+      <label className={labelClassName}>
+        {label}
+        {isFieldRequired && <span className="text-red-600">*</span>}
+      </label>
       <button
         type="button"
         onClick={() => setOpen((previous) => !previous)}

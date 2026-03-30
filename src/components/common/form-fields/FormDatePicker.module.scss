@@ -197,24 +197,26 @@
     color 0.18s ease,
     transform 0.12s ease;
 
-  svg {
-    width: 18px;
-    height: 18px;
-    stroke: $black;
-    stroke-width: 1.7;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .navIcon {
+    font-family: "Material Symbols Outlined", sans-serif;
+    font-size: 18px;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    user-select: none;
+    text-transform: none;
+    font-feature-settings: "liga";
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 24;
   }
 
   &:hover:not(:disabled) {
     background: $light-orange-100;
     color: $brand-orange-200;
     transform: scale(1.03);
-
-    svg {
-      stroke: $brand-orange-200;
-    }
   }
 
   &:disabled {
