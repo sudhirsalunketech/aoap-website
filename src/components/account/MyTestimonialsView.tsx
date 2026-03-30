@@ -7,6 +7,7 @@ import styles from "./styles/MyTestimonialsView.module.scss";
 import CTAButton from "../ui/CTAButton";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 import {
   createTestimonial,
   getTestimonials,
@@ -382,27 +383,16 @@ export default function MyTestimonialsView() {
             className="h-[30px]"
             iconWrapperClassName="h-6! w-6!"
             icon={
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--brand-orange)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 4v16m8-8H4" />
-              </svg>
+              <span className="material-symbols-outlined text-xl! leading-none text-[var(--brand-orange)]">
+                add
+              </span>
             }
           />
         )}
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center p-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-brand-orange"></div>
-        </div>
+        <LoadingSpinner message="Loading testimonials..." />
       ) : testimonials.length === 0 ? (
         /* Empty State */
         <div className={styles.emptyState}>
@@ -429,18 +419,9 @@ export default function MyTestimonialsView() {
             isMobile={false}
             onClick={() => setIsModalOpen(true)}
             icon={
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--brand-orange)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 4v16m8-8H4" />
-              </svg>
+              <span className="material-symbols-outlined text-xl! leading-none text-[var(--brand-orange)]">
+                add
+              </span>
             }
           />
         </div>
