@@ -11,6 +11,7 @@ export type StackupSection = {
 
 export type HowItWorksStep = {
   number: number;
+  numberIcon: string;
   icon: string;
   title: string;
   bullets: string[];
@@ -98,6 +99,7 @@ export const STACKUP_SECTIONS: StackupSection[] = [
 export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   {
     number: 1,
+    numberIcon: "/images/invest-with-us-images/one-icon.png",
     icon: "/icons/one-call.svg",
     title: "One call",
     bullets: [
@@ -106,6 +108,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   },
   {
     number: 2,
+    numberIcon: "/images/invest-with-us-images/two-icon.png",
     icon: "/icons/cpa.svg",
     title: "A CPA confirms it",
     bullets: [
@@ -114,6 +117,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   },
   {
     number: 3,
+    numberIcon: "/images/invest-with-us-images/three-icon.png",
     icon: "/icons/setup.svg",
     title: "Set up and sign",
     bullets: [
@@ -122,6 +126,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   },
   {
     number: 4,
+    numberIcon: "/images/invest-with-us-images/four-icon.png",
     icon: "/images/invest-with-us-images/four-icon.png",
     title: "Fund. We operate. You get paid.",
     bullets: [

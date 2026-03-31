@@ -1,15 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import React, { useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { COLORS } from "@/constants/colors";
 import {
   HOW_IT_WORKS_STEPS,
   STACKUP_SECTIONS,
   STACKUP_COPY,
-  type HowItWorksStep,
   type StackupSection,
   type StackupOption,
 } from "@/lib/constants/stackup";
@@ -91,17 +90,13 @@ function StackupAccordionSection({
 
 export default function Stackup() {
   const router = useRouter();
-  const pathname = usePathname();
   const [openIndexes, setOpenIndexes] = useState<number[]>([]);
 
   const handleBookCallClick = () => {
-    const segments = pathname.split("/").filter(Boolean);
-    const locale = segments[0];
-    const targetPath = locale ? `/contact-us` : "/contact-us";
-    router.push(targetPath);
+    router.push("/contact-us");
   };
 
-  const sections: StackupSection[] = useMemo(() => STACKUP_SECTIONS, []);
+  const sections: StackupSection[] = STACKUP_SECTIONS;
 
   const toggleIndex = (idx: number) => {
     setOpenIndexes((prev) =>
@@ -109,7 +104,7 @@ export default function Stackup() {
     );
   };
 
-  const steps: HowItWorksStep[] = useMemo(() => HOW_IT_WORKS_STEPS, []);
+  const steps = HOW_IT_WORKS_STEPS;
 
   return (
     <>
@@ -200,15 +195,7 @@ export default function Stackup() {
                 {/* Step number icon (replaces large numeral), top-left */}
                 <div className="absolute -top-15 left-0 z-20 mb-3">
                   <Image
-                    src={
-                      step.number === 1
-                        ? "/images/invest-with-us-images/one-icon.png"
-                        : step.number === 2
-                          ? "/images/invest-with-us-images/two-icon.png"
-                          : step.number === 3
-                            ? "/images/invest-with-us-images/three-icon.png"
-                            : "/images/invest-with-us-images/four-icon.png"
-                    }
+                    src={step.numberIcon}
                     alt={`Step ${step.number}`}
                     width={45}
                     height={45}
