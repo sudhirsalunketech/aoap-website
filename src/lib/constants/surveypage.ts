@@ -48,7 +48,7 @@ export const SURVEY_BENEFITS: SurveyBenefit[] = [
 
 export const SURVEY_GREEN_CARDS = [
   {
-    iconSrc: "/images/invest-with-us-images/wrong.svg",
+    iconSrc: "/icons/wrong.svg",
     title: "What you don’t have to do.",
     bullets: [
       "Manage guest bookings or complaints",
@@ -58,7 +58,7 @@ export const SURVEY_GREEN_CARDS = [
     ],
   },
   {
-    iconSrc: "/images/invest-with-us-images/right-frame.svg",
+    iconSrc: "/icons/right-frame.svg",
     title: "Defensible Structure",
     bullets: [
       "Designed by specialized tax attorneys",

@@ -31,7 +31,7 @@ export default function Surveypage() {
             <h2 className="font-syne text-3xl font-semibold leading-tight text-black">
               {SURVEY_PAGE_COPY.heading}
             </h2>
-            <p className="mt-2 text-sm leading-5 text-black/60">
+            <p className="mt-2 text-sm text-black/60">
               {SURVEY_PAGE_COPY.subheading}
             </p>
           </header>
@@ -52,9 +52,7 @@ export default function Surveypage() {
                 />
                 <div className="min-w-0">
                   <p className="">{item.title}</p>
-                  <p className="mt-1 text-sm leading-5 text-black/60">
-                    {item.body}
-                  </p>
+                  <p className="mt-1 text-sm text-black/60">{item.body}</p>
                 </div>
               </div>
             ))}
@@ -63,7 +61,7 @@ export default function Surveypage() {
           {/* Square image with brush-style border (from asset) */}
           <div className="relative mx-auto mt-8 w-full max-w-sm">
             <Image
-              src="/images/invest-with-us-images/survey-page-bg.png"
+              src="/images/webp-images/survey-page-bg.webp"
               alt="Luxury wooden cabin near a lake"
               width={120}
               height={120}
@@ -94,7 +92,7 @@ export default function Surveypage() {
                   </h3>
                 </div>
 
-                <ul className="mt-4 list-disc list-inside pl-4 space-y-2 text-sm leading-5 text-white/90 marker:text-white marker:opacity-100 marker:text-base">
+                <ul className="mt-4 list-disc list-inside pl-4 space-y-2 text-sm text-white/90 marker:text-white marker:opacity-100 marker:text-base">
                   {card.bullets.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
@@ -131,7 +129,7 @@ export default function Surveypage() {
             <h2 className="font-syne text-4xl font-semibold leading-tight text-black">
               {SURVEY_PAGE_COPY.heading}
             </h2>
-            <p className="mt-2 text-lg leading-6 text-black/60">
+            <p className="mt-2 text-lg text-black/60">
               {SURVEY_PAGE_COPY.subheading}
             </p>
           </header>
@@ -165,12 +163,10 @@ export default function Surveypage() {
                     className="mt-1 h-4 w-4"
                   />
                   <div>
-                    <h4 className="font-poppins text-sm font-normal leading-5 text-black">
+                    <h4 className="text-sm font-normal leading-tight text-black">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-sm leading-5 text-black/60">
-                      {item.body}
-                    </p>
+                    <p className="mt-1 text-sm text-black/60">{item.body}</p>
                   </div>
                 </div>
               ))}
@@ -195,7 +191,7 @@ export default function Surveypage() {
                     />
                     <h5 className="text-base font-semibold">{card.title}</h5>
                   </div>
-                  <ul className="!list-disc list-outside pl-5 space-y-2 text-left text-sm leading-5 text-white/90 marker:text-white marker:text-base marker:opacity-100">
+                  <ul className="!list-disc list-outside pl-5 space-y-2 text-left text-sm text-white/90 marker:text-white marker:text-base marker:opacity-100">
                     {card.bullets.map((b) => (
                       <li key={b}>{b}</li>
                     ))}
