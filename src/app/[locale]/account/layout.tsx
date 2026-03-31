@@ -14,6 +14,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import styles from "./page.module.scss";
+import { LABEL_TO_ROUTE } from "@/constants/account";
 
 type AccountPathKey =
   | "overview"
@@ -24,15 +25,6 @@ type AccountPathKey =
   | "saved-guests"
   | "testimonials"
   | "booking-details";
-
-const LABEL_TO_ROUTE: Record<string, string | null> = {
-  Overview: "/account",
-  "Your Details": "/account/profile",
-  "Send Update Request": "/account/send-update-request",
-  "Saved Guests": "/account/saved-guests",
-  "My Testimonials": "/account/testimonials",
-  "AOAPClub Rewards": null,
-};
 
 function getAccountPathKey(pathname: string): AccountPathKey {
   const normalizedPath = pathname.replace(/\/$/, "");
@@ -220,7 +212,7 @@ export default function AccountLayout({
       ? null
       : pathKey === "active-bookings" || pathKey === "past-bookings"
         ? styles.mainContentAreaActiveBookings
-        : pathKey === "profile"
+        : pathKey === "profile" || pathKey === "overview"
           ? styles.mainContentAreaYourDetails
           : styles.mainContentArea;
 
@@ -297,7 +289,9 @@ export default function AccountLayout({
           </div>
         </div>
 
-        <div className={`${styles.mainContent} mx-auto mt-[80px] md:mt-0`}>
+        <div
+          className={`${styles.mainContent} mx-auto mt-18 md:mt-[80px] md:mt-0`}
+        >
           <h1 className={styles.pageTitle}>{t("pageTitle")}</h1>
 
           <div className={styles.layout}>
