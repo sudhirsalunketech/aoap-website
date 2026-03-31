@@ -179,10 +179,64 @@
   padding-top: 1.25rem;
 }
 
+// Centered title with Edit + Close on the right (no overlap).
+// Left and right columns use minmax(0,1fr) so equal side rails keep the title optically centered.
+.mobileDrawerHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.25rem;
+  padding: 0 0.75rem 0.75rem;
+  min-height: 2.5rem;
+}
+
+.mobileDrawerHeaderSpacer {
+  min-width: 0;
+}
+
+.mobileDrawerTitle {
+  margin: 0;
+  color: $black;
+  text-align: center;
+  justify-self: center;
+  max-width: min(100%, 14rem);
+  padding: 0 0.25rem;
+}
+
+.mobileDrawerHeaderRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.mobileDrawerEditLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: $font-weight-medium;
+  color: $black;
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+.mobileDrawerEditLinkIcon {
+  font-size: 1rem !important;
+  line-height: 1;
+}
+
 .mobileDrawerClose {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  position: relative;
+  top: auto;
+  right: auto;
+  flex-shrink: 0;
   width: 2rem;
   height: 2rem;
   border: none;
@@ -220,7 +274,7 @@
 }
 
 .mobileBottomBarTitle {
-  color: #000;
+  color: black;
   font-family: $font-syne;
   font-size: 12px;
   font-weight: $font-weight-semibold;
@@ -395,6 +449,11 @@
 
 .editLink {
   font-size: 1rem;
+  color: $black;
+
+  &:hover {
+    opacity: 0.88;
+  }
 }
 
 .editLinkIcon {
