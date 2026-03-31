@@ -22,7 +22,7 @@ const BENEFITS = [
   {
     title: "The Huge Value",
     description:
-      "You get a world-class charter valued at $250 per person ($1,000 total for a group of 4) completely on the house.",
+      "A world-class guided charter for just $250 per person — that's 4 hours on Grand Lake with a professional guide, all gear included. An experience worth every penny.",
   },
   {
     title: "The Elite Adventure",
@@ -32,7 +32,7 @@ const BENEFITS = [
   {
     title: "The All-Inclusive Perks",
     description:
-      "Because you're staying at AOAP, your meals and snacks for the boat are already covered. We handle the boat, the guide, and the gear—you just handle the battle.",
+      "Because you're staying at AOAP, your meals and snacks for the boat are already covered. We handle the boat, the guide, and the gear you just handle the battle.",
   },
 ];
 
@@ -41,7 +41,7 @@ const CAMPSPOT_URL =
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
 
 const HERO_DESCRIPTION =
-  "For a limited time, every 4-night stay includes a 4-hour Spoonbill Fishing Charter for your group. No experience is required—just a craving for an up to 100 pound adrenaline rush that you will never forget.";
+  "Add a 4-hour Spoonbill Fishing Charter to your stay for just $250 per person. No experience required — just a craving for an up to 100-pound adrenalinerush you will never forget.";
 
 function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
   const isDesktop = variant === "desktop";
@@ -132,7 +132,7 @@ export default function FishingExperienceClient() {
 
       <section
         className={`${styles.heroSection} ${
-          isMobile ? `${styles.mobileHeight} -mt-19` : "h-screen -mt-[180px]"
+          isMobile ? "h-screen -mt-19" : "h-screen -mt-[180px]"
         } relative w-full overflow-hidden`}
       >
         {!isMobile && (
@@ -192,20 +192,18 @@ export default function FishingExperienceClient() {
                 isMobile ? "text-base" : "text-lg"
               }`}
             >
-              THE ULTIMATE ALL-INCLUSIVE UPGRADE
+              Let&apos;s Make This Year Memorable
             </p>
 
             <h1
-              className={`font-bold ${
-                isMobile
-                  ? "text-3xl leading-snug"
-                  : "text-3xl md:text-4xl 2xl:text-5xl"
+              className={`font-bold leading-tight ${
+                isMobile ? "text-3xl" : "text-3xl md:text-4xl 2xl:text-5xl"
               }`}
             >
-              <span className="whitespace-nowrap">
-                Book 4 Nights. Get a $1,000
+              <span className="block whitespace-nowrap">
+                Experience the Thrill of a
               </span>
-              <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+              <span className="relative inline-block w-[320px] md:w-[400px] -mt-1 py-0.5 md:py-1 mx-auto md:mx-0 align-middle">
                 <Image
                   src="/icons/home-heading-bg.svg"
                   alt=""
@@ -213,13 +211,13 @@ export default function FishingExperienceClient() {
                   className="object-contain"
                   aria-hidden="true"
                 />
-                <span className="relative z-10 whitespace-nowrap">
+                <span className="relative z-10 block whitespace-nowrap text-center md:text-left">
                   4-hour Spoonbill
                 </span>
               </span>
               <br />
               <span className="relative z-10 whitespace-nowrap">
-                Fishing Charter For Free
+                Fishing Charter
               </span>
             </h1>
 
@@ -232,7 +230,7 @@ export default function FishingExperienceClient() {
             </p>
 
             <CTAButtonV2
-              text="Claim my $1,000 Free Charter"
+              text="Book My Fishing Charter"
               variant="white"
               className={
                 isMobile
@@ -243,13 +241,13 @@ export default function FishingExperienceClient() {
               onClick={handleBookClick}
             />
 
-            <div className={isMobile ? "flex flex-col items-center mt-2" : ""}>
+            {/* <div className={isMobile ? "flex flex-col items-center mt-2" : ""}>
               <p
                 className={`${isMobile ? "text-base" : "text-base 2xl:text-lg leading-relaxed"} opacity-90 font-syne mt-2`}
               >
                 Just use code &apos;FISH&apos; at checkout
               </p>
-            </div>
+            </div> */}
           </div>
 
           {!isMobile && (
@@ -265,8 +263,8 @@ export default function FishingExperienceClient() {
                 unoptimized
               />
               <div className="flex flex-col">
-                <span className="text-2xl text-center font-bold text-white">
-                  Why This Offer is Special
+                <span className="text-xl 2xl:text-2xl text-center font-bold text-white">
+                  Why This Add-On Is Special
                 </span>
                 <div className="flex items-center gap-2 mt-2">
                   <div className={`${styles.dividerLine} flex-1`} />
@@ -286,7 +284,7 @@ export default function FishingExperienceClient() {
           />
         )}
 
-        <div className="absolute bottom-0 left-0 w-full z-10 pointer-events-none">
+        {/* <div className="absolute bottom-0 left-0 w-full z-10 pointer-events-none">
           <Image
             src="/images/offers/offer-hero-bottom-border.webp"
             alt=""
@@ -295,7 +293,7 @@ export default function FishingExperienceClient() {
             className="w-full h-auto object-cover"
             aria-hidden="true"
           />
-        </div>
+        </div> */}
       </section>
 
       {isMobile && (
@@ -326,7 +324,7 @@ export default function FishingExperienceClient() {
         </section>
       )}
 
-      <OfferSection />
+      {/* <OfferSection /> */}
       <TestimonialSection />
       <FishingAudienceSection />
       <FishingHeroSection />
