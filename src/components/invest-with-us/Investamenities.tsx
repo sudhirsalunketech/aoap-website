@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import React from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   BadgeCheck,
@@ -16,8 +15,8 @@ import {
   Utensils,
   Waves,
 } from "lucide-react";
-import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { useRouter } from "next/navigation";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import {
   INVEST_AMENITIES,
   INVEST_AMENITIES_ASSETS,
@@ -30,12 +29,10 @@ import {
 function StatCard({ value, label }: InvestAmenityStat) {
   return (
     <div className="rounded-2xl border border-[var(--brand-orange)] bg-[var(--light-orange-100)] p-5">
-      <div className="font-syne text-h3 font-semibold leading-h3 text-black">
+      <div className="font-syne font-semibold leading-h3 text-black">
         {value}
       </div>
-      <div className="mt-1 font-poppins text-sm font-normal text-black/60">
-        {label}
-      </div>
+      <div className="mt-1 text-sm font-normal text-black/60">{label}</div>
     </div>
   );
 }
@@ -70,7 +67,7 @@ function AmenityChip({ label }: InvestAmenity) {
   const svgSrc = AMENITY_SVG_MAP[label];
 
   return (
-    <div className="inline-flex items-center gap-1 rounded-full border border-[var(--brand-orange)] bg-white/40 px-2 py-1 font-poppins text-xs font-normal text-[var(--brand-black)] transition-all duration-200 hover:bg-[var(--light-peach)]/60">
+    <div className="inline-flex items-center gap-1 rounded-full border border-[var(--brand-orange)] bg-white/40 px-2 py-1  text-xs font-normal text-[var(--brand-black)] transition-all duration-200 hover:bg-[var(--light-peach)]/60">
       <span className="flex h-3 w-3 items-center justify-center ">
         {svgSrc ? (
           <Image

@@ -15,10 +15,9 @@ import {
   INVEST_AMENITIES_COPY,
 } from "@/lib/constants/investamenities";
 
-const heading =
-  "font-syne font-semibold text-h3 leading-h3 text-center text-[var(--black)]";
+const heading = "font-syne font-semibold  text-center text-[var(--black)]";
 const subheading =
-  "font-poppins italic text-card-title leading-card-title text-[var(--black)]";
+  "fitalic text-card-title leading-card-title text-[var(--black)]";
 const bodyText =
   "font-poppins text-body-15 font-normal leading-body text-[var(--black)]";
 const bodyTextMuted =
