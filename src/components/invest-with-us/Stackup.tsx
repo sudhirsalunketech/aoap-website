@@ -168,7 +168,7 @@ export default function Stackup() {
 
         {/* Bottom border */}
         <Image
-          src="/images/invest-with-us-images/dark-bottom-border.png"
+          src="/images/webp-images/dark-bottom-border.webp"
           alt=""
           width={1200}
           height={120}
@@ -252,7 +252,7 @@ export default function Stackup() {
                 </div>
 
                 <Image
-                  src="/images/invest-with-us-images/bottom-grunge-border.png"
+                  src="/images/webp-images/dark-bottom-border.webp"
                   alt=""
                   width={420}
                   height={56}
