@@ -129,8 +129,8 @@ const OffersFaq: React.FC = () => {
           </h2>
           <p className="mt-2 text-base text-gray-600 max-w-2xl mx-auto">
             We want you to arrive ready for the hunt. Here&apos;s exactly how we
-            handle the logistics of your free $1,000 fishing adventure and
-            answers to the questions we hear most.
+            handle the logistics of your fishing adventure and answers to the
+            questions we hear most.
           </p>
         </div>
 

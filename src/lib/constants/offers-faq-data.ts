@@ -24,17 +24,12 @@ export const offersFaqCategories: FAQCategory[] = [
       {
         question: "Are there any hidden upsells?",
         answer:
-          "No. AOAP covers the boat, the fuel, the guide, the gear, and the food. The only things you pay for are your fishing license, fish processing (if you want to keep the meat), or if you add a 5th person to your boat. Guides are professionals and work hard to bring satisfaction to the customers on the trip. Tips are not included in the cost of the trip, but they are greatly appreciated.",
-      },
-      {
-        question: "What if I book multiple cabins?",
-        answer:
-          "Great news! If you have a large group and book more than one cabin, each cabin gets its own free fishing experience. One cabin = one $1,000 trip.",
+          "No. The Fishing Charter Add-On covers the boat, the fuel, the guide, the gear, and the food. The only things you pay for are your fishing license, fish processing (if you want to keep the meat). Guides are professionals and work hard to bring satisfaction to the customers on the trip. Tips are not included in the cost of the trip, but they are greatly appreciated. ",
       },
       {
         question: "Can I reschedule?",
         answer:
-          "Because our pro-guides are in high demand and we are limiting this to 30 spots, you cannot reschedule your fishing slot once it is locked in.",
+          "Because our pro-guides are in high demand, you cannot reschedule your fishing slot once it is locked in.",
       },
     ],
   },
@@ -52,8 +47,7 @@ export const offersFaqCategories: FAQCategory[] = [
       },
       {
         question: "How many people fit on a boat?",
-        answer:
-          "Up to 5 people. (This free offer covers the first 4; a 5th person is an additional $250).",
+        answer: "Up to 5 people.",
       },
       {
         question: "Will I have help reeling in?",
