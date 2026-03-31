@@ -111,7 +111,7 @@ export default function Stackup() {
       <section className="lg:hidden w-full">
         {/* Top border */}
         <Image
-          src="/images/invest-with-us-images/dark-top-border.png"
+          src="/images/webp-images/dark-topborder.webp"
           alt=""
           width={1200}
           height={120}
@@ -206,7 +206,7 @@ export default function Stackup() {
                 {/* Centered step icon will render inside the card */}
 
                 <Image
-                  src="/images/invest-with-us-images/top-grunge-border.png"
+                  src="/images/"
                   alt=""
                   width={420}
                   height={56}
