@@ -210,7 +210,7 @@ const DesktopOfferHighlights = ({
           className={`${glowStyles.glowCard} ${glowStyles.glowCardLight} max-w-3xl mx-auto`}
         >
           {/* Fishing Image */}
-          <div className="relative w-full max-w-3xl mx-auto h-[400px] rounded-2xl mb-50 z-10">
+          {/* <div className="relative w-full max-w-3xl mx-auto h-[400px] rounded-2xl mb-50 z-10">
             <Image
               src="/images/offers/fishing-image.png"
               alt="Free Fishing Charter"
@@ -232,12 +232,12 @@ const DesktopOfferHighlights = ({
                 Live-Scope technology for free.
               </p>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Callout Box */}
         <div
-          className="mt-30 w-full max-w-4xl mx-auto rounded-xl border px-8 py-5"
+          className="mt-10 w-full max-w-4xl mx-auto rounded-xl border px-8 py-5"
           style={{
             backgroundColor: COLORS.lightOrange100,
             borderColor: COLORS.brandOrange,
@@ -263,9 +263,9 @@ const DesktopOfferHighlights = ({
                 The Math is Simple:{" "}
               </span>
               For the price of a standard luxury hotel, you are getting
-              thousands of dollars in racing, riding, dining, and world-class
-              fishing. You aren&apos;t just booking a vacation—you are claiming
-              an experience you&apos;ll talk about for years.
+              thousands of dollars in racing, riding, dining, and activities.
+              You aren&apos;t just booking a vacation-you are claiming an
+              experience you&apos;ll talk about for years.
             </p>
           </div>
         </div>
@@ -274,7 +274,7 @@ const DesktopOfferHighlights = ({
 
     {/* ─── Lock In Your Offer ─── */}
     <section
-      className="max-w-5xl mx-auto mt-20 p-0 rounded-3xl pl-3 pb-3"
+      className="max-w-5xl mx-auto mt-20 p-0 rounded-3xl pl-3 pb-3 hidden"
       style={{ backgroundColor: COLORS.accent2 }}
     >
       <div>
@@ -493,7 +493,7 @@ const MobileOfferHighlights = ({
 
       {/* ─── Lock In Your Offer ─── */}
       <section
-        className="max-w-5xl mt-20 p-0 rounded-3xl pl-3 pb-3 mx-4"
+        className="max-w-5xl mt-20 p-0 rounded-3xl pl-3 pb-3 mx-4 hidden"
         style={{ backgroundColor: COLORS.accent2 }}
       >
         <div>
