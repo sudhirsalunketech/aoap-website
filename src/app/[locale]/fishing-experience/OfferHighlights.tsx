@@ -312,7 +312,7 @@ const DesktopOfferHighlights = ({
           {/* CTA Button */}
           <div className="flex justify-center mt-16">
             <CTAButtonV2
-              text="Claim my $1,000 Free Charter"
+              text="Book My Fishing Charter"
               variant="orange"
               className="!text-base"
               onClick={handleBookClick}
@@ -428,7 +428,7 @@ const MobileOfferHighlights = ({
               isFinalUpgradeHovered ? glowStyles.glowCardActive : ""
             }`}
           >
-            <div className={`${glowStyles.glowContent} p-4`}>
+            {/* <div className={`${glowStyles.glowContent} p-4`}>
               <Image
                 src="/images/offers/fishing-image.png"
                 alt="Free Fishing Charter"
@@ -451,7 +451,7 @@ const MobileOfferHighlights = ({
                   and the Live-Scope technology for free.
                 </p>
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Callout Box */}
@@ -533,7 +533,7 @@ const MobileOfferHighlights = ({
             {/* CTA Button */}
             <div className="flex justify-center mt-14">
               <CTAButtonV2
-                text="Claim my $1,000 Free Charter"
+                text="Book My Fishing Charter"
                 variant="orange"
                 className="!text-sm"
                 onClick={handleBookClick}
