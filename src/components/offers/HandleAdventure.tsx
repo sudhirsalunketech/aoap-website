@@ -105,7 +105,7 @@ const HowItWork = () => {
             <p className="text-base text-center mt-2">
               {" "}
               We want your trip to be as smooth as the water at sunrise. From
-              the moment you book your 4-night stay, <br /> our team goes to
+              the moment you book your stay with AOAP, <br /> our team goes to
               work for you.
             </p>
           </div>
