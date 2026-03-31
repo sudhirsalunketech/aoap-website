@@ -29,9 +29,7 @@ import {
 function StatCard({ value, label }: InvestAmenityStat) {
   return (
     <div className="rounded-2xl border border-[var(--brand-orange)] bg-[var(--light-orange-100)] p-5">
-      <div className="font-syne font-semibold leading-h3 text-black">
-        {value}
-      </div>
+      <div className="font-syne font-semibold  text-black">{value}</div>
       <div className="mt-1 text-sm font-normal text-black/60">{label}</div>
     </div>
   );

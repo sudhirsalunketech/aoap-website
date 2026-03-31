@@ -4,7 +4,7 @@ import Image from "next/image";
 import React from "react";
 import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import {
   IS_THIS_RIGHT_COPY,
   IS_THIS_RIGHT_NOT_FOR_YOU_POINTS,
