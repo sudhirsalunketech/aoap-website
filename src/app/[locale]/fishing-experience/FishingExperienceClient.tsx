@@ -186,7 +186,9 @@ export default function FishingExperienceClient() {
             isMobile ? "justify-center" : "justify-start"
           } text-white z-10`}
         >
-          <div className={isMobile ? "w-full text-center" : "max-w-[580px]"}>
+          <div
+            className={isMobile ? "w-full text-center px-4" : "max-w-[580px]"}
+          >
             <p
               className={`opacity-90 resort-pool ${
                 isMobile ? "text-base" : "text-lg"
