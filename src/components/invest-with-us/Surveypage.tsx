@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import React from "react";
 import GreenCard from "@/components/common/GreenCard";
-import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { usePathname, useRouter } from "next/navigation";
 import {
   SURVEY_BENEFITS,
