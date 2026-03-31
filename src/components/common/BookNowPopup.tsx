@@ -22,6 +22,7 @@ import {
 } from "@/store/features/bookingSlice";
 import { selectCartItems } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
+import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -221,47 +222,41 @@ export default function BookNowPopup({
     setSelectedUnitId(null);
   };
 
-  // Shared popup body content
+  // Shared popup body content — flex column so header/footer stay visible and body scrolls within viewport
   const popupContent = (
     <>
-      <div className="relative">
+      <div
+        className={cn(
+          "relative flex min-h-0 flex-col overflow-hidden",
+          isMobile ? "max-h-full" : "max-h-[85vh]"
+        )}
+      >
         {/* Close Button - Top Right */}
         <button
+          type="button"
           onClick={() => setOpen(false)}
-          className="absolute right-1 top-4 z-50 p-2 hover:opacity-70 transition-opacity"
+          className="absolute right-1 top-4 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-transparent p-0 transition-colors hover:bg-[var(--off-white)]"
           aria-label="Close booking"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 28 28"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="14" cy="14" r="13" fill="#F1F1F1" />
-            <path
-              d="M18 10L10 18"
-              stroke="#494745"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M10 10L18 18"
-              stroke="#494745"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-            />
-          </svg>
+          <X
+            className="h-4 w-4 text-brand-black"
+            strokeWidth={1.5}
+            aria-hidden
+          />
         </button>
-        <div className="">
-          {/* Header */}
-          <div className="flex items-center justify-center pt-6">
-            <div className="flex flex-col items-center mt-10 mb-2 sm:mt-0">
-              <h2 className={styles.bookNowTitle}>Book {title}</h2>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {/* Header — horizontal padding keeps long titles clear of the close control */}
+          <div className="flex shrink-0 items-center justify-center px-12 pb-0 pt-6 sm:px-14">
+            <div className="flex w-full min-w-0 max-w-full flex-col items-center text-center mt-10 mb-2 sm:mt-0">
+              <h2
+                className={cn(styles.bookNowTitle, "text-balance break-words")}
+              >
+                Book {title}
+              </h2>
               <p className={styles.selectAccommodation}>Select Accommodation</p>
             </div>
           </div>
-          <div className="space-y-4 min-h-[400px] max-h-[400px] overflow-y-auto px-6 pb-4 scrollbar-hide">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 pb-4">
             {/* Guest Selection */}
             <div>
               <div className={styles.guestHeader}>
@@ -281,13 +276,7 @@ export default function BookNowPopup({
                       onClick={() => handleCounterDecrement(adults, setAdults)}
                       className={styles.counterButton}
                     >
-                      <Image
-                        src="/icons/minus.svg"
-                        alt="Decrease"
-                        width={12}
-                        height={2}
-                        unoptimized
-                      />
+                      <Minus className="h-8 w-7" strokeWidth={2} aria-hidden />
                     </button>
                     <span className={styles.guestValue}>{adults}</span>
                     <button
@@ -303,13 +292,7 @@ export default function BookNowPopup({
                       }}
                       className={styles.counterButton}
                     >
-                      <Image
-                        src="/icons/plus.svg"
-                        alt="Increase"
-                        width={14}
-                        height={14}
-                        unoptimized
-                      />
+                      <Plus className="h-6 w-6" strokeWidth={2} aria-hidden />
                     </button>
                   </div>
                 </div>
@@ -323,13 +306,7 @@ export default function BookNowPopup({
                       }
                       className={styles.counterButton}
                     >
-                      <Image
-                        src="/icons/minus.svg"
-                        alt="Decrease"
-                        width={12}
-                        height={2}
-                        unoptimized
-                      />
+                      <Minus className="h-8 w-7" strokeWidth={2} aria-hidden />
                     </button>
                     <span className={styles.guestValue}>{childrenCount}</span>
                     <button
@@ -345,13 +322,7 @@ export default function BookNowPopup({
                       }}
                       className={styles.counterButton}
                     >
-                      <Image
-                        src="/icons/plus.svg"
-                        alt="Increase"
-                        width={14}
-                        height={14}
-                        unoptimized
-                      />
+                      <Plus className="h-6 w-6" strokeWidth={2} aria-hidden />
                     </button>
                   </div>
                 </div>
@@ -363,13 +334,7 @@ export default function BookNowPopup({
                       onClick={() => handleCounterDecrement(pets, setPets)}
                       className={styles.counterButton}
                     >
-                      <Image
-                        src="/icons/minus.svg"
-                        alt="Decrease"
-                        width={12}
-                        height={2}
-                        unoptimized
-                      />
+                      <Minus className="h-8 w-7" strokeWidth={2} aria-hidden />
                     </button>
                     <span className={styles.guestValue}>{pets}</span>
                     <button
@@ -379,13 +344,7 @@ export default function BookNowPopup({
                       }}
                       className={styles.counterButton}
                     >
-                      <Image
-                        src="/icons/plus.svg"
-                        alt="Increase"
-                        width={14}
-                        height={14}
-                        unoptimized
-                      />
+                      <Plus className="h-6 w-6" strokeWidth={2} aria-hidden />
                     </button>
                   </div>
                 </div>
@@ -464,7 +423,7 @@ export default function BookNowPopup({
         </div>
 
         {/* Footer Buttons */}
-        <div className="px-5 pb-4 pt-4 flex justify-between gap-3 border-t shadow-md">
+        <div className="flex shrink-0 justify-between gap-3 border-t px-5 pb-4 pt-4 shadow-md">
           <button
             type="button"
             onClick={handleCancel}
@@ -507,7 +466,10 @@ export default function BookNowPopup({
           createPortal(
             <div className={styles.mobileOverlay} onClick={handleCancel}>
               <div
-                className={cn(styles.mobileBottomSheet, "rounded-t-[12px]")}
+                className={cn(
+                  styles.mobileBottomSheet,
+                  "flex max-h-[90vh] min-h-0 flex-col overflow-hidden rounded-t-[12px]"
+                )}
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Grunge border image on top */}
@@ -525,7 +487,7 @@ export default function BookNowPopup({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-[500px] w-full max-h-[85vh] h-auto p-0 bg-white shadow-lg rounded-xl [&>button]:hidden">
+      <DialogContent className="flex max-h-[85vh] min-h-0 w-full max-w-[500px] flex-col gap-0 overflow-hidden bg-white p-0 shadow-lg rounded-xl [&>button]:hidden">
         <DialogTitle className="sr-only">Book Now</DialogTitle>
         {popupContent}
       </DialogContent>

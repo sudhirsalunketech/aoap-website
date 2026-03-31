@@ -17,10 +17,11 @@ import {
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
+import { AlertCircle, CircleArrowRight, CircleArrowUp, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
 import BookNowPopup from "./BookNowPopup";
 import PriceBreakdownPopover from "./PriceBreakdownPopover";
 import Checkbox from "./form-fields/Checkbox";
@@ -378,29 +379,12 @@ export default function BookingSummary({
           {/* Warning Message */}
           {remainingGuests > 0 && !skipRemainingGuests && (
             <div className="mb-4 p-3 additional-accommodation-required-container flex items-start gap-2">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="flex-shrink-0 mt-0.5"
-              >
-                <path
-                  d="M10 18.3333C14.6024 18.3333 18.3333 14.6024 18.3333 10C18.3333 5.39763 14.6024 1.66667 10 1.66667C5.39763 1.66667 1.66667 5.39763 1.66667 10C1.66667 14.6024 5.39763 18.3333 10 18.3333Z"
-                  stroke="#EF4444"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M10 6.66667V10M10 13.3333H10.0083"
-                  stroke="#EF4444"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <AlertCircle
+                className="flex-shrink-0 mt-0.5 text-red-500"
+                size={20}
+                strokeWidth={1.5}
+                aria-hidden
+              />
               <p className="text-sm text-gray-800 additional-accommodation-required-text">
                 Additional Accommodation required for&nbsp;
                 <span>{remainingGuests} Remaining guests.</span>
@@ -498,28 +482,12 @@ export default function BookingSummary({
                   className={styles.mobileDrawerPayButton}
                 >
                   <span>Proceed to Payment</span>
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 28 28"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
+                  <CircleArrowRight
                     className={styles.mobileDrawerPayButtonArrow}
-                  >
-                    <circle
-                      cx="14"
-                      cy="14"
-                      r="13.5"
-                      stroke="#FFFFFF"
-                      strokeWidth="1"
-                    />
-                    <g transform="translate(8.5, 9)">
-                      <path
-                        d="M9.04128 5.28H0V4.32H9.04128L5.39568 0.6744L6.08 0L10.88 4.8L6.08 9.6L5.39568 8.9256L9.04128 5.28Z"
-                        fill="#FFFFFF"
-                      />
-                    </g>
-                  </svg>
+                    size={28}
+                    strokeWidth={1}
+                    aria-hidden
+                  />
                 </button>
               ) : (
                 <button
@@ -535,13 +503,11 @@ export default function BookingSummary({
                     className="filter-apply-button-icon"
                     style={{ position: "absolute", right: "0.75rem" }}
                   >
-                    <Image
-                      src="/icons/orange-circle-arrow.svg"
-                      alt="Arrow in circle"
-                      width={28}
-                      height={28}
-                      className="w-7 h-7 ctIcon"
-                      unoptimized
+                    <CircleArrowRight
+                      className="w-7 h-7 ctIcon text-white"
+                      size={28}
+                      strokeWidth={1}
+                      aria-hidden
                     />
                   </div>
                 </button>
@@ -584,51 +550,42 @@ export default function BookingSummary({
         {isMobileExpanded ? (
           /* ── Expanded: full booking-summary-card styled drawer ── */
           <div className={styles.mobileDrawer}>
-            {/* Close (X) button */}
-            <button
-              className={styles.mobileDrawerClose}
-              onClick={() => setIsMobileExpanded(false)}
-              aria-label="Close"
-            >
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 28 28"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+            <div className={styles.mobileDrawerHeader}>
+              <div className={styles.mobileDrawerHeaderSpacer} aria-hidden />
+              <p
+                className={`booking-summary-card__title ${styles.mobileDrawerTitle}`}
               >
-                <circle cx="14" cy="14" r="13" fill="#F1F1F1" />
-                <path
-                  d="M18 10L10 18"
-                  stroke="#494745"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M10 10L18 18"
-                  stroke="#494745"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-
-            {/* Same layout as desktop booking-summary-card */}
-            <div className="flex items-center justify-between">
-              <p className="booking-summary-card__title">
                 {t("bookingSummary")}
               </p>
-              {!showActions && (
-                <Link
-                  href={listingsHref}
-                  className="flex items-center gap-1 text-sm font-medium hover:opacity-80 text-[#c8622a]"
+              <div className={styles.mobileDrawerHeaderRight}>
+                {!showActions && (
+                  <Link
+                    href={listingsHref}
+                    className={styles.mobileDrawerEditLink}
+                  >
+                    <span
+                      className={`material-symbols-outlined ${styles.mobileDrawerEditLinkIcon}`}
+                    >
+                      edit
+                    </span>
+                    Edit
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className={styles.mobileDrawerClose}
+                  onClick={() => setIsMobileExpanded(false)}
+                  aria-label="Close"
                 >
-                  <span className="material-symbols-outlined text-[16px]">
-                    edit
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F1F1F1]">
+                    <X
+                      className="h-4 w-4 text-[#494745]"
+                      strokeWidth={1.2}
+                      aria-hidden
+                    />
                   </span>
-                  Edit
-                </Link>
-              )}
+                </button>
+              </div>
             </div>
 
             <div className={styles.mobileDrawerContent}>
@@ -685,29 +642,12 @@ export default function BookingSummary({
                 className={styles.mobileBottomBarButton}
               >
                 <span>Proceed to Payment</span>
-                {/* White circle arrow – visible on orange background */}
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 28 28"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className={styles.mobileBottomBarButtonArrow}
-                >
-                  <circle
-                    cx="14"
-                    cy="14"
-                    r="13.5"
-                    stroke="#FFFFFF"
-                    strokeWidth="1"
-                  />
-                  <g transform="translate(8.5, 9)">
-                    <path
-                      d="M9.04128 5.28H0V4.32H9.04128L5.39568 0.6744L6.08 0L10.88 4.8L6.08 9.6L5.39568 8.9256L9.04128 5.28Z"
-                      fill="#FFFFFF"
-                    />
-                  </g>
-                </svg>
+                <CircleArrowRight
+                  className={`${styles.mobileBottomBarButtonArrow} text-white`}
+                  size={28}
+                  strokeWidth={1}
+                  aria-hidden
+                />
               </button>
             </div>
           </>

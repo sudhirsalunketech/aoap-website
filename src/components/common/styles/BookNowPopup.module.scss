@@ -9,6 +9,9 @@
   font-weight: $font-weight-semibold;
   line-height: normal;
   margin: 0 0 1.5rem 0; // mb-2 equivalent (0.5rem = 8px)
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .selectAccommodation {
@@ -88,8 +91,11 @@
   cursor: pointer;
   transition: all 0.2s ease;
 
-  img {
-    transition: filter 0.2s ease;
+  img,
+  svg {
+    transition:
+      color 0.2s ease,
+      filter 0.2s ease;
   }
 
   &:hover:not(:disabled),
@@ -180,9 +186,22 @@
   font-size: 0.56rem;
   font-weight: 600;
   text-transform: uppercase;
-  white-space: nowrap;
   line-height: 1.2;
   z-index: 3;
+  text-align: center;
+  // Keep map labels uniform across devices (consistent width/height)
+  width: clamp(120px, 40vw, 180px);
+  white-space: normal;
+  overflow: hidden;
+  line-clamp: 2;
+  min-height: calc(2 * 1.2em);
+  margin-left: 0.55rem;
+}
+
+@media (max-width: 640px) {
+  .cabinAreaPinLabel {
+    width: 130px;
+  }
 }
 
 .cabinAreaPinLine {
