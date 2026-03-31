@@ -43,7 +43,7 @@ function StackupAccordionSection({
           }`}
         >
           <Image
-            src="/images/invest-with-us-images/chevon-down.svg"
+            src="/icons/chevron-down.svg"
             alt=""
             width={18}
             height={18}
