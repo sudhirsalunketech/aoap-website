@@ -3,7 +3,7 @@
 import Image from "next/image";
 import GreenCard from "@/components/common/GreenCard";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   SURVEY_BENEFITS,
   SURVEY_GREEN_CARDS,
@@ -12,13 +12,9 @@ import {
 
 export default function Surveypage() {
   const router = useRouter();
-  const pathname = usePathname();
 
   const handleBookCallClick = () => {
-    const segments = pathname.split("/").filter(Boolean);
-    const locale = segments[0];
-    const targetPath = locale ? `/contact-us` : "/contact-us";
-    router.push(targetPath);
+    router.push("/contact-us");
   };
 
   return (
