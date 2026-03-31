@@ -200,6 +200,16 @@ a {
   --scrollbar-thumb-hover: #{$scrollbar-thumb-hover};
   --shadow-elevated-md: 0 8px 24px #{rgba($black, 0.1)};
 
+  // Stackup component tokens
+  --color-brand-bg: #111009;
+  --color-white: #ffffff;
+  --color-white-70: rgba(255, 255, 255, 0.7);
+  --color-white-60: rgba(255, 255, 255, 0.6);
+  --color-white-20: rgba(255, 255, 255, 0.2);
+  --color-white-10: rgba(255, 255, 255, 0.1);
+  --color-white-05: rgba(255, 255, 255, 0.05);
+  --color-black-10: rgba(0, 0, 0, 0.1);
+
   --rating-1: #df3232;
   --rating-unselected: #e6e6e6;
   --rating-pre-2-bg: #ffeee8;
