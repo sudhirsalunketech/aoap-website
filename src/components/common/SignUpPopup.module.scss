@@ -700,11 +700,53 @@
       }
     }
 
+    /**
+     * Edit email/phone row should align with OTP box:
+     * `.otpInputBoxWrapper` is max-width: 433px and has horizontal padding.
+     * We mirror that so the PhoneInput + buttons line up with OTP inputs.
+     */
+    & .editContactContainer {
+      width: 90%;
+      max-width: 90%; // match `.otpInputBoxWrapper`
+      margin: 0.6em auto 0;
+      padding: 0 30px; // match `.otpInputBoxWrapper` horizontal padding
+      box-sizing: border-box;
+      position: relative;
+      padding-bottom: 34px; // reserve space for 1-2 line inline error without shifting layout
+
+      @media (max-width: 767px) {
+        padding: 0 16px; // match mobile OTP padding
+        padding-bottom: 34px;
+      }
+    }
+
     & .editContactRow {
       display: flex;
       align-items: center;
       gap: 0.6em;
-      margin-top: 0.6em;
+      width: 100%;
+      min-width: 0;
+      align-items: center;
+    }
+
+    // Wrapper passed as `formGroupClassName` to PhoneInput so it can take remaining width.
+    & .editContactPhoneField {
+      flex: 1 1 auto;
+      min-width: 0;
+      position: relative;
+    }
+
+    & .editContactInlineError {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--error-red);
+      text-align: left;
+      white-space: normal;
+      width: 100%;
     }
 
     & .editContactInput {

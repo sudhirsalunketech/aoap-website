@@ -145,7 +145,7 @@ const MobileTestimonialSection = ({
 }: HoverStateProps) => (
   <>
     {/* ─── Activity Section ─── */}
-    <section className={`${styles.grungeContainer} !-mt-10 pb-8`}>
+    <section className={`${styles.grungeContainer} !mt-10 pb-8`}>
       <div
         className={`${styles.sectionContent} flex flex-col max-w-7xl mx-auto px-4 !justify-center !items-center`}
       >
@@ -193,27 +193,13 @@ const MobileTestimonialSection = ({
         </div>
         <div className="mt-12 flex flex-col items-center">
           <CTAButtonV2
-            text="Claim my $1,000 Free Charter"
+            text="Book My Fishing Charter"
             variant="orange"
             className="!text-base"
             onClick={() =>
               window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer")
             }
           />
-          <p className="mt-2 text-base md:text-lg font-semibold text-white">
-            <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
-              <Image
-                src="/icons/home-heading-bg.svg"
-                alt=""
-                fill
-                className="object-contain"
-                aria-hidden="true"
-              />
-              <span className="relative z-10 whitespace-nowrap">
-                Just use code &apos;FISH&apos; at checkout
-              </span>
-            </span>
-          </p>
         </div>
       </div>
     </section>
