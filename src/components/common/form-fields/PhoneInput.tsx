@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 
 const DEFAULT_COUNTRY_SELECT_CLASSNAME =
-  "h-full! border-r! border-r-[#D6E0F5]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!";
+  "h-full! border-r! border-r-[var(--border-periwinkle)]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!";
 
 type PhoneInputProps = {
   label: string;
@@ -155,9 +155,10 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           {required && <span className="text-red-600">*</span>}
         </label>
         <div
-          className={`relative box-border w-full h-[53px] rounded-[10px] border border-[#D2D8E4] bg-white ${
+          className={`relative box-border w-full h-[53px] rounded-[10px] border border-[var(--border-light-blue)] bg-white ${
             inputWrapperClassName ?? ""
           }`}
+          style={error ? { borderColor: "var(--error-red)" } : undefined}
           ref={inputWrapperRef}
         >
           <span
@@ -202,7 +203,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                   onTouchEnd={(event) => event.stopPropagation()}
                 >
                   <div
-                    className="h-[448px] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.10)] [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
+                    className="h-[448px] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[var(--shadow-elevated-md)] [scrollbar-color:var(--scrollbar-thumb)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-thumb)] [&::-webkit-scrollbar-thumb:hover]:bg-[var(--scrollbar-thumb-hover)]"
                     style={{
                       width: `${dropdownWidth}px`,
                       maxWidth: "calc(100vw - 32px)",
@@ -233,7 +234,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                           </span>
                           <span className="relative h-5 w-5 shrink-0 rounded-full border border-black">
                             {isSelected && (
-                              <span className="absolute inset-0 rounded-full border-4 border-[#F5A039]" />
+                              <span className="absolute inset-0 rounded-full border-4 border-[var(--brand-orange)]" />
                             )}
                           </span>
                         </button>
@@ -243,7 +244,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                 </div>
               ) : (
                 <div
-                  className="absolute top-[calc(100%+4px)] left-0 z-50 bg-white rounded-md border border-gray-200 shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[220px] overflow-y-auto py-1 [scrollbar-color:#c2c2c2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c2c2c2] [&::-webkit-scrollbar-thumb:hover]:bg-[#a9a9a9]"
+                  className="absolute top-[calc(100%+4px)] left-0 z-50 bg-white rounded-md border border-[var(--divider-gray)] shadow-[var(--shadow-elevated-md)] max-h-[220px] overflow-y-auto py-1 [scrollbar-color:var(--scrollbar-thumb)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-thumb)] [&::-webkit-scrollbar-thumb:hover]:bg-[var(--scrollbar-thumb-hover)]"
                   style={{
                     width: `${dropdownWidth}px`,
                     left: `${-desktopDropdownOffsetLeft}px`,
@@ -262,8 +263,8 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                         }}
                         className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between gap-3 transition-colors duration-150 ${
                           isSelected
-                            ? "bg-linear-to-r from-[#fff7f1] to-[#f6e6d0] text-orange-600 font-semibold"
-                            : "text-[#3A3A3A] hover:bg-[#fef7f0]"
+                            ? "bg-linear-to-r from-[var(--gradient-cream-light)] to-[var(--gradient-cream)] text-[var(--brand-orange-200)] font-semibold"
+                            : "text-[var(--text-dark)] hover:bg-[var(--light-orange-100)]"
                         }`}
                         role="option"
                         aria-selected={isSelected}
@@ -271,7 +272,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                         <span className="whitespace-nowrap text-sm">
                           {country.code} ({country.short})
                         </span>
-                        <span className="text-[10px] text-[#9AA3B2] truncate ml-2">
+                        <span className="text-[10px] text-[var(--placeholder-gray)] truncate ml-2">
                           {country.name}
                         </span>
                       </button>
@@ -284,7 +285,10 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           <input ref={ref} type="text" className={inputClassName} {...props} />
         </div>
         {error && (
-          <span className={errorClassName ?? "text-red-500 text-xs mt-1 block"}>
+          <span
+            className={errorClassName ?? "text-xs mt-1 block"}
+            style={!errorClassName ? { color: "var(--error-red)" } : undefined}
+          >
             {error}
           </span>
         )}

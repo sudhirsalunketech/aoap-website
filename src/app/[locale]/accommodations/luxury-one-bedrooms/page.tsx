@@ -1,5 +1,13 @@
 import StayDetailPage from "@/components/stays/StayDetailPage";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
+import { getCanonicalUrl } from "@/lib/seo/page-metadata";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: getCanonicalUrl("/accommodations/luxury-one-bedrooms"),
+  },
+};
 
 const luxuryOneBedroomData: StayDetailData = {
   id: "luxury-one-bedrooms",

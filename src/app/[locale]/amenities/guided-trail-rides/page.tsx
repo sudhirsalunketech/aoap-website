@@ -1,6 +1,14 @@
 import ExperienceDetailPage from "@/components/all-inclusive-experience/ExperienceDetailsPage";
 import { ExperienceDetailData } from "@/lib/constants/ExperienceDetailTypes";
+import { getCanonicalUrl } from "@/lib/seo/page-metadata";
+import type { Metadata } from "next";
 import React from "react";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: getCanonicalUrl("/amenities/guided-trail-rides"),
+  },
+};
 const guidedTrailRidesData: ExperienceDetailData = {
   id: "guided-trail-rides",
 

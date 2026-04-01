@@ -101,7 +101,7 @@ export default function OfferSection() {
 
           <div className="mt-6 flex flex-col items-center gap-3">
             <CTAButtonV2
-              text="Claim my $1,000 Free Charter"
+              text="Book My Fishing Charter"
               variant="orange"
               className="!text-base"
               onClick={() =>

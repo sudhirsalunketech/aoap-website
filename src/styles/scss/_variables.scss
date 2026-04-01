@@ -127,6 +127,8 @@ $white-30: #ffffff; // 30% opacity
 $gray-333: #333333;
 $gray-333-short: #333;
 $border-gray: #e2e2e2;
+// Checkout form section rules (`<hr>` dividers)
+$checkout-hr-divider: #e2e2e2;
 $surface-bg-2: #f1f2e4;
 $surface-border-1: #e1e2d1;
 $accent-warm-brown: #8b6b58;
@@ -155,7 +157,7 @@ $grey-300: #bec3d0;
 $table-header-bg: #f5ebdd;
 
 // Status/Error colors
-$error-red: #dc2626;
+$error-red: #ff4d4f;
 $success-green: #16a34a;
 
 // Toast Colors
@@ -206,6 +208,12 @@ $mobile-back-button-text: #1e232c;
 $scrollbar-thumb: #c2c2c2;
 $scrollbar-thumb-hover: #a9a9a9;
 $ui-highlight-peach: #ffd09f;
+
+// Nav, phone input, dialogs (Tailwind + inline styles)
+$brand-orange-hover: #e8922e;
+$border-periwinkle: #d6e0f5;
+$nav-icon-muted: #666666;
+$form-field-hint-amber: #b45309;
 
 // Card gradient colors
 $gradient-cream: #f6e6d0;
