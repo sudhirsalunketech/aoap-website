@@ -186,7 +186,9 @@ export default function FishingExperienceClient() {
             isMobile ? "justify-center" : "justify-start"
           } text-white z-10`}
         >
-          <div className={isMobile ? "w-full text-center" : "max-w-[580px]"}>
+          <div
+            className={isMobile ? "w-full text-center px-4" : "max-w-[580px]"}
+          >
             <p
               className={`opacity-90 resort-pool ${
                 isMobile ? "text-base" : "text-lg"
@@ -303,13 +305,13 @@ export default function FishingExperienceClient() {
           >
             <div className="flex flex-col">
               <span className="text-lg text-center font-bold text-white relative inline-block">
-                Why This Offer is Special
+                Why This Add-On Is Special
                 <Image
                   src="/images/marker-lines-2.gif"
                   alt="Marker"
                   width={60}
                   height={60}
-                  className="absolute left-[calc(50%+80px)] top-[-30px] w-[60px] h-[60px] z-20"
+                  className="absolute left-[calc(50%+90px)] top-[-30px] w-[60px] h-[60px] z-20"
                   unoptimized
                 />
               </span>

@@ -54,7 +54,7 @@
   align-items: center;
   gap: 5px;
   color: $gray-medium-dark;
-  font-size: 16px;
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -62,12 +62,19 @@
   &:hover {
     color: #111827;
   }
+  @media only screen and (min-width: 1024px) {
+    font-size: 1rem;
+  }
 }
 
 .backArrow {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
   flex-shrink: 0;
+  @media only screen and (min-width: 1024px) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
 }
 
 .backDivider {
@@ -134,7 +141,7 @@
   align-items: center;
   gap: 5px;
   color: $gray-medium-dark;
-  font-size: 16px;
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -142,12 +149,19 @@
   &:hover {
     color: #111827;
   }
+  @media (min-width: 1024px) {
+    font-size: 1rem;
+  }
 }
 
 .backArrow {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
   flex-shrink: 0;
+  @media only screen and (min-width: 1024px) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
 }
 
 .backDivider {
@@ -242,6 +256,11 @@
 .mainColumn {
   flex: 1;
   min-width: 0;
+  padding-inline: 1rem;
+
+  @media only screen and (min-width: 1024px) {
+    padding-inline: 0;
+  }
 }
 
 .mobileBackNav {
