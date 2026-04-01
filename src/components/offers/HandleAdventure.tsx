@@ -105,13 +105,13 @@ const HowItWork = () => {
             <p className="text-base text-center mt-2">
               {" "}
               We want your trip to be as smooth as the water at sunrise. From
-              the moment you book your stay with AOAP, <br /> our team goes to
-              work for you.
+              the moment you book your stay with AOAP,{" "}
+              <br className="hidden md:block" /> our team goes to work for you.
             </p>
           </div>
 
           {/* Grid Cards */}
-          <div className="w-full px-4 mt-10 md:mt-16 z-10 relative pb-20">
+          <div className="w-full px-4 mt-16 md:mt-16 z-10 relative pb-20">
             <div className="container mx-auto xl:max-w-[1200px] 2xl:max-w-[1200px]">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-20 gap-6 lg:gap-4">
                 {cardsData.map((card, index) => (
