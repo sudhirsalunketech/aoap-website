@@ -1,8 +1,8 @@
+import { getSiteBaseUrl } from "@/lib/seo/site-url";
 import { sitemapConfig } from "@/lib/sitemap-config";
 import { sanitizeSlug } from "@/lib/sitemap-utils";
-import { getSiteBaseUrl } from "@/lib/seo/site-url";
-import { MetadataRoute } from "next";
 import { readFile } from "fs/promises";
+import { MetadataRoute } from "next";
 import path from "path";
 
 // Type definitions based on actual API responses
