@@ -60,8 +60,11 @@ const ReviewsComponent = () => {
 
   return (
     <>
-      <div className="hidden md:block mt-4 md:mt-6 md:ml-2" id="reviews">
-        <div className="px-2 md:pl-[40px] pt-4 md:pt-[30px] w-full">
+      <div
+        className="hidden md:block mt-4 md:mt-6 md:ml-2 bg-white rounded-md shadow-sm p-4 md:p-6"
+        id="reviews"
+      >
+        <div className="w-full">
           <h1 className={`${styles.sectionLabel} !text-lg md:!text-2xl`}>
             Reviews
           </h1>

@@ -1,10 +1,16 @@
 "use client";
+import AboutCabin from "@/components/cabin-details/AboutCabin";
 import BackButton from "@/components/common/BackButton";
 import MainNavbarV2 from "@/components/common/MainNavbarV2/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { useRouter } from "@/i18n/navigation";
+import {
+  fetchCabinDetail,
+  type CabinDetailResponse,
+} from "@/lib/api/cabinDetails";
 import styles from "@/styles/scss/cabindetails.module.scss";
-import { use } from "react";
-import AboutCabin from "../aboutThisCabins/page";
+import { useParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import AmenitiesSection from "../AmenitiesSection";
 import CabinGallery from "../CabinGallery";
 import CabinMeta from "../CabinMeta";
@@ -12,14 +18,60 @@ import GuestFavouriteCard from "../GuestFavouriteCard";
 import CabinSections from "../LinkComponent";
 import MapComponent from "../MapComponent";
 import ReviewsComponent from "../ReviewsComponent";
-import StickyCTA from "../StickyCTA";
+// import StickyCTA from "../StickyCTA";
 
-type CabinDetailsPageProps = {
-  params: Promise<{ id: string }>;
-};
+const CabinDetailsPage = () => {
+  const router = useRouter();
+  const params = useParams<{ id?: string | string[] }>();
+  const id = Array.isArray(params?.id) ? params?.id?.[0] : params?.id;
+  const numericId = useMemo(() => Number(id), [id]);
+  const isValidCabinId = Number.isFinite(numericId) && numericId > 0;
+  const [detail, setDetail] = useState<CabinDetailResponse | null>(null);
 
-const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
-  const { id } = use(params);
+  useEffect(() => {
+    if (!isValidCabinId) {
+      router.replace("/");
+    }
+  }, [isValidCabinId, router]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const run = async () => {
+      try {
+        if (!isValidCabinId) return;
+        const data = await fetchCabinDetail(numericId);
+        if (cancelled) return;
+        setDetail(data);
+      } catch {
+        if (cancelled) return;
+        setDetail(null);
+        router.replace("/");
+      } finally {
+        // no-op
+      }
+    };
+    run();
+    return () => {
+      cancelled = true;
+    };
+  }, [isValidCabinId, numericId, router]);
+
+  if (!isValidCabinId) return null;
+  if (!detail) return null;
+
+  const title =
+    detail?.catalog?.productTitle || detail?.catalog?.productName || undefined;
+  const imageUrls = detail?.catalog?.productImages ?? undefined;
+  const overview = detail?.catalog?.productOverview ?? undefined;
+  const description = detail?.catalog?.productDescription ?? undefined;
+  const amenities = detail?.amenities ?? undefined;
+  const bedrooms = detail?.catalog?.attributes?.no_of_bedrooms ?? undefined;
+  const bathrooms = detail?.catalog?.attributes?.no_of_bathrooms ?? undefined;
+  const beds = detail?.catalog?.attributes?.no_of_beds ?? undefined;
+  const guests =
+    (detail?.catalog?.attributes?.people as number | null | undefined) ??
+    (detail?.catalog?.attributes?.maxGuests as number | null | undefined) ??
+    (beds != null ? Number(beds) * 2 : undefined);
 
   return (
     <>
@@ -44,7 +96,16 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
           <div id="photos" className={styles["cabin-scroll"]}>
             {/* Hero Gallery - Full width on all screens */}
             <CabinGallery
-              mobileMetaSlot={<CabinMeta />}
+              title={title}
+              imageUrls={Array.isArray(imageUrls) ? imageUrls : undefined}
+              mobileMetaSlot={
+                <CabinMeta
+                  subtitle={title}
+                  guests={guests ?? undefined}
+                  bedrooms={bedrooms != null ? Number(bedrooms) : undefined}
+                  bathrooms={bathrooms != null ? Number(bathrooms) : undefined}
+                />
+              }
               mobileGuestFavSlot={<GuestFavouriteCard />}
             />
           </div>
@@ -55,7 +116,12 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
             <div className="w-full min-w-0">
               {/* Cabin Meta - Desktop only (mobile shown inside CabinGallery) */}
               <div className="hidden md:block">
-                <CabinMeta />
+                <CabinMeta
+                  subtitle={title}
+                  guests={guests ?? undefined}
+                  bedrooms={bedrooms != null ? Number(bedrooms) : undefined}
+                  bathrooms={bathrooms != null ? Number(bathrooms) : undefined}
+                />
               </div>
 
               {/* Guest Favourite Card - Desktop only (mobile shown inside CabinGallery white card) */}
@@ -73,7 +139,12 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
 
               {/* About This Cabin Section */}
               <div id="about" className={styles["cabin-scroll"]}>
-                <AboutCabin />
+                <AboutCabin
+                  overview={overview ?? undefined}
+                  description={description ?? undefined}
+                  imageUrls={Array.isArray(imageUrls) ? imageUrls : undefined}
+                  amenities={amenities}
+                />
               </div>
 
               {/* Reviews */}
@@ -83,7 +154,10 @@ const CabinDetailsPage = ({ params }: CabinDetailsPageProps) => {
 
               {/* Map */}
               <div id="map" className={styles["cabin-scroll"]}>
-                <MapComponent />
+                <MapComponent
+                  imageUrls={Array.isArray(imageUrls) ? imageUrls : undefined}
+                  title={title}
+                />
               </div>
             </div>
           </div>
