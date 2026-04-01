@@ -37,13 +37,26 @@ const createToast = (
   const mergedOptions = { ...DEFAULT_OPTIONS, ...options };
 
   return toast.custom(
-    (toastId) =>
-      createElement(CustomToast, {
+    (toastInstance) => {
+      const resolvedToastId =
+        typeof toastInstance === "object" &&
+        toastInstance !== null &&
+        "id" in toastInstance
+          ? (toastInstance as { id: string | number }).id
+          : (toastInstance as string | number);
+
+      return createElement(CustomToast, {
         title,
         message,
         variant,
-        onClose: () => toast.dismiss(toastId),
-      }),
+        onClose: () => {
+          toast.dismiss(resolvedToastId);
+          // Fallback for cases where custom toast instance id mapping is unstable.
+          toast.dismiss();
+        },
+        durationMs: mergedOptions.duration,
+      });
+    },
     {
       duration: mergedOptions.duration,
       position: mergedOptions.position,

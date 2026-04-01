@@ -553,24 +553,29 @@
   color: var(--text-dark);
 }
 .line {
-  width: 150px;
-  height: 0;
-  opacity: 1;
-  border-width: 1px;
-  border-top: 1px solid #e0e0e0;
+  border: none;
   margin: 15px 0;
+  height: 1px;
+  background: $checkout-hr-divider;
+  width: 100%;
 }
 
 .formGrid {
   display: grid;
   gap: 20px;
 
+  /* minmax(0, 1fr) + min-width on children avoids one column (e.g. phone + nowrap
+     country code) forcing min-content width and squeezing middle columns on desktop. */
   &.cols3 {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   &.cols2 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > * {
+    min-width: 0;
   }
 }
 
@@ -578,6 +583,7 @@
   display: flex;
   flex-direction: column;
   width: 100%; // Adjusted to be responsive
+  min-width: 0;
   height: auto; // Let content define height
   // margin-top: 15px;
   opacity: 1;
@@ -606,6 +612,8 @@
 .formInput,
 .formSelect {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 14px 23px;
   height: 44px;
   border-radius: 10px;
@@ -663,6 +671,7 @@
 .customSelectWrapper {
   position: relative;
   width: 100%;
+  min-width: 0;
 }
 
 .customSelectTrigger {
@@ -746,6 +755,7 @@
   display: flex;
   align-items: center;
   width: 100%;
+  min-width: 0;
   height: 44px;
   background: #fff;
   border: 1px solid #d2d8e4;
@@ -780,7 +790,7 @@
 
 .phoneCustomSelectWrapper {
   position: relative;
-  min-width: 72px;
+  min-width: 60px;
   flex-shrink: 0;
 }
 
@@ -819,6 +829,7 @@
 
 .phoneInput {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
@@ -831,23 +842,77 @@
 
   &::placeholder {
     color: #848484;
-    @media (max-width: 769px) {
-      font-size: 16px;
-    }
   }
-  border: none;
-  outline: none;
-  font-size: 16px;
 }
 
 .phoneInput::placeholder {
   color: #a0a0a0;
 }
 
+/* Compact form text only for desktop widths up to 1300px */
+@media (min-width: 769px) and (max-width: 1300px) {
+  .formInput,
+  .formSelect {
+    font-size: 12px;
+    line-height: 20px;
+
+    &::placeholder {
+      font-size: 12px;
+      line-height: 20px;
+    }
+  }
+
+  .customSelectTrigger {
+    font-size: 12px;
+  }
+
+  .countrySelect {
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .phoneCodeMeasure {
+    font-size: 12px;
+  }
+
+  .phoneCustomSelectTrigger {
+    font-size: 12px;
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .phoneInput {
+    font-size: 12px;
+    line-height: 20px;
+    padding-left: 6px;
+  }
+
+  .phoneCustomSelectWrapper {
+    flex: 0 0 auto;
+    min-width: 60px;
+    max-width: 72px;
+  }
+
+  .phoneWrapper {
+    padding: 0 10px;
+  }
+
+  .divider {
+    margin: 0;
+  }
+}
+
 .phoneIcon {
   font-size: 18px;
   color: #555;
   margin-left: 8px;
+}
+
+// Checkout form spacing hook for shared FormDatePicker
+.checkoutDobFieldWrapper {
+  margin-bottom: 1.6em;
 }
 
 .saveButton {
@@ -1698,6 +1763,12 @@
 .termsLink {
   color: #e97737;
   text-decoration: none;
+
+  &:hover {
+    color: $brand-orange-200;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 .loginDivider {
@@ -1737,7 +1808,8 @@
   display: flex;
   width: 6.875rem;
   height: 2.75rem;
-  padding: 0.6875rem 1.625rem;
+  padding: 0; // prevent inherited/default padding from shifting/clipping icon
+  box-sizing: border-box;
   justify-content: center;
   align-items: center;
   gap: 0.625rem;
@@ -1787,8 +1859,11 @@
 
 .signUpLink {
   color: $brand-orange;
-  text-decoration: underline;
-  font-weight: $font-weight-medium;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+    font-weight: $font-weight-medium;
+  }
 }
 
 .signUpLinkButton {

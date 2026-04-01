@@ -1,61 +1,68 @@
 "use client";
 
-import InputField from "@/components/common/InputField";
-import ToggleOption from "@/components/common/ToggleOption";
 import Checkbox from "@/components/common/form-fields/Checkbox";
-import TextInput from "@/components/common/form-fields/TextInput";
+import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
+import TextInput from "@/components/common/form-fields/TextInput";
+import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
+import ToggleOption from "@/components/common/ToggleOption";
+import { COUNTRIES } from "@/lib/constants/countryCode";
+import { splitProfileMobile } from "@/lib/utils/profilePhone";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import {
   addressDetails,
-  type FormField,
   personalDetails,
+  type FormField,
 } from "../../../data/checkoutFormConfig";
-import { COUNTRIES } from "@/lib/constants/countryCode";
-import { splitProfileMobile } from "@/lib/utils/profilePhone";
 import line from "../../../public/images/svg/line.svg";
 
 // 1. Import RHF and Zod dependencies
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Link } from "@/i18n/navigation";
+import { createCheckoutSession, saveGuestDetails } from "@/lib/api/catalogs";
+import { signInGuest } from "@/lib/api/guests";
+import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import {
-  useForm,
-  UseFormRegister,
-  FieldErrors,
-  Control,
-  Controller,
-  useWatch,
-} from "react-hook-form";
-import { z } from "zod";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
+  apiIsoDobToFormDisplay,
+  dobFormValueToApiIso,
+  parseDobFormValue,
+} from "@/lib/constants/dobFormat";
+import { showToast } from "@/lib/toast";
+import { getBaseUrl, setToLocalStorage } from "@/lib/utils";
 import {
-  selectCartId,
-  selectCartTotalPrice,
-  selectCartSessionToken,
-} from "@/store/features/cartSlice";
-import {
-  setGuestDetails,
-  setGuestRequestPayload,
-  setGuestLoading,
-  setGuestError,
-  type GuestDetails,
-} from "@/store/features/guestSlice";
-import {
+  fetchProfileThunk,
   selectIsAuthed,
   selectProfile,
   setTokenFromCallback,
-  fetchProfileThunk,
 } from "@/store/features/authSlice";
-import { saveGuestDetails, createCheckoutSession } from "@/lib/api/catalogs";
-import { signInGuest } from "@/lib/api/guests";
-import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
-import { getBaseUrl, setToLocalStorage } from "@/lib/utils";
+import {
+  selectCartId,
+  selectCartSessionToken,
+  selectCartTotalPrice,
+} from "@/store/features/cartSlice";
+import {
+  setGuestDetails,
+  setGuestError,
+  setGuestLoading,
+  setGuestRequestPayload,
+  type GuestDetails,
+} from "@/store/features/guestSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { showToast } from "@/lib/toast";
-import { Link } from "@/i18n/navigation";
+import {
+  Control,
+  Controller,
+  FieldErrors,
+  useForm,
+  UseFormRegister,
+  UseFormSetValue,
+  useWatch,
+} from "react-hook-form";
+import { z } from "zod";
 
 // Login form schema
 const loginSchema = z.object({
@@ -108,15 +115,15 @@ const checkoutSchema = z.object({
     .max(PHONE_MAX_LENGTH, "Phone number is too long."),
   dob: z
     .string()
-    .optional()
-    .or(z.literal(""))
+    .min(1, "Date of birth is required.")
     .refine(
-      (val) => !val || new Date(val).toString() !== "Invalid Date",
+      (val) => !val || val === "" || parseDobFormValue(val) !== null,
       "Please enter a valid date of birth."
     )
     .refine((val) => {
       if (!val || val === "") return true;
-      const dob = new Date(val);
+      const dob = parseDobFormValue(val);
+      if (!dob) return false;
       const today = new Date();
       let age = today.getFullYear() - dob.getFullYear();
       if (
@@ -178,13 +185,13 @@ const PhoneField: React.FC<{
   const hintTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const countryCodeRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLSpanElement>(null);
-  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  const [isCodeOpen, setIsCodeOpen] = useState<boolean>(false);
   const usCountry =
     countryOptions.find((country) => country.short === "US") ||
     countryOptions[0];
   const [selectedCountry, setSelectedCountry] =
     useState<CountryOption>(usCountry);
-  const [selectWidth, setSelectWidth] = useState<number>(72);
+  const [selectWidth, setSelectWidth] = useState<number>(60);
   const selectedCode = useWatch({ control, name: "countryCode" });
 
   const showHint = (msg: string) => {
@@ -218,18 +225,18 @@ const PhoneField: React.FC<{
     if (!measureRef.current) return;
     const text = `${selectedCountry.code} (${selectedCountry.short})`;
     measureRef.current.textContent = text;
-    setSelectWidth(Math.max(72, measureRef.current.offsetWidth + 16));
+    // Keep country-code trigger compact so phone input gets enough room on small desktops.
+    setSelectWidth(Math.max(60, measureRef.current.offsetWidth + 10));
   }, [selectedCountry]);
 
-  const readOnlyStyle = readOnly
-    ? { backgroundColor: "#f5f5f5", cursor: "default" as const }
-    : {};
   return (
     <div className={styles.formGroup}>
       <label className={styles.formLabel}>
         Phone Number<span className="text-red-600">*</span>
       </label>
-      <div className={styles.phoneWrapper} style={readOnlyStyle}>
+      <div
+        className={`${styles.phoneWrapper} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
+      >
         <span
           ref={measureRef}
           className={styles.phoneCodeMeasure}
@@ -245,14 +252,14 @@ const PhoneField: React.FC<{
             >
               <button
                 type="button"
-                className={`${styles.phoneCustomSelectTrigger} ${errors?.countryCode ? styles.customSelectError : ""}`}
+                className={`${styles.phoneCustomSelectTrigger} ${errors?.countryCode ? styles.customSelectError : ""} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
                 onClick={() => !readOnly && setIsCodeOpen((prev) => !prev)}
                 disabled={readOnly}
                 aria-expanded={isCodeOpen}
                 aria-haspopup="listbox"
-                style={{ width: selectWidth, ...readOnlyStyle }}
+                style={{ width: selectWidth }}
               >
-                <span>{`${selectedCountry.code} (${selectedCountry.short})`}</span>
+                <span className="text-sm md:text-xs 2xl:text-sm">{`${selectedCountry.code} (${selectedCountry.short})`}</span>
                 <span
                   className={`${styles.customSelectArrow} ${isCodeOpen ? styles.customSelectArrowOpen : ""}`}
                 >
@@ -307,7 +314,7 @@ const PhoneField: React.FC<{
           type="text"
           placeholder="Phone number"
           {...register("phone")}
-          className={styles.phoneInput}
+          className={`${styles.phoneInput} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
           inputMode="numeric"
           pattern="[0-9]*"
           maxLength={PHONE_MAX_LENGTH}
@@ -333,25 +340,52 @@ const PhoneField: React.FC<{
             target.value = cleaned;
           }}
           readOnly={readOnly}
-          style={readOnlyStyle}
         />
       </div>
       {errors?.phone && (
-        <p className="text-xs" style={{ color: "#f00", marginTop: "5px" }}>
-          {errors.phone.message}
-        </p>
+        <p className={styles.fieldErrorText}>{errors.phone.message}</p>
       )}
       {errors?.countryCode && (
-        <p className="text-xs" style={{ color: "#f00", marginTop: "5px" }}>
-          {errors.countryCode.message}
-        </p>
+        <p className={styles.fieldErrorText}>{errors.countryCode.message}</p>
       )}
-      {!errors?.phone && hint && (
-        <p className="text-xs" style={{ color: "#b45309", marginTop: "5px" }}>
-          {hint}
-        </p>
-      )}
+      {!errors?.phone && hint && <p className={styles.fieldHintText}>{hint}</p>}
     </div>
+  );
+};
+
+const DobField: React.FC<{
+  control: Control<CheckoutFormValues>;
+  register: UseFormRegister<CheckoutFormValues>;
+  setValue: UseFormSetValue<CheckoutFormValues>;
+  errors: FieldErrors<CheckoutFormValues> | undefined;
+}> = ({ control, register, setValue, errors }) => {
+  const selectedDob = useWatch({ control, name: "dob" });
+
+  return (
+    <FormDatePicker
+      value={selectedDob}
+      onChange={(next) =>
+        setValue("dob", next, {
+          shouldValidate: true,
+          shouldDirty: true,
+          shouldTouch: true,
+        })
+      }
+      label={"Date of Birth"}
+      labelClassName={styles.formLabel}
+      isFieldRequired={true}
+      fieldWrapperClassName={styles.checkoutDobFieldWrapper}
+      triggerButtonClassName={styles.phoneWrapper}
+      triggerButtonStyle={{
+        width: "100%",
+        minHeight: "44px",
+        justifyContent: "space-between",
+      }}
+      displayTextClassName={styles.phoneInput}
+      errorMessage={errors?.dob?.message as string | undefined}
+    >
+      <input type="hidden" {...register("dob")} />
+    </FormDatePicker>
   );
 };
 
@@ -365,12 +399,13 @@ const PaymentDetails: React.FC<{
   const [paymentOption, setPaymentOption] = useState<
     "full" | "deposit" | "custom"
   >("full");
-  const [customAmount, setCustomAmount] = useState("");
-  const [useLoyaltyPoints, setUseLoyaltyPoints] = useState(true);
-  const [promoCode, setPromoCode] = useState("");
-  const [agreeToTerms, setAgreeToTerms] = useState(true);
-  const [emailUpdates, setEmailUpdates] = useState(true);
-  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [customAmount, setCustomAmount] = useState<string>("");
+  const [useLoyaltyPoints, setUseLoyaltyPoints] = useState<boolean>(true);
+  const [promoCode, setPromoCode] = useState<string>("");
+  const [agreeToTerms, setAgreeToTerms] = useState<boolean>(true);
+  const [emailUpdates, setEmailUpdates] = useState<boolean>(true);
+  const [isProcessingPayment, setIsProcessingPayment] =
+    useState<boolean>(false);
 
   const depositAmount = 5000;
   const loyaltyDiscount = 32;
@@ -632,7 +667,7 @@ const CheckoutForm: React.FC = () => {
   const profile = useAppSelector(selectProfile);
   const dispatch = useAppDispatch();
 
-  const [authMounted, setAuthMounted] = useState(false);
+  const [authMounted, setAuthMounted] = useState<boolean>(false);
   useEffect(() => setAuthMounted(true), []);
   const isAuthed = authMounted && rawIsAuthed;
 
@@ -671,10 +706,10 @@ const CheckoutForm: React.FC = () => {
   const phoneFieldIndex = personalDetails.findIndex(
     (f) => f.id === "countryCode"
   );
-  const fieldsBeforePhone = personalDetails.slice(0, phoneFieldIndex);
+  const fieldsBeforePhone = personalDetails
+    .slice(0, phoneFieldIndex)
+    .filter((field) => field.id !== "dob");
   const fieldsAfterPhone = personalDetails.slice(phoneFieldIndex + 2);
-  const isPersonalFieldReadOnly = (fieldId: string) =>
-    isAuthed && fieldId !== "dob";
 
   const getFieldValidationProps = (fieldId: FormField["id"]) => {
     if (fieldId === "firstName" || fieldId === "lastName") {
@@ -683,6 +718,14 @@ const CheckoutForm: React.FC = () => {
         maxLength: NAME_MAX_LENGTH,
         hintMessage: "Special characters are not allowed",
         casing: "titlecase" as const,
+      };
+    }
+
+    if (fieldId === "dob") {
+      return {
+        allowPattern: /[0-9-]/,
+        maxLength: 10,
+        hintMessage: "Use MM-DD-YYYY",
       };
     }
 
@@ -730,8 +773,9 @@ const CheckoutForm: React.FC = () => {
     register,
     handleSubmit,
     reset,
+    setValue,
     watch,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
     mode: "onChange",
@@ -753,7 +797,7 @@ const CheckoutForm: React.FC = () => {
         stateProvince: "",
         postalCode: "",
         country: "United States",
-        dob: profile?.dob || "",
+        dob: profile?.dob ? apiIsoDobToFormDisplay(profile.dob) : "",
       };
     })(),
   });
@@ -770,7 +814,7 @@ const CheckoutForm: React.FC = () => {
         lastName: profile.lastName || prev.lastName,
         email: profile.email || prev.email,
         ...(profile.mobile ? { phone: nationalNumber, countryCode: dial } : {}),
-        dob: profile.dob || prev.dob,
+        dob: profile.dob ? apiIsoDobToFormDisplay(profile.dob) : prev.dob,
       };
     });
   }, [profile, reset]);
@@ -789,8 +833,8 @@ const CheckoutForm: React.FC = () => {
     mode: "onBlur",
   });
 
-  const [isGuest, setIsGuest] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGuest, setIsGuest] = useState<boolean>(true);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const handleGoogleLogin = () => {
     const apiBase =
@@ -850,11 +894,10 @@ const CheckoutForm: React.FC = () => {
       // Format phone number: combine countryCode + phone
       const fullPhone = `${data.countryCode}${data.phone}`;
 
-      // Format DOB if provided (convert to YYYY-MM-DD format)
+      // Form state is MM-dd-yyyy; API expects yyyy-MM-dd
       let formattedDob = "";
       if (data.dob) {
-        const dobDate = new Date(data.dob);
-        formattedDob = dobDate.toISOString().split("T")[0];
+        formattedDob = dobFormValueToApiIso(data.dob) ?? "";
       }
 
       // Map form data to API payload structure
@@ -974,26 +1017,20 @@ const CheckoutForm: React.FC = () => {
       {activeTab === "info" ? (
         <>
           <div className="flex items-center justify-between">
-            <div>
-              <p className={styles.formSectionHeader}> Your Information </p>
-              <Image
-                src={line}
-                alt="line-svg"
-                width={4}
-                height={2}
-                className={styles.line}
-              />
-            </div>
+            <p className={styles.formSectionHeader}> Your Information </p>
             {isAuthed && (
               <Link
-                href="/account"
-                className="text-sm font-medium underline hover:opacity-80"
-                style={{ color: "#c8622a" }}
+                href="/account/profile"
+                className={`text-sm font-medium underline hover:opacity-80 ${styles.accountEditLink}`}
               >
-                Edit your details
+                <span className={`material-symbols-outlined text-20`}>
+                  edit
+                </span>
+                Edit
               </Link>
             )}
           </div>
+          <hr className={styles.line} />
 
           {/* Only show toggle and login section if user is NOT logged in */}
           {!isAuthed && (
@@ -1267,10 +1304,17 @@ const CheckoutForm: React.FC = () => {
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isPersonalFieldReadOnly(field.id)}
+                    readOnly={isAuthed}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
+
+                <DobField
+                  control={control}
+                  register={register}
+                  setValue={setValue}
+                  errors={errors}
+                />
 
                 <PhoneField
                   control={control}
@@ -1287,7 +1331,7 @@ const CheckoutForm: React.FC = () => {
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isPersonalFieldReadOnly(field.id)}
+                    readOnly={isAuthed}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
@@ -1369,14 +1413,7 @@ const CheckoutForm: React.FC = () => {
         <>
           <div>
             <p className={styles.formSectionHeader}> Payment Details </p>
-            <Image
-              src={line}
-              alt="line-svg"
-              width={4}
-              height={2}
-              className={styles.line}
-              style={{ marginBottom: "0" }}
-            />
+            <hr className={`${styles.line} mb-0`} />
           </div>
           <PaymentDetails totalPrice={totalPrice} />
         </>
