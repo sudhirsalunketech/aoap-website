@@ -15,14 +15,6 @@ import {
   INVEST_AMENITIES_COPY,
 } from "@/lib/constants/investamenities";
 
-const heading = "font-syne font-semibold  text-center text-[var(--black)]";
-const subheading =
-  "fitalic text-card-title leading-card-title text-[var(--black)]";
-const bodyText =
-  "font-poppins text-body-15 font-normal leading-body text-[var(--black)]";
-const bodyTextMuted =
-  "font-poppins text-body-15 font-normal leading-body text-[var(--black)]/60";
-
 const POINTS_VARIANT_CONFIG = {
   forYou: {
     cardClassName:
@@ -36,7 +28,7 @@ const POINTS_VARIANT_CONFIG = {
         className="mt-0.5 h-4 w-4"
       />
     ),
-    textClassName: bodyText,
+    textClassName: "text-body",
   },
   notForYou: {
     cardClassName:
@@ -44,7 +36,8 @@ const POINTS_VARIANT_CONFIG = {
     renderIcon: () => (
       <X className="mt-0.5 h-4 w-4 text-[var(--black)]/40" aria-hidden="true" />
     ),
-    textClassName: bodyTextMuted,
+    textClassName:
+      "text-sm md:text-base font-normal leading-tight text-muted-foreground",
   },
 } as const;
 
@@ -61,7 +54,7 @@ function PointsCard({
 
   return (
     <div className={config.cardClassName}>
-      <h3 className={subheading}>{title}</h3>
+      <h3 className="text-card-title italic">{title}</h3>
 
       <div className="mt-4">
         {points.map((point, idx) => (
@@ -93,7 +86,7 @@ export default function Isthisright() {
     <section className="w-full py-16 md:py-20">
       <div className="mx-auto w-full max-w-6xl px-4">
         <header className="text-center">
-          <h2 className={heading}>{IS_THIS_RIGHT_COPY.title}</h2>
+          <h2 className="text-h2 text-center">{IS_THIS_RIGHT_COPY.title}</h2>
         </header>
 
         <PointsCard
@@ -114,7 +107,7 @@ export default function Isthisright() {
             variant="orange"
             iconSrc={INVEST_AMENITIES_ASSETS.ctaArrowIconSrc}
             onClick={handleBookCallClick}
-            className="w-full max-w-xs origin-center scale-75 rounded-full font-poppins text-sm font-medium transition-all duration-200"
+            className="w-full max-w-xs origin-center scale-75 rounded-full text-cta transition-all duration-200"
           />
 
           <p className="mt-4 text-center text-sm font-medium text-muted-foreground">
