@@ -90,7 +90,7 @@ export default function DontMissBoatSection() {
               memory. Or, you can join us at AOAP.
             </p>
 
-            <p className="font-bold text-md sm:text-base leading-relaxed mt-1 text-left">
+            {/* <p className="font-bold text-md sm:text-base leading-relaxed mt-1 text-left">
               By booking your 4-night stay today, you aren&rsquo;t just getting
               a luxury cabin. You are securing:
             </p>
@@ -113,7 +113,7 @@ export default function DontMissBoatSection() {
                   </span>
                 </li>
               ))}
-            </ul>
+            </ul> */}
           </div>
         </div>
 

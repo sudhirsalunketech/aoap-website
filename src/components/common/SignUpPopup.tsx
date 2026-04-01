@@ -3,14 +3,15 @@
 import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import Checkbox from "@/components/common/form-fields/Checkbox";
+import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import TextInput from "@/components/common/form-fields/TextInput";
 import {
   Dialog,
   DialogContent,
-  DialogTrigger,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import {
   loginSchema,
@@ -34,7 +35,15 @@ import {
   type MobileLoginResponse,
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
+import {
+  EDIT_MOBILE_MAX_DIGITS,
+  getFriendlyBackendMessage,
+  resolveCountryCodeFromFullNumber,
+  validateEmailIndustry,
+  validateUsPhone10,
+} from "@/lib/constants/authValidation";
 import { COUNTRIES } from "@/lib/constants/countryCode";
+import { dobFormValueToApiIso } from "@/lib/constants/dobFormat";
 import { showToast } from "@/lib/toast";
 import {
   fetchProfileThunk,
@@ -43,11 +52,10 @@ import {
 import { useAppDispatch } from "@/store/hooks";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { format, startOfToday, subYears } from "date-fns";
+import { startOfToday, subYears } from "date-fns";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { DayPicker, MonthCaptionProps, useDayPicker } from "react-day-picker";
-import "react-day-picker/style.css";
+import { flushSync } from "react-dom";
 import { useForm } from "react-hook-form";
 import BackButton from "./BackButton";
 import styles from "./SignUpPopup.module.scss";
@@ -65,207 +73,20 @@ type ProfileVerificationStatus = {
   mobileUnverified: boolean;
 };
 
-const DobMonthCaption = ({ calendarMonth }: MonthCaptionProps) => {
-  const { goToMonth, previousMonth, nextMonth } = useDayPicker();
-  const currentMonth = calendarMonth.date;
-  const today = startOfToday();
-  const todayYear = today.getFullYear();
-  const todayMonthIndex = today.getMonth();
-  const [isMonthOpen, setIsMonthOpen] = useState(false);
-  const [isYearOpen, setIsYearOpen] = useState(false);
-  const monthDropdownRef = useRef<HTMLDivElement | null>(null);
-  const yearDropdownRef = useRef<HTMLDivElement | null>(null);
-  const monthOptions = useMemo(
-    () =>
-      Array.from({ length: 12 }, (_, monthIndex) =>
-        format(new Date(2020, monthIndex, 1), "MMMM")
-      ),
-    []
-  );
-  const yearOptions = useMemo(
-    () =>
-      Array.from(
-        { length: todayYear - 1920 + 1 },
-        (_, index) => todayYear - index
-      ),
-    [todayYear]
-  );
-  const canGoNext =
-    currentMonth.getFullYear() < todayYear ||
-    (currentMonth.getFullYear() === todayYear &&
-      currentMonth.getMonth() < todayMonthIndex);
-
-  useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (
-        monthDropdownRef.current &&
-        !monthDropdownRef.current.contains(target)
-      ) {
-        setIsMonthOpen(false);
-      }
-      if (
-        yearDropdownRef.current &&
-        !yearDropdownRef.current.contains(target)
-      ) {
-        setIsYearOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, []);
-
-  const moveMonth = (offset: -1 | 1) => {
-    const target = new Date(
-      currentMonth.getFullYear(),
-      currentMonth.getMonth() + offset,
-      1
-    );
-    goToMonth(target);
-  };
-
-  const handleSelectMonth = (monthIndex: number) => {
-    const maxMonthForCurrentYear =
-      currentMonth.getFullYear() === todayYear ? todayMonthIndex : 11;
-    const safeMonth = Math.min(monthIndex, maxMonthForCurrentYear);
-    goToMonth(new Date(currentMonth.getFullYear(), safeMonth, 1));
-    setIsMonthOpen(false);
-  };
-
-  const handleSelectYear = (year: number) => {
-    const maxMonthForYear = year === todayYear ? todayMonthIndex : 11;
-    const safeMonth = Math.min(currentMonth.getMonth(), maxMonthForYear);
-    goToMonth(new Date(year, safeMonth, 1));
-    setIsYearOpen(false);
-  };
-
-  return (
-    <div className={styles.dobMonthCaption}>
-      <div className={styles.dobMonthLabel}>
-        <div className={styles.dobDropdownGroup} ref={monthDropdownRef}>
-          <button
-            type="button"
-            className={`${styles.dobDropdownTrigger} ${
-              isMonthOpen ? styles.dobDropdownTriggerActive : ""
-            }`}
-            aria-label="Open month dropdown"
-            aria-expanded={isMonthOpen}
-            onClick={() => {
-              setIsMonthOpen((prev) => !prev);
-              setIsYearOpen(false);
-            }}
-          >
-            {format(currentMonth, "MMMM")}
-            <span
-              className={styles.dobDropdownCaret}
-              aria-hidden="true"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setIsMonthOpen((prev) => !prev);
-                setIsYearOpen(false);
-              }}
-            />
-          </button>
-          {isMonthOpen && (
-            <div className={`${styles.dobDropdownMenu} ${styles.dobMonthMenu}`}>
-              {monthOptions.map((monthLabel, monthIndex) => {
-                const isFutureMonth =
-                  currentMonth.getFullYear() === todayYear &&
-                  monthIndex > todayMonthIndex;
-                const isSelected = monthIndex === currentMonth.getMonth();
-                return (
-                  <button
-                    key={monthLabel}
-                    type="button"
-                    className={`${styles.dobDropdownOption} ${
-                      isSelected ? styles.dobDropdownOptionActive : ""
-                    } ${isFutureMonth ? styles.dobDropdownOptionDisabled : ""}`}
-                    disabled={isFutureMonth}
-                    onClick={() => handleSelectMonth(monthIndex)}
-                  >
-                    {monthLabel}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-        <div className={styles.dobDropdownGroup} ref={yearDropdownRef}>
-          <button
-            type="button"
-            className={`${styles.dobDropdownTrigger} ${
-              isYearOpen ? styles.dobDropdownTriggerActive : ""
-            }`}
-            aria-label="Open year dropdown"
-            aria-expanded={isYearOpen}
-            onClick={() => {
-              setIsYearOpen((prev) => !prev);
-              setIsMonthOpen(false);
-            }}
-          >
-            {currentMonth.getFullYear()}
-            <span
-              className={styles.dobDropdownCaret}
-              aria-hidden="true"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setIsYearOpen((prev) => !prev);
-                setIsMonthOpen(false);
-              }}
-            />
-          </button>
-          {isYearOpen && (
-            <div className={`${styles.dobDropdownMenu} ${styles.dobYearMenu}`}>
-              {yearOptions.map((year) => (
-                <button
-                  key={year}
-                  type="button"
-                  className={`${styles.dobDropdownOption} ${
-                    year === currentMonth.getFullYear()
-                      ? styles.dobDropdownOptionActive
-                      : ""
-                  }`}
-                  onClick={() => handleSelectYear(year)}
-                >
-                  {year}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-      <div className={styles.dobMonthNav}>
-        {previousMonth && (
-          <button
-            type="button"
-            onClick={() => moveMonth(-1)}
-            className={styles.dobNavButton}
-            aria-label="Previous month"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 6L9 12L15 18" />
-            </svg>
-          </button>
-        )}
-        {nextMonth && canGoNext && (
-          <button
-            type="button"
-            onClick={() => moveMonth(1)}
-            className={styles.dobNavButton}
-            aria-label="Next month"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 6L15 12L9 18" />
-            </svg>
-          </button>
-        )}
-      </div>
-    </div>
-  );
-};
+const AUTH_TOAST_COPY = {
+  loginFailed: {
+    title: "Login failed",
+    message: "Please check your email and password and try again.",
+  },
+  loggedIn: {
+    title: "Logged in successfully",
+    message: "Welcome back! You're now signed in.",
+  },
+  loggedOut: {
+    title: "Logged out",
+    message: "You've been signed out successfully.",
+  },
+} as const;
 
 export default function SignUpPopup({
   children,
@@ -285,6 +106,7 @@ export default function SignUpPopup({
 
   const [open, setOpen] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [accountCreatedModalKey, setAccountCreatedModalKey] = useState(0);
   const [activeView, setActiveView] = useState<"register" | "login">(
     defaultView
   );
@@ -302,7 +124,6 @@ export default function SignUpPopup({
   const [isPhoneViewport, setIsPhoneViewport] = useState(false);
   const [isLoginSheetExpanded, setIsLoginSheetExpanded] = useState(false);
   const [isOtpSheetExpanded, setIsOtpSheetExpanded] = useState(false);
-  const [isDobCalendarOpen, setIsDobCalendarOpen] = useState(false);
   const [phoneLoginSubmitting, setPhoneLoginSubmitting] = useState(false);
 
   // OTP Verification state
@@ -333,13 +154,15 @@ export default function SignUpPopup({
   const [editingEmail, setEditingEmail] = useState(false);
   const [editingMobile, setEditingMobile] = useState(false);
   const [editEmailValue, setEditEmailValue] = useState("");
-  const [editMobileValue, setEditMobileValue] = useState("");
+  const [editMobileCountryCode, setEditMobileCountryCode] = useState("+1");
+  const [editMobileDigits, setEditMobileDigits] = useState("");
+  const [editEmailError, setEditEmailError] = useState("");
+  const [editMobileError, setEditMobileError] = useState("");
   const [editContactLoading, setEditContactLoading] = useState(false);
 
   const mobileOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const emailOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const otpSuccessTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const dobCalendarRef = useRef<HTMLDivElement | null>(null);
   const loginHandleTouchStartYRef = useRef<number | null>(null);
   const loginHandleTouchDeltaYRef = useRef(0);
   const loginFormTouchStartYRef = useRef<number | null>(null);
@@ -419,27 +242,10 @@ export default function SignUpPopup({
     );
     setPhoneNumber("");
     setCountryCode("+1");
-    setIsDobCalendarOpen(false);
     setLoginPhoneError("");
     setLiveFieldErrors({});
     setLoginMode("email");
   };
-
-  useEffect(() => {
-    if (!isDobCalendarOpen) return;
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dobCalendarRef.current &&
-        !dobCalendarRef.current.contains(event.target as Node)
-      ) {
-        setIsDobCalendarOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isDobCalendarOpen]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -454,6 +260,21 @@ export default function SignUpPopup({
     return () => mediaQuery.removeEventListener("change", updateViewportFlag);
   }, []);
 
+  /** Phone-login OTP: keep `activeView` as login but show the shared OTP panel (avoids swapping to register / “refresh” feel). */
+  const isLoginMobileOtpStep = useMemo(
+    () => activeView === "login" && mobileLoginOtpMode && showOtpVerification,
+    [activeView, mobileLoginOtpMode, showOtpVerification]
+  );
+
+  const isOtpMobileLayout = useMemo(
+    () =>
+      showOtpVerification &&
+      isPhoneViewport &&
+      ((activeView === "register" && !mobileLoginOtpMode) ||
+        (activeView === "login" && mobileLoginOtpMode)),
+    [showOtpVerification, isPhoneViewport, activeView, mobileLoginOtpMode]
+  );
+
   useEffect(() => {
     if (!open || activeView !== "login") {
       setIsLoginSheetExpanded(false);
@@ -461,31 +282,56 @@ export default function SignUpPopup({
   }, [open, activeView]);
 
   useEffect(() => {
-    if (!open || activeView !== "register" || !showOtpVerification) {
+    if (!open || !isOtpMobileLayout) {
       setIsOtpSheetExpanded(false);
     }
-  }, [open, activeView, showOtpVerification]);
+  }, [open, isOtpMobileLayout]);
 
   useEffect(() => {
-    if (
-      !open ||
-      activeView !== "register" ||
-      !showOtpVerification ||
-      !isPhoneViewport
-    ) {
+    if (!open || !isOtpMobileLayout) {
       return;
     }
 
-    // Ensure OTP mobile sheet always starts from the top when opened/collapsed.
-    setIsOtpSheetExpanded(false);
+    // Expanded sheet = full viewport with content from the top (collapsed = 50/50 grid = OTP stuck in lower half).
+    setIsOtpSheetExpanded(true);
     const rafId = window.requestAnimationFrame(() => {
-      if (otpContentContainerRef.current) {
-        otpContentContainerRef.current.scrollTop = 0;
-      }
+      window.requestAnimationFrame(() => {
+        const el = otpContentContainerRef.current;
+        if (el) {
+          el.scrollTop = 0;
+        }
+      });
     });
 
     return () => window.cancelAnimationFrame(rafId);
-  }, [open, activeView, showOtpVerification, isPhoneViewport]);
+  }, [open, isOtpMobileLayout]);
+
+  // Desktop: reset scroll so OTP starts at the top (signup path or phone-login OTP with shared OTP panel).
+  useEffect(() => {
+    if (!open || !showOtpVerification || isPhoneViewport) {
+      return;
+    }
+    if (activeView !== "register" && !isLoginMobileOtpStep) {
+      return;
+    }
+
+    const rafId = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const el = otpContentContainerRef.current;
+        if (el) {
+          el.scrollTop = 0;
+        }
+      });
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [
+    open,
+    showOtpVerification,
+    activeView,
+    isPhoneViewport,
+    isLoginMobileOtpStep,
+  ]);
 
   const updateLiveFieldError = (
     field: "firstName" | "lastName" | "phoneNumber",
@@ -512,7 +358,10 @@ export default function SignUpPopup({
     setEditingEmail(false);
     setEditingMobile(false);
     setEditEmailValue("");
-    setEditMobileValue("");
+    setEditMobileCountryCode("+1");
+    setEditMobileDigits("");
+    setEditEmailError("");
+    setEditMobileError("");
     setEditContactLoading(false);
     if (otpSuccessTimerRef.current) {
       clearTimeout(otpSuccessTimerRef.current);
@@ -619,14 +468,109 @@ export default function SignUpPopup({
     }
   };
 
+  const validateEditedEmail = (raw: string) => validateEmailIndustry(raw);
+
+  const resolveCountryCodeFromFullNumber = useCallback(
+    (full: string): { code: string; digits: string } => {
+      const trimmed = (full ?? "").trim();
+      const digitsOnly = trimmed.replace(/\D/g, "");
+      if (!digitsOnly) return { code: "+1", digits: "" };
+
+      const codes = COUNTRIES.map((c) => c.code).sort(
+        (a, b) => b.length - a.length
+      );
+      const match =
+        codes.find((code) => trimmed.startsWith(code)) ??
+        codes.find((code) => digitsOnly.startsWith(code.replace("+", "")));
+
+      if (match) {
+        const remainder = trimmed.startsWith(match)
+          ? trimmed.slice(match.length)
+          : digitsOnly.slice(match.replace("+", "").length);
+        // Keep only national-number digits for editing. Cap so total digits (cc + national) <= 15.
+        const ccDigits = match.replace(/\D/g, "").length;
+        const maxNational = Math.max(0, EDIT_MOBILE_MAX_DIGITS - ccDigits);
+        return {
+          code: match,
+          digits: remainder.replace(/\D/g, "").slice(0, maxNational),
+        };
+      }
+
+      // Fallback: assume "+1" and last 10 digits.
+      return { code: "+1", digits: digitsOnly.slice(-10) };
+    },
+    []
+  );
+
+  const validateEditedMobileDigits = (digitsRaw: string) => {
+    const digits = digitsRaw.replace(/\D/g, "");
+    if (!digits) {
+      return {
+        value: null as string | null,
+        error: "Phone Number is required",
+      };
+    }
+
+    const ccDigits = editMobileCountryCode.replace(/\D/g, "").length;
+    const maxNational = Math.max(0, EDIT_MOBILE_MAX_DIGITS - ccDigits);
+    // Requirement: at least 10 digits excluding country code.
+    if (digits.length < 10) {
+      return {
+        value: null as string | null,
+        error: "Phone Number must be at least 10 digits",
+      };
+    }
+    if (digits.length > maxNational) {
+      return { value: null as string | null, error: "Invalid Phone Number" };
+    }
+
+    // Avoid obviously bogus values (all same digit)
+    if (/^(\d)\1+$/.test(digits)) {
+      return { value: null as string | null, error: "Invalid Phone Number" };
+    }
+
+    return { value: `${editMobileCountryCode}${digits}`, error: "" };
+  };
+
+  const handleEditMobileDigitsChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const raw = e.target.value;
+      const digits = raw.replace(/\D/g, "");
+      const ccDigits = editMobileCountryCode.replace(/\D/g, "").length;
+      const maxNational = Math.max(0, EDIT_MOBILE_MAX_DIGITS - ccDigits);
+      if (digits.length > maxNational) {
+        setEditMobileDigits(digits.slice(0, maxNational));
+        setEditMobileError(`Maximum limit reached including Country Code.`);
+        return;
+      }
+      setEditMobileDigits(digits);
+      const { error } = validateEditedMobileDigits(digits);
+      setEditMobileError(error);
+    },
+    [editMobileCountryCode]
+  );
+
+  const handleEditMobileDigitsBlur = useCallback(() => {
+    const { error } = validateEditedMobileDigits(editMobileDigits);
+    setEditMobileError(error);
+  }, [editMobileDigits, editMobileCountryCode]);
+
   const handleEditContact = async (type: "email" | "mobile") => {
     const payload: { email?: string; mobile?: string } = {};
     if (type === "email") {
-      if (!editEmailValue.trim()) return;
-      payload.email = editEmailValue.trim();
+      const { value, error } = validateEditedEmail(editEmailValue);
+      setEditEmailError(error);
+      if (!value) {
+        return;
+      }
+      payload.email = value;
     } else {
-      if (!editMobileValue.trim()) return;
-      payload.mobile = editMobileValue.trim();
+      const { value, error } = validateEditedMobileDigits(editMobileDigits);
+      setEditMobileError(error);
+      if (!value) {
+        return;
+      }
+      payload.mobile = value;
     }
 
     setEditContactLoading(true);
@@ -636,11 +580,14 @@ export default function SignUpPopup({
       if (type === "email") {
         setRegisteredEmail(payload.email!);
         setEditingEmail(false);
+        setEditEmailError("");
         setEmailOtp(["", "", "", "", "", ""]);
         setEmailTimer(60);
       } else {
         setRegisteredPhone(payload.mobile!);
         setEditingMobile(false);
+        setEditMobileError("");
+        setEditMobileDigits("");
         setMobileOtp(["", "", "", "", "", ""]);
         setMobileTimer(60);
       }
@@ -654,7 +601,12 @@ export default function SignUpPopup({
       const message =
         error?.response?.data?.message ||
         "This contact is already in use. Please try a different one.";
-      showToast.error("Error!", message);
+      // Backend errors should be shown inline, not as raw toast messages.
+      if (type === "email") {
+        setEditEmailError(message);
+      } else {
+        setEditMobileError(message);
+      }
     } finally {
       setEditContactLoading(false);
     }
@@ -709,29 +661,57 @@ export default function SignUpPopup({
         await Promise.all(verificationPromises);
       }
 
+      // Signup OTP: token often lives only in `signupOtpToken` until now — persist before profile fetch
+      // so we avoid 401 → hard redirect and the account-created modal can show.
+      if (!mobileLoginOtpMode) {
+        const otpSessionToken = getOtpRequestToken();
+        if (otpSessionToken) {
+          localStorage.setItem(AUTH_TOKEN_KEY, otpSessionToken);
+          dispatch(setTokenFromCallback(otpSessionToken));
+        }
+      }
+
       setOtpSuccess(true);
-      showToast.success("Success!", "OTP verified successfully.");
+
+      const isNewAccountSignup = !mobileLoginOtpMode && !otpOnlyMode;
+      if (!isNewAccountSignup) {
+        showToast.success(
+          AUTH_TOAST_COPY.loggedIn.title,
+          AUTH_TOAST_COPY.loggedIn.message
+        );
+      }
 
       try {
-        await dispatch(fetchProfileThunk()).unwrap();
+        const hasToken =
+          typeof window !== "undefined" &&
+          !!localStorage.getItem(AUTH_TOKEN_KEY);
+        if (hasToken) {
+          await dispatch(fetchProfileThunk()).unwrap();
+        }
       } catch {
         // Non-blocking: profile will be re-fetched on next page load
       }
 
-      const showSuccess = !otpOnlyMode;
-      resetOtpState();
-      setOpen(false);
-      setActiveView(defaultView);
-      resetAllForms();
-      if (showSuccess) {
-        setShowSuccessPopup(true);
+      if (isNewAccountSignup) {
+        flushSync(() => {
+          resetOtpState();
+          setOpen(false);
+          setActiveView(defaultView);
+          resetAllForms();
+        });
+        window.setTimeout(() => {
+          setAccountCreatedModalKey((k) => k + 1);
+          setShowSuccessPopup(true);
+        }, 300);
+      } else {
+        resetOtpState();
+        setOpen(false);
+        setActiveView(defaultView);
+        resetAllForms();
       }
     } catch (err) {
-      const error = err as { response?: { data?: { message?: string } } };
-      const message =
-        error?.response?.data?.message ||
-        "OTP verification failed. Please try again.";
-      showToast.error("Error!", message);
+      // Do not surface raw backend messages (e.g. DB constraint errors) to users.
+      showToast.error("Error!", "OTP verification failed. Please try again.");
     } finally {
       setOtpVerifying(false);
     }
@@ -866,8 +846,7 @@ export default function SignUpPopup({
   };
 
   const handleOtpContentWheel = (event: React.WheelEvent<HTMLDivElement>) => {
-    if (!isPhoneViewport || activeView !== "register" || !showOtpVerification)
-      return;
+    if (!isOtpMobileLayout) return;
     if (Math.abs(event.deltaY) <= 3) return;
     const isAtTop = event.currentTarget.scrollTop <= 0;
 
@@ -892,8 +871,7 @@ export default function SignUpPopup({
   const handleOtpContentTouchMove = (
     event: React.TouchEvent<HTMLDivElement>
   ) => {
-    if (!isPhoneViewport || activeView !== "register" || !showOtpVerification)
-      return;
+    if (!isOtpMobileLayout) return;
     const startY = otpFormTouchStartYRef.current;
     if (startY == null) return;
     const isAtTop = event.currentTarget.scrollTop <= 0;
@@ -1013,11 +991,14 @@ export default function SignUpPopup({
     try {
       setMobileLoginOtpMode(false);
       const normalizedEmail = normalizeEmail(data.email);
+      const signupDobIso = data.dob?.trim()
+        ? dobFormValueToApiIso(data.dob)
+        : null;
       const response = await signUpGuest({
         firstName: normalizeNameWithInitialCaps(data.firstName.trim()),
         lastName: normalizeNameWithInitialCaps(data.lastName.trim()),
         email: normalizedEmail,
-        ...(data.dob ? { dob: data.dob } : {}),
+        ...(signupDobIso ? { dob: signupDobIso } : {}),
         mobile: `${countryCode}${normalizePhoneDigits(data.phoneNumber)}`,
         password: data.password,
         isPromotionsOptIn: promotions,
@@ -1079,15 +1060,17 @@ export default function SignUpPopup({
   const handleContinue = async () => {
     if (phoneLoginSubmitting) return;
 
-    if (phoneNumber.length !== 10) {
-      setLoginPhoneError("Phone number must be 10 digits");
+    const { value: phoneDigits, error: phoneErr } =
+      validateUsPhone10(phoneNumber);
+    if (!phoneDigits) {
+      setLoginPhoneError(phoneErr);
       return;
     }
     setLoginPhoneError("");
     setPhoneLoginSubmitting(true);
 
     try {
-      const fullMobile = `${countryCode}${normalizePhoneDigits(phoneNumber)}`;
+      const fullMobile = `${countryCode}${phoneDigits}`;
       const response = await loginGuestWithMobile({ mobile: fullMobile });
 
       const token = extractTokenFromAuthResponse(response);
@@ -1106,7 +1089,6 @@ export default function SignUpPopup({
       setOtpOnlyMode(true);
       setMobileLoginOtpMode(true);
       setShowOtpVerification(true);
-      setActiveView("register");
       setMobileOtp(["", "", "", "", "", ""]);
       setEmailOtp(["", "", "", "", "", ""]);
       setMobileTimer(60);
@@ -1143,7 +1125,7 @@ export default function SignUpPopup({
         email: normalizedEmail,
         password: data.loginPassword,
       });
-
+      console.log("response -----", JSON.stringify(response));
       const redirectUrl = response.redirectUrl ?? response.data?.redirectUrl;
       if (redirectUrl) {
         try {
@@ -1253,13 +1235,20 @@ export default function SignUpPopup({
         // Non-blocking store sync.
       }
 
+      showToast.success(
+        AUTH_TOAST_COPY.loggedIn.title,
+        AUTH_TOAST_COPY.loggedIn.message
+      );
       handleClose();
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
-      const message =
-        error?.response?.data?.message ||
-        "Invalid email or password. Please try again.";
-      showToast.error("Error!", message);
+      showToast.error(
+        AUTH_TOAST_COPY.loginFailed.title,
+        AUTH_TOAST_COPY.loginFailed.message,
+        {
+          duration: 10000,
+        }
+      );
     }
   };
 
@@ -1273,9 +1262,6 @@ export default function SignUpPopup({
     }
     return undefined;
   };
-
-  const isOtpMobileLayout =
-    activeView === "register" && showOtpVerification && isPhoneViewport;
 
   return (
     <>
@@ -1303,8 +1289,8 @@ export default function SignUpPopup({
           <DialogTitle className="sr-only">
             {activeView === "login" ? "Sign in" : "Sign up"}
           </DialogTitle>
-          {/* REGISTER */}
-          {activeView === "register" && (
+          {/* REGISTER (+ phone-login OTP uses same panel while staying on login view) */}
+          {(activeView === "register" || isLoginMobileOtpStep) && (
             <div
               className={`${styles.contentWrapper} ${
                 isOtpMobileLayout ? styles.otpMobileContainer : ""
@@ -1506,7 +1492,7 @@ export default function SignUpPopup({
                           onClick={handleGoogleLogin}
                         >
                           <Image
-                            src="/images/svg/google.svg"
+                            src="/public/images/svg/google.svg"
                             alt="Google"
                             width={24}
                             height={24}
@@ -1634,38 +1620,96 @@ export default function SignUpPopup({
                                   className={styles.editContactBtn}
                                   onClick={() => {
                                     setEditingMobile(true);
-                                    setEditMobileValue(registeredPhone);
+                                    const parsed =
+                                      resolveCountryCodeFromFullNumber(
+                                        registeredPhone
+                                      );
+                                    setEditMobileCountryCode(parsed.code);
+                                    setEditMobileDigits(parsed.digits);
+                                    setEditMobileError("");
                                   }}
                                 >
                                   Edit
                                 </button>
                               </span>
                             ) : (
-                              <div className={styles.editContactRow}>
-                                <input
-                                  type="text"
-                                  value={editMobileValue}
-                                  onChange={(e) =>
-                                    setEditMobileValue(e.target.value)
-                                  }
-                                  placeholder="Enter new mobile number"
-                                  className={styles.editContactInput}
-                                />
-                                <button
-                                  type="button"
-                                  className={styles.editContactSaveBtn}
-                                  onClick={() => handleEditContact("mobile")}
-                                  disabled={editContactLoading}
-                                >
-                                  {editContactLoading ? "..." : "Save"}
-                                </button>
-                                <button
-                                  type="button"
-                                  className={styles.editContactCancelBtn}
-                                  onClick={() => setEditingMobile(false)}
-                                >
-                                  Cancel
-                                </button>
+                              <div className={styles.editContactContainer}>
+                                <div className={styles.editContactRow}>
+                                  <PhoneInput
+                                    label=""
+                                    countryCode={editMobileCountryCode}
+                                    onCountryCodeChange={(next) => {
+                                      setEditMobileCountryCode(next);
+                                      // Re-validate with new code selection.
+                                      const { error } =
+                                        validateEditedMobileDigits(
+                                          editMobileDigits
+                                        );
+                                      setEditMobileError(error);
+                                    }}
+                                    countryCodeOptions={
+                                      mergedCountryCodeOptions
+                                    }
+                                    showCountryShortInSelector={false}
+                                    value={editMobileDigits}
+                                    onChange={handleEditMobileDigitsChange}
+                                    onBlur={handleEditMobileDigitsBlur}
+                                    maxLength={15}
+                                    inputMode="numeric"
+                                    placeholder="Enter new mobile number"
+                                    formGroupClassName={
+                                      styles.editContactPhoneField
+                                    }
+                                    labelClassName="sr-only"
+                                    inputWrapperClassName={
+                                      checkoutStyles.phoneWrapper
+                                    }
+                                    inputClassName={checkoutStyles.phoneInput}
+                                    countrySelectClassName={
+                                      checkoutStyles.countrySelect
+                                    }
+                                    dividerClassName={checkoutStyles.divider}
+                                    errorClassName={
+                                      styles.editContactInlineError
+                                    }
+                                  />
+                                  <div
+                                    className={`self-center !flex !flex-row !gap-2`}
+                                  >
+                                    <button
+                                      type="button"
+                                      className={styles.editContactSaveBtn}
+                                      onClick={() =>
+                                        handleEditContact("mobile")
+                                      }
+                                      disabled={
+                                        editContactLoading ||
+                                        !editMobileDigits.trim() ||
+                                        !!editMobileError ||
+                                        !!validateEditedMobileDigits(
+                                          editMobileDigits
+                                        ).error
+                                      }
+                                    >
+                                      {editContactLoading ? "Saving.." : "Save"}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className={styles.editContactCancelBtn}
+                                      onClick={() => {
+                                        setEditingMobile(false);
+                                        setEditMobileError("");
+                                      }}
+                                    >
+                                      Cancel
+                                    </button>
+                                  </div>
+                                </div>
+                                {!!editMobileError && (
+                                  <p className="text-red-500 text-xs mt-1 block text-left">
+                                    {editMobileError}
+                                  </p>
+                                )}
                               </div>
                             )}
                           </div>
@@ -1686,7 +1730,7 @@ export default function SignUpPopup({
                                   }}
                                   type="text"
                                   inputMode="numeric"
-                                  maxLength={1}
+                                  maxLength={16}
                                   value={digit}
                                   onChange={(e) =>
                                     handleOtpChange(i, e.target.value, "mobile")
@@ -1749,37 +1793,64 @@ export default function SignUpPopup({
                                   onClick={() => {
                                     setEditingEmail(true);
                                     setEditEmailValue(registeredEmail);
+                                    setEditEmailError("");
                                   }}
                                 >
                                   Edit
                                 </button>
                               </span>
                             ) : (
-                              <div className={styles.editContactRow}>
-                                <input
-                                  type="email"
-                                  value={editEmailValue}
-                                  onChange={(e) =>
-                                    setEditEmailValue(e.target.value)
-                                  }
-                                  placeholder="Enter new email address"
-                                  className={styles.editContactInput}
-                                />
-                                <button
-                                  type="button"
-                                  className={styles.editContactSaveBtn}
-                                  onClick={() => handleEditContact("email")}
-                                  disabled={editContactLoading}
-                                >
-                                  {editContactLoading ? "..." : "Save"}
-                                </button>
-                                <button
-                                  type="button"
-                                  className={styles.editContactCancelBtn}
-                                  onClick={() => setEditingEmail(false)}
-                                >
-                                  Cancel
-                                </button>
+                              <div className={styles.editContactContainer}>
+                                <div className={styles.editContactRow}>
+                                  <input
+                                    type="email"
+                                    value={editEmailValue}
+                                    onChange={(e) => {
+                                      const next = e.target.value;
+                                      setEditEmailValue(next);
+                                      const { error } =
+                                        validateEditedEmail(next);
+                                      setEditEmailError(error);
+                                    }}
+                                    onBlur={() => {
+                                      const { value, error } =
+                                        validateEditedEmail(editEmailValue);
+                                      setEditEmailError(error);
+                                      if (value) setEditEmailValue(value);
+                                    }}
+                                    placeholder="Enter new email address"
+                                    className={styles.editContactInput}
+                                  />
+                                  <button
+                                    type="button"
+                                    className={styles.editContactSaveBtn}
+                                    onClick={() => handleEditContact("email")}
+                                    disabled={
+                                      editContactLoading ||
+                                      !editEmailValue.trim() ||
+                                      !!editEmailError ||
+                                      !!validateEditedEmail(editEmailValue)
+                                        .error
+                                    }
+                                  >
+                                    {editContactLoading ? "Saving.." : "Save"}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className={styles.editContactCancelBtn}
+                                    onClick={() => {
+                                      setEditingEmail(false);
+                                      setEditEmailError("");
+                                    }}
+                                  >
+                                    Cancel
+                                  </button>
+                                </div>
+                                {!!editEmailError && (
+                                  <p className="text-red-500 text-xs mt-1 block text-left">
+                                    {editEmailError}
+                                  </p>
+                                )}
                               </div>
                             )}
                           </div>
@@ -1881,7 +1952,10 @@ export default function SignUpPopup({
                     {otpSuccess && (
                       <p
                         className="text-sm text-center mt-3"
-                        style={{ color: "#16a34a", fontFamily: "Poppins" }}
+                        style={{
+                          color: "var(--success-green)",
+                          fontFamily: "Poppins",
+                        }}
                       >
                         OTP verified successfully! Redirecting...
                       </p>
@@ -1982,7 +2056,7 @@ export default function SignUpPopup({
                           updateLiveFieldError(
                             "phoneNumber",
                             raw !== normalized
-                              ? "Phone number can only contain numbers"
+                              ? "Phone Number can only contain numbers"
                               : undefined
                           );
                         }}
@@ -2004,101 +2078,36 @@ export default function SignUpPopup({
                         {...register("email")}
                       />
 
-                      <div
-                        className={`${styles.formGroup} ${styles.dobFieldWrapper}`}
-                        ref={dobCalendarRef}
+                      <FormDatePicker
+                        value={selectedDob}
+                        onChange={(next) =>
+                          setValue("dob", next, {
+                            shouldValidate: true,
+                            shouldDirty: true,
+                            shouldTouch: true,
+                          })
+                        }
+                        label="Date of Birth"
+                        labelClassName={checkoutStyles.formLabel}
+                        fieldWrapperClassName={styles.formGroup}
+                        triggerButtonClassName={checkoutStyles.phoneWrapper}
+                        triggerButtonStyle={{
+                          width: "100%",
+                          minHeight: "48px",
+                          justifyContent: "space-between",
+                        }}
+                        displayTextClassName={checkoutStyles.phoneInput}
+                        errorMessage={errors.dob?.message}
                       >
-                        <label className={checkoutStyles.formLabel}>
-                          Date of Birth
-                        </label>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setIsDobCalendarOpen((previous) => !previous)
-                          }
-                          className={checkoutStyles.phoneWrapper}
-                          style={{
-                            width: "100%",
-                            minHeight: "48px",
-                            justifyContent: "space-between",
-                          }}
-                        >
-                          <span
-                            className={checkoutStyles.phoneInput}
-                            style={{
-                              color: selectedDob ? "#3A3A3A" : "#9AA3B2",
-                              textAlign: "left",
-                            }}
-                          >
-                            {selectedDob ? selectedDob : "Select Date of Birth"}
-                          </span>
-                          <span
-                            className={`material-symbols-outlined ${styles.dobCalendarIcon}`}
-                          >
-                            calendar_month
-                          </span>
-                        </button>
                         <input type="hidden" {...register("dob")} />
-                        {errors.dob?.message && (
-                          <p
-                            style={{
-                              color: "#dc2626",
-                              fontSize: "12px",
-                              marginTop: "4px",
-                            }}
-                          >
-                            {errors.dob.message}
-                          </p>
-                        )}
-                        {isDobCalendarOpen && (
-                          <div className={styles.dobCalendarPopover}>
-                            <DayPicker
-                              mode="single"
-                              selected={
-                                selectedDob
-                                  ? new Date(`${selectedDob}T00:00:00`)
-                                  : startOfToday()
-                              }
-                              onSelect={(selectedDate) => {
-                                if (!selectedDate) return;
-                                setValue(
-                                  "dob",
-                                  format(selectedDate, "yyyy-MM-dd"),
-                                  {
-                                    shouldValidate: true,
-                                    shouldDirty: true,
-                                    shouldTouch: true,
-                                  }
-                                );
-                                setIsDobCalendarOpen(false);
-                              }}
-                              disabled={{ after: startOfToday() }}
-                              defaultMonth={
-                                selectedDob
-                                  ? new Date(`${selectedDob}T00:00:00`)
-                                  : startOfToday()
-                              }
-                              startMonth={new Date(1920, 0)}
-                              endMonth={startOfToday()}
-                              components={{ MonthCaption: DobMonthCaption }}
-                              weekStartsOn={1}
-                              formatters={{
-                                formatWeekdayName: (date: Date) =>
-                                  format(date, "EEE").toUpperCase(),
-                              }}
-                              className={styles.dobDayPicker}
-                              hideNavigation
-                            />
-                          </div>
-                        )}
-                      </div>
+                      </FormDatePicker>
 
                       <PasswordInput
                         label="Password"
                         required
                         placeholder="Password"
                         autoComplete="off"
-                        maxLength={128}
+                        maxLength={15}
                         error={errors.password?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
@@ -2112,7 +2121,7 @@ export default function SignUpPopup({
                         required
                         placeholder="Confirm Password"
                         autoComplete="off"
-                        maxLength={128}
+                        maxLength={15}
                         error={errors.confirmPassword?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
@@ -2133,28 +2142,10 @@ export default function SignUpPopup({
                         <Checkbox
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
-                          label="I would like to get WhatsaApp notifications"
+                          label="I would like to get WhatsApp notifications."
                           labelClassName={styles.cbLabel}
                         />
                       </div>
-
-                      <p className={styles.termsText}>
-                        By creating an account, you agree to AOAP&apos;s{" "}
-                        <Link
-                          href="/terms-and-conditions"
-                          className={styles.termsLink}
-                        >
-                          Terms & Conditions
-                        </Link>{" "}
-                        and{" "}
-                        <Link
-                          href="/privacy-policy"
-                          className={styles.termsLink}
-                        >
-                          Privacy Policy
-                        </Link>
-                        .
-                      </p>
 
                       <div className={styles.btnWrapper}>
                         <CTAButtonV2
@@ -2169,7 +2160,7 @@ export default function SignUpPopup({
                       </div>
 
                       <div className={styles.signUpTextWrapper}>
-                        <p className={styles.signUpText}>
+                        <p className={`${styles.signUpText} !cursor-pointer`}>
                           Already have an account?{" "}
                           <a
                             href="#"
@@ -2183,6 +2174,23 @@ export default function SignUpPopup({
                             Sign In
                           </a>
                         </p>
+                        <p className={`${styles.termsText} !text-center`}>
+                          By creating an account, you agree to AOAP&apos;s{" "}
+                          <Link
+                            href="/terms-and-conditions"
+                            className={styles.termsLink}
+                          >
+                            Terms & Conditions
+                          </Link>{" "}
+                          and{" "}
+                          <Link
+                            href="/privacy-policy"
+                            className={styles.termsLink}
+                          >
+                            Privacy Policy
+                          </Link>
+                          .
+                        </p>
                       </div>
                     </form>
                   </div>
@@ -2192,7 +2200,7 @@ export default function SignUpPopup({
           )}
           {/* REGISTER ENDS */}
           {/* LOGIN */}
-          {activeView === "login" && (
+          {activeView === "login" && !isLoginMobileOtpStep && (
             <div
               className={`${styles.container} ${
                 styles.loginContainer
@@ -2305,19 +2313,19 @@ export default function SignUpPopup({
                         setPhoneNumber(normalized);
                         if (raw !== normalized) {
                           setLoginPhoneError(
-                            "Phone number can only contain numbers"
+                            "Phone Number can only contain numbers"
                           );
                           return;
                         }
                         if (normalized.length > 10) {
-                          setLoginPhoneError("Phone number must be 10 digits");
+                          setLoginPhoneError("Phone Number must be 10 digits");
                           return;
                         }
                         setLoginPhoneError("");
                       }}
                       onBlur={() => {
                         if (phoneNumber.length > 0 && phoneNumber.length < 10) {
-                          setLoginPhoneError("Phone number must be 10 digits");
+                          setLoginPhoneError("Phone Number must be 10 digits");
                           return;
                         }
                         setLoginPhoneError("");
@@ -2385,7 +2393,7 @@ export default function SignUpPopup({
                       required
                       placeholder="Enter Password"
                       autoComplete="off"
-                      maxLength={128}
+                      maxLength={15}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputWrapperClassName={checkoutStyles.phoneWrapper}
@@ -2537,7 +2545,7 @@ export default function SignUpPopup({
                 </button>
 
                 <p
-                  className={`${checkoutStyles.signUpText} ${styles.loginSignupText} !text-center`}
+                  className={`${checkoutStyles.signUpText} ${styles.loginSignupText} !text-center !cursor-pointer`}
                 >
                   Don&apos;t have an account?{" "}
                   <a
@@ -2559,6 +2567,7 @@ export default function SignUpPopup({
         </DialogContent>
       </Dialog>
       <AccountCreatedPopup
+        key={accountCreatedModalKey}
         open={showSuccessPopup}
         onOpenChange={setShowSuccessPopup}
         // onGoToAccount={() => router.push("/account")}

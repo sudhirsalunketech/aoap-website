@@ -92,7 +92,7 @@
   overflow: hidden;
   border-radius: 16px 0 0 16px;
   display: block;
-  background-color: #d3d3d3;
+  background-color: $light-grey-1;
   background-image: url("/images/signup-form-poster.png");
   background-position: center;
   background-size: cover;
@@ -112,6 +112,7 @@
   padding: 2rem 2.7rem;
   padding-top: 1.5em;
   background-color: $white;
+  border-radius: 0;
   position: relative;
   overflow-y: auto;
   scrollbar-width: none;
@@ -137,7 +138,7 @@
   top: 40px;
   transform: translateX(-50%);
   z-index: 2;
-  filter: drop-shadow(0px 4px 32px rgba(0, 0, 0, 0.16));
+  filter: drop-shadow(0px 4px 32px rgba($black, 0.16));
 
   @media (max-width: 767px) {
     top: 50px;
@@ -158,6 +159,54 @@
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
+  margin-bottom: 5px;
+}
+
+// Desktop compact mode for login popup so content fits without internal scroll.
+@media (min-width: 768px) {
+  .container {
+    height: min(500px, 84vh);
+    min-height: 440px;
+  }
+
+  .formContent {
+    padding: 1.1rem 2rem 0.95rem;
+  }
+
+  .title {
+    margin-bottom: 0.7rem;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .loginFieldWidth {
+    max-width: 380px;
+  }
+
+  .separatorContainer {
+    margin: 0.65rem 0 0.7rem;
+  }
+
+  .loginSwitchModeButton {
+    margin-top: 0.8rem !important;
+    margin-bottom: 0.65rem !important;
+    min-height: 42px;
+  }
+
+  .fullWidthCta {
+    min-height: 42px !important;
+  }
+
+  .loginSocialButtons {
+    :global(button) {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .loginSignupText {
+    font-size: 12px;
+  }
 }
 
 .closeButton {
@@ -227,7 +276,7 @@
 }
 
 .title {
-  color: #000;
+  color: $black;
   text-align: center;
   margin-bottom: 1.05rem;
   font-family: $font-syne;
@@ -288,7 +337,7 @@
     height: auto;
     margin: 18px auto 8px;
     margin-bottom: 30px;
-    filter: drop-shadow(0px 4px 16px rgba(0, 0, 0, 0.12));
+    filter: drop-shadow(0px 4px 16px rgba($black, 0.12));
   }
 }
 
@@ -323,7 +372,7 @@
 }
 
 .separatorLine {
-  background: var(--Dividers-Blue, #d2d8e4);
+  background: var(--border-light-blue);
   height: 0.0625rem;
   flex: 1;
 }
@@ -343,6 +392,7 @@
   min-height: 470px;
   align-items: stretch;
   position: relative;
+  border-radius: 16px;
   // Register/OTP shell
   &::before,
   &::after {
@@ -397,7 +447,8 @@
   width: 100%;
   position: relative;
   overflow: hidden;
-  background-color: #d3d3d3;
+  border-radius: 16px 0 0 16px;
+  background-color: $light-grey-1;
   background-image: url("/images/signup-form-poster.png");
   background-position: center;
   background-size: cover;
@@ -416,8 +467,26 @@
   background-color: $white;
   position: relative;
   overflow-y: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: $scrollbar-thumb transparent;
   overflow-x: hidden;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $scrollbar-thumb;
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: $scrollbar-thumb-hover;
+  }
 
   @media (max-width: 767px) {
     width: 100%;
@@ -468,7 +537,8 @@
     font-weight: 600;
     text-align: center;
     line-height: 2.4em;
-    padding-bottom: 2.2em;
+    padding-bottom: 1.05rem;
+    font-family: $font-syne;
     @media (max-width: 767px) {
       position: absolute;
       top: 36px;
@@ -514,6 +584,12 @@
       color: $brand-orange-200;
       font-weight: 500;
       font-family: $font-poppins;
+
+      &:hover {
+        color: $brand-orange-200;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
     }
   }
 
@@ -549,8 +625,11 @@
 
       & .signUpLink {
         color: $brand-orange-200;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
       }
     }
   }
@@ -621,11 +700,53 @@
       }
     }
 
+    /**
+     * Edit email/phone row should align with OTP box:
+     * `.otpInputBoxWrapper` is max-width: 433px and has horizontal padding.
+     * We mirror that so the PhoneInput + buttons line up with OTP inputs.
+     */
+    & .editContactContainer {
+      width: 90%;
+      max-width: 90%; // match `.otpInputBoxWrapper`
+      margin: 0.6em auto 0;
+      padding: 0 30px; // match `.otpInputBoxWrapper` horizontal padding
+      box-sizing: border-box;
+      position: relative;
+      padding-bottom: 34px; // reserve space for 1-2 line inline error without shifting layout
+
+      @media (max-width: 767px) {
+        padding: 0 16px; // match mobile OTP padding
+        padding-bottom: 34px;
+      }
+    }
+
     & .editContactRow {
       display: flex;
       align-items: center;
       gap: 0.6em;
-      margin-top: 0.6em;
+      width: 100%;
+      min-width: 0;
+      align-items: center;
+    }
+
+    // Wrapper passed as `formGroupClassName` to PhoneInput so it can take remaining width.
+    & .editContactPhoneField {
+      flex: 1 1 auto;
+      min-width: 0;
+      position: relative;
+    }
+
+    & .editContactInlineError {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--error-red);
+      text-align: left;
+      white-space: normal;
+      width: 100%;
     }
 
     & .editContactInput {
@@ -644,7 +765,7 @@
 
     & .editContactSaveBtn {
       background: $brand-orange;
-      color: #fff;
+      color: $white;
       border: none;
       border-radius: 0.4em;
       padding: 0.5em 1em;
@@ -676,7 +797,7 @@
       white-space: nowrap;
 
       &:hover {
-        background: #f5f5f5;
+        background: $surface-bg-soft;
       }
     }
 
@@ -699,7 +820,7 @@
         font-style: normal;
         font-size: 14px;
         line-height: 21px;
-        color: #000;
+        color: $black;
         width: 100%;
         text-align: left;
       }
@@ -721,7 +842,7 @@
             width: 100%;
             aspect-ratio: 1 / 1;
             height: auto;
-            border: 1px solid #686868;
+            border: 1px solid $gray-medium-dark;
             font-family: "Poppins", sans-serif;
             font-weight: 500;
             font-size: 20px;
@@ -729,13 +850,13 @@
             text-align: center;
             &:focus,
             &:active {
-              border: 1px solid #e48109 !important;
+              border: 1px solid $brand-orange-200 !important;
               outline: none;
             }
           }
 
           &.otpActive input[type="text"] {
-            border: 1px solid #e48109 !important;
+            border: 1px solid $brand-orange-200 !important;
           }
         }
       }
@@ -764,13 +885,13 @@
         font-weight: 400;
         font-size: 14px;
         line-height: 18px;
-        color: #000;
+        color: $black;
       }
       & .resendTxt {
         font-family: "Poppins", sans-serif;
         font-size: 12px;
         line-height: 18px;
-        color: #e48109;
+        color: $brand-orange-200;
         font-weight: 600;
         text-align: center;
       }
@@ -782,329 +903,7 @@
   }
 
   & .formGroup {
-    padding-bottom: 1.6em;
-  }
-
-  & .dobFieldWrapper {
-    position: relative;
-    padding-bottom: 0.5em;
-    margin-bottom: 1.6em;
-  }
-
-  & .dobCalendarPopover {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 120;
-    width: 100%;
-    max-width: 100%;
-    background: $white;
-    border: 1px solid $white;
-    border-radius: 20px;
-    padding: 12px;
-    box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.16);
-    box-sizing: border-box;
-
-    @media (max-width: 767px) {
-      left: 0;
-      right: 0;
-      transform: none;
-      width: 100%;
-      max-width: 100%;
-      padding: 10px;
-    }
-  }
-
-  & .dobCalendarIcon {
-    font-size: 18px;
-    color: #888;
-  }
-
-  & .dobMonthCaption {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    margin-bottom: 12px;
-  }
-
-  & .dobMonthLabel {
-    font-family: $font-syne;
-    font-size: 18px;
-    font-weight: 600;
-    color: #1f1f1f;
-    line-height: 1;
-    text-align: center;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  & .dobDropdownGroup {
-    position: relative;
-  }
-
-  & .dobDropdownTrigger {
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: transparent;
-    color: $text-primary;
-    font-family: $font-syne;
-    font-weight: 600;
-    font-style: normal;
-    font-size: 18px;
-    line-height: 100%;
-    letter-spacing: 0;
-    text-align: center;
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 20px 8px 8px;
-    position: relative;
-    cursor: pointer;
-  }
-
-  & .dobDropdownTriggerActive {
-    border-color: $brand-orange;
-    background: $white;
-  }
-
-  & .dobDropdownCaret {
-    position: absolute;
-    right: 12px;
-    bottom: 2px;
-    width: 8px;
-    height: 8px;
-    background: $brand-orange;
-    clip-path: polygon(0% 100%, 100% 0%, 100% 100%);
-    border-radius: 0 3px 3px 3px;
-    pointer-events: auto;
-    cursor: pointer;
-  }
-
-  & .dobDropdownMenu {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    max-height: 180px;
-    overflow-y: auto;
-    background: $white;
-    border: 1px solid $border-light-blue;
-    border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    z-index: 20;
-    scrollbar-width: thin;
-    scrollbar-color: $scrollbar-thumb transparent;
-
-    &::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: $scrollbar-thumb;
-      border-radius: 999px;
-    }
-
-    &::-webkit-scrollbar-thumb:hover {
-      background: $scrollbar-thumb-hover;
-    }
-  }
-
-  & .dobMonthMenu {
-    min-width: 132px;
-  }
-
-  & .dobYearMenu {
-    min-width: 102px;
-  }
-
-  & .dobDropdownOption {
-    width: 100%;
-    border: none;
-    background: transparent;
-    text-align: left;
-    font-family: $font-poppins;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 16px;
-    line-height: 100%;
-    letter-spacing: 0;
-    color: $text-primary;
-    padding: 8px 12px;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-
-    &:hover {
-      background: $light-orange-100;
-    }
-  }
-
-  & .dobDropdownOptionActive {
-    color: $brand-orange-200;
-    background: $light-orange-100;
-    font-weight: 500;
-  }
-
-  & .dobDropdownOptionDisabled {
-    color: $placeholder-gray;
-    cursor: not-allowed;
-
-    &:hover {
-      background: transparent;
-    }
-  }
-
-  & .dobYearInput {
-    width: 64px;
-    border: none;
-    outline: none;
-    box-shadow: none;
-    background: transparent;
-    color: inherit;
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: 1;
-    text-align: left;
-    padding: 0;
-    appearance: textfield;
-    -moz-appearance: textfield;
-
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-      opacity: 0;
-      pointer-events: none;
-    }
-  }
-
-  & .dobYearControl {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-  }
-
-  & .dobYearStepper {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1px;
-
-    button {
-      width: 14px;
-      height: 10px;
-      border: none;
-      background: transparent;
-      color: #444;
-      font-size: 8px;
-      line-height: 1;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-  }
-
-  & .dobYearControl:hover .dobYearStepper,
-  & .dobYearControl:focus-within .dobYearStepper {
-    display: inline-flex;
-  }
-
-  & .dobMonthNav {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-
-  & .dobNavButton {
-    width: 24px;
-    height: 24px;
-    border: none;
-    background: transparent;
-    color: #000;
-    cursor: pointer;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: auto;
-
-    svg {
-      width: 14px;
-      height: 14px;
-      stroke: #000;
-      stroke-width: 1.7;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    &:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-  }
-
-  & .dobDayPicker:global(.rdp-root) {
-    --rdp-day-width: 32px;
-    --rdp-day-height: 32px;
-    --rdp-months-gap: 0;
-    --rdp-accent-color: $ui-highlight-peach;
-    --rdp-accent-background-color: $ui-highlight-peach;
-
-    :global(.rdp-months) {
-      display: block !important;
-    }
-
-    :global(.rdp-weekday) {
-      font-family: $font-poppins;
-      font-weight: 500;
-      font-style: normal;
-      font-size: 12.68px;
-      line-height: 14.42px;
-      letter-spacing: 0.03em;
-      text-align: center;
-      text-transform: uppercase;
-      color: $dark-gray-1;
-      width: 32px;
-      padding: 0.35rem 0;
-    }
-
-    :global(.rdp-day_button) {
-      font-family: $font-poppins;
-      font-weight: 600;
-      font-style: normal;
-      font-size: 15.21px;
-      line-height: 100%;
-      letter-spacing: 0;
-      text-align: center;
-      color: $brand-black;
-    }
-
-    :global(.rdp-selected .rdp-day_button) {
-      background-color: $ui-highlight-peach !important;
-      color: $text-dark !important;
-      border-color: $ui-highlight-peach !important;
-    }
-
-    :global(.rdp-today:not(.rdp-selected) .rdp-day_button) {
-      border: 1px solid $ui-highlight-peach;
-      color: $brand-orange-200;
-    }
-
-    @media (max-width: 767px) {
-      --rdp-day-width: 36px;
-      --rdp-day-height: 36px;
-    }
+    padding-bottom: 10px;
   }
 
   & .cbLabel {
@@ -1144,7 +943,7 @@
       margin-top: 20px;
       text-align: left;
       font-size: 11px;
-      line-height: 1;
+      line-height: 1.3;
       @media (max-width: 767px) {
         max-width: 312px;
         margin: 10px auto 0;
@@ -1190,6 +989,7 @@
   width: 100%;
   margin-left: auto;
   margin-right: auto;
+  margin-bottom: 5px !important;
 }
 
 /* =======================================
@@ -1550,7 +1350,7 @@
   height: 44px;
   margin: 0 auto;
 
-  background-color: #f5a039;
+  background-color: $brand-orange;
   border-radius: 40px;
   border: none;
   cursor: pointer;
@@ -1579,7 +1379,7 @@
     top: 8px;
     width: 28px;
     height: 28px;
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba($white, 0.2);
     border-radius: 50%;
     display: flex;
     align-items: center;

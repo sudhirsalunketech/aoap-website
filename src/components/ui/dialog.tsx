@@ -1,8 +1,8 @@
 "use client";
 
-import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -43,7 +43,7 @@ const DialogContent = React.forwardRef<
       className,
       children,
       popupWithImage = false,
-      closeOnOutsideClick = true,
+      closeOnOutsideClick = false,
       onPointerDownOutside,
       ...props
     },
@@ -65,18 +65,18 @@ const DialogContent = React.forwardRef<
         }}
         {...props}
       >
-        <div className="relative flex flex-col flex-1 min-h-0">
+        <div className="relative flex min-h-0 flex-1 flex-col">
           {/* <div
           className={`${styles.borderBackground} ${styles.topBorder} ${popupWithImage ? styles.withBackgroundForm : ""}`}
         ></div> */}
-          <div>{children}</div>
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
           {/* add padding className="pt-8 pb-8" */}
           {/* <div
           className={`${styles.borderBackground} ${styles.bottomBorder} ${popupWithImage ? styles.withBackgroundForm : ""}`}
         ></div> */}
         </div>
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-          <X className="h-4 w-4" />
+        <DialogPrimitive.Close className="absolute right-3 top-3 rounded-md p-1.5 text-[var(--nav-icon-muted)] opacity-90 ring-offset-background transition-colors hover:text-[var(--brand-orange-200)] focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+          <X className="h-5 w-6 hover:text-[var(--brand-orange-200)]" />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
@@ -142,13 +142,13 @@ DialogDescription.displayName = DialogPrimitive.Description.displayName;
 
 export {
   Dialog,
-  DialogPortal,
-  DialogOverlay,
-  DialogTrigger,
   DialogClose,
   DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
   DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
 };
