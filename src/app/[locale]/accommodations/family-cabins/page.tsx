@@ -1,6 +1,14 @@
 import StayDetailPage from "@/components/stays/StayDetailPage";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
+import { getCanonicalUrl } from "@/lib/seo/page-metadata";
+import type { Metadata } from "next";
 import React from "react";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: getCanonicalUrl("/accommodations/family-cabins"),
+  },
+};
 
 const familyCabinData: StayDetailData = {
   id: "family-cabins",

@@ -34,7 +34,7 @@ const getStatusClass = (status: string) => {
 
   if (normalizedStatus === "SUBMITTED")
     return "bg-[var(--status-submitted-bg)] text-[var(--status-submitted-text)]";
-  if (normalizedStatus === "IN_PROGRESS")
+  if (normalizedStatus === "PENDING")
     return "bg-[var(--status-in-progress-bg)] text-[var(--status-in-progress-text)]";
   if (normalizedStatus === "COMPLETED")
     return "bg-[var(--status-completed-bg)] text-[var(--status-completed-text)]";
@@ -369,19 +369,6 @@ export default function SendUpdateRequestView() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  // ✅ EMPTY STATE FULL SCREEN (NO OTHER UI)
-  // if (requests.length === 0) {
-  //   return (
-  //     <EmptyState
-  //       imageSrc="/images/account/update-request.gif"
-  //       title="You haven’t raised any requests yet."
-  //       subtitle="Need to update your booking? Create a request and we’ll take care of it."
-  //       ctaText="Request Now"
-  //       onClick={() => setIsModalOpen(true)}
-  //     />
-  //   );
-  // }
 
   return (
     <div className="flex flex-col gap-4">

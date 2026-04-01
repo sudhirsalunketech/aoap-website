@@ -19,8 +19,8 @@ import NavMegaMenu from "@/components/ui/NavMegaMenu";
 import {
   Dialog,
   DialogContent,
-  DialogTitle,
   DialogDescription,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import {
   Popover,
@@ -35,6 +35,7 @@ import styles from "./MainNavbarV2.module.scss";
 import { useRouter } from "@/i18n/navigation";
 import { logoutUser } from "@/lib/api/auth";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
+import { showToast } from "@/lib/toast";
 import {
   logout as logoutAction,
   selectIsAuthed,
@@ -45,6 +46,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 type BookingCTAConfig = {
   text: string;
   bgColor: string;
+  hoverColor?: string;
   onClick?: () => void;
   showSmokeOnHover?: boolean;
 };
@@ -139,15 +141,17 @@ const UserMenu: React.FC<{
           }}
           className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
             isAccountActive
-              ? "bg-[#FFF3E0] text-[var(--brand-orange)]"
-              : "text-[#1F1F1F] hover:bg-[#F5F5F5]"
+              ? "bg-[var(--light-orange-100)] text-[var(--brand-orange)]"
+              : "text-[var(--dark-ink)] hover:bg-[var(--surface-bg-soft)]"
           }`}
         >
           <span
             className="material-symbols-outlined"
             style={{
               fontSize: "18px",
-              color: isAccountActive ? "var(--brand-orange)" : "#666",
+              color: isAccountActive
+                ? "var(--brand-orange)"
+                : "var(--nav-icon-muted)",
             }}
           >
             person
@@ -160,11 +164,11 @@ const UserMenu: React.FC<{
             setOpen(false);
             onLogout();
           }}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#1F1F1F] transition-colors hover:bg-[#F5F5F5]"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[var(--dark-ink)] transition-colors hover:bg-[var(--surface-bg-soft)]"
         >
           <span
             className="material-symbols-outlined"
-            style={{ fontSize: "18px", color: "#666" }}
+            style={{ fontSize: "18px", color: "var(--nav-icon-muted)" }}
           >
             logout
           </span>
@@ -216,6 +220,7 @@ export default function MainNavbarV2({
   useEffect(() => setAuthMounted(true), []);
 
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const isAuthEnabledForViewport = showLoginButton || isMobile;
 
   const handleLogout = async () => {
     setShowLogoutConfirm(false);
@@ -228,6 +233,7 @@ export default function MainNavbarV2({
     localStorage.removeItem(AUTH_TOKEN_KEY);
     localStorage.removeItem(GUEST_ID_KEY);
     dispatch(logoutAction());
+    showToast.warning("Logged out", "You've been signed out successfully.");
     router.push("/");
   };
 
@@ -243,7 +249,8 @@ export default function MainNavbarV2({
     () =>
       bookingCTAConfig ?? {
         text: isMobile ? "Book" : "Book My Experience",
-        bgColor: "#F5A039",
+        bgColor: "var(--brand-orange)",
+        hoverColor: "var(--brand-black)",
         onClick: () => {
           if (typeof window !== "undefined") {
             window.open(
@@ -555,21 +562,43 @@ export default function MainNavbarV2({
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
                   </svg>
                 </a>
-                {/* <SignUpPopup>
-                  <button
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5A039]"
-                    aria-label="User account"
-                  >
-                    <Image
-                      src="/images/svg/person.svg"
-                      alt="Login icon"
-                      width={20}
-                      height={20}
-                      className="h-5 w-5"
-                      unoptimized
-                    />
-                  </button>
-                </SignUpPopup> */}
+                {authMounted && !hideAuth && isAuthEnabledForViewport && (
+                  <>
+                    {isAuthed ? (
+                      <Link
+                        href="/account"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand-orange)]"
+                        aria-label="My account"
+                      >
+                        <Image
+                          src="/images/svg/person.svg"
+                          alt=""
+                          width={20}
+                          height={20}
+                          className="h-5 w-5"
+                          unoptimized
+                        />
+                      </Link>
+                    ) : (
+                      <SignUpPopup>
+                        <button
+                          type="button"
+                          className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand-orange)]"
+                          aria-label="Sign in or create account"
+                        >
+                          <Image
+                            src="/images/svg/person.svg"
+                            alt=""
+                            width={20}
+                            height={20}
+                            className="h-5 w-5"
+                            unoptimized
+                          />
+                        </button>
+                      </SignUpPopup>
+                    )}
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -620,7 +649,7 @@ export default function MainNavbarV2({
           <div
             className={`transition-colors duration-200 ${
               isDropdownActive
-                ? `shadow-md text-[#1F1F1F] ${styles.headerBg}`
+                ? `shadow-md text-[var(--dark-ink)] ${styles.headerBg}`
                 : "bg-transparent text-white"
             } relative`}
           >
@@ -657,7 +686,7 @@ export default function MainNavbarV2({
                           isDropdownActive
                             ? isLinkActive
                               ? "!text-[var(--brand-orange)]"
-                              : "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
+                              : "!text-[var(--dark-ink)] hover:!text-[var(--brand-orange)]"
                             : isLinkActive
                               ? "!text-[var(--brand-orange)]"
                               : "text-white hover:!text-[var(--brand-orange)]"
@@ -690,41 +719,50 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {authMounted && !hideAuth && showLoginButton && !isAuthed && (
-                <SignUpPopup>
-                  <button
-                    className={`flex items-center gap-2 ${
-                      isDropdownActive ? "text-[#1F1F1F]" : "text-white"
+              {authMounted &&
+                !hideAuth &&
+                isAuthEnabledForViewport &&
+                !isAuthed && (
+                  <SignUpPopup>
+                    <button
+                      className={`flex items-center gap-2 ${
+                        isDropdownActive
+                          ? "text-[var(--dark-ink)]"
+                          : "text-white"
+                      } ${styles.loginButton}`}
+                    >
+                      <Image
+                        src="/images/svg/person.svg"
+                        alt="Login icon"
+                        width={20}
+                        height={20}
+                        className="h-5 w-5"
+                        unoptimized
+                      />
+                      <span className={styles.loginText}>LOGIN</span>
+                    </button>
+                  </SignUpPopup>
+                )}
+              {authMounted &&
+                !hideAuth &&
+                isAuthEnabledForViewport &&
+                isAuthed && (
+                  <UserMenu
+                    firstName={profile?.firstName}
+                    triggerClassName={`flex items-center gap-2 ${
+                      isDropdownActive ? "text-[var(--dark-ink)]" : "text-white"
                     } ${styles.loginButton}`}
-                  >
-                    <Image
-                      src="/images/svg/person.svg"
-                      alt="Login icon"
-                      width={20}
-                      height={20}
-                      className="h-5 w-5"
-                      unoptimized
-                    />
-                    <span className={styles.loginText}>LOGIN</span>
-                  </button>
-                </SignUpPopup>
-              )}
-              {authMounted && !hideAuth && showLoginButton && isAuthed && (
-                <UserMenu
-                  firstName={profile?.firstName}
-                  triggerClassName={`flex items-center gap-2 ${
-                    isDropdownActive ? "text-[#1F1F1F]" : "text-white"
-                  } ${styles.loginButton}`}
-                  isAccountActive={isAccountActive}
-                  onNavigateAccount={() => router.push("/account")}
-                  onLogout={() => setShowLogoutConfirm(true)}
-                />
-              )}
+                    isAccountActive={isAccountActive}
+                    onNavigateAccount={() => router.push("/account")}
+                    onLogout={() => setShowLogoutConfirm(true)}
+                  />
+                )}
 
               {!hideCta && (
                 <CTAButton
                   text={ctaConfig.text}
                   bgColor={ctaConfig.bgColor}
+                  hoverColor={ctaConfig.hoverColor}
                   isMobile={false}
                   onClick={ctaConfig.onClick}
                   showSmokeOnHover={ctaConfig.showSmokeOnHover}
@@ -765,7 +803,9 @@ export default function MainNavbarV2({
             : "opacity-0 -translate-y-full pointer-events-none"
         } ${styles.header}`}
       >
-        <div className={`shadow-md text-[#1F1F1F] ${styles.headerBg} relative`}>
+        <div
+          className={`shadow-md text-[var(--dark-ink)] ${styles.headerBg} relative`}
+        >
           <div
             className={`w-full mx-auto max-w-full px-8 flex h-20 items-center relative ${
               stickyShowsNavLinks
@@ -788,7 +828,9 @@ export default function MainNavbarV2({
                   height={14}
                   unoptimized
                 />
-                <span className="text-sm font-medium text-[#1F1F1F]">Back</span>
+                <span className="text-sm font-medium text-[var(--dark-ink)]">
+                  Back
+                </span>
               </button>
             )}
 
@@ -825,7 +867,7 @@ export default function MainNavbarV2({
                         className={`flex items-center transition-colors text-nav-label ${
                           isLinkActive
                             ? "!text-[var(--brand-orange)]"
-                            : "!text-[#1F1F1F] hover:!text-[var(--brand-orange)]"
+                            : "!text-[var(--dark-ink)] hover:!text-[var(--brand-orange)]"
                         } ${styles.menuButton}`}
                       >
                         {item.label}
@@ -882,7 +924,7 @@ export default function MainNavbarV2({
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
-                    className={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
+                    className={`flex items-center gap-2 text-[var(--dark-ink)] ${styles.loginButton}`}
                   >
                     <span
                       className="material-symbols-outlined"
@@ -897,7 +939,7 @@ export default function MainNavbarV2({
               {authMounted && !hideAuth && showLoginButton && isAuthed && (
                 <UserMenu
                   firstName={profile?.firstName}
-                  triggerClassName={`flex items-center gap-2 text-[#1F1F1F] ${styles.loginButton}`}
+                  triggerClassName={`flex items-center gap-2 text-[var(--dark-ink)] ${styles.loginButton}`}
                   isAccountActive={isAccountActive}
                   onNavigateAccount={() => router.push("/account")}
                   onLogout={() => setShowLogoutConfirm(true)}
@@ -913,7 +955,7 @@ export default function MainNavbarV2({
                     height={20}
                     unoptimized
                   />
-                  <span className="text-xs leading-tight text-[#1F1F1F]">
+                  <span className="text-xs leading-tight text-[var(--dark-ink)]">
                     100% Secure
                     <br />
                     Payments
@@ -925,6 +967,7 @@ export default function MainNavbarV2({
                 <CTAButton
                   text={ctaConfig.text}
                   bgColor={ctaConfig.bgColor}
+                  hoverColor={ctaConfig.hoverColor}
                   isMobile={false}
                   onClick={ctaConfig.onClick}
                   showSmokeOnHover={ctaConfig.showSmokeOnHover}
@@ -942,32 +985,32 @@ export default function MainNavbarV2({
       <Dialog open={showLogoutConfirm} onOpenChange={setShowLogoutConfirm}>
         <DialogContent className="max-w-sm rounded-2xl text-center">
           <div className="flex flex-col items-center gap-4 py-2">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF3E0]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--light-orange-100)]">
               <span
                 className="material-symbols-outlined"
-                style={{ fontSize: "28px", color: "#F5A039" }}
+                style={{ fontSize: "28px", color: "var(--brand-orange)" }}
               >
                 logout
               </span>
             </div>
-            <DialogTitle className="text-lg font-semibold text-[#1F1F1F]">
+            <DialogTitle className="text-lg font-semibold text-[var(--dark-ink)]">
               Log Out
             </DialogTitle>
-            <DialogDescription className="text-sm text-[#666]">
+            <DialogDescription className="text-sm text-[var(--nav-icon-muted)]">
               Are you sure you want to log out?
             </DialogDescription>
             <div className="flex w-full gap-3 mt-2">
               <button
                 type="button"
                 onClick={() => setShowLogoutConfirm(false)}
-                className="flex-1 rounded-lg border border-[#E0E0E0] py-2.5 text-sm font-medium text-[#1F1F1F] transition-colors hover:bg-[#F5F5F5]"
+                className="flex-1 rounded-lg border border-[var(--divider-gray)] py-2.5 text-sm font-medium text-[var(--dark-ink)] transition-colors hover:bg-[var(--surface-bg-soft)]"
               >
                 No
               </button>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex-1 rounded-lg bg-[#F5A039] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#E8922E]"
+                className={`flex-1 rounded-lg bg-[var(--brand-orange)] py-2.5 text-sm font-medium transition-colors hover:bg-[var(--brand-orange-hover)] ${styles.logoutConfirmYesButton}`}
               >
                 Yes, Log Out
               </button>

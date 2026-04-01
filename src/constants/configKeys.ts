@@ -41,3 +41,14 @@ export const DEFAULT_CONFIG_VALUES: Record<ConfigKeyValue, boolean | number> = {
   [CONFIG_KEYS.MAX_GUESTS]: ADULTS_MAX_COUNT,
   [CONFIG_KEYS.MAX_PETS]: PETS_MAX_COUNT,
 };
+
+export const MAX_IMAGES = 5;
+export const MAX_SIZE_MB = 5;
+
+/** Testimonial / review form limits */
+export const MAX_REVIEW_TITLE_LENGTH = 100;
+export const MAX_REVIEW_DESCRIPTION_LENGTH = 500;
+
+/** Review photo picker + client validation: JPG, JPEG, PNG only */
+export const REVIEW_PHOTO_ACCEPT =
+  "image/jpeg,image/jpg,image/png,image/pjpeg,.jpg,.jpeg,.png";

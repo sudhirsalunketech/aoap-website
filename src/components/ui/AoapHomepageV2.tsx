@@ -245,7 +245,7 @@ export default function AoapHomepageV2() {
             className={`absolute ${
               isMobile
                 ? "left-1/2 top-1/2 w-full mt-10 px-2 md:px-0 md:w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
-                : "left-6 top-6 sm:left-10 sm:top-60 md:pl-25 max-w-[580px]"
+                : "left-6 top-6 sm:left-10 sm:top-60 md:pl-25 max-w-fit"
             } text-white z-10`}
           >
             {/* <p
@@ -256,14 +256,14 @@ export default function AoapHomepageV2() {
             <h1
               className={`${
                 isMobile
-                  ? "!text-4xl leading-snug !px-2"
+                  ? "!text-2xl leading-snug !px-2"
                   : "text-2xl md:text-5xl 2xl:text-6xl"
               } font-bold m-0`}
             >
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
-                <span className="block">Book 4 Nights.</span>
-                <span className="relative inline-block px-3 min-h-[3rem] w-full max-w-[340px]">
+                <span className="block">Book Your Expedition.</span>
+                <span className="relative inline-flex items-center justify-center px-3 min-h-[3rem] w-full max-w-[340px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
@@ -271,15 +271,15 @@ export default function AoapHomepageV2() {
                     sizes="(max-width: 768px) 90vw, 400px"
                     className="object-contain"
                   />
-                  <span className="relative z-10 block whitespace-nowrap px-4">
-                    Get a $1000 Free
+                  <span className="relative z-10 px-4 text-center whitespace-nowrap">
+                    All-Inclusive Adventure.
                   </span>
                 </span>
-                <span className="block">Fishing Charter</span>
+                <span className="block">Dates Filling Fast.</span>
               </span>
               {/* Desktop Version */}
               <span className="hidden md:block">
-                <span className="block">Book 4 Nights.</span>
+                <span className="block">Book Your Expedition.</span>
                 <span className="relative inline-block px-5 py-3 min-h-[3.5rem] min-w-[280px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -289,10 +289,10 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
-                    Get a $1000 Free
+                    All-Inclusive Adventure.
                   </span>
                 </span>
-                <span className="block mt-0.5">Fishing Charter</span>
+                <span className="block mt-0.5">Dates Filling Fast.</span>
               </span>
             </h1>
 
@@ -310,12 +310,12 @@ export default function AoapHomepageV2() {
             </p> */}
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="LEARN MORE"
+              text="SECURE MY DATES"
               variant="white"
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
               onClick={() => {
                 if (typeof window !== "undefined") {
-                  window.location.href = "/fishing-experience";
+                  window.location.href = "/amenities";
                 }
               }}
             />
@@ -334,7 +334,7 @@ export default function AoapHomepageV2() {
               >
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "Limited Time, Only First 30 Bookings"
+                  "Everything included — meals, activities & lodging awaiting"
                 }
               </p>
             </div>

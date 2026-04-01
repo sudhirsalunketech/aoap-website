@@ -1,63 +1,241 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import AddReviewModal from "./AddReviewModal";
 import styles from "./styles/MyTestimonialsView.module.scss";
 import CTAButton from "../ui/CTAButton";
+import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
+import ConfirmationModal from "@/components/common/ConfirmationModal";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 import {
   createTestimonial,
   getTestimonials,
-  updateTestimonial,
   deleteTestimonial,
   BookingTestimonial,
 } from "@/lib/api/testimonials";
-import { getGuestIdFromToken } from "@/lib/utils";
+import { getFromLocalStorage, getGuestIdFromToken } from "@/lib/utils";
 import { getMyBookings, Booking } from "@/lib/api/bookings";
-import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
-import ConfirmationModal from "@/components/common/ConfirmationModal";
+import { GUEST_ID_KEY } from "@/lib/constants";
+import { MAX_IMAGES } from "@/constants/configKeys";
 
 export default function MyTestimonialsView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [testimonials, setTestimonials] = useState<BookingTestimonial[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [editingTestimonial, setEditingTestimonial] =
-    useState<BookingTestimonial | null>(null);
   const [testimonialToDelete, setTestimonialToDelete] = useState<string | null>(
     null
   );
 
+  /**
+   * Trip dropdown: last ~12 months by checkout (if parseable); hide trips that already have a review.
+   */
+  const bookingsForModal = useMemo(() => {
+    const oneYearAgo = new Date();
+    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+    oneYearAgo.setHours(0, 0, 0, 0);
+
+    const checkoutOnOrAfterOneYearAgo = (b: Booking) => {
+      const d = new Date(b.checkOutDate);
+      if (Number.isNaN(d.getTime())) return true;
+      return d >= oneYearAgo;
+    };
+
+    let list = bookings.filter((b) => checkoutOnOrAfterOneYearAgo(b));
+
+    const reviewedBookingIds = new Set(
+      testimonials.map((t) => String(t.bookingId ?? "").trim()).filter(Boolean)
+    );
+    list = list.filter(
+      (b) => !reviewedBookingIds.has(String(b.bookingId ?? "").trim())
+    );
+
+    return list;
+  }, [bookings, testimonials]);
+
+  const normalizeImageUrls = (value: unknown): string[] => {
+    if (Array.isArray(value)) {
+      return value.filter((item): item is string => typeof item === "string");
+    }
+    if (typeof value === "string") {
+      const trimmed = value.trim();
+      if (!trimmed) return [];
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          return parsed.filter(
+            (item): item is string => typeof item === "string"
+          );
+        }
+      } catch {
+        // not JSON array, continue
+      }
+      // Support common non-JSON wrappers like: [url1,url2]
+      if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+        const withoutBrackets = trimmed.slice(1, -1).trim();
+        if (!withoutBrackets) return [];
+        return withoutBrackets
+          .split(",")
+          .map((item) => item.trim().replace(/^"(.*)"$/, "$1"))
+          .filter(Boolean);
+      }
+      return trimmed
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+    }
+    return [];
+  };
+
+  const getSyntheticTestimonialId = (testimonial: {
+    bookingId?: string;
+    guestId?: string;
+    createdAt?: string;
+  }) => {
+    const bookingId = testimonial.bookingId || "unknown-booking";
+    const guestId = testimonial.guestId || "unknown-guest";
+    const createdAt = testimonial.createdAt || "unknown-date";
+    return `synthetic-${bookingId}-${guestId}-${createdAt}`;
+  };
+
   const fetchData = async () => {
     try {
-      const guestId = getGuestIdFromToken();
-      if (!guestId) {
-        setIsLoading(false);
-        return;
+      const toStringValue = (value: unknown) =>
+        value === null || value === undefined ? "" : String(value);
+      const toNumberValue = (value: unknown, fallback = 0) => {
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : fallback;
+      };
+      const normalizeRawTestimonial = (
+        item: unknown
+      ): BookingTestimonial | null => {
+        if (!item || typeof item !== "object") return null;
+        const raw = item as Record<string, unknown>;
+
+        const reviewText =
+          toStringValue(raw.reviewText) || toStringValue(raw.review);
+        if (!reviewText) return null;
+
+        const bookingId =
+          toStringValue(raw.bookingId) || toStringValue(raw.booking_id);
+        const guestId =
+          toStringValue(raw.guestId) || toStringValue(raw.guest_id);
+        const createdAt =
+          toStringValue(raw.createdAt) || toStringValue(raw.created_at);
+        const updatedAt =
+          toStringValue(raw.updatedAt) || toStringValue(raw.updated_at);
+
+        const testimonialId =
+          toStringValue(raw.testimonialId) ||
+          toStringValue(raw.testimonial_id) ||
+          toStringValue(raw.id) ||
+          toStringValue(raw._id) ||
+          getSyntheticTestimonialId({ bookingId, guestId, createdAt });
+
+        return {
+          testimonialId,
+          bookingId,
+          guestId,
+          rating: toNumberValue(raw.rating, 0),
+          reviewTitle:
+            toStringValue(raw.reviewTitle) || toStringValue(raw.title),
+          reviewText,
+          imageUrls: normalizeImageUrls(raw.imageUrls),
+          isActive:
+            typeof raw.isActive === "boolean"
+              ? raw.isActive
+              : Boolean(raw.isActive ?? true),
+          createdAt: createdAt || new Date().toISOString(),
+          updatedAt: updatedAt || createdAt || new Date().toISOString(),
+        };
+      };
+
+      const normalizeTestimonial = (
+        testimonial: BookingTestimonial
+      ): BookingTestimonial => ({
+        ...testimonial,
+        imageUrls: normalizeImageUrls(
+          testimonial.imageUrls as unknown
+        ) as BookingTestimonial["imageUrls"],
+      });
+      const extractTestimonials = (value: unknown): BookingTestimonial[] => {
+        if (!value) return [];
+        if (Array.isArray(value)) {
+          return value
+            .map((item) => normalizeRawTestimonial(item))
+            .filter((item): item is BookingTestimonial => !!item);
+        }
+
+        if (typeof value === "object") {
+          const obj = value as Record<string, unknown>;
+
+          // Common API envelopes
+          const directCandidates = [
+            obj.data,
+            obj.items,
+            obj.results,
+            obj.rows,
+            obj.testimonials,
+          ];
+
+          for (const candidate of directCandidates) {
+            const extracted = extractTestimonials(candidate);
+            if (extracted.length > 0) return extracted;
+          }
+
+          // Deep search fallback for unexpected nested shapes
+          for (const nested of Object.values(obj)) {
+            const extracted = extractTestimonials(nested);
+            if (extracted.length > 0) return extracted;
+          }
+        }
+
+        return [];
+      };
+
+      const [bookingsResult, filteredTestimonialsResult] =
+        await Promise.allSettled([
+          getMyBookings(),
+          // Do not filter by auth guestId here: testimonial.guestId can be booking_guest_id.
+          getTestimonials({}),
+        ]);
+
+      let testimonialList: BookingTestimonial[] = [];
+      if (filteredTestimonialsResult.status === "fulfilled") {
+        testimonialList = extractTestimonials(filteredTestimonialsResult.value);
+      } else {
+        console.error(
+          "Failed to fetch testimonials (filtered):",
+          filteredTestimonialsResult.reason
+        );
       }
 
-      const [testimonialsRes, bookingsRes] = await Promise.all([
-        getTestimonials({ guestId }),
-        getMyBookings(),
-      ]);
+      // Fallback retry for transient API response issues.
+      if (testimonialList.length === 0) {
+        try {
+          const unfilteredTestimonials = await getTestimonials({});
+          testimonialList = extractTestimonials(unfilteredTestimonials);
+        } catch (fallbackError) {
+          console.error("Failed to fetch testimonials (retry):", fallbackError);
+        }
+      }
 
-      setTestimonials(testimonialsRes.data || []);
+      setTestimonials(testimonialList.map(normalizeTestimonial));
 
-      // Handle the new API response structure: { active: [], past: [] }
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const bookingData = (bookingsRes as any).data || bookingsRes;
-
-      // Flatten both active and past bookings into a single array
-      if (bookingData && (bookingData.active || bookingData.past)) {
-        const allBookings = [
-          ...(bookingData.active || []),
-          ...(bookingData.past || []),
-        ];
-        setBookings(allBookings);
-      } else if (Array.isArray(bookingData)) {
-        setBookings(bookingData);
-      } else if (bookingData && Array.isArray(bookingData.data)) {
-        setBookings(bookingData.data);
+      if (bookingsResult.status === "fulfilled") {
+        const bookingData = bookingsResult.value;
+        if (bookingData && (bookingData.active || bookingData.past)) {
+          setBookings([
+            ...(bookingData.active || []),
+            ...(bookingData.past || []),
+          ]);
+        } else {
+          setBookings([]);
+        }
+      } else {
+        // Keep testimonial cards visible even if bookings lookup fails.
+        setBookings([]);
       }
     } catch (error) {
       console.error("Failed to fetch data:", error);
@@ -70,14 +248,6 @@ export default function MyTestimonialsView() {
     fetchData();
   }, []);
 
-  // Mock images for testing since backend upload isn't ready
-  const MOCK_IMAGES = [
-    "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&q=80", // Camping
-    "https://images.unsplash.com/photo-1533240332313-0db49b459ad6?w=800&q=80", // Cabin
-    "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=800&q=80", // Campfire
-    "https://images.unsplash.com/photo-1533653181827-0b4457636e74?w=800&q=80", // Offroad/Generic Outdoor
-  ];
-
   const handleSubmit = async (formData: {
     rating: number;
     trip: string;
@@ -85,56 +255,93 @@ export default function MyTestimonialsView() {
     review: string;
     photos: File[];
   }) => {
-    const guestId = getGuestIdFromToken();
-    if (!guestId) return;
+    const rawGuestId =
+      getFromLocalStorage<string>(GUEST_ID_KEY) || getGuestIdFromToken();
+    if (!rawGuestId) {
+      console.error("Cannot save testimonial: guestId not available");
+      throw new Error("Guest id not available. Please sign in again.");
+    }
+    const guestId = String(rawGuestId);
 
     try {
-      // Simulate file upload by mapping selected files to mock URLs
-      // In a real app, you would upload formData.photos to a server here
-      const uploadedImageUrls =
-        formData.photos.length > 0
-          ? formData.photos.map(
-              (_, index) => MOCK_IMAGES[index % MOCK_IMAGES.length]
-            )
-          : [];
+      // Must match BookingTestimonialController FileFieldsInterceptor names (not "photos").
+      const photoFieldCandidates = [
+        "images",
+        "imageFiles",
+        "imageUrls",
+        "photos",
+        "files",
+      ];
 
-      if (editingTestimonial) {
-        // Update existing testimonial
-        await updateTestimonial(editingTestimonial.testimonialId, {
-          rating: formData.rating,
-          reviewTitle: formData.reviewTitle,
-          reviewText: formData.review,
-          // Use existing images if no new ones, or replace with new ones
-          // merging logic can be adjusted as needed
-          imageUrls:
-            uploadedImageUrls.length > 0 ? uploadedImageUrls : undefined,
-        });
+      const buildCreateFormData = (fileFieldName: string) => {
+        const fd = new FormData();
+        fd.append("bookingId", formData.trip);
+        fd.append("guestId", guestId);
+        fd.append("rating", String(formData.rating));
+        fd.append("reviewTitle", formData.reviewTitle);
+        fd.append("reviewText", formData.review);
+        fd.append("isActive", "true");
+        formData.photos.forEach((photo) => fd.append(fileFieldName, photo));
+        return fd;
+      };
+
+      let created: Awaited<ReturnType<typeof createTestimonial>> | null = null;
+
+      if (formData.photos.length > 0) {
+        let lastError: unknown = null;
+        for (const fieldName of photoFieldCandidates) {
+          try {
+            created = await createTestimonial(buildCreateFormData(fieldName));
+            break;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+        if (!created && lastError) {
+          throw lastError;
+        }
       } else {
-        // Create new testimonial
-        await createTestimonial({
+        created = await createTestimonial({
           bookingId: formData.trip,
-          guestId: guestId,
+          guestId,
           rating: formData.rating,
           reviewTitle: formData.reviewTitle,
           reviewText: formData.review,
-          imageUrls: uploadedImageUrls,
           isActive: true,
         });
       }
 
-      // Refresh list and close modal
+      if (!created) throw new Error("Failed to create testimonial");
+
+      const createdItem =
+        (created as unknown as { data?: BookingTestimonial })?.data ??
+        (created as unknown as BookingTestimonial);
+      if (createdItem?.testimonialId) {
+        setTestimonials((prev) => [
+          {
+            ...createdItem,
+            imageUrls: normalizeImageUrls(createdItem.imageUrls),
+          },
+          ...prev.filter(
+            (item) => item.testimonialId !== createdItem.testimonialId
+          ),
+        ]);
+      }
+
       await fetchData();
       setIsModalOpen(false);
-      setEditingTestimonial(null);
     } catch (error) {
-      console.error("Failed to save testimonial:", error);
-      // Could add toast notification here
+      const apiError = error as {
+        response?: { data?: unknown; status?: number };
+        message?: string;
+      };
+      console.error("Failed to save testimonial:", {
+        message: apiError?.message,
+        status: apiError?.response?.status,
+        response: apiError?.response?.data,
+      });
+      throw error;
     }
-  };
-
-  const handleEdit = (testimonial: BookingTestimonial) => {
-    setEditingTestimonial(testimonial);
-    setIsModalOpen(true);
   };
 
   const handleDeleteClick = (testimonialId: string) => {
@@ -158,7 +365,6 @@ export default function MyTestimonialsView() {
 
   const handleModalClose = () => {
     setIsModalOpen(false);
-    setEditingTestimonial(null);
   };
 
   return (
@@ -174,28 +380,19 @@ export default function MyTestimonialsView() {
             iconBackgroundColor="white"
             isMobile={false}
             onClick={() => setIsModalOpen(true)}
+            className="h-[30px]"
+            iconWrapperClassName="h-6! w-6!"
             icon={
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--brand-orange)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 4v16m8-8H4" />
-              </svg>
+              <span className="material-symbols-outlined text-xl! leading-none text-[var(--brand-orange)]">
+                add
+              </span>
             }
           />
         )}
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center p-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
-        </div>
+        <LoadingSpinner message="Loading testimonials..." />
       ) : testimonials.length === 0 ? (
         /* Empty State */
         <div className={styles.emptyState}>
@@ -222,18 +419,9 @@ export default function MyTestimonialsView() {
             isMobile={false}
             onClick={() => setIsModalOpen(true)}
             icon={
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--brand-orange)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 4v16m8-8H4" />
-              </svg>
+              <span className="material-symbols-outlined text-xl! leading-none text-[var(--brand-orange)]">
+                add
+              </span>
             }
           />
         </div>
@@ -330,25 +518,6 @@ export default function MyTestimonialsView() {
                     {/* Action Buttons */}
                     <div className="flex items-center gap-2">
                       <button
-                        onClick={() => handleEdit(testimonial)}
-                        className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors"
-                        title="Edit review"
-                      >
-                        <svg
-                          className="w-3 h-3 text-gray-600"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                          />
-                        </svg>
-                      </button>
-                      <button
                         onClick={() =>
                           handleDeleteClick(testimonial.testimonialId)
                         }
@@ -380,20 +549,25 @@ export default function MyTestimonialsView() {
                   {/* Photo Gallery */}
                   {testimonial.imageUrls &&
                     testimonial.imageUrls.length > 0 && (
-                      <div className="flex gap-3 mt-4">
-                        {testimonial.imageUrls.map((url, index) => (
-                          <div
-                            key={index}
-                            className="relative w-50 h-32 rounded-lg overflow-hidden"
-                          >
-                            <Image
-                              src={url}
-                              alt={`Review photo ${index + 1}`}
-                              fill
-                              className="object-cover"
-                            />
-                          </div>
-                        ))}
+                      <div className="mt-4">
+                        <div className="flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                          {testimonial.imageUrls
+                            .slice(0, MAX_IMAGES)
+                            .map((url, index) => (
+                              <div
+                                key={index}
+                                className="relative h-24 w-40 flex-none overflow-hidden rounded-lg border border-gray-200 bg-gray-100"
+                              >
+                                {/* Use native img so API-hosted images render even when not in next/image remotePatterns */}
+                                <img
+                                  src={url}
+                                  alt={`Review photo ${index + 1}`}
+                                  className="h-full w-full object-cover"
+                                  loading="lazy"
+                                />
+                              </div>
+                            ))}
+                        </div>
                       </div>
                     )}
                 </div>
@@ -408,8 +582,7 @@ export default function MyTestimonialsView() {
         isOpen={isModalOpen}
         onClose={handleModalClose}
         onSubmit={handleSubmit}
-        bookings={bookings}
-        editingTestimonial={editingTestimonial}
+        bookings={bookingsForModal}
       />
 
       {/* Delete Confirmation Modal */}

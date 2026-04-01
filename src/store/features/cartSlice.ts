@@ -49,7 +49,10 @@ export const addToCartThunk = createAsyncThunk<
 >("cart/addToCart", async (payload, { rejectWithValue, getState }) => {
   try {
     const state = getState();
-    const existingCartId = (state.cart.cartData?.cartId as string) || null;
+    const existingCartId =
+      (state.cart.cartData?.cartId as string) ||
+      getFromLocalStorage<string>(CART_ID) ||
+      null;
 
     const guestsCount =
       payload.bookingData.adults +
@@ -77,14 +80,20 @@ export const addToCartThunk = createAsyncThunk<
       unknown
     >;
 
-    // Store response.cart as-is, or fallback to response itself
-    const cartData =
+    const cartFromAdd =
       (response?.cart as Record<string, unknown>) || response || {};
 
-    const cartId = (cartData?.cartId as string) || "";
+    const cartId = ((cartFromAdd?.cartId as string) || existingCartId || "")
+      .toString()
+      .trim();
     if (cartId) {
       setToLocalStorage(CART_ID, cartId);
     }
+
+    // GET /cart/:id — same as after delete/update so summary/items stay in sync
+    const cartData = cartId
+      ? ((await getCartItems(cartId)) as unknown as Record<string, unknown>)
+      : cartFromAdd;
 
     return { cartData };
   } catch (error) {
@@ -104,6 +113,7 @@ export const fetchCartItemsThunk = createAsyncThunk<
       string,
       unknown
     >;
+    console.log("response-------", response);
     // Store response as-is
     return { cartData: response };
   } catch (error) {
@@ -312,8 +322,47 @@ export const selectCartSessionToken = (state: { cart: CartState }) =>
 export const selectCartTotalPrice = (state: { cart: CartState }) => {
   const items = selectCartItems(state);
   return items.reduce((sum, item) => {
-    const price = (item.totalMinPrice as number) || 0;
-    return sum + price;
+    const priceRaw = item.totalMinPrice as unknown;
+    return sum + parseCartSummaryNumber(priceRaw);
+  }, 0);
+};
+
+function parseCartSummaryNumber(value: unknown): number {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string") {
+    const n = parseFloat(value);
+    return Number.isFinite(n) ? n : 0;
+  }
+  return 0;
+}
+
+/** Cart API `summary.subTotalAmount` — pre-tax subtotal for the whole cart */
+export const selectCartSummarySubTotalAmount = (state: { cart: CartState }) => {
+  const summary = state.cart.cartData?.summary as
+    | Record<string, unknown>
+    | undefined;
+  if (summary && summary.subTotalAmount !== undefined) {
+    return parseCartSummaryNumber(summary.subTotalAmount);
+  }
+  return selectCartTotalPrice(state);
+};
+
+/** Cart API `summary.totalAmount` — final total including tax */
+export const selectCartSummaryTotalAmount = (state: { cart: CartState }) => {
+  const summary = state.cart.cartData?.summary as
+    | Record<string, unknown>
+    | undefined;
+  if (summary && summary.totalAmount !== undefined) {
+    return parseCartSummaryNumber(summary.totalAmount);
+  }
+  const items = selectCartItems(state);
+  return items.reduce((sum, item) => {
+    const snap = item.rateSnapshot as Record<string, unknown> | undefined;
+    const withTax = snap?.totalWithTax;
+    if (withTax !== undefined) {
+      return sum + parseCartSummaryNumber(withTax);
+    }
+    return sum + ((item.totalMinPrice as number) || 0);
   }, 0);
 };
 export const selectCartTotalCapacity = (state: { cart: CartState }) => {

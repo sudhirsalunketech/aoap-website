@@ -7,12 +7,18 @@ import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { useRouter } from "@/i18n/navigation";
 import axiosAPI from "@/lib/api/axios";
 import { getCartItems } from "@/lib/api/catalogs";
 import { submitBookingRequest } from "@/lib/api/guests";
+import { GUEST_ID_KEY } from "@/lib/constants";
 import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
 import { showToast } from "@/lib/toast";
-import { getFromLocalStorage, removeFromLocalStorage } from "@/lib/utils";
+import {
+  getFromLocalStorage,
+  getGuestIdFromToken,
+  removeFromLocalStorage,
+} from "@/lib/utils";
 import { selectIsAuthed } from "@/store/features/authSlice";
 import { clearCart } from "@/store/features/cartSlice";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
@@ -121,7 +127,6 @@ type CartData = {
 const BookingConfirmationContent = () => {
   const [cartData, setCartData] = useState<CartData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [webhookDone, setWebhookDone] = useState(false);
   const [earlyArrivalReq, setEarlyArrivalRequest] = useState(false);
   const [specialOccassionReq, setSpecialOccassionRequest] = useState(false);
   const [dietaryReq, setDietaryRequest] = useState(false);
@@ -130,6 +135,7 @@ const BookingConfirmationContent = () => {
   const [estimatedTimeOfArrival, setEstimatedTimeOfArrival] = useState("");
   const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const isLoggedIn = useAppSelector(selectIsAuthed);
   const isActive = true;
   const [allterms, checkAllTerms] = useState(true);
@@ -182,7 +188,6 @@ const BookingConfirmationContent = () => {
 
       if (!cartId || !sessionId) {
         console.warn("Missing cartId or sessionId for webhook call");
-        setWebhookDone(true); // Mark as done even if skipped
         return;
       }
 
@@ -210,27 +215,21 @@ const BookingConfirmationContent = () => {
         console.error("❌ Error calling payment webhook:", error);
         // Reset flag to allow retry on error
         webhookCalledRef.current = false;
-      } finally {
-        setWebhookDone(true);
       }
     };
 
     callPaymentWebhook();
   }, []);
 
-  // Clear localStorage and Redux cart after all API calls are done
+  // Clear cart and checkout keys when leaving this page (component unmount)
   useEffect(() => {
-    if (!loading && webhookDone) {
-      const clearTimer = setTimeout(() => {
-        removeFromLocalStorage(CART_ID);
-        removeFromLocalStorage("checkoutSessionToken");
-        removeFromLocalStorage("checkoutAmountTotal");
-        dispatch(clearCart());
-      }, 5000);
-
-      return () => clearTimeout(clearTimer);
-    }
-  }, [loading, webhookDone, dispatch]);
+    return () => {
+      removeFromLocalStorage(CART_ID);
+      removeFromLocalStorage("checkoutSessionToken");
+      removeFromLocalStorage("checkoutAmountTotal");
+      dispatch(clearCart());
+    };
+  }, [dispatch]);
 
   // Extract guest info from cart data (guestInfo is an array, get first guest)
   const guestInfo = cartData?.guestInfo?.[0];
@@ -282,22 +281,36 @@ const BookingConfirmationContent = () => {
       return;
     }
 
+    const bookingRequestRaiseBy =
+      getFromLocalStorage<string>(GUEST_ID_KEY) ||
+      getGuestIdFromToken() ||
+      cartData?.guestId?.trim() ||
+      "";
+
+    if (!bookingRequestRaiseBy) {
+      showToast.error(
+        "Unable to submit",
+        "Guest session not found. Please sign in and try again."
+      );
+      return;
+    }
+
     setIsSubmittingRequest(true);
 
     try {
       const requestBody = {
-        bookingId: "1",
+        bookingId: bookingId,
         bookingRequestSubject: "Room Service Request",
         bookingRequestMessage: bookingRequestMessage.trim(),
         bookingRequestStatus: "Submitted",
         bookingRequestRaiseType: "Guest",
-        bookingRequestRaiseBy: "5",
+        bookingRequestRaiseBy,
         bookingDate: new Date().toISOString(),
-        earlyArrival: earlyArrivalReq,
-        specialOccasion: specialOccassionReq,
-        dietarySpecifications: dietaryReq,
-        iataNumber: iataNumber.trim(),
-        estimatedTimeOfArrival: estimatedTimeOfArrival.trim(),
+        specialRequestEarlyArrival: earlyArrivalReq,
+        specialRequestSpecialOccasion: specialOccassionReq,
+        specialRequestDietary: dietaryReq,
+        specialRequestIataNumber: iataNumber.trim(),
+        specialRequestEstimatedArrival: estimatedTimeOfArrival.trim(),
       };
 
       await submitBookingRequest(requestBody);
@@ -783,7 +796,11 @@ const BookingConfirmationContent = () => {
             </div>
             {isLoggedIn && (
               <div className={styles.btnWrapper}>
-                <button className="ctaBtn withOutIcon">
+                <button
+                  type="button"
+                  className="ctaBtn withOutIcon"
+                  onClick={() => router.push("/account")}
+                >
                   <span className="ctaText">view booking details</span>
                 </button>
               </div>
