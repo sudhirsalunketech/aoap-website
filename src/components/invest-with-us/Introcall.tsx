@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import IntroCarousel from "@/components/invest-with-us/IntroCarousel";
 import {
@@ -18,7 +19,7 @@ export default function IntroCall() {
 
   return (
     <section className="w-full">
-      <div className="mx-auto w-full max-w-sm px-4 py-8">
+      <div className="mx-auto w-full px-4 py-8">
         <div className="relative overflow-hidden rounded-2xl shadow-2xl">
           <div className="absolute inset-0 bg-[url('/images/invest-with-us-images/intro-call-bg.png')] bg-cover bg-center" />
           <div className="absolute inset-0 bg-brand-black/60" />
@@ -66,11 +67,13 @@ export default function IntroCall() {
                 <div className="mt-2 flex items-center gap-0">
                   {Array.from({ length: INTRO_CALL_STAR_COUNT }).map(
                     (_, index) => (
-                      <img
+                      <Image
                         key={index}
                         src={INTRO_CALL_STAR_ICON}
-                        alt=""
+                        alt="Star"
                         aria-hidden="true"
+                        width={16}
+                        height={16}
                         className="h-4 w-4"
                       />
                     )
@@ -128,10 +131,12 @@ export default function IntroCall() {
                 </div>
               </div>
 
-              <img
+              <Image
                 src="/images/about-us-icons/bottom-green-grunge.png"
                 alt=""
                 aria-hidden="true"
+                width={1100}
+                height={40}
                 className="pointer-events-none absolute -bottom-2 left-0 z-30 w-full"
               />
             </div>
