@@ -1,8 +1,7 @@
-/* eslint-disable react/no-unescaped-entities */
 "use client";
 
 import TaxStrategy from "@/components/common/TaxStrategy";
-import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import IntroCall from "@/components/invest-with-us/Introcall";
@@ -112,13 +111,8 @@ export default function InvestWithUsPage() {
   }
 
   return (
-    <main className="relative w-full bg-white overflow-x-hidden">
-      <HeroHeaderV2
-        bgImage="/images/invest-with-us-images/invest-with-us-bg.png"
-        vectorText="Invest in AOAP"
-        heading="For W2 Earners Making $400K+  Who Want to Keep More of What They Earn"
-        description={`We Are Currently In Phase 3 of investing`}
-      />
+    <main className="relative w-full bg-white overflow-x-hidden pt-20 md:pt-28">
+      <MainNavbarV2 />
       <IntroCall />
       <TaxStrategy />
       <Surveypage />
@@ -198,7 +192,7 @@ export default function InvestWithUsPage() {
           Frequently Asked Questions
         </h2>
         <p className="text-center text-gray-500 mt-1 text-base md:text-base">
-          We've got all your answers
+          We&apos;ve got all your answers
         </p>
 
         <AccordionFAQ items={faqItems} />
