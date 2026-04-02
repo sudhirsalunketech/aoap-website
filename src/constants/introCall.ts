@@ -5,15 +5,15 @@ export type Media = {
 
 export const INTRO_CALL_MEDIA: Media[] = [
   {
-    src: "/images/about-us-icons/room.png",
+    src: "/images/invest-with-us-images/modular-cabin.png",
     alt: "Park view",
   },
   {
-    src: "/images/about-us-icons/room.png",
+    src: "/images/invest-with-us-images/modular-cabin.png",
     alt: "Investment resort view",
   },
   {
-    src: "/images/about-us-icons/room.png",
+    src: "/images/invest-with-us-images/modular-cabin.png",
     alt: "Resort landscape",
   },
 ];
