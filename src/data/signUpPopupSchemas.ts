@@ -9,6 +9,53 @@ const PASSWORD_LOWERCASE_REGEX = /[a-z]/;
 const PASSWORD_NUMBER_REGEX = /[0-9]/;
 const PASSWORD_SPECIAL_CHAR_REGEX = /[^a-zA-Z0-9]/;
 
+export const EMAIL_FORMAT_MESSAGE =
+  "Please enter a valid Email Address (e.g. name@example.com)";
+
+// "Industry standard" pragmatic validation:
+// - No spaces
+// - Local-part allows common RFC 5322 atext specials, plus dots (not leading/trailing/consecutive)
+// - Requires a dotted domain with valid labels and a 2+ letter TLD
+// - Avoids rarely-used quoted local-parts and other edge cases that tend to break UX
+export function isValidEmailIndustry(raw: string): boolean {
+  const email = raw.trim();
+  if (!email) return false;
+  if (email.length > 254) return false;
+  if (/\s/.test(email)) return false;
+
+  const at = email.indexOf("@");
+  if (at <= 0) return false;
+  if (at !== email.lastIndexOf("@")) return false;
+
+  const local = email.slice(0, at);
+  const domain = email.slice(at + 1);
+
+  if (!local || !domain) return false;
+  if (local.length > 64) return false;
+  if (domain.length > 253) return false;
+
+  // Local-part: atext + dot, no leading/trailing dot, no consecutive dots
+  if (local.startsWith(".") || local.endsWith(".")) return false;
+  if (local.includes("..")) return false;
+  if (!/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(local)) return false;
+
+  // Domain must be dotted, labels 1-63, alnum/hyphen, no leading/trailing hyphen
+  if (domain.startsWith(".") || domain.endsWith(".")) return false;
+  if (!domain.includes(".")) return false;
+  if (!/^[A-Za-z0-9.-]+$/.test(domain)) return false;
+  if (domain.includes("..")) return false;
+
+  const labels = domain.split(".");
+  if (labels.some((l) => l.length === 0 || l.length > 63)) return false;
+  if (labels.some((l) => l.startsWith("-") || l.endsWith("-"))) return false;
+  if (labels.some((l) => !/^[A-Za-z0-9-]+$/.test(l))) return false;
+
+  const tld = labels[labels.length - 1];
+  if (!/^[A-Za-z]{2,}$/.test(tld)) return false;
+
+  return true;
+}
+
 export const normalizeEmail = (value: string) => value.trim().toLowerCase();
 export const normalizePhoneDigits = (value: string) =>
   value.replace(/\D/g, "").slice(0, 10);
@@ -35,7 +82,7 @@ const emailFieldSchema = z
   .trim()
   .min(1, "Email Address is required")
   .max(254, "Email Address must be at most 254 characters")
-  .email("Please enter a valid Email Address")
+  .refine(isValidEmailIndustry, { message: EMAIL_FORMAT_MESSAGE })
   .transform(normalizeEmail);
 
 const phoneFieldSchema = z

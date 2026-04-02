@@ -14,6 +14,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
+  EMAIL_FORMAT_MESSAGE,
+  isValidEmailIndustry,
   loginSchema,
   normalizeEmail,
   normalizeNameWithInitialCaps,
@@ -181,6 +183,7 @@ export default function SignUpPopup({
     formState: { errors, isSubmitting },
     reset,
     setValue,
+    getValues,
     watch,
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
@@ -203,6 +206,7 @@ export default function SignUpPopup({
     handleSubmit: handleLoginSubmit,
     formState: { errors: loginErrors, isSubmitting: isLoginSubmitting },
     reset: resetLogin,
+    getValues: getLoginValues,
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     mode: "onBlur",
@@ -558,12 +562,13 @@ export default function SignUpPopup({
   const handleEditContact = async (type: "email" | "mobile") => {
     const payload: { email?: string; mobile?: string } = {};
     if (type === "email") {
-      const { value, error } = validateEditedEmail(editEmailValue);
-      setEditEmailError(error);
-      if (!value) {
+      if (!editEmailValue.trim()) return;
+      const candidateEmail = editEmailValue.trim();
+      if (!isValidEmailIndustry(candidateEmail)) {
+        showToast.error("Error!", EMAIL_FORMAT_MESSAGE);
         return;
       }
-      payload.email = value;
+      payload.email = candidateEmail;
     } else {
       const { value, error } = validateEditedMobileDigits(editMobileDigits);
       setEditMobileError(error);
@@ -681,6 +686,8 @@ export default function SignUpPopup({
         );
       }
 
+      // Ensure profile (and derived "logged-in" UI state) is hydrated before we show
+      // the account-created success modal.
       try {
         const hasToken =
           typeof window !== "undefined" &&
@@ -689,10 +696,11 @@ export default function SignUpPopup({
           await dispatch(fetchProfileThunk()).unwrap();
         }
       } catch {
-        // Non-blocking: profile will be re-fetched on next page load
+        // Non-blocking: modal can still show; profile will be re-fetched later.
       }
 
       if (isNewAccountSignup) {
+        showToast.success("Success!", "Account created successfully");
         flushSync(() => {
           resetOtpState();
           setOpen(false);
@@ -1056,6 +1064,45 @@ export default function SignUpPopup({
       return null;
     }
   };
+
+  const shouldSubmitSignupOnEnter = useCallback(() => {
+    const values = getValues();
+    return (
+      !!values.firstName?.trim() &&
+      !!values.lastName?.trim() &&
+      !!values.phoneNumber?.trim() &&
+      !!values.email?.trim() &&
+      !!values.password?.trim() &&
+      !!values.confirmPassword?.trim()
+    );
+  }, [getValues]);
+
+  const shouldSubmitLoginOnEnter = useCallback(() => {
+    const values = getLoginValues();
+    return !!values.loginEmail?.trim() && !!values.loginPassword?.trim();
+  }, [getLoginValues]);
+
+  const handleSignupFormKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLFormElement>) => {
+      if (e.key !== "Enter") return;
+      if (e.shiftKey) return;
+      if (!shouldSubmitSignupOnEnter()) {
+        e.preventDefault();
+      }
+    },
+    [shouldSubmitSignupOnEnter]
+  );
+
+  const handleLoginFormKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLFormElement>) => {
+      if (e.key !== "Enter") return;
+      if (e.shiftKey) return;
+      if (!shouldSubmitLoginOnEnter()) {
+        e.preventDefault();
+      }
+    },
+    [shouldSubmitLoginOnEnter]
+  );
 
   const handleContinue = async () => {
     if (phoneLoginSubmitting) return;
@@ -1970,6 +2017,7 @@ export default function SignUpPopup({
                   <div className={styles.createAccountWrapper}>
                     <form
                       onSubmit={handleSubmit(onSubmit)}
+                      onKeyDown={handleSignupFormKeyDown}
                       noValidate
                       autoComplete="off"
                     >
@@ -2372,6 +2420,7 @@ export default function SignUpPopup({
                 {loginMode === "email" && (
                   <form
                     onSubmit={handleLoginSubmit(onLoginSubmit)}
+                    onKeyDown={handleLoginFormKeyDown}
                     autoComplete="off"
                   >
                     <TextInput
@@ -2408,7 +2457,7 @@ export default function SignUpPopup({
                       <CTAButtonV2
                         text={isLoginSubmitting ? "Signing in..." : "Continue"}
                         variant="orange"
-                        onClick={handleLoginSubmit(onLoginSubmit)}
+                        type="submit"
                         iconSrc="/images/svg/arrow-forward.svg"
                         className={styles.fullWidthCta}
                         iconWrapperClassName={styles.ctaArrowCompact}

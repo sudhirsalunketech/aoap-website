@@ -1,5 +1,9 @@
 // src/schemas/auth.ts
 import { z } from "zod";
+import {
+  EMAIL_FORMAT_MESSAGE,
+  isValidEmailIndustry,
+} from "@/data/signUpPopupSchemas";
 
 const today = new Date();
 const minBirthDate = new Date();
@@ -28,7 +32,9 @@ export const RegisterFormSchema = z
       .min(1, "Mobile is required")
       .regex(/^\+?[0-9\s\-()]{7,}$/, "Invalid Phone Number"),
 
-    email: z.string().email("Invalid Email Address"),
+    email: z
+      .string()
+      .refine(isValidEmailIndustry, { message: EMAIL_FORMAT_MESSAGE }),
     password: z.string().min(6, "Password must be at least 6 characters"),
     confirmPassword: z
       .string()
@@ -42,6 +48,8 @@ export const RegisterFormSchema = z
   });
 
 export const LoginFormSchema = z.object({
-  email: z.string().email("Invalid Email Address"),
+  email: z
+    .string()
+    .refine(isValidEmailIndustry, { message: EMAIL_FORMAT_MESSAGE }),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });

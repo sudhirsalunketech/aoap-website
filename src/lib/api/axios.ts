@@ -41,19 +41,29 @@ const processQueue = (error: unknown, token: string | null = null) => {
   pendingRequests = [];
 };
 
-/** URLs that should NOT trigger the refresh flow (to avoid infinite loops) */
-const SKIP_REFRESH_URLS = ["/guest/refresh-token", "/guest/logout"];
+/** URLs that should NOT trigger the refresh flow (to avoid infinite loops / bad UX redirects) */
+const SKIP_REFRESH_URLS = [
+  "/guest/refresh-token",
+  "/guest/logout",
+  // Auth flows should surface 401 to the UI (invalid creds, unverified, etc.)
+  "/guest/signin",
+  "/guest/signup",
+  "/guest/login-mobile",
+  "/guest/login-mobile/verify",
+  "/guest/verify/otp",
+  "/guest/resend/otp",
+  "/guest/profile",
+];
 
 const shouldSkipRefresh = (url?: string): boolean => {
   if (!url) return false;
   return SKIP_REFRESH_URLS.some((skip) => url.includes(skip));
 };
 
-const clearSessionAndRedirect = () => {
+const clearSession = () => {
   if (typeof window === "undefined") return;
   localStorage.removeItem(AUTH_TOKEN_KEY);
   localStorage.removeItem(GUEST_ID_KEY);
-  window.location.href = "/";
 };
 
 // Response interceptor → unwrap data or handle 401 with refresh
@@ -136,7 +146,7 @@ axiosAPI.interceptors.response.use(
         // Logout API failed — still proceed with local cleanup
       }
 
-      clearSessionAndRedirect();
+      clearSession();
       return Promise.reject(refreshError);
     } finally {
       isRefreshing = false;
