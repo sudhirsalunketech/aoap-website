@@ -9,6 +9,7 @@ import { useMobileLayoutState } from "@/hooks/useMobile";
 import Logo from "@/components/ui/Logo";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
+import { CAMPSPOT_URL } from "@/lib/constants/common";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
@@ -60,10 +61,6 @@ const ExpertAdviceSection = dynamic(
 const ScenicFooterBlock = dynamic(() => import("../common/ScenicFooterBlock"), {
   loading: () => <div className="w-full h-[200px] bg-gray-100 animate-pulse" />,
 });
-
-const CAMPSPOT_URL =
-  process.env.NEXT_PUBLIC_CAMPSPOT_URL ??
-  "https://www.campspot.com/book/americas-outdoor-adventure-park";
 
 function MountWhenInView({
   children,

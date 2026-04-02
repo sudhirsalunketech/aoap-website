@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Logo from "@/components/ui/Logo";
+import { PHONE_NUMBER } from "@/lib/constants/common";
 
 export default function ServerError500() {
   return (
@@ -40,15 +41,15 @@ export default function ServerError500() {
       />
 
       <div className="w-full bg-[var(--surface-bg-1)] py-2 md:py-3 shrink-0">
-        <div className="flex flex-col items-center justify-center gap-2">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-8">
           <p className="text-[11px] md:text-xs text-gray-600">
             For offline bookings, please call us at
           </p>
           <a
-            href="tel:+18886604620"
-            className="text-[13px] md:text-[16px] font-medium text-[#2D4937] hover:opacity-90 transition-opacity"
+            href={`tel:${PHONE_NUMBER.replace(/\D/g, "")}`}
+            className="text-base font-medium text-[var(--brand-orange)]!"
           >
-            +1 (888) 660-4620
+            {PHONE_NUMBER}
           </a>
         </div>
       </div>
