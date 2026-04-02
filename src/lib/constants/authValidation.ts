@@ -1,62 +1,20 @@
-import { normalizeEmail } from "@/data/signUpPopupSchemas";
+import {
+  normalizeEmail,
+  validateEmailLikeProposalForm,
+} from "@/data/signUpPopupSchemas";
 import { COUNTRIES } from "@/lib/constants/countryCode";
 
 /** E.164: max 15 digits (country code + national number), excluding the leading "+". */
 export const EDIT_MOBILE_MAX_DIGITS = 11;
 
+/** Same as SignUpPopup / proposal-form email rules (`validateEmailLikeProposalForm`). */
 export const validateEmailIndustry = (
   raw: string
 ): { value: string | null; error: string } => {
-  const normalized = normalizeEmail(raw);
-  if (!normalized) return { value: null, error: "Email Address is required" };
-  if (normalized.length > 254)
-    return {
-      value: null,
-      error: "Email Address must be at most 254 characters",
-    };
-  if (/\s/.test(normalized))
-    return { value: null, error: "Email Address cannot contain spaces" };
-
-  const atIndex = normalized.indexOf("@");
-  if (atIndex <= 0 || atIndex !== normalized.lastIndexOf("@"))
-    return { value: null, error: "Please enter a valid Email Address" };
-
-  const local = normalized.slice(0, atIndex);
-  const domain = normalized.slice(atIndex + 1);
-
-  if (local.length > 64)
-    return { value: null, error: "Email Address is too long" };
-  if (!domain || domain.length > 253)
-    return { value: null, error: "Please enter a valid Email Address" };
-  if (local.startsWith(".") || local.endsWith(".") || local.includes(".."))
-    return { value: null, error: "Please enter a valid Email Address" };
-  if (domain.startsWith(".") || domain.endsWith(".") || domain.includes(".."))
-    return { value: null, error: "Please enter a valid Email Address" };
-
-  // Strict, user-friendly local-part rules: allow alphanumeric with . _ - + as separators.
-  if (!/^[a-z0-9]+([._+-][a-z0-9]+)*$/.test(local)) {
-    return { value: null, error: "Please enter a valid Email Address" };
-  }
-
-  const labels = domain.split(".");
-  if (labels.length < 2)
-    return { value: null, error: "Please enter a valid Email Address" };
-  for (const label of labels) {
-    if (!label)
-      return { value: null, error: "Please enter a valid Email Address" };
-    if (label.length > 63)
-      return { value: null, error: "Please enter a valid Email Address" };
-    if (!/^[a-z0-9-]+$/.test(label))
-      return { value: null, error: "Please enter a valid Email Address" };
-    if (label.startsWith("-") || label.endsWith("-"))
-      return { value: null, error: "Please enter a valid Email Address" };
-  }
-
-  const tld = labels[labels.length - 1] ?? "";
-  if (!/^[a-z]{2,24}$/.test(tld))
-    return { value: null, error: "Please enter a valid Email Address" };
-
-  return { value: normalized, error: "" };
+  const trimmed = raw.trim();
+  const r = validateEmailLikeProposalForm(trimmed === "" ? "" : trimmed);
+  if (r !== true) return { value: null, error: r };
+  return { value: normalizeEmail(trimmed), error: "" };
 };
 
 /** US/NANP 10-digit validation (used for login phone input). */

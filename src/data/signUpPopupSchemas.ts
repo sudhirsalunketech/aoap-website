@@ -2,59 +2,47 @@ import { startOfToday, subYears } from "date-fns";
 import { parseDobFormValue } from "@/lib/constants/dobFormat";
 import { z } from "zod";
 
+/**
+ * Mirrors group-booking `proposalSchema.ts` (validateProposalForm email block).
+ * Do not import from `@/app/.../group-booking` — keep in sync manually if proposal changes.
+ */
+const PROPOSAL_FORM_EMAIL_REGEX =
+  /^(?!\.)(?!.*\.\.)([a-zA-Z0-9_'+\-\.]+)@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,63}$/;
+
+export const PROPOSAL_FORM_EMAIL_MAX_LENGTH = 100;
+
+/** Shown when the user types characters not allowed by the proposal-form email pattern. */
+export const EMAIL_INVALID_CHARACTERS_MESSAGE =
+  "Email can only contain letters, numbers, and @ . _ ' + -";
+
+/** Strip characters not allowed in proposal-style emails (no spaces). */
+export function normalizeEmailInputChars(value: string): string {
+  return value.replace(/[^a-zA-Z0-9@._'+-]/g, "");
+}
+
+/**
+ * Same contract as RequestProposalForm `schemaRule("email")` → validateProposalForm:
+ * returns `true` if valid, otherwise the error string.
+ */
+export function validateEmailLikeProposalForm(value: string): true | string {
+  if (!value) {
+    return "Email address is required";
+  }
+  if (value.length > PROPOSAL_FORM_EMAIL_MAX_LENGTH) {
+    return `Email must be ${PROPOSAL_FORM_EMAIL_MAX_LENGTH} characters or less`;
+  }
+  if (!PROPOSAL_FORM_EMAIL_REGEX.test(value)) {
+    return "Please enter a valid email address";
+  }
+  return true;
+}
+
 const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
 const PHONE_DIGITS_REGEX = /^\d+$/;
 const PASSWORD_UPPERCASE_REGEX = /[A-Z]/;
 const PASSWORD_LOWERCASE_REGEX = /[a-z]/;
 const PASSWORD_NUMBER_REGEX = /[0-9]/;
 const PASSWORD_SPECIAL_CHAR_REGEX = /[^a-zA-Z0-9]/;
-
-export const EMAIL_FORMAT_MESSAGE =
-  "Please enter a valid Email Address (e.g. name@example.com)";
-
-// "Industry standard" pragmatic validation:
-// - No spaces
-// - Local-part allows common RFC 5322 atext specials, plus dots (not leading/trailing/consecutive)
-// - Requires a dotted domain with valid labels and a 2+ letter TLD
-// - Avoids rarely-used quoted local-parts and other edge cases that tend to break UX
-export function isValidEmailIndustry(raw: string): boolean {
-  const email = raw.trim();
-  if (!email) return false;
-  if (email.length > 254) return false;
-  if (/\s/.test(email)) return false;
-
-  const at = email.indexOf("@");
-  if (at <= 0) return false;
-  if (at !== email.lastIndexOf("@")) return false;
-
-  const local = email.slice(0, at);
-  const domain = email.slice(at + 1);
-
-  if (!local || !domain) return false;
-  if (local.length > 64) return false;
-  if (domain.length > 253) return false;
-
-  // Local-part: atext + dot, no leading/trailing dot, no consecutive dots
-  if (local.startsWith(".") || local.endsWith(".")) return false;
-  if (local.includes("..")) return false;
-  if (!/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(local)) return false;
-
-  // Domain must be dotted, labels 1-63, alnum/hyphen, no leading/trailing hyphen
-  if (domain.startsWith(".") || domain.endsWith(".")) return false;
-  if (!domain.includes(".")) return false;
-  if (!/^[A-Za-z0-9.-]+$/.test(domain)) return false;
-  if (domain.includes("..")) return false;
-
-  const labels = domain.split(".");
-  if (labels.some((l) => l.length === 0 || l.length > 63)) return false;
-  if (labels.some((l) => l.startsWith("-") || l.endsWith("-"))) return false;
-  if (labels.some((l) => !/^[A-Za-z0-9-]+$/.test(l))) return false;
-
-  const tld = labels[labels.length - 1];
-  if (!/^[A-Za-z]{2,}$/.test(tld)) return false;
-
-  return true;
-}
 
 export const normalizeEmail = (value: string) => value.trim().toLowerCase();
 export const normalizePhoneDigits = (value: string) =>
@@ -79,10 +67,12 @@ const nameFieldSchema = (label: "First" | "Last") =>
 
 const emailFieldSchema = z
   .string()
-  .trim()
-  .min(1, "Email Address is required")
-  .max(254, "Email Address must be at most 254 characters")
-  .refine(isValidEmailIndustry, { message: EMAIL_FORMAT_MESSAGE })
+  .superRefine((val, ctx) => {
+    const r = validateEmailLikeProposalForm(val);
+    if (r !== true) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: r });
+    }
+  })
   .transform(normalizeEmail);
 
 const phoneFieldSchema = z

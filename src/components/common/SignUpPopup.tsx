@@ -14,13 +14,16 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
-  EMAIL_FORMAT_MESSAGE,
-  isValidEmailIndustry,
+  EMAIL_INVALID_CHARACTERS_MESSAGE,
   loginSchema,
   normalizeEmail,
+  normalizeEmailInputChars,
+  normalizeLettersOnly,
   normalizeNameWithInitialCaps,
   normalizePhoneDigits,
+  PROPOSAL_FORM_EMAIL_MAX_LENGTH,
   signUpSchema,
+  validateEmailLikeProposalForm,
   type LoginFormData,
   type SignUpFormData,
 } from "@/data/signUpPopupSchemas";
@@ -119,6 +122,8 @@ export default function SignUpPopup({
     firstName?: string;
     lastName?: string;
     phoneNumber?: string;
+    email?: string;
+    loginEmail?: string;
   }>({});
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
@@ -188,7 +193,7 @@ export default function SignUpPopup({
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
     mode: "onBlur",
-    reValidateMode: "onBlur",
+    reValidateMode: "onChange",
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -207,11 +212,23 @@ export default function SignUpPopup({
     formState: { errors: loginErrors, isSubmitting: isLoginSubmitting },
     reset: resetLogin,
     getValues: getLoginValues,
+    setValue: setLoginField,
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     mode: "onBlur",
-    reValidateMode: "onBlur",
+    reValidateMode: "onChange",
   });
+
+  // Same pattern as RequestProposalForm: `rules={schemaRule("email")}` → validateProposalForm email.
+  const proposalFormStyleEmailRule = useMemo(
+    () => ({
+      validate: (value: string): true | string => {
+        const r = validateEmailLikeProposalForm(value);
+        return r === true ? true : r;
+      },
+    }),
+    []
+  );
 
   const resetAllForms = () => {
     reset(
@@ -338,7 +355,7 @@ export default function SignUpPopup({
   ]);
 
   const updateLiveFieldError = (
-    field: "firstName" | "lastName" | "phoneNumber",
+    field: "firstName" | "lastName" | "phoneNumber" | "email" | "loginEmail",
     message?: string
   ) => {
     setLiveFieldErrors((prev) => ({ ...prev, [field]: message }));
@@ -563,12 +580,13 @@ export default function SignUpPopup({
     const payload: { email?: string; mobile?: string } = {};
     if (type === "email") {
       if (!editEmailValue.trim()) return;
-      const candidateEmail = editEmailValue.trim();
-      if (!isValidEmailIndustry(candidateEmail)) {
-        showToast.error("Error!", EMAIL_FORMAT_MESSAGE);
+      const { value: emailValue, error: emailError } =
+        validateEmailIndustry(editEmailValue);
+      if (!emailValue) {
+        showToast.error("Error!", emailError);
         return;
       }
-      payload.email = candidateEmail;
+      payload.email = emailValue;
     } else {
       const { value, error } = validateEditedMobileDigits(editMobileDigits);
       setEditMobileError(error);
@@ -1853,8 +1871,20 @@ export default function SignUpPopup({
                                     type="email"
                                     value={editEmailValue}
                                     onChange={(e) => {
-                                      const next = e.target.value;
+                                      const raw = e.target.value;
+                                      const next = normalizeEmailInputChars(
+                                        raw
+                                      ).slice(
+                                        0,
+                                        PROPOSAL_FORM_EMAIL_MAX_LENGTH
+                                      );
                                       setEditEmailValue(next);
+                                      if (raw !== next) {
+                                        setEditEmailError(
+                                          EMAIL_INVALID_CHARACTERS_MESSAGE
+                                        );
+                                        return;
+                                      }
                                       const { error } =
                                         validateEditedEmail(next);
                                       setEditEmailError(error);
@@ -2037,11 +2067,13 @@ export default function SignUpPopup({
                         onInput={(e) => {
                           const target = e.currentTarget;
                           const raw = target.value;
+                          const lettersOnly = normalizeLettersOnly(raw);
+                          const hadInvalidCharacters = lettersOnly !== raw;
                           const normalized = normalizeNameWithInitialCaps(raw);
                           target.value = normalized;
                           updateLiveFieldError(
                             "firstName",
-                            raw !== normalized
+                            hadInvalidCharacters
                               ? "First name can only contain letters"
                               : undefined
                           );
@@ -2065,11 +2097,13 @@ export default function SignUpPopup({
                         onInput={(e) => {
                           const target = e.currentTarget;
                           const raw = target.value;
+                          const lettersOnly = normalizeLettersOnly(raw);
+                          const hadInvalidCharacters = lettersOnly !== raw;
                           const normalized = normalizeNameWithInitialCaps(raw);
                           target.value = normalized;
                           updateLiveFieldError(
                             "lastName",
-                            raw !== normalized
+                            hadInvalidCharacters
                               ? "Last name can only contain letters"
                               : undefined
                           );
@@ -2114,16 +2148,45 @@ export default function SignUpPopup({
                       <TextInput
                         label="Email Address"
                         required
+                        type="text"
+                        inputMode="email"
+                        autoCapitalize="off"
                         placeholder="Enter Email Address"
                         autoComplete="off"
                         autoCorrect="off"
-                        maxLength={254}
-                        error={errors.email?.message}
+                        maxLength={PROPOSAL_FORM_EMAIL_MAX_LENGTH}
+                        error={liveFieldErrors.email || errors.email?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
-                        {...register("email")}
+                        onInput={(e) => {
+                          const target = e.currentTarget;
+                          const raw = target.value;
+                          const normalized = normalizeEmailInputChars(
+                            raw
+                          ).slice(0, PROPOSAL_FORM_EMAIL_MAX_LENGTH);
+                          target.value = normalized;
+                          if (raw !== normalized) {
+                            setValue("email", normalized, {
+                              shouldDirty: true,
+                              shouldValidate: false,
+                            });
+                            updateLiveFieldError(
+                              "email",
+                              EMAIL_INVALID_CHARACTERS_MESSAGE
+                            );
+                            return;
+                          }
+                          updateLiveFieldError("email", undefined);
+                          const shouldFormatValidate =
+                            normalized.length > 0 && normalized.includes("@");
+                          setValue("email", normalized, {
+                            shouldDirty: true,
+                            shouldValidate: shouldFormatValidate,
+                          });
+                        }}
+                        {...register("email", proposalFormStyleEmailRule)}
                       />
 
                       <FormDatePicker
@@ -2426,15 +2489,51 @@ export default function SignUpPopup({
                     <TextInput
                       label="Email Address"
                       required
-                      type="email"
+                      type="text"
+                      inputMode="email"
+                      autoCapitalize="off"
+                      autoCorrect="off"
                       placeholder="Enter Email Address"
                       autoComplete="off"
-                      maxLength={254}
+                      maxLength={PROPOSAL_FORM_EMAIL_MAX_LENGTH}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputClassName={checkoutStyles.formInput}
-                      error={loginErrors.loginEmail?.message}
-                      {...registerLogin("loginEmail")}
+                      error={
+                        liveFieldErrors.loginEmail ||
+                        loginErrors.loginEmail?.message
+                      }
+                      onInput={(e) => {
+                        const target = e.currentTarget;
+                        const raw = target.value;
+                        const normalized = normalizeEmailInputChars(raw).slice(
+                          0,
+                          PROPOSAL_FORM_EMAIL_MAX_LENGTH
+                        );
+                        target.value = normalized;
+                        if (raw !== normalized) {
+                          setLoginField("loginEmail", normalized, {
+                            shouldDirty: true,
+                            shouldValidate: false,
+                          });
+                          updateLiveFieldError(
+                            "loginEmail",
+                            EMAIL_INVALID_CHARACTERS_MESSAGE
+                          );
+                          return;
+                        }
+                        updateLiveFieldError("loginEmail", undefined);
+                        const shouldFormatValidate =
+                          normalized.length > 0 && normalized.includes("@");
+                        setLoginField("loginEmail", normalized, {
+                          shouldDirty: true,
+                          shouldValidate: shouldFormatValidate,
+                        });
+                      }}
+                      {...registerLogin(
+                        "loginEmail",
+                        proposalFormStyleEmailRule
+                      )}
                     />
 
                     <PasswordInput
