@@ -1,9 +1,22 @@
 import styles from "@/styles/scss/cabindetails.module.scss";
 import Image from "next/image";
-import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
 
-const CabinMeta = () => {
-  const { subtitle, capacity } = cabinDetailsData;
+type CabinMetaProps = {
+  subtitle?: string;
+  guests?: number;
+  bedrooms?: number;
+  bathrooms?: number;
+};
+
+const CabinMeta = ({
+  subtitle,
+  guests,
+  bedrooms,
+  bathrooms,
+}: CabinMetaProps) => {
+  if (!subtitle && guests == null && bedrooms == null && bathrooms == null) {
+    return null;
+  }
 
   return (
     <section className="px-2 md:pl-4 mt-1 md:mt-4">
@@ -15,7 +28,7 @@ const CabinMeta = () => {
 
       <div className="flex items-center gap-1.5 md:gap-2 justify-center md:justify-start">
         <Image
-          src={capacity.icon}
+          src="/icons/groups.svg"
           alt="Group icon"
           width={18}
           height={12}
@@ -23,33 +36,25 @@ const CabinMeta = () => {
         />
 
         <p className="flex items-center gap-1 md:gap-1.5 flex-wrap font-[Poppins] font-medium text-xs md:text-sm text-gray-700">
-          <span className="whitespace-nowrap">
-            Accommodates {capacity.guests} Guests
-          </span>
+          {guests != null && (
+            <span className="whitespace-nowrap">
+              Accommodates {guests} Guests
+            </span>
+          )}
         </p>
       </div>
 
-      {/* Secondary capacity line - centered on mobile */}
-      <p className="flex items-center gap-1 flex-wrap font-[Poppins] font-medium text-xs text-gray-500 mt-1 justify-center md:justify-start md:hidden">
-        <span className="whitespace-nowrap">{capacity.bedrooms} Bedrooms</span>
-        <span className="text-gray-400">·</span>
-        <span className="whitespace-nowrap">{capacity.bathrooms} Bathroom</span>
-        <span className="text-gray-400">·</span>
-        <span className="whitespace-nowrap">10+ Amenities</span>
-      </p>
-
-      {/* Desktop capacity line - all in one row */}
-      <div className="hidden md:block">
-        <p className="flex items-center gap-1.5 flex-wrap font-[Poppins] font-medium text-sm text-gray-700 mt-0.5">
-          <span className="whitespace-nowrap">
-            {capacity.bedrooms} Bedrooms
-          </span>
+      <p className="flex items-center gap-1.5 flex-wrap font-[Poppins] font-medium text-xs md:text-sm text-gray-600 mt-1 justify-center md:justify-start">
+        {bedrooms != null && (
+          <span className="whitespace-nowrap">{bedrooms} Bedrooms</span>
+        )}
+        {bedrooms != null && bathrooms != null && (
           <span className="text-gray-400">·</span>
-          <span className="whitespace-nowrap">
-            {capacity.bathrooms} Bathroom
-          </span>
-        </p>
-      </div>
+        )}
+        {bathrooms != null && (
+          <span className="whitespace-nowrap">{bathrooms} Bathroom</span>
+        )}
+      </p>
     </section>
   );
 };
