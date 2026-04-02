@@ -72,7 +72,6 @@ const LinkComponent = () => {
       const buttonLeft = button.offsetLeft;
       const buttonWidth = button.offsetWidth;
       const navWidth = nav.offsetWidth;
-      const scrollLeft = nav.scrollLeft;
 
       // Center the active button in the nav
       const targetScroll = buttonLeft - navWidth / 2 + buttonWidth / 2;
@@ -93,7 +92,10 @@ const LinkComponent = () => {
         overflow-x-auto
         px-2 md:px-4 py-3 md:py-4
         -mx-4 md:mx-0
-        border-b border-gray-100 md:border-b md:border-gray-200
+        rounded-md
+        bg-white
+        border border-[#E2E2E2]
+        shadow-[0_6px_14px_rgba(0,0,0,0.08)]
       `}
       style={{
         scrollbarWidth: "none",

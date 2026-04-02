@@ -4,12 +4,15 @@
 import BookCallCTA from "@/components/common/BookCallCTA";
 import GreenCard from "@/components/common/GreenCard";
 import InvestmentHeaderCompact from "@/components/common/InvestmentHeaderCompact";
+import TaxStrategy from "@/components/common/TaxStrategy";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import IntroCall from "@/components/invest-with-us/Introcall";
 import { COLORS } from "@/constants/colors";
 import { Inter } from "next/font/google";
 import Image from "next/image";
+import { INVEST_IN_AOAP_SURVEY_FAQS } from "@/lib/constants/invest-in-aoap-survey-faqs";
 import Link from "next/link";
 import React from "react";
 
@@ -203,10 +206,10 @@ export default function InvestWithUsPage() {
       desc: "Lorenzo has experience raising millions of dollars in investments in the unique toy space, as well as founding and consulting multiple companies that have scaled to millions of dollars through strong direct-response style digital advertising.",
     },
     {
-      name: "Jonathan Strong",
-      title: "Chief Marketing Officer",
-      img: "/images/invest-with-us-images/jonathan.png",
-      desc: "$200M+ ad spend history...",
+      name: "Felicia Robinett",
+      title: "Operations Director",
+      img: "/images/webp-images/felicia-robinett.webp",
+      desc: "Events Management & General Operations",
     },
     {
       name: "Jessica Kanemann",
@@ -218,115 +221,10 @@ export default function InvestWithUsPage() {
       name: "Bryan Dutson",
       title: "Investor Relations Advocate",
       img: "/images/invest-with-us-images/bryan.png",
-      desc: "Investor Relations Advocate",
+      desc: "Bryan has raised millions of dollars in private capital and serves as the primary point of contact for AOAP investors. He keeps investor materials and communications directly aligned with what the resort and co-founders are actively operating so investors have an accurate picture of where the project stands.",
     },
   ];
-  const faqs = [
-    {
-      question: "What Makes This Investment Lower Risk?",
-      answer: (
-        <p>
-          In this structure, your investment is backed by{" "}
-          <strong>real, tangible collateral</strong> because you own the{" "}
-          <strong>entire cabin</strong>, not a small percentage of a syndication
-          or a fund. That means your capital isn't just tied to someone else's
-          balance sheet; it's tied to an{" "}
-          <strong>asset you can sell, transfer, or recover if needed</strong>.
-          Most equity and bond investments are essentially{" "}
-          <strong>unsecured</strong> you're relying on management performance
-          and market conditions with{" "}
-          <strong>no direct claim to a specific asset</strong>. Here, you have{" "}
-          <strong>direct ownership</strong>, a{" "}
-          <strong>clearer path to getting your principal back</strong>, and a{" "}
-          <strong>defined exit timeline</strong>, which makes the payback period
-          simple and efficient.
-        </p>
-      ),
-    },
-    {
-      question: "How Are We Using Your Funds?",
-      answer: (
-        <p>
-          <strong>Cabin Expansion:</strong> Your capital will go directly to our
-          expansion of <strong>new family cabins</strong> on the resort (the one
-          you would own). We have seen <strong>high demand</strong> for families
-          wanting to book with us and we are{" "}
-          <strong>increasing our bandwidth</strong> to meet the demand.
-        </p>
-      ),
-    },
-    {
-      question: "What's The Minimum Investment And Who Qualifies?",
-      answer: (
-        <p>
-          Minimum investment is <strong>$225,000</strong> for one family cabin
-          and this offer is for <strong>accredited investors</strong> per{" "}
-          <strong>SEC regulations</strong>.
-        </p>
-      ),
-    },
-    {
-      question: "What is an Accredited Investor?",
-      answer: (
-        <div className="space-y-3">
-          <p>
-            <strong>a. Income:</strong> Having an individual income exceeding
-            <strong> $200,000</strong> in each of the two most recent years, or
-            a joint income with a spouse exceeding <strong>$300,000</strong> for
-            those years, and a reasonable expectation of reaching the same
-            income level in the current year.
-          </p>
-          <p>
-            <strong>b. Net Worth:</strong> Having a net worth exceeding{" "}
-            <strong>$1 million</strong>, either individually or jointly with a
-            spouse, excluding the value of their primary residence.
-          </p>
-          <p>
-            <strong>c. Professional Certifications and Designations:</strong>{" "}
-            Holding in good standing certain professional certifications,
-            designations, or credentials that demonstrate financial
-            sophistication (e.g.,{" "}
-            <strong>Series 7, Series 65, Series 82</strong> licenses).
-          </p>
-        </div>
-      ),
-    },
-    {
-      question: "Is My Money Locked Up Long-Term?",
-      answer: (
-        <p>
-          No. You'll have <strong>100% liquidity</strong> starting{" "}
-          <strong>after year 2</strong>, with{" "}
-          <strong>flexible exit options</strong> depending on your investment
-          agreement.
-        </p>
-      ),
-    },
-    {
-      question: "What Kind Of Returns Should I Expect?",
-      answer: (
-        <p>
-          <strong>10.7-12.2% Annual Cash flow</strong> and{" "}
-          <strong>IRR of 12-16%</strong> depending on the terms you select.
-        </p>
-      ),
-    },
-    {
-      question: "How Soon Do I start Earning?",
-      answer: (
-        <p>
-          Once you complete your investment, your payments begin{" "}
-          <strong>immediately</strong>.{" "}
-          <strong>Cash flow begins with your first payment</strong>, and you'll
-          receive all{" "}
-          <strong>agreements, proformas, and tax documentation up front</strong>{" "}
-          during the due diligence process.
-        </p>
-      ),
-    },
-  ];
-
-  const faqItems = faqs.map((faq) => ({
+  const faqItems = INVEST_IN_AOAP_SURVEY_FAQS.map((faq) => ({
     question: faq.question,
     answer: faq.answer,
   }));
@@ -365,7 +263,7 @@ export default function InvestWithUsPage() {
 
           <div className="bg-white px-4 md:px-6 pt-4 md:pt-6 pb-0 leading-none">
             <h3
-              className="text-sm md:text-base font-bold"
+              className="text-base md:text-xl font-bold font-sans leading-tight"
               style={{ color: COLORS.textMain }}
             >
               {member.name}
@@ -417,126 +315,9 @@ export default function InvestWithUsPage() {
         heading="For W2 Earners Making $400K+  Who Want to Keep More of What They Earn"
         description={`We Are Currently In Phase 3 of investing`}
       />
-      <section className="w-full bg-white py-6 md:py-14 px-4">
-        <div className="mx-auto max-w-[90%]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-14 items-center">
-            <div className="relative w-full max-w-full md:max-w-[620px] mx-auto md:mx-0 order-1 md:order-1">
-              {/* Badge Text */}
-              <div
-                style={{ backgroundColor: COLORS.brandOrangeLight }}
-                className="text-white absolute top-6 -left-3 z-10 text-sm font-medium px-4 py-2 shadow-md"
-              >
-                Starting at 200K: New build Units
-              </div>
+      <IntroCall />
+      <TaxStrategy />
 
-              {/* Vector Badge */}
-              <div className="absolute mt-15 -left-3  z-20">
-                <Image
-                  src="/images/invest-with-us-images/home-vector.png"
-                  alt="Starting at 200K Badge"
-                  width={220}
-                  height={60}
-                  className="h-10 w-auto"
-                  priority
-                />
-              </div>
-
-              {/* Hero Image */}
-              <div className="relative w-full overflow-hidden rounded-[18px]">
-                <Image
-                  src="/images/invest-with-us-images/tiny-home.png"
-                  alt="New Build Tiny Home"
-                  width={794}
-                  height={425}
-                  className="w-full h-auto object-cover"
-                  priority
-                />
-
-                {/* Dot Slider */}
-                <div
-                  className="absolute bottom-4 left-1/2 
-                    -translate-x-1/2 flex gap-2 z-20"
-                >
-                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                  <span className="w-2 h-2 rounded-full bg-white"></span>
-                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                  <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                </div>
-              </div>
-            </div>
-
-            {/* Content Section */}
-            <div className="max-w-[520px] mx-auto order-2 md:order-2 flex flex-col md:block">
-              {/* Headline Card - Mobile: White card with orange border, Desktop: Just text */}
-
-              <p
-                className="block sm:hidden text-lg font-semibold text-center leading-tight mt-2"
-                style={{ color: COLORS.textMain }}
-              >
-                Here&apos;s How High-Income <br /> Professionals are using
-                Trump&apos;s Big <br /> Beautiful Bill to Slash Taxes
-              </p>
-
-              {/* Desktop headline */}
-              <p
-                className="hidden md:block text-xs md:text-xl font-semibold text-center"
-                style={{ color: COLORS.textMain }}
-              >
-                Here&apos;s How High-Income Professionals are using Trump&apos;s
-                Big Beautiful Bill to Slash Taxes
-              </p>
-
-              <div
-                style={{ borderColor: COLORS.brandOrangeLight }}
-                className="mt-4 md:mt-5 rounded-[14px] border px-4 md:px-6 py-3 md:py-4 text-center"
-              >
-                <p
-                  className="text-3xl md:text-3xl font-semibold leading-snug"
-                  style={{ color: COLORS.brandOrangeLight }}
-                >
-                  By Owning a Tiny Home <br className="block sm:hidden" />
-                  at our All-Inclusive Adventure Resort
-                </p>
-              </div>
-
-              {/* CTA Button Section */}
-              <div className="mt-5 md:mt-6 flex flex-col items-center">
-                <BookCallCTA />
-
-                <p
-                  className="mt-3 md:mt-4 text-sm text-center"
-                  style={{ color: COLORS.brandBlack }}
-                >
-                  For W2 earners with $400K+ income & $200K+{" "}
-                  <br className="block sm:hidden" />
-                  capital. We'll walk you through{" "}
-                  <br className="hidden sm:block" /> how the strategy{" "}
-                  <br className="block sm:hidden" />
-                  works, step-by-step.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className="relative overflow-hidden">
-        <div className="flex w-max animate-logo-scroll">
-          <Image
-            src="/images/invest-with-us-images/logo-belt.png"
-            alt="Partner logos"
-            width={1200}
-            height={120}
-            className="h-[60px] md:h-[80px] w-auto object-contain"
-          />
-          <Image
-            src="/images/invest-with-us-images/logo-belt.png"
-            alt=""
-            width={1200}
-            height={120}
-            className="h-[60px] md:h-[80px] w-auto object-contain"
-          />
-        </div>
-      </div>
       <section className="relative w-full py-10 md:py-16">
         <div className="max-w-[1200px] md:px-10 mx-auto px-4">
           <h2
@@ -1459,9 +1240,23 @@ export default function InvestWithUsPage() {
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8 justify-items-center w-full max-w-full">
-                {members.slice(2).map((m, i) => (
-                  <TeamCard key={i} member={m} />
-                ))}
+                {members.slice(2).map((m, i, arr) => {
+                  const isLast = i === arr.length - 1;
+                  const isOdd = arr.length % 2 === 1;
+
+                  return (
+                    <div
+                      key={i}
+                      className={
+                        isOdd && isLast
+                          ? "col-span-2 flex justify-center lg:col-span-1"
+                          : undefined
+                      }
+                    >
+                      <TeamCard member={m} />
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
