@@ -315,7 +315,9 @@ export default function AoapHomepageV2() {
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
               onClick={() => {
                 if (typeof window !== "undefined") {
-                  window.location.href = "/amenities";
+                  const campspotUrl = process.env
+                    .NEXT_PUBLIC_CAMPSPOT_URL as string;
+                  window.open(campspotUrl, "_blank", "noopener,noreferrer");
                 }
               }}
             />
