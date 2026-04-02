@@ -127,7 +127,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   {
     number: 4,
     numberIcon: "/images/invest-with-us-images/four-icon.png",
-    icon: "/images/invest-with-us-images/four-icon.png",
+    icon: "/icons/operate-and-paid.svg",
     title: "Fund. We operate. You get paid.",
     bullets: [
       "$250K in. Your cabin goes live inside the resort. The resort handles everything from day one. You own the asset. You get the write-off. You get the cash flow.",

@@ -111,7 +111,7 @@ export default function Stackup() {
       <section className="lg:hidden w-full">
         {/* Top border */}
         <Image
-          src="/images/webp-images/dark-topborder.webp"
+          src="/images/webp-images/dark-top-border.webp"
           alt=""
           width={1200}
           height={120}
@@ -154,7 +154,7 @@ export default function Stackup() {
                 variant="orange"
                 iconSrc="/icons/arrow_forward.svg"
                 onClick={handleBookCallClick}
-                className="w-full max-w-sm drop-shadow-[0_10px_24px_rgba(0,0,0,0.25)] shadow-[0_0_22px_rgba(228,129,9,0.35)]"
+                className="w-full max-w-sm "
                 textClassName="text-sm font-semibold"
                 iconWrapperClassName="w-7 h-7"
                 iconClassName="w-3.5 h-3.5"
@@ -252,7 +252,7 @@ export default function Stackup() {
                 </div>
 
                 <Image
-                  src="/images/webp-images/dark-bottom-border.webp"
+                  src="/images/invest-with-us-images/bottom-grunge-border.png"
                   alt=""
                   width={420}
                   height={56}
@@ -269,7 +269,7 @@ export default function Stackup() {
             variant="orange"
             iconSrc="/icons/arrow_forward.svg"
             onClick={handleBookCallClick}
-            className="w-full max-w-sm drop-shadow-[0_10px_24px_rgba(0,0,0,0.25)] shadow-[0_0_22px_rgba(228,129,9,0.35)]"
+            className="w-full max-w-sm"
             textClassName="text-sm font-semibold"
             iconWrapperClassName="w-7 h-7"
             iconClassName="w-3.5 h-3.5"
@@ -278,8 +278,14 @@ export default function Stackup() {
         <p className="mt-4 text-center text-sm font-medium text-muted-foreground">
           Accredited investors only · $250K minimum
         </p>
+        <Image
+          src="/images/how-it-work-bg-mobile.png"
+          alt=""
+          width={1200}
+          height={240}
+          className="md:hidden block w-screen max-w-none relative left-1/2 -translate-x-1/2 object-contain"
+        />
       </section>
-      <h1>Is This Right for You?</h1>
     </>
   );
 }
