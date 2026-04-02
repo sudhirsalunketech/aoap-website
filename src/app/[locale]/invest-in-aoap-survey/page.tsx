@@ -111,14 +111,16 @@ export default function InvestWithUsPage() {
   }
 
   return (
-    <main className="relative w-full bg-white overflow-x-hidden pt-20 md:pt-28">
+    <main>
       <MainNavbarV2 />
-      <IntroCall />
-      <TaxStrategy />
-      <Surveypage />
-      <Stackup />
-      <Investamenities />
-      <Isthisright />
+      <div className="relative w-full bg-white overflow-x-hidden pt-32 md:pt-28">
+        <IntroCall />
+        <TaxStrategy />
+        <Surveypage />
+        <Stackup />
+        <Investamenities />
+        <Isthisright />
+      </div>
 
       <section className="mx-auto max-w-[1200px] rounded-[28px] overflow-hidden mt-8">
         <Image
