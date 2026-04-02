@@ -61,6 +61,10 @@ const ScenicFooterBlock = dynamic(() => import("../common/ScenicFooterBlock"), {
   loading: () => <div className="w-full h-[200px] bg-gray-100 animate-pulse" />,
 });
 
+const CAMPSPOT_URL =
+  process.env.NEXT_PUBLIC_CAMPSPOT_URL ??
+  "https://www.campspot.com/book/americas-outdoor-adventure-park";
+
 function MountWhenInView({
   children,
   minHeightClass = "min-h-[400px]",
@@ -315,9 +319,7 @@ export default function AoapHomepageV2() {
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
               onClick={() => {
                 if (typeof window !== "undefined") {
-                  const campspotUrl = process.env
-                    .NEXT_PUBLIC_CAMPSPOT_URL as string;
-                  window.open(campspotUrl, "_blank", "noopener,noreferrer");
+                  window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
                 }
               }}
             />
