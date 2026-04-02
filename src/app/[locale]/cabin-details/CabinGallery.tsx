@@ -7,21 +7,26 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import heartIcon from "../../../../public/images/svg/heart-icon.svg";
 import shareIcon from "../../../../public/images/svg/share-icon.svg";
-import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
 import HeroCarousel from "./HeroCarousel";
 
 type CabinGalleryProps = {
   mobileMetaSlot?: React.ReactNode;
   mobileGuestFavSlot?: React.ReactNode;
+  title?: string;
+  imageUrls?: string[];
 };
 
 const CabinGallery = ({
   mobileMetaSlot,
   mobileGuestFavSlot,
+  title,
+  imageUrls,
 }: CabinGalleryProps) => {
   const [openModal, setOpenModal] = useState(false);
   const [initialIndex, setInitialIndex] = useState<number>(0);
   const router = useRouter();
+
+  if (!title && (!imageUrls || imageUrls.length === 0)) return null;
 
   const OpenModalfn = (index: number) => {
     setInitialIndex(index);
@@ -32,8 +37,10 @@ const CabinGallery = ({
     e?.stopPropagation();
     const shareUrl = window.location.href;
     const shareData = {
-      title: cabinDetailsData.title,
-      text: `Check out ${cabinDetailsData.title} at AOAP!`,
+      title: title ?? "",
+      text: title
+        ? `Check out ${title} at AOAP!`
+        : "Check out this cabin at AOAP!",
       url: shareUrl,
     };
 
@@ -46,32 +53,27 @@ const CabinGallery = ({
     }
   };
 
-  const allImages = [
-    cabinDetailsData.images.main,
-    ...cabinDetailsData.images.gallery,
-  ];
+  const allImages = (imageUrls?.length ? imageUrls : []) as Array<string>;
 
   const CarouselMedia: Media[] = [
     {
-      src: cabinDetailsData.images.main.src,
+      src: allImages[0],
       type: "image",
       alt: "Main view",
     },
-    ...cabinDetailsData.images.gallery.map(
-      (img): Media => ({
-        src: img.src,
-        type: "image",
-        alt: "Gallery photo",
-      })
-    ),
+    ...allImages.slice(1).map((img): Media => {
+      return { src: img, type: "image", alt: "Gallery photo" };
+    }),
   ];
+
+  if (CarouselMedia.length === 0 || !CarouselMedia[0]?.src) return null;
 
   return (
     <section id="photos">
       {/* Desktop: Title and Actions */}
       <div className="hidden md:flex items-center justify-between w-full md:pl-2 md:pr-6 md:mb-0">
         <div className={`${styles.cabinLabel} !text-[30px] !ml-[11px]`}>
-          {cabinDetailsData.title}
+          {title}
         </div>
         <div className="flex items-center gap-4">
           <button className="flex items-center gap-1 text-sm cursor-pointer">
@@ -143,8 +145,8 @@ const CabinGallery = ({
 
         {/* White card area with rounded top corners overlapping the carousel */}
         <div className="relative -mt-5 bg-white rounded-t-3xl pt-6 pb-4 px-4">
-          <h1 className="text-center font-[Syne] font-semibold text-[22px] text-black mb-2">
-            {cabinDetailsData.title}
+          <h1 className="text-center font-[Syne] font-semibold text-3xl text-black mb-2">
+            {title}
           </h1>
           {mobileMetaSlot}
           {mobileGuestFavSlot}
@@ -194,17 +196,7 @@ const CabinGallery = ({
                   e.stopPropagation();
                   setOpenModal(false);
                 }}
-                className="
-    absolute top-4 right-4 z-50 
-    flex h-8 w-8 items-center justify-center 
-    rounded-full 
-    border-2 border-white 
-    bg-transparent 
-    text-white 
-    shadow-md
-    hover:bg-black/80 
-    transition
-  "
+                className="absolute top-4 right-4 z-50 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-transparent text-white shadow-md hover:bg-black/80 transition"
               >
                 <span className="text-white text-lg font-bold leading-none">
                   ✕
