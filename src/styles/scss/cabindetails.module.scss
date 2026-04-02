@@ -20,15 +20,19 @@ $breakpoint-xl: 1280px;
   padding: 0;
 }
 
+// Decorative page bg — file must exist at public/images/background-image.png (same as Checkout).
+// If the image 404s, only background-color shows. Use cover so tall pages aren’t mostly empty below the image.
 .mainLayoutBackground {
+  min-height: 100vh;
+  background-color: #f7f5f2;
   background-image: url("/images/background-image.png");
   background-repeat: no-repeat;
-  background-size: 100% auto;
+  background-position: center top;
+  background-size: cover;
 
-  // On mobile, reduce background intensity or adjust
   @media (max-width: $breakpoint-md) {
     background-size: cover;
-    background-position: top center;
+    background-position: center top;
   }
 }
 
@@ -116,7 +120,6 @@ $breakpoint-xl: 1280px;
   font-weight: 500;
   font-size: 14px;
   text-transform: capitalize;
-  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: flex-start; // Changed for better mobile alignment
@@ -153,7 +156,7 @@ $breakpoint-xl: 1280px;
     }
 
     &.active {
-      background-color: #494745;
+      background-color: var(--brand-orange);
       color: #ffffff !important;
       border-radius: 4px;
       padding: 5px;
@@ -168,7 +171,7 @@ $breakpoint-xl: 1280px;
       }
     }
 
-    &:hover {
+    &:not(.active):hover {
       opacity: 0.7;
     }
   }

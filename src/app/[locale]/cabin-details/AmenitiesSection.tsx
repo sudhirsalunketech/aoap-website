@@ -18,7 +18,7 @@ const AmenitiesSection = () => {
   return (
     <section className="space-y-8 md:space-y-16 mt-6 md:mt-8">
       {/* Highlights - 2 column grid on mobile */}
-      <div className="bg-white rounded-2xl md:rounded-lg shadow-sm p-4 md:p-4">
+      <div className="bg-white rounded-md shadow-sm p-4 md:p-4">
         <h2 className="text-xl md:text-2xl font-semibold pb-4 md:pb-8">
           Highlights
         </h2>
@@ -49,7 +49,7 @@ const AmenitiesSection = () => {
       {/* All Inclusive - 2 column grid on mobile */}
       <div
         id="all-inclusive"
-        className={`${styles["cabin-scroll"]} flex flex-col gap-4 bg-white rounded-2xl md:rounded-none shadow-sm p-4 md:p-4`}
+        className={`${styles["cabin-scroll"]} flex flex-col gap-4 bg-white rounded-md shadow-sm p-4 md:p-4`}
       >
         <h2 className="text-xl md:text-2xl font-semibold md:mb-4">
           All Inclusive
