@@ -8,44 +8,16 @@ import IntroCall from "@/components/invest-with-us/Introcall";
 import Surveypage from "@/components/invest-with-us/Surveypage";
 import { COLORS } from "@/constants/colors";
 import Image from "next/image";
-import { INVEST_IN_AOAP_SURVEY_FAQS } from "@/lib/constants/invest-in-aoap-survey-faqs";
+import {
+  INVEST_IN_AOAP_SURVEY_FAQS,
+  INVEST_TEAM_MEMBERS,
+} from "@/lib/constants/invest-in-aoap-survey-data";
 import Stackup from "@/components/invest-with-us/Stackup";
 import Investamenities from "@/components/invest-with-us/Investamenities";
 import Isthisright from "@/components/invest-with-us/Isthisright";
 
 export default function InvestWithUsPage() {
-  const members = [
-    {
-      name: "Michael Hyams",
-      title: "Co-Founder",
-      img: "/images/invest-with-us-images/michael-pic.png",
-      desc: "Michael has been a fixture in the resort business for decades. He has purchased, developed, operated, and sold 12 resorts and 6 casinos, and has received countless awards with national and international recognition. This isn’t his first rodeo!",
-    },
-    {
-      name: "Lorenzo Ayres",
-      title: "Co-Founder",
-      img: "/images/invest-with-us-images/lorenzo-pic.png",
-      desc: "Lorenzo has experience raising millions of dollars in investments in the unique toy space, as well as founding and consulting multiple companies that have scaled to millions of dollars through strong direct-response style digital advertising.",
-    },
-    {
-      name: "Felicia Robinett",
-      title: "Operations Director",
-      img: "/images/webp-images/felicia-robinett.webp",
-      desc: "Events Management & General Operations",
-    },
-    {
-      name: "Jessica Kanemann",
-      title: "Finance Director",
-      img: "/images/invest-with-us-images/jessica.png",
-      desc: "FP&A",
-    },
-    {
-      name: "Bryan Dutson",
-      title: "Investor Relations Advocate",
-      img: "/images/invest-with-us-images/bryan.png",
-      desc: "Bryan has raised millions of dollars in private capital and serves as the primary point of contact for AOAP investors. He keeps investor materials and communications directly aligned with what the resort and co-founders are actively operating so investors have an accurate picture of where the project stands.",
-    },
-  ];
+  const members = INVEST_TEAM_MEMBERS;
   const faqItems = INVEST_IN_AOAP_SURVEY_FAQS.map((faq) => ({
     question: faq.question,
     answer: faq.answer,
@@ -112,15 +84,15 @@ export default function InvestWithUsPage() {
 
   return (
     <main>
-      <MainNavbarV2 />
-      <div className="relative w-full bg-white overflow-x-hidden pt-32 md:pt-28">
-        <IntroCall />
-        <TaxStrategy />
-        <Surveypage />
-        <Stackup />
-        <Investamenities />
-        <Isthisright />
+      <div className="absolute inset-x-0 top-0 z-[80]">
+        <MainNavbarV2 onOpenMobileMenu={() => {}} hideBookingWidget />
       </div>
+      <IntroCall />
+      <TaxStrategy />
+      <Surveypage />
+      <Stackup />
+      <Investamenities />
+      <Isthisright />
 
       <section className="mx-auto max-w-[1200px] rounded-[28px] overflow-hidden mt-8">
         <Image
