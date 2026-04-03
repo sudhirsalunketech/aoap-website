@@ -33,7 +33,7 @@ export default function CTAButton({
   bgColor = "#F5A039",
   textColor = "#FFFFFF",
   isMobile,
-  iconSrc = "/images/svg/car.svg",
+  iconSrc = "/images/svg/buggy.svg",
   iconAlt = "",
   icon,
   iconBackgroundColor = "#FFFFFF",
