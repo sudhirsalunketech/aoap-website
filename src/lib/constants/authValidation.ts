@@ -17,7 +17,13 @@ export const validateEmailIndustry = (
   return { value: normalizeEmail(trimmed), error: "" };
 };
 
-/** US/NANP 10-digit validation (used for login phone input). */
+/**
+ * US 10-digit national number (login phone input).
+ * Matches signup (`signUpPopupSchemas` phone field): length + digits only, plus a
+ * light NANP area-code check. We intentionally do **not** validate the exchange
+ * (central office) digit — strict NANP would reject many backend-stored / test
+ * numbers (e.g. …-002-… is invalid on paper but may exist in your DB).
+ */
 export const validateUsPhone10 = (
   rawDigits: string
 ): { value: string | null; error: string } => {
@@ -25,12 +31,8 @@ export const validateUsPhone10 = (
   if (!digits) return { value: null, error: "Phone Number is required" };
   if (digits.length !== 10)
     return { value: null, error: "Invalid Phone Number" };
-  if (digits.length > EDIT_MOBILE_MAX_DIGITS)
-    return { value: null, error: "Invalid Phone Number" };
-  // NANP rule of thumb: area code and exchange cannot start with 0 or 1
+  // NANP: national significant number cannot start with 0 or 1 (no 0/1 as N in NXX)
   if (/^[01]/.test(digits))
-    return { value: null, error: "Invalid Phone Number" };
-  if (/^\d{3}[01]/.test(digits))
     return { value: null, error: "Invalid Phone Number" };
 
   if (/^(\d)\1{9}$/.test(digits))
