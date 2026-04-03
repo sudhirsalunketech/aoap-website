@@ -1,5 +1,5 @@
 // src/schemas/auth.ts
-import { validateEmailLikeProposalForm } from "@/data/signUpPopupSchemas";
+import { validateSignUpPopupEmail } from "@/data/signUpPopupSchemas";
 import { z } from "zod";
 
 const today = new Date();
@@ -30,7 +30,7 @@ export const RegisterFormSchema = z
       .regex(/^\+?[0-9\s\-()]{7,}$/, "Invalid Phone Number"),
 
     email: z.string().superRefine((val, ctx) => {
-      const r = validateEmailLikeProposalForm(val);
+      const r = validateSignUpPopupEmail(val);
       if (r !== true) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: r });
       }
@@ -49,7 +49,7 @@ export const RegisterFormSchema = z
 
 export const LoginFormSchema = z.object({
   email: z.string().superRefine((val, ctx) => {
-    const r = validateEmailLikeProposalForm(val);
+    const r = validateSignUpPopupEmail(val);
     if (r !== true) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: r });
     }

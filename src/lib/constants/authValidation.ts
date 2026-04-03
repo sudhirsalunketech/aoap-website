@@ -1,18 +1,18 @@
 import {
   normalizeEmail,
-  validateEmailLikeProposalForm,
+  validateSignUpPopupEmail,
 } from "@/data/signUpPopupSchemas";
 import { COUNTRIES } from "@/lib/constants/countryCode";
 
 /** E.164: max 15 digits (country code + national number), excluding the leading "+". */
 export const EDIT_MOBILE_MAX_DIGITS = 11;
 
-/** Same as SignUpPopup / proposal-form email rules (`validateEmailLikeProposalForm`). */
+/** Aligns with SignUpPopup email rules (`validateSignUpPopupEmail`). */
 export const validateEmailIndustry = (
   raw: string
 ): { value: string | null; error: string } => {
   const trimmed = raw.trim();
-  const r = validateEmailLikeProposalForm(trimmed === "" ? "" : trimmed);
+  const r = validateSignUpPopupEmail(trimmed === "" ? "" : trimmed);
   if (r !== true) return { value: null, error: r };
   return { value: normalizeEmail(trimmed), error: "" };
 };

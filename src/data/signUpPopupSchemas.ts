@@ -1,37 +1,34 @@
-import { startOfToday, subYears } from "date-fns";
 import { parseDobFormValue } from "@/lib/constants/dobFormat";
+import { startOfToday, subYears } from "date-fns";
 import { z } from "zod";
 
-/**
- * Mirrors group-booking `proposalSchema.ts` (validateProposalForm email block).
- * Do not import from `@/app/.../group-booking` — keep in sync manually if proposal changes.
- */
-const PROPOSAL_FORM_EMAIL_REGEX =
+/** SignUpPopup register/login email format (local + domain + TLD). */
+const SIGNUP_POPUP_EMAIL_REGEX =
   /^(?!\.)(?!.*\.\.)([a-zA-Z0-9_'+\-\.]+)@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,63}$/;
 
-export const PROPOSAL_FORM_EMAIL_MAX_LENGTH = 100;
+export const SIGNUP_POPUP_EMAIL_MAX_LENGTH = 254;
 
-/** Shown when the user types characters not allowed by the proposal-form email pattern. */
-export const EMAIL_INVALID_CHARACTERS_MESSAGE =
+/** Shown when the user types characters not allowed in the SignUpPopup email field. */
+export const SIGNUP_POPUP_EMAIL_INVALID_CHARS_MESSAGE =
   "Email can only contain letters, numbers, and @ . _ ' + -";
 
-/** Strip characters not allowed in proposal-style emails (no spaces). */
-export function normalizeEmailInputChars(value: string): string {
+/** Strip characters not allowed for SignUpPopup email input (no spaces). */
+export function normalizeSignUpPopupEmailInput(value: string): string {
   return value.replace(/[^a-zA-Z0-9@._'+-]/g, "");
 }
 
 /**
- * Same contract as RequestProposalForm `schemaRule("email")` → validateProposalForm:
- * returns `true` if valid, otherwise the error string.
+ * Validates email for SignUpPopup (and shared auth schemas that reuse it).
+ * Returns `true` if valid, otherwise an error string for Zod / RHF `validate`.
  */
-export function validateEmailLikeProposalForm(value: string): true | string {
+export function validateSignUpPopupEmail(value: string): true | string {
   if (!value) {
     return "Email address is required";
   }
-  if (value.length > PROPOSAL_FORM_EMAIL_MAX_LENGTH) {
-    return `Email must be ${PROPOSAL_FORM_EMAIL_MAX_LENGTH} characters or less`;
+  if (value.length > SIGNUP_POPUP_EMAIL_MAX_LENGTH) {
+    return `Email must be ${SIGNUP_POPUP_EMAIL_MAX_LENGTH} characters or less`;
   }
-  if (!PROPOSAL_FORM_EMAIL_REGEX.test(value)) {
+  if (!SIGNUP_POPUP_EMAIL_REGEX.test(value)) {
     return "Please enter a valid email address";
   }
   return true;
@@ -68,7 +65,7 @@ const nameFieldSchema = (label: "First" | "Last") =>
 const emailFieldSchema = z
   .string()
   .superRefine((val, ctx) => {
-    const r = validateEmailLikeProposalForm(val);
+    const r = validateSignUpPopupEmail(val);
     if (r !== true) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: r });
     }

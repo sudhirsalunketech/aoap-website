@@ -14,16 +14,16 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
-  EMAIL_INVALID_CHARACTERS_MESSAGE,
   loginSchema,
   normalizeEmail,
-  normalizeEmailInputChars,
   normalizeLettersOnly,
   normalizeNameWithInitialCaps,
   normalizePhoneDigits,
-  PROPOSAL_FORM_EMAIL_MAX_LENGTH,
+  normalizeSignUpPopupEmailInput,
   signUpSchema,
-  validateEmailLikeProposalForm,
+  SIGNUP_POPUP_EMAIL_INVALID_CHARS_MESSAGE,
+  SIGNUP_POPUP_EMAIL_MAX_LENGTH,
+  validateSignUpPopupEmail,
   type LoginFormData,
   type SignUpFormData,
 } from "@/data/signUpPopupSchemas";
@@ -107,9 +107,9 @@ function handleEmailFieldInput(
 ): void {
   const target = e.currentTarget;
   const raw = target.value;
-  const normalized = normalizeEmailInputChars(raw).slice(
+  const normalized = normalizeSignUpPopupEmailInput(raw).slice(
     0,
-    PROPOSAL_FORM_EMAIL_MAX_LENGTH
+    SIGNUP_POPUP_EMAIL_MAX_LENGTH
   );
   target.value = normalized;
   if (raw !== normalized) {
@@ -117,7 +117,7 @@ function handleEmailFieldInput(
       shouldDirty: true,
       shouldValidate: false,
     });
-    params.setLiveError(EMAIL_INVALID_CHARACTERS_MESSAGE);
+    params.setLiveError(SIGNUP_POPUP_EMAIL_INVALID_CHARS_MESSAGE);
     return;
   }
   params.setLiveError(undefined);
@@ -255,11 +255,10 @@ export default function SignUpPopup({
     reValidateMode: "onChange",
   });
 
-  // Same pattern as RequestProposalForm: `rules={schemaRule("email")}` → validateProposalForm email.
-  const proposalFormStyleEmailRule = useMemo(
+  const signUpPopupEmailValidateRule = useMemo(
     () => ({
       validate: (value: string): true | string => {
-        const r = validateEmailLikeProposalForm(value);
+        const r = validateSignUpPopupEmail(value);
         return r === true ? true : r;
       },
     }),
@@ -1920,16 +1919,17 @@ export default function SignUpPopup({
                                     value={editEmailValue}
                                     onChange={(e) => {
                                       const raw = e.target.value;
-                                      const next = normalizeEmailInputChars(
-                                        raw
-                                      ).slice(
-                                        0,
-                                        PROPOSAL_FORM_EMAIL_MAX_LENGTH
-                                      );
+                                      const next =
+                                        normalizeSignUpPopupEmailInput(
+                                          raw
+                                        ).slice(
+                                          0,
+                                          SIGNUP_POPUP_EMAIL_MAX_LENGTH
+                                        );
                                       setEditEmailValue(next);
                                       if (raw !== next) {
                                         setEditEmailError(
-                                          EMAIL_INVALID_CHARACTERS_MESSAGE
+                                          SIGNUP_POPUP_EMAIL_INVALID_CHARS_MESSAGE
                                         );
                                         return;
                                       }
@@ -2202,7 +2202,7 @@ export default function SignUpPopup({
                         placeholder="Enter Email Address"
                         autoComplete="off"
                         autoCorrect="off"
-                        maxLength={PROPOSAL_FORM_EMAIL_MAX_LENGTH}
+                        maxLength={SIGNUP_POPUP_EMAIL_MAX_LENGTH}
                         error={liveFieldErrors.email || errors.email?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
@@ -2216,7 +2216,7 @@ export default function SignUpPopup({
                               updateLiveFieldError("email", message),
                           })
                         }
-                        {...register("email", proposalFormStyleEmailRule)}
+                        {...register("email", signUpPopupEmailValidateRule)}
                       />
 
                       <FormDatePicker
@@ -2525,7 +2525,7 @@ export default function SignUpPopup({
                       autoCorrect="off"
                       placeholder="Enter Email Address"
                       autoComplete="off"
-                      maxLength={PROPOSAL_FORM_EMAIL_MAX_LENGTH}
+                      maxLength={SIGNUP_POPUP_EMAIL_MAX_LENGTH}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputClassName={checkoutStyles.formInput}
@@ -2543,7 +2543,7 @@ export default function SignUpPopup({
                       }
                       {...registerLogin(
                         "loginEmail",
-                        proposalFormStyleEmailRule
+                        signUpPopupEmailValidateRule
                       )}
                     />
 
