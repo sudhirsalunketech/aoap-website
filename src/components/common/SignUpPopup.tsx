@@ -59,8 +59,10 @@ import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { startOfToday, subYears } from "date-fns";
 import Image from "next/image";
+import type { FormEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import type { SetValueConfig } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import BackButton from "./BackButton";
 import styles from "./SignUpPopup.module.scss";
@@ -92,6 +94,40 @@ const AUTH_TOAST_COPY = {
     message: "You've been signed out successfully.",
   },
 } as const;
+
+type SyncEmailFieldInputParams = {
+  setFieldValue: (value: string, options: SetValueConfig) => void;
+  setLiveError: (message: string | undefined) => void;
+};
+
+/** Normalizes signup/login email fields on input; syncs RHF + live “invalid character” message. */
+function handleEmailFieldInput(
+  e: FormEvent<HTMLInputElement>,
+  params: SyncEmailFieldInputParams
+): void {
+  const target = e.currentTarget;
+  const raw = target.value;
+  const normalized = normalizeEmailInputChars(raw).slice(
+    0,
+    PROPOSAL_FORM_EMAIL_MAX_LENGTH
+  );
+  target.value = normalized;
+  if (raw !== normalized) {
+    params.setFieldValue(normalized, {
+      shouldDirty: true,
+      shouldValidate: false,
+    });
+    params.setLiveError(EMAIL_INVALID_CHARACTERS_MESSAGE);
+    return;
+  }
+  params.setLiveError(undefined);
+  const shouldFormatValidate =
+    normalized.length > 0 && normalized.includes("@");
+  params.setFieldValue(normalized, {
+    shouldDirty: true,
+    shouldValidate: shouldFormatValidate,
+  });
+}
 
 export default function SignUpPopup({
   children,
@@ -436,19 +472,6 @@ export default function SignUpPopup({
     }
   };
 
-  const handleOtpKeyDown = (
-    index: number,
-    e: React.KeyboardEvent,
-    type: "mobile" | "email"
-  ) => {
-    const otp = type === "mobile" ? mobileOtp : emailOtp;
-    const refs = type === "mobile" ? mobileOtpRefs : emailOtpRefs;
-
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
-      refs.current[index - 1]?.focus();
-    }
-  };
-
   const handleOtpPaste = (
     e: React.ClipboardEvent,
     type: "mobile" | "email"
@@ -636,7 +659,7 @@ export default function SignUpPopup({
   };
 
   const handleVerifyOtp = async () => {
-    if (!isOtpComplete) return;
+    if (!isOtpComplete || otpVerifying || otpSuccess) return;
 
     setOtpVerifying(true);
     setOtpSuccess(false);
@@ -740,6 +763,27 @@ export default function SignUpPopup({
       showToast.error("Error!", "OTP verification failed. Please try again.");
     } finally {
       setOtpVerifying(false);
+    }
+  };
+
+  const handleOtpKeyDown = (
+    index: number,
+    e: React.KeyboardEvent,
+    type: "mobile" | "email"
+  ) => {
+    if (e.key === "Enter") {
+      if (isOtpComplete && !otpVerifying && !otpSuccess) {
+        e.preventDefault();
+        void handleVerifyOtp();
+      }
+      return;
+    }
+
+    const otp = type === "mobile" ? mobileOtp : emailOtp;
+    const refs = type === "mobile" ? mobileOtpRefs : emailOtpRefs;
+
+    if (e.key === "Backspace" && !otp[index] && index > 0) {
+      refs.current[index - 1]?.focus();
     }
   };
 
@@ -1680,6 +1724,7 @@ export default function SignUpPopup({
                                 <span className={styles.otpNumber}>
                                   {registeredPhone}
                                 </span>
+                                {/* Edit contact on OTP screen — hidden per product request
                                 <button
                                   type="button"
                                   className={styles.editContactBtn}
@@ -1696,6 +1741,7 @@ export default function SignUpPopup({
                                 >
                                   Edit
                                 </button>
+                                */}
                               </span>
                             ) : (
                               <div className={styles.editContactContainer}>
@@ -1852,6 +1898,7 @@ export default function SignUpPopup({
                                 <span className={styles.otpNumber}>
                                   {registeredEmail}
                                 </span>
+                                {/* Edit contact on OTP screen — hidden per product request
                                 <button
                                   type="button"
                                   className={styles.editContactBtn}
@@ -1863,6 +1910,7 @@ export default function SignUpPopup({
                                 >
                                   Edit
                                 </button>
+                                */}
                               </span>
                             ) : (
                               <div className={styles.editContactContainer}>
@@ -2160,32 +2208,14 @@ export default function SignUpPopup({
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
-                        onInput={(e) => {
-                          const target = e.currentTarget;
-                          const raw = target.value;
-                          const normalized = normalizeEmailInputChars(
-                            raw
-                          ).slice(0, PROPOSAL_FORM_EMAIL_MAX_LENGTH);
-                          target.value = normalized;
-                          if (raw !== normalized) {
-                            setValue("email", normalized, {
-                              shouldDirty: true,
-                              shouldValidate: false,
-                            });
-                            updateLiveFieldError(
-                              "email",
-                              EMAIL_INVALID_CHARACTERS_MESSAGE
-                            );
-                            return;
-                          }
-                          updateLiveFieldError("email", undefined);
-                          const shouldFormatValidate =
-                            normalized.length > 0 && normalized.includes("@");
-                          setValue("email", normalized, {
-                            shouldDirty: true,
-                            shouldValidate: shouldFormatValidate,
-                          });
-                        }}
+                        onInput={(e) =>
+                          handleEmailFieldInput(e, {
+                            setFieldValue: (value, options) =>
+                              setValue("email", value, options),
+                            setLiveError: (message) =>
+                              updateLiveFieldError("email", message),
+                          })
+                        }
                         {...register("email", proposalFormStyleEmailRule)}
                       />
 
@@ -2503,33 +2533,14 @@ export default function SignUpPopup({
                         liveFieldErrors.loginEmail ||
                         loginErrors.loginEmail?.message
                       }
-                      onInput={(e) => {
-                        const target = e.currentTarget;
-                        const raw = target.value;
-                        const normalized = normalizeEmailInputChars(raw).slice(
-                          0,
-                          PROPOSAL_FORM_EMAIL_MAX_LENGTH
-                        );
-                        target.value = normalized;
-                        if (raw !== normalized) {
-                          setLoginField("loginEmail", normalized, {
-                            shouldDirty: true,
-                            shouldValidate: false,
-                          });
-                          updateLiveFieldError(
-                            "loginEmail",
-                            EMAIL_INVALID_CHARACTERS_MESSAGE
-                          );
-                          return;
-                        }
-                        updateLiveFieldError("loginEmail", undefined);
-                        const shouldFormatValidate =
-                          normalized.length > 0 && normalized.includes("@");
-                        setLoginField("loginEmail", normalized, {
-                          shouldDirty: true,
-                          shouldValidate: shouldFormatValidate,
-                        });
-                      }}
+                      onInput={(e) =>
+                        handleEmailFieldInput(e, {
+                          setFieldValue: (value, options) =>
+                            setLoginField("loginEmail", value, options),
+                          setLiveError: (message) =>
+                            updateLiveFieldError("loginEmail", message),
+                        })
+                      }
                       {...registerLogin(
                         "loginEmail",
                         proposalFormStyleEmailRule

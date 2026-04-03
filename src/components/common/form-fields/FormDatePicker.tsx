@@ -321,7 +321,10 @@ export default function FormDatePicker({
         type="button"
         onClick={() => setOpen((previous) => !previous)}
         className={triggerButtonClassName}
-        style={triggerButtonStyle}
+        style={{
+          ...triggerButtonStyle,
+          ...(errorMessage ? { borderColor: "var(--error-red)" } : {}),
+        }}
       >
         <span
           className={displayTextClassName}
