@@ -49,21 +49,6 @@ const shouldSkipRefresh = (url?: string): boolean => {
   return SKIP_REFRESH_URLS.some((skip) => url.includes(skip));
 };
 
-/**
- * OTP / resend calls may legitimately return 401 (wrong OTP, expired session).
- * Do not run refresh-token + redirect — let callers show inline/toast errors.
- */
-const REJECT_401_WITHOUT_REFRESH_URLS = [
-  "/guest/verify/otp",
-  "/guest/login-mobile/verify",
-  "/guest/resend/otp",
-];
-
-const shouldReject401WithoutRefresh = (url?: string): boolean => {
-  if (!url) return false;
-  return REJECT_401_WITHOUT_REFRESH_URLS.some((u) => url.includes(u));
-};
-
 const clearSessionAndRedirect = () => {
   if (typeof window === "undefined") return;
   localStorage.removeItem(AUTH_TOKEN_KEY);
@@ -78,13 +63,6 @@ axiosAPI.interceptors.response.use(
     const originalRequest = error.config as InternalAxiosRequestConfig & {
       _retry?: boolean;
     };
-
-    if (
-      error.response?.status === 401 &&
-      shouldReject401WithoutRefresh(originalRequest.url)
-    ) {
-      return Promise.reject(error);
-    }
 
     // Only attempt refresh on 401, and not for auth endpoints themselves
     if (
