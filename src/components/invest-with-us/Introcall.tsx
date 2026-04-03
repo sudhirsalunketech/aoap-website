@@ -25,20 +25,19 @@ export default function IntroCall() {
     <section className="w-full">
       <div className="mx-auto w-full px-4 py-8 bg-[url('/images/invest-with-us-images/intro-call-bg.png')]">
         <div className="relative overflow-hidden rounded-2xl shadow-2xl">
-          {/* <div className="absolute inset-0 bg-brand-black/60" /> */}
           <div className="absolute inset-0 bg-gradient-to-b from-brand-black/70 via-brand-black/50 to-transparent" />
 
           {/* Desktop: two-column grid (text left, carousel right). Mobile: stacked. */}
-          <div className="relative px-4 lg:px-10 lg:py-10 lg:grid lg:grid-cols-12 lg:gap-10 items-center pt-24 md:pt-28 lg:pt-32 lg:max-w-[1200px] lg:mx-auto">
+          <div className="relative px-4 lg:px-10 lg:py-10 lg:grid lg:grid-cols-12 lg:gap-10 items-center pt-24 md:pt-28 lg:pt-32 lg:max-w-6xl lg:mx-auto">
             <div className="flex min-h-96 flex-col items-center justify-center gap-4 text-center text-primary-foreground lg:col-span-6 lg:items-start lg:text-left lg:gap-5">
-              <p className="font-syne text-sm font-semibold leading-loose tracking-normal text-primary-foreground lg:text-[24px] lg:leading-[32px]">
+              <p className="font-syne text-sm font-semibold leading-loose tracking-normal text-primary-foreground lg:text-2xl lg:leading-8">
                 Paying over 37% in taxes?
               </p>
 
-              <h2 className="font-syne text-2xl font-semibold leading-tight text-primary-foreground lg:text-[52px] lg:leading-[70px]">
+              <h2 className="font-syne text-2xl font-semibold leading-tight text-primary-foreground lg:text-5xl lg:leading-tight">
                 Invest $250k. Write off up to $1M. Get paid every month.
               </h2>
-              <p className="max-w-sm text-sm text-white text-center leading-snug lg:max-w-[600px] lg:text-[15px] lg:leading-[100%] lg:text-left lg:font-[500]">
+              <p className="max-w-sm text-sm text-white text-center leading-snug lg:max-w-xl lg:text-xl lg:leading-none lg:text-left lg:font-medium">
                 Build long-term wealth through direct ownership in a revenue-
                 generating resort. Get potential tax advantages and monthly cash
                 flow while your investment is backed by real operating assets.
@@ -51,7 +50,7 @@ export default function IntroCall() {
                     text="Book An Intro Call"
                     variant="orange"
                     onClick={() => router.push(contactUsPath)}
-                    className="h-8 min-h-8 w-full lg:w-auto rounded-full shadow-lg"
+                    className="h-8 w-full lg:w-auto rounded-full shadow-lg"
                     textClassName="font-poppins text-xs font-medium leading-tight tracking-normal normal-case"
                     iconSrc="/icons/arrow-forward.svg"
                     showAnimation
