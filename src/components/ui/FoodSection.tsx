@@ -66,7 +66,7 @@ export default function FoodSection() {
           <CTAButtonV2
             text="Go to Food & Dining"
             variant="orange"
-            iconSrc="/images/svg/car.svg"
+            iconSrc="/images/svg/buggy.svg"
             showAnimation={true}
             onClick={() => router.push("/lodge-restaurant-and-bar")}
           />

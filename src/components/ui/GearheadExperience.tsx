@@ -557,7 +557,7 @@ export default function GearheadExperience() {
             <CTAButtonV2
               text="Book Your Experience"
               variant="white"
-              iconSrc="/images/svg/car.svg"
+              iconSrc="/images/svg/buggy.svg"
               showAnimation={true}
               className="!text-xs !min-h-[10px] !pl-4 !bg-white !text-[var(--brand-black)] hover:!bg-[var(--brand-black)] hover:!text-white !border !border-[var(--brand-orange)]"
               onClick={() => {
