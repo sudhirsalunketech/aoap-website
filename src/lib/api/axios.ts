@@ -1,5 +1,5 @@
-import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 
 const axiosAPI = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090/api",
@@ -7,7 +7,7 @@ const axiosAPI = axios.create({
   withCredentials: true, // send httpOnly refreshToken cookie with requests
 });
 
-// Request interceptor â†’ attach token if exists
+// Request interceptor → attach token if exists
 axiosAPI.interceptors.request.use(
   (config) => {
     const token =
@@ -56,7 +56,7 @@ const clearSessionAndRedirect = () => {
   window.location.href = "/";
 };
 
-// Response interceptor â†’ unwrap data or handle 401 with refresh
+// Response interceptor → unwrap data or handle 401 with refresh
 axiosAPI.interceptors.response.use(
   (response) => response.data,
   async (error: AxiosError) => {
@@ -119,7 +119,7 @@ axiosAPI.interceptors.response.use(
       originalRequest.headers.Authorization = `Bearer ${newToken}`;
       return axiosAPI(originalRequest);
     } catch (refreshError) {
-      // Refresh failed â†’ attempt logout and clear session
+      // Refresh failed → attempt logout and clear session
       processQueue(refreshError, null);
 
       try {
@@ -133,7 +133,7 @@ axiosAPI.interceptors.response.use(
           });
         }
       } catch {
-        // Logout API failed â€” still proceed with local cleanup
+        // Logout API failed — still proceed with local cleanup
       }
 
       clearSessionAndRedirect();
