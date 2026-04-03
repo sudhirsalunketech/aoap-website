@@ -51,7 +51,7 @@ export default function IntroCall() {
                     variant="orange"
                     onClick={() => router.push(contactUsPath)}
                     className="h-8 w-full lg:w-auto rounded-full shadow-lg"
-                    textClassName="font-poppins text-xs font-medium leading-tight tracking-normal normal-case"
+                    textClassName="text-xs font-medium leading-tight tracking-normal normal-case"
                     iconSrc="/icons/arrow-forward.svg"
                     showAnimation
                   />
@@ -119,7 +119,7 @@ export default function IntroCall() {
 
         <Image
           src="/images/about-us-icons/bottom-green-grunge.png"
-          alt=""
+          alt="border"
           aria-hidden="true"
           width={1500}
           height={48}

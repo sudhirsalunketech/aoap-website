@@ -44,7 +44,7 @@ function StackupAccordionSection({
         >
           <Image
             src="/icons/chevron-down.svg"
-            alt=""
+            alt="chevron-down"
             width={18}
             height={18}
             className="h-4 w-4"
@@ -166,7 +166,7 @@ export default function Stackup() {
 
                 <Image
                   src="/images/invest-with-us-images/bottom-grunge-border.png"
-                  alt=""
+                  alt="bottom-border"
                   width={420}
                   height={56}
                   className="absolute bottom-0 left-0 w-full z-10 pointer-events-none"
@@ -196,7 +196,7 @@ export default function Stackup() {
         <div className="relative">
           <Image
             src="/images/how-it-work-bg.png"
-            alt=""
+            alt="card-bottom-bg"
             width={1600}
             height={220}
             className="block w-screen max-w-none relative left-1/2 -translate-x-1/2 object-contain -mt-10 md:-mt-72"
