@@ -9,6 +9,7 @@ import { useMobileLayoutState } from "@/hooks/useMobile";
 import Logo from "@/components/ui/Logo";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
+import { CAMPSPOT_URL } from "@/lib/constants/common";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
@@ -315,9 +316,7 @@ export default function AoapHomepageV2() {
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
               onClick={() => {
                 if (typeof window !== "undefined") {
-                  const campspotUrl = process.env
-                    .NEXT_PUBLIC_CAMPSPOT_URL as string;
-                  window.open(campspotUrl, "_blank", "noopener,noreferrer");
+                  window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
                 }
               }}
             />

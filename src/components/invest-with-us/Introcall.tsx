@@ -84,7 +84,7 @@ export default function IntroCall() {
               <IntroCarousel mediaItems={INTRO_CALL_MEDIA} />
             </div>
 
-            <div className="-mx-3 mt-0 relative overflow-visible border-t-2 border-[var(--accent-green)]">
+            <div className="-mx-3 mt-4 relative overflow-visible border-t-2 border-[var(--accent-green)]">
               <div className="relative bg-[var(--accent-green)] px-4 py-5 text-primary-foreground">
                 <div className="flex items-center justify-between text-center gap-2">
                   <div className="flex-1">

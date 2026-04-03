@@ -232,7 +232,7 @@ export default function EventsSection() {
                 isMobile={false}
                 bgColor="#FFFFFF"
                 textColor="#494745"
-                iconSrc="/images/svg/car.svg"
+                iconSrc="/images/svg/buggy.svg"
                 iconBackgroundColor="transparent"
                 iconWrapperClassName="border-2 border-[#F5A039] group-hover:border-white transition-colors"
                 className="w-fit"
