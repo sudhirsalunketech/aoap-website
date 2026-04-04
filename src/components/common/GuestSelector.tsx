@@ -5,7 +5,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  ADULTS_MAX_COUNT,
+  CHILDREN_MAX_COUNT,
+  PETS_MAX_COUNT,
+} from "@/constants/configKeys";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
+import { showToast } from "@/lib/toast";
 import Image from "next/image";
 
 type GuestSelectorProps = {
@@ -33,6 +39,10 @@ export default function GuestSelector({
 }: GuestSelectorProps) {
   const { maxGuests, maxChildren, maxPets } = useBookingLimits();
   const MIN_ADULTS = 1;
+
+  const maxAdultsAllowed = Math.min(maxGuests, ADULTS_MAX_COUNT);
+  const maxChildrenAllowed = Math.min(maxChildren, CHILDREN_MAX_COUNT);
+  const maxPetsAllowed = Math.min(maxPets, PETS_MAX_COUNT);
 
   const handleDecrement = (
     current: number,
@@ -116,7 +126,16 @@ export default function GuestSelector({
               if (adults > MIN_ADULTS) handleDecrement(adults, onAdultsChange);
             }}
             onIncrement={() => {
-              if (adults < maxGuests) handleIncrement(adults, onAdultsChange);
+              if (adults >= maxAdultsAllowed) {
+                showToast.warning(
+                  "Guest limit",
+                  `You can add up to ${maxAdultsAllowed} adult${
+                    maxAdultsAllowed === 1 ? "" : "s"
+                  }.`
+                );
+                return;
+              }
+              handleIncrement(adults, onAdultsChange);
             }}
             disableDecrement={adults <= MIN_ADULTS}
           />
@@ -125,8 +144,16 @@ export default function GuestSelector({
             count={childrenCount}
             onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
             onIncrement={() => {
-              if (childrenCount < maxChildren)
-                handleIncrement(childrenCount, onChildrenChange);
+              if (childrenCount >= maxChildrenAllowed) {
+                showToast.warning(
+                  "Guest limit",
+                  `You can add up to ${maxChildrenAllowed} ${
+                    maxChildrenAllowed === 1 ? "child" : "children"
+                  }.`
+                );
+                return;
+              }
+              handleIncrement(childrenCount, onChildrenChange);
             }}
           />
           <GuestCounter
@@ -134,7 +161,16 @@ export default function GuestSelector({
             count={pets}
             onDecrement={() => handleDecrement(pets, onPetsChange)}
             onIncrement={() => {
-              if (pets < maxPets) handleIncrement(pets, onPetsChange);
+              if (pets >= maxPetsAllowed) {
+                showToast.warning(
+                  "Pet limit",
+                  `You can add up to ${maxPetsAllowed} pet${
+                    maxPetsAllowed === 1 ? "" : "s"
+                  }.`
+                );
+                return;
+              }
+              handleIncrement(pets, onPetsChange);
             }}
           />
         </div>
