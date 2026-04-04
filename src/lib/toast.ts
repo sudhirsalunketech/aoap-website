@@ -1,6 +1,6 @@
-import { toast } from "sonner";
 import { CustomToast, ToastVariant } from "@/components/common/CustomToast";
 import { createElement } from "react";
+import { toast } from "sonner";
 
 /**
  * Toast configuration options

@@ -229,10 +229,12 @@ export type MobileLoginPayload = {
 export type MobileLoginResponse = {
   redirectUrl?: string;
   token?: string;
+  accessToken?: string;
   message?: string;
   data?: {
     redirectUrl?: string;
     token?: string;
+    accessToken?: string;
   };
 };
 
