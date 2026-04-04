@@ -333,7 +333,10 @@ export default function FormDatePicker({
         }}
         className={triggerButtonClassName}
         style={{
-          ...triggerButtonStyle,
+          ...{
+            ...triggerButtonStyle,
+            ...(errorMessage ? { borderColor: "var(--error-red)" } : {}),
+          },
           ...(readOnly && {
             backgroundColor: "var(--surface-bg-soft)",
             cursor: "default",
