@@ -16,9 +16,14 @@ import {
 import {
   loginSchema,
   normalizeEmail,
+  normalizeLettersOnly,
   normalizeNameWithInitialCaps,
   normalizePhoneDigits,
+  normalizeSignUpPopupEmailInput,
   signUpSchema,
+  SIGNUP_POPUP_EMAIL_INVALID_CHARS_MESSAGE,
+  SIGNUP_POPUP_EMAIL_MAX_LENGTH,
+  validateSignUpPopupEmail,
   type LoginFormData,
   type SignUpFormData,
 } from "@/data/signUpPopupSchemas";
@@ -54,8 +59,10 @@ import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { startOfToday, subYears } from "date-fns";
 import Image from "next/image";
+import type { FormEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import type { SetValueConfig } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import BackButton from "./BackButton";
 import styles from "./SignUpPopup.module.scss";
@@ -88,6 +95,40 @@ const AUTH_TOAST_COPY = {
   },
 } as const;
 
+type SyncEmailFieldInputParams = {
+  setFieldValue: (value: string, options: SetValueConfig) => void;
+  setLiveError: (message: string | undefined) => void;
+};
+
+/** Normalizes signup/login email fields on input; syncs RHF + live “invalid character” message. */
+function handleEmailFieldInput(
+  e: FormEvent<HTMLInputElement>,
+  params: SyncEmailFieldInputParams
+): void {
+  const target = e.currentTarget;
+  const raw = target.value;
+  const normalized = normalizeSignUpPopupEmailInput(raw).slice(
+    0,
+    SIGNUP_POPUP_EMAIL_MAX_LENGTH
+  );
+  target.value = normalized;
+  if (raw !== normalized) {
+    params.setFieldValue(normalized, {
+      shouldDirty: true,
+      shouldValidate: false,
+    });
+    params.setLiveError(SIGNUP_POPUP_EMAIL_INVALID_CHARS_MESSAGE);
+    return;
+  }
+  params.setLiveError(undefined);
+  const shouldFormatValidate =
+    normalized.length > 0 && normalized.includes("@");
+  params.setFieldValue(normalized, {
+    shouldDirty: true,
+    shouldValidate: shouldFormatValidate,
+  });
+}
+
 export default function SignUpPopup({
   children,
   countryCodeOptions = [],
@@ -117,6 +158,8 @@ export default function SignUpPopup({
     firstName?: string;
     lastName?: string;
     phoneNumber?: string;
+    email?: string;
+    loginEmail?: string;
   }>({});
   const [promotions, setPromotions] = useState(true);
   const [whtsappNotifications, setWhtsappNotifications] = useState(true);
@@ -181,11 +224,12 @@ export default function SignUpPopup({
     formState: { errors, isSubmitting },
     reset,
     setValue,
+    getValues,
     watch,
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
     mode: "onBlur",
-    reValidateMode: "onBlur",
+    reValidateMode: "onChange",
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -203,11 +247,23 @@ export default function SignUpPopup({
     handleSubmit: handleLoginSubmit,
     formState: { errors: loginErrors, isSubmitting: isLoginSubmitting },
     reset: resetLogin,
+    getValues: getLoginValues,
+    setValue: setLoginField,
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     mode: "onBlur",
-    reValidateMode: "onBlur",
+    reValidateMode: "onChange",
   });
+
+  const signUpPopupEmailValidateRule = useMemo(
+    () => ({
+      validate: (value: string): true | string => {
+        const r = validateSignUpPopupEmail(value);
+        return r === true ? true : r;
+      },
+    }),
+    []
+  );
 
   const resetAllForms = () => {
     reset(
@@ -334,7 +390,7 @@ export default function SignUpPopup({
   ]);
 
   const updateLiveFieldError = (
-    field: "firstName" | "lastName" | "phoneNumber",
+    field: "firstName" | "lastName" | "phoneNumber" | "email" | "loginEmail",
     message?: string
   ) => {
     setLiveFieldErrors((prev) => ({ ...prev, [field]: message }));
@@ -412,19 +468,6 @@ export default function SignUpPopup({
     // Auto-focus next input
     if (value && index < 5) {
       refs.current[index + 1]?.focus();
-    }
-  };
-
-  const handleOtpKeyDown = (
-    index: number,
-    e: React.KeyboardEvent,
-    type: "mobile" | "email"
-  ) => {
-    const otp = type === "mobile" ? mobileOtp : emailOtp;
-    const refs = type === "mobile" ? mobileOtpRefs : emailOtpRefs;
-
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
-      refs.current[index - 1]?.focus();
     }
   };
 
@@ -558,12 +601,14 @@ export default function SignUpPopup({
   const handleEditContact = async (type: "email" | "mobile") => {
     const payload: { email?: string; mobile?: string } = {};
     if (type === "email") {
-      const { value, error } = validateEditedEmail(editEmailValue);
-      setEditEmailError(error);
-      if (!value) {
+      if (!editEmailValue.trim()) return;
+      const { value: emailValue, error: emailError } =
+        validateEmailIndustry(editEmailValue);
+      if (!emailValue) {
+        showToast.error("Error!", emailError);
         return;
       }
-      payload.email = value;
+      payload.email = emailValue;
     } else {
       const { value, error } = validateEditedMobileDigits(editMobileDigits);
       setEditMobileError(error);
@@ -613,7 +658,7 @@ export default function SignUpPopup({
   };
 
   const handleVerifyOtp = async () => {
-    if (!isOtpComplete) return;
+    if (!isOtpComplete || otpVerifying || otpSuccess) return;
 
     setOtpVerifying(true);
     setOtpSuccess(false);
@@ -681,6 +726,8 @@ export default function SignUpPopup({
         );
       }
 
+      // Ensure profile (and derived "logged-in" UI state) is hydrated before we show
+      // the account-created success modal.
       try {
         const hasToken =
           typeof window !== "undefined" &&
@@ -689,10 +736,11 @@ export default function SignUpPopup({
           await dispatch(fetchProfileThunk()).unwrap();
         }
       } catch {
-        // Non-blocking: profile will be re-fetched on next page load
+        // Non-blocking: modal can still show; profile will be re-fetched later.
       }
 
       if (isNewAccountSignup) {
+        showToast.success("Success!", "Account created successfully");
         flushSync(() => {
           resetOtpState();
           setOpen(false);
@@ -714,6 +762,27 @@ export default function SignUpPopup({
       showToast.error("Error!", "OTP verification failed. Please try again.");
     } finally {
       setOtpVerifying(false);
+    }
+  };
+
+  const handleOtpKeyDown = (
+    index: number,
+    e: React.KeyboardEvent,
+    type: "mobile" | "email"
+  ) => {
+    if (e.key === "Enter") {
+      if (isOtpComplete && !otpVerifying && !otpSuccess) {
+        e.preventDefault();
+        void handleVerifyOtp();
+      }
+      return;
+    }
+
+    const otp = type === "mobile" ? mobileOtp : emailOtp;
+    const refs = type === "mobile" ? mobileOtpRefs : emailOtpRefs;
+
+    if (e.key === "Backspace" && !otp[index] && index > 0) {
+      refs.current[index - 1]?.focus();
     }
   };
 
@@ -1056,6 +1125,45 @@ export default function SignUpPopup({
       return null;
     }
   };
+
+  const shouldSubmitSignupOnEnter = useCallback(() => {
+    const values = getValues();
+    return (
+      !!values.firstName?.trim() &&
+      !!values.lastName?.trim() &&
+      !!values.phoneNumber?.trim() &&
+      !!values.email?.trim() &&
+      !!values.password?.trim() &&
+      !!values.confirmPassword?.trim()
+    );
+  }, [getValues]);
+
+  const shouldSubmitLoginOnEnter = useCallback(() => {
+    const values = getLoginValues();
+    return !!values.loginEmail?.trim() && !!values.loginPassword?.trim();
+  }, [getLoginValues]);
+
+  const handleSignupFormKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLFormElement>) => {
+      if (e.key !== "Enter") return;
+      if (e.shiftKey) return;
+      if (!shouldSubmitSignupOnEnter()) {
+        e.preventDefault();
+      }
+    },
+    [shouldSubmitSignupOnEnter]
+  );
+
+  const handleLoginFormKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLFormElement>) => {
+      if (e.key !== "Enter") return;
+      if (e.shiftKey) return;
+      if (!shouldSubmitLoginOnEnter()) {
+        e.preventDefault();
+      }
+    },
+    [shouldSubmitLoginOnEnter]
+  );
 
   const handleContinue = async () => {
     if (phoneLoginSubmitting) return;
@@ -1615,6 +1723,7 @@ export default function SignUpPopup({
                                 <span className={styles.otpNumber}>
                                   {registeredPhone}
                                 </span>
+                                {/* Edit contact on OTP screen — hidden per product request
                                 <button
                                   type="button"
                                   className={styles.editContactBtn}
@@ -1631,6 +1740,7 @@ export default function SignUpPopup({
                                 >
                                   Edit
                                 </button>
+                                */}
                               </span>
                             ) : (
                               <div className={styles.editContactContainer}>
@@ -1787,6 +1897,7 @@ export default function SignUpPopup({
                                 <span className={styles.otpNumber}>
                                   {registeredEmail}
                                 </span>
+                                {/* Edit contact on OTP screen — hidden per product request
                                 <button
                                   type="button"
                                   className={styles.editContactBtn}
@@ -1798,6 +1909,7 @@ export default function SignUpPopup({
                                 >
                                   Edit
                                 </button>
+                                */}
                               </span>
                             ) : (
                               <div className={styles.editContactContainer}>
@@ -1806,8 +1918,21 @@ export default function SignUpPopup({
                                     type="email"
                                     value={editEmailValue}
                                     onChange={(e) => {
-                                      const next = e.target.value;
+                                      const raw = e.target.value;
+                                      const next =
+                                        normalizeSignUpPopupEmailInput(
+                                          raw
+                                        ).slice(
+                                          0,
+                                          SIGNUP_POPUP_EMAIL_MAX_LENGTH
+                                        );
                                       setEditEmailValue(next);
+                                      if (raw !== next) {
+                                        setEditEmailError(
+                                          SIGNUP_POPUP_EMAIL_INVALID_CHARS_MESSAGE
+                                        );
+                                        return;
+                                      }
                                       const { error } =
                                         validateEditedEmail(next);
                                       setEditEmailError(error);
@@ -1970,6 +2095,7 @@ export default function SignUpPopup({
                   <div className={styles.createAccountWrapper}>
                     <form
                       onSubmit={handleSubmit(onSubmit)}
+                      onKeyDown={handleSignupFormKeyDown}
                       noValidate
                       autoComplete="off"
                     >
@@ -1989,11 +2115,13 @@ export default function SignUpPopup({
                         onInput={(e) => {
                           const target = e.currentTarget;
                           const raw = target.value;
+                          const lettersOnly = normalizeLettersOnly(raw);
+                          const hadInvalidCharacters = lettersOnly !== raw;
                           const normalized = normalizeNameWithInitialCaps(raw);
                           target.value = normalized;
                           updateLiveFieldError(
                             "firstName",
-                            raw !== normalized
+                            hadInvalidCharacters
                               ? "First name can only contain letters"
                               : undefined
                           );
@@ -2017,11 +2145,13 @@ export default function SignUpPopup({
                         onInput={(e) => {
                           const target = e.currentTarget;
                           const raw = target.value;
+                          const lettersOnly = normalizeLettersOnly(raw);
+                          const hadInvalidCharacters = lettersOnly !== raw;
                           const normalized = normalizeNameWithInitialCaps(raw);
                           target.value = normalized;
                           updateLiveFieldError(
                             "lastName",
-                            raw !== normalized
+                            hadInvalidCharacters
                               ? "Last name can only contain letters"
                               : undefined
                           );
@@ -2066,16 +2196,27 @@ export default function SignUpPopup({
                       <TextInput
                         label="Email Address"
                         required
+                        type="text"
+                        inputMode="email"
+                        autoCapitalize="off"
                         placeholder="Enter Email Address"
                         autoComplete="off"
                         autoCorrect="off"
-                        maxLength={254}
-                        error={errors.email?.message}
+                        maxLength={SIGNUP_POPUP_EMAIL_MAX_LENGTH}
+                        error={liveFieldErrors.email || errors.email?.message}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
-                        {...register("email")}
+                        onInput={(e) =>
+                          handleEmailFieldInput(e, {
+                            setFieldValue: (value, options) =>
+                              setValue("email", value, options),
+                            setLiveError: (message) =>
+                              updateLiveFieldError("email", message),
+                          })
+                        }
+                        {...register("email", signUpPopupEmailValidateRule)}
                       />
 
                       <FormDatePicker
@@ -2372,20 +2513,38 @@ export default function SignUpPopup({
                 {loginMode === "email" && (
                   <form
                     onSubmit={handleLoginSubmit(onLoginSubmit)}
+                    onKeyDown={handleLoginFormKeyDown}
                     autoComplete="off"
                   >
                     <TextInput
                       label="Email Address"
                       required
-                      type="email"
+                      type="text"
+                      inputMode="email"
+                      autoCapitalize="off"
+                      autoCorrect="off"
                       placeholder="Enter Email Address"
                       autoComplete="off"
-                      maxLength={254}
+                      maxLength={SIGNUP_POPUP_EMAIL_MAX_LENGTH}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
                       inputClassName={checkoutStyles.formInput}
-                      error={loginErrors.loginEmail?.message}
-                      {...registerLogin("loginEmail")}
+                      error={
+                        liveFieldErrors.loginEmail ||
+                        loginErrors.loginEmail?.message
+                      }
+                      onInput={(e) =>
+                        handleEmailFieldInput(e, {
+                          setFieldValue: (value, options) =>
+                            setLoginField("loginEmail", value, options),
+                          setLiveError: (message) =>
+                            updateLiveFieldError("loginEmail", message),
+                        })
+                      }
+                      {...registerLogin(
+                        "loginEmail",
+                        signUpPopupEmailValidateRule
+                      )}
                     />
 
                     <PasswordInput
@@ -2408,7 +2567,7 @@ export default function SignUpPopup({
                       <CTAButtonV2
                         text={isLoginSubmitting ? "Signing in..." : "Continue"}
                         variant="orange"
-                        onClick={handleLoginSubmit(onLoginSubmit)}
+                        type="submit"
                         iconSrc="/images/svg/arrow-forward.svg"
                         className={styles.fullWidthCta}
                         iconWrapperClassName={styles.ctaArrowCompact}

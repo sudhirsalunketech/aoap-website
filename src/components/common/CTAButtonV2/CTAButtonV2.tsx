@@ -25,7 +25,7 @@ export default function CTAButtonV2({
   variant = "orange",
   onClick,
   className = "",
-  iconSrc = "/images/svg/car.svg",
+  iconSrc = "/images/svg/buggy.svg",
   iconWrapperClassName = "",
   iconClassName = "",
   textClassName = "",

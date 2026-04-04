@@ -105,7 +105,7 @@ const ChooseYourAdventure = () => {
                       <CTAButtonV2
                         text={card.buttonText}
                         variant="white"
-                        iconSrc="/images/svg/car.svg"
+                        iconSrc="/images/svg/buggy.svg"
                         iconWrapperClassName="!bg-white !border !border-[var(--brand-orange)] rounded-full"
                         onClick={() => {
                           router.push(`/itineraries?category=${card.id}`);

@@ -89,3 +89,43 @@ export const INVEST_IN_AOAP_SURVEY_FAQS: InvestInAoapSurveyFaqItem[] = [
       "The infrastructure is already built. We can move as fast as you’d like. Typically takes 5–30 days.",
   },
 ];
+
+export type InvestTeamMember = {
+  name: string;
+  title: string;
+  img: string;
+  desc: string;
+};
+
+export const INVEST_TEAM_MEMBERS: InvestTeamMember[] = [
+  {
+    name: "Michael Hyams",
+    title: "Co-Founder",
+    img: "/images/invest-with-us-images/michael-pic.png",
+    desc: "Michael has been a fixture in the resort business for decades. He has purchased, developed, operated, and sold 12 resorts and 6 casinos, and has received countless awards with national and international recognition. This isn’t his first rodeo!",
+  },
+  {
+    name: "Lorenzo Ayres",
+    title: "Co-Founder",
+    img: "/images/invest-with-us-images/lorenzo-pic.png",
+    desc: "Lorenzo has experience raising millions of dollars in investments in the unique toy space, as well as founding and consulting multiple companies that have scaled to millions of dollars through strong direct-response style digital advertising.",
+  },
+  {
+    name: "Felicia Robinett",
+    title: "Operations Director",
+    img: "/images/webp-images/felicia-robinett.webp",
+    desc: "Events Management & General Operations",
+  },
+  {
+    name: "Jessica Kanemann",
+    title: "Finance Director",
+    img: "/images/invest-with-us-images/jessica.png",
+    desc: "FP&A",
+  },
+  {
+    name: "Bryan Dutson",
+    title: "Investor Relations Advocate",
+    img: "/images/invest-with-us-images/bryan.png",
+    desc: "Bryan has raised millions of dollars in private capital and serves as the primary point of contact for AOAP investors. He keeps investor materials and communications directly aligned with what the resort and co-founders are actively operating so investors have an accurate picture of where the project stands.",
+  },
+];

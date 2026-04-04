@@ -114,7 +114,7 @@ export default function Page() {
                 <div className="flex items-start gap-4 mt-4">
                   <CarButton
                     text="Book your Experience"
-                    iconSrc="/images/svg/car.svg"
+                    iconSrc="/images/svg/buggy.svg"
                     href="https://www.campspot.com/book/americas-outdoor-adventure-park"
                   />
                 </div>
