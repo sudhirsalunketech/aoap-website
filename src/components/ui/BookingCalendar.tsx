@@ -291,14 +291,13 @@ const BookingCalendar = ({
 
   const formatDateRange = () => {
     const fmt = "EEE, MMM d";
-    const sep = navMobileBarLayout && isMobile ? " - " : " – ";
     if (dateRange?.from && dateRange?.to) {
-      return `${format(dateRange.from, fmt)}${sep}${format(dateRange.to, fmt)}`;
+      return `${format(dateRange.from, fmt)} – ${format(dateRange.to, fmt)}`;
     }
     if (dateRange?.from) {
       return format(dateRange.from, fmt);
     }
-    return `${format(today, fmt)}${sep}${format(tomorrow, fmt)}`;
+    return `${format(today, fmt)} – ${format(tomorrow, fmt)}`;
   };
 
   const nights = calculateNights();
