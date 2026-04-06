@@ -609,6 +609,8 @@
 .formGrid {
   display: grid;
   gap: 20px;
+  /* Top-align cells so mixed controls (text inputs vs date picker) share one baseline row */
+  align-items: start;
 
   /* minmax(0, 1fr) + min-width on children avoids one column (e.g. phone + nowrap
      country code) forcing min-content width and squeezing middle columns on desktop. */
@@ -639,6 +641,8 @@
 }
 
 .formLabel {
+  display: block;
+  width: 100%;
   color: $black;
   font-family: $font-poppins;
   font-size: 14px;
@@ -809,10 +813,13 @@
   width: 100%;
   min-width: 0;
   height: 44px;
+  margin: 0;
+  font-family: inherit;
   background: #fff;
   border: 1px solid #d2d8e4;
   border-radius: 10px;
   padding: 0 16px;
+  box-sizing: border-box;
 }
 
 .phoneWrapper.readOnlyFieldSurface {
@@ -986,9 +993,12 @@
   margin-left: 8px;
 }
 
-// Checkout form spacing hook for shared FormDatePicker
+// Checkout DOB: match InputField column layout; neutralize FormDatePicker .fieldWrapper extras
 .checkoutDobFieldWrapper {
-  margin-bottom: 1.6em;
+  position: relative;
+  overflow: visible;
+  margin-bottom: 0;
+  padding-bottom: 0 !important;
 }
 
 .saveButton {
@@ -2155,6 +2165,7 @@
 
   .formGrid {
     gap: 0.875rem;
+    align-items: start;
 
     &.cols3 {
       grid-template-columns: 1fr;
