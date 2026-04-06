@@ -147,16 +147,14 @@
 }
 
 .calendarSegment::before {
+  // Extend paint from the bar start through the divider gap
   left: -26px;
-  right: 0;
-}
-
-.calendarSegment {
-  padding-right: 20px;
+  right: calc(-6.5rem - 1px);
 }
 
 .guestSegment::before {
-  left: 0;
+  // Start paint from divider line and stop before CTA button
+  left: calc(-1rem - 1px);
   right: 0;
 }
 
@@ -167,7 +165,6 @@
 .guestSegment {
   flex: 1 1 auto;
   min-width: 0;
-  padding-left: 10px;
   padding-right: 0.25rem;
 }
 
