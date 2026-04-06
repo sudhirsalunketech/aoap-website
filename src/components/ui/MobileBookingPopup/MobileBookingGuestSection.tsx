@@ -7,7 +7,7 @@ import {
 } from "@/constants/configKeys";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
 import { showToast } from "@/lib/toast";
-import Image from "next/image";
+import { Minus, Plus } from "lucide-react";
 import React from "react";
 import styles from "./MobileBookingGuestSection.module.scss";
 
@@ -26,6 +26,7 @@ type GuestCounterProps = {
   onDecrement: () => void;
   onIncrement: () => void;
   disableDecrement?: boolean;
+  disableIncrement?: boolean;
 };
 
 function getGuestSummaryText(
@@ -47,6 +48,7 @@ const GuestCounter = React.memo(function GuestCounter({
   onDecrement,
   onIncrement,
   disableDecrement = false,
+  disableIncrement = false,
 }: GuestCounterProps) {
   return (
     <div className={`flex items-center justify-between ${styles.guestRow}`}>
@@ -59,28 +61,17 @@ const GuestCounter = React.memo(function GuestCounter({
           className={styles.counterButton}
           aria-label={`Decrease ${label}`}
         >
-          <Image
-            src="/icons/minus.svg"
-            alt=""
-            width={12}
-            height={2}
-            unoptimized
-          />
+          <Minus size={14} aria-hidden />
         </button>
         <span className="guest-selector-count">{count}</span>
         <button
           type="button"
           onClick={onIncrement}
+          disabled={disableIncrement}
           className={styles.counterButton}
           aria-label={`Increase ${label}`}
         >
-          <Image
-            src="/icons/plus.svg"
-            alt=""
-            width={14}
-            height={14}
-            unoptimized
-          />
+          <Plus size={14} aria-hidden />
         </button>
       </div>
     </div>
@@ -161,6 +152,7 @@ export default function MobileBookingGuestSection({
             handleIncrement(adults, onAdultsChange);
           }}
           disableDecrement={adults <= MIN_ADULTS}
+          disableIncrement={adults >= maxAdultsAllowed}
         />
         <GuestCounter
           label="Children"
@@ -179,6 +171,7 @@ export default function MobileBookingGuestSection({
             handleIncrement(childrenCount, onChildrenChange);
           }}
           disableDecrement={childrenCount === 0}
+          disableIncrement={childrenCount >= maxChildrenAllowed}
         />
         <GuestCounter
           label="Pets"
@@ -197,6 +190,7 @@ export default function MobileBookingGuestSection({
             handleIncrement(pets, onPetsChange);
           }}
           disableDecrement={pets === 0}
+          disableIncrement={pets >= maxPets}
         />
       </div>
     </section>
