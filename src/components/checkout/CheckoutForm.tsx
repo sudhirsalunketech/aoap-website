@@ -18,7 +18,6 @@ import {
   personalDetails,
   type FormField,
 } from "../../../data/checkoutFormConfig";
-import line from "../../../public/images/svg/line.svg";
 
 // 1. Import RHF and Zod dependencies
 import { Link } from "@/i18n/navigation";
@@ -38,7 +37,7 @@ import {
   parseDobFormValue,
 } from "@/lib/constants/dobFormat";
 import { showToast } from "@/lib/toast";
-import { getBaseUrl, setToLocalStorage } from "@/lib/utils";
+import { cn, getBaseUrl, setToLocalStorage } from "@/lib/utils";
 import {
   fetchProfileThunk,
   selectIsAuthed,
@@ -275,19 +274,24 @@ const PhoneField: React.FC<{
   }, []);
 
   useEffect(() => {
-    if (!selectedCode) return;
-    const matched = countryOptions.find(
-      (country) => country.code === selectedCode
-    );
-    if (matched) setSelectedCountry(matched);
-  }, [selectedCode, countryOptions]);
-
-  useEffect(() => {
+    if (selectedCode) {
+      const matched = countryOptions.find(
+        (country) => country.code === selectedCode
+      );
+      if (
+        matched &&
+        (matched.code !== selectedCountry.code ||
+          matched.short !== selectedCountry.short)
+      ) {
+        setSelectedCountry(matched);
+        return;
+      }
+    }
     if (!measureRef.current) return;
     const text = `${selectedCountry.code} (${selectedCountry.short})`;
     measureRef.current.textContent = text;
     setSelectWidth(Math.max(60, measureRef.current.offsetWidth + 28));
-  }, [selectedCountry]);
+  }, [selectedCode, countryOptions, selectedCountry]);
 
   const phoneRowHasError = Boolean(errors?.countryCode || errors?.phone);
 
@@ -435,7 +439,10 @@ const DobField: React.FC<{
       label={"Date of Birth"}
       labelClassName={styles.formLabel}
       isFieldRequired={true}
-      fieldWrapperClassName={styles.checkoutDobFieldWrapper}
+      fieldWrapperClassName={cn(
+        styles.formGroup,
+        styles.checkoutDobFieldWrapper
+      )}
       triggerButtonClassName={`${styles.phoneWrapper} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
       triggerButtonStyle={{
         width: "100%",
@@ -730,13 +737,13 @@ const CheckoutForm: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const [authMounted, setAuthMounted] = useState<boolean>(false);
-  useEffect(() => setAuthMounted(true), []);
   const isAuthed = authMounted && rawIsAuthed;
 
   useEffect(() => {
-    if (!authMounted || !rawIsAuthed) return;
+    setAuthMounted(true);
+    if (!rawIsAuthed) return;
     void dispatch(fetchProfileThunk());
-  }, [authMounted, rawIsAuthed, dispatch]);
+  }, [rawIsAuthed, dispatch]);
 
   const searchParams = useSearchParams();
   const paymentStatus = searchParams.get("payment");
@@ -1703,7 +1710,7 @@ const CheckoutForm: React.FC = () => {
                               >
                                 <Image
                                   src="/icons/orange-circle-arrow.svg"
-                                  alt=""
+                                  alt="Processing Icon"
                                   width={28}
                                   height={28}
                                   className="w-7 h-7"
@@ -1751,7 +1758,7 @@ const CheckoutForm: React.FC = () => {
                               >
                                 <Image
                                   src="/icons/orange-circle-arrow.svg"
-                                  alt=""
+                                  alt="processing icon"
                                   width={28}
                                   height={28}
                                   className="w-7 h-7"
