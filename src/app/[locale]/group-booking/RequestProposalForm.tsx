@@ -1,5 +1,5 @@
 "use client";
-import CTAButton from "@/components/common/CTAButton";
+import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
 import {
   GroupBookingPayload,
   submitGroupBookingEnquiry,
@@ -18,12 +18,13 @@ import {
   Path,
   useForm,
 } from "react-hook-form";
-import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
 import calendarStyles from "../../../components/ui/styles/BookingCalendar.module.scss";
 import styles from "./groupbooking.module.scss";
 import EmailSvg from "/public/icons/email-2.svg";
 
 // Import validation logic and types
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import DropDown from "@/components/common/form-fields/DropDown";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
 import { useMobile } from "@/hooks/useMobile";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
@@ -31,6 +32,7 @@ import { COUNTRIES } from "@/lib/constants/countryCode";
 import { showToast } from "@/lib/toast";
 import { openUrlWithFallback } from "@/lib/utils";
 import Link from "next/link";
+import { activityData, eventTypeData } from "./data";
 import {
   COMPANY_REGEX,
   JOB_TITLE_REGEX,
@@ -97,7 +99,7 @@ export default function RequestProposalSection() {
     defaultValues: {
       privacyConsent: false,
       eventType: "",
-      activities: "",
+      activities: [],
       startDate: "",
       endDate: "",
       adults: 0,
@@ -204,7 +206,7 @@ export default function RequestProposalSection() {
         adultGuests: Number(data.adults),
         childrenGuests: Number(data.children),
         eventType: data.eventType,
-        interestedActivities: [data.activities],
+        interestedActivities: data.activities,
         eventDescription: data.description,
         firstName: data.firstName,
         lastName: data.lastName,
@@ -231,7 +233,7 @@ export default function RequestProposalSection() {
         description: "",
         privacyConsent: false,
         eventType: "",
-        activities: "",
+        activities: [],
         startDate: "",
         endDate: "",
         adults: 0,
@@ -507,93 +509,59 @@ export default function RequestProposalSection() {
                   Event Info
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex flex-col gap-1">
-                    <label className={styles.label}>
-                      Event Type <span className={styles.red}>*</span>
-                    </label>
-                    <Controller
-                      name="eventType"
-                      control={control}
-                      rules={schemaRule("eventType")}
-                      render={({ field }) => (
-                        <select
-                          {...field}
-                          className={`w-full rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black} ${styles["border-custom"]}`}
-                        >
-                          <option value="">Event Type</option>
-                          <option value="corporate-retreats">
-                            Corporate Retreats & Celebrations
-                          </option>
-                          <option value="team-building">
-                            Team-Building Experiences
-                          </option>
-                          <option value="leadership-summits">
-                            Leadership Summits
-                          </option>
-                          <option value="client-appreciation">
-                            Client Appreciation / VIP Days
-                          </option>
-                          <option value="incentive-trips">
-                            Incentive Trips
-                          </option>
-                        </select>
-                      )}
-                    />
-                    {errors.eventType && (
-                      <span className={`text-xs mt-1 italic ${styles.red}`}>
-                        {errors.eventType.message}
-                      </span>
+                  <Controller
+                    name="eventType"
+                    control={control}
+                    rules={schemaRule("eventType")}
+                    render={({ field, fieldState: { error } }) => (
+                      <DropDown
+                        label="Event Type"
+                        required
+                        id={field.name}
+                        items={eventTypeData}
+                        value={field.value}
+                        onChange={(v) => field.onChange(v as string)}
+                        placeholder="Event Type"
+                        error={error?.message}
+                        inputWrapperClassName="h-12"
+                        inputClassName={styles.dropdownChipField}
+                        formGroupClassName="flex flex-col gap-1"
+                        labelClassName={`text-[10px] font-bold ml-1 ${styles.label}`}
+                      />
                     )}
-                  </div>
+                  />
 
-                  <div className="flex flex-col gap-1">
-                    <label className={styles.label}>
-                      Interested Activities{" "}
-                      <span className={`${styles.red}`}>*</span>
-                    </label>
-                    <Controller
-                      name="activities"
-                      control={control}
-                      rules={schemaRule("activities")}
-                      render={({ field }) => (
-                        <select
-                          {...field}
-                          className={`w-full ${styles["border-custom"]} rounded-md p-3 text-sm outline-none focus:border-orange-300 ${styles.black}`}
-                        >
-                          <option value="">Interested Activities</option>
-                          <option value="racing-clinic">Racing Clinic</option>
-                          <option value="guided-trail-rides">
-                            Guided Trail Rides
-                          </option>
-                          <option value="guided-night-rides">
-                            Guided Night Rides
-                          </option>
-                          <option value="excursion-to-disney">
-                            Excursion to Disney, Oklahoma
-                          </option>
-                          <option value="archery-course">Archery Course</option>
-                          <option value="disc-golf">Disc Golf</option>
-                          <option value="pond-fishing">Pond Fishing</option>
-                          <option value="resort-pool">Resort Pool</option>
-                          <option value="go-karts">Go Karts</option>
-                          <option value="bonfire-and-smores">
-                            Bonfire and S&apos;more&apos;s
-                          </option>
-                          <option value="animal-encounter">
-                            Animal Encounter
-                          </option>
-                          <option value="outdoor-movie-nights">
-                            Outdoor Movie Nights
-                          </option>
-                        </select>
-                      )}
-                    />
-                    {errors.activities && (
-                      <span className={`text-xs mt-1 italic ${styles.red}`}>
-                        {errors.activities.message}
-                      </span>
+                  <Controller
+                    name="activities"
+                    control={control}
+                    rules={schemaRule("activities")}
+                    render={({ field, fieldState: { error } }) => (
+                      <DropDown
+                        label="Interested Activities"
+                        required
+                        multiple
+                        id={field.name}
+                        items={activityData}
+                        value={field.value}
+                        onChange={(v) => field.onChange(v as string[])}
+                        placeholder="Interested Activities"
+                        error={error?.message}
+                        inputWrapperClassName="h-12"
+                        inputClassName={styles.dropdownChipField}
+                        multiSelectCheckboxClassName={
+                          styles.dropdownMultiCheckbox
+                        }
+                        multiSelectCheckboxCheckedClassName={
+                          styles.dropdownMultiCheckboxChecked
+                        }
+                        multiSelectCheckboxCheckClassName={
+                          styles.dropdownMultiCheckboxCheck
+                        }
+                        formGroupClassName="flex flex-col gap-1"
+                        labelClassName={`text-[10px] font-bold ml-1 ${styles.label}`}
+                      />
                     )}
-                  </div>
+                  />
                 </div>
 
                 <div className="flex flex-col gap-1">
@@ -899,14 +867,12 @@ export default function RequestProposalSection() {
               </div>
 
               <div className="flex flex-col items-center gap-2">
-                <CTAButton
+                <CTAButtonV2
                   type="submit"
-                  text={isSubmitting ? "Submitting..." : "\u2003 Submit"}
-                  isMobile={isMobile}
-                  bgColor="var(--brand-orange)"
-                  textColor="var(--white)"
+                  text={isSubmitting ? "Submitting..." : "Submit"}
+                  textClassName="text-center"
+                  className="var(--brand-orange) text-[var(--white)] w-48 h-11 !text-lg"
                   showAnimation
-                  className={`${isSubmitting ? "w-42" : "w-40"} h-11 !text-lg`}
                 />
                 {apiError && (
                   <p className={`text-xs mt-1 italic ${styles.red}`}>
