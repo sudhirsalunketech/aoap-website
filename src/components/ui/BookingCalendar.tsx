@@ -104,6 +104,8 @@ export type { DateRange };
 
 interface BookingCalendarProps {
   isMobile?: boolean;
+  /** Navbar mobile pill: single-line dates, no icon / nights row */
+  navMobileBarLayout?: boolean;
   onDateRangeChange?: (dateRange: DateRange | undefined) => void;
   onOpenChange?: (open: boolean) => void;
   /** Returns the booking bar rect so the popover can match its width and left edge. */
@@ -118,6 +120,7 @@ interface BookingCalendarProps {
 
 const BookingCalendar = ({
   isMobile = false,
+  navMobileBarLayout = false,
   onDateRangeChange,
   onOpenChange,
   getBarRect,
@@ -288,50 +291,57 @@ const BookingCalendar = ({
 
   const formatDateRange = () => {
     const fmt = "EEE, MMM d";
+    const sep = navMobileBarLayout && isMobile ? " - " : " – ";
     if (dateRange?.from && dateRange?.to) {
-      return `${format(dateRange.from, fmt)} – ${format(dateRange.to, fmt)}`;
+      return `${format(dateRange.from, fmt)}${sep}${format(dateRange.to, fmt)}`;
     }
     if (dateRange?.from) {
       return format(dateRange.from, fmt);
     }
-    return `${format(today, fmt)} – ${format(tomorrow, fmt)}`;
+    return `${format(today, fmt)}${sep}${format(tomorrow, fmt)}`;
   };
 
   const nights = calculateNights();
 
   return (
     <div
-      className={`${styles.container} ${isMobile ? styles.mobileContainer : ""}`}
+      className={`${styles.container} ${isMobile ? styles.mobileContainer : ""} ${
+        navMobileBarLayout ? styles.navMobileBarLayout : ""
+      }`}
       ref={calendarRef}
     >
       {/* Compact Date Display - Clickable */}
       <div
         onClick={handleTriggerClick}
-        className="flex flex-col gap-1 cursor-pointer"
+        className={
+          navMobileBarLayout && isMobile
+            ? "flex w-full min-w-0 cursor-pointer items-center justify-center"
+            : "flex cursor-pointer flex-col gap-1"
+        }
       >
-        <div
-          className={`flex items-start ${isMobile ? "gap-1.5" : "gap-3"} flex-shrink-0`}
-        >
-          <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
-            calendar_month
+        {navMobileBarLayout && isMobile ? (
+          <span className="font-poppins block w-full min-w-0 truncate text-center text-sm font-semibold leading-tight text-black">
+            {formatDateRange()}
           </span>
-          {/* <Image
-            src="/icons/calendar-month.svg"
-            width="12"
-            height="12"
-            alt="calendar"
-          /> */}
-          <div className={`flex flex-col gap-1`}>
-            <span className={`${styles.nightsPlaceholderText}`}>
-              {nights} {nights === 1 ? "night" : "nights"}
+        ) : (
+          <div
+            className={`flex flex-shrink-0 items-start ${isMobile ? "gap-1.5" : "gap-3"}`}
+          >
+            <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
+              calendar_month
             </span>
-            <span
-              className={`font-medium ${isMobile ? "whitespace-nowrap overflow-hidden text-ellipsis block text-[12px]" : "text-[13px]"}`}
-            >
-              {formatDateRange()}
-            </span>
+            <div className={`flex flex-col gap-1`}>
+              <span className={`${styles.nightsPlaceholderText}`}>
+                {nights} {nights === 1 ? "night" : "nights"}
+              </span>
+              <span
+                className={`font-medium ${isMobile ? "block overflow-hidden text-ellipsis whitespace-nowrap text-[12px]" : "text-[13px]"}`}
+              >
+                {formatDateRange()}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Expanded Calendar Popup (desktop only when onOpenMobilePopup is used on mobile) */}
