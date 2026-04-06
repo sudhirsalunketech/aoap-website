@@ -212,8 +212,6 @@ export default function BookingWidgetV2({
   const [isGuestsOpen, setIsGuestsOpen] = useState(false);
   const [isCalendarHovered, setIsCalendarHovered] = useState(false);
   const [isGuestsHovered, setIsGuestsHovered] = useState(false);
-  const hideDivider =
-    isCalendarOpen || isGuestsOpen || isCalendarHovered || isGuestsHovered;
 
   const getBarRect = useCallback(() => {
     return widgetRef.current?.parentElement?.getBoundingClientRect() ?? null;
@@ -246,9 +244,7 @@ export default function BookingWidgetV2({
         />
       </div>
 
-      <div
-        className={`h-12 w-px mx-4 ml-26 ${styles.divider} ${hideDivider ? styles.dividerHidden : ""}`}
-      />
+      <div className={`h-12 w-px ml-8 mr-2 ${styles.divider}`} />
 
       <div
         className={`${styles.interactiveSegment} ${styles.guestSegment} ${compact ? styles.guestSegmentCompact : ""} ${isGuestsOpen ? styles.interactiveSegmentActive : ""}`}

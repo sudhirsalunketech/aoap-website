@@ -1,6 +1,12 @@
 "use client";
 
+import {
+  ADULTS_MAX_COUNT,
+  CHILDREN_MAX_COUNT,
+  PETS_MAX_COUNT,
+} from "@/constants/configKeys";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
+import { showToast } from "@/lib/toast";
 import Image from "next/image";
 import React from "react";
 import styles from "./MobileBookingGuestSection.module.scss";
@@ -20,7 +26,6 @@ type GuestCounterProps = {
   onDecrement: () => void;
   onIncrement: () => void;
   disableDecrement?: boolean;
-  disableIncrement?: boolean;
 };
 
 function getGuestSummaryText(
@@ -42,7 +47,6 @@ const GuestCounter = React.memo(function GuestCounter({
   onDecrement,
   onIncrement,
   disableDecrement = false,
-  disableIncrement = false,
 }: GuestCounterProps) {
   return (
     <div className={`flex items-center justify-between ${styles.guestRow}`}>
@@ -67,7 +71,6 @@ const GuestCounter = React.memo(function GuestCounter({
         <button
           type="button"
           onClick={onIncrement}
-          disabled={disableIncrement}
           className={styles.counterButton}
           aria-label={`Increase ${label}`}
         >
@@ -93,6 +96,9 @@ export default function MobileBookingGuestSection({
   onPetsChange,
 }: MobileBookingGuestSectionProps) {
   const { maxGuests, maxChildren, maxPets } = useBookingLimits();
+  const maxAdultsAllowed = Math.min(maxGuests, ADULTS_MAX_COUNT);
+  const maxChildrenAllowed = Math.min(maxChildren, CHILDREN_MAX_COUNT);
+  const maxPetsAllowed = Math.min(maxPets, PETS_MAX_COUNT);
   const MIN_ADULTS = 1;
 
   const handleDecrement = (
@@ -143,31 +149,54 @@ export default function MobileBookingGuestSection({
             if (adults > MIN_ADULTS) handleDecrement(adults, onAdultsChange);
           }}
           onIncrement={() => {
-            if (adults < maxGuests) handleIncrement(adults, onAdultsChange);
+            if (adults >= maxAdultsAllowed) {
+              showToast.warning(
+                "Guest limit",
+                `You can add up to ${maxAdultsAllowed} adult${
+                  maxAdultsAllowed === 1 ? "" : "s"
+                }.`
+              );
+              return;
+            }
+            handleIncrement(adults, onAdultsChange);
           }}
           disableDecrement={adults <= MIN_ADULTS}
-          disableIncrement={adults >= maxGuests}
         />
         <GuestCounter
           label="Children"
           count={childrenCount}
           onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
           onIncrement={() => {
-            if (childrenCount < maxChildren)
-              handleIncrement(childrenCount, onChildrenChange);
+            if (childrenCount >= maxChildrenAllowed) {
+              showToast.warning(
+                "Guest limit",
+                `You can add up to ${maxChildrenAllowed} ${
+                  maxChildrenAllowed === 1 ? "child" : "children"
+                }.`
+              );
+              return;
+            }
+            handleIncrement(childrenCount, onChildrenChange);
           }}
           disableDecrement={childrenCount === 0}
-          disableIncrement={childrenCount >= maxChildren}
         />
         <GuestCounter
           label="Pets"
           count={pets}
           onDecrement={() => handleDecrement(pets, onPetsChange)}
           onIncrement={() => {
-            if (pets < maxPets) handleIncrement(pets, onPetsChange);
+            if (pets >= maxPetsAllowed) {
+              showToast.warning(
+                "Pet limit",
+                `You can add up to ${maxPetsAllowed} pet${
+                  maxPetsAllowed === 1 ? "" : "s"
+                }.`
+              );
+              return;
+            }
+            handleIncrement(pets, onPetsChange);
           }}
           disableDecrement={pets === 0}
-          disableIncrement={pets >= maxPets}
         />
       </div>
     </section>

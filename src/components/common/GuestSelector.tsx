@@ -13,6 +13,59 @@ import {
 import { useBookingLimits } from "@/hooks/useBookingLimits";
 import { showToast } from "@/lib/toast";
 import Image from "next/image";
+import React from "react";
+
+type GuestCounterProps = {
+  label: string;
+  count: number;
+  onDecrement: () => void;
+  onIncrement: () => void;
+  disableDecrement?: boolean;
+};
+
+const GuestCounter = React.memo(function GuestCounter({
+  label,
+  count,
+  onDecrement,
+  onIncrement,
+  disableDecrement = false,
+}: GuestCounterProps) {
+  return (
+    <div className="flex items-center justify-between guest-selector-row">
+      <span className="guest-selector-label">{label}</span>
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={onDecrement}
+          disabled={disableDecrement || count === 0}
+          className="guest-selector-button"
+        >
+          <Image
+            src="/icons/minus.svg"
+            alt="Decrease"
+            width={12}
+            height={2}
+            unoptimized
+          />
+        </button>
+        <span className="guest-selector-count">{count}</span>
+        <button
+          type="button"
+          onClick={onIncrement}
+          className="guest-selector-button"
+        >
+          <Image
+            src="/icons/plus.svg"
+            alt="Increase"
+            width={14}
+            height={14}
+            unoptimized
+          />
+        </button>
+      </div>
+    </div>
+  );
+});
 
 type GuestSelectorProps = {
   adults: number;
@@ -59,54 +112,6 @@ export default function GuestSelector({
   ) => {
     onChange(current + 1);
   };
-
-  const GuestCounter = ({
-    label,
-    count,
-    onDecrement,
-    onIncrement,
-    disableDecrement = false,
-  }: {
-    label: string;
-    count: number;
-    onDecrement: () => void;
-    onIncrement: () => void;
-    disableDecrement?: boolean;
-  }) => (
-    <div className="flex items-center justify-between guest-selector-row">
-      <span className="guest-selector-label">{label}</span>
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={onDecrement}
-          disabled={disableDecrement || count === 0}
-          className="guest-selector-button"
-        >
-          <Image
-            src="/icons/minus.svg"
-            alt="Decrease"
-            width={12}
-            height={2}
-            unoptimized
-          />
-        </button>
-        <span className="guest-selector-count">{count}</span>
-        <button
-          type="button"
-          onClick={onIncrement}
-          className="guest-selector-button"
-        >
-          <Image
-            src="/icons/plus.svg"
-            alt="Increase"
-            width={14}
-            height={14}
-            unoptimized
-          />
-        </button>
-      </div>
-    </div>
-  );
 
   return (
     <Popover onOpenChange={onOpenChange}>

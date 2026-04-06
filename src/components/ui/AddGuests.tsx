@@ -62,11 +62,11 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
     return (
       <div
         ref={ref}
-        className={`flex flex-col gap-1 cursor-pointer min-w-0 ${styles.container}`}
+        className={`flex flex-col gap-1 cursor-pointer min-w-0 ${isMobile ? "" : "w-full"} ${styles.container}`}
         {...props}
       >
         <div
-          className={`flex items-start ${isMobile ? "gap-1.5" : "gap-3"} min-w-0`}
+          className={`flex w-full min-w-0 items-start ${isMobile ? "gap-1.5" : "gap-3"}`}
         >
           <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
             group
@@ -77,7 +77,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
             height="18"
             alt="calendar"
           /> */}
-          <div className="flex flex-col min-w-0">
+          <div className={`flex min-w-0 flex-col ${isMobile ? "" : "flex-1"}`}>
             <span
               className={`uppercase text-[12px] text-[var(--brand-black)] font-medium`}
             >
