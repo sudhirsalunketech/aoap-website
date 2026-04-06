@@ -1,5 +1,5 @@
-import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
 const axiosAPI = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090/api",
@@ -7,22 +7,9 @@ const axiosAPI = axios.create({
   withCredentials: true, // send httpOnly refreshToken cookie with requests
 });
 
-// Request interceptor → attach token if exists (do not override explicit Authorization)
+// Request interceptor → attach token if present
 axiosAPI.interceptors.request.use(
   (config) => {
-    const headers = config.headers;
-    const existingAuth =
-      (typeof headers.get === "function"
-        ? (headers.get("Authorization") ?? headers.get("authorization"))
-        : undefined) ??
-      (headers as { Authorization?: string; authorization?: string })
-        .Authorization ??
-      (headers as { authorization?: string }).authorization;
-
-    if (existingAuth) {
-      return config;
-    }
-
     const token =
       typeof window !== "undefined"
         ? localStorage.getItem(AUTH_TOKEN_KEY)
@@ -54,14 +41,8 @@ const processQueue = (error: unknown, token: string | null = null) => {
   pendingRequests = [];
 };
 
-/** URLs that should NOT trigger the refresh flow (to avoid infinite loops) */
-const SKIP_REFRESH_URLS = [
-  "/guest/refresh-token",
-  "/guest/logout",
-  // Phone OTP: 401 is usually invalid/wrong session token, not "refresh access token"
-  "/guest/resend/otp",
-  "/guest/login-mobile/verify",
-];
+/** URLs that must not trigger refresh (avoid loops / wrong retry semantics) */
+const SKIP_REFRESH_URLS = ["/guest/refresh-token", "/guest/logout"];
 
 const shouldSkipRefresh = (url?: string): boolean => {
   if (!url) return false;

@@ -247,7 +247,7 @@ export default function BookingWidgetV2({
       </div>
 
       <div
-        className={`h-12 w-px mx-4 ml-26 ${styles.divider} ${hideDivider ? styles.dividerHidden : ""}`}
+        className={`h-12 w-px mx-1 ml-20 ${styles.divider} ${hideDivider ? styles.dividerHidden : ""}`}
       />
 
       <div
