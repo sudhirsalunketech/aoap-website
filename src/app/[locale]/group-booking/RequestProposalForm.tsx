@@ -5,6 +5,7 @@ import {
   submitGroupBookingEnquiry,
 } from "@/lib/api/enquiry";
 import { format, startOfToday } from "date-fns";
+import { X } from "lucide-react";
 import Image from "next/image";
 import PhoneIcon from "public/icons/phone-icon.svg";
 import ClockIcon from "public/icons/schedule.svg";
@@ -408,9 +409,10 @@ export default function RequestProposalSection() {
                               setCalendarOpen(false);
                               setEditingRange(undefined);
                             }}
-                            className="absolute top-3 right-3 text-gray-400 hover:text-[var(--brand-orange)] text-xl transition z-10"
+                            className="absolute top-3 right-3 text-gray-400 transition hover:text-[var(--brand-orange)] z-10"
+                            aria-label="Close calendar"
                           >
-                            ✕
+                            <X className="size-5" strokeWidth={2} aria-hidden />
                           </button>
                           <h4 className="mb-3 text-center text-sm font-semibold text-text-dark">
                             Select Date Range
@@ -899,10 +901,12 @@ export default function RequestProposalSection() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4 backdrop-blur-sm">
           <div className="relative w-full max-w-md animate-fadeIn rounded-2xl bg-white p-8 text-center text-brand-black shadow-2xl">
             <button
+              type="button"
               onClick={() => setSuccess(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-[var(--brand-orange)] text-xl transition"
+              className="absolute top-4 right-4 text-gray-400 transition hover:text-[var(--brand-orange)]"
+              aria-label="Close"
             >
-              ✕
+              <X className="size-6" strokeWidth={2} aria-hidden />
             </button>
 
             <div className="flex justify-center mb-5">
