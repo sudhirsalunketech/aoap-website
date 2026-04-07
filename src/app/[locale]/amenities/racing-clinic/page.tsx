@@ -17,12 +17,14 @@ const racingClinicData: ExperienceDetailData = {
   subtitle: "Feel the Rush, Own the Track",
 
   description: [
-    "Push your limits on our racetracks, crafted for all skill levels. Whether you’re a casual rider or a speed enthusiast, there’s a track ready to deliver excitement and fun for everyone.",
+    "Push your limits on our racetracks, crafted for all skill levels. Whether you're a casual rider or a speed enthusiast, there's a track ready to deliver excitement and fun for everyone. Please note that Racing Clinic excursions are limited to one per day, per booking.",
 
     "Get ready to master the thrill of professional side-by-side racing at our exclusive Racing Clinic.",
     "Your experience begins with a short certification course, covering vehicle fundamentals, high-speed handling, and safety essentials.",
     "Next, challenge yourself on our Figure 8 and Dragon’s Den tracks, where you’ll perfect throttle control and precision driving.",
     "Finish strong with a competitive short-course race and put your new skills to the test.",
+    "Please note that Racing Clinic excursions are limited to one per day, per booking.",
+    "Guests with drivers between the ages of 16 and 20 are required to pay a $500 Non-Refundable High-Risk Security Deposit at check-in prior to participation.",
   ],
 
   mediaItems: [
