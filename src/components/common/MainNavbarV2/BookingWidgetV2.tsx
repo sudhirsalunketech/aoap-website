@@ -140,7 +140,9 @@ export default function BookingWidgetV2({
 
   // Handle check availability button click
   const handleCheckAvailability = () => {
+    if (isCheckingAvailability) return;
     if (adults + children + pets === 0) return;
+    setIsCheckingAvailability(true);
     console.log("enableBookingEngine", enableBookingEngine);
     if (enableBookingEngine) {
       // Internal navigation to listings page
@@ -148,6 +150,8 @@ export default function BookingWidgetV2({
         startTransition(() => {
           router.push(prefetchUrl);
         });
+      } else {
+        setIsCheckingAvailability(false);
       }
     } else {
       // External redirect to Campspot
@@ -157,6 +161,7 @@ export default function BookingWidgetV2({
       const endDate = dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "";
       const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/search/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
       window.open(campspotUrl, "_blank", "noopener,noreferrer");
+      setIsCheckingAvailability(false);
     }
   };
 
@@ -212,6 +217,7 @@ export default function BookingWidgetV2({
   const [isGuestsOpen, setIsGuestsOpen] = useState(false);
   const [isCalendarHovered, setIsCalendarHovered] = useState(false);
   const [isGuestsHovered, setIsGuestsHovered] = useState(false);
+  const [isCheckingAvailability, setIsCheckingAvailability] = useState(false);
   const hideDivider =
     isCalendarOpen || isGuestsOpen || isCalendarHovered || isGuestsHovered;
 
@@ -247,7 +253,7 @@ export default function BookingWidgetV2({
       </div>
 
       <div
-        className={`h-12 w-px mx-1 ml-20 ${styles.divider} ${hideDivider ? styles.dividerHidden : ""}`}
+        className={`h-12 w-px mx-4 ml-26 ${styles.divider} ${hideDivider ? styles.dividerHidden : ""}`}
       />
 
       <div
@@ -275,9 +281,11 @@ export default function BookingWidgetV2({
 
       {/* Same CTA button for both compact and full modes - ml-auto keeps it right-aligned */}
       <CTAButtonV2
-        text="Check Availability"
+        text={isCheckingAvailability ? "Checking..." : "Check Availability"}
         variant="dark"
-        disabled={safeAdults + safeChildren + safePets === 0}
+        disabled={
+          safeAdults + safeChildren + safePets === 0 || isCheckingAvailability
+        }
         iconSrc="/images/svg/arrow-forward-white.svg"
         onClick={handleCheckAvailability}
         className={
