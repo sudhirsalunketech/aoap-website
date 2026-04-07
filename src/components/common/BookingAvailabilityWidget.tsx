@@ -18,11 +18,17 @@ type Props = {
   isMobile: boolean;
   /** When true, shows a compact circular search button instead of the full CTA button */
   compact?: boolean;
+  /**
+   * Navbar mobile (listings + filter): compact pill date | guests, full date string, no icons.
+   * Omit on mobile when the filter control is hidden — use default booking bar UI.
+   */
+  navMobileBarLayout?: boolean;
 };
 
 export default function BookingAvailabilityWidget({
   isMobile,
   compact = false,
+  navMobileBarLayout = false,
 }: Props) {
   const router = useRouter();
   const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
@@ -48,6 +54,8 @@ export default function BookingAvailabilityWidget({
   }, [dateRange, adults, children, pets]);
 
   // Handle check availability button click
+  const pillNavLayout = Boolean(isMobile && navMobileBarLayout);
+
   const handleCheckAvailability = () => {
     if (adults + children + pets === 0) return;
 
@@ -105,6 +113,7 @@ export default function BookingAvailabilityWidget({
 
       <BookingCalendar
         isMobile={isMobile}
+        navMobileBarLayout={pillNavLayout}
         onDateRangeChange={setDateRange}
         onOpenMobilePopup={
           isMobile ? () => setIsMobilePopupOpen(true) : undefined
@@ -112,14 +121,22 @@ export default function BookingAvailabilityWidget({
         externalDateRange={dateRange}
       />
 
-      <div className={`h-14 w-px mx-2 ${styles.dividerColor}`} />
+      <div
+        className={`shrink-0 w-px self-stretch ${styles.dividerColor} ${
+          pillNavLayout ? "mx-3 min-h-[1.25rem]" : "h-14 mx-2"
+        }`}
+      />
 
       {isMobile ? (
         // Mobile: open the combined MobileBookingPopup (calendar + guests)
         <button
           type="button"
           onClick={() => setIsMobilePopupOpen(true)}
-          className="text-left flex-[2] min-w-0"
+          className={
+            pillNavLayout
+              ? `flex items-center justify-center text-center ${styles.navMobilePillGuestSegment}`
+              : "text-left flex-[2] min-w-0"
+          }
           aria-label="Select guests"
         >
           <AddGuests
@@ -127,6 +144,7 @@ export default function BookingAvailabilityWidget({
             childrenCount={children}
             pets={pets}
             isMobile
+            navMobileBarLayout={pillNavLayout}
           />
         </button>
       ) : (

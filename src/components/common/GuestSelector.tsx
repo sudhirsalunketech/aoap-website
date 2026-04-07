@@ -5,8 +5,58 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  ADULTS_MAX_COUNT,
+  CHILDREN_MAX_COUNT,
+  PETS_MAX_COUNT,
+} from "@/constants/configKeys";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
-import Image from "next/image";
+import { showToast } from "@/lib/toast";
+import { Minus, Plus } from "lucide-react";
+import React from "react";
+
+type GuestCounterProps = {
+  label: string;
+  count: number;
+  onDecrement: () => void;
+  onIncrement: () => void;
+  disableDecrement?: boolean;
+  disableIncrement?: boolean;
+};
+
+const GuestCounter = React.memo(function GuestCounter({
+  label,
+  count,
+  onDecrement,
+  onIncrement,
+  disableDecrement = false,
+  disableIncrement = false,
+}: GuestCounterProps) {
+  return (
+    <div className="flex items-center justify-between guest-selector-row">
+      <span className="guest-selector-label">{label}</span>
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={onDecrement}
+          disabled={disableDecrement || count === 0}
+          className="guest-selector-button"
+        >
+          <Minus size={14} strokeWidth={2.5} aria-hidden />
+        </button>
+        <span className="guest-selector-count">{count}</span>
+        <button
+          type="button"
+          onClick={onIncrement}
+          disabled={disableIncrement}
+          className="guest-selector-button"
+        >
+          <Plus size={14} strokeWidth={2.5} aria-hidden />
+        </button>
+      </div>
+    </div>
+  );
+});
 
 type GuestSelectorProps = {
   adults: number;
@@ -34,6 +84,10 @@ export default function GuestSelector({
   const { maxGuests, maxChildren, maxPets } = useBookingLimits();
   const MIN_ADULTS = 1;
 
+  const maxAdultsAllowed = Math.min(maxGuests, ADULTS_MAX_COUNT);
+  const maxChildrenAllowed = Math.min(maxChildren, CHILDREN_MAX_COUNT);
+  const maxPetsAllowed = Math.min(maxPets, PETS_MAX_COUNT);
+
   const handleDecrement = (
     current: number,
     onChange: (count: number) => void
@@ -49,54 +103,6 @@ export default function GuestSelector({
   ) => {
     onChange(current + 1);
   };
-
-  const GuestCounter = ({
-    label,
-    count,
-    onDecrement,
-    onIncrement,
-    disableDecrement = false,
-  }: {
-    label: string;
-    count: number;
-    onDecrement: () => void;
-    onIncrement: () => void;
-    disableDecrement?: boolean;
-  }) => (
-    <div className="flex items-center justify-between guest-selector-row">
-      <span className="guest-selector-label">{label}</span>
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={onDecrement}
-          disabled={disableDecrement || count === 0}
-          className="guest-selector-button"
-        >
-          <Image
-            src="/icons/minus.svg"
-            alt="Decrease"
-            width={12}
-            height={2}
-            unoptimized
-          />
-        </button>
-        <span className="guest-selector-count">{count}</span>
-        <button
-          type="button"
-          onClick={onIncrement}
-          className="guest-selector-button"
-        >
-          <Image
-            src="/icons/plus.svg"
-            alt="Increase"
-            width={14}
-            height={14}
-            unoptimized
-          />
-        </button>
-      </div>
-    </div>
-  );
 
   return (
     <Popover onOpenChange={onOpenChange}>
@@ -116,26 +122,55 @@ export default function GuestSelector({
               if (adults > MIN_ADULTS) handleDecrement(adults, onAdultsChange);
             }}
             onIncrement={() => {
-              if (adults < maxGuests) handleIncrement(adults, onAdultsChange);
+              if (adults >= maxAdultsAllowed) {
+                showToast.warning(
+                  "Guest limit",
+                  `You can add up to ${maxAdultsAllowed} adult${
+                    maxAdultsAllowed === 1 ? "" : "s"
+                  }.`
+                );
+                return;
+              }
+              handleIncrement(adults, onAdultsChange);
             }}
             disableDecrement={adults <= MIN_ADULTS}
+            disableIncrement={adults >= maxAdultsAllowed}
           />
           <GuestCounter
             label="Children"
             count={childrenCount}
             onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
             onIncrement={() => {
-              if (childrenCount < maxChildren)
-                handleIncrement(childrenCount, onChildrenChange);
+              if (childrenCount >= maxChildrenAllowed) {
+                showToast.warning(
+                  "Guest limit",
+                  `You can add up to ${maxChildrenAllowed} ${
+                    maxChildrenAllowed === 1 ? "child" : "children"
+                  }.`
+                );
+                return;
+              }
+              handleIncrement(childrenCount, onChildrenChange);
             }}
+            disableIncrement={childrenCount >= maxChildrenAllowed}
           />
           <GuestCounter
             label="Pets"
             count={pets}
             onDecrement={() => handleDecrement(pets, onPetsChange)}
             onIncrement={() => {
-              if (pets < maxPets) handleIncrement(pets, onPetsChange);
+              if (pets >= maxPetsAllowed) {
+                showToast.warning(
+                  "Pet limit",
+                  `You can add up to ${maxPetsAllowed} pet${
+                    maxPetsAllowed === 1 ? "" : "s"
+                  }.`
+                );
+                return;
+              }
+              handleIncrement(pets, onPetsChange);
             }}
+            disableIncrement={pets >= maxPetsAllowed}
           />
         </div>
       </PopoverContent>

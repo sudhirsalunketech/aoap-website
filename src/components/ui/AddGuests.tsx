@@ -6,6 +6,8 @@ import * as React from "react";
 
 interface AddGuestsProps extends React.HTMLAttributes<HTMLDivElement> {
   isMobile?: boolean;
+  /** Navbar mobile pill: guest count line only */
+  navMobileBarLayout?: boolean;
   /** @deprecated Use adults, childrenCount, pets instead */
   guestCount?: number;
   adults?: number;
@@ -17,6 +19,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
   function AddGuests(
     {
       isMobile = false,
+      navMobileBarLayout = false,
       guestCount = 0,
       adults = 0,
       childrenCount = 0,
@@ -59,14 +62,30 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
     const displayText = getDisplayText();
     const hasGuests = adults + childrenCount + pets > 0;
 
+    if (navMobileBarLayout && isMobile) {
+      return (
+        <div
+          ref={ref}
+          className={`flex h-full w-full min-w-0 cursor-pointer items-center justify-center ${styles.container}`}
+          {...props}
+        >
+          <span
+            className={`font-poppins block w-full min-w-0 truncate text-center text-sm font-semibold leading-tight text-black ${hasGuests ? "" : styles.addGuestsPlaceholder}`}
+          >
+            {displayText}
+          </span>
+        </div>
+      );
+    }
+
     return (
       <div
         ref={ref}
-        className={`flex flex-col gap-1 cursor-pointer min-w-0 ${styles.container}`}
+        className={`flex flex-col gap-1 cursor-pointer min-w-0 ${isMobile ? "" : "w-full"} ${styles.container}`}
         {...props}
       >
         <div
-          className={`flex items-start ${isMobile ? "gap-1.5" : "gap-3"} min-w-0`}
+          className={`flex w-full min-w-0 items-start ${isMobile ? "gap-1.5" : "gap-3"}`}
         >
           <span className={`material-symbols-outlined ${styles.bookingIcon}`}>
             group
@@ -77,7 +96,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
             height="18"
             alt="calendar"
           /> */}
-          <div className="flex flex-col min-w-0">
+          <div className={`flex min-w-0 flex-col ${isMobile ? "" : "flex-1"}`}>
             <span
               className={`uppercase text-[12px] text-[var(--brand-black)] font-medium`}
             >

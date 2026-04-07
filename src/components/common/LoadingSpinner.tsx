@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Logo from "@/components/ui/Logo";
+import styles from "./LoadingSpinner.module.scss";
 
 type LoadingSpinnerProps = {
   message?: string;
@@ -12,14 +14,19 @@ export default function LoadingSpinner({
   className = "",
 }: LoadingSpinnerProps) {
   return (
-    <div
-      className={`flex flex-col items-center justify-center py-12 ${className}`}
-    >
-      <div className="relative w-12 h-12 mb-4">
-        <div className="absolute top-0 left-0 w-full h-full border-4 border-gray-200 rounded-full"></div>
-        <div className="absolute top-0 left-0 w-full h-full border-4 border-[#F5A039] border-t-transparent rounded-full animate-spin"></div>
+    <div className={`flex items-center justify-center py-12 ${className}`}>
+      <div className={styles.loader}>
+        <div className={styles.orbitSystem}>
+          <div className={`${styles.ring} ${styles.ring1}`} />
+          <div className={`${styles.ring} ${styles.ring2}`} />
+
+          <div className={styles.logoCenter}>
+            <Logo variant="black" width={60} height={60} wrapInLink={false} />
+          </div>
+        </div>
+
+        <div className={styles.textLoading}>{message}</div>
       </div>
-      <p className="text-gray-600 font-medium">{message}</p>
     </div>
   );
 }

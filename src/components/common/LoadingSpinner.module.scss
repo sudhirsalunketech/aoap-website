@@ -1,0 +1,73 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.orbitSystem {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  animation-name: aoap-orbit-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.ring1 {
+  width: 110px;
+  height: 110px;
+  margin: -55px 0 0 -55px;
+  border-color: var(--brand-orange) rgba(245, 160, 57, 0.2)
+    rgba(245, 160, 57, 0.2) rgba(245, 160, 57, 0.04);
+  animation-duration: 3s;
+}
+
+.ring2 {
+  width: 80px;
+  height: 80px;
+  margin: -40px 0 0 -40px;
+  border-color: var(--accent-green) rgba(45, 73, 55, 0.2) rgba(45, 73, 55, 0.15)
+    rgba(45, 73, 55, 0.04);
+  animation-duration: 2s;
+  animation-direction: reverse;
+}
+
+@keyframes aoap-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.logoCenter img {
+  width: 46px;
+  height: auto;
+}
+
+.textLoading {
+  font-size: 14px;
+  color: #000;
+  letter-spacing: 1px;
+  animation: aoap-loading-text 1.2s ease-in-out infinite;
+}
+
+@keyframes aoap-loading-text {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}

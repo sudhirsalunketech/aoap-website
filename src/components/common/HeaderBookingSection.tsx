@@ -5,7 +5,7 @@ import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import FilterIcon from "../icons/FilterIcon";
+import { Settings2 } from "lucide-react";
 import LoginButton from "./LoginButton";
 
 type Props = {
@@ -122,7 +122,12 @@ export default function HeaderBookingSection({ isMobile = false }: Props) {
             </button>
 
             <div className="flex gap-4 p-3 border border-1 rounded-full cursor-not-allowed">
-              <FilterIcon />
+              <Settings2
+                aria-hidden
+                className="shrink-0 text-brand-black"
+                size={16}
+                strokeWidth={1.5}
+              />
               <span>Filters</span>
             </div>
           </div>
