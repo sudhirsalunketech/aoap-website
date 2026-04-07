@@ -326,6 +326,20 @@ export const bookingCancellationPoliciesRaw: PolicyFaqCategoryData = {
           type: "p",
           text: "To prevent attracting dangerous wildlife to guest areas, all sites and units must be kept free of trash. All refuse must be placed in our bear-proof or designated receptacles. Failure to maintain a clean site will result in an immediate forfeiture of the security deposit.",
         },
+        { type: "subheading", text: "E. Smoking & Substance Policy" },
+        {
+          type: "ul",
+          items: [
+            {
+              label: "No Smoking Policy:",
+              text: "Smoking of any kind is strictly prohibited on all resort grounds. This includes cigarettes, cigars, vaping devices, and e-cigarettes. Evidence of smoking inside a cabin will result in an immediate forfeiture of the security deposit.",
+            },
+            {
+              label: "Marijuana & Controlled Substances:",
+              text: "The use, possession, or distribution of marijuana and any controlled substances is strictly prohibited on all areas of the property, regardless of state or local laws. Violation of this policy will result in immediate removal from the park without refund.",
+            },
+          ],
+        },
       ],
     },
   ],
