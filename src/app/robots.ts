@@ -90,6 +90,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     "/admin/",
     "/redux-demo/",
     "/cdn-cgi/l/email-protection",
+    "/es/",
+    "/es",
   ];
 
   let disallowPaths = fallbackDisallowPaths;
