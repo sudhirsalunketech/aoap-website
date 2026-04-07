@@ -2,7 +2,7 @@
 
 import FiltersPopup from "@/components/common/FiltersPopup";
 import SignUpPopup from "@/components/common/SignUpPopup";
-import FilterIcon from "@/components/icons/FilterIcon";
+import { Settings2 } from "lucide-react";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { useMobile } from "@/hooks/useMobile";
@@ -606,11 +606,36 @@ export default function MainNavbarV2({
 
         {/* Mobile Booking Widget - wrapper adds space from top/left/right; inner bar is the white pill */}
         {!hideBookingWidget && (
-          <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-2">
-            <div
-              className={`flex items-center w-full ${styles.mobileBookingBar}`}
-            >
-              <BookingAvailabilityWidget isMobile={true} />
+          <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-4">
+            <div className="flex w-full items-center gap-2">
+              <div
+                className={`flex flex-1 min-w-0 ${styles.mobileBookingBar} ${
+                  showFiltersButton
+                    ? `min-h-[48px] items-stretch ${styles.mobileBookingBarWithFilter}`
+                    : "items-center"
+                }`}
+              >
+                <BookingAvailabilityWidget
+                  isMobile={true}
+                  navMobileBarLayout={Boolean(showFiltersButton)}
+                />
+              </div>
+              {showFiltersButton && (
+                <FiltersPopup>
+                  <button
+                    type="button"
+                    className={styles.mobileFilterCircleButton}
+                    aria-label="Filters"
+                  >
+                    <Settings2
+                      aria-hidden
+                      className="shrink-0 text-brand-black"
+                      size={20}
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </FiltersPopup>
+              )}
             </div>
           </div>
         )}
@@ -910,7 +935,12 @@ export default function MainNavbarV2({
                         type="button"
                         className="filter-button w-fit shrink-0"
                       >
-                        <FilterIcon />
+                        <Settings2
+                          aria-hidden
+                          className="shrink-0 text-brand-black"
+                          size={16}
+                          strokeWidth={1.5}
+                        />
                         <span className="filter-text">Filters</span>
                       </button>
                     </FiltersPopup>
