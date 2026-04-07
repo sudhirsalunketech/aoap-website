@@ -16,6 +16,8 @@ Disallow: /*checkout-page/
 Disallow: /admin/
 Disallow: /redux-demo/
 Disallow: /cdn-cgi/l/email-protection
+Disallow: /es/
+Disallow: /es
 
 User-Agent: MJ12bot
 User-Agent: DotBot
