@@ -35,9 +35,10 @@ import {
   resendOtp,
   signInGuest,
   signUpGuest,
+  verifyBatchOtp,
   verifyMobileLoginOtp,
-  verifyOtp,
   type MobileLoginResponse,
+  type VerifyBatchOtpPayload,
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import {
@@ -678,32 +679,15 @@ export default function SignUpPopup({
           dispatch(setTokenFromCallback(token));
         }
       } else {
-        const verificationPromises: Promise<unknown>[] = [];
         const authToken = getOtpRequestToken();
+        const batchPayload: VerifyBatchOtpPayload = {};
         if (needsMobileVerification) {
-          verificationPromises.push(
-            verifyOtp(
-              {
-                type: "MOBILE",
-                otp: mobileOtp.join(""),
-              },
-              authToken
-            )
-          );
+          batchPayload.mobileOtp = mobileOtp.join("");
         }
         if (needsEmailVerification) {
-          verificationPromises.push(
-            verifyOtp(
-              {
-                type: "EMAIL",
-                otp: emailOtp.join(""),
-              },
-              authToken
-            )
-          );
+          batchPayload.emailOtp = emailOtp.join("");
         }
-
-        await Promise.all(verificationPromises);
+        await verifyBatchOtp(batchPayload, authToken);
       }
 
       // Signup OTP: token often lives only in `signupOtpToken` until now — persist before profile fetch
