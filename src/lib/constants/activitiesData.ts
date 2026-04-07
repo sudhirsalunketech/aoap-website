@@ -33,7 +33,7 @@ export const activitiesSections: ActivitySection[] = [
         title: "Racing Clinic",
         subtitle: "Feel the Rush, Own the Track",
         description:
-          "Push your limits on our racetracks, crafted for all skill levels. Whether you're a casual rider or a speed enthusiast, there's a track ready to deliver excitement and fun for everyone.",
+          "Push your limits on our racetracks, crafted for all skill levels. Whether you're a casual rider or a speed enthusiast, there's a track ready to deliver excitement and fun for everyone. Please note that Racing Clinic excursions are limited to one per day, per booking.",
         details: {
           time: "~4 Hours",
           sessionTimes: "AM/NOON",
@@ -113,14 +113,14 @@ export const activitiesSections: ActivitySection[] = [
         description: "Practice your aim on our safe, supervised archery range.",
         hideSubtitleAndCTA: true,
       },
-      {
-        image: "/images/activities/disc-golf.webp",
-        title: "Disc Golf",
-        subtitle: "Outdoor Fun",
-        description:
-          "Enjoy a fun and relaxing round of disc golf set in a beautiful outdoor setting.",
-        hideSubtitleAndCTA: true,
-      },
+      // {
+      //   image: "/images/activities/disc-golf.webp",
+      //   title: "Disc Golf",
+      //   subtitle: "Outdoor Fun",
+      //   description:
+      //     "Enjoy a fun and relaxing round of disc golf set in a beautiful outdoor setting.",
+      //   hideSubtitleAndCTA: true,
+      // },
       // {
       //   image: "/images/activities/gardening.png",
       //   title: "Gardening 101",
