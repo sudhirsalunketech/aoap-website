@@ -229,10 +229,12 @@ export type MobileLoginPayload = {
 export type MobileLoginResponse = {
   redirectUrl?: string;
   token?: string;
+  accessToken?: string;
   message?: string;
   data?: {
     redirectUrl?: string;
     token?: string;
+    accessToken?: string;
   };
 };
 
@@ -339,6 +341,27 @@ export const verifyOtp = async (
     }
     throw error;
   }
+};
+
+export type VerifyBatchOtpPayload = {
+  emailOtp?: string;
+  mobileOtp?: string;
+};
+
+/**
+ * Verify email and/or mobile OTP in one request (`/guest/verify/otp/batch`).
+ * Provide at least one of `emailOtp` or `mobileOtp`.
+ * @param payload - OTP code(s) for the channel(s) being verified
+ * @param authToken - The registration/session token
+ */
+export const verifyBatchOtp = async (
+  payload: VerifyBatchOtpPayload,
+  authToken?: string
+) => {
+  const response = await axiosAPI.post("/guest/verify/otp/batch", payload, {
+    ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+  });
+  return response;
 };
 
 /**

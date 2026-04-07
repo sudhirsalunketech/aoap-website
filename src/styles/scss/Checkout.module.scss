@@ -332,6 +332,52 @@
   line-height: normal;
 }
 
+.accountEditLink {
+  font-family: $font-poppins;
+  color: $brand-black;
+  text-underline-offset: 0.15em;
+}
+
+/* Phone login — inline Edit (single class in TSX; no underline; hover brand orange) */
+.loginPhoneEditButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: $font-poppins;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  line-height: 1.2;
+  color: $brand-black;
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $brand-orange;
+  }
+}
+
+.loginPhoneEditIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  width: 14px;
+  height: 14px;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 14;
+}
+
 .paymentOptions {
   display: flex;
   justify-content: space-between;
@@ -563,6 +609,8 @@
 .formGrid {
   display: grid;
   gap: 20px;
+  /* Top-align cells so mixed controls (text inputs vs date picker) share one baseline row */
+  align-items: start;
 
   /* minmax(0, 1fr) + min-width on children avoids one column (e.g. phone + nowrap
      country code) forcing min-content width and squeezing middle columns on desktop. */
@@ -593,6 +641,8 @@
 }
 
 .formLabel {
+  display: block;
+  width: 100%;
   color: $black;
   font-family: $font-poppins;
   font-size: 14px;
@@ -751,16 +801,49 @@
 .customSelectError {
   border-color: #f00 !important;
 }
+/* Matches InputField read-only inline styling (surface-bg-soft) */
+.readOnlyFieldSurface {
+  background-color: var(--surface-bg-soft) !important;
+  cursor: default;
+}
+
 .phoneWrapper {
   display: flex;
   align-items: center;
   width: 100%;
   min-width: 0;
   height: 44px;
+  margin: 0;
+  font-family: inherit;
   background: #fff;
   border: 1px solid #d2d8e4;
   border-radius: 10px;
   padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.phoneWrapper.readOnlyFieldSurface {
+  background: var(--surface-bg-soft) !important;
+}
+
+.phoneCustomSelectTrigger.readOnlyFieldSurface {
+  background: transparent !important;
+  cursor: default;
+  opacity: 1;
+
+  &:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  &:hover {
+    background: transparent !important;
+  }
+}
+
+.phoneInput.readOnlyFieldSurface {
+  background: transparent !important;
+  cursor: default;
 }
 
 .countrySelect {
@@ -910,9 +993,12 @@
   margin-left: 8px;
 }
 
-// Checkout form spacing hook for shared FormDatePicker
+// Checkout DOB: match InputField column layout; neutralize FormDatePicker .fieldWrapper extras
 .checkoutDobFieldWrapper {
-  margin-bottom: 1.6em;
+  position: relative;
+  overflow: visible;
+  margin-bottom: 0;
+  padding-bottom: 0 !important;
 }
 
 .saveButton {
@@ -1719,23 +1805,155 @@
 }
 
 .phoneInfoText {
-  color: #000;
+  color: black;
   font-family: $font-poppins;
   font-size: 12px;
-  font-style: medium;
+  font-style: normal;
   font-weight: 500;
-  line-height: 1rem; /* 133.333% */
+  line-height: 1rem;
   margin: 0;
 }
 
 .privacyLink {
-  color: #000;
+  color: black;
   font-family: $font-poppins;
   font-size: 0.75rem;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1rem;
-  text-decoration-line: underline;
+  text-decoration: underline;
+}
+
+/* Checkout login — phone OTP (matches SignUpPopup OTP treatment) */
+.checkoutOtpSection {
+  background-color: $light-orange-100;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1.25rem 1.25rem 1rem;
+  gap: 1rem;
+  border-radius: 6px;
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+}
+
+.checkoutOtpLabel {
+  font-family: $font-poppins;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 21px;
+  color: black;
+  margin: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.checkoutOtpInputs {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.checkoutOtpDigitWrap {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 3.75rem;
+}
+
+.checkoutOtpDigit {
+  border-radius: 6px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  border: 1px solid $pale-gray;
+  font-family: $font-poppins;
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  text-align: center;
+  box-sizing: border-box;
+
+  &:focus {
+    border: 1px solid $brand-orange-200;
+    outline: none;
+  }
+}
+
+.checkoutOtpDigitFilled {
+  border-color: $brand-orange-200;
+}
+
+.checkoutOtpResendRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.checkoutOtpTimer {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  font-family: $font-poppins;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1;
+  color: $brand-black;
+  white-space: nowrap;
+}
+
+.checkoutOtpTimerValue {
+  line-height: 1;
+  display: inline-block;
+}
+
+.checkoutOtpClock {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 12px;
+  min-width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  color: inherit;
+  vertical-align: middle;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 12;
+}
+
+.checkoutOtpResendBtn {
+  font-family: $font-poppins;
+  font-size: 12px;
+  line-height: 18px;
+  color: $brand-orange-200;
+  font-weight: 600;
+  text-align: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.phoneLoginFieldsDisabled {
+  opacity: 0.85;
+  pointer-events: none;
 }
 
 .loginContinueButton {
@@ -1947,6 +2165,7 @@
 
   .formGrid {
     gap: 0.875rem;
+    align-items: start;
 
     &.cols3 {
       grid-template-columns: 1fr;

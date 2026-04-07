@@ -21,7 +21,7 @@ import {
 } from "@/lib/utils";
 import { selectIsAuthed } from "@/store/features/authSlice";
 import { clearCart } from "@/store/features/cartSlice";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
 import Lottie from "lottie-react";
 import { useSearchParams } from "next/navigation";
@@ -346,7 +346,7 @@ const BookingConfirmationContent = () => {
         hideBookingWidget
         isHomepage={false}
       />
-      <div className={styles.pagerWrapper}>
+      <div className={`${styles.pagerWrapper} max-md:!mt-30`}>
         <div className={styles.bodyContainer}>
           <div className={styles.bookingParentWrapper}>
             <div className={styles.bookingHeaderWrapper}>
