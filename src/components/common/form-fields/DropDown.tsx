@@ -113,13 +113,13 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
         .join(", ");
     }, [items, selectedValues]);
 
-    const [isOpen, setIsOpen] = useState(false);
-    const [isMobileViewport, setIsMobileViewport] = useState(false);
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [isMobileViewport, setIsMobileViewport] = useState<boolean>(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
     const inputWrapperRef = useRef<HTMLDivElement>(null);
-    const [dropdownWidth, setDropdownWidth] = useState(400);
+    const [dropdownWidth, setDropdownWidth] = useState<number>(400);
     const [desktopDropdownOffsetLeft, setDesktopDropdownOffsetLeft] =
-      useState(0);
+      useState<number>(0);
 
     const close = useCallback(() => setIsOpen(false), []);
 
