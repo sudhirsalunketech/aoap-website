@@ -6,8 +6,8 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
-import grundeBorderStyle from "@/styles/scss/foodSection.module.scss";
 import glowStyles from "@/styles/scss/cardGlow.module.scss";
+import grundeBorderStyle from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import {
@@ -16,7 +16,7 @@ import {
   FeatureCard,
   featureData,
   provenAtScaleData,
-} from "./data";
+} from "../../../lib/constants/requestProposafFormdata";
 import styles from "./groupbooking.module.scss";
 import RequestProposalSection from "./RequestProposalForm";
 

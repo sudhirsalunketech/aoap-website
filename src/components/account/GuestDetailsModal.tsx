@@ -1,6 +1,5 @@
 "use client";
 
-import { LIMITS } from "@/app/[locale]/group-booking/proposalSchema";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import {
@@ -25,6 +24,7 @@ import {
   guestFormSchema,
   type GuestFormFieldErrors,
 } from "@/schemas/guestDetailsForm";
+import { LIMITS } from "@/schemas/proposalSchema";
 import { CirclePlus, Home, Pencil, Users, X } from "lucide-react";
 import Image from "next/image";
 import {

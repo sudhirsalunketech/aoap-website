@@ -32,14 +32,17 @@ import { COUNTRIES } from "@/lib/constants/countryCode";
 import { showToast } from "@/lib/toast";
 import { openUrlWithFallback } from "@/lib/utils";
 import Link from "next/link";
-import { activityData, eventTypeData } from "./data";
+import {
+  activityData,
+  eventTypeData,
+} from "../../../lib/constants/requestProposafFormdata";
 import {
   COMPANY_REGEX,
   JOB_TITLE_REGEX,
   LIMITS,
   ProposalFormValues,
   validateProposalForm,
-} from "./proposalSchema";
+} from "../../../schemas/proposalSchema";
 
 interface FormInputProps<T extends FieldValues> {
   control: Control<T>;
@@ -72,8 +75,6 @@ export default function RequestProposalSection() {
   const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
   const [isCodeOpen, setIsCodeOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const measureRef = useRef<HTMLSpanElement>(null);
-  const [selectWidth, setSelectWidth] = useState<number>(72);
 
   const today = startOfToday();
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -106,14 +107,6 @@ export default function RequestProposalSection() {
       children: 0,
     },
   });
-
-  useEffect(() => {
-    if (measureRef.current) {
-      const text = `${selectedCountry.code} (${selectedCountry.short})`;
-      measureRef.current.textContent = text;
-      setSelectWidth(measureRef.current.offsetWidth + 28);
-    }
-  }, [selectedCountry]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -358,9 +351,7 @@ export default function RequestProposalSection() {
                     render={() => <input type="hidden" />}
                   />
                   <div className="flex flex-col gap-1">
-                    <label
-                      className={`text-[10px] font-bold ml-1 ${styles.label}`}
-                    >
+                    <label className={`text-xs font-bold ml-1 ${styles.label}`}>
                       Select Date <span className={styles.red}>*</span>
                     </label>
                     <button
@@ -375,14 +366,14 @@ export default function RequestProposalSection() {
                           : "border-gray-200 focus:border-orange-300"
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[18px] text-[#3A3A3A]">
+                      <span className="material-symbols-outlined text-lg text-text-dark">
                         calendar_month
                       </span>
                       <span
                         className={
                           startDate && endDate
-                            ? "text-[#3A3A3A]"
-                            : "text-[#9AA3B2]"
+                            ? "text-text-dark"
+                            : "text-placeholder-gray"
                         }
                       >
                         {startDate && endDate
@@ -400,14 +391,14 @@ export default function RequestProposalSection() {
                   {calendarOpen &&
                     (isMobile ? (
                       <div
-                        className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-sm px-4"
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm px-4"
                         onClick={() => {
                           setCalendarOpen(false);
                           setEditingRange(undefined);
                         }}
                       >
                         <div
-                          className="relative bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] w-full max-w-sm p-4"
+                          className="relative w-full max-w-sm rounded-2xl bg-white p-4 shadow-2xl"
                           ref={calendarRef}
                           onClick={(e) => e.stopPropagation()}
                         >
@@ -421,7 +412,7 @@ export default function RequestProposalSection() {
                           >
                             ✕
                           </button>
-                          <h4 className="text-center text-sm font-semibold mb-3 text-[#3A3A3A]">
+                          <h4 className="mb-3 text-center text-sm font-semibold text-text-dark">
                             Select Date Range
                           </h4>
                           <div className="flex justify-center overflow-x-visible">
@@ -451,7 +442,7 @@ export default function RequestProposalSection() {
                         </div>
                       </div>
                     ) : (
-                      <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-white rounded-[30px] shadow-[0_6px_16px_0_rgba(0,0,0,0.16)] border border-white">
+                      <div className="absolute left-0 right-0 top-full z-50 mt-2 rounded-3xl border border-white bg-white shadow-lg">
                         <div className="p-5 flex justify-center overflow-x-visible">
                           <DayPicker
                             mode="range"
@@ -526,7 +517,7 @@ export default function RequestProposalSection() {
                         inputWrapperClassName="h-12"
                         inputClassName={styles.dropdownChipField}
                         formGroupClassName="flex flex-col gap-1"
-                        labelClassName={`text-[10px] font-bold ml-1 ${styles.label}`}
+                        labelClassName={`text-xs font-bold ml-1 ${styles.label}`}
                       />
                     )}
                   />
@@ -558,14 +549,14 @@ export default function RequestProposalSection() {
                           styles.dropdownMultiCheckboxCheck
                         }
                         formGroupClassName="flex flex-col gap-1"
-                        labelClassName={`text-[10px] font-bold ml-1 ${styles.label}`}
+                        labelClassName={`text-xs font-bold ml-1 ${styles.label}`}
                       />
                     )}
                   />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-sm font-semibold text-[#3A3A3A]">
+                  <label className="text-sm font-semibold text-text-dark">
                     Describe your event <span className={styles.red}>*</span>
                   </label>
                   <Controller
@@ -580,7 +571,7 @@ export default function RequestProposalSection() {
                           autoComplete="off"
                           // 2. Limit the input at the HTML level
                           maxLength={charLimit}
-                          className={`w-full min-h-[120px] p-3 text-sm border rounded-md outline-none transition-colors ${
+                          className={`w-full min-h-30 rounded-md border p-3 text-sm outline-none transition-colors ${
                             error
                               ? "border-red-500"
                               : "border-gray-200 focus:border-orange-300"
@@ -661,9 +652,7 @@ export default function RequestProposalSection() {
                     casing="titlecase"
                   />
                   <div className="flex flex-col gap-1">
-                    <label
-                      className={`text-[10px] font-bold ml-1 ${styles.label}`}
-                    >
+                    <label className={`text-xs font-bold ml-1 ${styles.label}`}>
                       Phone No. <span className={styles.red}>*</span>
                     </label>
                     <div
@@ -673,21 +662,14 @@ export default function RequestProposalSection() {
                           : "border-gray-200 focus-within:border-orange-300"
                       }`}
                     >
-                      <span
-                        ref={measureRef}
-                        className="absolute invisible whitespace-nowrap text-xs pointer-events-none"
-                        aria-hidden="true"
-                      />
-
                       <div
-                        className="relative h-full flex-shrink-0"
+                        className="relative h-full shrink-0"
                         ref={dropdownRef}
                       >
                         <button
                           type="button"
                           onClick={() => setIsCodeOpen((prev) => !prev)}
-                          style={{ width: selectWidth }}
-                          className="h-full bg-white border-r border-r-[#D6E0F5] rounded-l-md appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-[#3A3A3A] flex items-center whitespace-nowrap"
+                          className="flex h-full cursor-pointer appearance-none items-center whitespace-nowrap rounded-l-md border-r border-border-light-blue bg-white pl-2 pr-5 text-xs text-text-dark focus:outline-none"
                         >
                           <span className="text-xs">
                             {selectedCountry.code} ({selectedCountry.short})
@@ -695,16 +677,11 @@ export default function RequestProposalSection() {
                         </button>
 
                         <span
-                          className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black transition-transform duration-200"
-                          style={{
-                            transform: isCodeOpen
-                              ? "translateY(-50%) rotate(180deg)"
-                              : "translateY(-50%)",
-                          }}
+                          className={`pointer-events-none absolute right-1.5 top-1/2 size-0 -translate-y-1/2 border-x-4 border-t-4 border-x-transparent border-t-black transition-transform duration-200 ${isCodeOpen ? "rotate-180" : ""}`}
                         />
 
                         {isCodeOpen && (
-                          <div className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[170px] bg-white rounded-md border border-gray-200 shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[200px] overflow-y-auto py-1">
+                          <div className="absolute left-0 top-full z-50 mt-1 max-h-50 min-w-44 overflow-y-auto rounded-md border border-gray-200 bg-white py-1 shadow-lg">
                             {COUNTRIES.map((c) => {
                               const isSelected =
                                 selectedCountry.code === c.code &&
@@ -717,16 +694,16 @@ export default function RequestProposalSection() {
                                     setSelectedCountry(c);
                                     setIsCodeOpen(false);
                                   }}
-                                  className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-3 transition-colors duration-150 ${
+                                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors duration-150 ${
                                     isSelected
-                                      ? "bg-gradient-to-r from-[#fff7f1] to-[#f6e6d0] text-orange-600 font-semibold"
-                                      : "text-[#3A3A3A] hover:bg-[#fef7f0]"
+                                      ? "bg-gradient-to-r from-gradient-cream-light to-gradient-cream font-semibold text-orange-600"
+                                      : "text-text-dark hover:bg-light-orange-100"
                                   }`}
                                 >
                                   <span className="whitespace-nowrap text-xs">
                                     {c.code} ({c.short})
                                   </span>
-                                  <span className="text-[10px] text-[#9AA3B2] truncate">
+                                  <span className="truncate text-xs text-placeholder-gray">
                                     {c.name}
                                   </span>
                                 </button>
@@ -764,7 +741,7 @@ export default function RequestProposalSection() {
                                 .slice(0, LIMITS.PHONE_MAX);
                               field.onChange(value);
                             }}
-                            className="flex-1 p-3 text-sm outline-none text-[#3A3A3A] placeholder:text-[#9AA3B2] rounded-r-md"
+                            className="flex-1 rounded-r-md p-3 text-sm text-text-dark outline-none placeholder:text-placeholder-gray"
                           />
                         )}
                       />
@@ -919,8 +896,8 @@ export default function RequestProposalSection() {
       </div>
 
       {success && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-sm px-4">
-          <div className="relative bg-white text-[var(--brand-black)] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] max-w-md w-full p-8 text-center animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-md animate-fadeIn rounded-2xl bg-white p-8 text-center text-brand-black shadow-2xl">
             <button
               onClick={() => setSuccess(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-[var(--brand-orange)] text-xl transition"
@@ -996,7 +973,7 @@ function FormInput<T extends FieldValues>({
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label className={`text-[10px] font-bold ml-1 ${styles.label}`}>
+        <label className={`text-xs font-bold ml-1 ${styles.label}`}>
           {label} {required && <span className={styles.red}>*</span>}
         </label>
       )}
