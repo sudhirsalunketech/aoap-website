@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import styles from "./DropDown.module.scss";
 import React, {
   forwardRef,
   useCallback,
@@ -114,9 +115,6 @@ function setupDropDownEffects(
     detachAnchorWidth();
   };
 }
-
-const panelWidthClass =
-  "w-[var(--dropdown-anchor-width,100%)] w-[92%] max-w-full mx-auto";
 
 const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
   (
@@ -235,26 +233,13 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
 
     const listboxId = `${id}-listbox`;
 
-    const multiCbBase =
-      multiSelectCheckboxClassName ??
-      "box-border flex h-4 w-4 shrink-0 items-center justify-center rounded border-2 border-black bg-white";
-    const multiCbChecked =
-      multiSelectCheckboxCheckedClassName ??
-      "border-[var(--brand-orange)] bg-[var(--brand-orange)]";
-    const multiCbCheck =
-      multiSelectCheckboxCheckClassName ??
-      "box-border h-1.5 w-2.5 border-b-2 border-l-2 border-white -translate-y-px translate-x-px rotate-[-45deg]";
-
     const displayTags = useMemo(() => {
       if (!multiple || selectedValues.length === 0) return null;
 
       return selectedValues.map((v) => {
         const item = items.find((i) => i.value === v);
         return (
-          <span
-            key={v}
-            className="mr-1 flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-gray-300 bg-gray-200 px-2 py-0.5 text-xs text-gray-800"
-          >
+          <span key={v} className={styles.tagChip}>
             {item?.label ?? v}
           </span>
         );
@@ -265,23 +250,23 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
       <div className={formGroupClassName} ref={dropdownRef}>
         <label className={labelClassName} htmlFor={id}>
           {label} {""}
-          {required && <span className="text-red-500">*</span>}
+          {required && <span className={styles.labelRequired}>*</span>}
         </label>
         <div
           className={cn(
-            "relative box-border flex h-12 min-h-12 w-full rounded-lg border border-border-light-blue bg-white md:rounded-xl",
-            error && "border-[var(--error-red)]",
+            styles.inputWrapper,
+            error && styles.inputWrapperError,
             inputWrapperClassName
           )}
           ref={inputWrapperRef}
         >
-          <div className="relative h-full shrink-0">
+          <div className={styles.innerCell}>
             {isOpen &&
               isMobileViewport &&
               portalReady &&
               createPortal(
                 <div
-                  className="fixed inset-0 z-40 flex items-center justify-center p-4 backdrop-blur-md backdrop-saturate-150"
+                  className={styles.mobileOverlay}
                   onClick={close}
                   onWheel={(e) => e.stopPropagation()}
                   onTouchMove={(e) => e.stopPropagation()}
@@ -289,7 +274,7 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
                   <div
                     id={listboxId}
                     data-dropdown-mobile-panel
-                    className="max-h-[28rem] w-full max-w-sm overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[var(--shadow-elevated-md)] [scrollbar-color:var(--scrollbar-thumb)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-thumb)] [&::-webkit-scrollbar-thumb:hover]:bg-[var(--scrollbar-thumb-hover)]"
+                    className={styles.mobilePanel}
                     role="listbox"
                     aria-multiselectable={multiple || undefined}
                     onClick={(e) => e.stopPropagation()}
@@ -302,8 +287,10 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
                           type="button"
                           onClick={() => handleSelect(item.value)}
                           className={cn(
-                            "flex min-h-16 w-full items-center gap-3 px-5 text-left",
-                            multiple ? "justify-start" : "justify-between"
+                            styles.mobileOptionButton,
+                            multiple
+                              ? styles.mobileOptionButtonMultiple
+                              : styles.mobileOptionButtonSingle
                           )}
                           role="option"
                           aria-selected={selected}
@@ -311,26 +298,41 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
                           {multiple && (
                             <span
                               className={cn(
-                                multiCbBase,
-                                selected && multiCbChecked
+                                multiSelectCheckboxClassName ??
+                                  styles.multiCbBase,
+                                selected &&
+                                  (multiSelectCheckboxCheckedClassName ??
+                                    styles.multiCbChecked)
                               )}
                               aria-hidden
                             >
-                              {selected && <span className={multiCbCheck} />}
+                              {selected && (
+                                <span
+                                  className={
+                                    multiSelectCheckboxCheckClassName ??
+                                    styles.multiCbCheck
+                                  }
+                                />
+                              )}
                             </span>
                           )}
-                          <span className="flex min-w-0 flex-1 items-center gap-2">
+                          <span className={styles.optionRow}>
                             {item.icon && (
-                              <span className="shrink-0">{item.icon}</span>
+                              <span className={styles.optionIconWrap}>
+                                {item.icon}
+                              </span>
                             )}
-                            <span className="truncate text-base font-normal leading-6 text-black">
+                            <span className={styles.mobileOptionLabel}>
                               {item.label}
                             </span>
                           </span>
                           {!multiple && (
-                            <span className="relative size-5 shrink-0 rounded-full border border-black">
+                            <span className={styles.mobileRadioOuter}>
                               {selected && (
-                                <span className="absolute inset-0 rounded-full border-4 border-[var(--brand-orange)]" />
+                                <span
+                                  className={styles.mobileRadioInner}
+                                  aria-hidden
+                                />
                               )}
                             </span>
                           )}
@@ -341,63 +343,14 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
                 </div>,
                 document.body
               )}
-            {isOpen && !isMobileViewport && (
-              <div
-                id={listboxId}
-                className={cn(
-                  panelWidthClass,
-                  "absolute left-0 top-full z-30 mt-1 max-h-48 overflow-y-auto rounded-md bg-white py-1 shadow-[var(--shadow-elevated-md)] [scrollbar-color:var(--scrollbar-thumb)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-thumb)] [&::-webkit-scrollbar-thumb:hover]:bg-[var(--scrollbar-thumb-hover)]"
-                )}
-                role="listbox"
-                aria-multiselectable={multiple || undefined}
-              >
-                {items.map((item) => {
-                  const selected = isSelected(item.value);
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelect(item.value)}
-                      className={cn(
-                        "flex w-full items-center gap-3 px-3 py-2 text-left text-sm transition-colors duration-150",
-                        multiple ? "justify-start" : "justify-between",
-                        selected
-                          ? "bg-linear-to-r from-[var(--gradient-cream-light)] to-[var(--gradient-cream)] font-semibold text-[var(--brand-orange-200)]"
-                          : "text-[var(--text-dark)] hover:bg-[var(--light-orange-100)]"
-                      )}
-                      role="option"
-                      aria-selected={selected}
-                    >
-                      {multiple && (
-                        <span
-                          className={cn(
-                            multiCbBase,
-                            selected && multiCbChecked
-                          )}
-                          aria-hidden
-                        >
-                          {selected && <span className={multiCbCheck} />}
-                        </span>
-                      )}
-                      <span className="flex min-w-0 flex-1 items-center gap-2">
-                        {item.icon && (
-                          <span className="shrink-0">{item.icon}</span>
-                        )}
-                        <span className="truncate text-sm">{item.label}</span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
           <div
             onClick={openMenu}
             className={cn(
-              "min-w-0 flex-1 cursor-pointer rounded-r-lg border-0 bg-transparent px-3 py-1 md:rounded-r-xl",
+              styles.inputTrigger,
               multiple
-                ? "ml-2 mr-6 flex items-center gap-1"
-                : "flex items-center",
+                ? styles.inputTriggerMultiple
+                : styles.inputTriggerSingle,
               inputClassName
             )}
           >
@@ -405,19 +358,13 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
               <>
                 {displayTags}
                 {selectedValues.length === 0 && (
-                  <span className="text-base text-placeholder-gray">
-                    {placeholder}
-                  </span>
+                  <span className={styles.textPlaceholder}>{placeholder}</span>
                 )}
               </>
             ) : selectedValues.length > 0 ? (
-              <span className="truncate text-base text-text-dark">
-                {displayText}
-              </span>
+              <span className={styles.textValue}>{displayText}</span>
             ) : (
-              <span className="text-base text-placeholder-gray">
-                {placeholder}
-              </span>
+              <span className={styles.textPlaceholder}>{placeholder}</span>
             )}
 
             <input
@@ -431,19 +378,73 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
           </div>
           <span
             onClick={openMenu}
-            className={cn(
-              "absolute right-2.5 top-1/2 size-0 -translate-y-1/2 border-x-4 border-t-4 border-x-transparent border-t-black transition-transform duration-200",
-              isOpen && "rotate-180"
-            )}
+            className={cn(styles.chevron, isOpen && styles.chevronOpen)}
             aria-hidden
           />
+          {isOpen && !isMobileViewport && (
+            <div
+              id={listboxId}
+              className={styles.desktopList}
+              role="listbox"
+              aria-multiselectable={multiple || undefined}
+            >
+              {items.map((item) => {
+                const selected = isSelected(item.value);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelect(item.value)}
+                    className={cn(
+                      styles.desktopOptionButton,
+                      multiple
+                        ? styles.desktopOptionButtonMultiple
+                        : styles.desktopOptionButtonSingle,
+                      selected
+                        ? styles.desktopOptionSelected
+                        : styles.desktopOptionDefault
+                    )}
+                    role="option"
+                    aria-selected={selected}
+                  >
+                    {multiple && (
+                      <span
+                        className={cn(
+                          multiSelectCheckboxClassName ?? styles.multiCbBase,
+                          selected &&
+                            (multiSelectCheckboxCheckedClassName ??
+                              styles.multiCbChecked)
+                        )}
+                        aria-hidden
+                      >
+                        {selected && (
+                          <span
+                            className={
+                              multiSelectCheckboxCheckClassName ??
+                              styles.multiCbCheck
+                            }
+                          />
+                        )}
+                      </span>
+                    )}
+                    <span className={styles.optionRow}>
+                      {item.icon && (
+                        <span className={styles.optionIconWrap}>
+                          {item.icon}
+                        </span>
+                      )}
+                      <span className={styles.optionLabelTruncate}>
+                        {item.label}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
         {error && (
-          <span
-            className={cn(
-              errorClassName ?? "mt-1 block text-xs text-[var(--error-red)]"
-            )}
-          >
+          <span className={cn(errorClassName ?? styles.errorText)}>
             {error}
           </span>
         )}
