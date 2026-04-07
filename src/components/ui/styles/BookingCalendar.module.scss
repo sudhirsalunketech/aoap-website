@@ -15,6 +15,11 @@ $calendar-nav-color: $brand-black; // #494745
 .container {
   position: relative;
 
+  &.navMobileBarLayout {
+    display: flex;
+    align-items: center;
+  }
+
   .bookingIcon {
     color: $brand-black;
     font-size: 2em;
@@ -27,6 +32,12 @@ $calendar-nav-color: $brand-black; // #494745
     .bookingIcon {
       font-size: 1.5em;
     }
+  }
+
+  // Navbar mobile pill + filter: ~60% of inner row (flex 6 : 4 with guest segment)
+  &.navMobileBarLayout.mobileContainer {
+    flex: 6 1 0%;
+    min-width: 0;
   }
 }
 

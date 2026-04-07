@@ -6,6 +6,8 @@ import * as React from "react";
 
 interface AddGuestsProps extends React.HTMLAttributes<HTMLDivElement> {
   isMobile?: boolean;
+  /** Navbar mobile pill: guest count line only */
+  navMobileBarLayout?: boolean;
   /** @deprecated Use adults, childrenCount, pets instead */
   guestCount?: number;
   adults?: number;
@@ -17,6 +19,7 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
   function AddGuests(
     {
       isMobile = false,
+      navMobileBarLayout = false,
       guestCount = 0,
       adults = 0,
       childrenCount = 0,
@@ -58,6 +61,22 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
 
     const displayText = getDisplayText();
     const hasGuests = adults + childrenCount + pets > 0;
+
+    if (navMobileBarLayout && isMobile) {
+      return (
+        <div
+          ref={ref}
+          className={`flex h-full w-full min-w-0 cursor-pointer items-center justify-center ${styles.container}`}
+          {...props}
+        >
+          <span
+            className={`font-poppins block w-full min-w-0 truncate text-center text-sm font-semibold leading-tight text-black ${hasGuests ? "" : styles.addGuestsPlaceholder}`}
+          >
+            {displayText}
+          </span>
+        </div>
+      );
+    }
 
     return (
       <div

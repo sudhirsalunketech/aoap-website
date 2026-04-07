@@ -3,10 +3,10 @@
 import CalendarWidget from "@/components/common/CalendarWidget";
 import FiltersPopup from "@/components/common/FiltersPopup";
 import GuestSelector from "@/components/common/GuestSelector";
+import SignUpPopup from "@/components/common/SignUpPopup";
 import ArrowDropDown from "@/components/icons/ArrowDropDown";
 import CalendarIcon from "@/components/icons/CalendarIcon";
 import ChevronDown from "@/components/icons/ChevronDown";
-import FilterIcon from "@/components/icons/FilterIcon";
 import PersonIcon from "@/components/icons/PersonIcon";
 import TelephoneIcon from "@/components/icons/TelephoneIcon";
 import UserGroupIcon from "@/components/icons/UserGroupIcon";
@@ -19,15 +19,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import Logo from "@/components/ui/Logo";
+import { CONFIG_KEYS } from "@/constants/configKeys";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { format as formatDate, parseISO } from "date-fns";
+import { Settings2 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Link, useRouter } from "@/i18n/navigation";
-import SignUpPopup from "@/components/common/SignUpPopup";
-import { useConfigFlag } from "@/hooks/useConfigFlag";
-import { CONFIG_KEYS } from "@/constants/configKeys";
+import { useEffect, useRef, useState } from "react";
 
 type WhiteHeaderProps = {
   checkIn?: string | null;
@@ -529,7 +529,12 @@ export default function WhiteHeader({
                 </div>
                 <FiltersPopup>
                   <button type="button" className="filter-button w-fit">
-                    <FilterIcon />
+                    <Settings2
+                      aria-hidden
+                      className="shrink-0 text-brand-black"
+                      size={16}
+                      strokeWidth={1.5}
+                    />
                     <span className="filter-text">Filters</span>
                   </button>
                 </FiltersPopup>
