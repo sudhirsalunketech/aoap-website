@@ -17,7 +17,7 @@ const racingClinicData: ExperienceDetailData = {
   subtitle: "Feel the Rush, Own the Track",
 
   description: [
-    "Push your limits on our racetracks, crafted for all skill levels. Whether you're a casual rider or a speed enthusiast, there's a track ready to deliver excitement and fun for everyone. Please note that Racing Clinic excursions are limited to one per day, per booking.",
+    "Push your limits on our racetracks, crafted for all skill levels. Whether you’re a casual rider or a speed enthusiast, there’s a track ready to deliver excitement and fun for everyone.",
 
     "Get ready to master the thrill of professional side-by-side racing at our exclusive Racing Clinic.",
     "Your experience begins with a short certification course, covering vehicle fundamentals, high-speed handling, and safety essentials.",
