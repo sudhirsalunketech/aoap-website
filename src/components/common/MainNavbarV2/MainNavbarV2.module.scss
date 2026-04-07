@@ -232,12 +232,14 @@
 .checkAvailabilityButton {
   margin-left: 0.75rem;
   flex-shrink: 0;
+  min-width: 170px;
 }
 
 // Check availability button (compact/sticky widget)
 .checkAvailabilityButtonCompact {
   margin-left: 0.6rem;
   flex-shrink: 0;
+  min-width: 170px;
 }
 
 // ========================================
