@@ -41,7 +41,7 @@ const CAMPSPOT_URL =
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
 
 const HERO_DESCRIPTION =
-  "Add a 4-hour Spoonbill Fishing Charter to your stay for just $250 per person. No experience required — just a craving for an up to 100-pound adrenalinerush you will never forget.";
+  "Add a 4-hour Spoonbill Fishing Charter to your stay for just $250 per person. No experience required — just a craving for an up to 100-pound adrenaline rush you will never forget.";
 
 function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
   const isDesktop = variant === "desktop";
