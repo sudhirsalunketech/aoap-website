@@ -24,7 +24,7 @@ export interface ProposalFormValues {
   adults: number;
   children: number;
   eventType: string;
-  activities: string;
+  activities: string[];
   description: string;
   firstName: string;
   lastName: string;
@@ -93,8 +93,12 @@ export const validateProposalForm = (
   }
 
   // ── Activities ──
-  if (!data.activities) {
-    errors.activities = "Please select an activity";
+  if (
+    !data.activities ||
+    !Array.isArray(data.activities) ||
+    data.activities.length === 0
+  ) {
+    errors.activities = "Please select at least one activity";
   }
 
   // ── Description ──
