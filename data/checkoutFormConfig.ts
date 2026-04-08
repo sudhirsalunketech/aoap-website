@@ -1,10 +1,15 @@
 // /data/checkoutFormConfig.ts
 import { COUNTRIES } from "@/lib/constants/countryCode";
-import { CHECKOUT_REGION_OPTIONS } from "./checkoutRegions";
+import { Country } from "country-state-city";
 
-const CHECKOUT_COUNTRY_OPTIONS = COUNTRIES.map(
-  (country) => country.name
-).filter((value, index, self) => self.indexOf(value) === index);
+/**
+ * Address-country dropdown should be global (full ISO dataset),
+ * while `COUNTRIES` stays intentionally small for phone dial-code UX.
+ */
+const CHECKOUT_COUNTRY_OPTIONS = Country.getAllCountries()
+  .map((c) => c.name)
+  .filter((value, index, self) => self.indexOf(value) === index)
+  .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
 
 export interface FormField {
   id: string;
@@ -86,11 +91,20 @@ export const addressDetails: FormField[] = [
     colSpan: 3,
   },
   {
-    id: "zip",
-    label: "Postal Code",
-    placeholder: "ZIP*",
+    id: "country",
+    label: "Country",
+    placeholder: "Country",
     required: true,
-    type: "text",
+    type: "select",
+    options: CHECKOUT_COUNTRY_OPTIONS,
+  },
+  {
+    id: "state",
+    label: "State/Region",
+    placeholder: "State",
+    required: true,
+    type: "select",
+    options: [],
   },
   {
     id: "city",
@@ -100,19 +114,10 @@ export const addressDetails: FormField[] = [
     type: "text",
   },
   {
-    id: "state",
-    label: "State/Region",
-    placeholder: "State",
+    id: "zip",
+    label: "Postal Code",
+    placeholder: "ZIP*",
     required: true,
-    type: "select",
-    options: CHECKOUT_REGION_OPTIONS,
-  },
-  {
-    id: "country",
-    label: "Country",
-    placeholder: "Country",
-    required: true,
-    type: "select",
-    options: CHECKOUT_COUNTRY_OPTIONS,
+    type: "text",
   },
 ];
