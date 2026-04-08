@@ -1,5 +1,6 @@
 "use client";
 import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
+import calendarStyles from "@/components/ui/styles/BookingCalendar.module.scss";
 import {
   GroupBookingPayload,
   submitGroupBookingEnquiry,
@@ -19,7 +20,6 @@ import {
   Path,
   useForm,
 } from "react-hook-form";
-import calendarStyles from "../../../components/ui/styles/BookingCalendar.module.scss";
 import styles from "./groupbooking.module.scss";
 import EmailSvg from "/public/icons/email-2.svg";
 
@@ -30,20 +30,20 @@ import { useBookingLimits } from "@/hooks/useBookingLimits";
 import { useMobile } from "@/hooks/useMobile";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
 import { COUNTRIES } from "@/lib/constants/countryCode";
-import { showToast } from "@/lib/toast";
-import { openUrlWithFallback } from "@/lib/utils";
-import Link from "next/link";
 import {
   activityData,
   eventTypeData,
-} from "../../../lib/constants/requestProposafFormdata";
+} from "@/lib/constants/requestProposafFormdata";
+import { showToast } from "@/lib/toast";
+import { openUrlWithFallback } from "@/lib/utils";
 import {
   COMPANY_REGEX,
   JOB_TITLE_REGEX,
   LIMITS,
   ProposalFormValues,
   validateProposalForm,
-} from "../../../schemas/proposalSchema";
+} from "@/schemas/proposalSchema";
+import Link from "next/link";
 
 interface FormInputProps<T extends FieldValues> {
   control: Control<T>;
@@ -316,7 +316,7 @@ export default function RequestProposalSection() {
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 justify-center items-start">
+        <div className="flex flex-col lg:flex-row gap-8 md:justify-center items-start">
           <div
             className={`bg-white rounded-3xl px-4 py-6 shadow-2xl md:p-10 w-full max-w-3xl mx-auto ${styles["border-custom"]}`}
           >
@@ -367,13 +367,13 @@ export default function RequestProposalSection() {
                           : "border-gray-200 focus:border-orange-300"
                       }`}
                     >
-                      <span className="material-symbols-outlined text-lg text-text-dark">
+                      <span className="material-symbols-outlined text-lg text-dark">
                         calendar_month
                       </span>
                       <span
                         className={
                           startDate && endDate
-                            ? "text-text-dark"
+                            ? "text-dark"
                             : "text-placeholder-gray"
                         }
                       >
@@ -392,31 +392,37 @@ export default function RequestProposalSection() {
                   {calendarOpen &&
                     (isMobile ? (
                       <div
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm px-4"
+                        className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm px-4"
                         onClick={() => {
                           setCalendarOpen(false);
                           setEditingRange(undefined);
                         }}
                       >
                         <div
-                          className="relative w-full max-w-sm rounded-2xl bg-white p-4 shadow-2xl"
+                          className="relative w-full max-w-sm rounded-2xl bg-white shadow-2xl pb-2"
                           ref={calendarRef}
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setCalendarOpen(false);
-                              setEditingRange(undefined);
-                            }}
-                            className="absolute top-3 right-3 text-gray-400 transition hover:text-[var(--brand-orange)] z-10"
-                            aria-label="Close calendar"
-                          >
-                            <X className="size-5" strokeWidth={2} aria-hidden />
-                          </button>
-                          <h4 className="mb-3 text-center text-sm font-semibold text-text-dark">
-                            Select Date Range
-                          </h4>
+                          <div className="bg-orange-200 p-1 mb-4 rounded-t-2xl">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCalendarOpen(false);
+                                setEditingRange(undefined);
+                              }}
+                              className="absolute top-1 right-3 text-gray-400 transition hover:text-[var(--brand-orange)] z-10"
+                              aria-label="Close calendar"
+                            >
+                              <X
+                                className="size-5"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </button>
+                            <h4 className="mb-3 text-center text-sm font-semibold text-dark">
+                              Select Date Range
+                            </h4>
+                          </div>
                           <div className="flex justify-center overflow-x-visible">
                             <DayPicker
                               mode="range"
@@ -434,7 +440,7 @@ export default function RequestProposalSection() {
                                 formatWeekdayName: (date: Date) =>
                                   format(date, "EEE").toUpperCase(),
                               }}
-                              className={calendarStyles.dayPicker}
+                              className={`${calendarStyles.dayPicker}`}
                               hideNavigation
                               components={{
                                 MonthCaption: BookingCalendarMonthCaption,
@@ -558,7 +564,7 @@ export default function RequestProposalSection() {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-sm font-semibold text-text-dark">
+                  <label className="text-sm font-semibold text-dark">
                     Describe your event <span className={styles.red}>*</span>
                   </label>
                   <Controller
@@ -671,7 +677,7 @@ export default function RequestProposalSection() {
                         <button
                           type="button"
                           onClick={() => setIsCodeOpen((prev) => !prev)}
-                          className="flex h-full cursor-pointer appearance-none items-center whitespace-nowrap rounded-l-md border-r border-border-light-blue bg-white pl-2 pr-5 text-xs text-text-dark focus:outline-none"
+                          className="flex h-full cursor-pointer appearance-none items-center whitespace-nowrap rounded-l-md border-r border-border-light-blue bg-white pl-2 pr-5 text-xs text-dark focus:outline-none"
                         >
                           <span className="text-xs">
                             {selectedCountry.code} ({selectedCountry.short})
@@ -699,7 +705,7 @@ export default function RequestProposalSection() {
                                   className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors duration-150 ${
                                     isSelected
                                       ? "bg-gradient-to-r from-gradient-cream-light to-gradient-cream font-semibold text-orange-600"
-                                      : "text-text-dark hover:bg-light-orange-100"
+                                      : "text-dark hover:bg-light-orange-100"
                                   }`}
                                 >
                                   <span className="whitespace-nowrap text-xs">
@@ -743,7 +749,7 @@ export default function RequestProposalSection() {
                                 .slice(0, LIMITS.PHONE_MAX);
                               field.onChange(value);
                             }}
-                            className="flex-1 rounded-r-md p-3 text-sm text-text-dark outline-none placeholder:text-placeholder-gray"
+                            className="flex-1 rounded-r-md p-3 text-sm text-dark outline-none placeholder:text-placeholder-gray"
                           />
                         )}
                       />
@@ -898,7 +904,7 @@ export default function RequestProposalSection() {
       </div>
 
       {success && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 backdrop-blur-sm">
           <div className="relative w-full max-w-md animate-fadeIn rounded-2xl bg-white p-8 text-center text-brand-black shadow-2xl">
             <button
               type="button"
