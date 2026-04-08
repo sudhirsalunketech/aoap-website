@@ -149,7 +149,7 @@ export default function SendUpdateRequestView() {
       setIsRequestsLoading(true);
       setRequestsError("");
 
-      const response = await api.get("/booking/booking-special-requests");
+      const response = await api.get("/booking/special-requests");
       const rawRequests = extractSpecialRequests(response);
 
       const mappedRequests = rawRequests.map((request, index) => {
