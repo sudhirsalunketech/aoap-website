@@ -31,6 +31,7 @@ import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import MobileSidebar from "@/components/MobileSidebar";
 import styles from "./page.module.scss";
 
 function ListingsPageContent() {
@@ -42,6 +43,23 @@ function ListingsPageContent() {
   const cartItems = useAppSelector(selectCartItems);
   const isMobile = useMobile();
   const hasCartItems = cartItems.length > 0;
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when sidebar is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    if (isMobileMenuOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "unset";
+      }
+    };
+  }, [isMobileMenuOpen, isMobile]);
 
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
@@ -319,6 +337,12 @@ function ListingsPageContent() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Mobile Sidebar - Always render but only show on mobile */}
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+
       {/* Header */}
       <div className="bg-white shadow-sm">
         <MainNavbarV2
@@ -326,6 +350,7 @@ function ListingsPageContent() {
           stickyByDefault={true}
           showFiltersButton={true}
           hideCta
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         />
       </div>
       {/* Main Content - 70-30 Split Layout */}
