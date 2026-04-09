@@ -321,8 +321,12 @@ export default function FormDatePicker({
       className={cn(styles.fieldWrapper, fieldWrapperClassName)}
     >
       <label className={labelClassName}>
-        {label}
-        {isFieldRequired && <span className="text-red-600">*</span>}
+        {label} {""}
+        {isFieldRequired ? (
+          <span className="text-red-600">*</span>
+        ) : (
+          <span className="text-sm font-normal text-gray-500">(Optional)</span>
+        )}
       </label>
       <button
         type="button"
