@@ -18,6 +18,9 @@ import GuestFavouriteCard from "../GuestFavouriteCard";
 import CabinSections from "../LinkComponent";
 import MapComponent from "../MapComponent";
 import ReviewsComponent from "../ReviewsComponent";
+import MobileSidebar from "@/components/MobileSidebar";
+import { useMobile } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 // import StickyCTA from "../StickyCTA";
 
 const CabinDetailsPage = () => {
@@ -27,6 +30,9 @@ const CabinDetailsPage = () => {
   const numericId = useMemo(() => Number(id), [id]);
   const isValidCabinId = Number.isFinite(numericId) && numericId > 0;
   const [detail, setDetail] = useState<CabinDetailResponse | null>(null);
+  const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   useEffect(() => {
     if (!isValidCabinId) {
@@ -76,6 +82,10 @@ const CabinDetailsPage = () => {
   return (
     <>
       {/* Header - Responsive with mobile drawer */}
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
       <MainNavbarV2
         stickyShowsNavLinks={false}
         stickyByDefault={true}
@@ -83,6 +93,7 @@ const CabinDetailsPage = () => {
         hideCta
         hideAuth
         hideBookingWidget={true}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       />
 
       {/* Main Content — same max width + horizontal padding as MainNavbarV2 */}
