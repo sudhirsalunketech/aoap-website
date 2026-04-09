@@ -15,6 +15,7 @@ import { GUEST_ID_KEY } from "@/lib/constants";
 import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
 import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import { showToast } from "@/lib/toast";
 import {
   getFromLocalStorage,
@@ -146,22 +147,7 @@ const BookingConfirmationContent = () => {
   const searchParams = useSearchParams();
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  // Prevent body scroll when sidebar is open
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-
-    if (isMobileMenuOpen && isMobile) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      if (typeof document !== "undefined") {
-        document.body.style.overflow = "unset";
-      }
-    };
-  }, [isMobileMenuOpen, isMobile]);
+  useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   const bookingId = (searchParams.get("booking_id") || "")
     .replace(/^#/, "")

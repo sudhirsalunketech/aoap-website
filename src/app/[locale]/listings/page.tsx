@@ -12,6 +12,7 @@ import BookingSummary from "@/components/common/BookingSummary";
 import { BookingData } from "@/components/common/BookNowPopup";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { useMobile } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import {
   fetchBulkProductPricing,
   mapApiResponseToProductPricing,
@@ -44,22 +45,7 @@ function ListingsPageContent() {
   const isMobile = useMobile();
   const hasCartItems = cartItems.length > 0;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  // Prevent body scroll when sidebar is open
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-
-    if (isMobileMenuOpen && isMobile) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      if (typeof document !== "undefined") {
-        document.body.style.overflow = "unset";
-      }
-    };
-  }, [isMobileMenuOpen, isMobile]);
+  useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");

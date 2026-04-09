@@ -22,6 +22,7 @@ import { getFromLocalStorage } from "@/lib/utils";
 import MobileSidebar from "@/components/MobileSidebar";
 import { CART_ID } from "@/lib/constants/common";
 import { useMobile } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 const CheckoutPageContent: React.FC = () => {
   const dispatch = useAppDispatch();
   const cartData = useAppSelector(selectCartData);
@@ -30,22 +31,7 @@ const CheckoutPageContent: React.FC = () => {
   const hasCartItems = cartItems.length > 0;
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  // Prevent body scroll when sidebar is open
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-
-    if (isMobileMenuOpen && isMobile) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      if (typeof document !== "undefined") {
-        document.body.style.overflow = "unset";
-      }
-    };
-  }, [isMobileMenuOpen, isMobile]);
+  useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   // Hydrate cart from localStorage on mount if Redux doesn't have cart data
   useEffect(() => {
