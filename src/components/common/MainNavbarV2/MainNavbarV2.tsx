@@ -2,11 +2,11 @@
 
 import FiltersPopup from "@/components/common/FiltersPopup";
 import SignUpPopup from "@/components/common/SignUpPopup";
-import { Settings2 } from "lucide-react";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { useMobile } from "@/hooks/useMobile";
 import { Link } from "@/i18n/navigation";
+import { Settings2 } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -15,6 +15,7 @@ import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWi
 import CTAButton from "@/components/ui/CTAButton";
 import Logo from "@/components/ui/Logo";
 import NavMegaMenu from "@/components/ui/NavMegaMenu";
+import { PhoneCall } from "lucide-react";
 
 import {
   Dialog,
@@ -553,14 +554,7 @@ export default function MainNavbarV2({
                   className="text-white"
                   aria-label="Call AOAP"
                 >
-                  <svg
-                    className="h-8 w-8"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
-                  </svg>
+                  <PhoneCall />
                 </a>
                 {authMounted && !hideAuth && isAuthEnabledForViewport && (
                   <>
@@ -583,17 +577,10 @@ export default function MainNavbarV2({
                       <SignUpPopup>
                         <button
                           type="button"
-                          className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand-orange)]"
+                          className="flex h-8 w-16 items-center rounded-xl justify-center rounded-sm bg-[var(--brand-orange)]"
                           aria-label="Sign in or create account"
                         >
-                          <Image
-                            src="/images/svg/person.svg"
-                            alt=""
-                            width={20}
-                            height={20}
-                            className="h-5 w-5"
-                            unoptimized
-                          />
+                          <p className="text-md">Login</p>
                         </button>
                       </SignUpPopup>
                     )}

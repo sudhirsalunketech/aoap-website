@@ -2028,7 +2028,7 @@ export default function SignUpPopup({
                       <TextInput
                         label="First Name"
                         required
-                        placeholder="Enter First Name"
+                        placeholder="Enter Your First Name"
                         autoComplete="off"
                         maxLength={50}
                         error={
@@ -2058,7 +2058,7 @@ export default function SignUpPopup({
                       <TextInput
                         label="Last Name"
                         required
-                        placeholder="Enter Last Name"
+                        placeholder="Enter Your Last Name"
                         autoComplete="off"
                         maxLength={50}
                         error={
@@ -2088,7 +2088,7 @@ export default function SignUpPopup({
                       <PhoneInput
                         label="Phone Number"
                         required
-                        placeholder="Enter Phone Number"
+                        placeholder="Enter Your Phone Number"
                         autoComplete="off"
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
@@ -2125,7 +2125,7 @@ export default function SignUpPopup({
                         type="text"
                         inputMode="email"
                         autoCapitalize="off"
-                        placeholder="Enter Email Address"
+                        placeholder="Enter Your Email Address"
                         autoComplete="off"
                         autoCorrect="off"
                         maxLength={SIGNUP_POPUP_EMAIL_MAX_LENGTH}
@@ -2147,6 +2147,7 @@ export default function SignUpPopup({
 
                       <FormDatePicker
                         value={selectedDob}
+                        placeholder="Select your date of birth"
                         onChange={(next) =>
                           setValue("dob", next, {
                             shouldValidate: true,
@@ -2172,7 +2173,7 @@ export default function SignUpPopup({
                       <PasswordInput
                         label="Password"
                         required
-                        placeholder="Password"
+                        placeholder="Enter Your Password"
                         autoComplete="off"
                         maxLength={15}
                         error={errors.password?.message}
@@ -2184,7 +2185,7 @@ export default function SignUpPopup({
                       />
 
                       <PasswordInput
-                        label="Confirm Password"
+                        label="Confirm Your Password"
                         required
                         placeholder="Confirm Password"
                         autoComplete="off"
@@ -2203,6 +2204,7 @@ export default function SignUpPopup({
                           checked={promotions}
                           onChange={setPromotions}
                           label="Keep me updated on special promotions and offers."
+                          inputClassName={styles.signupCheckboxInput}
                           labelClassName={styles.cbLabel}
                         />
 
@@ -2210,6 +2212,7 @@ export default function SignUpPopup({
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
                           label="I would like to get WhatsApp notifications."
+                          inputClassName={styles.signupCheckboxInput}
                           labelClassName={styles.cbLabel}
                         />
                       </div>
@@ -2298,6 +2301,30 @@ export default function SignUpPopup({
                 onTouchMove={handleLoginFormTouchMove}
                 onTouchEnd={handleLoginFormTouchEnd}
               >
+                {isPhoneViewport && (
+                  <button
+                    type="button"
+                    className={styles.mobileBackButton}
+                    onClick={handleClose}
+                    aria-label="Go back"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M15 6L9 12L15 18"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                )}
                 {!isPhoneViewport && (
                   <div className={styles.topActionRow}>
                     <span className={styles.backBtn}>
@@ -2449,7 +2476,7 @@ export default function SignUpPopup({
                       inputMode="email"
                       autoCapitalize="off"
                       autoCorrect="off"
-                      placeholder="Enter Email Address"
+                      placeholder="Enter Your Email Address"
                       autoComplete="off"
                       maxLength={SIGNUP_POPUP_EMAIL_MAX_LENGTH}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
@@ -2476,7 +2503,7 @@ export default function SignUpPopup({
                     <PasswordInput
                       label="Password"
                       required
-                      placeholder="Enter Password"
+                      placeholder="Enter Your Password"
                       autoComplete="off"
                       maxLength={15}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
