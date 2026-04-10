@@ -3,7 +3,8 @@ export interface StayMapPin {
   left: string;
   top: string;
   color: string;
-  path: string;
+  path?: string;
+  labelPosition?: "above" | "below";
 }
 
 export const STAY_MAP_PINS: StayMapPin[] = [
@@ -15,11 +16,20 @@ export const STAY_MAP_PINS: StayMapPin[] = [
     path: "/accommodations/family-cabins",
   },
   {
-    label: "Duplex Cabins",
-    left: "22%",
-    top: "73%",
+    label: "Premium One King Bed Cabins",
+    left: "16%",
+    top: "62%",
     color: "#F1C40F",
-    path: "/accommodations/standard-one-bedrooms",
+    path: "/accommodations/premium-one-bedrooms",
+    labelPosition: "above",
+  },
+  {
+    label: "Premium two King Bed Cabins",
+    left: "22%",
+    top: "64%",
+    color: "#FF6B6B",
+    labelPosition: "below",
+    // path: "/accommodations/premium-one-bedrooms",
   },
   {
     label: "Trackside cabins",
@@ -34,5 +44,19 @@ export const STAY_MAP_PINS: StayMapPin[] = [
     top: "80%",
     color: "#6BB7E8",
     path: "/accommodations/pond-cabin",
+  },
+  {
+    label: "Standard Bedroom",
+    left: "15%",
+    top: "78%",
+    color: "#6BB7E8",
+    path: "/accommodations/standard-one-bedrooms",
+  },
+  {
+    label: "RV Site",
+    left: "19%",
+    top: "90%",
+    color: "#F1C40F",
+    // path: "/accommodations/rv-site",
   },
 ];

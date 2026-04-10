@@ -13,6 +13,7 @@ import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import { STAY_MAP_PINS } from "@/lib/constants/stayMapPins";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import BackButton from "../common/BackButton";
 
@@ -21,6 +22,7 @@ interface StayDetailPageProps {
 }
 
 export default function StayDetailPage({ data }: StayDetailPageProps) {
+  const pathname = usePathname();
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(true);
   const [initialMediaIndex] = useState<number>(0);
   const [activeTab, setActiveTab] = useState<string>(
@@ -74,6 +76,17 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
         "noopener,noreferrer"
       );
     }
+  };
+
+  const normalizePath = (value: string) => value.replace(/\/+$/, "");
+  const currentPath = normalizePath(pathname || "");
+  const isActivePin = (pinPath?: string) => {
+    if (!pinPath) return false;
+    const normalizedPinPath = normalizePath(pinPath);
+    return (
+      currentPath === normalizedPinPath ||
+      currentPath.endsWith(normalizedPinPath)
+    );
   };
 
   return (
@@ -511,37 +524,71 @@ export default function StayDetailPage({ data }: StayDetailPageProps) {
                       />
 
                       {/* Static cabin labels */}
-                      {STAY_MAP_PINS.map((pin, i) => (
-                        <Link
-                          key={i}
-                          href={pin.path}
-                          className="absolute z-10 cursor-pointer hover:scale-105 transition-transform duration-200"
-                          style={{
-                            left: pin.left,
-                            top: pin.top,
-                            transform: "translate(-50%, -100%)",
-                          }}
-                        >
-                          <div className="relative flex flex-col items-center">
-                            <Image
-                              src="/icons/location.svg"
-                              alt={pin.label}
-                              width={26}
-                              height={26}
-                              className="relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
-                            />
-                            <div
-                              className="mt-1 text-white text-sm font-medium px-4 py-1.5 rounded-full uppercase whitespace-nowrap"
-                              style={{
-                                backgroundColor: pin.color,
-                                boxShadow: `0 10px 25px ${pin.color}55`,
-                              }}
-                            >
-                              {pin.label}
+                      {STAY_MAP_PINS.map((pin) => {
+                        const active = isActivePin(pin.path);
+                        const hasPath = Boolean(pin.path);
+                        const showBelow = pin.labelPosition === "below";
+                        return (
+                          <Link
+                            key={`${pin.label}-${pin.left}-${pin.top}`}
+                            href={pin.path || "#"}
+                            className={`absolute cursor-pointer hover:scale-105 transition-transform duration-200 ${
+                              active
+                                ? "z-50"
+                                : "z-10 hover:z-50 focus-visible:z-50"
+                            }`}
+                            aria-disabled={!hasPath}
+                            onClick={(e) => {
+                              if (!hasPath) e.preventDefault();
+                            }}
+                            style={{
+                              left: pin.left,
+                              top: pin.top,
+                              transform: "translate(-50%, -100%)",
+                            }}
+                          >
+                            <div className="relative flex items-center justify-center">
+                              <Image
+                                src="/icons/location.svg"
+                                alt={pin.label}
+                                width={26}
+                                height={26}
+                                className="peer relative z-10 brightness-0 invert drop-shadow-[0_0_12px_#2EE6A6]"
+                              />
+                              {!showBelow && (
+                                <div
+                                  className={`pointer-events-none absolute z-40 left-1/2 -translate-x-1/2 -top-9 text-white text-sm font-medium px-4 py-1.5 rounded-full uppercase whitespace-nowrap transition-opacity duration-200 ${
+                                    active
+                                      ? "opacity-100"
+                                      : "opacity-0 peer-hover:opacity-100"
+                                  }`}
+                                  style={{
+                                    backgroundColor: pin.color,
+                                    boxShadow: `0 10px 25px ${pin.color}55`,
+                                  }}
+                                >
+                                  {pin.label}
+                                </div>
+                              )}
+                              {showBelow && (
+                                <div
+                                  className={`pointer-events-none absolute z-40 left-1/2 -translate-x-1/2 top-7 text-white text-sm font-medium px-4 py-1.5 rounded-full uppercase whitespace-nowrap transition-opacity duration-200 ${
+                                    active
+                                      ? "opacity-100"
+                                      : "opacity-0 peer-hover:opacity-100"
+                                  }`}
+                                  style={{
+                                    backgroundColor: pin.color,
+                                    boxShadow: `0 10px 25px ${pin.color}55`,
+                                  }}
+                                >
+                                  {pin.label}
+                                </div>
+                              )}
                             </div>
-                          </div>
-                        </Link>
-                      ))}
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>

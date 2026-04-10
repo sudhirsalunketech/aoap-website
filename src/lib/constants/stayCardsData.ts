@@ -195,6 +195,67 @@ export const stayCards: StayCardData[] = [
     layout: "image-right",
   },
   {
+    id: "premium-one-bedrooms",
+    image: "/images/stays/premium-one-bedroom-1.webp",
+    imageAlt: "Premium One Bedroom",
+    images: [
+      {
+        src: "/images/stays/premium-one-bedroom-1.webp",
+        type: "image",
+        alt: "Premium One Bedroom exterior view",
+      },
+      {
+        src: "/images/stays/premium-one-bedroom-2.webp",
+        type: "image",
+        alt: "Premium One Bedroom exterior view",
+      },
+      {
+        src: "/images/stays/premium-one-bedroom-3.webp",
+        type: "image",
+        alt: "Premium One Bedroom exterior view",
+      },
+      {
+        src: "/images/stays/standard-one-bedrooms.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior view",
+      },
+      {
+        src: "/images/all-inclusive-experience/guided-trail-rides-5.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
+    ],
+    subtitle: "Your Crew. Your Adventure.",
+    title: "Premium One Bedroom",
+    guests: "Maximum 2 guests",
+    description:
+      "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",
+    amenities: [
+      {
+        imagePath: "/icons/bed.svg",
+        imageAlt: "King Size Bed",
+        label: "King Size Bed",
+      },
+      {
+        imagePath: "/icons/full-bathroom.svg",
+        imageAlt: "Full Bathroom",
+        label: "Full Bathroom",
+      },
+      {
+        imagePath: "/images/svg/fridge.svg",
+        imageAlt: "Mini Fridge",
+        label: "Mini Fridge",
+      },
+      {
+        imagePath: "/icons/monitor.svg",
+        imageAlt: "TV/Wi-Fi",
+        label: "TV/Wi-Fi",
+      },
+    ],
+    link: "/accommodations/premium-one-bedrooms",
+    layout: "image-left",
+  },
+  {
     id: "4",
     image: "/images/stays/duplex-one-bedroom-1.webp",
     imageAlt: "Standard One Bedrooms",
@@ -258,7 +319,7 @@ export const stayCards: StayCardData[] = [
       },
     ],
     link: "/accommodations/standard-one-bedrooms",
-    layout: "image-left",
+    layout: "image-right",
   },
   {
     id: "5",
@@ -319,6 +380,6 @@ export const stayCards: StayCardData[] = [
       },
     ],
     link: "/accommodations/pond-cabin",
-    layout: "image-right",
+    layout: "image-left",
   },
 ];
