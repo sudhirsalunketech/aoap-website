@@ -1109,8 +1109,8 @@ a {
   }
 }
 
-// Below Tailwind 2xl (1536px): same 2-column layout; proportionally smaller spacing and card sizes
-@media (max-width: 1535px) {
+// Tablet / small desktop only (769px–1535px): scaled sidebar “What’s Included”. Excludes mobile (≤768px) so `.whats-included-section--mobile-*` styles stay authoritative.
+@media (min-width: 769px) and (max-width: 1535px) {
   .whats-included-section {
     width: 100%;
     max-width: 100%;
