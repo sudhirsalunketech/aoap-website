@@ -79,9 +79,10 @@ const SEO_BY_PATH: Record<string, SeoEntry> = {
       "Frequently asked questions: How to get to America's Outdoor Adventure Park, rates, excursions, family-friendly details, and more for your SXS getaway!",
   },
   "/fishing-experience": {
-    title: "Free Spoonbill Fishing Charter With 4 Night Stay at AOAP",
+    title:
+      "Paddlefish Fishing at Grand Lake | America's Outdoor Adventure Park",
     description:
-      "Stay 4 nights at AOAP and receive a $1,000 private spoonbill fishing charter on Grand Lake Oklahoma. Limited to 30 bookings only. Lock your spot now.",
+      "Snag a prehistoric paddlefish on Grand Lake — home to the world's largest population. All-inclusive packages. Book your expedition at AOAPark.com.",
   },
   "/faqs": {
     title: "Frequently Asked Questions for AOA Park Guests and Visitors",

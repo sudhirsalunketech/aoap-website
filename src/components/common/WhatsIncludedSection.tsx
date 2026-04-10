@@ -180,7 +180,7 @@ export default function WhatsIncludedSection({
   }
 
   return (
-    <div className="whats-included-section">
+    <div className="whats-included-section min-w-0 w-full max-w-full">
       {header}
       {content}
     </div>

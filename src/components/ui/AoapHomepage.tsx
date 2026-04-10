@@ -281,7 +281,7 @@ export default function AoapHomepageCompressed() {
             <CTAButtonV2
               text={isMobile ? "Book Now" : "Book Now"}
               variant="white"
-              iconSrc="/images/svg/car.svg"
+              iconSrc="/images/svg/buggy.svg"
               showAnimation={true}
               className={`${isMobile ? "mt-4 px-5! py-1!" : "mt-3"} ${
                 isMobile ? homepageStyles.heroCtaButtonMobile : ""

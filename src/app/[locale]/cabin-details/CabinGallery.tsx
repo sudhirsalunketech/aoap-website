@@ -2,26 +2,32 @@
 import CabinImageGallery from "@/components/common/cabinDetails/CabinImageGallery";
 import MediaCarousel, { Media } from "@/components/common/MediaCarousel";
 import styles from "@/styles/scss/cabindetails.module.scss";
+import { X } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import heartIcon from "../../../../public/images/svg/heart-icon.svg";
 import shareIcon from "../../../../public/images/svg/share-icon.svg";
-import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
 import HeroCarousel from "./HeroCarousel";
 
 type CabinGalleryProps = {
   mobileMetaSlot?: React.ReactNode;
   mobileGuestFavSlot?: React.ReactNode;
+  title?: string;
+  imageUrls?: string[];
 };
 
 const CabinGallery = ({
   mobileMetaSlot,
   mobileGuestFavSlot,
+  title,
+  imageUrls,
 }: CabinGalleryProps) => {
   const [openModal, setOpenModal] = useState(false);
   const [initialIndex, setInitialIndex] = useState<number>(0);
   const router = useRouter();
+
+  if (!title && (!imageUrls || imageUrls.length === 0)) return null;
 
   const OpenModalfn = (index: number) => {
     setInitialIndex(index);
@@ -32,8 +38,10 @@ const CabinGallery = ({
     e?.stopPropagation();
     const shareUrl = window.location.href;
     const shareData = {
-      title: cabinDetailsData.title,
-      text: `Check out ${cabinDetailsData.title} at AOAP!`,
+      title: title ?? "",
+      text: title
+        ? `Check out ${title} at AOAP!`
+        : "Check out this cabin at AOAP!",
       url: shareUrl,
     };
 
@@ -46,33 +54,26 @@ const CabinGallery = ({
     }
   };
 
-  const allImages = [
-    cabinDetailsData.images.main,
-    ...cabinDetailsData.images.gallery,
-  ];
+  const allImages = (imageUrls?.length ? imageUrls : []) as Array<string>;
 
   const CarouselMedia: Media[] = [
     {
-      src: cabinDetailsData.images.main.src,
+      src: allImages[0],
       type: "image",
       alt: "Main view",
     },
-    ...cabinDetailsData.images.gallery.map(
-      (img): Media => ({
-        src: img.src,
-        type: "image",
-        alt: "Gallery photo",
-      })
-    ),
+    ...allImages.slice(1).map((img): Media => {
+      return { src: img, type: "image", alt: "Gallery photo" };
+    }),
   ];
+
+  if (CarouselMedia.length === 0 || !CarouselMedia[0]?.src) return null;
 
   return (
     <section id="photos">
       {/* Desktop: Title and Actions */}
-      <div className="hidden md:flex items-center justify-between w-full md:pl-2 md:pr-6 md:mb-0">
-        <div className={`${styles.cabinLabel} !text-[30px] !ml-[11px]`}>
-          {cabinDetailsData.title}
-        </div>
+      <div className="hidden md:flex items-center justify-between w-full md:mb-0 pr-2">
+        <div className={`${styles.cabinLabel} !text-[30px]`}>{title}</div>
         <div className="flex items-center gap-4">
           <button className="flex items-center gap-1 text-sm cursor-pointer">
             <Image src={heartIcon} alt="save" width={14} height={14} />
@@ -143,8 +144,8 @@ const CabinGallery = ({
 
         {/* White card area with rounded top corners overlapping the carousel */}
         <div className="relative -mt-5 bg-white rounded-t-3xl pt-6 pb-4 px-4">
-          <h1 className="text-center font-[Syne] font-semibold text-[22px] text-black mb-2">
-            {cabinDetailsData.title}
+          <h1 className="text-center font-[Syne] font-semibold text-3xl text-black mb-2">
+            {title}
           </h1>
           {mobileMetaSlot}
           {mobileGuestFavSlot}
@@ -182,46 +183,29 @@ const CabinGallery = ({
 
         {/* OVERLAY MODAL (LIKE MAP) */}
         {openModal && (
-          <div className="absolute inset-2 z-40 overflow-hidden rounded-lg md:inset-4">
-            {/* Dim layer only over image grid (inset matches CabinImageGallery p-2 / md:p-4) */}
-            <div className="absolute inset-0 bg-black/55" />
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black">
+            {/* Close button - Top Right of screen */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpenModal(false);
+              }}
+              className="absolute top-6 right-6 z-[110] flex h-10 w-10 items-center justify-center rounded-full border-2 text-white shadow-xl bg-white hover:bg-orange-200 hover:text-black transition-all duration-300"
+            >
+              <span className="text-xl font-bold">
+                <X />
+              </span>
+            </button>
 
-            {/* Content */}
-            <div className="relative w-full h-full flex items-center justify-center">
-              {/* Close button (same style as map) */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setOpenModal(false);
-                }}
-                className="
-    absolute top-4 right-4 z-50 
-    flex h-8 w-8 items-center justify-center 
-    rounded-full 
-    border-2 border-white 
-    bg-transparent 
-    text-white 
-    shadow-md
-    hover:bg-black/80 
-    transition
-  "
-              >
-                <span className="text-white text-lg font-bold leading-none">
-                  ✕
-                </span>
-              </button>
-              {/* ✅ MAIN GALLERY */}
-              <div className="relative w-full h-full flex items-center justify-center">
-                <div className="w-[90%] h-[90%]">
-                  <MediaCarousel
-                    mediaItems={CarouselMedia}
-                    isOpen={true}
-                    onClose={() => setOpenModal(false)}
-                    initialIndex={initialIndex}
-                    isEmbedded={true}
-                  />
-                </div>
-              </div>
+            {/* Carousel Wrapper - Full Width/Height */}
+            <div className="w-full h-full flex items-center justify-center">
+              <MediaCarousel
+                mediaItems={CarouselMedia}
+                isOpen={true}
+                onClose={() => setOpenModal(false)}
+                initialIndex={initialIndex}
+                isEmbedded={false} // Set to false for full-screen behavior
+              />
             </div>
           </div>
         )}

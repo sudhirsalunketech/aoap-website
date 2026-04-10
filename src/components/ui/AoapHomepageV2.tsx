@@ -3,12 +3,13 @@
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import CTAButtonV2 from "../common/CTAButtonV2";
-import dynamic from "next/dynamic";
-import { useMobileLayoutState } from "@/hooks/useMobile";
 import Logo from "@/components/ui/Logo";
+import { useMobileLayoutState } from "@/hooks/useMobile";
+import { CAMPSPOT_URL } from "@/lib/constants/common";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
+import CTAButtonV2 from "../common/CTAButtonV2";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
@@ -206,11 +207,11 @@ export default function AoapHomepageV2() {
               aria-hidden="true"
             >
               <source
-                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.webm`}
+                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.webm`}
                 type="video/webm"
               />
               <source
-                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.mp4`}
+                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.mp4`}
                 type="video/mp4"
               />
             </video>
@@ -230,11 +231,11 @@ export default function AoapHomepageV2() {
               aria-hidden="true"
             >
               <source
-                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.webm`}
+                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.webm`}
                 type="video/webm"
               />
               <source
-                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v1.mp4`}
+                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.mp4`}
                 type="video/mp4"
               />
             </video>
@@ -315,7 +316,7 @@ export default function AoapHomepageV2() {
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
               onClick={() => {
                 if (typeof window !== "undefined") {
-                  window.location.href = "/amenities";
+                  window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
                 }
               }}
             />

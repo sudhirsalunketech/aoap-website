@@ -13,6 +13,9 @@ import { getCartItems } from "@/lib/api/catalogs";
 import { submitBookingRequest } from "@/lib/api/guests";
 import { GUEST_ID_KEY } from "@/lib/constants";
 import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
+import MobileSidebar from "@/components/MobileSidebar";
+import { useMobile } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import { showToast } from "@/lib/toast";
 import {
   getFromLocalStorage,
@@ -21,7 +24,7 @@ import {
 } from "@/lib/utils";
 import { selectIsAuthed } from "@/store/features/authSlice";
 import { clearCart } from "@/store/features/cartSlice";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
 import Lottie from "lottie-react";
 import { useSearchParams } from "next/navigation";
@@ -142,6 +145,10 @@ const BookingConfirmationContent = () => {
   const webhookCalledRef = useRef(false);
   const cartFetchedRef = useRef(false);
   const searchParams = useSearchParams();
+  const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  useMobileBodyScroll(isMobileMenuOpen, isMobile);
+
   const bookingId = (searchParams.get("booking_id") || "")
     .replace(/^#/, "")
     .trim();
@@ -340,13 +347,18 @@ const BookingConfirmationContent = () => {
 
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
+      <MobileSidebar
+        isOpen={isMobile && isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
       <MainNavbarV2
         stickyByDefault
         stickyShowsNavLinks
         hideBookingWidget
         isHomepage={false}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       />
-      <div className={styles.pagerWrapper}>
+      <div className={`${styles.pagerWrapper} max-md:!mt-30`}>
         <div className={styles.bodyContainer}>
           <div className={styles.bookingParentWrapper}>
             <div className={styles.bookingHeaderWrapper}>

@@ -1,5 +1,5 @@
-import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
 const axiosAPI = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:9090/api",
@@ -7,7 +7,7 @@ const axiosAPI = axios.create({
   withCredentials: true, // send httpOnly refreshToken cookie with requests
 });
 
-// Request interceptor → attach token if exists
+// Request interceptor → attach token if present
 axiosAPI.interceptors.request.use(
   (config) => {
     const token =
@@ -41,7 +41,7 @@ const processQueue = (error: unknown, token: string | null = null) => {
   pendingRequests = [];
 };
 
-/** URLs that should NOT trigger the refresh flow (to avoid infinite loops) */
+/** URLs that must not trigger refresh (avoid loops / wrong retry semantics) */
 const SKIP_REFRESH_URLS = ["/guest/refresh-token", "/guest/logout"];
 
 const shouldSkipRefresh = (url?: string): boolean => {

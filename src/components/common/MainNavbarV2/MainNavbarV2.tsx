@@ -2,11 +2,11 @@
 
 import FiltersPopup from "@/components/common/FiltersPopup";
 import SignUpPopup from "@/components/common/SignUpPopup";
-import FilterIcon from "@/components/icons/FilterIcon";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { useMobile } from "@/hooks/useMobile";
 import { Link } from "@/i18n/navigation";
+import { Settings2 } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -15,6 +15,7 @@ import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWi
 import CTAButton from "@/components/ui/CTAButton";
 import Logo from "@/components/ui/Logo";
 import NavMegaMenu from "@/components/ui/NavMegaMenu";
+import { PhoneCall } from "lucide-react";
 
 import {
   Dialog,
@@ -345,6 +346,11 @@ export default function MainNavbarV2({
             href: "/accommodations/trackside-cabin",
           },
           {
+            title: "Premium One Bedroom",
+            image: "/images/stays/premium-one-bedroom-1.webp",
+            href: "/accommodations/premium-one-bedrooms",
+          },
+          {
             title: "Standard One Bedrooms",
             image: "/images/dropdown-section-images/stay/duplex-cabin.webp",
             href: "/accommodations/standard-one-bedrooms",
@@ -553,14 +559,7 @@ export default function MainNavbarV2({
                   className="text-white"
                   aria-label="Call AOAP"
                 >
-                  <svg
-                    className="h-8 w-8"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.88 19.88 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.88 19.88 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.37 1.77.72 2.6a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.35 1.7.6 2.6.72A2 2 0 0 1 22 16.92Z" />
-                  </svg>
+                  <PhoneCall />
                 </a>
                 {authMounted && !hideAuth && isAuthEnabledForViewport && (
                   <>
@@ -583,17 +582,10 @@ export default function MainNavbarV2({
                       <SignUpPopup>
                         <button
                           type="button"
-                          className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand-orange)]"
+                          className="flex h-8 w-16 items-center rounded-xl justify-center rounded-sm bg-[var(--brand-orange)]"
                           aria-label="Sign in or create account"
                         >
-                          <Image
-                            src="/images/svg/person.svg"
-                            alt=""
-                            width={20}
-                            height={20}
-                            className="h-5 w-5"
-                            unoptimized
-                          />
+                          <p className="text-md">Login</p>
                         </button>
                       </SignUpPopup>
                     )}
@@ -606,11 +598,36 @@ export default function MainNavbarV2({
 
         {/* Mobile Booking Widget - wrapper adds space from top/left/right; inner bar is the white pill */}
         {!hideBookingWidget && (
-          <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-2">
-            <div
-              className={`flex items-center w-full ${styles.mobileBookingBar}`}
-            >
-              <BookingAvailabilityWidget isMobile={true} />
+          <div className="fixed top-20 left-0 right-0 z-[90] pt-3 px-4">
+            <div className="flex w-full items-center gap-2">
+              <div
+                className={`flex flex-1 min-w-0 ${styles.mobileBookingBar} ${
+                  showFiltersButton
+                    ? `min-h-[48px] items-stretch ${styles.mobileBookingBarWithFilter}`
+                    : "items-center"
+                }`}
+              >
+                <BookingAvailabilityWidget
+                  isMobile={true}
+                  navMobileBarLayout={Boolean(showFiltersButton)}
+                />
+              </div>
+              {showFiltersButton && (
+                <FiltersPopup>
+                  <button
+                    type="button"
+                    className={styles.mobileFilterCircleButton}
+                    aria-label="Filters"
+                  >
+                    <Settings2
+                      aria-hidden
+                      className="shrink-0 text-brand-black"
+                      size={20}
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </FiltersPopup>
+              )}
             </div>
           </div>
         )}
@@ -910,7 +927,12 @@ export default function MainNavbarV2({
                         type="button"
                         className="filter-button w-fit shrink-0"
                       >
-                        <FilterIcon />
+                        <Settings2
+                          aria-hidden
+                          className="shrink-0 text-brand-black"
+                          size={16}
+                          strokeWidth={1.5}
+                        />
                         <span className="filter-text">Filters</span>
                       </button>
                     </FiltersPopup>

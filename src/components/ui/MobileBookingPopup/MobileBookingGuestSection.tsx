@@ -1,7 +1,13 @@
 "use client";
 
+import {
+  ADULTS_MAX_COUNT,
+  CHILDREN_MAX_COUNT,
+  PETS_MAX_COUNT,
+} from "@/constants/configKeys";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
-import Image from "next/image";
+import { showToast } from "@/lib/toast";
+import { Minus, Plus } from "lucide-react";
 import React from "react";
 import styles from "./MobileBookingGuestSection.module.scss";
 
@@ -55,13 +61,7 @@ const GuestCounter = React.memo(function GuestCounter({
           className={styles.counterButton}
           aria-label={`Decrease ${label}`}
         >
-          <Image
-            src="/icons/minus.svg"
-            alt=""
-            width={12}
-            height={2}
-            unoptimized
-          />
+          <Minus size={14} aria-hidden />
         </button>
         <span className="guest-selector-count">{count}</span>
         <button
@@ -71,13 +71,7 @@ const GuestCounter = React.memo(function GuestCounter({
           className={styles.counterButton}
           aria-label={`Increase ${label}`}
         >
-          <Image
-            src="/icons/plus.svg"
-            alt=""
-            width={14}
-            height={14}
-            unoptimized
-          />
+          <Plus size={14} aria-hidden />
         </button>
       </div>
     </div>
@@ -93,6 +87,9 @@ export default function MobileBookingGuestSection({
   onPetsChange,
 }: MobileBookingGuestSectionProps) {
   const { maxGuests, maxChildren, maxPets } = useBookingLimits();
+  const maxAdultsAllowed = Math.min(maxGuests, ADULTS_MAX_COUNT);
+  const maxChildrenAllowed = Math.min(maxChildren, CHILDREN_MAX_COUNT);
+  const maxPetsAllowed = Math.min(maxPets, PETS_MAX_COUNT);
   const MIN_ADULTS = 1;
 
   const handleDecrement = (
@@ -143,28 +140,54 @@ export default function MobileBookingGuestSection({
             if (adults > MIN_ADULTS) handleDecrement(adults, onAdultsChange);
           }}
           onIncrement={() => {
-            if (adults < maxGuests) handleIncrement(adults, onAdultsChange);
+            if (adults >= maxAdultsAllowed) {
+              showToast.warning(
+                "Guest limit",
+                `You can add up to ${maxAdultsAllowed} adult${
+                  maxAdultsAllowed === 1 ? "" : "s"
+                }.`
+              );
+              return;
+            }
+            handleIncrement(adults, onAdultsChange);
           }}
           disableDecrement={adults <= MIN_ADULTS}
-          disableIncrement={adults >= maxGuests}
+          disableIncrement={adults >= maxAdultsAllowed}
         />
         <GuestCounter
           label="Children"
           count={childrenCount}
           onDecrement={() => handleDecrement(childrenCount, onChildrenChange)}
           onIncrement={() => {
-            if (childrenCount < maxChildren)
-              handleIncrement(childrenCount, onChildrenChange);
+            if (childrenCount >= maxChildrenAllowed) {
+              showToast.warning(
+                "Guest limit",
+                `You can add up to ${maxChildrenAllowed} ${
+                  maxChildrenAllowed === 1 ? "child" : "children"
+                }.`
+              );
+              return;
+            }
+            handleIncrement(childrenCount, onChildrenChange);
           }}
           disableDecrement={childrenCount === 0}
-          disableIncrement={childrenCount >= maxChildren}
+          disableIncrement={childrenCount >= maxChildrenAllowed}
         />
         <GuestCounter
           label="Pets"
           count={pets}
           onDecrement={() => handleDecrement(pets, onPetsChange)}
           onIncrement={() => {
-            if (pets < maxPets) handleIncrement(pets, onPetsChange);
+            if (pets >= maxPetsAllowed) {
+              showToast.warning(
+                "Pet limit",
+                `You can add up to ${maxPetsAllowed} pet${
+                  maxPetsAllowed === 1 ? "" : "s"
+                }.`
+              );
+              return;
+            }
+            handleIncrement(pets, onPetsChange);
           }}
           disableDecrement={pets === 0}
           disableIncrement={pets >= maxPets}

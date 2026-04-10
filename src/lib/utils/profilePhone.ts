@@ -1,32 +1,46 @@
-import { COUNTRIES } from "@/lib/constants/countryCode";
-
-/** Longest dial code first so +91 wins over +9-style ambiguity on numbers like +9198…. */
-const DIAL_CODES_DESC = [...new Set(COUNTRIES.map((c) => c.code))].sort(
-  (a, b) => b.length - a.length
-);
+import { getAllDialCodesLongestFirst } from "@/lib/phone/phoneDialCountryOptions";
+import parsePhoneNumberFromString from "libphonenumber-js";
 
 /**
- * Split stored E.164-style profile.mobile into country dial code + national digits
- * for checkout (matches PhoneField country list).
+ * Split stored E.164-style profile.mobile into dial prefix, national digits, and ISO
+ * (for libphonenumber + shared calling codes like +1).
  */
 export function splitProfileMobile(mobile: string | null | undefined): {
   countryCode: string;
   nationalNumber: string;
+  phoneCountryIso: string;
 } {
   if (!mobile?.trim()) {
-    return { countryCode: "+1", nationalNumber: "" };
+    return { countryCode: "+1", nationalNumber: "", phoneCountryIso: "US" };
   }
   const m = mobile.trim();
-  if (!m.startsWith("+")) {
-    return { countryCode: "+1", nationalNumber: m.replace(/\D/g, "") };
-  }
-  for (const code of DIAL_CODES_DESC) {
-    if (m.startsWith(code)) {
+  if (m.startsWith("+")) {
+    const parsed = parsePhoneNumberFromString(m);
+    if (parsed?.country) {
       return {
-        countryCode: code,
-        nationalNumber: m.slice(code.length).replace(/\D/g, ""),
+        countryCode: `+${parsed.countryCallingCode}`,
+        nationalNumber: String(parsed.nationalNumber),
+        phoneCountryIso: parsed.country,
       };
     }
+    for (const code of getAllDialCodesLongestFirst()) {
+      if (m.startsWith(code)) {
+        return {
+          countryCode: code,
+          nationalNumber: m.slice(code.length).replace(/\D/g, ""),
+          phoneCountryIso: "US",
+        };
+      }
+    }
+    return {
+      countryCode: "+1",
+      nationalNumber: m.slice(1).replace(/\D/g, ""),
+      phoneCountryIso: "US",
+    };
   }
-  return { countryCode: "+1", nationalNumber: m.slice(1).replace(/\D/g, "") };
+  return {
+    countryCode: "+1",
+    nationalNumber: m.replace(/\D/g, ""),
+    phoneCountryIso: "US",
+  };
 }

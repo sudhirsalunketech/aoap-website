@@ -1,8 +1,4 @@
-import {
-  EMAIL_REGEX,
-  LIMITS,
-  NAME_REGEX,
-} from "@/app/[locale]/group-booking/proposalSchema";
+import { EMAIL_REGEX, LIMITS, NAME_REGEX } from "@/schemas/proposalSchema";
 import { z } from "zod";
 
 /** National number (digits only); length bounds allow common E.164 local lengths. */

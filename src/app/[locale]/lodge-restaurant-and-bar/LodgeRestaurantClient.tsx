@@ -7,6 +7,7 @@ import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import MobileSidebar from "@/components/MobileSidebar";
 import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
+import { COCTAIL_MENU } from "@/lib/constants/common";
 import styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -18,6 +19,8 @@ import FoodSectionData, {
 const CAMPSPOT_URL =
   process.env.NEXT_PUBLIC_CAMPSPOT_URL ??
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
+
+const dinnerMenuPdfHref = `${process.env.NEXT_PUBLIC_S3_BASE_URL}/${COCTAIL_MENU}`;
 
 export default function LodgeRestaurantClient() {
   const isMobile = useMobile();
@@ -151,7 +154,19 @@ export default function LodgeRestaurantClient() {
               <p className="font-semibold">
                 Due to State laws, Alcoholic Beverages (beer, wine, standard
                 cocktails) are not included in the all-inclusive package but
-                still available for purchase.
+                still available for purchase.{" "}
+                <a
+                  href={dinnerMenuPdfHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-semibold`}
+                >
+                  <span
+                    className={`font-bold text-black cursor-pointer hover:underline`}
+                  >
+                    View cocktail menu
+                  </span>
+                </a>
               </p>
             </div>
           </div>

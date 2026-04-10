@@ -4,6 +4,12 @@
   background-color: $light-grey-1;
 }
 
+// Navbar mobile pill + filter: ~40% of row (pairs with BookingCalendar flex 6)
+.navMobilePillGuestSegment {
+  flex: 4 1 0%;
+  min-width: 0;
+}
+
 .checkAvailabilityButton {
   margin-left: 4em;
 }

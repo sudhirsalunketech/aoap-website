@@ -300,7 +300,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <CTAButtonV2
                                 text={card.buttonText}
                                 variant="white"
-                                iconSrc="/images/svg/car.svg"
+                                iconSrc="/images/svg/buggy.svg"
                                 onClick={() => {
                                   router.push(
                                     `/itineraries?category=${card.id}`

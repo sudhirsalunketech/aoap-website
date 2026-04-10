@@ -458,7 +458,7 @@ export default function NavMegaMenu({
                                   bgColor="#FFFFFF"
                                   textColor="#1F1F1F"
                                   isMobile={false}
-                                  iconSrc="/images/svg/car.svg"
+                                  iconSrc="/images/svg/buggy.svg"
                                   iconBackgroundColor="#FFFFFF"
                                   iconWrapperClassName="border-1 border-[#F5A039]"
                                   className="h-full"

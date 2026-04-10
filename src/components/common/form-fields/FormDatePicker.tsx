@@ -261,6 +261,8 @@ export type FormDatePickerProps = {
   isFieldRequired?: boolean;
   minYear?: number;
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** When true, the calendar cannot be opened and the value is display-only */
+  readOnly?: boolean;
 };
 
 export default function FormDatePicker({
@@ -280,10 +282,15 @@ export default function FormDatePicker({
   isFieldRequired,
   minYear = FORM_DATE_PICKER_EARLIEST_YEAR,
   weekStartsOn = 1,
+  readOnly = false,
 }: FormDatePickerProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const today = startOfToday();
+
+  useEffect(() => {
+    if (readOnly && open) setOpen(false);
+  }, [readOnly, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -314,14 +321,32 @@ export default function FormDatePicker({
       className={cn(styles.fieldWrapper, fieldWrapperClassName)}
     >
       <label className={labelClassName}>
-        {label}
-        {isFieldRequired && <span className="text-red-600">*</span>}
+        {label} {""}
+        {isFieldRequired ? (
+          <span className="text-red-600">*</span>
+        ) : (
+          <span className="text-sm font-normal text-gray-500">(Optional)</span>
+        )}
       </label>
       <button
         type="button"
-        onClick={() => setOpen((previous) => !previous)}
+        disabled={readOnly}
+        onClick={() => {
+          if (readOnly) return;
+          setOpen((previous) => !previous);
+        }}
         className={triggerButtonClassName}
-        style={triggerButtonStyle}
+        style={{
+          ...{
+            ...triggerButtonStyle,
+            ...(errorMessage ? { borderColor: "var(--error-red)" } : {}),
+          },
+          ...(readOnly && {
+            backgroundColor: "var(--surface-bg-soft)",
+            cursor: "default",
+            opacity: 1,
+          }),
+        }}
       >
         <span
           className={displayTextClassName}
@@ -353,7 +378,7 @@ export default function FormDatePicker({
         </p>
       ) : null}
 
-      {open && (
+      {open && !readOnly && (
         <div className={styles.calendarPopover}>
           <DayPicker
             mode="single"

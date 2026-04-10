@@ -14,7 +14,7 @@ type SmartCTAButtonProps = {
 
 export default function SmartCTAButton({
   text,
-  iconSrc = "/images/svg/car.svg",
+  iconSrc = "/images/svg/buggy.svg",
   bgColor = "#F5A039",
   textColor = "#FFFFFF",
   onClick,
