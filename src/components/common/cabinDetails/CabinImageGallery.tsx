@@ -34,18 +34,18 @@ const CabinImageGallery = ({ media, renderImage }: CabinImageGalleryProps) => {
   };
 
   return (
-    <div className="grid grid-cols-2 gap-2 md:gap-3 p-2 md:p-4">
+    <div className="grid grid-cols-2 gap-2 md:gap-3 md:py-4 h-110 2xl:h-150 overflow-hidden rounded-lg">
       {/* Main Image - Left side */}
-      <div className="relative aspect-[4/3] md:aspect-square rounded-l-lg overflow-hidden">
+      <div className="relative w-full h-full md:aspect-square rounded-l-lg overflow-hidden rounded-lg">
         {mainImage && render(mainImage, 0, true)}
       </div>
 
       {/* Thumbnail Grid - Right side */}
-      <div className="grid grid-cols-2 gap-2 md:gap-3">
+      <div className="grid grid-cols-2 gap-2 md:gap-3 h-full">
         {thumbnailImages.map((img, index) => (
           <div
             key={index}
-            className={`relative aspect-square overflow-hidden ${
+            className={`relative overflow-hidden w-full rounded-lg ${
               // Round corners for edge images
               index === 1 ? "rounded-tr-lg" : ""
             } ${index === 3 ? "rounded-br-lg" : ""}`}

@@ -8,11 +8,18 @@ import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import ToggleOption from "@/components/common/ToggleOption";
 import careerPhoneStyles from "@/components/ui/styles/careerform.module.scss";
-import { COUNTRIES } from "@/lib/constants/countryCode";
+import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
+import { getAllPhoneDialCountryOptions } from "@/lib/phone/phoneDialCountryOptions";
 import { splitProfileMobile } from "@/lib/utils/profilePhone";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   addressDetails,
   personalDetails,
@@ -30,12 +37,18 @@ import {
   type MobileLoginResponse,
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
-import { validateUsPhone10 } from "@/lib/constants/authValidation";
 import {
   apiIsoDobToFormDisplay,
   dobFormValueToApiIso,
   parseDobFormValue,
 } from "@/lib/constants/dobFormat";
+import {
+  getCheckoutPhoneIso,
+  isCheckoutPhoneValid,
+  parseCheckoutNationalNumber,
+  validateCheckoutLoginPhone,
+} from "@/lib/phone/checkoutPhoneValidation";
+import type { PhoneDialCountryOption } from "@/lib/phone/phoneDialCountryOptions";
 import { showToast } from "@/lib/toast";
 import { cn, getBaseUrl, setToLocalStorage } from "@/lib/utils";
 import {
@@ -89,106 +102,136 @@ const ADDRESS_MAX_LENGTH = 100;
 const CITY_MAX_LENGTH = 90;
 const POSTAL_CODE_MIN_LENGTH = 3;
 const POSTAL_CODE_MAX_LENGTH = 10;
-const PHONE_MAX_LENGTH = 15;
+/** National-digit input cap; validity is enforced with libphonenumber-js. */
+const PHONE_NATIONAL_INPUT_MAX_LENGTH = 20;
 const VALIDATION_DELAY_MS = 900;
-type CountryOption = { name: string; code: string; short: string };
-
-function uniqueCountriesForCheckout(): CountryOption[] {
-  return COUNTRIES.filter(
-    (country, index, self) =>
-      self.findIndex((current) => current.code === country.code) === index
-  );
-}
+type CountryOption = PhoneDialCountryOption;
 
 function defaultCheckoutLoginCountry(): CountryOption {
-  const list = uniqueCountriesForCheckout();
+  const list = getAllPhoneDialCountryOptions();
   return list.find((c) => c.short === "US") ?? list[0];
 }
 
-const checkoutSchema = z.object({
-  firstName: z
-    .string()
-    .min(1, "First Name is required.")
-    .max(
-      NAME_MAX_LENGTH,
-      `First Name must be at most ${NAME_MAX_LENGTH} characters.`
-    )
-    .regex(/^[A-Za-z\s-]+$/, "First Name can contain letters only."),
-  lastName: z
-    .string()
-    .min(1, "Last Name is required.")
-    .max(
-      NAME_MAX_LENGTH,
-      `Last Name must be at most ${NAME_MAX_LENGTH} characters.`
-    )
-    .regex(/^[A-Za-z\s-]+$/, "Last Name can contain letters only."),
-  email: z
-    .string()
-    .min(1, "Email is required.")
-    .email("Please enter a valid email address."),
-  countryCode: z.string().min(1, "Select country code."),
-  phone: z
-    .string()
-    .regex(/^\d+$/, "Phone number can contain numbers only.")
-    .min(10, "A valid phone number is required.")
-    .max(PHONE_MAX_LENGTH, "Phone number is too long."),
-  dob: z
-    .string()
-    .min(1, "Date of birth is required.")
-    .refine(
-      (val) => !val || val === "" || parseDobFormValue(val) !== null,
-      "Please enter a valid date of birth."
-    )
-    .refine((val) => {
-      if (!val || val === "") return true;
-      const dob = parseDobFormValue(val);
-      if (!dob) return false;
-      const today = new Date();
-      let age = today.getFullYear() - dob.getFullYear();
-      if (
-        today.getMonth() < dob.getMonth() ||
-        (today.getMonth() === dob.getMonth() && today.getDate() < dob.getDate())
-      ) {
-        age--;
-      }
-      return age >= MIN_AGE;
-    }, `Must be at least ${MIN_AGE} years old to proceed.`),
-  address1: z
-    .string()
-    .min(5, "Address Line 1 is required.")
-    .max(
-      ADDRESS_MAX_LENGTH,
-      `Address Line 1 must be at most ${ADDRESS_MAX_LENGTH} characters.`
-    ),
-  address2: z
-    .string()
-    .max(
-      ADDRESS_MAX_LENGTH,
-      `Address Line 2 must be at most ${ADDRESS_MAX_LENGTH} characters.`
-    )
-    .optional(),
-  city: z
-    .string()
-    .min(1, "City is required.")
-    .max(CITY_MAX_LENGTH, `City must be at most ${CITY_MAX_LENGTH} characters.`)
-    .regex(/^[A-Za-z\s]+$/, "City can contain letters and spaces only."),
-  stateProvince: z.string().min(1, "State/Province is required."),
-  postalCode: z
-    .string()
-    .min(
-      POSTAL_CODE_MIN_LENGTH,
-      `Postal/Zip Code must be at least ${POSTAL_CODE_MIN_LENGTH} characters.`
-    )
-    .max(
-      POSTAL_CODE_MAX_LENGTH,
-      `Postal/Zip Code must be at most ${POSTAL_CODE_MAX_LENGTH} characters.`
-    )
-    .regex(
-      /^[A-Za-z0-9\- ]+$/,
-      "Postal/Zip Code can contain letters, numbers, spaces and hyphens only."
-    ),
-  country: z.string().min(1, "Country is required."),
-});
+const checkoutSchema = z
+  .object({
+    firstName: z
+      .string()
+      .min(1, "First Name is required.")
+      .max(
+        NAME_MAX_LENGTH,
+        `First Name must be at most ${NAME_MAX_LENGTH} characters.`
+      )
+      .regex(/^[A-Za-z\s-]+$/, "First Name can contain letters only."),
+    lastName: z
+      .string()
+      .min(1, "Last Name is required.")
+      .max(
+        NAME_MAX_LENGTH,
+        `Last Name must be at most ${NAME_MAX_LENGTH} characters.`
+      )
+      .regex(/^[A-Za-z\s-]+$/, "Last Name can contain letters only."),
+    email: z
+      .string()
+      .min(1, "Email is required.")
+      .email("Please enter a valid email address."),
+    countryCode: z.string().min(1, "Select country code."),
+    phoneCountryIso: z.string().min(2, "Select country code."),
+    phone: z
+      .string()
+      .min(1, "Phone number is required.")
+      .regex(/^\d+$/, "Phone number can contain numbers only.")
+      .max(PHONE_NATIONAL_INPUT_MAX_LENGTH, "Phone number is too long."),
+    dob: z
+      .string()
+      .min(1, "Date of birth is required.")
+      .refine(
+        (val) => !val || val === "" || parseDobFormValue(val) !== null,
+        "Please enter a valid date of birth."
+      )
+      .refine((val) => {
+        if (!val || val === "") return true;
+        const dob = parseDobFormValue(val);
+        if (!dob) return false;
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        if (
+          today.getMonth() < dob.getMonth() ||
+          (today.getMonth() === dob.getMonth() &&
+            today.getDate() < dob.getDate())
+        ) {
+          age--;
+        }
+        return age >= MIN_AGE;
+      }, `Must be at least ${MIN_AGE} years old to proceed.`),
+    address1: z
+      .string()
+      .min(5, "Address Line 1 is required.")
+      .max(
+        ADDRESS_MAX_LENGTH,
+        `Address Line 1 must be at most ${ADDRESS_MAX_LENGTH} characters.`
+      ),
+    address2: z
+      .string()
+      .max(
+        ADDRESS_MAX_LENGTH,
+        `Address Line 2 must be at most ${ADDRESS_MAX_LENGTH} characters.`
+      )
+      .optional(),
+    city: z
+      .string()
+      .min(1, "City is required.")
+      .max(
+        CITY_MAX_LENGTH,
+        `City must be at most ${CITY_MAX_LENGTH} characters.`
+      )
+      .regex(/^[A-Za-z\s]+$/, "City can contain letters and spaces only."),
+    stateProvince: z.string().min(1, "State/Province is required."),
+    postalCode: z
+      .string()
+      .min(
+        POSTAL_CODE_MIN_LENGTH,
+        `Postal/Zip Code must be at least ${POSTAL_CODE_MIN_LENGTH} characters.`
+      )
+      .max(
+        POSTAL_CODE_MAX_LENGTH,
+        `Postal/Zip Code must be at most ${POSTAL_CODE_MAX_LENGTH} characters.`
+      )
+      .regex(
+        /^[A-Za-z0-9\- ]+$/,
+        "Postal/Zip Code can contain letters, numbers, spaces and hyphens only."
+      ),
+    country: z.string().min(1, "Country is required."),
+  })
+  .superRefine((data, ctx) => {
+    const iso = getCheckoutPhoneIso(data.countryCode, data.phoneCountryIso);
+    if (!iso) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Select your country code from the list.",
+        path: ["phoneCountryIso"],
+      });
+    } else if (
+      !isCheckoutPhoneValid(data.countryCode, data.phone, data.phoneCountryIso)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Enter a valid phone number for the selected country.",
+        path: ["phone"],
+      });
+    }
+
+    const regions = getRegionsForCountryName(data.country);
+    if (!regions || regions.length === 0) return;
+    const state = data.stateProvince.trim();
+    if (!state || !regions.includes(state)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message:
+          "Please select a valid state or region for the selected country.",
+        path: ["stateProvince"],
+      });
+    }
+  });
 
 export type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
@@ -218,34 +261,21 @@ function extractTokenFromMobileLoginResponse(
   }
 }
 
-function validateCheckoutLoginPhone(
-  countryCode: string,
-  raw: string
-): { value: string | null; error: string } {
-  const digits = raw.replace(/\D/g, "");
-  if (!digits) return { value: null, error: "Phone number is required." };
-  if (countryCode === "+1") {
-    return validateUsPhone10(digits);
-  }
-  if (digits.length < 10 || digits.length > PHONE_MAX_LENGTH) {
-    return { value: null, error: "A valid phone number is required." };
-  }
-  return { value: digits, error: "" };
-}
-
 // Phone Field Component
 const PhoneField: React.FC<{
   control: Control<CheckoutFormValues>;
   register: UseFormRegister<CheckoutFormValues>;
+  setValue: UseFormSetValue<CheckoutFormValues>;
   errors: FieldErrors<CheckoutFormValues> | undefined;
   countryOptions: CountryOption[];
   readOnly?: boolean;
-}> = ({ control, register, errors, countryOptions, readOnly }) => {
+}> = ({ control, register, setValue, errors, countryOptions, readOnly }) => {
   const [hint, setHint] = useState<string | null>(null);
   const hintTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const countryCodeRef = React.useRef<HTMLDivElement>(null);
+  const phoneWrapperRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLSpanElement>(null);
   const [isCodeOpen, setIsCodeOpen] = useState<boolean>(false);
+  const [dialPanelSearch, setDialPanelSearch] = useState("");
   const usCountry =
     countryOptions.find((country) => country.short === "US") ||
     countryOptions[0];
@@ -253,6 +283,32 @@ const PhoneField: React.FC<{
     useState<CountryOption>(usCountry);
   const [selectWidth, setSelectWidth] = useState<number>(60);
   const selectedCode = useWatch({ control, name: "countryCode" });
+  const selectedIso = useWatch({ control, name: "phoneCountryIso" });
+
+  const filteredDialCountries = useMemo(() => {
+    const q = dialPanelSearch.trim().toLowerCase();
+    if (!q) return countryOptions;
+    return countryOptions.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.code.toLowerCase().includes(q) ||
+        c.short.toLowerCase().includes(q)
+    );
+  }, [countryOptions, dialPanelSearch]);
+
+  const orderedDialCountries = useMemo(() => {
+    const selectedKey = `${selectedCountry.code}|${selectedCountry.short}`;
+    const selected = countryOptions.find(
+      (c) => `${c.code}|${c.short}` === selectedKey
+    );
+    if (!selected) return filteredDialCountries;
+    return [
+      selected,
+      ...filteredDialCountries.filter(
+        (c) => `${c.code}|${c.short}` !== selectedKey
+      ),
+    ];
+  }, [countryOptions, filteredDialCountries, selectedCountry]);
 
   const showHint = (msg: string) => {
     setHint(msg);
@@ -261,10 +317,14 @@ const PhoneField: React.FC<{
   };
 
   useEffect(() => {
+    if (!isCodeOpen) setDialPanelSearch("");
+  }, [isCodeOpen]);
+
+  useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
       if (
-        countryCodeRef.current &&
-        !countryCodeRef.current.contains(event.target as Node)
+        phoneWrapperRef.current &&
+        !phoneWrapperRef.current.contains(event.target as Node)
       ) {
         setIsCodeOpen(false);
       }
@@ -274,9 +334,9 @@ const PhoneField: React.FC<{
   }, []);
 
   useEffect(() => {
-    if (selectedCode) {
+    if (selectedCode && selectedIso) {
       const matched = countryOptions.find(
-        (country) => country.code === selectedCode
+        (c) => c.code === selectedCode && c.short === selectedIso
       );
       if (
         matched &&
@@ -291,9 +351,11 @@ const PhoneField: React.FC<{
     const text = `${selectedCountry.code} (${selectedCountry.short})`;
     measureRef.current.textContent = text;
     setSelectWidth(Math.max(60, measureRef.current.offsetWidth + 28));
-  }, [selectedCode, countryOptions, selectedCountry]);
+  }, [selectedCode, selectedIso, countryOptions, selectedCountry]);
 
-  const phoneRowHasError = Boolean(errors?.countryCode || errors?.phone);
+  const phoneRowHasError = Boolean(
+    errors?.countryCode || errors?.phoneCountryIso || errors?.phone
+  );
 
   return (
     <div className={styles.formGroup}>
@@ -301,9 +363,11 @@ const PhoneField: React.FC<{
         Phone Number<span className="text-red-600">*</span>
       </label>
       <div
+        ref={phoneWrapperRef}
         className={`relative ${styles.phoneWrapper} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
         style={phoneRowHasError ? { borderColor: "#ff0000" } : undefined}
       >
+        <input type="hidden" {...register("phoneCountryIso")} />
         <span
           ref={measureRef}
           className={careerPhoneStyles.measureSpan}
@@ -313,49 +377,67 @@ const PhoneField: React.FC<{
           name="countryCode"
           control={control}
           render={({ field }) => (
-            <div
-              ref={countryCodeRef}
-              className={careerPhoneStyles.countryDropdown}
-              style={{ width: selectWidth, alignSelf: "stretch" }}
-            >
-              <button
-                type="button"
-                className={`${careerPhoneStyles.countryTrigger} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
-                onClick={() => !readOnly && setIsCodeOpen((prev) => !prev)}
-                disabled={readOnly}
-                aria-expanded={isCodeOpen}
-                aria-haspopup="listbox"
+            <>
+              <div
+                className={careerPhoneStyles.countryDropdown}
+                style={{ width: selectWidth, alignSelf: "stretch" }}
               >
-                <span className={careerPhoneStyles.countryTriggerText}>
-                  {selectedCountry.code} ({selectedCountry.short})
-                </span>
-                <span
-                  className={`${careerPhoneStyles.countryArrow} ${isCodeOpen ? careerPhoneStyles.arrowOpen : ""}`}
+                <button
+                  type="button"
+                  className={`${careerPhoneStyles.countryTrigger} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
+                  onClick={() => !readOnly && setIsCodeOpen((prev) => !prev)}
+                  disabled={readOnly}
+                  aria-expanded={isCodeOpen}
+                  aria-haspopup="true"
                 >
-                  <Image
-                    src="/images/svg/BlackArrow-dropDown.svg"
-                    alt=""
-                    width={9}
-                    height={9}
-                  />
-                </span>
-              </button>
+                  <span className={careerPhoneStyles.countryTriggerText}>
+                    {selectedCountry.code} ({selectedCountry.short})
+                  </span>
+                  <span
+                    className={`${careerPhoneStyles.countryArrow} ${isCodeOpen ? careerPhoneStyles.arrowOpen : ""}`}
+                  >
+                    <Image
+                      src="/images/svg/BlackArrow-dropDown.svg"
+                      alt=""
+                      width={9}
+                      height={9}
+                    />
+                  </span>
+                </button>
+              </div>
               {isCodeOpen && !readOnly && (
-                <div className={careerPhoneStyles.countryPanel} role="listbox">
-                  {countryOptions.map((country) => {
+                <div
+                  className={`${careerPhoneStyles.countryPanel} ${styles.phoneDialDropdownFullWidth}`}
+                >
+                  <div className={styles.phoneDialPanelSearchWrap}>
+                    <input
+                      type="text"
+                      className={styles.phoneDialPanelSearch}
+                      value={dialPanelSearch}
+                      onChange={(e) => setDialPanelSearch(e.target.value)}
+                      placeholder="Search country code"
+                      aria-label="Search country calling codes"
+                      onClick={(e) => e.stopPropagation()}
+                      onMouseDown={(e) => e.stopPropagation()}
+                    />
+                  </div>
+                  {orderedDialCountries.map((country) => {
                     const isSelected =
                       selectedCountry.code === country.code &&
                       selectedCountry.short === country.short;
                     return (
                       <button
-                        key={`${country.name}-${country.code}`}
+                        key={country.short}
                         type="button"
-                        role="option"
-                        aria-selected={isSelected}
                         className={`${careerPhoneStyles.countryOption} ${isSelected ? careerPhoneStyles.countryOptionSelected : ""}`}
                         onClick={() => {
                           setSelectedCountry(country);
                           field.onChange(country.code);
+                          setValue("phoneCountryIso", country.short, {
+                            shouldValidate: true,
+                            shouldDirty: true,
+                            shouldTouch: true,
+                          });
                           field.onBlur();
                           setIsCodeOpen(false);
                         }}
@@ -371,7 +453,7 @@ const PhoneField: React.FC<{
                   })}
                 </div>
               )}
-            </div>
+            </>
           )}
         />
         <input
@@ -381,7 +463,8 @@ const PhoneField: React.FC<{
           className={`${styles.phoneInput} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
           inputMode="numeric"
           pattern="[0-9]*"
-          maxLength={PHONE_MAX_LENGTH}
+          maxLength={PHONE_NATIONAL_INPUT_MAX_LENGTH}
+          onFocus={() => setIsCodeOpen(false)}
           onKeyDown={(e) => {
             if (
               e.key.length === 1 &&
@@ -397,7 +480,7 @@ const PhoneField: React.FC<{
             const target = e.currentTarget;
             const cleaned = target.value
               .replace(/\D/g, "")
-              .slice(0, PHONE_MAX_LENGTH);
+              .slice(0, PHONE_NATIONAL_INPUT_MAX_LENGTH);
             if (cleaned !== target.value) {
               showHint("Special characters are not allowed");
             }
@@ -411,6 +494,11 @@ const PhoneField: React.FC<{
       )}
       {errors?.countryCode && (
         <p className={styles.fieldErrorText}>{errors.countryCode.message}</p>
+      )}
+      {errors?.phoneCountryIso && (
+        <p className={styles.fieldErrorText}>
+          {errors.phoneCountryIso.message}
+        </p>
       )}
       {!errors?.phone && hint && <p className={styles.fieldHintText}>{hint}</p>}
     </div>
@@ -771,9 +859,10 @@ const CheckoutForm: React.FC = () => {
 
   const [checkoutLoginSelectedCountry, setCheckoutLoginSelectedCountry] =
     useState<CountryOption>(() => defaultCheckoutLoginCountry());
-  const checkoutLoginCountryDropdownRef = useRef<HTMLDivElement>(null);
+  const checkoutLoginPhoneWrapperRef = useRef<HTMLDivElement>(null);
   const checkoutLoginMeasureRef = useRef<HTMLSpanElement>(null);
   const [checkoutLoginCodeOpen, setCheckoutLoginCodeOpen] = useState(false);
+  const [checkoutLoginDialSearch, setCheckoutLoginDialSearch] = useState("");
   const [checkoutLoginSelectWidth, setCheckoutLoginSelectWidth] =
     useState<number>(72);
   const [checkoutLoginPhoneDigits, setCheckoutLoginPhoneDigits] =
@@ -813,7 +902,12 @@ const CheckoutForm: React.FC = () => {
     setCheckoutPhoneOtpToken(null);
     setCheckoutPhoneLoginFullMobile("");
     setCheckoutPhoneLoginReentryFromOtp(false);
+    setCheckoutLoginDialSearch("");
   }, []);
+
+  useEffect(() => {
+    if (!checkoutLoginCodeOpen) setCheckoutLoginDialSearch("");
+  }, [checkoutLoginCodeOpen]);
 
   useEffect(() => {
     if (!checkoutLoginMeasureRef.current) return;
@@ -827,8 +921,8 @@ const CheckoutForm: React.FC = () => {
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (
-        checkoutLoginCountryDropdownRef.current &&
-        !checkoutLoginCountryDropdownRef.current.contains(e.target as Node)
+        checkoutLoginPhoneWrapperRef.current &&
+        !checkoutLoginPhoneWrapperRef.current.contains(e.target as Node)
       ) {
         setCheckoutLoginCodeOpen(false);
       }
@@ -895,7 +989,8 @@ const CheckoutForm: React.FC = () => {
     if (checkoutSendingPhoneOtp) return;
     const { value: digits, error } = validateCheckoutLoginPhone(
       checkoutLoginSelectedCountry.code,
-      checkoutLoginPhoneDigits
+      checkoutLoginPhoneDigits,
+      checkoutLoginSelectedCountry.short
     );
     if (!digits) {
       showToast.error("Error!", error);
@@ -1007,12 +1102,39 @@ const CheckoutForm: React.FC = () => {
 
   const isCheckoutPhoneOtpComplete = checkoutPhoneOtp.every((d) => d !== "");
 
-  // Phone country code from shared countryCode constants
-  const countryOptions = COUNTRIES.filter(
-    (country, index, self) =>
-      self.findIndex((current) => current.code === country.code) === index
+  const countryOptions = useMemo(() => getAllPhoneDialCountryOptions(), []);
+  const countryCodeOptions = useMemo(
+    () => [...new Set(countryOptions.map((c) => c.code))].sort(),
+    [countryOptions]
   );
-  const countryCodeOptions = countryOptions.map((country) => country.code);
+  const checkoutLoginFilteredCountries = useMemo(() => {
+    const q = checkoutLoginDialSearch.trim().toLowerCase();
+    if (!q) return countryOptions;
+    return countryOptions.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.code.toLowerCase().includes(q) ||
+        c.short.toLowerCase().includes(q)
+    );
+  }, [countryOptions, checkoutLoginDialSearch]);
+
+  const checkoutLoginOrderedCountries = useMemo(() => {
+    const selectedKey = `${checkoutLoginSelectedCountry.code}|${checkoutLoginSelectedCountry.short}`;
+    const selected = countryOptions.find(
+      (c) => `${c.code}|${c.short}` === selectedKey
+    );
+    if (!selected) return checkoutLoginFilteredCountries;
+    return [
+      selected,
+      ...checkoutLoginFilteredCountries.filter(
+        (c) => `${c.code}|${c.short}` !== selectedKey
+      ),
+    ];
+  }, [
+    countryOptions,
+    checkoutLoginFilteredCountries,
+    checkoutLoginSelectedCountry,
+  ]);
 
   // Split fields for rendering
   const phoneFieldIndex = personalDetails.findIndex(
@@ -1067,6 +1189,15 @@ const CheckoutForm: React.FC = () => {
       };
     }
 
+    if (fieldId === "state") {
+      return {
+        allowPattern: /[A-Za-z\s\-'.]/,
+        maxLength: CITY_MAX_LENGTH,
+        hintMessage: "Special characters are not allowed",
+        casing: "titlecase" as const,
+      };
+    }
+
     if (fieldId === "zip") {
       return {
         allowPattern: /[A-Za-z0-9\- ]/,
@@ -1087,6 +1218,7 @@ const CheckoutForm: React.FC = () => {
     reset,
     setValue,
     watch,
+    getValues,
     formState: { errors, isValid },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
@@ -1094,15 +1226,18 @@ const CheckoutForm: React.FC = () => {
     reValidateMode: "onChange",
     delayError: VALIDATION_DELAY_MS,
     defaultValues: (() => {
-      const { countryCode: profileDial, nationalNumber } = splitProfileMobile(
-        profile?.mobile
-      );
+      const {
+        countryCode: profileDial,
+        nationalNumber,
+        phoneCountryIso,
+      } = splitProfileMobile(profile?.mobile);
       return {
         firstName: profile?.firstName || "",
         lastName: profile?.lastName || "",
         email: profile?.email || "",
         phone: nationalNumber,
         countryCode: profileDial,
+        phoneCountryIso,
         address1: profile?.addressLine1 || "",
         address2: profile?.addressLine2 || "",
         city: profile?.city || "",
@@ -1117,15 +1252,23 @@ const CheckoutForm: React.FC = () => {
   useEffect(() => {
     if (!profile) return;
     reset((prev) => {
-      const { countryCode: dial, nationalNumber } = splitProfileMobile(
-        profile.mobile
-      );
+      const {
+        countryCode: dial,
+        nationalNumber,
+        phoneCountryIso,
+      } = splitProfileMobile(profile.mobile);
       return {
         ...prev,
         firstName: profile.firstName || prev.firstName,
         lastName: profile.lastName || prev.lastName,
         email: profile.email || prev.email,
-        ...(profile.mobile ? { phone: nationalNumber, countryCode: dial } : {}),
+        ...(profile.mobile
+          ? {
+              phone: nationalNumber,
+              countryCode: dial,
+              phoneCountryIso,
+            }
+          : {}),
         dob: profile.dob ? apiIsoDobToFormDisplay(profile.dob) : prev.dob,
         address1: profile.addressLine1 ?? prev.address1,
         address2: profile.addressLine2 ?? prev.address2,
@@ -1136,6 +1279,29 @@ const CheckoutForm: React.FC = () => {
       };
     });
   }, [profile, reset]);
+
+  const selectedCountry = watch("country");
+  const mergedStateField = useMemo(() => {
+    const base = addressDetails.find((f) => f.id === "state");
+    if (!base) return null;
+    const regions = getRegionsForCountryName(selectedCountry || "");
+    if (!regions || regions.length === 0) {
+      return { ...base, type: "text" as const, options: [] };
+    }
+    return { ...base, type: "select" as const, options: regions };
+  }, [selectedCountry]);
+
+  useEffect(() => {
+    const regions = getRegionsForCountryName(selectedCountry || "");
+    if (!regions || regions.length === 0) return;
+    const current = getValues("stateProvince");
+    if (current && !regions.includes(current)) {
+      setValue("stateProvince", "", {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
+    }
+  }, [selectedCountry, getValues, setValue]);
 
   /** RHF `isValid` can stay false with `delayError` + resolver; mirror Zod for the CTA. */
   const formValues = watch();
@@ -1215,8 +1381,13 @@ const CheckoutForm: React.FC = () => {
     dispatch(setGuestError(null));
 
     try {
-      // Format phone number: combine countryCode + phone
-      const fullPhone = `${data.countryCode}${data.phone}`;
+      const normalized = parseCheckoutNationalNumber(
+        data.countryCode,
+        data.phone,
+        data.phoneCountryIso
+      );
+      const nationalDigits = normalized?.nationalNumber ?? data.phone;
+      const fullPhone = `${data.countryCode}${nationalDigits}`;
 
       // Form state is MM-dd-yyyy; API expects yyyy-MM-dd
       let formattedDob = "";
@@ -1464,6 +1635,7 @@ const CheckoutForm: React.FC = () => {
                             )}
                           </div>
                           <div
+                            ref={checkoutLoginPhoneWrapperRef}
                             className={`relative ${styles.phoneWrapper} ${
                               checkoutPhoneLoginStep === "otp"
                                 ? styles.phoneLoginFieldsDisabled
@@ -1476,7 +1648,6 @@ const CheckoutForm: React.FC = () => {
                               aria-hidden="true"
                             />
                             <div
-                              ref={checkoutLoginCountryDropdownRef}
                               className={careerPhoneStyles.countryDropdown}
                               style={{
                                 width: checkoutLoginSelectWidth,
@@ -1492,7 +1663,7 @@ const CheckoutForm: React.FC = () => {
                                 }
                                 disabled={checkoutPhoneLoginStep === "otp"}
                                 aria-expanded={checkoutLoginCodeOpen}
-                                aria-haspopup="listbox"
+                                aria-haspopup="true"
                               >
                                 <span
                                   className={
@@ -1517,54 +1688,75 @@ const CheckoutForm: React.FC = () => {
                                   />
                                 </span>
                               </button>
-                              {checkoutLoginCodeOpen &&
-                                checkoutPhoneLoginStep !== "otp" && (
-                                  <div
-                                    className={careerPhoneStyles.countryPanel}
-                                    role="listbox"
-                                  >
-                                    {countryOptions.map((c) => {
-                                      const isSelected =
-                                        checkoutLoginSelectedCountry.code ===
-                                          c.code &&
-                                        checkoutLoginSelectedCountry.short ===
-                                          c.short;
-                                      return (
-                                        <button
-                                          key={`${c.name}-${c.code}`}
-                                          type="button"
-                                          role="option"
-                                          aria-selected={isSelected}
-                                          onClick={() => {
-                                            setCheckoutLoginSelectedCountry(c);
-                                            setCheckoutLoginCodeOpen(false);
-                                          }}
-                                          className={`${careerPhoneStyles.countryOption} ${
-                                            isSelected
-                                              ? careerPhoneStyles.countryOptionSelected
-                                              : ""
-                                          }`}
-                                        >
-                                          <span
-                                            className={
-                                              careerPhoneStyles.countryOptionCode
-                                            }
-                                          >
-                                            {c.code} ({c.short})
-                                          </span>
-                                          <span
-                                            className={
-                                              careerPhoneStyles.countryOptionName
-                                            }
-                                          >
-                                            {c.name}
-                                          </span>
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                )}
                             </div>
+                            {checkoutLoginCodeOpen &&
+                              checkoutPhoneLoginStep !== "otp" && (
+                                <div
+                                  className={`${careerPhoneStyles.countryPanel} ${styles.phoneDialDropdownFullWidth}`}
+                                >
+                                  <div
+                                    className={styles.phoneDialPanelSearchWrap}
+                                  >
+                                    <span
+                                      className={`material-symbols-outlined ${styles.phoneDialPanelSearchIcon}`}
+                                      aria-hidden
+                                    >
+                                      search
+                                    </span>
+                                    <input
+                                      type="text"
+                                      className={styles.phoneDialPanelSearch}
+                                      value={checkoutLoginDialSearch}
+                                      onChange={(e) =>
+                                        setCheckoutLoginDialSearch(
+                                          e.target.value
+                                        )
+                                      }
+                                      placeholder="Search country or code"
+                                      aria-label="Search country calling codes"
+                                      onClick={(e) => e.stopPropagation()}
+                                      onMouseDown={(e) => e.stopPropagation()}
+                                    />
+                                  </div>
+                                  {checkoutLoginOrderedCountries.map((c) => {
+                                    const isSelected =
+                                      checkoutLoginSelectedCountry.code ===
+                                        c.code &&
+                                      checkoutLoginSelectedCountry.short ===
+                                        c.short;
+                                    return (
+                                      <button
+                                        key={c.short}
+                                        type="button"
+                                        onClick={() => {
+                                          setCheckoutLoginSelectedCountry(c);
+                                          setCheckoutLoginCodeOpen(false);
+                                        }}
+                                        className={`${careerPhoneStyles.countryOption} ${
+                                          isSelected
+                                            ? careerPhoneStyles.countryOptionSelected
+                                            : ""
+                                        }`}
+                                      >
+                                        <span
+                                          className={
+                                            careerPhoneStyles.countryOptionCode
+                                          }
+                                        >
+                                          {c.code} ({c.short})
+                                        </span>
+                                        <span
+                                          className={
+                                            careerPhoneStyles.countryOptionName
+                                          }
+                                        >
+                                          {c.name}
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              )}
                             <input
                               type="tel"
                               placeholder="512-670-3358"
@@ -1573,12 +1765,13 @@ const CheckoutForm: React.FC = () => {
                               onChange={(e) => {
                                 const cleaned = e.target.value
                                   .replace(/\D/g, "")
-                                  .slice(0, PHONE_MAX_LENGTH);
+                                  .slice(0, PHONE_NATIONAL_INPUT_MAX_LENGTH);
                                 setCheckoutLoginPhoneDigits(cleaned);
                               }}
                               disabled={checkoutPhoneLoginStep === "otp"}
                               inputMode="numeric"
                               autoComplete="tel-national"
+                              onFocus={() => setCheckoutLoginCodeOpen(false)}
                               onKeyDown={(e) => {
                                 if (
                                   e.key.length === 1 &&
@@ -1910,6 +2103,7 @@ const CheckoutForm: React.FC = () => {
                 <PhoneField
                   control={control}
                   register={register}
+                  setValue={setValue}
                   errors={errors}
                   countryOptions={countryOptions}
                   readOnly={isAuthed}
@@ -1945,17 +2139,25 @@ const CheckoutForm: React.FC = () => {
               </div>
 
               <div className={`${styles.formGrid} ${styles.cols3} mb-4`}>
-                {addressDetails.slice(2).map((field) => (
-                  <InputField
-                    key={field.id}
-                    field={field}
-                    control={control}
-                    register={register}
-                    error={errors}
-                    readOnly={isAuthed}
-                    {...getFieldValidationProps(field.id)}
-                  />
-                ))}
+                {addressDetails.slice(2).map((field) => {
+                  const mergedField =
+                    field.id === "state" ? (mergedStateField ?? field) : field;
+                  const validationId =
+                    field.id === "state" && mergedField.type === "text"
+                      ? "state"
+                      : field.id;
+                  return (
+                    <InputField
+                      key={field.id}
+                      field={mergedField}
+                      control={control}
+                      register={register}
+                      error={errors}
+                      readOnly={isAuthed}
+                      {...getFieldValidationProps(validationId)}
+                    />
+                  );
+                })}
               </div>
 
               <div className="flex justify-center">
