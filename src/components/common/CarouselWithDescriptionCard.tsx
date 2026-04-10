@@ -1,22 +1,22 @@
 import styles from "@/styles/scss/foodSection.module.scss";
 import Image from "next/image";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+export type CarouselHighlightItem = string | { label: string; href: string };
 
 export interface CarouselWithDescriptionCardProps {
   title: string;
   subtitle?: string;
   description: string;
   hilightsTitle: string;
-  highlights: string[];
+  highlights: CarouselHighlightItem[];
   images: string[];
   carouselPosition: "left" | "right";
   autoScroll?: boolean;
   scrollSpeed?: number; // pixels per frame (default ~0.5)
 }
 
-export const CarouselWithDescriptionCard: React.FC<
-  CarouselWithDescriptionCardProps
-> = ({
+export const CarouselWithDescriptionCard = ({
   title,
   subtitle,
   description,
@@ -26,7 +26,7 @@ export const CarouselWithDescriptionCard: React.FC<
   carouselPosition,
   autoScroll = true,
   scrollSpeed = 0.5,
-}) => {
+}: CarouselWithDescriptionCardProps) => {
   const carouselRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<number>(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -134,9 +134,19 @@ export const CarouselWithDescriptionCard: React.FC<
               className={`mt-6 space-y-2 pl-5 ${styles.blackText} ${styles.decimalList}`}
             >
               {highlights.map((item, index) => (
-                <li key={index} className="flex items-start gap-2 text-sm">
-                  <span>•</span>
-                  <span>{item}</span>
+                <li key={index} className={`text-sm`}>
+                  {typeof item === "string" ? (
+                    item
+                  ) : (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`font-semibold`}
+                    >
+                      <span className="hover:underline"> {item.label}</span>
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
