@@ -221,7 +221,6 @@ export default function MainNavbarV2({
   useEffect(() => setAuthMounted(true), []);
 
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-  const isAuthEnabledForViewport = showLoginButton || isMobile;
 
   const handleLogout = async () => {
     setShowLogoutConfirm(false);
@@ -561,7 +560,7 @@ export default function MainNavbarV2({
                 >
                   <PhoneCall />
                 </a>
-                {authMounted && !hideAuth && isAuthEnabledForViewport && (
+                {authMounted && !hideAuth && showLoginButton && (
                   <>
                     {isAuthed ? (
                       <Link
@@ -736,44 +735,36 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {authMounted &&
-                !hideAuth &&
-                isAuthEnabledForViewport &&
-                !isAuthed && (
-                  <SignUpPopup>
-                    <button
-                      className={`flex items-center gap-2 ${
-                        isDropdownActive
-                          ? "text-[var(--dark-ink)]"
-                          : "text-white"
-                      } ${styles.loginButton}`}
-                    >
-                      <Image
-                        src="/images/svg/person.svg"
-                        alt="Login icon"
-                        width={20}
-                        height={20}
-                        className="h-5 w-5"
-                        unoptimized
-                      />
-                      <span className={styles.loginText}>LOGIN</span>
-                    </button>
-                  </SignUpPopup>
-                )}
-              {authMounted &&
-                !hideAuth &&
-                isAuthEnabledForViewport &&
-                isAuthed && (
-                  <UserMenu
-                    firstName={profile?.firstName}
-                    triggerClassName={`flex items-center gap-2 ${
+              {authMounted && !hideAuth && showLoginButton && !isAuthed && (
+                <SignUpPopup>
+                  <button
+                    className={`flex items-center gap-2 ${
                       isDropdownActive ? "text-[var(--dark-ink)]" : "text-white"
                     } ${styles.loginButton}`}
-                    isAccountActive={isAccountActive}
-                    onNavigateAccount={() => router.push("/account")}
-                    onLogout={() => setShowLogoutConfirm(true)}
-                  />
-                )}
+                  >
+                    <Image
+                      src="/images/svg/person.svg"
+                      alt="Login icon"
+                      width={20}
+                      height={20}
+                      className="h-5 w-5"
+                      unoptimized
+                    />
+                    <span className={styles.loginText}>LOGIN</span>
+                  </button>
+                </SignUpPopup>
+              )}
+              {authMounted && !hideAuth && showLoginButton && isAuthed && (
+                <UserMenu
+                  firstName={profile?.firstName}
+                  triggerClassName={`flex items-center gap-2 ${
+                    isDropdownActive ? "text-[var(--dark-ink)]" : "text-white"
+                  } ${styles.loginButton}`}
+                  isAccountActive={isAccountActive}
+                  onNavigateAccount={() => router.push("/account")}
+                  onLogout={() => setShowLogoutConfirm(true)}
+                />
+              )}
 
               {!hideCta && (
                 <CTAButton
