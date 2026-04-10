@@ -90,8 +90,8 @@ const LinkComponent = () => {
         sticky top-[70px] md:top-[94px] z-40 mt-4 md:mt-4
         ${styles.TextLabel}
         overflow-x-auto
-        px-2 md:px-4 py-3 md:py-4
-        -mx-4 md:mx-0
+        px-2 md:px-4 py-3 
+        mx-0 !overflow-hidden
         rounded-md
         bg-white
         border border-[#E2E2E2]
@@ -121,8 +121,8 @@ const LinkComponent = () => {
             ${styles.navItem}
             ${activeId === link.id ? styles.active : ""}
             flex-shrink-0
-            text-xs md:text-sm
-            px-3 md:px-4
+            !text-xs md:!text-sm 2xl:!text-lg
+            px-3 md:px-4 !min-w-0
           `}
         >
           {link.name}
