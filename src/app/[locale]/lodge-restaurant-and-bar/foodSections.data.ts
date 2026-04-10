@@ -1,4 +1,18 @@
-export const foodSections = [
+import type { CarouselHighlightItem } from "@/components/common/CarouselWithDescriptionCard";
+import { DINNER_MENUE_PDF } from "@/lib/constants/common";
+
+const dinnerMenuPdfHref = `${process.env.NEXT_PUBLIC_S3_BASE_URL}/${DINNER_MENUE_PDF}`;
+
+export const foodSections: {
+  title: string;
+  subtitle: string;
+  description: string;
+  hilightsTitle: string;
+  highlights: CarouselHighlightItem[];
+  images: string[];
+  carouselPosition: "left" | "right";
+  autoScroll: boolean;
+}[] = [
   {
     title: "Continental Breakfast",
     subtitle: "Start your day the AOAP way.",
@@ -56,6 +70,10 @@ export const foodSections = [
       "Vegetarian-friendly choices available",
       "Family-style comfort and premium touches",
       "A warm space to unwind after the thrill",
+      {
+        label: "View dinner menu",
+        href: dinnerMenuPdfHref,
+      },
     ],
     images: [
       "/images/adventure-food-images/to-go-dinner-1.webp",

@@ -161,3 +161,72 @@ export const faqData: FAQItem[] = [
       "Yes. We offer dedicated private meeting spaces suitable for presentations, workshops, breakout sessions, and executive meetings. Spaces can be configured to fit your group size and can include AV support, catering, and customized setups.",
   },
 ];
+
+export interface DropDownOption {
+  id: string;
+  label: string;
+  value: string;
+}
+
+export const activityData: DropDownOption[] = [
+  { id: "racing-clinic", label: "Racing Clinic", value: "racing-clinic" },
+  {
+    id: "guided-trail-rides",
+    label: "Guided Trail Rides",
+    value: "guided-trail-rides",
+  },
+  {
+    id: "guided-night-rides",
+    label: "Guided Night Rides",
+    value: "guided-night-rides",
+  },
+  {
+    id: "excursion-disney",
+    label: "Excursion to Disney, Oklahoma",
+    value: "excursion-to-disney",
+  },
+  { id: "archery-course", label: "Archery Course", value: "archery-course" },
+  { id: "disc-golf", label: "Disc Golf", value: "disc-golf" },
+  { id: "pond-fishing", label: "Pond Fishing", value: "pond-fishing" },
+  { id: "resort-pool", label: "Resort Pool", value: "resort-pool" },
+  { id: "go-karts", label: "Go Karts", value: "go-karts" },
+  {
+    id: "bonfire-smores",
+    label: "Bonfire and S'more's",
+    value: "bonfire-and-smores",
+  },
+  {
+    id: "animal-encounter",
+    label: "Animal Encounter",
+    value: "animal-encounter",
+  },
+  {
+    id: "outdoor-movie",
+    label: "Outdoor Movie Nights",
+    value: "outdoor-movie-nights",
+  },
+];
+
+export const eventTypeData: DropDownOption[] = [
+  {
+    id: "corp-retreat",
+    label: "Corporate Retreats & Celebrations",
+    value: "corporate-retreats",
+  },
+  {
+    id: "team-building",
+    label: "Team-Building Experiences",
+    value: "team-building",
+  },
+  {
+    id: "leadership-summits",
+    label: "Leadership Summits",
+    value: "leadership-summits",
+  },
+  {
+    id: "client-appreciation",
+    label: "Client Appreciation / VIP Days",
+    value: "client-appreciation",
+  },
+  { id: "incentive-trips", label: "Incentive Trips", value: "incentive-trips" },
+];

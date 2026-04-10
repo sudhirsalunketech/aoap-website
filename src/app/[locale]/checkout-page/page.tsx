@@ -3,7 +3,7 @@
 
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import Footer from "@/components/common/checkout-footer/page";
-import React, { useEffect, Suspense } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Amenities from "@/components/checkout/Amenities";
 import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
@@ -19,14 +19,19 @@ import {
   fetchCartItemsThunk,
 } from "@/store/features/cartSlice";
 import { getFromLocalStorage } from "@/lib/utils";
+import MobileSidebar from "@/components/MobileSidebar";
 import { CART_ID } from "@/lib/constants/common";
-
+import { useMobile } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 const CheckoutPageContent: React.FC = () => {
   const dispatch = useAppDispatch();
   const cartData = useAppSelector(selectCartData);
   const cartId = useAppSelector(selectCartId);
   const cartItems = useAppSelector(selectCartItems);
   const hasCartItems = cartItems.length > 0;
+  const isMobile = useMobile();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   // Hydrate cart from localStorage on mount if Redux doesn't have cart data
   useEffect(() => {
@@ -46,6 +51,12 @@ const CheckoutPageContent: React.FC = () => {
   return (
     <>
       <div className={`min-h-screen bg-white`}>
+        {/* Mobile Sidebar - Always render but only show on mobile */}
+        <MobileSidebar
+          isOpen={isMobile && isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
+        />
+
         <MainNavbarV2
           stickyByDefault
           stickyShowsNavLinks
@@ -54,6 +65,7 @@ const CheckoutPageContent: React.FC = () => {
           showSecureBadge
           hideCta
           isHomepage={false}
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         />
 
         <main
