@@ -1,0 +1,324 @@
+/* Anchor width set on input wrapper in attachAnchorWidthSync */
+/* After input trigger in DOM so it paints above the flex row; anchored to .inputWrapper */
+.desktopList {
+  width: var(--dropdown-anchor-width, 100%);
+  max-width: 100%;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 50;
+  margin-top: 0.25rem;
+  max-height: 12rem;
+  overflow-y: auto;
+  border-radius: 0.375rem;
+  background-color: #fff;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  box-shadow: var(--shadow-elevated-md);
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 0.375rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: var(--scrollbar-thumb);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+.multiCbBase {
+  box-sizing: border-box;
+  display: flex;
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  border: 2px solid #000;
+  background-color: #fff;
+}
+
+.multiCbChecked {
+  border-color: var(--brand-orange);
+  background-color: var(--brand-orange);
+}
+
+.multiCbCheck {
+  box-sizing: border-box;
+  height: 0.375rem;
+  width: 0.625rem;
+  border-bottom: 2px solid #fff;
+  border-left: 2px solid #fff;
+  transform: translate(1px, -1px) rotate(-45deg);
+}
+
+.tagChip {
+  margin-right: 0.25rem;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+  border-radius: 0.25rem;
+  border: 1px solid #d1d5db;
+  background-color: #e5e7eb;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #1f2937;
+}
+
+.labelRequired {
+  color: #ef4444;
+}
+
+.inputWrapper {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  height: 3rem;
+  min-height: 3rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-light-blue);
+  background-color: #fff;
+
+  @media (min-width: 48rem) {
+    border-radius: 0.75rem;
+  }
+}
+
+.inputWrapperError {
+  border-color: var(--error-red);
+}
+
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(12px) saturate(1.5);
+}
+
+.mobilePanel {
+  max-height: 28rem;
+  width: 100%;
+  max-width: 24rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1rem;
+  background-color: #fff;
+  box-shadow: var(--shadow-elevated-md);
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 0.375rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: var(--scrollbar-thumb);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+.mobileOptionButton {
+  display: flex;
+  min-height: 4rem;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  text-align: left;
+}
+
+.mobileOptionButtonMultiple {
+  justify-content: flex-start;
+}
+
+.mobileOptionButtonSingle {
+  justify-content: space-between;
+}
+
+.optionRow {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobileOptionLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  color: #000;
+}
+
+.mobileRadioOuter {
+  position: relative;
+  height: 1.25rem;
+  width: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid #000;
+}
+
+.mobileRadioInner {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 4px solid var(--brand-orange);
+}
+
+.desktopOptionButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition-property: color, background-color;
+  transition-duration: 150ms;
+}
+
+.desktopOptionButtonMultiple {
+  justify-content: flex-start;
+}
+
+.desktopOptionButtonSingle {
+  justify-content: space-between;
+}
+
+.desktopOptionSelected {
+  background: linear-gradient(
+    to right,
+    var(--gradient-cream-light),
+    var(--gradient-cream)
+  );
+  font-weight: 600;
+  color: var(--brand-orange-200);
+}
+
+.desktopOptionDefault {
+  color: var(--text-dark);
+
+  &:hover {
+    background-color: var(--light-orange-100);
+  }
+}
+
+.optionIconWrap {
+  flex-shrink: 0;
+}
+
+.optionLabelTruncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.inputTrigger {
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0.75rem;
+
+  @media (min-width: 48rem) {
+    border-top-right-radius: 0.75rem;
+    border-bottom-right-radius: 0.75rem;
+  }
+}
+
+.inputTriggerMultiple {
+  margin-left: 0.5rem;
+  margin-right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.inputTriggerSingle {
+  display: flex;
+  align-items: center;
+}
+
+.textPlaceholder {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--placeholder-gray);
+}
+
+.textValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--text-dark);
+}
+
+.chevron {
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #000;
+  transition: transform 200ms;
+}
+
+.chevronOpen {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.errorText {
+  margin-top: 0.25rem;
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--error-red);
+}
+
+.innerCell {
+  position: relative;
+  height: 100%;
+  flex-shrink: 0;
+}

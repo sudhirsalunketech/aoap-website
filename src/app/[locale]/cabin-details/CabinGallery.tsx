@@ -2,6 +2,7 @@
 import CabinImageGallery from "@/components/common/cabinDetails/CabinImageGallery";
 import MediaCarousel, { Media } from "@/components/common/MediaCarousel";
 import styles from "@/styles/scss/cabindetails.module.scss";
+import { X } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
@@ -71,10 +72,8 @@ const CabinGallery = ({
   return (
     <section id="photos">
       {/* Desktop: Title and Actions */}
-      <div className="hidden md:flex items-center justify-between w-full md:pl-2 md:pr-6 md:mb-0">
-        <div className={`${styles.cabinLabel} !text-[30px] !ml-[11px]`}>
-          {title}
-        </div>
+      <div className="hidden md:flex items-center justify-between w-full md:mb-0 pr-2">
+        <div className={`${styles.cabinLabel} !text-[30px]`}>{title}</div>
         <div className="flex items-center gap-4">
           <button className="flex items-center gap-1 text-sm cursor-pointer">
             <Image src={heartIcon} alt="save" width={14} height={14} />
@@ -184,36 +183,29 @@ const CabinGallery = ({
 
         {/* OVERLAY MODAL (LIKE MAP) */}
         {openModal && (
-          <div className="absolute inset-2 z-40 overflow-hidden rounded-lg md:inset-4">
-            {/* Dim layer only over image grid (inset matches CabinImageGallery p-2 / md:p-4) */}
-            <div className="absolute inset-0 bg-black/55" />
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black">
+            {/* Close button - Top Right of screen */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpenModal(false);
+              }}
+              className="absolute top-6 right-6 z-[110] flex h-10 w-10 items-center justify-center rounded-full border-2 text-white shadow-xl bg-white hover:bg-orange-200 hover:text-black transition-all duration-300"
+            >
+              <span className="text-xl font-bold">
+                <X />
+              </span>
+            </button>
 
-            {/* Content */}
-            <div className="relative w-full h-full flex items-center justify-center">
-              {/* Close button (same style as map) */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setOpenModal(false);
-                }}
-                className="absolute top-4 right-4 z-50 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-transparent text-white shadow-md hover:bg-black/80 transition"
-              >
-                <span className="text-white text-lg font-bold leading-none">
-                  ✕
-                </span>
-              </button>
-              {/* ✅ MAIN GALLERY */}
-              <div className="relative w-full h-full flex items-center justify-center">
-                <div className="w-[90%] h-[90%]">
-                  <MediaCarousel
-                    mediaItems={CarouselMedia}
-                    isOpen={true}
-                    onClose={() => setOpenModal(false)}
-                    initialIndex={initialIndex}
-                    isEmbedded={true}
-                  />
-                </div>
-              </div>
+            {/* Carousel Wrapper - Full Width/Height */}
+            <div className="w-full h-full flex items-center justify-center">
+              <MediaCarousel
+                mediaItems={CarouselMedia}
+                isOpen={true}
+                onClose={() => setOpenModal(false)}
+                initialIndex={initialIndex}
+                isEmbedded={false} // Set to false for full-screen behavior
+              />
             </div>
           </div>
         )}

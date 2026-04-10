@@ -20,9 +20,9 @@ import {
   normalizeNameWithInitialCaps,
   normalizePhoneDigits,
   normalizeSignUpPopupEmailInput,
-  signUpSchema,
   SIGNUP_POPUP_EMAIL_INVALID_CHARS_MESSAGE,
   SIGNUP_POPUP_EMAIL_MAX_LENGTH,
+  signUpSchema,
   validateSignUpPopupEmail,
   type LoginFormData,
   type SignUpFormData,
@@ -1188,11 +1188,22 @@ export default function SignUpPopup({
       showToast.success("Success!", "OTP has been sent successfully.");
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
-      const message =
-        error?.response?.data?.message ||
-        "Failed to send OTP. Please try again.";
-      setLoginPhoneError(message);
-      showToast.error("Error!", message);
+      const backendMessage = error?.response?.data?.message || "";
+
+      // Check if the error is related to being unverified
+      if (backendMessage.toLowerCase().includes("not verified")) {
+        showToast.error(
+          "Not Registered",
+          "You're not registered yet. Please sign up to verify your account"
+        );
+        setLoginPhoneError(""); // Clear the red text under the input if you only want the toast
+      } else {
+        // Fallback for other errors (wrong number format, server down, etc.)
+        const defaultMessage =
+          backendMessage || "Failed to send OTP. Please try again.";
+        setLoginPhoneError(defaultMessage);
+        showToast.error("Error!", defaultMessage);
+      }
     } finally {
       setPhoneLoginSubmitting(false);
     }
@@ -1217,7 +1228,7 @@ export default function SignUpPopup({
         email: normalizedEmail,
         password: data.loginPassword,
       });
-      console.log("response -----", JSON.stringify(response));
+
       const redirectUrl = response.redirectUrl ?? response.data?.redirectUrl;
       if (redirectUrl) {
         try {
@@ -1238,89 +1249,20 @@ export default function SignUpPopup({
         const emailUnverified = !verification.emailVerified;
         const mobileUnverified = !verification.mobileVerified;
 
+        // New logic: Show toast and stop flow if unverified
         if (emailUnverified || mobileUnverified) {
-          setRegisteredEmail(normalizedEmail);
-          setRegisteredPhone("");
-          setNeedsEmailVerification(emailUnverified);
-          setNeedsMobileVerification(mobileUnverified);
-          setShowOtpVerification(true);
-          setOtpOnlyMode(true);
-          setActiveView("register");
-
-          setMobileTimer(
-            mobileUnverified && verification.mobileOtpSent ? 60 : 0
-          );
-          setEmailTimer(emailUnverified && verification.emailOtpSent ? 60 : 0);
-
-          try {
-            await dispatch(fetchProfileThunk()).unwrap();
-          } catch {
-            // Profile may still reflect pending verification; OTP flow continues.
-          }
-
-          return;
-        }
-      }
-
-      // Backward-compatible fallback for older sign-in responses.
-      try {
-        const { emailUnverified, mobileUnverified, email, mobile } =
-          await getProfileVerificationStatus();
-
-        if (emailUnverified || mobileUnverified) {
-          setRegisteredEmail(email || normalizedEmail);
-          setRegisteredPhone(mobile || "");
-          setNeedsEmailVerification(emailUnverified);
-          setNeedsMobileVerification(mobileUnverified);
-          setShowOtpVerification(true);
-          setOtpOnlyMode(true);
-          setActiveView("register");
-
-          const resendPromises: Promise<unknown>[] = [];
-          const authToken = getOtpRequestToken();
-          if (mobileUnverified) {
-            setMobileTimer(60);
-            resendPromises.push(resendOtp({ type: "PHONE" }, authToken));
-          }
-          if (emailUnverified) {
-            setEmailTimer(60);
-            resendPromises.push(resendOtp({ type: "EMAIL" }, authToken));
-          }
-          try {
-            await Promise.all(resendPromises);
-          } catch {
-            showToast.error(
-              "Error!",
-              "Failed to send OTP. Please try resending."
-            );
-          }
-          return;
-        }
-      } catch {
-        setRegisteredEmail(normalizedEmail);
-        setRegisteredPhone("");
-        setNeedsEmailVerification(true);
-        setNeedsMobileVerification(true);
-        setShowOtpVerification(true);
-        setOtpOnlyMode(true);
-        setActiveView("register");
-        setMobileTimer(60);
-        setEmailTimer(60);
-        try {
-          const authToken = getOtpRequestToken();
-          await Promise.all([
-            resendOtp({ type: "PHONE" }, authToken),
-            resendOtp({ type: "EMAIL" }, authToken),
-          ]);
-        } catch {
           showToast.error(
-            "Error!",
-            "Failed to send OTP. Please try resending."
+            "Not Registered",
+            "You're not registered yet. Please sign up to verify your account"
           );
+
+          // Reset login form fields to clear the unverified state
+          resetLogin({ loginEmail: "", loginPassword: "" });
+          return;
         }
-        return;
       }
 
+      // Attempt to hydrate profile for successfully logged-in verified users
       try {
         await dispatch(fetchProfileThunk()).unwrap();
       } catch {
@@ -2086,7 +2028,7 @@ export default function SignUpPopup({
                       <TextInput
                         label="First Name"
                         required
-                        placeholder="Enter First Name"
+                        placeholder="Enter Your First Name"
                         autoComplete="off"
                         maxLength={50}
                         error={
@@ -2116,7 +2058,7 @@ export default function SignUpPopup({
                       <TextInput
                         label="Last Name"
                         required
-                        placeholder="Enter Last Name"
+                        placeholder="Enter Your Last Name"
                         autoComplete="off"
                         maxLength={50}
                         error={
@@ -2146,7 +2088,7 @@ export default function SignUpPopup({
                       <PhoneInput
                         label="Phone Number"
                         required
-                        placeholder="Enter Phone Number"
+                        placeholder="Enter Your Phone Number"
                         autoComplete="off"
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
@@ -2183,7 +2125,7 @@ export default function SignUpPopup({
                         type="text"
                         inputMode="email"
                         autoCapitalize="off"
-                        placeholder="Enter Email Address"
+                        placeholder="Enter Your Email Address"
                         autoComplete="off"
                         autoCorrect="off"
                         maxLength={SIGNUP_POPUP_EMAIL_MAX_LENGTH}
@@ -2205,6 +2147,7 @@ export default function SignUpPopup({
 
                       <FormDatePicker
                         value={selectedDob}
+                        placeholder="Select your date of birth"
                         onChange={(next) =>
                           setValue("dob", next, {
                             shouldValidate: true,
@@ -2230,7 +2173,7 @@ export default function SignUpPopup({
                       <PasswordInput
                         label="Password"
                         required
-                        placeholder="Password"
+                        placeholder="Enter Your Password"
                         autoComplete="off"
                         maxLength={15}
                         error={errors.password?.message}
@@ -2242,7 +2185,7 @@ export default function SignUpPopup({
                       />
 
                       <PasswordInput
-                        label="Confirm Password"
+                        label="Confirm Your Password"
                         required
                         placeholder="Confirm Password"
                         autoComplete="off"
@@ -2261,6 +2204,7 @@ export default function SignUpPopup({
                           checked={promotions}
                           onChange={setPromotions}
                           label="Keep me updated on special promotions and offers."
+                          inputClassName={styles.signupCheckboxInput}
                           labelClassName={styles.cbLabel}
                         />
 
@@ -2268,6 +2212,7 @@ export default function SignUpPopup({
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
                           label="I would like to get WhatsApp notifications."
+                          inputClassName={styles.signupCheckboxInput}
                           labelClassName={styles.cbLabel}
                         />
                       </div>
@@ -2356,6 +2301,30 @@ export default function SignUpPopup({
                 onTouchMove={handleLoginFormTouchMove}
                 onTouchEnd={handleLoginFormTouchEnd}
               >
+                {isPhoneViewport && (
+                  <button
+                    type="button"
+                    className={styles.mobileBackButton}
+                    onClick={handleClose}
+                    aria-label="Go back"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M15 6L9 12L15 18"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                )}
                 {!isPhoneViewport && (
                   <div className={styles.topActionRow}>
                     <span className={styles.backBtn}>
@@ -2507,7 +2476,7 @@ export default function SignUpPopup({
                       inputMode="email"
                       autoCapitalize="off"
                       autoCorrect="off"
-                      placeholder="Enter Email Address"
+                      placeholder="Enter Your Email Address"
                       autoComplete="off"
                       maxLength={SIGNUP_POPUP_EMAIL_MAX_LENGTH}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
@@ -2534,7 +2503,7 @@ export default function SignUpPopup({
                     <PasswordInput
                       label="Password"
                       required
-                      placeholder="Enter Password"
+                      placeholder="Enter Your Password"
                       autoComplete="off"
                       maxLength={15}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}

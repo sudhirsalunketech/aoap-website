@@ -10,6 +10,8 @@ type CheckboxProps = {
   normalText?: string;
   boldText?: string;
   className?: string;
+  /** Merged with the base `checkbox-input` class (e.g. CSS module overrides for :checked). */
+  inputClassName?: string;
   labelClassName?: string;
   id?: string;
   name?: string;
@@ -29,6 +31,7 @@ export default function Checkbox({
   normalText,
   boldText,
   className,
+  inputClassName,
   labelClassName,
   id,
   name,
@@ -48,7 +51,7 @@ export default function Checkbox({
         name={name}
         checked={checked}
         onChange={handleChange}
-        className="checkbox-input"
+        className={cn("checkbox-input", inputClassName)}
       />
       <label
         htmlFor={checkboxId}
