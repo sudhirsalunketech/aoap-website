@@ -1,0 +1,657 @@
+@use "../../../styles/scss/variables" as *;
+@use "../../../styles/scss/_mixins.scss" as *;
+
+.pagerWrapper {
+  padding: 0 0 1.25em 1.25em;
+  @include default-font;
+  width: 100%;
+
+  & .bodyContainer {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: clamp(2em, 6vw, 16em);
+  }
+}
+.bookingParentWrapper {
+  font-size: inherit;
+  border: 1px solid $brand-orange;
+  background-color: $light-orange-100;
+  padding: 0 0 4em;
+  border-radius: 3em;
+  margin: 3em auto 4.5em;
+  padding-block: clamp(2em, 4vw, 4em);
+  padding-inline: clamp(2em, 4vw, 12.6em);
+  & .headerText {
+    font-size: 2em;
+  }
+  & .bookingHeaderWrapper {
+    text-align: center;
+  }
+  & p.bookingDescription {
+    padding: 1em 0;
+    width: 80%;
+    margin: 0 auto;
+    font-size: 1.6em;
+  }
+
+  & .bookingId {
+    border: 1px solid $brand-orange;
+    padding: 1.2em 1.8em;
+    width: auto;
+    display: inline-block;
+    border-radius: 3.4em;
+    margin-bottom: 3.2em;
+  }
+  & .bookingMainContent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6em;
+  }
+  & .bookingDetails {
+    flex: 1;
+  }
+  & .paymentSideBar {
+    width: 39em;
+  }
+  .cardHeader {
+    font-size: 2.4em;
+    color: $brand-black;
+    padding-bottom: 1.4em;
+  }
+  & .bookingLabel,
+  & .bookingNo {
+    font-size: 1.6em;
+  }
+
+  & .requestWrapper {
+    display: flex;
+    font-size: 1.6em;
+    justify-content: space-between;
+    color: $gray-333;
+    border-bottom: 1px solid $pale-gray;
+    padding-bottom: 2em;
+  }
+  & .additionalInfo {
+    padding-top: 2em;
+  }
+  & .subLabelTxt {
+    font-size: 1.6em;
+  }
+  & .memorableWrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 5em;
+    padding: 1.6em 0 3em;
+  }
+  & .customMsgWrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    & div {
+      flex: 1;
+      display: flex;
+    }
+  }
+  & input[type="text"],
+  & textarea {
+    width: 100%;
+    flex: 1;
+    height: 100%;
+    resize: none;
+    padding: 8px 12px;
+    font-size: 1rem; /* 14px in your project */
+    font-family: inherit;
+    line-height: 1.4;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    border: 1px solid #d2d8e4;
+    border-radius: 8px;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+    &:focus {
+      border-color: #000;
+    }
+  }
+  .memorableSubLabel {
+    font-size: 1.4em;
+  }
+  & .inputWrappers {
+    width: 30em;
+    & .innerWrapper:first-child {
+      padding-bottom: 3em;
+    }
+  }
+  & .btnWrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  & .bookingWrapper {
+    display: flex;
+    align-items: center;
+    & .cbLabel {
+      font-size: 1.6em;
+      padding-left: 0.4em;
+      color: $gray-200;
+    }
+    & .hrzCheckbox {
+      display: flex;
+      align-items: center;
+      color: $gray-200;
+      font-weight: 400;
+      padding: 0.4em 1.6em 0.4em 0.4em;
+      cursor: pointer;
+      border-radius: 5em;
+      & .cbIcon {
+        color: $brand-orange-200;
+        font-variation-settings:
+          "FILL" 1,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      &.active {
+        border: 1px solid $brand-orange;
+        & .cbLabel {
+          color: $black;
+        }
+      }
+    }
+    & .hrzSeparator {
+      width: 6em;
+      height: 1px;
+      margin: 0 1em;
+      border: 1px solid $pale-gray;
+    }
+  }
+  & .actionWrapper {
+    display: flex;
+    align-items: center;
+    & .actionButton {
+      cursor: pointer;
+      border: 1px solid $grey-300;
+      border-radius: 30px;
+      padding: 1em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      &:not(:last-child) {
+        margin: 0 1em 0 0;
+      }
+      & .actionBtnIcon {
+        font-size: 1.8em;
+      }
+      & .actionButtonLabel {
+        color: $brand-black;
+        padding-left: 0.4em;
+        font-size: 1.4em;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  & .stayDetailsWrapper {
+    border: 1px solid $pale-gray;
+    border-radius: 1em;
+    margin-bottom: 2em;
+    & .stayDatesWrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7em 2.4em;
+      border-bottom: 1px solid $pale-gray;
+      & .stayDetails {
+        font-size: 1.4em;
+        color: $black;
+        font-weight: 400;
+      }
+    }
+    & .guestCounts {
+      text-align: center;
+      color: $black;
+      padding: 0.9em 0;
+      & .countText {
+        font-size: 1.4em;
+        font-weight: 400;
+      }
+    }
+  }
+
+  & .guestAccomadationWrapper {
+    display: flex;
+    padding-bottom: 2em;
+    margin-bottom: 2em;
+    &:not(:last-child) {
+      border-bottom: 1px solid $pale-gray;
+    }
+    & .accomadationImage {
+      background-image: url("/images/amenities/aminities-details-bg.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      border-radius: 2em;
+      width: 25em;
+      height: 15em;
+      & .allInclusive {
+        position: absolute;
+        bottom: 0;
+        background-color: $brand-orange;
+        color: $white;
+        padding: 0.8em 1.4em;
+        border-radius: 0 2em 0 2em;
+        max-width: fit-content;
+        text-align: center;
+        line-height: 1.4em;
+        & .inclusiveTxt {
+          text-transform: uppercase;
+          font-weight: 600;
+        }
+      }
+    }
+    & .accomadationDetails {
+      padding-left: 2.4em;
+      flex: 1;
+    }
+    & .detailHeader {
+      font-size: 1.8em;
+      font-weight: 500;
+      padding-bottom: 0.8em;
+    }
+    & .groupWrapper {
+      display: flex;
+      align-items: center;
+    }
+    & .guestTxt,
+    & .durationText {
+      font-size: 1.4em;
+      padding-left: 0.4em;
+    }
+    & .durationText {
+      color: $gray-200;
+    }
+    & .calendarIcon {
+      font-size: 1.8em;
+      color: $gray-200;
+    }
+    & .qtyText {
+      font-size: 1.4em;
+    }
+  }
+
+  & .durationWrapper {
+    display: flex;
+    align-items: center;
+    padding: 1em 0;
+    width: 100%;
+  }
+  & .checkInDetailsWrapper {
+    padding-top: 1em;
+    border-top: 1px solid $pale-gray;
+    & .checkInDetails {
+      display: flex;
+      align-items: center;
+      padding-bottom: 0.8em;
+      & .checkInLabel {
+        text-transform: uppercase;
+        color: $gray-200;
+        font-weight: 400;
+        font-size: 1.3em;
+        min-width: 8em;
+      }
+      & .checkInAppliedText {
+        font-size: 1.3em;
+        font-weight: 600;
+        color: $black;
+        &.greyText {
+          color: $gray-200;
+        }
+      }
+    }
+  }
+  & .noteWrapper {
+    background-color: $brand-black;
+    padding: 0.6em;
+    border-radius: 0.6em;
+    display: inline-flex;
+    align-items: center;
+    color: $white;
+
+    & .noteIcon {
+      color: $brand-orange;
+      font-variation-settings:
+        "FILL" 1,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+    }
+    & .noteText {
+      padding: 0 0.8em 0 0;
+    }
+  }
+  & .noteDescription {
+    color: $black;
+    font-size: 1.4em;
+    font-weight: 400;
+    padding-bottom: 2em;
+  }
+  & .paidWrapper {
+    padding-bottom: 1.6em;
+    & .paidHeader {
+      font-size: 2em;
+      width: 100%;
+      color: $brand-black;
+    }
+  }
+  & .amountWraper {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1.2em;
+    &:not(.recievedAmountWrapper) {
+      border-top: 1px solid $pale-gray;
+    }
+    & .depositeLabel {
+      font-size: 1.4em;
+      font-weight: 400;
+      &.recievedAmountTxt {
+        color: $primary-green-color;
+        font-weight: 500;
+        padding-bottom: 1.2em;
+      }
+    }
+    &.balanceAmountWrapper {
+      padding-top: 1.2em;
+      border-top: 1px solid $pale-gray;
+      & .depositeLabel {
+        color: $black;
+        font-size: 1.6em;
+        font-weight: 600;
+      }
+    }
+  }
+
+  & .termsWrapper {
+    padding-bottom: 1.5em;
+    & .allterms {
+      font-size: 1.2em;
+      font-weight: 400;
+      line-height: 1.6em;
+    }
+  }
+  & .discountTxtWrapper {
+    padding-bottom: 3em;
+    & .discountTxt {
+      font-size: 1.6em;
+      font-weight: 600;
+      line-height: 24px;
+    }
+  }
+}
+
+.deafultCard {
+  border-radius: 2em;
+  padding: 2em 3em;
+  background-color: $white;
+  &:not(:last-child) {
+    margin-bottom: 2em;
+  }
+}
+
+// Hidden on desktop, shown on mobile
+.mobileOnlyPayment {
+  display: none;
+}
+
+// ─── Mobile Responsive Styles ────────────────────────────────
+@media (max-width: 768px) {
+  .pagerWrapper {
+    padding: 0;
+
+    & .bodyContainer {
+      padding-inline: 1em;
+    }
+  }
+
+  .bookingParentWrapper {
+    border-radius: 1.6em;
+    margin: 1.5em auto 2em;
+    padding-block: 1.5em;
+    padding-inline: 1em;
+
+    & .headerText {
+      font-size: 1.6em;
+    }
+
+    & p.bookingDescription {
+      width: 100%;
+      font-size: 1.3em;
+      padding: 0.8em 0;
+
+      br {
+        display: none;
+      }
+    }
+
+    & .bookingId {
+      padding: 0.8em 1.4em;
+      margin-bottom: 2em;
+    }
+
+    & .bookingLabel,
+    & .bookingNo {
+      font-size: 1.4em;
+    }
+
+    & .bookingMainContent {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    & .bookingDetails {
+      flex: unset;
+      width: 100%;
+    }
+
+    & .paymentSideBar {
+      display: none;
+    }
+
+    & .mobileOnlyPayment {
+      display: block;
+    }
+
+    .cardHeader {
+      font-size: 1.8em;
+      padding-bottom: 1em;
+    }
+
+    & .requestWrapper {
+      flex-direction: column;
+      gap: 0.8em;
+      font-size: 1.4em;
+      padding-bottom: 1.4em;
+    }
+
+    & .additionalInfo {
+      padding-top: 1.4em;
+    }
+
+    & .subLabelTxt {
+      font-size: 1.4em;
+    }
+
+    & .memorableWrapper {
+      flex-direction: column;
+      gap: 1.4em;
+      padding: 1em 0 2em;
+    }
+
+    & .customMsgWrapper {
+      width: 100%;
+    }
+
+    & .customMsgTextArea {
+      min-height: 8em;
+    }
+
+    & .inputWrappers {
+      width: 100%;
+
+      & .innerWrapper:first-child {
+        padding-bottom: 1.4em;
+      }
+    }
+
+    & .memorableSubLabel {
+      font-size: 1.2em;
+      padding-bottom: 0.4em;
+      display: block;
+    }
+
+    & .btnWrapper {
+      padding-top: 0.5em;
+    }
+
+    & .bookingWrapper {
+      flex-wrap: wrap;
+      gap: 0.6em;
+
+      & .hrzCheckbox {
+        padding: 0.4em 1em 0.4em 0.4em;
+
+        & .cbLabel {
+          font-size: 1.4em;
+        }
+      }
+
+      & .hrzSeparator {
+        width: 4em;
+        margin: 0 0.6em;
+      }
+    }
+
+    & .actionWrapper {
+      flex-wrap: wrap;
+      gap: 0.8em;
+
+      & .actionButton {
+        padding: 0.8em 1em;
+
+        &:not(:last-child) {
+          margin: 0;
+        }
+
+        & .actionBtnIcon {
+          font-size: 1.6em;
+        }
+
+        & .actionButtonLabel {
+          font-size: 1.2em;
+        }
+      }
+    }
+
+    & .stayDetailsWrapper {
+      margin-bottom: 1.4em;
+
+      & .stayDatesWrapper {
+        padding: 0.6em 1.2em;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2em;
+
+        & .stayDetails {
+          font-size: 1.2em;
+        }
+      }
+
+      & .guestCounts {
+        padding: 0.6em 0;
+
+        & .countText {
+          font-size: 1.2em;
+        }
+      }
+    }
+
+    & .guestAccomadationWrapper {
+      flex-direction: column;
+      padding-bottom: 1.4em;
+      margin-bottom: 1.4em;
+
+      & .accomadationImage {
+        width: 100%;
+        height: 14em;
+        border-radius: 1.4em;
+        margin-bottom: 1em;
+      }
+
+      & .accomadationDetails {
+        padding-left: 0;
+      }
+
+      & .detailHeader {
+        font-size: 1.5em;
+      }
+
+      & .groupWrapper {
+        & .actionBtnIcon {
+          font-size: 1.6em;
+        }
+      }
+
+      & .guestTxt,
+      & .durationText {
+        font-size: 1.2em;
+      }
+
+      & .calendarIcon {
+        font-size: 1.6em;
+      }
+
+      & .checkInDetailsWrapper {
+        & .checkInDetails {
+          & .checkInLabel {
+            font-size: 1.1em;
+            min-width: 7em;
+          }
+
+          & .checkInAppliedText {
+            font-size: 1.1em;
+          }
+        }
+      }
+    }
+
+    & .durationWrapper {
+      padding: 0.6em 0;
+    }
+
+    & .noteDescription {
+      font-size: 1.2em;
+      padding-bottom: 1.4em;
+    }
+
+    & .paidWrapper {
+      padding-bottom: 1.2em;
+
+      & .paidHeader {
+        font-size: 1.6em;
+      }
+    }
+
+    & .amountWraper {
+      & .depositeLabel {
+        font-size: 1.3em;
+      }
+    }
+  }
+
+  .deafultCard {
+    border-radius: 1.4em;
+    padding: 1.4em 1.6em;
+  }
+}
