@@ -55,7 +55,7 @@ export default function LodgeRestaurantClient() {
       />
       <HeroHeaderSectionV2
         bgImage="/images/adventure-food.png"
-        heading="All-Inclusive Food and Dining at AOAP."
+        heading="All-Inclusive Food and Dining at AOAP"
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       >
         <div className="max-w-4xl mx-auto text-center bg-white p-6 md:p-8 rounded-t-[30px] md:rounded-t-[40px]">
@@ -164,7 +164,7 @@ export default function LodgeRestaurantClient() {
                   <span
                     className={`font-bold text-black cursor-pointer hover:underline`}
                   >
-                    View cocktail menu
+                    View Cocktail Menu.
                   </span>
                 </a>
               </p>
