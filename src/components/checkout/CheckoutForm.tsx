@@ -36,7 +36,11 @@ import {
   verifyMobileLoginOtp,
   type MobileLoginResponse,
 } from "@/lib/api/guests";
-import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
+import {
+  AUTH_RETURN_TO_KEY,
+  AUTH_TOKEN_KEY,
+  POST_STRIPE_BOOKING_ID_KEY,
+} from "@/lib/constants";
 import {
   apiIsoDobToFormDisplay,
   dobFormValueToApiIso,
@@ -601,6 +605,14 @@ const PaymentDetails: React.FC<{
       setToLocalStorage("checkoutAmountTotal", totalPrice);
 
       const response = await createCheckoutSession(payload);
+
+      const bookingIdFromSession =
+        response?.bookingId != null && String(response.bookingId).trim() !== ""
+          ? String(response.bookingId).trim()
+          : "";
+      if (bookingIdFromSession) {
+        setToLocalStorage(POST_STRIPE_BOOKING_ID_KEY, bookingIdFromSession);
+      }
 
       if (response?.checkoutUrl) {
         window.location.replace(response.checkoutUrl);
