@@ -44,4 +44,22 @@ export const reviews: Review[] = [
       "Jaxon Tanner and Garner didn't allow me to lift a finger (2 best concierge). I had a pond cabin to myself. They left me incredible goody bags and filled my cabin with food. Everyone at this place is incredible!! I can't wait to go again. They are literally putting tens of millions into this place and it shows!!! Best weekend vacation ever.",
     profileImage: "/images/review-4.png",
   },
+  {
+    id: "5",
+    name: "Jordan Ellis",
+    date: "3 weeks ago",
+    headline:
+      "Family weekend exceeded expectations—clean facilities, friendly staff, and trails for every skill level. Already planning our next visit.",
+    placeholder:
+      "We stayed two nights and split time between the track and the cabins. Kids loved the beginner loop; I spent an afternoon on the more technical sections. Evening meals were easy to grab on-site. Zero hassle from booking to checkout.",
+    profileImage: "/images/review-1.png",
+  },
+  {
+    id: "6",
+    name: "Sam Rivera",
+    date: "5 weeks ago",
+    headline:
+      "Perfect mix of adrenaline and downtime. Equipment was well maintained and the team answered every question before we headed out.",
+    profileImage: "/images/review-2.png",
+  },
 ];

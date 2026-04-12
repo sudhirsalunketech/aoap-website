@@ -9,6 +9,7 @@ import {
 } from "@/lib/constants/addonActivities";
 import { itineraryCards } from "@/lib/constants/itineraryCards";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { activitiesSections } from "../../lib/constants/activitiesData";
@@ -343,7 +344,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     </p>
                     <div className="h-[1px] my-4 bg-gray-300 px-10 md:mx-15"></div>
                     {/* Two Column Layout */}
-                    <div className="grid md:grid-cols-2 px-4 gap-3 md:justify-between lg:px-25 w-full">
+                    <div className="grid md:grid-cols-2 px-4 gap-6 md:justify-between lg:px-25 w-full">
                       {/* Onsite Column */}
                       <div>
                         <h4 className="text-lg font-bold text-black font-[syne]">
@@ -360,9 +361,29 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <span className="text-sm text-black">
                                 {activity.name}
                               </span>
-                              <span className="text-sm text-black !font-bold">
-                                {activity.price}
-                              </span>
+                              {activity.priceHref ? (
+                                /^https?:\/\//i.test(activity.priceHref) ? (
+                                  <a
+                                    href={activity.priceHref}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-sm text-black !font-bold underline underline-offset-2 hover:opacity-80"
+                                  >
+                                    {activity.price}
+                                  </a>
+                                ) : (
+                                  <Link
+                                    href={activity.priceHref}
+                                    className="text-sm text-black !font-bold underline underline-offset-2 hover:opacity-80"
+                                  >
+                                    {activity.price}
+                                  </Link>
+                                )
+                              ) : (
+                                <span className="text-sm text-black !font-bold">
+                                  {activity.price}
+                                </span>
+                              )}
                             </div>
                           ))}
                         </div>
@@ -385,9 +406,29 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <span className="text-sm text-black">
                                 {activity.name}
                               </span>
-                              <span className="text-sm font-bold text-black">
-                                {activity.price}
-                              </span>
+                              {activity.priceHref ? (
+                                /^https?:\/\//i.test(activity.priceHref) ? (
+                                  <a
+                                    href={activity.priceHref}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-sm font-bold text-black underline underline-offset-2 hover:opacity-80"
+                                  >
+                                    {activity.price}
+                                  </a>
+                                ) : (
+                                  <Link
+                                    href={activity.priceHref}
+                                    className="text-sm font-bold text-black underline underline-offset-2 hover:opacity-80"
+                                  >
+                                    {activity.price}
+                                  </Link>
+                                )
+                              ) : (
+                                <span className="text-sm font-bold text-black">
+                                  {activity.price}
+                                </span>
+                              )}
                             </div>
                           ))}
                         </div>
@@ -445,6 +486,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               title={card.title}
                               subtitle={card.subtitle}
                               description={card.description}
+                              descriptionLeadBold={card.descriptionLeadBold}
                               cta={card.cta}
                               details={card.details}
                               comingSoonImage={card.comingSoonImage}
