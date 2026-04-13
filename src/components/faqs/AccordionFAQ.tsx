@@ -8,7 +8,45 @@ import {
 } from "@/components/ui/accordion";
 
 import Image from "next/image";
-import React from "react";
+import React, { type ReactNode } from "react";
+
+function formatBoldInText(text: string): ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <span key={i} className="font-bold">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    return part;
+  });
+}
+
+function FaqAnswerBody({ answer }: { answer: string | ReactNode }) {
+  if (typeof answer !== "string") {
+    return <>{answer}</>;
+  }
+
+  const paragraphs = answer
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (paragraphs.length === 0) return null;
+  if (paragraphs.length === 1) {
+    return <p className="leading-relaxed">{formatBoldInText(paragraphs[0])}</p>;
+  }
+  return (
+    <div className="space-y-3">
+      {paragraphs.map((para, i) => (
+        <p key={i} className="leading-relaxed">
+          {formatBoldInText(para)}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 interface AccordionFAQProps {
   items: Array<{
@@ -65,7 +103,7 @@ export default function AccordionFAQ({
           </AccordionTrigger>
 
           <AccordionContent className="pb-4 text-sm text-black">
-            {item.answer}
+            <FaqAnswerBody answer={item.answer} />
           </AccordionContent>
         </AccordionItem>
       ))}

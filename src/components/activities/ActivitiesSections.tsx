@@ -9,6 +9,7 @@ import {
 } from "@/lib/constants/addonActivities";
 import { itineraryCards } from "@/lib/constants/itineraryCards";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { activitiesSections } from "../../lib/constants/activitiesData";
@@ -19,6 +20,43 @@ import ActivityCardWithHover from "./ActivityCardWithHover";
 interface ActivitiesSectionsProps {
   refsMap: Record<string, React.RefObject<HTMLDivElement | null>>;
 }
+
+interface PriceDisplayProps {
+  price: string;
+  priceHref?: string;
+  className?: string;
+}
+
+const PriceDisplay: React.FC<PriceDisplayProps> = ({
+  price,
+  priceHref,
+  className = "text-sm text-black !font-bold",
+}) => {
+  if (!priceHref) {
+    return <span className={className}>{price}</span>;
+  }
+
+  const linkClassName = `${className} underline underline-offset-2 hover:opacity-80`;
+
+  if (/^https?:\/\//i.test(priceHref)) {
+    return (
+      <a
+        href={priceHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClassName}
+      >
+        {price}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={priceHref} className={linkClassName}>
+      {price}
+    </Link>
+  );
+};
 
 const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
   const router = useRouter();
@@ -343,7 +381,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                     </p>
                     <div className="h-[1px] my-4 bg-gray-300 px-10 md:mx-15"></div>
                     {/* Two Column Layout */}
-                    <div className="grid md:grid-cols-2 px-4 gap-3 md:justify-between lg:px-25 w-full">
+                    <div className="grid md:grid-cols-2 px-4 gap-6 md:justify-between lg:px-25 w-full">
                       {/* Onsite Column */}
                       <div>
                         <h4 className="text-lg font-bold text-black font-[syne]">
@@ -360,9 +398,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <span className="text-sm text-black">
                                 {activity.name}
                               </span>
-                              <span className="text-sm text-black !font-bold">
-                                {activity.price}
-                              </span>
+                              <PriceDisplay
+                                price={activity.price}
+                                priceHref={activity.priceHref}
+                              />
                             </div>
                           ))}
                         </div>
@@ -385,9 +424,11 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <span className="text-sm text-black">
                                 {activity.name}
                               </span>
-                              <span className="text-sm font-bold text-black">
-                                {activity.price}
-                              </span>
+                              <PriceDisplay
+                                price={activity.price}
+                                priceHref={activity.priceHref}
+                                className="text-sm font-bold text-black"
+                              />
                             </div>
                           ))}
                         </div>
@@ -445,6 +486,7 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               title={card.title}
                               subtitle={card.subtitle}
                               description={card.description}
+                              descriptionLeadBold={card.descriptionLeadBold}
                               cta={card.cta}
                               details={card.details}
                               comingSoonImage={card.comingSoonImage}

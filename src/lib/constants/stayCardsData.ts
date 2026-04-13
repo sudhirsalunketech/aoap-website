@@ -42,7 +42,17 @@ export const stayCards: StayCardData[] = [
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-1.webp",
+        src: "/images/stays/luxury-family-bedroom-outside-1.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-bedroom-outside-2.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-bedroom-outside-3.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
@@ -221,6 +231,26 @@ export const stayCards: StayCardData[] = [
       },
       {
         src: "/images/all-inclusive-experience/guided-trail-rides-5.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
+      {
+        src: "/images/stays/premium-onebedroom-kingbed-v1-1.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
+      {
+        src: "/images/stays/premium-onebedroom-kingbed-v1-2.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
+      {
+        src: "/images/stays/premium-onebedroom-kingbed-v1-3.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
+      {
+        src: "/images/stays/premium-onebedroom-kingbed-v1-4.webp",
         type: "image",
         alt: "Premium One Bedroom interior",
       },

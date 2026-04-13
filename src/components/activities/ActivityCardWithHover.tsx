@@ -39,6 +39,7 @@ const ActivityCardWithHover: React.FC<ActivityCardWithHoverProps> = ({
           subtitle={card.subtitle}
           optionalLine={card.optionalLine}
           description={card.description}
+          descriptionLeadBold={card.descriptionLeadBold}
           cta={card.cta}
           details={card.details}
           comingSoonImage={card.comingSoonImage}

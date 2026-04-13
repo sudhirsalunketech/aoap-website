@@ -34,27 +34,27 @@ const cardsData: CardData[] = [
     icon: "/icons/base-camp.svg",
     heading: "Secure Your Basecamp",
     instruction:
-      'Click on our "book now" button and select your dates. Choose from our five unique cabin styles—from the high-energy Trackside Units to the romantic Pond Cabin.',
+      "Click 'Book Now' and claim your dates before they're gone. Choose from five distinct cabin styles built for the way you adventure — from the adrenaline-ready Trackside Units steps from the course to the secluded Pond Cabin for those who want to unwind as hard as they compete. Spots move fast — this is the kind of trip people plan their year around.",
     urgencyMessage:
-      "Book early, our 25 Elite Adventure Packages usually fill up 60 days in advance.",
+      "Peak weekends sell out first — lock yours in before your dates are gone.",
   },
   {
     step: 2,
     icon: "/icons/thrills.svg", // Change this to a different icon component or image path
     heading: "Curate Your Thrills", // Change this heading
     instruction:
-      "Once booked, your dedicated concierge will reach out to build your custom itinerary. Schedule your racing clinics, guided expeditions, and spa treatments before you even arrive.", // Change this paragraph
+      "Once you're booked, your dedicated concierge reaches out to build your custom itinerary from the ground up. Lock in your Racing Clinic sessions, guided expeditions, and every experience in between — all dialed in before you ever hit the road. And if you haven't heard about our Night Rides yet, ask. They're the highest-rated experience on the property for a reason.",
     urgencyMessage:
-      "Ask about our Night Rides; they are the highest-rated experience at the park.", // Change this message
+      "Reply early — popular sessions fill fast once your concierge reaches out.",
   },
   {
     step: 3,
     icon: "/icons/unleash.svg", // Change this to a different icon component or image path
     heading: "Arrive & Unleash", // Change this heading
     instruction:
-      "Check-in is seamless. From that moment on, your gear is prepped, your meals are curated, and the track is yours. No wallets, no stress—just pure adventure.", // Change this paragraph
+      "Check-in starts at 3 PM — and we don't waste a minute. You'll barely have your bags down before you're seated for your first 3-course dinner, fueling up for everything ahead. From that moment on, your gear is staged, your meals are handled, and the track is waiting. No wallets, no logistics, no stress — just wide-open Oklahoma terrain and pure, unfiltered adventure.",
     urgencyMessage:
-      "Check-in starts at 3 PM, just in time for your first 3-course dinner.", // Change this message
+      "Show up ready to ride — we’ll have your adventure lined up before you unpack.",
   },
 ];
 
