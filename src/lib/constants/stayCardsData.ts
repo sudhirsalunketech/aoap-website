@@ -256,7 +256,7 @@ export const stayCards: StayCardData[] = [
       },
     ],
     subtitle: "Your Crew. Your Adventure.",
-    title: "Premium One Bedroom",
+    title: "Premium One Bedrooms",
     guests: "Maximum 2 guests",
     description:
       "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",

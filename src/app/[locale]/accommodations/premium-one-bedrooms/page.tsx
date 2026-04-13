@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const premiumOneBedroomData: StayDetailData = {
   id: "premium-one-bedrooms",
-  title: "Premium One Bedroom",
+  title: "Premium One Bedrooms",
   subtitle: "Your Crew. Your Adventure.",
   description: [
     "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",
