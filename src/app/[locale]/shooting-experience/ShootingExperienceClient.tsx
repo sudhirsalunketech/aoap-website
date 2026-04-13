@@ -3,19 +3,14 @@
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import BoatOfferSection from "@/components/offers/BoatOfferSection";
-import ClockTiking from "@/components/offers/ClockTiking";
-import HandleAdventure from "@/components/offers/HandleAdventure";
-import OffersFaq from "@/components/offers/OffersFaq";
-import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
-import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
-import FishingHeroSection from "@/components/ui/FishingHeroSection";
+import ShootingFaq from "@/components/shooting-experiance/ShootingFaq";
 import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import OfferHighlights from "../fishing-experience/OfferHighlights";
 import styles from "./page.module.scss";
+import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAudienceSection";
+import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
 
 const BENEFITS = [
   {
@@ -52,7 +47,7 @@ function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
           <div className="flex items-start gap-4">
             <Image
               src="/images/offers/bullets.webp"
-              alt=""
+              alt="bullets"
               width={isDesktop ? 32 : 36}
               height={isDesktop ? 32 : 36}
               className={`object-contain shrink-0 ${
@@ -205,7 +200,7 @@ export default function ShootingExperienceClient() {
               <span className="relative inline-flex -mt-1 py-1 md:py-1.5 mx-auto md:mx-0 align-middle">
                 <Image
                   src="/icons/home-heading-bg.svg"
-                  alt=""
+                  alt="home heading background"
                   fill
                   className="object-fill"
                   aria-hidden="true"
@@ -302,18 +297,9 @@ export default function ShootingExperienceClient() {
         </section>
       )}
 
-      {/* <TestimonialSection />
-      <FishingAudienceSection />
-      <FishingHeroSection />
-      <HandleAdventure />
-
-      <div className="mb-20">
-        <OfferHighlights />
-      </div>
-
-      <OffersFaq />
-      <BoatOfferSection />
-      <ClockTiking /> */}
+      <ShootingAudienceSection />
+      <ShootingHeroSection />
+      <ShootingFaq />
       <ScenicFooterBlock />
     </div>
   );
