@@ -58,6 +58,11 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
       href: "/accommodations/trackside-cabin",
     },
     {
+      title: "Premium One Bedroom",
+      image: "/images/stays/premium-one-bedroom-1.webp",
+      href: "/accommodations/premium-one-bedrooms",
+    },
+    {
       title: "Standard One Bedrooms",
       image: "/images/dropdown-section-images/stay/duplex-cabin.webp",
       href: "/accommodations/standard-one-bedrooms",

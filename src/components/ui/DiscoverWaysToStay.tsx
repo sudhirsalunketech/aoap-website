@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { ChevronRight, ChevronLeft } from "lucide-react";
 import ReadMoreLink from "../news-listing/ReadMoreLink";
+import { stayCards } from "@/lib/constants/stayCardsData";
 import styles from "../../components/ui/styles/DiscoverWaysToStay.module.scss";
 
 type AccommodationType = {
@@ -23,304 +24,25 @@ type AccommodationType = {
   }[];
 };
 
-const accommodations: AccommodationType[] = [
-  {
-    id: "bunkhouse",
-    name: "Family Cabins",
-    subtitle: "Vacation With The Whole Crew",
-    title: "Family Cabins",
-    guests: "Up to 6 guests",
-    description:
-      "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",
-    image: "/images/stays/luxury-family-cabins-1.webp",
-    images: [
-      {
-        src: "/images/stays/luxury-family-cabins-1.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/luxury-family-cabins-2.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/luxury-family-cabins-3.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/luxury-family-cabins-4.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/luxury-family-cabins-5.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/luxury-family-cabins-6.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/luxury-family-cabins-7.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-      {
-        src: "/images/stays/family-cabin-1.webp",
-        type: "image",
-        alt: "Family cabin exterior",
-      },
-    ],
-    href: "/accommodations/family-cabins",
-    amenities: [
-      {
-        icon: "/icons/bed-new.svg",
-        label: "2 Bedrooms",
-      },
-      {
-        icon: "/images/svg/fridge-2.svg",
-        label: "Full Fridge",
-      },
-      {
-        icon: "/images/svg/sofa.svg",
-        label: "Sleeper Sofa",
-        subLabel: "(sleeps 2 additional)",
-      },
-      {
-        icon: "/icons/TV.svg",
-        label: "TV/Wi-Fi",
-      },
-    ],
-  },
-  {
-    id: "camping",
-    name: "Luxury One Bedroom",
-    subtitle: "Sleep in Comfort",
-    title: "Luxury One Bedroom",
-    guests: "Maximum 2 guests",
-    description:
-      "Experience the thrill of the track without sacrificing luxury. Our modern-rustic one-bedroom units offer easy access to every adventure while providing a peaceful, private sanctuary to recharge after a day of play.",
-    image: "/images/luxury-one-bedroom.webp",
-    images: [
-      {
-        src: "/images/cabin-images/cabin-image-7.webp",
-        type: "image",
-        alt: "Blue Duplex D Cabins Entrance",
-      },
-      {
-        src: "/images/cabin-images/cabin-image-5.webp",
-        type: "image",
-        alt: "Blue Duplex D Cabins Entrance",
-      },
-      {
-        src: "/images/discover-ways-to-stay.webp",
-        type: "image",
-        alt: "Blue Duplex D Cabins Entrance",
-      },
-      {
-        src: "/images/cabin-images/cabin-image-1.webp",
-        type: "image",
-        alt: "Blue Duplex D Cabins Entrance",
-      },
-      {
-        src: "/images/webp-images/luxury-bedroom.jpeg",
-        type: "image",
-        alt: "Blue Duplex D Cabins Entrance",
-      },
-    ],
-    href: "/accommodations/luxury-one-bedrooms",
-    amenities: [
-      {
-        icon: "/icons/bed.svg",
-        label: "King Size Bed",
-      },
-      {
-        icon: "/images/svg/fridge-2.svg",
-        label: "Full sized fridge",
-      },
-      {
-        icon: "/icons/TV.svg",
-        label: "TV/Wifi",
-      },
-      {
-        icon: "/icons/full-bathroom.svg",
-        label: "Full Bathroom",
-      },
-    ],
-  },
-  {
-    id: "rv",
-    name: "Trackside Cabins",
-    subtitle: "Be in the Middle of the Action",
-    title: "Trackside Cabins",
-    guests: "Up to 4 guests",
-    description:
-      " Great for groups of couples or friend circles looking to stay close to the action. These cabins provide a comfortable, private retreat for four, perfectly situated so your whole group can get right into the action.",
-    image: "/images/stays/track-cabin-1.webp",
-    images: [
-      {
-        src: "/images/stays/track-cabin-1.webp",
-        type: "image",
-        alt: "Trackside cabin exterior near track",
-      },
-      {
-        src: "/images/stays/trackside-cabin-2.webp",
-        type: "image",
-        alt: "Trackside cabin interior",
-      },
-      {
-        src: "/images/webp-images/pond-cabin-webp/trackside-cabin-4.webp",
-        type: "image",
-        alt: "Trackside cabin bedroom",
-      },
-      {
-        src: "/images/stays/trackside-cabin-5.webp",
-        type: "image",
-        alt: "Trackside cabin bedroom",
-      },
-    ],
-    href: "/accommodations/trackside-cabin",
-    amenities: [
-      {
-        icon: "/icons/bed.svg",
-        label: "2 King Beds",
-      },
-      {
-        icon: "/images/svg/fridge-2.svg",
-        label: "Full Fridge",
-      },
-      {
-        icon: "/images/svg/swimming-pool.svg",
-        label: "Track & Pool Access",
-      },
-      {
-        icon: "/images/svg/bathroom-new.svg",
-        label: "Full Bathroom",
-      },
-    ],
-  },
-  {
-    id: "duplex-one-bedrooms",
-    name: "Standard One Bedroom",
-    subtitle: " Adventure with Your Inner Circle",
-    title: "Standard One Bedroom",
-    guests: "Maximum 2 guests",
-    description:
-      "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",
-    image: "/images/stays/duplex-one-bedroom-1.webp",
-    images: [
-      {
-        src: "/images/stays/duplex-one-bedroom.webp",
-        type: "image",
-        alt: "Duplex One Bedroom exterior view",
-      },
-      {
-        src: "/images/stays/duplex-one-bedroom-1.webp",
-        type: "image",
-        alt: "Duplex One Bedroom living area",
-      },
-      {
-        src: "/images/stays/standard-one-bedrooms.webp",
-        type: "image",
-        alt: "Duplex One Bedroom exterior view",
-      },
-      {
-        src: "/images/stays/details-image-2.webp",
-        type: "image",
-        alt: "Duplex One Bedroom interior",
-      },
-      {
-        src: "/images/stays/duplex-one-bedroom-2.webp",
-        type: "image",
-        alt: "Duplex One Bedroom living area",
-      },
-      {
-        src: "/images/stays/details-image-3.webp",
-        type: "image",
-        alt: "Duplex One Bedroom bedroom",
-      },
-    ],
-    href: "/accommodations/standard-one-bedrooms",
-    amenities: [
-      {
-        icon: "/icons/bed.svg",
-        label: "King Size Bed",
-      },
-      {
-        icon: "/images/svg/bathroom-new.svg",
-        label: "Full Bathroom",
-      },
-      {
-        icon: "/images/svg/fridge.svg",
-        label: "Mini Fridge",
-      },
-      {
-        icon: "/icons/TV.svg",
-        label: "TV/Wi-Fi",
-      },
-    ],
-  },
-  {
-    id: "Private Deck Over the Water",
-    name: "Pond Cabin",
-    subtitle: "The Ultimate Romantic Getaway",
-    title: "Pond Cabin",
-    guests: "Maximum 2 guests",
-    description:
-      "The perfect escape for couples seeking privacy and scenery. Enjoy your own personal pond and a spacious deck that offers both serene water views and exciting glimpses of the track. This modern-rustic retreat features a king-sized bed and a full kitchen, providing everything you need for an intimate, self-contained adventure.",
-    image: "/images/lakehouse-cabin.webp",
-    images: [
-      {
-        src: "/images/lakehouse-cabin.webp",
-        type: "image",
-        alt: "Lakehouse cabin exterior",
-      },
-      {
-        src: "/images/webp-images/pond-cabin-webp/pond-cabin-room.png",
-        type: "image",
-        alt: "Lakehouse cabin interior",
-      },
-      {
-        src: "/images/webp-images/pond-cabin-webp/pond-cabin.png",
-        type: "image",
-        alt: "Lakehouse cabin interior",
-      },
-      {
-        src: "/images/webp-images/pond-cabin-webp/pond-cabin-door.png",
-        type: "image",
-        alt: "Lakehouse cabin living area",
-      },
-      {
-        src: "/images/webp-images/pond-cabin-webp/pond-cabin-porch.jpeg",
-        type: "image",
-        alt: "Lakehouse cabin bedroom",
-      },
-    ],
-    href: "/accommodations/pond-cabin",
-    amenities: [
-      {
-        icon: "/icons/bed.svg",
-        label: "King Size Bed",
-      },
-      {
-        icon: "/images/svg/pond.svg",
-        label: "Personal Pond & Spacious Deck",
-      },
-      {
-        icon: "/images/svg/kitchen-new.svg",
-        label: "Full Kitchen",
-      },
-      {
-        icon: "/images/svg/bathroom-new.svg",
-        label: "Full Bathroom",
-      },
-    ],
-  },
-];
+const accommodations: AccommodationType[] = stayCards.map((card) => ({
+  id: card.id,
+  name: card.title,
+  subtitle: card.subtitle,
+  title: card.title,
+  guests: card.guests,
+  description: card.description,
+  image: card.image,
+  images: card.images?.map((img) => ({
+    src: img.src,
+    type: "image",
+    alt: img.alt || card.imageAlt,
+  })),
+  href: card.link,
+  amenities: card.amenities.map((amenity) => ({
+    icon: amenity.imagePath || "",
+    label: amenity.label,
+  })),
+}));
 
 function MobileImageSlider({ acc }: { acc: AccommodationType }) {
   const accImages =
@@ -784,7 +506,7 @@ export default function DiscoverWaysToStay() {
 
           {/* MIDDLE COLUMN (IMAGE SLIDER) */}
           <div className="relative">
-            <div className="relative h-[400px] w-full overflow-hidden rounded-3xl">
+            <div className="relative h-[440px] w-full overflow-hidden rounded-3xl">
               <div className="relative w-full h-full">
                 {images.map((img, index) => (
                   <div
