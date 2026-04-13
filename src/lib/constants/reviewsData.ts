@@ -46,20 +46,20 @@ export const reviews: Review[] = [
   },
   {
     id: "5",
-    name: "Jordan Ellis",
-    date: "3 weeks ago",
-    headline:
-      "Family weekend exceeded expectations—clean facilities, friendly staff, and trails for every skill level. Already planning our next visit.",
-    placeholder:
-      "We stayed two nights and split time between the track and the cabins. Kids loved the beginner loop; I spent an afternoon on the more technical sections. Evening meals were easy to grab on-site. Zero hassle from booking to checkout.",
-    profileImage: "/images/review-1.png",
+    name: "Matt Carr",
+    date: "Apr 5, 2026",
+    headline: "Had a great time, staff were friendly, and the food was great.",
+    placeholder: "Will definitely be making another visit.",
+    profileImage: "/images/stays/premium-onebedroom-kingbed-v1-2.webp",
   },
   {
     id: "6",
-    name: "Sam Rivera",
-    date: "5 weeks ago",
+    name: "Paul PPI",
+    date: "Recent review",
     headline:
-      "Perfect mix of adrenaline and downtime. Equipment was well maintained and the team answered every question before we headed out.",
-    profileImage: "/images/review-2.png",
+      "Everything was awesome. Your team and customer service were phenomenal, and we are encouraging our group to leave 5-star reviews.",
+    placeholder:
+      "Hey Cameron, it's Paul PPI. Thanks for setting us up. Your customer service was awesome, and Candace and the staff were phenomenal. Top notch place. We are going to help you get Google reviews from our group. We will definitely send repeat customers your way. It was a great meeting place for our small group. The excursions and everything were perfect. Please make sure Lorenzo and Jesse know they did a great job helping us get set up. Food was good, no complaints on our end, and the cabins were set up perfectly for us to have that double meeting and hangout space. Appreciate it, and thanks again.",
+    profileImage: "/images/stays/premium-onebedroom-kingbed-v1-1.webp",
   },
 ];

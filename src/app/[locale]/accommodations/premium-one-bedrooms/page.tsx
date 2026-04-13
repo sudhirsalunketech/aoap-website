@@ -43,6 +43,26 @@ const premiumOneBedroomData: StayDetailData = {
       type: "image",
       alt: "Premium One Bedroom interior",
     },
+    {
+      src: "/images/stays/premium-onebedroom-kingbed-v1-1.webp",
+      type: "image",
+      alt: "Premium One Bedroom interior",
+    },
+    {
+      src: "/images/stays/premium-onebedroom-kingbed-v1-2.webp",
+      type: "image",
+      alt: "Premium One Bedroom interior",
+    },
+    {
+      src: "/images/stays/premium-onebedroom-kingbed-v1-3.webp",
+      type: "image",
+      alt: "Premium One Bedroom interior",
+    },
+    {
+      src: "/images/stays/premium-onebedroom-kingbed-v1-4.webp",
+      type: "image",
+      alt: "Premium One Bedroom interior",
+    },
   ],
   info: {
     checkIn: "3:00 PM",
