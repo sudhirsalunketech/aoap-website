@@ -135,22 +135,67 @@ const racingClinicData: ExperienceDetailData = {
 
   faqItems: [
     {
-      question: "Is pool access included with my stay?",
-      answer: "Yes, pool access is included for all overnight guests.",
-    },
-    {
-      question: "Can day-pass visitors use the pool?",
+      question: "How long is the Racing Clinic?",
       answer:
-        "No, we do not offer day passes at this time. Pool access is exclusively available to registered resort guests.",
+        "The Racing Clinic is a 2-hour experience. This includes your safety orientation and instruction, time behind the wheel, and any guided coaching on the course.",
     },
     {
-      question: "Do I need prior racing experience?",
+      question: "How many times can I do the Racing Clinic during my stay?",
       answer:
-        "No experience is required. Our clinic is designed for beginners and intermediate drivers.",
+        "Guests are guaranteed one Racing Clinic excursion per day. Additional sessions may be available based on scheduling and availability — ask our Concierge Team when you check in.",
     },
     {
-      question: "Is safety gear provided?",
-      answer: "Yes, all required safety equipment is included.",
+      question: "Can I bring my own side-by-side or UTV?",
+      answer:
+        "No. All participants use AOAP's purpose-equipped vehicles to ensure consistent safety standards for every guest on the course.",
+    },
+    {
+      question: "Is insurance required? Am I covered?",
+      answer: `All guests participating in the Racing Clinic are covered under AOAP's liability policy. A waiver must be signed prior to participation.
+
+**Riders Ages 16–20:** Because our standard insurance policy excludes drivers under the age of 21, a $500 Non-Refundable High-Risk Fee applies per cabin/group utilizing a minor driver. This fee is required at check-in and must be paid before the rider may drive — no exceptions.
+
+This surcharge functions as a self-insurance mechanism. Without it, an uninsured minor driver would be personally liable for up to $30,000 in the event of an incident. By paying the High-Risk Surcharge, your group's liability exposure is significantly reduced — typically to $1,500 or the applicable deductible — while still allowing riders ages 16–20 to enjoy the full AOAP Racing Clinic experience. **This fee is non-refundable under any circumstances.** Guests must be at least 16 years old to operate a vehicle. All drivers must present a valid driver's license or learner's permit prior to participating.`,
+    },
+    {
+      question: "Do I need prior racing or off-road driving experience?",
+      answer:
+        "No experience necessary. The Racing Clinic is designed for all skill levels, from first-timers to experienced drivers. Our instructors walk every participant through proper technique before you ever hit the course.",
+    },
+    {
+      question: "Is there a minimum age requirement?",
+      answer:
+        "Participants must be at least 16 years old and hold a valid driver's license. Guests ages 2-15 may participate as a passenger with a participating adult.",
+    },
+    {
+      question: "Is a valid driver's license required?",
+      answer:
+        "Yes. All drivers must present a valid driver's license prior to participating.",
+    },
+    {
+      question: "What should I wear?",
+      answer:
+        "Closed-toe shoes are required. We recommend comfortable, athletic clothing you don't mind getting dirty. All safety gear — including helmets — is provided by AOAP.",
+    },
+    {
+      question: "Is the Racing Clinic included in my all-inclusive package?",
+      answer:
+        "Yes. The Racing Clinic is included as part of your all-inclusive stay at America's Outdoor Adventure Park — no additional fees, no hidden costs.",
+    },
+    {
+      question: "How many people can participate in a single session?",
+      answer:
+        "Slots are first-come, first-served — we recommend signing up at The Lodge upon arrival to secure your preferred time.",
+    },
+    {
+      question: "What happens if it rains or weather is bad?",
+      answer:
+        "Safety is our first priority. Sessions may be modified or rescheduled due to severe weather. Our team will notify affected guests and work to find an alternative time during your stay.",
+    },
+    {
+      question: "Are spectators allowed to watch?",
+      answer:
+        "Yes. Spectators are welcome to watch from designated viewing areas along the course.",
     },
   ],
 

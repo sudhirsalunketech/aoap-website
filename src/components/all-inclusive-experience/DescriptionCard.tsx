@@ -5,15 +5,17 @@ const CHAR_LIMIT = 700;
 
 const DescriptionCard = ({
   descriptionArray,
+  descriptionLeadBold,
 }: {
   descriptionArray: string[];
+  descriptionLeadBold?: string;
 }) => {
   const [expanded, setExpanded] = useState(false);
 
   // Calculate total length to determine if the "Read More" button is required
   const totalLength = useMemo(
-    () => descriptionArray.join("").length,
-    [descriptionArray]
+    () => (descriptionLeadBold?.length ?? 0) + descriptionArray.join("").length,
+    [descriptionArray, descriptionLeadBold]
   );
 
   const isTooLong = totalLength > CHAR_LIMIT;
@@ -49,6 +51,11 @@ const DescriptionCard = ({
       <div className="flex flex-col gap-3 transition-all duration-500 ease-in-out">
         {displayedItems.map((p, i) => (
           <p key={i} className={styles.description}>
+            {i === 0 && descriptionLeadBold ? (
+              <>
+                <span className="font-bold">{descriptionLeadBold}</span>{" "}
+              </>
+            ) : null}
             {p}
           </p>
         ))}

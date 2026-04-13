@@ -4,6 +4,8 @@ export interface CardData {
   subtitle?: string;
   optionalLine?: string;
   description: string;
+  /** Shown at the start of the description in bold (optional). */
+  descriptionLeadBold?: string;
   cta?: string;
   details?: {
     time?: string;
@@ -74,6 +76,7 @@ export const activitiesSections: ActivitySection[] = [
         image: "/images/activities/excursion-to-disney.webp",
         title: "Excursion to Disney, Oklahoma",
         subtitle: "For Trail and Off-Roading Enthusiasts",
+        descriptionLeadBold: "(Begins May 1st, 2026)",
         description:
           "Hop aboard our convenient shuttle for a scenic 20-minute ride to Disney, Oklahoma, a town world-renowned for off-roading adventures.Home to the world's largest multiple-arch dam and surrounded by nearly 3,000 acres of legendary trails, Disney offers an unforgettable off-road experience.From rugged terrain to breathtaking views, this adventure is one guests can't help but want to experience again.",
         details: {
@@ -218,7 +221,7 @@ export const activitiesSections: ActivitySection[] = [
       },
       {
         image: "/images/activities/speakeasy.webp",
-        title: "Speakeasy\n(Opening in June)",
+        title: "Speakeasy\n(Opening in August)",
         subtitle: "Luxury, Comfort, and Relaxation",
         description:
           "Unwind in style at the Speakeasy/VIP LOUNGE. Enjoy premium cigars and top-shelf drinks in an elegant, private setting.",
@@ -227,7 +230,7 @@ export const activitiesSections: ActivitySection[] = [
       },
       {
         image: "/images/activities/bonfire-and-smore.webp",
-        title: "Bonfire and Smore's",
+        title: "Bonfire and S’mores",
         subtitle: "Evening Gatherings",
         description:
           "Gather around a cozy fire, roast marshmallows, and enjoy classic s'mores under the stars.",

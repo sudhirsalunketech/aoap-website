@@ -38,6 +38,7 @@ export interface ExperienceRules {
 /* ---------------- FAQ ---------------- */
 export interface FAQItem {
   question: string;
+  /** Wrap text in **double asterisks** for bold; use blank lines for new paragraphs (see AccordionFAQ). */
   answer: string;
 }
 
@@ -53,6 +54,8 @@ export interface ExperienceDetailData {
   title: string;
   subtitle: string;
   description: string[];
+  /** Shown in bold before the first description paragraph (optional). */
+  descriptionLeadBold?: string;
   mediaItems: Media[];
 
   highlights: HighlightItem[];
