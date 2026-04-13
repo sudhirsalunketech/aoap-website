@@ -69,7 +69,7 @@ const MapComponent = ({ imageUrls = [], title }: MapComponentProps) => {
   return (
     <>
       <div
-        className="p-4 md:p-8 mt-4 md:mt-4 md:ml-2 bg-white rounded-md shadow-sm md:shadow-none"
+        className="p-4 md:p-8 mt-4 md:mt-4 bg-white rounded-md shadow-sm md:shadow-none"
         id="map"
       >
         <h1
