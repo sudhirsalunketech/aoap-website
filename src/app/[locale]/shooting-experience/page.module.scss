@@ -1,0 +1,64 @@
+@use "../../../styles/scss/variables" as *;
+
+// Mobile specific height
+.mobileHeight {
+  height: calc(100vh + 10rem);
+}
+
+// Background Image
+.backgroundImage {
+  background-image: url(/images/offers/offers-bg.png);
+}
+
+// Divider Line
+.dividerLine {
+  background-color: var(--offers-accent);
+  height: 1px;
+  min-height: 1px;
+  max-height: 1px;
+  width: 100%;
+  display: block;
+  flex-shrink: 0;
+}
+
+// Star Icon with mask
+.starIcon {
+  width: 20px;
+  height: 20px;
+  background-color: var(--offers-accent);
+  mask-image: url(/icons/star-1.svg);
+  -webkit-mask-image: url(/icons/star-1.svg);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+
+// Special Offer Container - custom background color
+.specialOfferContainer {
+  background-color: #00000033;
+  height: fit-content;
+}
+
+.mobileSpecialOfferContainer {
+  background-color: #00000080;
+}
+
+// Video overlay gradient
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    359.58deg,
+    rgba(0, 0, 0, 0) 0.36%,
+    rgba(0, 0, 0, 0.1) 15.25%,
+    rgba(0, 0, 0, 0.3) 30.14%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(23, 31, 31, 0.5) 69.85%,
+    rgba(0, 0, 0, 0.8) 99.63%
+  );
+}

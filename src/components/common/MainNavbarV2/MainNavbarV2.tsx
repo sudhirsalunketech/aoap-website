@@ -345,7 +345,7 @@ export default function MainNavbarV2({
             href: "/accommodations/trackside-cabin",
           },
           {
-            title: "Premium One Bedroom",
+            title: "Premium One Bedrooms",
             image: "/images/stays/premium-one-bedroom-1.webp",
             href: "/accommodations/premium-one-bedrooms",
           },
