@@ -21,6 +21,43 @@ interface ActivitiesSectionsProps {
   refsMap: Record<string, React.RefObject<HTMLDivElement | null>>;
 }
 
+interface PriceDisplayProps {
+  price: string;
+  priceHref?: string;
+  className?: string;
+}
+
+const PriceDisplay: React.FC<PriceDisplayProps> = ({
+  price,
+  priceHref,
+  className = "text-sm text-black !font-bold",
+}) => {
+  if (!priceHref) {
+    return <span className={className}>{price}</span>;
+  }
+
+  const linkClassName = `${className} underline underline-offset-2 hover:opacity-80`;
+
+  if (/^https?:\/\//i.test(priceHref)) {
+    return (
+      <a
+        href={priceHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClassName}
+      >
+        {price}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={priceHref} className={linkClassName}>
+      {price}
+    </Link>
+  );
+};
+
 const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
   const router = useRouter();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -361,29 +398,10 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <span className="text-sm text-black">
                                 {activity.name}
                               </span>
-                              {activity.priceHref ? (
-                                /^https?:\/\//i.test(activity.priceHref) ? (
-                                  <a
-                                    href={activity.priceHref}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-sm text-black !font-bold underline underline-offset-2 hover:opacity-80"
-                                  >
-                                    {activity.price}
-                                  </a>
-                                ) : (
-                                  <Link
-                                    href={activity.priceHref}
-                                    className="text-sm text-black !font-bold underline underline-offset-2 hover:opacity-80"
-                                  >
-                                    {activity.price}
-                                  </Link>
-                                )
-                              ) : (
-                                <span className="text-sm text-black !font-bold">
-                                  {activity.price}
-                                </span>
-                              )}
+                              <PriceDisplay
+                                price={activity.price}
+                                priceHref={activity.priceHref}
+                              />
                             </div>
                           ))}
                         </div>
@@ -406,29 +424,11 @@ const ActivitiesSections: React.FC<ActivitiesSectionsProps> = ({ refsMap }) => {
                               <span className="text-sm text-black">
                                 {activity.name}
                               </span>
-                              {activity.priceHref ? (
-                                /^https?:\/\//i.test(activity.priceHref) ? (
-                                  <a
-                                    href={activity.priceHref}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-sm font-bold text-black underline underline-offset-2 hover:opacity-80"
-                                  >
-                                    {activity.price}
-                                  </a>
-                                ) : (
-                                  <Link
-                                    href={activity.priceHref}
-                                    className="text-sm font-bold text-black underline underline-offset-2 hover:opacity-80"
-                                  >
-                                    {activity.price}
-                                  </Link>
-                                )
-                              ) : (
-                                <span className="text-sm font-bold text-black">
-                                  {activity.price}
-                                </span>
-                              )}
+                              <PriceDisplay
+                                price={activity.price}
+                                priceHref={activity.priceHref}
+                                className="text-sm font-bold text-black"
+                              />
                             </div>
                           ))}
                         </div>
