@@ -71,7 +71,7 @@ export const foodSections: {
       "Family-style comfort and premium touches",
       "A warm space to unwind after the thrill",
       {
-        label: "View dinner menu",
+        label: "View Dinner Menu",
         href: dinnerMenuPdfHref,
       },
     ],
