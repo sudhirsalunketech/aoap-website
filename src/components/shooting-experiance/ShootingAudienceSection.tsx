@@ -9,7 +9,10 @@ const ShootingAudienceSection: React.FC = () => {
         <div className="text-center lg:text-left lg:sticky lg:top-24 self-start">
           <h2 className="text-3xl md:text-4xl font-bold text-[var(--brand-black)]">
             Whether You&apos;re a First-Timer or a Dead-Eye
-            <span className="text-[#F5A623]"> We&apos;ve Got You.</span>
+            <span className="text-[var(--brand-orange)]">
+              {" "}
+              We&apos;ve Got You.
+            </span>
           </h2>
 
           <p className="mt-3 text-base text-[var(--brand-black)] max-w-[420px] mx-auto lg:mx-0">
@@ -27,7 +30,7 @@ const ShootingAudienceSection: React.FC = () => {
               key={index}
               className="flex flex-col bg-white sm:flex-row items-start gap-4 sm:gap-6 rounded-xl p-4 hover:shadow-md transition"
             >
-              <div className="w-full sm:w-[220px] h-[160px] sm:h-[140px] relative flex-shrink-0">
+              <div className="relative h-40 w-full flex-shrink-0 sm:h-36 sm:w-56">
                 <Image
                   src={card.image}
                   alt={card.title}
@@ -48,11 +51,11 @@ const ShootingAudienceSection: React.FC = () => {
             </div>
           ))}
           <div className="text-center mt-3">
-            <p className="text-lg font-semibold text-[#000000]">
+            <p className="text-lg font-semibold text-[var(--brand-black)]">
               If you are looking to have fun, try something new, and make a
               memory that sticks
             </p>
-            <p className="text-lg sm:text-base font-semibold text-[#F5A623] mt-1">
+            <p className="text-lg sm:text-base font-semibold text-[var(--brand-orange)] mt-1">
               This range is for you.
             </p>
           </div>

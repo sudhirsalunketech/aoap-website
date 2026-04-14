@@ -6,7 +6,7 @@ import CTAButtonV2 from "../common/CTAButtonV2";
 import {
   SHOOTING_ADVANTAGE_ITEMS,
   SHOOTING_CARDS,
-} from "./shootingHeroContent";
+} from "@/lib/constants/shootingHeroContent";
 import styles from "./ShootingHeroSection.module.scss";
 
 const CAMPSPOT_URL =
@@ -35,7 +35,7 @@ function GreenOverlayCard({
     <>
       <Image
         src="/images/offers/top-vector-border.webp"
-        alt=""
+        alt="top vector border"
         width={310}
         height={28}
         className="w-full"
@@ -48,21 +48,19 @@ function GreenOverlayCard({
           aria-hidden="true"
         />
         <div className="relative z-10 text-white">
-          <p className={`${labelSize} uppercase text-white/70 tracking-wider`}>
-            {label}
-          </p>
+          <p className={`${labelSize} uppercase tracking-wider`}>{label}</p>
           <h3
             className={`${titleSize} font-semibold mt-1 ${styles.brandOrangeText}`}
           >
             {title}
           </h3>
-          <p className={`mt-2 ${descSize} text-white/90`}>{description}</p>
+          <p className={`mt-2 ${descSize}`}>{description}</p>
         </div>
       </div>
 
       <Image
         src="/images/offers/bottom-vector-border.webp"
-        alt=""
+        alt="bottom vector border"
         width={310}
         height={28}
         className="w-full"
@@ -99,7 +97,7 @@ export default function FishingHeroSection() {
       >
         <Image
           src="/images/contactus-page-images/cloudbg.webp"
-          alt=""
+          alt="cloud background"
           width={1600}
           height={200}
           className={`${styles.heroCloud} w-full object-cover`}
@@ -117,7 +115,7 @@ export default function FishingHeroSection() {
             </span>
           </h1>
 
-          <p className="mt-5 text-base font-normal text-black text-center px-6 leading-relaxed">
+          <p className="mt-5 text-base font-normal text-[var(--brand-black)] text-center px-6 leading-relaxed">
             You aren&apos;t just going to a gun range — you&apos;re stepping
             into Oklahoma&apos;s most unforgettable outdoor shooting experience.
           </p>

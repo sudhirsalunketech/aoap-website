@@ -13,6 +13,24 @@ import {
 import type { FAQItem } from "@/lib/constants/faq-data";
 import { shootingFaqCategories } from "@/lib/constants/shootingFaqData";
 
+const createSectionObserver = (
+  onSectionIntersect: (id: string) => void
+): IntersectionObserver =>
+  new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute("data-id");
+        if (id) onSectionIntersect(id);
+      });
+    },
+    {
+      root: null,
+      rootMargin: "-40% 0px -40% 0px",
+      threshold: 0,
+    }
+  );
+
 // Two-column accordion layout for shooting page
 const ShootingAccordionFAQ: React.FC<{ items: FAQItem[] }> = ({ items }) => {
   const leftColumn: FAQItem[] = [];
@@ -37,12 +55,12 @@ const ShootingAccordionFAQ: React.FC<{ items: FAQItem[] }> = ({ items }) => {
         <AccordionItem
           key={`col-${columnIndex}-item-${index}`}
           value={`col-${columnIndex}-item-${index}`}
-          className="border-none rounded-xl bg-[#FFF6EF] px-5"
+          className="border-none rounded-xl bg-[var(--light-orange-100)] px-5"
         >
           <AccordionTrigger className="group flex w-full items-center justify-between py-3 text-base font-medium hover:no-underline">
             <div className="flex items-center gap-2 md:gap-4">
-              <Image src="/icons/help.svg" alt="" width={26} height={26} />
-              <span className="text-lg md:text-base 2xl:text-lg font-semibold font-[poppins]">
+              <Image src="/icons/help.svg" alt="help" width={26} height={26} />
+              <span className="text-lg md:text-base 2xl:text-lg font-semibold">
                 {item.question}
               </span>
             </div>
@@ -96,22 +114,7 @@ const ShootingFaq: React.FC = () => {
   );
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("data-id");
-            if (id) setActiveSection(id);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "-40% 0px -40% 0px",
-        threshold: 0,
-      }
-    );
-
+    const observer = createSectionObserver(setActiveSection);
     const sections = Object.values(sectionRefs.current).filter(
       (el): el is HTMLDivElement => el !== null
     );
@@ -127,7 +130,7 @@ const ShootingFaq: React.FC = () => {
           <h2 className="text-3xl font-bold text-[var(--brand-black)]">
             Everything You Need to Know Before You Hit the Range.
           </h2>
-          <p className="mt-2 text-base text-gray-600 max-w-2xl mx-auto">
+          <p className="mt-2 text-base text-[var(--brand-black)] max-w-2xl mx-auto">
             From logistics and safety to gear and scheduling, here&apos;s
             exactly what to expect from your 3-Gun experience.
           </p>
@@ -155,7 +158,7 @@ const ShootingFaq: React.FC = () => {
                     sectionRefs.current[cat.id] = el;
                   }}
                 >
-                  <h3 className="text-xl font-semibold text-black font-[poppins]">
+                  <h3 className="text-xl font-semibold text-black">
                     {cat.title}
                   </h3>
                   <ShootingAccordionFAQ items={cat.items} />
