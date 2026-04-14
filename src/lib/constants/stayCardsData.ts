@@ -42,7 +42,17 @@ export const stayCards: StayCardData[] = [
         alt: "Family cabin exterior",
       },
       {
-        src: "/images/stays/family-cabin-1.webp",
+        src: "/images/stays/luxury-family-bedroom-outside-1.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-bedroom-outside-2.webp",
+        type: "image",
+        alt: "Family cabin exterior",
+      },
+      {
+        src: "/images/stays/luxury-family-bedroom-outside-3.webp",
         type: "image",
         alt: "Family cabin exterior",
       },
@@ -224,9 +234,29 @@ export const stayCards: StayCardData[] = [
         type: "image",
         alt: "Premium One Bedroom interior",
       },
+      {
+        src: "/images/stays/premium-onebedroom-kingbed-v1-1.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
+      {
+        src: "/images/stays/premium-onebedroom-kingbed-v1-2.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
+      {
+        src: "/images/stays/premium-onebedroom-kingbed-v1-3.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
+      {
+        src: "/images/stays/premium-onebedroom-kingbed-v1-4.webp",
+        type: "image",
+        alt: "Premium One Bedroom interior",
+      },
     ],
     subtitle: "Your Crew. Your Adventure.",
-    title: "Premium One Bedroom",
+    title: "Premium One Bedrooms",
     guests: "Maximum 2 guests",
     description:
       "The most affordable way to experience AOAP without compromising on comfort. These duplex style units are the perfect choice for couples or large groups of friends who want to stay together while maintaining their own private space. Each room offers a refined, hotel style layout with a premium king sized bed and modern essentials, serving as the ultimate basecamp for your all-inclusive journey.",

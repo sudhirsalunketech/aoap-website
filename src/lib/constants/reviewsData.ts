@@ -44,4 +44,22 @@ export const reviews: Review[] = [
       "Jaxon Tanner and Garner didn't allow me to lift a finger (2 best concierge). I had a pond cabin to myself. They left me incredible goody bags and filled my cabin with food. Everyone at this place is incredible!! I can't wait to go again. They are literally putting tens of millions into this place and it shows!!! Best weekend vacation ever.",
     profileImage: "/images/review-4.png",
   },
+  {
+    id: "5",
+    name: "Matt Carr",
+    date: "Apr 5, 2026",
+    headline: "Had a great time, staff were friendly, and the food was great.",
+    placeholder: "Will definitely be making another visit.",
+    profileImage: "/images/stays/premium-onebedroom-kingbed-v1-2.webp",
+  },
+  {
+    id: "6",
+    name: "Paul PPI",
+    date: "Recent review",
+    headline:
+      "Everything was awesome. Your team and customer service were phenomenal, and we are encouraging our group to leave 5-star reviews.",
+    placeholder:
+      "Hey Cameron, it's Paul PPI. Thanks for setting us up. Your customer service was awesome, and Candace and the staff were phenomenal. Top notch place. We are going to help you get Google reviews from our group. We will definitely send repeat customers your way. It was a great meeting place for our small group. The excursions and everything were perfect. Please make sure Lorenzo and Jesse know they did a great job helping us get set up. Food was good, no complaints on our end, and the cabins were set up perfectly for us to have that double meeting and hangout space. Appreciate it, and thanks again.",
+    profileImage: "/images/stays/premium-onebedroom-kingbed-v1-1.webp",
+  },
 ];
