@@ -315,25 +315,22 @@ export default function MediaCarousel({
             />
           </button>
 
-          {/* BOTTOM LABEL — hidden for now (avoid showing generic alt e.g. "Main view" from gallery) */}
-          {/* {currentMedia.title && (
+          {currentMedia.title && (
             <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/70 to-transparent px-4 py-3 sm:px-6 sm:py-4">
               <p className="text-white text-xs sm:text-sm md:text-base font-medium text-center truncate">
                 {currentMedia.title}
               </p>
             </div>
-          )} */}
+          )}
         </div>
       </div>
 
       {/* THUMBNAILS STRIP */}
-      <div
-        className={`mt-4 w-full flex justify-center ${isEmbedded ? "hidden" : ""}`}
-      >
+      <div className={`mt-4 w-full flex justify-center`}>
         {" "}
         <div
           ref={thumbnailsRef}
-          className="flex gap-3 overflow-x-auto md:overflow-x-visible pb-2 scrollbar-hide max-w-[calc(3*80px+2*12px)] md:max-w-none"
+          className="flex gap-3 overflow-x-scroll pb-2 scrollbar-hide max-w-[95%] mx-auto"
         >
           {mediaItems.map((media, index) => (
             <button

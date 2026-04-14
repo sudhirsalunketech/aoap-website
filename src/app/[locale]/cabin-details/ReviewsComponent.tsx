@@ -61,7 +61,7 @@ const ReviewsComponent = () => {
   return (
     <>
       <div
-        className="hidden md:block mt-4 md:mt-6 md:ml-2 bg-white rounded-md shadow-sm p-4 md:p-6"
+        className="hidden md:block mt-4 md:mt-6 bg-white rounded-md shadow-sm p-4 md:p-6"
         id="reviews"
       >
         <div className="w-full">

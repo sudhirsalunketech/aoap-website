@@ -314,7 +314,8 @@ function ReviewCard({ review }: { review: Review }) {
                 onClick={handleReadMore}
                 label="READ FULL REVIEW"
                 className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
-                labelClassName="no-underline"
+                labelClassName="no-underline group-hover:!text-[var(--brand-orange)]"
+                arrowWrapperClassName="group-hover:!border-[var(--brand-orange)] group-hover:!bg-[var(--brand-orange)]"
               />
             </>
           )}
@@ -365,7 +366,7 @@ function ReviewCard({ review }: { review: Review }) {
                 onClick={handleReadMore}
                 label="READ FULL REVIEW"
                 className={`${styles.reviewCardCtaLink} transition-colors duration-300`}
-                labelClassName="no-underline"
+                labelClassName="no-underline group-hover:!text-[var(--brand-orange)]"
                 arrowWrapperClassName="hidden"
               />
             </>

@@ -9,15 +9,15 @@
   }
 
   &:hover .reviewCardCtaLink {
-    color: white !important;
+    color: var(--brand-orange) !important;
 
     span {
-      color: white !important;
+      color: var(--brand-orange) !important;
     }
   }
 
   &:hover .reviewCardCtaArrow {
-    border-color: white !important;
+    border-color: var(--brand-orange) !important;
   }
 }
 

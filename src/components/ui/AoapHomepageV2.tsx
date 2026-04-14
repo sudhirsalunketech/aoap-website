@@ -201,7 +201,7 @@ export default function AoapHomepageV2() {
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               poster="/images/hero-poster.webp"
               fetchPriority="high"
               aria-hidden="true"
@@ -225,7 +225,7 @@ export default function AoapHomepageV2() {
               muted
               loop
               playsInline
-              preload="none"
+              preload="auto"
               poster="/images/hero-poster-mobile.webp"
               fetchPriority="high"
               aria-hidden="true"

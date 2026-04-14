@@ -75,10 +75,10 @@ const CabinGallery = ({
       <div className="hidden md:flex items-center justify-between w-full md:mb-0 pr-2">
         <div className={`${styles.cabinLabel} !text-[30px]`}>{title}</div>
         <div className="flex items-center gap-4">
-          <button className="flex items-center gap-1 text-sm cursor-pointer">
+          {/* <button className="flex items-center gap-1 text-sm cursor-pointer">
             <Image src={heartIcon} alt="save" width={14} height={14} />
             <span className={`${styles.TextLabel} !text-sm`}>save</span>
-          </button>
+          </button> */}
           <button
             className="flex items-center gap-1 text-sm cursor-pointer"
             onClick={handleShare}
@@ -113,7 +113,7 @@ const CabinGallery = ({
                 <span className="text-white text-sm">Back</span>
               </button>
               <div className="flex items-center gap-3">
-                <button
+                {/* <button
                   onClick={handleShare}
                   className={styles.mobileOverlayIconButton}
                 >
@@ -124,7 +124,7 @@ const CabinGallery = ({
                     height={16}
                     className="brightness-0 invert"
                   />
-                </button>
+                </button> */}
                 <button
                   onClick={(e) => e.stopPropagation()}
                   className={styles.mobileOverlayIconButton}

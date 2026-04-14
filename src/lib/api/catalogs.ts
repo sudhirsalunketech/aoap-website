@@ -197,6 +197,8 @@ export type CreateCheckoutSessionResponse = {
   checkoutUrl: string;
   sessionId: string;
   cartId: string;
+  /** Present when the backend creates a provisional booking for this checkout session. */
+  bookingId?: string;
 };
 
 export const createCheckoutSession = async (
