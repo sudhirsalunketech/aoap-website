@@ -260,7 +260,7 @@ export default function LodgeRestaurantClient() {
 
                     <ul className={styles.diningHoursList}>
                       <li> Breakfast: 7 AM &ndash; 10 AM </li>
-                      <li> Lunch: Grab and Go starting at 10 am </li>
+                      <li> Lunch: Grab and Go starting at 10 AM </li>
                       <li> Dinner: 6 PM &ndash; 9 PM </li>
                     </ul>
                   </div>
