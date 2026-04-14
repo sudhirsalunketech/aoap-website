@@ -442,9 +442,9 @@ export default function MainNavbarV2({
             href: "/fishing-experience",
           },
           {
-            title: "Coming soon",
+            title: "Shooting Experience",
             image: "/images/offers/shooting.webp",
-            // href: "/premium-experiences#trackside",
+            href: "/shooting-experience",
           },
         ],
         linksColumn: [

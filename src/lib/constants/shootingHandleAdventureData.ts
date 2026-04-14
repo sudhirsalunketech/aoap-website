@@ -1,0 +1,37 @@
+export type ShootingAdventureCard = {
+  step: number;
+  icon: string;
+  heading: string;
+  instruction: string;
+};
+
+export const shootingCardsData: ShootingAdventureCard[] = [
+  {
+    step: 1,
+    icon: "/icons/planning-call.svg",
+    heading: "The Planning Call",
+    instruction:
+      "One of our pre-arrival reps will call you personally to confirm your group size, experience levels, and schedule the exact day and time for your 3-Gun Experience.",
+  },
+  {
+    step: 2,
+    icon: "/icons/free-ride.svg",
+    heading: "The Gear Setup",
+    instruction:
+      "No need to bring anything. When you arrive at the range, every firearm, round of ammunition, and piece of safety equipment is already staged and ready for your group. Just show up.",
+  },
+  {
+    step: 3,
+    icon: "/icons/foods-drinks.svg",
+    heading: "The Safety Briefing",
+    instruction:
+      "Your certified instructor walks every shooter through a full safety briefing before anyone touches a firearm. Whether it's your first time or your hundredth, we run the same professional protocol every session.",
+  },
+  {
+    step: 4,
+    icon: "/icons/hunt.svg",
+    heading: "The Experience Itself",
+    instruction:
+      "Meet your instructor at the range, move through pistol, shotgun, and rifle platforms across live targets, and find out who in your group has what it takes to take home the GOAT Trophy.",
+  },
+];
