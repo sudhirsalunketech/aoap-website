@@ -3,6 +3,7 @@
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import MobileSidebar from "@/components/MobileSidebar";
 import BoatOfferSection from "@/components/offers/BoatOfferSection";
 import ClockTiking from "@/components/offers/ClockTiking";
 import HandleAdventure from "@/components/offers/HandleAdventure";
@@ -10,12 +11,12 @@ import OffersFaq from "@/components/offers/OffersFaq";
 import TestimonialSection from "@/components/offers/Testimonials/TestimonialSection";
 import FishingAudienceSection from "@/components/ui/FishingAudienceSection";
 import FishingHeroSection from "@/components/ui/FishingHeroSection";
-import MobileSidebar from "@/components/MobileSidebar";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import OfferHighlights from "../fishing-experience/OfferHighlights";
 import styles from "./page.module.scss";
+import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
 
 const BENEFITS = [
   {
@@ -301,8 +302,8 @@ export default function ShootingExperienceClient() {
           </div>
         </section>
       )}
-
-      {/* <TestimonialSection />
+      <ShootingExperienceTestimonialSection />
+      {/*
       <FishingAudienceSection />
       <FishingHeroSection />
       <HandleAdventure />
