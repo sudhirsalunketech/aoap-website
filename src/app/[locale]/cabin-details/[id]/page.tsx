@@ -3,6 +3,9 @@ import AboutCabin from "@/components/cabin-details/AboutCabin";
 import BackButton from "@/components/common/BackButton";
 import MainNavbarV2 from "@/components/common/MainNavbarV2/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import MobileSidebar from "@/components/MobileSidebar";
+import { useMobile } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import { useRouter } from "@/i18n/navigation";
 import {
   fetchCabinDetail,
@@ -18,9 +21,6 @@ import GuestFavouriteCard from "../GuestFavouriteCard";
 import CabinSections from "../LinkComponent";
 import MapComponent from "../MapComponent";
 import ReviewsComponent from "../ReviewsComponent";
-import MobileSidebar from "@/components/MobileSidebar";
-import { useMobile } from "@/hooks/useMobile";
-import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 // import StickyCTA from "../StickyCTA";
 
 const CabinDetailsPage = () => {
@@ -125,7 +125,7 @@ const CabinDetailsPage = () => {
             </div>
 
             {/* Two-column layout: Main content + Booking Sidebar */}
-            <div className="lg:grid lg:grid-cols-[1fr_380px] lg:gap-8">
+            <div className="lg:grid lg:grid-cols-[2fr_1fr] 2xl:grid-cols-[1.32fr_1fr] lg:gap-8">
               {/* Left Column - Main Content */}
               <div className="w-full min-w-0">
                 {/* Cabin Meta - Desktop only (mobile shown inside CabinGallery) */}
@@ -169,7 +169,7 @@ const CabinDetailsPage = () => {
                 </div>
 
                 {/* Map */}
-                <div id="map" className={styles["cabin-scroll"]}>
+                <div id="map" className={`{styles["cabin-scroll"] !mb-8`}>
                   <MapComponent
                     imageUrls={Array.isArray(imageUrls) ? imageUrls : undefined}
                     title={title}

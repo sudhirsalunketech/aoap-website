@@ -336,7 +336,7 @@ export default function MainNavbarV2({
           },
           {
             title: "Family Cabins",
-            image: "/images/stays/family-cabin-1.webp",
+            image: "/images/stays/luxury-family-bedroom-outside-1.webp",
             href: "/accommodations/family-cabins",
           },
           {
@@ -345,7 +345,7 @@ export default function MainNavbarV2({
             href: "/accommodations/trackside-cabin",
           },
           {
-            title: "Premium One Bedroom",
+            title: "Premium One Bedrooms",
             image: "/images/stays/premium-one-bedroom-1.webp",
             href: "/accommodations/premium-one-bedrooms",
           },

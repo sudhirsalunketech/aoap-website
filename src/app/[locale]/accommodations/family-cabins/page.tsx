@@ -55,7 +55,17 @@ const familyCabinData: StayDetailData = {
       alt: "Family cabin exterior",
     },
     {
-      src: "/images/stays/family-cabin-1.webp",
+      src: "/images/stays/luxury-family-bedroom-outside-1.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+    {
+      src: "/images/stays/luxury-family-bedroom-outside-2.webp",
+      type: "image",
+      alt: "Family cabin exterior",
+    },
+    {
+      src: "/images/stays/luxury-family-bedroom-outside-3.webp",
       type: "image",
       alt: "Family cabin exterior",
     },

@@ -9,6 +9,7 @@ interface ActivityCardProps {
   subtitle?: string;
   optionalLine?: string;
   description: string;
+  descriptionLeadBold?: string;
   cta?: string;
   details?: {
     time?: string;
@@ -29,6 +30,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
   subtitle,
   optionalLine,
   description,
+  descriptionLeadBold,
   cta = "View Details",
   details,
   comingSoonImage,
@@ -129,6 +131,11 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
           )}
 
           <p className="mt-1 text-base md:text-sm 2xl:text-base leading-relaxed md:line-clamp-3 lg:line-clamp-4 flex-1">
+            {descriptionLeadBold ? (
+              <>
+                <span className="font-bold">{descriptionLeadBold}</span>{" "}
+              </>
+            ) : null}
             {description}
           </p>
         </div>

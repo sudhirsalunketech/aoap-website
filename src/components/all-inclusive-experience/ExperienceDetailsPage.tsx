@@ -109,7 +109,10 @@ export default function ExperienceDetailPage({ data }: Props) {
               <h1 className={styles.title}>{data.title}</h1>
               <p className={styles.subtitle}>{data.subtitle}</p>
 
-              <DescriptionCard descriptionArray={data.description} />
+              <DescriptionCard
+                descriptionArray={data.description}
+                descriptionLeadBold={data.descriptionLeadBold}
+              />
               <div className="mt-6">
                 <h2 className="text-lg font-semibold">Highlights</h2>
                 <div className="flex flex-col gap-4 mt-3 -ml-2">

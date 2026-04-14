@@ -1,6 +1,24 @@
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 import { getGuestIdFromToken } from "@/lib/utils";
+import type {
+  BookingConfirmationDetails,
+  BookingDetailsResponse,
+} from "@/types/booking-details";
 import api from "./axios";
+
+export type {
+  BookingConfirmationDetails,
+  BookingConfirmationGuest,
+  BookingConfirmationGuestCountBreakdown,
+  BookingConfirmationPayment,
+  BookingConfirmationPricing,
+  BookingConfirmationPricingBreakdownItem,
+  BookingConfirmationProductImage,
+  BookingConfirmationUnit,
+  BookingConfirmationUnitPolicySnapshot,
+  BookingConfirmationUnitRateSnapshot,
+  BookingDetailsResponse,
+} from "@/types/booking-details";
 
 export type Booking = {
   bookingId: number;
@@ -54,56 +72,43 @@ export type GetBookingsResponse = {
   limit: number;
 };
 
-export type BookingDetailsResponse = {
-  bookingId: string;
-  bookingCode: string;
-  status: string;
-  checkInDate: string;
-  checkOutDate: string;
-  totalAmount: number;
-  totalGuests: number;
-  guestCountBreakdown?: {
-    adult?: number;
-    child?: number;
-    pet?: number;
-    total?: number;
-  };
-  units?: Array<{
-    guestsCount?: number;
-    quantity?: number;
-    startDate?: string;
-    endDate?: string;
-    product?: {
-      name?: string;
-    };
-    attribute?: {
-      adult?: number;
-      child?: number;
-      pet?: number;
-    };
-    productImages?: Array<{
-      imageUrl?: string;
-      url?: string;
-    }>;
-    rateSnapshot?: {
-      stayNight?: number;
-    };
-    guests?: unknown[];
-  }>;
-  pricing?: {
-    subtotal?: number;
-    taxAmount?: number;
-    serviceFee?: number;
-    discountAmount?: number;
-    totalAmount?: number;
-    currency?: string;
-  };
-};
+/**
+ * Normalizes API body (either the payload or `{ data: payload }`) and drops empty results.
+ */
+export function unwrapBookingConfirmationPayload(
+  raw: unknown
+): BookingConfirmationDetails | null {
+  if (raw == null) return null;
+  if (typeof raw !== "object") return null;
+  const obj = raw as Record<string, unknown>;
+  const payload =
+    "data" in obj && obj.data != null && typeof obj.data === "object"
+      ? (obj.data as BookingConfirmationDetails)
+      : (raw as BookingConfirmationDetails);
+  if (!payload.bookingId && (payload.units?.length ?? 0) === 0) {
+    return null;
+  }
+  return payload;
+}
 
 export const getBookingByIdentifier = (identifier: string) => {
   return api.get<BookingDetailsResponse>(
     `/booking/${encodeURIComponent(identifier)}`
   );
+};
+
+export type BookingConfirmationApiEnvelope = {
+  status?: string;
+  data?: BookingDetailsResponse;
+};
+
+/** Public confirmation payload after payment; accepts numeric id or booking code. */
+export const getBookingConfirmationDetails = (bookingIdOrCode: string) => {
+  return api.get<
+    | BookingDetailsResponse
+    | { data?: BookingDetailsResponse }
+    | BookingConfirmationApiEnvelope
+  >(`/booking/confirmation-details/${encodeURIComponent(bookingIdOrCode)}`);
 };
 
 export const getMyBookings = async (
@@ -157,4 +162,10 @@ export const getBookings = async (
     },
   });
   return response as unknown as GetBookingsResponse;
+};
+
+export const getBookingDetailsById = (bookingId: string) => {
+  return api.get<
+    BookingConfirmationDetails | { data: BookingConfirmationDetails }
+  >(`/booking/confirmation-details/${bookingId}`);
 };
