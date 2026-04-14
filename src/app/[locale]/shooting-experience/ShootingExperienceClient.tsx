@@ -302,7 +302,6 @@ export default function ShootingExperienceClient() {
           </div>
         </section>
       )}
-      <ShootingExperienceTestimonialSection />
       {/*
       <FishingAudienceSection />
       <FishingHeroSection />
