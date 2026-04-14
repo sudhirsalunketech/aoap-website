@@ -11,6 +11,9 @@ import React, { useEffect, useState } from "react";
 import styles from "./page.module.scss";
 import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAudienceSection";
 import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
+import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
+import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHandleAdventure";
+import OfferHighlights from "../fishing-experience/OfferHighlights";
 
 const BENEFITS = [
   {
@@ -238,14 +241,14 @@ export default function ShootingExperienceClient() {
             <div
               className={`${styles.specialOfferContainer} relative rounded-lg p-6 max-w-sm overflow-visible`}
             >
-              <Image
+              {/* <Image
                 src="/images/marker-lines-2.gif"
                 alt="Marker"
                 width={60}
                 height={60}
                 className="absolute left-[calc(50%+110px)] top-[-10px] w-[60px] h-[60px] z-20"
                 unoptimized
-              />
+              /> */}
               <div className="flex flex-col">
                 <span className="text-xl 2xl:text-2xl text-center font-bold text-white">
                   Why This Add-On Is Special
@@ -296,9 +299,12 @@ export default function ShootingExperienceClient() {
           </div>
         </section>
       )}
+      <ShootingExperienceTestimonialSection />
 
       <ShootingAudienceSection />
       <ShootingHeroSection />
+      <ShootingHandleAdventure />
+      <OfferHighlights />
       <ShootingFaq />
       <ScenicFooterBlock />
     </div>

@@ -97,6 +97,20 @@ export const getBookingByIdentifier = (identifier: string) => {
   );
 };
 
+export type BookingConfirmationApiEnvelope = {
+  status?: string;
+  data?: BookingDetailsResponse;
+};
+
+/** Public confirmation payload after payment; accepts numeric id or booking code. */
+export const getBookingConfirmationDetails = (bookingIdOrCode: string) => {
+  return api.get<
+    | BookingDetailsResponse
+    | { data?: BookingDetailsResponse }
+    | BookingConfirmationApiEnvelope
+  >(`/booking/confirmation-details/${encodeURIComponent(bookingIdOrCode)}`);
+};
+
 export const getMyBookings = async (
   token?: string,
   guestId?: string
