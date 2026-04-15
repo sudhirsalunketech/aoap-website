@@ -1,6 +1,8 @@
 "use client";
 
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import MediaCarousel from "@/components/common/MediaCarousel";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
@@ -11,8 +13,6 @@ import styles from "@/styles/scss/ExperienceDetails.module.scss";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import CTAButtonV2 from "../common/CTAButtonV2";
-import { MainNavbarV2 } from "../common/MainNavbarV2";
 import DescriptionCard from "./DescriptionCard";
 
 interface Props {
@@ -73,7 +73,7 @@ export default function ExperienceDetailPage({ data }: Props) {
 
       <section className="relative w-full min-h-screen amenities-details-bg pt-2">
         <div className="max-md:mt-20" />
-        <div className="w-full px-4 pb-10 md:px-[8.85em] mx:auto">
+        <div className="w-full px-4 pb-10 md:px-36 mx:auto">
           <div className="pb-3 md:hidden">
             <button
               onClick={() => router.back()}
@@ -94,7 +94,9 @@ export default function ExperienceDetailPage({ data }: Props) {
             </div>
           )}
 
-          <div className="grid min-w-0 gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-12 2xl:grid-cols-[1.5fr_1fr] 2xl:gap-16 items-start">
+          <div
+            className={`grid min-w-0 gap-10 items-start ${styles["grid-container"]}`}
+          >
             <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
               <MediaCarousel
                 mediaItems={data.mediaItems}

@@ -247,3 +247,21 @@
   padding: 0 10px 15px;
   flex-grow: 1;
 }
+.grid-container {
+  display: grid;
+  min-width: 0;
+  gap: 2.5rem; // Equivalent to gap-10
+  align-items: start;
+
+  // Large screens (min-width: 1024px)
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 3rem; // Equivalent to gap-12
+  }
+
+  // 2XL screens (min-width: 1536px)
+  @media (min-width: 1536px) {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4rem; // Equivalent to gap-16
+  }
+}
