@@ -1,7 +1,7 @@
+import styles from "@/styles/scss/carousel.module.scss";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-
 export type MediaType = "image" | "video";
 
 export type Media = {
@@ -27,6 +27,7 @@ type EmbeddedProps = {
 export type MediaCarouselLightboxProps = {
   mediaItems: Media[];
   initialIndex?: number;
+  className?: string;
 } & (LightboxProps | EmbeddedProps);
 
 const MediaContent = ({ mediaItem }: { mediaItem: Media }) => {
@@ -63,6 +64,7 @@ export default function MediaCarousel({
   mediaItems,
   isOpen,
   onClose,
+  className = "",
   initialIndex = 0,
   isEmbedded = false,
 }: MediaCarouselLightboxProps) {
@@ -274,7 +276,12 @@ export default function MediaCarousel({
 
       {/* MAIN VIEWPORT */}
       <div className="relative w-full max-w-5xl ">
-        <div className="relative w-full h-[300px] md:h-[450px] lg:h-[500px] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+        <div
+          className={`
+            relative w-full rounded-3xl overflow-hidden h-75 md:h-100 2xl:h-136 ${styles["custom-shadow"]}
+            ${className ?? ""}
+          `}
+        >
           <div
             className="relative w-full h-full cursor-grab active:cursor-grabbing select-none"
             style={{ touchAction: "pan-y" }}
