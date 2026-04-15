@@ -10,7 +10,7 @@ export type Review = {
 export const reviews: Review[] = [
   {
     id: "1",
-    name: " Elizabeth Hardwick",
+    name: "Elizabeth Hardwick",
     date: "7 weeks ago",
     headline:
       "This place is amazing. There are probably 100 staff that we came in contact with and every one was friendly and helpful. We booked the luxury cabin and it was comfy and relaxing. Food is 5star quality. Most dinners had so much food I couldn't finish or didn't order dessert. The breakfast and lunch are great quality but a eat and go vibe because you aren't here to sit around. The trail rides and race track guides were well trained and so helpful. I felt very at ease riding.We did ax throwing, archery, smores, movie night, corn hole and were never bored. Over 4 hours of kart time a day was such a value.I can't wait to see what's coming up. We will for sure be coming back. We made great friends every ride and even started having dinners together from people all over the country.",
