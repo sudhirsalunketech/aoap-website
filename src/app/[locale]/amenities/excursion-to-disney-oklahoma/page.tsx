@@ -11,11 +11,26 @@ const excursionDisneyData: ExperienceDetailData = {
 
   description: [
     "Hop aboard our convenient shuttle for a scenic 20-minute ride to Disney,Oklahoma, a town world-renowned for off-roading adventures.",
-    "Home to the world’s largest multiple-arch dam and surrounded by nearly 3,000 acres of legendary trails, Disney offers an unforgettable off-road experience. From rugged terrain to breathtaking views, this adventure is one guests can’t help but want to experience again.",
+    "Home to the world\u0027s largest multiple-arch dam and surrounded by nearly 3,000 acres of legendary trails, Disney offers an unforgettable off-road experience. From rugged terrain to breathtaking views, this adventure is one guests can\u0027t help but want to experience again.",
     "This off-road paradise features nearly 3,000 acres of legendary trails and the world's largest multiple-arch dam.",
   ],
 
   mediaItems: [
+    {
+      src: "/images/all-inclusive-experience/excursion-to-disney-5.webp",
+      type: "image",
+      alt: "Disney OK trails",
+    },
+    {
+      src: "/images/all-inclusive-experience/excursion-to-disney-6.webp",
+      type: "image",
+      alt: "Disney OK trails",
+    },
+    {
+      src: "/images/all-inclusive-experience/excursion-to-disney-7.webp",
+      type: "image",
+      alt: "Disney OK trails",
+    },
     {
       src: "/images/all-inclusive-experience/excursion-to-disney-1.webp",
       type: "image",
