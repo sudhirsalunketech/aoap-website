@@ -8,10 +8,10 @@ import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAu
 import ShootingFaq from "@/components/shooting-experiance/ShootingFaq";
 import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHandleAdventure";
 import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
+import ShootingfferHighlights from "@/components/shooting-experiance/ShootingOfferSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import OfferHighlights from "../fishing-experience/OfferHighlights";
 import styles from "./page.module.scss";
 import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
 
@@ -299,12 +299,14 @@ export default function ShootingExperienceClient() {
           </div>
         </section>
       )}
+
+      <ShootingfferHighlights />
+      <div className="mb-8" />
       <ShootingExperienceTestimonialSection />
 
       <ShootingAudienceSection />
       <ShootingHeroSection />
       <ShootingHandleAdventure />
-      <OfferHighlights />
       <ShootingFaq />
       <ScenicFooterBlock />
     </div>
