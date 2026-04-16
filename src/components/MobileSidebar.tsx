@@ -115,7 +115,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
     {
       title: "Coming soon",
       image: "/images/offers/shooting.webp",
-      // href: "/offers#trackside",
+      // href: "/shooting-experience",
     },
   ];
 
