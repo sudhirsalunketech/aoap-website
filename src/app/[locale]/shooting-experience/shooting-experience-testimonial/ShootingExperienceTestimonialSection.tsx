@@ -49,7 +49,7 @@ const ShootingExperienceTestimonialSection = () => {
           </div>
 
           {/* Activity Cards — responsive grid: 1 column on mobile, 6 columns on desktop */}
-          <div className="w-full grid grid-cols-1 lg:grid-cols-6 gap-6 items-stretch">
+          <div className="w-full grid  grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
             {ACTIVITY_CARDS_DATA.map((card, index) => {
               // Desktop centering for last two cards (when 5 cards exist)
               let desktopColumnClasses = "lg:col-span-2";

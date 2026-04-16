@@ -5,17 +5,19 @@ import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import MobileSidebar from "@/components/MobileSidebar";
 import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAudienceSection";
+import ShootingClockTiking from "@/components/shooting-experiance/ShootingClockTiking";
 import ShootingFaq from "@/components/shooting-experiance/ShootingFaq";
 import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHandleAdventure";
 import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
+import ShootingHighlights from "@/components/shooting-experiance/ShootingHilights";
 import ShootingfferHighlights from "@/components/shooting-experiance/ShootingOfferSection";
+import ShootingStepCard from "@/components/shooting-experiance/ShootingStepCard";
 import { useMobile } from "@/hooks/useMobile";
 import { CAMPSPOT_URL } from "@/lib/constants/common";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import styles from "./page.module.scss";
 import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
-import ShootingClockTiking from "@/components/shooting-experiance/ShootingClockTiking";
 
 const BENEFITS = [
   {
@@ -321,7 +323,9 @@ export default function ShootingExperienceClient() {
       <ShootingAudienceSection />
       <ShootingHeroSection />
       <ShootingHandleAdventure />
+      <ShootingHighlights />
       <ShootingFaq />
+      <ShootingStepCard />
       <ShootingClockTiking />
       <ScenicFooterBlock />
     </div>
