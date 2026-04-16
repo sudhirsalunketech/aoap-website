@@ -14,6 +14,7 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import styles from "./page.module.scss";
 import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
+
 const BENEFITS = [
   {
     title: "The Huge Value",
@@ -165,11 +166,11 @@ export default function ShootingExperienceClient() {
             aria-hidden="true"
           >
             <source
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience.webm`}
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience-hero-video.webm`}
               type="video/webm"
             />
             <source
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience.mp4`}
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience-hero-video.mp4`}
               type="video/mp4"
             />
           </video>
