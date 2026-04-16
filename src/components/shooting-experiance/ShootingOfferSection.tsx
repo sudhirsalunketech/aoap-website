@@ -21,19 +21,24 @@ export default function OfferSection() {
             height={56}
             className="h-14 w-14 object-contain lg:h-16 lg:w-16"
           />
-          <h2 className="mt-2 text-4xl font-semibold text-brand-black md:text-5xl lg:text-5xl lg:leading-tight">
+          <h2 className="mt-2 text-4xl font-semibold text-[var(--brand-black)] md:text-5xl lg:text-5xl lg:leading-tight">
             Stop
           </h2>
         </div>
 
         {/* ===== Heading ===== */}
         <p className="mb-3 max-w-5xl px-2 text-3xl font-semibold leading-tight md:text-4xl lg:mb-2 lg:text-3xl">
-          <span className="text-brand-orange">Two reasons you need to</span>{" "}
-          <span className="text-brand-black"> book in the next 48 hours.</span>
+          <span className="text-[var(--brand-orange)]">
+            Two reasons you need to
+          </span>{" "}
+          <span className="text-[var(--brand-black)]">
+            {" "}
+            book in the next 48 hours.
+          </span>
         </p>
 
         {/* ===== Subtitle ===== */}
-        <p className="mx-auto mb-4 max-w-5xl px-2 text-sm leading-relaxed text-brand-black md:text-base lg:mb-8 lg:text-lg">
+        <p className="mx-auto mb-4 max-w-5xl px-2 text-sm leading-relaxed text-[var(--brand-black)] md:text-base lg:mb-8 lg:text-lg">
           We want to keep every trip special, high-end, and high-quality.
           Because of that, we cannot offer this <br /> $1,000 bonus to everyone.
         </p>
@@ -95,7 +100,7 @@ export default function OfferSection() {
 
         {/* ===== Booking CTA Row ===== */}
         <div className="mt-8 flex flex-col items-center pb-4 lg:mt-10">
-          <p className="max-w-3xl text-sm font-semibold leading-relaxed text-brand-black md:text-base lg:text-lg">
+          <p className="max-w-3xl text-sm font-semibold leading-relaxed text-[var(--brand-black)] md:text-base lg:text-lg">
             If you book today, you lock in the lower price and get the $1,000
             shooting range experience for free.”
           </p>
@@ -109,7 +114,7 @@ export default function OfferSection() {
                 window.open(CAMPSPOT__URL, "_blank", "noopener,noreferrer")
               }
             />
-            <p className="text-base font-semibold text-brand-black md:text-lg">
+            <p className="text-base font-semibold text-[var(--brand-black)] md:text-lg">
               <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
                 <Image
                   src="/icons/home-heading-bg.svg"
