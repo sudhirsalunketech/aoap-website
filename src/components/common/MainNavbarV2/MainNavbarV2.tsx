@@ -442,9 +442,10 @@ export default function MainNavbarV2({
             href: "/fishing-experience",
           },
           {
-            title: "Shooting Experience",
+            title: "Coming soon",
             image: "/images/offers/shooting.webp",
-            href: "/shooting-experience",
+            // Keep link disabled until launch.
+            // href: "/shooting-experience",
           },
         ],
         linksColumn: [
