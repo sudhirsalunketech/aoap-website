@@ -4,11 +4,11 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import MobileSidebar from "@/components/MobileSidebar";
-import { default as OfferHighlights } from "@/components/shooting-experiance/OfferSection";
 import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAudienceSection";
 import ShootingFaq from "@/components/shooting-experiance/ShootingFaq";
 import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHandleAdventure";
 import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
+import ShootingfferHighlights from "@/components/shooting-experiance/ShootingOfferSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -300,7 +300,7 @@ export default function ShootingExperienceClient() {
         </section>
       )}
 
-      <OfferHighlights />
+      <ShootingfferHighlights />
       <div className="mb-8" />
       <ShootingExperienceTestimonialSection />
 
