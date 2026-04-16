@@ -3,17 +3,17 @@
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import ShootingFaq from "@/components/shooting-experiance/ShootingFaq";
 import MobileSidebar from "@/components/MobileSidebar";
+import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAudienceSection";
+import ShootingFaq from "@/components/shooting-experiance/ShootingFaq";
+import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHandleAdventure";
+import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import styles from "./page.module.scss";
-import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAudienceSection";
-import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
-import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
-import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHandleAdventure";
 import OfferHighlights from "../fishing-experience/OfferHighlights";
+import styles from "./page.module.scss";
+import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
 
 const BENEFITS = [
   {
@@ -166,11 +166,11 @@ export default function ShootingExperienceClient() {
             aria-hidden="true"
           >
             <source
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience.webm`}
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience-hero-video.webm`}
               type="video/webm"
             />
             <source
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience.mp4`}
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience-hero-video.mp4`}
               type="video/mp4"
             />
           </video>
