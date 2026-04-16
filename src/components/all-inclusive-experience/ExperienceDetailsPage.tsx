@@ -1,18 +1,18 @@
 "use client";
 
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import MediaCarousel from "@/components/common/MediaCarousel";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
-import CTAButton from "@/components/ui/CTAButton";
 import { useMobile } from "@/hooks/useMobile";
 import { ExperienceDetailData } from "@/lib/constants/ExperienceDetailTypes";
 import styles from "@/styles/scss/ExperienceDetails.module.scss";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { MainNavbarV2 } from "../common/MainNavbarV2";
 import DescriptionCard from "./DescriptionCard";
 
 interface Props {
@@ -73,29 +73,31 @@ export default function ExperienceDetailPage({ data }: Props) {
 
       <section className="relative w-full min-h-screen amenities-details-bg pt-2">
         <div className="max-md:mt-20" />
-        <div className="w-[90%] mx-auto pb-3 pb-1">
-          <button
-            onClick={() => router.back()}
-            className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm md:hidden"
-          >
-            <Image
-              src="/icons/back-arrow.svg"
-              alt="back arrow"
-              width={9}
-              height={9}
-            />
-            <span>Back</span>
-          </button>
-        </div>
-        <div className="w-full max-w-[1200px] mx-auto px-4">
+        <div className="w-full px-4 pb-10 md:px-36 mx:auto">
+          <div className="pb-3 md:hidden">
+            <button
+              onClick={() => router.back()}
+              className="flex gap-2 items-center text-gray-400 hover:text-gray-600 transition-colors text-sm"
+            >
+              <Image
+                src="/icons/back-arrow.svg"
+                alt="back arrow"
+                width={9}
+                height={9}
+              />
+              <span>Back</span>
+            </button>
+          </div>
           {data.breadcrumbs && (
-            <div className="py-4 max-sm:hidden ">
+            <div className="py-4 max-sm:hidden">
               <AccountBreadcrumb items={data.breadcrumbs} />
             </div>
           )}
 
-          <div className="grid lg:grid-cols-[1.5fr_1fr] gap-5 items-start">
-            <div className="lg:sticky top-4 self-start">
+          <div
+            className={`grid min-w-0 gap-10 items-start ${styles["grid-container"]}`}
+          >
+            <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
               <MediaCarousel
                 mediaItems={data.mediaItems}
                 isOpen={isGalleryOpen}
@@ -105,7 +107,7 @@ export default function ExperienceDetailPage({ data }: Props) {
               />
             </div>
 
-            <div className="w-full flex flex-col gap-1 max-w-3xl mx-auto px-4 text-brand-black">
+            <div className="flex min-w-0 w-full flex-col gap-1 text-brand-black">
               <h1 className={styles.title}>{data.title}</h1>
               <p className={styles.subtitle}>{data.subtitle}</p>
 
@@ -114,23 +116,25 @@ export default function ExperienceDetailPage({ data }: Props) {
                 descriptionLeadBold={data.descriptionLeadBold}
               />
               <div className="mt-6">
-                <h2 className="text-lg font-semibold">Highlights</h2>
-                <div className="flex flex-col gap-4 mt-3 -ml-2">
+                <h2 className="text-lg md:text-2xl 2xl:text-3xl font-semibold">
+                  Highlights
+                </h2>
+                <div className="flex flex-col gap-4 mt-3">
                   {data.highlights?.map((h, i) => (
-                    <div key={i} className="flex items-start">
+                    <div key={i} className="flex items-center">
                       <Image
                         src="/icons/orange-tick.svg"
-                        alt=""
+                        alt="orange tick"
                         width={40}
                         height={40}
-                        className="w-10 h-10 mr-2"
+                        className="w-8 h-8 2xl:w-10 2xl:h-10 mr-2"
                       />
                       <div>
-                        <p className="text-sm font-medium text-black">
+                        <p className="text-sm md:text-md 2xl:text-lg font-medium text-black">
                           {h.title}
                         </p>
                         {h.description && (
-                          <p className="text-xs text-black/70">
+                          <p className="text-xs 2xl:text-lg text-black/70">
                             {h.description}
                           </p>
                         )}
@@ -159,7 +163,7 @@ export default function ExperienceDetailPage({ data }: Props) {
 
               <div className="mt-8">
                 {/* Section Header */}
-                <div className="flex flex-col gap-4 items-start mb-4">
+                <div className="flex flex-col gap-4 items-center md:items-start mb-4">
                   <div className="flex items-center gap-2">
                     <Image
                       src="/icons/arrow-orange.svg"
@@ -171,17 +175,17 @@ export default function ExperienceDetailPage({ data }: Props) {
                       Included with your stay
                     </h3>
                   </div>
-                  <CTAButton
+                  <CTAButtonV2
                     text="Book My Experience"
-                    bgColor="#F5A039"
-                    isMobile={isMobile}
+                    variant="orange"
                     onClick={handleBookClick}
-                    showSmokeOnHover
+                    showAnimation={true}
+                    className="text-xs"
                   />
                 </div>
               </div>
               {/* Main Card Container */}
-              <div className="w-full max-w-3xl mx-auto px-4 py-8">
+              <div className="w-full min-w-0 py-8">
                 {/* Main Container Card */}
                 <div className={styles.includedCardWrapper}>
                   {/* Each Booking Section */}
@@ -229,22 +233,20 @@ export default function ExperienceDetailPage({ data }: Props) {
                     {data.additionalOpportunities?.map((op, i) => (
                       <div key={i} className={styles.infoCard}>
                         <div className={styles.imageContainer}>
-                          {/* Marker Line Overlay */}
-                          <div className="absolute w-18 h-18 -top-11 -left-11">
-                            <Image
-                              src="/images/marker-lines.gif"
-                              alt="Marker Line"
-                              fill
-                              className="object-contain"
-                            />
-                          </div>
-                          {/* Base Image */}
                           <Image
                             src={op.image.src}
                             alt={op.title}
                             fill
-                            className="object-cover rounded-lg"
+                            className="z-0 object-cover rounded-lg"
                           />
+                          <div className={styles.markerAccent} aria-hidden>
+                            <Image
+                              src="/images/marker-lines.gif"
+                              alt="marker lines"
+                              fill
+                              className="object-contain"
+                            />
+                          </div>
                         </div>
                         <h4 className={styles.cardTitle}>{op.title}</h4>
                         <p className={styles.cardDescription}>
@@ -252,14 +254,13 @@ export default function ExperienceDetailPage({ data }: Props) {
                         </p>
                       </div>
                     ))}
-                  </div>{" "}
-                  {/* Opportunity Grid */}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <section className="w-full max-w-[1200px] mx-auto py-14">
+          <section className="w-full py-14">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-semibold">
                 Frequently Asked Questions

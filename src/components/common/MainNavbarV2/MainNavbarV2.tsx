@@ -444,7 +444,8 @@ export default function MainNavbarV2({
           {
             title: "Coming soon",
             image: "/images/offers/shooting.webp",
-            // href: "/premium-experiences#trackside",
+            // Keep link disabled until launch.
+            // href: "/shooting-experience",
           },
         ],
         linksColumn: [

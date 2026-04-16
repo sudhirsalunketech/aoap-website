@@ -1,0 +1,71 @@
+.heroSection {
+  min-height: 1660px;
+}
+
+.heroCloud {
+  height: 60vh;
+}
+
+@media (min-width: 768px) {
+  .heroSection {
+    min-height: 1100px;
+  }
+
+  .heroCloud {
+    height: 30vh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroSection {
+    min-height: 1020px;
+  }
+
+  .heroCloud {
+    height: 75vh;
+  }
+}
+
+.headingAccent {
+  color: #e48109;
+}
+
+.brandBorder {
+  border-color: var(--brand-orange);
+}
+
+.overlayCardBg {
+  background-color: var(--accent-green);
+}
+
+.topoLines {
+  background-image: url("/images/svg/itineraries/lines.svg");
+  background-repeat: repeat;
+}
+
+.brandOrangeText {
+  color: var(--brand-orange);
+}
+
+.overlayNoLineHeight {
+  line-height: 0;
+}
+
+.creamPanel {
+  background-color: #f5f1e6;
+  border-color: var(--brand-orange);
+}
+
+.dividerBg {
+  background-color: #d8d2c6;
+}
+
+.markerMobile {
+  left: calc(-2rem - 4px);
+  top: -2rem;
+}
+
+.markerDesktop {
+  left: calc(-2.5rem - 4px);
+  top: -2.5rem;
+}
