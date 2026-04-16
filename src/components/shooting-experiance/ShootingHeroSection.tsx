@@ -359,7 +359,7 @@ export default function FishingHeroSection() {
             <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
               <Image
                 src="/icons/home-heading-bg.svg"
-                alt=""
+                alt="home-heading-bg"
                 fill
                 className="object-contain"
                 aria-hidden="true"

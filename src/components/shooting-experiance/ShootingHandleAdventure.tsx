@@ -39,10 +39,8 @@ export default function ShootingHandleAdventure() {
             </h2>
             <p className="text-base text-center mt-2">
               We want your range day to be as smooth as your best shot. From the
-              moment you book your stay with AOAP, our team goes to work for
-              you.” to “We want your range day to be as smooth as your best
-              shot. From the moment you book your 4-night stay with AOAP, our
-              team goes to work for you.
+              moment you book your 4-night stay with AOAP, our team goes to work
+              for you.
             </p>
           </div>
 
