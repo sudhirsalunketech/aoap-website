@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   // Tradeoff: larger HTML; improves FCP/LCP on slow networks in Lighthouse.
   experimental: {
     inlineCss: true,
+    optimizeCss: true,
   },
   // Standalone output: Next.js traces only the files actually needed at runtime
   // and bundles them into .next/standalone — no full node_modules copy required.
