@@ -1,34 +1,16 @@
 "use client";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import { CAMPSPOT_URL } from "@/lib/constants/common";
 import Image from "next/image";
 import React from "react";
-
-const CAMPSPOT_URL =
-  "https://www.campspot.com/book/americas-outdoor-adventure-park";
+import styles from "./ShootingHeroSection.module.scss";
 
 const handleBookNow = () => {
   if (typeof window !== "undefined") {
     window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
   }
 };
-
-const topoStyle = {
-  backgroundImage: "url('/images/svg/itineraries/lines.svg')",
-  backgroundRepeat: "repeat",
-  backgroundSize: "400px 320px",
-} as const;
-
-const smokeGlowInner = {
-  background:
-    "radial-gradient(ellipse at center, rgba(255,140,50,0.55) 0%, rgba(255,100,20,0.25) 50%, transparent 80%)",
-} as const;
-
-const smokeGlowOuter = {
-  background:
-    "radial-gradient(ellipse at center, rgba(255,180,80,0.4) 0%, rgba(255,120,30,0.15) 60%, transparent 100%)",
-  animationDelay: "0.5s",
-} as const;
 
 const ShootingClockTiking: React.FC = () => {
   return (
@@ -40,8 +22,7 @@ const ShootingClockTiking: React.FC = () => {
         />
 
         <div
-          className="absolute inset-0 pointer-events-none z-10"
-          style={topoStyle}
+          className={`absolute inset-0 pointer-events-none z-10 ${styles.topoLines}`}
         />
 
         <div className="relative z-20 text-center text-white flex flex-col items-center gap-6 px-6 md:px-12 lg:px-20 py-20 md:py-16">
@@ -79,7 +60,7 @@ const ShootingClockTiking: React.FC = () => {
             <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
               <Image
                 src="/icons/home-heading-bg.svg"
-                alt=""
+                alt="Home heading background"
                 fill
                 className="object-contain"
                 aria-hidden="true"

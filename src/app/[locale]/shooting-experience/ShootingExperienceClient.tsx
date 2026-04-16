@@ -10,6 +10,7 @@ import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHa
 import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
 import ShootingfferHighlights from "@/components/shooting-experiance/ShootingOfferSection";
 import { useMobile } from "@/hooks/useMobile";
+import { CAMPSPOT_URL } from "@/lib/constants/common";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import styles from "./page.module.scss";
@@ -33,10 +34,6 @@ const BENEFITS = [
       "Because you're staying at AOAP, your meals and lodging are already covered. We handle the guns, the ammo, and the instruction — you just handle the trigger. ",
   },
 ];
-
-const CAMPSPOT_URL =
-  process.env.NEXT_PUBLIC_CAMPSPOT_URL ??
-  "https://www.campspot.com/book/americas-outdoor-adventure-park";
 
 const HERO_DESCRIPTION =
   "Book 4 nights and your 3-Gun Shooting Experience is on us — a $1,000 value, free. Use code BANG at checkout. Pistol, shotgun, and rifle — all gear, ammo, and a certified instructor included. No experience required, just bring the drive to shoot.";
@@ -242,7 +239,7 @@ export default function ShootingExperienceClient() {
               <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
                 <Image
                   src="/icons/home-heading-bg.svg"
-                  alt=""
+                  alt="Home heading background"
                   fill
                   className="object-contain"
                   aria-hidden="true"
