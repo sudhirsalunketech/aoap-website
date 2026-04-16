@@ -166,11 +166,11 @@ export default function ShootingExperienceClient() {
             aria-hidden="true"
           >
             <source
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience.webm`}
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience-hero-video.webm`}
               type="video/webm"
             />
             <source
-              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience-hero-video.webm`}
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/shooting-experience-hero-video.mp4`}
               type="video/mp4"
             />
           </video>
