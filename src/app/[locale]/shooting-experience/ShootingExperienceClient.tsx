@@ -14,6 +14,7 @@ import React, { useEffect, useState } from "react";
 import OfferHighlights from "../fishing-experience/OfferHighlights";
 import styles from "./page.module.scss";
 import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
+import ShootingClockTiking from "@/components/shooting-experiance/ShootingClockTiking";
 
 const BENEFITS = [
   {
@@ -38,7 +39,7 @@ const CAMPSPOT_URL =
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
 
 const HERO_DESCRIPTION =
-  "Add a 3-Gun Shooting Experience to your stay. No experience required — just bring the drive to shoot. Pistol, shotgun, and rifle — all gear, ammo, and a certified instructor included.";
+  "Book 4 nights and your 3-Gun Shooting Experience is on us — a $1,000 value, free. Use code BANG at checkout. Pistol, shotgun, and rifle — all gear, ammo, and a certified instructor included. No experience required, just bring the drive to shoot.";
 
 function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
   const isDesktop = variant === "desktop";
@@ -196,10 +197,12 @@ export default function ShootingExperienceClient() {
 
             <h1
               className={`font-bold leading-tight ${
-                isMobile ? "text-3xl" : "text-3xl md:text-4xl 2xl:text-5xl"
+                isMobile ? "text-2xl" : "text-3xl md:text-4xl 2xl:text-5xl"
               }`}
             >
-              <span className="block whitespace-nowrap">Load Up for the</span>
+              <span className="block whitespace-nowrap">
+                Book 4 Nights, Get A $1,000
+              </span>
               <span className="relative inline-flex -mt-1 py-1 md:py-1.5 mx-auto md:mx-0 align-middle">
                 <Image
                   src="/icons/home-heading-bg.svg"
@@ -209,10 +212,10 @@ export default function ShootingExperienceClient() {
                   aria-hidden="true"
                 />
                 <span className="relative z-10 block whitespace-nowrap text-center md:text-left">
-                  Ultimate 3-Gun Shooting
+                  3-Gun Shooting Experience
                 </span>
               </span>
-              <span>Experience</span>
+              <span>For Free</span>
               <br />
             </h1>
 
@@ -225,7 +228,7 @@ export default function ShootingExperienceClient() {
             </p>
 
             <CTAButtonV2
-              text="Book My Range Experience"
+              text="Claim My $1,000 Free Range Experience"
               variant="white"
               className={
                 isMobile
@@ -235,6 +238,20 @@ export default function ShootingExperienceClient() {
               showAnimation
               onClick={handleBookClick}
             />
+            <p className="mt-2 text-base md:text-lg font-semibold text-white">
+              <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+                <Image
+                  src="/icons/home-heading-bg.svg"
+                  alt=""
+                  fill
+                  className="object-contain"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 whitespace-nowrap">
+                  Just use code &apos;BANG &apos; at checkout
+                </span>
+              </span>
+            </p>
           </div>
 
           {!isMobile && (
@@ -273,13 +290,13 @@ export default function ShootingExperienceClient() {
       </section>
 
       {isMobile && (
-        <section className="relative z-20 w-full px-5 -mt-[7rem]">
+        <section className="relative z-20 w-full px-5 -mt-[6rem]">
           <div
             className={`${styles.specialOfferContainer} ${styles.mobileSpecialOfferContainer} relative rounded-lg px-4 py-4 max-w-[320px] mx-auto backdrop-blur-sm overflow-visible`}
           >
             <div className="flex flex-col">
               <span className="text-lg text-center font-bold text-white relative inline-block">
-                Why This Add-On Is Special
+                Why This Offer Is Special
                 <Image
                   src="/images/marker-lines-2.gif"
                   alt="Marker"
@@ -306,6 +323,7 @@ export default function ShootingExperienceClient() {
       <ShootingHandleAdventure />
       <OfferHighlights />
       <ShootingFaq />
+      <ShootingClockTiking />
       <ScenicFooterBlock />
     </div>
   );

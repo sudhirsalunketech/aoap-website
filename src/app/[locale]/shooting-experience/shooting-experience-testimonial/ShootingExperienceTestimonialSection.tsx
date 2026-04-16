@@ -22,7 +22,7 @@ const ShootingExperienceTestimonialSection = () => {
   return (
     <>
       {/* ─── Activity Section ─── */}
-      <section className={`${styles.grungeContainer} pb-8`}>
+      <section className={`${styles.grungeContainer} pb-8 mt-10 md:mt-0`}>
         <div
           className={`${styles.sectionContent} flex flex-col max-w-7xl xl:max-w-[85%] mx-auto px-4 lg:px-8 !justify-center !items-center`}
         >

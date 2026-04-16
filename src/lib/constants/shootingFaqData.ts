@@ -80,7 +80,7 @@ export const shootingFaqCategories: FAQCategory[] = [
       {
         question: "Are there age restrictions?",
         answer:
-          "Yes. Participants must be 18 or older to take part in the 3-Gun Experience.",
+          "Yes. Participants must be 18 or older to take part in the full 3-Gun Experience.Participants 13-17 years old can shoot the .22. Instructors and parents can determine safety and comfort level if they want to allow their child to shoot the full experience. The Instructor has final say if they will allow the child to shoot higher calibers. We have air-soft pistols and rifles for children 12 years old and under.",
       },
     ],
   },
