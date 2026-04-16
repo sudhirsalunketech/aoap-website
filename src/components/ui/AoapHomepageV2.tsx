@@ -263,7 +263,7 @@ export default function AoapHomepageV2() {
             >
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
-                <span className="block">Book Your Expedition.</span>
+                <span className="block">Book 4 Nights, Get A $1,000</span>
                 <span className="relative inline-flex items-center justify-center px-3 min-h-[3rem] w-full max-w-[340px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -273,15 +273,15 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 px-4 text-center whitespace-nowrap">
-                    All-Inclusive Adventure.
+                    3-Gun Shooting Experience
                   </span>
                 </span>
-                <span className="block">Dates Filling Fast.</span>
+                <span className="block">For Free</span>
               </span>
               {/* Desktop Version */}
               <span className="hidden md:block">
-                <span className="block">Book Your Expedition.</span>
-                <span className="relative inline-block px-5 py-3 min-h-[3.5rem] min-w-[280px]">
+                <span className="block">Book 4 Nights, Get A $1,000</span>
+                <span className="relative inline-block py-3 min-h-[3.5rem] min-w-[280px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
@@ -290,10 +290,10 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
-                    All-Inclusive Adventure.
+                    3-Gun Shooting Experience
                   </span>
                 </span>
-                <span className="block mt-0.5">Dates Filling Fast.</span>
+                <span className="block mt-0.5">For Free</span>
               </span>
             </h1>
 
@@ -311,7 +311,7 @@ export default function AoapHomepageV2() {
             </p> */}
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="SECURE MY DATES"
+              text="Claim Offer"
               variant="white"
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
               onClick={() => {
@@ -335,7 +335,7 @@ export default function AoapHomepageV2() {
               >
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "Everything included — meals, activities & lodging awaiting"
+                  "Just use code 'BANG' at checkout"
                 }
               </p>
             </div>
