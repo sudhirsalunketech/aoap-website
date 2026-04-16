@@ -3,18 +3,17 @@
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import ShootingFaq from "@/components/shooting-experiance/ShootingFaq";
 import MobileSidebar from "@/components/MobileSidebar";
+import { default as OfferHighlights } from "@/components/shooting-experiance/OfferSection";
+import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAudienceSection";
+import ShootingFaq from "@/components/shooting-experiance/ShootingFaq";
+import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHandleAdventure";
+import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
 import { useMobile } from "@/hooks/useMobile";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import styles from "./page.module.scss";
-import ShootingAudienceSection from "@/components/shooting-experiance/ShootingAudienceSection";
-import ShootingHeroSection from "@/components/shooting-experiance/ShootingHeroSection";
 import ShootingExperienceTestimonialSection from "./shooting-experience-testimonial/ShootingExperienceTestimonialSection";
-import ShootingHandleAdventure from "@/components/shooting-experiance/ShootingHandleAdventure";
-import OfferHighlights from "../fishing-experience/OfferHighlights";
-
 const BENEFITS = [
   {
     title: "The Huge Value",
@@ -299,12 +298,14 @@ export default function ShootingExperienceClient() {
           </div>
         </section>
       )}
+
+      <OfferHighlights />
+      <div className="mb-8" />
       <ShootingExperienceTestimonialSection />
 
       <ShootingAudienceSection />
       <ShootingHeroSection />
       <ShootingHandleAdventure />
-      <OfferHighlights />
       <ShootingFaq />
       <ScenicFooterBlock />
     </div>

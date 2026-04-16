@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import React from "react";
-import CTAButtonV2 from "../common/CTAButtonV2";
 import {
   SHOOTING_ADVANTAGE_ITEMS,
   SHOOTING_CARDS,
 } from "@/lib/constants/shootingHeroContent";
+import Image from "next/image";
+import React from "react";
+import CTAButtonV2 from "../common/CTAButtonV2";
 import styles from "./ShootingHeroSection.module.scss";
 
 const CAMPSPOT_URL =
@@ -350,11 +350,25 @@ export default function FishingHeroSection() {
 
         <div className="mt-8 flex flex-col items-center">
           <CTAButtonV2
-            text="Book My Range Experience"
+            text="Claim My $1,000 Free Range Experience"
             variant="orange"
             className="!text-base"
             onClick={handleBookNow}
           />
+          <p className="mt-2 text-base md:text-lg font-semibold text-white mb-6">
+            <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+              <Image
+                src="/icons/home-heading-bg.svg"
+                alt=""
+                fill
+                className="object-contain"
+                aria-hidden="true"
+              />
+              <span className="relative z-10 whitespace-nowrap">
+                Just use code &apos;BANG &apos; at checkout
+              </span>
+            </span>
+          </p>
         </div>
       </div>
     </section>
