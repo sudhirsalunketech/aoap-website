@@ -212,7 +212,8 @@ export default function ShootingExperienceClient() {
                   3-Gun Shooting Experience
                 </span>
               </span>
-              <span className={isMobile ? "block" : ""}>For Free</span>
+              <br />
+              <span>For Free</span>
               <br />
             </h1>
 
