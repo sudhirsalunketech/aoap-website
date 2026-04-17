@@ -22,8 +22,26 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import styles from "./page.module.scss";
 
+const resolveDateValue = (value: unknown): string => {
+  if (typeof value === "string") {
+    return value;
+  }
+
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const nestedStart = record.start;
+    const nestedEnd = record.end;
+
+    if (typeof nestedStart === "string") return nestedStart;
+    if (typeof nestedEnd === "string") return nestedEnd;
+  }
+
+  return "";
+};
+
 // Helper function to format date for display (e.g., "Sat, Jan 4")
-const formatShortDate = (dateString?: string): string => {
+const formatShortDate = (dateValue?: unknown): string => {
+  const dateString = resolveDateValue(dateValue);
   if (!dateString) return "";
   try {
     return format(parseISO(dateString), "EEE, MMM d");
@@ -33,7 +51,8 @@ const formatShortDate = (dateString?: string): string => {
 };
 
 // Helper function to format full date (e.g., "Sat, Jan 4, 2026")
-const formatFullDate = (dateString?: string): string => {
+const formatFullDate = (dateValue?: unknown): string => {
+  const dateString = resolveDateValue(dateValue);
   if (!dateString) return "";
   try {
     return format(parseISO(dateString), "EEE, MMM d, yyyy");
