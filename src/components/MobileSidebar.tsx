@@ -113,9 +113,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
       href: "/fishing-experience",
     },
     {
-      title: "Coming soon",
+      title: "Shooting Experience",
       image: "/images/offers/shooting.webp",
-      // href: "/shooting-experience",
+      href: "/shooting-experience",
     },
   ];
 

@@ -3,6 +3,7 @@ import { getGuestIdFromToken } from "@/lib/utils";
 import type {
   BookingConfirmationDetails,
   BookingDetailsResponse,
+  BookingPublicDetailsResponse,
 } from "@/types/booking-details";
 import api from "./axios";
 
@@ -18,6 +19,7 @@ export type {
   BookingConfirmationUnitPolicySnapshot,
   BookingConfirmationUnitRateSnapshot,
   BookingDetailsResponse,
+  BookingPublicDetailsResponse,
 } from "@/types/booking-details";
 
 export type Booking = {
@@ -81,10 +83,33 @@ export function unwrapBookingConfirmationPayload(
   if (raw == null) return null;
   if (typeof raw !== "object") return null;
   const obj = raw as Record<string, unknown>;
-  const payload =
+  const dataCandidate =
     "data" in obj && obj.data != null && typeof obj.data === "object"
-      ? (obj.data as BookingConfirmationDetails)
-      : (raw as BookingConfirmationDetails);
+      ? (obj.data as Record<string, unknown>)
+      : obj;
+
+  const bookingCandidate =
+    "booking" in dataCandidate &&
+    dataCandidate.booking != null &&
+    typeof dataCandidate.booking === "object"
+      ? (dataCandidate.booking as BookingConfirmationDetails)
+      : (dataCandidate as BookingConfirmationDetails);
+
+  const guestCandidate =
+    "guest" in dataCandidate &&
+    dataCandidate.guest != null &&
+    typeof dataCandidate.guest === "object"
+      ? dataCandidate.guest
+      : undefined;
+
+  const payload: BookingConfirmationDetails = {
+    ...bookingCandidate,
+    guest:
+      (bookingCandidate.guest && typeof bookingCandidate.guest === "object"
+        ? bookingCandidate.guest
+        : undefined) ?? (guestCandidate as BookingConfirmationDetails["guest"]),
+  };
+
   if (!payload.bookingId && (payload.units?.length ?? 0) === 0) {
     return null;
   }
@@ -168,4 +193,10 @@ export const getBookingDetailsById = (bookingId: string) => {
   return api.get<
     BookingConfirmationDetails | { data: BookingConfirmationDetails }
   >(`/booking/confirmation-details/${bookingId}`);
+};
+
+export const getBookingPublicDetailsById = (bookingCode: string) => {
+  return api.get<
+    BookingPublicDetailsResponse | { data?: BookingPublicDetailsResponse }
+  >(`/booking/public-details/${bookingCode}`);
 };

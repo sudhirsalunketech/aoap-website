@@ -22,7 +22,7 @@ const ShootingExperienceTestimonialSection = () => {
   return (
     <>
       {/* ─── Activity Section ─── */}
-      <section className={`${styles.grungeContainer} pb-8`}>
+      <section className={`${styles.grungeContainer} pb-8 mt-10 md:mt-0`}>
         <div
           className={`${styles.sectionContent} flex flex-col max-w-7xl xl:max-w-[85%] mx-auto px-4 lg:px-8 !justify-center !items-center`}
         >
@@ -49,7 +49,7 @@ const ShootingExperienceTestimonialSection = () => {
           </div>
 
           {/* Activity Cards — responsive grid: 1 column on mobile, 6 columns on desktop */}
-          <div className="w-full grid grid-cols-1 lg:grid-cols-6 gap-6 items-stretch">
+          <div className="w-full grid  grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
             {ACTIVITY_CARDS_DATA.map((card, index) => {
               // Desktop centering for last two cards (when 5 cards exist)
               let desktopColumnClasses = "lg:col-span-2";
@@ -81,7 +81,7 @@ const ShootingExperienceTestimonialSection = () => {
 
           <div className="mt-12 lg:mt-20 flex flex-col items-center">
             <CTAButtonV2
-              text="Book My Range Experience"
+              text="Claim My $1,000 Free Range Experience"
               variant="orange"
               className="!text-base"
               onClick={() =>
@@ -89,31 +89,31 @@ const ShootingExperienceTestimonialSection = () => {
               }
             />
             {/* Optional promo badge – uncomment if needed */}
-            {/* {!isMobile && (
-              <p className="mt-2 text-base md:text-lg font-semibold text-white">
-                <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
-                  <Image
-                    src="/icons/home-heading-bg.svg"
-                    alt=""
-                    fill
-                    className="object-contain"
-                    aria-hidden="true"
-                  />
-                  <span className="relative z-10 whitespace-nowrap">
-                    Just use code &apos;FISH&apos; at checkout
-                  </span>
+
+            <p className="mt-2 text-base md:text-lg font-semibold text-white">
+              <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
+                <Image
+                  src="/icons/home-heading-bg.svg"
+                  alt="home-heading-bg"
+                  fill
+                  className="object-contain"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 whitespace-nowrap">
+                  Just use code &apos;BANG &apos; at checkout
                 </span>
-              </p>
-            )} */}
+              </span>
+            </p>
           </div>
         </div>
       </section>
 
       {/* ─── Reviews Section ─── */}
-      <div className="w-full max-w-7xl mx-auto px-4 lg:px-8 mt-10 lg:mt-16 mb-6 lg:mb-8">
+      {/* Hidden for now */}
+      <div className="w-full max-w-7xl mx-auto px-4 lg:px-8 mt-10 lg:mt-16 mb-6 lg:mb-8 hidden">
         <div className="mb-6 lg:mb-8 flex flex-col items-center gap-4">
           <div className="text-center">
-            <h2 className="text-2xl lg:text-3xl xl:text-4xl text-white font-semibold">
+            <h2 className="text-2xl lg:text-3xl xl:text-4xl text-black font-semibold">
               Don&apos;t Just Take Our Word for It.
             </h2>
             <h2 className="text-2xl lg:text-3xl xl:text-4xl font-semibold">
