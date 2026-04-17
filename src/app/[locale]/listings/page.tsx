@@ -59,6 +59,14 @@ function ListingsPageContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const updateSearchParams = (updates: Record<string, string>) => {
+    const params = new URLSearchParams(searchParams.toString());
+    for (const [key, value] of Object.entries(updates)) {
+      params.set(key, value);
+    }
+    router.push(`/listings?${params.toString()}`, { scroll: false });
+  };
+
   // Hydrate cart from localStorage on mount
   useEffect(() => {
     if (cartId) {
@@ -84,17 +92,9 @@ function ListingsPageContent() {
   const handleDateRangeChange = (newDateRange: DateRange | undefined) => {
     setDateRange(newDateRange);
     if (newDateRange?.from && newDateRange?.to) {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set("checkIn", newDateRange.from.toISOString().split("T")[0]);
-      params.set("checkOut", newDateRange.to.toISOString().split("T")[0]);
-      router.push(`/listings?${params.toString()}`, { scroll: false });
-      // Call API to update listings
-      fetchListings({
+      updateSearchParams({
         checkIn: newDateRange.from.toISOString().split("T")[0],
         checkOut: newDateRange.to.toISOString().split("T")[0],
-        adults,
-        children,
-        pets,
       });
     }
   };
@@ -102,44 +102,17 @@ function ListingsPageContent() {
   // Update and call API when guest counts change
   const handleAdultsChange = (count: number) => {
     setAdults(count);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("adults", count.toString());
-    router.push(`/listings?${params.toString()}`, { scroll: false });
-    fetchListings({
-      checkIn: checkIn || undefined,
-      checkOut: checkOut || undefined,
-      adults: count,
-      children,
-      pets,
-    });
+    updateSearchParams({ adults: count.toString() });
   };
 
   const handleChildrenChange = (count: number) => {
     setChildren(count);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("children", count.toString());
-    router.push(`/listings?${params.toString()}`, { scroll: false });
-    fetchListings({
-      checkIn: checkIn || undefined,
-      checkOut: checkOut || undefined,
-      adults,
-      children: count,
-      pets,
-    });
+    updateSearchParams({ children: count.toString() });
   };
 
   const handlePetsChange = (count: number) => {
     setPets(count);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("pets", count.toString());
-    router.push(`/listings?${params.toString()}`, { scroll: false });
-    fetchListings({
-      checkIn: checkIn || undefined,
-      checkOut: checkOut || undefined,
-      adults,
-      children,
-      pets: count,
-    });
+    updateSearchParams({ pets: count.toString() });
   };
 
   // Read filter params from URL
