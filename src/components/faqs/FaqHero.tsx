@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 
 interface FaqHeroProps {
   h1?: string;
@@ -45,12 +44,9 @@ export default function FaqHero({
       >
         {/* TOP EDGE (Render only if provided) */}
         {topEdgeImage && (
-          <Image
+          <img
             src={topEdgeImage}
             alt="top edge"
-            width={1200}
-            height={120}
-            sizes="100vw"
             className="absolute top-[-10px] lg:top-[-30px] left-0 w-full pointer-events-none"
           />
         )}
@@ -76,12 +72,9 @@ export default function FaqHero({
 
         {/* BOTTOM EDGE (Render only if provided) */}
         {bottomEdgeImage && (
-          <Image
+          <img
             src={bottomEdgeImage}
             alt="bottom edge"
-            width={1200}
-            height={120}
-            sizes="100vw"
             className="absolute bottom-[-10px] lg:bottom-[-30px] left-0 w-full pointer-events-none"
           />
         )}

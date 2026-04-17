@@ -2,7 +2,6 @@
 
 import { useMobile } from "@/hooks/useMobile";
 import { subscribeToNewsletter } from "@/lib/api/newsLetter";
-import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
@@ -10,13 +9,13 @@ import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 function NewsletterBadge() {
   return (
     <div className="relative -top-14 w-3xs h-[400px] sm:w-42 sm:h-42">
-      <Image
+      {/* GIF instead of green circle */}
+      <img
         src="/images/NewsLetter.gif"
         alt="Newsletter"
         width={280}
         height={400}
         className="w-full h-full object-contain"
-        unoptimized
       />
     </div>
   );
@@ -302,15 +301,16 @@ function NewsletterBox() {
 
 export default function NewsletterSection() {
   return (
-    <section className="relative w-full overflow-hidden py-24 pb-24 z-0 min-h-[300px]">
-      <Image
-        src="/images/adventure-bg-image.jpg"
-        alt=""
-        fill
-        priority={false}
-        sizes="100vw"
-        className="object-cover"
-      />
+    <section
+      className="relative w-full overflow-hidden py-24 pb-24 z-0"
+      style={{
+        backgroundImage: "url('/images/adventure-bg-image.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        minHeight: "300px",
+      }}
+    >
       <NewsletterBox />
     </section>
   );

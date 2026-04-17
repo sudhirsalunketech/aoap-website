@@ -1,10 +1,8 @@
-import Image from "next/image";
-import dynamic from "next/dynamic";
+"use client";
 
-const Footer = dynamic(() => import("@/components/ui/Footer"));
-const NewsletterSection = dynamic(
-  () => import("@/components/ui/NewsletterSection")
-);
+import Footer from "@/components/ui/Footer";
+import NewsletterSection from "@/components/ui/NewsletterSection";
+import Image from "next/image";
 
 export default function ScenicFooterBlock() {
   return (

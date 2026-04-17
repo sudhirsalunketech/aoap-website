@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import LangAttributeSetter from "@/components/LangAttributeSetter";
 import LocaleProvider from "./locale-provider";
+import AuthBootstrap from "./AuthBootstrap";
 import { ConfigProvider } from "@/components/common/ConfigProvider";
 import { getSiteBaseUrl } from "@/lib/seo/site-url";
 
@@ -40,6 +41,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <LocaleProvider locale={locale} messages={messages}>
       <LangAttributeSetter />
+      <AuthBootstrap />
       <ConfigProvider>{children}</ConfigProvider>
     </LocaleProvider>
   );
