@@ -9,7 +9,7 @@ import LoadingSpinner from "@/components/common/LoadingSpinner";
 import NoRecordsFound from "@/components/common/NoRecordsFound";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import {
-  getBookingDetailsById,
+  getBookingPublicDetailsById,
   unwrapBookingConfirmationPayload,
 } from "@/lib/api/bookings";
 import type { BookingConfirmationDetails } from "@/types/booking-details";
@@ -22,8 +22,26 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import styles from "./page.module.scss";
 
+const resolveDateValue = (value: unknown): string => {
+  if (typeof value === "string") {
+    return value;
+  }
+
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const nestedStart = record.start;
+    const nestedEnd = record.end;
+
+    if (typeof nestedStart === "string") return nestedStart;
+    if (typeof nestedEnd === "string") return nestedEnd;
+  }
+
+  return "";
+};
+
 // Helper function to format date for display (e.g., "Sat, Jan 4")
-const formatShortDate = (dateString?: string): string => {
+const formatShortDate = (dateValue?: unknown): string => {
+  const dateString = resolveDateValue(dateValue);
   if (!dateString) return "";
   try {
     return format(parseISO(dateString), "EEE, MMM d");
@@ -33,7 +51,8 @@ const formatShortDate = (dateString?: string): string => {
 };
 
 // Helper function to format full date (e.g., "Sat, Jan 4, 2026")
-const formatFullDate = (dateString?: string): string => {
+const formatFullDate = (dateValue?: unknown): string => {
+  const dateString = resolveDateValue(dateValue);
   if (!dateString) return "";
   try {
     return format(parseISO(dateString), "EEE, MMM d, yyyy");
@@ -48,12 +67,12 @@ const BookingConfirmationContent = () => {
   const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
 
-  const bookingId = (searchParams.get("booking-id") || "")
+  const bookingCode = (searchParams.get("booking-code") || "")
     .replace(/^#/, "")
     .trim();
 
   const getBookingDetails = useCallback(async () => {
-    if (!bookingId) {
+    if (!bookingCode) {
       setBookingDetails(null);
       setLoading(false);
       return;
@@ -61,14 +80,14 @@ const BookingConfirmationContent = () => {
 
     setLoading(true);
     try {
-      const raw = await getBookingDetailsById(bookingId);
+      const raw = await getBookingPublicDetailsById(bookingCode);
       setBookingDetails(unwrapBookingConfirmationPayload(raw));
     } catch {
       setBookingDetails(null);
     } finally {
       setLoading(false);
     }
-  }, [bookingId]);
+  }, [bookingCode]);
 
   useEffect(() => {
     getBookingDetails();

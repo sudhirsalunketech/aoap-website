@@ -1,6 +1,6 @@
 import { COLORS } from "@/constants/colors";
-import Image from "next/image";
 import { shootingCardsData } from "@/lib/constants/shootingHandleAdventureData";
+import Image from "next/image";
 
 const renderIcon = (icon: string) => (
   <Image
@@ -39,8 +39,8 @@ export default function ShootingHandleAdventure() {
             </h2>
             <p className="text-base text-center mt-2">
               We want your range day to be as smooth as your best shot. From the
-              moment you book your stay with AOAP, our team goes to work for
-              you.
+              moment you book your 4-night stay with AOAP, our team goes to work
+              for you.
             </p>
           </div>
 
