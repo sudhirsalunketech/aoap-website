@@ -9,7 +9,7 @@ import LoadingSpinner from "@/components/common/LoadingSpinner";
 import NoRecordsFound from "@/components/common/NoRecordsFound";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import {
-  getBookingDetailsById,
+  getBookingPublicDetailsById,
   unwrapBookingConfirmationPayload,
 } from "@/lib/api/bookings";
 import type { BookingConfirmationDetails } from "@/types/booking-details";
@@ -67,12 +67,12 @@ const BookingConfirmationContent = () => {
   const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
 
-  const bookingId = (searchParams.get("booking-id") || "")
+  const bookingCode = (searchParams.get("booking-code") || "")
     .replace(/^#/, "")
     .trim();
 
   const getBookingDetails = useCallback(async () => {
-    if (!bookingId) {
+    if (!bookingCode) {
       setBookingDetails(null);
       setLoading(false);
       return;
@@ -80,14 +80,14 @@ const BookingConfirmationContent = () => {
 
     setLoading(true);
     try {
-      const raw = await getBookingDetailsById(bookingId);
+      const raw = await getBookingPublicDetailsById(bookingCode);
       setBookingDetails(unwrapBookingConfirmationPayload(raw));
     } catch {
       setBookingDetails(null);
     } finally {
       setLoading(false);
     }
-  }, [bookingId]);
+  }, [bookingCode]);
 
   useEffect(() => {
     getBookingDetails();
