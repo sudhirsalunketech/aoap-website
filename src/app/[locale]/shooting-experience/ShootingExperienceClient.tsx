@@ -140,7 +140,6 @@ export default function ShootingExperienceClient() {
             loop
             playsInline
             preload="auto"
-            poster="/images/offers-video-poster.webp"
             aria-hidden="true"
           >
             <source
@@ -162,7 +161,6 @@ export default function ShootingExperienceClient() {
             loop
             playsInline
             preload="auto"
-            poster="/images/offers-video-poster-mobile.webp"
             aria-hidden="true"
           >
             <source
@@ -214,6 +212,7 @@ export default function ShootingExperienceClient() {
                   3-Gun Shooting Experience
                 </span>
               </span>
+              <br />
               <span>For Free</span>
               <br />
             </h1>
@@ -267,7 +266,7 @@ export default function ShootingExperienceClient() {
               /> */}
               <div className="flex flex-col">
                 <span className="text-xl 2xl:text-2xl text-center font-bold text-white">
-                  Why This Add-On Is Special
+                  Why This Offer Is Special
                 </span>
                 <div className="flex items-center gap-2 mt-2">
                   <div className={`${styles.dividerLine} flex-1`} />

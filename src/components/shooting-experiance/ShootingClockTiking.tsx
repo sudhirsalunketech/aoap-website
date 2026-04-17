@@ -46,7 +46,7 @@ const ShootingClockTiking: React.FC = () => {
           </p>
           <p className="text-base md:text-base 2xl:text-base leading-relaxed opacity-90 max-w-3xl">
             Secure your cabin, grab your 4 free tickets to the shooting range,
-            and get ready for shot of a lifetime.”
+            and get ready for shot of a lifetime.
           </p>
 
           <div className="relative z-10">
