@@ -23,7 +23,7 @@ export const SHOOTING_ADVANTAGE_ITEMS = [
     iconAlt: "Megaphone animation",
     heading: "The AOAP Advantage",
     headingColor: "text-gray-800",
-    text: "Our range is right here on the property. From your cabin to the firing line, you're minutes away. No driving to a public range, no waiting for a lane, no hauling your own gear. You're already here — the experience is waiting for you.",
+    text: "Just a few miles from the resort sits a private range built exclusively for AOAP guests. No public crowds, no shared lanes, no strangers. Your group gets the whole range — and we handle everything from the ride out to the gear on the line.",
   },
   {
     icon: "/images/marker-lines.gif",

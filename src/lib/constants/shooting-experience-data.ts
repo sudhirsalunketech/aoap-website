@@ -31,7 +31,7 @@ export const ACTIVITY_CARDS_DATA: ActivityCardType[] = [
   },
   {
     id: "the-coach",
-    title: "The Coach",
+    title: "The Instructor",
     description:
       "Every session is guided by at least one certified instructor who adapts to your level in real time — pushing experienced shooters harder and bringing first-timers up to speed fast.",
     image: "/images/offers/shooting-testimonials-3.webp",

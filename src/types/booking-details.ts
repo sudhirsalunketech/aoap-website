@@ -140,5 +140,10 @@ export type BookingConfirmationDetails = {
   guest?: BookingConfirmationGuest;
 };
 
+export type BookingPublicDetailsResponse = {
+  booking?: BookingConfirmationDetails;
+  guest?: BookingConfirmationGuest;
+};
+
 /** Alias for other booking detail endpoints that share this shape */
 export type BookingDetailsResponse = BookingConfirmationDetails;
