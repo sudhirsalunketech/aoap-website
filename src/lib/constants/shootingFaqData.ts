@@ -23,7 +23,13 @@ export const shootingFaqCategories: FAQCategory[] = [
       {
         question: "Can I reschedule?",
         answer:
-          "Yes. Life happens. Contact our team as early as possible and we'll work with you to find a time that fits your stay.",
+          "Rescheduling requests must be submitted at least 30 days in advance. Contact our team as early as possible and we'll do our best to find a time that fits your stay.",
+      },
+      {
+        question:
+          "Does this free Shooting Experience offer apply to all cabins?",
+        answer:
+          "2 FREE shooting tickets for 1 Bedroom Cabins\n4 FREE shooting tickets on 2 Bedroom Cabins\n*OFFER Excludes RV Spots and Standard 1 Bedroom Cabins",
       },
     ],
   },
@@ -39,7 +45,7 @@ export const shootingFaqCategories: FAQCategory[] = [
       {
         question: "How many people can shoot at once?",
         answer:
-          "Group sizes vary. Contact our team when booking and we'll make sure the session is properly staffed with certified instructors for your group size.",
+          "Up to 6 people can participate per session. Have a larger group? Contact our team and we'll work out the best setup to get everyone on the range.",
       },
       {
         question: "What firearms will I shoot?",
@@ -80,7 +86,7 @@ export const shootingFaqCategories: FAQCategory[] = [
       {
         question: "Are there age restrictions?",
         answer:
-          "Yes. Participants must be 18 or older to take part in the full 3-Gun Experience. Participants 13-17 years old can shoot the .22. Instructors and parents can determine safety and comfort level if they want to allow their child to shoot the full experience. The Instructor has final say if they will allow the child to shoot higher calibers. We have air-soft pistols and rifles for children 12 years old and under.",
+          "Yes. Participants must be 18 or older to take part in the full 3-Gun Experience. Teenagers 13–17 years old can shoot the .22 and have access to BB guns, with the option to move up to higher calibers based on instructor and parent approval — the instructor has final say. Children 12 and under are provided air-soft pistols and rifles. Our certified instructors ensure every participant shoots at a level that's safe and appropriate for their age and comfort level.",
       },
     ],
   },
