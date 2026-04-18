@@ -38,7 +38,7 @@ const BENEFITS = [
 ];
 
 const HERO_DESCRIPTION =
-  "Book 4 nights and your 3-Gun Shooting Experience is on us — a $1,000 value, free. Use code BANG at checkout. Pistol, shotgun, and rifle — all gear, ammo, and a certified instructor included. No experience required, just bring the drive to shoot.";
+  "Book 4 nights and your 3-Gun Shooting Experience is on us — a $1,000 value, free. Use code BANG at checkout. Pistol, shotgun, and rifle — all gear, ammo, and a certified instructor included. No experience required, just bring the drive to shoot. Tickets included per cabin type: 1-Bedroom Cabins receive 2 free shooting tickets; 2-Bedroom Cabins receive 4 free shooting tickets. *Offer excludes RV spots and Standard 1-Bedroom Cabins.";
 
 function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
   const isDesktop = variant === "desktop";
@@ -219,7 +219,7 @@ export default function ShootingExperienceClient() {
 
             <p
               className={`mt-2 opacity-90 font-syne ${
-                isMobile ? "mb-5 text-base" : "mb-2 text-base w-[80%]"
+                isMobile ? "mb-5 text-sm" : "mb-2 text-base w-[80%]"
               }`}
             >
               {HERO_DESCRIPTION}
@@ -230,7 +230,7 @@ export default function ShootingExperienceClient() {
               variant="white"
               className={
                 isMobile
-                  ? "!min-h-[44px] !py-2 !text-base"
+                  ? "!min-h-[40px] !py-2 !text-sm"
                   : "!min-h-[30px] !py-1 mt-2 !text-sm"
               }
               showAnimation

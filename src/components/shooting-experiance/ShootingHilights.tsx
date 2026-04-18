@@ -90,7 +90,8 @@ const ShootingHighlights = () => {
               />
               <div className="absolute -bottom-16 md:-bottom-20 left-1/2 -translate-x-1/2 bg-white w-[90%] max-w-xl rounded-xl p-4 md:p-6">
                 <h3 className="text-lg md:text-xl text-center">
-                  AND THE FINAL UPGRADE ($1,000 VALUE)
+                  AND THE FINAL UPGRADE <br className="md:hidden" /> ($1,000
+                  VALUE)
                 </h3>
                 <h4
                   className={`text-lg md:text-xl text-center ${Styles.brandOrange200Text}`}

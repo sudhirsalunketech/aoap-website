@@ -107,11 +107,9 @@ export default function FishingHeroSection() {
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 lg:pt-8 lg:pb-0 text-center text-white">
         <div className="lg:hidden mt-16 flex flex-col items-center">
           <h1 className="text-3xl md:text-4xl text-[var(--brand-black)] font-semibold">
-            Shoot the Best Range in{" "}
+            Three Guns. Private Land.{" "}
             <span className={styles.headingAccent}>
-              Best
-              <br />
-              the Best Spot on Earth.
+              No Range Day Comes Close.
             </span>
           </h1>
 
@@ -159,7 +157,7 @@ export default function FishingHeroSection() {
 
           <div className="w-full max-w-sm sm:max-w-lg mt-50 px-2">
             <div
-              className={`rounded-2xl border px-5 py-5 ${styles.creamPanel}`}
+              className={`rounded-2xl border px-5 py-5 text-left ${styles.creamPanel}`}
             >
               <div className="flex flex-col">
                 {SHOOTING_ADVANTAGE_ITEMS.map((item, i) => (
@@ -167,9 +165,9 @@ export default function FishingHeroSection() {
                     {i > 0 && (
                       <div className={`w-full h-px my-4 ${styles.dividerBg}`} />
                     )}
-                    <div className="text-left">
+                    <div>
                       {i === 0 ? (
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-col items-center gap-2 text-center">
                           <Image
                             src={item.icon}
                             alt={item.iconAlt}
@@ -201,11 +199,7 @@ export default function FishingHeroSection() {
                           />
                         </div>
                       )}
-                      <p
-                        className={`text-base 2xl:text-base font-semibold text-gray-800 mt-2 leading-relaxed ${
-                          i === 0 ? "ml-12" : ""
-                        }`}
-                      >
+                      <p className="text-base 2xl:text-base font-semibold text-gray-800 mt-2 text-left leading-relaxed">
                         {item.text}
                       </p>
                     </div>
@@ -246,10 +240,12 @@ export default function FishingHeroSection() {
 
           <div className="flex flex-col items-center justify-start text-center max-w-xl -mt-16">
             <h1 className="text-3xl md:text-4xl lg:text-5xl text-[var(--brand-black)] font-semibold leading-tight">
-              <span className="whitespace-nowrap">Shoot the Best Range in</span>
+              <span className="whitespace-nowrap">
+                Three Guns. Private Land.
+              </span>
               <br />
-              <span className={styles.headingAccent}>
-                the Best Spot on Earth.
+              <span className={`${styles.headingAccent} whitespace-nowrap`}>
+                No Range Day Comes Close.
               </span>
             </h1>
             <p className="mt-3 text-sm font-light tracking-wide text-black whitespace-nowrap">
