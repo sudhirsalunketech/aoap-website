@@ -83,7 +83,7 @@ const ShootingAccordionFAQ: React.FC<{ items: FAQItem[] }> = ({ items }) => {
             </div>
           </AccordionTrigger>
 
-          <AccordionContent className="pb-4 text-base md:text-sm 2xl:text-base text-black">
+          <AccordionContent className="whitespace-pre-line pb-4 text-base md:text-sm 2xl:text-base text-black">
             {item.answer}
           </AccordionContent>
         </AccordionItem>

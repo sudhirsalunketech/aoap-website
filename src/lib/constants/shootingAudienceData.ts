@@ -6,6 +6,12 @@ export interface ShootingAudienceCard {
 
 export const shootingAudienceCards: ShootingAudienceCard[] = [
   {
+    title: "For Families",
+    description:
+      "Make it a trip the whole family actually agrees on. Young adults, teenagers (13–17), and children 12 and under are all welcome on the range. Our certified instructors are trained to work with all experience levels and ages, making the range safe, approachable, and flat-out fun for everyone in the group. By the end of the session, you'll have a new family rivalry and someone will already be demanding a rematch.",
+    image: "/images/offers/family-shooting-experience.webp",
+  },
+  {
     title: "For Couples",
     description:
       "Trade the typical dinner date for something you'll actually talk about for years. Compete head-to-head across three firearms, see who's the better shot, and let the GOAT Trophy settle it once and for all.",
