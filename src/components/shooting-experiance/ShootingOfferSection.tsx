@@ -102,7 +102,7 @@ export default function OfferSection() {
         <div className="mt-8 flex flex-col items-center pb-4 lg:mt-10">
           <p className="max-w-3xl text-sm font-semibold leading-relaxed text-[var(--brand-black)] md:text-base lg:text-lg">
             If you book today, you lock in the lower price and get the $1,000
-            shooting range experience for free.”
+            shooting range experience for free.
           </p>
 
           <div className="mt-6 flex flex-col items-center gap-3">
