@@ -5,9 +5,9 @@ import Sidebar from "@/components/Sidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import Logo from "@/components/ui/Logo";
 import { useMobileLayoutState } from "@/hooks/useMobile";
-import { CAMPSPOT_URL } from "@/lib/constants/common";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import CTAButtonV2 from "../common/CTAButtonV2";
 import homepageStyles from "./styles/AoapHomepage.module.scss";
@@ -110,6 +110,8 @@ function MountWhenInView({
 export default function AoapHomepageV2() {
   const { isMobile, isLayoutReady } = useMobileLayoutState();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const router = useRouter();
 
   // Avoid background scroll on real mobile while the layout gate is up
   React.useEffect(() => {
@@ -311,13 +313,11 @@ export default function AoapHomepageV2() {
             </p> */}
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="Claim Offer"
+              text="Learn more"
               variant="white"
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
               onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
-                }
+                router.push("/shooting-experience");
               }}
             />
 
