@@ -24,6 +24,9 @@ const FEATURES: Feature[] = [
     active: true,
     imageUrl: "/images/stays/track-cabin-2.webp",
     imageUrls: [
+      "/images/stays/premium-custom-cabins-1.webp",
+      "/images/stays/premium-custom-cabins-2.webp",
+      "/images/stays/premium-custom-cabins-3.webp",
       "/images/stays/track-cabin-2.webp",
       "/images/gearhead-section-images/cabin-gearhead.webp",
       "/images/stays/details-image-3.webp",
