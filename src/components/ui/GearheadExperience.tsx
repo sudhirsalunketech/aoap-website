@@ -29,6 +29,7 @@ const FEATURES: Feature[] = [
       "/images/stays/luxury-family-cabins-3.webp",
       "/images/stays/premium-custom-cabins-1.webp",
       "/images/stays/premium-custom-cabins-3.webp",
+      "/images/stays/premium-custom-cabins-2.webp",
     ],
     icon: (
       <Image
