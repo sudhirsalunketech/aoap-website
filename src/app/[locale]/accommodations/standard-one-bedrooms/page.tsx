@@ -19,32 +19,42 @@ const duplexCabinData: StayDetailData = {
   ],
   mediaItems: [
     {
-      src: "/images/stays/duplex-one-bedroom.webp",
-      type: "image",
-      alt: "Duplex One Bedroom exterior view",
-    },
-    {
-      src: "/images/stays/duplex-one-bedroom-1.webp",
+      src: "/images/stays/standard-1bedroom-1.webp",
       type: "image",
       alt: "Duplex One Bedroom living area",
     },
     {
-      src: "/images/stays/standard-one-bedrooms.webp",
+      src: "/images/stays/standard-1bedroom-2.webp",
       type: "image",
       alt: "Duplex One Bedroom exterior view",
     },
     {
-      src: "/images/stays/details-image-2.webp",
+      src: "/images/stays/standard-1bedroom-3.webp",
       type: "image",
       alt: "Duplex One Bedroom interior",
     },
     {
-      src: "/images/stays/duplex-one-bedroom-2.webp",
+      src: "/images/stays/standard-1bedroom-4.webp",
       type: "image",
       alt: "Duplex One Bedroom living area",
     },
     {
-      src: "/images/stays/details-image-3.webp",
+      src: "/images/stays/standard-1bedroom-5.webp",
+      type: "image",
+      alt: "Duplex One Bedroom bedroom",
+    },
+    {
+      src: "/images/stays/standard-1bedroom-6.webp",
+      type: "image",
+      alt: "Duplex One Bedroom bedroom",
+    },
+    {
+      src: "/images/stays/standard-1bedroom-7.webp",
+      type: "image",
+      alt: "Duplex One Bedroom bedroom",
+    },
+    {
+      src: "/images/stays/standard-1bedroom-8.webp",
       type: "image",
       alt: "Duplex One Bedroom bedroom",
     },
