@@ -22,17 +22,14 @@ const FEATURES: Feature[] = [
     title: "Premium Custom Cabins",
     desc: "Relax in private cabins for 2 to 6 guests. These rustic-modern home bases keep you steps from the action.",
     active: true,
-    imageUrl: "/images/stays/track-cabin-2.webp",
+    imageUrl: "/images/stays/luxury-family-cabins-4.webp",
     imageUrls: [
+      "/images/stays/luxury-family-cabins-5.webp",
+      "/images/stays/luxury-family-cabins-6.webp",
+      "/images/stays/luxury-family-cabins-3.webp",
       "/images/stays/premium-custom-cabins-1.webp",
-      "/images/stays/premium-custom-cabins-2.webp",
       "/images/stays/premium-custom-cabins-3.webp",
-      "/images/stays/track-cabin-2.webp",
-      "/images/gearhead-section-images/cabin-gearhead.webp",
-      "/images/stays/details-image-3.webp",
-      "/images/stays/duplex-one-bedroom.webp",
-      "/images/stays/duplex-one-bedroom-1.webp",
-      "/images/stays/lake-cabin-image.webp",
+      "/images/stays/premium-custom-cabins-2.webp",
     ],
     icon: (
       <Image
