@@ -9,10 +9,15 @@ import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
+  BookingRequestPayload,
+  bookingRequestType,
+  downloadInvoice,
   getBookingConfirmationDetails,
+  submitBookingRequest,
   type BookingDetailsResponse,
 } from "@/lib/api/bookings";
-import { submitBookingRequest } from "@/lib/api/guests";
+
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import {
   BOOKING_DETAILS_OPEN_GUEST_MODAL_KEY,
   GUEST_ID_KEY,
@@ -322,6 +327,15 @@ const BookingConfirmationContent = () => {
       ? summaryLineItems.reduce((sum, item) => sum + item.guestsCount, 0)
       : (confirmationDetails?.totalGuests ?? 0);
 
+  const handleDownloadInvoice = async () => {
+    const bookingIdValue =
+      confirmationDetails?.bookingId != null
+        ? String(confirmationDetails.bookingId).trim()
+        : resolvedBookingId;
+
+    downloadInvoice(bookingIdValue);
+  };
+
   // Handle Special Request form submission
   const handleSubmitSpecialRequest = async () => {
     // Validate: at least one field should be filled or one checkbox checked
@@ -357,27 +371,26 @@ const BookingConfirmationContent = () => {
     }
 
     setIsSubmittingRequest(true);
-
+    const bookingIdValue =
+      confirmationDetails?.bookingId != null
+        ? String(confirmationDetails.bookingId).trim()
+        : resolvedBookingId;
     try {
-      const requestBody = {
-        bookingId:
-          confirmationDetails?.bookingId != null
-            ? String(confirmationDetails.bookingId).trim()
-            : resolvedBookingId,
-        bookingRequestSubject: "Room Service Request",
-        bookingRequestMessage: bookingRequestMessage.trim(),
-        bookingRequestStatus: "Submitted",
-        bookingRequestRaiseType: "Guest",
-        bookingRequestRaiseBy,
-        bookingDate: new Date().toISOString(),
-        specialRequestEarlyArrival: earlyArrivalReq,
-        specialRequestSpecialOccasion: specialOccassionReq,
-        specialRequestDietary: dietaryReq,
-        specialRequestIataNumber: iataNumber.trim(),
-        specialRequestEstimatedArrival: estimatedTimeOfArrival.trim(),
+      const payload: BookingRequestPayload = {
+        bookingId: bookingIdValue,
+        bookingRequest: {
+          specialRequestEarlyArrival: earlyArrivalReq,
+          specialRequestSpecialOccasion: specialOccassionReq,
+          specialRequestDietary: dietaryReq,
+          specialRequestIataNumber: iataNumber.trim() || undefined,
+          specialRequestEstimatedArrivalTime:
+            estimatedTimeOfArrival.trim() || undefined,
+          specialRequestMemorableStay:
+            bookingRequestMessage.trim() || undefined,
+        },
       };
 
-      await submitBookingRequest(requestBody);
+      await submitBookingRequest(payload);
 
       showToast.success(
         "Request Submitted",
@@ -627,73 +640,15 @@ const BookingConfirmationContent = () => {
                     </div>
 
                     <div className={styles.btnWrapper}>
-                      {/* <div className="btnContainer"> */}
-                      <button
-                        className="ctaBtn"
-                        onClick={handleSubmitSpecialRequest}
-                        disabled={isSubmittingRequest}
-                      >
-                        <span className="ctaText">
-                          {isSubmittingRequest ? "Submitting..." : "Submit"}
-                        </span>
-                        <span className="ctaIconWrapper">
-                          <span className="material-symbols-outlined ctIcon">
-                            arrow_forward
-                          </span>
-                        </span>
-                      </button>
-                      {/* </div> */}
+                      <CTAButtonV2
+                        text={`${isSubmittingRequest ? "Submitting..." : "Submit"}`}
+                        onClick={() => handleSubmitSpecialRequest()}
+                        iconSrc="/icons/arrow_forward.svg"
+                        iconClassName="!size-4"
+                        showAnimation
+                      />
                     </div>
                   </div>
-
-                  {/* <div className={styles.deafultCard}>
-                  <h3 className={styles.cardHeader}>Booking Status</h3>
-
-                  <div className={styles.bookingWrapper}>
-                    <div
-                      className={`${styles.hrzCheckbox} ${
-                        isActive ? styles.active : ""
-                      }`}
-                    >
-                      <span
-                        className={`${styles.cbIcon} material-symbols-outlined`}
-                      >
-                        check_circle
-                      </span>
-                      <span className={styles.cbLabel}>Booking Confirmed</span>
-                    </div>
-                    <div className={styles.hrzSeparator}></div>
-                    <div className={styles.hrzCheckbox}>
-                      <span
-                        className={`${styles.cbIcon} material-symbols-outlined`}
-                      >
-                        radio_button_unchecked
-                      </span>
-                      <span className={styles.cbLabel}>
-                        Balance Payment Completed
-                      </span>
-                    </div>
-                  </div>
-                </div> */}
-
-                  {/* Mobile-only: Payment card shown inline */}
-                  {/* <div
-                  className={`${styles.deafultCard} ${styles.mobileOnlyPayment}`}
-                >
-                  <div className={styles.paidWrapper}>
-                    <h3 className={styles.paidHeader}>You have paid</h3>
-                  </div>
-                  <div className={styles.amountWraper}>
-                    <div className={styles.depositeLabel}>Deposit Amount</div>
-                    <div className={styles.depositeLabel}>
-                      $
-                      {totalAmount.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}
-                    </div>
-                  </div>
-                </div> */}
 
                   <div className={styles.deafultCard}>
                     <h3 className={styles.cardHeader}>Take Actions</h3>
@@ -757,7 +712,10 @@ const BookingConfirmationContent = () => {
                         >
                           receipt_long
                         </span>
-                        <span className={styles.actionButtonLabel}>
+                        <span
+                          className={styles.actionButtonLabel}
+                          onClick={() => handleDownloadInvoice()}
+                        >
                           print receipt
                         </span>
                       </div>
@@ -986,13 +944,13 @@ const BookingConfirmationContent = () => {
               </div>
               {isLoggedIn && (
                 <div className={styles.btnWrapper}>
-                  <button
-                    type="button"
-                    className="ctaBtn withOutIcon"
+                  <CTAButtonV2
+                    text="View Booking Details"
                     onClick={() => router.push("/account")}
-                  >
-                    <span className="ctaText">view booking details</span>
-                  </button>
+                    iconSrc="/icons/arrow_forward.svg"
+                    iconClassName="!size-4"
+                    showAnimation
+                  />
                 </div>
               )}
             </div>
