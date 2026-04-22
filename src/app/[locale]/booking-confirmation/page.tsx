@@ -18,6 +18,7 @@ import type {
   BookingConfirmationDetails,
   BookingDetailsResponse,
   BookingRequestPayload,
+  ParsedSpecialRequests,
 } from "@/types/booking-details";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
@@ -150,15 +151,6 @@ const mapConfirmationUnitsToSummary = (
       checkOutTimeLabel: checkOutT || undefined,
     };
   });
-
-interface ParsedSpecialRequests {
-  earlyArrival?: boolean;
-  specialOccasion?: boolean;
-  dietarySpecifications?: boolean;
-  memorableStayRequest?: string;
-  iataNumber?: string;
-  estimatedArrivalTime?: string;
-}
 
 const BookingConfirmationContent = () => {
   const [confirmationDetails, setConfirmationDetails] =

@@ -199,3 +199,12 @@ export interface BookingRequestResponse {
     estimatedArrivalTime: string;
   };
 }
+
+export interface ParsedSpecialRequests {
+  earlyArrival?: boolean;
+  specialOccasion?: boolean;
+  dietarySpecifications?: boolean;
+  memorableStayRequest?: string;
+  iataNumber?: string;
+  estimatedArrivalTime?: string;
+}
