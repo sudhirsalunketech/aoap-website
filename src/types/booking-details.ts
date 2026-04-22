@@ -147,3 +147,55 @@ export type BookingPublicDetailsResponse = {
 
 /** Alias for other booking detail endpoints that share this shape */
 export type BookingDetailsResponse = BookingConfirmationDetails;
+
+export interface bookingRequestType {
+  specialRequestEarlyArrival: boolean;
+  specialRequestSpecialOccasion: boolean;
+  specialRequestDietary: boolean;
+  specialRequestIataNumber?: string;
+  specialRequestEstimatedArrivalTime?: string; // matches payload field name
+  specialRequestMemorableStay?: string;
+}
+export interface BookingRequestPayload {
+  bookingId: string | number;
+  bookingRequest: bookingRequestType;
+}
+
+/**
+ * Data returned from the API after successful creation
+ */
+export interface BookingRequestData {
+  bookingRequestId: string;
+  bookingId: string;
+  bookingRequestSubject: string;
+  bookingRequestMessage: string;
+  bookingRequestStatus: string;
+  bookingRequestRaiseType: string;
+  specialRequestEarlyArrival: boolean;
+  specialRequestSpecialOccasion: boolean;
+  specialRequestDietary: boolean;
+  specialRequestIataNumber: string | null;
+  specialRequestEstimatedArrival: string | null; // note: different name from payload
+  bookingRequestDate: string; // ISO date
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
+ * Full API response envelope
+ */
+export interface BookingRequestResponse {
+  statusCode: number; // 201 for success
+  message: string;
+  data: BookingRequestData;
+  // optional fields shown in example:
+  requestBodyExample?: BookingRequestPayload;
+  bookingSpecialRequestsJsonExample?: {
+    earlyArrival: boolean;
+    specialOccasion: boolean;
+    dietarySpecifications: boolean;
+    memorableStayRequest: string;
+    iataNumber: string;
+    estimatedArrivalTime: string;
+  };
+}

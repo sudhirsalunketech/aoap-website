@@ -7,15 +7,18 @@ import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { REQUEST_TAGS_CONFIG } from "@/constants/booking";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
-  BookingConfirmationDetails,
-  BookingRequestPayload,
   downloadInvoice,
   getBookingConfirmationDetails,
   submitBookingRequest,
-  type BookingDetailsResponse,
 } from "@/lib/api/bookings";
+import type {
+  BookingConfirmationDetails,
+  BookingDetailsResponse,
+  BookingRequestPayload,
+} from "@/types/booking-details";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
@@ -186,6 +189,7 @@ const BookingConfirmationContent = () => {
   const [confirmationRequestFailed, setConfirmationRequestFailed] =
     useState(false);
   const unavailableToastShownRef = useRef(false);
+  const [isRedirecting, setIsRedirecting] = useState<boolean>(false);
 
   useEffect(() => {
     const raw = getFromLocalStorage<string>(POST_STRIPE_BOOKING_ID_KEY);
@@ -288,7 +292,7 @@ const BookingConfirmationContent = () => {
           confirmationFetchId
         )) as { data?: BookingConfirmationDetails };
         if (cancelled) return;
-        setConfirmationDetails(parseConfirmationPayload(raw as string));
+        setConfirmationDetails(parseConfirmationPayload(raw));
         const data = raw?.data;
 
         if (data) {
@@ -475,11 +479,6 @@ const BookingConfirmationContent = () => {
     router.push("/account/booking-details");
   };
 
-  const REQUEST_TAGS_CONFIG = [
-    { key: "earlyArrival", label: "Early Arrival" },
-    { key: "specialOccasion", label: "Special Occasion" },
-    { key: "dietarySpecifications", label: "Dietary Specifications" },
-  ];
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
       <MainNavbarV2
@@ -686,6 +685,7 @@ const BookingConfirmationContent = () => {
                           onClick={() => handleSubmitSpecialRequest()}
                           iconSrc="/icons/arrow_forward.svg"
                           iconClassName="!size-4"
+                          className={`${isSubmittingRequest && "opacity-50 pointer-events-none cursor-not-allowed disabled"}`}
                           showAnimation
                         />
                       </div>
@@ -1064,13 +1064,28 @@ const BookingConfirmationContent = () => {
 
               {isLoggedIn && (
                 <div className={styles.btnWrapper}>
-                  <CTAButtonV2
-                    text="View Booking Details"
-                    onClick={() => router.push("/account")}
-                    iconSrc="/icons/arrow_forward.svg"
-                    iconClassName="!size-4"
-                    showAnimation
-                  />
+                  <div className={styles.btnWrapper}>
+                    <CTAButtonV2
+                      // Change text dynamically based on state
+                      text={
+                        isRedirecting
+                          ? "Redirecting..."
+                          : "View Booking Details"
+                      }
+                      disabled={isRedirecting}
+                      className={cn(
+                        isRedirecting &&
+                          "opacity-50 pointer-events-none cursor-not-allowed disabled"
+                      )}
+                      onClick={() => {
+                        setIsRedirecting(true);
+                        router.push("/account");
+                      }}
+                      iconSrc="/icons/arrow_forward.svg"
+                      iconClassName="!size-4"
+                      showAnimation
+                    />
+                  </div>
                 </div>
               )}
             </div>
