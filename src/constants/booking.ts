@@ -7,3 +7,9 @@ export const WHATS_INCLUDED_ITEMS = [
   "Adventure Planner",
   "24 hours Support",
 ] as const;
+
+export const REQUEST_TAGS_CONFIG = [
+  { key: "earlyArrival", label: "Early Arrival" },
+  { key: "specialOccasion", label: "Special Occasion" },
+  { key: "dietarySpecifications", label: "Dietary Specifications" },
+];
