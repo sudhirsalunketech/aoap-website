@@ -1,14 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { COLORS } from "@/constants/colors";
-
-// Type definition for card data
-type CardData = {
-  step: number; // Step number (1, 2, 3, etc.)
-  icon: React.ReactNode | string; // Can be a React component or image path
-  heading: string;
-  instruction: string;
-};
+import { howItWorkCardsData } from "@/lib/constants/howItWorkCardsData";
 
 // Helper function to render icon (handles both React components and image paths)
 const renderIcon = (icon: React.ReactNode | string) => {
@@ -16,7 +9,7 @@ const renderIcon = (icon: React.ReactNode | string) => {
     return (
       <Image
         src={icon}
-        alt=""
+        alt="icon"
         width={40}
         height={40}
         className="object-contain w-10 h-10"
@@ -26,31 +19,6 @@ const renderIcon = (icon: React.ReactNode | string) => {
   return icon;
 };
 
-// Easy to modify card data - change any field here
-const cardsData: CardData[] = [
-  {
-    step: 1,
-    icon: "/icons/base-camp.svg",
-    heading: "Secure Your Basecamp",
-    instruction:
-      "Click 'Book Now' and claim your dates before they're gone. Choose from five distinct cabin styles built for the way you adventure — from the adrenaline-ready Trackside Units steps from the course to the secluded Pond Cabin for those who want to unwind as hard as they compete. Spots move fast — this is the kind of trip people plan their year around.",
-  },
-  {
-    step: 2,
-    icon: "/icons/thrills.svg", // Change this to a different icon component or image path
-    heading: "Curate Your Thrills", // Change this heading
-    instruction:
-      "Once you're booked, your dedicated concierge reaches out to build your custom itinerary from the ground up. Lock in your Racing Clinic sessions, guided expeditions, and every experience in between — all dialed in before you ever hit the road. And if you haven't heard about our Night Rides yet, ask. They're the highest-rated experience on the property for a reason.",
-  },
-  {
-    step: 3,
-    icon: "/icons/unleash.svg", // Change this to a different icon component or image path
-    heading: "Arrive & Unleash", // Change this heading
-    instruction:
-      "Check-in starts at 3 PM — and we don't waste a minute. You'll barely have your bags down before you're seated for your first 3-course dinner, fueling up for everything ahead. From that moment on, your gear is staged, your meals are handled, and the track is waiting. No wallets, no logistics, no stress — just wide-open Oklahoma terrain and pure, unfiltered adventure.",
-  },
-];
-
 const HowItWork = () => {
   return (
     <section className="relative w-full">
@@ -58,7 +26,7 @@ const HowItWork = () => {
       <div className="hidden md:block">
         <Image
           src="/images/how-it-work-bg.png"
-          alt=""
+          alt="how it work bg"
           width={1920}
           height={800}
           className="w-full md:mt-110 lg:mt-70 object-contain"
@@ -72,7 +40,7 @@ const HowItWork = () => {
           {/* Heading */}
           <div className="md:absolute md:top-8 md:left-1/2 md:-translate-x-1/2 w-full px-4 md:px-6 pt-8 md:pt-20">
             <h2 className="text-3xl text-[var(--brand-black)] font-bold text-center">
-              How it Works
+              How It Works
             </h2>
           </div>
 
@@ -80,7 +48,7 @@ const HowItWork = () => {
           <div className="md:absolute md:top-60 md:left-1/2 md:-translate-x-1/2 w-full px-4 mt-8 md:mt-0 z-10 relative pb-40 md:pb-0">
             <div className="container mx-auto xl:max-w-[1200px] 2xl:max-w-[1200px]">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-y-20 gap-6 md:gap-4">
-                {cardsData.map((card, index) => (
+                {howItWorkCardsData.map((card, index) => (
                   <div
                     key={index}
                     className="flex flex-col relative md:sticky md:top-60"
@@ -95,7 +63,7 @@ const HowItWork = () => {
                         className="object-contain"
                       />
                     </div>
-
+                    xc
                     {/* Step Text - Centered at top of card, fixed position */}
                     <div
                       className="absolute z-20 whitespace-nowrap"
@@ -114,16 +82,14 @@ const HowItWork = () => {
                         Step {card.step}
                       </span>
                     </div>
-
                     {/* Top Border - Fixed at top of card */}
                     <Image
                       src="/images/invest-with-us-images/top-grunge-border.png"
-                      alt=""
+                      alt="top grunge border"
                       width={420}
                       height={56}
                       className="w-full h-auto absolute top-0 left-0 object-cover pointer-events-none select-none z-10"
                     />
-
                     {/* Card Content */}
                     <div
                       className="flex-1 px-4 py-8"
@@ -163,7 +129,7 @@ const HowItWork = () => {
                           <div className="w-6 h-6 flex items-center justify-center">
                             <Image
                               src="/icons/orange-tick.svg"
-                              alt=""
+                              alt="orange tick"
                               width={40}
                               height={40}
                               className="object-contain w-6 h-6"
@@ -173,11 +139,10 @@ const HowItWork = () => {
                         <p className="text-xs flex-1">{card.instruction}</p>
                       </div>
                     </div>
-
                     {/* Bottom Border */}
                     <Image
                       src="/images/invest-with-us-images/bottom-grunge-border.png"
-                      alt=""
+                      alt="bottom grunge border"
                       width={420}
                       height={56}
                       className="w-full h-auto absolute bottom-0 left-0 object-cover pointer-events-none select-none z-10"

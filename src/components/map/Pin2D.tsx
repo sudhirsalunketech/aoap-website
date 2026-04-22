@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, memo } from "react";
 import { useMobile } from "@/hooks/useMobile";
+import styles from "./Pin2D.module.scss";
 
 let allSpotsOpen = false; // ✅ ONLY ADDITION
 
@@ -11,9 +12,17 @@ interface PinProps {
   label?: string;
   images: string[];
   allPins: { images: string[]; label?: string }[];
+  labelPosition?: "above" | "below" | "left" | "right";
 }
 
-function Pin2DComponent({ left, top, label, images, allPins }: PinProps) {
+function Pin2DComponent({
+  left,
+  top,
+  label,
+  images,
+  allPins,
+  labelPosition = "below",
+}: PinProps) {
   const [hover, setHover] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -119,13 +128,11 @@ function Pin2DComponent({ left, top, label, images, allPins }: PinProps) {
     <>
       {/* PIN */}
       <div
-        className="absolute"
+        className={styles.pinRoot}
         style={{
           left,
           top,
-          transform: "translate(-50%, -50%)",
           zIndex: hover ? 9999 : 1,
-          cursor: "pointer",
         }}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
@@ -136,62 +143,27 @@ function Pin2DComponent({ left, top, label, images, allPins }: PinProps) {
           setModalOpen(true);
         }}
       >
-        <div style={{ position: "relative", width: 0, height: 0 }}>
+        <div className={styles.pinInner}>
           {/* ZOOM CIRCLE */}
           <div
-            className={
-              isMobile
-                ? "w-16 h-16"
-                : "w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16"
-            }
-            style={{
-              position: "absolute",
-              top: "-60px",
-              left: "50%",
-              transform: `translateX(-50%) scale(${hover ? 1.9 : 1})`,
-              borderRadius: "50%",
-              overflow: "hidden",
-              background: "white",
-              boxShadow: "0 0 0 2px white",
-              transition: "transform 0.2s ease",
-              zIndex: 20,
-            }}
+            className={`${styles.zoomCircle} ${
+              hover ? styles.zoomCircleHover : ""
+            } ${isMobile ? "w-16 h-16" : "w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16"}`}
           >
-            <canvas ref={canvasRef} style={{ width: "100%", height: "100%" }} />
+            <canvas ref={canvasRef} className={styles.zoomCanvas} />
           </div>
 
           {/* LINE - always visible, extends to label */}
-          <div
-            style={{
-              position: "absolute",
-              top: "-23px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: 2,
-              height: "40px",
-              background: "white",
-              zIndex: 5,
-            }}
-          />
+          <div className={styles.pinLine} />
 
-          {/* LABEL - always visible */}
-          {label && (
+          {/* LABEL - show only on pin hover */}
+          {label && hover && (
             <div
-              style={{
-                position: "absolute",
-                top: "10px",
-                left: "50%",
-                transform: "translateX(-50%)",
-                background: "black",
-                color: "white",
-                padding: "0px 4px",
-                fontSize: "9px",
-                borderRadius: "8px",
-                whiteSpace: "nowrap",
-                textTransform: "uppercase",
-                zIndex: 999,
-                boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-              }}
+              className={`${styles.pinLabel} ${
+                labelPosition === "above"
+                  ? styles.pinLabelAbove
+                  : styles.pinLabelBelow
+              }`}
             >
               {label}
             </div>
@@ -206,57 +178,18 @@ function Pin2DComponent({ left, top, label, images, allPins }: PinProps) {
             setShowAllSpots(false);
             setModalOpen(false);
           }}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.75)",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 99999,
-            padding: "20px",
-          }}
+          className={styles.modalOverlay}
         >
-          <div style={{ position: "relative", display: "inline-block" }}>
+          <div className={styles.modalFrame}>
             {currentSlides.length > 1 && (
               <button
                 onClick={prev}
-                style={{
-                  position: "absolute",
-                  left: isMobile ? "-32px" : "-10px",
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  width: isMobile ? "28px" : "44px",
-                  height: isMobile ? "28px" : "44px",
-                  borderRadius: "50%",
-                  background: "rgba(255, 255, 255, 0.9)",
-                  border: isMobile ? "1px solid white" : "2px solid white",
-                  color: "black",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  zIndex: 5,
-                  transition: "all 0.3s ease",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(255, 255, 255, 1)";
-                  e.currentTarget.style.transform =
-                    "translateY(-50%) scale(1.1)";
-                  e.currentTarget.style.boxShadow =
-                    "0 4px 12px rgba(0,0,0,0.4)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(255, 255, 255, 0.9)";
-                  e.currentTarget.style.transform = "translateY(-50%) scale(1)";
-                  e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
-                }}
+                className={`${styles.navButton} ${
+                  isMobile ? styles.navButtonMobile : styles.navButtonDesktop
+                } ${isMobile ? styles.navButtonPrevMobile : styles.navButtonPrev}`}
               >
                 <svg
-                  width={isMobile ? "12" : "20"}
-                  height={isMobile ? "12" : "20"}
+                  className={isMobile ? "w-3 h-3" : "w-5 h-5"}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -269,7 +202,7 @@ function Pin2DComponent({ left, top, label, images, allPins }: PinProps) {
               </button>
             )}
 
-            <div style={{ position: "relative", display: "inline-block" }}>
+            <div className={styles.imageFrame}>
               {/* ❌ CLOSE - positioned at top right corner of image */}
               <button
                 onClick={(e) => {
@@ -278,90 +211,28 @@ function Pin2DComponent({ left, top, label, images, allPins }: PinProps) {
                   setShowAllSpots(false);
                   setModalOpen(false);
                 }}
-                style={{
-                  position: "absolute",
-                  top: "4px",
-                  right: "4px",
-                  background: "rgba(0,0,0,0.7)",
-                  color: "white",
-                  borderRadius: "50%",
-                  width: "28px",
-                  height: "28px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: "bold",
-                  fontSize: "16px",
-                  border: "2px solid white",
-                  cursor: "pointer",
-                  zIndex: 20,
-                  transition: "background 0.2s ease, transform 0.2s ease",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(0,0,0,0.9)";
-                  e.currentTarget.style.transform = "scale(1.1)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(0,0,0,0.7)";
-                  e.currentTarget.style.transform = "scale(1)";
-                }}
+                className={styles.closeButton}
               >
                 ✕
               </button>
 
               <img
                 src={currentSlides[index]?.src || images[0]}
-                className="!max-h-[200px] sm:!max-h-[50vh]"
-                style={{
-                  width: isMobile ? "250px" : "56vw",
-                  height: isMobile ? "200px" : "auto",
-                  maxHeight: "50vh",
-                  objectFit: isMobile ? "cover" : "contain",
-                  borderRadius: "8px",
-                  display: "block",
-                }}
+                className={`${styles.modalImage} ${
+                  isMobile ? styles.modalImageMobile : styles.modalImageDesktop
+                }`}
               />
             </div>
 
             {currentSlides.length > 1 && (
               <button
                 onClick={next}
-                style={{
-                  position: "absolute",
-                  right: isMobile ? "-32px" : "-10px",
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  width: isMobile ? "28px" : "44px",
-                  height: isMobile ? "28px" : "44px",
-                  borderRadius: "50%",
-                  background: "rgba(255, 255, 255, 0.9)",
-                  border: isMobile ? "1px solid white" : "2px solid white",
-                  color: "black",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  zIndex: 5,
-                  transition: "all 0.3s ease",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(255, 255, 255, 1)";
-                  e.currentTarget.style.transform =
-                    "translateY(-50%) scale(1.1)";
-                  e.currentTarget.style.boxShadow =
-                    "0 4px 12px rgba(0,0,0,0.4)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(255, 255, 255, 0.9)";
-                  e.currentTarget.style.transform = "translateY(-50%) scale(1)";
-                  e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
-                }}
+                className={`${styles.navButton} ${
+                  isMobile ? styles.navButtonMobile : styles.navButtonDesktop
+                } ${isMobile ? styles.navButtonNextMobile : styles.navButtonNext}`}
               >
                 <svg
-                  width={isMobile ? "12" : "20"}
-                  height={isMobile ? "12" : "20"}
+                  className={isMobile ? "w-3 h-3" : "w-5 h-5"}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -375,16 +246,7 @@ function Pin2DComponent({ left, top, label, images, allPins }: PinProps) {
             )}
           </div>
 
-          <div
-            className="text-xs sm:text-sm"
-            style={{
-              marginTop: "15px",
-              background: "white",
-              padding: "6px 14px",
-              fontWeight: "bold",
-              borderRadius: "6px",
-            }}
-          >
+          <div className={`text-xs sm:text-sm ${styles.slideLabel}`}>
             {currentSlides[index]?.label || label}
           </div>
         </div>
