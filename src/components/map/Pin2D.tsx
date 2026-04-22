@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, memo } from "react";
 import { useMobile } from "@/hooks/useMobile";
+import { X } from "lucide-react";
 import styles from "./Pin2D.module.scss";
 
 let allSpotsOpen = false; // ✅ ONLY ADDITION
@@ -213,7 +214,7 @@ function Pin2DComponent({
                 }}
                 className={styles.closeButton}
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
 
               <img

@@ -63,7 +63,6 @@ const HowItWork = () => {
                         className="object-contain"
                       />
                     </div>
-                    xc
                     {/* Step Text - Centered at top of card, fixed position */}
                     <div
                       className="absolute z-20 whitespace-nowrap"
