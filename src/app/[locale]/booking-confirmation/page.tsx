@@ -9,8 +9,8 @@ import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
+  BookingConfirmationDetails,
   BookingRequestPayload,
-  bookingRequestType,
   downloadInvoice,
   getBookingConfirmationDetails,
   submitBookingRequest,
@@ -18,6 +18,7 @@ import {
 } from "@/lib/api/bookings";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 import {
   BOOKING_DETAILS_OPEN_GUEST_MODAL_KEY,
   GUEST_ID_KEY,
@@ -36,8 +37,16 @@ import { clearCart } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { differenceInCalendarDays, format, parseISO } from "date-fns";
 import Lottie from "lottie-react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import styles from "./page.module.scss";
 
 // Helper function to format date for display (e.g., "Sat, Jan 4")
@@ -139,6 +148,15 @@ const mapConfirmationUnitsToSummary = (
     };
   });
 
+interface ParsedSpecialRequests {
+  earlyArrival?: boolean;
+  specialOccasion?: boolean;
+  dietarySpecifications?: boolean;
+  memorableStayRequest?: string;
+  iataNumber?: string;
+  estimatedArrivalTime?: string;
+}
+
 const BookingConfirmationContent = () => {
   const [confirmationDetails, setConfirmationDetails] =
     useState<BookingDetailsResponse | null>(null);
@@ -149,7 +167,12 @@ const BookingConfirmationContent = () => {
   const [bookingRequestMessage, setBookingRequestMessage] = useState("");
   const [iataNumber, setIataNumber] = useState("");
   const [estimatedTimeOfArrival, setEstimatedTimeOfArrival] = useState("");
-  const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
+  const [isSubmittingRequest, setIsSubmittingRequest] =
+    useState<boolean>(false);
+  const [isSpecialRequestSubmitted, setIsRequestSubmitted] =
+    useState<boolean>(false);
+  const [submittedRequests, setSubmittedRequests] =
+    useState<ParsedSpecialRequests | null>(null);
   const dispatch = useAppDispatch();
   const router = useRouter();
   const isLoggedIn = useAppSelector(selectIsAuthed);
@@ -256,17 +279,28 @@ const BookingConfirmationContent = () => {
   }, [storageReady, showBookingUnavailableUi, missingBookingReference]);
 
   // GET /booking/confirmation-details/:bookingIdOrCode
-  useEffect(() => {
-    if (!confirmationFetchId) return;
-
-    let cancelled = false;
-    const run = async () => {
+  const run = useCallback(
+    async (cancelled: boolean) => {
       setConfirmationLoading(true);
       setConfirmationRequestFailed(false);
       try {
-        const raw = await getBookingConfirmationDetails(confirmationFetchId);
+        const raw = (await getBookingConfirmationDetails(
+          confirmationFetchId
+        )) as { data?: BookingConfirmationDetails };
         if (cancelled) return;
-        setConfirmationDetails(parseConfirmationPayload(raw));
+        setConfirmationDetails(parseConfirmationPayload(raw as string));
+        const data = raw?.data;
+
+        if (data) {
+          const { specialRequests: specialRequestsString } = data;
+
+          if (specialRequestsString) {
+            const parsed = JSON.parse(specialRequestsString);
+
+            setSubmittedRequests(parsed);
+            setIsRequestSubmitted(true);
+          }
+        }
       } catch (error) {
         console.error("Error fetching booking confirmation details:", error);
         if (!cancelled) {
@@ -276,9 +310,16 @@ const BookingConfirmationContent = () => {
       } finally {
         if (!cancelled) setConfirmationLoading(false);
       }
-    };
+    },
+    [confirmationFetchId]
+  );
 
-    void run();
+  useEffect(() => {
+    if (!confirmationFetchId) return;
+
+    let cancelled = false;
+
+    void run(cancelled);
     return () => {
       cancelled = true;
     };
@@ -391,7 +432,7 @@ const BookingConfirmationContent = () => {
       };
 
       await submitBookingRequest(payload);
-
+      await run(false);
       showToast.success(
         "Request Submitted",
         "Your special request has been submitted successfully."
@@ -404,6 +445,8 @@ const BookingConfirmationContent = () => {
       setEarlyArrivalRequest(false);
       setSpecialOccassionRequest(false);
       setDietaryRequest(false);
+
+      setIsRequestSubmitted(true);
     } catch (error) {
       console.error("Error submitting special request:", error);
       showToast.error(
@@ -432,6 +475,11 @@ const BookingConfirmationContent = () => {
     router.push("/account/booking-details");
   };
 
+  const REQUEST_TAGS_CONFIG = [
+    { key: "earlyArrival", label: "Early Arrival" },
+    { key: "specialOccasion", label: "Special Occasion" },
+    { key: "dietarySpecifications", label: "Dietary Specifications" },
+  ];
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
       <MainNavbarV2
@@ -449,16 +497,7 @@ const BookingConfirmationContent = () => {
                 aria-live="polite"
                 aria-busy="true"
               >
-                <div
-                  className="mb-6 h-12 w-12 animate-spin rounded-full border-[3px] border-brand-orange/25 border-t-brand-orange"
-                  aria-hidden
-                />
-                <p className="text-xl font-bold text-brand-black sm:text-2xl">
-                  Fetching your booking
-                </p>
-                <p className="mt-2 text-sm text-neutral-333 sm:text-base">
-                  One moment…
-                </p>
+                <LoadingSpinner message="featching Booking Details" />
               </div>
             </div>
           ) : showBookingUnavailableUi ? (
@@ -561,95 +600,97 @@ const BookingConfirmationContent = () => {
                   </p>
                 ) : null}
               </div>
+
               <div className={styles.bookingMainContent}>
                 <div className={styles.bookingDetails}>
-                  <div className={styles.deafultCard}>
-                    <h3 className={styles.cardHeader}>Special Requests</h3>
-                    <div className={styles.requestWrapper}>
-                      <Checkbox
-                        checked={earlyArrivalReq}
-                        onChange={setEarlyArrivalRequest}
-                        label="Early Arrival"
-                        labelClassName={styles.loyaltyPointsLabel}
-                      />
-                      <Checkbox
-                        checked={specialOccassionReq}
-                        onChange={setSpecialOccassionRequest}
-                        label="Special Occasion"
-                        labelClassName={styles.loyaltyPointsLabel}
-                      />
-                      <Checkbox
-                        checked={dietaryReq}
-                        onChange={setDietaryRequest}
-                        label="Dietary Specifications"
-                        labelClassName={styles.loyaltyPointsLabel}
-                      />
-                    </div>
+                  {!isSpecialRequestSubmitted && (
+                    <div className={styles.deafultCard}>
+                      <h3 className={styles.cardHeader}>Special Requests</h3>
+                      <div className={styles.requestWrapper}>
+                        <Checkbox
+                          checked={earlyArrivalReq}
+                          onChange={setEarlyArrivalRequest}
+                          label="Early Arrival"
+                          labelClassName={styles.loyaltyPointsLabel}
+                        />
+                        <Checkbox
+                          checked={specialOccassionReq}
+                          onChange={setSpecialOccassionRequest}
+                          label="Special Occasion"
+                          labelClassName={styles.loyaltyPointsLabel}
+                        />
+                        <Checkbox
+                          checked={dietaryReq}
+                          onChange={setDietaryRequest}
+                          label="Dietary Specifications"
+                          labelClassName={styles.loyaltyPointsLabel}
+                        />
+                      </div>
 
-                    <div className={styles.additionalInfo}>
-                      <span className={styles.subLabelTxt}>
-                        Anything else we should know?
-                      </span>
+                      <div className={styles.additionalInfo}>
+                        <span className={styles.subLabelTxt}>
+                          Anything else we should know?
+                        </span>
 
-                      <div className={styles.memorableWrapper}>
-                        <div className={styles.customMsgWrapper}>
-                          <span className={styles.memorableSubLabel}>
-                            What would make your stay memorable?
-                          </span>
-                          <div className={styles.customMsgTextArea}>
-                            <textarea
-                              id="bookingRequestMessage"
-                              name="bookingRequestMessage"
-                              value={bookingRequestMessage}
-                              onChange={(e) =>
-                                setBookingRequestMessage(e.target.value)
-                              }
-                              placeholder="Tell us how we can make your stay special..."
-                            />
-                          </div>
-                        </div>
-                        <div className={styles.inputWrappers}>
-                          <div className={styles.innerWrapper}>
+                        <div className={styles.memorableWrapper}>
+                          <div className={styles.customMsgWrapper}>
                             <span className={styles.memorableSubLabel}>
-                              IATA #
+                              What would make your stay memorable?
                             </span>
-                            <input
-                              type="text"
-                              className={styles.input}
-                              value={iataNumber}
-                              onChange={(e) => setIataNumber(e.target.value)}
-                              placeholder="Enter IATA number"
-                            />
+                            <div className={styles.customMsgTextArea}>
+                              <textarea
+                                id="bookingRequestMessage"
+                                name="bookingRequestMessage"
+                                value={bookingRequestMessage}
+                                onChange={(e) =>
+                                  setBookingRequestMessage(e.target.value)
+                                }
+                                placeholder="Tell us how we can make your stay special..."
+                              />
+                            </div>
                           </div>
-                          <div className={styles.innerWrapper}>
-                            <span className={styles.memorableSubLabel}>
-                              Estimated Time of Arrival
-                            </span>
-                            <input
-                              type="text"
-                              className={styles.input}
-                              value={estimatedTimeOfArrival}
-                              onChange={(e) =>
-                                setEstimatedTimeOfArrival(e.target.value)
-                              }
-                              placeholder="e.g., 3:00 PM"
-                            />
+                          <div className={styles.inputWrappers}>
+                            <div className={styles.innerWrapper}>
+                              <span className={styles.memorableSubLabel}>
+                                IATA #
+                              </span>
+                              <input
+                                type="text"
+                                className={styles.input}
+                                value={iataNumber}
+                                onChange={(e) => setIataNumber(e.target.value)}
+                                placeholder="Enter IATA number"
+                              />
+                            </div>
+                            <div className={styles.innerWrapper}>
+                              <span className={styles.memorableSubLabel}>
+                                Estimated Time of Arrival
+                              </span>
+                              <input
+                                type="text"
+                                className={styles.input}
+                                value={estimatedTimeOfArrival}
+                                onChange={(e) =>
+                                  setEstimatedTimeOfArrival(e.target.value)
+                                }
+                                placeholder="e.g., 3:00 PM"
+                              />
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className={styles.btnWrapper}>
-                      <CTAButtonV2
-                        text={`${isSubmittingRequest ? "Submitting..." : "Submit"}`}
-                        onClick={() => handleSubmitSpecialRequest()}
-                        iconSrc="/icons/arrow_forward.svg"
-                        iconClassName="!size-4"
-                        showAnimation
-                      />
+                      <div className={styles.btnWrapper}>
+                        <CTAButtonV2
+                          text={`${isSubmittingRequest ? "Submitting..." : "Submit"}`}
+                          onClick={() => handleSubmitSpecialRequest()}
+                          iconSrc="/icons/arrow_forward.svg"
+                          iconClassName="!size-4"
+                          showAnimation
+                        />
+                      </div>
                     </div>
-                  </div>
-
+                  )}
                   <div className={styles.deafultCard}>
                     <h3 className={styles.cardHeader}>Take Actions</h3>
 
@@ -831,6 +872,84 @@ const BookingConfirmationContent = () => {
                         </div>
                       </div>
                     ))}
+                    {isSpecialRequestSubmitted && (
+                      <div className="bg-[var(--light-orange-100)] border border-[var(--brand-orange-200)] rounded-xl min-h-50">
+                        <div className="flex items-center justify-center gap-2 text-sm p-2 pt-4 ">
+                          <Image
+                            src="/images/cabin-images/inclusive-star.svg"
+                            alt="star"
+                            width={100}
+                            height={100}
+                            className="size-4"
+                          />
+                          <span className="whitespace-nowrap text-sm md:text-lg">
+                            Special Requests
+                          </span>
+                          <Image
+                            src="/images/cabin-images/inclusive-star.svg"
+                            alt="star"
+                            width={14}
+                            height={14}
+                            className="size-4"
+                          />
+                        </div>
+                        <div className="flex flex-col gap-4 p-6">
+                          <div className="flex gap-2 w-full">
+                            {REQUEST_TAGS_CONFIG.map((tag) => {
+                              // Only render if the specific boolean in the JSON is true
+                              if (
+                                !submittedRequests?.[
+                                  tag.key as keyof ParsedSpecialRequests
+                                ]
+                              )
+                                return null;
+                              return (
+                                <span
+                                  key={tag.key}
+                                  className="bg-[var(--brand-orange-200)] min-h-0 justify-center items-center rounded-full py-1 px-2 md:px-3 md:py-2 text-[9px] md:text-sm text-white "
+                                >
+                                  {tag.label}
+                                </span>
+                              );
+                            })}
+                          </div>
+                          <div>
+                            <p className="text-md md:text-lg text-gray-500">
+                              What would make your stay memorable?
+                            </p>
+                            <p className="text-md md:text-lg text-black">
+                              {submittedRequests?.memorableStayRequest || "—"}
+                            </p>
+                          </div>
+
+                          {/* flex continer for IATA number and Estimated time Arrival */}
+                          <div className="grid grid-cols-2 ">
+                            {/* IATA Number Section */}
+                            <div>
+                              <p className="text-md md:text-lg text-gray-500">
+                                {" "}
+                                IATA #
+                              </p>{" "}
+                              <p className="text-md md:text-lg text-black">
+                                {submittedRequests?.iataNumber || "—"}
+                              </p>{" "}
+                            </div>
+
+                            {/* Estimated Time of Arrival */}
+
+                            <div>
+                              <p className="text-md md:text-lg text-gray-500">
+                                {" "}
+                                Estimated Time of Arrival
+                              </p>{" "}
+                              <p className="text-md md:text-lg text-black">
+                                {submittedRequests?.estimatedArrivalTime || "—"}
+                              </p>{" "}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* <div className={styles.noteWrapper}>
@@ -942,6 +1061,7 @@ const BookingConfirmationContent = () => {
                 </div> */}
                 {/* </div> */}
               </div>
+
               {isLoggedIn && (
                 <div className={styles.btnWrapper}>
                   <CTAButtonV2
@@ -968,7 +1088,7 @@ export default function BookingConfirmation() {
       fallback={
         <div className="min-h-screen bg-white defaultFontWrapper">
           <div className="flex items-center justify-center h-screen">
-            Loading...
+            <LoadingSpinner message="Loading...." />
           </div>
         </div>
       }
