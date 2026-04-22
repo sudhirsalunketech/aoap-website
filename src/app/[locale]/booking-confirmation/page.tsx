@@ -906,7 +906,7 @@ const BookingConfirmationContent = () => {
                               return (
                                 <span
                                   key={tag.key}
-                                  className="bg-[var(--brand-orange-200)] min-h-0 justify-center items-center rounded-full py-1 px-2 md:px-3 md:py-2 text-[9px] md:text-sm text-white "
+                                  className="bg-[var(--brand-orange)] min-h-0 justify-center items-center rounded-full py-1 px-2 md:px-3 md:py-2 text-[9px] md:text-sm text-white "
                                 >
                                   {tag.label}
                                 </span>
