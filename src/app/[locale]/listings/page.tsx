@@ -11,8 +11,10 @@ import { useRouter } from "@/i18n/navigation";
 import BookingSummary from "@/components/common/BookingSummary";
 import { BookingData } from "@/components/common/BookNowPopup";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { whatsIncludedData } from "@/data/whatsIncludedData";
 import { useMobile } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
+
 import {
   fetchBulkProductPricing,
   mapApiResponseToProductPricing,
@@ -397,14 +399,13 @@ function ListingsPageContent() {
                     {nights === 1 ? "Night" : "Nights"}
                   </span>
                 </p>
-                {isMobile && (
-                  <Checkbox
-                    checked={showAllInclusive}
-                    onChange={setShowAllInclusive}
-                    normalText="Showing with "
-                    boldText="All Inclusive Package"
-                  />
-                )}
+
+                <Checkbox
+                  checked={showAllInclusive}
+                  onChange={setShowAllInclusive}
+                  normalText="Showing with "
+                  boldText="All Inclusive Package"
+                />
               </div>
 
               {/* Listings Container */}
@@ -535,7 +536,7 @@ function ListingsPageContent() {
                 />
 
                 {showAllInclusive && (
-                  <WhatsIncludedSection items={whatsIncluded} />
+                  <WhatsIncludedSection items={whatsIncludedData} />
                 )}
               </div>
             </div>
@@ -572,7 +573,7 @@ function ListingsPageContent() {
       ) : (
         isMobile &&
         showAllInclusive && (
-          <WhatsIncludedSection items={whatsIncluded} isMobile />
+          <WhatsIncludedSection items={whatsIncludedData} isMobile />
         )
       )}
     </div>

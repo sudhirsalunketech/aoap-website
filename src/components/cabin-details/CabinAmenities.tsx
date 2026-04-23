@@ -63,7 +63,10 @@ const CabinAmenities = ({
         <div className="space-y-5 md:space-y-4">
           {right.map((a, idx) => (
             <div key={`${a.code}-${idx}`} className="flex items-center gap-3">
-              <AmenityIcon code={a.code} className="h-6 w-6 md:h-5 md:w-5" />
+              <AmenityIcon
+                code={a.code}
+                className="h-6 w-6 md:h-5 md:w-5 flex-shrink-0"
+              />
               <span className="text-sm md:text-sm font-medium">{a.name}</span>
             </div>
           ))}
