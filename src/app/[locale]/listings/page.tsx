@@ -24,6 +24,11 @@ import {
   selectCartId,
   selectCartItems,
 } from "@/store/features/cartSlice";
+import {
+  listingsFetchFailed,
+  listingsFetchSucceeded,
+  selectListingsRefetchNonce,
+} from "@/store/features/listingsSearchSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
 import { useTranslations } from "next-intl";
@@ -58,6 +63,7 @@ function ListingsPageContent() {
   const [listings, setListings] = useState<ProductPricing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const listingsRefetchNonce = useAppSelector(selectListingsRefetchNonce);
 
   // Hydrate cart from localStorage on mount
   useEffect(() => {
@@ -196,14 +202,29 @@ function ListingsPageContent() {
         .map(mapApiResponseToProductPricing)
         .filter((listing): listing is ProductPricing => listing !== null);
       setListings(mappedListings);
+      dispatch(listingsFetchSucceeded());
     } catch (err) {
       console.error("Error fetching listings:", err);
       setError("Failed to load listings. Please try again.");
       setListings([]);
+      dispatch(listingsFetchFailed());
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (listingsRefetchNonce === 0) return;
+    if (!checkIn || !checkOut) return;
+    void fetchListings({
+      checkIn,
+      checkOut,
+      adults,
+      children,
+      pets,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refetch trigger + stable URL params only
+  }, [listingsRefetchNonce, checkIn, checkOut, adults, children, pets]);
 
   // Fetch listings on mount and when params change
   useEffect(() => {
