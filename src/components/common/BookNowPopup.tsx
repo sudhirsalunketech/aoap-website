@@ -1,5 +1,4 @@
 "use client";
-
 import {
   Dialog,
   DialogContent,
@@ -22,6 +21,7 @@ import {
 } from "@/store/features/bookingSlice";
 import { selectCartItems } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
+import type { CartGuestAttribute } from "@/types/cart";
 import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -31,22 +31,11 @@ import styles from "./styles/BookNowPopup.module.scss";
 type BookNowPopupProps = {
   children: React.ReactNode;
   title: string;
-  maxGuests?: number;
-  units?: Unit[];
-  locationName?: string;
-  initialUnitId?: string | null;
-  onBook?: (bookingData: BookingData) => void;
-  // Edit mode props
-  isEditMode?: boolean;
-  cartItemId?: string;
-  cartId?: string;
+  maxGuests: number;
+  units: Unit[];
+  locationName: string;
   productId?: string;
-  checkIn?: string;
-  checkOut?: string;
-  onUpdate?: (bookingData: BookingData) => void;
-  initialAdults?: number;
-  initialChildren?: number;
-  initialPets?: number;
+  onBook?: (bookingData: BookingData) => void | Promise<void>;
 };
 
 export type BookingData = {
@@ -54,38 +43,60 @@ export type BookingData = {
   children: number;
   pets: number;
   unitId: string | null;
+  cabinBookings?: Array<{
+    unitId: string;
+    adults: number;
+    children: number;
+    pets: number;
+  }>;
 };
 
-const DEFAULT_MAX_GUESTS = 4;
-const CABIN_AREA_PIN_LEFT = "19%";
+function displayCabinCode(unit: Unit): string {
+  const raw =
+    String(unit.name || "").trim() ||
+    String(unit.unitCode || "").trim() ||
+    String(unit.unitId || "").trim();
+  if (!raw) return "";
+  const normalized = raw.toUpperCase().replace(/^STAY_CABINS_/i, "");
+  return normalized.split("_").pop()?.trim() || normalized;
+}
+
+function resolveCartItemProductId(item: {
+  productId?: unknown;
+  catalogProduct?: { productId?: string | number };
+}): string {
+  const catalogProduct = item.catalogProduct;
+  const direct = item.productId;
+  if (direct != null && String(direct).trim() !== "") {
+    return String(direct).trim();
+  }
+  if (catalogProduct?.productId != null) {
+    return String(catalogProduct.productId).trim();
+  }
+  return "";
+}
 
 export default function BookNowPopup({
   children,
   title,
-  maxGuests = DEFAULT_MAX_GUESTS,
-  units = [],
-  locationName = "Trackside Bunk House",
-  initialUnitId = null,
-  onBook,
-  isEditMode = false,
-  cartItemId,
-  cartId,
+  maxGuests,
+  units,
+  locationName,
   productId,
-  checkIn,
-  checkOut,
-  onUpdate,
-  initialAdults,
-  initialChildren,
-  initialPets,
+  onBook,
 }: BookNowPopupProps) {
+  const mapLocationLabel = locationName.trim();
   const isMobile = useMobile();
   const [open, setOpen] = useState(false);
-  const [adults, setAdults] = useState(initialAdults ?? 0);
-  const [childrenCount, setChildrenCount] = useState(initialChildren ?? 0);
-  const [pets, setPets] = useState(initialPets ?? 0);
-  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(
-    initialUnitId
-  );
+  const [cabinBookings, setCabinBookings] = useState<
+    Array<{
+      unitId: string;
+      unitCode: string;
+      adults: number;
+      children: number;
+      pets: number;
+    }>
+  >([]);
 
   // Widget (search bar) guest counts
   const widgetAdults = useAppSelector(selectWidgetAdults);
@@ -94,36 +105,50 @@ export default function BookNowPopup({
 
   // Existing cart items
   const cartItems = useAppSelector(selectCartItems);
+  const normalizedProductId = productId?.toString().trim();
 
-  // Update selectedUnitId and guest counts when dialog opens
+  /** Catalog units only — no synthetic cabins when the API sends none. */
+  const catalogUnits = units;
+
+  // Update guest counts when dialog opens
   useEffect(() => {
     if (open) {
-      if (initialUnitId) {
-        setSelectedUnitId(initialUnitId);
-      }
-      if (isEditMode) {
-        // Initialize guest counts for edit mode
-        if (initialAdults !== undefined) setAdults(initialAdults);
-        if (initialChildren !== undefined) setChildrenCount(initialChildren);
-        if (initialPets !== undefined) setPets(initialPets);
-      }
+      const getCartGuestsForUnit = (unitId: string) => {
+        if (!normalizedProductId) {
+          return { adults: 0, children: 0, pets: 0 };
+        }
+        const existingItem = cartItems.find((item) => {
+          const itemUnitId = String(item.unitId ?? "").trim();
+          const itemProductId = resolveCartItemProductId(item);
+          return itemUnitId === unitId && itemProductId === normalizedProductId;
+        });
+        if (!existingItem) {
+          return { adults: 0, children: 0, pets: 0 };
+        }
+        const attr = existingItem.attribute as CartGuestAttribute | undefined;
+        return {
+          adults: attr?.adult ?? attr?.adults ?? 0,
+          children: attr?.child ?? attr?.children ?? 0,
+          pets: attr?.pet ?? attr?.pets ?? 0,
+        };
+      };
+
+      const initialized = catalogUnits.map((unit) => {
+        const fromCart = getCartGuestsForUnit(unit.unitId);
+        return {
+          unitId: unit.unitId,
+          unitCode: displayCabinCode(unit),
+          adults: fromCart.adults,
+          children: fromCart.children,
+          pets: fromCart.pets,
+        };
+      });
+      setCabinBookings(initialized);
     } else {
       // Reset when dialog closes
-      setSelectedUnitId(initialUnitId || null);
-      if (!isEditMode) {
-        setAdults(0);
-        setChildrenCount(0);
-        setPets(0);
-      }
+      setCabinBookings([]);
     }
-  }, [
-    open,
-    initialUnitId,
-    isEditMode,
-    initialAdults,
-    initialChildren,
-    initialPets,
-  ]);
+  }, [open, catalogUnits, cartItems, normalizedProductId]);
 
   // Lock body scroll when mobile bottom sheet is open
   useEffect(() => {
@@ -136,70 +161,103 @@ export default function BookNowPopup({
   }, [isMobile, open]);
 
   const handleCounterChange = (
-    value: number,
-    setter: (value: number) => void,
-    currentAdults: number,
-    currentChildren: number
+    unitId: string,
+    field: "adults" | "children" | "pets"
   ) => {
-    const guestTotal = currentAdults + currentChildren;
-    if (guestTotal < maxGuests) {
-      setter(value + 1);
-    }
+    setCabinBookings((prev) =>
+      prev.map((booking) => {
+        if (booking.unitId !== unitId) return booking;
+        if (field === "pets") {
+          if (booking.pets >= PETS_MAX_COUNT) return booking;
+          return { ...booking, pets: booking.pets + 1 };
+        }
+        const currentAdults = booking.adults;
+        const currentChildren = booking.children;
+        const guestTotal = currentAdults + currentChildren;
+        if (guestTotal >= maxGuests) return booking;
+        if (field === "adults" && booking.adults >= ADULTS_MAX_COUNT) {
+          return booking;
+        }
+        if (field === "children" && booking.children >= CHILDREN_MAX_COUNT) {
+          return booking;
+        }
+        return { ...booking, [field]: booking[field] + 1 };
+      })
+    );
   };
 
   const handleCounterDecrement = (
-    value: number,
-    setter: (value: number) => void
+    unitId: string,
+    field: "adults" | "children" | "pets"
   ) => {
-    if (value > 0) {
-      setter(value - 1);
-    }
+    setCabinBookings((prev) =>
+      prev.map((booking) => {
+        if (booking.unitId !== unitId) return booking;
+        if (booking[field] <= 0) return booking;
+        return { ...booking, [field]: booking[field] - 1 };
+      })
+    );
   };
 
-  const handleUnitSelect = (unitId: string) => {
-    setSelectedUnitId(selectedUnitId === unitId ? null : unitId);
-  };
-
-  const handleCabinAreaPinClick = () => {
-    if (!selectedUnitId && units.length > 0) {
-      setSelectedUnitId(units[0].unitId);
-    }
-  };
-
-  const totalGuests = adults + childrenCount + pets;
-  const canBook = Boolean(selectedUnitId) && totalGuests > 0 && adults > 0;
+  const activeCabins = cabinBookings.filter(
+    (booking) =>
+      booking.adults > 0 && booking.adults + booking.children + booking.pets > 0
+  );
+  const canBook = activeCabins.length > 0;
 
   const handleBook = () => {
-    if (!selectedUnitId || totalGuests < 1 || adults < 1) {
+    if (activeCabins.length === 0) {
       return;
     }
+    const firstCabin = activeCabins[0];
     const bookingData: BookingData = {
-      adults,
-      children: childrenCount,
-      pets,
-      unitId: selectedUnitId,
+      adults: firstCabin.adults,
+      children: firstCabin.children,
+      pets: firstCabin.pets,
+      unitId: firstCabin.unitId,
+      cabinBookings: activeCabins.map((booking) => ({
+        unitId: booking.unitId,
+        adults: booking.adults,
+        children: booking.children,
+        pets: booking.pets,
+      })),
     };
 
-    if (isEditMode && onUpdate) {
-      onUpdate(bookingData);
-    } else {
-      onBook?.(bookingData);
-    }
+    void Promise.resolve(onBook?.(bookingData));
 
     // Check if total cabin guests exceed the BookingWidget guest count
     if (widgetTotal > 0) {
+      const activeCabinUnitIds = new Set(
+        activeCabins.map((booking) => booking.unitId)
+      );
       const existingCartTotal = cartItems.reduce((sum, item) => {
-        const attr = item.attribute as
-          | { adult?: number; child?: number }
-          | undefined;
-        // In edit mode, exclude the current item being edited
-        if (isEditMode && (item.cartItemId as string) === cartItemId) {
+        const attr = item.attribute as CartGuestAttribute | undefined;
+        const itemUnitId = String(item.unitId ?? "").trim();
+        const itemProductId = resolveCartItemProductId(item);
+
+        // For the same product, if a unit is in current popup selection,
+        // the popup value replaces cart value (avoid double counting).
+        if (
+          normalizedProductId &&
+          itemProductId === normalizedProductId &&
+          activeCabinUnitIds.has(itemUnitId)
+        ) {
           return sum;
         }
-        return sum + (attr?.adult ?? 0) + (attr?.child ?? 0);
+
+        return (
+          sum +
+          (attr?.adult ?? attr?.adults ?? 0) +
+          (attr?.child ?? attr?.children ?? 0)
+        );
       }, 0);
 
-      const newCabinTotal = existingCartTotal + adults + childrenCount;
+      const newCabinTotal =
+        existingCartTotal +
+        activeCabins.reduce(
+          (sum, booking) => sum + booking.adults + booking.children,
+          0
+        );
 
       if (newCabinTotal > widgetTotal) {
         showToast.warning(
@@ -215,11 +273,7 @@ export default function BookNowPopup({
 
   const handleCancel = () => {
     setOpen(false);
-    // Reset form
-    setAdults(0);
-    setChildrenCount(0);
-    setPets(0);
-    setSelectedUnitId(null);
+    setCabinBookings([]);
   };
 
   // Shared popup body content — flex column so header/footer stay visible and body scrolls within viewport
@@ -260,102 +314,8 @@ export default function BookNowPopup({
             {/* Guest Selection */}
             <div>
               <div className={styles.guestHeader}>
-                <span className={styles.guestHeaderText}>
-                  No. of Guests in this stay
-                </span>
-                <span className={styles.maxPeopleText}>
-                  (Max {maxGuests} People)
-                </span>
-              </div>
-              <div className={styles.guestCounters}>
-                <div className="flex items-center justify-between">
-                  <span className={styles.guestLabel}>Adults</span>
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => handleCounterDecrement(adults, setAdults)}
-                      className={styles.counterButton}
-                    >
-                      <Minus className="h-8 w-7" strokeWidth={2} aria-hidden />
-                    </button>
-                    <span className={styles.guestValue}>{adults}</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (adults < ADULTS_MAX_COUNT)
-                          handleCounterChange(
-                            adults,
-                            setAdults,
-                            adults,
-                            childrenCount
-                          );
-                      }}
-                      className={styles.counterButton}
-                    >
-                      <Plus className="h-6 w-6" strokeWidth={2} aria-hidden />
-                    </button>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className={styles.guestLabel}>Children</span>
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleCounterDecrement(childrenCount, setChildrenCount)
-                      }
-                      className={styles.counterButton}
-                    >
-                      <Minus className="h-8 w-7" strokeWidth={2} aria-hidden />
-                    </button>
-                    <span className={styles.guestValue}>{childrenCount}</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (childrenCount < CHILDREN_MAX_COUNT)
-                          handleCounterChange(
-                            childrenCount,
-                            setChildrenCount,
-                            adults,
-                            childrenCount
-                          );
-                      }}
-                      className={styles.counterButton}
-                    >
-                      <Plus className="h-6 w-6" strokeWidth={2} aria-hidden />
-                    </button>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className={styles.guestLabel}>Pets</span>
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => handleCounterDecrement(pets, setPets)}
-                      className={styles.counterButton}
-                    >
-                      <Minus className="h-8 w-7" strokeWidth={2} aria-hidden />
-                    </button>
-                    <span className={styles.guestValue}>{pets}</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (pets < PETS_MAX_COUNT) setPets(pets + 1);
-                      }}
-                      className={styles.counterButton}
-                    >
-                      <Plus className="h-6 w-6" strokeWidth={2} aria-hidden />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Location Map */}
-            <div>
-              <div className={styles.guestHeader}>
                 <span className={styles.locationHeaderText}>
-                  Location of {locationName}
+                  Location of {mapLocationLabel}
                 </span>
               </div>
               <div className={styles.mapContainer}>
@@ -366,11 +326,12 @@ export default function BookNowPopup({
                   className="object-cover"
                 />
                 <div
-                  className={styles.cabinAreaPinWrap}
-                  style={{
-                    left: CABIN_AREA_PIN_LEFT,
-                    top: isMobile ? "85%" : "95%",
-                  }}
+                  className={cn(
+                    styles.cabinAreaPinWrap,
+                    isMobile
+                      ? styles.cabinAreaPinWrapMobile
+                      : styles.cabinAreaPinWrapDesktop
+                  )}
                 >
                   <button
                     type="button"
@@ -378,15 +339,14 @@ export default function BookNowPopup({
                     aria-label={`Select ${title}`}
                   >
                     <div className={styles.cabinAreaPinImage}>
-                      <Image
-                        src={
-                          MAP_PIN_IMAGES.CABINS[0] ||
-                          "/images/default-booking.webp"
-                        }
-                        alt={title}
-                        fill
-                        className="object-cover"
-                      />
+                      {MAP_PIN_IMAGES.CABINS[0] ? (
+                        <Image
+                          src={MAP_PIN_IMAGES.CABINS[0]}
+                          alt={title}
+                          fill
+                          className="object-cover"
+                        />
+                      ) : null}
                     </div>
                     <div className={styles.cabinAreaPinLine} />
                     <div className={styles.cabinAreaPinLabel}>{title}</div>
@@ -395,29 +355,148 @@ export default function BookNowPopup({
               </div>
             </div>
 
-            {/* Available Locations */}
+            {/* Location Map */}
             <div>
-              <h3 className={styles.availableLocationsTitle}>
-                {units.length} Available Locations
-              </h3>
-              <div className={styles.cabinGrid}>
-                {units.map((unit) => {
-                  const isSelected = selectedUnitId === unit.unitId;
-                  return (
-                    <button
-                      key={unit.unitId}
-                      type="button"
-                      onClick={() => handleUnitSelect(unit.unitId)}
-                      className={cn(
-                        styles.cabinPill,
-                        isSelected && styles.cabinPillSelected
-                      )}
-                    >
-                      Cabin <br /> {unit.name}
-                    </button>
-                  );
-                })}
+              <div className={styles.guestHeader}>
+                <span className={styles.guestHeaderText}>
+                  No. of Guests in this stay
+                </span>
+                <span className={styles.maxPeopleText}>
+                  (Max {maxGuests} People)
+                </span>
               </div>
+            </div>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+              {cabinBookings.length === 0 ? (
+                <div className={styles.noCabinsEmptyState}>
+                  <p className={styles.noCabinsTitle}>No cabins available</p>
+                  <p className={styles.noCabinsDescription}>
+                    We could not load any bookable units for this property. Try
+                    again later or pick another listing.
+                  </p>
+                </div>
+              ) : (
+                cabinBookings.map((booking) => (
+                  <div
+                    key={booking.unitId}
+                    className="rounded-lg border border-[var(--brand-orange)] bg-[var(--light-orange-100)] p-2"
+                  >
+                    <div className="px-2 pb-3 pt-2">
+                      <p className="text-center text-xl font-medium leading-none text-black">
+                        Cabin
+                      </p>
+                      <p className="mt-2 text-center text-lg font-medium leading-none text-black">
+                        {booking.unitCode}
+                      </p>
+                      <div className="mt-3 h-[2px] w-full bg-[var(--brand-orange)]" />
+                    </div>
+                    <div className={styles.guestCounters}>
+                      <div className="flex items-center justify-between">
+                        <span className={styles.guestLabel}>Adults</span>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCounterDecrement(booking.unitId, "adults")
+                            }
+                            className={styles.counterButton}
+                          >
+                            <Minus
+                              className="h-8 w-7"
+                              strokeWidth={2}
+                              aria-hidden
+                            />
+                          </button>
+                          <span className={styles.guestValue}>
+                            {booking.adults}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCounterChange(booking.unitId, "adults")
+                            }
+                            className={styles.counterButton}
+                          >
+                            <Plus
+                              className="h-6 w-6"
+                              strokeWidth={2}
+                              aria-hidden
+                            />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className={styles.guestLabel}>Children</span>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCounterDecrement(booking.unitId, "children")
+                            }
+                            className={styles.counterButton}
+                          >
+                            <Minus
+                              className="h-8 w-7"
+                              strokeWidth={2}
+                              aria-hidden
+                            />
+                          </button>
+                          <span className={styles.guestValue}>
+                            {booking.children}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCounterChange(booking.unitId, "children")
+                            }
+                            className={styles.counterButton}
+                          >
+                            <Plus
+                              className="h-6 w-6"
+                              strokeWidth={2}
+                              aria-hidden
+                            />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className={styles.guestLabel}>Pets</span>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCounterDecrement(booking.unitId, "pets")
+                            }
+                            className={styles.counterButton}
+                          >
+                            <Minus
+                              className="h-8 w-7"
+                              strokeWidth={2}
+                              aria-hidden
+                            />
+                          </button>
+                          <span className={styles.guestValue}>
+                            {booking.pets}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCounterChange(booking.unitId, "pets")
+                            }
+                            className={styles.counterButton}
+                          >
+                            <Plus
+                              className="h-6 w-6"
+                              strokeWidth={2}
+                              aria-hidden
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>
@@ -440,7 +519,7 @@ export default function BookNowPopup({
               !canBook && "opacity-50 cursor-not-allowed"
             )}
           >
-            <span>{isEditMode ? "Update this cabin" : "Book this cabin"}</span>
+            <span>Book this cabin</span>
             <div className="filter-apply-button-icon">
               <Image
                 src="/icons/orange-circle-arrow.svg"
@@ -487,7 +566,7 @@ export default function BookNowPopup({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="flex max-h-[85vh] min-h-0 w-full max-w-[500px] flex-col gap-0 overflow-hidden bg-white p-0 shadow-lg rounded-xl [&>button]:hidden">
+      <DialogContent className="flex max-h-[85vh] min-h-0 w-full max-w-[600px] flex-col gap-0 overflow-hidden bg-white p-0 shadow-lg rounded-xl [&>button]:hidden">
         <DialogTitle className="sr-only">Book Now</DialogTitle>
         {popupContent}
       </DialogContent>

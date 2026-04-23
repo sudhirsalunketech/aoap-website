@@ -49,13 +49,13 @@
 
 .cartItemHeader {
   display: flex;
-  align-items: center;
+  // align-items: center;
   justify-content: space-between;
   margin-bottom: 0.5rem;
 }
 
 .cartItemTitle {
-  color: #000;
+  color: var(--brand-black);
   font-family: $font-poppins;
   font-size: 0.875rem;
   font-style: normal;
@@ -64,7 +64,7 @@
 }
 
 .cartItemPrice {
-  color: #000;
+  color: var(--brand-black);
   text-align: right;
   font-family: $font-poppins;
   font-size: 0.875rem;
@@ -93,7 +93,7 @@
 }
 
 .cartItemCapacityText {
-  color: #000;
+  color: var(--brand-black);
   text-align: right;
   font-family: $font-poppins;
   font-size: 0.875rem;
@@ -103,14 +103,14 @@
 }
 
 .cartItemActions {
-  width: 19.4375rem;
-  height: 1.375rem;
-  background: $light-orange-100;
+  width: auto;
+  height: auto;
+  background: transparent;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.2rem;
-  justify-content: space-evenly;
+  gap: 0.35rem;
+  padding: 0;
+  justify-content: flex-end;
   margin-top: 0;
 }
 
@@ -118,22 +118,66 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: none;
+  background: $light-orange-100;
+  border-radius: 0.5rem;
+  width: 2rem;
+  height: 2rem;
   border: none;
   cursor: pointer;
   padding: 0;
+  color: var(--dark-gray-1);
 }
 
-.cartItemEditIcon,
-.cartItemDeleteIcon {
-  width: 1rem;
-  height: 1rem;
+.cartItemActionIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  stroke-width: 2;
+}
+
+.cartGuestTooltip {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: 50;
+  margin-top: 0.5rem;
+  display: none;
+  width: max-content;
+  min-width: 13.75rem;
+  transform: translateX(-50%);
+  border-radius: 1rem;
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.cartGuestTooltipText {
+  color: var(--brand-black);
+  font-size: 0.875rem;
+  font-weight: $font-weight-medium;
+}
+
+:global(.group:hover) .cartGuestTooltip {
+  display: block;
+}
+
+.emptyCartIcon {
+  width: 4.375rem;
+  height: 4.375rem;
+}
+
+.remainingGuestsIcon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--error-red);
+  stroke-width: 1.5;
 }
 
 .cartItemDivider {
-  width: 1px;
-  height: 100%;
-  background: #d0c6bb;
+  display: none;
 }
 
 // =========================================
@@ -274,7 +318,7 @@
 }
 
 .mobileBottomBarTitle {
-  color: black;
+  color: var(--brand-black);
   font-family: $font-syne;
   font-size: 12px;
   font-weight: $font-weight-semibold;
@@ -283,6 +327,9 @@
 
 .mobileBottomBarArrow {
   flex-shrink: 0;
+  width: 1.1875rem;
+  height: 1.1875rem;
+  color: var(--dark-gray-1);
 }
 
 // ── Collapsed: Part 2 – Total Amount + Proceed to Payment ──
@@ -305,7 +352,7 @@
 }
 
 .mobileBottomBarTotalLabel {
-  color: #000000;
+  color: var(--brand-black);
   font-family: $font-poppins;
   font-size: 14px;
   font-weight: $font-weight-semibold;
@@ -313,7 +360,7 @@
 }
 
 .mobileBottomBarTotalPrice {
-  color: #000000;
+  color: var(--brand-black);
   font-family: $font-poppins;
   font-size: 16px;
   font-weight: $font-weight-bold;
@@ -348,6 +395,12 @@
   flex-shrink: 0;
   width: 1.75rem;
   height: 1.75rem;
+}
+
+.paymentArrowIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke-width: 1;
 }
 
 // ── Mobile-only: cart item actions full width ──
@@ -444,7 +497,7 @@
 
 .rewardPointsValue {
   font-weight: $font-weight-bold;
-  color: #000;
+  color: var(--brand-black);
 }
 
 .editLink {
@@ -490,6 +543,38 @@
   height: 18px;
   border-radius: 999px;
   background: $brand-orange;
+}
+
+.desktopPayButton {
+  justify-content: center;
+  position: relative;
+}
+
+.desktopPayButtonLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.desktopPayButtonIcon {
+  position: absolute;
+  right: 0.75rem;
+}
+
+.mobileDrawerCloseIconWrap {
+  display: flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--off-white);
+}
+
+.mobileDrawerCloseIcon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--dark-gray-1);
+  stroke-width: 1.2;
 }
 
 .shareCartIcon {
