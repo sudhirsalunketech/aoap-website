@@ -4,6 +4,8 @@ import type {
   BookingConfirmationDetails,
   BookingDetailsResponse,
   BookingPublicDetailsResponse,
+  BookingRequestPayload,
+  BookingRequestResponse,
 } from "@/types/booking-details";
 import api from "./axios";
 
@@ -199,4 +201,17 @@ export const getBookingPublicDetailsById = (bookingCode: string) => {
   return api.get<
     BookingPublicDetailsResponse | { data?: BookingPublicDetailsResponse }
   >(`/booking/public-details/${bookingCode}`);
+};
+
+export const submitBookingRequest = async (payload: BookingRequestPayload) => {
+  const response = await api.post<BookingRequestResponse>(
+    "/booking-requests",
+    payload
+  );
+  return response.data;
+};
+
+export const downloadInvoice = async (bookingId: string | number) => {
+  const invoiceUrl = `${api.defaults.baseURL}/booking/invoice/${bookingId}`;
+  window.open(invoiceUrl, "_blank");
 };

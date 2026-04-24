@@ -1251,6 +1251,37 @@ a {
   }
 }
 
+// Listings/cabin `WhatsIncludedSection` only: topo lines in $listing-wave-accent (addons and other pages unchanged).
+.whats-included-section--listing-wave-accent
+  .whats-included-section__header-container {
+  background-image: none;
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: $accent-green-2;
+    mask-image: url("/images/svg/waves-black.svg");
+    -webkit-mask-image: url("/images/svg/waves-black.svg");
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: cover;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: cover;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 // The header bar in mobile — always keeps its original shape, but more compact
 .whats-included-section--mobile-header {
   border-radius: 1.25rem 1.25rem 0 0 !important;
@@ -2162,4 +2193,31 @@ a {
 
 .mb-0 {
   margin-bottom: 0 !important;
+}
+.whats-included-section__star {
+  // Set the color of the star here
+  background-color: var(--accent-green);
+
+  // Apply the mask
+  mask-image: url("/icons/four-edge-star.svg");
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+  -webkit-mask-image: url("/icons/four-edge-star.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+}
+
+.item-icon-green {
+  background-color: var(--accent-green);
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
 }

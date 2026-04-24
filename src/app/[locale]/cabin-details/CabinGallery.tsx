@@ -89,8 +89,8 @@ const CabinGallery = ({
         </div>
       </div>
 
-      {/* Mobile: Full-bleed carousel with overlay buttons */}
-      <div className="block md:hidden -mx-4">
+      {/* Mobile: full-width carousel + card (no -mx-4: body overflow-x clips negative margin and flattens the top-left radius) */}
+      <div className="block md:hidden w-full min-w-0">
         <HeroCarousel
           media={allImages}
           onImageClick={(index) => OpenModalfn(index)}

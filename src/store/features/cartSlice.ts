@@ -54,24 +54,34 @@ export const addToCartThunk = createAsyncThunk<
       getFromLocalStorage<string>(CART_ID) ||
       null;
 
-    const guestsCount =
-      payload.bookingData.adults +
-      payload.bookingData.children +
-      payload.bookingData.pets;
+    const bookingItems =
+      payload.bookingData.cabinBookings &&
+      payload.bookingData.cabinBookings.length > 0
+        ? payload.bookingData.cabinBookings
+        : [
+            {
+              unitId: payload.bookingData.unitId || "",
+              adults: payload.bookingData.adults,
+              children: payload.bookingData.children,
+              pets: payload.bookingData.pets,
+            },
+          ];
 
     const apiPayload = {
-      productId: payload.listing.id.toString(),
-      unitId: payload.bookingData.unitId || "",
-      quantity: 1,
-      durationUnit: "day",
-      startDate: payload.checkIn,
-      endDate: payload.checkOut,
-      guestsCount: guestsCount,
-      attribute: {
-        adult: payload.bookingData.adults,
-        child: payload.bookingData.children,
-        pet: payload.bookingData.pets,
-      },
+      items: bookingItems.map((item) => ({
+        productId: payload.listing.id.toString(),
+        unitId: item.unitId,
+        quantity: 1,
+        durationUnit: "day",
+        startDate: payload.checkIn,
+        endDate: payload.checkOut,
+        guestsCount: item.adults + item.children + item.pets,
+        attribute: {
+          adult: item.adults,
+          child: item.children,
+          pet: item.pets,
+        },
+      })),
       ...(existingCartId && { cartId: existingCartId }),
     };
 

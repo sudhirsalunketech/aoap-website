@@ -28,6 +28,12 @@ import {
   setDateRange,
   setPets,
 } from "@/store/features/bookingSlice";
+import {
+  beginAvailabilityCheck,
+  clearAvailabilityCheck,
+  requestListingsRefetch,
+  selectIsAvailabilityCheckPending,
+} from "@/store/features/listingsSearchSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import styles from "./MainNavbarV2.module.scss";
 
@@ -72,7 +78,6 @@ export default function BookingWidgetV2({
   // Sync URL params → Redux on mount, or reset Redux when no URL params (e.g. homepage)
   const hasSyncedRef = useRef(false);
   useEffect(() => {
-    if (hasSyncedRef.current) return;
     const hasUrlParams =
       urlCheckIn || urlCheckOut || urlAdults || urlChildren || urlPets;
 
@@ -106,7 +111,6 @@ export default function BookingWidgetV2({
     urlDateRange,
     dispatch,
   ]);
-
   // Get booking state from Redux and convert ISO strings back to Date objects
   const dateRangeFromStore = useAppSelector(selectDateRange);
   const dateRange = useMemo(() => {
@@ -142,26 +146,32 @@ export default function BookingWidgetV2({
   const handleCheckAvailability = () => {
     if (isCheckingAvailability) return;
     if (adults + children + pets === 0) return;
-    setIsCheckingAvailability(true);
     console.log("enableBookingEngine", enableBookingEngine);
     if (enableBookingEngine) {
       // Internal navigation to listings page
       if (prefetchUrl) {
+        const currentUrl = window.location.pathname + window.location.search;
+        if (prefetchUrl === currentUrl) {
+          dispatch(beginAvailabilityCheck());
+          dispatch(requestListingsRefetch());
+          return;
+        }
+        dispatch(beginAvailabilityCheck());
         startTransition(() => {
           router.push(prefetchUrl);
         });
       } else {
-        setIsCheckingAvailability(false);
+        dispatch(clearAvailabilityCheck());
       }
     } else {
-      // External redirect to Campspot
+      // External redirect to Campspot — no listings success to wait for
       const startDate = dateRange?.from
         ? format(dateRange.from, "yyyy-MM-dd")
         : "";
       const endDate = dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "";
       const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/search/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
       window.open(campspotUrl, "_blank", "noopener,noreferrer");
-      setIsCheckingAvailability(false);
+      dispatch(clearAvailabilityCheck());
     }
   };
 
@@ -217,7 +227,9 @@ export default function BookingWidgetV2({
   const [isGuestsOpen, setIsGuestsOpen] = useState(false);
   const [isCalendarHovered, setIsCalendarHovered] = useState(false);
   const [isGuestsHovered, setIsGuestsHovered] = useState(false);
-  const [isCheckingAvailability, setIsCheckingAvailability] = useState(false);
+  const isCheckingAvailability = useAppSelector(
+    selectIsAvailabilityCheckPending
+  );
   const hideDivider =
     isCalendarOpen || isGuestsOpen || isCalendarHovered || isGuestsHovered;
 

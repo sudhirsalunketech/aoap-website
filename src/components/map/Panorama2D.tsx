@@ -3,127 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Pin2D from "./Pin2D";
-
-interface Pin {
-  label: string;
-  left: string;
-  top: string;
-  images: string[];
-}
-
-/** Module-level so Pin2D receives a stable `allPins` reference across renders. */
-const PARK_MAP_PINS: Pin[] = [
-  {
-    label: "ENTRANCE",
-    left: "73%",
-    top: "87%",
-    images: ["/images/map/entrance.jpg"],
-  },
-  {
-    label: "LODGE",
-    left: "44%",
-    top: "64%",
-    images: [
-      "/images/map/common-area.jpg",
-      "/images/map/lodge-1.jpg",
-      "/images/map/lodge-2.webp",
-      "/images/map/lodge-3.jpg",
-      "/images/map/entrance.jpg",
-    ],
-  },
-  {
-    label: "Go-Karts",
-    left: "15%",
-    top: "25%",
-    images: ["/images/activities/go-karts.webp"],
-  },
-  {
-    label: "CABINS",
-    left: "27%",
-    top: "39%",
-    images: [
-      "/images/map/cabins.png",
-      "/images/stays/trackside-cabin-3.png",
-      "/images/map/cabin-1.JPG",
-      "/images/map/cabin-2.JPG",
-      "/images/map/cabin-3.jpg",
-      "/images/map/cabin-4.JPG",
-      "/images/stays/trackside-cabin-5.webp",
-    ],
-  },
-  {
-    label: "RC TRACK",
-    left: "35%",
-    top: "27%",
-    images: ["/images/map/rc-track.webp", "/images/map/rc-track-1.webp"],
-  },
-  {
-    label: "POOL",
-    left: "45%",
-    top: "35%",
-    images: [
-      "/images/map/pool.jpg",
-      "/images/map/pool-1.webp",
-      "/images/map/pool-2.webp",
-      "/images/map/pool-3.webp",
-      "/images/map/pool-4.webp",
-      "/images/map/pool-5.webp",
-      "/images/map/pool-6.webp",
-      "/images/map/pool-7.webp",
-      "/images/map/pool-8.webp",
-    ],
-  },
-  {
-    label: "SHORT COURSE",
-    left: "44%",
-    top: "22%",
-    images: [
-      "/images/map/track.jpg",
-      "/images/map/short-course-1.JPG",
-      "/images/map/short-course-2.JPG",
-    ],
-  },
-  {
-    label: "PAVILION",
-    left: "50%",
-    top: "42%",
-    images: [
-      "/images/map/pavillion.jpeg",
-      "/images/map/pavilion-1.JPG",
-      "/images/map/pavilion-3.jpg",
-      "/images/map/pavilion-4.JPG",
-      "/images/map/pavilion-5.jpg",
-    ],
-  },
-  {
-    label: "FIGURE 8 COURSE",
-    left: "55%",
-    top: "30%",
-    images: [
-      "/images/map/figure-8-course.png",
-      "/images/map/figure-8-course-1.jpg",
-      "/images/map/figure-8-course-2.png",
-    ],
-  },
-  {
-    label: "ORION'S BELT",
-    left: "64%",
-    top: "23%",
-    images: ["/images/map/orions-belt.webp", "/images/map/orions-belt-2.webp"],
-  },
-  {
-    label: "DRAG STRIP",
-    left: "80%",
-    top: "20%",
-    images: ["/images/map/drag-strip-1.webp", "/images/map/drag-strip-2.webp"],
-  },
-  // {
-  //   label: "TRAILS",
-  //   left: "80%",
-  //   top: "36%",
-  //   images: ["/images/map/trails.jpeg"],
-  // },
-];
+import styles from "./Pin2D.module.scss";
+import { PARK_MAP_PINS } from "@/lib/constants/parkMapPins";
 
 export default function Panorama2D() {
   const [zoom, setZoom] = useState<number>(1);
@@ -139,27 +20,8 @@ export default function Panorama2D() {
     checkMobile();
     window.addEventListener("resize", checkMobile);
 
-    // Add style to hide scrollbars and prevent extra scrollable space
-    const style = document.createElement("style");
-    style.textContent = `
-      .map-scroll-container::-webkit-scrollbar {
-        display: none;
-      }
-      .map-scroll-container {
-        max-width: 100vw !important;
-      }
-      .map-scroll-container [data-map-content] {
-        width: 1400px !important;
-        max-width: 1400px !important;
-        min-width: 1400px !important;
-        flex-shrink: 0 !important;
-      }
-    `;
-    document.head.appendChild(style);
-
     return () => {
       window.removeEventListener("resize", checkMobile);
-      document.head.removeChild(style);
     };
   }, []);
 
@@ -318,23 +180,7 @@ export default function Panorama2D() {
           isMobile
             ? "overflow-x-auto overflow-y-hidden map-scroll-container"
             : "flex justify-center overflow-visible"
-        }`}
-        style={{
-          scrollBehavior: "auto",
-          WebkitOverflowScrolling: isMobile ? "touch" : "auto",
-          ...(isMobile && {
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-            overscrollBehaviorX: "none",
-            overscrollBehaviorY: "auto",
-            padding: "0 !important",
-            margin: "0",
-            boxSizing: "border-box",
-            touchAction: "pan-x pan-y",
-            backgroundColor: "transparent",
-            maxWidth: "100%",
-          }),
-        }}
+        } ${styles.mapScrollContainerBehavior}`}
       >
         {isMobile ? (
           // Mobile: Single map, scrollable left/right - exact width, no extra space
@@ -354,7 +200,7 @@ export default function Panorama2D() {
           //   }}
           //   className="relative"
           // >
-          <div data-map-content className="relative w-[1400px] flex-shrink-0">
+          <div data-map-content className="relative w-[87.5rem] flex-shrink-0">
             {/* Drag Hint (Mobile – Centered on Map) */}
             {showDragHint && (
               <div className="pointer-events-none absolute -bottom-180 inset-0 z-[40] flex items-center justify-center sm:hidden">
@@ -395,12 +241,7 @@ export default function Panorama2D() {
               width={1400}
               height={630}
               sizes="100vw"
-              className="pointer-events-none block"
-              style={{
-                width: "1400px",
-                height: "auto",
-                display: "block",
-              }}
+              className={`pointer-events-none ${styles.parkMapImageMobile}`}
             />
 
             {/* PINS */}
@@ -409,21 +250,15 @@ export default function Panorama2D() {
             ))}
 
             {/* ALL SPOTS BUTTON - Centered in map */}
-            <div
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20"
-              style={{
-                position: "absolute",
-                bottom: "0",
-              }}
-            >
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20">
               <button
                 onClick={() => {
                   window.dispatchEvent(new CustomEvent("OPEN_ALL_SPOTS"));
                 }}
-                className="flex items-center gap-2 md:gap-3 bg-white/90 px-2 py-1 sm:px-4 sm:py-2 rounded-t-lg"
+                className="flex items-center gap-2 md:gap-3 bg-white px-2 py-1 sm:px-4 sm:py-2 rounded-t-lg"
               >
                 {/* ICON */}
-                <div className="relative w-[16px] h-[16px] sm:w-[20px] sm:h-[20px]">
+                <div className="relative w-4 h-4 sm:w-5 sm:h-5">
                   <Image
                     src="/icons/all-category.svg"
                     alt="All Spots"
@@ -441,10 +276,8 @@ export default function Panorama2D() {
           <div
             style={{
               transform: `scale(${zoom})`,
-              transformOrigin: "center center",
-              transition: "transform 0.15s ease-out",
             }}
-            className="relative lg:w-[100%]"
+            className={`relative lg:w-[100%] ${styles.mapDesktopZoomLayer}`}
           >
             <Image
               src="/images/map/park-map.jpg"
@@ -452,10 +285,7 @@ export default function Panorama2D() {
               height={900}
               alt="AOA Park Map 3D Walkthrough"
               sizes="(max-width: 1023px) 100vw, min(100vw, 2000px)"
-              className="pointer-events-none object-contain relative w-full md:w-screen h-[400px] md:h-auto"
-              style={{
-                objectFit: "contain",
-              }}
+              className="pointer-events-none object-contain relative w-full md:w-screen h-[25rem] md:h-auto"
             />
 
             {/* PINS */}
@@ -464,21 +294,15 @@ export default function Panorama2D() {
             ))}
 
             {/* ALL SPOTS BUTTON - Centered in map */}
-            <div
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20"
-              style={{
-                position: "absolute",
-                bottom: "0",
-              }}
-            >
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20">
               <button
                 onClick={() => {
                   window.dispatchEvent(new CustomEvent("OPEN_ALL_SPOTS"));
                 }}
-                className="flex items-center gap-2 md:gap-3 bg-white/90 px-2 py-1 sm:px-4 sm:py-2 rounded-t-lg"
+                className="flex items-center gap-2 md:gap-3 bg-white px-2 py-1 sm:px-4 sm:py-2 rounded-t-lg"
               >
                 {/* ICON */}
-                <div className="relative w-[16px] h-[16px] sm:w-[20px] sm:h-[20px]">
+                <div className="relative w-4 h-4 sm:w-5 sm:h-5">
                   <Image
                     src="/icons/all-category.svg"
                     alt="All Spots"

@@ -1,28 +1,29 @@
 "use client";
 
 import { Link, useRouter } from "@/i18n/navigation";
-import { Unit } from "@/lib/api/catalogs";
+import { ProductPricing, Unit } from "@/lib/api/catalogs";
 import {
+  addToCartThunk,
   deleteCartItemThunk,
   selectCartCheckIn,
   selectCartCheckOut,
-  selectCartId,
   selectCartItems,
   selectCartLoading,
   selectCartNights,
   selectCartSummarySubTotalAmount,
   selectCartSummaryTotalAmount,
   selectCartTotalCapacity,
-  updateCartItemThunk,
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import type { CartItem } from "@/types/cart";
+import showToast from "@/lib/toast";
 import { format, parseISO } from "date-fns";
-import { AlertCircle, CircleArrowRight, CircleArrowUp, X } from "lucide-react";
+import { AlertCircle, CircleArrowRight, Pencil, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
-import BookNowPopup from "./BookNowPopup";
+import BookNowPopup, { type BookingData } from "./BookNowPopup";
 import PriceBreakdownPopover from "./PriceBreakdownPopover";
 import Checkbox from "./form-fields/Checkbox";
 import styles from "./styles/BookingSummary.module.scss";
@@ -32,8 +33,104 @@ function formatUsdFromApi(value: number): string {
   return value.toLocaleString("en-US", {
     useGrouping: true,
     minimumFractionDigits: 0,
-    maximumFractionDigits: 20,
+    maximumFractionDigits: 3,
   });
+}
+
+function resolveCartProductId(item: CartItem): string {
+  const direct = item.productId;
+  if (direct != null && String(direct).trim() !== "") {
+    return String(direct).trim();
+  }
+  return "";
+}
+
+function parseCartLineTotal(cartItem: CartItem): number | null {
+  const snap = cartItem.rateSnapshot;
+  const raw = snap?.totalWithTax;
+  if (raw == null) return null;
+  const parsed = typeof raw === "string" ? parseFloat(raw) : Number(raw);
+  return parsed;
+}
+
+function groupCartItemsByProduct(
+  cartItems: CartItem[]
+): Record<string, CartItem[]> {
+  return cartItems.reduce<Record<string, CartItem[]>>((acc, cartItem) => {
+    const productKey = resolveCartProductId(cartItem);
+    if (!productKey) return acc;
+    if (!acc[productKey]) acc[productKey] = [];
+    acc[productKey].push(cartItem);
+    return acc;
+  }, {});
+}
+
+function displayUnitCodeFromCartItem(unitItem: CartItem): string {
+  const unitId = String(unitItem.unitId ?? "").trim();
+  const rawUnitCode = unitItem.unitCode || unitItem.unit?.unitCode || unitId;
+  const normalized = rawUnitCode.toString().trim().toUpperCase();
+  const compact = normalized.replace(/^DSTAY_CABINS_/i, "");
+  return compact.split("_").pop()?.trim() || compact || unitId;
+}
+
+function productPricingForCartFromSummary(
+  listing:
+    | {
+        id: number;
+        title: string;
+        capacity: number;
+        units?: Unit[];
+      }
+    | undefined,
+  firstItem: CartItem
+): ProductPricing | null {
+  if (!listing) return null;
+  if (!Number.isFinite(listing.id)) return null;
+  const title = listing.title?.trim();
+  if (!title) return null;
+  if (!Number.isFinite(listing.capacity) || listing.capacity <= 0) return null;
+  const capacity = listing.capacity;
+  const images: string[] = [];
+  const img = firstItem.productImage;
+  if (typeof img === "string" && img.trim() !== "") {
+    images.push(img);
+  }
+  const units = listing.units ?? [];
+  const lineTotal = parseCartLineTotal(firstItem);
+  if (lineTotal == null) return null;
+  return {
+    id: listing.id,
+    title,
+    images,
+    rating: 0,
+    reviews: 0,
+    capacity,
+    description: "",
+    features: "",
+    price: lineTotal,
+    originalPrice: lineTotal,
+    discount: 0,
+    availability: units.length || 1,
+    tags: [],
+    allInclusive: false,
+    units,
+  };
+}
+
+function guestDisplayParts(adults: number, children: number, pets: number) {
+  const guestParts = [
+    `${adults}A`,
+    ...(children > 0 ? [`${children}C`] : []),
+    ...(pets > 0 ? [`${pets}P`] : []),
+  ];
+  const tooltipGuestParts = [
+    `${adults} Adult${adults === 1 ? "" : "s"}`,
+    ...(children > 0
+      ? [`${children} Child${children === 1 ? "" : "ren"}`]
+      : []),
+    ...(pets > 0 ? [`${pets} Pet${pets === 1 ? "" : "s"}`] : []),
+  ];
+  return { guestParts, tooltipGuestParts };
 }
 
 type BookingSummaryProps = {
@@ -70,7 +167,6 @@ export default function BookingSummary({
   const summarySubTotal = useAppSelector(selectCartSummarySubTotalAmount);
   const summaryTotal = useAppSelector(selectCartSummaryTotalAmount);
   const loading = useAppSelector(selectCartLoading);
-  const cartId = useAppSelector(selectCartId);
 
   // Get dates and counts from Redux if not provided as props
   const cartCheckIn = useAppSelector(selectCartCheckIn);
@@ -96,69 +192,89 @@ export default function BookingSummary({
 
   // Mobile expanded state
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
+  const [isProceeding, setIsProceeding] = useState<boolean>(false);
+
+  const normalizedCartItems = cartItems as CartItem[];
 
   const handleRemoveFromCart = (cartItemId: string) => {
     dispatch(deleteCartItemThunk(cartItemId));
   };
 
-  const handleUpdateBook = (
-    cartItemId: string,
-    productId: string,
-    bookingData: {
-      adults: number;
-      children: number;
-      pets: number;
-      unitId: string | null;
-    }
+  /** Same cart path as listings: replace this product's lines, then add with `cabinBookings`. */
+  const rebookProductFromSummary = async (
+    listingMeta:
+      | {
+          id: number;
+          title: string;
+          capacity: number;
+          units?: Unit[];
+        }
+      | undefined,
+    firstItem: CartItem,
+    productLines: CartItem[],
+    bookingData: BookingData
   ) => {
-    if (!cartId || !checkIn || !checkOut || !bookingData.unitId) {
+    if (!checkIn || !checkOut) return;
+    const listingPricing = productPricingForCartFromSummary(
+      listingMeta,
+      firstItem
+    );
+    if (!listingPricing) {
+      showToast.error(
+        "Unable to update booking",
+        "Live listing data is unavailable for this cart item."
+      );
       return;
     }
-
-    const guestsCount =
-      bookingData.adults + bookingData.children + bookingData.pets;
-
-    dispatch(
-      updateCartItemThunk({
-        cartItemId,
-        cartId,
-        productId,
-        unitId: bookingData.unitId,
-        quantity: 1,
-        durationUnit: "day",
-        startDate: checkIn,
-        endDate: checkOut,
-        guestsCount,
-        attribute: {
-          adult: bookingData.adults,
-          child: bookingData.children,
-          pet: bookingData.pets,
-        },
+    for (const line of productLines) {
+      const cid = String(line.cartItemId ?? "").trim();
+      if (!cid) continue;
+      try {
+        await dispatch(deleteCartItemThunk(cid)).unwrap();
+      } catch {
+        /* best-effort: continue replacing remaining lines */
+      }
+    }
+    await dispatch(
+      addToCartThunk({
+        listing: listingPricing,
+        bookingData,
+        checkIn,
+        checkOut,
       })
-    );
+    ).unwrap();
   };
 
-  const handleProceedToPayment = () => {
+  const handleProceedToPayment = async () => {
+    if (isProceeding) return;
+    setIsProceeding(true);
+
     if (onProceedToPayment) {
-      onProceedToPayment();
+      try {
+        await Promise.resolve(onProceedToPayment());
+      } finally {
+        setIsProceeding(false);
+      }
       return;
     }
+
     router.push(checkoutHref);
   };
 
   // Format dates for display
   const formattedCheckIn = checkIn
     ? format(parseISO(checkIn), "EEE, MMM d")
-    : "Fri, Nov 7";
+    : "";
   const formattedCheckOut = checkOut
     ? format(parseISO(checkOut), "EEE, MMM d")
-    : "Tue, Nov 10";
-
-  // Calculate remaining guests
-  const totalCapacity = cartItems.reduce((sum, item) => {
+    : "";
+  // Calculate totals from cart items
+  const totalCapacity = normalizedCartItems.reduce((sum, item) => {
     const capacity = (item.guestsCount as number) || 0;
     return sum + capacity;
   }, 0);
+  // Guests shown in summary should reflect current cart occupancy.
+  const displayGuestCount = totalCapacity;
   const remainingGuests = Math.max(0, guestCount - totalCapacity);
 
   // Reset skipRemainingGuests when remainingGuests increases (guestCount increased beyond totalCapacity)
@@ -171,6 +287,156 @@ export default function BookingSummary({
     prevRemainingGuestsRef.current = remainingGuests;
   }, [remainingGuests, skipRemainingGuests]);
 
+  const renderGroupedCartItems = () => {
+    const groupedEntries = Object.entries(
+      groupCartItemsByProduct(normalizedCartItems)
+    ) as Array<[string, CartItem[]]>;
+
+    return groupedEntries.map(([productKey, productItems]) => {
+      const firstItem = productItems[0];
+      const productName = (firstItem.productName as string) || "";
+      const productImage = (firstItem.productImage as string) || "";
+      const productTotal = productItems.reduce(
+        (sum: number, cartItem: CartItem) =>
+          sum + (parseCartLineTotal(cartItem) ?? 0),
+        0
+      );
+      const productIdStr = resolveCartProductId(firstItem);
+      const listingForProduct = listings.find(
+        (l) => String(l.id) === productIdStr
+      );
+      const popupUnits = listingForProduct?.units ?? [];
+      const editMaxGuests = listingForProduct?.capacity;
+      const canEditProduct =
+        showActions &&
+        Boolean(productIdStr) &&
+        Boolean(listingForProduct) &&
+        Boolean(editMaxGuests && editMaxGuests > 0) &&
+        popupUnits.length > 0;
+
+      return (
+        <React.Fragment key={productKey}>
+          <div className="border border-gray-200 rounded-lg px-2 py-4">
+            <div className={styles.cartItem}>
+              <div className={styles.cartItemImage}>
+                {productImage ? (
+                  <Image
+                    src={productImage}
+                    alt={productName}
+                    fill
+                    className="object-cover"
+                    unoptimized
+                  />
+                ) : null}
+              </div>
+              <div className={styles.cartItemContent}>
+                <div
+                  className={`${styles.cartItemHeader} flex flex-col items-start gap-1 w-full`}
+                >
+                  <div className="flex w-full items-start justify-between gap-2">
+                    <h4 className={styles.cartItemTitle}>{productName}</h4>
+                    {canEditProduct && (
+                      <BookNowPopup
+                        title={productName}
+                        maxGuests={editMaxGuests as number}
+                        units={popupUnits}
+                        locationName={productName}
+                        productId={productIdStr}
+                        onBook={(bookingData) =>
+                          rebookProductFromSummary(
+                            listingForProduct,
+                            firstItem,
+                            productItems,
+                            bookingData
+                          )
+                        }
+                      >
+                        <button
+                          className={styles.cartItemActionButton}
+                          aria-label={t("edit")}
+                          type="button"
+                        >
+                          <Pencil size={14} strokeWidth={2} aria-hidden />
+                        </button>
+                      </BookNowPopup>
+                    )}
+                  </div>
+                  <PriceBreakdownPopover
+                    productName={productName}
+                    item={firstItem}
+                    nights={nights}
+                  >
+                    <span className={styles.cartItemPrice}>
+                      ${formatUsdFromApi(productTotal)}
+                    </span>
+                  </PriceBreakdownPopover>
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 space-y-3">
+              {productItems.map((unitItem: CartItem) => {
+                const cartItemId = String(unitItem.cartItemId ?? "");
+                const unitCode = displayUnitCodeFromCartItem(unitItem);
+                const attribute = unitItem.attribute;
+                const adults = attribute?.adult ?? attribute?.adults ?? 0;
+                const children = attribute?.child ?? attribute?.children ?? 0;
+                const pets = attribute?.pet ?? attribute?.pets ?? 0;
+                const guestsCount = Number(unitItem.guestsCount ?? 0);
+                const { guestParts, tooltipGuestParts } = guestDisplayParts(
+                  adults,
+                  children,
+                  pets
+                );
+                return (
+                  <div
+                    key={cartItemId || `${productKey}-${unitCode}`}
+                    className="flex w-full items-center justify-between"
+                  >
+                    <div className="pr-6">
+                      <span className="text-base font-medium whitespace-nowrap">
+                        Cabin {unitCode}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <Image
+                        src="/icons/groups-cart.svg"
+                        alt={t("capacity")}
+                        width={20}
+                        height={20}
+                        className={styles.cartItemCapacityIcon}
+                        unoptimized
+                      />
+                      <div className="relative group">
+                        <span className="text-sm text-brand-black whitespace-nowrap cursor-default">
+                          {guestsCount} ({guestParts.join(", ")})
+                        </span>
+                        <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 hidden w-max min-w-[220px] -translate-x-1/2 rounded-2xl border border-[#E2E2E2] bg-white px-4 py-3 shadow-[0_4px_16px_rgba(0,0,0,0.12)] group-hover:block">
+                          <p className="text-sm font-medium text-[#1f1f1f]">
+                            {tooltipGuestParts.join(", ")}
+                          </p>
+                        </div>
+                      </div>
+                      <div className={`${styles.cartItemActions} shrink-0`}>
+                        <button
+                          className={styles.cartItemActionButton}
+                          aria-label={t("delete")}
+                          type="button"
+                          onClick={() => handleRemoveFromCart(cartItemId)}
+                        >
+                          <Trash2 size={14} strokeWidth={2} aria-hidden />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </React.Fragment>
+      );
+    });
+  };
+
   // Shared content renderer for both mobile expanded and desktop views
   const renderBookingSummaryContent = (isMobileView = false) => (
     <>
@@ -178,7 +444,7 @@ export default function BookingSummary({
         <div className="flex items-center justify-center py-8">
           <p>Loading...</p>
         </div>
-      ) : cartItems.length === 0 ? (
+      ) : normalizedCartItems.length === 0 ? (
         <div className="flex flex-col items-center justify-center">
           <Image
             src="/images/svg/empty-cart.svg"
@@ -214,167 +480,16 @@ export default function BookingSummary({
                 className={`${styles.bookingSummaryGuestsSectionGuestCount} text-center py-1 px-2`}
               >
                 <p>
-                  {guestCount === 1
-                    ? t("forGuest", { count: guestCount })
-                    : t("forGuests", { count: guestCount })}
+                  {displayGuestCount === 1
+                    ? t("forGuest", { count: displayGuestCount })
+                    : t("forGuests", { count: displayGuestCount })}
                 </p>
               </div>
             </div>
           </div>
 
           {/* Cart Items */}
-          <div className="space-y-4 mb-4">
-            {cartItems.map((item) => {
-              const cartItemId = item.cartItemId as string;
-              const productName = item.productName as string;
-              const productImage = item.productImage as string;
-              const snap = item.rateSnapshot as
-                | Record<string, unknown>
-                | undefined;
-              const lineTotalWithTaxRaw =
-                snap?.totalWithTax ?? item.totalMinPrice;
-              const lineTotalWithTaxParsed =
-                typeof lineTotalWithTaxRaw === "string"
-                  ? parseFloat(lineTotalWithTaxRaw)
-                  : Number(lineTotalWithTaxRaw);
-              const lineTotalWithTaxNum = Number.isFinite(
-                lineTotalWithTaxParsed
-              )
-                ? lineTotalWithTaxParsed
-                : 0;
-              const guestsCount = (item.guestsCount as number) || 0;
-              const attribute =
-                (item.attribute as {
-                  adult?: number;
-                  child?: number;
-                  pet?: number;
-                }) || {};
-
-              return (
-                <React.Fragment key={cartItemId}>
-                  <div className={styles.cartItem}>
-                    <div className={styles.cartItemImage}>
-                      <Image
-                        src={productImage}
-                        alt={productName}
-                        fill
-                        className="object-cover"
-                        unoptimized
-                      />
-                    </div>
-                    <div className={styles.cartItemContent}>
-                      <div className={styles.cartItemHeader}>
-                        <h4 className={styles.cartItemTitle}>{productName}</h4>
-                        <PriceBreakdownPopover
-                          productName={productName}
-                          item={item}
-                          nights={nights}
-                        >
-                          <span className={styles.cartItemPrice}>
-                            ${formatUsdFromApi(lineTotalWithTaxNum)}
-                          </span>
-                        </PriceBreakdownPopover>
-                      </div>
-                      <div className={styles.cartItemCapacity}>
-                        <Image
-                          src="/icons/groups-cart.svg"
-                          alt={t("capacity")}
-                          width={20}
-                          height={20}
-                          className={styles.cartItemCapacityIcon}
-                          unoptimized
-                        />
-                        <span className={styles.cartItemCapacityText}>
-                          {guestsCount}
-                          {item.unitName
-                            ? `, ${item.unitName as string}`
-                            : null}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  {showActions && (
-                    <div
-                      className={`${styles.cartItemActions} ${isMobileView ? styles.cartItemActionsMobile : ""}`}
-                    >
-                      <BookNowPopup
-                        title={productName}
-                        maxGuests={guestsCount}
-                        units={(() => {
-                          const productId = parseInt(
-                            (item.productId as string) ||
-                              (item.productId as number)?.toString() ||
-                              "0",
-                            10
-                          );
-                          const listing = listings.find(
-                            (l) => l.id === productId
-                          );
-                          return listing?.units || [];
-                        })()}
-                        locationName={productName}
-                        initialUnitId={(item.unitId as string) || null}
-                        isEditMode={true}
-                        initialAdults={attribute.adult ?? 0}
-                        initialChildren={attribute.child ?? 0}
-                        initialPets={attribute.pet ?? 0}
-                        cartItemId={cartItemId}
-                        cartId={cartId || undefined}
-                        productId={
-                          ((item.productId as string) ||
-                            (item.productId as number)?.toString() ||
-                            "") as string
-                        }
-                        checkIn={checkIn || undefined}
-                        checkOut={checkOut || undefined}
-                        onUpdate={(bookingData) =>
-                          handleUpdateBook(
-                            cartItemId,
-                            ((item.productId as string) ||
-                              (item.productId as number)?.toString() ||
-                              "") as string,
-                            bookingData
-                          )
-                        }
-                      >
-                        <button
-                          className={styles.cartItemActionButton}
-                          aria-label={t("edit")}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                          }}
-                        >
-                          <Image
-                            src="/icons/edit-cart.svg"
-                            alt={t("edit")}
-                            width={16}
-                            height={16}
-                            className={styles.cartItemEditIcon}
-                            unoptimized
-                          />
-                        </button>
-                      </BookNowPopup>
-                      <div className={styles.cartItemDivider}></div>
-                      <button
-                        className={styles.cartItemActionButton}
-                        onClick={() => handleRemoveFromCart(cartItemId)}
-                        aria-label={t("delete")}
-                      >
-                        <Image
-                          src="/icons/delete-cart.svg"
-                          alt={t("delete")}
-                          width={16}
-                          height={16}
-                          className={styles.cartItemDeleteIcon}
-                          unoptimized
-                        />
-                      </button>
-                    </div>
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </div>
+          <div className="space-y-4 mb-4">{renderGroupedCartItems()}</div>
 
           {/* Warning Message */}
           {remainingGuests > 0 && !skipRemainingGuests && (
@@ -479,9 +594,12 @@ export default function BookingSummary({
                 <button
                   type="button"
                   onClick={handleProceedToPayment}
+                  disabled={isProceeding}
                   className={styles.mobileDrawerPayButton}
                 >
-                  <span>Proceed to Payment</span>
+                  <span>
+                    {isProceeding ? "Processing..." : "Proceed to Payment"}
+                  </span>
                   <CircleArrowRight
                     className={styles.mobileDrawerPayButtonArrow}
                     size={28}
@@ -493,11 +611,12 @@ export default function BookingSummary({
                 <button
                   type="button"
                   onClick={handleProceedToPayment}
+                  disabled={isProceeding}
                   className="filter-apply-button w-full"
                   style={{ justifyContent: "center", position: "relative" }}
                 >
                   <span style={{ position: "relative", zIndex: 1 }}>
-                    Proceed to Payment
+                    {isProceeding ? "Processing..." : "Proceed to Payment"}
                   </span>
                   <div
                     className="filter-apply-button-icon"
@@ -639,9 +758,12 @@ export default function BookingSummary({
               <button
                 type="button"
                 onClick={handleProceedToPayment}
+                disabled={isProceeding}
                 className={styles.mobileBottomBarButton}
               >
-                <span>Proceed to Payment</span>
+                <span>
+                  {isProceeding ? "Processing..." : "Proceed to Payment"}
+                </span>
                 <CircleArrowRight
                   className={`${styles.mobileBottomBarButtonArrow} text-white`}
                   size={28}
