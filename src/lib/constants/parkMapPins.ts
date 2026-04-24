@@ -115,9 +115,9 @@ export const PARK_MAP_PINS: ParkMapPin[] = [
     ],
   },
   {
-    label: "Outdoor Movie Nights",
+    label: "OUTDOOR MOVIE NIGHTS",
     left: "53%",
-    top: "40%",
+    top: "38%",
     images: ["/images/activities/outdoor-movie-nights.webp"],
   },
   {
