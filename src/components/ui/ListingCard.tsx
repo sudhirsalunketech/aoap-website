@@ -8,8 +8,6 @@ import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ProductPricing, Unit } from "@/lib/api/catalogs";
 import styles from "./styles/ListingCard.module.scss";
-import { useAppSelector } from "@/store/hooks";
-import { selectIsProductInCart } from "@/store/features/cartSlice";
 
 type ListingCardProps = {
   id: number;
@@ -76,8 +74,7 @@ export default function ListingCard({
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const minSwipeDistance = 30;
 
-  // Check if this product is in the cart
-  const isInCart = useAppSelector(selectIsProductInCart(id));
+  const isFullyBooked = availability <= 0 || units.length === 0;
 
   // Auto-slide images every 5 seconds
   useEffect(() => {
@@ -686,7 +683,7 @@ export default function ListingCard({
                   />
                 </button>
               </Link>
-              {isInCart ? (
+              {isFullyBooked ? (
                 <button
                   className={styles.bookNowButton}
                   disabled
@@ -698,7 +695,7 @@ export default function ListingCard({
                       : {}),
                   }}
                 >
-                  <span className="mr-2">In your Cart</span>
+                  <span className="mr-2">Sold Out</span>
                   <Image
                     src="/icons/orange-circle-arrow.svg"
                     alt="Arrow in circle"
@@ -714,6 +711,7 @@ export default function ListingCard({
                   maxGuests={capacity}
                   units={units}
                   locationName={title}
+                  productId={id.toString()}
                   onBook={handleBook}
                 >
                   <button

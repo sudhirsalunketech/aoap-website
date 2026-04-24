@@ -11,8 +11,10 @@ import { useRouter } from "@/i18n/navigation";
 import BookingSummary from "@/components/common/BookingSummary";
 import { BookingData } from "@/components/common/BookNowPopup";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import { whatsIncludedData } from "@/data/whatsIncludedData";
 import { useMobile } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
+
 import {
   fetchBulkProductPricing,
   mapApiResponseToProductPricing,
@@ -24,6 +26,11 @@ import {
   selectCartId,
   selectCartItems,
 } from "@/store/features/cartSlice";
+import {
+  listingsFetchFailed,
+  listingsFetchSucceeded,
+  selectListingsRefetchNonce,
+} from "@/store/features/listingsSearchSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { format, parseISO } from "date-fns";
 import { useTranslations } from "next-intl";
@@ -58,6 +65,7 @@ function ListingsPageContent() {
   const [listings, setListings] = useState<ProductPricing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const listingsRefetchNonce = useAppSelector(selectListingsRefetchNonce);
 
   // Hydrate cart from localStorage on mount
   useEffect(() => {
@@ -196,14 +204,29 @@ function ListingsPageContent() {
         .map(mapApiResponseToProductPricing)
         .filter((listing): listing is ProductPricing => listing !== null);
       setListings(mappedListings);
+      dispatch(listingsFetchSucceeded());
     } catch (err) {
       console.error("Error fetching listings:", err);
       setError("Failed to load listings. Please try again.");
       setListings([]);
+      dispatch(listingsFetchFailed());
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (listingsRefetchNonce === 0) return;
+    if (!checkIn || !checkOut) return;
+    void fetchListings({
+      checkIn,
+      checkOut,
+      adults,
+      children,
+      pets,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refetch trigger + stable URL params only
+  }, [listingsRefetchNonce, checkIn, checkOut, adults, children, pets]);
 
   // Fetch listings on mount and when params change
   useEffect(() => {
@@ -376,14 +399,13 @@ function ListingsPageContent() {
                     {nights === 1 ? "Night" : "Nights"}
                   </span>
                 </p>
-                {isMobile && (
-                  <Checkbox
-                    checked={showAllInclusive}
-                    onChange={setShowAllInclusive}
-                    normalText="Showing with "
-                    boldText="All Inclusive Package"
-                  />
-                )}
+
+                <Checkbox
+                  checked={showAllInclusive}
+                  onChange={setShowAllInclusive}
+                  normalText="Showing with "
+                  boldText="All Inclusive Package"
+                />
               </div>
 
               {/* Listings Container */}
@@ -514,7 +536,7 @@ function ListingsPageContent() {
                 />
 
                 {showAllInclusive && (
-                  <WhatsIncludedSection items={whatsIncluded} />
+                  <WhatsIncludedSection items={whatsIncludedData} />
                 )}
               </div>
             </div>
@@ -551,7 +573,7 @@ function ListingsPageContent() {
       ) : (
         isMobile &&
         showAllInclusive && (
-          <WhatsIncludedSection items={whatsIncluded} isMobile />
+          <WhatsIncludedSection items={whatsIncludedData} isMobile />
         )
       )}
     </div>

@@ -43,15 +43,18 @@ const FEATURES: Feature[] = [
   {
     title: "Chef-Curated Dining",
     desc: "Enjoy Continental Breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
-    imageUrl: "/images/webp-images/food-webp/nuggets.png",
+    imageUrl: "/images/adventure-food-images/sit-down-dinner-8.webp",
 
     imageUrls: [
-      "/images/webp-images/food-webp/nuggets.png",
-      "/images/adventure-food-images/sit-down-dinner-1.webp",
-      "/images/adventure-food-images/sit-down-dinner-2.webp",
-      "/images/adventure-food-images/continental-2.webp",
-      "/images/adventure-food-images/to-go-dinner-2.webp",
-      "/images/adventure-food-images/to-go-lunch-3.webp",
+      "/images/adventure-food-images/sit-down-dinner-8.webp",
+      "/images/adventure-food-images/sit-down-dinner-9.webp",
+      "/images/adventure-food-images/sit-down-dinner-7.webp",
+      "/images/adventure-food-images/sit-down-dinner-6.webp",
+      "/images/adventure-food-images/sit-down-dinner-4-v2.webp",
+      "/images/adventure-food-images/sit-down-dinner-3-v2.webp",
+      "/images/adventure-food-images/sit-down-dinner-1-v2.webp",
+      "/images/adventure-food-images/sit-down-dinner-2-v2.webp",
+      "/images/adventure-food-images/sit-down-dinner-5-v2.webp",
     ],
     icon: (
       <Image
@@ -143,14 +146,13 @@ const FEATURES: Feature[] = [
   {
     title: "Family-Focused Amenities",
     desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
-    imageUrl: "/images/gearhead-section-images/toddle-1.webp",
+    imageUrl: "/images/webp-images/gearhead-toddler/family-focused-3.webp",
     imageUrls: [
-      "/images/webp-images/gearhead-toddler/toddler-1.webp",
-      "/images/webp-images/gearhead-toddler/toddler-2.webp",
-      "/images/webp-images/gearhead-toddler/toddler-3.webp",
-      "/images/webp-images/gearhead-toddler/toddler-4.webp",
-      "/images/webp-images/gearhead-toddler/toddler-5.webp",
-      "/images/webp-images/gearhead-toddler/toddler-6.webp",
+      "/images/webp-images/gearhead-toddler/family-focused-5.webp",
+      "/images/webp-images/gearhead-toddler/family-focused-2.webp",
+      "/images/webp-images/gearhead-toddler/family-focused-3.webp",
+      "/images/webp-images/gearhead-toddler/family-focused-4.webp",
+      "/images/webp-images/gearhead-toddler/family-focused-1.webp",
     ],
     icon: (
       <Image

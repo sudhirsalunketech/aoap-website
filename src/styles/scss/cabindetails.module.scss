@@ -341,3 +341,9 @@ $breakpoint-xl: 1280px;
   background: $mobile-overlay-icon-bg;
   backdrop-filter: blur(4px);
 }
+
+/* Normalize cabin amenity icon color (gold brand tone). */
+.amenityIconMono {
+  filter: brightness(0) saturate(100%) invert(58%) sepia(31%) saturate(611%)
+    hue-rotate(356deg) brightness(91%) contrast(88%);
+}

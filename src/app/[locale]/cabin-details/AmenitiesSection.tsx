@@ -31,7 +31,7 @@ const AmenitiesSection = () => {
                 alt={label}
                 width={20}
                 height={20}
-                className="h-5 w-5 flex-shrink-0 mt-0.5"
+                className={`h-5 w-5 flex-shrink-0 mt-0.5 ${styles.amenityIconMono}`}
               />
               <div>
                 <p className="font-medium text-sm md:text-sm">{label}</p>
@@ -90,7 +90,7 @@ const AmenitiesSection = () => {
                 alt={label}
                 width={20}
                 height={20}
-                className="h-5 w-5 md:h-5 md:w-5 flex-shrink-0 mt-0.5"
+                className={`h-5 w-5 md:h-5 md:w-5 flex-shrink-0 mt-0.5 ${styles.amenityIconMono}`}
               />
               <p className="font-medium text-sm md:text-sm">{label}</p>
             </div>
