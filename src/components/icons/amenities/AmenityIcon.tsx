@@ -1371,8 +1371,8 @@ const TvWifiSvg: React.FC<IconProps> = (props) => (
 const HeatSvg: React.FC<IconProps> = (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width="30"
-    height="30"
+    width="21"
+    height="21"
     viewBox="0 0 30 30"
     fill="none"
   >

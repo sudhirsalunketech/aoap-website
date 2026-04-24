@@ -35,24 +35,29 @@ function Pin2DComponent({
   const globalSlides = useMemo(
     () =>
       allPins.flatMap((p) =>
-        p.images.map((src) => ({
-          src,
-          label: p.label,
-        }))
+        p.images
+          .filter((src) => Boolean(src?.trim()))
+          .map((src) => ({
+            src,
+            label: p.label,
+          }))
       ),
     [allPins]
   );
 
   const pinSlides = useMemo(
     () =>
-      images.map((src) => ({
-        src,
-        label,
-      })),
+      images
+        .filter((src) => Boolean(src?.trim()))
+        .map((src) => ({
+          src,
+          label,
+        })),
     [images, label]
   );
 
   const currentSlides = showAllSpots ? globalSlides : pinSlides;
+  const hasImages = pinSlides.length > 0;
 
   const previewSrc = images[0] || "/images/map/panoroma-img.jpg";
 
@@ -129,7 +134,7 @@ function Pin2DComponent({
     <>
       {/* PIN */}
       <div
-        className={styles.pinRoot}
+        className={`${styles.pinRoot} ${!hasImages ? styles.pinRootDisabled : ""}`}
         style={{
           left,
           top,
@@ -138,6 +143,7 @@ function Pin2DComponent({
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         onClick={() => {
+          if (!hasImages) return;
           allSpotsOpen = false; // ✅ reset when pin click
           setShowAllSpots(false); // Show only this pin's images
           setIndex(0); // Start from first image of this pin
@@ -149,7 +155,7 @@ function Pin2DComponent({
           <div
             className={`${styles.zoomCircle} ${
               hover ? styles.zoomCircleHover : ""
-            } ${isMobile ? "w-16 h-16" : "w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16"}`}
+            } ${isMobile ? "w-16 h-16" : "w-10 h-10 sm:w-12 sm:h-12 3xl:w-16 3xl:h-16"}`}
           >
             <canvas ref={canvasRef} className={styles.zoomCanvas} />
           </div>

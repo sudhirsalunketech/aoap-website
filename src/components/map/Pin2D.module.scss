@@ -4,6 +4,10 @@
   cursor: pointer;
 }
 
+.pinRootDisabled {
+  cursor: default;
+}
+
 .pinInner {
   position: relative;
   width: 0;
@@ -86,6 +90,11 @@
 .imageFrame {
   position: relative;
   display: inline-block;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .modalImage {
@@ -96,8 +105,10 @@
 
 .modalImageDesktop {
   width: 56vw;
-  height: auto;
+  height: 70vh;
   object-fit: contain;
+  border-radius: 16px;
+  display: block;
 }
 
 .modalImageMobile {
@@ -127,6 +138,21 @@
     background 0.2s ease,
     transform 0.2s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 768px) {
+  .imageFrame {
+    width: min(56vw, 980px);
+    height: min(70vh, 620px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modalImageDesktop {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .closeButton:hover {
