@@ -96,6 +96,25 @@ const AUTH_TOAST_COPY = {
   },
 } as const;
 
+/** Mobile login/OTP bottom sheet: avoid reacting to finger jitter (touchmove fired per pixel). */
+const MOBILE_AUTH_SHEET_EXPAND_PX = 36;
+/** Collapse / dismiss only when swipe is clearly intentional (not email→password drift). */
+const MOBILE_AUTH_SHEET_COLLAPSE_PX = 110;
+const MOBILE_AUTH_SHEET_DISMISS_PX = 200;
+const MOBILE_AUTH_SHEET_WHEEL_MIN_ABS = 20;
+
+/** If the gesture begins on a credential or form control, never treat it as sheet dismiss (parent still receives bubbled events). */
+function touchStartedOnAuthSheetFormControl(
+  target: EventTarget | null
+): boolean {
+  if (!(target instanceof Element)) return false;
+  return Boolean(
+    target.closest(
+      "input, textarea, select, button, a, label, [role='combobox'], [role='listbox'], [role='option'], [role='spinbutton']"
+    )
+  );
+}
+
 type SyncEmailFieldInputParams = {
   setFieldValue: (value: string, options: SetValueConfig) => void;
   setLiveError: (message: string | undefined) => void;
@@ -210,9 +229,15 @@ export default function SignUpPopup({
   const loginHandleTouchStartYRef = useRef<number | null>(null);
   const loginHandleTouchDeltaYRef = useRef(0);
   const loginFormTouchStartYRef = useRef<number | null>(null);
+  const loginFormTouchMaxDownRef = useRef(0);
+  const loginFormTouchMaxUpRef = useRef(0);
+  const loginFormGestureFromControlRef = useRef(false);
   const otpHandleTouchStartYRef = useRef<number | null>(null);
   const otpHandleTouchDeltaYRef = useRef(0);
   const otpFormTouchStartYRef = useRef<number | null>(null);
+  const otpFormTouchMaxDownRef = useRef(0);
+  const otpFormTouchMaxUpRef = useRef(0);
+  const otpFormGestureFromControlRef = useRef(false);
   const otpContentContainerRef = useRef<HTMLDivElement | null>(null);
   const dismissTouchStartYRef = useRef<number | null>(null);
   const maxDobDate = useMemo(() => subYears(startOfToday(), 18), []);
@@ -799,7 +824,7 @@ export default function SignUpPopup({
 
   const handleLoginHandleTouchEnd = () => {
     const dragDistance = loginHandleTouchDeltaYRef.current;
-    const dragThreshold = 35;
+    const dragThreshold = 48;
 
     if (dragDistance <= -dragThreshold) {
       setIsLoginSheetExpanded(true);
@@ -813,25 +838,41 @@ export default function SignUpPopup({
 
   const handleLoginFormWheel = (event: React.WheelEvent<HTMLDivElement>) => {
     if (!isPhoneViewport) return;
-    if (activeView !== "login" || Math.abs(event.deltaY) <= 3) return;
+    if (
+      activeView !== "login" ||
+      Math.abs(event.deltaY) < MOBILE_AUTH_SHEET_WHEEL_MIN_ABS
+    )
+      return;
     const isAtTop = event.currentTarget.scrollTop <= 0;
 
     if (!isLoginSheetExpanded) {
-      if (event.deltaY < -3) {
+      if (event.deltaY < -MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) {
         setIsLoginSheetExpanded(true);
       }
       return;
     }
 
-    if (event.deltaY > 3 && isAtTop) {
+    if (event.deltaY > MOBILE_AUTH_SHEET_WHEEL_MIN_ABS && isAtTop) {
       setIsLoginSheetExpanded(false);
     }
+  };
+
+  const resetLoginFormTouchGesture = () => {
+    loginFormTouchStartYRef.current = null;
+    loginFormTouchMaxDownRef.current = 0;
+    loginFormTouchMaxUpRef.current = 0;
+    loginFormGestureFromControlRef.current = false;
   };
 
   const handleLoginFormTouchStart = (
     event: React.TouchEvent<HTMLDivElement>
   ) => {
+    loginFormGestureFromControlRef.current = touchStartedOnAuthSheetFormControl(
+      event.target
+    );
     loginFormTouchStartYRef.current = event.touches[0]?.clientY ?? null;
+    loginFormTouchMaxDownRef.current = 0;
+    loginFormTouchMaxUpRef.current = 0;
   };
 
   const handleLoginFormTouchMove = (
@@ -841,29 +882,55 @@ export default function SignUpPopup({
     if (activeView !== "login") return;
     const startY = loginFormTouchStartYRef.current;
     if (startY == null) return;
-    const isAtTop = event.currentTarget.scrollTop <= 0;
 
     const deltaY = event.touches[0].clientY - startY;
-    if (!isLoginSheetExpanded && deltaY < -14) {
-      setIsLoginSheetExpanded(true);
-      loginFormTouchStartYRef.current = null;
-      return;
-    }
-
-    if (!isLoginSheetExpanded && deltaY > 64 && isAtTop) {
-      handleClose();
-      loginFormTouchStartYRef.current = null;
-      return;
-    }
-
-    if (isLoginSheetExpanded && deltaY > 14 && isAtTop) {
-      setIsLoginSheetExpanded(false);
-      loginFormTouchStartYRef.current = null;
-    }
+    loginFormTouchMaxDownRef.current = Math.max(
+      loginFormTouchMaxDownRef.current,
+      deltaY
+    );
+    loginFormTouchMaxUpRef.current = Math.max(
+      loginFormTouchMaxUpRef.current,
+      -deltaY
+    );
   };
 
-  const handleLoginFormTouchEnd = () => {
-    loginFormTouchStartYRef.current = null;
+  const handleLoginFormTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (!isPhoneViewport || activeView !== "login") {
+      resetLoginFormTouchGesture();
+      return;
+    }
+    if (loginFormTouchStartYRef.current == null) {
+      resetLoginFormTouchGesture();
+      return;
+    }
+
+    const startedOnField = loginFormGestureFromControlRef.current;
+    const isAtTop = event.currentTarget.scrollTop <= 0;
+    const maxDown = loginFormTouchMaxDownRef.current;
+    const maxUp = loginFormTouchMaxUpRef.current;
+
+    resetLoginFormTouchGesture();
+
+    // Drags between email/password (or any control) must not collapse the sheet or close the modal.
+    if (startedOnField) {
+      return;
+    }
+
+    if (!isLoginSheetExpanded && maxUp >= MOBILE_AUTH_SHEET_EXPAND_PX) {
+      setIsLoginSheetExpanded(true);
+    } else if (
+      !isLoginSheetExpanded &&
+      maxDown >= MOBILE_AUTH_SHEET_DISMISS_PX &&
+      isAtTop
+    ) {
+      handleClose();
+    } else if (
+      isLoginSheetExpanded &&
+      maxDown >= MOBILE_AUTH_SHEET_COLLAPSE_PX &&
+      isAtTop
+    ) {
+      setIsLoginSheetExpanded(false);
+    }
   };
 
   const handleOtpHandleTouchStart = (
@@ -886,7 +953,7 @@ export default function SignUpPopup({
 
   const handleOtpHandleTouchEnd = () => {
     const dragDistance = otpHandleTouchDeltaYRef.current;
-    const dragThreshold = 35;
+    const dragThreshold = 48;
 
     if (dragDistance <= -dragThreshold) {
       setIsOtpSheetExpanded(true);
@@ -900,25 +967,37 @@ export default function SignUpPopup({
 
   const handleOtpContentWheel = (event: React.WheelEvent<HTMLDivElement>) => {
     if (!isOtpMobileLayout) return;
-    if (Math.abs(event.deltaY) <= 3) return;
+    if (Math.abs(event.deltaY) < MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) return;
     const isAtTop = event.currentTarget.scrollTop <= 0;
 
     if (!isOtpSheetExpanded) {
-      if (event.deltaY < -3) {
+      if (event.deltaY < -MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) {
         setIsOtpSheetExpanded(true);
       }
       return;
     }
 
-    if (event.deltaY > 3 && isAtTop) {
+    if (event.deltaY > MOBILE_AUTH_SHEET_WHEEL_MIN_ABS && isAtTop) {
       setIsOtpSheetExpanded(false);
     }
+  };
+
+  const resetOtpFormTouchGesture = () => {
+    otpFormTouchStartYRef.current = null;
+    otpFormTouchMaxDownRef.current = 0;
+    otpFormTouchMaxUpRef.current = 0;
+    otpFormGestureFromControlRef.current = false;
   };
 
   const handleOtpContentTouchStart = (
     event: React.TouchEvent<HTMLDivElement>
   ) => {
+    otpFormGestureFromControlRef.current = touchStartedOnAuthSheetFormControl(
+      event.target
+    );
     otpFormTouchStartYRef.current = event.touches[0]?.clientY ?? null;
+    otpFormTouchMaxDownRef.current = 0;
+    otpFormTouchMaxUpRef.current = 0;
   };
 
   const handleOtpContentTouchMove = (
@@ -927,29 +1006,56 @@ export default function SignUpPopup({
     if (!isOtpMobileLayout) return;
     const startY = otpFormTouchStartYRef.current;
     if (startY == null) return;
-    const isAtTop = event.currentTarget.scrollTop <= 0;
 
     const deltaY = event.touches[0].clientY - startY;
-    if (!isOtpSheetExpanded && deltaY < -14) {
-      setIsOtpSheetExpanded(true);
-      otpFormTouchStartYRef.current = null;
-      return;
-    }
-
-    if (!isOtpSheetExpanded && deltaY > 64 && isAtTop) {
-      handleClose();
-      otpFormTouchStartYRef.current = null;
-      return;
-    }
-
-    if (isOtpSheetExpanded && deltaY > 14 && isAtTop) {
-      setIsOtpSheetExpanded(false);
-      otpFormTouchStartYRef.current = null;
-    }
+    otpFormTouchMaxDownRef.current = Math.max(
+      otpFormTouchMaxDownRef.current,
+      deltaY
+    );
+    otpFormTouchMaxUpRef.current = Math.max(
+      otpFormTouchMaxUpRef.current,
+      -deltaY
+    );
   };
 
-  const handleOtpContentTouchEnd = () => {
-    otpFormTouchStartYRef.current = null;
+  const handleOtpContentTouchEnd = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    if (!isOtpMobileLayout) {
+      resetOtpFormTouchGesture();
+      return;
+    }
+    if (otpFormTouchStartYRef.current == null) {
+      resetOtpFormTouchGesture();
+      return;
+    }
+
+    const startedOnField = otpFormGestureFromControlRef.current;
+    const isAtTop = event.currentTarget.scrollTop <= 0;
+    const maxDown = otpFormTouchMaxDownRef.current;
+    const maxUp = otpFormTouchMaxUpRef.current;
+
+    resetOtpFormTouchGesture();
+
+    if (startedOnField) {
+      return;
+    }
+
+    if (!isOtpSheetExpanded && maxUp >= MOBILE_AUTH_SHEET_EXPAND_PX) {
+      setIsOtpSheetExpanded(true);
+    } else if (
+      !isOtpSheetExpanded &&
+      maxDown >= MOBILE_AUTH_SHEET_DISMISS_PX &&
+      isAtTop
+    ) {
+      handleClose();
+    } else if (
+      isOtpSheetExpanded &&
+      maxDown >= MOBILE_AUTH_SHEET_COLLAPSE_PX &&
+      isAtTop
+    ) {
+      setIsOtpSheetExpanded(false);
+    }
   };
 
   const handleDismissTouchStart = (event: React.TouchEvent<HTMLElement>) => {
@@ -1374,6 +1480,11 @@ export default function SignUpPopup({
                 onTouchEnd={
                   isOtpMobileLayout
                     ? handleOtpContentTouchEnd
+                    : handleDismissTouchEnd
+                }
+                onTouchCancel={
+                  isOtpMobileLayout
+                    ? resetOtpFormTouchGesture
                     : handleDismissTouchEnd
                 }
               >
@@ -2300,6 +2411,7 @@ export default function SignUpPopup({
                 onTouchStart={handleLoginFormTouchStart}
                 onTouchMove={handleLoginFormTouchMove}
                 onTouchEnd={handleLoginFormTouchEnd}
+                onTouchCancel={resetLoginFormTouchGesture}
               >
                 {isPhoneViewport && (
                   <button
