@@ -94,6 +94,7 @@ const MOBILE_AUTH_SHEET_EXPAND_PX = 36;
 const MOBILE_AUTH_SHEET_COLLAPSE_PX = 110;
 const MOBILE_AUTH_SHEET_DISMISS_PX = 200;
 const MOBILE_AUTH_SHEET_WHEEL_MIN_ABS = 20;
+let hasConsumedAuthLoginOpen = false;
 
 /** If the gesture begins on a credential or form control, never treat it as sheet dismiss (parent still receives bubbled events). */
 function touchStartedOnAuthSheetFormControl(
@@ -470,7 +471,13 @@ export default function SignUpPopup({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   useEffect(() => {
-    if (searchParams.get("auth") !== "login") return;
+    const shouldAutoOpenLogin = searchParams.get("auth") === "login";
+    if (!shouldAutoOpenLogin) {
+      hasConsumedAuthLoginOpen = false;
+      return;
+    }
+    if (hasConsumedAuthLoginOpen) return;
+    hasConsumedAuthLoginOpen = true;
 
     setActiveView("login");
     setOpen(true);
