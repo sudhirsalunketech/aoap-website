@@ -426,3 +426,65 @@ export const submitBookingRequest = async (payload: BookingRequestPayload) => {
   const response = await axiosAPI.post("/booking-requests", payload);
   return response;
 };
+
+// Forgot / Reset Password
+export type ResetPasswordPayload = {
+  email: string;
+};
+
+export type ResetPasswordResponse = {
+  resetUrl: string;
+  message?: string;
+};
+
+/**
+ * Request a password reset email.
+ * Sends a reset link to the provided email address.
+ */
+export const resetGuestPassword = async (
+  payload: ResetPasswordPayload
+): Promise<ResetPasswordResponse> => {
+  const response = await axiosAPI.post<ResetPasswordResponse>(
+    "/guest/reset/password",
+    payload
+  );
+  return response as unknown as ResetPasswordResponse;
+};
+
+/**
+ * Validate token .
+ * Checks for token validity expired or active.
+ */
+
+export type ValidateTokenResponse = {
+  statusCode: number;
+  message: string;
+};
+
+export const ValidateToken = async (token: string) => {
+  const response = await axiosAPI.get("/guest/reset/password/validate", {
+    params: { token: token },
+  });
+  return response as unknown as ValidateTokenResponse;
+};
+
+export type changePasswordPayload = {
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+};
+export type ChangePasswordResponse = {
+  statusCode: number;
+  message: string;
+};
+/**
+ * Set new password.
+ * Sets new password with token,email and newPasswod.
+ */
+export const SetNewPassword = async (payload: changePasswordPayload) => {
+  const response = await axiosAPI.post(
+    "/guest/reset/password/confirm",
+    payload
+  );
+  return response as unknown as ChangePasswordResponse;
+};

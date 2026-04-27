@@ -5,13 +5,13 @@ import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import Lottie from "lottie-react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import styles from "./AccountCreatedPopup.module.scss";
 
 type AccountCreatedPopupProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onGoToAccount?: () => void;
+  onGoToAccount?: () => Promise<void> | void;
 };
 
 export default function AccountCreatedPopup({
@@ -19,12 +19,20 @@ export default function AccountCreatedPopup({
   onOpenChange,
   onGoToAccount,
 }: AccountCreatedPopupProps) {
-  const router = useRouter();
+  const [isNavigating, setIsNavigating] = useState(false);
 
-  const handleGoToAccount = () => {
-    onOpenChange(false);
-    onGoToAccount?.();
-    router.push("/account");
+  const handleGoToAccount = async () => {
+    if (isNavigating) return;
+    setIsNavigating(true);
+    try {
+      if (onGoToAccount) {
+        await onGoToAccount();
+      } else {
+        onOpenChange(false);
+      }
+    } finally {
+      setIsNavigating(false);
+    }
   };
 
   return (
@@ -94,10 +102,11 @@ export default function AccountCreatedPopup({
               iconSrc="/images/svg/arrow-forward.svg"
             /> */}
             <CTAButtonV2
-              text="Go to your Account"
+              text={isNavigating ? "Opening Account..." : "Go to My Account"}
               variant="orange"
               onClick={handleGoToAccount}
               iconSrc="/images/svg/arrow-forward.svg"
+              disabled={isNavigating}
             />
           </div>
         </div>
