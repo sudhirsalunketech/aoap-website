@@ -43,7 +43,6 @@ const getChecklistItems = (password: string) => [
     label: "At least an uppercase letter",
     check: PASSWORD_UPPERCASE_REGEX.test(password),
   },
-
   { label: "At least a number", check: PASSWORD_NUMBER_REGEX.test(password) },
   {
     label: "At least a special character",
