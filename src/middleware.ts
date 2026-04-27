@@ -4,9 +4,20 @@ import { NextRequest, NextResponse } from "next/server";
 
 const intlMiddleware = createMiddleware(routing);
 
+function isAuthCallbackTokenRedirectPath(pathname: string): boolean {
+  const p = pathname.toLowerCase();
+  // OAuth/magic-link handler only — not password-reset links (?token=jwt).
+  if (p.includes("/callback")) return false;
+  if (p.includes("resetpassword")) return false;
+  return true;
+}
+
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (!pathname.includes("/callback") && request.url.includes("token=")) {
+  if (
+    isAuthCallbackTokenRedirectPath(pathname) &&
+    request.url.includes("token=")
+  ) {
     const parsed = new URL(request.url);
     const token = parsed.searchParams.get("token");
     if (token) {
