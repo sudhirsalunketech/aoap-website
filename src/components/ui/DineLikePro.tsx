@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import ActivityCardWithHover from "@/components/activities/ActivityCardWithHover";
-import { CardData } from "@/lib/constants/activitiesData";
+import { CardData } from "@/types/activities";
 import Image from "next/image";
 import Link from "next/link";
 import { useMobile } from "@/hooks/useMobile";

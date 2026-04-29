@@ -9,6 +9,8 @@ export type Pin = {
   category: string;
   amenities?: string[];
   path?: string;
+  imageOnly?: boolean;
+  labelPosition?: "below" | "right" | "top";
 };
 
 export const MAP_PINS: Pin[] = [
@@ -25,6 +27,90 @@ export const MAP_PINS: Pin[] = [
       "Timed Racing Sessions",
       "Spectator Viewing Area",
     ],
+  },
+  {
+    label: "Bonfires & S’mores",
+    category: "Bonfires & S’mores",
+    left: "15%",
+    top: "15%",
+    slug: "bonfires-and-smores",
+    images: ["/images/activities/bonfire-and-smore.webp"],
+    imageOnly: true,
+  },
+  {
+    label: "Archery & Axe Throwing",
+    category: "Archery & Axe Throwing",
+    left: "20%",
+    top: "13%",
+    slug: "archery-and-axe-throwing",
+    images: ["/images/activities/archery-course.webp"],
+    imageOnly: true,
+    labelPosition: "below",
+  },
+  {
+    label: "Laundry Room",
+    category: "Laundry Room",
+    left: "25%",
+    top: "60%",
+    slug: "laundry-room",
+    images: ["/images/amenities/laundromat.png"],
+    imageOnly: true,
+  },
+  {
+    label: "Animal Encounter",
+    category: "Animal Encounter",
+    left: "16%",
+    top: "92%",
+    slug: "animal-encounter",
+    labelPosition: "right",
+    images: ["/images/activities/animal-encounter.webp"],
+    imageOnly: true,
+  },
+  {
+    label: "Laundry Room",
+    category: "Laundry Room",
+    left: "32%",
+    top: "64%",
+    slug: "laundry-room",
+    images: ["/images/amenities/laundromat.png"],
+    imageOnly: true,
+  },
+  {
+    label: "Outdoor Movie Nights",
+    category: "Outdoor Movie Nights",
+    left: "33%",
+    top: "75%",
+    labelPosition: "right",
+    slug: "outdoor-movie-nights",
+    images: ["/images/activities/outdoor-movie-nights.webp"],
+    imageOnly: true,
+  },
+  {
+    label: "Lawn Games",
+    category: "Lawn Games",
+    left: "30%",
+    top: "80%",
+    slug: "lawn-games",
+    images: ["/images/activities/jumbo-lawn-games.webp"],
+    imageOnly: true,
+  },
+  {
+    label: "The Launch Pad",
+    category: "The Launch Pad",
+    left: "58%",
+    top: "87%",
+    slug: "the-launch-pad",
+    images: [""],
+    imageOnly: true,
+  },
+  {
+    label: "Pond Fishing",
+    category: "Pond Fishing",
+    left: "87%",
+    top: "74%",
+    slug: "pond-fishing",
+    images: ["/images/activities/pond-fishing.webp"],
+    imageOnly: true,
   },
   {
     label: "Trails",
@@ -83,6 +169,7 @@ export const MAP_PINS: Pin[] = [
     top: "61%",
     slug: "resort-pool",
     images: MAP_PIN_IMAGES["POOL"],
+    labelPosition: "top",
     path: "/amenities/resort-pool",
     amenities: [
       "Private Pool Cabanas",
@@ -109,10 +196,11 @@ export const MAP_PINS: Pin[] = [
   {
     label: "Figure 8 Course",
     category: "Figure 8 Course",
-    left: "38%",
-    top: "70%",
+    left: "39%",
+    top: "63%",
     slug: "race-tracks",
     images: MAP_PIN_IMAGES["FIGURE 8 COURSE"],
+    labelPosition: "top",
     amenities: [
       "Figure-8 Racing Track",
       "High Adrenaline Turns",
@@ -138,7 +226,7 @@ export const MAP_PINS: Pin[] = [
     label: "Boulder Alley",
     category: "Boulder Alley",
     left: "70%",
-    top: "70%",
+    top: "63%",
     slug: "race-tracks",
     images: MAP_PIN_IMAGES["DRAG STRIP"],
     amenities: [
@@ -152,7 +240,7 @@ export const MAP_PINS: Pin[] = [
     label: "Drag Strip",
     category: "Drag Strip",
     left: "60%",
-    top: "81%",
+    top: "77%",
     slug: "drag-strip",
     images: MAP_PIN_IMAGES["DRAG STRIP"],
     path: "/amenities/drag-strip",
@@ -167,7 +255,7 @@ export const MAP_PINS: Pin[] = [
     label: "Pavilion",
     category: "Pavilion",
     left: "29%",
-    top: "80%",
+    top: "73%",
     slug: "pavilion",
     images: MAP_PIN_IMAGES["PAVILION"],
     path: "/amenities/pavilion",
@@ -196,8 +284,8 @@ export const MAP_PINS: Pin[] = [
   {
     label: "POND CABIN",
     category: "Pond Cabin",
-    left: "85%",
-    top: "80%",
+    left: "80%",
+    top: "70%",
     slug: "trails",
     images: MAP_PIN_IMAGES["LAKE HOUSE"],
     path: "/accommodations/pond-cabin",
@@ -226,6 +314,14 @@ export const MAP_PINS: Pin[] = [
 
 export const CATEGORY_COLORS: Record<string, string> = {
   "Go-Karts": "#0e1a79",
+  "Bonfires & S’mores": "#B45309",
+  "Archery & Axe Throwing": "#7C2D12",
+  "Animal Encounter": "#166534",
+  "Laundry Room": "#0369A1",
+  "Outdoor Movie Nights": "#6D28D9",
+  "Lawn Games": "#4D7C0F",
+  "The Launch Pad": "#0F766E",
+  "Pond Fishing": "#1D4ED8",
   Trails: "#6B8E4E",
   "RC Track": " #b92828",
   "Short Course": "#000000",
@@ -298,5 +394,37 @@ export const MAP_FILTERS = [
   {
     label: "Trails",
     icon: "/images/svg/entrance.svg",
+  },
+  {
+    label: "Bonfires & S’mores",
+    icon: "/icons/bonfire-icon.svg",
+  },
+  {
+    label: "Archery & Axe Throwing",
+    icon: "/icons/archery-axe-throwing.svg",
+  },
+  {
+    label: "Animal Encounter",
+    icon: "/icons/animal-encounter.svg",
+  },
+  {
+    label: "Laundry Room",
+    icon: "/icons/laundry-room.svg",
+  },
+  {
+    label: "Outdoor Movie Nights",
+    icon: "/icons/outdoor-movie-nights.svg",
+  },
+  {
+    label: "Lawn Games",
+    icon: "/icons/lawn-games.svg",
+  },
+  {
+    label: "The Launch Pad",
+    icon: "/icons/launch-pad.svg",
+  },
+  {
+    label: "Pond Fishing",
+    icon: "/icons/pond-fishing.svg",
   },
 ];
