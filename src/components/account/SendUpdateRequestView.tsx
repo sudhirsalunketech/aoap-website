@@ -247,7 +247,7 @@ export default function SendUpdateRequestView() {
     try {
       setIsSubmitting(true);
 
-      await api.post("/booking/booking-special-requests", {
+      await api.post("/booking/special-requests", {
         bookingCode: trimmedBookingId,
         subject: trimmedSubject,
         message: trimmedMessage,
