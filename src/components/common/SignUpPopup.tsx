@@ -56,6 +56,7 @@ import {
 import { useAppDispatch } from "@/store/hooks";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isAxiosError } from "axios";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -811,8 +812,10 @@ export default function SignUpPopup({
         if (!token) return;
         dispatch(setTokenFromCallback(token));
         await dispatch(fetchProfileThunk()).unwrap();
-      } catch {
-        // Non-blocking: profile can be fetched later.
+      } catch (error) {
+        if (isAxiosError(error)) {
+          showToast.error("Error", "Unable to fetch profile");
+        }
       } finally {
         setPendingPostSignupHydration(false);
       }

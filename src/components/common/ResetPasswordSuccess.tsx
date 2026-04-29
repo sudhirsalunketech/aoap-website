@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import Image from "next/image";
-import router from "next/router";
+import { useRouter } from "next/navigation";
 import CTAButtonV2 from "./CTAButtonV2";
 
 type successModalProp = {
@@ -15,6 +15,7 @@ export const SuccessModal = ({
   navigating,
   onOpenChange,
 }: successModalProp) => {
+  const router = useRouter();
   return (
     <>
       <div className="absolute inset-0 z-100 h-screen bg-black/30 w-full backdrop-blur-md flex justify-center items-center">
