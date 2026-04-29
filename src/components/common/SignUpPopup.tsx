@@ -2,6 +2,7 @@
 
 import AccountCreatedPopup from "@/components/common/AccountCreatedPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import ForgotPassword from "@/components/common/ForgotPassword";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
@@ -27,8 +28,7 @@ import {
   type LoginFormData,
   type SignUpFormData,
 } from "@/data/signUpPopupSchemas";
-import { Link } from "@/i18n/navigation";
-import { fetchUserProfile } from "@/lib/api/auth";
+import { Link, useRouter } from "@/i18n/navigation";
 import {
   loginGuestWithMobile,
   requestEditContact,
@@ -43,8 +43,6 @@ import {
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import {
   EDIT_MOBILE_MAX_DIGITS,
-  getFriendlyBackendMessage,
-  resolveCountryCodeFromFullNumber,
   validateEmailIndustry,
   validateUsPhone10,
 } from "@/lib/constants/authValidation";
@@ -58,8 +56,10 @@ import {
 import { useAppDispatch } from "@/store/hooks";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { startOfToday, subYears } from "date-fns";
+import { isAxiosError } from "axios";
+import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
+import { usePathname, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -74,13 +74,6 @@ type SignUpPopupProps = {
   defaultView?: "register" | "login";
 };
 
-type ProfileVerificationStatus = {
-  email: string;
-  mobile: string;
-  emailUnverified: boolean;
-  mobileUnverified: boolean;
-};
-
 const AUTH_TOAST_COPY = {
   loginFailed: {
     title: "Login failed",
@@ -88,11 +81,11 @@ const AUTH_TOAST_COPY = {
   },
   loggedIn: {
     title: "Logged in successfully",
-    message: "Welcome back! You're now signed in.",
+    message: "Welcome back! You&apos;re now signed in.",
   },
   loggedOut: {
     title: "Logged out",
-    message: "You've been signed out successfully.",
+    message: "You&apos;ve been signed out successfully.",
   },
 } as const;
 
@@ -102,6 +95,7 @@ const MOBILE_AUTH_SHEET_EXPAND_PX = 36;
 const MOBILE_AUTH_SHEET_COLLAPSE_PX = 110;
 const MOBILE_AUTH_SHEET_DISMISS_PX = 200;
 const MOBILE_AUTH_SHEET_WHEEL_MIN_ABS = 20;
+let hasConsumedAuthLoginOpen = false;
 
 /** If the gesture begins on a credential or form control, never treat it as sheet dismiss (parent still receives bubbled events). */
 function touchStartedOnAuthSheetFormControl(
@@ -110,7 +104,7 @@ function touchStartedOnAuthSheetFormControl(
   if (!(target instanceof Element)) return false;
   return Boolean(
     target.closest(
-      "input, textarea, select, button, a, label, [role='combobox'], [role='listbox'], [role='option'], [role='spinbutton']"
+      "input, textarea, select, button, a, label, [role=&apos;combobox&apos;], [role=&apos;listbox&apos;], [role=&apos;option&apos;], [role=&apos;spinbutton&apos;]"
     )
   );
 }
@@ -154,6 +148,7 @@ export default function SignUpPopup({
   countryCodeOptions = [],
   defaultView = "login",
 }: SignUpPopupProps) {
+  const router = useRouter();
   const mergedCountryCodeOptions = useMemo(
     () =>
       Array.from(
@@ -167,10 +162,11 @@ export default function SignUpPopup({
 
   const [open, setOpen] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
-  const [accountCreatedModalKey, setAccountCreatedModalKey] = useState(0);
-  const [activeView, setActiveView] = useState<"register" | "login">(
-    defaultView
-  );
+  const [pendingPostSignupHydration, setPendingPostSignupHydration] =
+    useState(false);
+  const [activeView, setActiveView] = useState<
+    "register" | "login" | "forgotPassword"
+  >(defaultView);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [countryCode, setCountryCode] = useState("+1");
   const [loginPhoneError, setLoginPhoneError] = useState("");
@@ -240,7 +236,8 @@ export default function SignUpPopup({
   const otpFormGestureFromControlRef = useRef(false);
   const otpContentContainerRef = useRef<HTMLDivElement | null>(null);
   const dismissTouchStartYRef = useRef<number | null>(null);
-  const maxDobDate = useMemo(() => subYears(startOfToday(), 18), []);
+
+  const [forgotPasswordEmail, setForgotPasswordEmail] = useState<string>("");
 
   const dispatch = useAppDispatch();
 
@@ -472,6 +469,27 @@ export default function SignUpPopup({
     };
   }, []);
 
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const shouldAutoOpenLogin = searchParams.get("auth") === "login";
+    if (!shouldAutoOpenLogin) {
+      hasConsumedAuthLoginOpen = false;
+      return;
+    }
+    if (hasConsumedAuthLoginOpen) return;
+    hasConsumedAuthLoginOpen = true;
+
+    setActiveView("login");
+    setOpen(true);
+
+    // remove query so modal doesn't reopen on refresh
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("auth");
+    const next = params.toString();
+    router.replace(next ? `${pathname}?${next}` : pathname);
+  }, [pathname, router, searchParams]);
+
   const isOtpComplete =
     (!needsMobileVerification || mobileOtp.every((d) => d !== "")) &&
     (!needsEmailVerification || emailOtp.every((d) => d !== ""));
@@ -539,67 +557,38 @@ export default function SignUpPopup({
 
   const validateEditedEmail = (raw: string) => validateEmailIndustry(raw);
 
-  const resolveCountryCodeFromFullNumber = useCallback(
-    (full: string): { code: string; digits: string } => {
-      const trimmed = (full ?? "").trim();
-      const digitsOnly = trimmed.replace(/\D/g, "");
-      if (!digitsOnly) return { code: "+1", digits: "" };
-
-      const codes = COUNTRIES.map((c) => c.code).sort(
-        (a, b) => b.length - a.length
-      );
-      const match =
-        codes.find((code) => trimmed.startsWith(code)) ??
-        codes.find((code) => digitsOnly.startsWith(code.replace("+", "")));
-
-      if (match) {
-        const remainder = trimmed.startsWith(match)
-          ? trimmed.slice(match.length)
-          : digitsOnly.slice(match.replace("+", "").length);
-        // Keep only national-number digits for editing. Cap so total digits (cc + national) <= 15.
-        const ccDigits = match.replace(/\D/g, "").length;
-        const maxNational = Math.max(0, EDIT_MOBILE_MAX_DIGITS - ccDigits);
+  const validateEditedMobileDigits = useCallback(
+    (digitsRaw: string) => {
+      const digits = digitsRaw.replace(/\D/g, "");
+      if (!digits) {
         return {
-          code: match,
-          digits: remainder.replace(/\D/g, "").slice(0, maxNational),
+          value: null as string | null,
+          error: "Phone Number is required",
         };
       }
 
-      // Fallback: assume "+1" and last 10 digits.
-      return { code: "+1", digits: digitsOnly.slice(-10) };
+      const ccDigits = editMobileCountryCode.replace(/\D/g, "").length;
+      const maxNational = Math.max(0, EDIT_MOBILE_MAX_DIGITS - ccDigits);
+      // Requirement: at least 10 digits excluding country code.
+      if (digits.length < 10) {
+        return {
+          value: null as string | null,
+          error: "Phone Number must be at least 10 digits",
+        };
+      }
+      if (digits.length > maxNational) {
+        return { value: null as string | null, error: "Invalid Phone Number" };
+      }
+
+      // Avoid obviously bogus values (all same digit)
+      if (/^(\d)\1+$/.test(digits)) {
+        return { value: null as string | null, error: "Invalid Phone Number" };
+      }
+
+      return { value: `${editMobileCountryCode}${digits}`, error: "" };
     },
-    []
+    [editMobileCountryCode]
   );
-
-  const validateEditedMobileDigits = (digitsRaw: string) => {
-    const digits = digitsRaw.replace(/\D/g, "");
-    if (!digits) {
-      return {
-        value: null as string | null,
-        error: "Phone Number is required",
-      };
-    }
-
-    const ccDigits = editMobileCountryCode.replace(/\D/g, "").length;
-    const maxNational = Math.max(0, EDIT_MOBILE_MAX_DIGITS - ccDigits);
-    // Requirement: at least 10 digits excluding country code.
-    if (digits.length < 10) {
-      return {
-        value: null as string | null,
-        error: "Phone Number must be at least 10 digits",
-      };
-    }
-    if (digits.length > maxNational) {
-      return { value: null as string | null, error: "Invalid Phone Number" };
-    }
-
-    // Avoid obviously bogus values (all same digit)
-    if (/^(\d)\1+$/.test(digits)) {
-      return { value: null as string | null, error: "Invalid Phone Number" };
-    }
-
-    return { value: `${editMobileCountryCode}${digits}`, error: "" };
-  };
 
   const handleEditMobileDigitsChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -616,13 +605,13 @@ export default function SignUpPopup({
       const { error } = validateEditedMobileDigits(digits);
       setEditMobileError(error);
     },
-    [editMobileCountryCode]
+    [editMobileCountryCode, validateEditedMobileDigits]
   );
 
   const handleEditMobileDigitsBlur = useCallback(() => {
     const { error } = validateEditedMobileDigits(editMobileDigits);
     setEditMobileError(error);
-  }, [editMobileDigits, editMobileCountryCode]);
+  }, [editMobileDigits, validateEditedMobileDigits]);
 
   const handleEditContact = async (type: "email" | "mobile") => {
     const payload: { email?: string; mobile?: string } = {};
@@ -717,17 +706,22 @@ export default function SignUpPopup({
 
       // Signup OTP: token often lives only in `signupOtpToken` until now — persist before profile fetch
       // so we avoid 401 → hard redirect and the account-created modal can show.
+      const isNewAccountSignup = !mobileLoginOtpMode && !otpOnlyMode;
+
       if (!mobileLoginOtpMode) {
         const otpSessionToken = getOtpRequestToken();
         if (otpSessionToken) {
           localStorage.setItem(AUTH_TOKEN_KEY, otpSessionToken);
-          dispatch(setTokenFromCallback(otpSessionToken));
+          // Keep popup mounted long enough to render AccountCreatedPopup.
+          // Updating auth store immediately can swap header UI and unmount this component.
+          if (!isNewAccountSignup) {
+            dispatch(setTokenFromCallback(otpSessionToken));
+          }
         }
       }
 
       setOtpSuccess(true);
 
-      const isNewAccountSignup = !mobileLoginOtpMode && !otpOnlyMode;
       if (!isNewAccountSignup) {
         showToast.success(
           AUTH_TOAST_COPY.loggedIn.title,
@@ -737,27 +731,28 @@ export default function SignUpPopup({
 
       // Ensure profile (and derived "logged-in" UI state) is hydrated before we show
       // the account-created success modal.
-      try {
-        const hasToken =
-          typeof window !== "undefined" &&
-          !!localStorage.getItem(AUTH_TOKEN_KEY);
-        if (hasToken) {
-          await dispatch(fetchProfileThunk()).unwrap();
+      if (!isNewAccountSignup) {
+        try {
+          const hasToken =
+            typeof window !== "undefined" &&
+            !!localStorage.getItem(AUTH_TOKEN_KEY);
+          if (hasToken) {
+            await dispatch(fetchProfileThunk()).unwrap();
+          }
+        } catch {
+          // Non-blocking: modal can still show; profile will be re-fetched later.
         }
-      } catch {
-        // Non-blocking: modal can still show; profile will be re-fetched later.
       }
 
       if (isNewAccountSignup) {
-        showToast.success("Success!", "Account created successfully");
         flushSync(() => {
           resetOtpState();
           setOpen(false);
           setActiveView(defaultView);
           resetAllForms();
+          setPendingPostSignupHydration(true);
         });
         window.setTimeout(() => {
-          setAccountCreatedModalKey((k) => k + 1);
           setShowSuccessPopup(true);
         }, 300);
       } else {
@@ -766,7 +761,7 @@ export default function SignUpPopup({
         setActiveView(defaultView);
         resetAllForms();
       }
-    } catch (err) {
+    } catch {
       // Do not surface raw backend messages (e.g. DB constraint errors) to users.
       showToast.error("Error!", "OTP verification failed. Please try again.");
     } finally {
@@ -803,6 +798,55 @@ export default function SignUpPopup({
     setIsOtpSheetExpanded(false);
     resetAllForms();
   };
+
+  const handleAccountCreatedOpenChange = useCallback(
+    async (nextOpen: boolean) => {
+      setShowSuccessPopup(nextOpen);
+      if (nextOpen || !pendingPostSignupHydration) return;
+
+      try {
+        const token =
+          typeof window !== "undefined"
+            ? localStorage.getItem(AUTH_TOKEN_KEY)
+            : null;
+        if (!token) return;
+        dispatch(setTokenFromCallback(token));
+        await dispatch(fetchProfileThunk()).unwrap();
+      } catch (error) {
+        if (isAxiosError(error)) {
+          showToast.error("Error", "Unable to fetch profile");
+        }
+      } finally {
+        setPendingPostSignupHydration(false);
+      }
+    },
+    [dispatch, pendingPostSignupHydration]
+  );
+
+  const handleGoToAccountFromSuccess = useCallback(async () => {
+    const token =
+      typeof window !== "undefined"
+        ? localStorage.getItem(AUTH_TOKEN_KEY)
+        : null;
+
+    setShowSuccessPopup(false);
+
+    if (!token) {
+      setPendingPostSignupHydration(false);
+      router.push("/account");
+      return;
+    }
+
+    try {
+      dispatch(setTokenFromCallback(token));
+      await dispatch(fetchProfileThunk()).unwrap();
+    } catch {
+      // Non-blocking: navigate even if profile hydration fails.
+    } finally {
+      setPendingPostSignupHydration(false);
+      router.push("/account");
+    }
+  }, [dispatch, router]);
 
   const handleLoginHandleTouchStart = (
     event: React.TouchEvent<HTMLButtonElement>
@@ -1062,23 +1106,20 @@ export default function SignUpPopup({
     dismissTouchStartYRef.current = event.touches[0]?.clientY ?? null;
   };
 
-  const handleDismissTouchMove = (event: React.TouchEvent<HTMLElement>) => {
+  const handleDismissTouchMove = () => {
     if (!isPhoneViewport) return;
     if (activeView !== "register") return;
     const startY = dismissTouchStartYRef.current;
     if (startY == null) return;
 
     // Keep touch tracking only; do not close on scroll/swipe.
-    void event;
   };
 
   const handleDismissTouchEnd = () => {
     dismissTouchStartYRef.current = null;
   };
 
-  const handleRegisterWheelDismiss = (
-    event: React.WheelEvent<HTMLDivElement>
-  ) => {
+  const handleRegisterWheelDismiss = () => {
     if (!isPhoneViewport || activeView !== "register") return;
     // Intentionally no close-on-scroll behavior.
   };
@@ -1099,52 +1140,6 @@ export default function SignUpPopup({
     resetAllForms();
     setActiveView("login");
   };
-
-  const getProfileVerificationStatus =
-    async (): Promise<ProfileVerificationStatus> => {
-      // Supports both shapes: { statusCode, data: {...} } and direct profile object.
-      const rawResponse = (await fetchUserProfile()) as {
-        data?: {
-          email?: string | null;
-          mobile?: string | null;
-          isEmailVerified?: boolean;
-          isMobileVerified?: boolean;
-          guest?: {
-            email?: string | null;
-            mobile?: string | null;
-            isEmailVerified?: boolean;
-            isMobileVerified?: boolean;
-          };
-        };
-        email?: string | null;
-        mobile?: string | null;
-        isEmailVerified?: boolean;
-        isMobileVerified?: boolean;
-        guest?: {
-          email?: string | null;
-          mobile?: string | null;
-          isEmailVerified?: boolean;
-          isMobileVerified?: boolean;
-        };
-      };
-
-      const profile = rawResponse?.data ?? rawResponse;
-      console.log(profile);
-      const guest = profile?.guest ?? {};
-      const email = (guest.email ?? profile?.email ?? "") || "";
-      const mobile = (guest.mobile ?? profile?.mobile ?? "") || "";
-      const emailVerified =
-        guest.isEmailVerified ?? profile?.isEmailVerified ?? false;
-      const mobileVerified =
-        guest.isMobileVerified ?? profile?.isMobileVerified ?? false;
-
-      return {
-        email,
-        mobile,
-        emailUnverified: !emailVerified,
-        mobileUnverified: !mobileVerified,
-      };
-    };
 
   const onSubmit = async (data: SignUpFormData) => {
     try {
@@ -1300,7 +1295,7 @@ export default function SignUpPopup({
       if (backendMessage.toLowerCase().includes("not verified")) {
         showToast.error(
           "Not Registered",
-          "You're not registered yet. Please sign up to verify your account"
+          "You&apos;re not registered yet. Please sign up to verify your account"
         );
         setLoginPhoneError(""); // Clear the red text under the input if you only want the toast
       } else {
@@ -1359,7 +1354,7 @@ export default function SignUpPopup({
         if (emailUnverified || mobileUnverified) {
           showToast.error(
             "Not Registered",
-            "You're not registered yet. Please sign up to verify your account"
+            "You&apos;re not registered yet. Please sign up to verify your account"
           );
 
           // Reset login form fields to clear the unverified state
@@ -1380,8 +1375,7 @@ export default function SignUpPopup({
         AUTH_TOAST_COPY.loggedIn.message
       );
       handleClose();
-    } catch (err) {
-      const error = err as { response?: { data?: { message?: string } } };
+    } catch {
       showToast.error(
         AUTH_TOAST_COPY.loginFailed.title,
         AUTH_TOAST_COPY.loginFailed.message,
@@ -1445,13 +1439,15 @@ export default function SignUpPopup({
                   isOtpMobileLayout ? styles.otpMobileImageContainer : ""
                 }`}
               >
-                <Image
-                  src="/images/AOA-icon-white-text-transparent.png"
-                  alt="AOA"
-                  width={120}
-                  height={55.31}
-                  className={styles.panelLogoImage}
-                />
+                {!isOtpMobileLayout && (
+                  <Image
+                    src="/images/AOA-icon-white-text-transparent.png"
+                    alt="AOA"
+                    width={120}
+                    height={55.31}
+                    className={styles.panelLogoImage}
+                  />
+                )}
               </div>
               <div
                 ref={otpContentContainerRef}
@@ -1495,21 +1491,7 @@ export default function SignUpPopup({
                     onClick={handleRegisterBack}
                     aria-label="Go back"
                   >
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M15 6L9 12L15 18"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <ChevronLeft size="6" />
                   </button>
                 )}
                 <div className={styles.topActionRow}>
@@ -1523,21 +1505,7 @@ export default function SignUpPopup({
                         className={`${styles.closeButton} ${styles.registerCloseButton}`}
                         aria-label="Close sign up"
                       >
-                        <svg
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M18 6L6 18M6 6L18 18"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                        <ChevronLeft size="6" />
                       </button>
                     </>
                   )}
@@ -2392,13 +2360,15 @@ export default function SignUpPopup({
                   styles.loginImageContainer
                 }`}
               >
-                <Image
-                  src="/images/AOA-icon-white-text-transparent.png"
-                  alt="AOA"
-                  width={120}
-                  height={55.31}
-                  className={styles.panelLogoImage}
-                />
+                {!isPhoneViewport && (
+                  <Image
+                    src="/images/AOA-icon-white-text-transparent.png"
+                    alt="AOA"
+                    width={120}
+                    height={55.31}
+                    className={styles.panelLogoImage}
+                  />
+                )}
               </div>
 
               <div
@@ -2626,6 +2596,20 @@ export default function SignUpPopup({
                       {...registerLogin("loginPassword")}
                     />
 
+                    <div className="text-right mb-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const currentEmail =
+                            getLoginValues().loginEmail || "";
+                          setForgotPasswordEmail(currentEmail);
+                          setActiveView("forgotPassword");
+                        }}
+                        className={styles.forgotPasswordLink}
+                      >
+                        Forgot Password?
+                      </button>
+                    </div>
                     <div
                       className={`${styles.btnWrapper} ${styles.loginFieldWidth} mt-4`}
                     >
@@ -2788,14 +2772,24 @@ export default function SignUpPopup({
             </div>
           )}
           {/* LOGIN ENDS */}
+
+          {activeView === "forgotPassword" && (
+            <ForgotPassword
+              onClose={handleClose}
+              isPhoneViewport={isPhoneViewport}
+              currentLoginEmail={forgotPasswordEmail}
+              setView={setActiveView}
+            />
+          )}
         </DialogContent>
       </Dialog>
-      <AccountCreatedPopup
-        key={accountCreatedModalKey}
-        open={showSuccessPopup}
-        onOpenChange={setShowSuccessPopup}
-        // onGoToAccount={() => router.push("/account")}
-      />
+      <div>
+        <AccountCreatedPopup
+          open={showSuccessPopup}
+          onOpenChange={handleAccountCreatedOpenChange}
+          onGoToAccount={handleGoToAccountFromSuccess}
+        />
+      </div>
     </>
   );
 }
