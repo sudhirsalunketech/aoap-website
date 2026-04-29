@@ -19,12 +19,12 @@ export const SuccessModal = ({
     <>
       <div className="absolute inset-0 z-100 h-screen bg-black/30 w-full backdrop-blur-md flex justify-center items-center">
         <div className="relative bg-white shadow-xl rounded-xl p-8 w-lg z-100 flex flex-col justify-center items-center">
-          <div className="absolute top-4 right-4 hover-text-white hover:bg-[var(--brand-orange)] p-1 rounded-full">
+          <div className="absolute top-4 right-4 hover-text-white hover:bg-[var(--brand-orange)] p-1 rounded-full group">
             <X
               size="16"
-              className="hover:!text-white"
+              className="group-hover:!text-white"
               onClick={() => {
-                window.location.href = "/";
+                router.push("/");
               }}
             />
           </div>

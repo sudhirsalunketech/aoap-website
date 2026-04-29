@@ -28,7 +28,7 @@ export default function ForgotPassword({
   // State
   const [email, setEmail] = useState<string>(currentLoginEmail);
   const [submitting, setSubmitting] = useState<boolean>(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string>("");
   const [sent, setSent] = useState<boolean>(false);
   const [resending, setResending] = useState<boolean>(false);
 
