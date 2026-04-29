@@ -9,6 +9,7 @@ import { SuccessModal } from "@/components/common/ResetPasswordSuccess";
 import styles from "@/components/common/SignUpPopup.module.scss";
 import MobileSidebar from "@/components/MobileSidebar";
 import {
+  isSignUpPasswordValid,
   PASSWORD_LOWERCASE_REGEX,
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
@@ -32,19 +33,6 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
 
-// Returns true if password meets all requirements
-const isPasswordValid = (password: string): boolean => {
-  if (!password) return false;
-  if (password.length < PASSWORD_MIN_LENGTH) return false;
-  if (password.length > PASSWORD_MAX_LENGTH) return false;
-  if (!PASSWORD_UPPERCASE_REGEX.test(password)) return false;
-  if (!PASSWORD_LOWERCASE_REGEX.test(password)) return false;
-  if (!PASSWORD_NUMBER_REGEX.test(password)) return false;
-  if (!PASSWORD_SPECIAL_CHAR_REGEX.test(password)) return false;
-  if (/\s/.test(password)) return false;
-  return true;
-};
-
 // Checklist items with dynamic status
 const getChecklistItems = (password: string) => [
   {
@@ -55,6 +43,7 @@ const getChecklistItems = (password: string) => [
     label: "At least an uppercase letter",
     check: PASSWORD_UPPERCASE_REGEX.test(password),
   },
+
   { label: "At least a number", check: PASSWORD_NUMBER_REGEX.test(password) },
   {
     label: "At least a special character",
@@ -79,7 +68,8 @@ const ResetPasswordContent = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
   // Show red border on password field only after user has typed and password is invalid
-  const showPasswordError = password.length > 0 && !isPasswordValid(password);
+  const showPasswordError =
+    password.length > 0 && !isSignUpPasswordValid(password);
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const e_mail = searchParams.get("email");
@@ -92,15 +82,22 @@ const ResetPasswordContent = () => {
     }
     try {
       const response = await ValidateToken(token);
-      console.log(response);
-      console.log("Full API Response:", response);
-
       const { statusCode, message } = response;
       if (statusCode == 200) {
         setIstokenVerified(true);
       }
     } catch (error) {
-      //catch is empty
+      const networkFailure =
+        isAxiosError(error) &&
+        (!error.response ||
+          error.code === "ERR_NETWORK" ||
+          error.code === "ECONNABORTED");
+      if (networkFailure) {
+        showToast.warning(
+          "Connection issue",
+          "Could not verify your reset link. Check your connection and try again."
+        );
+      }
     } finally {
       setIsVerifying(false);
       if (e_mail) {
@@ -129,7 +126,7 @@ const ResetPasswordContent = () => {
       setConfirmError("Please confirm your password");
     }
     // Check password validity
-    if (!isPasswordValid(password)) {
+    if (!isSignUpPasswordValid(password)) {
       // The checklist already shows what's missing, no need to set extra error
       return;
     }
