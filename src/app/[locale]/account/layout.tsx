@@ -113,9 +113,9 @@ export default function AccountLayout({
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const [expandedBookings, setExpandedBookings] = useState(true);
-  const [showLogoutView, setShowLogoutView] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [expandedBookings, setExpandedBookings] = useState<boolean>(true);
+  const [showLogoutView, setShowLogoutView] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const pathKey = getAccountPathKey(pathname);
 
   const activeSection = useMemo(() => {
