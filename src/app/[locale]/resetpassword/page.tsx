@@ -10,7 +10,6 @@ import styles from "@/components/common/SignUpPopup.module.scss";
 import MobileSidebar from "@/components/MobileSidebar";
 import {
   isSignUpPasswordValid,
-  PASSWORD_LOWERCASE_REGEX,
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_NUMBER_REGEX,
@@ -28,7 +27,7 @@ import { validateEmailIndustry } from "@/lib/constants/authValidation";
 import showToast from "@/lib/toast";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { isAxiosError } from "axios";
-import { ArrowLeft, Check, Dot, RectangleEllipsis, X } from "lucide-react";
+import { ArrowLeft, Check, Dot, RectangleEllipsis } from "lucide-react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
@@ -189,8 +188,12 @@ const ResetPasswordContent = () => {
     try {
       await resetGuestPassword({ email: value });
       showToast.success("Resent", "Reset instructions have been resent.");
-    } catch {
-      showToast.error("Error", "Could not resend. Please try again.");
+    } catch (error) {
+      if (isAxiosError(error)) {
+        const serverMessage =
+          error.response?.data?.message || "An unexpected error occurred";
+        showToast.error("Error", serverMessage);
+      }
     } finally {
       setResending(false);
     }
