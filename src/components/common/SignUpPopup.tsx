@@ -744,7 +744,6 @@ export default function SignUpPopup({
       }
 
       if (isNewAccountSignup) {
-        showToast.success("Success!", "Account created successfully");
         flushSync(() => {
           resetOtpState();
           setOpen(false);

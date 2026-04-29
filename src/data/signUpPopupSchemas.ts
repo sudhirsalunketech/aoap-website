@@ -125,6 +125,11 @@ const passwordFieldSchema = z
     message: "Password cannot contain spaces",
   });
 
+/** Same rules as signup `password` (see `passwordFieldSchema`). */
+export function isSignUpPasswordValid(password: string): boolean {
+  return passwordFieldSchema.safeParse(password).success;
+}
+
 export const signUpSchema = z
   .object({
     firstName: nameFieldSchema("First"),
