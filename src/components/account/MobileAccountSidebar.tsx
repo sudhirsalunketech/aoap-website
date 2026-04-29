@@ -43,12 +43,14 @@ function AccountMenuCard({
       <button
         type="button"
         onClick={onLogoutClick}
-        className="block bg-[#fff5ea] col-span-4 border
+        className="block bg-[var(--gradient-cream-light)] col-span-4 border
         border-(--pale-gray)
         rounded-xl flex flex-col justify-center gap-2
         items-center h-[28vw] p-4"
       >
-        <span className="[&_path]:fill-[#F5A039]">{navItem.icon}</span>
+        <span className="[&_path]:fill-[var(--brand-orange)]">
+          {navItem.icon}
+        </span>
         <span className="font-semibold text-xs text-center">
           {navItem.label}
         </span>
@@ -59,12 +61,14 @@ function AccountMenuCard({
   return (
     <Link
       href={LABEL_TO_ROUTE[navItem.label] ?? "#"}
-      className="block bg-[#fff5ea] col-span-4 border
+      className="block bg-[var(--gradient-cream-light)] col-span-4 border
         border-(--pale-gray)
         rounded-xl flex flex-col justify-center gap-2
         items-center h-[28vw] p-4"
     >
-      <span className="[&_path]:fill-[#F5A039]">{navItem.icon}</span>
+      <span className="[&_path]:fill-[var(--brand-orange)]">
+        {navItem.icon}
+      </span>
 
       <span className="font-semibold text-xs text-center">{navItem.label}</span>
     </Link>
