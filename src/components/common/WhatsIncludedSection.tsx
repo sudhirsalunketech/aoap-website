@@ -61,7 +61,7 @@ export default function WhatsIncludedSection({
     <div className="whats-included-section__content">
       <div className="whats-included-section__banner !bg-green-100 font-normal">
         <div className="whats-included-section__star" /> {/* starIcon */}
-        <span className="whats-included-section__banner-text !text-xs">
+        <span className="whats-included-section__banner-text !text-xs !text-[var(--accent-green)] ">
           {t("vipPackageIncludes")}
         </span>
         {/* starIcon */}

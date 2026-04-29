@@ -3,7 +3,6 @@
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import Logo from "@/components/ui/Logo";
 import { useMobileLayoutState } from "@/hooks/useMobile";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -108,23 +107,10 @@ function MountWhenInView({
  * with the homepage layout.
  */
 export default function AoapHomepageV2() {
-  const { isMobile, isLayoutReady } = useMobileLayoutState();
+  const { isMobile } = useMobileLayoutState();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const router = useRouter();
-
-  // Avoid background scroll on real mobile while the layout gate is up
-  React.useEffect(() => {
-    if (isLayoutReady) return;
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(max-width: 768px)");
-    if (!mq.matches) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [isLayoutReady]);
 
   // Prevent body scroll when sidebar is open
   React.useEffect(() => {
@@ -144,38 +130,18 @@ export default function AoapHomepageV2() {
 
   return (
     <div className="min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
-      {!isLayoutReady && (
-        <div
-          className="fixed inset-0 z-[120] flex flex-col items-center justify-center gap-4 bg-white md:hidden"
-          role="status"
-          aria-live="polite"
-          aria-busy="true"
-        >
-          <Logo
-            variant="black"
-            wrapInLink={false}
-            width={200}
-            height={54}
-            priority
-          />
-          <p className="font-syne text-sm text-neutral-600">Loading...</p>
-        </div>
-      )}
-
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
       />
 
-      {/* Desktop Sidebar - hidden on mobile */}
-      {!isMobile && (
-        <div
-          className={`h-[100%] ${homepageStyles.desktopSidebar} fixed z-[61]`}
-        >
-          <Sidebar />
-        </div>
-      )}
+      {/* Desktop Sidebar: CSS-only breakpoint so SSR/first paint matches viewport (no hydration gate). */}
+      <div
+        className={`hidden md:block h-[100%] ${homepageStyles.desktopSidebar} fixed z-[61]`}
+      >
+        <Sidebar />
+      </div>
 
       <main className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden">
         {/* ========================================
@@ -187,82 +153,60 @@ export default function AoapHomepageV2() {
           stickyShowsNavLinks={false}
         />
 
-        {/* Hero Banner — video with content */}
-        <section
-          className={`${isMobile ? "" : "pl-90"} relative ${isMobile ? "" : "h-screen min-h-[700px]"} w-full overflow-hidden ${
-            isMobile ? "-mt-19" : "-mt-[180px]"
-          }`}
-          style={isMobile ? { height: "calc(100vh + 6rem)" } : undefined}
-        >
+        {/* Hero Banner — video with content (breakpoint via CSS so poster/LCP is not blocked on hydration). */}
+        <section className="relative w-full overflow-hidden pl-0 md:pl-90 h-[calc(100vh+6rem)] md:h-screen md:min-h-[700px] -mt-19 md:-mt-[180px]">
           <div className="gradientOverlay"></div>
-          {/* Video background - Desktop & Tablet */}
-          {!isMobile && (
-            <video
-              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster="/images/hero-poster.webp"
-              fetchPriority="high"
-              aria-hidden="true"
-            >
-              <source
-                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.webm`}
-                type="video/webm"
-              />
-              <source
-                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.mp4`}
-                type="video/mp4"
-              />
-            </video>
-          )}
-          {/* Video background - Mobile: defer load until after paint */}
-          {isMobile && (
-            <video
-              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
-              style={{ height: "100%", minHeight: "100%" }}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster="/images/hero-poster-mobile.webp"
-              fetchPriority="high"
-              aria-hidden="true"
-            >
-              <source
-                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.webm`}
-                type="video/webm"
-              />
-              <source
-                src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.mp4`}
-                type="video/mp4"
-              />
-            </video>
-          )}
+          {/* Video — desktop/tablet (hidden below md breakpoint). */}
+          <video
+            className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full object-contain md:block"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hero-poster.webp"
+            fetchPriority="high"
+            aria-hidden="true"
+          >
+            <source
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.webm`}
+              type="video/webm"
+            />
+            <source
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.mp4`}
+              type="video/mp4"
+            />
+          </video>
+          {/* Video — mobile */}
+          <video
+            className="pointer-events-none absolute inset-0 z-0 h-full min-h-full w-full object-cover object-center md:hidden"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hero-poster-mobile.webp"
+            fetchPriority="high"
+            aria-hidden="true"
+          >
+            <source
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.webm`}
+              type="video/webm"
+            />
+            <source
+              src={`${process.env.NEXT_PUBLIC_S3_BASE_URL}/hero-v2.mp4`}
+              type="video/mp4"
+            />
+          </video>
 
           {/* Copy, positioned over the video */}
-          <div
-            className={`absolute ${
-              isMobile
-                ? "left-1/2 top-1/2 w-full mt-10 px-2 md:px-0 md:w-[90%] max-w-[340px] -translate-x-1/2 -translate-y-1/2 text-center"
-                : "left-6 top-6 sm:left-10 sm:top-60 md:pl-25 max-w-fit"
-            } text-white z-10`}
-          >
+          <div className="absolute left-1/2 top-1/2 z-10 mt-10 w-full max-w-[340px] -translate-x-1/2 -translate-y-1/2 px-2 text-center text-white md:left-10 md:top-60 md:mt-0 md:max-w-fit md:w-auto md:translate-x-0 md:translate-y-0 md:px-0 md:pl-25 md:text-left">
             {/* <p
               className={`${isMobile ? "text-md" : "text-md"} opacity-90 resort-pool`}
             >
               THE ULTIMATE ALL-INCLUSIVE UPGRADE
             </p> */}
-            <h1
-              className={`${
-                isMobile
-                  ? "!text-2xl leading-snug !px-2"
-                  : "text-2xl md:text-5xl 2xl:text-6xl"
-              } font-bold m-0`}
-            >
+            <h1 className="m-0 px-2 text-2xl font-bold leading-snug md:px-0 md:text-5xl md:leading-tight 2xl:text-6xl">
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
                 <span className="block">Book 4 Nights, Get A $1,000</span>
@@ -321,7 +265,7 @@ export default function AoapHomepageV2() {
               }}
             />
 
-            <div className={isMobile ? "flex flex-col items-center" : ""}>
+            <div className="max-md:flex max-md:flex-col max-md:items-center">
               {/* <Image
                 src="/images/limited-offer.gif"
                 alt="Limited Offer"
@@ -330,9 +274,7 @@ export default function AoapHomepageV2() {
                 className={`object-contain w-[100px] h-auto ${isMobile ? "" : "ml-[-10px]"}`}
                 unoptimized
               /> */}
-              <p
-                className={`${isMobile ? "text-sm" : "text-base 2xl:text-lg leading-relaxed"} opacity-90 font-syne mt-2`}
-              >
+              <p className="mt-2 text-sm font-syne leading-relaxed opacity-90 md:text-base 2xl:text-lg">
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
                   "Just use code 'BANG' at checkout"

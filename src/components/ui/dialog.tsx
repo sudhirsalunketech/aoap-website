@@ -45,6 +45,8 @@ const DialogContent = React.forwardRef<
       popupWithImage = false,
       closeOnOutsideClick = false,
       onPointerDownOutside,
+      onInteractOutside,
+      onFocusOutside,
       ...props
     },
     ref
@@ -62,6 +64,18 @@ const DialogContent = React.forwardRef<
             event.preventDefault();
           }
           onPointerDownOutside?.(event);
+        }}
+        onInteractOutside={(event) => {
+          if (!closeOnOutsideClick) {
+            event.preventDefault();
+          }
+          onInteractOutside?.(event);
+        }}
+        onFocusOutside={(event) => {
+          if (!closeOnOutsideClick) {
+            event.preventDefault();
+          }
+          onFocusOutside?.(event);
         }}
         {...props}
       >
