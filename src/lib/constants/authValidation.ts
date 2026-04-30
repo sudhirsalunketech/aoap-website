@@ -7,6 +7,12 @@ import { COUNTRIES } from "@/lib/constants/countryCode";
 /** E.164: max 15 digits (country code + national number), excluding the leading "+". */
 export const EDIT_MOBILE_MAX_DIGITS = 11;
 
+/** Shared mobile auth-sheet gesture thresholds (login/signup/forgot-password). */
+export const MOBILE_AUTH_SHEET_EXPAND_PX = 36;
+export const MOBILE_AUTH_SHEET_COLLAPSE_PX = 110;
+export const MOBILE_AUTH_SHEET_DISMISS_PX = 200;
+export const MOBILE_AUTH_SHEET_WHEEL_MIN_ABS = 20;
+
 /** Aligns with SignUpPopup email rules (`validateSignUpPopupEmail`). */
 export const validateEmailIndustry = (
   raw: string

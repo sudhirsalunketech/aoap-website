@@ -43,6 +43,10 @@ import {
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import {
   EDIT_MOBILE_MAX_DIGITS,
+  MOBILE_AUTH_SHEET_COLLAPSE_PX,
+  MOBILE_AUTH_SHEET_DISMISS_PX,
+  MOBILE_AUTH_SHEET_EXPAND_PX,
+  MOBILE_AUTH_SHEET_WHEEL_MIN_ABS,
   validateEmailIndustry,
   validateUsPhone10,
 } from "@/lib/constants/authValidation";
@@ -89,12 +93,6 @@ const AUTH_TOAST_COPY = {
   },
 } as const;
 
-/** Mobile login/OTP bottom sheet: avoid reacting to finger jitter (touchmove fired per pixel). */
-const MOBILE_AUTH_SHEET_EXPAND_PX = 36;
-/** Collapse / dismiss only when swipe is clearly intentional (not email→password drift). */
-const MOBILE_AUTH_SHEET_COLLAPSE_PX = 110;
-const MOBILE_AUTH_SHEET_DISMISS_PX = 200;
-const MOBILE_AUTH_SHEET_WHEEL_MIN_ABS = 20;
 let hasConsumedAuthLoginOpen = false;
 
 /** If the gesture begins on editable controls, don't treat it as sheet gesture. */
@@ -2286,13 +2284,13 @@ export default function SignUpPopup({
                           labelClassName={styles.cbLabel}
                         />
 
-                        <Checkbox
+                        {/* <Checkbox
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
                           label="I would like to get WhatsApp notifications."
                           inputClassName={styles.signupCheckboxInput}
                           labelClassName={styles.cbLabel}
-                        />
+                        /> */}
                       </div>
 
                       <div className={styles.btnWrapper}>

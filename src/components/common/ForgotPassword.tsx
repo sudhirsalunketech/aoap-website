@@ -2,7 +2,13 @@
 
 import styles from "@/components/common/SignUpPopup.module.scss";
 import { resetGuestPassword } from "@/lib/api/guests";
-import { validateEmailIndustry } from "@/lib/constants/authValidation";
+import {
+  MOBILE_AUTH_SHEET_COLLAPSE_PX,
+  MOBILE_AUTH_SHEET_DISMISS_PX,
+  MOBILE_AUTH_SHEET_EXPAND_PX,
+  MOBILE_AUTH_SHEET_WHEEL_MIN_ABS,
+  validateEmailIndustry,
+} from "@/lib/constants/authValidation";
 import { showToast } from "@/lib/toast";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { isAxiosError } from "axios";
@@ -12,11 +18,6 @@ import { useRef, useState, type FormEvent } from "react";
 import BackButton from "./BackButton";
 import CTAButtonV2 from "./CTAButtonV2";
 import TextInput from "./form-fields/TextInput";
-
-const MOBILE_SHEET_EXPAND_PX = 36;
-const MOBILE_SHEET_COLLAPSE_PX = 110;
-const MOBILE_SHEET_DISMISS_PX = 200;
-const MOBILE_SHEET_WHEEL_MIN_ABS = 20;
 
 function touchStartedOnFormControl(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
@@ -83,17 +84,17 @@ export default function ForgotPassword({
 
   const handleFormWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (!isPhoneViewport) return;
-    if (Math.abs(e.deltaY) < MOBILE_SHEET_WHEEL_MIN_ABS) return;
+    if (Math.abs(e.deltaY) < MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) return;
     const isAtTop = e.currentTarget.scrollTop <= 0;
     if (!isSheetExpanded) {
-      if (e.deltaY < -MOBILE_SHEET_WHEEL_MIN_ABS) {
+      if (e.deltaY < -MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) {
         setIsSheetExpanded(true);
-      } else if (e.deltaY > MOBILE_SHEET_WHEEL_MIN_ABS && isAtTop) {
+      } else if (e.deltaY > MOBILE_AUTH_SHEET_WHEEL_MIN_ABS && isAtTop) {
         onClose();
       }
       return;
     }
-    if (e.deltaY > MOBILE_SHEET_WHEEL_MIN_ABS && isAtTop)
+    if (e.deltaY > MOBILE_AUTH_SHEET_WHEEL_MIN_ABS && isAtTop)
       setIsSheetExpanded(false);
   };
 
@@ -127,17 +128,25 @@ export default function ForgotPassword({
     // Gestures starting on inputs/controls should never collapse/dismiss sheet.
     if (startedOnField) return;
 
-    if (!isSheetExpanded && maxUp >= MOBILE_SHEET_EXPAND_PX) {
+    if (!isSheetExpanded && maxUp >= MOBILE_AUTH_SHEET_EXPAND_PX) {
       setIsSheetExpanded(true);
       return;
     }
 
-    if (!isSheetExpanded && maxDown >= MOBILE_SHEET_DISMISS_PX && isAtTop) {
+    if (
+      !isSheetExpanded &&
+      maxDown >= MOBILE_AUTH_SHEET_DISMISS_PX &&
+      isAtTop
+    ) {
       onClose();
       return;
     }
 
-    if (isSheetExpanded && maxDown >= MOBILE_SHEET_COLLAPSE_PX && isAtTop) {
+    if (
+      isSheetExpanded &&
+      maxDown >= MOBILE_AUTH_SHEET_COLLAPSE_PX &&
+      isAtTop
+    ) {
       setIsSheetExpanded(false);
     }
   };
