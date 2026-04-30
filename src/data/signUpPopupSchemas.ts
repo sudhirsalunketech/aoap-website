@@ -34,12 +34,14 @@ export function validateSignUpPopupEmail(value: string): true | string {
   return true;
 }
 
-const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
-const PHONE_DIGITS_REGEX = /^\d+$/;
-const PASSWORD_UPPERCASE_REGEX = /[A-Z]/;
-const PASSWORD_LOWERCASE_REGEX = /[a-z]/;
-const PASSWORD_NUMBER_REGEX = /[0-9]/;
-const PASSWORD_SPECIAL_CHAR_REGEX = /[^a-zA-Z0-9]/;
+export const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
+export const PHONE_DIGITS_REGEX = /^\d+$/;
+export const PASSWORD_UPPERCASE_REGEX = /[A-Z]/;
+export const PASSWORD_LOWERCASE_REGEX = /[a-z]/;
+export const PASSWORD_NUMBER_REGEX = /[0-9]/;
+export const PASSWORD_SPECIAL_CHAR_REGEX = /[^a-zA-Z0-9]/;
+export const PASSWORD_MIN_LENGTH = 8;
+export const PASSWORD_MAX_LENGTH = 15;
 
 export const normalizeEmail = (value: string) => value.trim().toLowerCase();
 export const normalizePhoneDigits = (value: string) =>
@@ -122,6 +124,11 @@ const passwordFieldSchema = z
   .refine((value) => !/\s/.test(value), {
     message: "Password cannot contain spaces",
   });
+
+/** Same rules as signup `password` (see `passwordFieldSchema`). */
+export function isSignUpPasswordValid(password: string): boolean {
+  return passwordFieldSchema.safeParse(password).success;
+}
 
 export const signUpSchema = z
   .object({
