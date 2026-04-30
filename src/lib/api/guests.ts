@@ -301,7 +301,9 @@ export type VerifyOtpPayload = {
 };
 
 export type ResendOtpPayload = {
-  type: "EMAIL" | "PHONE";
+  type?: "EMAIL" | "MOBILE" | "PHONE";
+  email?: string;
+  mobile?: string;
 };
 
 /**
@@ -365,8 +367,11 @@ export const verifyBatchOtp = async (
 };
 
 /**
- * Resend OTP for a specific channel (EMAIL or PHONE)
- * @param payload - The channel type to resend OTP to
+ * Resend OTP for email/mobile channel or both.
+ * - EMAIL: pass { type: "EMAIL", email }
+ * - MOBILE/PHONE: pass { type: "MOBILE" | "PHONE", mobile }
+ * - Omit type: pass email and/or mobile to resend available channels
+ * @param payload - Resend OTP payload
  * @returns Promise resolving to the resend response
  */
 export const resendOtp = async (
