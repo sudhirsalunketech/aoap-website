@@ -1,0 +1,23 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_21986_119968)">
+<mask id="mask0_21986_119968" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<path d="M0 0H24V24H0V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_21986_119968)">
+<path d="M5.17986 16.8281C4.94269 16.6534 4.60874 16.704 4.43395 16.9411L2.19722 19.975C1.97026 20.2829 1.77344 20.6618 1.75194 21.0708C1.72828 21.5208 1.92146 21.9323 2.32756 22.2315C2.73365 22.5305 3.18412 22.5931 3.60716 22.4373C3.99161 22.2956 4.2954 21.9955 4.52236 21.6876L6.75907 18.6537C6.93387 18.4166 6.88334 18.0828 6.64616 17.9081L5.17986 16.8281ZM8.41147 13.9791C11.2717 16.0859 15.4551 15.0421 17.7821 11.8857C20.1091 8.72941 19.8675 4.42647 17.0072 2.31971C14.1469 0.212951 9.9636 1.25669 7.6366 4.41307C5.30962 7.56947 5.55119 11.8723 8.41147 13.9791Z" stroke="#0D6831" stroke-width="1.06667" stroke-linejoin="round"/>
+<path d="M16.9355 2.93262L9.01172 13.6805" stroke="#0D6831" stroke-width="0.466667" stroke-linejoin="round"/>
+<path d="M14.1292 1.62012L6.92578 11.391" stroke="#0D6831" stroke-width="0.466667" stroke-linejoin="round"/>
+<path d="M19.0199 5.21875L11.8164 14.9896" stroke="#0D6831" stroke-width="0.466667" stroke-linejoin="round"/>
+<path d="M17.3725 11.5432L8.08594 4.70312" stroke="#0D6831" stroke-width="0.466667" stroke-linejoin="round"/>
+<path d="M18.6841 8.7451L10.375 2.625" stroke="#0D6831" stroke-width="0.466667" stroke-linejoin="round"/>
+<path d="M15.0825 13.6308L6.77344 7.51074" stroke="#0D6831" stroke-width="0.466667" stroke-linejoin="round"/>
+<path d="M16.3333 22.6637C17.622 22.6637 18.6667 21.6191 18.6667 20.3304C18.6667 19.0417 17.622 17.9971 16.3333 17.9971C15.0447 17.9971 14 19.0417 14 20.3304C14 21.6191 15.0447 22.6637 16.3333 22.6637Z" stroke="#0D6831" stroke-width="1.06667" stroke-linejoin="round"/>
+<path d="M6.02251 9.59082C6.91279 13.1288 6.56774 14.7427 5.11328 17.254L6.25641 18.096C8.39899 15.7046 9.89306 14.9866 13.3099 14.9584" stroke="#0D6831" stroke-width="1.06667" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_21986_119968">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

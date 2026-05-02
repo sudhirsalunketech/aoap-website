@@ -7,11 +7,28 @@ import { useAppDispatch } from "@/store/hooks";
 import { logout as logoutAction } from "@/store/features/authSlice";
 import { logoutUser } from "@/lib/api/auth";
 import styles from "./styles/LogoutView.module.scss";
+import { useEffect } from "react";
 
-export default function LogoutView() {
+type LogoutViewProps = {
+  autoOpen?: boolean;
+  hideTrigger?: boolean;
+  onCloseModal?: () => void;
+};
+
+export default function LogoutView({
+  autoOpen = false,
+  hideTrigger = false,
+  onCloseModal,
+}: LogoutViewProps) {
   const [showModal, setShowModal] = useState(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    if (autoOpen) {
+      setShowModal(true);
+    }
+  }, [autoOpen]);
 
   const handleLogout = async () => {
     try {
@@ -35,28 +52,31 @@ export default function LogoutView() {
 
   const handleCloseModal = () => {
     setShowModal(false);
+    onCloseModal?.();
   };
 
   return (
     <>
-      <div className={styles.container}>
-        {/* Question */}
-        <p className={styles.question}>Are you sure you want to Logout?</p>
+      {!hideTrigger && (
+        <div className={styles.container}>
+          {/* Question */}
+          <p className={styles.question}>Are you sure you want to Logout?</p>
 
-        {/* Trigger Button */}
-        <button onClick={handleOpenModal} className={styles["logout-button"]}>
-          <span className={styles["logout-text"]}>Logout</span>
-          <div className={styles["icon-container"]}>
-            <Image
-              src="/icons/logout-icon.svg"
-              alt="Logout"
-              width={24}
-              height={24}
-              className={styles.icon}
-            />
-          </div>
-        </button>
-      </div>
+          {/* Trigger Button */}
+          <button onClick={handleOpenModal} className={styles["logout-button"]}>
+            <span className={styles["logout-text"]}>Logout</span>
+            <div className={styles["icon-container"]}>
+              <Image
+                src="/icons/logout-icon.svg"
+                alt="Logout"
+                width={24}
+                height={24}
+                className={styles.icon}
+              />
+            </div>
+          </button>
+        </div>
+      )}
 
       {/* Logout Confirmation Modal */}
       {showModal && (

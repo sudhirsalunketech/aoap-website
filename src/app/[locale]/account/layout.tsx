@@ -3,6 +3,7 @@
 import AccountHeader from "@/components/account/AccountHeader";
 import LogoutView from "@/components/account/LogoutView";
 import AccountSidebar from "@/components/account/AccountSidebar";
+import MobileSidebar from "@/components/MobileSidebar";
 import { createNavItems } from "@/components/account/navItems";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
@@ -112,8 +113,9 @@ export default function AccountLayout({
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const [expandedBookings, setExpandedBookings] = useState(true);
-  const [showLogoutView, setShowLogoutView] = useState(false);
+  const [expandedBookings, setExpandedBookings] = useState<boolean>(true);
+  const [showLogoutView, setShowLogoutView] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const pathKey = getAccountPathKey(pathname);
 
   const activeSection = useMemo(() => {
@@ -221,7 +223,12 @@ export default function AccountLayout({
       className={styles.page}
       style={{ backgroundImage: "url('/images/account/main-background.jpg')" }}
     >
+      <MobileSidebar
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
       <MainNavbarV2
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         stickyByDefault={true}
         hideCta={true}
         hideBookingWidget={true}

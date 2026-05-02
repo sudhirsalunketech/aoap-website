@@ -16,9 +16,10 @@ const guidedTrailRidesData: ExperienceDetailData = {
   subtitle: "Discover Nature's Hidden Treasures",
 
   description: [
-    "Wander along scenic trails with our trail guide that lead to peaceful creeks and crystal-clear springs. Whether you’re seeking a quiet moment of reflection or an adventurous splash, these natural gems offer the perfect escape into nature’s beauty.",
+    "Wander along scenic trails with our trail guide that lead to peaceful creeks and crystal-clear springs. Whether you're seeking a quiet moment of reflection or an adventurous splash, these natural gems offer the perfect escape into nature's beauty.",
     "Follow scenic trails that wind through creeks and springs.",
     "A perfect balance of relaxation and adventure.",
+    "Guests with drivers between the ages of 16 and 20 are required to pay a $500 Non-Refundable High-Risk Security Deposit at check-in prior to participation.",
   ],
 
   mediaItems: [
@@ -119,7 +120,7 @@ const guidedTrailRidesData: ExperienceDetailData = {
     {
       question: "Who can drive during a Guided Trail Ride?",
       answer:
-        "Drivers must be 21 years or older, or have a driver’s permit with a 21+ guardian present.",
+        "Drivers must be 21 years or older, or have a driver's permit with a 21+ guardian present.\n \n Because our standard insurance policy excludes drivers under the age of 21, a $500 Non-Refundable High-Risk Fee applies per cabin/group utilizing a minor driver. This fee is required at check-in and must be paid before the rider may drive — no exceptions.\n \n This surcharge functions as a self-insurance mechanism. Without it, an uninsured minor driver would be personally liable for up to $30,000 in the event of an incident. By paying the High-Risk Surcharge, your group's liability exposure is significantly reduced — typically to $1,500 or the applicable deductible — while still allowing riders ages 16–20 to enjoy the full AOAP Racing Clinic experience. This fee is non-refundable under any circumstances. Guests must be at least 16 years old to operate a vehicle. All drivers must present a valid driver's license or learner's permit prior to participating.",
     },
     {
       question: "What is the minimum age for passengers?",

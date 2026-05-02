@@ -11,6 +11,7 @@ const guidedNightRideData: ExperienceDetailData = {
     "Venture into the unknown on our nighttime UTV trails, where darkness heightens every sound, shadow, and turn. With limited visibility and pure adrenaline, this after-dark ride delivers a thrilling experience for both first-timers and seasoned riders alike.",
     "Experience the thrill of riding UTV trails under the stars.",
     "Perfect for beginners and experienced riders seeking nighttime excitement.",
+    "Guests with drivers between the ages of 16 and 20 are required to pay a $500 Non-Refundable High-Risk Security Deposit at check-in prior to participation.",
   ],
 
   mediaItems: [
@@ -97,7 +98,7 @@ const guidedNightRideData: ExperienceDetailData = {
     {
       question: "Who can drive during a Guided Night Ride?",
       answer:
-        "Drivers must be 21 years or older, or have a driver's permit with a 21+ guardian present.",
+        "Drivers must be 21 years or older, or have a driver's permit with a 21+ guardian present.\n \n Because our standard insurance policy excludes drivers under the age of 21, a $500 Non-Refundable High-Risk Fee applies per cabin/group utilizing a minor driver. This fee is required at check-in and must be paid before the rider may drive — no exceptions.\n \n This surcharge functions as a self-insurance mechanism. Without it, an uninsured minor driver would be personally liable for up to $30,000 in the event of an incident. By paying the High-Risk Surcharge, your group's liability exposure is significantly reduced — typically to $1,500 or the applicable deductible — while still allowing riders ages 16-20 to enjoy the full AOAP Racing Clinic experience. This fee is non-refundable under any circumstances. Guests must be at least 16 years old to operate a vehicle. All drivers must present a valid driver's license or learner's permit prior to participating.",
     },
     {
       question: "What is the minimum age for passengers?",
