@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Syne } from "next/font/google";
-import { GoogleTagManager } from "@next/third-parties/google";
 import GTMRouteChangeTracker from "@/components/analytics/GTMRouteChangeTracker";
+import DeferredGoogleTagManager from "@/components/analytics/DeferredGoogleTagManager";
 import { Suspense } from "react";
 import Providers from "./providers";
 
@@ -34,6 +34,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const gtmId = "GTM-PNWWP56D";
   const s3BaseUrl = process.env.NEXT_PUBLIC_S3_BASE_URL;
   const s3Origin =
     s3BaseUrl && /^https?:\/\//.test(s3BaseUrl)
@@ -61,7 +62,7 @@ export default function RootLayout({
           </Suspense>
           {children}
         </Providers>
-        <GoogleTagManager gtmId="GTM-PNWWP56D" />
+        <DeferredGoogleTagManager gtmId={gtmId} />
       </body>
     </html>
   );

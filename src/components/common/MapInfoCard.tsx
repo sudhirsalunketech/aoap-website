@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
+import { Dot } from "lucide-react";
 
 type Props = {
   title: string;
   images: string[];
   amenities: string[];
   path?: string;
+  imageOnly?: boolean;
   onClose: () => void;
 };
 
@@ -15,6 +17,7 @@ export default function MapInfoCard({
   images,
   amenities,
   path,
+  imageOnly = false,
   onClose,
 }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -28,6 +31,8 @@ export default function MapInfoCard({
   const validImages = images.filter(
     (img): img is string => typeof img === "string" && img.startsWith("/")
   );
+  const hasAmenities = amenities.some((item) => item?.trim());
+  const showImageOnly = imageOnly || !hasAmenities;
 
   useEffect(() => {
     setActiveIndex(0);
@@ -159,7 +164,11 @@ export default function MapInfoCard({
 
       <div
         className={`relative px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4 bg-white flex flex-col gap-2 sm:gap-3 font-poppins ${
-          path ? "h-[320px] sm:h-[397px]" : "h-[280px] sm:h-[350px]"
+          showImageOnly
+            ? "h-[180px] sm:h-[220px]"
+            : path
+              ? "h-[320px] sm:h-[397px]"
+              : "h-[280px] sm:h-[350px]"
         }`}
       >
         <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
@@ -178,7 +187,9 @@ export default function MapInfoCard({
         </div>
 
         <div
-          className={`relative w-full h-[100px] sm:h-[140px] overflow-hidden rounded-[8px] touch-pan-y select-none ${
+          className={`relative w-full ${
+            showImageOnly ? "h-full" : "h-[100px] sm:h-[140px]"
+          } overflow-hidden rounded-[8px] touch-pan-y select-none ${
             validImages.length > 1
               ? isMouseDragging
                 ? "cursor-grabbing"
@@ -215,10 +226,7 @@ export default function MapInfoCard({
                   alt="Previous image"
                   width={14}
                   height={14}
-                  style={{
-                    filter:
-                      "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
-                  }}
+                  className="[filter:invert(48%)_sepia(92%)_saturate(747%)_hue-rotate(2deg)_brightness(101%)_contrast(101%)]"
                 />
               </button>
 
@@ -237,20 +245,27 @@ export default function MapInfoCard({
           )}
         </div>
 
-        <div className="flex-1 overflow-y-auto pr-2 amenities-scroll">
-          <p className="text-[11px] font-semibold text-black mb-2">AMENITIES</p>
+        {!showImageOnly && (
+          <div className="flex-1 overflow-y-auto pr-2 amenities-scroll">
+            <p className="text-xs font-semibold text-black mb-2">AMENITIES</p>
 
-          <ul className="space-y-1.5 text-[13px] text-[#374151]">
-            {amenities.map((item, i) => (
-              <li key={i} className="flex gap-2">
-                <span className="text-[#F97316] mt-[1px]">●</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
+            <ul className="space-y-1.5 text-sm text-[var(--text-dark)]">
+              {amenities.map((item, i) => (
+                <li key={i} className="flex gap-2">
+                  <Dot
+                    className="text-[var(--brand-orange)] mt-px shrink-0"
+                    size={16}
+                    strokeWidth={3}
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
-        {path && (
+        {!showImageOnly && path && (
           <Link
             href={path}
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#2563EB] hover:underline"
@@ -267,32 +282,6 @@ export default function MapInfoCard({
         height={26}
         className="absolute -bottom-[18px] sm:-bottom-2 left-0 w-full translate-y-0 sm:translate-y-[12px] pointer-events-none select-none z-20"
       />
-
-      <style jsx>{`
-        /* Chrome / Edge / Safari */
-        .amenities-scroll::-webkit-scrollbar {
-          width: 4px;
-        }
-
-        .amenities-scroll::-webkit-scrollbar-track {
-          background: transparent;
-        }
-
-        .amenities-scroll::-webkit-scrollbar-thumb {
-          background: #9a6b43; /* Figma-like brown */
-          border-radius: 10px;
-        }
-
-        .amenities-scroll::-webkit-scrollbar-thumb:hover {
-          background: #7f5534;
-        }
-
-        /* Firefox */
-        .amenities-scroll {
-          scrollbar-width: thin;
-          scrollbar-color: #9a6b43 transparent;
-        }
-      `}</style>
     </div>
   );
 }

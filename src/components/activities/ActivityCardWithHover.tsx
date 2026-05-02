@@ -2,7 +2,7 @@
 
 import ActivityCard from "@/components/amenities/ActivityCard";
 import React, { useState } from "react";
-import { CardData } from "@/lib/constants/activitiesData";
+import { CardData } from "@/types/activities";
 
 interface ActivityCardWithHoverProps {
   card: CardData;

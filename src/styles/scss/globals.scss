@@ -883,19 +883,19 @@ a {
   width: 80%;
 
   .listings-scroll-container {
-    height: 100%;
-    overflow-y: auto;
-    max-height: calc(100vh - 200px);
+    height: auto;
+    overflow-y: visible;
+    max-height: none;
 
-    // Smooth scrolling
+    // Keep smooth page scrolling (avoid nested left-panel scroll clipping cards).
     scroll-behavior: smooth;
 
-    // Hide scrollbar but keep scrolling functionality
-    scrollbar-width: none; // Firefox
-    -ms-overflow-style: none; // IE and Edge
+    // No dedicated nested scrollbar on desktop listings column.
+    scrollbar-width: auto;
+    -ms-overflow-style: auto;
 
     &::-webkit-scrollbar {
-      display: none; // Chrome, Safari, Opera
+      display: initial;
     }
   }
 

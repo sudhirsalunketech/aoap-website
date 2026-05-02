@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Link } from "@/i18n/navigation";
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Link } from "@/i18n/navigation";
 import { ProductPricing, Unit } from "@/lib/api/catalogs";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import styles from "./styles/ListingCard.module.scss";
 
 type ListingCardProps = {
@@ -392,7 +392,7 @@ export default function ListingCard({
           )}
 
           {/* Heart Icon - Top Right */}
-          <button
+          {/* <button
             className={`absolute z-10 listing-card-overlay-bg rounded-full transition-colors ${
               isMobile ? "top-3 right-3 p-1.5" : "top-4 right-4 p-2"
             }`}
@@ -406,7 +406,7 @@ export default function ListingCard({
               className={isMobile ? "w-4 h-4" : "w-5 h-5"}
               unoptimized
             />
-          </button>
+          </button> */}
 
           {/* Share Icon - Bottom Right */}
           <button

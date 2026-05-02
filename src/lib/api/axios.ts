@@ -42,7 +42,11 @@ const processQueue = (error: unknown, token: string | null = null) => {
 };
 
 /** URLs that must not trigger refresh (avoid loops / wrong retry semantics) */
-const SKIP_REFRESH_URLS = ["/guest/refresh-token", "/guest/logout"];
+const SKIP_REFRESH_URLS = [
+  "/guest/refresh-token",
+  "/guest/logout",
+  "/guest/reset/password/validate",
+];
 
 const shouldSkipRefresh = (url?: string): boolean => {
   if (!url) return false;
