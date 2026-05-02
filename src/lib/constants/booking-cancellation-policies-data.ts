@@ -3,7 +3,22 @@
  * Rendered by `BookingPoliciesAccordion` on Rules & Policies.
  */
 
-export type PolicyListItem = { label?: string; text: string };
+/** One paragraph block: plain string, or bold prefix + body in the same `<p>`. */
+export type PolicyParagraphBlock =
+  | string
+  | { type: "inlineBold"; bold: string; text: string };
+
+/**
+ * List row: use `text` for a single block after the label (default).
+ * Use `paragraphs` for multiple blocks; include `{ type: "inlineBold", bold, text }` when
+ * the opening clause must be bold and flow into regular text in one paragraph.
+ */
+export type PolicyListItem = {
+  label?: string;
+  bold?: string;
+  text?: string;
+  paragraphs?: PolicyParagraphBlock[];
+};
 
 export type PolicyNode =
   | { type: "p"; text: string }
@@ -11,7 +26,11 @@ export type PolicyNode =
   | { type: "subheading"; text: string }
   | { type: "ul"; items: PolicyListItem[] }
   | { type: "note"; text: string }
-  | { type: "pWithLead"; lead: string; text: string };
+  | { type: "pWithLead"; lead: string; text: string }
+  /** Each item is a `<p>`; `inlineBold` = bold lead + normal text in one paragraph. */
+  | { type: "paragraphs"; items: PolicyParagraphBlock[] }
+  /** Standalone bold line (e.g. callout title). */
+  | { type: "bold"; text: string };
 
 export type PolicyBody = PolicyNode[];
 
@@ -208,6 +227,16 @@ export const bookingCancellationPoliciesRaw: PolicyFaqCategoryData = {
               text: 'Guests assume a financial liability of up to $1,500 per unit for any damage resulting from operation outside of "Normal Wear and Tear."',
             },
             {
+              paragraphs: [
+                {
+                  type: "inlineBold",
+                  bold: "High Risk Youth Driver Fee: Age 16-20 Years Old (NON-REFUNDABLE):",
+                  text: "Because our standard insurance policy excludes drivers under the age of 21, a $500 Non-Refundable High-Risk Fee applies per cabin/group utilizing a minor driver. This fee is required at check-in and must be paid before the rider may drive — no exceptions.",
+                },
+                "This surcharge functions as a self-insurance mechanism. Without it, an uninsured minor driver would be personally liable for up to $30,000 in the event of an incident. By paying the High-Risk Surcharge, your group's liability exposure is significantly reduced — typically to $1,500 or the applicable deductible — while still allowing riders ages 16-20 to enjoy the full AOAP Racing Clinic experience. This fee is non-refundable under any circumstances. Guests must be at least 16 years old to operate a vehicle. All drivers must present a valid driver's license or learner's permit prior to participating.",
+              ],
+            },
+            {
               label: "Structural Safety & Replacement Policy:",
               text: 'To ensure every guest is operating a machine with 100% structural integrity, we maintain a "Replacement over Repair" policy for safety-critical components.',
             },
@@ -343,4 +372,10 @@ export const bookingCancellationPoliciesRaw: PolicyFaqCategoryData = {
       ],
     },
   ],
+};
+
+export const faqData = {
+  question: "View Details",
+  answer:
+    " The High Risk Youth Driver Fee is a mandatory,  non-refundable charge for drivers aged 16-20. This fee covers additional insurance liabilities associated with younger drivers.",
 };

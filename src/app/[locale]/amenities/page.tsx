@@ -4,9 +4,12 @@ import ActivitiesSections from "@/components/activities/ActivitiesSections";
 import ActivitiesSidebar from "@/components/activities/ActivitiesSidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
 import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
+import styles from "@/styles/scss/foodSection.module.scss";
+import { faqData } from "data/amenitiesData";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -18,6 +21,8 @@ const Page = () => {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isNavigatingRef = React.useRef(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [openItem, setOpenItem] = useState<string | undefined>(undefined);
 
   // Refs for each section
   const allInclusiveAdventuresRef = useRef<HTMLDivElement | null>(null);
@@ -216,7 +221,10 @@ const Page = () => {
     }),
     [isMobile]
   );
-
+  const toggleAccordion = () => {
+    // If it's already open, close it; otherwise, open "item-0"[cite: 1]
+    setOpenItem((prev) => (prev === "item-0" ? undefined : "item-0"));
+  };
   return (
     <>
       <MobileSidebar
@@ -294,8 +302,46 @@ const Page = () => {
             </p>
           </section>
         </main>
-
         <div className="h-[0.5px] my-4 bg-gray-300 max-w-7xl mx-auto"></div>
+        <div className="flex justify-start items-start max-w-4xl mx-auto my-8">
+          <div className={`${styles.noteBox} !flex !flex-col !items-start`}>
+            <div className="flex items-start gap-4">
+              <Image
+                src="/images/megaphone.gif"
+                alt="megaphone icon"
+                width={36}
+                height={36}
+                className="flex-shrink-0 mt-1"
+              />
+              <div className={`${styles.text} !font-semibold`}>
+                <h3 className={`!text-lg`}>Please Note:</h3>
+                <p className="font-semibold">
+                  High Risk Youth Driver Fee: Age 16-20 Years Old
+                  (NON-REFUNDABLE){" "}
+                  {!openItem && (
+                    <span
+                      className="font-bold text-black cursor-pointer hover:underline ml-1"
+                      onClick={toggleAccordion}
+                    >
+                      View Details.
+                    </span>
+                  )}
+                </p>
+              </div>
+            </div>
+
+            {/* 2. This component responds to the 'openItem' state */}
+            {openItem && (
+              <div className="w-full mt-2">
+                <AccordionFAQ
+                  items={faqData}
+                  value={openItem}
+                  onValueChange={setOpenItem}
+                />
+              </div>
+            )}
+          </div>
+        </div>
         {/* MAIN LAYOUT - Outside main to allow sticky to work */}
         <section className="px-4 lg:px-20 mx-auto w-full 2xl:w-[90%] max-w-full grid md:grid-cols-[1fr_2fr] md:gap-5 lg:grid-cols-[240px_1fr] lg:gap-10 items-start relative z-0">
           <ActivitiesSidebar

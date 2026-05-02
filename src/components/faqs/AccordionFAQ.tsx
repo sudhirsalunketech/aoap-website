@@ -10,6 +10,9 @@ import {
 import Image from "next/image";
 import React, { type ReactNode } from "react";
 
+/**
+ * Splits text by **bold** markers and returns React elements.
+ */
 function formatBoldInText(text: string): ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
@@ -24,23 +27,29 @@ function formatBoldInText(text: string): ReactNode {
   });
 }
 
+/**
+ * Handles the logic for splitting strings into multiple <p> tags.
+ */
 function FaqAnswerBody({ answer }: { answer: string | ReactNode }) {
   if (typeof answer !== "string") {
-    return <>{answer}</>;
+    return <>{answer}</>; // If it's already JSX, just render it[cite: 1]
   }
 
+  // Split by double newlines or single newlines to ensure paragraphs break[cite: 1]
   const paragraphs = answer
-    .split(/\n\n+/)
+    .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
+
   if (paragraphs.length === 0) return null;
-  if (paragraphs.length === 1) {
-    return <p className="leading-relaxed">{formatBoldInText(paragraphs[0])}</p>;
-  }
+
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col gap-3">
       {paragraphs.map((para, i) => (
-        <p key={i} className="leading-relaxed">
+        <p
+          key={i}
+          className="leading-relaxed text-sm text-black font-[poppins]"
+        >
           {formatBoldInText(para)}
         </p>
       ))}
@@ -53,16 +62,25 @@ interface AccordionFAQProps {
     question: string;
     answer: string | React.ReactNode;
   }>;
-  /** Default true. Set false for Rules & Policies (title + plus only). */
   showHelpIcon?: boolean;
+  value?: string;
+  onValueChange?: (value: string) => void;
 }
 
 export default function AccordionFAQ({
   items,
   showHelpIcon = true,
+  value,
+  onValueChange,
 }: AccordionFAQProps) {
   return (
-    <Accordion type="single" collapsible className="space-y-4 mt-2">
+    <Accordion
+      type="single"
+      collapsible
+      value={value}
+      onValueChange={onValueChange}
+      className="space-y-4 mt-2"
+    >
       {items.map((item, index) => (
         <AccordionItem
           key={index}
@@ -70,19 +88,16 @@ export default function AccordionFAQ({
           className="border-none rounded-xl bg-[#FFF6EF] px-5"
         >
           <AccordionTrigger className="group flex w-full items-center justify-between py-3 text-base font-medium hover:no-underline">
-            {/* LEFT ICON + TEXT */}
             <div className="flex min-w-0 flex-1 items-center gap-2 md:gap-4">
-              {showHelpIcon ? (
+              {showHelpIcon && (
                 <Image src="/icons/help.svg" alt="" width={26} height={26} />
-              ) : null}
+              )}
               <span className="text-left text-sm font-semibold text-black md:text-base font-[poppins]">
                 {item.question}
               </span>
             </div>
 
-            {/* RIGHT — PLUS / MINUS */}
             <div className="relative h-6 w-6 shrink-0 flex items-center justify-center ml-2 md:ml-0">
-              {/* PLUS ICON */}
               <Image
                 src="/icons/add-circle.svg"
                 alt="plus"
@@ -90,8 +105,6 @@ export default function AccordionFAQ({
                 height={24}
                 className="group-data-[state=open]:opacity-0 transition-opacity"
               />
-
-              {/* MINUS ICON */}
               <Image
                 src="/icons/minus-circle.svg"
                 alt="minus"
@@ -102,7 +115,8 @@ export default function AccordionFAQ({
             </div>
           </AccordionTrigger>
 
-          <AccordionContent className="pb-4 text-sm text-black">
+          <AccordionContent className="pb-4">
+            {/* The Body component now handles the paragraph logic internally[cite: 1] */}
             <FaqAnswerBody answer={item.answer} />
           </AccordionContent>
         </AccordionItem>
