@@ -28,6 +28,7 @@ const config: Config = {
         "teal-green": "#60a388",
         "very-light-gray-1": "#e4e4e4",
         "very-light-gray": "#eeeeee",
+        "warm-creamy-white": "#FFF6EF",
         "off-white": "#f0f0f0",
         "light-peach": "#ffebd2",
         "very-light-peach": "#ffedd9",
