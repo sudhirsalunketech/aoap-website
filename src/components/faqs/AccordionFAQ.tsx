@@ -30,7 +30,7 @@ function formatBoldInText(text: string): ReactNode {
 /**
  * Handles the logic for splitting strings into multiple <p> tags.
  */
-function FaqAnswerBody({ answer }: { answer: string | ReactNode }) {
+export function FaqAnswerBody({ answer }: { answer: string | ReactNode }) {
   if (typeof answer !== "string") {
     return <>{answer}</>; // If it's already JSX, just render it[cite: 1]
   }

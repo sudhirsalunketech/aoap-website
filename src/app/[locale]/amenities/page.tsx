@@ -4,11 +4,17 @@ import ActivitiesSections from "@/components/activities/ActivitiesSections";
 import ActivitiesSidebar from "@/components/activities/ActivitiesSidebar";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import AccordionFAQ, { FaqAnswerBody } from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+} from "@/components/ui/accordion";
 import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
 import styles from "@/styles/scss/foodSection.module.scss";
+import { AccordionTrigger } from "@radix-ui/react-accordion";
 import { faqData } from "data/amenitiesData";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
@@ -221,10 +227,7 @@ const Page = () => {
     }),
     [isMobile]
   );
-  const toggleAccordion = () => {
-    // If it's already open, close it; otherwise, open "item-0"[cite: 1]
-    setOpenItem((prev) => (prev === "item-0" ? undefined : "item-0"));
-  };
+
   return (
     <>
       <MobileSidebar
@@ -315,31 +318,29 @@ const Page = () => {
               />
               <div className={`${styles.text} !font-semibold`}>
                 <h3 className={`!text-lg`}>Please Note:</h3>
-                <p className="font-semibold">
-                  High Risk Youth Driver Fee: Age 16-20 Years Old
-                  (NON-REFUNDABLE){" "}
-                  {!openItem && (
-                    <span
-                      className="font-bold text-black cursor-pointer hover:underline ml-1"
-                      onClick={toggleAccordion}
-                    >
-                      View Details.
-                    </span>
-                  )}
-                </p>
+                <Accordion
+                  type="single"
+                  value={openItem}
+                  collapsible={true}
+                  onValueChange={(value) => setOpenItem(value)}
+                >
+                  <AccordionItem value="youth-faq" className="border-b-0">
+                    <p className="font-semibold">
+                      High Risk Youth Driver Fee: Age 16-20 Years Old
+                      (NON-REFUNDABLE){" "}
+                      <AccordionTrigger asChild={true}>
+                        <span className="font-bold inline text-black cursor-pointer hover:underline ml-1">
+                          {openItem ? "Hide" : "View"} Details.
+                        </span>
+                      </AccordionTrigger>
+                    </p>
+                    <AccordionContent className="border-none rounded-xl bg-[#FFF6EF] p-5">
+                      <FaqAnswerBody answer={faqData.answer} />
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               </div>
             </div>
-
-            {/* 2. This component responds to the 'openItem' state */}
-            {openItem && (
-              <div className="w-full mt-2">
-                <AccordionFAQ
-                  items={faqData}
-                  value={openItem}
-                  onValueChange={setOpenItem}
-                />
-              </div>
-            )}
           </div>
         </div>
         {/* MAIN LAYOUT - Outside main to allow sticky to work */}
