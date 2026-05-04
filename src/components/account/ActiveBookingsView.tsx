@@ -100,7 +100,7 @@ export default function ActiveBookingsView({
               <p className={styles["booking-id"]}>
                 Booking ID:{" "}
                 <span className={styles["booking-id-number"]}>
-                  #{booking.id}
+                  #{booking.bookingCode}
                 </span>
               </p>
 

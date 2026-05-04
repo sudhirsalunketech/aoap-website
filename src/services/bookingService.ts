@@ -1,5 +1,11 @@
+import {
+  BOOKING_DATE_ONLY_FNS,
+  BOOKING_DATE_TIME_FNS,
+} from "@/constants/bookingDateContent";
 import { getBookingByIdentifier, getMyBookings } from "@/lib/api/bookings";
+import { formatApiTimeForDisplay } from "@/lib/utils/formatApiTime";
 import type { BookingDetailsResponse } from "@/types/booking-details";
+import { format, isValid } from "date-fns";
 
 // Define Types (Ideally these would be in a types definition file like @/types/bookings.ts)
 // For now, defining here for clarity and strictness
@@ -38,6 +44,8 @@ export interface APIBooking {
   status: string;
   checkInDate: string;
   checkOutDate: string;
+  checkInTime?: string;
+  checkOutTime?: string;
   totalGuests: number;
   nights: number;
   days: number;
@@ -61,6 +69,8 @@ export interface FormattedBooking {
   days?: number;
   checkIn: string;
   checkOut: string;
+  checkInTime?: string;
+  checkOutTime?: string;
   depositPaid: number;
   balanceDue: number;
   status: string;
@@ -78,23 +88,39 @@ export interface FormattedBooking {
 
 // ... existing code ...
 
+export type FormatBookingDateInput = {
+  /** ISO (or parseable) stay date from the API */
+  dateString?: string;
+  /**
+   * Optional policy check-in/out time when the API sends it separately.
+   * `checkInDate` is often midnight/UTC-only; use this for the guest-facing clock.
+   */
+  policyTime?: string | null;
+};
+
 /**
- * Format date string to "Fri, Nov 7, 2025 | 4:00 PM" format
+ * One formatted label for check-in or check-out. Pass `policyTime` only when the
+ * API provides it separately from `dateString`.
  */
-export const formatBookingDate = (dateString: string): string => {
+export const formatBookingDate = ({
+  dateString,
+  policyTime,
+}: FormatBookingDateInput): string => {
   if (!dateString) return "";
   const date = new Date(dateString);
-  return date
-    .toLocaleDateString("en-US", {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "numeric",
-      minute: "numeric",
-      hour12: true,
-    })
-    .replace(",", "");
+  if (!isValid(date)) return "";
+
+  const fullDisplay = format(date, BOOKING_DATE_TIME_FNS);
+
+  if (policyTime == null || !String(policyTime).trim()) {
+    return fullDisplay;
+  }
+
+  const normalizedPolicyTime = formatApiTimeForDisplay(policyTime);
+  const datePart = format(date, BOOKING_DATE_ONLY_FNS);
+  return normalizedPolicyTime
+    ? `${datePart}, ${normalizedPolicyTime}`
+    : datePart;
 };
 
 export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
@@ -143,8 +169,16 @@ export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
       balanceDue,
       currency,
     },
-    checkIn: formatBookingDate(booking.checkInDate),
-    checkOut: formatBookingDate(booking.checkOutDate),
+    checkIn: formatBookingDate({
+      dateString: booking.checkInDate,
+      policyTime: booking.checkInTime,
+    }),
+    checkOut: formatBookingDate({
+      dateString: booking.checkOutDate,
+      policyTime: booking.checkOutTime,
+    }),
+    checkInTime: booking.checkInTime,
+    checkOutTime: booking.checkOutTime,
     depositPaid: paidAmount,
     balanceDue,
     status: booking.status,
@@ -229,10 +263,16 @@ export const mapBookingDetailsToUI = (
     image: getBookingDetailsImage(booking),
     nights,
     days: nights + 1,
-    //@ts-expect-error explicitly ignore the type error
-    checkIn: formatBookingDate(booking.checkInDate),
-    //@ts-expect-error explicitly ignore the type error
-    checkOut: formatBookingDate(booking.checkOutDate),
+    checkIn: formatBookingDate({
+      dateString: booking.checkInDate,
+      policyTime: firstUnit?.policySnapshot?.checkInTime ?? undefined,
+    }),
+    checkOut: formatBookingDate({
+      dateString: booking.checkOutDate,
+      policyTime: firstUnit?.policySnapshot?.checkOutTime ?? undefined,
+    }),
+    checkInTime: firstUnit?.policySnapshot?.checkInTime ?? undefined,
+    checkOutTime: firstUnit?.policySnapshot?.checkOutTime ?? undefined,
     depositPaid: 0,
     balanceDue: 0,
     //@ts-expect-error explicitly ignore the type error

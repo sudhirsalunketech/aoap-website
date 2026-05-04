@@ -30,6 +30,8 @@ export type Booking = {
   status: string;
   checkInDate: string;
   checkOutDate: string;
+  checkInTime?: string;
+  checkOutTime?: string;
   totalGuests: number;
   nights: number;
   days: number;

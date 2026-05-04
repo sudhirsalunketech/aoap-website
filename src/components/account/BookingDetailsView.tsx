@@ -173,7 +173,7 @@ export default function BookingDetailsView({
         <p
           className={`${styles["booking-id"]} text-base md:text-lg font-semibold`}
         >
-          Booking ID: #{primaryBooking.id}
+          Booking ID: #{primaryBooking.bookingCode}
         </p>
         <button
           onClick={onBack}
