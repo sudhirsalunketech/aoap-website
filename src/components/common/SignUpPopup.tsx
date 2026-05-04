@@ -43,6 +43,10 @@ import {
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import {
   EDIT_MOBILE_MAX_DIGITS,
+  MOBILE_AUTH_SHEET_COLLAPSE_PX,
+  MOBILE_AUTH_SHEET_DISMISS_PX,
+  MOBILE_AUTH_SHEET_EXPAND_PX,
+  MOBILE_AUTH_SHEET_WHEEL_MIN_ABS,
   validateEmailIndustry,
   validateUsPhone10,
 } from "@/lib/constants/authValidation";
@@ -57,7 +61,7 @@ import { useAppDispatch } from "@/store/hooks";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isAxiosError } from "axios";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
@@ -81,30 +85,24 @@ const AUTH_TOAST_COPY = {
   },
   loggedIn: {
     title: "Logged in successfully",
-    message: "Welcome back! You&apos;re now signed in.",
+    message: "Welcome back! You're now signed in.",
   },
   loggedOut: {
     title: "Logged out",
-    message: "You&apos;ve been signed out successfully.",
+    message: "You've been signed out successfully.",
   },
 } as const;
 
-/** Mobile login/OTP bottom sheet: avoid reacting to finger jitter (touchmove fired per pixel). */
-const MOBILE_AUTH_SHEET_EXPAND_PX = 36;
-/** Collapse / dismiss only when swipe is clearly intentional (not email→password drift). */
-const MOBILE_AUTH_SHEET_COLLAPSE_PX = 110;
-const MOBILE_AUTH_SHEET_DISMISS_PX = 200;
-const MOBILE_AUTH_SHEET_WHEEL_MIN_ABS = 20;
 let hasConsumedAuthLoginOpen = false;
 
-/** If the gesture begins on a credential or form control, never treat it as sheet dismiss (parent still receives bubbled events). */
+/** If the gesture begins on editable controls, don't treat it as sheet gesture. */
 function touchStartedOnAuthSheetFormControl(
   target: EventTarget | null
 ): boolean {
   if (!(target instanceof Element)) return false;
   return Boolean(
     target.closest(
-      "input, textarea, select, button, a, label, [role=&apos;combobox&apos;], [role=&apos;listbox&apos;], [role=&apos;option&apos;], [role=&apos;spinbutton&apos;]"
+      "input, textarea, select, [contenteditable='true'], [role='combobox'], [role='spinbutton'], [role='textbox']"
     )
   );
 }
@@ -892,6 +890,8 @@ export default function SignUpPopup({
     if (!isLoginSheetExpanded) {
       if (event.deltaY < -MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) {
         setIsLoginSheetExpanded(true);
+      } else if (event.deltaY > MOBILE_AUTH_SHEET_WHEEL_MIN_ABS && isAtTop) {
+        handleClose();
       }
       return;
     }
@@ -1287,23 +1287,22 @@ export default function SignUpPopup({
       setMobileTimer(60);
       setEmailTimer(0);
       showToast.success("Success!", "OTP has been sent successfully.");
-    } catch (err) {
-      const error = err as { response?: { data?: { message?: string } } };
-      const backendMessage = error?.response?.data?.message || "";
-
-      // Check if the error is related to being unverified
-      if (backendMessage.toLowerCase().includes("not verified")) {
-        showToast.error(
-          "Not Registered",
-          "You&apos;re not registered yet. Please sign up to verify your account"
-        );
-        setLoginPhoneError(""); // Clear the red text under the input if you only want the toast
-      } else {
-        // Fallback for other errors (wrong number format, server down, etc.)
-        const defaultMessage =
-          backendMessage || "Failed to send OTP. Please try again.";
-        setLoginPhoneError(defaultMessage);
-        showToast.error("Error!", defaultMessage);
+    } catch (error) {
+      if (isAxiosError(error)) {
+        const serverMessage =
+          error.response?.data?.message || "Internal server error";
+        const normalizedMessage = serverMessage.toLowerCase();
+        const notRegisteredCopy =
+          "Guest not registered. Please sign up or use a different number.";
+        if (
+          normalizedMessage.includes("guest not found") ||
+          normalizedMessage.includes("not registered") ||
+          normalizedMessage.includes("pending account")
+        ) {
+          showToast.error("Error", notRegisteredCopy);
+        } else {
+          showToast.error("Error", serverMessage);
+        }
       }
     } finally {
       setPhoneLoginSubmitting(false);
@@ -1354,7 +1353,7 @@ export default function SignUpPopup({
         if (emailUnverified || mobileUnverified) {
           showToast.error(
             "Not Registered",
-            "You&apos;re not registered yet. Please sign up to verify your account"
+            "You're not registered yet. Please sign up to verify your account"
           );
 
           // Reset login form fields to clear the unverified state
@@ -1375,14 +1374,12 @@ export default function SignUpPopup({
         AUTH_TOAST_COPY.loggedIn.message
       );
       handleClose();
-    } catch {
-      showToast.error(
-        AUTH_TOAST_COPY.loginFailed.title,
-        AUTH_TOAST_COPY.loginFailed.message,
-        {
-          duration: 10000,
-        }
-      );
+    } catch (error) {
+      if (isAxiosError(error)) {
+        const serverMessage =
+          error.response?.data?.message || "An unexpected error occurred";
+        showToast.error("Error", serverMessage);
+      }
     }
   };
 
@@ -1505,7 +1502,7 @@ export default function SignUpPopup({
                         className={`${styles.closeButton} ${styles.registerCloseButton}`}
                         aria-label="Close sign up"
                       >
-                        <ChevronLeft size="6" />
+                        <X className="size-6" />
                       </button>
                     </>
                   )}
@@ -2287,13 +2284,13 @@ export default function SignUpPopup({
                           labelClassName={styles.cbLabel}
                         />
 
-                        <Checkbox
+                        {/* <Checkbox
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
                           label="I would like to get WhatsApp notifications."
                           inputClassName={styles.signupCheckboxInput}
                           labelClassName={styles.cbLabel}
-                        />
+                        /> */}
                       </div>
 
                       <div className={styles.btnWrapper}>
