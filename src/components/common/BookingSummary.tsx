@@ -180,7 +180,10 @@ export default function BookingSummary({
   const nights = nightsProp ?? cartNights;
   const guestCount = guestCountProp ?? cartGuestCount;
 
-  const [skipRemainingGuests, setSkipRemainingGuests] = useState(false);
+  const [skipRemainingGuests, setSkipRemainingGuests] =
+    useState<boolean>(false);
+  const [skipRemainingGuestsError, setSkipRemainingGuestsError] =
+    useState<boolean>(false);
   const prevRemainingGuestsRef = useRef(0);
   const currentQueryString = searchParams.toString();
   const checkoutHref = currentQueryString
@@ -247,6 +250,18 @@ export default function BookingSummary({
 
   const handleProceedToPayment = async () => {
     if (isProceeding) return;
+
+    const totalForRemain = normalizedCartItems.reduce(
+      (sum, item) => sum + ((item.guestsCount as number) || 0),
+      0
+    );
+    const remain = Math.max(0, guestCount - totalForRemain);
+    if (remain > 0 && !skipRemainingGuests) {
+      setSkipRemainingGuestsError(true);
+      return;
+    }
+    setSkipRemainingGuestsError(false);
+
     setIsProceeding(true);
 
     if (onProceedToPayment) {
@@ -509,15 +524,25 @@ export default function BookingSummary({
 
           {/* Checkbox for remaining guests */}
           {remainingGuests > 0 && (
-            <div className="mb-4 flex items-start gap-2">
+            <div className="mb-4 flex flex-col gap-1">
               <Checkbox
                 checked={skipRemainingGuests}
-                onChange={setSkipRemainingGuests}
+                onChange={(checked) => {
+                  setSkipRemainingGuests(checked);
+                  if (checked) setSkipRemainingGuestsError(false);
+                }}
                 label={t("skipRemainingGuests", { count: remainingGuests })}
-                className="mb-4 flex items-start gap-2"
+                className="flex items-start gap-2"
                 labelClassName="text-sm text-gray-700 cursor-pointer"
                 id="skip-remaining"
               />
+              {skipRemainingGuestsError ? (
+                <p className="text-sm text-red-600" role="alert">
+                  {t("remainingGuestsCheckboxError", {
+                    count: remainingGuests,
+                  })}
+                </p>
+              ) : null}
             </div>
           )}
 
