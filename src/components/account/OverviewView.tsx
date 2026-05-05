@@ -1,6 +1,8 @@
 "use client";
 
+import EmptyState from "@/components/account/EmptyState";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ClockIcon from "@/components/icons/ClockIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
@@ -26,8 +28,6 @@ import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import styles from "./styles/OverviewView.module.scss";
-import EmptyState from "@/components/account/EmptyState";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 interface OverviewViewProps {
   onViewBookingDetails?: (bookingIdentifier: string) => void;
@@ -553,7 +553,10 @@ export default function OverviewView({
             </svg>
             <span className={styles.helpLinkText}>Send an Update Request</span>
           </Link>
-          <a
+
+          {/* Chat with us on WhatsApp is currently not in Scope */}
+
+          {/* <a
             href={`https://wa.me/${CONTACT_INFO.phone.tel.replace("+", "")}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -565,7 +568,7 @@ export default function OverviewView({
             <span className={styles.helpLinkText}>
               Chat with us on WhatsApp
             </span>
-          </a>
+          </a> */}
           <Link href="/faqs" className={styles.helpLink}>
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}

@@ -1,3 +1,4 @@
+import { ResendOtpChannel } from "@/types/auth";
 import axiosAPI from "./axios";
 
 // API Response Types
@@ -301,7 +302,7 @@ export type VerifyOtpPayload = {
 };
 
 export type ResendOtpPayload = {
-  type?: "EMAIL" | "MOBILE" | "PHONE";
+  type?: ResendOtpChannel;
   email?: string;
   mobile?: string;
 };
