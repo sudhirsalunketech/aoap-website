@@ -1,23 +1,13 @@
 "use client";
 
-import ForgotPassword from "@/components/common/ForgotPassword";
-import Checkbox from "@/components/common/form-fields/Checkbox";
-import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
-import PasswordInput from "@/components/common/form-fields/PasswordInput";
-import TextInput from "@/components/common/form-fields/TextInput";
-import InputField from "@/components/common/InputField";
-import SignUpPopup from "@/components/common/SignUpPopup";
-import ToggleOption from "@/components/common/ToggleOption";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import careerPhoneStyles from "@/components/ui/styles/careerform.module.scss";
 import {
   ADDRESS_MAX_LENGTH,
   CITY_MAX_LENGTH,
+  defaultCheckoutLoginCountry,
   NAME_MAX_LENGTH,
   PHONE_NATIONAL_INPUT_MAX_LENGTH,
   POSTAL_CODE_MAX_LENGTH,
   VALIDATION_DELAY_MS,
-  defaultCheckoutLoginCountry,
 } from "@/components/checkout/data/checkoutFormData";
 import {
   checkoutSchema,
@@ -28,6 +18,16 @@ import type {
   CountryOption,
   LoginFormValues,
 } from "@/components/checkout/types/checkoutFormTypes";
+import ForgotPassword from "@/components/common/ForgotPassword";
+import Checkbox from "@/components/common/form-fields/Checkbox";
+import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
+import PasswordInput from "@/components/common/form-fields/PasswordInput";
+import TextInput from "@/components/common/form-fields/TextInput";
+import InputField from "@/components/common/InputField";
+import SignUpPopup from "@/components/common/SignUpPopup";
+import ToggleOption from "@/components/common/ToggleOption";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import careerPhoneStyles from "@/components/ui/styles/careerform.module.scss";
 import { useMobile } from "@/hooks/useMobile";
 import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
 import { getAllPhoneDialCountryOptions } from "@/lib/phone/phoneDialCountryOptions";
@@ -2123,7 +2123,7 @@ const CheckoutForm: React.FC = () => {
         </>
       )}
       <Dialog open={showForgotPassword} onOpenChange={setShowForgotPassword}>
-        <DialogContent className="max-w-[60%] p-0 overflow-hidden rounded-2xl [&>button]:hidden">
+        <DialogContent className="w-full md:max-w-11/20 2xl:w-1/2 p-0 overflow-hidden rounded-2xl [&>button]:hidden max-h-full">
           <DialogTitle className="sr-only">Forgot Password</DialogTitle>
           <ForgotPassword
             onClose={() => setShowForgotPassword(false)}
