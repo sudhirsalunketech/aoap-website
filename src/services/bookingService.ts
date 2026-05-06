@@ -42,6 +42,7 @@ export interface APIBooking {
   bookingId: number;
   bookingCode?: string;
   status: string;
+  createdAt?: string;
   checkInDate: string;
   checkOutDate: string;
   checkInTime?: string;
@@ -63,6 +64,7 @@ export interface MyBookingsResponse {
 export interface FormattedBooking {
   id: number;
   bookingCode?: string;
+  createdAt?: string;
   title: string;
   image: string;
   nights: number;
@@ -154,6 +156,7 @@ export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
   return {
     id: booking.bookingId,
     bookingCode: booking.bookingCode,
+    createdAt: booking.createdAt || "",
     title: title,
     image: imageUrl,
     nights: nights,
@@ -259,6 +262,7 @@ export const mapBookingDetailsToUI = (
   return {
     id: Number(booking.bookingId),
     bookingCode: booking.bookingCode,
+    createdAt: booking.createdAt || "",
     title: firstUnit?.product?.name || `Booking #${booking.bookingId}`,
     image: getBookingDetailsImage(booking),
     nights,
