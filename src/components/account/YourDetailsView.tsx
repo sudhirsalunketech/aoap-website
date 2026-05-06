@@ -1364,7 +1364,11 @@ export default function YourDetailsView({
                     />
                   </div>
                 ) : (
-                  <p className={styles.displayText}>{formData.mobile}</p>
+                  <p className={styles.displayText}>
+                    {parsedMobile.number
+                      ? `${parsedMobile.code} ${parsedMobile.number}`.trim()
+                      : formData.mobile}
+                  </p>
                 )}
               </div>
 
