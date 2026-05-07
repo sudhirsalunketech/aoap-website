@@ -84,7 +84,7 @@ const CheckoutPageContent: React.FC = () => {
               <Terms />
             </div>
           </section>
-          <section className={`${styles.rightSection} mt-12 ml-40 `}>
+          <section className={`${styles.rightSection} mt-12`}>
             <Suspense fallback={null}>
               <BookingSummary showActions={false} />
             </Suspense>

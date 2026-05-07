@@ -694,6 +694,10 @@
   min-width: 0;
 }
 
+.guest-editor-field-first-name {
+  grid-column: 1 / 2;
+}
+
 .guest-editor-label {
   font-size: 10px;
   line-height: 14px;

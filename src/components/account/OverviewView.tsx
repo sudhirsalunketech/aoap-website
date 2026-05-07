@@ -1,6 +1,8 @@
 "use client";
 
+import EmptyState from "@/components/account/EmptyState";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ClockIcon from "@/components/icons/ClockIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
@@ -19,13 +21,13 @@ import {
 } from "@/lib/constants/contact";
 import { showToast } from "@/lib/toast";
 import { openUrlWithFallback } from "@/lib/utils";
+import { formatBookingDate } from "@/services/bookingService";
+import { format } from "date-fns";
 import { selectProfile } from "@/store/features/authSlice";
 import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import styles from "./styles/OverviewView.module.scss";
-import EmptyState from "@/components/account/EmptyState";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 interface OverviewViewProps {
   onViewBookingDetails?: (bookingIdentifier: string) => void;
@@ -101,23 +103,6 @@ const getItemImage = (item: Booking["items"][number]) => {
   return "";
 };
 
-const formatBookingDateTime = (dateString?: string) => {
-  if (!dateString) return "N/A";
-
-  const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return "N/A";
-
-  return date.toLocaleString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
-};
-
 const getDaysToGoLabel = (checkInDate?: string) => {
   if (!checkInDate) return "";
 
@@ -128,39 +113,11 @@ const getDaysToGoLabel = (checkInDate?: string) => {
   today.setHours(0, 0, 0, 0);
   checkIn.setHours(0, 0, 0, 0);
 
-  if (checkIn.getTime() <= today.getTime()) return "Today";
+  const diffMs = checkIn.getTime() - today.getTime();
+  const daysLeft = Math.max(0, Math.round(diffMs / (1000 * 60 * 60 * 24)));
+  const tripStart = format(checkIn, "MMM d");
 
-  let yearsToGo = checkIn.getFullYear() - today.getFullYear();
-  let monthsToGo = checkIn.getMonth() - today.getMonth();
-  let daysToGo = checkIn.getDate() - today.getDate();
-
-  if (daysToGo < 0) {
-    monthsToGo -= 1;
-    daysToGo += new Date(
-      checkIn.getFullYear(),
-      checkIn.getMonth(),
-      0
-    ).getDate();
-  }
-
-  if (monthsToGo < 0) {
-    yearsToGo -= 1;
-    monthsToGo += 12;
-  }
-
-  const parts: string[] = [];
-  if (yearsToGo > 0) {
-    parts.push(`${yearsToGo} Year${yearsToGo > 1 ? "s" : ""}`);
-  }
-  if (monthsToGo > 0) {
-    parts.push(`${monthsToGo} Month${monthsToGo > 1 ? "s" : ""}`);
-  }
-  if (daysToGo > 0) {
-    parts.push(`${daysToGo} Day${daysToGo > 1 ? "s" : ""}`);
-  }
-
-  if (!parts.length) return "Today";
-  return `${parts.join(" ")} To Go`;
+  return `Trip starts on ${tripStart} • ${daysLeft} days left`;
 };
 
 export default function OverviewView({
@@ -394,13 +351,19 @@ export default function OverviewView({
               <div className={styles.checkInOutItem}>
                 <span className={styles.checkInOutLabel}>CHECK IN</span>
                 <span className={styles.checkInOutValue}>
-                  {formatBookingDateTime(upcomingBooking?.checkInDate)}
+                  {formatBookingDate({
+                    dateString: upcomingBooking?.checkInDate,
+                    policyTime: upcomingBooking?.checkInTime,
+                  }) || "N/A"}
                 </span>
               </div>
               <div className={styles.checkInOutItem}>
                 <span className={styles.checkInOutLabel}>CHECK OUT</span>
                 <span className={styles.checkInOutValue}>
-                  {formatBookingDateTime(upcomingBooking?.checkOutDate)}
+                  {formatBookingDate({
+                    dateString: upcomingBooking?.checkOutDate,
+                    policyTime: upcomingBooking?.checkOutTime,
+                  }) || "N/A"}
                 </span>
               </div>
             </div>
@@ -590,7 +553,10 @@ export default function OverviewView({
             </svg>
             <span className={styles.helpLinkText}>Send an Update Request</span>
           </Link>
-          <a
+
+          {/* Chat with us on WhatsApp is currently not in Scope */}
+
+          {/* <a
             href={`https://wa.me/${CONTACT_INFO.phone.tel.replace("+", "")}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -602,7 +568,7 @@ export default function OverviewView({
             <span className={styles.helpLinkText}>
               Chat with us on WhatsApp
             </span>
-          </a>
+          </a> */}
           <Link href="/faqs" className={styles.helpLink}>
             <svg
               className={`${styles.helpLinkIcon} ${styles.iconOrange}`}

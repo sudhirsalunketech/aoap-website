@@ -782,6 +782,9 @@ export default function YourDetailsView({
     const firstAlphabet = getFirstAlphabet((nameCandidate || "").trim());
     return firstAlphabet || "G";
   }, [isEditing, firstNameValue, formData.firstName]);
+  const requiredMark = isEditing ? (
+    <span className={styles.requiredMark}>*</span>
+  ) : null;
 
   const handlePhotoSelection = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
@@ -1133,7 +1136,7 @@ export default function YourDetailsView({
             <div className={styles.formGrid}>
               <div className={styles.formField}>
                 <label className={styles.label}>
-                  First Name <span className={styles.requiredMark}>*</span>
+                  First Name {requiredMark}
                 </label>
                 {isEditing ? (
                   <>
@@ -1171,9 +1174,7 @@ export default function YourDetailsView({
                 )}
               </div>
               <div className={styles.formField}>
-                <label className={styles.label}>
-                  Last Name <span className={styles.requiredMark}>*</span>
-                </label>
+                <label className={styles.label}>Last Name {requiredMark}</label>
                 {isEditing ? (
                   <>
                     <input
@@ -1211,7 +1212,7 @@ export default function YourDetailsView({
               </div>
               <div className={styles.formField}>
                 <label className={styles.label}>
-                  Date of Birth <span className={styles.requiredMark}>*</span>
+                  Date of Birth {requiredMark}
                 </label>
                 {isEditing ? (
                   <>
@@ -1280,9 +1281,7 @@ export default function YourDetailsView({
 
             <div className={styles.formGridTwoInThree}>
               <div className={styles.formField}>
-                <label className={styles.label}>
-                  Phone No. <span className={styles.requiredMark}>*</span>
-                </label>
+                <label className={styles.label}>Phone No. {requiredMark}</label>
                 {isEditing ? (
                   <div className={styles.phoneWrapper}>
                     <div
@@ -1364,13 +1363,17 @@ export default function YourDetailsView({
                     />
                   </div>
                 ) : (
-                  <p className={styles.displayText}>{formData.mobile}</p>
+                  <p className={styles.displayText}>
+                    {parsedMobile.number
+                      ? `${parsedMobile.code} ${parsedMobile.number}`.trim()
+                      : formData.mobile}
+                  </p>
                 )}
               </div>
 
               <div className={styles.formField}>
                 <label className={styles.label}>
-                  Email Address <span className={styles.requiredMark}>*</span>
+                  Email Address {requiredMark}
                 </label>
                 {isEditing ? (
                   <input
@@ -1780,9 +1783,6 @@ export default function YourDetailsView({
                   Current Password{" "}
                   <span className={styles.requiredMark}>*</span>
                 </label>
-                <button type="button" className={styles.forgotPasswordButton}>
-                  Forgot Password?
-                </button>
               </div>
               <div className={styles.passwordInputWrapper}>
                 <input

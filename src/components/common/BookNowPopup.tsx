@@ -24,7 +24,7 @@ import { useAppSelector } from "@/store/hooks";
 import type { CartGuestAttribute } from "@/types/cart";
 import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./styles/BookNowPopup.module.scss";
 
@@ -97,6 +97,10 @@ export default function BookNowPopup({
       pets: number;
     }>
   >([]);
+  const [expandedUnitIds, setExpandedUnitIds] = useState<Set<string>>(
+    () => new Set()
+  );
+  const hasInitializedExpandedUnits = useRef(false);
 
   // Widget (search bar) guest counts
   const widgetAdults = useAppSelector(selectWidgetAdults);
@@ -144,11 +148,38 @@ export default function BookNowPopup({
         };
       });
       setCabinBookings(initialized);
+      if (!hasInitializedExpandedUnits.current) {
+        setExpandedUnitIds(
+          new Set(
+            initialized
+              .filter(
+                (booking) =>
+                  booking.adults + booking.children + booking.pets > 0
+              )
+              .map((booking) => booking.unitId)
+          )
+        );
+        hasInitializedExpandedUnits.current = true;
+      }
     } else {
       // Reset when dialog closes
       setCabinBookings([]);
+      setExpandedUnitIds(new Set());
+      hasInitializedExpandedUnits.current = false;
     }
   }, [open, catalogUnits, cartItems, normalizedProductId]);
+
+  const toggleCabinExpanded = (unitId: string) => {
+    setExpandedUnitIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(unitId)) {
+        next.delete(unitId);
+      } else {
+        next.add(unitId);
+      }
+      return next;
+    });
+  };
 
   // Lock body scroll when mobile bottom sheet is open
   useEffect(() => {
@@ -366,7 +397,7 @@ export default function BookNowPopup({
                 </span>
               </div>
             </div>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-3">
               {cabinBookings.length === 0 ? (
                 <div className={styles.noCabinsEmptyState}>
                   <p className={styles.noCabinsTitle}>No cabins available</p>
@@ -379,121 +410,140 @@ export default function BookNowPopup({
                 cabinBookings.map((booking) => (
                   <div
                     key={booking.unitId}
-                    className="rounded-lg border border-[var(--brand-orange)] bg-[var(--light-orange-100)] p-2"
+                    className={cn(
+                      "self-start rounded-lg border p-2",
+                      expandedUnitIds.has(booking.unitId)
+                        ? "border-[var(--brand-orange)] bg-[var(--light-orange-100)]"
+                        : "border-[var(--brand-black)] bg-white"
+                    )}
                   >
-                    <div className="px-2 pb-3 pt-2">
-                      <p className="text-center text-xl font-medium leading-none text-black">
-                        Cabin
-                      </p>
-                      <p className="mt-2 text-center text-lg font-medium leading-none text-black">
-                        {booking.unitCode}
-                      </p>
-                      <div className="mt-3 h-[2px] w-full bg-[var(--brand-orange)]" />
-                    </div>
-                    <div className={styles.guestCounters}>
-                      <div className="flex items-center justify-between">
-                        <span className={styles.guestLabel}>Adults</span>
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterDecrement(booking.unitId, "adults")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Minus
-                              className="h-8 w-7"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                          <span className={styles.guestValue}>
-                            {booking.adults}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterChange(booking.unitId, "adults")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Plus
-                              className="h-6 w-6"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleCabinExpanded(booking.unitId)}
+                      className="w-full px-2 pb-3 pt-2 text-left"
+                      aria-expanded={expandedUnitIds.has(booking.unitId)}
+                    >
+                      <div className="w-full">
+                        <p className="text-center text-xl font-medium leading-none text-black">
+                          Cabin
+                        </p>
+                        <p className="mt-2 text-center text-lg font-medium leading-none text-black">
+                          {booking.unitCode}
+                        </p>
+                      </div>
+                      {expandedUnitIds.has(booking.unitId) && (
+                        <div className="mt-3 h-[2px] w-full bg-[var(--brand-orange)]" />
+                      )}
+                    </button>
+                    {expandedUnitIds.has(booking.unitId) && (
+                      <div className={styles.guestCounters}>
+                        <div className="flex items-center justify-between">
+                          <span className={styles.guestLabel}>Adults</span>
+                          <div className="flex items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCounterDecrement(booking.unitId, "adults")
+                              }
+                              className={styles.counterButton}
+                            >
+                              <Minus
+                                className="h-8 w-7"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </button>
+                            <span className={styles.guestValue}>
+                              {booking.adults}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCounterChange(booking.unitId, "adults")
+                              }
+                              className={styles.counterButton}
+                            >
+                              <Plus
+                                className="h-6 w-6"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </button>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className={styles.guestLabel}>Children</span>
+                          <div className="flex items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCounterDecrement(
+                                  booking.unitId,
+                                  "children"
+                                )
+                              }
+                              className={styles.counterButton}
+                            >
+                              <Minus
+                                className="h-8 w-7"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </button>
+                            <span className={styles.guestValue}>
+                              {booking.children}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCounterChange(booking.unitId, "children")
+                              }
+                              className={styles.counterButton}
+                            >
+                              <Plus
+                                className="h-6 w-6"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </button>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className={styles.guestLabel}>Pets</span>
+                          <div className="flex items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCounterDecrement(booking.unitId, "pets")
+                              }
+                              className={styles.counterButton}
+                            >
+                              <Minus
+                                className="h-8 w-7"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </button>
+                            <span className={styles.guestValue}>
+                              {booking.pets}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCounterChange(booking.unitId, "pets")
+                              }
+                              className={styles.counterButton}
+                            >
+                              <Plus
+                                className="h-6 w-6"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </button>
+                          </div>
                         </div>
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className={styles.guestLabel}>Children</span>
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterDecrement(booking.unitId, "children")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Minus
-                              className="h-8 w-7"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                          <span className={styles.guestValue}>
-                            {booking.children}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterChange(booking.unitId, "children")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Plus
-                              className="h-6 w-6"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className={styles.guestLabel}>Pets</span>
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterDecrement(booking.unitId, "pets")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Minus
-                              className="h-8 w-7"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                          <span className={styles.guestValue}>
-                            {booking.pets}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterChange(booking.unitId, "pets")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Plus
-                              className="h-6 w-6"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 ))
               )}

@@ -5,10 +5,12 @@ import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
 import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { BOOKING_DATE_ONLY_FNS } from "@/constants/bookingDateContent";
 import { useRouter } from "@/i18n/navigation";
 import { SEND_UPDATE_REQUEST_PREFILL_KEY } from "@/lib/constants";
 import { showToast } from "@/lib/toast";
 import { bookingService, FormattedBooking } from "@/services/bookingService";
+import { format } from "date-fns";
 import Image from "next/image";
 import { ReactNode, useCallback, useEffect, useState } from "react";
 import GuestDetailsModal from "./GuestDetailsModal";
@@ -173,7 +175,7 @@ export default function BookingDetailsView({
         <p
           className={`${styles["booking-id"]} text-base md:text-lg font-semibold`}
         >
-          Booking ID: #{primaryBooking.id}
+          Booking ID: #{primaryBooking.bookingCode}
         </p>
         <button
           onClick={onBack}
@@ -245,8 +247,10 @@ export default function BookingDetailsView({
                       <p
                         className={`${styles["status-date"]} text-sm md:text-xs`}
                       >
-                        {/* Use dynamic date if available, or current date */}
-                        Tuesday, Oct, 10 2025
+                        {format(
+                          new Date(primaryBooking.createdAt!),
+                          BOOKING_DATE_ONLY_FNS
+                        )}
                       </p>
                     </div>
                   </div>

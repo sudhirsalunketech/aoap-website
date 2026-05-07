@@ -5,7 +5,7 @@ import Image from "next/image";
 import React from "react";
 import { FormField } from "../../../data/checkoutFormConfig";
 // Import RHF and Zod types
-import { CheckoutFormValues } from "@/components/checkout/CheckoutForm";
+import type { CheckoutFormValues } from "@/components/checkout/types/checkoutFormTypes";
 import {
   Control,
   Controller,
