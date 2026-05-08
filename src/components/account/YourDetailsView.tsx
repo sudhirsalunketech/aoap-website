@@ -1,6 +1,7 @@
 "use client";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import { COLORS } from "@/constants/colors";
 import { useRouter } from "@/i18n/navigation";
 import {
@@ -484,6 +485,7 @@ export default function YourDetailsView({
     null
   );
   const hintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [countryCode, setCountryCode] = useState<string>("");
 
   const form = useForm<UpdateProfileFormData>({
     resolver: zodResolver(UpdateProfileSchema),
@@ -1283,85 +1285,20 @@ export default function YourDetailsView({
               <div className={styles.formField}>
                 <label className={styles.label}>Phone No. {requiredMark}</label>
                 {isEditing ? (
-                  <div className={styles.phoneWrapper}>
-                    <div
-                      className={styles.countryDropdown}
-                      style={{ width: phoneCodeWidth }}
-                    >
-                      <button
-                        type="button"
-                        className={styles.countryTrigger}
-                        disabled
-                        aria-disabled="true"
-                      >
-                        <span>
-                          {(() => {
-                            const selected = PHONE_CODE_OPTIONS.find(
-                              (country) => country.code === selectedPhoneCode
-                            );
-                            return selected
-                              ? `${selected.code} (${selected.short})`
-                              : selectedPhoneCode;
-                          })()}
-                        </span>
-                        <span
-                          className={`${styles.countryArrow} ${
-                            activeDropdown === "phone" ? styles.arrowOpen : ""
-                          }`}
-                        >
-                          <Image
-                            src="/images/svg/BlackArrow-dropDown.svg"
-                            alt=""
-                            width={8}
-                            height={8}
-                          />
-                        </span>
-                      </button>
-
-                      {activeDropdown === "phone" && (
-                        <div
-                          className={styles.countryPanel}
-                          role="listbox"
-                          style={{ minWidth: 170 }}
-                        >
-                          {PHONE_CODE_OPTIONS.map((country) => {
-                            const isSelected =
-                              selectedPhoneCode === country.code;
-                            return (
-                              <button
-                                key={`${country.name}-${country.code}`}
-                                type="button"
-                                role="option"
-                                aria-selected={isSelected}
-                                className={`${styles.countryOption} ${
-                                  isSelected ? styles.countryOptionSelected : ""
-                                }`}
-                                onClick={() => {
-                                  setSelectedPhoneCode(country.code);
-                                  setActiveDropdown(null);
-                                }}
-                                onMouseDown={(event) => event.stopPropagation()}
-                              >
-                                <span className={styles.countryOptionCode}>
-                                  {`${country.code} (${country.short})`}
-                                </span>
-                                <span className={styles.countryOptionName}>
-                                  {country.name}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                    <input
-                      type="text"
-                      className={styles.phoneInput}
-                      value={phoneInputValue}
-                      readOnly
-                      maxLength={MAX_PHONE_DIGITS}
-                    />
-                  </div>
+                  <PhoneInput
+                    label="Phone No."
+                    labelClassName="hidden"
+                    required
+                    countryCode={countryCode}
+                    onCountryCodeChange={setCountryCode}
+                    countryWrapperClassName={styles.countryDropdown}
+                    countrySelectClassName={`${styles.countryTrigger} pointer-events-none`}
+                    inputWrapperClassName={styles.phoneWrapper}
+                    inputClassName={styles.phoneInput}
+                    value={phoneInputValue}
+                    readOnly
+                    maxLength={MAX_PHONE_DIGITS}
+                  />
                 ) : (
                   <p className={styles.displayText}>
                     {parsedMobile.number

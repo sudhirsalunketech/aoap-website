@@ -14,6 +14,7 @@ import {
   getGuestContacts,
   type GuestContact,
 } from "@/lib/api/guestsContactManagement";
+import { getAllDialCodesLongestFirst } from "@/lib/phone/phoneDialCountryOptions";
 import { showToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import {
@@ -24,7 +25,6 @@ import {
   guestFormSchema,
   type GuestFormFieldErrors,
 } from "@/schemas/guestDetailsForm";
-import { getAllDialCodesLongestFirst } from "@/lib/phone/phoneDialCountryOptions";
 import { LIMITS } from "@/schemas/proposalSchema";
 import { CirclePlus, Home, Pencil, Users, X } from "lucide-react";
 import Image from "next/image";
@@ -1300,9 +1300,6 @@ export default function GuestDetailsModal({
                               )}
                               countrySelectClassName={
                                 styles["guest-editor-phone-select"]
-                              }
-                              dividerClassName={
-                                styles["guest-editor-phone-divider"]
                               }
                               inputClassName={
                                 styles["guest-editor-phone-input"]

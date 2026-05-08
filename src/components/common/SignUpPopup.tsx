@@ -1577,15 +1577,12 @@ export default function SignUpPopup({
                         placeholder="Enter Phone Number"
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
-                        countryCodeOptions={mergedCountryCodeOptions}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
                         countrySelectClassName={checkoutStyles.countrySelect}
-                        dividerClassName={checkoutStyles.divider}
                         value={phoneNumber}
-                        maxLength={10}
                         onChange={(e) =>
                           setPhoneNumber(normalizePhoneDigits(e.target.value))
                         }
@@ -1805,15 +1802,10 @@ export default function SignUpPopup({
                                         );
                                       setEditMobileError(error);
                                     }}
-                                    countryCodeOptions={
-                                      mergedCountryCodeOptions
-                                    }
                                     showCountryShortInSelector={false}
                                     value={editMobileDigits}
                                     onChange={handleEditMobileDigitsChange}
                                     onBlur={handleEditMobileDigitsBlur}
-                                    maxLength={15}
-                                    inputMode="numeric"
                                     placeholder="Enter new mobile number"
                                     formGroupClassName={
                                       styles.editContactPhoneField
@@ -1825,10 +1817,6 @@ export default function SignUpPopup({
                                     inputClassName={checkoutStyles.phoneInput}
                                     countrySelectClassName={
                                       checkoutStyles.countrySelect
-                                    }
-                                    dividerClassName={checkoutStyles.divider}
-                                    errorClassName={
-                                      styles.editContactInlineError
                                     }
                                   />
                                   <div
@@ -2218,7 +2206,6 @@ export default function SignUpPopup({
                         autoComplete="off"
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
-                        countryCodeOptions={mergedCountryCodeOptions}
                         error={
                           liveFieldErrors.phoneNumber ||
                           errors.phoneNumber?.message
@@ -2229,7 +2216,6 @@ export default function SignUpPopup({
                         inputClassName={checkoutStyles.phoneInput}
                         countrySelectClassName={checkoutStyles.countrySelect}
                         inputMode="numeric"
-                        maxLength={10}
                         onInput={(e) => {
                           const target = e.currentTarget;
                           const raw = target.value;
@@ -2521,7 +2507,6 @@ export default function SignUpPopup({
                       autoComplete="off"
                       countryCode={countryCode}
                       onCountryCodeChange={setCountryCode}
-                      countryCodeOptions={mergedCountryCodeOptions}
                       error={loginPhoneError}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
@@ -2529,7 +2514,6 @@ export default function SignUpPopup({
                       inputClassName={checkoutStyles.phoneInput}
                       countrySelectClassName={checkoutStyles.countrySelect}
                       value={phoneNumber}
-                      maxLength={10}
                       onChange={(e) => {
                         const raw = e.target.value;
                         const normalized = normalizePhoneDigits(raw);

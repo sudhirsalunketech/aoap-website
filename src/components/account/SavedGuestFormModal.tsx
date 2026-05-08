@@ -1,13 +1,13 @@
 "use client";
 
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import Select from "@/components/common/form-fields/Select";
+import { COUNTRIES } from "@/lib/constants/countryCode";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { GuestRow } from "./SavedGuestsView";
-import CTAButtonV2 from "../common/CTAButtonV2";
-import { COUNTRIES } from "@/lib/constants/countryCode";
-import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import { z } from "zod";
-import Select from "@/components/common/form-fields/Select";
+import CTAButtonV2 from "../common/CTAButtonV2";
+import type { GuestRow } from "./SavedGuestsView";
 
 const NAME_ALLOWED_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
 const NAME_CLEAN_REGEX = /[^A-Za-z\s]/g;
@@ -327,7 +327,6 @@ export default function SavedGuestFormModal({
                 }}
                 placeholder="512-670-3352"
                 error={phoneNumberError || undefined}
-                errorClassName="mt-[1px] ml-[10px] text-xs text-red-600 block"
                 labelClassName="text-sm font-medium text-gray-800"
                 formGroupClassName="flex flex-col gap-2"
                 inputWrapperClassName="flex items-center !h-11 rounded-xl border border-gray-300 px-3 text-sm text-gray-900 outline-none transition focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-200"
