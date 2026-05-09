@@ -1,7 +1,15 @@
 "use client";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
-import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import DropDown, {
+  type DropDownOption,
+} from "@/components/common/form-fields/DropDown";
+import {
+  ADDRESS_MAX_LENGTH,
+  CITY_MAX_LENGTH,
+  POSTAL_CODE_MAX_LENGTH,
+} from "@/components/checkout/data/checkoutFormData";
+import { MAX_SIZE_MB } from "@/constants/configKeys";
 import { COLORS } from "@/constants/colors";
 import { useRouter } from "@/i18n/navigation";
 import {
@@ -11,8 +19,14 @@ import {
   updateGuestProfile,
   type GuestData,
 } from "@/lib/api/guests";
+import {
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+} from "@/data/signUpPopupSchemas";
 import { COUNTRIES } from "@/lib/constants/countryCode";
-import { getErrorMessage } from "@/lib/utils";
+import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
+import { GUEST_PHONE_NATIONAL_MAX } from "@/schemas/guestDetailsForm";
+import { cn, getErrorMessage } from "@/lib/utils";
 import { UpdateProfileSchema } from "@/schemas/profile";
 import { logout as logoutAction } from "@/store/features/authSlice";
 import { useAppDispatch } from "@/store/hooks";
@@ -27,12 +41,18 @@ import {
   type ChangeEvent,
 } from "react";
 import Cropper, { type Area } from "react-easy-crop";
-import { useForm } from "react-hook-form";
-import type { z } from "zod";
+import { Controller, useForm } from "react-hook-form";
+import { z } from "zod";
 import { addressDetails } from "../../../data/checkoutFormConfig";
 import styles from "./styles/YourDetailsView.module.scss";
 
-type UpdateProfileFormData = z.infer<typeof UpdateProfileSchema>;
+type Gender = "MALE" | "FEMALE" | "OTHER";
+type UpdateProfileFormData = Omit<
+  z.infer<typeof UpdateProfileSchema>,
+  "gender"
+> & {
+  gender: Gender;
+};
 type SuccessModalType = "profile" | "password";
 
 interface YourDetailsViewProps {
@@ -44,11 +64,6 @@ const PHONE_CODE_OPTIONS = COUNTRIES.filter(
   (country, index, self) =>
     self.findIndex((current) => current.code === country.code) === index
 );
-const STATE_OPTIONS =
-  addressDetails.find((field) => field.id === "state")?.options || [];
-const COUNTRY_OPTIONS =
-  addressDetails.find((field) => field.id === "country")?.options || [];
-const MAX_PHONE_DIGITS = 15;
 type HintField =
   | "firstName"
   | "lastName"
@@ -56,11 +71,6 @@ type HintField =
   | "addressLine2"
   | "city"
   | "postalCode";
-const ADDRESS_MAX_LENGTH = 100;
-const CITY_MAX_LENGTH = 90;
-const POSTAL_CODE_MAX_LENGTH = 10;
-const MIN_PASSWORD_LENGTH = 8;
-const MAX_PASSWORD_LENGTH = 16;
 
 const sanitizeNameInput = (value: string): string =>
   value
@@ -77,53 +87,37 @@ const sanitizeCityInput = (value: string): string =>
     .replace(/\s{2,}/g, " ")
     .slice(0, CITY_MAX_LENGTH);
 
-const sanitizePostalCodeInput = (value: string): string =>
-  value.replace(/[^A-Za-z0-9\s-]/g, "").slice(0, POSTAL_CODE_MAX_LENGTH);
+const securityNewPasswordSchema = z
+  .string()
+  .trim()
+  .min(
+    PASSWORD_MIN_LENGTH,
+    `Password must be ${PASSWORD_MIN_LENGTH}-${PASSWORD_MAX_LENGTH} characters long.`
+  )
+  .max(
+    PASSWORD_MAX_LENGTH,
+    `Password must be ${PASSWORD_MIN_LENGTH}-${PASSWORD_MAX_LENGTH} characters long.`
+  )
+  .regex(/[A-Z]/, "Password must include at least one uppercase letter.")
+  .regex(/[a-z]/, "Password must include at least one lowercase letter.")
+  .regex(/[0-9]/, "Password must include at least one number.")
+  .regex(
+    /[^A-Za-z0-9]/,
+    "Password must include at least one special character."
+  );
 
-const validatePasswordStrength = (value: string): string | null => {
-  if (
-    value.length < MIN_PASSWORD_LENGTH ||
-    value.length > MAX_PASSWORD_LENGTH
-  ) {
-    return `Password must be ${MIN_PASSWORD_LENGTH}-${MAX_PASSWORD_LENGTH} characters long.`;
-  }
-  if (!/[A-Z]/.test(value)) {
-    return "Password must include at least one uppercase letter.";
-  }
-  if (!/[a-z]/.test(value)) {
-    return "Password must include at least one lowercase letter.";
-  }
-  if (!/[0-9]/.test(value)) {
-    return "Password must include at least one number.";
-  }
-  if (!/[^A-Za-z0-9]/.test(value)) {
-    return "Password must include at least one special character.";
-  }
-  return null;
-};
-
-const getMissingPasswordRequirements = (value: string): string[] => {
-  const missing: string[] = [];
-  if (
-    value.length < MIN_PASSWORD_LENGTH ||
-    value.length > MAX_PASSWORD_LENGTH
-  ) {
-    missing.push(`${MIN_PASSWORD_LENGTH}-${MAX_PASSWORD_LENGTH} characters`);
-  }
-  if (!/[A-Z]/.test(value)) {
-    missing.push("one uppercase letter");
-  }
-  if (!/[a-z]/.test(value)) {
-    missing.push("one lowercase letter");
-  }
-  if (!/[0-9]/.test(value)) {
-    missing.push("one number");
-  }
-  if (!/[^A-Za-z0-9]/.test(value)) {
-    missing.push("one special character");
-  }
-  return missing;
-};
+const securityPasswordSchema = z
+  .object({
+    currentPassword: z
+      .string()
+      .trim()
+      .min(1, "Please fill in both current and new password."),
+    newPassword: securityNewPasswordSchema,
+  })
+  .refine((data) => data.currentPassword !== data.newPassword, {
+    message: "New password must be different from current password.",
+    path: ["currentPassword"],
+  });
 
 const getFirstAlphabet = (value: string): string => {
   const match = value.match(/[A-Za-z]/);
@@ -136,7 +130,7 @@ interface ExtendedFormData {
   profileId?: string;
   firstName: string;
   lastName: string;
-  gender: "MALE" | "FEMALE" | "OTHER" | undefined; // Match schema type
+  gender: Gender | undefined; // Match schema type
   dob: string;
   profilePicUrl: string;
   addressLine1: string;
@@ -146,12 +140,11 @@ interface ExtendedFormData {
   country: string;
   postalCode: string;
   preferences?: Record<string, unknown>;
-  // Additional fields for UI (not in GuestProfile)
   email: string;
   mobile: string;
   rewardLevel: string;
   rewardPoints: number;
-  address: string; // Formatted address string for display
+  address: string;
   password: string;
 }
 
@@ -460,6 +453,7 @@ export default function YourDetailsView({
     useState<ExtendedFormData>(defaultExtendedData);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [imageUploadError, setImageUploadError] = useState<string | null>(null);
   const [imageError, setImageError] = useState(false);
   const [selectedPhoneCode, setSelectedPhoneCode] = useState("+1");
   const [phoneInputValue, setPhoneInputValue] = useState("");
@@ -470,9 +464,7 @@ export default function YourDetailsView({
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<
-    "phone" | "state" | "country" | null
-  >(null);
+  const [activeDropdown, setActiveDropdown] = useState<"phone" | null>(null);
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | null>(
     null
   );
@@ -505,6 +497,7 @@ export default function YourDetailsView({
   });
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
@@ -513,9 +506,11 @@ export default function YourDetailsView({
     formState: { errors, isSubmitting },
   } = form;
 
-  const missingPasswordRequirements = useMemo(
-    () => getMissingPasswordRequirements(securityPasswords.newPassword.trim()),
-    [securityPasswords.newPassword]
+  const trimmedCurrentPassword = securityPasswords.currentPassword.trim();
+  const trimmedNewPassword = securityPasswords.newPassword.trim();
+  const isNewPasswordValid = useMemo(
+    () => securityNewPasswordSchema.safeParse(trimmedNewPassword).success,
+    [trimmedNewPassword]
   );
 
   const showInputHint = useCallback((field: HintField, message: string) => {
@@ -622,7 +617,7 @@ export default function YourDetailsView({
         setPasswordValidationMessage(null);
         return;
       }
-      if (missingPasswordRequirements.length > 0) {
+      if (!isNewPasswordValid) {
         setPasswordValidationMessage(
           "Password must be 8–16 characters with at least one uppercase, lowercase, number, and special character."
         );
@@ -636,7 +631,7 @@ export default function YourDetailsView({
     isSecurityEditing,
     hasInteractedWithNewPassword,
     securityPasswords.newPassword,
-    missingPasswordRequirements,
+    isNewPasswordValid,
   ]);
 
   const onSubmit = useCallback(
@@ -652,30 +647,24 @@ export default function YourDetailsView({
         if (
           !normalizedPhone ||
           normalizedPhone.length < 7 ||
-          normalizedPhone.length > MAX_PHONE_DIGITS
+          normalizedPhone.length > GUEST_PHONE_NATIONAL_MAX
         ) {
           setError("Please enter a valid phone number (7-15 digits).");
           return;
         }
-        const fullMobile = normalizedPhone
-          ? `${selectedPhoneCode}${normalizedPhone}`.trim()
-          : "";
-
-        const payload = {
-          firstName: data.firstName,
-          lastName: data.lastName,
-          gender: data.gender as "MALE" | "FEMALE" | "OTHER",
-          dob: `${normalizedDob}T00:00:00.000Z`,
-          // mobile: fullMobile,
-          profilePic: formData.profilePicUrl || "",
-          addressLine1: data.addressLine1 || "",
-          addressLine2: data.addressLine2 || "",
-          city: data.city || "",
-          state: data.state || "",
-          country: data.country || "",
-          postalCode: data.postalCode || "",
-          preferences: formData.preferences || {},
-        };
+        const fullMobile = `${selectedPhoneCode}${normalizedPhone}`;
+        const payload = new FormData();
+        payload.append("firstName", data.firstName);
+        payload.append("lastName", data.lastName);
+        payload.append("gender", data.gender);
+        payload.append("dob", normalizedDob);
+        payload.append("profilePic", formData.profilePicUrl || "");
+        payload.append("addressLine1", data.addressLine1 || "");
+        payload.append("addressLine2", data.addressLine2 || "");
+        payload.append("city", data.city || "");
+        payload.append("state", data.state || "");
+        payload.append("country", data.country || "");
+        payload.append("postalCode", data.postalCode || "");
 
         const response = await updateGuestProfile(payload);
         const isUpdateSuccess =
@@ -684,6 +673,7 @@ export default function YourDetailsView({
 
         if (isUpdateSuccess) {
           setError(null);
+          setImageUploadError(null);
           const refreshedProfile = await loadGuestProfile();
           if (refreshedProfile) {
             setFormData(refreshedProfile);
@@ -712,8 +702,8 @@ export default function YourDetailsView({
       }
     },
     [
-      selectedPhoneCode,
       phoneInputValue,
+      selectedPhoneCode,
       formData,
       formData.profilePicUrl,
       formData.preferences,
@@ -758,6 +748,42 @@ export default function YourDetailsView({
 
   const selectedState = watch("state");
   const selectedCountry = watch("country");
+  const countryOptions = useMemo(
+    () => addressDetails.find((field) => field.id === "country")?.options ?? [],
+    []
+  );
+  const stateOptions = useMemo(
+    () => getRegionsForCountryName(selectedCountry || "") ?? [],
+    [selectedCountry]
+  );
+  const hasStateOptions = stateOptions.length > 0;
+  const orderedCountryOptions = useMemo(() => {
+    if (!selectedCountry || !countryOptions.includes(selectedCountry)) {
+      return countryOptions;
+    }
+    return [
+      selectedCountry,
+      ...countryOptions.filter((country) => country !== selectedCountry),
+    ];
+  }, [countryOptions, selectedCountry]);
+  const countryDropDownItems = useMemo<DropDownOption[]>(
+    () =>
+      orderedCountryOptions.map((country) => ({
+        id: country,
+        label: country,
+        value: country,
+      })),
+    [orderedCountryOptions]
+  );
+  const stateDropDownItems = useMemo<DropDownOption[]>(
+    () =>
+      stateOptions.map((state) => ({
+        id: state,
+        label: state,
+        value: state,
+      })),
+    [stateOptions]
+  );
   const dobValue = watch("dob");
   const firstNameValue = watch("firstName");
   const dobField = register("dob");
@@ -787,6 +813,14 @@ export default function YourDetailsView({
   const requiredMark = isEditing ? (
     <span className={styles.requiredMark}>*</span>
   ) : null;
+  const selectedPhoneCodeLabel = useMemo(() => {
+    const selected = PHONE_CODE_OPTIONS.find(
+      (country) => country.code === selectedPhoneCode
+    );
+    return selected
+      ? `${selected.code} (${selected.short})`
+      : selectedPhoneCode;
+  }, [selectedPhoneCode]);
 
   const handlePhotoSelection = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
@@ -794,6 +828,12 @@ export default function YourDetailsView({
       if (!selectedFile) return;
 
       if (!selectedFile.type.startsWith("image/")) return;
+      if (selectedFile.size > MAX_SIZE_MB) {
+        setImageUploadError(`Image size must be ${MAX_SIZE_MB}MB or less.`);
+        event.target.value = "";
+        return;
+      }
+      setImageUploadError(null);
 
       if (cropSourceUrl?.startsWith("blob:")) {
         URL.revokeObjectURL(cropSourceUrl);
@@ -841,7 +881,9 @@ export default function YourDetailsView({
       }
       setCropSourceUrl(null);
     } catch {
-      setError("Could not crop the selected image. Please try another photo.");
+      setImageUploadError(
+        "Could not crop the selected image. Please try another photo."
+      );
     }
   }, [cropSourceUrl, croppedAreaPixels, uploadedPreviewUrl, setValue]);
 
@@ -902,21 +944,20 @@ export default function YourDetailsView({
   }, []);
 
   const handleSecuritySave = useCallback(async () => {
-    const currentPassword = securityPasswords.currentPassword.trim();
-    const newPassword = securityPasswords.newPassword.trim();
+    const validationResult = securityPasswordSchema.safeParse({
+      currentPassword: trimmedCurrentPassword,
+      newPassword: trimmedNewPassword,
+    });
+    if (!validationResult.success) {
+      const issues = validationResult.error.issues;
+      const currentPasswordIssue = issues.find(
+        (issue) => issue.path[0] === "currentPassword"
+      );
+      if (currentPasswordIssue) {
+        setSecurityError(currentPasswordIssue.message);
+        return;
+      }
 
-    if (!currentPassword || !newPassword) {
-      setSecurityError("Please fill in both current and new password.");
-      return;
-    }
-
-    if (currentPassword === newPassword) {
-      setSecurityError("New password must be different from current password.");
-      return;
-    }
-
-    const passwordValidationError = validatePasswordStrength(newPassword);
-    if (passwordValidationError) {
       setSecurityError(null);
       setHasInteractedWithNewPassword(true);
       setPasswordValidationMessage(
@@ -929,8 +970,8 @@ export default function YourDetailsView({
       setSecurityError(null);
       setIsSecuritySubmitting(true);
       const response = await changeGuestPassword({
-        currentPassword,
-        newPassword,
+        currentPassword: trimmedCurrentPassword,
+        newPassword: trimmedNewPassword,
       });
       const isUpdateSuccess =
         (typeof response?.success === "boolean" && response.success) ||
@@ -965,7 +1006,7 @@ export default function YourDetailsView({
     } finally {
       setIsSecuritySubmitting(false);
     }
-  }, [securityPasswords.currentPassword, securityPasswords.newPassword]);
+  }, [trimmedCurrentPassword, trimmedNewPassword]);
 
   const handleOpenDeleteModal = useCallback(() => {
     setDeleteError(null);
@@ -1019,9 +1060,7 @@ export default function YourDetailsView({
     if (!isEditing) return;
     const handleOutsideClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
-      const clickedInsideCustom =
-        target.closest(`.${styles.customSelectWrapper}`) ||
-        target.closest(`.${styles.countryDropdown}`);
+      const clickedInsideCustom = target.closest(`.${styles.countryDropdown}`);
       if (!clickedInsideCustom) {
         setActiveDropdown(null);
       }
@@ -1128,6 +1167,9 @@ export default function YourDetailsView({
               </>
             )}
           </div>
+          {imageUploadError && (
+            <p className={styles.errorText}>{imageUploadError}</p>
+          )}
 
           {/* PERSONAL INFORMATION Sub-section */}
           <div className={styles.sectionBanner}>
@@ -1285,20 +1327,77 @@ export default function YourDetailsView({
               <div className={styles.formField}>
                 <label className={styles.label}>Phone No. {requiredMark}</label>
                 {isEditing ? (
-                  <PhoneInput
-                    label="Phone No."
-                    labelClassName="hidden"
-                    required
-                    countryCode={countryCode}
-                    onCountryCodeChange={setCountryCode}
-                    countryWrapperClassName={styles.countryDropdown}
-                    countrySelectClassName={`${styles.countryTrigger} pointer-events-none`}
-                    inputWrapperClassName={styles.phoneWrapper}
-                    inputClassName={styles.phoneInput}
-                    value={phoneInputValue}
-                    readOnly
-                    maxLength={MAX_PHONE_DIGITS}
-                  />
+                  <div className={styles.phoneWrapper}>
+                    <div
+                      className={styles.countryDropdown}
+                      style={{ width: phoneCodeWidth }}
+                    >
+                      <button
+                        type="button"
+                        className={styles.countryTrigger}
+                        disabled
+                        aria-disabled="true"
+                      >
+                        <span>{selectedPhoneCodeLabel}</span>
+                        <span
+                          className={`${styles.countryArrow} ${
+                            activeDropdown === "phone" ? styles.arrowOpen : ""
+                          }`}
+                        >
+                          <Image
+                            src="/images/svg/BlackArrow-dropDown.svg"
+                            alt=""
+                            width={8}
+                            height={8}
+                          />
+                        </span>
+                      </button>
+
+                      {activeDropdown === "phone" && (
+                        <div
+                          className={styles.countryPanel}
+                          role="listbox"
+                          style={{ minWidth: 170 }}
+                        >
+                          {PHONE_CODE_OPTIONS.map((country) => {
+                            const isSelected =
+                              selectedPhoneCode === country.code;
+                            return (
+                              <button
+                                key={`${country.name}-${country.code}`}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                className={cn(
+                                  styles.countryOption,
+                                  isSelected && styles.countryOptionSelected
+                                )}
+                                onClick={() => {
+                                  setSelectedPhoneCode(country.code);
+                                  setActiveDropdown(null);
+                                }}
+                                onMouseDown={(event) => event.stopPropagation()}
+                              >
+                                <span className={styles.countryOptionCode}>
+                                  {`${country.code} (${country.short})`}
+                                </span>
+                                <span className={styles.countryOptionName}>
+                                  {country.name}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                    <input
+                      type="text"
+                      className={styles.phoneInput}
+                      value={phoneInputValue}
+                      readOnly
+                      maxLength={GUEST_PHONE_NATIONAL_MAX}
+                    />
+                  </div>
                 ) : (
                   <p className={styles.displayText}>
                     {parsedMobile.number
@@ -1408,25 +1507,111 @@ export default function YourDetailsView({
                 </div>
                 <div className={styles.formGrid}>
                   <div className={styles.formField}>
+                    <Controller
+                      name="country"
+                      control={control}
+                      render={({ field }) => (
+                        <DropDown
+                          label="Country"
+                          required
+                          items={countryDropDownItems}
+                          searchable
+                          searchPlaceholder="Search Country"
+                          value={field.value || ""}
+                          onChange={(value) => {
+                            if (typeof value !== "string") return;
+                            const nextStateOptions =
+                              getRegionsForCountryName(value) ?? [];
+                            field.onChange(value);
+                            if (
+                              selectedState &&
+                              nextStateOptions.length > 0 &&
+                              !nextStateOptions.includes(selectedState)
+                            ) {
+                              setValue("state", "", {
+                                shouldDirty: true,
+                                shouldValidate: true,
+                              });
+                            }
+                            field.onBlur();
+                          }}
+                          placeholder="Select Country"
+                          labelClassName={styles.label}
+                          inputWrapperClassName={styles.accountDropdownWrapper}
+                          inputClassName={styles.accountDropdownTrigger}
+                          error={errors.country?.message as string | undefined}
+                        />
+                      )}
+                    />
+                  </div>
+                  <div className={styles.formField}>
+                    {hasStateOptions ? (
+                      <Controller
+                        name="state"
+                        control={control}
+                        render={({ field }) => (
+                          <DropDown
+                            label="State"
+                            required
+                            items={stateDropDownItems}
+                            value={field.value || ""}
+                            onChange={(value) => {
+                              if (typeof value !== "string") return;
+                              field.onChange(value);
+                              field.onBlur();
+                            }}
+                            placeholder="Select State"
+                            labelClassName={styles.label}
+                            inputWrapperClassName={
+                              styles.accountDropdownWrapper
+                            }
+                            inputClassName={styles.accountDropdownTrigger}
+                            error={errors.state?.message as string | undefined}
+                          />
+                        )}
+                      />
+                    ) : (
+                      <>
+                        <label className={styles.label}>
+                          State <span className={styles.requiredMark}>*</span>
+                        </label>
+                        <input
+                          type="text"
+                          {...register("state")}
+                          className={styles.input}
+                          placeholder="Enter State"
+                        />
+                        {errors.state && (
+                          <p className={styles.errorText}>
+                            {errors.state.message}
+                          </p>
+                        )}
+                      </>
+                    )}
+                  </div>
+                  <div className={styles.formField}>
+                    <label className={styles.label}>
+                      City <span className={styles.requiredMark}>*</span>
+                    </label>
+                    <input
+                      type="text"
+                      {...register("city")}
+                      className={styles.input}
+                      maxLength={CITY_MAX_LENGTH}
+                    />
+                    {errors.city && (
+                      <p className={styles.errorText}>{errors.city.message}</p>
+                    )}
+                  </div>
+                </div>
+                <div className={styles.formGridOneInThree}>
+                  <div className={styles.formField}>
                     <label className={styles.label}>
                       Postal Code <span className={styles.requiredMark}>*</span>
                     </label>
                     <input
                       type="text"
-                      {...register("postalCode", {
-                        onChange: (event) => {
-                          const rawValue = event.target.value;
-                          const sanitizedValue =
-                            sanitizePostalCodeInput(rawValue);
-                          if (/[^A-Za-z0-9\s-]/.test(rawValue)) {
-                            showInputHint(
-                              "postalCode",
-                              "Only letters, numbers, spaces and hyphens are allowed"
-                            );
-                          }
-                          event.target.value = sanitizedValue;
-                        },
-                      })}
+                      {...register("postalCode")}
                       className={styles.input}
                       maxLength={POSTAL_CODE_MAX_LENGTH}
                     />
@@ -1440,181 +1625,6 @@ export default function YourDetailsView({
                       inputHint && (
                         <p className={styles.hintText}>{inputHint}</p>
                       )}
-                  </div>
-                  <div className={styles.formField}>
-                    <label className={styles.label}>
-                      City <span className={styles.requiredMark}>*</span>
-                    </label>
-                    <input
-                      type="text"
-                      {...register("city", {
-                        onChange: (event) => {
-                          const rawValue = event.target.value;
-                          const sanitizedValue = sanitizeCityInput(rawValue);
-                          if (rawValue !== sanitizedValue) {
-                            showInputHint(
-                              "city",
-                              "Special characters are not allowed"
-                            );
-                          }
-                          event.target.value = sanitizedValue;
-                        },
-                      })}
-                      className={styles.input}
-                      maxLength={CITY_MAX_LENGTH}
-                    />
-                    {errors.city && (
-                      <p className={styles.errorText}>{errors.city.message}</p>
-                    )}
-                    {!errors.city &&
-                      activeHintField === "city" &&
-                      inputHint && (
-                        <p className={styles.hintText}>{inputHint}</p>
-                      )}
-                  </div>
-                  <div className={styles.formField}>
-                    <label className={styles.label}>
-                      State <span className={styles.requiredMark}>*</span>
-                    </label>
-                    <div className={styles.customSelectWrapper}>
-                      <button
-                        type="button"
-                        className={`${styles.input} ${styles.customSelectTrigger}`}
-                        onClick={() =>
-                          setActiveDropdown((prev) =>
-                            prev === "state" ? null : "state"
-                          )
-                        }
-                      >
-                        <span>{selectedState || "Select State"}</span>
-                        <span
-                          className={`${styles.customSelectArrow} ${
-                            activeDropdown === "state"
-                              ? styles.customSelectArrowOpen
-                              : ""
-                          }`}
-                        >
-                          <Image
-                            src="/images/svg/BlackArrow-dropDown.svg"
-                            alt=""
-                            width={8}
-                            height={8}
-                          />
-                        </span>
-                      </button>
-                      {activeDropdown === "state" && (
-                        <div
-                          className={styles.customSelectPanel}
-                          role="listbox"
-                        >
-                          {STATE_OPTIONS.map((state) => {
-                            const isSelected = selectedState === state;
-                            return (
-                              <button
-                                key={state}
-                                type="button"
-                                role="option"
-                                aria-selected={isSelected}
-                                className={`${styles.customSelectOption} ${
-                                  isSelected
-                                    ? styles.customSelectOptionSelected
-                                    : ""
-                                }`}
-                                onClick={() => {
-                                  setValue("state", state, {
-                                    shouldDirty: true,
-                                    shouldValidate: true,
-                                  });
-                                  setActiveDropdown(null);
-                                }}
-                              >
-                                <span>{state}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                      <input type="hidden" {...register("state")} />
-                      {errors.state && (
-                        <p className={styles.errorText}>
-                          {errors.state.message}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.formGridOneInThree}>
-                  <div className={styles.formField}>
-                    <label className={styles.label}>
-                      Country <span className={styles.requiredMark}>*</span>
-                    </label>
-                    <div
-                      className={`${styles.customSelectWrapper} ${styles.countrySelect}`}
-                    >
-                      <button
-                        type="button"
-                        className={`${styles.input} ${styles.customSelectTrigger}`}
-                        onClick={() =>
-                          setActiveDropdown((prev) =>
-                            prev === "country" ? null : "country"
-                          )
-                        }
-                      >
-                        <span>{selectedCountry || "Select Country"}</span>
-                        <span
-                          className={`${styles.customSelectArrow} ${
-                            activeDropdown === "country"
-                              ? styles.customSelectArrowOpen
-                              : ""
-                          }`}
-                        >
-                          <Image
-                            src="/images/svg/BlackArrow-dropDown.svg"
-                            alt=""
-                            width={8}
-                            height={8}
-                          />
-                        </span>
-                      </button>
-                      {activeDropdown === "country" && (
-                        <div
-                          className={styles.customSelectPanel}
-                          role="listbox"
-                        >
-                          {COUNTRY_OPTIONS.map((country) => {
-                            const isSelected = selectedCountry === country;
-                            return (
-                              <button
-                                key={country}
-                                type="button"
-                                role="option"
-                                aria-selected={isSelected}
-                                className={`${styles.customSelectOption} ${
-                                  isSelected
-                                    ? styles.customSelectOptionSelected
-                                    : ""
-                                }`}
-                                onClick={() => {
-                                  setValue("country", country, {
-                                    shouldDirty: true,
-                                    shouldValidate: true,
-                                  });
-                                  setActiveDropdown(null);
-                                }}
-                              >
-                                <span>{country}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                      <input type="hidden" {...register("country")} />
-                      {errors.country && (
-                        <p className={styles.errorText}>
-                          {errors.country.message}
-                        </p>
-                      )}
-                    </div>
                   </div>
                   <div className={styles.gridSpacer} aria-hidden="true" />
                   <div className={styles.gridSpacer} aria-hidden="true" />
@@ -1726,7 +1736,7 @@ export default function YourDetailsView({
                   type={showSecurityPasswords.current ? "text" : "password"}
                   className={`${styles.input} ${styles.passwordInput}`}
                   value={securityPasswords.currentPassword}
-                  maxLength={MAX_PASSWORD_LENGTH}
+                  maxLength={PASSWORD_MAX_LENGTH}
                   onChange={(event) =>
                     setSecurityPasswords((prev) => ({
                       ...prev,
@@ -1793,7 +1803,7 @@ export default function YourDetailsView({
                   type={showSecurityPasswords.next ? "text" : "password"}
                   className={`${styles.input} ${styles.passwordInput}`}
                   value={securityPasswords.newPassword}
-                  maxLength={MAX_PASSWORD_LENGTH}
+                  maxLength={PASSWORD_MAX_LENGTH}
                   onChange={(event) => {
                     setHasInteractedWithNewPassword(true);
                     setSecurityError(null);
@@ -1853,10 +1863,9 @@ export default function YourDetailsView({
                 <p
                   className={`${styles.errorText} ${styles.passwordValidationText}`}
                   style={{
-                    color:
-                      missingPasswordRequirements.length > 0
-                        ? COLORS.errorRed
-                        : COLORS.successGreen,
+                    color: isNewPasswordValid
+                      ? COLORS.successGreen
+                      : COLORS.errorRed,
                   }}
                 >
                   {passwordValidationMessage}
@@ -1873,9 +1882,10 @@ export default function YourDetailsView({
                 onClick={handleSecuritySave}
                 disabled={
                   isSecuritySubmitting ||
-                  !securityPasswords.currentPassword.trim() ||
-                  !securityPasswords.newPassword.trim() ||
-                  missingPasswordRequirements.length > 0
+                  !securityPasswordSchema.safeParse({
+                    currentPassword: trimmedCurrentPassword,
+                    newPassword: trimmedNewPassword,
+                  }).success
                 }
               />
             </div>

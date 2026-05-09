@@ -37,6 +37,11 @@ export type DropDownProps = {
   labelClassName?: string;
   inputWrapperClassName?: string;
   inputClassName?: string;
+  searchable?: boolean;
+  searchPlaceholder?: string;
+  noResultsText?: string;
+  /** Custom search override. When provided, default label search is skipped. */
+  searchFn?: (query: string, item: DropDownOption) => boolean;
   /** Multi-select list checkbox (base). Pass CSS module class from the page when styling. */
   multiSelectCheckboxClassName?: string;
   multiSelectCheckboxCheckedClassName?: string;
@@ -135,6 +140,10 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
       labelClassName,
       inputWrapperClassName,
       inputClassName,
+      searchable = false,
+      searchPlaceholder = "Search",
+      noResultsText = "No results",
+      searchFn,
       multiSelectCheckboxClassName,
       multiSelectCheckboxCheckedClassName,
       multiSelectCheckboxCheckClassName,
@@ -186,6 +195,7 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
     const [isOpen, setIsOpen] = useState(false);
     const [isMobileViewport, setIsMobileViewport] = useState(false);
     const [portalReady, setPortalReady] = useState(false);
+    const [query, setQuery] = useState("");
 
     useEffect(() => {
       setPortalReady(true);
@@ -194,6 +204,10 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
     const inputWrapperRef = useRef<HTMLDivElement>(null);
 
     const close = useCallback(() => setIsOpen(false), []);
+
+    useEffect(() => {
+      if (!isOpen) setQuery("");
+    }, [isOpen]);
 
     const handleSelect = useCallback(
       (optionValue: string) => {
@@ -232,6 +246,16 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
     };
 
     const listboxId = `${id}-listbox`;
+    const queryText = query.trim().toLowerCase();
+    const filteredItems = useMemo(() => {
+      if (!searchable || !queryText) return items;
+      if (searchFn) {
+        return items.filter((item) => searchFn(queryText, item));
+      }
+      return items.filter((item) =>
+        item.label.toLowerCase().includes(queryText)
+      );
+    }, [items, queryText, searchable, searchFn]);
 
     const displayTags = useMemo(() => {
       if (!multiple || selectedValues.length === 0) return null;
@@ -279,66 +303,82 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
                     aria-multiselectable={multiple || undefined}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    {items.map((item) => {
-                      const selected = isSelected(item.value);
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => handleSelect(item.value)}
-                          className={cn(
-                            styles.mobileOptionButton,
-                            multiple
-                              ? styles.mobileOptionButtonMultiple
-                              : styles.mobileOptionButtonSingle
-                          )}
-                          role="option"
-                          aria-selected={selected}
-                        >
-                          {multiple && (
-                            <span
-                              className={cn(
-                                multiSelectCheckboxClassName ??
-                                  styles.multiCbBase,
-                                selected &&
-                                  (multiSelectCheckboxCheckedClassName ??
-                                    styles.multiCbChecked)
-                              )}
-                              aria-hidden
-                            >
-                              {selected && (
-                                <span
-                                  className={
-                                    multiSelectCheckboxCheckClassName ??
-                                    styles.multiCbCheck
-                                  }
-                                />
-                              )}
-                            </span>
-                          )}
-                          <span className={styles.optionRow}>
-                            {item.icon && (
-                              <span className={styles.optionIconWrap}>
-                                {item.icon}
+                    {searchable && (
+                      <div className={styles.searchWrap}>
+                        <input
+                          type="text"
+                          value={query}
+                          onChange={(event) => setQuery(event.target.value)}
+                          className={styles.searchInput}
+                          placeholder={searchPlaceholder}
+                          aria-label={searchPlaceholder}
+                        />
+                      </div>
+                    )}
+                    {filteredItems.length === 0 ? (
+                      <div className={styles.noResults}>{noResultsText}</div>
+                    ) : (
+                      filteredItems.map((item) => {
+                        const selected = isSelected(item.value);
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => handleSelect(item.value)}
+                            className={cn(
+                              styles.mobileOptionButton,
+                              multiple
+                                ? styles.mobileOptionButtonMultiple
+                                : styles.mobileOptionButtonSingle
+                            )}
+                            role="option"
+                            aria-selected={selected}
+                          >
+                            {multiple && (
+                              <span
+                                className={cn(
+                                  multiSelectCheckboxClassName ??
+                                    styles.multiCbBase,
+                                  selected &&
+                                    (multiSelectCheckboxCheckedClassName ??
+                                      styles.multiCbChecked)
+                                )}
+                                aria-hidden
+                              >
+                                {selected && (
+                                  <span
+                                    className={
+                                      multiSelectCheckboxCheckClassName ??
+                                      styles.multiCbCheck
+                                    }
+                                  />
+                                )}
                               </span>
                             )}
-                            <span className={styles.mobileOptionLabel}>
-                              {item.label}
-                            </span>
-                          </span>
-                          {!multiple && (
-                            <span className={styles.mobileRadioOuter}>
-                              {selected && (
-                                <span
-                                  className={styles.mobileRadioInner}
-                                  aria-hidden
-                                />
+                            <span className={styles.optionRow}>
+                              {item.icon && (
+                                <span className={styles.optionIconWrap}>
+                                  {item.icon}
+                                </span>
                               )}
+                              <span className={styles.mobileOptionLabel}>
+                                {item.label}
+                              </span>
                             </span>
-                          )}
-                        </button>
-                      );
-                    })}
+                            {!multiple && (
+                              <span className={styles.mobileRadioOuter}>
+                                {selected && (
+                                  <span
+                                    className={styles.mobileRadioInner}
+                                    aria-hidden
+                                  />
+                                )}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })
+                    )}
                   </div>
                 </div>,
                 document.body
@@ -388,58 +428,74 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
               role="listbox"
               aria-multiselectable={multiple || undefined}
             >
-              {items.map((item) => {
-                const selected = isSelected(item.value);
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSelect(item.value)}
-                    className={cn(
-                      styles.desktopOptionButton,
-                      multiple
-                        ? styles.desktopOptionButtonMultiple
-                        : styles.desktopOptionButtonSingle,
-                      selected
-                        ? styles.desktopOptionSelected
-                        : styles.desktopOptionDefault
-                    )}
-                    role="option"
-                    aria-selected={selected}
-                  >
-                    {multiple && (
-                      <span
-                        className={cn(
-                          multiSelectCheckboxClassName ?? styles.multiCbBase,
-                          selected &&
-                            (multiSelectCheckboxCheckedClassName ??
-                              styles.multiCbChecked)
-                        )}
-                        aria-hidden
-                      >
-                        {selected && (
-                          <span
-                            className={
-                              multiSelectCheckboxCheckClassName ??
-                              styles.multiCbCheck
-                            }
-                          />
-                        )}
-                      </span>
-                    )}
-                    <span className={styles.optionRow}>
-                      {item.icon && (
-                        <span className={styles.optionIconWrap}>
-                          {item.icon}
+              {searchable && (
+                <div className={styles.searchWrap}>
+                  <input
+                    type="text"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    className={styles.searchInput}
+                    placeholder={searchPlaceholder}
+                    aria-label={searchPlaceholder}
+                  />
+                </div>
+              )}
+              {filteredItems.length === 0 ? (
+                <div className={styles.noResults}>{noResultsText}</div>
+              ) : (
+                filteredItems.map((item) => {
+                  const selected = isSelected(item.value);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSelect(item.value)}
+                      className={cn(
+                        styles.desktopOptionButton,
+                        multiple
+                          ? styles.desktopOptionButtonMultiple
+                          : styles.desktopOptionButtonSingle,
+                        selected
+                          ? styles.desktopOptionSelected
+                          : styles.desktopOptionDefault
+                      )}
+                      role="option"
+                      aria-selected={selected}
+                    >
+                      {multiple && (
+                        <span
+                          className={cn(
+                            multiSelectCheckboxClassName ?? styles.multiCbBase,
+                            selected &&
+                              (multiSelectCheckboxCheckedClassName ??
+                                styles.multiCbChecked)
+                          )}
+                          aria-hidden
+                        >
+                          {selected && (
+                            <span
+                              className={
+                                multiSelectCheckboxCheckClassName ??
+                                styles.multiCbCheck
+                              }
+                            />
+                          )}
                         </span>
                       )}
-                      <span className={styles.optionLabelTruncate}>
-                        {item.label}
+                      <span className={styles.optionRow}>
+                        {item.icon && (
+                          <span className={styles.optionIconWrap}>
+                            {item.icon}
+                          </span>
+                        )}
+                        <span className={styles.optionLabelTruncate}>
+                          {item.label}
+                        </span>
                       </span>
-                    </span>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })
+              )}
             </div>
           )}
         </div>
