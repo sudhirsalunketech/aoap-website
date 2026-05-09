@@ -5,6 +5,7 @@ import {
   GroupBookingPayload,
   submitGroupBookingEnquiry,
 } from "@/lib/api/enquiry";
+import { DATE_FNS_YYYY_MM_DD } from "@/constants/dateFormats";
 import { format, startOfToday } from "date-fns";
 import { X } from "lucide-react";
 import Image from "next/image";
@@ -167,10 +168,10 @@ export default function RequestProposalSection() {
       range.from.getTime() !== range.to.getTime()
     ) {
       setCalendarRange(range);
-      setValue("startDate", format(range.from, "yyyy-MM-dd"), {
+      setValue("startDate", format(range.from, DATE_FNS_YYYY_MM_DD), {
         shouldValidate: true,
       });
-      setValue("endDate", format(range.to, "yyyy-MM-dd"), {
+      setValue("endDate", format(range.to, DATE_FNS_YYYY_MM_DD), {
         shouldValidate: true,
       });
       setTimeout(() => {
