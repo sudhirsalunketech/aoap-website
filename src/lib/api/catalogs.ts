@@ -36,6 +36,7 @@ export type CatalogProduct = {
   attributes: Record<string, unknown>;
   amenityCount: number;
   units?: Unit[];
+  policy?: Policy;
 };
 
 export type BulkProductPricingItem = {
@@ -60,11 +61,21 @@ export type BulkProductPricingResponse = {
   numberOfSearchGuests: number;
 };
 
+export interface Policy {
+  policyId: string;
+  checkInTime: string | null;
+  checkOutTime: string | null;
+  petsAllowed: boolean;
+  wheelchairAccessible: boolean;
+  smokingAllowed: boolean;
+  cancellationPolicy: string | null;
+}
 // Mapped type for ListingCard component
 export type ProductPricing = {
   id: number;
   title: string;
   images: string[];
+  policy?: Policy;
   rating: number;
   reviews: number;
   capacity: number;
@@ -101,6 +112,7 @@ export const mapApiResponseToProductPricing = (
     id: item.catalogProduct.productId,
     title: item.catalogProduct.name,
     images: item.catalogProduct.images || [],
+    policy: item.catalogProduct.policy,
     description: item.catalogProduct.description,
     // Placeholder/default values until more mapping info is provided
     rating: 0,
