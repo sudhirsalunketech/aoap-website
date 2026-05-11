@@ -192,7 +192,7 @@ function ListingsPageContent() {
     setError(null);
 
     try {
-      const numberOfGuests = params.adults + params.children + params.pets;
+      const numberOfGuests = params.adults + params.children;
       const response = await fetchBulkProductPricing({
         startDate: params.checkIn,
         endDate: params.checkOut,
@@ -559,6 +559,7 @@ function ListingsPageContent() {
                     title: listing.title,
                     capacity: listing.capacity,
                     units: listing.units,
+                    policy: listing.policy,
                   }))}
                   onProceedToPayment={() => {
                     const currentQueryString = searchParams.toString();
@@ -594,6 +595,7 @@ function ListingsPageContent() {
             title: listing.title,
             capacity: listing.capacity,
             units: listing.units,
+            policy: listing.policy,
           }))}
           isMobile
           onProceedToPayment={() => {

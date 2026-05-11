@@ -65,5 +65,6 @@ export const selectChildren = (state: { booking: BookingState }) =>
   state.booking.children;
 export const selectPets = (state: { booking: BookingState }) =>
   state.booking.pets;
+/** API guest count: adults + children only (pets are separate). */
 export const selectTotalGuests = (state: { booking: BookingState }) =>
-  state.booking.adults + state.booking.children + state.booking.pets;
+  state.booking.adults + state.booking.children;
