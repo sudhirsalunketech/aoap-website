@@ -1,7 +1,8 @@
 "use client";
 
 import { Link, useRouter } from "@/i18n/navigation";
-import { ProductPricing, Unit } from "@/lib/api/catalogs";
+import { Policy, ProductPricing, Unit } from "@/lib/api/catalogs";
+import showToast from "@/lib/toast";
 import {
   addToCartThunk,
   deleteCartItemThunk,
@@ -16,7 +17,6 @@ import {
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { CartItem } from "@/types/cart";
-import showToast from "@/lib/toast";
 import { format, parseISO } from "date-fns";
 import { AlertCircle, CircleArrowRight, Pencil, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -118,11 +118,9 @@ function productPricingForCartFromSummary(
 }
 
 function guestDisplayParts(adults: number, children: number, pets: number) {
-  const guestParts = [
-    `${adults}A`,
-    ...(children > 0 ? [`${children}C`] : []),
-    ...(pets > 0 ? [`${pets}P`] : []),
-  ];
+  const humanParts = [`${adults}A`, ...(children > 0 ? [`${children}C`] : [])];
+  /** Adults + children in parens; pets after · (guest count API excludes pets). */
+  const inlineBreakdown = `${humanParts.join(", ")}${pets > 0 ? ` · ${pets}P` : ""}`;
   const tooltipGuestParts = [
     `${adults} Adult${adults === 1 ? "" : "s"}`,
     ...(children > 0
@@ -130,7 +128,7 @@ function guestDisplayParts(adults: number, children: number, pets: number) {
       : []),
     ...(pets > 0 ? [`${pets} Pet${pets === 1 ? "" : "s"}`] : []),
   ];
-  return { guestParts, tooltipGuestParts };
+  return { inlineBreakdown, tooltipGuestParts };
 }
 
 type BookingSummaryProps = {
@@ -144,6 +142,7 @@ type BookingSummaryProps = {
     title: string;
     capacity: number;
     units?: Unit[];
+    policy?: Policy;
   }>;
   showActions?: boolean;
   isMobile?: boolean;
@@ -331,7 +330,7 @@ export default function BookingSummary({
 
       return (
         <React.Fragment key={productKey}>
-          <div className="border border-gray-200 rounded-lg px-2 py-4">
+          <div className="border border-gray-200 rounded-lg px-3 py-4">
             <div className={styles.cartItem}>
               <div className={styles.cartItemImage}>
                 {productImage ? (
@@ -357,6 +356,9 @@ export default function BookingSummary({
                         units={popupUnits}
                         locationName={productName}
                         productId={productIdStr}
+                        petsAllowed={
+                          listingForProduct?.policy?.petsAllowed ?? true
+                        }
                         onBook={(bookingData) =>
                           rebookProductFromSummary(
                             listingForProduct,
@@ -397,35 +399,32 @@ export default function BookingSummary({
                 const children = attribute?.child ?? attribute?.children ?? 0;
                 const pets = attribute?.pet ?? attribute?.pets ?? 0;
                 const guestsCount = Number(unitItem.guestsCount ?? 0);
-                const { guestParts, tooltipGuestParts } = guestDisplayParts(
-                  adults,
-                  children,
-                  pets
-                );
+                const { inlineBreakdown, tooltipGuestParts } =
+                  guestDisplayParts(adults, children, pets);
                 return (
                   <div
                     key={cartItemId || `${productKey}-${unitCode}`}
-                    className="flex w-full items-center justify-between"
+                    className="flex w-full min-w-0 items-center gap-2"
                   >
-                    <div className="pr-6">
-                      <span className="text-base font-medium whitespace-nowrap">
+                    <div className="min-w-0 shrink overflow-hidden pr-1">
+                      <span className="text-base font-medium text-brand-black truncate block">
                         Cabin {unitCode}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                      <Image
-                        src="/icons/groups-cart.svg"
-                        alt={t("capacity")}
-                        width={20}
-                        height={20}
-                        className={styles.cartItemCapacityIcon}
-                        unoptimized
-                      />
-                      <div className="relative group">
-                        <span className="text-sm text-brand-black whitespace-nowrap cursor-default">
-                          {guestsCount} ({guestParts.join(", ")})
+                    <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+                      <div className="relative group flex min-w-0 items-center justify-end gap-2">
+                        <Image
+                          src="/icons/groups-cart.svg"
+                          alt={t("capacity")}
+                          width={20}
+                          height={20}
+                          className={`${styles.cartItemCapacityIcon} shrink-0`}
+                          unoptimized
+                        />
+                        <span className="text-sm text-brand-black cursor-default truncate text-right">
+                          {guestsCount} ({inlineBreakdown})
                         </span>
-                        <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 hidden w-max min-w-[220px] -translate-x-1/2 rounded-2xl border border-[#E2E2E2] bg-white px-4 py-3 shadow-[0_4px_16px_rgba(0,0,0,0.12)] group-hover:block">
+                        <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 hidden w-max min-w-55 max-w-full px-8 -translate-x-1/2 rounded-2xl border border-[#E2E2E2] bg-white px-4 py-3 shadow-[0_4px_16px_rgba(0,0,0,0.12)] group-hover:block">
                           <p className="text-sm font-medium text-[#1f1f1f]">
                             {tooltipGuestParts.join(", ")}
                           </p>
