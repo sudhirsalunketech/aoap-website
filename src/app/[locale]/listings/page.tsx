@@ -32,6 +32,7 @@ import {
   selectListingsRefetchNonce,
 } from "@/store/features/listingsSearchSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -191,7 +192,7 @@ function ListingsPageContent() {
     setError(null);
 
     try {
-      const numberOfGuests = params.adults + params.children + params.pets;
+      const numberOfGuests = params.adults + params.children;
       const response = await fetchBulkProductPricing({
         startDate: params.checkIn,
         endDate: params.checkOut,
@@ -365,7 +366,7 @@ function ListingsPageContent() {
       {/* Main Content - 70-30 Split Layout */}
       <main className="relative w-full">
         {/* Background Texture */}
-        <section className="absolute inset-0" style={{ minHeight: "100%" }}>
+        <section className="absolute inset-0 min-h-full">
           <Image
             src="/images/background-texture.png"
             alt="Background"
@@ -378,18 +379,32 @@ function ListingsPageContent() {
 
         {/* Main Split Section */}
         <div
-          className={`listings-main-container relative ${isMobile ? "listings-main-container--mobile" : ""}`}
+          className={cn(
+            "listings-main-container relative",
+            isMobile && "listings-main-container--mobile"
+          )}
         >
           {/* Left Section - 70% desktop / 100% mobile with independent scrolling */}
           <div
-            className={`listings-left-section ${isMobile ? "listings-left-section--mobile" : ""}`}
+            className={cn(
+              "listings-left-section",
+              isMobile && "listings-left-section--mobile"
+            )}
           >
             <div
-              className={`listings-scroll-container ${isMobile ? "mt-4 px-4" : "mt-12"}`}
+              className={cn(
+                "listings-scroll-container",
+                isMobile ? "mt-4 px-4" : "mt-12"
+              )}
             >
               {/* Search Results Header */}
               <div
-                className={`flex ${isMobile ? "flex-col gap-1" : "items-center gap-4 justify-between"} mb-4`}
+                className={cn(
+                  "mb-4 flex",
+                  isMobile
+                    ? "flex-col gap-1"
+                    : "items-center justify-between gap-4"
+                )}
               >
                 <p className="mb-0 text-search-results">
                   Search results for{" "}
@@ -413,31 +428,41 @@ function ListingsPageContent() {
                 <LoadingSpinner message="Loading listings..." />
               ) : error ? (
                 <div
-                  className={`mx-auto flex flex-col items-center text-center ${
-                    isMobile ? "py-10 px-4" : "py-14 px-6"
-                  }`}
+                  className={cn(
+                    "mx-auto flex flex-col items-center text-center",
+                    isMobile ? "px-4 py-10" : "px-6 py-14"
+                  )}
                 >
-                  <Image
-                    src="/images/faq/no-result-found.svg"
-                    alt="No listings available"
-                    width={isMobile ? 190 : 250}
-                    height={isMobile ? 150 : 200}
-                    className="mb-5"
-                    priority={false}
-                  />
+                  <div
+                    className={cn(
+                      "relative mb-5 shrink-0",
+                      isMobile ? "h-36 w-44" : "h-48 w-64"
+                    )}
+                  >
+                    <Image
+                      src="/images/faq/no-result-found.svg"
+                      alt="No listings available"
+                      fill
+                      className="object-contain"
+                      priority={false}
+                      sizes="50vw"
+                    />
+                  </div>
                   <h3
-                    className={`font-semibold text-brand-black ${
-                      isMobile ? "text-lg mb-2" : "text-2xl mb-3"
-                    }`}
+                    className={cn(
+                      "font-semibold text-brand-black",
+                      isMobile ? "mb-2 text-lg" : "mb-3 text-2xl"
+                    )}
                   >
                     Your perfect stay is just one refresh away
                   </h3>
                   <p
-                    className={`text-[#5D5D5D] ${
+                    className={cn(
+                      "text-neutral-600",
                       isMobile
-                        ? "text-sm mb-4 max-w-[20rem]"
-                        : "text-base mb-5 max-w-[30rem]"
-                    }`}
+                        ? "mb-4 max-w-xs text-sm"
+                        : "mb-5 max-w-lg text-base"
+                    )}
                   >
                     We could not load cabins right now. Please refresh listings
                     to continue your booking journey.
@@ -454,40 +479,49 @@ function ListingsPageContent() {
                         });
                       }
                     }}
-                    className={`bg-[#F5A039] text-white rounded-lg hover:opacity-90 transition-opacity ${
+                    className={cn(
+                      "rounded-lg bg-brand-orange text-white transition-opacity hover:opacity-90",
                       isMobile ? "px-4 py-2 text-sm" : "px-5 py-2.5 text-base"
-                    }`}
+                    )}
                   >
                     Refresh Listings
                   </button>
                 </div>
               ) : listings.length === 0 ? (
                 <div
-                  className={`mx-auto flex flex-col items-center text-center ${
-                    isMobile ? "py-10 px-4" : "py-14 px-6"
-                  }`}
+                  className={cn(
+                    "mx-auto flex flex-col items-center text-center",
+                    isMobile ? "px-4 py-10" : "px-6 py-14"
+                  )}
                 >
-                  <Image
-                    src="/images/faq/no-result-found.svg"
-                    alt="No listings found"
-                    width={isMobile ? 190 : 250}
-                    height={isMobile ? 150 : 200}
-                    className="mb-5"
-                    priority={false}
-                  />
+                  <div
+                    className={cn(
+                      "relative mb-5 shrink-0",
+                      isMobile ? "h-36 w-44" : "h-48 w-64"
+                    )}
+                  >
+                    <Image
+                      src="/images/faq/no-result-found.svg"
+                      alt="No listings found"
+                      fill
+                      className="object-contain"
+                      priority={false}
+                      sizes="50vw"
+                    />
+                  </div>
                   <h3
-                    className={`font-semibold text-brand-black ${
-                      isMobile ? "text-lg mb-2" : "text-2xl mb-3"
-                    }`}
+                    className={cn(
+                      "font-semibold text-brand-black",
+                      isMobile ? "mb-2 text-lg" : "mb-3 text-2xl"
+                    )}
                   >
                     No stays match this trip yet
                   </h3>
                   <p
-                    className={`text-[#5D5D5D] ${
-                      isMobile
-                        ? "text-sm max-w-[20rem]"
-                        : "text-base max-w-[30rem]"
-                    }`}
+                    className={cn(
+                      "text-neutral-600",
+                      isMobile ? "max-w-xs text-sm" : "max-w-lg text-base"
+                    )}
                   >
                     Try adjusting dates, guest count, or filters to unlock more
                     all-inclusive cabin options.
@@ -499,6 +533,7 @@ function ListingsPageContent() {
                     <ListingCard
                       key={listing.id}
                       {...listing}
+                      policy={listing.policy}
                       nights={nights}
                       onBookNow={handleBookNow}
                       isMobile={isMobile}
@@ -524,6 +559,7 @@ function ListingsPageContent() {
                     title: listing.title,
                     capacity: listing.capacity,
                     units: listing.units,
+                    policy: listing.policy,
                   }))}
                   onProceedToPayment={() => {
                     const currentQueryString = searchParams.toString();
@@ -559,6 +595,7 @@ function ListingsPageContent() {
             title: listing.title,
             capacity: listing.capacity,
             units: listing.units,
+            policy: listing.policy,
           }))}
           isMobile
           onProceedToPayment={() => {
@@ -584,7 +621,10 @@ export default function ListingsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white font-syne">Loading...</div>
+        <div className="min-h-screen bg-white font-syne">
+          {" "}
+          <LoadingSpinner message="Loading listings..." />
+        </div>
       }
     >
       <ListingsPageContent />

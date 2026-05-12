@@ -116,7 +116,7 @@ export const getGuestProfile = async (): Promise<GetGuestByIdResponse> => {
  * @returns Promise resolving to the updated guest data
  */
 export const updateGuestProfile = async (
-  payload: UpdateGuestProfilePayload
+  payload: FormData
 ): Promise<UpdateGuestProfileResponse> => {
   const response = await axiosAPI.put<UpdateGuestProfileResponse>(
     `/guest/profile`,

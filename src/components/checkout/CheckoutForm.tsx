@@ -96,6 +96,7 @@ import {
 } from "@/store/features/guestSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Mail, PhoneIcon } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import {
@@ -421,7 +422,8 @@ const DobField: React.FC<{
 // Payment Details Component
 const PaymentDetails: React.FC<{
   totalPrice: number;
-}> = ({ totalPrice }) => {
+  canPay: boolean;
+}> = ({ totalPrice, canPay }) => {
   const cartId = useAppSelector(selectCartId);
   const cartSessionToken = useAppSelector(selectCartSessionToken);
   const locale = useLocale();
@@ -657,19 +659,26 @@ const PaymentDetails: React.FC<{
           style={{
             justifyContent: "center",
             position: "relative",
-            opacity: !isProcessingPayment && agreeToTerms ? 1 : 0.6,
+            opacity: canPay && !isProcessingPayment && agreeToTerms ? 1 : 0.6,
+
             cursor:
-              !isProcessingPayment && agreeToTerms ? "pointer" : "not-allowed",
+              canPay && !isProcessingPayment && agreeToTerms
+                ? "pointer"
+                : "not-allowed",
           }}
-          onClick={
-            !isProcessingPayment && agreeToTerms
-              ? () => {
-                  handlePayNow().catch((error) => {
-                    console.error("Payment error:", error);
-                  });
-                }
-              : undefined
-          }
+          onClick={() => {
+            if (!canPay) {
+              showToast.error(
+                "Incomplete Information",
+                "Please complete Step 1 before proceeding to payment."
+              );
+              return;
+            }
+
+            if (!isProcessingPayment && agreeToTerms) {
+              handlePayNow();
+            }
+          }}
           disabled={isProcessingPayment || !agreeToTerms}
         >
           <span style={{ position: "relative", zIndex: 1 }}>
@@ -721,6 +730,7 @@ const CheckoutForm: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"info" | "payment">(
     paymentStatus === "failed" ? "payment" : "info"
   );
+  const [isInfoCompleted, setIsInfoCompleted] = useState<boolean>(false);
 
   useEffect(() => {
     if (paymentStatus === "failed") {
@@ -1115,7 +1125,7 @@ const CheckoutForm: React.FC = () => {
     setValue,
     watch,
     getValues,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
     mode: "onChange",
@@ -1268,7 +1278,6 @@ const CheckoutForm: React.FC = () => {
   };
 
   const onSubmit = async (data: CheckoutFormValues) => {
-    console.log("onSubmit data: -> ", data);
     if (!cartId) {
       console.error("Cart ID is not available");
       return;
@@ -1319,7 +1328,6 @@ const CheckoutForm: React.FC = () => {
       dispatch(setGuestRequestPayload(apiPayload));
 
       const response = await saveGuestDetails(apiPayload);
-      console.log("✅ Guest details saved successfully:", response);
 
       // Check if response has full guest details
       const responseData = response as unknown as
@@ -1345,6 +1353,7 @@ const CheckoutForm: React.FC = () => {
       dispatch(setGuestLoading(false));
 
       // Switch to Payment Details tab after successful submission
+      setIsInfoCompleted(true);
       setActiveTab("payment");
     } catch (error: unknown) {
       const axiosError = error as {
@@ -1925,34 +1934,9 @@ const CheckoutForm: React.FC = () => {
                       }}
                     >
                       {loginMode === "email" ? (
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.01l-2.2 2.21z"
-                            fill="currentColor"
-                          />
-                        </svg>
+                        <PhoneIcon size={20} aria-hidden="true" />
                       ) : (
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                        <Mail size={20} aria-hidden="true" />
                       )}
                       <span>
                         {loginMode === "email"
@@ -2119,7 +2103,10 @@ const CheckoutForm: React.FC = () => {
             <p className={styles.formSectionHeader}> Payment Details </p>
             <hr className={`${styles.line} mb-0`} />
           </div>
-          <PaymentDetails totalPrice={totalPrice} />
+          <PaymentDetails
+            totalPrice={totalPrice}
+            canPay={isAuthed || isInfoCompleted}
+          />
         </>
       )}
       <Dialog open={showForgotPassword} onOpenChange={setShowForgotPassword}>

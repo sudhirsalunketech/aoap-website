@@ -53,7 +53,7 @@ export const DEFAULT_CONFIG_VALUES: Record<ConfigKeyValue, boolean | number> = {
 };
 
 export const MAX_IMAGES = 5;
-export const MAX_SIZE_MB = 5;
+export const MAX_SIZE_MB = 5 * 1024 * 1024;
 
 /** Testimonial / review form limits */
 export const MAX_REVIEW_TITLE_LENGTH = 100;

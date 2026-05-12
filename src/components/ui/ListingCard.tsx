@@ -2,16 +2,25 @@
 
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Link } from "@/i18n/navigation";
-import { ProductPricing, Unit } from "@/lib/api/catalogs";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useRouter } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import { Policy, ProductPricing, Unit } from "@/lib/api/catalogs";
+import {
+  Accessibility,
+  ChevronLeft,
+  ChevronRight,
+  Cigarette,
+  PawPrint,
+} from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { InfoTooltip } from "../common/InfoToolTip";
 import styles from "./styles/ListingCard.module.scss";
 
 type ListingCardProps = {
   id: number;
   title: string;
+  policy?: Policy;
   images: string[]; // Array of image URLs for slider
   rating: number;
   reviews: number;
@@ -38,6 +47,7 @@ export default function ListingCard({
   id,
   title,
   images,
+  policy,
   rating,
   reviews,
   capacity,
@@ -55,6 +65,8 @@ export default function ListingCard({
   isMobile = false,
   onBookNow,
 }: ListingCardProps) {
+  const router = useRouter();
+  const [isViewDetailsPending, setIsViewDetailsPending] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isBookNowHovered, setIsBookNowHovered] = useState(false);
   const [showFullDescription, setShowFullDescription] = useState(false);
@@ -303,14 +315,22 @@ export default function ListingCard({
 
   return (
     <div
-      className={`bg-white border border-gray-200 overflow-hidden listing-card transition-shadow duration-300 hover:shadow-lg  ${isBookNowHovered ? "book-now-hovered" : ""}`}
+      className={cn(
+        "listing-card overflow-visible border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-lg",
+        isBookNowHovered && "book-now-hovered"
+      )}
     >
-      <div className={`flex ${isMobile ? "flex-col" : "flex-col md:flex-row"}`}>
+      <div
+        className={cn("flex", isMobile ? "flex-col" : "flex-col md:flex-row")}
+      >
         {/* Image Slider Section */}
         <div
-          className={`relative flex-shrink-0 ${
-            isMobile ? "w-full h-[12.5rem]" : "w-full md:w-[20.625rem]"
-          }`}
+          className={cn(
+            "relative flex-shrink-0",
+            isMobile
+              ? "h-[12.5rem] w-full"
+              : "w-full md:w-[17.5rem] xl:w-[19rem] 2xl:w-[20.625rem]"
+          )}
           style={{ touchAction: "pan-y" }}
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
@@ -351,11 +371,12 @@ export default function ListingCard({
                 return (
                   <span
                     key={idx}
-                    className={`bg-white/70 backdrop-blur-sm text-brand-black font-semibold rounded-full flex items-center ${
+                    className={cn(
+                      "flex items-center rounded-full bg-white/70 font-semibold text-brand-black backdrop-blur-sm",
                       isMobile
-                        ? "px-2 py-0.5 text-[0.625rem] gap-1"
-                        : "px-3 py-1 text-xs gap-1.5"
-                    }`}
+                        ? "gap-1 px-2 py-0.5 text-[0.625rem]"
+                        : "md:gap-1 md:px-2 md:py-0.5 md:text-[0.625rem] 2xl:gap-1.5 2xl:px-3 2xl:py-1 2xl:text-xs"
+                    )}
                     style={{ backgroundColor: "rgba(255, 255, 255, 0.7)" }}
                   >
                     {iconPath && (
@@ -379,9 +400,13 @@ export default function ListingCard({
           {true && (
             <div className="absolute bottom-0 left-0 z-10">
               <div
-                className={`${styles.allInclusiveBadge} text-white font-semibold bg-brand-orange rounded-tr-[1.25rem] ${
-                  isMobile ? "px-3 py-4 text-xs" : "px-3 py-4 text-xs"
-                }`}
+                className={cn(
+                  styles.allInclusiveBadge,
+                  "rounded-tr-[1.25rem] bg-brand-orange font-semibold text-white",
+                  isMobile
+                    ? "px-3 py-4 text-xs"
+                    : "md:px-2 md:py-2.5 md:text-[0.625rem] 2xl:px-3 2xl:py-4 2xl:text-xs"
+                )}
               >
                 {/* <p className="mb-0 text-center">ALL</p>
                 <p className="mb-0 text-center">INCLUSIVE</p> */}
@@ -410,9 +435,12 @@ export default function ListingCard({
 
           {/* Share Icon - Bottom Right */}
           <button
-            className={`absolute z-10 listing-card-overlay-bg rounded-full transition-colors ${
-              isMobile ? "bottom-3 right-3 p-1.5" : "bottom-4 right-4 p-2"
-            }`}
+            className={cn(
+              "listing-card-overlay-bg absolute z-10 rounded-full transition-colors",
+              isMobile
+                ? "bottom-3 right-3 p-1.5"
+                : "md:bottom-3 md:right-3 md:p-1.5 2xl:bottom-4 2xl:right-4 2xl:p-2"
+            )}
             aria-label="Share"
             onClick={(e) => {
               e.stopPropagation();
@@ -436,28 +464,32 @@ export default function ListingCard({
               alt="Share"
               width={isMobile ? 16 : 20}
               height={isMobile ? 16 : 20}
-              className={isMobile ? "w-4 h-4" : "w-5 h-5"}
+              className={cn(
+                isMobile ? "h-4 w-4" : "h-4 w-4 md:h-4 md:w-4 2xl:h-5 2xl:w-5"
+              )}
               unoptimized
             />
           </button>
 
           {/* Side Arrows */}
           {images.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-3">
+            <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-3 md:bottom-3 md:gap-2 2xl:bottom-4 2xl:gap-3">
               <button
                 onClick={(e) => goToPrevImage(e)}
-                className={`bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full transition-colors shadow-md ${
-                  isMobile ? "p-1.5" : "p-2"
-                }`}
+                className={cn(
+                  "rounded-full bg-white text-[var(--brand-black)] shadow-md transition-colors hover:bg-[var(--brand-orange)] hover:text-white",
+                  isMobile ? "p-1.5" : "md:p-1.5 2xl:p-2"
+                )}
                 aria-label="Previous image"
               >
                 <ChevronLeft size={isMobile ? 18 : 14} />
               </button>
               <button
                 onClick={(e) => goToNextImage(e)}
-                className={`bg-white text-[var(--brand-black)] hover:bg-[var(--brand-orange)] hover:text-white rounded-full transition-colors shadow-md ${
-                  isMobile ? "p-1.5" : "p-2"
-                }`}
+                className={cn(
+                  "rounded-full bg-white text-[var(--brand-black)] shadow-md transition-colors hover:bg-[var(--brand-orange)] hover:text-white",
+                  isMobile ? "p-1.5" : "md:p-1.5 2xl:p-2"
+                )}
                 aria-label="Next image"
               >
                 <ChevronRight size={isMobile ? 18 : 14} />
@@ -468,22 +500,53 @@ export default function ListingCard({
 
         {/* Content Section */}
         <div
-          className={`flex-1 flex flex-col justify-between ${
-            isMobile ? "px-4 pt-3 pb-4" : "px-6 pt-3 pb-6"
-          }`}
+          className={cn(
+            "flex flex-1 flex-col justify-between",
+            isMobile
+              ? "px-4 pb-4 pt-3"
+              : "md:px-4 md:pb-4 md:pt-2 xl:px-5 xl:pb-5 2xl:px-6 2xl:pb-6 2xl:pt-3"
+          )}
         >
           {/* Top Section */}
           <div>
             {/* Title & Rating */}
             <div className="flex justify-between items-center">
-              <h3
-                className={`font-semibold text-brand-black ${
-                  isMobile ? "text-lg mb-1" : "text-xl mb-2"
-                }`}
-              >
-                {title}
-              </h3>
-              <p className={`${styles.locationsAvailable} flex mb-0`}>
+              <div className="flex flex-wrap justify-between gap-2">
+                {/* Title div */}
+                <div>
+                  <h3
+                    className={cn(
+                      "font-semibold text-brand-black",
+                      isMobile
+                        ? "mb-1 text-lg"
+                        : "md:mb-1.5 md:text-lg 2xl:mb-2 2xl:text-xl"
+                    )}
+                  >
+                    {title}
+                  </h3>
+                </div>
+                {/* Policy div */}
+                <div className="flex gap-3">
+                  {policy?.petsAllowed && (
+                    <InfoTooltip label="Pets Allowed">
+                      <PawPrint className="size-4 shrink-0 2xl:size-6 text-brand-black hover:text-[var(--brand-orange-200)]" />
+                    </InfoTooltip>
+                  )}
+
+                  {policy?.wheelchairAccessible && (
+                    <InfoTooltip label="Wheelchair Accessible">
+                      <Accessibility className="size-4 shrink-0 2xl:size-6 text-brand-black hover:text-[var(--brand-orange-200)]" />
+                    </InfoTooltip>
+                  )}
+
+                  {policy?.smokingAllowed && (
+                    <InfoTooltip label="Smoking Allowed">
+                      <Cigarette className="size-4 shrink-0 2xl:size-6 text-brand-black hover:text-[var(--brand-orange-200)]" />
+                    </InfoTooltip>
+                  )}
+                </div>
+              </div>
+              <p className={cn(styles.locationsAvailable, "mb-0 flex")}>
                 <Image
                   src="/icons/star-rate.svg"
                   alt="Rating"
@@ -498,7 +561,10 @@ export default function ListingCard({
 
             {/* Rating and Capacity */}
             <div
-              className={`flex items-center gap-4 ${isMobile ? "mb-2" : "mb-3"}`}
+              className={cn(
+                "flex items-center gap-4",
+                isMobile ? "mb-2" : "md:mb-2 2xl:mb-3"
+              )}
             >
               <div className="flex items-center gap-1">
                 <Image
@@ -510,9 +576,10 @@ export default function ListingCard({
                   unoptimized
                 />
                 <span
-                  className={`text-brand-black font-medium ${
-                    isMobile ? "text-xs" : "text-sm"
-                  }`}
+                  className={cn(
+                    "font-medium text-brand-black",
+                    isMobile ? "text-xs" : "md:text-xs 2xl:text-sm"
+                  )}
                 >
                   Accommodates {capacity} Guests
                 </span>
@@ -521,9 +588,10 @@ export default function ListingCard({
 
             {/* Description */}
             <p
-              className={`${styles.catalogDescription} ${
-                isMobile ? "mb-2" : "mb-3"
-              }`}
+              className={cn(
+                styles.catalogDescription,
+                isMobile ? "mb-2" : "md:mb-2 2xl:mb-3"
+              )}
             >
               {shouldTruncate ? (
                 <>
@@ -543,16 +611,19 @@ export default function ListingCard({
 
             {/* Amenity Count */}
             {amenityCount !== undefined && amenityCount > 0 && (
-              <p className="text-gray-600 text-sm mb-3">
+              <p className="text-gray-600 mb-3 md:text-xs md:mb-2 2xl:text-sm 2xl:mb-3">
                 {amenityCount > 10 ? "10+" : amenityCount} Amenities
               </p>
             )}
 
             {/* Features */}
             <p
-              className={`text-brand-black font-medium ${
-                isMobile ? "text-xs mb-3" : "text-sm mb-4"
-              }`}
+              className={cn(
+                "font-medium text-brand-black",
+                isMobile
+                  ? "mb-3 text-xs"
+                  : "md:mb-3 md:text-xs 2xl:mb-4 2xl:text-sm"
+              )}
             >
               {features}
             </p>
@@ -562,11 +633,12 @@ export default function ListingCard({
           <div>
             {/* Discount Badge */}
             {discount > 0 && (
-              <div className={isMobile ? "mb-2" : "mb-4"}>
+              <div className={cn(isMobile ? "mb-2" : "md:mb-2 2xl:mb-4")}>
                 <span
-                  className={`font-semibold px-2 py-1 border-circular-pill ${
-                    isMobile ? "text-xs" : "text-sm"
-                  }`}
+                  className={cn(
+                    "border-circular-pill px-2 py-1 font-semibold",
+                    isMobile ? "text-xs" : "md:text-xs 2xl:text-sm"
+                  )}
                   style={{
                     backgroundColor: "#60A388",
                     color: "#FFFFFF",
@@ -578,7 +650,7 @@ export default function ListingCard({
             )}
 
             {/* Pricing */}
-            <div className={isMobile ? "mb-3" : "mb-2"}>
+            <div className={cn(isMobile ? "mb-3" : "md:mb-1.5 2xl:mb-2")}>
               {isMobile ? (
                 <>
                   {/* MOBILE LAYOUT */}
@@ -606,7 +678,7 @@ export default function ListingCard({
                   </div>
 
                   <p
-                    className={`${styles.originalPrice} mb-0`}
+                    className={cn(styles.originalPrice, "mb-0")}
                     style={{ fontSize: "0.75rem" }}
                   >
                     For {nights} {nights === 1 ? "Night" : "Nights"} – All
@@ -646,9 +718,11 @@ export default function ListingCard({
 
             {/* Availability */}
             <p
-              className={`${styles.locationsAvailable} flex ${
-                isMobile ? "mb-4" : "mb-4"
-              }`}
+              className={cn(
+                styles.locationsAvailable,
+                "flex",
+                isMobile ? "mb-4" : "md:mb-3 2xl:mb-4"
+              )}
             >
               <Image
                 src="/icons/location.svg"
@@ -662,27 +736,40 @@ export default function ListingCard({
             </p>
 
             {/* Action Buttons */}
-            <div className="flex gap-3">
-              <Link href={`/cabin-details/${id}`}>
-                <button
-                  className={styles.viewDetailsButton}
-                  style={
+            <div className="flex md:gap-2 2xl:gap-3">
+              <button
+                type="button"
+                className={styles.viewDetailsButton}
+                disabled={isViewDetailsPending}
+                aria-busy={isViewDetailsPending}
+                style={
+                  isMobile
+                    ? { height: "2.25rem", paddingLeft: "14px" }
+                    : undefined
+                }
+                onClick={() => {
+                  if (isViewDetailsPending) return;
+                  setIsViewDetailsPending(true);
+                  router.push(`/cabin-details/${id}`);
+                }}
+              >
+                <span className="mr-2">
+                  {isViewDetailsPending ? "Opening…" : "View Details"}
+                </span>
+                <Image
+                  src="/icons/orange-circle-arrow.svg"
+                  alt=""
+                  width={isMobile ? 24 : 28}
+                  height={isMobile ? 24 : 28}
+                  className={cn(
                     isMobile
-                      ? { height: "2.25rem", paddingLeft: "14px" }
-                      : undefined
-                  }
-                >
-                  <span className="mr-2">View Details</span>
-                  <Image
-                    src="/icons/orange-circle-arrow.svg"
-                    alt="Arrow in circle"
-                    width={isMobile ? 24 : 28}
-                    height={isMobile ? 24 : 28}
-                    className={isMobile ? "w-6 h-6" : "w-7 h-7"}
-                    unoptimized
-                  />
-                </button>
-              </Link>
+                      ? "h-6 w-6"
+                      : "h-6 w-6 md:h-6 md:w-6 2xl:h-7 2xl:w-7"
+                  )}
+                  unoptimized
+                  aria-hidden
+                />
+              </button>
               {isFullyBooked ? (
                 <button
                   className={styles.bookNowButton}
@@ -701,7 +788,11 @@ export default function ListingCard({
                     alt="Arrow in circle"
                     width={isMobile ? 24 : 28}
                     height={isMobile ? 24 : 28}
-                    className={isMobile ? "w-6 h-6" : "w-7 h-7"}
+                    className={cn(
+                      isMobile
+                        ? "h-6 w-6"
+                        : "h-6 w-6 md:h-6 md:w-6 2xl:h-7 2xl:w-7"
+                    )}
                     unoptimized
                   />
                 </button>
@@ -712,6 +803,7 @@ export default function ListingCard({
                   units={units}
                   locationName={title}
                   productId={id.toString()}
+                  petsAllowed={policy?.petsAllowed ?? true}
                   onBook={handleBook}
                 >
                   <button
@@ -730,7 +822,11 @@ export default function ListingCard({
                       alt="Arrow in circle"
                       width={isMobile ? 24 : 28}
                       height={isMobile ? 24 : 28}
-                      className={isMobile ? "w-6 h-6" : "w-7 h-7"}
+                      className={cn(
+                        isMobile
+                          ? "h-6 w-6"
+                          : "h-6 w-6 md:h-6 md:w-6 2xl:h-7 2xl:w-7"
+                      )}
                       unoptimized
                     />
                   </button>
@@ -743,7 +839,12 @@ export default function ListingCard({
 
       {/* Full Description Popup */}
       <Dialog open={showFullDescription} onOpenChange={setShowFullDescription}>
-        <DialogContent className="max-w-[500px] w-full p-6 bg-white shadow-lg [&>button]:hidden rounded-xl">
+        <DialogContent
+          className={cn(
+            "w-full rounded-xl bg-white p-6 shadow-lg [&>button]:hidden",
+            "max-w-lg"
+          )}
+        >
           <DialogTitle className="sr-only">{title} Description</DialogTitle>
           <div className="relative">
             <button

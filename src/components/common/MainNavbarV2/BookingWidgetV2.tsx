@@ -17,6 +17,7 @@ import GuestSelector from "@/components/common/GuestSelector";
 import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar from "@/components/ui/BookingCalendar";
 import { CONFIG_KEYS } from "@/constants/configKeys";
+import { DATE_FNS_YYYY_MM_DD } from "@/constants/dateFormats";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import {
   selectAdults,
@@ -135,10 +136,10 @@ export default function BookingWidgetV2({
 
     return `/listings?checkIn=${format(
       dateRange.from,
-      "yyyy-MM-dd"
+      DATE_FNS_YYYY_MM_DD
     )}&checkOut=${format(
       dateRange.to,
-      "yyyy-MM-dd"
+      DATE_FNS_YYYY_MM_DD
     )}&adults=${adults}&children=${children}&pets=${pets}`;
   }, [dateRange, adults, children, pets]);
 
@@ -166,9 +167,11 @@ export default function BookingWidgetV2({
     } else {
       // External redirect to Campspot — no listings success to wait for
       const startDate = dateRange?.from
-        ? format(dateRange.from, "yyyy-MM-dd")
+        ? format(dateRange.from, DATE_FNS_YYYY_MM_DD)
         : "";
-      const endDate = dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "";
+      const endDate = dateRange?.to
+        ? format(dateRange.to, DATE_FNS_YYYY_MM_DD)
+        : "";
       const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/search/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
       window.open(campspotUrl, "_blank", "noopener,noreferrer");
       dispatch(clearAvailabilityCheck());

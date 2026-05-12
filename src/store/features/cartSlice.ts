@@ -1,19 +1,19 @@
-import { createAsyncThunk, createSlice, type Dispatch } from "@reduxjs/toolkit";
-import type { AppDispatch } from "../index";
+import { BookingData } from "@/components/common/BookNowPopup";
 import {
   addItemsToCart,
-  getCartItems,
   deleteCartItem,
+  getCartItems,
+  ProductPricing,
   updateCartItem,
 } from "@/lib/api/catalogs";
-import { BookingData } from "@/components/common/BookNowPopup";
-import { ProductPricing } from "@/lib/api/catalogs";
 import { CART_ID } from "@/lib/constants/common";
 import {
   getFromLocalStorage,
-  setToLocalStorage,
   removeFromLocalStorage,
+  setToLocalStorage,
 } from "@/lib/utils";
+import { createAsyncThunk, createSlice, type Dispatch } from "@reduxjs/toolkit";
+import type { AppDispatch } from "../index";
 
 /** ---------------- Types ---------------- */
 
@@ -75,7 +75,7 @@ export const addToCartThunk = createAsyncThunk<
         durationUnit: "day",
         startDate: payload.checkIn,
         endDate: payload.checkOut,
-        guestsCount: item.adults + item.children + item.pets,
+        guestsCount: item.adults + item.children,
         attribute: {
           adult: item.adults,
           child: item.children,

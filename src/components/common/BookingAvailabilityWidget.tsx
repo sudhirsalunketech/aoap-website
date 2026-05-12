@@ -1,18 +1,31 @@
 import { Link, useRouter } from "@/i18n/navigation";
-import { format } from "date-fns";
+import {
+  selectAdults,
+  selectChildren,
+  selectDateRange,
+  selectPets,
+  setAdults,
+  setChildren,
+  setDateRange,
+  setPets,
+} from "@/store/features/bookingSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { format, isValid, parse } from "date-fns";
 import Image from "next/image";
-import { startTransition, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useState } from "react";
 
-import styles from "./styles/BookingAvailabilityWidget.module.scss";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import GuestSelector from "@/components/common/GuestSelector";
 import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar, { DateRange } from "@/components/ui/BookingCalendar";
-import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import MobileBookingPopup from "@/components/ui/MobileBookingPopup";
 import MobileBookingDateSection from "@/components/ui/MobileBookingPopup/MobileBookingDateSection";
 import MobileBookingGuestSection from "@/components/ui/MobileBookingPopup/MobileBookingGuestSection";
-import MobileBookingPopup from "@/components/ui/MobileBookingPopup";
-import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { CONFIG_KEYS } from "@/constants/configKeys";
+import { DATE_FNS_YYYY_MM_DD } from "@/constants/dateFormats";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { useSearchParams } from "next/navigation";
+import styles from "./styles/BookingAvailabilityWidget.module.scss";
 
 type Props = {
   isMobile: boolean;
@@ -32,12 +45,51 @@ export default function BookingAvailabilityWidget({
 }: Props) {
   const router = useRouter();
   const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
+  const searchParams = useSearchParams();
+  const [isMobilePopupOpen, setIsMobilePopupOpen] = useState<boolean>(false);
+  const [isNavigating, setIsNavigating] = useState<boolean>(false);
 
-  const [dateRange, setDateRange] = useState<DateRange>();
-  const [adults, setAdults] = useState(1);
-  const [children, setChildren] = useState(0);
-  const [pets, setPets] = useState(0);
-  const [isMobilePopupOpen, setIsMobilePopupOpen] = useState(false);
+  const dispatch = useAppDispatch();
+  const handleDateChange = (range: DateRange | undefined) => {
+    dispatch(
+      setDateRange(
+        range
+          ? {
+              from: range.from
+                ? format(range.from, DATE_FNS_YYYY_MM_DD)
+                : undefined,
+              to: range.to ? format(range.to, DATE_FNS_YYYY_MM_DD) : undefined,
+            }
+          : undefined
+      )
+    );
+  };
+
+  const handleAdultsChange = (val: number) => dispatch(setAdults(val));
+  const handleChildrenChange = (val: number) => dispatch(setChildren(val));
+  const handlePetsChange = (val: number) => dispatch(setPets(val));
+
+  // Select values directly from the Redux store
+  const adults = useAppSelector(selectAdults);
+  const children = useAppSelector(selectChildren);
+  const pets = useAppSelector(selectPets);
+  const dateRangeFromStore = useAppSelector(selectDateRange);
+
+  // Convert ISO strings from Redux back to Date objects for the UI
+  const dateRange = useMemo(() => {
+    if (!dateRangeFromStore?.from || !dateRangeFromStore?.to) return undefined;
+    const from = parse(
+      dateRangeFromStore.from,
+      DATE_FNS_YYYY_MM_DD,
+      new Date()
+    );
+    const to = parse(dateRangeFromStore.to, DATE_FNS_YYYY_MM_DD, new Date());
+    if (!isValid(from) || !isValid(to)) return undefined;
+    return {
+      from,
+      to,
+    };
+  }, [dateRangeFromStore]);
 
   // Prefetch URL for internal booking engine
   const prefetchUrl = useMemo(() => {
@@ -46,10 +98,10 @@ export default function BookingAvailabilityWidget({
 
     return `/listings?checkIn=${format(
       dateRange.from,
-      "yyyy-MM-dd"
+      DATE_FNS_YYYY_MM_DD
     )}&checkOut=${format(
       dateRange.to,
-      "yyyy-MM-dd"
+      DATE_FNS_YYYY_MM_DD
     )}&adults=${adults}&children=${children}&pets=${pets}`;
   }, [dateRange, adults, children, pets]);
 
@@ -59,25 +111,52 @@ export default function BookingAvailabilityWidget({
   const handleCheckAvailability = () => {
     if (adults + children + pets === 0) return;
 
-    if (isMobile) setIsMobilePopupOpen(false);
-
     if (enableBookingEngine) {
       // Internal navigation to listings page
       if (prefetchUrl) {
+        setIsNavigating(true);
         startTransition(() => {
           router.push(prefetchUrl);
+          setTimeout(() => {
+            setIsMobilePopupOpen(false);
+            setIsNavigating(false);
+          }, 2000);
         });
       }
     } else {
       // External redirect to Campspot
       const startDate = dateRange?.from
-        ? format(dateRange.from, "yyyy-MM-dd")
+        ? format(dateRange.from, DATE_FNS_YYYY_MM_DD)
         : "";
-      const endDate = dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : "";
+      const endDate = dateRange?.to
+        ? format(dateRange.to, DATE_FNS_YYYY_MM_DD)
+        : "";
       const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/search/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
       window.open(campspotUrl, "_blank", "noopener,noreferrer");
     }
   };
+
+  useEffect(() => {
+    // Sync URL to Redux so 'Back' navigation restores the state
+    const urlAdults = searchParams.get("adults");
+    const urlChildren = searchParams.get("children");
+    const urlPets = searchParams.get("pets");
+    const urlCheckIn = searchParams.get("checkIn");
+    const urlCheckOut = searchParams.get("checkOut");
+
+    if (urlAdults) dispatch(setAdults(parseInt(urlAdults)));
+    if (urlChildren) dispatch(setChildren(parseInt(urlChildren)));
+    if (urlPets) dispatch(setPets(parseInt(urlPets)));
+
+    if (urlCheckIn && urlCheckOut) {
+      dispatch(
+        setDateRange({
+          from: urlCheckIn,
+          to: urlCheckOut,
+        })
+      );
+    }
+  }, [searchParams, dispatch]);
 
   return (
     <>
@@ -92,21 +171,22 @@ export default function BookingAvailabilityWidget({
       {isMobile && (
         <MobileBookingPopup
           isOpen={isMobilePopupOpen}
+          isNavigating={isNavigating}
           onClose={() => setIsMobilePopupOpen(false)}
           onCheckAvailability={handleCheckAvailability}
           isCheckAvailabilityDisabled={adults + children + pets === 0}
         >
           <MobileBookingDateSection
             dateRange={dateRange}
-            onDateRangeChange={setDateRange}
+            onDateRangeChange={handleDateChange}
           />
           <MobileBookingGuestSection
             adults={adults}
             childrenCount={children}
             pets={pets}
-            onAdultsChange={setAdults}
-            onChildrenChange={setChildren}
-            onPetsChange={setPets}
+            onAdultsChange={handleAdultsChange}
+            onChildrenChange={handleChildrenChange}
+            onPetsChange={handlePetsChange}
           />
         </MobileBookingPopup>
       )}
@@ -114,7 +194,7 @@ export default function BookingAvailabilityWidget({
       <BookingCalendar
         isMobile={isMobile}
         navMobileBarLayout={pillNavLayout}
-        onDateRangeChange={setDateRange}
+        onDateRangeChange={handleDateChange}
         onOpenMobilePopup={
           isMobile ? () => setIsMobilePopupOpen(true) : undefined
         }
