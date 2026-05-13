@@ -1,36 +1,42 @@
 "use client";
-
-import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
-import DropDown, {
-  type DropDownOption,
-} from "@/components/common/form-fields/DropDown";
 import {
   ADDRESS_MAX_LENGTH,
   CITY_MAX_LENGTH,
   POSTAL_CODE_MAX_LENGTH,
 } from "@/components/checkout/data/checkoutFormData";
-import { MAX_SIZE_MB } from "@/constants/configKeys";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import DropDown, {
+  type DropDownOption,
+} from "@/components/common/form-fields/DropDown";
 import { COLORS } from "@/constants/colors";
+import { MAX_SIZE_MB } from "@/constants/configKeys";
+import {
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+} from "@/data/signUpPopupSchemas";
 import { useRouter } from "@/i18n/navigation";
 import {
   changeGuestPassword,
   deleteGuestAccount,
   getGuestProfile,
   updateGuestProfile,
-  type GuestData,
+  type GuestProfileData,
 } from "@/lib/api/guests";
-import {
-  PASSWORD_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-} from "@/data/signUpPopupSchemas";
 import { COUNTRIES } from "@/lib/constants/countryCode";
 import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
+import {
+  cn,
+  getDateFormat,
+  getErrorMessage,
+  getNameInitials,
+} from "@/lib/utils";
 import { GUEST_PHONE_NATIONAL_MAX } from "@/schemas/guestDetailsForm";
-import { cn, getErrorMessage } from "@/lib/utils";
 import { UpdateProfileSchema } from "@/schemas/profile";
 import { logout as logoutAction } from "@/store/features/authSlice";
 import { useAppDispatch } from "@/store/hooks";
+import { DateFormat } from "@/types/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { CalendarDays, Camera, Eye, EyeOff, X } from "lucide-react";
 import Image from "next/image";
 import {
   useCallback,
@@ -42,17 +48,11 @@ import {
 } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 import { Controller, useForm } from "react-hook-form";
-import { z } from "zod";
+import { success, z } from "zod";
 import { addressDetails } from "../../../data/checkoutFormConfig";
 import styles from "./styles/YourDetailsView.module.scss";
 
-type Gender = "MALE" | "FEMALE" | "OTHER";
-type UpdateProfileFormData = Omit<
-  z.infer<typeof UpdateProfileSchema>,
-  "gender"
-> & {
-  gender: Gender;
-};
+type UpdateProfileFormData = z.infer<typeof UpdateProfileSchema>;
 type SuccessModalType = "profile" | "password";
 
 interface YourDetailsViewProps {
@@ -81,11 +81,19 @@ const sanitizeNameInput = (value: string): string =>
 const sanitizeAddressInput = (value: string): string =>
   value.replace(/[^A-Za-z0-9\s,.'#/\-]/g, "").slice(0, ADDRESS_MAX_LENGTH);
 
-const sanitizeCityInput = (value: string): string =>
-  value
-    .replace(/[^A-Za-z\s]/g, "")
-    .replace(/\s{2,}/g, " ")
-    .slice(0, CITY_MAX_LENGTH);
+const prioritizeSelectedOption = <T,>(
+  options: T[],
+  selectedOption: T | null | undefined
+) => {
+  if (!selectedOption || !options.includes(selectedOption)) {
+    return options;
+  }
+
+  return [
+    selectedOption,
+    ...options.filter((option) => option !== selectedOption),
+  ];
+};
 
 const securityNewPasswordSchema = z
   .string()
@@ -119,18 +127,12 @@ const securityPasswordSchema = z
     path: ["currentPassword"],
   });
 
-const getFirstAlphabet = (value: string): string => {
-  const match = value.match(/[A-Za-z]/);
-  return match ? match[0].toUpperCase() : "";
-};
-
 // Extended form data based on GuestProfile with additional UI fields
 interface ExtendedFormData {
   // GuestProfile fields
   profileId?: string;
   firstName: string;
   lastName: string;
-  gender: Gender | undefined; // Match schema type
   dob: string;
   profilePicUrl: string;
   addressLine1: string;
@@ -151,7 +153,6 @@ interface ExtendedFormData {
 const defaultExtendedData: ExtendedFormData = {
   firstName: "",
   lastName: "",
-  gender: undefined,
   dob: "",
   profilePicUrl: "",
   addressLine1: "",
@@ -186,34 +187,6 @@ const formatAddressString = (
     country,
   ].filter(Boolean);
   return addressParts.join("\n");
-};
-
-const normalizeDobForInput = (dob?: string): string => {
-  if (!dob) return "";
-  const raw = String(dob).trim();
-  if (!raw) return "";
-
-  // Already in input-ready format
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
-
-  // Common API/db format like "YYYY-MM-DD HH:mm:ss"
-  const yearFirstMatch = raw.match(
-    /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:\s|T|$)/
-  );
-  if (yearFirstMatch) {
-    const [, year, month, day] = yearFirstMatch;
-    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
-  }
-
-  const dayFirstMatch = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
-  if (dayFirstMatch) {
-    const [, day, month, year] = dayFirstMatch;
-    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
-  }
-
-  const parsed = Date.parse(raw);
-  if (Number.isNaN(parsed)) return "";
-  return new Date(parsed).toISOString().slice(0, 10);
 };
 
 const loadImage = (url: string): Promise<HTMLImageElement> =>
@@ -257,26 +230,24 @@ const getCroppedImageDataUrl = async (
 };
 
 // Helper function to map API response to ExtendedFormData
-const mapGuestDataToFormData = (guestData: GuestData): ExtendedFormData => {
-  const profile = guestData.profile;
-  const profilePicUrl = profile?.profilePicUrl || "";
-
+const mapGuestProfileToFormData = (
+  profile: GuestProfileData
+): ExtendedFormData => {
   const mappedData: ExtendedFormData = {
-    profileId: profile?.profileId,
-    firstName: profile?.firstName || guestData.email?.split("@")[0] || "",
-    lastName: profile?.lastName || "",
-    gender: profile?.gender || undefined,
-    dob: normalizeDobForInput(profile?.dob),
-    profilePicUrl: profilePicUrl,
-    preferences: profile?.preferences,
-    addressLine1: profile?.addressLine1 || "",
-    addressLine2: profile?.addressLine2 || "",
-    city: profile?.city || "",
-    state: profile?.state || "",
-    country: profile?.country || "",
-    postalCode: profile?.postalCode || "",
-    email: guestData.email || "",
-    mobile: guestData.mobile || "",
+    profileId: profile.profileId,
+    firstName: profile.firstName || profile.guest.email?.split("@")[0] || "",
+    lastName: profile.lastName || "",
+    dob: getDateFormat(profile.dob, DateFormat.DATE_IN_YYYY_MM_DD),
+    profilePicUrl: profile.profilePicUrl || "",
+    preferences: profile.preferences,
+    addressLine1: profile.addressLine1 || "",
+    addressLine2: profile.addressLine2 || "",
+    city: profile.city || "",
+    state: profile.state || "",
+    country: profile.country || "",
+    postalCode: profile.postalCode || "",
+    email: profile.guest.email || "",
+    mobile: profile.guest.mobile || "",
     rewardLevel: "Gold", // Not in API response, keeping default
     rewardPoints: 0, // Not in API response, keeping default
     password: ".........", // Never expose password
@@ -296,133 +267,6 @@ const mapGuestDataToFormData = (guestData: GuestData): ExtendedFormData => {
   return mappedData;
 };
 
-type GuestProfileApiResponse = {
-  data?: {
-    guest?: {
-      guestId?: string;
-      email?: string;
-      mobile?: string;
-      dob?: string;
-      dateOfBirth?: string;
-      profile?: {
-        firstName?: string;
-        lastName?: string;
-        gender?: "MALE" | "FEMALE" | "OTHER";
-        dob?: string;
-        dateOfBirth?: string;
-        profilePicUrl?: string;
-        addressLine1?: string;
-        addressLine2?: string;
-        city?: string;
-        state?: string;
-        country?: string;
-        postalCode?: string;
-        preferences?: Record<string, unknown>;
-      };
-    };
-    profile?: {
-      firstName?: string;
-      lastName?: string;
-      gender?: "MALE" | "FEMALE" | "OTHER";
-      dob?: string;
-      dateOfBirth?: string;
-      profilePicUrl?: string;
-      addressLine1?: string;
-      addressLine2?: string;
-      city?: string;
-      state?: string;
-      country?: string;
-      postalCode?: string;
-      preferences?: Record<string, unknown>;
-    };
-    firstName?: string;
-    lastName?: string;
-    gender?: "MALE" | "FEMALE" | "OTHER";
-    dob?: string;
-    dateOfBirth?: string;
-    profilePicUrl?: string;
-    addressLine1?: string;
-    addressLine2?: string;
-    city?: string;
-    state?: string;
-    country?: string;
-    postalCode?: string;
-    preferences?: Record<string, unknown>;
-  };
-};
-
-const normalizeGuestResponse = (response: unknown): GuestData | null => {
-  const typed = response as
-    | {
-        success?: boolean;
-        data?: GuestData;
-      }
-    | GuestProfileApiResponse
-    | undefined;
-
-  // Old shape: { success, data: GuestData }
-  if (
-    typed &&
-    "success" in typed &&
-    typed.success &&
-    typed.data &&
-    "profile" in typed.data
-  ) {
-    return typed.data as GuestData;
-  }
-
-  // /guest/profile shape: { statusCode, data: { guest, firstName, ... } }
-  const profileData = (typed as GuestProfileApiResponse)?.data;
-  if (!profileData) return null;
-
-  const guest = profileData.guest ?? {};
-  const mergedProfile =
-    profileData.guest?.profile ?? profileData.profile ?? profileData;
-  const profileRecord = mergedProfile as Record<string, unknown>;
-  const guestRecord = guest as Record<string, unknown>;
-  const dobCandidate =
-    mergedProfile.dob ??
-    (typeof profileRecord.dateOfBirth === "string"
-      ? profileRecord.dateOfBirth
-      : undefined) ??
-    (typeof guestRecord.dob === "string" ? guestRecord.dob : undefined) ??
-    (typeof guestRecord.dateOfBirth === "string"
-      ? guestRecord.dateOfBirth
-      : undefined);
-
-  return {
-    guestId: String(guest.guestId ?? ""),
-    email: guest.email ?? "",
-    mobile: guest.mobile ?? "",
-    isRegistered: true,
-    isEmailVerified: false,
-    isMobileVerified: false,
-    isActive: true,
-    isPromotionsOptIn: false,
-    isWhatsappOptIn: false,
-    createdAt: "",
-    updatedAt: "",
-    profile: {
-      profileId: "",
-      firstName: mergedProfile.firstName ?? "",
-      lastName: mergedProfile.lastName ?? "",
-      gender: mergedProfile.gender ?? "OTHER",
-      dob: normalizeDobForInput(dobCandidate),
-      profilePicUrl: mergedProfile.profilePicUrl ?? "",
-      addressLine1: mergedProfile.addressLine1 ?? "",
-      addressLine2: mergedProfile.addressLine2 ?? "",
-      city: mergedProfile.city ?? "",
-      state: mergedProfile.state ?? "",
-      country: mergedProfile.country ?? "",
-      postalCode: mergedProfile.postalCode ?? "",
-      preferences: mergedProfile.preferences ?? {},
-      isActive: true,
-      createdAt: "",
-      updatedAt: "",
-    },
-  };
-};
-
 export default function YourDetailsView({
   isEditing,
   setIsEditing,
@@ -431,14 +275,15 @@ export default function YourDetailsView({
   const dispatch = useAppDispatch();
   const dobInputRef = useRef<HTMLInputElement | null>(null);
   const photoInputRef = useRef<HTMLInputElement | null>(null);
-  const [isSecurityEditing, setIsSecurityEditing] = useState(false);
+  const [isSecurityEditing, setIsSecurityEditing] = useState<boolean>(false);
   const [securityError, setSecurityError] = useState<string | null>(null);
-  const [isSecuritySubmitting, setIsSecuritySubmitting] = useState(false);
+  const [isSecuritySubmitting, setIsSecuritySubmitting] =
+    useState<boolean>(false);
   const [passwordValidationMessage, setPasswordValidationMessage] = useState<
     string | null
   >(null);
   const [hasInteractedWithNewPassword, setHasInteractedWithNewPassword] =
-    useState(false);
+    useState<boolean>(false);
   const [showSecurityPasswords, setShowSecurityPasswords] = useState({
     current: false,
     next: false,
@@ -454,37 +299,35 @@ export default function YourDetailsView({
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [imageUploadError, setImageUploadError] = useState<string | null>(null);
-  const [imageError, setImageError] = useState(false);
-  const [selectedPhoneCode, setSelectedPhoneCode] = useState("+1");
-  const [phoneInputValue, setPhoneInputValue] = useState("");
-  const [phoneCodeWidth, setPhoneCodeWidth] = useState(72);
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [imageError, setImageError] = useState<boolean>(false);
+  const [selectedPhoneCode, setSelectedPhoneCode] = useState<string>("+1");
+  const [phoneInputValue, setPhoneInputValue] = useState<string>("");
+  const [phoneCodeWidth, setPhoneCodeWidth] = useState<number>(72);
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [successModalType, setSuccessModalType] =
     useState<SuccessModalType>("profile");
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
-  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [isDeletingAccount, setIsDeletingAccount] = useState<boolean>(false);
   const [activeDropdown, setActiveDropdown] = useState<"phone" | null>(null);
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | null>(
     null
   );
   const [cropSourceUrl, setCropSourceUrl] = useState<string | null>(null);
   const [cropPosition, setCropPosition] = useState({ x: 0, y: 0 });
-  const [cropZoom, setCropZoom] = useState(1);
+  const [cropZoom, setCropZoom] = useState<number>(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
   const [inputHint, setInputHint] = useState<string | null>(null);
   const [activeHintField, setActiveHintField] = useState<HintField | null>(
     null
   );
   const hintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [countryCode, setCountryCode] = useState<string>("");
 
   const form = useForm<UpdateProfileFormData>({
     resolver: zodResolver(UpdateProfileSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
-      gender: undefined,
       dob: "",
       profilePicUrl: "",
       addressLine1: "",
@@ -528,12 +371,10 @@ export default function YourDetailsView({
   // Helper function to update form with mapped data
   const updateFormWithData = useCallback(
     (data: ExtendedFormData) => {
-      const normalizedDob = normalizeDobForInput(data.dob);
       reset({
         firstName: data.firstName,
         lastName: data.lastName,
-        gender: data.gender || "MALE",
-        dob: normalizedDob,
+        dob: getDateFormat(data.dob, DateFormat.DATE_IN_YYYY_MM_DD),
         profilePicUrl: data.profilePicUrl,
         addressLine1: data.addressLine1,
         addressLine2: data.addressLine2,
@@ -550,8 +391,7 @@ export default function YourDetailsView({
   const loadGuestProfile =
     useCallback(async (): Promise<ExtendedFormData | null> => {
       const response = await getGuestProfile();
-      const normalizedData = normalizeGuestResponse(response);
-      return normalizedData ? mapGuestDataToFormData(normalizedData) : null;
+      return mapGuestProfileToFormData(response.data);
     }, []);
 
   // Fetch guest data when component mounts
@@ -567,8 +407,8 @@ export default function YourDetailsView({
           setOriginalData(profileData);
           updateFormWithData(profileData);
         }
-      } catch (err: unknown) {
-        // Don't set error state - allow UI to render with default data
+      } catch (error: unknown) {
+        setError(getErrorMessage(error, "Failed to load guest profile"));
       } finally {
         setIsLoading(false);
       }
@@ -638,25 +478,27 @@ export default function YourDetailsView({
     async (data: UpdateProfileFormData) => {
       try {
         setError(null);
-        const normalizedDob = normalizeDobForInput(data.dob || formData.dob);
+        const normalizedDob = getDateFormat(
+          data.dob || formData.dob,
+          DateFormat.DATE_IN_YYYY_MM_DD
+        );
         if (!normalizedDob) {
           setError("Please select a valid Date of Birth.");
           return;
         }
-        const normalizedPhone = phoneInputValue.trim();
-        if (
-          !normalizedPhone ||
-          normalizedPhone.length < 7 ||
-          normalizedPhone.length > GUEST_PHONE_NATIONAL_MAX
-        ) {
-          setError("Please enter a valid phone number (7-15 digits).");
-          return;
-        }
-        const fullMobile = `${selectedPhoneCode}${normalizedPhone}`;
+        // const normalizedPhone = phoneInputValue.trim();
+        // if (
+        //   !normalizedPhone ||
+        //   normalizedPhone.length < 7 ||
+        //   normalizedPhone.length > GUEST_PHONE_NATIONAL_MAX
+        // ) {
+        //   setError("Please enter a valid phone number (7-15 digits).");
+        //   return;
+        // }
+        // const fullMobile = `${selectedPhoneCode}${normalizedPhone}`;
         const payload = new FormData();
         payload.append("firstName", data.firstName);
         payload.append("lastName", data.lastName);
-        payload.append("gender", data.gender);
         payload.append("dob", normalizedDob);
         payload.append("profilePic", formData.profilePicUrl || "");
         payload.append("addressLine1", data.addressLine1 || "");
@@ -667,46 +509,40 @@ export default function YourDetailsView({
         payload.append("postalCode", data.postalCode || "");
 
         const response = await updateGuestProfile(payload);
-        const isUpdateSuccess =
-          (typeof response?.success === "boolean" && response.success) ||
-          ((response as { statusCode?: number })?.statusCode ?? 0) < 400;
-
-        if (isUpdateSuccess) {
-          setError(null);
-          setImageUploadError(null);
-          const refreshedProfile = await loadGuestProfile();
-          if (refreshedProfile) {
-            setFormData(refreshedProfile);
-            setOriginalData(refreshedProfile);
-            updateFormWithData(refreshedProfile);
-          } else {
-            const fallbackUpdated = {
-              ...formData,
-              ...data,
-              dob: normalizedDob,
-              mobile: fullMobile,
-            };
-            setFormData(fallbackUpdated);
-            setOriginalData(fallbackUpdated);
-            updateFormWithData(fallbackUpdated);
-          }
-          setActiveDropdown(null);
-          setIsEditing(false);
-          setSuccessModalType("profile");
-          setShowSuccessModal(true);
-        } else {
-          setError(response.message || "Failed to save profile");
+        if (!response?.success) {
+          setError(response?.message || "Failed to update profile");
+          return;
         }
+        setError(null);
+        setImageUploadError(null);
+        const refreshedProfile = await loadGuestProfile();
+        if (refreshedProfile) {
+          setFormData(refreshedProfile);
+          setOriginalData(refreshedProfile);
+          updateFormWithData(refreshedProfile);
+        } else {
+          const fallbackUpdated = {
+            ...formData,
+            ...data,
+            dob: normalizedDob,
+            // mobile: fullMobile,
+          };
+          setFormData(fallbackUpdated);
+          setOriginalData(fallbackUpdated);
+          updateFormWithData(fallbackUpdated);
+        }
+        setActiveDropdown(null);
+        setIsEditing(false);
+        setSuccessModalType("profile");
+        setShowSuccessModal(true);
       } catch (err: unknown) {
         setError(getErrorMessage(err, "Failed to save profile data"));
       }
     },
     [
-      phoneInputValue,
-      selectedPhoneCode,
+      // phoneInputValue,
+      // selectedPhoneCode,
       formData,
-      formData.profilePicUrl,
-      formData.preferences,
       loadGuestProfile,
       updateFormWithData,
       setIsEditing,
@@ -735,17 +571,6 @@ export default function YourDetailsView({
     cropSourceUrl,
   ]);
 
-  const formatDateOfBirth = useCallback((dateString: string) => {
-    if (!dateString) return "Not set";
-    const parsedTimestamp = Date.parse(dateString);
-    if (Number.isNaN(parsedTimestamp)) return "Not set";
-    const date = new Date(parsedTimestamp);
-    const month = date.toLocaleDateString("en-US", { month: "short" });
-    const day = date.getDate();
-    const year = date.getFullYear();
-    return `${month} ${day}, ${year}`;
-  }, []);
-
   const selectedState = watch("state");
   const selectedCountry = watch("country");
   const countryOptions = useMemo(
@@ -757,15 +582,14 @@ export default function YourDetailsView({
     [selectedCountry]
   );
   const hasStateOptions = stateOptions.length > 0;
-  const orderedCountryOptions = useMemo(() => {
-    if (!selectedCountry || !countryOptions.includes(selectedCountry)) {
-      return countryOptions;
-    }
-    return [
-      selectedCountry,
-      ...countryOptions.filter((country) => country !== selectedCountry),
-    ];
-  }, [countryOptions, selectedCountry]);
+  const orderedCountryOptions = useMemo(
+    () => prioritizeSelectedOption(countryOptions, selectedCountry),
+    [countryOptions, selectedCountry]
+  );
+  const orderedStateOptions = useMemo(
+    () => prioritizeSelectedOption(stateOptions, selectedState),
+    [stateOptions, selectedState]
+  );
   const countryDropDownItems = useMemo<DropDownOption[]>(
     () =>
       orderedCountryOptions.map((country) => ({
@@ -777,12 +601,12 @@ export default function YourDetailsView({
   );
   const stateDropDownItems = useMemo<DropDownOption[]>(
     () =>
-      stateOptions.map((state) => ({
+      orderedStateOptions.map((state) => ({
         id: state,
         label: state,
         value: state,
       })),
-    [stateOptions]
+    [orderedStateOptions]
   );
   const dobValue = watch("dob");
   const firstNameValue = watch("firstName");
@@ -806,10 +630,10 @@ export default function YourDetailsView({
   }, [uploadedPreviewUrl, formData.profilePicUrl, imageError]);
 
   const avatarInitial = useMemo(() => {
-    const nameCandidate = isEditing ? firstNameValue : formData.firstName;
-    const firstAlphabet = getFirstAlphabet((nameCandidate || "").trim());
-    return firstAlphabet || "G";
-  }, [isEditing, firstNameValue, formData.firstName]);
+    return isEditing
+      ? getNameInitials(firstNameValue, watch("lastName")) || "G"
+      : getNameInitials(formData.firstName, formData.lastName) || "G";
+  }, [isEditing, firstNameValue, watch, formData.firstName, formData.lastName]);
   const requiredMark = isEditing ? (
     <span className={styles.requiredMark}>*</span>
   ) : null;
@@ -973,27 +797,23 @@ export default function YourDetailsView({
         currentPassword: trimmedCurrentPassword,
         newPassword: trimmedNewPassword,
       });
-      const isUpdateSuccess =
-        (typeof response?.success === "boolean" && response.success) ||
-        ((response as { statusCode?: number })?.statusCode ?? 0) < 400;
-
-      if (isUpdateSuccess) {
-        setSecurityPasswords({
-          currentPassword: "",
-          newPassword: "",
-        });
-        setPasswordValidationMessage(null);
-        setHasInteractedWithNewPassword(false);
-        setShowSecurityPasswords({
-          current: false,
-          next: false,
-        });
-        setIsSecurityEditing(false);
-        setSuccessModalType("password");
-        setShowSuccessModal(true);
-      } else {
+      if (!response?.success) {
         setSecurityError(response?.message || "Failed to update password");
+        return;
       }
+      setSecurityPasswords({
+        currentPassword: "",
+        newPassword: "",
+      });
+      setPasswordValidationMessage(null);
+      setHasInteractedWithNewPassword(false);
+      setShowSecurityPasswords({
+        current: false,
+        next: false,
+      });
+      setIsSecurityEditing(false);
+      setSuccessModalType("password");
+      setShowSuccessModal(true);
     } catch (err: unknown) {
       const fallbackError = getErrorMessage(err, "Failed to update password");
       if (fallbackError.includes("data and hash arguments required")) {
@@ -1023,17 +843,13 @@ export default function YourDetailsView({
       setDeleteError(null);
       setIsDeletingAccount(true);
       const response = await deleteGuestAccount();
-      const isDeleteSuccess =
-        (typeof response?.success === "boolean" && response.success) ||
-        ((response as { statusCode?: number })?.statusCode ?? 0) < 400;
-
-      if (isDeleteSuccess) {
-        dispatch(logoutAction());
-        setShowDeleteModal(false);
-        router.push("/");
-      } else {
+      if (!response?.success) {
         setDeleteError(response?.message || "Failed to delete account");
+        return;
       }
+      dispatch(logoutAction());
+      setShowDeleteModal(false);
+      router.push("/");
     } catch (err: unknown) {
       setDeleteError(getErrorMessage(err, "Failed to delete account"));
     } finally {
@@ -1148,11 +964,9 @@ export default function YourDetailsView({
                   className={styles.changePhotoButton}
                   onClick={() => photoInputRef.current?.click()}
                 >
-                  <Image
-                    src="/icons/photo-camera.svg"
-                    alt=""
-                    width={14}
-                    height={14}
+                  <Camera
+                    size={14}
+                    color="var(--brand-orange)"
                     aria-hidden="true"
                   />
                   Change Photo
@@ -1295,11 +1109,10 @@ export default function YourDetailsView({
                           dateInput.click();
                         }}
                       >
-                        <Image
-                          src="/icons/booking-widget/calendar_month.svg"
-                          alt=""
-                          width={16}
-                          height={16}
+                        <CalendarDays
+                          size={16}
+                          color="var(--brand-black)"
+                          aria-hidden="true"
                         />
                       </button>
                     </div>
@@ -1309,18 +1122,14 @@ export default function YourDetailsView({
                   </>
                 ) : (
                   <p className={styles.displayText}>
-                    {formatDateOfBirth(formData.dob)}
+                    {getDateFormat(formData.dob, DateFormat.DATE_IN_WORDS)}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Keep schema-required value in sync without displaying the field */}
-            <input type="hidden" {...register("gender")} />
-            {isEditing && (errors.gender || errors.profilePicUrl) && (
-              <p className={styles.errorText}>
-                {errors.gender?.message || errors.profilePicUrl?.message}
-              </p>
+            {isEditing && errors.profilePicUrl && (
+              <p className={styles.errorText}>{errors.profilePicUrl.message}</p>
             )}
 
             <div className={styles.formGridTwoInThree}>
@@ -1553,6 +1362,8 @@ export default function YourDetailsView({
                           <DropDown
                             label="State"
                             required
+                            searchable
+                            searchPlaceholder="Search State"
                             items={stateDropDownItems}
                             value={field.value || ""}
                             onChange={(value) => {
@@ -1759,35 +1570,11 @@ export default function YourDetailsView({
                     }))
                   }
                 >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M2 12C3.7 8.7 7.3 6.5 12 6.5C16.7 6.5 20.3 8.7 22 12C20.3 15.3 16.7 17.5 12 17.5C7.3 17.5 3.7 15.3 2 12Z"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                    />
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="3"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                    />
-                    {showSecurityPasswords.current && (
-                      <path
-                        d="M4 20L20 4"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                      />
-                    )}
-                  </svg>
+                  {showSecurityPasswords.current ? (
+                    <EyeOff size={18} aria-hidden="true" />
+                  ) : (
+                    <Eye size={18} aria-hidden="true" />
+                  )}
                 </button>
               </div>
             </div>
@@ -1828,35 +1615,11 @@ export default function YourDetailsView({
                     }))
                   }
                 >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M2 12C3.7 8.7 7.3 6.5 12 6.5C16.7 6.5 20.3 8.7 22 12C20.3 15.3 16.7 17.5 12 17.5C7.3 17.5 3.7 15.3 2 12Z"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                    />
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="3"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                    />
-                    {showSecurityPasswords.next && (
-                      <path
-                        d="M4 20L20 4"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                      />
-                    )}
-                  </svg>
+                  {showSecurityPasswords.next ? (
+                    <EyeOff size={18} aria-hidden="true" />
+                  ) : (
+                    <Eye size={18} aria-hidden="true" />
+                  )}
                 </button>
               </div>
               {passwordValidationMessage && (
@@ -1992,8 +1755,9 @@ export default function YourDetailsView({
               type="button"
               onClick={() => setShowSuccessModal(false)}
               className={styles.modalClose}
+              aria-label="Close success message"
             >
-              ✕
+              <X size={20} aria-hidden="true" />
             </button>
 
             <div className={styles.modalIconWrapper}>
@@ -2038,78 +1802,6 @@ export default function YourDetailsView({
         </div>
       )}
 
-      {/* {showDeleteModal && (
-        <div
-          className={styles.deleteModalOverlay}
-          onClick={handleCloseDeleteModal}
-          role="presentation"
-        >
-          <div
-            className={styles.deleteModalCard}
-            onClick={(event) => event.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-account-heading"
-          >
-            <button
-              type="button"
-              onClick={handleCloseDeleteModal}
-              className={styles.deleteModalClose}
-              aria-label="Close delete account confirmation"
-            >
-              ✕
-            </button>
-
-            <div className={styles.deleteIconWrapper}>
-              <div className={styles.deleteIcon} aria-hidden="true">
-                <Image
-                  src="/icons/alert.svg"
-                  alt=""
-                  width={68}
-                  height={68}
-                  className={styles.deleteIconImage}
-                />
-              </div>
-            </div>
-
-            <h3
-              id="delete-account-heading"
-              className={styles.deleteModalHeading}
-            >
-              Delete your account permanently?
-            </h3>
-            <p className={styles.deleteModalMessage}>
-              This action will delete your entire account, including all your
-              saved data and preferences.
-              <br />
-              <strong>This cannot be undone!</strong>
-            </p>
-
-            {deleteError && <p className={styles.errorText}>{deleteError}</p>}
-
-            <div className={styles.deleteModalActions}>
-              <CTAButtonV2
-                type="button"
-                text={isDeletingAccount ? "Deleting..." : "Delete my account"}
-                iconSrc="/images/svg/arrow-forward.svg"
-                variant="white"
-                className={styles.deleteConfirmButton}
-                onClick={handleConfirmDeleteAccount}
-                disabled={isDeletingAccount}
-              />
-              <CTAButtonV2
-                type="button"
-                text="Keep my account"
-                iconSrc="/images/svg/arrow-forward.svg"
-                className={styles.keepAccountButton}
-                onClick={handleCloseDeleteModal}
-                disabled={isDeletingAccount}
-              />
-            </div>
-          </div>
-        </div>
-      )} */}
-
       {showDeleteModal && (
         <div
           className={styles.deleteModalOverlay}
@@ -2129,7 +1821,7 @@ export default function YourDetailsView({
               className={styles.deleteModalClose}
               aria-label="Close delete account confirmation"
             >
-              <span aria-hidden="true">✕</span>
+              <X size={20} aria-hidden="true" />
             </button>
 
             <div className={styles.deleteGifWrapper} aria-hidden="true">
