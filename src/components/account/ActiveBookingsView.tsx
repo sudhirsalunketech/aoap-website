@@ -6,6 +6,7 @@ import LoadingSpinner from "@/components/common/LoadingSpinner";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 import { useActiveBookings } from "@/hooks/useActiveBookings";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import styles from "./styles/ActiveBookingsView.module.scss";
 import overviewStyles from "./styles/OverviewView.module.scss";
@@ -110,7 +111,18 @@ export default function ActiveBookingsView({
                   Booking {booking.status}
                 </span>
                 <div className={styles["progress-divider"]}></div>
-                <span className={styles["progress-text-secondary"]}>
+                <span
+                  className={cn(
+                    styles.paymentStatusBadge,
+                    booking.paymentStatus?.toLowerCase() === "paid" &&
+                      styles.paymentStatusPaid,
+                    booking.paymentStatus?.toLowerCase() === "balance due" &&
+                      styles.paymentStatusBalance,
+                    !["paid", "balance due"].includes(
+                      booking.paymentStatus?.toLowerCase() ?? ""
+                    ) && styles.paymentStatusNeutral
+                  )}
+                >
                   {booking.paymentStatus}
                 </span>
               </div>

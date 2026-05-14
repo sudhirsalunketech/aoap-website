@@ -78,7 +78,7 @@ const ThingsToKnow: React.FC = () => {
       <div>
         <div className={styles.sectionTitleWithIcon}>
           <SectionChevronIcon />
-          <span>Address and How to reach?</span>
+          <span>Address & Directions</span>
         </div>
         <div className={styles.addressSection}>
           <div className={styles.mapImageContainer}>
