@@ -3,8 +3,8 @@
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useRouter } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { Policy, ProductPricing, Unit } from "@/lib/api/catalogs";
+import { cn } from "@/lib/utils";
 import {
   Accessibility,
   ChevronLeft,

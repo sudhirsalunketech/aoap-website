@@ -20,6 +20,7 @@ import {
   mapApiResponseToProductPricing,
   ProductPricing,
 } from "@/lib/api/catalogs";
+import { cn } from "@/lib/utils";
 import {
   addToCartThunk,
   fetchCartItemsThunk,
@@ -32,7 +33,6 @@ import {
   selectListingsRefetchNonce,
 } from "@/store/features/listingsSearchSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
 import { useTranslations } from "next-intl";
 import Image from "next/image";

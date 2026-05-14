@@ -3,6 +3,7 @@ import {
   BOOKING_DATE_TIME_FNS,
 } from "@/constants/bookingDateContent";
 import { getBookingByIdentifier, getMyBookings } from "@/lib/api/bookings";
+import { getCurrencyFormat } from "@/lib/utils";
 import { formatApiTimeForDisplay } from "@/lib/utils/formatApiTime";
 import type { BookingDetailsResponse } from "@/types/booking-details";
 import { format, isValid } from "date-fns";
@@ -189,7 +190,7 @@ export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
     guests: booking.totalGuests || 0,
     adults: mainItem.adultsCount || 0,
     children: mainItem.childrenCount || 0,
-    price: totalAmount ? `$${totalAmount.toFixed(2)}` : null,
+    price: totalAmount ? getCurrencyFormat(totalAmount) : null,
     totalGuests: booking.totalGuests || 0,
     items: booking.items || [],
     guestsAdded: 0,
@@ -286,7 +287,7 @@ export const mapBookingDetailsToUI = (
     guests: booking.totalGuests ?? 0,
     adults,
     children,
-    price: totalAmount ? `$${totalAmount.toFixed(2)}` : null,
+    price: totalAmount ? getCurrencyFormat(totalAmount) : null,
     totalGuests: booking.totalGuests ?? 0,
     guestsAdded: firstUnit?.guests?.length ?? 0,
     quantity: firstUnit?.quantity ?? 1,

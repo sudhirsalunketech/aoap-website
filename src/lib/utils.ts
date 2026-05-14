@@ -1,11 +1,49 @@
 import type { ApiError } from "@/types/error";
 import { DateFormat } from "@/types/utils";
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 import { format, isValid, parse } from "date-fns";
+import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+export const getCurrencyFormat = (
+  value: number,
+  isCompact: boolean = false
+) => {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    notation: isCompact ? "compact" : "standard",
+  }).format(value);
+};
+
+export type PluralizeOptions = {
+  length: number;
+  singular: string;
+  plural: string;
+  showCount?: boolean;
+};
+
+/**
+ * Pick the singular or plural form of a noun based on `length`, optionally
+ * prefixed with the count.
+ *
+ * @example pluralize({ length: 1, singular: "Night", plural: "Nights" }) // "Night"
+ * @example pluralize({ length: 2, singular: "Night", plural: "Nights", showCount: true }) // "2 Nights"
+ * @example pluralize({ length: 0, singular: "Guest", plural: "Guests", showCount: true }) // "0 Guest"
+ */
+export const pluralize = (options: PluralizeOptions): string => {
+  let pluralizedWord = options.showCount ? options.length.toString() + " " : "";
+
+  if (options.length > 1) {
+    pluralizedWord += options.plural;
+  } else {
+    pluralizedWord += options.singular;
+  }
+
+  return pluralizedWord;
+};
 
 export const deepClone = <T>(obj: T): T => {
   try {
@@ -189,6 +227,12 @@ export const getDateFormat = (
 
     case DateFormat.MONTH_WITH_YEAR:
       return format(dateObj, "MMMM yyyy");
+
+    case DateFormat.SHORT_WEEKDAY_MONTH_DAY:
+      return format(dateObj, "EEE, MMM d");
+
+    case DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR:
+      return format(dateObj, "EEE, MMM d, yyyy");
 
     default:
       return dateObj.toLocaleDateString("en-US", {

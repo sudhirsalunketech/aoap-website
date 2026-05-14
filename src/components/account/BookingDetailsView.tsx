@@ -9,6 +9,7 @@ import { BOOKING_DATE_ONLY_FNS } from "@/constants/bookingDateContent";
 import { useRouter } from "@/i18n/navigation";
 import { SEND_UPDATE_REQUEST_PREFILL_KEY } from "@/lib/constants";
 import { showToast } from "@/lib/toast";
+import { pluralize } from "@/lib/utils";
 import { bookingService, FormattedBooking } from "@/services/bookingService";
 import { format } from "date-fns";
 import Image from "next/image";
@@ -308,16 +309,25 @@ export default function BookingDetailsView({
                         {bookingInfoCheckIn} - {bookingInfoCheckOut}
                       </span>
                       <span className="whitespace-nowrap">
-                        {bookingInfoNights}{" "}
-                        {bookingInfoNights === 1 ? "Night" : "Nights"}
+                        {pluralize({
+                          length: bookingInfoNights,
+                          singular: "Night",
+                          plural: "Nights",
+                          showCount: true,
+                        })}
                       </span>
                     </p>
                     <div className="border-t border-gray-200 py-2 px-2">
                       <p
                         className={`${styles["info-text-guests"]} text-base md:text-sm font-medium`}
                       >
-                        For {bookingInfoGuestCount}{" "}
-                        {bookingInfoGuestCount === 1 ? "Guest" : "Guests"}
+                        For{" "}
+                        {pluralize({
+                          length: bookingInfoGuestCount,
+                          singular: "Guest",
+                          plural: "Guests",
+                          showCount: true,
+                        })}
                       </p>
                     </div>
                   </div>
@@ -629,8 +639,20 @@ export default function BookingDetailsView({
                               " text-sm md:text-xs"
                             }
                           >
-                            {bookingItems[0].adults} Adult(s) |{" "}
-                            {bookingItems[0].children} Child
+                            {bookingItems[0].adults} {""}
+                            {pluralize({
+                              length: bookingItems[0].adults ?? 0,
+                              singular: "Adult",
+                              plural: "Adults",
+                              showCount: false,
+                            })}{" "}
+                            | {bookingItems[0].children} {""}
+                            {pluralize({
+                              length: bookingItems[0].children ?? 0,
+                              singular: "Child",
+                              plural: "children",
+                              showCount: false,
+                            })}
                           </span>
                         </p>
                       </div>
@@ -662,7 +684,15 @@ export default function BookingDetailsView({
                         </button>
                         <p className="text-base md:text-xs">
                           {bookingItems[0].guestsAdded}/
-                          {bookingItems[0].totalGuests} Guests Added
+                          {bookingItems[0].totalGuests} {""}
+                          <span>
+                            {pluralize({
+                              length: bookingItems[0].guestsAdded ?? 0,
+                              singular: "Guest's detail added",
+                              plural: "Guest's details added",
+                              showCount: false,
+                            })}
+                          </span>
                         </p>
                       </div>
                     </div>
