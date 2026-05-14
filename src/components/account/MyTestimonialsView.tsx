@@ -1,23 +1,25 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import Image from "next/image";
-import AddReviewModal from "./AddReviewModal";
-import styles from "./styles/MyTestimonialsView.module.scss";
-import CTAButton from "../ui/CTAButton";
-import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
-import {
-  createTestimonial,
-  getTestimonials,
-  deleteTestimonial,
-  BookingTestimonial,
-} from "@/lib/api/testimonials";
-import { getFromLocalStorage, getGuestIdFromToken } from "@/lib/utils";
-import { getMyBookings, Booking } from "@/lib/api/bookings";
-import { GUEST_ID_KEY } from "@/lib/constants";
+import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import { MAX_IMAGES } from "@/constants/configKeys";
+import { Booking, getMyBookings } from "@/lib/api/bookings";
+import {
+  BookingTestimonial,
+  createTestimonial,
+  deleteTestimonial,
+  getTestimonials,
+} from "@/lib/api/testimonials";
+import { GUEST_ID_KEY } from "@/lib/constants";
+import showToast from "@/lib/toast";
+import { getFromLocalStorage, getGuestIdFromToken } from "@/lib/utils";
+import { Trash2 } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
+import CTAButton from "../ui/CTAButton";
+import AddReviewModal from "./AddReviewModal";
+import styles from "./styles/MyTestimonialsView.module.scss";
 
 export default function MyTestimonialsView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -356,10 +358,11 @@ export default function MyTestimonialsView() {
       await deleteTestimonial(testimonialToDelete);
       await fetchData();
       setTestimonialToDelete(null);
+      showToast.success("Success", "Review deleted successfully");
     } catch (error) {
       console.error("Failed to delete testimonial:", error);
       setTestimonialToDelete(null);
-      // Could add toast notification here
+      showToast.error("Error", "Failed to deleted review");
     }
   };
 
@@ -524,27 +527,17 @@ export default function MyTestimonialsView() {
                         className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors"
                         title="Delete review"
                       >
-                        <svg
-                          className="w-3 h-3 text-gray-600"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                          />
-                        </svg>
+                        <Trash2 className="size-4" />
                       </button>
                     </div>
                   </div>
 
                   {/* Review Text */}
-                  <p className="text-xs text-gray-700 mb-4 leading-relaxed">
-                    {testimonial.reviewText}
-                  </p>
+                  <div className="overflow-hidden whitespace-normal">
+                    <p className="text-xs text-gray-700 mb-4 leading-relaxed">
+                      {testimonial.reviewText}
+                    </p>
+                  </div>
 
                   {/* Photo Gallery */}
                   {testimonial.imageUrls &&

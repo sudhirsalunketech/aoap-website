@@ -762,7 +762,7 @@ export default function MainNavbarV2({
                     isDropdownActive ? "text-[var(--dark-ink)]" : "text-white"
                   } ${styles.loginButton}`}
                   isAccountActive={isAccountActive}
-                  onNavigateAccount={() => router.push("/account")}
+                  onNavigateAccount={() => router.push("account/profile")}
                   onLogout={() => setShowLogoutConfirm(true)}
                 />
               )}
@@ -955,7 +955,7 @@ export default function MainNavbarV2({
                   firstName={profile?.firstName}
                   triggerClassName={`flex items-center gap-2 text-[var(--dark-ink)] ${styles.loginButton}`}
                   isAccountActive={isAccountActive}
-                  onNavigateAccount={() => router.push("/account")}
+                  onNavigateAccount={() => router.push("account/profile")}
                   onLogout={() => setShowLogoutConfirm(true)}
                 />
               )}
