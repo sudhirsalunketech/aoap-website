@@ -71,12 +71,13 @@ const CabinDetailsPage = () => {
   const overview = detail?.catalog?.productOverview ?? undefined;
   const description = detail?.catalog?.productDescription ?? undefined;
   const amenities = detail?.amenities ?? undefined;
-  const bedrooms = detail?.catalog?.attributes?.no_of_bedrooms ?? undefined;
-  const bathrooms = detail?.catalog?.attributes?.no_of_bathrooms ?? undefined;
-  const beds = detail?.catalog?.attributes?.no_of_beds ?? undefined;
+  const attributes = detail?.catalog?.attributes ?? undefined;
+  const bedrooms = attributes?.no_of_bedrooms ?? undefined;
+  const bathrooms = attributes?.no_of_bathrooms ?? undefined;
+  const beds = attributes?.no_of_beds ?? undefined;
   const guests =
-    (detail?.catalog?.attributes?.people as number | null | undefined) ??
-    (detail?.catalog?.attributes?.maxGuests as number | null | undefined) ??
+    (attributes?.people as number | null | undefined) ??
+    (attributes?.maxGuests as number | null | undefined) ??
     (beds != null ? Number(beds) * 2 : undefined);
 
   return (
@@ -110,6 +111,7 @@ const CabinDetailsPage = () => {
               <CabinGallery
                 title={title}
                 imageUrls={Array.isArray(imageUrls) ? imageUrls : undefined}
+                attributes={attributes ?? undefined}
                 mobileMetaSlot={
                   <CabinMeta
                     subtitle={title}
