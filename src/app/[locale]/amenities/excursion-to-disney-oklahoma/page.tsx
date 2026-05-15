@@ -7,7 +7,7 @@ const excursionDisneyData: ExperienceDetailData = {
   title: "Excursion to Disney Oklahoma",
   subtitle: "Ride Into 3000+ Acres of Oklahoma's Best Trails",
 
-  descriptionLeadBold: "(Begins May 1st, 2026)",
+  // descriptionLeadBold: "(Begins May 1st, 2026)",
 
   description: [
     "Hop aboard our convenient shuttle for a scenic 20-minute ride to Disney,Oklahoma, a town world-renowned for off-roading adventures.",

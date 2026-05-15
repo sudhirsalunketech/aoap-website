@@ -48,7 +48,7 @@ import {
 } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 import { Controller, useForm } from "react-hook-form";
-import { success, z } from "zod";
+import { z } from "zod";
 import { addressDetails } from "../../../data/checkoutFormConfig";
 import styles from "./styles/YourDetailsView.module.scss";
 
@@ -509,10 +509,11 @@ export default function YourDetailsView({
         payload.append("postalCode", data.postalCode || "");
 
         const response = await updateGuestProfile(payload);
-        if (!response?.success) {
+        if (!response?.status) {
           setError(response?.message || "Failed to update profile");
           return;
         }
+
         setError(null);
         setImageUploadError(null);
         const refreshedProfile = await loadGuestProfile();
@@ -797,7 +798,7 @@ export default function YourDetailsView({
         currentPassword: trimmedCurrentPassword,
         newPassword: trimmedNewPassword,
       });
-      if (!response?.success) {
+      if (!response?.status) {
         setSecurityError(response?.message || "Failed to update password");
         return;
       }
@@ -843,7 +844,7 @@ export default function YourDetailsView({
       setDeleteError(null);
       setIsDeletingAccount(true);
       const response = await deleteGuestAccount();
-      if (!response?.success) {
+      if (!response?.status) {
         setDeleteError(response?.message || "Failed to delete account");
         return;
       }
