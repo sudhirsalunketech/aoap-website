@@ -90,18 +90,19 @@ const ShootingHighlights = () => {
               />
               <div className="absolute -bottom-16 md:-bottom-20 left-1/2 -translate-x-1/2 bg-white w-[90%] max-w-xl rounded-xl p-4 md:p-6">
                 <h3 className="text-lg md:text-xl text-center">
-                  AND THE FINAL UPGRADE <br className="md:hidden" /> ($1,000
-                  VALUE)
+                  ADD THE ULTIMATE AOAP EXPERIENCE
                 </h3>
                 <h4
                   className={`text-lg md:text-xl text-center ${Styles.brandOrange200Text}`}
                 >
-                  The Free Shooting Range Experience
+                  Premium 3-Gun Shooting Adventure{" "}
                 </h4>
                 <p className="text-xs md:text-sm text-center">
-                  On top of everything above, you get a private, 3-Gun Shooting
-                  Range Experience. We provide the guns, ammo, certified
-                  instructors, and targets for free.
+                  Take your AOAP stay to the next level with our guided 3-Gun
+                  Shooting Experience featuring pistol, shotgun, and rifle
+                  platforms. All firearms, ammo, safety gear, certified
+                  instructors, and targets are included - just show up and
+                  shoot.
                 </p>
               </div>
             </div>

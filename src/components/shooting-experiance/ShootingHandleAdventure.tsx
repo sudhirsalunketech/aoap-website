@@ -31,10 +31,9 @@ export default function ShootingHandleAdventure() {
         <div className="w-full lg:w-[80%] xl:max-w-[1400px] 2xl:max-w-[1400px] mx-auto relative pt-8 md:pt-12">
           <div className="w-full px-4 md:px-6">
             <h2 className="text-3xl md:text-4xl 2xl:text-5xl text-[var(--brand-black)] font-bold text-center">
-              We Handle the Details.
-              <br />{" "}
+              We want your range day to be <br />{" "}
               <span className="text-[var(--brand-orange)]">
-                You Handle the Trigger.
+                as smooth as your best shot.
               </span>
             </h2>
             <p className="text-base text-center mt-2">

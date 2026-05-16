@@ -13,7 +13,7 @@ export const shootingFaqCategories: FAQCategory[] = [
       {
         question: "How does scheduling work?",
         answer:
-          "One of our pre-arrival reps will call you before your stay to lock in the exact day and time for your range session. Everything is coordinated around your itinerary so the day flows seamlessly.",
+          "Your 3-Gun Experience will be scheduled during check-in at the resort, where our team will confirm your group size, experience levels, and preferred day and time for the experience.",
       },
       {
         question: "Are there any hidden upsells?",
@@ -25,12 +25,12 @@ export const shootingFaqCategories: FAQCategory[] = [
         answer:
           "Rescheduling requests must be submitted at least 30 days in advance. Contact our team as early as possible and we'll do our best to find a time that fits your stay.",
       },
-      {
-        question:
-          "Does this free Shooting Experience offer apply to all cabins?",
-        answer:
-          "2 FREE shooting tickets for 1 Bedroom Cabins\n4 FREE shooting tickets on 2 Bedroom Cabins\n*OFFER Excludes RV Spots and Standard 1 Bedroom Cabins",
-      },
+      // {
+      //   question:
+      //     "Does this free Shooting Experience offer apply to all cabins?",
+      //   answer:
+      //     "2 FREE shooting tickets for 1 Bedroom Cabins\n4 FREE shooting tickets on 2 Bedroom Cabins\n*OFFER Excludes RV Spots and Standard 1 Bedroom Cabins",
+      // },
     ],
   },
   {
