@@ -11,7 +11,7 @@ export const shootingCardsData: ShootingAdventureCard[] = [
     icon: "/icons/planning-call.svg",
     heading: "The Planning Call",
     instruction:
-      "One of our pre-arrival reps will call you personally to confirm your group size, experience levels, and schedule the exact day and time for your 3-Gun Experience.",
+      "Your 3-Gun Experience will be scheduled during check-in at the resort, where our team will confirm your group size, experience levels, and preferred day and time for the experience.",
   },
   {
     step: 2,

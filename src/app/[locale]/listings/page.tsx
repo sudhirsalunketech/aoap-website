@@ -16,7 +16,9 @@ import { useMobile } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 
 import {
+  CatalogProductAttributes,
   fetchBulkProductPricing,
+  HandleShareCabinTypes,
   mapApiResponseToProductPricing,
   ProductPricing,
 } from "@/lib/api/catalogs";
@@ -37,9 +39,10 @@ import { format, parseISO } from "date-fns";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
 
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ShareCabinPopUp from "@/components/common/ShareCabinPopUp";
 import MobileSidebar from "@/components/MobileSidebar";
 import styles from "./page.module.scss";
 
@@ -66,28 +69,12 @@ function ListingsPageContent() {
   const [listings, setListings] = useState<ProductPricing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [shareModalOpen, setShareModalOpen] = useState<boolean>(false);
+  const [shareData, setShareData] = useState<HandleShareCabinTypes | null>(
+    null
+  );
+
   const listingsRefetchNonce = useAppSelector(selectListingsRefetchNonce);
-
-  // Hydrate cart from localStorage on mount
-  useEffect(() => {
-    if (cartId) {
-      dispatch(fetchCartItemsThunk(cartId));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Only run on mount
-
-  // Initialize date range from query params
-  useEffect(() => {
-    if (checkIn && checkOut) {
-      try {
-        const from = parseISO(checkIn);
-        const to = parseISO(checkOut);
-        setDateRange({ from, to });
-      } catch {
-        // Invalid dates, keep undefined
-      }
-    }
-  }, [checkIn, checkOut]);
 
   // Update URL params and call API when dates change
   const handleDateRangeChange = (newDateRange: DateRange | undefined) => {
@@ -175,83 +162,60 @@ function ListingsPageContent() {
     };
   };
 
-  // API call function to fetch listings
-  const fetchListings = async (params: {
-    checkIn?: string;
-    checkOut?: string;
-    adults: number;
-    children: number;
-    pets: number;
-  }) => {
-    if (!params.checkIn || !params.checkOut) {
-      setLoading(false);
-      return;
-    }
+  const fetchListings = useCallback(
+    async (params: {
+      checkIn?: string;
+      checkOut?: string;
+      adults: number;
+      children: number;
+      pets: number;
+    }) => {
+      if (!params.checkIn || !params.checkOut) {
+        setLoading(false);
+        return;
+      }
 
-    setLoading(true);
-    setError(null);
+      setLoading(true);
+      setError(null);
 
-    try {
-      const numberOfGuests = params.adults + params.children;
-      const response = await fetchBulkProductPricing({
-        startDate: params.checkIn,
-        endDate: params.checkOut,
-        numberOfGuests,
-        page: 1,
-        limit: 10,
-        ...getFilterParams(),
-      });
-      const mappedListings = (response.data || [])
-        .map(mapApiResponseToProductPricing)
-        .filter((listing): listing is ProductPricing => listing !== null);
-      setListings(mappedListings);
-      dispatch(listingsFetchSucceeded());
-    } catch (err) {
-      console.error("Error fetching listings:", err);
-      setError("Failed to load listings. Please try again.");
-      setListings([]);
-      dispatch(listingsFetchFailed());
-    } finally {
-      setLoading(false);
-    }
+      try {
+        const numberOfGuests = params.adults + params.children;
+
+        // Note: If getFilterParams is defined outside,
+        // make sure it's also stable or call its logic here.
+        const filters = getFilterParams();
+
+        const response = await fetchBulkProductPricing({
+          startDate: params.checkIn,
+          endDate: params.checkOut,
+          numberOfGuests,
+          page: 1,
+          limit: 10,
+          ...filters,
+        });
+
+        const mappedListings = (response.data || [])
+          .map(mapApiResponseToProductPricing)
+          .filter((listing): listing is ProductPricing => listing !== null);
+
+        setListings(mappedListings);
+        dispatch(listingsFetchSucceeded());
+      } catch (err) {
+        console.error("Error fetching listings:", err);
+        setError("Failed to load listings. Please try again.");
+        setListings([]);
+        dispatch(listingsFetchFailed());
+      } finally {
+        setLoading(false);
+      }
+      // Add dependencies that the function uses internally
+    },
+    [dispatch]
+  );
+  const handleShare = (data: HandleShareCabinTypes) => {
+    setShareData(data);
+    setShareModalOpen(true);
   };
-
-  useEffect(() => {
-    if (listingsRefetchNonce === 0) return;
-    if (!checkIn || !checkOut) return;
-    void fetchListings({
-      checkIn,
-      checkOut,
-      adults,
-      children,
-      pets,
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- refetch trigger + stable URL params only
-  }, [listingsRefetchNonce, checkIn, checkOut, adults, children, pets]);
-
-  // Fetch listings on mount and when params change
-  useEffect(() => {
-    const adultsParam = searchParams.get("adults");
-    const childrenParam = searchParams.get("children");
-    const petsParam = searchParams.get("pets");
-
-    if (adultsParam) setAdults(parseInt(adultsParam, 10));
-    if (childrenParam) setChildren(parseInt(childrenParam, 10));
-    if (petsParam) setPets(parseInt(petsParam, 10));
-
-    if (checkIn && checkOut) {
-      fetchListings({
-        checkIn,
-        checkOut,
-        adults: adultsParam ? parseInt(adultsParam, 10) : adults,
-        children: childrenParam ? parseInt(childrenParam, 10) : children,
-        pets: petsParam ? parseInt(petsParam, 10) : pets,
-      });
-    } else {
-      setLoading(false);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checkIn, checkOut, searchParams]);
 
   // Calculate nights
   let nights = 3; // Default
@@ -261,8 +225,8 @@ function ListingsPageContent() {
       const end = parseISO(checkOut);
       const diffTime = Math.abs(end.getTime() - start.getTime());
       nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    } catch {
-      // Keep default
+    } catch (error) {
+      console.error("Failed to calculate nights:", error);
     }
   }
 
@@ -288,62 +252,62 @@ function ListingsPageContent() {
     // Cart will automatically update via Redux
   };
 
-  const whatsIncluded = [
-    {
-      title: "Food and Beverage",
-      image: "/images/food-and-baverages.png",
-      details: {
-        title: "All-You-Can-Eat Dining",
-        description:
-          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-      },
-    },
-    {
-      title: "Accommodation",
-      image: "/images/accomodation.png",
-      details: {
-        title: "All-You-Can-Eat Dining",
-        description:
-          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-      },
-    },
-    {
-      title: "Transportation",
-      image: "/images/transportation.png",
-      details: {
-        title: "All-You-Can-Eat Dining",
-        description:
-          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-      },
-    },
-    {
-      title: "Adventure Planner",
-      image: "/images/adventure-planner.png",
-      details: {
-        title: "All-You-Can-Eat Dining",
-        description:
-          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-      },
-    },
-    {
-      title: "All Activities",
-      image: "/images/all-activities.png",
-      details: {
-        title: "All-You-Can-Eat Dining",
-        description:
-          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-      },
-    },
-    {
-      title: "24 hours Support",
-      image: "/images/24-hrs-support.webp",
-      details: {
-        title: "All-You-Can-Eat Dining",
-        description:
-          "Savor unlimited breakfast, lunch, and dinner crafted for every craving.",
-      },
-    },
-  ];
+  useEffect(() => {
+    const adultsParam = searchParams.get("adults");
+    const childrenParam = searchParams.get("children");
+    const petsParam = searchParams.get("pets");
+
+    // Sync URL params to state
+    if (adultsParam) setAdults(parseInt(adultsParam, 10));
+    if (childrenParam) setChildren(parseInt(childrenParam, 10));
+    if (petsParam) setPets(parseInt(petsParam, 10));
+
+    // Determine actual values to use (prioritize URL, then current state)
+    const currentAdults = adultsParam ? parseInt(adultsParam, 10) : adults;
+    const currentChildren = childrenParam
+      ? parseInt(childrenParam, 10)
+      : children;
+    const currentPets = petsParam ? parseInt(petsParam, 10) : pets;
+
+    if (checkIn && checkOut) {
+      void fetchListings({
+        checkIn,
+        checkOut,
+        adults: currentAdults,
+        children: currentChildren,
+        pets: currentPets,
+      });
+    } else {
+      setLoading(false);
+    }
+  }, [
+    checkIn,
+    checkOut,
+    searchParams,
+    fetchListings,
+    adults,
+    children,
+    pets,
+    listingsRefetchNonce,
+  ]);
+  useEffect(() => {
+    if (cartId) {
+      dispatch(fetchCartItemsThunk(cartId));
+    }
+  }, [dispatch, fetchCartItemsThunk, cartId]);
+
+  // Initialize date range from query params
+  useEffect(() => {
+    if (checkIn && checkOut) {
+      try {
+        const from = parseISO(checkIn);
+        const to = parseISO(checkOut);
+        setDateRange({ from, to });
+      } catch {
+        // Invalid dates, keep undefined
+      }
+    }
+  }, [checkIn, checkOut]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -536,6 +500,7 @@ function ListingsPageContent() {
                       policy={listing.policy}
                       nights={nights}
                       onBookNow={handleBookNow}
+                      onShare={handleShare}
                       isMobile={isMobile}
                     />
                   ))}
@@ -613,6 +578,16 @@ function ListingsPageContent() {
           <WhatsIncludedSection items={whatsIncludedData} isMobile />
         )
       )}
+      <div>
+        <ShareCabinPopUp
+          open={shareModalOpen}
+          onClose={() => setShareModalOpen(false)}
+          title={shareData?.title ?? ""}
+          imageUrl={shareData?.imageUrl ?? ""}
+          shareUrl={shareData?.shareUrl ?? ""}
+          attributes={shareData?.attributes}
+        />
+      </div>
     </div>
   );
 }
@@ -621,7 +596,7 @@ export default function ListingsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white font-syne">
+        <div className="h-screen bg-white font-syne">
           {" "}
           <LoadingSpinner message="Loading listings..." />
         </div>

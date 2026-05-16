@@ -45,12 +45,12 @@ export default function AnnouncementBarV2({
         <span className={styles.announcementText}>All Trails Open</span>
 
         {/* Right arrow icon */}
-        <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
+        {/* <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" /> */}
 
         {/* Lazy River Open */}
-        <span className={styles.announcementText}>
+        {/* <span className={styles.announcementText}>
           Lazy River Opening May 1st.
-        </span>
+        </span> */}
 
         {/* Right arrow icon */}
         <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />

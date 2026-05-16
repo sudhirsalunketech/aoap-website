@@ -58,17 +58,17 @@ export const getGuestProfile = async (): Promise<GetGuestProfileResponse> => {
 };
 
 export type UpdateGuestProfileResponse = {
-  success?: boolean;
+  status?: string;
   message?: string;
 };
 
 export type ChangeGuestPasswordResponse = {
-  success?: boolean;
+  status?: string;
   message?: string;
 };
 
 export type DeleteGuestAccountResponse = {
-  success?: boolean;
+  status?: string;
   message?: string;
 };
 

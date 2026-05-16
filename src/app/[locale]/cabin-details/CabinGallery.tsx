@@ -1,6 +1,8 @@
 "use client";
 import CabinImageGallery from "@/components/common/cabinDetails/CabinImageGallery";
 import MediaCarousel, { Media } from "@/components/common/MediaCarousel";
+import ShareCabinPopUp from "@/components/common/ShareCabinPopUp";
+import { CatalogProductAttributes } from "@/lib/api/catalogs";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import { X } from "lucide-react";
 import Image from "next/image";
@@ -15,6 +17,7 @@ type CabinGalleryProps = {
   mobileGuestFavSlot?: React.ReactNode;
   title?: string;
   imageUrls?: string[];
+  attributes?: CatalogProductAttributes;
 };
 
 const CabinGallery = ({
@@ -22,9 +25,11 @@ const CabinGallery = ({
   mobileGuestFavSlot,
   title,
   imageUrls,
+  attributes,
 }: CabinGalleryProps) => {
-  const [openModal, setOpenModal] = useState(false);
+  const [openModal, setOpenModal] = useState<boolean>(false);
   const [initialIndex, setInitialIndex] = useState<number>(0);
+  const [shareOpen, setShareOpen] = useState<boolean>(false);
   const router = useRouter();
 
   if (!title && (!imageUrls || imageUrls.length === 0)) return null;
@@ -36,22 +41,7 @@ const CabinGallery = ({
 
   const handleShare = (e?: React.MouseEvent) => {
     e?.stopPropagation();
-    const shareUrl = window.location.href;
-    const shareData = {
-      title: title ?? "",
-      text: title
-        ? `Check out ${title} at AOAP!`
-        : "Check out this cabin at AOAP!",
-      url: shareUrl,
-    };
-
-    if (navigator.share) {
-      navigator.share(shareData).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(shareUrl).then(() => {
-        alert("Link copied to clipboard!");
-      });
-    }
+    setShareOpen(true);
   };
 
   const allImages = (imageUrls?.length ? imageUrls : []) as Array<string>;
@@ -126,8 +116,9 @@ const CabinGallery = ({
                   />
                 </button> */}
                 <button
-                  onClick={(e) => e.stopPropagation()}
+                  onClick={handleShare}
                   className={styles.mobileOverlayIconButton}
+                  aria-label="Share this stay"
                 >
                   <Image
                     src={shareIcon}
@@ -179,6 +170,16 @@ const CabinGallery = ({
               {image}
             </div>
           )}
+        />
+
+        {/* Share modal */}
+        <ShareCabinPopUp
+          open={shareOpen}
+          onClose={() => setShareOpen(false)}
+          title={title ?? ""}
+          imageUrl={imageUrls?.[0] ?? ""}
+          shareUrl={typeof window !== "undefined" ? window.location.href : ""}
+          attributes={attributes}
         />
 
         {/* OVERLAY MODAL (LIKE MAP) */}

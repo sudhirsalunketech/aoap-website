@@ -3,7 +3,13 @@
 import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useRouter } from "@/i18n/navigation";
-import { Policy, ProductPricing, Unit } from "@/lib/api/catalogs";
+import {
+  CatalogProductAttributes,
+  HandleShareCabinTypes,
+  Policy,
+  ProductPricing,
+  Unit,
+} from "@/lib/api/catalogs";
 import { cn } from "@/lib/utils";
 import {
   Accessibility,
@@ -33,10 +39,12 @@ type ListingCardProps = {
   nights: number;
   availability: number;
   amenityCount?: number;
+  attributes?: CatalogProductAttributes;
   tags?: string[]; // e.g., ["POPULAR", "GUEST'S FAVOURITE"]
   allInclusive?: boolean;
   units?: Unit[];
   isMobile?: boolean;
+  onShare?: (shareData: HandleShareCabinTypes) => void;
   onBookNow?: (data: {
     listing: ProductPricing;
     bookingData: BookingData;
@@ -59,9 +67,11 @@ export default function ListingCard({
   nights,
   availability,
   amenityCount,
+  attributes,
   tags = [],
   allInclusive = false,
   units = [],
+  onShare,
   isMobile = false,
   onBookNow,
 }: ListingCardProps) {
@@ -306,6 +316,7 @@ export default function ListingCard({
       discount,
       availability,
       amenityCount,
+      attributes,
       tags,
       allInclusive: allInclusive || false,
       units,
@@ -444,18 +455,28 @@ export default function ListingCard({
             aria-label="Share"
             onClick={(e) => {
               e.stopPropagation();
-              const shareUrl = `${window.location.origin}/cabin-details/${id}`;
-              const shareData = {
-                title,
-                text: `Check out ${title} at AOAP!`,
-                url: shareUrl,
-              };
-              if (navigator.share) {
-                navigator.share(shareData).catch(() => {});
-              } else {
-                navigator.clipboard.writeText(shareUrl).then(() => {
-                  alert("Link copied to clipboard!");
+              if (onShare) {
+                onShare({
+                  id,
+                  title,
+                  imageUrl: images[0],
+                  attributes: attributes ?? {},
+                  shareUrl: `${window.location.origin}/cabin-details/${id}`,
                 });
+              } else {
+                const shareUrl = `${window.location.origin}/cabin-details/${id}`;
+                const shareData = {
+                  title,
+                  text: `Check out ${title} at AOAP!`,
+                  url: shareUrl,
+                };
+                if (navigator.share) {
+                  navigator.share(shareData).catch(() => {});
+                } else {
+                  navigator.clipboard.writeText(shareUrl).then(() => {
+                    alert("Link copied to clipboard!");
+                  });
+                }
               }
             }}
           >

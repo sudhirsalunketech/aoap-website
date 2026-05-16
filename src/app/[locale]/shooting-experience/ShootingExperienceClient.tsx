@@ -38,7 +38,7 @@ const BENEFITS = [
 ];
 
 const HERO_DESCRIPTION =
-  "Book 4 nights and your 3-Gun Shooting Experience is on us — a $1,000 value, free. Use code BANG at checkout. Pistol, shotgun, and rifle — all gear, ammo, and a certified instructor included. No experience required, just bring the drive to shoot. Tickets included per cabin type: 1-Bedroom Cabins receive 2 free shooting tickets; 2-Bedroom Cabins receive 4 free shooting tickets. *Offer excludes RV spots and Standard 1-Bedroom Cabins.";
+  "Add a premium 3-gun shooting experience to your stay for just $250 per person, featuring pistol, shotgun, and rifle platforms. All firearms, ammo, safety gear, targets, and a certified instructor are included — just show up and shoot. Perfect for beginners and experienced shooters looking for an unforgettable outdoor adrenaline experience.";
 
 function BenefitsList({ variant }: { variant: "desktop" | "mobile" }) {
   const isDesktop = variant === "desktop";
@@ -189,7 +189,7 @@ export default function ShootingExperienceClient() {
                 isMobile ? "text-base" : "text-lg"
               }`}
             >
-              You&apos;ve Never Had a Range Day Like This Before
+              Experience AOAP’s Elite 3-Gun Adventure{" "}
             </p>
 
             <h1
@@ -226,7 +226,7 @@ export default function ShootingExperienceClient() {
             </p>
 
             <CTAButtonV2
-              text="Claim My $1,000 Free Range Experience"
+              text="Book My Experience"
               variant="white"
               className={
                 isMobile
@@ -236,7 +236,7 @@ export default function ShootingExperienceClient() {
               showAnimation
               onClick={handleBookClick}
             />
-            <p className="mt-2 text-base md:text-lg font-semibold text-white">
+            {/* <p className="mt-2 text-base md:text-lg font-semibold text-white">
               <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
                 <Image
                   src="/icons/home-heading-bg.svg"
@@ -249,7 +249,7 @@ export default function ShootingExperienceClient() {
                   Just use code &apos;BANG &apos; at checkout
                 </span>
               </span>
-            </p>
+            </p> */}
           </div>
 
           {!isMobile && (
@@ -266,7 +266,7 @@ export default function ShootingExperienceClient() {
               /> */}
               <div className="flex flex-col">
                 <span className="text-xl 2xl:text-2xl text-center font-bold text-white">
-                  Why This Offer Is Special
+                  Why This Add-On Is Special{" "}
                 </span>
                 <div className="flex items-center gap-2 mt-2">
                   <div className={`${styles.dividerLine} flex-1`} />
@@ -294,7 +294,7 @@ export default function ShootingExperienceClient() {
           >
             <div className="flex flex-col">
               <span className="text-lg text-center font-bold text-white relative inline-block">
-                Why This Offer Is Special
+                Why This Add-On Is Special{" "}
                 <Image
                   src="/images/marker-lines-2.gif"
                   alt="Marker"
@@ -315,8 +315,8 @@ export default function ShootingExperienceClient() {
         </section>
       )}
 
-      <ShootingfferHighlights />
-      <div className="mb-8" />
+      {/* <ShootingfferHighlights /> */}
+      {/* <div className="mb-8" /> */}
       <ShootingExperienceTestimonialSection />
 
       <ShootingAudienceSection />
@@ -324,7 +324,7 @@ export default function ShootingExperienceClient() {
       <ShootingHandleAdventure />
       <ShootingHighlights />
       <ShootingFaq />
-      <ShootingStepCard />
+      {/* <ShootingStepCard /> */}
       <ShootingClockTiking />
       <ScenicFooterBlock />
     </div>
