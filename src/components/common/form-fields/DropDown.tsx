@@ -13,7 +13,7 @@ import { createPortal } from "react-dom";
 import styles from "./DropDown.module.scss";
 
 export type DropDownOption = {
-  id: string | number;
+  id?: string | number;
   label: string;
   value: string;
   icon?: React.ReactNode;
