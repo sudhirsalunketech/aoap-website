@@ -9,11 +9,26 @@ export type ContactUsPayload = {
   message: string;
   smsConsent: boolean;
   privacyConsent: boolean;
+  referralSource: string;
+  visitReason: string;
 };
 
 /*** API Call – Contact Us ***/
-export const submitContactForm = async (payload: ContactUsPayload) => {
-  const response = await axiosAPI.post("/website/contact-us", payload);
+type ContactUsResponse = {
+  success: boolean;
+  message: string;
+  submittedAt: string;
+};
 
-  return response.data;
+export const submitContactForm = async (
+  payload: ContactUsPayload
+): Promise<ContactUsResponse> => {
+  // Axios automatically typings response.data as ContactUsResponse when provided as a generic
+  const response = await axiosAPI.post<ContactUsResponse>(
+    "/website/contact-us",
+    payload
+  );
+  const data = response.data || response;
+
+  return data || { success: false, message: "", submittedAt: "" };
 };

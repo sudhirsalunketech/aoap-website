@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import styles from "./DropDown.module.scss";
 import React, {
   forwardRef,
   useCallback,
@@ -11,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import styles from "./DropDown.module.scss";
 
 export type DropDownOption = {
   id: string | number;
@@ -272,9 +272,13 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
 
     return (
       <div className={formGroupClassName} ref={dropdownRef}>
-        <label className={labelClassName} htmlFor={id}>
+        <label className={cn(labelClassName, "whitespace-nowrap")} htmlFor={id}>
           {label} {""}
-          {required && <span className={styles.labelRequired}>*</span>}
+          {required ? (
+            <span className={styles.labelRequired}>*</span>
+          ) : (
+            <span className="text-gray-400 font-normal "> (optional)</span>
+          )}
         </label>
         <div
           className={cn(
