@@ -9,6 +9,8 @@ import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { REQUEST_TAGS_CONFIG } from "@/constants/booking";
 import { Link, useRouter } from "@/i18n/navigation";
+import { pluralize } from "@/lib/utils";
+
 import {
   downloadInvoice,
   getBookingConfirmationDetails,
@@ -822,11 +824,18 @@ const BookingConfirmationContent = () => {
                               calendar_month
                             </span>
                             <span className={styles.durationText}>
-                              {item.stayNights || 0}{" "}
-                              {(item.stayNights || 0) === 1
-                                ? "Night"
-                                : "Nights"}{" "}
-                              {(item.stayNights || 0) + 1} Days
+                              {pluralize({
+                                length: item.stayNights || 0,
+                                singular: "Night",
+                                plural: "Nights",
+                                showCount: false,
+                              })}
+                              {pluralize({
+                                length: item.stayNights + 1 || 0,
+                                singular: "Day",
+                                plural: "Days",
+                                showCount: false,
+                              })}
                             </span>
                           </div>
 
@@ -856,8 +865,22 @@ const BookingConfirmationContent = () => {
                               <span
                                 className={`${styles.checkInAppliedText} ${styles.greyText} `}
                               >
-                                {item.adultsCount || 0} Adult(s) |{" "}
-                                {item.childrenCount || 0} Child
+                                <>
+                                  {item.adultsCount}{" "}
+                                  {pluralize({
+                                    length: item.adultsCount || 0,
+                                    singular: "Adult",
+                                    plural: "Adults",
+                                    showCount: false,
+                                  })}{" "}
+                                  |{item.childrenCount}{" "}
+                                  {pluralize({
+                                    length: item.childrenCount || 0,
+                                    singular: "Child",
+                                    plural: "children",
+                                    showCount: false,
+                                  })}
+                                </>
                               </span>
                             </div>
                           </div>
@@ -1093,7 +1116,7 @@ export default function BookingConfirmation() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white defaultFontWrapper">
+        <div className="min-h-screen bg-white h-screen defaultFontWrapper">
           <div className="flex items-center justify-center h-screen">
             <LoadingSpinner message="Loading...." />
           </div>

@@ -1,3 +1,4 @@
+import { ResendOtpChannel } from "@/types/auth";
 import axiosAPI from "./axios";
 
 // API Response Types
@@ -5,8 +6,7 @@ export type GuestProfile = {
   profileId: string;
   firstName: string;
   lastName: string;
-  gender: "MALE" | "FEMALE" | "OTHER";
-  dob: string; // ISO date
+  dob: string;
   profilePicUrl: string;
   addressLine1: string;
   addressLine2: string;
@@ -16,11 +16,11 @@ export type GuestProfile = {
   postalCode: string;
   preferences: Record<string, unknown>; // arbitrary JSON
   isActive: boolean;
-  createdAt: string; // ISO date
-  updatedAt: string; // ISO date
+  createdAt?: string; // ISO date
+  updatedAt?: string; // ISO date
 };
 
-export type GuestData = {
+export type GuestContact = {
   guestId: string;
   email: string;
   mobile: string;
@@ -30,37 +30,14 @@ export type GuestData = {
   isActive: boolean;
   isPromotionsOptIn: boolean;
   isWhatsappOptIn: boolean;
-  createdAt: string; // ISO date
-  updatedAt: string; // ISO date
-  profile: GuestProfile | null; // nullable if no profile
 };
 
-export type GetGuestByIdResponse = {
-  success: boolean;
-  message: string;
-  data: GuestData;
+export type GuestProfileData = GuestProfile & {
+  guest: GuestContact;
 };
 
-export type UpdateGuestProfilePayload = {
-  firstName: string;
-  lastName: string;
-  gender: "MALE" | "FEMALE" | "OTHER";
-  dob: string; // ISO date format YYYY-MM-DD
-  // mobile: string;
-  profilePic: string;
-  addressLine1: string;
-  addressLine2: string;
-  city: string;
-  state: string;
-  country: string;
-  postalCode: string;
-  preferences?: Record<string, unknown>;
-};
-
-export type UpdateGuestProfileResponse = {
-  success: boolean;
-  message: string;
-  data?: GuestData;
+export type GetGuestProfileResponse = {
+  data: GuestProfileData;
 };
 
 export type ChangeGuestPasswordPayload = {
@@ -68,61 +45,45 @@ export type ChangeGuestPasswordPayload = {
   newPassword: string;
 };
 
-export type ChangeGuestPasswordResponse = {
-  success?: boolean;
-  message?: string;
-  statusCode?: number;
-};
-
-export type DeleteGuestAccountResponse = {
-  success?: boolean;
-  message?: string;
-  statusCode?: number;
-};
-
-/**
- * Fetch guest by ID from the API
- * @param id - The guest ID
- * @returns Promise resolving to the guest data
- * @throws Error with 404 status if guest not found
- */
-export const getGuestById = async (
-  id: string
-): Promise<GetGuestByIdResponse> => {
-  const response = await axiosAPI.get<GetGuestByIdResponse>(
-    `/master/guests/${id}`
-  );
-
-  // Axios interceptor unwraps response.data, so response is already GetGuestByIdResponse
-  return response as unknown as GetGuestByIdResponse;
-};
-
 /**
  * Fetch authenticated guest profile data.
  * Uses JWT token from localStorage (handled by axios interceptor).
  */
-export const getGuestProfile = async (): Promise<GetGuestByIdResponse> => {
-  const response = await axiosAPI.get<GetGuestByIdResponse>("/guest/profile");
+export const getGuestProfile = async (): Promise<GetGuestProfileResponse> => {
+  const response =
+    await axiosAPI.get<GetGuestProfileResponse>("/guest/profile");
 
-  // Axios interceptor unwraps response.data, so response is already GetGuestByIdResponse
-  return response as unknown as GetGuestByIdResponse;
+  // Axios interceptor unwraps response.data, so response is already GetGuestProfileResponse
+  return response as unknown as GetGuestProfileResponse;
+};
+
+export type UpdateGuestProfileResponse = {
+  status?: string;
+  message?: string;
+};
+
+export type ChangeGuestPasswordResponse = {
+  status?: string;
+  message?: string;
+};
+
+export type DeleteGuestAccountResponse = {
+  status?: string;
+  message?: string;
 };
 
 /**
  * Update guest profile (authenticated user's profile)
  * Uses JWT token from localStorage (handled by axios interceptor)
  * @param payload - The profile data to update
- * @returns Promise resolving to the updated guest data
  */
 export const updateGuestProfile = async (
-  payload: UpdateGuestProfilePayload
+  payload: FormData
 ): Promise<UpdateGuestProfileResponse> => {
   const response = await axiosAPI.put<UpdateGuestProfileResponse>(
     `/guest/profile`,
     payload
   );
-
-  // Axios interceptor unwraps response.data, so response is already UpdateGuestProfileResponse
   return response as unknown as UpdateGuestProfileResponse;
 };
 
@@ -130,8 +91,8 @@ export const updateGuestProfile = async (
  * Change authenticated guest password
  * Uses JWT token from localStorage (handled by axios interceptor)
  * @param payload - The current and new password values
- * @returns Promise resolving to the change password response
  */
+
 export const changeGuestPassword = async (
   payload: ChangeGuestPasswordPayload
 ): Promise<ChangeGuestPasswordResponse> => {
@@ -145,8 +106,6 @@ export const changeGuestPassword = async (
     "/guest/change-password",
     requestPayload
   );
-
-  // Axios interceptor unwraps response.data, so response is already ChangeGuestPasswordResponse
   return response as unknown as ChangeGuestPasswordResponse;
 };
 
@@ -158,8 +117,6 @@ export const deleteGuestAccount =
   async (): Promise<DeleteGuestAccountResponse> => {
     const response =
       await axiosAPI.delete<DeleteGuestAccountResponse>("/guest/account");
-
-    // Axios interceptor unwraps response.data, so response is already DeleteGuestAccountResponse
     return response as unknown as DeleteGuestAccountResponse;
   };
 
@@ -301,7 +258,7 @@ export type VerifyOtpPayload = {
 };
 
 export type ResendOtpPayload = {
-  type?: "EMAIL" | "MOBILE" | "PHONE";
+  type?: ResendOtpChannel;
   email?: string;
   mobile?: string;
 };
@@ -478,9 +435,9 @@ export type changePasswordPayload = {
   newPassword: string;
   confirmPassword: string;
 };
+
 export type ChangePasswordResponse = {
   statusCode: number;
-  message: string;
 };
 /**
  * Set new password.

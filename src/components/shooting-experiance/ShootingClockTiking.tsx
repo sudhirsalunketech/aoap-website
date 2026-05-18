@@ -51,12 +51,12 @@ const ShootingClockTiking: React.FC = () => {
 
           <div className="relative z-10">
             <CTAButtonV2
-              text="Claim My $1,000 Free Range Experience"
+              text="Book My Experience"
               variant="orange"
               onClick={handleBookNow}
             />
           </div>
-          <p className="mt-2 text-base md:text-lg font-semibold text-white">
+          {/* <p className="mt-2 text-base md:text-lg font-semibold text-white">
             <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
               <Image
                 src="/icons/home-heading-bg.svg"
@@ -69,7 +69,7 @@ const ShootingClockTiking: React.FC = () => {
                 Just use code &apos;BANG &apos; at checkout
               </span>
             </span>
-          </p>
+          </p> */}
         </div>
       </div>
     </section>

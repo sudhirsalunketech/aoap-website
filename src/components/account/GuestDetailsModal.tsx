@@ -14,6 +14,7 @@ import {
   getGuestContacts,
   type GuestContact,
 } from "@/lib/api/guestsContactManagement";
+import { getAllDialCodesLongestFirst } from "@/lib/phone/phoneDialCountryOptions";
 import { showToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import {
@@ -121,11 +122,16 @@ function splitE164ForForm(full?: string | null): {
   if (!t.startsWith("+")) {
     return { phoneCode: "+1", phone: t.replace(/\D/g, "") };
   }
-  const m = t.match(/^\+(\d{1,3})([\d\s\-().]+)$/);
-  if (m) {
-    return { phoneCode: `+${m[1]}`, phone: m[2].replace(/\D/g, "") };
+  const normalized = t.replace(/\s+/g, "");
+  for (const code of getAllDialCodesLongestFirst()) {
+    if (normalized.startsWith(code)) {
+      return {
+        phoneCode: code,
+        phone: normalized.slice(code.length).replace(/\D/g, ""),
+      };
+    }
   }
-  return { phoneCode: "+1", phone: t.replace(/\D/g, "") };
+  return { phoneCode: "+1", phone: normalized.slice(1).replace(/\D/g, "") };
 }
 
 function recordToForm(r: BookingUnitGuestRecord): GuestFormData {
@@ -849,7 +855,7 @@ export default function GuestDetailsModal({
                                       {isLoadingSavedGuests
                                         ? "Loading saved guests..."
                                         : selectedSavedGuestName ||
-                                          "Select from Saved guests"}
+                                          "Select from saved guests"}
                                     </span>
                                     <span
                                       className="pointer-events-none absolute right-[10px] top-1/2 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-black transition-transform duration-200"
@@ -1019,7 +1025,9 @@ export default function GuestDetailsModal({
                             aria-hidden
                           />
 
-                          <div className={styles["guest-editor-field"]}>
+                          <div
+                            className={`${styles["guest-editor-field"]} ${styles["guest-editor-field-first-name"]}`}
+                          >
                             <label className={styles["guest-editor-label"]}>
                               First Name <span>*</span>
                             </label>
@@ -1292,9 +1300,6 @@ export default function GuestDetailsModal({
                               )}
                               countrySelectClassName={
                                 styles["guest-editor-phone-select"]
-                              }
-                              dividerClassName={
-                                styles["guest-editor-phone-divider"]
                               }
                               inputClassName={
                                 styles["guest-editor-phone-input"]

@@ -2,14 +2,15 @@
 
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import homepageStyles from "@/components/ui/styles/AoapHomepage.module.scss";
 import { useMobileLayoutState } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
+import { CAMPSPOT_URL } from "@/lib/constants/common";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
-import CTAButtonV2 from "../common/CTAButtonV2";
-import homepageStyles from "./styles/AoapHomepage.module.scss";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
 // Each gets a lightweight skeleton placeholder while the JS chunk loads.
@@ -108,25 +109,12 @@ function MountWhenInView({
  */
 export default function AoapHomepageV2() {
   const { isMobile } = useMobileLayoutState();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
-  const router = useRouter();
-
-  // Prevent body scroll when sidebar is open
-  React.useEffect(() => {
-    if (typeof document === "undefined") return;
-
-    if (isMobileMenuOpen && isMobile) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      if (typeof document !== "undefined") {
-        document.body.style.overflow = "unset";
-      }
-    };
-  }, [isMobileMenuOpen, isMobile]);
+  const handleBookClick = () => {
+    window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <div className="min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
@@ -209,7 +197,7 @@ export default function AoapHomepageV2() {
             <h1 className="m-0 px-2 text-2xl font-bold leading-snug md:px-0 md:text-5xl md:leading-tight 2xl:text-6xl">
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
-                <span className="block">Book 4 Nights, Get A $1,000</span>
+                <span className="block">Book Your Expedition.</span>
                 <span className="relative inline-flex items-center justify-center px-3 min-h-[3rem] w-full max-w-[340px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -219,14 +207,14 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 px-4 text-center whitespace-nowrap">
-                    3-Gun Shooting Experience
+                    All-Inclusive Adventure.{" "}
                   </span>
                 </span>
-                <span className="block">For Free</span>
+                <span className="block">Dates Filling Fast.</span>
               </span>
               {/* Desktop Version */}
               <span className="hidden md:block">
-                <span className="block">Book 4 Nights, Get A $1,000</span>
+                <span className="block">Book Your Expedition.</span>
                 <span className="relative inline-block py-3 min-h-[3.5rem] min-w-[280px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -236,10 +224,10 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
-                    3-Gun Shooting Experience
+                    All-Inclusive Adventure.{" "}
                   </span>
                 </span>
-                <span className="block mt-0.5">For Free</span>
+                <span className="block mt-0.5">Dates Filling Fast.</span>
               </span>
             </h1>
 
@@ -257,12 +245,10 @@ export default function AoapHomepageV2() {
             </p> */}
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="Learn more"
+              text="SECURE MY DATES"
               variant="white"
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
-              onClick={() => {
-                router.push("/shooting-experience");
-              }}
+              onClick={handleBookClick}
             />
 
             <div className="max-md:flex max-md:flex-col max-md:items-center">
@@ -277,7 +263,7 @@ export default function AoapHomepageV2() {
               <p className="mt-2 text-sm font-syne leading-relaxed opacity-90 md:text-base 2xl:text-lg">
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "Just use code 'BANG' at checkout"
+                  "Everything included - meals, activities & lodging awaiting"
                 }
               </p>
             </div>

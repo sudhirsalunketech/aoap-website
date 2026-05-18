@@ -12,7 +12,7 @@ import glowStyles from "@/styles/scss/cardGlow.module.scss";
 import Image from "next/image";
 import React, { useState } from "react";
 import ReviewBadge from "./RatingBage";
-import ReviewCard from "./ratingCard";
+import ReviewCard from "@/components/offers/Testimonials/ratingCard";
 import styles from "./ShootingTestimonial.module.scss";
 
 const ShootingExperienceTestimonialSection = () => {
@@ -81,7 +81,7 @@ const ShootingExperienceTestimonialSection = () => {
 
           <div className="mt-12 lg:mt-20 flex flex-col items-center">
             <CTAButtonV2
-              text="Claim My $1,000 Free Range Experience"
+              text="Book My Experience"
               variant="orange"
               className="!text-base"
               onClick={() =>
@@ -90,7 +90,7 @@ const ShootingExperienceTestimonialSection = () => {
             />
             {/* Optional promo badge – uncomment if needed */}
 
-            <p className="mt-2 text-base md:text-lg font-semibold text-white">
+            {/* <p className="mt-2 text-base md:text-lg font-semibold text-white">
               <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
                 <Image
                   src="/icons/home-heading-bg.svg"
@@ -103,7 +103,7 @@ const ShootingExperienceTestimonialSection = () => {
                   Just use code &apos;BANG &apos; at checkout
                 </span>
               </span>
-            </p>
+            </p> */}
           </div>
         </div>
       </section>

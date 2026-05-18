@@ -1,13 +1,17 @@
 "use client";
 
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import Select from "@/components/common/form-fields/Select";
+import { COUNTRIES } from "@/lib/constants/countryCode";
+import {
+  GUEST_PHONE_DIGITS_MIN,
+  GUEST_PHONE_NATIONAL_MAX,
+} from "@/schemas/guestDetailsForm";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { GuestRow } from "./SavedGuestsView";
-import CTAButtonV2 from "../common/CTAButtonV2";
-import { COUNTRIES } from "@/lib/constants/countryCode";
-import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import { z } from "zod";
-import Select from "@/components/common/form-fields/Select";
+import CTAButtonV2 from "../common/CTAButtonV2";
+import type { GuestRow } from "./SavedGuestsView";
 
 const NAME_ALLOWED_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
 const NAME_CLEAN_REGEX = /[^A-Za-z\s]/g;
@@ -15,8 +19,6 @@ const NAME_MAX_LENGTH = 50;
 
 const PHONE_DIGITS_REGEX = /^\d+$/;
 const PHONE_CLEAN_REGEX = /\D/g;
-const PHONE_MIN_LENGTH = 10;
-const PHONE_MAX_LENGTH = 10;
 
 const EMAIL_ALLOWED_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMAIL_MAX_LENGTH = 254;
@@ -70,12 +72,12 @@ export default function SavedGuestFormModal({
       .min(1, "Phone number is required.")
       .regex(PHONE_DIGITS_REGEX, "Phone number must contain only digits.")
       .min(
-        PHONE_MIN_LENGTH,
-        `Phone number must be at least ${PHONE_MIN_LENGTH} digits.`
+        GUEST_PHONE_DIGITS_MIN,
+        `Phone number must be at least ${GUEST_PHONE_DIGITS_MIN} digits.`
       )
       .max(
-        PHONE_MAX_LENGTH,
-        `Phone number cannot exceed ${PHONE_MAX_LENGTH} digits.`
+        GUEST_PHONE_NATIONAL_MAX,
+        `Phone number cannot exceed ${GUEST_PHONE_NATIONAL_MAX} digits.`
       ),
     email: z
       .string()
@@ -123,7 +125,7 @@ export default function SavedGuestFormModal({
       const cleanedDigits = rest
         .join(" ")
         .replace(PHONE_CLEAN_REGEX, "")
-        .slice(0, PHONE_MAX_LENGTH);
+        .slice(0, GUEST_PHONE_NATIONAL_MAX);
       setPhoneNumber(cleanedDigits);
     } else {
       setPhoneCode("+1");
@@ -314,7 +316,7 @@ export default function SavedGuestFormModal({
                 onChange={(e) => {
                   const rawValue = e.target.value;
                   const rawDigits = rawValue.replace(PHONE_CLEAN_REGEX, "");
-                  const cleaned = rawDigits.slice(0, PHONE_MAX_LENGTH);
+                  const cleaned = rawDigits.slice(0, GUEST_PHONE_NATIONAL_MAX);
 
                   setPhoneNumber(cleaned);
 
@@ -327,7 +329,6 @@ export default function SavedGuestFormModal({
                 }}
                 placeholder="512-670-3352"
                 error={phoneNumberError || undefined}
-                errorClassName="mt-[1px] ml-[10px] text-xs text-red-600 block"
                 labelClassName="text-sm font-medium text-gray-800"
                 formGroupClassName="flex flex-col gap-2"
                 inputWrapperClassName="flex items-center !h-11 rounded-xl border border-gray-300 px-3 text-sm text-gray-900 outline-none transition focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-200"

@@ -65,6 +65,7 @@
     "delete": "Delete",
     "additionalAccommodationRequired": "Additional Accommodation Required For {count} Remaining {count, plural, =1 {Guest} other {Guests}}.",
     "skipRemainingGuests": "I don't want to book for remaining ({count}) guests",
+    "remainingGuestsCheckboxError": "Check this box to confirm you are not booking for the {count, plural, =1 {remaining guest} other {remaining guests}}.",
     "subtotal": "Subtotal",
     "totalAmount": "Total Amount",
     "proceedToPayment": "Proceed to Payment",

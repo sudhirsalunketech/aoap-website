@@ -29,7 +29,7 @@ export function validateSignUpPopupEmail(value: string): true | string {
     return `Email must be ${SIGNUP_POPUP_EMAIL_MAX_LENGTH} characters or less`;
   }
   if (!SIGNUP_POPUP_EMAIL_REGEX.test(value)) {
-    return "Please enter a valid email address";
+    return "Enter valid email address";
   }
   return true;
 }

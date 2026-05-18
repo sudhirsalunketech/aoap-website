@@ -41,7 +41,7 @@ export const thingsToKnowData: ThingsToKnowData = {
     },
     { text: "RC Rental", iconKey: "RCRental" },
     {
-      text: "Cigar Lounge Access (first cigar & drink on us, opening 2026)",
+      text: "Enjoy your first cigar & drink on us. Opening in 2026 (21+ only).",
       iconKey: "CigarLounge",
     },
     { text: "Limited edition merch package", iconKey: "MerchPackage" },

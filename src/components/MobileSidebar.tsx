@@ -1,18 +1,18 @@
 "use client";
 
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import { CAMPSPOT_URL } from "@/constants/common";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
-import { CAMPSPOT_URL } from "@/constants/common";
-import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import ArrowDropDown from "./icons/ArrowDropDown";
 import CalendarIcon from "./icons/CalendarIcon";
 import MapsIcon from "./icons/MapsIcon";
-import WaiverIcon from "./icons/WaiverIcon";
 import UserAvatarSmallIcon from "./icons/UserAvatarSmallIcon";
+import WaiverIcon from "./icons/WaiverIcon";
+import styles from "./MobileSidebar.module.scss";
 import AnnouncementBar from "./ui/AnnouncementBar";
 import CTAButton from "./ui/CTAButton";
-import styles from "./MobileSidebar.module.scss";
 
 type MobileSidebarProps = {
   isOpen: boolean;
@@ -173,10 +173,10 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           {/* Logo - left */}
           <Link href="/" onClick={onClose} aria-label="Go to homepage">
             <Image
-              src="/images/AOA-icon-blk-text-transparent.webp"
+              src="/images/aoap-blacktext-icon.webp"
               alt="America's Outdoor Adventure Park"
-              width={120}
-              height={38}
+              width={105}
+              height={33}
               className={styles.headerLogo}
               priority
             />

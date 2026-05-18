@@ -1,27 +1,28 @@
-import React from "react";
-import { thingsToKnowData } from "../../../../data/thingsToKnowData";
-import { SectionChevronIcon } from "@/components/icons/SectionChevronIcon";
+import { EmailIcon } from "@/components/icons/EmailIcon";
 import {
   AllYouCanEatIcon,
-  GuidedExcursionIcon,
-  PrivateCabanaIcon,
-  RCRentalIcon,
   CharcuterieBoardIcon,
   CigarLoungeIcon,
-  PhotoSessionIcon,
-  MerchPackageIcon,
   ConciergeServiceIcon,
+  GuidedExcursionIcon,
+  MerchPackageIcon,
+  PhotoSessionIcon,
+  PrivateCabanaIcon,
+  RCRentalIcon,
 } from "@/components/icons/included-items";
 import { MapPinIcon } from "@/components/icons/MapPinIcon";
-import { EmailIcon } from "@/components/icons/EmailIcon";
 import { PhoneIcon } from "@/components/icons/PhoneIcon";
-import styles from "@/styles/scss/Checkout.module.scss";
+import { SectionChevronIcon } from "@/components/icons/SectionChevronIcon";
 import {
   EMAIL_ID,
   MAP_TITLE,
   MAP_URL,
   PHONE_NUMBER,
 } from "@/lib/constants/common";
+import { cn } from "@/lib/utils";
+import styles from "@/styles/scss/Checkout.module.scss";
+import React from "react";
+import { thingsToKnowData } from "../../../../data/thingsToKnowData";
 
 // Type for icon components
 type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
@@ -59,7 +60,11 @@ const ThingsToKnow: React.FC = () => {
             const ItemIcon = includedItemIconMap[item.iconKey] || null;
             return (
               <div key={index} className={styles.includedItem}>
-                {ItemIcon && <ItemIcon className={styles.includedItemIcon} />}
+                {ItemIcon && (
+                  <ItemIcon
+                    className={cn(styles.includedItemIcon, "!size-6")}
+                  />
+                )}
                 <span>{item.text}</span>
               </div>
             );
@@ -73,7 +78,7 @@ const ThingsToKnow: React.FC = () => {
       <div>
         <div className={styles.sectionTitleWithIcon}>
           <SectionChevronIcon />
-          <span>Address and How to reach?</span>
+          <span>Address & Directions</span>
         </div>
         <div className={styles.addressSection}>
           <div className={styles.mapImageContainer}>

@@ -1,25 +1,22 @@
 "use client";
 
 export const dynamic = "force-dynamic";
-
-import checkmarkAnimation from "@/assets/lottie/90904-check.json";
-import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
-import Checkbox from "@/components/common/form-fields/Checkbox";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
+import mainNavStyles from "@/components/common/MainNavbarV2/MainNavbarV2.module.scss";
 import NoRecordsFound from "@/components/common/NoRecordsFound";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import Logo from "@/components/ui/Logo";
 import {
   getBookingPublicDetailsById,
   unwrapBookingConfirmationPayload,
 } from "@/lib/api/bookings";
-import type { BookingConfirmationDetails } from "@/types/booking-details";
 import { WAIVER_URL } from "@/lib/constants/common";
-import mainNavStyles from "@/components/common/MainNavbarV2/MainNavbarV2.module.scss";
-import Logo from "@/components/ui/Logo";
-import { format, parseISO } from "date-fns";
-import Lottie from "lottie-react";
+import { getDateFormat } from "@/lib/utils";
+import type { BookingConfirmationDetails } from "@/types/booking-details";
+import { DateFormat } from "@/types/utils";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
+import BookingUnits from "./BookingUnits";
 import styles from "./page.module.scss";
 
 const resolveDateValue = (value: unknown): string => {
@@ -37,28 +34,6 @@ const resolveDateValue = (value: unknown): string => {
   }
 
   return "";
-};
-
-// Helper function to format date for display (e.g., "Sat, Jan 4")
-const formatShortDate = (dateValue?: unknown): string => {
-  const dateString = resolveDateValue(dateValue);
-  if (!dateString) return "";
-  try {
-    return format(parseISO(dateString), "EEE, MMM d");
-  } catch {
-    return dateString;
-  }
-};
-
-// Helper function to format full date (e.g., "Sat, Jan 4, 2026")
-const formatFullDate = (dateValue?: unknown): string => {
-  const dateString = resolveDateValue(dateValue);
-  if (!dateString) return "";
-  try {
-    return format(parseISO(dateString), "EEE, MMM d, yyyy");
-  } catch {
-    return dateString;
-  }
 };
 
 const BookingConfirmationContent = () => {
@@ -242,7 +217,7 @@ const BookingConfirmationContent = () => {
                         <div className={styles.stayDatesWrapper}>
                           <div className={styles.stayDetails}>
                             {checkInDate && checkOutDate
-                              ? `${formatShortDate(checkInDate)} - ${formatShortDate(checkOutDate)}`
+                              ? `${getDateFormat(resolveDateValue(checkInDate), DateFormat.SHORT_WEEKDAY_MONTH_DAY)} - ${getDateFormat(resolveDateValue(checkOutDate), DateFormat.SHORT_WEEKDAY_MONTH_DAY)}`
                               : "—"}
                           </div>
                           <div className={styles.stayDetails}>
@@ -257,92 +232,7 @@ const BookingConfirmationContent = () => {
                         </div>
                       </div>
 
-                      {units.map((item, index) => (
-                        <div
-                          key={
-                            item.bookingUnitId ?? item.unitId ?? `unit-${index}`
-                          }
-                          className={styles.guestAccomadationWrapper}
-                        >
-                          <div
-                            className={styles.accomadationImage}
-                            style={{
-                              backgroundImage: item.productImages?.[0]?.url
-                                ? `url(${item.productImages[0].url})`
-                                : undefined,
-                              backgroundSize: "cover",
-                              backgroundPosition: "center",
-                            }}
-                          >
-                            <div className={styles.allInclusive}>
-                              <div className={styles.inclusiveTxt}>
-                                All <br /> Inclusive
-                              </div>
-                            </div>
-                          </div>
-                          <div className={styles.accomadationDetails}>
-                            <div className={styles.detailHeader}>
-                              {item.product?.name || "Accommodation"}
-                            </div>
-                            <div className={styles.groupWrapper}>
-                              <span
-                                className={`${styles.actionBtnIcon} material-symbols-outlined`}
-                              >
-                                groups_2
-                              </span>
-                              <span className={styles.guestTxt}>
-                                Booked for {item.guestsCount || 0}{" "}
-                                {(item.guestsCount || 0) === 1
-                                  ? "Guest"
-                                  : "Guests"}
-                              </span>
-                            </div>
-                            <div className={styles.durationWrapper}>
-                              <span
-                                className={`${styles.calendarIcon} material-symbols-outlined`}
-                              >
-                                calendar_month
-                              </span>
-                              <span className={styles.durationText}>
-                                {item.rateSnapshot?.stayNight ?? 0}{" "}
-                                {(item.rateSnapshot?.stayNight ?? 0) === 1
-                                  ? "Night"
-                                  : "Nights"}{" "}
-                                {(item.rateSnapshot?.stayNight ?? 0) + 1} Days
-                              </span>
-                            </div>
-
-                            <div className={styles.checkInDetailsWrapper}>
-                              <div className={styles.checkInDetails}>
-                                <span className={styles.checkInLabel}>
-                                  Check IN
-                                </span>
-                                <span className={styles.checkInAppliedText}>
-                                  {formatFullDate(item.startDate)} | 4:00 PM
-                                </span>
-                              </div>
-                              <div className={styles.checkInDetails}>
-                                <span className={styles.checkInLabel}>
-                                  Check out
-                                </span>
-                                <span className={styles.checkInAppliedText}>
-                                  {formatFullDate(item.endDate)} | 11:00 AM
-                                </span>
-                              </div>
-                              <div className={styles.checkInDetails}>
-                                <span className={styles.checkInLabel}>
-                                  GUESTS
-                                </span>
-                                <span
-                                  className={`${styles.checkInAppliedText} ${styles.greyText} `}
-                                >
-                                  {item.guestsCount || 0} Adult(s) | 0 Child
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
+                      <BookingUnits units={units} />
                     </div>
 
                     <div className={styles.deafultCard}>

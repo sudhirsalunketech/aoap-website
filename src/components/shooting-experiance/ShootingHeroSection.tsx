@@ -6,8 +6,8 @@ import {
 } from "@/lib/constants/shootingHeroContent";
 import Image from "next/image";
 import React from "react";
-import CTAButtonV2 from "../common/CTAButtonV2";
-import styles from "./ShootingHeroSection.module.scss";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import styles from "@/components/shooting-experiance/ShootingHeroSection.module.scss";
 
 const CAMPSPOT_URL =
   "https://www.campspot.com/book/americas-outdoor-adventure-park";
@@ -346,12 +346,12 @@ export default function FishingHeroSection() {
 
         <div className="mt-8 flex flex-col items-center">
           <CTAButtonV2
-            text="Claim My $1,000 Free Range Experience"
+            text="Book My Experience"
             variant="orange"
             className="!text-base"
             onClick={handleBookNow}
           />
-          <p className="mt-2 text-base md:text-lg font-semibold text-white mb-6">
+          {/* <p className="mt-2 text-base md:text-lg font-semibold text-white mb-6">
             <span className="relative inline-block px-3 py-1 md:px-4 md:py-2">
               <Image
                 src="/icons/home-heading-bg.svg"
@@ -364,7 +364,7 @@ export default function FishingHeroSection() {
                 Just use code &apos;BANG &apos; at checkout
               </span>
             </span>
-          </p>
+          </p> */}
         </div>
       </div>
     </section>

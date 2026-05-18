@@ -5,10 +5,12 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import { useRouter } from "@/i18n/navigation";
 import styles from "./MobileBookingPopup.module.scss";
 
 export type MobileBookingPopupProps = {
   isOpen: boolean;
+  isNavigating: boolean;
   onClose: () => void;
   children: React.ReactNode;
   onCheckAvailability: () => void;
@@ -19,10 +21,11 @@ export default function MobileBookingPopup({
   isOpen,
   onClose,
   children,
+  isNavigating = false,
   onCheckAvailability,
   isCheckAvailabilityDisabled = false,
 }: MobileBookingPopupProps) {
-  const [isMounted, setIsMounted] = useState(false);
+  const [isMounted, setIsMounted] = useState<boolean>(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -43,6 +46,7 @@ export default function MobileBookingPopup({
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) onClose();
   };
+  const router = useRouter();
 
   if (!isMounted || !isOpen) return null;
 
@@ -68,6 +72,9 @@ export default function MobileBookingPopup({
             height={44}
             className={styles.logo}
             id="mobile-booking-title"
+            onTouchEnd={() => {
+              router.push("/");
+            }}
           />
           <button
             type="button"
@@ -93,7 +100,7 @@ export default function MobileBookingPopup({
         <footer className={styles.footer}>
           <div className={styles.ctaWrapper}>
             <CTAButtonV2
-              text="Check Availability"
+              text={isNavigating ? "Checking...." : "Check Availability"}
               variant="dark"
               disabled={isCheckAvailabilityDisabled}
               iconSrc="/images/svg/arrow-forward-white.svg"

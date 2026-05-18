@@ -65,6 +65,7 @@
     "delete": "Eliminar",
     "additionalAccommodationRequired": "Se Requiere Alojamiento Adicional Para {count} {count, plural, =1 {Huésped Restante} other {Huéspedes Restantes}}.",
     "skipRemainingGuests": "No quiero reservar para los ({count}) huéspedes restantes",
+    "remainingGuestsCheckboxError": "Marque esta casilla para confirmar que no reserva para {count, plural, =1 {el huésped restante} other {los huéspedes restantes}}, o añada más alojamiento al carrito.",
     "subtotal": "Subtotal",
     "totalAmount": "Monto Total",
     "proceedToPayment": "Proceder al Pago",

@@ -80,6 +80,7 @@ const config: Config = {
         mono: ["Menlo", "Monaco", "monospace"],
       },
       fontSize: {
+        "2xs": "10px",
         base: "14px",
         "body-15": "15px",
         h1: "46px",

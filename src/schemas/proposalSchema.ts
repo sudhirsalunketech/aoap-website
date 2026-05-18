@@ -5,6 +5,19 @@ export const JOB_TITLE_REGEX = /^[A-Za-z0-9\s\-&.,/()'']+$/;
 export const EMAIL_REGEX =
   /^(?!\.)(?!.*\.\.)([a-zA-Z0-9_'+\-\.]+)@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,63}$/;
 
+export const validatePhoneValue = (
+  value: string,
+  min = LIMITS.PHONE_MIN,
+  max = LIMITS.PHONE_MAX
+) => {
+  const v = (value ?? "").trim();
+  if (!v) return "Phone number is required";
+  if (!/^\d+$/.test(v)) return "Only numbers are allowed";
+  if (v.length < min) return `Phone number must be at least ${min} digits`;
+  if (v.length > max) return `Phone number must be at most ${max} digits`;
+  return "";
+};
+
 export const LIMITS = {
   NAME_MAX: 30,
   EMAIL_MAX: 100,
@@ -13,7 +26,7 @@ export const LIMITS = {
   DESCRIPTION_MIN: 20,
   DESCRIPTION_MAX: 280,
   PHONE_MIN: 10,
-  PHONE_MAX: 10,
+  PHONE_MAX: 15,
   ADULTS_MAX: 500,
   CHILDREN_MAX: 500,
 } as const;
@@ -54,7 +67,6 @@ export const validateProposalForm = (
       errors.startDate = "Start date cannot be in the past";
     }
   }
-
   // ── End Date ──
   if (!data.endDate) {
     errors.endDate = "End date is required";

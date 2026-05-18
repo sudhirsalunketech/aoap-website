@@ -2,7 +2,7 @@ import { EMAIL_REGEX, LIMITS, NAME_REGEX } from "@/schemas/proposalSchema";
 import { z } from "zod";
 
 /** National number (digits only); length bounds allow common E.164 local lengths. */
-const GUEST_PHONE_DIGITS_MIN = 7;
+export const GUEST_PHONE_DIGITS_MIN = 7;
 export const GUEST_PHONE_NATIONAL_MAX = 15;
 
 /** Shown on invalid name input (schema + blocked-key feedback in the guest modal). */

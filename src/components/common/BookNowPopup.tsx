@@ -1,4 +1,5 @@
 "use client";
+import { CounterTipButton } from "@/components/common/CounterTipButton";
 import {
   Dialog,
   DialogContent,
@@ -18,13 +19,14 @@ import { cn } from "@/lib/utils";
 import {
   selectAdults as selectWidgetAdults,
   selectChildren as selectWidgetChildren,
+  selectPets as selectWidgetPets,
 } from "@/store/features/bookingSlice";
 import { selectCartItems } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
 import type { CartGuestAttribute } from "@/types/cart";
 import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./styles/BookNowPopup.module.scss";
 
@@ -35,8 +37,12 @@ type BookNowPopupProps = {
   units: Unit[];
   locationName: string;
   productId?: string;
+  /** Listing policy: pets only allowed when true (defaults true if unknown). */
+  petsAllowed?: boolean;
   onBook?: (bookingData: BookingData) => void | Promise<void>;
 };
+
+const TOAST_OPTS = { duration: 6000, position: "top-right" as const };
 
 export type BookingData = {
   adults: number;
@@ -76,6 +82,123 @@ function resolveCartItemProductId(item: {
   return "";
 }
 
+type CabinBookingRow = {
+  unitId: string;
+  unitCode: string;
+  adults: number;
+  children: number;
+  pets: number;
+};
+
+type TotalsAcrossCabins = {
+  adults: number;
+  children: number;
+  pets: number;
+};
+
+type CartGuestPetTotals = {
+  existingCartGuests: number;
+  existingCartPets: number;
+};
+
+type GuestCounterReasonCtx = {
+  maxGuests: number;
+  searchPartyActive: boolean;
+  widgetAdults: number;
+  widgetChildren: number;
+  widgetPets: number;
+  /** Adults + children from booking bar (excludes pets). */
+  widgetTotal: number;
+  petsAllowed: boolean;
+  petsFromSearch: boolean;
+};
+
+/** Mirrors `handleCounterChange` for adults + — first matching rule wins. */
+function adultPlusBlockedReason(
+  booking: CabinBookingRow,
+  ctx: GuestCounterReasonCtx
+): string | null {
+  const guestTotal = booking.adults + booking.children;
+  if (guestTotal >= ctx.maxGuests) {
+    return `This cabin allows up to ${ctx.maxGuests} people.`;
+  }
+  if (booking.adults >= ADULTS_MAX_COUNT) {
+    return `You can add at most ${ADULTS_MAX_COUNT} adults per cabin.`;
+  }
+  return null;
+}
+
+/** Mirrors `handleCounterChange` for children + */
+function childPlusBlockedReason(
+  booking: CabinBookingRow,
+  ctx: GuestCounterReasonCtx
+): string | null {
+  if (booking.adults < 1) {
+    return "Add at least one adult in this cabin before you can add children.";
+  }
+  const guestTotal = booking.adults + booking.children;
+  if (guestTotal >= ctx.maxGuests) {
+    return `This cabin allows up to ${ctx.maxGuests} people.`;
+  }
+  if (booking.children >= CHILDREN_MAX_COUNT) {
+    return `You can add at most ${CHILDREN_MAX_COUNT} children per cabin.`;
+  }
+  return null;
+}
+
+/** Mirrors `handleCounterChange` for pets + */
+function petPlusBlockedReason(
+  booking: CabinBookingRow,
+  totals: TotalsAcrossCabins,
+  ctx: GuestCounterReasonCtx
+): string | null {
+  if (ctx.searchPartyActive && ctx.widgetPets === 0) {
+    return "Your search does not include pets. Add pets in the booking bar if you need them, or keep this cabin without pets.";
+  }
+  if (!ctx.petsAllowed && !ctx.petsFromSearch) {
+    return "This cabin is not pet friendly and your search does not include pets, so pets cannot be added here.";
+  }
+  if (booking.adults < 1) {
+    return "Add at least one adult in this cabin before you can add pets.";
+  }
+  if (booking.pets >= PETS_MAX_COUNT) {
+    return `You can add at most ${PETS_MAX_COUNT} pets per cabin.`;
+  }
+  if (
+    ctx.searchPartyActive &&
+    ctx.widgetPets > 0 &&
+    totals.pets >= ctx.widgetPets
+  ) {
+    return "Every pet from your search is already assigned.";
+  }
+  return null;
+}
+
+/** Mirrors `handleCounterDecrement` for adults − */
+function adultMinusBlockedReason(booking: CabinBookingRow): string | null {
+  if (booking.adults <= 0) {
+    return "Adult count is already at the minimum for this cabin.";
+  }
+  if (booking.adults === 1 && (booking.children > 0 || booking.pets > 0)) {
+    return "Remove children and pets from this cabin first; then you can reduce adults below one.";
+  }
+  return null;
+}
+
+function childMinusBlockedReason(booking: CabinBookingRow): string | null {
+  if (booking.children <= 0) {
+    return "Child count is already at the minimum for this cabin.";
+  }
+  return null;
+}
+
+function petMinusBlockedReason(booking: CabinBookingRow): string | null {
+  if (booking.pets <= 0) {
+    return "Pet count is already at the minimum for this cabin.";
+  }
+  return null;
+}
+
 export default function BookNowPopup({
   children,
   title,
@@ -83,6 +206,7 @@ export default function BookNowPopup({
   units,
   locationName,
   productId,
+  petsAllowed = true,
   onBook,
 }: BookNowPopupProps) {
   const mapLocationLabel = locationName.trim();
@@ -97,11 +221,24 @@ export default function BookNowPopup({
       pets: number;
     }>
   >([]);
+  const [expandedUnitIds, setExpandedUnitIds] = useState<Set<string>>(
+    () => new Set()
+  );
+  const hasInitializedExpandedUnits = useRef(false);
 
   // Widget (search bar) guest counts
   const widgetAdults = useAppSelector(selectWidgetAdults);
   const widgetChildren = useAppSelector(selectWidgetChildren);
+  const widgetPets = useAppSelector(selectWidgetPets);
   const widgetTotal = widgetAdults + widgetChildren;
+  /** API guest count from search: adults + children only (pets tracked separately). */
+  const widgetGuestTotal = widgetAdults + widgetChildren;
+  const searchPartyActive = useMemo(
+    () => widgetAdults + widgetChildren + widgetPets > 0,
+    [widgetAdults, widgetChildren, widgetPets]
+  );
+  /** Search includes pets: allow pet counts in UI; pet-friendly policy is enforced on Book only. */
+  const petsFromSearch = searchPartyActive && widgetPets > 0;
 
   // Existing cart items
   const cartItems = useAppSelector(selectCartItems);
@@ -144,11 +281,38 @@ export default function BookNowPopup({
         };
       });
       setCabinBookings(initialized);
+      if (!hasInitializedExpandedUnits.current) {
+        setExpandedUnitIds(
+          new Set(
+            initialized
+              .filter(
+                (booking) =>
+                  booking.adults + booking.children + booking.pets > 0
+              )
+              .map((booking) => booking.unitId)
+          )
+        );
+        hasInitializedExpandedUnits.current = true;
+      }
     } else {
       // Reset when dialog closes
       setCabinBookings([]);
+      setExpandedUnitIds(new Set());
+      hasInitializedExpandedUnits.current = false;
     }
   }, [open, catalogUnits, cartItems, normalizedProductId]);
+
+  const toggleCabinExpanded = (unitId: string) => {
+    setExpandedUnitIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(unitId)) {
+        next.delete(unitId);
+      } else {
+        next.add(unitId);
+      }
+      return next;
+    });
+  };
 
   // Lock body scroll when mobile bottom sheet is open
   useEffect(() => {
@@ -164,26 +328,60 @@ export default function BookNowPopup({
     unitId: string,
     field: "adults" | "children" | "pets"
   ) => {
-    setCabinBookings((prev) =>
-      prev.map((booking) => {
-        if (booking.unitId !== unitId) return booking;
-        if (field === "pets") {
-          if (booking.pets >= PETS_MAX_COUNT) return booking;
-          return { ...booking, pets: booking.pets + 1 };
+    setCabinBookings((prev) => {
+      const booking = prev.find((b) => b.unitId === unitId);
+      if (!booking) return prev;
+
+      const sum = prev.reduce(
+        (acc, b) => {
+          acc.adults += b.adults;
+          acc.children += b.children;
+          acc.pets += b.pets;
+          return acc;
+        },
+        { adults: 0, children: 0, pets: 0 }
+      );
+
+      if (field === "pets") {
+        if (searchPartyActive && widgetPets === 0) {
+          return prev;
         }
-        const currentAdults = booking.adults;
-        const currentChildren = booking.children;
-        const guestTotal = currentAdults + currentChildren;
-        if (guestTotal >= maxGuests) return booking;
-        if (field === "adults" && booking.adults >= ADULTS_MAX_COUNT) {
-          return booking;
+        if (!petsAllowed && !petsFromSearch) {
+          return prev;
         }
-        if (field === "children" && booking.children >= CHILDREN_MAX_COUNT) {
-          return booking;
+        if (booking.adults < 1) {
+          return prev;
         }
-        return { ...booking, [field]: booking[field] + 1 };
-      })
-    );
+        if (booking.pets >= PETS_MAX_COUNT) return prev;
+        if (searchPartyActive && widgetPets > 0 && sum.pets >= widgetPets) {
+          return prev;
+        }
+        return prev.map((b) =>
+          b.unitId === unitId ? { ...b, pets: b.pets + 1 } : b
+        );
+      }
+
+      if (field === "children" && booking.adults < 1) {
+        return prev;
+      }
+
+      const guestTotal = booking.adults + booking.children;
+      if (guestTotal >= maxGuests) {
+        return prev;
+      }
+
+      if (field === "adults") {
+        if (booking.adults >= ADULTS_MAX_COUNT) return prev;
+        return prev.map((b) =>
+          b.unitId === unitId ? { ...b, adults: b.adults + 1 } : b
+        );
+      }
+
+      if (booking.children >= CHILDREN_MAX_COUNT) return prev;
+      return prev.map((b) =>
+        b.unitId === unitId ? { ...b, children: b.children + 1 } : b
+      );
+    });
   };
 
   const handleCounterDecrement = (
@@ -194,6 +392,13 @@ export default function BookNowPopup({
       prev.map((booking) => {
         if (booking.unitId !== unitId) return booking;
         if (booking[field] <= 0) return booking;
+        if (
+          field === "adults" &&
+          booking.adults === 1 &&
+          (booking.children > 0 || booking.pets > 0)
+        ) {
+          return booking;
+        }
         return { ...booking, [field]: booking[field] - 1 };
       })
     );
@@ -203,12 +408,192 @@ export default function BookNowPopup({
     (booking) =>
       booking.adults > 0 && booking.adults + booking.children + booking.pets > 0
   );
-  const canBook = activeCabins.length > 0;
+  /** Book stays enabled when units exist; validation messages are toasts on submit only. */
+  const canBook = catalogUnits.length > 0;
+  const totalsAcrossCabins = cabinBookings.reduce(
+    (acc, b) => {
+      acc.adults += b.adults;
+      acc.children += b.children;
+      acc.pets += b.pets;
+      return acc;
+    },
+    { adults: 0, children: 0, pets: 0 }
+  );
+
+  const guestCounterReasonCtx = useMemo(
+    (): GuestCounterReasonCtx => ({
+      maxGuests,
+      searchPartyActive,
+      widgetAdults,
+      widgetChildren,
+      widgetPets,
+      widgetTotal,
+      petsAllowed,
+      petsFromSearch,
+    }),
+    [
+      maxGuests,
+      searchPartyActive,
+      widgetAdults,
+      widgetChildren,
+      widgetPets,
+      widgetTotal,
+      petsAllowed,
+      petsFromSearch,
+    ]
+  );
 
   const handleBook = () => {
     if (activeCabins.length === 0) {
+      showToast.warning(
+        "Select a cabin",
+        "Add at least one adult with guests in a cabin before booking.",
+        TOAST_OPTS
+      );
       return;
     }
+
+    const cabinChildNoAdult = cabinBookings.find(
+      (b) => b.children > 0 && b.adults < 1
+    );
+    if (cabinChildNoAdult) {
+      showToast.warning(
+        "Adult required",
+        "Children and pets require at least one adult in each cabin to book.",
+        TOAST_OPTS
+      );
+      return;
+    }
+
+    const cabinPetNoAdult = cabinBookings.find(
+      (b) => b.pets > 0 && b.adults < 1
+    );
+    if (cabinPetNoAdult) {
+      showToast.warning(
+        "Adult required",
+        "Children and pets require at least one adult in each cabin to book.",
+        TOAST_OPTS
+      );
+      return;
+    }
+
+    if (!petsAllowed && (totalsAcrossCabins.pets > 0 || petsFromSearch)) {
+      showToast.warning(
+        "Not pet friendly",
+        "This cabin is not pet friendly. Please select a different cabin.",
+        TOAST_OPTS
+      );
+      return;
+    }
+
+    if (searchPartyActive && widgetPets > 0) {
+      if (totalsAcrossCabins.pets < widgetPets) {
+        showToast.warning(
+          "Allocate pets",
+          "Please assign all pets from your search to pet-friendly cabins before completing booking.",
+          TOAST_OPTS
+        );
+        return;
+      }
+    }
+
+    if (searchPartyActive && widgetPets === 0 && totalsAcrossCabins.pets > 0) {
+      showToast.error(
+        "Guest count exceeded",
+        "Guest count exceeded. Please update your search in the booking bar.",
+        TOAST_OPTS
+      );
+      return;
+    }
+
+    if (
+      searchPartyActive &&
+      (totalsAcrossCabins.adults > widgetAdults ||
+        totalsAcrossCabins.children > widgetChildren)
+    ) {
+      showToast.warning(
+        "Above search guest count",
+        "Guest count exceeded. Please update your search or reduce adults and children before continuing.",
+        TOAST_OPTS
+      );
+      return;
+    }
+
+    if (
+      searchPartyActive &&
+      widgetPets > 0 &&
+      totalsAcrossCabins.pets > widgetPets
+    ) {
+      showToast.error(
+        "Guest count exceeded",
+        "Guest count exceeded. Please update your search in the booking bar.",
+        TOAST_OPTS
+      );
+      return;
+    }
+
+    const activeCabinUnitIds = new Set(activeCabins.map((b) => b.unitId));
+    const { existingCartGuests, existingCartPets } = cartItems.reduce(
+      (acc: CartGuestPetTotals, item) => {
+        const attr = item.attribute as CartGuestAttribute | undefined;
+        const itemUnitId = String(item.unitId ?? "").trim();
+        const itemProductId = resolveCartItemProductId(item);
+        if (
+          normalizedProductId &&
+          itemProductId === normalizedProductId &&
+          activeCabinUnitIds.has(itemUnitId)
+        ) {
+          return acc;
+        }
+        const a = attr?.adult ?? attr?.adults ?? 0;
+        const c = attr?.child ?? attr?.children ?? 0;
+        const p = attr?.pet ?? attr?.pets ?? 0;
+        acc.existingCartGuests += a + c;
+        acc.existingCartPets += p;
+        return acc;
+      },
+      {
+        existingCartGuests: 0,
+        existingCartPets: 0,
+      } satisfies CartGuestPetTotals
+    );
+
+    const thisBookingGuests = activeCabins.reduce(
+      (sum, b) => sum + b.adults + b.children,
+      0
+    );
+    const thisBookingPets = activeCabins.reduce((sum, b) => sum + b.pets, 0);
+
+    if (searchPartyActive) {
+      if (existingCartGuests + thisBookingGuests > widgetGuestTotal) {
+        showToast.error(
+          "Guest count exceeded",
+          "Guest count exceeded. Please update your search in the booking bar.",
+          TOAST_OPTS
+        );
+        return;
+      }
+      if (existingCartPets + thisBookingPets > widgetPets) {
+        showToast.error(
+          "Guest count exceeded",
+          "Pet count exceeds your search. Please update your search in the booking bar.",
+          TOAST_OPTS
+        );
+        return;
+      }
+    }
+
+    for (const b of activeCabins) {
+      if (b.adults + b.children > maxGuests) {
+        showToast.warning(
+          "Cabin capacity",
+          `Cabin ${b.unitCode} allows at most ${maxGuests} people (adults + children).`,
+          TOAST_OPTS
+        );
+        return;
+      }
+    }
+
     const firstCabin = activeCabins[0];
     const bookingData: BookingData = {
       adults: firstCabin.adults,
@@ -224,50 +609,6 @@ export default function BookNowPopup({
     };
 
     void Promise.resolve(onBook?.(bookingData));
-
-    // Check if total cabin guests exceed the BookingWidget guest count
-    if (widgetTotal > 0) {
-      const activeCabinUnitIds = new Set(
-        activeCabins.map((booking) => booking.unitId)
-      );
-      const existingCartTotal = cartItems.reduce((sum, item) => {
-        const attr = item.attribute as CartGuestAttribute | undefined;
-        const itemUnitId = String(item.unitId ?? "").trim();
-        const itemProductId = resolveCartItemProductId(item);
-
-        // For the same product, if a unit is in current popup selection,
-        // the popup value replaces cart value (avoid double counting).
-        if (
-          normalizedProductId &&
-          itemProductId === normalizedProductId &&
-          activeCabinUnitIds.has(itemUnitId)
-        ) {
-          return sum;
-        }
-
-        return (
-          sum +
-          (attr?.adult ?? attr?.adults ?? 0) +
-          (attr?.child ?? attr?.children ?? 0)
-        );
-      }, 0);
-
-      const newCabinTotal =
-        existingCartTotal +
-        activeCabins.reduce(
-          (sum, booking) => sum + booking.adults + booking.children,
-          0
-        );
-
-      if (newCabinTotal > widgetTotal) {
-        showToast.warning(
-          "Guest count exceeded",
-          `Your cabin selections total ${newCabinTotal} guests, but your search is for ${widgetTotal}. Consider updating your guest count in the booking bar.`,
-          { duration: 5000, position: "top-right" }
-        );
-      }
-    }
-
     setOpen(false);
   };
 
@@ -366,7 +707,7 @@ export default function BookNowPopup({
                 </span>
               </div>
             </div>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-3">
               {cabinBookings.length === 0 ? (
                 <div className={styles.noCabinsEmptyState}>
                   <p className={styles.noCabinsTitle}>No cabins available</p>
@@ -379,121 +720,156 @@ export default function BookNowPopup({
                 cabinBookings.map((booking) => (
                   <div
                     key={booking.unitId}
-                    className="rounded-lg border border-[var(--brand-orange)] bg-[var(--light-orange-100)] p-2"
+                    className={cn(
+                      "self-start rounded-lg border p-2",
+                      expandedUnitIds.has(booking.unitId)
+                        ? "border-[var(--brand-orange)] bg-[var(--light-orange-100)]"
+                        : "border-[var(--brand-black)] bg-white"
+                    )}
                   >
-                    <div className="px-2 pb-3 pt-2">
-                      <p className="text-center text-xl font-medium leading-none text-black">
-                        Cabin
-                      </p>
-                      <p className="mt-2 text-center text-lg font-medium leading-none text-black">
-                        {booking.unitCode}
-                      </p>
-                      <div className="mt-3 h-[2px] w-full bg-[var(--brand-orange)]" />
-                    </div>
-                    <div className={styles.guestCounters}>
-                      <div className="flex items-center justify-between">
-                        <span className={styles.guestLabel}>Adults</span>
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterDecrement(booking.unitId, "adults")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Minus
-                              className="h-8 w-7"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                          <span className={styles.guestValue}>
-                            {booking.adults}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterChange(booking.unitId, "adults")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Plus
-                              className="h-6 w-6"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleCabinExpanded(booking.unitId)}
+                      className="w-full px-2 pb-3 pt-2 text-left"
+                      aria-expanded={expandedUnitIds.has(booking.unitId)}
+                    >
+                      <div className="w-full">
+                        <p className="text-center text-xl font-medium leading-none text-black">
+                          Cabin
+                        </p>
+                        <p className="mt-2 text-center text-lg font-medium leading-none text-black">
+                          {booking.unitCode}
+                        </p>
+                      </div>
+                      {expandedUnitIds.has(booking.unitId) && (
+                        <div className="mt-3 h-[2px] w-full bg-[var(--brand-orange)]" />
+                      )}
+                    </button>
+                    {expandedUnitIds.has(booking.unitId) && (
+                      <div className={styles.guestCounters}>
+                        <div className="flex items-center justify-between">
+                          <span className={styles.guestLabel}>Adults</span>
+                          <div className="flex items-center gap-3">
+                            <CounterTipButton
+                              type="button"
+                              onClick={() =>
+                                handleCounterDecrement(booking.unitId, "adults")
+                              }
+                              disabledReason={adultMinusBlockedReason(booking)}
+                              className={styles.counterButton}
+                            >
+                              <Minus
+                                className="h-8 w-7"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </CounterTipButton>
+                            <span className={styles.guestValue}>
+                              {booking.adults}
+                            </span>
+                            <CounterTipButton
+                              type="button"
+                              onClick={() =>
+                                handleCounterChange(booking.unitId, "adults")
+                              }
+                              disabledReason={adultPlusBlockedReason(
+                                booking,
+                                guestCounterReasonCtx
+                              )}
+                              className={styles.counterButton}
+                            >
+                              <Plus
+                                className="h-6 w-6"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </CounterTipButton>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className={styles.guestLabel}>Children</span>
+                          <div className="flex items-center gap-3">
+                            <CounterTipButton
+                              type="button"
+                              onClick={() =>
+                                handleCounterDecrement(
+                                  booking.unitId,
+                                  "children"
+                                )
+                              }
+                              disabledReason={childMinusBlockedReason(booking)}
+                              className={styles.counterButton}
+                            >
+                              <Minus
+                                className="h-8 w-7"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </CounterTipButton>
+                            <span className={styles.guestValue}>
+                              {booking.children}
+                            </span>
+                            <CounterTipButton
+                              type="button"
+                              onClick={() =>
+                                handleCounterChange(booking.unitId, "children")
+                              }
+                              disabledReason={childPlusBlockedReason(
+                                booking,
+                                guestCounterReasonCtx
+                              )}
+                              className={styles.counterButton}
+                            >
+                              <Plus
+                                className="h-6 w-6"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </CounterTipButton>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className={styles.guestLabel}>Pets</span>
+                          <div className="flex items-center gap-3">
+                            <CounterTipButton
+                              type="button"
+                              onClick={() =>
+                                handleCounterDecrement(booking.unitId, "pets")
+                              }
+                              disabledReason={petMinusBlockedReason(booking)}
+                              className={styles.counterButton}
+                            >
+                              <Minus
+                                className="h-8 w-7"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </CounterTipButton>
+                            <span className={styles.guestValue}>
+                              {booking.pets}
+                            </span>
+                            <CounterTipButton
+                              type="button"
+                              onClick={() =>
+                                handleCounterChange(booking.unitId, "pets")
+                              }
+                              disabledReason={petPlusBlockedReason(
+                                booking,
+                                totalsAcrossCabins,
+                                guestCounterReasonCtx
+                              )}
+                              className={styles.counterButton}
+                            >
+                              <Plus
+                                className="h-6 w-6"
+                                strokeWidth={2}
+                                aria-hidden
+                              />
+                            </CounterTipButton>
+                          </div>
                         </div>
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className={styles.guestLabel}>Children</span>
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterDecrement(booking.unitId, "children")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Minus
-                              className="h-8 w-7"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                          <span className={styles.guestValue}>
-                            {booking.children}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterChange(booking.unitId, "children")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Plus
-                              className="h-6 w-6"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className={styles.guestLabel}>Pets</span>
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterDecrement(booking.unitId, "pets")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Minus
-                              className="h-8 w-7"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                          <span className={styles.guestValue}>
-                            {booking.pets}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCounterChange(booking.unitId, "pets")
-                            }
-                            className={styles.counterButton}
-                          >
-                            <Plus
-                              className="h-6 w-6"
-                              strokeWidth={2}
-                              aria-hidden
-                            />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 ))
               )}
@@ -510,10 +886,14 @@ export default function BookNowPopup({
           >
             Cancel
           </button>
-          <button
+          <CounterTipButton
             type="button"
             onClick={handleBook}
-            disabled={!canBook}
+            disabledReason={
+              !canBook
+                ? "No cabins are available to book for this listing."
+                : null
+            }
             className={cn(
               "filter-apply-button",
               !canBook && "opacity-50 cursor-not-allowed"
@@ -530,7 +910,7 @@ export default function BookNowPopup({
                 unoptimized
               />
             </div>
-          </button>
+          </CounterTipButton>
         </div>
       </div>
     </>

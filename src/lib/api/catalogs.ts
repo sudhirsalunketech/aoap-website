@@ -26,6 +26,23 @@ export type Unit = {
   booked: boolean;
 };
 
+export type HandleShareCabinTypes = {
+  id: number;
+  title: string;
+  imageUrl: string;
+  shareUrl: string;
+  attributes: CatalogProductAttributes;
+};
+export type CatalogProductAttributes = {
+  people?: number | null;
+  bundles?: number | null;
+  no_of_beds?: number | null;
+  no_of_bedrooms?: number | null;
+  no_of_bathrooms?: number | null;
+  cabin_view?: string | null;
+  all_inc_package?: string[] | null;
+  maxGuests?: number | null;
+};
 export type CatalogProduct = {
   productId: number;
   name: string;
@@ -33,9 +50,10 @@ export type CatalogProduct = {
   title: string;
   overview: string;
   images: string[];
-  attributes: Record<string, unknown>;
+  attributes: CatalogProductAttributes;
   amenityCount: number;
   units?: Unit[];
+  policy?: Policy;
 };
 
 export type BulkProductPricingItem = {
@@ -60,11 +78,22 @@ export type BulkProductPricingResponse = {
   numberOfSearchGuests: number;
 };
 
+export interface Policy {
+  policyId: string;
+  checkInTime: string | null;
+  checkOutTime: string | null;
+  petsAllowed: boolean;
+  wheelchairAccessible: boolean;
+  smokingAllowed: boolean;
+  cancellationPolicy: string | null;
+}
 // Mapped type for ListingCard component
 export type ProductPricing = {
   id: number;
   title: string;
   images: string[];
+  policy?: Policy;
+  attributes?: CatalogProductAttributes;
   rating: number;
   reviews: number;
   capacity: number;
@@ -101,6 +130,8 @@ export const mapApiResponseToProductPricing = (
     id: item.catalogProduct.productId,
     title: item.catalogProduct.name,
     images: item.catalogProduct.images || [],
+    policy: item.catalogProduct.policy,
+    attributes: item.catalogProduct.attributes ?? {},
     description: item.catalogProduct.description,
     // Placeholder/default values until more mapping info is provided
     rating: 0,

@@ -1,18 +1,18 @@
 "use client";
-import { useParams, useRouter, notFound } from "next/navigation";
-import React, { useState } from "react";
-import Image from "next/image";
-import { useMobile } from "@/hooks/useMobile";
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import MediaCarousel from "@/components/amenities/mediaCarousel";
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import MobileSidebar from "@/components/MobileSidebar";
-import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import { AMENITY_FAQS, amenitiesFaqItems } from "@/lib/constants/amenities-faq";
+import AccordionFAQ from "@/components/faqs/AccordionFAQ";
+import MobileSidebar from "@/components/MobileSidebar";
+import { useMobile } from "@/hooks/useMobile";
 import { AMENITY_DATA } from "@/lib/constants/amenities";
+import { AMENITY_FAQS, amenitiesFaqItems } from "@/lib/constants/amenities-faq";
+import Image from "next/image";
 import Link from "next/link";
+import { notFound, useParams, useRouter } from "next/navigation";
+import React, { useState } from "react";
 export default function Page() {
   const params = useParams<{ slug: string }>();
   const router = useRouter();
@@ -99,9 +99,14 @@ export default function Page() {
                 {data.title}
               </h1>
 
-              <p className="resort-pool text-[13px] md:text-[15px] font-medium md:font-semibold leading-[18px] md:leading-[22px] tracking-[0.01em] text-black/70 mt-2 md:mt-0 mb-2 md:mb-0">
+              <p className="resort-pool text-sm md:text-base font-medium md:font-semibold leading-[18px] md:leading-[22px] tracking-[0.01em] text-black/70 mt-2 md:mt-0 mb-2 md:mb-0">
                 {data.subtitle}
               </p>
+              {"infotext" in data && data.infotext ? (
+                <p className="resort-pool text-sm md:text-base font-bold md:font-bold leading-4.5 md:leading-[22px] tracking-[0.01em] text-black/70 mt-2 md:mt-0 mb-2 md:mb-0">
+                  {data.infotext}
+                </p>
+              ) : null}
 
               <p className="text-black/70 text-[13px] md:text-xs leading-[1.6] md:leading-relaxed mt-2 md:mt-0 mb-4 md:mb-0 whitespace-pre-line">
                 {data.description}

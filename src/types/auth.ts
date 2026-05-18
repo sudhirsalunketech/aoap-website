@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { RegisterFormSchema, LoginFormSchema } from "@/schemas/auth";
+import { LoginFormSchema, RegisterFormSchema } from "@/schemas/auth";
 
 // Form input type (what react-hook-form works with)
 export type RegisterFormInput = Omit<
@@ -9,6 +9,13 @@ export type RegisterFormInput = Omit<
 > & {
   dob: Date | undefined;
 };
+
+/** Channel flag for `/guest/resend/otp` (and aligns with backend string literals). */
+export enum ResendOtpChannel {
+  EMAIL = "EMAIL",
+  MOBILE = "MOBILE",
+  PHONE = "PHONE",
+}
 
 // Form output type (what the schema validates to)
 export type RegisterFormValues = z.infer<typeof RegisterFormSchema>;

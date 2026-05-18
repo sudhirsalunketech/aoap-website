@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "@/components/ui/styles/AddGuests.module.scss";
+import { pluralize } from "@/lib/utils";
 import Image from "next/image";
 import * as React from "react";
 
@@ -40,21 +41,45 @@ const AddGuests = React.forwardRef<HTMLDivElement, AddGuestsProps>(
         // Mobile: show total count of adults + children only (ignore pets)
         const totalGuests = adults + childrenCount;
         if (totalGuests === 0) return "Add Guests";
-        return `${totalGuests} Guest${totalGuests > 1 ? "s" : ""}`;
+        return pluralize({
+          length: totalGuests,
+          singular: "Guest",
+          plural: "Guests",
+          showCount: true,
+        });
       }
 
       // Desktop: show detailed breakdown
       const parts: string[] = [];
 
-      if (adults > 0) {
-        parts.push(`${adults} Adult${adults > 1 ? "s" : ""}`);
-      }
+      if (adults > 0)
+        parts.push(
+          pluralize({
+            length: adults,
+            singular: "Adult",
+            plural: "Adults",
+            showCount: true,
+          })
+        );
       if (childrenCount > 0) {
-        parts.push(`${childrenCount} Child${childrenCount > 1 ? "ren" : ""}`);
+        parts.push(
+          pluralize({
+            length: childrenCount,
+            singular: "Child",
+            plural: "Children",
+            showCount: true,
+          })
+        );
       }
-      if (pets > 0) {
-        parts.push(`${pets} Pet${pets > 1 ? "s" : ""}`);
-      }
+      if (pets > 0)
+        parts.push(
+          pluralize({
+            length: pets,
+            singular: "Pet",
+            plural: "Pets",
+            showCount: true,
+          })
+        );
 
       return parts.length > 0 ? parts.join(", ") : "Add Guests";
     };

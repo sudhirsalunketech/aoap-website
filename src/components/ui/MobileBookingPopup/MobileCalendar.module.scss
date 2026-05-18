@@ -215,6 +215,19 @@ $nav-color: $brand-black;
     }
   }
 
+  // Round row edges when the range continues across week boundaries.
+  :global(.rdp-week) > :global(.rdp-range_start),
+  :global(.rdp-week) > :global(.rdp-range_middle):first-child {
+    border-top-left-radius: $calendar-range-radius;
+    border-bottom-left-radius: $calendar-range-radius;
+  }
+
+  :global(.rdp-week) > :global(.rdp-range_end),
+  :global(.rdp-week) > :global(.rdp-range_middle):last-child {
+    border-top-right-radius: $calendar-range-radius;
+    border-bottom-right-radius: $calendar-range-radius;
+  }
+
   // When range start and end are the same day – exact copy from BookingCalendar
   :global(.rdp-range_start.rdp-range_end) {
     background: transparent;
