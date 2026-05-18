@@ -346,7 +346,7 @@ export default function Footer() {
           {/* Brand + blurb */}
 
           <div
-            className={`space-y-4 max-w-sm ${isMobile ? "mx-auto text-center w-full" : ""}`}
+            className={`space-y-2 max-w-sm ${isMobile ? "mx-auto text-center w-full" : ""}`}
           >
             <div
               className={`relative ${isMobile ? "mx-auto flex justify-center" : ""}`}
@@ -354,8 +354,8 @@ export default function Footer() {
               <Link href="/">
                 <Logo
                   variant="light"
-                  width={isMobile ? 153 : 100}
-                  height={isMobile ? 70 : 32}
+                  width={isMobile ? 180 : 113}
+                  height={isMobile ? 85 : 43}
                   wrapInLink={false}
                 />
               </Link>

@@ -1,0 +1,126 @@
+import { cn, getDateFormat, pluralize } from "@/lib/utils";
+import { BookingConfirmationUnit } from "@/types/booking-details";
+import { DateFormat } from "@/types/utils";
+import React from "react";
+import styles from "./page.module.scss";
+
+interface bookingUnit {
+  units: BookingConfirmationUnit[];
+}
+const BookingUnit = ({ units }: bookingUnit) => {
+  return (
+    <>
+      {units.map((item, index) => {
+        const night = item.rateSnapshot?.stayNight ?? 0;
+        const day = night + 1;
+        const adult = item.attribute?.adult ?? item.guestsCount ?? 0;
+        const children = item.attribute?.child ?? 0;
+        return (
+          <div
+            key={item.bookingUnitId ?? item.unitId ?? `unit-${index}`}
+            className={styles.guestAccomadationWrapper}
+          >
+            <div
+              className={cn(
+                styles.accomadationImage,
+                "object-cover object-center"
+              )}
+              style={{
+                backgroundImage: item.productImages?.[0]?.url
+                  ? `url(${item.productImages[0].url})`
+                  : undefined,
+              }}
+            >
+              <div className={styles.allInclusive}>
+                <div className={styles.inclusiveTxt}>
+                  All <br /> Inclusive
+                </div>
+              </div>
+            </div>
+            <div className={styles.accomadationDetails}>
+              <div className={styles.detailHeader}>
+                {item.product?.name || "Accommodation"}
+              </div>
+              <div className={styles.groupWrapper}>
+                <span
+                  className={`${styles.actionBtnIcon} material-symbols-outlined`}
+                >
+                  groups_2
+                </span>
+                <span className={styles.guestTxt}>
+                  Booked for {item.guestsCount || 0}{" "}
+                  {(item.guestsCount || 0) === 1 ? "Guest" : "Guests"}
+                </span>
+              </div>
+              <div className={styles.durationWrapper}>
+                <span
+                  className={`${styles.calendarIcon} material-symbols-outlined`}
+                >
+                  calendar_month
+                </span>
+                <span className={styles.durationText}>
+                  {pluralize({
+                    length: night || 0,
+                    singular: "Night",
+                    plural: "Nights",
+                    showCount: false,
+                  })}
+                  {pluralize({
+                    length: day || 0,
+                    singular: "Day",
+                    plural: "Days",
+                    showCount: false,
+                  })}
+                </span>
+              </div>
+
+              <div className={styles.checkInDetailsWrapper}>
+                <div className={styles.checkInDetails}>
+                  <span className={styles.checkInLabel}>Check IN</span>
+                  <span className={styles.checkInAppliedText}>
+                    {getDateFormat(
+                      item.startDate,
+                      DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
+                    )}{" "}
+                    | 4:00 PM
+                  </span>
+                </div>
+                <div className={styles.checkInDetails}>
+                  <span className={styles.checkInLabel}>Check out</span>
+                  <span className={styles.checkInAppliedText}>
+                    {getDateFormat(
+                      item.endDate,
+                      DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
+                    )}{" "}
+                    | 11:00 AM
+                  </span>
+                </div>
+                <div className={styles.checkInDetails}>
+                  <span className={styles.checkInLabel}>GUESTS</span>
+                  <span
+                    className={`${styles.checkInAppliedText} ${styles.greyText} `}
+                  >
+                    {pluralize({
+                      length: adult || 0,
+                      singular: "Adult",
+                      plural: "Adults",
+                      showCount: false,
+                    })}
+                    {pluralize({
+                      length: children,
+                      singular: "Child",
+                      plural: "Children",
+                      showCount: false,
+                    })}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+export default BookingUnit;

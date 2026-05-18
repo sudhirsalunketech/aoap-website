@@ -1,6 +1,6 @@
-import React from "react";
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import Image from "next/image";
+import React from "react";
 import styles from "./styles/Logo.module.scss";
 
 type LogoVariant = "light" | "dark" | "black";
@@ -27,12 +27,12 @@ export default function Logo({
   const getLogoSrc = () => {
     switch (variant) {
       case "black":
-        return "/images/AOA-icon-blk-text-transparent.webp";
+        return "/images/aoap-blacktext-icon.webp";
       case "dark":
-        return "/images/AOA-icon-black-text-transparent.png";
+        return "/images/aoap-blacktext-icon.webp";
       case "light":
       default:
-        return "/images/AOA-icon-white-text-transparent.png";
+        return "/images/aoap-orangewhite-icon.webp";
     }
   };
 

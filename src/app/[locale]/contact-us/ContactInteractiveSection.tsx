@@ -1,19 +1,20 @@
 "use client";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { submitContactForm } from "@/lib/api/contactUs";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
+import { COUNTRIES } from "@/lib/constants/countryCode";
 import { showToast } from "@/lib/toast";
 import { openUrlWithFallback } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
-import { useForm } from "react-hook-form";
+import React, { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
-import { COUNTRIES } from "@/lib/constants/countryCode";
 
 const CONTACT_CARDS = [
   {
@@ -76,6 +77,7 @@ export default function ContactInteractiveSection() {
     reset,
     watch,
     setValue,
+    control,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -159,6 +161,7 @@ export default function ContactInteractiveSection() {
   const [submitStatus, setSubmitStatus] = React.useState<
     "idle" | "success" | "error"
   >("idle");
+  const [countryCode, setCountryCode] = useState<string>("");
 
   const handleContactAction = (
     action: "call" | "email" | string | undefined,
@@ -377,92 +380,33 @@ export default function ContactInteractiveSection() {
                 <label className="text-sm font-medium">
                   Phone No. <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center h-[30px] text-xs rounded-md border border-[var(--border-light-blue)] bg-white focus-within:border-black">
-                  <span
-                    ref={measureRef}
-                    className="absolute invisible whitespace-nowrap text-xs pointer-events-none"
-                    aria-hidden="true"
-                  />
 
-                  <div
-                    className="relative h-full flex-shrink-0"
-                    ref={dropdownRef}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setIsCodeOpen((prev) => !prev)}
-                      style={{ width: selectWidth }}
-                      className="h-full bg-white border-r border-r-[#d2d8e4] appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-black flex items-center"
-                    >
-                      {selectedCountry.code} ({selectedCountry.short})
-                    </button>
-
-                    <span
-                      className="pointer-events-none absolute right-[6px] top-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-black transition-transform duration-200"
-                      style={{
-                        transform: isCodeOpen
-                          ? "translateY(-50%) rotate(180deg)"
-                          : "translateY(-50%)",
-                      }}
+                <Controller
+                  name="phone"
+                  control={control}
+                  render={({
+                    field: { ref, ...field },
+                    fieldState: { error },
+                  }) => (
+                    <PhoneInput
+                      {...field}
+                      ref={ref}
+                      label=""
+                      countryCode={countryCode}
+                      onCountryCodeChange={setCountryCode}
+                      countryTextClassName="text-2xs text-center"
+                      formGroupClassName="flex flex-col gap-0"
+                      countryWrapperClassName="h-full flex-shrink-0 border-r border-r-border-light-blue"
+                      countrySelectClassName="w-20 h-full bg-white appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-black flex items-center"
+                      inputWrapperClassName="flex items-center h-8.5 text-xs rounded-md border border-[var(--border-light-blue)] bg-white focus-within:border-black"
+                      inputClassName="flex-1 h-full px-3 text-xs placeholder:text-placeholder-gray focus:outline-none min-w-0"
+                      placeholder="Enter Phone Number"
+                      error={error?.message}
+                      onChange={(e) => field.onChange(e)}
                     />
-
-                    {isCodeOpen && (
-                      <div className="absolute top-[calc(100%+4px)] left-0 z-50 min-w-[170px] bg-white rounded-md border border-[var(--border-light-blue)] shadow-[0_8px_24px_rgba(0,0,0,0.10)] max-h-[200px] overflow-y-auto py-1">
-                        {COUNTRIES.map((c) => {
-                          const isSelected =
-                            selectedCountry.code === c.code &&
-                            selectedCountry.short === c.short;
-                          return (
-                            <button
-                              key={`${c.name}-${c.code}`}
-                              type="button"
-                              onClick={() => {
-                                setSelectedCountry(c);
-                                setIsCodeOpen(false);
-                              }}
-                              className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-3 transition-colors duration-150 ${
-                                isSelected
-                                  ? "bg-gradient-to-r from-[#fff7f1] to-[#f6e6d0] text-accent-2 font-semibold"
-                                  : "text-[var(--dark-ink)] hover:bg-[#fef7f0] active:bg-light-orange-100"
-                              }`}
-                            >
-                              <span className="whitespace-nowrap">
-                                {c.code} ({c.short})
-                              </span>
-                              <span className="text-[10px] text-placeholder-gray truncate">
-                                {c.name}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-
-                  <input
-                    {...register("phone")}
-                    type="tel"
-                    placeholder="Enter Phone Number"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    maxLength={12}
-                    onInput={(e) => {
-                      e.currentTarget.value = e.currentTarget.value.replace(
-                        /\D/g,
-                        ""
-                      );
-                    }}
-                    className="flex-1 h-full px-3 text-[13px] placeholder:text-placeholder-gray focus:outline-none min-w-0"
-                  />
-                </div>
-
-                {errors.phone && (
-                  <p className="text-red-500 text-[10px] mt-1">
-                    {errors.phone.message}
-                  </p>
-                )}
+                  )}
+                />
               </div>
-
               <div className="flex flex-col">
                 <label className="text-sm font-medium">
                   Email Address <span className="text-red-500">*</span>

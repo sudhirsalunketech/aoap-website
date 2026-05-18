@@ -55,7 +55,7 @@ export default function AccountCreatedPopup({
               alt="account created gif"
               width={100}
               height={100}
-              className="!h-30 !w-48"
+              className="!h-30 !w-56"
             />
           </div>
 

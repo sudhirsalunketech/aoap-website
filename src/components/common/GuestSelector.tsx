@@ -12,6 +12,7 @@ import {
 } from "@/constants/configKeys";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
 import { showToast } from "@/lib/toast";
+import { pluralize } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
 import React from "react";
 
@@ -125,9 +126,12 @@ export default function GuestSelector({
               if (adults >= maxAdultsAllowed) {
                 showToast.warning(
                   "Guest limit",
-                  `You can add up to ${maxAdultsAllowed} adult${
-                    maxAdultsAllowed === 1 ? "" : "s"
-                  }.`
+                  `You can add up to ${pluralize({
+                    length: maxAdultsAllowed,
+                    singular: "adult",
+                    plural: "adults",
+                    showCount: true,
+                  })}.`
                 );
                 return;
               }
@@ -144,9 +148,12 @@ export default function GuestSelector({
               if (childrenCount >= maxChildrenAllowed) {
                 showToast.warning(
                   "Guest limit",
-                  `You can add up to ${maxChildrenAllowed} ${
-                    maxChildrenAllowed === 1 ? "child" : "children"
-                  }.`
+                  `You can add up to ${pluralize({
+                    length: maxChildrenAllowed,
+                    singular: "child",
+                    plural: "children",
+                    showCount: true,
+                  })}.`
                 );
                 return;
               }
@@ -162,9 +169,12 @@ export default function GuestSelector({
               if (pets >= maxPetsAllowed) {
                 showToast.warning(
                   "Pet limit",
-                  `You can add up to ${maxPetsAllowed} pet${
-                    maxPetsAllowed === 1 ? "" : "s"
-                  }.`
+                  `You can add up to ${pluralize({
+                    length: maxPetsAllowed,
+                    singular: "pet",
+                    plural: "pets",
+                    showCount: true,
+                  })}.`
                 );
                 return;
               }

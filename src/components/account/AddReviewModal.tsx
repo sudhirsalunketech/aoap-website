@@ -227,7 +227,7 @@ export default function AddReviewModal({
       }
 
       const oversizedFile = uniqueByFile.find(
-        (file) => file.size > MAX_SIZE_MB * 1024 * 1024
+        (file) => file.size > MAX_SIZE_MB
       );
       if (oversizedFile) {
         setImageError(

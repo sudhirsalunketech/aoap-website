@@ -5,6 +5,7 @@ import {
   GroupBookingPayload,
   submitGroupBookingEnquiry,
 } from "@/lib/api/enquiry";
+import { DATE_FNS_YYYY_MM_DD } from "@/constants/dateFormats";
 import { format, startOfToday } from "date-fns";
 import { X } from "lucide-react";
 import Image from "next/image";
@@ -26,6 +27,7 @@ import EmailSvg from "/public/icons/email-2.svg";
 // Import validation logic and types
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import DropDown from "@/components/common/form-fields/DropDown";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import { useBookingLimits } from "@/hooks/useBookingLimits";
 import { useMobile } from "@/hooks/useMobile";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
@@ -35,7 +37,7 @@ import {
   eventTypeData,
 } from "@/lib/constants/requestProposafFormdata";
 import { showToast } from "@/lib/toast";
-import { openUrlWithFallback } from "@/lib/utils";
+import { cn, openUrlWithFallback } from "@/lib/utils";
 import {
   COMPANY_REGEX,
   JOB_TITLE_REGEX,
@@ -85,6 +87,7 @@ export default function RequestProposalSection() {
   const [editingRange, setEditingRange] = useState<DateRange | undefined>(
     undefined
   );
+  const [countryCode, setCountryCode] = useState<string>("");
   const calendarRef = useRef<HTMLDivElement>(null);
   const calendarWrapperRef = useRef<HTMLDivElement>(null);
 
@@ -95,6 +98,7 @@ export default function RequestProposalSection() {
     watch,
     setValue,
     trigger,
+    register,
     formState: { isSubmitting, errors },
   } = useForm<ProposalFormValues>({
     mode: "onTouched",
@@ -164,10 +168,10 @@ export default function RequestProposalSection() {
       range.from.getTime() !== range.to.getTime()
     ) {
       setCalendarRange(range);
-      setValue("startDate", format(range.from, "yyyy-MM-dd"), {
+      setValue("startDate", format(range.from, DATE_FNS_YYYY_MM_DD), {
         shouldValidate: true,
       });
-      setValue("endDate", format(range.to, "yyyy-MM-dd"), {
+      setValue("endDate", format(range.to, DATE_FNS_YYYY_MM_DD), {
         shouldValidate: true,
       });
       setTimeout(() => {
@@ -659,107 +663,41 @@ export default function RequestProposalSection() {
                     maxLength={LIMITS.NAME_MAX}
                     casing="titlecase"
                   />
-                  <div className="flex flex-col gap-1">
-                    <label className={`text-xs font-bold ml-1 ${styles.label}`}>
-                      Phone No. <span className={styles.red}>*</span>
-                    </label>
-                    <div
-                      className={`flex items-center border rounded-md transition-colors ${
-                        errors.phone
-                          ? "border-red-500"
-                          : "border-gray-200 focus-within:border-orange-300"
-                      }`}
-                    >
-                      <div
-                        className="relative h-full shrink-0"
-                        ref={dropdownRef}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setIsCodeOpen((prev) => !prev)}
-                          className="flex h-full cursor-pointer appearance-none items-center whitespace-nowrap rounded-l-md border-r border-border-light-blue bg-white pl-2 pr-5 text-xs text-dark focus:outline-none"
-                        >
-                          <span className="text-xs">
-                            {selectedCountry.code} ({selectedCountry.short})
-                          </span>
-                        </button>
-
-                        <span
-                          className={`pointer-events-none absolute right-1.5 top-1/2 size-0 -translate-y-1/2 border-x-4 border-t-4 border-x-transparent border-t-black transition-transform duration-200 ${isCodeOpen ? "rotate-180" : ""}`}
-                        />
-
-                        {isCodeOpen && (
-                          <div className="absolute left-0 top-full z-50 mt-1 max-h-50 min-w-44 overflow-y-auto rounded-md border border-gray-200 bg-white py-1 shadow-lg">
-                            {COUNTRIES.map((c) => {
-                              const isSelected =
-                                selectedCountry.code === c.code &&
-                                selectedCountry.short === c.short;
-                              return (
-                                <button
-                                  key={`${c.name}-${c.code}`}
-                                  type="button"
-                                  onClick={() => {
-                                    setSelectedCountry(c);
-                                    setIsCodeOpen(false);
-                                  }}
-                                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors duration-150 ${
-                                    isSelected
-                                      ? "bg-gradient-to-r from-gradient-cream-light to-gradient-cream font-semibold text-orange-600"
-                                      : "text-dark hover:bg-light-orange-100"
-                                  }`}
-                                >
-                                  <span className="whitespace-nowrap text-xs">
-                                    {c.code} ({c.short})
-                                  </span>
-                                  <span className="truncate text-xs text-placeholder-gray">
-                                    {c.name}
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
+                  <Controller
+                    name="phone"
+                    control={control}
+                    rules={schemaRule("phone")}
+                    render={({
+                      field: { onChange, onBlur, value, ref },
+                      fieldState: { error },
+                    }) => (
+                      <PhoneInput
+                        label="Phone No."
+                        required
+                        ref={ref}
+                        onChange={onChange}
+                        onBlur={onBlur}
+                        value={value}
+                        countryCode={countryCode}
+                        onCountryCodeChange={setCountryCode}
+                        phoneValidateMode="change"
+                        error={error?.message}
+                        placeholder="Enter Phone Number"
+                        inputMode="numeric"
+                        formGroupClassName="flex flex-col gap-1"
+                        labelClassName={`text-xs font-bold ml-1 ${styles.label}`}
+                        countrySelectClassName="max-w-24"
+                        countryTextClassName="text-sm text-center py-2"
+                        inputWrapperClassName={cn(
+                          "flex items-center border rounded-md transition-colors !h-13",
+                          error
+                            ? "border-red-500"
+                            : "border-gray-200 focus-within:border-orange-300"
                         )}
-                      </div>
-
-                      <Controller
-                        name="phone"
-                        control={control}
-                        rules={schemaRule("phone")}
-                        render={({ field }) => (
-                          <input
-                            {...field}
-                            type="tel"
-                            placeholder="Enter Phone Number"
-                            autoComplete="off"
-                            inputMode="numeric"
-                            maxLength={LIMITS.PHONE_MAX}
-                            onKeyDown={(e) => {
-                              if (
-                                e.key.length === 1 &&
-                                !/[0-9]/.test(e.key) &&
-                                !e.ctrlKey &&
-                                !e.metaKey
-                              ) {
-                                e.preventDefault();
-                              }
-                            }}
-                            onChange={(e) => {
-                              const value = e.target.value
-                                .replace(/\D/g, "")
-                                .slice(0, LIMITS.PHONE_MAX);
-                              field.onChange(value);
-                            }}
-                            className="flex-1 rounded-r-md p-3 text-sm text-dark outline-none placeholder:text-placeholder-gray"
-                          />
-                        )}
+                        inputClassName="flex-1 rounded-r-md p-3 text-sm text-dark outline-none placeholder:text-placeholder-gray"
                       />
-                    </div>
-                    {errors.phone && (
-                      <span className={`text-xs mt-1 italic ${styles.red}`}>
-                        {errors.phone.message}
-                      </span>
                     )}
-                  </div>
+                  />
                   <FormInput
                     control={control}
                     name="email"
@@ -769,7 +707,7 @@ export default function RequestProposalSection() {
                     required
                     rules={schemaRule("email")}
                     allowPattern={/[A-Za-z0-9@._+\-']/}
-                    hintMessage="Only English characters are allowed"
+                    hintMessage="Special Characters not allowed"
                     maxLength={LIMITS.EMAIL_MAX}
                     casing="lowercase"
                   />

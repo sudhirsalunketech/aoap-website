@@ -73,12 +73,12 @@ export default function AnnouncementBar({
           <div className="relative flex-1 overflow-hidden">
             <div className="flex items-center gap-4 text-white whitespace-nowrap animate-marquee">
               <span className={`text-announcement ${styles.mobileSidebarText}`}>
-                All ATV Trails Open
+                All Trails Open
               </span>
-              <ArrowCircleRight className="w-[20px] h-[20px] shrink-0 text-white" />
+              {/* <ArrowCircleRight className="w-[20px] h-[20px] shrink-0 text-white" />
               <span className={`text-announcement ${styles.mobileSidebarText}`}>
                 Lazy River Opening May 1st.
-              </span>
+              </span> */}
               <ArrowCircleRight className="w-[20px] h-[20px] shrink-0 text-white" />
               <span className={`text-announcement ${styles.mobileSidebarText}`}>
                 Cabins 70% Booked

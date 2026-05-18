@@ -547,7 +547,7 @@ export default function MainNavbarV2({
                 <Logo
                   variant="light"
                   width={100}
-                  height={50}
+                  height={60}
                   className="flex items-center gap-3"
                 />
                 <span className="sr-only">AOAP Home</span>
@@ -671,13 +671,13 @@ export default function MainNavbarV2({
             } relative`}
           >
             {/* Use consistent layout - no width/padding changes on dropdown */}
-            <div className="w-full mx-auto max-w-full pr-8 flex h-20 items-center justify-between gap-15 pl-8em">
+            <div className="w-full mx-auto max-w-full pr-8 flex h-20 items-center justify-between gap-10 pl-[7.85em]">
               {/* Logo */}
               <Logo
                 variant={isDropdownActive ? "dark" : "light"}
-                width={115}
-                height={60}
-                className={`flex items-center gap-9 shrink-0 ${styles.logoContainer}`}
+                width={148}
+                height={70}
+                className={`flex items-center gap-8 shrink-0 ${styles.logoContainer}`}
               />
               <span className="sr-only">AOAP Home</span>
 
@@ -762,7 +762,7 @@ export default function MainNavbarV2({
                     isDropdownActive ? "text-[var(--dark-ink)]" : "text-white"
                   } ${styles.loginButton}`}
                   isAccountActive={isAccountActive}
-                  onNavigateAccount={() => router.push("/account")}
+                  onNavigateAccount={() => router.push("account/profile")}
                   onLogout={() => setShowLogoutConfirm(true)}
                 />
               )}
@@ -818,7 +818,7 @@ export default function MainNavbarV2({
           <div
             className={`w-full mx-auto max-w-full px-8 flex h-20 items-center relative ${
               stickyShowsNavLinks
-                ? `justify-between gap-15 pr-8 ${showBackButton ? "" : "pl-8em"}`
+                ? `justify-between gap-10 pr-8 ${showBackButton ? "" : "pl-[7.85em]"}`
                 : "justify-center"
             }`}
           >
@@ -846,8 +846,8 @@ export default function MainNavbarV2({
             {/* Logo: in flow when sticky+nav (match transparent header alignment), absolute when sticky+widget */}
             <Logo
               variant="dark"
-              width={115}
-              height={60}
+              width={140}
+              height={70}
               className={`flex items-center gap-9 shrink-0 ${styles.logoContainerLight} ${
                 stickyShowsNavLinks ? "" : "absolute left-[8em]"
               }`}
@@ -955,7 +955,7 @@ export default function MainNavbarV2({
                   firstName={profile?.firstName}
                   triggerClassName={`flex items-center gap-2 text-[var(--dark-ink)] ${styles.loginButton}`}
                   isAccountActive={isAccountActive}
-                  onNavigateAccount={() => router.push("/account")}
+                  onNavigateAccount={() => router.push("account/profile")}
                   onLogout={() => setShowLogoutConfirm(true)}
                 />
               )}

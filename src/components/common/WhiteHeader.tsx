@@ -22,7 +22,7 @@ import Logo from "@/components/ui/Logo";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { Link, useRouter } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { cn, pluralize } from "@/lib/utils";
 import { format as formatDate, parseISO } from "date-fns";
 import { Settings2 } from "lucide-react";
 import Image from "next/image";
@@ -446,8 +446,12 @@ export default function WhiteHeader({
                     <div className="flex flex-col">
                       {isBookingSearchExpanded && (
                         <span className="booking-search-days-count">
-                          {displayNights}{" "}
-                          {displayNights === 1 ? "Night" : "Nights"}
+                          {pluralize({
+                            length: displayNights,
+                            singular: "Night",
+                            plural: "Nights",
+                            showCount: true,
+                          })}
                         </span>
                       )}
                       <span className="booking-search-date">

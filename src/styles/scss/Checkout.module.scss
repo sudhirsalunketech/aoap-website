@@ -1,7 +1,7 @@
 @use "./variables" as *;
 
 .checkoutContainer {
-  padding: 1.0625rem 8.75rem 1rem 6rem;
+  padding: 1.0625rem 6rem;
 }
 
 .mainLayoutBackground {
@@ -73,9 +73,10 @@
 }
 
 .mainLayout {
-  width: 100vw;
+  // width: 100vw;
   padding-bottom: 50px;
   display: flex;
+  gap: 6rem;
 }
 
 .loginToggle {

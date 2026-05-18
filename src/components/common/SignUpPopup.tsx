@@ -38,11 +38,16 @@ import {
   verifyBatchOtp,
   verifyMobileLoginOtp,
   type MobileLoginResponse,
+  type ResendOtpPayload,
   type VerifyBatchOtpPayload,
 } from "@/lib/api/guests";
 import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import {
   EDIT_MOBILE_MAX_DIGITS,
+  MOBILE_AUTH_SHEET_COLLAPSE_PX,
+  MOBILE_AUTH_SHEET_DISMISS_PX,
+  MOBILE_AUTH_SHEET_EXPAND_PX,
+  MOBILE_AUTH_SHEET_WHEEL_MIN_ABS,
   validateEmailIndustry,
   validateUsPhone10,
 } from "@/lib/constants/authValidation";
@@ -55,9 +60,10 @@ import {
 } from "@/store/features/authSlice";
 import { useAppDispatch } from "@/store/hooks";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
+import { ResendOtpChannel } from "@/types/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isAxiosError } from "axios";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
@@ -72,6 +78,9 @@ type SignUpPopupProps = {
   children: React.ReactNode;
   countryCodeOptions?: string[];
   defaultView?: "register" | "login";
+  /** Controlled open state (e.g. checkout opens signup after forgot-password “Sign Up”). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 const AUTH_TOAST_COPY = {
@@ -81,30 +90,24 @@ const AUTH_TOAST_COPY = {
   },
   loggedIn: {
     title: "Logged in successfully",
-    message: "Welcome back! You&apos;re now signed in.",
+    message: "Welcome back! You're now signed in.",
   },
   loggedOut: {
     title: "Logged out",
-    message: "You&apos;ve been signed out successfully.",
+    message: "You've been signed out successfully.",
   },
 } as const;
 
-/** Mobile login/OTP bottom sheet: avoid reacting to finger jitter (touchmove fired per pixel). */
-const MOBILE_AUTH_SHEET_EXPAND_PX = 36;
-/** Collapse / dismiss only when swipe is clearly intentional (not email→password drift). */
-const MOBILE_AUTH_SHEET_COLLAPSE_PX = 110;
-const MOBILE_AUTH_SHEET_DISMISS_PX = 200;
-const MOBILE_AUTH_SHEET_WHEEL_MIN_ABS = 20;
 let hasConsumedAuthLoginOpen = false;
 
-/** If the gesture begins on a credential or form control, never treat it as sheet dismiss (parent still receives bubbled events). */
+/** If the gesture begins on editable controls, don't treat it as sheet gesture. */
 function touchStartedOnAuthSheetFormControl(
   target: EventTarget | null
 ): boolean {
   if (!(target instanceof Element)) return false;
   return Boolean(
     target.closest(
-      "input, textarea, select, button, a, label, [role=&apos;combobox&apos;], [role=&apos;listbox&apos;], [role=&apos;option&apos;], [role=&apos;spinbutton&apos;]"
+      "input, textarea, select, [contenteditable='true'], [role='combobox'], [role='spinbutton'], [role='textbox']"
     )
   );
 }
@@ -147,6 +150,8 @@ export default function SignUpPopup({
   children,
   countryCodeOptions = [],
   defaultView = "login",
+  open: openProp,
+  onOpenChange,
 }: SignUpPopupProps) {
   const router = useRouter();
   const mergedCountryCodeOptions = useMemo(
@@ -160,16 +165,37 @@ export default function SignUpPopup({
     [countryCodeOptions]
   );
 
-  const [open, setOpen] = useState(false);
-  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [internalOpen, setInternalOpen] = useState<boolean>(false);
+  const isControlled = openProp !== undefined;
+  const dialogOpen = isControlled ? openProp : internalOpen;
+
+  const setDialogOpen = useCallback(
+    (next: boolean) => {
+      if (!isControlled) setInternalOpen(next);
+      onOpenChange?.(next);
+    },
+    [isControlled, onOpenChange]
+  );
+
+  const [showSuccessPopup, setShowSuccessPopup] = useState<boolean>(false);
   const [pendingPostSignupHydration, setPendingPostSignupHydration] =
-    useState(false);
+    useState<boolean>(false);
   const [activeView, setActiveView] = useState<
     "register" | "login" | "forgotPassword"
   >(defaultView);
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [countryCode, setCountryCode] = useState("+1");
-  const [loginPhoneError, setLoginPhoneError] = useState("");
+
+  const prevControlledOpenRef = useRef(false);
+  useEffect(() => {
+    if (openProp === undefined) return;
+    if (openProp && !prevControlledOpenRef.current) {
+      setActiveView(defaultView);
+    }
+    prevControlledOpenRef.current = openProp === true;
+  }, [openProp, defaultView]);
+
+  const [phoneNumber, setPhoneNumber] = useState<string>("");
+  const [countryCode, setCountryCode] = useState<string>("+1");
+  const [loginPhoneError, setLoginPhoneError] = useState<string>("");
   const [liveFieldErrors, setLiveFieldErrors] = useState<{
     firstName?: string;
     lastName?: string;
@@ -177,19 +203,23 @@ export default function SignUpPopup({
     email?: string;
     loginEmail?: string;
   }>({});
-  const [promotions, setPromotions] = useState(true);
-  const [whtsappNotifications, setWhtsappNotifications] = useState(true);
+  const [promotions, setPromotions] = useState<boolean>(true);
+  const [whtsappNotifications, setWhtsappNotifications] =
+    useState<boolean>(true);
   const [loginMode, setLoginMode] = useState<"phone" | "email">("email");
-  const [isPhoneViewport, setIsPhoneViewport] = useState(false);
-  const [isLoginSheetExpanded, setIsLoginSheetExpanded] = useState(false);
-  const [isOtpSheetExpanded, setIsOtpSheetExpanded] = useState(false);
-  const [phoneLoginSubmitting, setPhoneLoginSubmitting] = useState(false);
+  const [isPhoneViewport, setIsPhoneViewport] = useState<boolean>(false);
+  const [isLoginSheetExpanded, setIsLoginSheetExpanded] =
+    useState<boolean>(false);
+  const [isOtpSheetExpanded, setIsOtpSheetExpanded] = useState<boolean>(false);
+  const [phoneLoginSubmitting, setPhoneLoginSubmitting] =
+    useState<boolean>(false);
 
   // OTP Verification state
-  const [otpOnlyMode, setOtpOnlyMode] = useState(false);
-  const [showOtpVerification, setShowOtpVerification] = useState(false);
-  const [registeredEmail, setRegisteredEmail] = useState("");
-  const [registeredPhone, setRegisteredPhone] = useState("");
+  const [otpOnlyMode, setOtpOnlyMode] = useState<boolean>(false);
+  const [showOtpVerification, setShowOtpVerification] =
+    useState<boolean>(false);
+  const [registeredEmail, setRegisteredEmail] = useState<string>("");
+  const [registeredPhone, setRegisteredPhone] = useState<string>("");
   const [mobileOtp, setMobileOtp] = useState<string[]>([
     "",
     "",
@@ -199,25 +229,28 @@ export default function SignUpPopup({
     "",
   ]);
   const [emailOtp, setEmailOtp] = useState<string[]>(["", "", "", "", "", ""]);
-  const [mobileTimer, setMobileTimer] = useState(60);
-  const [emailTimer, setEmailTimer] = useState(60);
-  const [otpVerifying, setOtpVerifying] = useState(false);
-  const [otpSuccess, setOtpSuccess] = useState(false);
+  const [mobileTimer, setMobileTimer] = useState<number>(60);
+  const [emailTimer, setEmailTimer] = useState<number>(60);
+  const [otpVerifying, setOtpVerifying] = useState<boolean>(false);
+  const [otpSuccess, setOtpSuccess] = useState<boolean>(false);
   const [signupOtpToken, setSignupOtpToken] = useState<string | null>(null);
-  const [mobileLoginOtpMode, setMobileLoginOtpMode] = useState(false);
+  const [mobileLoginOtpMode, setMobileLoginOtpMode] = useState<boolean>(false);
   // Track which channels need verification
-  const [needsEmailVerification, setNeedsEmailVerification] = useState(true);
-  const [needsMobileVerification, setNeedsMobileVerification] = useState(true);
+  const [needsEmailVerification, setNeedsEmailVerification] =
+    useState<boolean>(true);
+  const [needsMobileVerification, setNeedsMobileVerification] =
+    useState<boolean>(true);
 
   // Edit contact state
-  const [editingEmail, setEditingEmail] = useState(false);
-  const [editingMobile, setEditingMobile] = useState(false);
-  const [editEmailValue, setEditEmailValue] = useState("");
-  const [editMobileCountryCode, setEditMobileCountryCode] = useState("+1");
-  const [editMobileDigits, setEditMobileDigits] = useState("");
-  const [editEmailError, setEditEmailError] = useState("");
-  const [editMobileError, setEditMobileError] = useState("");
-  const [editContactLoading, setEditContactLoading] = useState(false);
+  const [editingEmail, setEditingEmail] = useState<boolean>(false);
+  const [editingMobile, setEditingMobile] = useState<boolean>(false);
+  const [editEmailValue, setEditEmailValue] = useState<string>("");
+  const [editMobileCountryCode, setEditMobileCountryCode] =
+    useState<string>("+1");
+  const [editMobileDigits, setEditMobileDigits] = useState<string>("");
+  const [editEmailError, setEditEmailError] = useState<string>("");
+  const [editMobileError, setEditMobileError] = useState<string>("");
+  const [editContactLoading, setEditContactLoading] = useState<boolean>(false);
 
   const mobileOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const emailOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -355,19 +388,19 @@ export default function SignUpPopup({
   );
 
   useEffect(() => {
-    if (!open || activeView !== "login") {
+    if (!dialogOpen || activeView !== "login") {
       setIsLoginSheetExpanded(false);
     }
-  }, [open, activeView]);
+  }, [dialogOpen, activeView]);
 
   useEffect(() => {
-    if (!open || !isOtpMobileLayout) {
+    if (!dialogOpen || !isOtpMobileLayout) {
       setIsOtpSheetExpanded(false);
     }
-  }, [open, isOtpMobileLayout]);
+  }, [dialogOpen, isOtpMobileLayout]);
 
   useEffect(() => {
-    if (!open || !isOtpMobileLayout) {
+    if (!dialogOpen || !isOtpMobileLayout) {
       return;
     }
 
@@ -383,11 +416,11 @@ export default function SignUpPopup({
     });
 
     return () => window.cancelAnimationFrame(rafId);
-  }, [open, isOtpMobileLayout]);
+  }, [dialogOpen, isOtpMobileLayout]);
 
   // Desktop: reset scroll so OTP starts at the top (signup path or phone-login OTP with shared OTP panel).
   useEffect(() => {
-    if (!open || !showOtpVerification || isPhoneViewport) {
+    if (!dialogOpen || !showOtpVerification || isPhoneViewport) {
       return;
     }
     if (activeView !== "register" && !isLoginMobileOtpStep) {
@@ -405,7 +438,7 @@ export default function SignUpPopup({
 
     return () => window.cancelAnimationFrame(rafId);
   }, [
-    open,
+    dialogOpen,
     showOtpVerification,
     activeView,
     isPhoneViewport,
@@ -481,7 +514,7 @@ export default function SignUpPopup({
     hasConsumedAuthLoginOpen = true;
 
     setActiveView("login");
-    setOpen(true);
+    setDialogOpen(true);
 
     // remove query so modal doesn't reopen on refresh
     const params = new URLSearchParams(searchParams.toString());
@@ -540,12 +573,23 @@ export default function SignUpPopup({
     refs.current[nextIndex]?.focus();
   };
 
-  const handleResendOtp = async (type: "EMAIL" | "PHONE") => {
+  const handleResendOtp = async (
+    channel: ResendOtpChannel.EMAIL | ResendOtpChannel.PHONE
+  ) => {
     try {
-      await resendOtp({ type }, getOtpRequestToken());
+      const emailTrim = registeredEmail.trim();
+      const mobileTrim = registeredPhone.trim();
+      const payload: ResendOtpPayload = { type: channel };
+      if (emailTrim) {
+        payload.email = normalizeEmail(emailTrim);
+      }
+      if (mobileTrim) {
+        payload.mobile = mobileTrim;
+      }
+      await resendOtp(payload, getOtpRequestToken());
       showToast.success("Success!", "OTP has been sent successfully.");
       // Reset the specific timer
-      if (type === "PHONE") {
+      if (channel === ResendOtpChannel.PHONE) {
         setMobileTimer(60);
       } else {
         setEmailTimer(60);
@@ -747,7 +791,7 @@ export default function SignUpPopup({
       if (isNewAccountSignup) {
         flushSync(() => {
           resetOtpState();
-          setOpen(false);
+          setDialogOpen(false);
           setActiveView(defaultView);
           resetAllForms();
           setPendingPostSignupHydration(true);
@@ -757,7 +801,7 @@ export default function SignUpPopup({
         }, 300);
       } else {
         resetOtpState();
-        setOpen(false);
+        setDialogOpen(false);
         setActiveView(defaultView);
         resetAllForms();
       }
@@ -792,7 +836,7 @@ export default function SignUpPopup({
 
   const handleClose = () => {
     resetOtpState();
-    setOpen(false);
+    setDialogOpen(false);
     setActiveView(defaultView);
     setIsLoginSheetExpanded(false);
     setIsOtpSheetExpanded(false);
@@ -892,6 +936,8 @@ export default function SignUpPopup({
     if (!isLoginSheetExpanded) {
       if (event.deltaY < -MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) {
         setIsLoginSheetExpanded(true);
+      } else if (event.deltaY > MOBILE_AUTH_SHEET_WHEEL_MIN_ABS && isAtTop) {
+        handleClose();
       }
       return;
     }
@@ -1287,23 +1333,22 @@ export default function SignUpPopup({
       setMobileTimer(60);
       setEmailTimer(0);
       showToast.success("Success!", "OTP has been sent successfully.");
-    } catch (err) {
-      const error = err as { response?: { data?: { message?: string } } };
-      const backendMessage = error?.response?.data?.message || "";
-
-      // Check if the error is related to being unverified
-      if (backendMessage.toLowerCase().includes("not verified")) {
-        showToast.error(
-          "Not Registered",
-          "You&apos;re not registered yet. Please sign up to verify your account"
-        );
-        setLoginPhoneError(""); // Clear the red text under the input if you only want the toast
-      } else {
-        // Fallback for other errors (wrong number format, server down, etc.)
-        const defaultMessage =
-          backendMessage || "Failed to send OTP. Please try again.";
-        setLoginPhoneError(defaultMessage);
-        showToast.error("Error!", defaultMessage);
+    } catch (error) {
+      if (isAxiosError(error)) {
+        const serverMessage =
+          error.response?.data?.message || "Internal server error";
+        const normalizedMessage = serverMessage.toLowerCase();
+        const notRegisteredCopy =
+          "Guest not registered. Please sign up or use a different number.";
+        if (
+          normalizedMessage.includes("guest not found") ||
+          normalizedMessage.includes("not registered") ||
+          normalizedMessage.includes("pending account")
+        ) {
+          showToast.error("Error", notRegisteredCopy);
+        } else {
+          showToast.error("Error", serverMessage);
+        }
       }
     } finally {
       setPhoneLoginSubmitting(false);
@@ -1354,7 +1399,7 @@ export default function SignUpPopup({
         if (emailUnverified || mobileUnverified) {
           showToast.error(
             "Not Registered",
-            "You&apos;re not registered yet. Please sign up to verify your account"
+            "You're not registered yet. Please sign up to verify your account"
           );
 
           // Reset login form fields to clear the unverified state
@@ -1375,14 +1420,12 @@ export default function SignUpPopup({
         AUTH_TOAST_COPY.loggedIn.message
       );
       handleClose();
-    } catch {
-      showToast.error(
-        AUTH_TOAST_COPY.loginFailed.title,
-        AUTH_TOAST_COPY.loginFailed.message,
-        {
-          duration: 10000,
-        }
-      );
+    } catch (error) {
+      if (isAxiosError(error)) {
+        const serverMessage =
+          error.response?.data?.message || "An unexpected error occurred";
+        showToast.error("Error", serverMessage);
+      }
     }
   };
 
@@ -1400,10 +1443,10 @@ export default function SignUpPopup({
   return (
     <>
       <Dialog
-        open={open}
+        open={dialogOpen}
         onOpenChange={(value) => {
           if (value) {
-            setOpen(true);
+            setDialogOpen(true);
           } else {
             handleClose();
           }
@@ -1505,7 +1548,7 @@ export default function SignUpPopup({
                         className={`${styles.closeButton} ${styles.registerCloseButton}`}
                         aria-label="Close sign up"
                       >
-                        <ChevronLeft size="6" />
+                        <X className="size-6" />
                       </button>
                     </>
                   )}
@@ -1534,15 +1577,12 @@ export default function SignUpPopup({
                         placeholder="Enter Phone Number"
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
-                        countryCodeOptions={mergedCountryCodeOptions}
                         formGroupClassName={styles.formGroup}
                         labelClassName={checkoutStyles.formLabel}
                         inputWrapperClassName={checkoutStyles.phoneWrapper}
                         inputClassName={checkoutStyles.phoneInput}
                         countrySelectClassName={checkoutStyles.countrySelect}
-                        dividerClassName={checkoutStyles.divider}
                         value={phoneNumber}
-                        maxLength={10}
                         onChange={(e) =>
                           setPhoneNumber(normalizePhoneDigits(e.target.value))
                         }
@@ -1762,15 +1802,10 @@ export default function SignUpPopup({
                                         );
                                       setEditMobileError(error);
                                     }}
-                                    countryCodeOptions={
-                                      mergedCountryCodeOptions
-                                    }
                                     showCountryShortInSelector={false}
                                     value={editMobileDigits}
                                     onChange={handleEditMobileDigitsChange}
                                     onBlur={handleEditMobileDigitsBlur}
-                                    maxLength={15}
-                                    inputMode="numeric"
                                     placeholder="Enter new mobile number"
                                     formGroupClassName={
                                       styles.editContactPhoneField
@@ -1782,10 +1817,6 @@ export default function SignUpPopup({
                                     inputClassName={checkoutStyles.phoneInput}
                                     countrySelectClassName={
                                       checkoutStyles.countrySelect
-                                    }
-                                    dividerClassName={checkoutStyles.divider}
-                                    errorClassName={
-                                      styles.editContactInlineError
                                     }
                                   />
                                   <div
@@ -1873,7 +1904,9 @@ export default function SignUpPopup({
                             <button
                               type="button"
                               disabled={mobileTimer > 0}
-                              onClick={() => handleResendOtp("PHONE")}
+                              onClick={() =>
+                                handleResendOtp(ResendOtpChannel.PHONE)
+                              }
                               className={styles.resendTxt}
                               style={{
                                 opacity: mobileTimer > 0 ? 0.5 : 1,
@@ -2029,7 +2062,9 @@ export default function SignUpPopup({
                             <button
                               type="button"
                               disabled={emailTimer > 0}
-                              onClick={() => handleResendOtp("EMAIL")}
+                              onClick={() =>
+                                handleResendOtp(ResendOtpChannel.EMAIL)
+                              }
                               className={styles.resendTxt}
                               style={{
                                 opacity: emailTimer > 0 ? 0.5 : 1,
@@ -2171,7 +2206,6 @@ export default function SignUpPopup({
                         autoComplete="off"
                         countryCode={countryCode}
                         onCountryCodeChange={setCountryCode}
-                        countryCodeOptions={mergedCountryCodeOptions}
                         error={
                           liveFieldErrors.phoneNumber ||
                           errors.phoneNumber?.message
@@ -2182,7 +2216,6 @@ export default function SignUpPopup({
                         inputClassName={checkoutStyles.phoneInput}
                         countrySelectClassName={checkoutStyles.countrySelect}
                         inputMode="numeric"
-                        maxLength={10}
                         onInput={(e) => {
                           const target = e.currentTarget;
                           const raw = target.value;
@@ -2287,13 +2320,13 @@ export default function SignUpPopup({
                           labelClassName={styles.cbLabel}
                         />
 
-                        <Checkbox
+                        {/* <Checkbox
                           checked={whtsappNotifications}
                           onChange={setWhtsappNotifications}
                           label="I would like to get WhatsApp notifications."
                           inputClassName={styles.signupCheckboxInput}
                           labelClassName={styles.cbLabel}
-                        />
+                        /> */}
                       </div>
 
                       <div className={styles.btnWrapper}>
@@ -2474,7 +2507,6 @@ export default function SignUpPopup({
                       autoComplete="off"
                       countryCode={countryCode}
                       onCountryCodeChange={setCountryCode}
-                      countryCodeOptions={mergedCountryCodeOptions}
                       error={loginPhoneError}
                       formGroupClassName={`${checkoutStyles.formGroup} ${styles.loginFieldWidth} mb-4`}
                       labelClassName={checkoutStyles.formLabel}
@@ -2482,7 +2514,6 @@ export default function SignUpPopup({
                       inputClassName={checkoutStyles.phoneInput}
                       countrySelectClassName={checkoutStyles.countrySelect}
                       value={phoneNumber}
-                      maxLength={10}
                       onChange={(e) => {
                         const raw = e.target.value;
                         const normalized = normalizePhoneDigits(raw);

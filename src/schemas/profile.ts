@@ -43,9 +43,6 @@ export const UpdateProfileSchema = z.object({
       /^[A-Za-z][A-Za-z\s'-]*$/,
       "Last name can contain only letters, spaces, apostrophes, and hyphens"
     ),
-  gender: z.enum(["MALE", "FEMALE", "OTHER"], {
-    message: "Please select a valid gender",
-  }),
   dob: z
     .string()
     .min(1, "Date of birth is required")

@@ -1,10 +1,49 @@
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 import type { ApiError } from "@/types/error";
-
+import { DateFormat } from "@/types/utils";
+import { clsx, type ClassValue } from "clsx";
+import { format, isValid, parse } from "date-fns";
+import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+export const getCurrencyFormat = (
+  value: number,
+  isCompact: boolean = false
+) => {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    notation: isCompact ? "compact" : "standard",
+  }).format(value);
+};
+
+export type PluralizeOptions = {
+  length: number;
+  singular: string;
+  plural: string;
+  showCount?: boolean;
+};
+
+/**
+ * Pick the singular or plural form of a noun based on `length`, optionally
+ * prefixed with the count.
+ *
+ * @example pluralize({ length: 1, singular: "Night", plural: "Nights" }) // "Night"
+ * @example pluralize({ length: 2, singular: "Night", plural: "Nights", showCount: true }) // "2 Nights"
+ * @example pluralize({ length: 0, singular: "Guest", plural: "Guests", showCount: true }) // "0 Guest"
+ */
+export const pluralize = (options: PluralizeOptions): string => {
+  let pluralizedWord = options.showCount ? options.length.toString() + " " : "";
+
+  if (options.length > 1) {
+    pluralizedWord += options.plural;
+  } else {
+    pluralizedWord += options.singular;
+  }
+
+  return pluralizedWord;
+};
 
 export const deepClone = <T>(obj: T): T => {
   try {
@@ -126,15 +165,104 @@ export const convertFromISODate = (isoDate: string): string => {
   return isoDate;
 };
 
-// Helper function to format date
-export const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+/**
+ * Normalize date string to YYYY-MM-DD format
+ * Supports DD-MM-YYYY and returns original value for other formats
+ */
+export const normalizeDateString = (date?: string | null): string => {
+  if (!date) return "";
+
+  const trimmedDate = date.trim();
+
+  const parsedDate = parse(trimmedDate, "dd-MM-yyyy", new Date());
+
+  if (isValid(parsedDate)) {
+    return format(parsedDate, "yyyy-MM-dd");
+  }
+
+  return trimmedDate;
 };
+
+/**
+ * Generic date formatter
+ */
+export const getDateFormat = (
+  date: string | null | undefined,
+  dateFormat?: DateFormat
+): string => {
+  if (date === null || date === undefined) {
+    return "N/A";
+  }
+
+  const normalizedDate = normalizeDateString(date);
+
+  const dateObj = new Date(normalizedDate);
+
+  // Prevent Invalid time value error
+  if (Number.isNaN(dateObj.getTime())) {
+    return "N/A";
+  }
+
+  switch (dateFormat) {
+    case DateFormat.DATE_IN_WORDS:
+      return format(dateObj, "PP");
+
+    case DateFormat.DATE_IN_WORDS_WITHOUT_YEAR:
+      return format(dateObj, "MMM dd");
+
+    case DateFormat.DATE_IN_WORDS_WITH_TIME:
+      return format(dateObj, "PP hh:mm a");
+
+    case DateFormat.DATE_IN_YYYY_MM_DD:
+      return format(dateObj, "yyyy-MM-dd");
+
+    case DateFormat.TIME_IN_12_HOURS:
+      return format(dateObj, "hh:mm a");
+
+    case DateFormat.WEEKDAY_IN_WORDS:
+      return format(dateObj, "EEE");
+
+    case DateFormat.MONTH_FULL:
+      return format(dateObj, "MMMM");
+
+    case DateFormat.MONTH_WITH_YEAR:
+      return format(dateObj, "MMMM yyyy");
+
+    case DateFormat.SHORT_WEEKDAY_MONTH_DAY:
+      return format(dateObj, "EEE, MMM d");
+
+    case DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR:
+      return format(dateObj, "EEE, MMM d, yyyy");
+
+    default:
+      return dateObj.toLocaleDateString("en-US", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+  }
+};
+
+/**
+ * Helper function to format date
+ */
+export const formatDate = (dateString: string): string => {
+  return getDateFormat(dateString, DateFormat.DATE_IN_WORDS);
+};
+
+/**
+ * Helper function to get full name
+ */
+export function getFullName(firstName?: string, lastName?: string): string {
+  return `${firstName || ""} ${lastName || ""}`.trim() || "N/A";
+}
+
+export function getNameInitials(firstName?: string, lastName?: string): string {
+  return (
+    (firstName ? firstName.charAt(0).toUpperCase() : "") +
+    (lastName ? lastName.charAt(0).toUpperCase() : "")
+  );
+}
 
 // Helper function to extract guestId from JWT token
 export const getGuestIdFromToken = (): string => {

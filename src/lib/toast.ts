@@ -22,7 +22,7 @@ interface ToastOptions {
  * Default toast configuration
  */
 const DEFAULT_OPTIONS: ToastOptions = {
-  duration: 4000,
+  duration: 5000,
 };
 
 /**

@@ -6,6 +6,7 @@ export const AMENITY_DATA = {
     slug: "resort-pool",
     title: "Resort Pool Complex",
     subtitle: "Your Post-Adventure Oasis",
+    infotext: "Pool is open. Lazy River is down for maintenance.",
     description: `Take a break from the trails, tracks, and outdoor thrills, the pool complex at AOAP is the perfect place to lounge, cool off, and show off your cannonball skills.
 
 Our pool complex features two adult pools, a dedicated kids' section, and a lazy river where you can float your way to total relaxation.Whether you're splashing with the family or catching some sun poolside, you'll find everything you need to recharge before your next adventure.

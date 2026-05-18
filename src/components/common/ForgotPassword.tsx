@@ -2,15 +2,31 @@
 
 import styles from "@/components/common/SignUpPopup.module.scss";
 import { resetGuestPassword } from "@/lib/api/guests";
-import { validateEmailIndustry } from "@/lib/constants/authValidation";
+import {
+  MOBILE_AUTH_SHEET_COLLAPSE_PX,
+  MOBILE_AUTH_SHEET_DISMISS_PX,
+  MOBILE_AUTH_SHEET_EXPAND_PX,
+  MOBILE_AUTH_SHEET_WHEEL_MIN_ABS,
+  validateEmailIndustry,
+} from "@/lib/constants/authValidation";
 import { showToast } from "@/lib/toast";
 import checkoutStyles from "@/styles/scss/Checkout.module.scss";
+import { isAxiosError } from "axios";
 import { ChevronLeft, Mail, X } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState, type FormEvent } from "react";
 import BackButton from "./BackButton";
 import CTAButtonV2 from "./CTAButtonV2";
 import TextInput from "./form-fields/TextInput";
+
+function touchStartedOnFormControl(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  return Boolean(
+    target.closest(
+      "input, textarea, select, [contenteditable='true'], [role='combobox'], [role='spinbutton'], [role='textbox']"
+    )
+  );
+}
 
 type ForgotPasswordProps = {
   setView: (view: "register" | "login" | "forgotPassword") => void;
@@ -37,6 +53,9 @@ export default function ForgotPassword({
   const handleTouchStartYRef = useRef<number | null>(null);
   const handleTouchDeltaYRef = useRef(0);
   const formTouchStartYRef = useRef<number | null>(null);
+  const formTouchMaxDownRef = useRef(0);
+  const formTouchMaxUpRef = useRef(0);
+  const formGestureFromControlRef = useRef(false);
 
   // Touch handlers for mobile handle
   const handleHandleTouchStart = (e: React.TouchEvent<HTMLButtonElement>) => {
@@ -65,43 +84,71 @@ export default function ForgotPassword({
 
   const handleFormWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (!isPhoneViewport) return;
-    if (Math.abs(e.deltaY) <= 3) return;
+    if (Math.abs(e.deltaY) < MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) return;
     const isAtTop = e.currentTarget.scrollTop <= 0;
     if (!isSheetExpanded) {
-      if (e.deltaY < -3) setIsSheetExpanded(true);
+      if (e.deltaY < -MOBILE_AUTH_SHEET_WHEEL_MIN_ABS) {
+        setIsSheetExpanded(true);
+      } else if (e.deltaY > MOBILE_AUTH_SHEET_WHEEL_MIN_ABS && isAtTop) {
+        onClose();
+      }
       return;
     }
-    if (e.deltaY > 3 && isAtTop) setIsSheetExpanded(false);
+    if (e.deltaY > MOBILE_AUTH_SHEET_WHEEL_MIN_ABS && isAtTop)
+      setIsSheetExpanded(false);
   };
 
   const handleFormTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    formGestureFromControlRef.current = touchStartedOnFormControl(e.target);
     formTouchStartYRef.current = e.touches[0]?.clientY ?? null;
+    formTouchMaxDownRef.current = 0;
+    formTouchMaxUpRef.current = 0;
   };
 
   const handleFormTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
     if (!isPhoneViewport) return;
     const startY = formTouchStartYRef.current;
     if (startY == null) return;
-    const isAtTop = e.currentTarget.scrollTop <= 0;
     const deltaY = e.touches[0].clientY - startY;
-    if (!isSheetExpanded && deltaY < -14) {
-      setIsSheetExpanded(true);
-      formTouchStartYRef.current = null;
-      return;
-    }
-    if (!isSheetExpanded && deltaY > 64 && isAtTop) {
-      onClose();
-      formTouchStartYRef.current = null;
-      return;
-    }
-    if (isSheetExpanded && deltaY > 14 && isAtTop) {
-      setIsSheetExpanded(false);
-      formTouchStartYRef.current = null;
-    }
+    formTouchMaxDownRef.current = Math.max(formTouchMaxDownRef.current, deltaY);
+    formTouchMaxUpRef.current = Math.max(formTouchMaxUpRef.current, -deltaY);
   };
 
-  const handleFormTouchEnd = () => {
+  const handleFormTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const startedOnField = formGestureFromControlRef.current;
+    const isAtTop = e.currentTarget.scrollTop <= 0;
+    const maxDown = formTouchMaxDownRef.current;
+    const maxUp = formTouchMaxUpRef.current;
+
     formTouchStartYRef.current = null;
+    formTouchMaxDownRef.current = 0;
+    formTouchMaxUpRef.current = 0;
+    formGestureFromControlRef.current = false;
+
+    // Gestures starting on inputs/controls should never collapse/dismiss sheet.
+    if (startedOnField) return;
+
+    if (!isSheetExpanded && maxUp >= MOBILE_AUTH_SHEET_EXPAND_PX) {
+      setIsSheetExpanded(true);
+      return;
+    }
+
+    if (
+      !isSheetExpanded &&
+      maxDown >= MOBILE_AUTH_SHEET_DISMISS_PX &&
+      isAtTop
+    ) {
+      onClose();
+      return;
+    }
+
+    if (
+      isSheetExpanded &&
+      maxDown >= MOBILE_AUTH_SHEET_COLLAPSE_PX &&
+      isAtTop
+    ) {
+      setIsSheetExpanded(false);
+    }
   };
 
   // API calls
@@ -123,11 +170,12 @@ export default function ForgotPassword({
     try {
       await resetGuestPassword({ email: value });
       setSent(true);
-    } catch {
-      showToast.error(
-        "Error",
-        "Something went wrong , please try again later."
-      );
+    } catch (error) {
+      if (isAxiosError(error)) {
+        const serverMessage =
+          error.response?.data?.message || "An unexpected error occurred";
+        showToast.error("Error", serverMessage);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -168,7 +216,17 @@ export default function ForgotPassword({
         className={`${styles.imageContainer} ${
           isPhoneViewport ? styles.loginImageContainer : ""
         }`}
-      />
+      >
+        {!isPhoneViewport && (
+          <Image
+            src="/images/AOA-icon-white-text-transparent.png"
+            alt="AOA"
+            width={120}
+            height={55.31}
+            className={styles.panelLogoImage}
+          />
+        )}
+      </div>
       <div
         className={`${styles.formContent} ${
           isPhoneViewport ? styles.loginFormContent : ""
@@ -263,15 +321,15 @@ export default function ForgotPassword({
                   iconWrapperClassName={styles.ctaArrowCompact}
                 />
               </div>
-              <div className="absolute bottom-8 left-0 right-0 text-sm font-medium w-full text-center text-gray-600">
-                New User ? {""}
+              <div className="md:absolute md:bottom-8 left-0 right-0 text-sm font-medium w-full text-center text-black">
+                Don&apos;t have an account?{" "}
                 <span
-                  className="text-black cursor-pointer hover:text-[var(--brand-orange-200)]"
+                  className="cursor-pointer text-[var(--brand-orange-200)] hover:underline"
                   onClick={() => {
                     setView("register");
                   }}
                 >
-                  Create an account
+                  Sign Up
                 </span>
               </div>
             </form>

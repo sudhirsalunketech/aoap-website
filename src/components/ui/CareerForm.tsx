@@ -1,10 +1,13 @@
 "use client";
 
 import CTAButton from "@/components/common/CTAButton";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import styles from "@/components/ui/styles/careerform.module.scss";
 import { useMobile } from "@/hooks/useMobile";
 import { submitCareerApplication } from "@/lib/api/careerApplication";
 import { COUNTRIES } from "@/lib/constants/countryCode";
 import { showToast } from "@/lib/toast";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -23,7 +26,6 @@ import {
   // LOCATION_REGEX,
   validateCareerForm,
 } from "../../schemas/careerFormSchema";
-import styles from "@/components/ui/styles/careerform.module.scss";
 
 // ─── Types ───
 interface FormInputProps<T extends FieldValues> {
@@ -67,6 +69,8 @@ export default function CareerForm() {
   const [isExpertiseOpen, setIsExpertiseOpen] = useState(false);
   const [expertiseSearch, setExpertiseSearch] = useState<string | null>(null);
   const [expertiseHint, setExpertiseHint] = useState<string | null>(null);
+  const [countryCode, setCountryCode] = useState<string>("");
+
   const expertiseDropdownRef = useRef<HTMLDivElement>(null);
   const expertiseInputRef = useRef<HTMLInputElement>(null);
   const expertiseHintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -321,116 +325,31 @@ export default function CareerForm() {
                     <label className={styles.label}>
                       Phone No. <span className={styles.red}>*</span>
                     </label>
-
-                    <div
-                      className={`${styles.phoneWrapper} ${errors.phone ? styles.phoneError : ""}`}
-                    >
-                      {/* Hidden measure span for auto-width */}
-                      <span
-                        ref={measureRef}
-                        className={styles.measureSpan}
-                        aria-hidden="true"
-                      />
-
-                      {/* Country Code Custom Dropdown */}
-                      <div
-                        ref={countryDropdownRef}
-                        className={styles.countryDropdown}
-                        style={{ width: selectWidth }}
-                      >
-                        <button
-                          type="button"
-                          className={styles.countryTrigger}
-                          onClick={() => setIsCodeOpen((prev) => !prev)}
-                          aria-expanded={isCodeOpen}
-                          aria-haspopup="listbox"
-                        >
-                          <span className={styles.countryTriggerText}>
-                            {selectedCountry.code} ({selectedCountry.short})
-                          </span>
-                          <span
-                            className={`${styles.countryArrow} ${isCodeOpen ? styles.arrowOpen : ""}`}
-                          >
-                            <Image
-                              src="/images/svg/BlackArrow-dropDown.svg"
-                              alt=""
-                              width={9}
-                              height={9}
-                            />
-                          </span>
-                        </button>
-
-                        {isCodeOpen && (
-                          <div className={styles.countryPanel} role="listbox">
-                            {COUNTRIES.map((c) => {
-                              const isSelected =
-                                selectedCountry.code === c.code &&
-                                selectedCountry.short === c.short;
-                              return (
-                                <button
-                                  key={`${c.name}-${c.code}`}
-                                  type="button"
-                                  role="option"
-                                  aria-selected={isSelected}
-                                  onClick={() => {
-                                    setSelectedCountry(c);
-                                    setIsCodeOpen(false);
-                                  }}
-                                  className={`${styles.countryOption} ${isSelected ? styles.countryOptionSelected : ""}`}
-                                >
-                                  <span className={styles.countryOptionCode}>
-                                    {c.code} ({c.short})
-                                  </span>
-                                  <span className={styles.countryOptionName}>
-                                    {c.name}
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Phone Input */}
-                      <Controller
-                        name="phone"
-                        control={control}
-                        rules={schemaRule("phone")}
-                        render={({ field }) => (
-                          <input
-                            {...field}
-                            type="tel"
-                            placeholder="(580) 762-7729"
-                            autoComplete="off"
-                            inputMode="numeric"
-                            maxLength={CAREER_LIMITS.PHONE_MAX}
-                            onKeyDown={(e) => {
-                              if (
-                                e.key.length === 1 &&
-                                !/[0-9]/.test(e.key) &&
-                                !e.ctrlKey &&
-                                !e.metaKey
-                              ) {
-                                e.preventDefault();
-                              }
-                            }}
-                            onChange={(e) => {
-                              const value = e.target.value
-                                .replace(/\D/g, "")
-                                .slice(0, CAREER_LIMITS.PHONE_MAX);
-                              field.onChange(value);
-                            }}
-                            className={styles.phoneInput}
-                          />
-                        )}
-                      />
-                    </div>
-
-                    {errors.phone && (
-                      <span className={styles.errorText}>
-                        {errors.phone.message}
-                      </span>
-                    )}
+                    <Controller
+                      name="phone"
+                      control={control}
+                      rules={schemaRule("phone")}
+                      render={({ field }) => (
+                        <PhoneInput
+                          label="Phone No."
+                          labelClassName="hidden"
+                          required
+                          countryCode={countryCode}
+                          onCountryCodeChange={setCountryCode}
+                          countryWrapperClassName={styles.countryDropdown}
+                          countrySelectClassName="h-full bg-white appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-black flex items-center"
+                          formGroupClassName="flex flex-col gap-1"
+                          inputWrapperClassName={styles.phoneWrapper}
+                          inputClassName={styles.phoneInput}
+                          value={field.value}
+                          placeholder="(580) 762-7729"
+                          autoComplete="off"
+                          countryTextClassName="!text-2xs text-center"
+                          onChange={field.onChange}
+                          error={errors.phone?.message?.toString()}
+                        />
+                      )}
+                    />
                   </div>
 
                   {/* Email Address */}

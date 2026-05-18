@@ -81,7 +81,7 @@ export const activitiesSections: ActivitySection[] = [
         image: "/images/activities/excursion-to-disney.webp",
         title: "Excursion to Disney, Oklahoma",
         subtitle: "For Trail and Off-Roading Enthusiasts",
-        descriptionLeadBold: "(Begins May 1st, 2026)",
+        // descriptionLeadBold: "(Begins May 1st, 2026)",
         description:
           "Hop aboard our convenient shuttle for a scenic 20-minute ride to Disney, Oklahoma, a town world-renowned for off-roading adventures.Home to the world's largest multiple-arch dam and surrounded by nearly 3,000 acres of legendary trails, Disney offers an unforgettable off-road experience.From rugged terrain to breathtaking views, this adventure is one guests can't help but want to experience again.",
         details: {

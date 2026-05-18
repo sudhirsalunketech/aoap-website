@@ -1,5 +1,24 @@
 "use client";
 
+import {
+  ADDRESS_MAX_LENGTH,
+  CITY_MAX_LENGTH,
+  defaultCheckoutLoginCountry,
+  NAME_MAX_LENGTH,
+  PHONE_NATIONAL_INPUT_MAX_LENGTH,
+  POSTAL_CODE_MAX_LENGTH,
+  VALIDATION_DELAY_MS,
+} from "@/components/checkout/data/checkoutFormData";
+import {
+  checkoutSchema,
+  loginSchema,
+} from "@/components/checkout/schema/checkoutFormSchemas";
+import type {
+  CheckoutFormValues,
+  CountryOption,
+  LoginFormValues,
+} from "@/components/checkout/types/checkoutFormTypes";
+import ForgotPassword from "@/components/common/ForgotPassword";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
@@ -7,7 +26,9 @@ import TextInput from "@/components/common/form-fields/TextInput";
 import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import ToggleOption from "@/components/common/ToggleOption";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import careerPhoneStyles from "@/components/ui/styles/careerform.module.scss";
+import { useMobile } from "@/hooks/useMobile";
 import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
 import { getAllPhoneDialCountryOptions } from "@/lib/phone/phoneDialCountryOptions";
 import { splitProfileMobile } from "@/lib/utils/profilePhone";
@@ -26,7 +47,10 @@ import {
   type FormField,
 } from "../../../data/checkoutFormConfig";
 
+import { ResendOtpChannel } from "@/types/auth";
+
 // 1. Import RHF and Zod dependencies
+import { normalizeEmail } from "@/data/signUpPopupSchemas";
 import { Link } from "@/i18n/navigation";
 import { createCheckoutSession, saveGuestDetails } from "@/lib/api/catalogs";
 import {
@@ -35,6 +59,7 @@ import {
   signInGuest,
   verifyMobileLoginOtp,
   type MobileLoginResponse,
+  type ResendOtpPayload,
 } from "@/lib/api/guests";
 import {
   AUTH_RETURN_TO_KEY,
@@ -44,15 +69,11 @@ import {
 import {
   apiIsoDobToFormDisplay,
   dobFormValueToApiIso,
-  parseDobFormValue,
 } from "@/lib/constants/dobFormat";
 import {
-  getCheckoutPhoneIso,
-  isCheckoutPhoneValid,
   parseCheckoutNationalNumber,
   validateCheckoutLoginPhone,
 } from "@/lib/phone/checkoutPhoneValidation";
-import type { PhoneDialCountryOption } from "@/lib/phone/phoneDialCountryOptions";
 import { showToast } from "@/lib/toast";
 import { cn, getBaseUrl, setToLocalStorage } from "@/lib/utils";
 import {
@@ -75,6 +96,7 @@ import {
 } from "@/store/features/guestSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Mail, PhoneIcon } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import {
@@ -86,159 +108,6 @@ import {
   UseFormSetValue,
   useWatch,
 } from "react-hook-form";
-import { z } from "zod";
-
-// Login form schema
-const loginSchema = z.object({
-  loginEmail: z
-    .string()
-    .min(1, "Email is required.")
-    .email("Please enter a valid email address."),
-  loginPassword: z.string().min(1, "Password is required."),
-});
-
-type LoginFormValues = z.infer<typeof loginSchema>;
-
-// Define schema inline
-const MIN_AGE = 18;
-const NAME_MAX_LENGTH = 40;
-const ADDRESS_MAX_LENGTH = 100;
-const CITY_MAX_LENGTH = 90;
-const POSTAL_CODE_MIN_LENGTH = 3;
-const POSTAL_CODE_MAX_LENGTH = 10;
-/** National-digit input cap; validity is enforced with libphonenumber-js. */
-const PHONE_NATIONAL_INPUT_MAX_LENGTH = 20;
-const VALIDATION_DELAY_MS = 900;
-type CountryOption = PhoneDialCountryOption;
-
-function defaultCheckoutLoginCountry(): CountryOption {
-  const list = getAllPhoneDialCountryOptions();
-  return list.find((c) => c.short === "US") ?? list[0];
-}
-
-const checkoutSchema = z
-  .object({
-    firstName: z
-      .string()
-      .min(1, "First Name is required.")
-      .max(
-        NAME_MAX_LENGTH,
-        `First Name must be at most ${NAME_MAX_LENGTH} characters.`
-      )
-      .regex(/^[A-Za-z\s-]+$/, "First Name can contain letters only."),
-    lastName: z
-      .string()
-      .min(1, "Last Name is required.")
-      .max(
-        NAME_MAX_LENGTH,
-        `Last Name must be at most ${NAME_MAX_LENGTH} characters.`
-      )
-      .regex(/^[A-Za-z\s-]+$/, "Last Name can contain letters only."),
-    email: z
-      .string()
-      .min(1, "Email is required.")
-      .email("Please enter a valid email address."),
-    countryCode: z.string().min(1, "Select country code."),
-    phoneCountryIso: z.string().min(2, "Select country code."),
-    phone: z
-      .string()
-      .min(1, "Phone number is required.")
-      .regex(/^\d+$/, "Phone number can contain numbers only.")
-      .max(PHONE_NATIONAL_INPUT_MAX_LENGTH, "Phone number is too long."),
-    dob: z
-      .string()
-      .min(1, "Date of birth is required.")
-      .refine(
-        (val) => !val || val === "" || parseDobFormValue(val) !== null,
-        "Please enter a valid date of birth."
-      )
-      .refine((val) => {
-        if (!val || val === "") return true;
-        const dob = parseDobFormValue(val);
-        if (!dob) return false;
-        const today = new Date();
-        let age = today.getFullYear() - dob.getFullYear();
-        if (
-          today.getMonth() < dob.getMonth() ||
-          (today.getMonth() === dob.getMonth() &&
-            today.getDate() < dob.getDate())
-        ) {
-          age--;
-        }
-        return age >= MIN_AGE;
-      }, `Must be at least ${MIN_AGE} years old to proceed.`),
-    address1: z
-      .string()
-      .min(5, "Address Line 1 is required.")
-      .max(
-        ADDRESS_MAX_LENGTH,
-        `Address Line 1 must be at most ${ADDRESS_MAX_LENGTH} characters.`
-      ),
-    address2: z
-      .string()
-      .max(
-        ADDRESS_MAX_LENGTH,
-        `Address Line 2 must be at most ${ADDRESS_MAX_LENGTH} characters.`
-      )
-      .optional(),
-    city: z
-      .string()
-      .min(1, "City is required.")
-      .max(
-        CITY_MAX_LENGTH,
-        `City must be at most ${CITY_MAX_LENGTH} characters.`
-      )
-      .regex(/^[A-Za-z\s]+$/, "City can contain letters and spaces only."),
-    stateProvince: z.string().min(1, "State/Province is required."),
-    postalCode: z
-      .string()
-      .min(
-        POSTAL_CODE_MIN_LENGTH,
-        `Postal/Zip Code must be at least ${POSTAL_CODE_MIN_LENGTH} characters.`
-      )
-      .max(
-        POSTAL_CODE_MAX_LENGTH,
-        `Postal/Zip Code must be at most ${POSTAL_CODE_MAX_LENGTH} characters.`
-      )
-      .regex(
-        /^[A-Za-z0-9\- ]+$/,
-        "Postal/Zip Code can contain letters, numbers, spaces and hyphens only."
-      ),
-    country: z.string().min(1, "Country is required."),
-  })
-  .superRefine((data, ctx) => {
-    const iso = getCheckoutPhoneIso(data.countryCode, data.phoneCountryIso);
-    if (!iso) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "Select your country code from the list.",
-        path: ["phoneCountryIso"],
-      });
-    } else if (
-      !isCheckoutPhoneValid(data.countryCode, data.phone, data.phoneCountryIso)
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "Enter a valid phone number for the selected country.",
-        path: ["phone"],
-      });
-    }
-
-    const regions = getRegionsForCountryName(data.country);
-    if (!regions || regions.length === 0) return;
-    const state = data.stateProvince.trim();
-    if (!state || !regions.includes(state)) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message:
-          "Please select a valid state or region for the selected country.",
-        path: ["stateProvince"],
-      });
-    }
-  });
-
-export type CheckoutFormValues = z.infer<typeof checkoutSchema>;
-
 const CHECKOUT_PHONE_OTP_LEN = 6;
 const CHECKOUT_PHONE_OTP_COOLDOWN_SEC = 60;
 
@@ -279,7 +148,7 @@ const PhoneField: React.FC<{
   const phoneWrapperRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLSpanElement>(null);
   const [isCodeOpen, setIsCodeOpen] = useState<boolean>(false);
-  const [dialPanelSearch, setDialPanelSearch] = useState("");
+  const [dialPanelSearch, setDialPanelSearch] = useState<string>("");
   const usCountry =
     countryOptions.find((country) => country.short === "US") ||
     countryOptions[0];
@@ -553,7 +422,8 @@ const DobField: React.FC<{
 // Payment Details Component
 const PaymentDetails: React.FC<{
   totalPrice: number;
-}> = ({ totalPrice }) => {
+  canPay: boolean;
+}> = ({ totalPrice, canPay }) => {
   const cartId = useAppSelector(selectCartId);
   const cartSessionToken = useAppSelector(selectCartSessionToken);
   const locale = useLocale();
@@ -789,19 +659,26 @@ const PaymentDetails: React.FC<{
           style={{
             justifyContent: "center",
             position: "relative",
-            opacity: !isProcessingPayment && agreeToTerms ? 1 : 0.6,
+            opacity: canPay && !isProcessingPayment && agreeToTerms ? 1 : 0.6,
+
             cursor:
-              !isProcessingPayment && agreeToTerms ? "pointer" : "not-allowed",
+              canPay && !isProcessingPayment && agreeToTerms
+                ? "pointer"
+                : "not-allowed",
           }}
-          onClick={
-            !isProcessingPayment && agreeToTerms
-              ? () => {
-                  handlePayNow().catch((error) => {
-                    console.error("Payment error:", error);
-                  });
-                }
-              : undefined
-          }
+          onClick={() => {
+            if (!canPay) {
+              showToast.error(
+                "Incomplete Information",
+                "Please complete Step 1 before proceeding to payment."
+              );
+              return;
+            }
+
+            if (!isProcessingPayment && agreeToTerms) {
+              handlePayNow();
+            }
+          }}
           disabled={isProcessingPayment || !agreeToTerms}
         >
           <span style={{ position: "relative", zIndex: 1 }}>
@@ -838,6 +715,7 @@ const CheckoutForm: React.FC = () => {
 
   const [authMounted, setAuthMounted] = useState<boolean>(false);
   const isAuthed = authMounted && rawIsAuthed;
+  const isPhoneViewport = useMobile();
 
   useEffect(() => {
     setAuthMounted(true);
@@ -852,6 +730,7 @@ const CheckoutForm: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"info" | "payment">(
     paymentStatus === "failed" ? "payment" : "info"
   );
+  const [isInfoCompleted, setIsInfoCompleted] = useState<boolean>(false);
 
   useEffect(() => {
     if (paymentStatus === "failed") {
@@ -873,8 +752,10 @@ const CheckoutForm: React.FC = () => {
     useState<CountryOption>(() => defaultCheckoutLoginCountry());
   const checkoutLoginPhoneWrapperRef = useRef<HTMLDivElement>(null);
   const checkoutLoginMeasureRef = useRef<HTMLSpanElement>(null);
-  const [checkoutLoginCodeOpen, setCheckoutLoginCodeOpen] = useState(false);
-  const [checkoutLoginDialSearch, setCheckoutLoginDialSearch] = useState("");
+  const [checkoutLoginCodeOpen, setCheckoutLoginCodeOpen] =
+    useState<boolean>(false);
+  const [checkoutLoginDialSearch, setCheckoutLoginDialSearch] =
+    useState<string>("");
   const [checkoutLoginSelectWidth, setCheckoutLoginSelectWidth] =
     useState<number>(72);
   const [checkoutLoginPhoneDigits, setCheckoutLoginPhoneDigits] =
@@ -886,21 +767,25 @@ const CheckoutForm: React.FC = () => {
     Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
   );
   const checkoutPhoneOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
-  const [checkoutPhoneOtpTimer, setCheckoutPhoneOtpTimer] = useState(0);
+  const [checkoutPhoneOtpTimer, setCheckoutPhoneOtpTimer] = useState<number>(0);
   const [checkoutPhoneOtpToken, setCheckoutPhoneOtpToken] = useState<
     string | null
   >(null);
   const [checkoutPhoneLoginFullMobile, setCheckoutPhoneLoginFullMobile] =
-    useState("");
-  const [checkoutSendingPhoneOtp, setCheckoutSendingPhoneOtp] = useState(false);
+    useState<string>("");
+  const [checkoutSendingPhoneOtp, setCheckoutSendingPhoneOtp] =
+    useState<boolean>(false);
   const [checkoutVerifyingPhoneOtp, setCheckoutVerifyingPhoneOtp] =
-    useState(false);
+    useState<boolean>(false);
   const [checkoutResendingPhoneOtp, setCheckoutResendingPhoneOtp] =
-    useState(false);
+    useState<boolean>(false);
+  const [showForgotPassword, setShowForgotPassword] = useState<boolean>(false);
+  const [forgotPasswordEmail, setForgotPasswordEmail] = useState<string>("");
+  const [signUpOpen, setSignUpOpen] = useState<boolean>(false);
   const [
     checkoutPhoneLoginReentryFromOtp,
     setCheckoutPhoneLoginReentryFromOtp,
-  ] = useState(false);
+  ] = useState<boolean>(false);
 
   const resetCheckoutPhoneLogin = useCallback(() => {
     setCheckoutLoginSelectedCountry(defaultCheckoutLoginCountry());
@@ -1045,8 +930,17 @@ const CheckoutForm: React.FC = () => {
     setCheckoutResendingPhoneOtp(true);
     try {
       const sessionToken = getCheckoutPhoneOtpAuthToken();
+      const loginEmailTrim = getLoginValues("loginEmail")?.trim() ?? "";
+      const mobileTrim = checkoutPhoneLoginFullMobile.trim();
+      const payload: ResendOtpPayload = { type: ResendOtpChannel.PHONE };
+      if (loginEmailTrim) {
+        payload.email = normalizeEmail(loginEmailTrim);
+      }
+      if (mobileTrim) {
+        payload.mobile = mobileTrim;
+      }
       try {
-        await resendOtp({ type: "PHONE" }, sessionToken);
+        await resendOtp(payload, sessionToken);
       } catch {
         const response = await loginGuestWithMobile({
           mobile: checkoutPhoneLoginFullMobile,
@@ -1231,7 +1125,7 @@ const CheckoutForm: React.FC = () => {
     setValue,
     watch,
     getValues,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
     mode: "onChange",
@@ -1324,6 +1218,8 @@ const CheckoutForm: React.FC = () => {
     register: registerLogin,
     handleSubmit: handleLoginSubmit,
     formState: { errors: loginErrors },
+    watch: watchLoginFields,
+    getValues: getLoginValues,
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     mode: "onBlur",
@@ -1382,7 +1278,6 @@ const CheckoutForm: React.FC = () => {
   };
 
   const onSubmit = async (data: CheckoutFormValues) => {
-    console.log("onSubmit data: -> ", data);
     if (!cartId) {
       console.error("Cart ID is not available");
       return;
@@ -1433,7 +1328,6 @@ const CheckoutForm: React.FC = () => {
       dispatch(setGuestRequestPayload(apiPayload));
 
       const response = await saveGuestDetails(apiPayload);
-      console.log("✅ Guest details saved successfully:", response);
 
       // Check if response has full guest details
       const responseData = response as unknown as
@@ -1459,6 +1353,7 @@ const CheckoutForm: React.FC = () => {
       dispatch(setGuestLoading(false));
 
       // Switch to Payment Details tab after successful submission
+      setIsInfoCompleted(true);
       setActiveTab("payment");
     } catch (error: unknown) {
       const axiosError = error as {
@@ -1480,7 +1375,7 @@ const CheckoutForm: React.FC = () => {
       dispatch(setGuestLoading(false));
     }
   };
-
+  const loginEmailValue = watchLoginFields("loginEmail");
   return (
     <div className={`${styles.card} !bg-white mt-4`}>
       {/* Checkout Steps - Tabs */}
@@ -1590,7 +1485,18 @@ const CheckoutForm: React.FC = () => {
                             error={loginErrors.loginPassword?.message}
                           />
                         </div>
-
+                        <div className="text-right mt-1 mb-2">
+                          <button
+                            type="button"
+                            className="text-sm text-[var(--brand-orange-200)] hover:underline"
+                            onClick={() => {
+                              setForgotPasswordEmail(loginEmailValue ?? "");
+                              setShowForgotPassword(true);
+                            }}
+                          >
+                            Forgot Password?
+                          </button>
+                        </div>
                         <div className={`${styles.loginContinueButton} mt-6`}>
                           <button
                             type="submit"
@@ -2028,34 +1934,9 @@ const CheckoutForm: React.FC = () => {
                       }}
                     >
                       {loginMode === "email" ? (
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.01l-2.2 2.21z"
-                            fill="currentColor"
-                          />
-                        </svg>
+                        <PhoneIcon size={20} aria-hidden="true" />
                       ) : (
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M2.5 5L9.0755 10.0504C9.63533 10.4783 10.3647 10.4783 10.9245 10.0504L17.5 5M3.33333 15.8333H16.6667C17.5871 15.8333 18.3333 15.0871 18.3333 14.1667V5.83333C18.3333 4.91286 17.5871 4.16667 16.6667 4.16667H3.33333C2.41286 4.16667 1.66667 4.91286 1.66667 5.83333V14.1667C1.66667 15.0871 2.41286 15.8333 3.33333 15.8333Z"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                        <Mail size={20} aria-hidden="true" />
                       )}
                       <span>
                         {loginMode === "email"
@@ -2067,6 +1948,8 @@ const CheckoutForm: React.FC = () => {
                     <p className={styles.signUpText}>
                       Don&apos;t have an account?{" "}
                       <SignUpPopup
+                        open={signUpOpen}
+                        onOpenChange={setSignUpOpen}
                         countryCodeOptions={countryCodeOptions}
                         defaultView="register"
                       >
@@ -2220,9 +2103,28 @@ const CheckoutForm: React.FC = () => {
             <p className={styles.formSectionHeader}> Payment Details </p>
             <hr className={`${styles.line} mb-0`} />
           </div>
-          <PaymentDetails totalPrice={totalPrice} />
+          <PaymentDetails
+            totalPrice={totalPrice}
+            canPay={isAuthed || isInfoCompleted}
+          />
         </>
       )}
+      <Dialog open={showForgotPassword} onOpenChange={setShowForgotPassword}>
+        <DialogContent className="w-full md:max-w-11/20 2xl:w-1/2 p-0 overflow-hidden rounded-2xl [&>button]:hidden max-h-full">
+          <DialogTitle className="sr-only">Forgot Password</DialogTitle>
+          <ForgotPassword
+            onClose={() => setShowForgotPassword(false)}
+            setView={(view) => {
+              setShowForgotPassword(false);
+              if (view === "register") {
+                setSignUpOpen(true);
+              }
+            }}
+            isPhoneViewport={isPhoneViewport ?? false}
+            currentLoginEmail={forgotPasswordEmail}
+          />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
