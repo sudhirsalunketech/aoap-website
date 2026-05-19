@@ -106,26 +106,28 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     }, []);
 
     const filteredCountries = useMemo(() => {
+      const query = searchQuery.trim().toLowerCase();
+
       return countryOptions
         .map((country) => {
           let score = 0;
-          const code = country.code.replace("+", "");
+          const code = country.code;
           const name = country.name.toLowerCase();
           const short = country.short.toLowerCase(); // 1. HIGHEST PRIORITY: Exact matches
 
-          if (code === searchQuery) score += 100;
-          if (short === searchQuery) score += 100;
-          if (name === searchQuery) score += 100;
-          else if (code.startsWith(searchQuery))
+          if (code === query || code.replace("+", "") === query) score += 100;
+          if (short === query) score += 100;
+          if (name === query) score += 100;
+          else if (code.startsWith(query))
             // 2. HIGH PRIORITY: Starts with match
             score += 50;
-          else if (name.startsWith(searchQuery)) score += 50;
-          else if (short.startsWith(searchQuery)) score += 50;
-          else if (code.includes(searchQuery))
+          else if (name.startsWith(query)) score += 50;
+          else if (short.startsWith(query)) score += 50;
+          else if (code.includes(query))
             // 3. LOW PRIORITY: Just contains the query
             score += 10;
-          else if (name.includes(searchQuery)) score += 10;
-          else if (short.includes(searchQuery)) score += 10;
+          else if (name.includes(query)) score += 10;
+          else if (short.includes(query)) score += 10;
 
           return { ...country, score };
         })
@@ -182,6 +184,30 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       mediaQuery.addEventListener("change", updateViewport);
       return () => mediaQuery.removeEventListener("change", updateViewport);
     }, []);
+    const handleToggleCountryPicker = () => {
+      setIsCodeOpen((prev) => {
+        if (prev) setSearchQuery("");
+        return !prev;
+      });
+    };
+
+    const searchInputProps = {
+      type: "text" as const,
+      inputMode: "search" as const,
+      placeholder: "Search country...",
+      value: searchQuery,
+      onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+        setSearchQuery(e.target.value),
+      autoComplete: "off",
+      autoCapitalize: "none",
+      autoCorrect: "off",
+      spellCheck: false,
+      ref: searchInputRef,
+      className:
+        "w-full rounded border p-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--brand-orange)]",
+      enterKeyHint: "search" as const,
+      onClick: (e: React.MouseEvent<HTMLInputElement>) => e.stopPropagation(),
+    };
 
     return (
       <div className={formGroupClassName}>
@@ -207,7 +233,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           >
             <button
               type="button"
-              onClick={() => setIsCodeOpen((prev) => !prev)}
+              onClick={handleToggleCountryPicker}
               className={cn(
                 "h-full! border-r! border-r-[var(--border-periwinkle)]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!",
                 "w-19 text-center",
@@ -236,7 +262,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           </div>
           {isCodeOpen && isMobileViewport && (
             <div
-              className="fixed inset-0 z-70 flex items-center justify-center bg-black/60 p-4"
+              className="fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4"
               onClick={() => setIsCodeOpen(false)}
               onWheel={(event) => event.stopPropagation()}
               onTouchStart={(event) => event.stopPropagation()}
@@ -253,16 +279,13 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                 onTouchEnd={(event) => event.stopPropagation()}
               >
                 <div className="p-2 border-b border-[var(--divider-gray)] sticky top-0 bg-white z-10">
-                  <input
-                    ref={searchInputRef}
-                    type="text"
-                    placeholder="Search country..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full p-2 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-[var(--brand-orange)]"
-                    onClick={(e) => e.stopPropagation()}
-                  />
+                  <input {...searchInputProps} />
                 </div>
+                {filteredCountries.length === 0 ? (
+                  <p className="px-5 py-4 text-center text-sm text-[var(--placeholder-gray)]">
+                    No countries found
+                  </p>
+                ) : null}
                 {filteredCountries.map((country) => {
                   const isSelected = isSamePhoneCountryOption(
                     country,
@@ -320,16 +343,13 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
               role="listbox"
             >
               <div className="border-b border-[var(--divider-gray)] p-2">
-                <input
-                  ref={searchInputRef}
-                  type="text"
-                  placeholder="Search country..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded border p-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--brand-orange)]"
-                  onClick={(e) => e.stopPropagation()}
-                />
+                <input {...searchInputProps} />
               </div>
+              {filteredCountries.length === 0 ? (
+                <p className="px-3 py-2 text-center text-sm text-[var(--placeholder-gray)]">
+                  No countries found
+                </p>
+              ) : null}
               {filteredCountries.map((country) => {
                 const isSelected = isSamePhoneCountryOption(
                   country,

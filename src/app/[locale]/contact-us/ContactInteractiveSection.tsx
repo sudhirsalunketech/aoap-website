@@ -332,13 +332,14 @@ export default function ContactInteractiveSection() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4 ">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
               <Controller
                 name="referralSource"
                 control={control}
                 render={({ field }) => (
                   <DropDown
                     label="How did you hear about us?"
+                    formGroupClassName=" whitespace-nowrap overflow-hidden"
                     labelClassName="text-sm font-medium"
                     value={field.value}
                     onChange={(val) => field.onChange(val as string)}
@@ -352,6 +353,7 @@ export default function ContactInteractiveSection() {
                 render={({ field }) => (
                   <DropDown
                     label="Reason for visit"
+                    formGroupClassName=" whitespace-nowrap overflow-hidden"
                     labelClassName="text-sm font-medium"
                     value={field.value}
                     onChange={(val) => field.onChange(val as string)}

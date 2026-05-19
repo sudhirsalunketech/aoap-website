@@ -272,7 +272,7 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
 
     return (
       <div className={formGroupClassName} ref={dropdownRef}>
-        <label className={cn(labelClassName, "whitespace-nowrap")} htmlFor={id}>
+        <label className={cn(labelClassName)} htmlFor={id}>
           {label} {""}
           {required ? (
             <span className={styles.labelRequired}>*</span>
