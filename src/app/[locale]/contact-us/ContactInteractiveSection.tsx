@@ -1,67 +1,41 @@
 "use client";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import DropDown from "@/components/common/form-fields/DropDown";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import TextArea from "@/components/common/form-fields/TextArea";
+import TextInput from "@/components/common/form-fields/TextInput";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { submitContactForm } from "@/lib/api/contactUs";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
-import { COUNTRIES } from "@/lib/constants/countryCode";
+import {
+  CONTACT_FORM_COPY,
+  CONTACT_FORM_FIELD_CLASSES,
+  CONTACT_FORM_LAYOUT_CLASSES,
+  CONTACT_FORM_MAP,
+  CONTACT_INTERACTIVE_CARDS,
+  CONTACT_INTERACTIVE_HERO,
+  CONTACT_INTERACTIVE_SECTION_HEADING,
+  CONTACT_MESSAGE_MAX_LENGTH,
+  CONTACT_SMS_CONSENT_TEXT,
+  HEAR_ABOUT_US,
+  REASON_FOR_VISIT,
+} from "@/lib/constants/contactInteractiveSection";
 import { showToast } from "@/lib/toast";
-import { openUrlWithFallback } from "@/lib/utils";
+import { cn, openUrlWithFallback } from "@/lib/utils";
+import {
+  contactInteractiveFormDefaultValues,
+  contactInteractiveFormSchema,
+  type ContactInteractiveFormValues,
+} from "@/schemas/formValidationSchema";
+import { LIMITS } from "@/schemas/proposalSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isAxiosError } from "axios";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { z } from "zod";
-
-const CONTACT_CARDS = [
-  {
-    icon: "/images/contactus-page-images/crewcall-icon.png",
-    label: "Call Our Crew",
-    lines: ["+1 (888) 660-4620", "Monday to Saturday (8:00 am to 7:00 pm)"],
-    action: "call",
-    actionValue: "tel:+18886604620",
-  },
-  {
-    icon: "/images/contactus-page-images/location-icon.png",
-    label: "Location",
-    lines: ["42162 OK-127, Jay, OK 74346"],
-  },
-  {
-    icon: "/images/contactus-page-images/mail-icon.png",
-    label: "Email Us",
-    lines: ["info@aoapark.com"],
-    action: "email",
-    actionValue: "mailto:info@aoapark.com",
-  },
-];
-
-const formSchema = z.object({
-  firstName: z
-    .string()
-    .min(1, "First name is required")
-    .max(30, "Max 30 characters allowed")
-    .regex(/^[A-Za-z\s]+$/, "Only letters are allowed"),
-
-  lastName: z
-    .string()
-    .min(1, "Last name is required")
-    .max(30, "Max 30 characters allowed")
-    .regex(/^[A-Za-z\s]+$/, "Only letters are allowed"),
-  phone: z
-    .string()
-    .regex(/^\d+$/, "Only numbers allowed")
-    .min(10, "Phone number must be at least 10 digits")
-    .max(12, "Phone number must be at most 12 digits"),
-  email: z.string().email("Invalid Email"),
-  message: z.string().min(10, "Minimum 10 characters"),
-  agreeSms: z.boolean().optional(),
-  agreeTerms: z.boolean().optional(),
-});
-
-type FormValues = z.infer<typeof formSchema>;
 
 const capitalizeFirstLetter = (value: string) => {
   if (!value) return value;
@@ -69,108 +43,27 @@ const capitalizeFirstLetter = (value: string) => {
 };
 
 export default function ContactInteractiveSection() {
-  const [showSuccessModal, setShowSuccessModal] = React.useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [countryCode, setCountryCode] = useState<string>("");
 
   const {
-    register,
+    control,
     handleSubmit,
     reset,
     watch,
-    setValue,
-    control,
-    formState: { errors },
-  } = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+    formState: { isSubmitting },
+  } = useForm<ContactInteractiveFormValues>({
+    resolver: zodResolver(contactInteractiveFormSchema),
+    defaultValues: contactInteractiveFormDefaultValues,
     mode: "onChange",
     reValidateMode: "onChange",
   });
-
-  const messageValue = watch("message") || "";
-
-  const [specialCharWarnings, setSpecialCharWarnings] = React.useState<
-    Record<string, boolean>
-  >({});
-  const warningTimers = React.useRef<Record<string, NodeJS.Timeout>>({});
-
-  const showSpecialCharWarning = (field: string) => {
-    if (warningTimers.current[field]) {
-      clearTimeout(warningTimers.current[field]);
-    }
-    setSpecialCharWarnings((prev) => ({ ...prev, [field]: true }));
-    warningTimers.current[field] = setTimeout(() => {
-      setSpecialCharWarnings((prev) => ({ ...prev, [field]: false }));
-    }, 2000);
-  };
-
-  const [selectedCountry, setSelectedCountry] = React.useState(COUNTRIES[0]);
-  const [isCodeOpen, setIsCodeOpen] = React.useState(false);
-  const dropdownRef = React.useRef<HTMLDivElement>(null);
-  const measureRef = React.useRef<HTMLSpanElement>(null);
-  const [selectWidth, setSelectWidth] = React.useState<number>(72);
-
-  React.useEffect(() => {
-    if (measureRef.current) {
-      const text = `${selectedCountry.code} (${selectedCountry.short})`;
-      measureRef.current.textContent = text;
-      setSelectWidth(measureRef.current.offsetWidth + 28);
-    }
-  }, [selectedCountry]);
-
-  React.useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setIsCodeOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const onSubmit = async (data: FormValues) => {
-    setIsSubmitting(true);
-    setSubmitStatus("idle");
-    reset();
-
-    try {
-      const payload = {
-        firstName: data.firstName,
-        lastName: data.lastName,
-        phoneNo: `+1${data.phone}`,
-        email: data.email,
-        message: data.message,
-        smsConsent: Boolean(data.agreeSms),
-        privacyConsent: Boolean(data.agreeTerms),
-      };
-
-      await submitContactForm(payload);
-
-      setShowSuccessModal(true);
-      setSubmitStatus("idle");
-    } catch (error) {
-      console.error("Contact form submission failed", error);
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [submitStatus, setSubmitStatus] = React.useState<
-    "idle" | "success" | "error"
-  >("idle");
-  const [countryCode, setCountryCode] = useState<string>("");
-
   const handleContactAction = (
-    action: "call" | "email" | string | undefined,
+    action: "call" | "email" | undefined,
     actionValue: string | undefined
   ) => {
     if (!action || !actionValue) return;
-
     const isCall = action === "call";
-
     openUrlWithFallback(actionValue, {
       onSuccess: () => {
         showToast.success("Success!", `${isCall ? "Dialer" : "Email"} opened!`);
@@ -192,69 +85,71 @@ export default function ContactInteractiveSection() {
     });
   };
 
-  const handleCardClick = (card: (typeof CONTACT_CARDS)[number]) => {
-    if (card.action && card.actionValue) {
-      handleContactAction(card.action, card.actionValue);
+  const onSubmit = async (data: ContactInteractiveFormValues) => {
+    try {
+      const res = await submitContactForm({
+        firstName: data.firstName,
+        lastName: data.lastName,
+        phoneNo: `${countryCode}${data.phone}`,
+        email: data.email,
+        message: data.message,
+        smsConsent: Boolean(data.agreeSms),
+        privacyConsent: Boolean(data.agreeTerms),
+        referralSource: data.referralSource,
+        visitReason: data.reasonForVisit,
+      });
+      if (res?.success) {
+        setShowSuccessModal(true);
+        reset(contactInteractiveFormDefaultValues);
+        setCountryCode("");
+      } else {
+        showToast.error(
+          "Error",
+          res?.message ?? CONTACT_FORM_COPY.genericError
+        );
+      }
+    } catch (error) {
+      if (isAxiosError(error)) {
+        showToast.error(
+          "Error",
+          error.message || CONTACT_FORM_COPY.genericError
+        );
+      }
     }
   };
-
-  const handleCardKeyDown = (
-    e: React.KeyboardEvent,
-    card: (typeof CONTACT_CARDS)[number]
-  ) => {
-    if (
-      card.action &&
-      card.actionValue &&
-      (e.key === "Enter" || e.key === " ")
-    ) {
-      e.preventDefault();
-      handleContactAction(card.action, card.actionValue);
-    }
-  };
-
-  React.useEffect(() => {
-    if (submitStatus === "success" || submitStatus === "error") {
-      const timer = setTimeout(() => {
-        setSubmitStatus("idle");
-      }, 4000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [submitStatus]);
 
   return (
     <>
-      <HeroHeaderV2
-        bgImage="/images/contactus-page-images/contact-bg.webp"
-        vectorText="Let's Connect"
-        heading="We'd Love to Hear From You"
-        description="Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!"
-        stickyShowsNavLinks={false}
-      />
+      <HeroHeaderV2 {...CONTACT_INTERACTIVE_HERO} stickyShowsNavLinks={false} />
 
-      <div className="w-full flex flex-col lg:flex-row justify-center gap-[50px] mt-[40px] px-4 sm:px-6 lg:px-0">
-        <div className="w-full lg:w-auto flex justify-center">
-          <div className="w-full max-w-[700px] mx-auto">
-            <h2 className="text-[24px] text-sm sm:text-[20px] leading-[20px] sm:leading-normal font-semibold text-text-dark text-center sm:text-left mb-[18px]">
-              Questions? We&apos;ve Got Trail-
-              <span className="block sm:hidden mt-[15px]"></span>
-              <span className="block sm:inline">Tested Answers.</span>
+      <div className="mt-10 flex w-full flex-col justify-center gap-12 px-4 sm:px-6 lg:flex-row lg:px-0">
+        <div className="flex w-full justify-center lg:w-auto lg:sticky lg:top-32 lg:self-start">
+          <div className="mx-auto w-full max-w-175">
+            <h2 className="mb-4.5 text-center text-2xl text-sm font-semibold leading-5 text-text-dark sm:text-left sm:text-xl sm:leading-normal">
+              {CONTACT_INTERACTIVE_SECTION_HEADING.line1}
+              <span className="mt-4 block sm:hidden" />
+              <span className="block sm:inline">
+                {CONTACT_INTERACTIVE_SECTION_HEADING.line2BreakMobile}
+              </span>
             </h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-2 gap-y-[16px] sm:gap-y-[30px] gap-x-[16px] sm:gap-x-[30px] mt-6">
-              {CONTACT_CARDS.map((card, idx) => {
-                const isClickable = card.action && card.actionValue;
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-8">
+              {CONTACT_INTERACTIVE_CARDS.map((card, idx) => {
+                const isClickable = Boolean(card.action && card.actionValue);
                 return (
                   <div
                     key={idx}
-                    className={`w-full sm:w-[270px] mx-auto ${isClickable ? "cursor-pointer group" : ""}`}
-                    onClick={() => handleCardClick(card)}
+                    className={`mx-auto w-full sm:w-68 ${isClickable ? "group cursor-pointer" : ""}`}
+                    onClick={() => {
+                      if (isClickable) {
+                        handleContactAction(card.action, card.actionValue);
+                      }
+                    }}
                     role={isClickable ? "button" : undefined}
                     tabIndex={isClickable ? 0 : undefined}
-                    onKeyDown={(e) => handleCardKeyDown(e, card)}
                   >
                     <div
-                      className={`flex items-center justify-center sm:justify-start gap-3 h-[55px] sm:h-[34px] px-3 rounded-[10px] sm:rounded-t-[5px] bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)]   ${isClickable ? "group-hover:bg-[linear-gradient(90deg,var(--gradient-cream-hover)_0%,var(--gradient-beige-hover)_50%,var(--gradient-mint-hover)_100%)] transition-all duration-200" : ""}`}
+                      className={`flex h-14 items-center justify-center gap-3 rounded-lg px-3 sm:h-8.5 sm:justify-start sm:rounded-t-md bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)] ${isClickable ? "transition-all duration-200 group-hover:bg-[linear-gradient(90deg,var(--gradient-cream-hover)_0%,var(--gradient-beige-hover)_50%,var(--gradient-mint-hover)_100%)]" : ""}`}
                     >
                       <Image
                         src={card.icon}
@@ -262,20 +157,24 @@ export default function ContactInteractiveSection() {
                         width={16}
                         height={16}
                       />
-                      <span className="text-[14px] sm:text-[13px] font-semibold text-center sm:text-left leading-[14px]">
+                      <span className="text-center text-sm font-semibold leading-3.5 sm:text-left sm:text-sm">
                         {card.label}
                       </span>
                     </div>
 
-                    <div className="px-3 py-[6px]">
-                      {card.lines.map((line, i) => (
+                    <div className="px-3 py-2">
+                      {card.lines.map((line, lineIdx) => (
                         <p
-                          key={i}
-                          className={`mt-4 sm:mt-0 text-[12.5px] leading-[17px] ${
+                          key={`${card.label}-${lineIdx}`}
+                          className={cn(
+                            "mt-4 text-xs leading-4 sm:mt-0",
                             line.includes("Click here")
-                              ? "underline text-link-blue cursor-pointer font-medium"
-                              : "text-text-dark"
-                          } ${isClickable && i === 0 ? "group-hover:text-accent-2 transition-colors duration-200" : ""}`}
+                              ? "cursor-pointer font-medium text-link-blue underline"
+                              : "text-text-dark",
+                            isClickable &&
+                              lineIdx === 0 &&
+                              "transition-colors duration-200 group-hover:text-accent-2"
+                          )}
                         >
                           {line}
                         </p>
@@ -288,278 +187,289 @@ export default function ContactInteractiveSection() {
           </div>
         </div>
 
-        <div className="relative">
-          <div className="absolute inset-0 rounded-[22px] shadow-[0_14px_50px_rgba(0,0,0,0.09)] pointer-events-none" />
+        <div className={CONTACT_FORM_LAYOUT_CLASSES.formWrapper}>
+          <div className={CONTACT_FORM_LAYOUT_CLASSES.formHalo} />
           <form
             id="contact-form"
             onSubmit={handleSubmit(onSubmit)}
-            className="w-full max-w-[520px] bg-white rounded-[20px] shadow-[0_10px_40px_rgba(0,0,0,0.08)] px-5 py-5"
+            className={CONTACT_FORM_LAYOUT_CLASSES.form}
           >
-            <h2 className="text-center text-2xl font-semibold mb-5">
-              Drop Us a Line
+            <h2 className="mb-5 text-center text-2xl font-semibold">
+              {CONTACT_FORM_COPY.formTitle}
             </h2>
-            {submitStatus === "success" && (
-              <div className="mb-4 text-center text-[13px] text-green-600 font-medium">
-                ✅ Thank you! We&apos;ve received your message and will get back
-                to you shortly.
-              </div>
-            )}
 
-            {submitStatus === "error" && (
-              <div className="mb-4 text-center text-[13px] text-red-600 font-medium">
-                ❌ Something went wrong. Please try again later.
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-              <div className="flex flex-col">
-                <label className="text-sm font-medium">
-                  First Name <span className="text-red-500">*</span>
-                </label>
-
-                <input
-                  {...register("firstName")}
-                  maxLength={30}
-                  className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
-                  placeholder="First Name"
-                  onChange={(e) => {
-                    const raw = e.target.value;
-                    const filtered = raw.replace(/[^A-Za-z\s]/g, "");
-                    if (raw !== filtered) showSpecialCharWarning("firstName");
-                    const capitalized = capitalizeFirstLetter(filtered);
-                    setValue("firstName", capitalized, {
-                      shouldValidate: true,
-                    });
-                  }}
-                />
-
-                {specialCharWarnings.firstName && (
-                  <p className="text-red-500 text-[10px] mt-1">
-                    Special characters are not allowed
-                  </p>
+            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+              <Controller
+                name="firstName"
+                control={control}
+                render={({ field: { ref, ...field }, fieldState }) => (
+                  <TextInput
+                    ref={ref}
+                    {...field}
+                    label="First Name"
+                    required
+                    error={fieldState.error?.message}
+                    formGroupClassName={CONTACT_FORM_FIELD_CLASSES.formGroup}
+                    labelClassName={CONTACT_FORM_FIELD_CLASSES.label}
+                    inputWrapperClassName={
+                      CONTACT_FORM_FIELD_CLASSES.inputWrapper
+                    }
+                    inputClassName={CONTACT_FORM_FIELD_CLASSES.input}
+                    maxLength={LIMITS.NAME_MAX}
+                    placeholder="First Name"
+                    autoComplete="given-name"
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      field.onChange(capitalizeFirstLetter(value));
+                    }}
+                  />
                 )}
-                {errors.firstName && !specialCharWarnings.firstName && (
-                  <p className="text-red-500 text-[10px] mt-1">
-                    {errors.firstName.message}
-                  </p>
+              />
+
+              <Controller
+                name="lastName"
+                control={control}
+                render={({ field: { ref, ...field }, fieldState }) => (
+                  <TextInput
+                    ref={ref}
+                    {...field}
+                    label="Last Name"
+                    required
+                    error={fieldState.error?.message}
+                    formGroupClassName={CONTACT_FORM_FIELD_CLASSES.formGroup}
+                    labelClassName={CONTACT_FORM_FIELD_CLASSES.label}
+                    inputWrapperClassName={
+                      CONTACT_FORM_FIELD_CLASSES.inputWrapper
+                    }
+                    inputClassName={CONTACT_FORM_FIELD_CLASSES.input}
+                    maxLength={LIMITS.NAME_MAX}
+                    placeholder="Last Name"
+                    autoComplete="family-name"
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      field.onChange(capitalizeFirstLetter(value));
+                    }}
+                  />
                 )}
-              </div>
+              />
 
-              <div className="flex flex-col">
-                <label className="text-sm font-medium">
-                  Last Name <span className="text-red-500">*</span>
-                </label>
-
-                <input
-                  {...register("lastName")}
-                  maxLength={30}
-                  className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
-                  placeholder="Last Name"
-                  onChange={(e) => {
-                    const raw = e.target.value;
-                    const filtered = raw.replace(/[^A-Za-z\s]/g, "");
-                    if (raw !== filtered) showSpecialCharWarning("lastName");
-                    const capitalized = capitalizeFirstLetter(filtered);
-                    setValue("lastName", capitalized, { shouldValidate: true });
-                  }}
-                />
-
-                {specialCharWarnings.lastName && (
-                  <p className="text-red-500 text-[10px] mt-1">
-                    Special characters are not allowed
-                  </p>
+              <Controller
+                name="phone"
+                control={control}
+                render={({ field: { ref, ...field }, fieldState }) => (
+                  <PhoneInput
+                    {...field}
+                    ref={ref}
+                    label="Phone No."
+                    required
+                    countryCode={countryCode}
+                    onCountryCodeChange={setCountryCode}
+                    countryTextClassName="text-2xs text-center"
+                    formGroupClassName={CONTACT_FORM_FIELD_CLASSES.formGroup}
+                    labelClassName={CONTACT_FORM_FIELD_CLASSES.label}
+                    countryWrapperClassName="h-full flex-shrink-0 border-r border-r-border-light-blue"
+                    countrySelectClassName="flex h-full w-20 cursor-pointer appearance-none items-center bg-white pl-2 pr-5 text-xs text-black focus:outline-none"
+                    inputWrapperClassName="flex h-10.5 items-center rounded-md border border-[var(--border-light-blue)] bg-white text-xs focus-within:border-black"
+                    inputClassName="h-full min-w-0 flex-1 px-3 !text-sm placeholder:text-placeholder-gray placeholder:text-sm focus:outline-none"
+                    placeholder="Enter Phone Number"
+                    error={fieldState.error?.message}
+                    onChange={(e) => field.onChange(e.target.value)}
+                  />
                 )}
-                {errors.lastName && !specialCharWarnings.lastName && (
-                  <p className="text-red-500 text-[10px] mt-1">
-                    {errors.lastName.message}
-                  </p>
+              />
+
+              <Controller
+                name="email"
+                control={control}
+                render={({ field: { ref, ...field }, fieldState }) => (
+                  <TextInput
+                    ref={ref}
+                    {...field}
+                    type="email"
+                    label="Email Address"
+                    required
+                    error={fieldState.error?.message}
+                    formGroupClassName={CONTACT_FORM_FIELD_CLASSES.formGroup}
+                    labelClassName={CONTACT_FORM_FIELD_CLASSES.label}
+                    inputWrapperClassName={cn(
+                      CONTACT_FORM_FIELD_CLASSES.inputWrapper,
+                      ""
+                    )}
+                    inputClassName={CONTACT_FORM_FIELD_CLASSES.input}
+                    maxLength={LIMITS.EMAIL_MAX}
+                    placeholder="Email Address"
+                    autoComplete="email"
+                  />
                 )}
-              </div>
+              />
 
-              <div className="flex flex-col">
-                <label className="text-sm font-medium">
-                  Phone No. <span className="text-red-500">*</span>
-                </label>
-
+              <div className="relative col-span-1 md:col-span-2 mb-4">
                 <Controller
-                  name="phone"
+                  name="message"
                   control={control}
-                  render={({
-                    field: { ref, ...field },
-                    fieldState: { error },
-                  }) => (
-                    <PhoneInput
-                      {...field}
+                  render={({ field: { ref, ...field }, fieldState }) => (
+                    <TextArea
                       ref={ref}
-                      label=""
-                      countryCode={countryCode}
-                      onCountryCodeChange={setCountryCode}
-                      countryTextClassName="text-2xs text-center"
-                      formGroupClassName="flex flex-col gap-0"
-                      countryWrapperClassName="h-full flex-shrink-0 border-r border-r-border-light-blue"
-                      countrySelectClassName="w-20 h-full bg-white appearance-none focus:outline-none cursor-pointer pl-2 pr-5 text-xs text-black flex items-center"
-                      inputWrapperClassName="flex items-center h-8.5 text-xs rounded-md border border-[var(--border-light-blue)] bg-white focus-within:border-black"
-                      inputClassName="flex-1 h-full px-3 text-xs placeholder:text-placeholder-gray focus:outline-none min-w-0"
-                      placeholder="Enter Phone Number"
-                      error={error?.message}
-                      onChange={(e) => field.onChange(e)}
+                      {...field}
+                      label="Your Message"
+                      required
+                      error={fieldState.error?.message}
+                      formGroupClassName={CONTACT_FORM_FIELD_CLASSES.formGroup}
+                      labelClassName={CONTACT_FORM_FIELD_CLASSES.label}
+                      inputWrapperClassName={
+                        CONTACT_FORM_FIELD_CLASSES.textAreaWrapper
+                      }
+                      inputClassName={CONTACT_FORM_FIELD_CLASSES.textArea}
+                      maxLength={CONTACT_MESSAGE_MAX_LENGTH}
+                      placeholder="Your message"
+                      rows={4}
+                      characterCount={{
+                        current: field.value.length,
+                        max: CONTACT_MESSAGE_MAX_LENGTH,
+                      }}
                     />
                   )}
                 />
               </div>
-              <div className="flex flex-col">
-                <label className="text-sm font-medium">
-                  Email Address <span className="text-red-500">*</span>
-                </label>
-
-                <input
-                  {...register("email")}
-                  className="h-[30px] border border-[var(--border-light-blue)] rounded-md px-2 text-sm focus:border-black focus:outline-none"
-                  placeholder="Email Address"
-                />
-
-                {errors.email && (
-                  <p className="text-red-500 text-[10px] mt-1">
-                    {errors.email.message}
-                  </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
+              <Controller
+                name="referralSource"
+                control={control}
+                render={({ field }) => (
+                  <DropDown
+                    label="How did you hear about us?"
+                    formGroupClassName=" whitespace-nowrap overflow-hidden"
+                    labelClassName="text-sm font-medium"
+                    value={field.value}
+                    onChange={(val) => field.onChange(val as string)}
+                    items={HEAR_ABOUT_US}
+                  />
                 )}
-              </div>
-
-              <div className="col-span-1 md:col-span-2 flex flex-col relative">
-                <label className="text-sm font-medium">
-                  Your Message <span className="text-red-500">*</span>
-                </label>
-
-                <textarea
-                  {...register("message")}
-                  maxLength={280}
-                  className="h-[57px] border border-[var(--border-light-blue)] rounded-md p-2 text-sm resize-none focus:border-black focus:outline-none"
-                  placeholder="Your message"
-                  onChange={(e) => {
-                    const raw = e.target.value;
-                    const filtered = raw.replace(
-                      /[^A-Za-z0-9\s.,!?'"\-()]/g,
-                      ""
-                    );
-                    if (raw !== filtered) showSpecialCharWarning("message");
-                    setValue("message", filtered, { shouldValidate: true });
-                  }}
-                />
-
-                {messageValue.length >= 280 && (
-                  <span className="absolute -bottom-6 left-2 text-[9px] text-red-500">
-                    Character limit reached !
-                  </span>
+              />
+              <Controller
+                name="reasonForVisit"
+                control={control}
+                render={({ field }) => (
+                  <DropDown
+                    label="Reason for visit"
+                    formGroupClassName=" whitespace-nowrap overflow-hidden"
+                    labelClassName="text-sm font-medium"
+                    value={field.value}
+                    onChange={(val) => field.onChange(val as string)}
+                    items={REASON_FOR_VISIT}
+                  />
                 )}
-
-                <span
-                  className={`absolute -bottom-6 right-2 text-[9px] ${
-                    messageValue.length >= 280
-                      ? "text-red-500"
-                      : "text-gray-400"
-                  }`}
-                >
-                  {messageValue.length}/280
-                </span>
-
-                {specialCharWarnings.message && (
-                  <p className="text-red-500 text-[10px] mt-1">
-                    Special characters are not allowed
-                  </p>
+              />
+            </div>
+            <div className="mt-8 space-y-4 text-xs text-black accent-[var(--accent-2)] lg:text-xs">
+              <Controller
+                name="agreeSms"
+                control={control}
+                render={({ field }) => (
+                  <label className="flex items-start gap-3 leading-4">
+                    <input
+                      type="checkbox"
+                      checked={field.value}
+                      onChange={(e) => field.onChange(e.target.checked)}
+                      onBlur={field.onBlur}
+                      ref={field.ref}
+                      name={field.name}
+                      className="mt-1 size-4"
+                    />
+                    <span>{CONTACT_SMS_CONSENT_TEXT}</span>
+                  </label>
                 )}
-                {errors.message && !specialCharWarnings.message && (
-                  <p className="text-red-500 text-[10px] mt-1">
-                    {errors.message.message}
-                  </p>
+              />
+
+              <Controller
+                name="agreeTerms"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <div>
+                    <label className="flex items-start gap-3 leading-4">
+                      <input
+                        type="checkbox"
+                        checked={field.value}
+                        onChange={(e) => field.onChange(e.target.checked)}
+                        onBlur={field.onBlur}
+                        ref={field.ref}
+                        name={field.name}
+                        className="mt-1.2 size-4"
+                      />
+                      <span>
+                        I have understood and agree to the{" "}
+                        <Link
+                          href="/privacy-policy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="cursor-pointer border-b border-current pb-px"
+                        >
+                          Privacy Policy
+                        </Link>{" "}
+                        |{" "}
+                        <Link
+                          href="/terms-and-conditions"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="cursor-pointer border-b border-current pb-px"
+                        >
+                          Terms & Conditions
+                        </Link>
+                      </span>
+                    </label>
+                    {fieldState.error?.message && (
+                      <p className="mt-1 text-xs text-red-500">
+                        {fieldState.error.message}
+                      </p>
+                    )}
+                  </div>
                 )}
-              </div>
+              />
             </div>
 
-            <div className="mt-8 space-y-4 text-xs lg:text-[8.5px] text-black accent-[var(--accent-2)]">
-              <label className="flex gap-3 items-start leading-[16px]">
-                <input
-                  type="checkbox"
-                  {...register("agreeSms")}
-                  className="mt-[2px] w-[13px] h-[13px]"
-                />
-                <span>
-                  I Consent to Receive SMS Notifications, Alerts & Occasional
-                  Marketing Communication from company. Message frequency
-                  varies. Message & data rates may apply. Text HELP to (888)
-                  660-4620 for assistance. You can reply STOP to unsubscribe at
-                  any time.
-                </span>
-              </label>
-
-              <label className="flex gap-3 items-start leading-[16px]">
-                <input
-                  type="checkbox"
-                  {...register("agreeTerms")}
-                  required
-                  className="mt-[2px] w-[13px] h-[13px]"
-                />
-
-                <span>
-                  I have understood and agree to the{" "}
-                  <Link
-                    href="/privacy-policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="border-b border-current pb-[1px] cursor-pointer"
-                  >
-                    Privacy Policy
-                  </Link>{" "}
-                  |{" "}
-                  <Link
-                    href="/terms-and-conditions"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="border-b border-current pb-[1px] cursor-pointer"
-                  >
-                    Terms & Conditions
-                  </Link>
-                </span>
-              </label>
-            </div>
-
-            <div className="flex justify-center mt-6">
+            <div className="mt-6 flex justify-center">
               <CTAButtonV2
                 type="submit"
-                text={isSubmitting ? "Submitting..." : "Submit"}
+                text={
+                  isSubmitting
+                    ? CONTACT_FORM_COPY.submitting
+                    : CONTACT_FORM_COPY.submit
+                }
                 showAnimation
                 disabled={isSubmitting}
-                className="w-[120px] sm:w-[110px] !text-lg sm:!text-sm"
+                className="sm:w-28 !w-42 !text-lg sm:!text-sm"
               />
             </div>
           </form>
         </div>
       </div>
 
-      <section id="map" className="mt-[90px] mb-[40px] text-center">
-        <h2 className="text-[24px] md:text-[28px] font-semibold text-accent-green mb-[28px]">
-          Find Us on the Map – Your Adventure Awaits!
+      <section id="map" className="mb-10 mt-22.5 text-center">
+        <h2 className="mb-7 text-2xl font-semibold text-accent-green">
+          {CONTACT_FORM_COPY.mapHeading}
         </h2>
 
-        <div className="flex justify-center w-full">
-          <div className="w-[92%] max-w-[1100px] rounded-[12px] overflow-hidden border border-border-light shadow">
+        <div className="flex w-full justify-center">
+          <div className="w-23/25 max-w-275 overflow-hidden rounded-xl border border-border-light shadow">
             <iframe
-              title="America's Outdoor Adventure Park location map"
-              src="https://www.google.com/maps?ll=36.4393338,-94.8074205&z=15&output=embed"
-              className="w-full h-[300px] sm:h-[380px] md:h-[480px] border-0"
+              title={CONTACT_FORM_MAP.iframeTitle}
+              src={CONTACT_FORM_MAP.embedUrl}
+              className="h-75 w-full border-0 sm:h-95 md:h-120"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
 
-            <div className="bg-white text-center py-5 border-t border-pale-gray">
+            <div className="border-t border-pale-gray bg-white py-5 text-center">
               <CTAButtonV2
-                text="Get Directions"
+                text={CONTACT_FORM_COPY.directionsButton}
                 variant="orange"
                 iconSrc="/icons/location.svg"
                 onClick={() =>
                   window.open(
-                    "https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205",
+                    CONTACT_FORM_MAP.directionsUrl,
                     "_blank",
                     "noopener,noreferrer"
                   )
@@ -572,20 +482,21 @@ export default function ContactInteractiveSection() {
 
       <ScenicFooterBlock />
       {showSuccessModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 backdrop-blur-sm px-4">
-          <div className="relative bg-white text-[var(--brand-black)] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] max-w-md w-full p-8 text-center animate-fadeIn">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/30 px-4 backdrop-blur-sm">
+          <div className={CONTACT_FORM_LAYOUT_CLASSES.successModal}>
             <button
+              type="button"
               onClick={() => setShowSuccessModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-[var(--brand-orange)] text-xl transition"
+              className="absolute right-4 top-4 text-xl text-gray-400 transition hover:text-[var(--brand-orange)]"
             >
               ✕
             </button>
 
-            <div className="flex justify-center mb-5">
-              <div className="bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)] rounded-full w-16 h-16 flex items-center justify-center shadow-md">
+            <div className="mb-5 flex justify-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[linear-gradient(90deg,var(--gradient-cream)_0%,var(--gradient-cream-light)_50%,var(--gradient-mint)_100%)] shadow-md">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-8 h-8 text-black"
+                  className="h-8 w-8 text-black"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -600,20 +511,20 @@ export default function ContactInteractiveSection() {
               </div>
             </div>
 
-            <h3 className="text-xl font-semibold mb-3">
-              Message Sent Successfully!
+            <h3 className="mb-3 text-xl font-semibold">
+              {CONTACT_FORM_COPY.successTitle}
             </h3>
 
-            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
-              Thank you for reaching out to us. Our team will get back to you
-              shortly.
+            <p className="mb-6 text-sm leading-relaxed text-gray-600">
+              {CONTACT_FORM_COPY.successBody}
             </p>
 
             <button
+              type="button"
               onClick={() => setShowSuccessModal(false)}
-              className="bg-[var(--brand-orange)] hover:bg-[var(--brand-orange-200)] !text-white font-medium px-6 py-2 rounded-lg transition"
+              className="rounded-lg bg-[var(--brand-orange)] px-6 py-2 font-medium !text-white transition hover:bg-[var(--brand-orange-200)]"
             >
-              Close
+              {CONTACT_FORM_COPY.close}
             </button>
           </div>
         </div>

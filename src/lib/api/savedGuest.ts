@@ -1,68 +1,43 @@
 import axiosAPI from "./axios";
+import {
+  GetGuestContactsResponse,
+  GuestContactResponse,
+  GuestType,
+} from "@/types";
+
+export type SavedGuestFormModalPayload = {
+  id?: string;
+  firstName: string;
+  lastName: string;
+  type: GuestType;
+  phoneCode: string;
+  phoneNumber: string;
+  email: string;
+};
 
 // API Request Types
-export type CreateGuestContactPayload = {
+type CreateGuestContactPayload = {
   guestOwnerId: string;
   firstName: string;
   lastName: string;
+  type: GuestType;
   email: string;
   mobile: string;
   dob?: string;
-  gender?: "MALE" | "FEMALE" | "OTHER";
   displayName?: string;
   linkedGuestId?: number | null;
 };
 
-export type UpdateGuestContactPayload = {
+type UpdateGuestContactPayload = {
   firstName?: string;
   lastName?: string;
   email?: string;
   mobile?: string;
   dob?: string;
-  gender?: "MALE" | "FEMALE" | "OTHER";
   displayName?: string;
+  type: GuestType;
   isActive?: boolean;
   linkedGuestId?: number | null;
-};
-
-// API Response Types
-export type GuestOwner = {
-  guestId: string;
-  email: string;
-  mobile: string;
-};
-
-export type GuestContact = {
-  guestContactId: string;
-  guestOwner: GuestOwner;
-  guestOwnerId: string;
-  linkedGuest: unknown | null;
-  linkedGuestId: string | null;
-  firstName: string;
-  lastName: string;
-  displayName: string;
-  email: string;
-  mobile: string;
-  dob: string;
-  gender: "MALE" | "FEMALE" | "OTHER";
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type GuestContactResponse = {
-  statusCode: number;
-  message: string;
-  data?: GuestContact;
-};
-
-export type GetGuestContactsResponse = {
-  statusCode: number;
-  message: string;
-  data: GuestContact[];
-  total: number;
-  page: number;
-  limit: number;
 };
 
 /**

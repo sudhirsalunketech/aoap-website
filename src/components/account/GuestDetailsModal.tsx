@@ -10,10 +10,8 @@ import {
   updateBookingUnitGuest,
   type BookingUnitGuestRecord,
 } from "@/lib/api/bookingUnitGuests";
-import {
-  getGuestContacts,
-  type GuestContact,
-} from "@/lib/api/guestsContactManagement";
+import { getGuestContacts } from "@/lib/api/savedGuest";
+import { GuestContact } from "@/types";
 import { getAllDialCodesLongestFirst } from "@/lib/phone/phoneDialCountryOptions";
 import { showToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
