@@ -122,9 +122,9 @@ export const mapApiResponseToProductPricing = (
 
   // Extract units array from catalogProduct
   const units = item.catalogProduct.units || [];
-  // Filter to only active, non-booked units
-  const availableUnits = units.filter((unit) => unit.isActive && !unit.booked);
-  const availability = availableUnits.length;
+  // Keep booked units visible, only hide inactive units
+  const availableUnits = units.filter((unit) => unit.isActive);
+  const availability = availableUnits.filter((unit) => !unit.booked).length;
 
   return {
     id: item.catalogProduct.productId,
