@@ -24,38 +24,23 @@ import {
 import { selectCartItems } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
 import type { CartGuestAttribute } from "@/types/cart";
+import type {
+  BookNowPopupProps,
+  BookingData,
+  CabinBookingRow,
+  CartGuestPetTotals,
+  GuestCounterReasonCtx,
+  TotalsAcrossCabins,
+} from "@/types/bookNowPopup";
+
+export type { BookingData } from "@/types/bookNowPopup";
 import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./styles/BookNowPopup.module.scss";
 
-type BookNowPopupProps = {
-  children: React.ReactNode;
-  title: string;
-  maxGuests: number;
-  units: Unit[];
-  locationName: string;
-  productId?: string;
-  /** Listing policy: pets only allowed when true (defaults true if unknown). */
-  petsAllowed?: boolean;
-  onBook?: (bookingData: BookingData) => void | Promise<void>;
-};
-
 const TOAST_OPTS = { duration: 6000, position: "top-right" as const };
-
-export type BookingData = {
-  adults: number;
-  children: number;
-  pets: number;
-  unitId: string | null;
-  cabinBookings?: Array<{
-    unitId: string;
-    adults: number;
-    children: number;
-    pets: number;
-  }>;
-};
 
 function displayCabinCode(unit: Unit): string {
   const raw =
@@ -81,37 +66,6 @@ function resolveCartItemProductId(item: {
   }
   return "";
 }
-
-type CabinBookingRow = {
-  unitId: string;
-  unitCode: string;
-  adults: number;
-  children: number;
-  pets: number;
-};
-
-type TotalsAcrossCabins = {
-  adults: number;
-  children: number;
-  pets: number;
-};
-
-type CartGuestPetTotals = {
-  existingCartGuests: number;
-  existingCartPets: number;
-};
-
-type GuestCounterReasonCtx = {
-  maxGuests: number;
-  searchPartyActive: boolean;
-  widgetAdults: number;
-  widgetChildren: number;
-  widgetPets: number;
-  /** Adults + children from booking bar (excludes pets). */
-  widgetTotal: number;
-  petsAllowed: boolean;
-  petsFromSearch: boolean;
-};
 
 /** Mirrors `handleCounterChange` for adults + — first matching rule wins. */
 function adultPlusBlockedReason(
@@ -212,15 +166,7 @@ export default function BookNowPopup({
   const mapLocationLabel = locationName.trim();
   const isMobile = useMobile();
   const [open, setOpen] = useState(false);
-  const [cabinBookings, setCabinBookings] = useState<
-    Array<{
-      unitId: string;
-      unitCode: string;
-      adults: number;
-      children: number;
-      pets: number;
-    }>
-  >([]);
+  const [cabinBookings, setCabinBookings] = useState<CabinBookingRow[]>([]);
   const [expandedUnitIds, setExpandedUnitIds] = useState<Set<string>>(
     () => new Set()
   );
@@ -278,6 +224,7 @@ export default function BookNowPopup({
           adults: fromCart.adults,
           children: fromCart.children,
           pets: fromCart.pets,
+          booked: unit.booked,
         };
       });
       setCabinBookings(initialized);
@@ -721,29 +668,42 @@ export default function BookNowPopup({
                   <div
                     key={booking.unitId}
                     className={cn(
-                      "self-start rounded-lg border p-2",
-                      expandedUnitIds.has(booking.unitId)
-                        ? "border-[var(--brand-orange)] bg-[var(--light-orange-100)]"
-                        : "border-[var(--brand-black)] bg-white"
+                      "self-start rounded-lg border border-[var(--brand-black)] bg-white p-2",
+                      booking.booked &&
+                        "cursor-not-allowed border-gray-300 bg-gray-100 opacity-60",
+                      !booking.booked &&
+                        expandedUnitIds.has(booking.unitId) &&
+                        "border-[var(--brand-orange)] bg-[var(--light-orange-100)]"
                     )}
                   >
                     <button
                       type="button"
-                      onClick={() => toggleCabinExpanded(booking.unitId)}
-                      className="w-full px-2 pb-3 pt-2 text-left"
+                      disabled={booking.booked}
+                      onClick={() => {
+                        if (!booking.booked) {
+                          toggleCabinExpanded(booking.unitId);
+                        }
+                      }}
+                      className={cn(
+                        "w-full px-2 pb-3 pt-2 text-left cursor-pointer",
+                        booking.booked && "cursor-not-allowed opacity-60"
+                      )}
                       aria-expanded={expandedUnitIds.has(booking.unitId)}
                     >
                       <div className="w-full">
                         <p className="text-center text-xl font-medium leading-none text-black">
                           Cabin
                         </p>
+
                         <p className="mt-2 text-center text-lg font-medium leading-none text-black">
                           {booking.unitCode}
                         </p>
                       </div>
-                      {expandedUnitIds.has(booking.unitId) && (
-                        <div className="mt-3 h-[2px] w-full bg-[var(--brand-orange)]" />
-                      )}
+
+                      {expandedUnitIds.has(booking.unitId) &&
+                        !booking.booked && (
+                          <div className="mt-3 h-0.5 w-full bg-[var(--brand-orange)]" />
+                        )}
                     </button>
                     {expandedUnitIds.has(booking.unitId) && (
                       <div className={styles.guestCounters}>

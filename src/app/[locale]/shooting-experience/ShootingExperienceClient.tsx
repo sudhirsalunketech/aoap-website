@@ -189,7 +189,7 @@ export default function ShootingExperienceClient() {
                 isMobile ? "text-base" : "text-lg"
               }`}
             >
-              Experience AOAP’s Elite 3-Gun Adventure{" "}
+              You Never Had A Range Day Like This Before{" "}
             </p>
 
             <h1
@@ -198,9 +198,9 @@ export default function ShootingExperienceClient() {
               }`}
             >
               <span className="block whitespace-nowrap">
-                Book 4 Nights, Get A $1,000
+                Experience AOAP’s Elite{" "}
               </span>
-              <span className="relative inline-flex -mt-1 py-1 md:py-1.5 mx-auto md:mx-0 align-middle">
+              <span className="relative inline-flex -mt-1 py-1 md:py-1.5 mx-auto md:mx-0">
                 <Image
                   src="/icons/home-heading-bg.svg"
                   alt="home heading background"
@@ -209,12 +209,9 @@ export default function ShootingExperienceClient() {
                   aria-hidden="true"
                 />
                 <span className="relative z-10 block whitespace-nowrap text-center md:text-left">
-                  3-Gun Shooting Experience
+                  3-Gun Adventure{" "}
                 </span>
               </span>
-              <br />
-              <span>For Free</span>
-              <br />
             </h1>
 
             <p
