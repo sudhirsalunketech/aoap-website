@@ -339,7 +339,6 @@ export default function ContactInteractiveSection() {
                 render={({ field }) => (
                   <DropDown
                     label="How did you hear about us?"
-                    formGroupClassName=" whitespace-nowrap overflow-hidden"
                     labelClassName="text-sm font-medium"
                     value={field.value}
                     onChange={(val) => field.onChange(val as string)}
@@ -353,7 +352,6 @@ export default function ContactInteractiveSection() {
                 render={({ field }) => (
                   <DropDown
                     label="Reason for visit"
-                    formGroupClassName=" whitespace-nowrap overflow-hidden"
                     labelClassName="text-sm font-medium"
                     value={field.value}
                     onChange={(val) => field.onChange(val as string)}
