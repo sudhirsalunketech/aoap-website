@@ -34,6 +34,7 @@ export function validateSignUpPopupEmail(value: string): true | string {
   return true;
 }
 
+export const NAME_MAX_LENGTH = 50;
 export const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
 export const PHONE_DIGITS_REGEX = /^\d+$/;
 export const PASSWORD_UPPERCASE_REGEX = /[A-Z]/;
@@ -50,13 +51,14 @@ export const normalizeLettersOnly = (value: string) =>
   value
     .replace(/[^A-Za-z\s]/g, "")
     .replace(/\s+/g, " ")
-    .trimStart();
+    .trimStart()
+    .slice(0, 50);
 export const normalizeNameWithInitialCaps = (value: string) =>
   normalizeLettersOnly(value)
     .toLowerCase()
     .replace(/\b[a-z]/g, (char) => char.toUpperCase());
 
-const nameFieldSchema = (label: "First" | "Last") =>
+export const nameFieldSchema = (label: "First" | "Last") =>
   z
     .string()
     .trim()
@@ -64,7 +66,7 @@ const nameFieldSchema = (label: "First" | "Last") =>
     .max(50, `${label} Name must be at most 50 characters`)
     .regex(NAME_REGEX, `${label} Name can only contain letters and spaces`);
 
-const emailFieldSchema = z
+export const emailFieldSchema = z
   .string()
   .superRefine((val, ctx) => {
     const r = validateSignUpPopupEmail(val);
@@ -74,7 +76,7 @@ const emailFieldSchema = z
   })
   .transform(normalizeEmail);
 
-const phoneFieldSchema = z
+export const phoneFieldSchema = z
   .string()
   .trim()
   .min(1, "Phone Number is required")

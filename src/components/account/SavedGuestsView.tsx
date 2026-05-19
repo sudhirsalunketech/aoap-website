@@ -1,83 +1,198 @@
 "use client";
 
+import { isAxiosError } from "axios";
+import { Plus, SquarePen, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 // Components
-import Table, { type TableColumn } from "../common/Table";
-import CTAButton from "../common/CTAButton";
-import SavedGuestFormModal from "./SavedGuestFormModal";
-
+import SavedGuestFormModal from "@/components/account/SavedGuestFormModal";
+import CTAButton from "@/components/common/CTAButton";
+import Table, { type TableColumn } from "@/components/common/Table";
+import TruncatedText from "@/components/common/TruncatePopUp";
 // API
+import EmptyState from "@/components/account/EmptyState";
+import styles from "@/components/account/styles/SavedGuestsView.module.scss";
 import {
   createGuestContact,
   getGuestContacts,
+  hardDeleteGuestContact,
   updateGuestContact,
-} from "@/lib/api/guestsContactManagement";
-import { deleteSavedGuest } from "@/lib/api/savedGuests";
+  type SavedGuestFormModalPayload,
+} from "@/lib/api/savedGuest";
 
-// Styles
-import styles from "./styles/SavedGuestsView.module.scss";
-import EmptyState from "./EmptyState";
-
-export type GuestRow = {
-  id: string;
-  srNo: number;
-  fullName: string;
-  type: string;
-  phoneNumber: string;
-  emailId: string;
-};
+import { showToast } from "@/lib/toast";
+import { getFullName } from "@/lib/utils";
+import { GuestRow, GuestType } from "@/types";
 
 export default function SavedGuestsView() {
   const [guests, setGuests] = useState<GuestRow[]>([]);
-  const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
+  const [isGuestModalOpen, setIsGuestModalOpen] = useState<boolean>(false);
   const [editingGuest, setEditingGuest] = useState<GuestRow | null>(null);
   const [guestToDelete, setGuestToDelete] = useState<GuestRow | null>(null);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
+  const [isMounted, setIsMounted] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [toast, setToast] = useState<{
-    message: string;
-    type: "success" | "error";
-  } | null>(null);
 
+  const loadGuests = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      const response = await getGuestContacts(undefined, 1, 100);
+
+      if (response.statusCode === 200 && Array.isArray(response.data)) {
+        const mapped: GuestRow[] = response.data.map((g, index) => ({
+          id: g.guestContactId,
+          srNo: index + 1,
+          fullName: getFullName(g.firstName, g.lastName),
+          type: g.type ?? GuestType.ADULT,
+          phoneNumber: g.mobile || "NA",
+          emailId: g.email || "NA",
+        }));
+
+        setGuests(mapped);
+      }
+    } catch (err) {
+      setError("Failed to load guests");
+    } finally {
+      setIsLoading(false);
+    }
+  };
   useEffect(() => {
     setIsMounted(true);
-
-    const loadGuests = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-        const response = await getGuestContacts(undefined, 1, 100);
-        if (response.statusCode === 200 && Array.isArray(response.data)) {
-          const mapped: GuestRow[] = response.data.map((g, index) => ({
-            id: g.guestContactId,
-            srNo: index + 1,
-            fullName: g.displayName || `${g.firstName} ${g.lastName}`.trim(),
-            type: "Adult", // API does not provide type; default
-            phoneNumber: g.mobile || "NA",
-            emailId: g.email || "NA",
-          }));
-          setGuests(mapped);
-        }
-      } catch (err) {
-        console.error("Failed to load guests", err);
-        setError("Failed to load guests");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
     void loadGuests();
   }, []);
 
+  const handleGuestSubmit = async ({
+    id,
+    firstName,
+    lastName,
+    type,
+    phoneCode,
+    phoneNumber,
+    email,
+  }: SavedGuestFormModalPayload) => {
+    setError(null);
+
+    const mobile =
+      phoneNumber.trim() === "" ? "" : `${phoneCode} ${phoneNumber}`.trim();
+
+    try {
+      setIsLoading(true);
+
+      if (id) {
+        const response = await updateGuestContact(id, {
+          firstName,
+          lastName,
+          email,
+          mobile,
+          displayName: getFullName(firstName, lastName),
+          type,
+          isActive: true,
+        });
+
+        if (response?.statusCode === 200) {
+          showToast.success(
+            "Success",
+            response?.message || "Guest updated successfully."
+          );
+        }
+      } else {
+        const response = await createGuestContact({
+          guestOwnerId: localStorage.getItem("guestId") ?? "",
+          firstName,
+          lastName,
+          email,
+          mobile,
+          displayName: getFullName(firstName, lastName),
+          type,
+        });
+        if (response?.statusCode === 201) {
+          showToast.success(
+            "Success",
+            response?.message || "Guest saved successfully."
+          );
+        }
+      }
+
+      await loadGuests();
+    } catch (error) {
+      if (isAxiosError(error)) {
+        showToast.error(
+          "Error",
+          error.response?.data?.message ||
+            "Something went wrong. Please try again."
+        );
+      }
+    } finally {
+      setIsLoading(false);
+      setIsGuestModalOpen(false);
+      setEditingGuest(null);
+    }
+  };
+
+  const handleDeleteGuest = async () => {
+    if (!guestToDelete) return;
+
+    try {
+      setIsLoading(true);
+
+      const response = await hardDeleteGuestContact(guestToDelete.id);
+
+      if (response?.statusCode === 200) {
+        showToast.success("Success", "Guest deleted successfully.");
+      }
+
+      setGuests((prev) =>
+        prev
+          .filter((g) => g.id !== guestToDelete.id)
+          .map((g, index) => ({
+            ...g,
+            srNo: index + 1,
+          }))
+      );
+    } catch (error) {
+      if (isAxiosError(error)) {
+        showToast.error(
+          "Error",
+          error.response?.data?.message ||
+            "Failed to delete guest. Please try again."
+        );
+      }
+    } finally {
+      setIsLoading(false);
+      setIsDeleteModalOpen(false);
+      setGuestToDelete(null);
+    }
+  };
+
+  const mobileLabelClass =
+    "text-sm font-semibold uppercase tracking-tighter text-[var(--request-mobile-label-text)]";
+  const mobileValueClass =
+    "text-sm font-normal text-[var(--request-mobile-value-text)]";
+  const mobileTruncateValueClass = `${mobileValueClass} min-w-0 max-w-[58%] text-right`;
+
   const columns: TableColumn<GuestRow>[] = [
     { key: "srNo", label: "SR. NO." },
-    { key: "fullName", label: "FULL NAME" },
+    {
+      key: "fullName",
+      label: "FULL NAME",
+      minWidth: "8rem",
+      render: (_value, row) => (
+        <TruncatedText text={row.fullName} className="max-w-44" />
+      ),
+    },
     { key: "type", label: "TYPE" },
     { key: "phoneNumber", label: "PHONE NUMBER" },
-    { key: "emailId", label: "EMAIL ID" },
+    {
+      key: "emailId",
+      label: "EMAIL ID",
+      minWidth: "10rem",
+      render: (_value, row) => (
+        <TruncatedText text={row.emailId} className="max-w-52" />
+      ),
+    },
     {
       key: "actions",
       label: "ACTIONS",
@@ -87,45 +202,31 @@ export default function SavedGuestsView() {
             className={styles.actionButton}
             type="button"
             onClick={() => {
-              setEditingGuest(row);
-              setIsGuestModalOpen(true);
+              setGuestToDelete(row);
+              setIsDeleteModalOpen(true);
             }}
           >
-            <svg
+            <Trash2
               className={styles.actionButtonIcon}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-              />
-            </svg>
+              size={16}
+              strokeWidth={2}
+              aria-hidden
+            />
           </button>
           <button
             className={styles.actionButton}
             type="button"
             onClick={() => {
-              setGuestToDelete(row);
-              setIsDeleteModalOpen(true);
+              setEditingGuest(row);
+              setIsGuestModalOpen(true);
             }}
           >
-            <svg
+            <SquarePen
               className={styles.actionButtonIcon}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-              />
-            </svg>
+              size={16}
+              strokeWidth={2}
+              aria-hidden
+            />
           </button>
         </div>
       ),
@@ -144,46 +245,123 @@ export default function SavedGuestsView() {
         />
       ) : (
         <>
-          <div className={styles.container}>
-            <div className={styles.header}>
-              <h3 className={styles.headerTitle}>Guests List</h3>
+          <div className="hidden md:block">
+            <div className={styles.container}>
+              <div className={styles.header}>
+                <h3 className={styles.headerTitle}>Guests List</h3>
+                <CTAButton
+                  text="Add New Guest"
+                  bgColor={styles.brandOrange}
+                  textColor={styles.white}
+                  iconBackgroundColor={styles.white}
+                  isMobile={false}
+                  onClick={() => setIsGuestModalOpen(true)}
+                  icon={
+                    <Plus
+                      className="text-[var(--brand-orange)]"
+                      size={14}
+                      strokeWidth={2}
+                      aria-hidden
+                    />
+                  }
+                />
+              </div>
+
+              {error && <p className={styles.textError}>{error}</p>}
+              <Table columns={columns} data={guests} />
+            </div>
+          </div>
+
+          <div className="md:hidden">
+            <div className="flex flex-col gap-3">
+              <h3 className="font-['Syne'] text-lg font-semibold leading-[1.1] text-[var(--brand-black)]">
+                Guests List
+              </h3>
               <CTAButton
                 text="Add New Guest"
-                bgColor={styles.brandOrange}
-                textColor={styles.white}
-                iconBackgroundColor={styles.white}
+                bgColor="var(--brand-orange)"
+                textColor="var(--white)"
+                iconBackgroundColor="var(--white)"
                 isMobile={false}
                 onClick={() => setIsGuestModalOpen(true)}
                 icon={
-                  <svg
-                    className={styles.brandOrangeStroke}
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M12 4v16m8-8H4" />
-                  </svg>
+                  <span className="material-symbols-outlined text-xs leading-none text-[var(--brand-orange)]">
+                    add
+                  </span>
                 }
+                className="w-fit py-6 rounded-full px-5 text-base font-semibold"
               />
             </div>
-
-            {error && <p className={styles.textError}>{error}</p>}
-            <Table columns={columns} data={guests} />
+            {error && <p className={`${styles.textError} mt-3`}>{error}</p>}
+            <div className="mt-4 space-y-3">
+              {guests.map((row) => (
+                <article
+                  key={row.id}
+                  className="rounded-2xl border border-[var(--pale-gray)] bg-white px-4 py-3"
+                >
+                  <div className="flex items-center justify-between border-b border-[var(--pale-gray)] pb-2">
+                    <p className={mobileLabelClass}>SR. NO.</p>
+                    <p className={`${mobileValueClass} text-right`}>
+                      {row.srNo}
+                    </p>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
+                    <p className={mobileLabelClass}>FULL NAME</p>
+                    <div className={mobileTruncateValueClass}>
+                      <TruncatedText text={row.fullName} tooltipAlign="end" />
+                    </div>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
+                    <p className={mobileLabelClass}>PHONE NUMBER</p>
+                    <p className={`${mobileValueClass} text-right`}>
+                      {row.phoneNumber}
+                    </p>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-3 border-b border-[var(--pale-gray)] pb-2">
+                    <p className={mobileLabelClass}>EMAIL ID</p>
+                    <div className={mobileTruncateValueClass}>
+                      <TruncatedText text={row.emailId} tooltipAlign="end" />
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between">
+                    <button
+                      className={styles.actionButton}
+                      type="button"
+                      aria-label="Delete guest"
+                      onClick={() => {
+                        setGuestToDelete(row);
+                        setIsDeleteModalOpen(true);
+                      }}
+                    >
+                      <Trash2
+                        className={styles.actionButtonIcon}
+                        size={16}
+                        strokeWidth={2}
+                        aria-hidden
+                      />
+                    </button>
+                    <button
+                      className={styles.actionButton}
+                      type="button"
+                      aria-label="Edit guest"
+                      onClick={() => {
+                        setEditingGuest(row);
+                        setIsGuestModalOpen(true);
+                      }}
+                    >
+                      <SquarePen
+                        className={styles.actionButtonIcon}
+                        size={16}
+                        strokeWidth={2}
+                        aria-hidden
+                      />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </>
-      )}
-      {toast && (
-        <div
-          className={`fixed right-4 top-4 z-[10050] rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg ${
-            toast.type === "success" ? "bg-green-600" : "bg-red-600"
-          }`}
-        >
-          {toast.message}
-        </div>
       )}
 
       {isDeleteModalOpen && guestToDelete && (
@@ -225,34 +403,7 @@ export default function SavedGuestsView() {
                 type="button"
                 disabled={isLoading}
                 className="rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-red-400"
-                onClick={async () => {
-                  if (!guestToDelete) return;
-                  try {
-                    setIsLoading(true);
-                    await deleteSavedGuest(guestToDelete.id);
-                    setGuests((prev) =>
-                      prev
-                        .filter((g) => g.id !== guestToDelete.id)
-                        .map((g, index) => ({ ...g, srNo: index + 1 }))
-                    );
-                    setToast({
-                      type: "success",
-                      message: "Guest deleted successfully.",
-                    });
-                    setTimeout(() => setToast(null), 3000);
-                  } catch (err) {
-                    console.error("Failed to delete guest", err);
-                    setToast({
-                      type: "error",
-                      message: "Failed to delete guest. Please try again.",
-                    });
-                    setTimeout(() => setToast(null), 3000);
-                  } finally {
-                    setIsLoading(false);
-                    setIsDeleteModalOpen(false);
-                    setGuestToDelete(null);
-                  }
-                }}
+                onClick={handleDeleteGuest}
               >
                 Yes, Delete
               </button>
@@ -269,146 +420,7 @@ export default function SavedGuestsView() {
             setIsGuestModalOpen(false);
             setEditingGuest(null);
           }}
-          onSubmit={async ({
-            id,
-            firstName,
-            lastName,
-            type,
-            phoneCode,
-            phoneNumber,
-            email,
-            dob,
-          }) => {
-            setError(null);
-            const mobile =
-              phoneNumber.trim() === ""
-                ? ""
-                : `${phoneCode} ${phoneNumber}`.trim();
-
-            if (id) {
-              // OPTIMISTIC UPDATE: update table first, then sync with API
-              setGuests((prev) =>
-                prev.map((g) =>
-                  g.id === id
-                    ? {
-                        ...g,
-                        fullName: `${firstName} ${lastName}`.trim(),
-                        type,
-                        phoneNumber: mobile || "NA",
-                        emailId: email || "NA",
-                      }
-                    : g
-                )
-              );
-
-              try {
-                await updateGuestContact(id, {
-                  firstName,
-                  lastName,
-                  email,
-                  mobile,
-                  dob,
-                  displayName: `${firstName} ${lastName}`.trim(),
-                  isActive: true,
-                });
-
-                setToast({
-                  type: "success",
-                  message: "Guest updated successfully.",
-                });
-                setTimeout(() => setToast(null), 3000);
-              } catch (apiErr) {
-                console.error("Failed to update guest on server", apiErr);
-                setToast({
-                  type: "error",
-                  message:
-                    "Guest updated locally but failed to save on server.",
-                });
-                setTimeout(() => setToast(null), 3000);
-              }
-            } else {
-              // CREATE: optimistic update – show immediately in table, then sync with API
-              const tempId = `temp-${Date.now()}`;
-              const optimisticGuest: GuestRow = {
-                id: tempId,
-                srNo: guests.length + 1,
-                fullName: `${firstName} ${lastName}`.trim(),
-                type,
-                phoneNumber: mobile || "NA",
-                emailId: email || "NA",
-              };
-
-              setGuests((prev) => [...prev, optimisticGuest]);
-
-              try {
-                const response = await createGuestContact({
-                  guestOwnerId: localStorage.getItem("guestId") ?? "",
-                  firstName,
-                  lastName,
-                  email,
-                  mobile,
-                  // dob,
-                  displayName: `${firstName} ${lastName}`.trim(),
-                });
-
-                if (response.statusCode === 200 && response.data) {
-                  const apiGuest = response.data;
-                  setGuests((prev) =>
-                    prev.map((g) =>
-                      g.id === tempId
-                        ? {
-                            ...g,
-                            id: apiGuest.guestContactId,
-                            fullName:
-                              apiGuest.displayName ||
-                              `${apiGuest.firstName} ${apiGuest.lastName}`.trim(),
-                            phoneNumber: apiGuest.mobile || "NA",
-                            emailId: apiGuest.email || "NA",
-                          }
-                        : g
-                    )
-                  );
-                  setToast({
-                    type: "success",
-                    message: "Guest saved successfully.",
-                  });
-                  setTimeout(() => setToast(null), 3000);
-                } else if (
-                  response.statusCode === 409 ||
-                  response.message.toLowerCase().includes("already")
-                ) {
-                  // Duplicate or validation error – remove optimistic row
-                  setGuests((prev) =>
-                    prev
-                      .filter((g) => g.id !== tempId)
-                      .map((g, index) => ({ ...g, srNo: index + 1 }))
-                  );
-                  setToast({
-                    type: "error",
-                    message:
-                      "Guest already exists. Please use a different contact.",
-                  });
-                  setTimeout(() => setToast(null), 3000);
-                }
-              } catch (apiErr) {
-                console.error("Failed to save guest", apiErr);
-                // remove optimistic row on failure
-                setGuests((prev) =>
-                  prev
-                    .filter((g) => g.id !== tempId)
-                    .map((g, index) => ({ ...g, srNo: index + 1 }))
-                );
-                setToast({
-                  type: "error",
-                  message: "Unable to save guest right now. Please try again.",
-                });
-                setTimeout(() => setToast(null), 3000);
-              }
-            }
-
-            setIsGuestModalOpen(false);
-            setEditingGuest(null);
-          }}
+          onSubmit={handleGuestSubmit}
         />
       )}
     </>

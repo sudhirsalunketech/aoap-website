@@ -1,7 +1,11 @@
 "use client";
 
 import { COUNTRIES } from "@/lib/constants/countryCode";
-import { getAllPhoneDialCountryOptions } from "@/lib/phone/phoneDialCountryOptions";
+import {
+  getAllPhoneDialCountryOptions,
+  isSamePhoneCountryOption,
+  resolvePhoneCountryOption,
+} from "@/lib/phone/phoneDialCountryOptions";
 import { cn } from "@/lib/utils";
 import { LIMITS, validatePhoneValue } from "@/schemas/proposalSchema";
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from "react";
@@ -59,9 +63,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     } = props;
     const [isCodeOpen, setIsCodeOpen] = useState(false);
     const [isMobileViewport, setIsMobileViewport] = useState(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
     const inputWrapperRef = useRef<HTMLDivElement>(null);
     const measureRef = useRef<HTMLSpanElement>(null);
+    const [countryShort, setCountryShort] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState<string>("");
     const [hint, setHint] = useState<string | null>(null);
     const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -102,26 +106,28 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     }, []);
 
     const filteredCountries = useMemo(() => {
+      const query = searchQuery.trim().toLowerCase();
+
       return countryOptions
         .map((country) => {
           let score = 0;
-          const code = country.code.replace("+", "");
+          const code = country.code;
           const name = country.name.toLowerCase();
           const short = country.short.toLowerCase(); // 1. HIGHEST PRIORITY: Exact matches
 
-          if (code === searchQuery) score += 100;
-          if (short === searchQuery) score += 100;
-          if (name === searchQuery) score += 100;
-          else if (code.startsWith(searchQuery))
+          if (code === query || code.replace("+", "") === query) score += 100;
+          if (short === query) score += 100;
+          if (name === query) score += 100;
+          else if (code.startsWith(query))
             // 2. HIGH PRIORITY: Starts with match
             score += 50;
-          else if (name.startsWith(searchQuery)) score += 50;
-          else if (short.startsWith(searchQuery)) score += 50;
-          else if (code.includes(searchQuery))
+          else if (name.startsWith(query)) score += 50;
+          else if (short.startsWith(query)) score += 50;
+          else if (code.includes(query))
             // 3. LOW PRIORITY: Just contains the query
             score += 10;
-          else if (name.includes(searchQuery)) score += 10;
-          else if (short.includes(searchQuery)) score += 10;
+          else if (name.includes(query)) score += 10;
+          else if (short.includes(query)) score += 10;
 
           return { ...country, score };
         })
@@ -129,14 +135,26 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
         .sort((a, b) => b.score - a.score); // Sort by highest score first
     }, [countryOptions, searchQuery]);
 
-    const selectedCountry =
-      countryOptions.find((item) => item.code === countryCode) ??
-      countryOptions[0] ??
-      COUNTRIES[0];
+    const selectedCountry = useMemo(
+      () =>
+        resolvePhoneCountryOption(countryOptions, countryCode, countryShort) ??
+        countryOptions[0] ??
+        COUNTRIES[0],
+      [countryOptions, countryCode, countryShort]
+    );
 
     const selectedLabel = showCountryShortInSelector
       ? `${selectedCountry.code} (${selectedCountry.short})`
       : selectedCountry.code;
+
+    useEffect(() => {
+      const resolved = resolvePhoneCountryOption(
+        countryOptions,
+        countryCode,
+        countryShort
+      );
+      if (resolved) setCountryShort(resolved.short);
+    }, [countryCode, countryOptions]);
 
     useEffect(() => {
       if (selectedCountry.code !== countryCode) {
@@ -147,8 +165,8 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     useEffect(() => {
       const handleClickOutside = (e: MouseEvent) => {
         if (
-          dropdownRef.current &&
-          !dropdownRef.current.contains(e.target as Node)
+          inputWrapperRef.current &&
+          !inputWrapperRef.current.contains(e.target as Node)
         ) {
           setIsCodeOpen(false);
         }
@@ -166,6 +184,30 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       mediaQuery.addEventListener("change", updateViewport);
       return () => mediaQuery.removeEventListener("change", updateViewport);
     }, []);
+    const handleToggleCountryPicker = () => {
+      setIsCodeOpen((prev) => {
+        if (prev) setSearchQuery("");
+        return !prev;
+      });
+    };
+
+    const searchInputProps = {
+      type: "text" as const,
+      inputMode: "search" as const,
+      placeholder: "Search country...",
+      value: searchQuery,
+      onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+        setSearchQuery(e.target.value),
+      autoComplete: "off",
+      autoCapitalize: "none",
+      autoCorrect: "off",
+      spellCheck: false,
+      ref: searchInputRef,
+      className:
+        "w-full rounded border p-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--brand-orange)]",
+      enterKeyHint: "search" as const,
+      onClick: (e: React.MouseEvent<HTMLInputElement>) => e.stopPropagation(),
+    };
 
     return (
       <div className={formGroupClassName}>
@@ -188,11 +230,10 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           />
           <div
             className={cn("relative h-full shrink-0", countryWrapperClassName)}
-            ref={dropdownRef}
           >
             <button
               type="button"
-              onClick={() => setIsCodeOpen((prev) => !prev)}
+              onClick={handleToggleCountryPicker}
               className={cn(
                 "h-full! border-r! border-r-[var(--border-periwinkle)]! rounded-l-md! pr-5! pl-2! text-left! flex! items-center!",
                 "w-19 text-center",
@@ -219,111 +260,65 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
               </span>
             )}
           </div>
-          {isCodeOpen &&
-            (isMobileViewport ? (
+          {isCodeOpen && isMobileViewport && (
+            <div
+              className="fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4"
+              onClick={() => setIsCodeOpen(false)}
+              onWheel={(event) => event.stopPropagation()}
+              onTouchStart={(event) => event.stopPropagation()}
+              onTouchMove={(event) => event.stopPropagation()}
+              onTouchEnd={(event) => event.stopPropagation()}
+            >
               <div
-                className="fixed inset-0 z-70 flex items-center justify-center bg-black/60 p-4"
-                onClick={() => setIsCodeOpen(false)}
+                className="h-112 w-9/10 overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[var(--shadow-elevated-md)] [scrollbar-color:var(--scrollbar-thumb)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-thumb)] [&::-webkit-scrollbar-thumb:hover]:bg-[var(--scrollbar-thumb-hover)]"
+                role="listbox"
+                onClick={(event) => event.stopPropagation()}
                 onWheel={(event) => event.stopPropagation()}
                 onTouchStart={(event) => event.stopPropagation()}
                 onTouchMove={(event) => event.stopPropagation()}
                 onTouchEnd={(event) => event.stopPropagation()}
               >
-                <div
-                  className="h-112 w-9/10 overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[var(--shadow-elevated-md)] [scrollbar-color:var(--scrollbar-thumb)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-thumb)] [&::-webkit-scrollbar-thumb:hover]:bg-[var(--scrollbar-thumb-hover)]"
-                  role="listbox"
-                  onClick={(event) => event.stopPropagation()}
-                  onWheel={(event) => event.stopPropagation()}
-                  onTouchStart={(event) => event.stopPropagation()}
-                  onTouchMove={(event) => event.stopPropagation()}
-                  onTouchEnd={(event) => event.stopPropagation()}
-                >
-                  <div className="p-2 border-b border-[var(--divider-gray)] sticky top-0 bg-white z-10">
-                    <input
-                      ref={searchInputRef}
-                      type="text"
-                      placeholder="Search country..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full p-2 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-[var(--brand-orange)]"
-                      onClick={(e) => e.stopPropagation()}
-                    />
-                  </div>
-                  {filteredCountries.map((country) => {
-                    const isSelected = selectedCountry.code === country.code;
-                    return (
-                      <button
-                        key={`${country.name}-${country.code}`}
-                        type="button"
-                        onClick={() => {
-                          onCountryCodeChange(country.code);
-                          setIsCodeOpen(false);
-                          setSearchQuery("");
-                        }}
-                        className="flex h-16 w-full items-center justify-between px-5 text-left"
-                        role="option"
-                        aria-selected={isSelected}
-                      >
-                        <span className="truncate text-base font-normal leading-6 text-black">
-                          {country.name} ({country.code})
-                        </span>
-                        <span className="relative h-5 w-5 shrink-0 rounded-full border border-black">
-                          {isSelected && (
-                            <span className="absolute inset-0 rounded-full border-4 border-[var(--brand-orange)]" />
-                          )}
-                        </span>
-                      </button>
-                    );
-                  })}
+                <div className="p-2 border-b border-[var(--divider-gray)] sticky top-0 bg-white z-10">
+                  <input {...searchInputProps} />
                 </div>
-              </div>
-            ) : (
-              <div
-                className="absolute top-full mt-1 inset-x-0 z-50 bg-white rounded-md border border-[var(--divider-gray)] shadow-[var(--shadow-elevated-md)] max-h-55 overflow-y-auto py-1 [scrollbar-color:var(--scrollbar-thumb)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-thumb)] [&::-webkit-scrollbar-thumb:hover]:bg-[var(--scrollbar-thumb-hover)]"
-                role="listbox"
-                ref={dropdownRef}
-              >
-                <div className="p-2 border-b border-[var(--divider-gray)]">
-                  <input
-                    ref={searchInputRef}
-                    type="text"
-                    placeholder="Search country..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full p-2 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-[var(--brand-orange)]"
-                    onClick={(e) => e.stopPropagation()}
-                  />
-                </div>
+                {filteredCountries.length === 0 ? (
+                  <p className="px-5 py-4 text-center text-sm text-[var(--placeholder-gray)]">
+                    No countries found
+                  </p>
+                ) : null}
                 {filteredCountries.map((country) => {
-                  const isSelected = selectedCountry.code === country.code;
+                  const isSelected = isSamePhoneCountryOption(
+                    country,
+                    selectedCountry
+                  );
                   return (
                     <button
-                      key={`${country.code}-${country.short}`}
+                      key={`${country.name}-${country.code}`}
+                      type="button"
                       onClick={() => {
                         onCountryCodeChange(country.code);
+                        setCountryShort(country.short);
                         setIsCodeOpen(false);
                         setSearchQuery("");
                       }}
-                      className={cn(
-                        "w-full text-left px-3 py-2 text-sm flex items-center justify-between gap-3 transition-colors duration-150",
-                        isSelected
-                          ? "bg-linear-to-r from-[var(--gradient-cream-light)] to-[var(--gradient-cream)] text-[var(--brand-orange-200)] font-semibold"
-                          : "text-[var(--text-dark)] hover:bg-[var(--light-orange-100)]"
-                      )}
+                      className="flex h-16 w-full items-center justify-between px-5 text-left"
                       role="option"
                       aria-selected={isSelected}
                     >
-                      <span className="whitespace-nowrap text-sm">
-                        {country.code} ({country.short})
+                      <span className="truncate text-base font-normal leading-6 text-black">
+                        {country.name} ({country.code})
                       </span>
-                      <span className="text-2xs text-[var(--placeholder-gray)] truncate ml-2">
-                        {country.name}
+                      <span className="relative h-5 w-5 shrink-0 rounded-full border border-black">
+                        {isSelected && (
+                          <span className="absolute inset-0 rounded-full border-4 border-[var(--brand-orange)]" />
+                        )}
                       </span>
                     </button>
                   );
                 })}
               </div>
-            ))}
+            </div>
+          )}
 
           <div className="w-1 h-1" />
           <input
@@ -341,6 +336,55 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
               userOnChange?.(e);
             }}
           />
+
+          {isCodeOpen && !isMobileViewport && (
+            <div
+              className="absolute inset-x-0 top-full z-50 mt-1 w-full rounded-md border border-[var(--divider-gray)] bg-white py-1 shadow-[var(--shadow-elevated-md)] max-h-55 overflow-y-auto [scrollbar-color:var(--scrollbar-thumb)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-thumb)] [&::-webkit-scrollbar-thumb:hover]:bg-[var(--scrollbar-thumb-hover)]"
+              role="listbox"
+            >
+              <div className="border-b border-[var(--divider-gray)] p-2">
+                <input {...searchInputProps} />
+              </div>
+              {filteredCountries.length === 0 ? (
+                <p className="px-3 py-2 text-center text-sm text-[var(--placeholder-gray)]">
+                  No countries found
+                </p>
+              ) : null}
+              {filteredCountries.map((country) => {
+                const isSelected = isSamePhoneCountryOption(
+                  country,
+                  selectedCountry
+                );
+                return (
+                  <button
+                    key={`${country.code}-${country.short}`}
+                    type="button"
+                    onClick={() => {
+                      onCountryCodeChange(country.code);
+                      setCountryShort(country.short);
+                      setIsCodeOpen(false);
+                      setSearchQuery("");
+                    }}
+                    className={cn(
+                      "flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors duration-150",
+                      isSelected
+                        ? "bg-linear-to-r from-[var(--gradient-cream-light)] to-[var(--gradient-cream)] font-semibold text-[var(--brand-orange-200)]"
+                        : "text-[var(--text-dark)] hover:bg-[var(--light-orange-100)]"
+                    )}
+                    role="option"
+                    aria-selected={isSelected}
+                  >
+                    <span className="whitespace-nowrap text-sm">
+                      {country.code} ({country.short})
+                    </span>
+                    <span className="ml-2 truncate text-2xs text-[var(--placeholder-gray)]">
+                      {country.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
         {error ? (
           <span className="text-xs mt-1 italic text-red-500">{error}</span>
