@@ -1,6 +1,14 @@
 "use client";
+import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
 
 import ActivityCard from "@/components/amenities/ActivityCard";
+import CTAButton from "@/components/common/CTAButton";
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import ActivityCardWithHover from "./ActivityCardWithHover";
+
 import {
   HIDDEN_ACTIVITIES,
   HIDDEN_ADDON_ACTIVITIES,
@@ -8,14 +16,7 @@ import {
   ONSITE_ADDONS,
 } from "@/lib/constants/addonActivities";
 import { itineraryCards } from "@/lib/constants/itineraryCards";
-import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
-import { activitiesSections } from "../../lib/constants/activitiesData";
-import CTAButton from "../common/CTAButton";
-import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
-import ActivityCardWithHover from "./ActivityCardWithHover";
+import { activitiesSections } from "@/lib/constants/activitiesData";
 
 interface ActivitiesSectionsProps {
   refsMap: Record<string, React.RefObject<HTMLDivElement | null>>;
