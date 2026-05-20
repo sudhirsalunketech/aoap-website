@@ -1,187 +1,20 @@
 "use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import styles from "@/components/ui/styles/GearheadExperience.module.scss";
+
 import { COLORS } from "@/constants/colors";
 import { useMobile } from "@/hooks/useMobile";
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useRef, useState } from "react";
-import CTAButtonV2 from "../common/CTAButtonV2";
-import styles from "./styles/GearheadExperience.module.scss";
-
-type Feature = {
-  title: string;
-  desc: string;
-  icon: React.ReactNode;
-  active?: boolean;
-  imageUrl?: string;
-  imageUrls?: string[];
-};
-
-const FEATURES: Feature[] = [
-  {
-    title: "Premium Custom Cabins",
-    desc: "Relax in private cabins for 2 to 6 guests. These rustic-modern home bases keep you steps from the action.",
-    active: true,
-    imageUrl: "/images/stays/luxury-family-cabins-4.webp",
-    imageUrls: [
-      "/images/stays/luxury-family-cabins-5.webp",
-      "/images/stays/luxury-family-cabins-6.webp",
-      "/images/stays/luxury-family-cabins-3.webp",
-      "/images/stays/premium-custom-cabins-1.webp",
-      "/images/stays/premium-custom-cabins-3.webp",
-      "/images/stays/premium-custom-cabins-2.webp",
-    ],
-    icon: (
-      <Image
-        src="/images/svg/camping-tent-1.svg"
-        alt="Cabins"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "Chef-Curated Dining",
-    desc: "Enjoy Continental Breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
-    imageUrl: "/images/adventure-food-images/sit-down-dinner-8.webp",
-
-    imageUrls: [
-      "/images/adventure-food-images/sit-down-dinner-8.webp",
-      "/images/adventure-food-images/sit-down-dinner-9.webp",
-      "/images/adventure-food-images/sit-down-dinner-7.webp",
-      "/images/adventure-food-images/sit-down-dinner-6.webp",
-      "/images/adventure-food-images/sit-down-dinner-4-v2.webp",
-      "/images/adventure-food-images/sit-down-dinner-3-v2.webp",
-      "/images/adventure-food-images/sit-down-dinner-1-v2.webp",
-      "/images/adventure-food-images/sit-down-dinner-2-v2.webp",
-      "/images/adventure-food-images/sit-down-dinner-5-v2.webp",
-    ],
-    icon: (
-      <Image
-        src="/images/gearhead-section-images/food-icon.png"
-        alt="Dining"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "Pro-Level Racing Clinics",
-    desc: "Master our professional tracks with a Polaris RZR SxS. Your stay includes daily, expert-led 4-hour high-octane sessions.",
-    imageUrl: "/images/gearhead-section-images/water-atv-gearhead.webp",
-    imageUrls: [
-      "/images/gearhead-section-images/water-atv-gearhead.webp",
-      "/images/gearhead-section-images/racing-clinic-3.webp",
-      "/images/gearhead-section-images/racing-clinic-1.webp",
-      "/images/gearhead-section-images/racing-clinic-2.webp",
-      "/images/gearhead-section-images/racing-clinic-4.webp",
-    ],
-    icon: (
-      <Image
-        src="/images/svg/quad-racing-icon.svg"
-        alt="Racing"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "Off-Road Expeditions",
-    desc: "Experience guided trail and adrenaline-packed night rides through scenic creeks. We provide all gear and guides for your adventure.",
-    imageUrl: "/images/webp-images/offroad-webp/gearhead-straight-road.webp",
-
-    imageUrls: [
-      "/images/gearhead-section-images/trails-4.webp",
-      "/images/gearhead-section-images/trails-5.webp",
-      "/images/gearhead-section-images/trails-1.webp",
-    ],
-    icon: (
-      <Image
-        src="/images/svg/mountain-bike.svg"
-        alt="Off-Road"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "The Adventure Hub",
-    desc: "Fuel your competitive side with high-speed Go-Karts, a custom RC track, and an Arcade. Test your skill with Archery and Axe Throwing.",
-    imageUrl: "/images/map/go-karts.webp",
-    imageUrls: [
-      "/images/map/go-karts.webp",
-      "/images/gearhead-section-images/accordion-4.webp",
-    ],
-    icon: (
-      <Image
-        src="/images/gearhead-section-images/amenities-track.png"
-        alt="Adventure Hub"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "Pool & Lazy River",
-    desc: "Recharge at our seasonal pool complex featuring a scenic lazy river. It is the perfect spot to cool off between adventures.",
-    imageUrl: "/images/map/pool-1.webp",
-    imageUrls: [
-      "/images/map/pool-2.webp",
-      "/images/map/pool-3.webp",
-      "/images/map/pool-4.webp",
-      "/images/map/pool-5.webp",
-      "/images/map/pool-6.webp",
-      "/images/map/pool-7.webp",
-      "/images/map/pool-8.webp",
-    ],
-    icon: (
-      <Image
-        src="/images/gearhead-section-images/pool-complex.png"
-        alt="Pool"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "Family-Focused Amenities",
-    desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
-    imageUrl: "/images/webp-images/gearhead-toddler/family-focused-3.webp",
-    imageUrls: [
-      "/images/webp-images/gearhead-toddler/family-focused-5.webp",
-      "/images/webp-images/gearhead-toddler/family-focused-2.webp",
-      "/images/webp-images/gearhead-toddler/family-focused-3.webp",
-      "/images/webp-images/gearhead-toddler/family-focused-4.webp",
-      "/images/webp-images/gearhead-toddler/family-focused-1.webp",
-    ],
-    icon: (
-      <Image
-        src="/images/svg/bonfire.svg"
-        alt="Family"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-  {
-    title: "Full-Service Concierge",
-    desc: "Our dedicated team handles everything from itinerary reservations to seamless check-in and checkout. We make your stay effortless.",
-    imageUrl: "/images/cta-checkout.webp",
-    imageUrls: ["/images/cta-checkout.webp"],
-    icon: (
-      <Image
-        src="/images/svg/employee-1.svg"
-        alt="Concierge"
-        width={24}
-        height={24}
-      />
-    ),
-  },
-];
-
-const HERO_BG_URL = "/images/gearhead-bg.webp";
-const DEFAULT_FEATURE_IMAGE_URL =
-  "/images/gearhead-section-images/accordion-1.webp";
+import {
+  FEATURES,
+  DEFAULT_FEATURE_IMAGE_URL,
+  HERO_BG_URL,
+} from "@/lib/constants/gearHeadExperience";
 
 export default function GearheadExperience() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(0);
@@ -640,7 +473,12 @@ export default function GearheadExperience() {
                                       : "text-gray-500"
                                 }`}
                               >
-                                {f.icon}
+                                <Image
+                                  src={f.iconSrc}
+                                  alt={f.iconAlt}
+                                  width={24}
+                                  height={24}
+                                />
                               </div>
                               <div className="flex-1 text-left min-w-0">
                                 <span
@@ -789,7 +627,12 @@ export default function GearheadExperience() {
                                   : "text-gray-500 group-hover:brightness-100 group-hover:invert-0"
                               }`}
                             >
-                              {f.icon}
+                              <Image
+                                src={f.iconSrc}
+                                alt={f.iconAlt}
+                                width={24}
+                                height={24}
+                              />
                             </div>
                             <div
                               className="flex-1 text-left min-w-0"
