@@ -27,6 +27,7 @@ export const HIDDEN_ADDON_ACTIVITIES = new Set<string>([
   "Water Skiing/Wakeboarding",
   "Yocht or Sailboat Excursion",
   "Equestrian Activities",
+  "In-Cabin Massage",
 ]);
 
 export const ONSITE_ADDONS: AddonActivity[] = [

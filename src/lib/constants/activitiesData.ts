@@ -42,7 +42,7 @@ export const activitiesSections: ActivitySection[] = [
         description:
           "Push your limits on our racetracks, crafted for all skill levels. Whether you're a casual rider or a speed enthusiast, there's a track ready to deliver excitement and fun for everyone. Please note that Racing Clinic excursions are limited to one per day, per booking.",
         details: {
-          time: "~4 Hours",
+          time: "2-3 Hours",
           sessionTimes: "AM/NOON",
           driversAge: "21+ or Permit with 21+ Guardian",
           passengerAge: "5+ (Booster seats available)",
