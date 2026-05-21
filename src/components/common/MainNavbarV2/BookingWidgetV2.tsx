@@ -1,7 +1,6 @@
 "use client";
 
 import { Link, useRouter } from "@/i18n/navigation";
-import { format, parseISO } from "date-fns";
 import { useSearchParams } from "next/navigation";
 import {
   startTransition,
@@ -17,8 +16,9 @@ import GuestSelector from "@/components/common/GuestSelector";
 import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar from "@/components/ui/BookingCalendar";
 import { CONFIG_KEYS } from "@/constants/configKeys";
-import { DATE_FNS_YYYY_MM_DD } from "@/constants/dateFormats";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { getDateFormat } from "@/lib/utils";
+import { DateFormat } from "@/types/utils";
 import {
   selectAdults,
   selectChildren,
@@ -66,53 +66,19 @@ export default function BookingWidgetV2({
   // Derive date range from URL params when available
   const urlDateRange = useMemo(() => {
     if (!urlCheckIn || !urlCheckOut) return undefined;
-    try {
-      return {
-        from: parseISO(urlCheckIn),
-        to: parseISO(urlCheckOut),
-      };
-    } catch {
-      return undefined;
-    }
+    return {
+      from: new Date(urlCheckIn),
+      to: new Date(urlCheckOut),
+    };
   }, [urlCheckIn, urlCheckOut]);
 
+  const adults = useAppSelector(selectAdults);
+  const children = useAppSelector(selectChildren);
+  const pets = useAppSelector(selectPets);
+
   // Sync URL params → Redux on mount, or reset Redux when no URL params (e.g. homepage)
-  const hasSyncedRef = useRef(false);
-  useEffect(() => {
-    const hasUrlParams =
-      urlCheckIn || urlCheckOut || urlAdults || urlChildren || urlPets;
 
-    hasSyncedRef.current = true;
-
-    if (!hasUrlParams) {
-      dispatch(setAdults(1));
-      dispatch(setChildren(0));
-      dispatch(setPets(0));
-      return;
-    }
-
-    if (urlDateRange) {
-      dispatch(
-        setDateRange({
-          from: urlDateRange.from?.toISOString(),
-          to: urlDateRange.to?.toISOString(),
-        })
-      );
-    }
-    if (urlAdults !== null) dispatch(setAdults(parseInt(urlAdults, 10) || 0));
-    if (urlChildren !== null)
-      dispatch(setChildren(parseInt(urlChildren, 10) || 0));
-    if (urlPets !== null) dispatch(setPets(parseInt(urlPets, 10) || 0));
-  }, [
-    urlCheckIn,
-    urlCheckOut,
-    urlAdults,
-    urlChildren,
-    urlPets,
-    urlDateRange,
-    dispatch,
-  ]);
-  // Get booking state from Redux and convert ISO strings back to Date objects
+  // Get booking state from Redux and convert stored date strings to Date objects
   const dateRangeFromStore = useAppSelector(selectDateRange);
   const dateRange = useMemo(() => {
     if (!dateRangeFromStore) return undefined;
@@ -124,24 +90,19 @@ export default function BookingWidgetV2({
     };
   }, [dateRangeFromStore]);
 
-  // Always read display values from Redux (URL params are synced to Redux on mount)
-  const adults = useAppSelector(selectAdults);
-  const children = useAppSelector(selectChildren);
-  const pets = useAppSelector(selectPets);
-
   // Prefetch URL for internal booking engine
   const prefetchUrl = useMemo(() => {
     if (!dateRange?.from || !dateRange?.to) return null;
     if (adults + children + pets === 0) return null;
 
-    return `/listings?checkIn=${format(
-      dateRange.from,
-      DATE_FNS_YYYY_MM_DD
-    )}&checkOut=${format(
-      dateRange.to,
-      DATE_FNS_YYYY_MM_DD
+    return `/listings?checkIn=${getDateFormat(
+      dateRangeFromStore!.from,
+      DateFormat.DATE_IN_YYYY_MM_DD
+    )}&checkOut=${getDateFormat(
+      dateRangeFromStore!.to,
+      DateFormat.DATE_IN_YYYY_MM_DD
     )}&adults=${adults}&children=${children}&pets=${pets}`;
-  }, [dateRange, adults, children, pets]);
+  }, [dateRangeFromStore, adults, children, pets]);
 
   // Handle check availability button click
   const handleCheckAvailability = () => {
@@ -166,11 +127,11 @@ export default function BookingWidgetV2({
       }
     } else {
       // External redirect to Campspot — no listings success to wait for
-      const startDate = dateRange?.from
-        ? format(dateRange.from, DATE_FNS_YYYY_MM_DD)
+      const startDate = dateRangeFromStore?.from
+        ? getDateFormat(dateRangeFromStore.from, DateFormat.DATE_IN_YYYY_MM_DD)
         : "";
-      const endDate = dateRange?.to
-        ? format(dateRange.to, DATE_FNS_YYYY_MM_DD)
+      const endDate = dateRangeFromStore?.to
+        ? getDateFormat(dateRangeFromStore.to, DateFormat.DATE_IN_YYYY_MM_DD)
         : "";
       const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/search/${startDate}/${endDate}/guests${adults},${children},${pets}/list`;
       window.open(campspotUrl, "_blank", "noopener,noreferrer");
@@ -178,28 +139,21 @@ export default function BookingWidgetV2({
     }
   };
 
-  // When URL dates exist, ignore the first onDateRangeChange callback from
-  // BookingCalendar (its mount effect always fires today/tomorrow before our
-  // sync effect can populate Redux with the URL dates).
-  const skipInitialDateCallbackRef = useRef(Boolean(urlCheckIn && urlCheckOut));
-
-  // Handler functions that dispatch to Redux - convert Date objects to ISO strings
   const handleDateRangeChange = (
     range: { from?: Date; to?: Date } | undefined
   ) => {
-    if (skipInitialDateCallbackRef.current) {
-      skipInitialDateCallbackRef.current = false;
-      return;
-    }
     if (!range) {
       dispatch(setDateRange(undefined));
       return;
     }
-    // Convert Date objects to ISO strings for Redux storage
     dispatch(
       setDateRange({
-        from: range.from?.toISOString(),
-        to: range.to?.toISOString(),
+        from: range.from
+          ? getDateFormat(range.from.toString(), DateFormat.DATE_IN_YYYY_MM_DD)
+          : undefined,
+        to: range.to
+          ? getDateFormat(range.to.toString(), DateFormat.DATE_IN_YYYY_MM_DD)
+          : undefined,
       })
     );
   };
@@ -223,7 +177,6 @@ export default function BookingWidgetV2({
   const safeAdults = mounted ? adults : 0;
   const safeChildren = mounted ? children : 0;
   const safePets = mounted ? pets : 0;
-  const safeDateRange = mounted ? dateRange : undefined;
 
   const widgetRef = useRef<HTMLDivElement>(null);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
@@ -239,6 +192,42 @@ export default function BookingWidgetV2({
   const getBarRect = useCallback(() => {
     return widgetRef.current?.parentElement?.getBoundingClientRect() ?? null;
   }, []);
+
+  useEffect(() => {
+    const hasUrlParams =
+      urlCheckIn || urlCheckOut || urlAdults || urlChildren || urlPets;
+
+    if (!hasUrlParams) {
+      if (adults === 0 && children === 0 && pets === 0) {
+        dispatch(setAdults(1));
+        dispatch(setChildren(0));
+        dispatch(setPets(0));
+      }
+
+      return;
+    }
+
+    if (urlCheckIn && urlCheckOut) {
+      dispatch(
+        setDateRange({
+          from: getDateFormat(urlCheckIn, DateFormat.DATE_IN_YYYY_MM_DD),
+          to: getDateFormat(urlCheckOut, DateFormat.DATE_IN_YYYY_MM_DD),
+        })
+      );
+    }
+
+    if (urlAdults !== null) {
+      dispatch(setAdults(parseInt(urlAdults) || 1));
+    }
+
+    if (urlChildren !== null) {
+      dispatch(setChildren(parseInt(urlChildren) || 0));
+    }
+
+    if (urlPets !== null) {
+      dispatch(setPets(parseInt(urlPets) || 0));
+    }
+  }, [urlCheckIn, urlCheckOut, urlAdults, urlChildren, urlPets, dispatch]);
 
   return (
     <div
@@ -261,8 +250,8 @@ export default function BookingWidgetV2({
           isMobile={false}
           onDateRangeChange={handleDateRangeChange}
           getBarRect={getBarRect}
-          externalDateRange={safeDateRange}
-          initialDateRange={urlDateRange}
+          externalDateRange={dateRange}
+          initialDateRange={urlDateRange ?? dateRange}
           onOpenChange={setIsCalendarOpen}
         />
       </div>
