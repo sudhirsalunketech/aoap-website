@@ -19,6 +19,8 @@ export type BookingConfirmationUnitRateSnapshot = {
   numberOfGuests?: number;
   packageIncluded?: unknown[];
   taxPercent?: number;
+  taxAmount?: number;
+  totalWithTax?: number;
 };
 
 export type BookingConfirmationUnitPolicySnapshot = {
@@ -138,6 +140,16 @@ export type BookingConfirmationDetails = {
   pricing?: BookingConfirmationPricing;
   payments?: BookingConfirmationPayment[];
   guest?: BookingConfirmationGuest;
+};
+
+export type BookingDetailsSummary = {
+  guestName: string;
+  bookingCode: string;
+  units: NonNullable<BookingConfirmationDetails["units"]>;
+  checkInDate?: string;
+  checkOutDate?: string;
+  stayNights: number;
+  totalGuests: number;
 };
 
 export type BookingPublicDetailsResponse = {

@@ -216,6 +216,9 @@ export const getDateFormat = (
     case DateFormat.DATE_IN_YYYY_MM_DD:
       return format(dateObj, "yyyy-MM-dd");
 
+    case DateFormat.DATE_IN_YYYYMMDD:
+      return format(dateObj, "yyyyMMdd");
+
     case DateFormat.TIME_IN_12_HOURS:
       return format(dateObj, "hh:mm a");
 
@@ -250,11 +253,17 @@ export const formatDate = (dateString: string): string => {
   return getDateFormat(dateString, DateFormat.DATE_IN_WORDS);
 };
 
+export const capitalize = (str?: string): string =>
+  str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+
 /**
  * Helper function to get full name
  */
 export function getFullName(firstName?: string, lastName?: string): string {
-  return `${firstName || ""} ${lastName || ""}`.trim() || "N/A";
+  const formattedFirst = capitalize(firstName);
+  const formattedLast = capitalize(lastName);
+
+  return `${formattedFirst} ${formattedLast}`.trim() || "N/A";
 }
 
 export function getNameInitials(firstName?: string, lastName?: string): string {
