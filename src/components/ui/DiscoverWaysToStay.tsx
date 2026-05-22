@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { ChevronRight, ChevronLeft } from "lucide-react";
-import ReadMoreLink from "../news-listing/ReadMoreLink";
+
+import ReadMoreLink from "@/components/news-listing/ReadMoreLink";
+import styles from "@/components/ui/styles/DiscoverWaysToStay.module.scss";
+
 import { stayCards } from "@/lib/constants/stayCardsData";
-import styles from "../../components/ui/styles/DiscoverWaysToStay.module.scss";
 
 type AccommodationType = {
   id: string;

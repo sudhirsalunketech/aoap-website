@@ -1,13 +1,13 @@
+import styles from "@/app/[locale]/booking-details/page.module.scss";
 import { cn, getDateFormat, pluralize } from "@/lib/utils";
-import { BookingConfirmationUnit } from "@/types/booking-details";
+import type { BookingConfirmationUnit } from "@/types/booking-details";
 import { DateFormat } from "@/types/utils";
-import React from "react";
-import styles from "./page.module.scss";
 
-interface bookingUnit {
+type BookingUnitsProps = {
   units: BookingConfirmationUnit[];
-}
-const BookingUnit = ({ units }: bookingUnit) => {
+};
+
+export default function BookingUnits({ units }: BookingUnitsProps) {
   return (
     <>
       {units.map((item, index) => {
@@ -15,6 +15,7 @@ const BookingUnit = ({ units }: bookingUnit) => {
         const day = night + 1;
         const adult = item.attribute?.adult ?? item.guestsCount ?? 0;
         const children = item.attribute?.child ?? 0;
+
         return (
           <div
             key={item.bookingUnitId ?? item.unitId ?? `unit-${index}`}
@@ -23,7 +24,7 @@ const BookingUnit = ({ units }: bookingUnit) => {
             <div
               className={cn(
                 styles.accomadationImage,
-                "object-cover object-center"
+                "object-cover object-center max-sm:!h-68"
               )}
               style={{
                 backgroundImage: item.productImages?.[0]?.url
@@ -63,13 +64,14 @@ const BookingUnit = ({ units }: bookingUnit) => {
                     length: night || 0,
                     singular: "Night",
                     plural: "Nights",
-                    showCount: false,
-                  })}
+                    showCount: true,
+                  })}{" "}
+                  |{" "}
                   {pluralize({
                     length: day || 0,
                     singular: "Day",
                     plural: "Days",
-                    showCount: false,
+                    showCount: true,
                   })}
                 </span>
               </div>
@@ -104,13 +106,14 @@ const BookingUnit = ({ units }: bookingUnit) => {
                       length: adult || 0,
                       singular: "Adult",
                       plural: "Adults",
-                      showCount: false,
-                    })}
+                      showCount: true,
+                    })}{" "}
+                    | {""}
                     {pluralize({
                       length: children,
                       singular: "Child",
                       plural: "Children",
-                      showCount: false,
+                      showCount: true,
                     })}
                   </span>
                 </div>
@@ -121,6 +124,4 @@ const BookingUnit = ({ units }: bookingUnit) => {
       })}
     </>
   );
-};
-
-export default BookingUnit;
+}
