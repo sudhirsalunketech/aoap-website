@@ -1,23 +1,10 @@
+import type { ItineraryDayData } from "@/types/itinerary";
 import Image from "next/image";
 import React, { useState } from "react";
 import styles from "./itineraries.module.scss";
 
-interface Description {
-  text: string;
-  list?: string[];
-}
-
-interface DayData {
-  num: string;
-  header: string;
-  times: string[];
-  descriptions: Description[];
-  images: string[];
-  checkoutNote?: string;
-}
-
 interface ItineraryDayProps {
-  day: DayData;
+  day: ItineraryDayData;
   isMobile: boolean;
 }
 
