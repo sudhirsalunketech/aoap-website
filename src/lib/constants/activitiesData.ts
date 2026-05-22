@@ -85,7 +85,7 @@ export const activitiesSections: ActivitySection[] = [
         description:
           "Hop aboard our convenient shuttle for a scenic 20-minute ride to Disney, Oklahoma, a town world-renowned for off-roading adventures.Home to the world's largest multiple-arch dam and surrounded by nearly 3,000 acres of legendary trails, Disney offers an unforgettable off-road experience.From rugged terrain to breathtaking views, this adventure is one guests can't help but want to experience again.",
         details: {
-          time: "5-6 hours",
+          time: "3-4 hours",
           sessionTimes: "NOON",
           driversAge: "21+ or Permit with 21+ Guardian",
           passengerAge: "5+",
