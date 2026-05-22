@@ -1,43 +1,36 @@
 "use client";
-import { useMobile } from "@/hooks/useMobile";
-import { showToast } from "@/lib/toast";
-import Image from "next/image"; // Imported for use
-import { useSearchParams } from "next/navigation";
-import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import ItineraryDay from "./ItineraryDay";
-import { ITINERARY_DATA } from "./itineraries.data";
+import Image from "next/image";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 
-// Itinerary Icons
-import CouplesIcon from "@/components/icons/itineraries/CouplesIcon";
-import FamilyIcon from "@/components/icons/itineraries/FamilyIcon";
-import ThrillSeekerIcon from "@/components/icons/itineraries/ThrillSeekerIcon";
-
-// CTA Button
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
-
-import MobileSidebar from "@/components/MobileSidebar";
-import HeroHeadderSection from "@/components/common/HeroHeadderSection";
 import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import MobileSidebar from "@/components/MobileSidebar";
+import ItineraryDay from "./ItineraryDay";
+import { ITINERARY_DATA } from "./itineraries.data";
 import styles from "./itineraries.module.scss";
 
-// Category tab types
-type CategoryType = "thrill-seekers" | "family" | "couples";
-type DurationType = "3-day" | "5-day" | "7-day";
+import { useMobile } from "@/hooks/useMobile";
+import { CAMPSPOT_URL, PHONE_NUMBER } from "@/lib/constants/common";
+import { CATEGORY_TABS } from "@/lib/constants/itineraryCategoryTabs";
+import { showToast } from "@/lib/toast";
+import {
+  ITINERARY_DURATIONS,
+  ItineraryCategory,
+  ItineraryDuration,
+} from "@/types/itinerary";
 
 function ItinerariesPageContent() {
   const isMobile = useMobile();
-  const searchParams = useSearchParams();
-  const itinerarySectionRef = useRef<HTMLDivElement>(null);
-
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeCategory, setActiveCategory] =
-    useState<CategoryType>("thrill-seekers");
-  const [activeDuration, setActiveDuration] = useState<DurationType>("3-day");
+  const [activeCategory, setActiveCategory] = useState(
+    ItineraryCategory.ThrillSeekers
+  );
+  const [activeDuration, setActiveDuration] = useState(
+    ItineraryDuration.ThreeDay
+  );
 
   const handleCall = () => {
-    const PHONE_NUMBER = "+18886604620";
     window.location.href = `tel:${PHONE_NUMBER}`;
     setTimeout(async () => {
       try {
@@ -54,10 +47,10 @@ function ItinerariesPageContent() {
 
   const handleDownload = () => {
     try {
-      const categoryMap: Record<CategoryType, string> = {
-        "thrill-seekers": "thrill-seekers",
-        family: "family",
-        couples: "couple",
+      const categoryMap: Record<ItineraryCategory, string> = {
+        [ItineraryCategory.ThrillSeekers]: "thrill-seekers",
+        [ItineraryCategory.Family]: "family",
+        [ItineraryCategory.Couples]: "couple",
       };
       const fileName = `${categoryMap[activeCategory]}-${activeDuration}-itinerary.pdf`;
       const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_BASE_URL;
@@ -84,23 +77,22 @@ function ItinerariesPageContent() {
     }
   };
 
-  const activeItinerary = useMemo(() => {
-    return ITINERARY_DATA[activeCategory]?.[activeDuration];
-  }, [activeCategory, activeDuration]);
+  const activeItinerary = useMemo(
+    () => ITINERARY_DATA[activeCategory][activeDuration],
+    [activeCategory, activeDuration]
+  );
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (typeof document === "undefined") return;
-    if (isMobileMenuOpen && isMobile) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow =
+      isMobileMenuOpen && isMobile ? "hidden" : "unset";
     return () => {
-      if (typeof document !== "undefined") {
-        document.body.style.overflow = "unset";
-      }
+      document.body.style.overflow = "unset";
     };
   }, [isMobileMenuOpen, isMobile]);
+
+  const openBooking = () =>
+    window.open(CAMPSPOT_URL, "_blank", "noopener,noreferrer");
 
   return (
     <div className={`${styles.itinerariesPage} ${styles.pagerWrapper}`}>
@@ -130,72 +122,47 @@ function ItinerariesPageContent() {
           </div>
         </HeroHeaderSectionV2>
 
-        <section
-          ref={itinerarySectionRef}
-          className={`${styles.itinerarySection} !mt-6`}
-        >
+        <section className={`${styles.itinerarySection} !mt-6`}>
           <div className={styles.itineraryWaves} />
           <div className={styles.itineraryBorderTop} />
           <div className={`${styles.itineraryBorderBottom} !md:mt-[-1px]`} />
 
-          {/* Category Tabs */}
           <div className={styles.categoryTabsWrapper}>
-            <button
-              type="button"
-              className={`mr-2 ${styles.categoryTab} ${activeCategory === "thrill-seekers" ? styles.categoryTabActive : ""}`}
-              onClick={() => setActiveCategory("thrill-seekers")}
-            >
-              <span className={styles.categoryTabIcon}>
-                <ThrillSeekerIcon />
-              </span>
-              <span className={styles.categoryTabText}>For Thrill Seekers</span>
-            </button>
-
-            <button
-              type="button"
-              className={`mr-2 ${styles.categoryTab} ${activeCategory === "family" ? styles.categoryTabActive : ""}`}
-              onClick={() => setActiveCategory("family")}
-            >
-              <span className={styles.categoryTabIcon}>
-                <FamilyIcon />
-              </span>
-              <span className={styles.categoryTabText}>For Family</span>
-            </button>
-
-            <button
-              type="button"
-              className={`${styles.categoryTab} ${activeCategory === "couples" ? styles.categoryTabActive : ""}`}
-              onClick={() => setActiveCategory("couples")}
-            >
-              <span className={styles.categoryTabIcon}>
-                <CouplesIcon />
-              </span>
-              <span className={styles.categoryTabText}>For Couples</span>
-            </button>
+            {CATEGORY_TABS.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                className={`mr-2 ${styles.categoryTab} ${activeCategory === id ? styles.categoryTabActive : ""}`}
+                onClick={() => setActiveCategory(id)}
+              >
+                <span className={styles.categoryTabIcon}>
+                  <Icon />
+                </span>
+                <span className={styles.categoryTabText}>{label}</span>
+              </button>
+            ))}
           </div>
 
           <div className={styles.itineraryParentWrapper}>
             <div className={styles.durationTabsHeader}>
               <div className={styles.durationTabsWrapper}>
-                {(["3-day", "5-day", "7-day"] as DurationType[]).map((d) => (
+                {ITINERARY_DURATIONS.map((duration) => (
                   <button
-                    key={d}
+                    key={duration}
                     type="button"
-                    className={`${styles.durationTab} ${activeDuration === d ? styles.durationTabActive : ""}`}
-                    onClick={() => setActiveDuration(d)}
+                    className={`${styles.durationTab} ${activeDuration === duration ? styles.durationTabActive : ""}`}
+                    onClick={() => setActiveDuration(duration)}
                   >
-                    {d} Itinerary
+                    {duration} Itinerary
                   </button>
                 ))}
               </div>
             </div>
 
             <div className={styles.itineraryTitleRow}>
-              <h2 className={styles.itineraryTitle}>
-                {activeItinerary?.title}
-              </h2>
+              <h2 className={styles.itineraryTitle}>{activeItinerary.title}</h2>
               <div className={styles.itineraryActions}>
-                <button
+                {/* <button
                   type="button"
                   className={styles.itineraryActionBtn}
                   onClick={handleDownload}
@@ -208,7 +175,7 @@ function ItinerariesPageContent() {
                     className={styles.itineraryActionIcon}
                   />
                   <span>Download Itinerary</span>
-                </button>
+                </button> */}
                 <button
                   type="button"
                   className={styles.itineraryActionBtn}
@@ -231,13 +198,7 @@ function ItinerariesPageContent() {
                 text="Book My Experience"
                 variant="orange"
                 showAnimation={true}
-                onClick={() =>
-                  window.open(
-                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
-                }
+                onClick={openBooking}
               />
               <CTAButtonV2
                 text="Get in Touch with us"
@@ -247,7 +208,7 @@ function ItinerariesPageContent() {
               />
             </div>
 
-            {activeItinerary?.days.map((day, index) => (
+            {activeItinerary.days.map((day, index) => (
               <ItineraryDay key={index} day={day} isMobile={isMobile} />
             ))}
             <div className={`!flex md:!hidden !mb-2 ${styles.ctaButtonsRow} `}>
@@ -255,13 +216,7 @@ function ItinerariesPageContent() {
                 text="Book My Experience"
                 variant="orange"
                 showAnimation={true}
-                onClick={() =>
-                  window.open(
-                    "https://www.campspot.com/book/americas-outdoor-adventure-park",
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
-                }
+                onClick={openBooking}
               />
               <CTAButtonV2
                 text="Get in Touch with us"
