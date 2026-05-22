@@ -1,5 +1,5 @@
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
-import { getGuestIdFromToken } from "@/lib/utils";
+import { getErrorMessage, getGuestIdFromToken } from "@/lib/utils";
 import type {
   BookingConfirmationDetails,
   BookingDetailsResponse,
@@ -7,6 +7,8 @@ import type {
   BookingRequestPayload,
   BookingRequestResponse,
 } from "@/types/booking-details";
+import { isAxiosError } from "axios";
+import showToast from "../toast";
 import api from "./axios";
 
 export type {
@@ -216,4 +218,47 @@ export const submitBookingRequest = async (payload: BookingRequestPayload) => {
 export const downloadInvoice = async (bookingId: string | number) => {
   const invoiceUrl = `${api.defaults.baseURL}/booking/invoice/${bookingId}`;
   window.open(invoiceUrl, "_blank");
+};
+export const previewInvoice = async (
+  bookingId: string | number
+): Promise<void> => {
+  if (!bookingId) return;
+
+  try {
+    const invoiceUrl = `${api.defaults.baseURL}/booking/invoice/${bookingId}`;
+
+    // 1. Grab the file data manually as a binary blob
+    // 1. Fetch the raw binary data stream directly using Axios
+    const response = await api.get(invoiceUrl, {
+      // CRITICAL: Tells Axios to leave the binary payload intact as a raw Blob
+      responseType: "blob",
+    });
+
+    // 2. Handle both wrapper styles (In case your global interceptor unpacks response.data)
+    const rawBlob =
+      response.data instanceof Blob
+        ? response.data
+        : (response as unknown as Blob);
+
+    // 3. Create an explicit browser stream pointer with the precise content header
+    const pdfBlob = new Blob([rawBlob], { type: "application/pdf" });
+    const previewUrl = URL.createObjectURL(pdfBlob);
+
+    // 4. Open the generated file stream layout directly into a new window/tab
+    const newWindow = window.open(previewUrl, "_blank");
+
+    if (!newWindow) {
+      showToast.error(
+        "Error",
+        "Popup blocker prevented opening the PDF preview. Please allow popups for this site."
+      );
+    }
+  } catch (error) {
+    if (isAxiosError(error)) {
+      showToast.error(
+        "Error",
+        getErrorMessage(error, "Failed to load receipt")
+      );
+    }
+  }
 };

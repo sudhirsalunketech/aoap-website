@@ -539,7 +539,7 @@
   border-radius: 10px;
 
   @media (max-width: 900px) {
-    width: 100%;
+    width: fit-content; // Once Download functionality is back then again change to 100%..
     white-space: nowrap;
     gap: 1.25rem;
     margin: 0;

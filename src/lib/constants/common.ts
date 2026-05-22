@@ -7,6 +7,8 @@ export const DINNER_MENUE_PDF =
   "All-Inclusive-Dinner-Menu-Americas-Outdoor-Adventure-Park.pdf";
 
 export const COCTAIL_MENU = "Cocktail-Menu.png";
+export const AOAP_MAP_LINK =
+  "https://www.google.com/maps/dir/?api=1&destination=36.4393338,-94.8074205";
 
 export const EMAIL_ID = "reservations@aoapark.com";
 export const PHONE_NUMBER = "+1 (888) 660-4620";

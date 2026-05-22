@@ -53,6 +53,11 @@ const config: Config = {
         "gradient-beige-hover": "#f5eae2",
         "gradient-mint-hover": "#e4ecdb",
         "surface-primary": "#fefff6",
+        "dark-blue": "#6366f1",
+        "blue-soft": "#e6f2ff",
+        "success-dark": " #28c76f",
+        "success-soft": "#28c76f1a",
+        "alert-dark": " #dc3545",
         // Legacy colors (keeping for backward compatibility)
         primary: {
           DEFAULT: "#1d4ed8", // blue-700
