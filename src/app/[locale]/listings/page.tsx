@@ -9,7 +9,7 @@ import ListingCard from "@/components/ui/ListingCard";
 import { useRouter } from "@/i18n/navigation";
 // import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import BookingSummary from "@/components/common/BookingSummary";
-import { BookingData } from "@/components/common/BookNowPopup";
+import { BookingData } from "@/types/bookNowPopup";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { whatsIncludedData } from "@/data/whatsIncludedData";
 import { useMobile } from "@/hooks/useMobile";

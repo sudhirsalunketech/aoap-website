@@ -1,4 +1,4 @@
-import { BookingData } from "@/components/common/BookNowPopup";
+import { BookingData } from "@/types/bookNowPopup";
 import {
   addItemsToCart,
   deleteCartItem,
