@@ -1,6 +1,7 @@
 "use client";
 
-import BookNowPopup, { BookingData } from "@/components/common/BookNowPopup";
+import BookNowPopup from "@/components/common/BookNowPopup";
+import { BookingData } from "@/types/bookNowPopup";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useRouter } from "@/i18n/navigation";
 import {
