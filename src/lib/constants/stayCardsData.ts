@@ -206,29 +206,14 @@ export const stayCards: StayCardData[] = [
   },
   {
     id: "premium-one-bedrooms",
-    image: "/images/stays/premium-one-bedroom-1.webp",
+    image: "/images/stays/premium-onebedroom-kingbed-v1-1.webp",
     imageAlt: "Premium One Bedroom",
     images: [
       {
-        src: "/images/stays/premium-one-bedroom-1.webp",
-        type: "image",
-        alt: "Premium One Bedroom exterior view",
-      },
-      {
-        src: "/images/stays/premium-one-bedroom-2.webp",
-        type: "image",
-        alt: "Premium One Bedroom exterior view",
-      },
-      {
-        src: "/images/stays/standard-one-bedrooms.webp",
+        src: "/images/stays/premium-king-2-beds-outside.webp",
         type: "image",
         alt: "Premium One Bedroom interior view",
       },
-      // {
-      //   src: "/images/all-inclusive-experience/guided-trail-rides-5.webp",
-      //   type: "image",
-      //   alt: "Premium One Bedroom interior",
-      // },
       {
         src: "/images/stays/premium-onebedroom-kingbed-v1-1.webp",
         type: "image",
