@@ -1,21 +1,22 @@
 "use client";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
 
 import AccountBreadcrumb from "@/components/account/AccountBreadcrumb";
 import MediaCarousel from "@/components/amenities/mediaCarousel";
+import BackButton from "@/components/common/BackButton";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import MobileSidebar from "@/components/MobileSidebar";
+
 import { useMobile } from "@/hooks/useMobile";
 import { amenitiesFaqItems } from "@/lib/constants/amenities-faq";
 import { type StayDetailData } from "@/lib/constants/stayDetailTypes";
 import { STAY_MAP_PINS } from "@/lib/constants/stayMapPins";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import React, { useEffect, useRef, useState } from "react";
-import BackButton from "../common/BackButton";
 
 interface StayDetailPageProps {
   data: StayDetailData;
