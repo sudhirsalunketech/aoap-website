@@ -3,6 +3,7 @@
 import { Link, useRouter } from "@/i18n/navigation";
 import { Policy, ProductPricing, Unit } from "@/lib/api/catalogs";
 import showToast from "@/lib/toast";
+import { cn } from "@/lib/utils";
 import {
   addToCartThunk,
   deleteCartItemThunk,
@@ -16,15 +17,17 @@ import {
   selectCartTotalCapacity,
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { BookingData } from "@/types/bookNowPopup";
 import type { CartItem } from "@/types/cart";
 import { format, parseISO } from "date-fns";
-import { AlertCircle, CircleArrowRight, Pencil, Trash2, X } from "lucide-react";
+import { AlertCircle, Pencil, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import BookNowPopup from "./BookNowPopup";
-import { BookingData } from "@/types/bookNowPopup";
+import CTAButtonV2 from "./CTAButtonV2";
+import ConfirmationModal from "./ConfirmationModal";
 import PriceBreakdownPopover from "./PriceBreakdownPopover";
 import Checkbox from "./form-fields/Checkbox";
 import styles from "./styles/BookingSummary.module.scss";
@@ -137,7 +140,10 @@ type BookingSummaryProps = {
   checkOut?: string | null;
   nights?: number; // Optional - will be calculated from cart if not provided
   guestCount?: number; // Optional - will be calculated from cart if not provided
-  onProceedToPayment?: () => void;
+  /** Custom proceed handler. Use with `proceedOnSamePage` when not navigating away. */
+  onProceedToPayment?: () => void | Promise<void>;
+  /** When true, clears "Processing..." after `onProceedToPayment` (e.g. checkout tab switch). */
+  proceedOnSamePage?: boolean;
   listings?: Array<{
     id: number;
     title: string;
@@ -147,6 +153,10 @@ type BookingSummaryProps = {
   }>;
   showActions?: boolean;
   isMobile?: boolean;
+  /** Mobile sticky bar: show Proceed to Payment / Pay Now CTA. */
+  showMobileProceedButton?: boolean;
+  /** Label for the mobile sticky CTA (defaults to "Proceed to Payment"). */
+  mobileProceedButtonLabel?: string;
 };
 
 export default function BookingSummary({
@@ -155,9 +165,12 @@ export default function BookingSummary({
   nights: nightsProp,
   guestCount: guestCountProp,
   onProceedToPayment,
+  proceedOnSamePage = false,
   listings = [],
   showActions = true,
   isMobile = false,
+  showMobileProceedButton = true,
+  mobileProceedButtonLabel = "Proceed to Payment",
 }: BookingSummaryProps) {
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
@@ -184,6 +197,10 @@ export default function BookingSummary({
     useState<boolean>(false);
   const [skipRemainingGuestsError, setSkipRemainingGuestsError] =
     useState<boolean>(false);
+  const [deleteTarget, setDeleteTarget] = useState<{
+    id: string;
+    label: string;
+  } | null>(null);
   const prevRemainingGuestsRef = useRef(0);
   const currentQueryString = searchParams.toString();
   const checkoutHref = currentQueryString
@@ -202,7 +219,12 @@ export default function BookingSummary({
   const handleRemoveFromCart = (cartItemId: string) => {
     dispatch(deleteCartItemThunk(cartItemId));
   };
-
+  const handleConfirmDelete = () => {
+    if (deleteTarget) {
+      dispatch(deleteCartItemThunk(deleteTarget.id));
+      setDeleteTarget(null); // Close modal
+    }
+  };
   /** Same cart path as listings: replace this product's lines, then add with `cabinBookings`. */
   const rebookProductFromSummary = async (
     listingMeta:
@@ -264,16 +286,19 @@ export default function BookingSummary({
 
     setIsProceeding(true);
 
-    if (onProceedToPayment) {
-      try {
+    try {
+      if (onProceedToPayment) {
         await Promise.resolve(onProceedToPayment());
-      } finally {
-        setIsProceeding(false);
+        if (proceedOnSamePage) {
+          setIsProceeding(false);
+        }
+        return;
       }
-      return;
+      router.push(checkoutHref);
+      // Keep "Processing..." until checkout-page mounts and this unmounts
+    } catch {
+      setIsProceeding(false);
     }
-
-    router.push(checkoutHref);
   };
 
   // Format dates for display
@@ -436,7 +461,12 @@ export default function BookingSummary({
                           className={styles.cartItemActionButton}
                           aria-label={t("delete")}
                           type="button"
-                          onClick={() => handleRemoveFromCart(cartItemId)}
+                          onClick={() =>
+                            setDeleteTarget({
+                              id: cartItemId,
+                              label: `${productName} (Cabin ${unitCode})`,
+                            })
+                          }
                         >
                           <Trash2 size={14} strokeWidth={2} aria-hidden />
                         </button>
@@ -612,49 +642,53 @@ export default function BookingSummary({
             </div>
           </div>
 
-          {/* Proceed to Payment Button */}
-          {showActions && (
+          {/* Proceed to Payment / Pay Now — listings drawer + checkout mobile drawer */}
+          {(showActions || (isMobileView && showMobileProceedButton)) && (
             <div className="flex justify-center mb-5">
               {isMobileView ? (
-                <button
-                  type="button"
-                  onClick={handleProceedToPayment}
+                <CTAButtonV2
+                  text={
+                    isProceeding
+                      ? "Processing..."
+                      : showActions
+                        ? "Proceed to Payment"
+                        : mobileProceedButtonLabel
+                  }
+                  className={cn(
+                    "w-full",
+                    isProceeding
+                      ? "opacity-70 cursor-not-allowed"
+                      : "opacity-100 cursor-pointer"
+                  )}
+                  textClassName="text-center text-sm"
+                  iconSrc="/icons/arrow_forward.svg"
+                  iconClassName="!size-4"
                   disabled={isProceeding}
-                  className={styles.mobileDrawerPayButton}
-                >
-                  <span>
-                    {isProceeding ? "Processing..." : "Proceed to Payment"}
-                  </span>
-                  <CircleArrowRight
-                    className={styles.mobileDrawerPayButtonArrow}
-                    size={28}
-                    strokeWidth={1}
-                    aria-hidden
-                  />
-                </button>
+                  showAnimation={true}
+                  onClick={() => void handleProceedToPayment()}
+                />
               ) : (
-                <button
-                  type="button"
-                  onClick={handleProceedToPayment}
+                <CTAButtonV2
+                  text={
+                    isProceeding
+                      ? "Processing..."
+                      : showActions
+                        ? "Proceed to Payment"
+                        : mobileProceedButtonLabel
+                  }
+                  className={cn(
+                    "w-full",
+                    isProceeding
+                      ? "opacity-70 cursor-not-allowed"
+                      : "opacity-100 cursor-pointer"
+                  )}
+                  textClassName="text-center text-sm"
+                  iconSrc="/icons/arrow_forward.svg"
+                  iconClassName="!size-4"
+                  showAnimation={true}
                   disabled={isProceeding}
-                  className="filter-apply-button w-full"
-                  style={{ justifyContent: "center", position: "relative" }}
-                >
-                  <span style={{ position: "relative", zIndex: 1 }}>
-                    {isProceeding ? "Processing..." : "Proceed to Payment"}
-                  </span>
-                  <div
-                    className="filter-apply-button-icon"
-                    style={{ position: "absolute", right: "0.75rem" }}
-                  >
-                    <CircleArrowRight
-                      className="w-7 h-7 ctIcon text-white"
-                      size={28}
-                      strokeWidth={1}
-                      aria-hidden
-                    />
-                  </div>
-                </button>
+                  onClick={() => void handleProceedToPayment()}
+                />
               )}
             </div>
           )}
@@ -676,6 +710,16 @@ export default function BookingSummary({
           )}
         </div>
       )}
+      <ConfirmationModal
+        isOpen={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDelete}
+        title="Remove Accommodation"
+        message={`Are you sure you want to remove ${deleteTarget?.label || ""} from your booking? This action cannot be undone.`}
+        confirmLabel="Remove"
+        cancelLabel="Cancel"
+        icon={<Trash2 size={16} className="text-red-600" />}
+      />
     </>
   );
 
@@ -780,22 +824,29 @@ export default function BookingSummary({
                   ${formatUsdFromApi(summaryTotal)}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={handleProceedToPayment}
-                disabled={isProceeding}
-                className={styles.mobileBottomBarButton}
-              >
-                <span>
-                  {isProceeding ? "Processing..." : "Proceed to Payment"}
-                </span>
-                <CircleArrowRight
-                  className={`${styles.mobileBottomBarButtonArrow} text-white`}
-                  size={28}
-                  strokeWidth={1}
-                  aria-hidden
+              {showMobileProceedButton && (
+                <CTAButtonV2
+                  text={
+                    isProceeding
+                      ? "Processing..."
+                      : showActions
+                        ? "Proceed to Payment"
+                        : mobileProceedButtonLabel
+                  }
+                  className={cn(
+                    "w-full",
+                    isProceeding
+                      ? "opacity-70 cursor-not-allowed"
+                      : "opacity-100 cursor-pointer"
+                  )}
+                  textClassName="text-center text-sm"
+                  iconSrc="/icons/arrow_forward.svg"
+                  iconClassName="!size-4"
+                  disabled={isProceeding}
+                  showAnimation={true}
+                  onClick={() => void handleProceedToPayment()}
                 />
-              </button>
+              )}
             </div>
           </>
         )}

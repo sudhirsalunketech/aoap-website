@@ -46,7 +46,7 @@ export const personalDetails: FormField[] = [
     id: "dob",
     label: "Date of Birth",
     placeholder: "MM-DD-YYYY",
-    required: true,
+    required: false,
     type: "text",
   },
   {
@@ -84,7 +84,7 @@ export const addressDetails: FormField[] = [
   },
   {
     id: "address2",
-    label: "Address Line 2 (Optional)",
+    label: "Address Line 2",
     placeholder: "Enter Address Line 2",
     required: false,
     type: "text",

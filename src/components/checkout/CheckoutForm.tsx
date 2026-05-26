@@ -22,15 +22,18 @@ import ForgotPassword from "@/components/common/ForgotPassword";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
 import PasswordInput from "@/components/common/form-fields/PasswordInput";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import TextInput from "@/components/common/form-fields/TextInput";
 import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import ToggleOption from "@/components/common/ToggleOption";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import careerPhoneStyles from "@/components/ui/styles/careerform.module.scss";
 import { useMobile } from "@/hooks/useMobile";
 import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
-import { getAllPhoneDialCountryOptions } from "@/lib/phone/phoneDialCountryOptions";
+import {
+  getAllPhoneDialCountryOptions,
+  resolvePhoneCountryOption,
+} from "@/lib/phone/phoneDialCountryOptions";
 import { splitProfileMobile } from "@/lib/utils/profilePhone";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
@@ -85,7 +88,7 @@ import {
 import {
   selectCartId,
   selectCartSessionToken,
-  selectCartTotalPrice,
+  selectCartSummaryTotalAmount,
 } from "@/store/features/cartSlice";
 import {
   setGuestDetails,
@@ -95,8 +98,10 @@ import {
   type GuestDetails,
 } from "@/store/features/guestSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { CheckoutPaymentOption } from "@/types/checkout/checkoutPayment";
+import { CheckoutTab } from "@/types/checkout/checkoutTab";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Mail, PhoneIcon } from "lucide-react";
+import { CircleCheck, Mail, Pencil, PhoneIcon } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import {
@@ -134,250 +139,6 @@ function extractTokenFromMobileLoginResponse(
   }
 }
 
-// Phone Field Component
-const PhoneField: React.FC<{
-  control: Control<CheckoutFormValues>;
-  register: UseFormRegister<CheckoutFormValues>;
-  setValue: UseFormSetValue<CheckoutFormValues>;
-  errors: FieldErrors<CheckoutFormValues> | undefined;
-  countryOptions: CountryOption[];
-  readOnly?: boolean;
-}> = ({ control, register, setValue, errors, countryOptions, readOnly }) => {
-  const [hint, setHint] = useState<string | null>(null);
-  const hintTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const phoneWrapperRef = React.useRef<HTMLDivElement>(null);
-  const measureRef = React.useRef<HTMLSpanElement>(null);
-  const [isCodeOpen, setIsCodeOpen] = useState<boolean>(false);
-  const [dialPanelSearch, setDialPanelSearch] = useState<string>("");
-  const usCountry =
-    countryOptions.find((country) => country.short === "US") ||
-    countryOptions[0];
-  const [selectedCountry, setSelectedCountry] =
-    useState<CountryOption>(usCountry);
-  const [selectWidth, setSelectWidth] = useState<number>(60);
-  const selectedCode = useWatch({ control, name: "countryCode" });
-  const selectedIso = useWatch({ control, name: "phoneCountryIso" });
-
-  const filteredDialCountries = useMemo(() => {
-    const q = dialPanelSearch.trim().toLowerCase();
-    if (!q) return countryOptions;
-    return countryOptions.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.code.toLowerCase().includes(q) ||
-        c.short.toLowerCase().includes(q)
-    );
-  }, [countryOptions, dialPanelSearch]);
-
-  const orderedDialCountries = useMemo(() => {
-    const selectedKey = `${selectedCountry.code}|${selectedCountry.short}`;
-    const selected = countryOptions.find(
-      (c) => `${c.code}|${c.short}` === selectedKey
-    );
-    if (!selected) return filteredDialCountries;
-    return [
-      selected,
-      ...filteredDialCountries.filter(
-        (c) => `${c.code}|${c.short}` !== selectedKey
-      ),
-    ];
-  }, [countryOptions, filteredDialCountries, selectedCountry]);
-
-  const showHint = (msg: string) => {
-    setHint(msg);
-    if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
-    hintTimerRef.current = setTimeout(() => setHint(null), 2000);
-  };
-
-  useEffect(() => {
-    if (!isCodeOpen) setDialPanelSearch("");
-  }, [isCodeOpen]);
-
-  useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (
-        phoneWrapperRef.current &&
-        !phoneWrapperRef.current.contains(event.target as Node)
-      ) {
-        setIsCodeOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, []);
-
-  useEffect(() => {
-    if (selectedCode && selectedIso) {
-      const matched = countryOptions.find(
-        (c) => c.code === selectedCode && c.short === selectedIso
-      );
-      if (
-        matched &&
-        (matched.code !== selectedCountry.code ||
-          matched.short !== selectedCountry.short)
-      ) {
-        setSelectedCountry(matched);
-        return;
-      }
-    }
-    if (!measureRef.current) return;
-    const text = `${selectedCountry.code} (${selectedCountry.short})`;
-    measureRef.current.textContent = text;
-    setSelectWidth(Math.max(60, measureRef.current.offsetWidth + 28));
-  }, [selectedCode, selectedIso, countryOptions, selectedCountry]);
-
-  const phoneRowHasError = Boolean(
-    errors?.countryCode || errors?.phoneCountryIso || errors?.phone
-  );
-
-  return (
-    <div className={styles.formGroup}>
-      <label className={styles.formLabel}>
-        Phone Number<span className="text-red-600">*</span>
-      </label>
-      <div
-        ref={phoneWrapperRef}
-        className={`relative ${styles.phoneWrapper} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
-        style={phoneRowHasError ? { borderColor: "#ff0000" } : undefined}
-      >
-        <input type="hidden" {...register("phoneCountryIso")} />
-        <span
-          ref={measureRef}
-          className={careerPhoneStyles.measureSpan}
-          aria-hidden="true"
-        />
-        <Controller
-          name="countryCode"
-          control={control}
-          render={({ field }) => (
-            <>
-              <div
-                className={careerPhoneStyles.countryDropdown}
-                style={{ width: selectWidth, alignSelf: "stretch" }}
-              >
-                <button
-                  type="button"
-                  className={`${careerPhoneStyles.countryTrigger} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
-                  onClick={() => !readOnly && setIsCodeOpen((prev) => !prev)}
-                  disabled={readOnly}
-                  aria-expanded={isCodeOpen}
-                  aria-haspopup="true"
-                >
-                  <span className={careerPhoneStyles.countryTriggerText}>
-                    {selectedCountry.code} ({selectedCountry.short})
-                  </span>
-                  <span
-                    className={`${careerPhoneStyles.countryArrow} ${isCodeOpen ? careerPhoneStyles.arrowOpen : ""}`}
-                  >
-                    <Image
-                      src="/images/svg/BlackArrow-dropDown.svg"
-                      alt=""
-                      width={9}
-                      height={9}
-                    />
-                  </span>
-                </button>
-              </div>
-              {isCodeOpen && !readOnly && (
-                <div
-                  className={`${careerPhoneStyles.countryPanel} ${styles.phoneDialDropdownFullWidth}`}
-                >
-                  <div className={styles.phoneDialPanelSearchWrap}>
-                    <input
-                      type="text"
-                      className={styles.phoneDialPanelSearch}
-                      value={dialPanelSearch}
-                      onChange={(e) => setDialPanelSearch(e.target.value)}
-                      placeholder="Search country code"
-                      aria-label="Search country calling codes"
-                      onClick={(e) => e.stopPropagation()}
-                      onMouseDown={(e) => e.stopPropagation()}
-                    />
-                  </div>
-                  {orderedDialCountries.map((country) => {
-                    const isSelected =
-                      selectedCountry.code === country.code &&
-                      selectedCountry.short === country.short;
-                    return (
-                      <button
-                        key={country.short}
-                        type="button"
-                        className={`${careerPhoneStyles.countryOption} ${isSelected ? careerPhoneStyles.countryOptionSelected : ""}`}
-                        onClick={() => {
-                          setSelectedCountry(country);
-                          field.onChange(country.code);
-                          setValue("phoneCountryIso", country.short, {
-                            shouldValidate: true,
-                            shouldDirty: true,
-                            shouldTouch: true,
-                          });
-                          field.onBlur();
-                          setIsCodeOpen(false);
-                        }}
-                      >
-                        <span className={careerPhoneStyles.countryOptionCode}>
-                          {country.code} ({country.short})
-                        </span>
-                        <span className={careerPhoneStyles.countryOptionName}>
-                          {country.name}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </>
-          )}
-        />
-        <input
-          type="text"
-          placeholder="Phone number"
-          {...register("phone")}
-          className={`${styles.phoneInput} ${readOnly ? styles.readOnlyFieldSurface : ""}`}
-          inputMode="numeric"
-          pattern="[0-9]*"
-          maxLength={PHONE_NATIONAL_INPUT_MAX_LENGTH}
-          onFocus={() => setIsCodeOpen(false)}
-          onKeyDown={(e) => {
-            if (
-              e.key.length === 1 &&
-              !/[0-9]/.test(e.key) &&
-              !e.ctrlKey &&
-              !e.metaKey
-            ) {
-              e.preventDefault();
-              showHint("Special characters are not allowed");
-            }
-          }}
-          onInput={(e) => {
-            const target = e.currentTarget;
-            const cleaned = target.value
-              .replace(/\D/g, "")
-              .slice(0, PHONE_NATIONAL_INPUT_MAX_LENGTH);
-            if (cleaned !== target.value) {
-              showHint("Special characters are not allowed");
-            }
-            target.value = cleaned;
-          }}
-          readOnly={readOnly}
-        />
-      </div>
-      {errors?.phone && (
-        <p className={styles.fieldErrorText}>{errors.phone.message}</p>
-      )}
-      {errors?.countryCode && (
-        <p className={styles.fieldErrorText}>{errors.countryCode.message}</p>
-      )}
-      {errors?.phoneCountryIso && (
-        <p className={styles.fieldErrorText}>
-          {errors.phoneCountryIso.message}
-        </p>
-      )}
-      {!errors?.phone && hint && <p className={styles.fieldHintText}>{hint}</p>}
-    </div>
-  );
-};
-
 const DobField: React.FC<{
   control: Control<CheckoutFormValues>;
   register: UseFormRegister<CheckoutFormValues>;
@@ -399,7 +160,7 @@ const DobField: React.FC<{
       }
       label={"Date of Birth"}
       labelClassName={styles.formLabel}
-      isFieldRequired={true}
+      isFieldRequired={false}
       fieldWrapperClassName={cn(
         styles.formGroup,
         styles.checkoutDobFieldWrapper
@@ -423,13 +184,14 @@ const DobField: React.FC<{
 const PaymentDetails: React.FC<{
   totalPrice: number;
   canPay: boolean;
-}> = ({ totalPrice, canPay }) => {
+  onRegisterMobilePayNow?: (handler: () => void) => void;
+}> = ({ totalPrice, canPay, onRegisterMobilePayNow }) => {
   const cartId = useAppSelector(selectCartId);
   const cartSessionToken = useAppSelector(selectCartSessionToken);
   const locale = useLocale();
-  const [paymentOption, setPaymentOption] = useState<
-    "full" | "deposit" | "custom"
-  >("full");
+  const [paymentOption, setPaymentOption] = useState<CheckoutPaymentOption>(
+    CheckoutPaymentOption.Full
+  );
   const [customAmount, setCustomAmount] = useState<string>("");
   const [useLoyaltyPoints, setUseLoyaltyPoints] = useState<boolean>(true);
   const [promoCode, setPromoCode] = useState<string>("");
@@ -438,11 +200,14 @@ const PaymentDetails: React.FC<{
   const [isProcessingPayment, setIsProcessingPayment] =
     useState<boolean>(false);
 
-  const depositAmount = 5000;
+  const depositAmount = useMemo(() => {
+    if (!Number.isFinite(totalPrice) || totalPrice <= 0) return 0;
+    return Math.round((totalPrice / 2) * 100) / 100;
+  }, [totalPrice]);
   const loyaltyDiscount = 32;
   const loyaltyPoints = 3200;
 
-  const handlePayNow = async () => {
+  const handlePayNow = useCallback(async () => {
     if (!cartId) {
       console.error("Cart ID is not available");
       return;
@@ -499,7 +264,14 @@ const PaymentDetails: React.FC<{
         "Failed to initiate payment. Please try again."
       );
     }
-  };
+  }, [agreeToTerms, cartId, cartSessionToken, locale, totalPrice]);
+
+  useEffect(() => {
+    if (!onRegisterMobilePayNow) return;
+    onRegisterMobilePayNow(() => {
+      void handlePayNow();
+    });
+  }, [handlePayNow, onRegisterMobilePayNow]);
 
   const formatPrice = (amount: number) => {
     return `$${amount.toLocaleString("en-US", {
@@ -515,49 +287,54 @@ const PaymentDetails: React.FC<{
         <ToggleOption
           heading="Amount"
           description="Pay the amount now and complete your booking"
-          isActive={paymentOption === "full"}
-          onClick={() => setPaymentOption("full")}
+          isActive={paymentOption === CheckoutPaymentOption.Full}
+          onClick={() => setPaymentOption(CheckoutPaymentOption.Full)}
         />
         <div
-          className={`${styles.paymentOptionPrice} ${
-            paymentOption !== "full" ? styles.paymentOptionPriceInactive : ""
-          }`}
+          className={cn(
+            styles.paymentOptionPrice,
+            paymentOption !== CheckoutPaymentOption.Full &&
+              styles.paymentOptionPriceInactive
+          )}
         >
           {formatPrice(totalPrice)}
         </div>
       </div>
 
-      {/* <hr className={styles.paymentDivider} />
+      <hr className={styles.paymentDivider} />
 
       <div className={styles.paymentOptions}>
         <ToggleOption
           heading="Deposit / Booking Amount"
           description="Reserve your cabins now and pay the balance amount later"
-          isActive={paymentOption === "deposit"}
-          onClick={() => setPaymentOption("deposit")}
+          isActive={paymentOption === CheckoutPaymentOption.Deposit}
+          onClick={() => setPaymentOption(CheckoutPaymentOption.Deposit)}
         />
         <div
-          className={`${styles.paymentOptionPrice} ${
-            paymentOption !== "deposit" ? styles.paymentOptionPriceInactive : ""
-          }`}
+          className={cn(
+            styles.paymentOptionPrice,
+            paymentOption !== CheckoutPaymentOption.Deposit &&
+              styles.paymentOptionPriceInactive
+          )}
         >
           {formatPrice(depositAmount)}
         </div>
-      </div> */}
+      </div>
 
-      {/* <hr className={styles.paymentDivider} />
+      <hr className={styles.paymentDivider} />
 
       <div className={styles.paymentOptions}>
         <ToggleOption
           heading="Custom Amount"
           description="Pay a custom amount now towards your booking"
-          isActive={paymentOption === "custom"}
-          onClick={() => setPaymentOption("custom")}
+          isActive={paymentOption === CheckoutPaymentOption.Custom}
+          onClick={() => setPaymentOption(CheckoutPaymentOption.Custom)}
         />
-        {paymentOption === "custom" && (
+        {paymentOption === CheckoutPaymentOption.Custom && (
           <div className={styles.customAmountInput}>
             <input
               type="text"
+              inputMode="decimal"
               placeholder="Enter Amount"
               value={customAmount}
               onChange={(e) => setCustomAmount(e.target.value)}
@@ -565,10 +342,10 @@ const PaymentDetails: React.FC<{
             />
           </div>
         )}
-      </div> */}
+      </div>
 
       {/* Use Loyalty Points */}
-      {/* <div className={styles.loyaltyPointsSection}>
+      <div className={styles.loyaltyPointsSection}>
         <div className={styles.loyaltyPointsContent}>
           <Checkbox
             checked={useLoyaltyPoints}
@@ -583,10 +360,10 @@ const PaymentDetails: React.FC<{
             </span>
           </div>
         </div>
-      </div> */}
+      </div>
 
       {/* Promo Code */}
-      {/* <div className={styles.promoCodeSection}>
+      <div className={styles.promoCodeSection}>
         <div className={styles.promoCodeContent}>
           <div className={styles.promoCodeLeft}>
             <Image
@@ -611,7 +388,7 @@ const PaymentDetails: React.FC<{
             </button>
           </div>
         </div>
-      </div> */}
+      </div>
 
       {/* Policies */}
       <div className={styles.policiesSection}>
@@ -659,10 +436,10 @@ const PaymentDetails: React.FC<{
           style={{
             justifyContent: "center",
             position: "relative",
-            opacity: canPay && !isProcessingPayment && agreeToTerms ? 1 : 0.6,
+            opacity: canPay && agreeToTerms && !isProcessingPayment ? 1 : 0.6,
 
             cursor:
-              canPay && !isProcessingPayment && agreeToTerms
+              canPay && agreeToTerms && !isProcessingPayment
                 ? "pointer"
                 : "not-allowed",
           }}
@@ -675,11 +452,19 @@ const PaymentDetails: React.FC<{
               return;
             }
 
-            if (!isProcessingPayment && agreeToTerms) {
-              handlePayNow();
+            if (!agreeToTerms) {
+              showToast.error(
+                "Terms Required",
+                "Please agree to the booking conditions and privacy policy."
+              );
+              return;
+            }
+
+            if (!isProcessingPayment && canPay && agreeToTerms) {
+              void handlePayNow();
             }
           }}
-          disabled={isProcessingPayment || !agreeToTerms}
+          disabled={isProcessingPayment || !canPay || !agreeToTerms}
         >
           <span style={{ position: "relative", zIndex: 1 }}>
             {isProcessingPayment ? "Processing..." : "Pay Now"}
@@ -705,10 +490,20 @@ const PaymentDetails: React.FC<{
   );
 };
 
-const CheckoutForm: React.FC = () => {
-  // Get cartId and totalPrice from Redux
+type CheckoutFormProps = {
+  activeTab: CheckoutTab;
+  onActiveTabChange: (tab: CheckoutTab) => void;
+  onRegisterMobilePayNow?: (handler: () => void) => void;
+};
+
+const CheckoutForm: React.FC<CheckoutFormProps> = ({
+  activeTab,
+  onActiveTabChange,
+  onRegisterMobilePayNow,
+}) => {
+  // Get cartId and total amount (incl. tax) from Redux
   const cartId = useAppSelector(selectCartId);
-  const totalPrice = useAppSelector(selectCartTotalPrice);
+  const totalPrice = useAppSelector(selectCartSummaryTotalAmount);
   const rawIsAuthed = useAppSelector(selectIsAuthed);
   const profile = useAppSelector(selectProfile);
   const dispatch = useAppDispatch();
@@ -726,11 +521,21 @@ const CheckoutForm: React.FC = () => {
   const searchParams = useSearchParams();
   const paymentStatus = searchParams.get("payment");
 
-  // Tab state — auto-open payment tab when returning from a failed payment
-  const [activeTab, setActiveTab] = useState<"info" | "payment">(
-    paymentStatus === "failed" ? "payment" : "info"
-  );
   const [isInfoCompleted, setIsInfoCompleted] = useState<boolean>(false);
+  const checkoutCardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (activeTab !== CheckoutTab.Payment) return;
+
+    const frame = requestAnimationFrame(() => {
+      checkoutCardRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [activeTab]);
 
   useEffect(() => {
     if (paymentStatus === "failed") {
@@ -750,14 +555,6 @@ const CheckoutForm: React.FC = () => {
 
   const [checkoutLoginSelectedCountry, setCheckoutLoginSelectedCountry] =
     useState<CountryOption>(() => defaultCheckoutLoginCountry());
-  const checkoutLoginPhoneWrapperRef = useRef<HTMLDivElement>(null);
-  const checkoutLoginMeasureRef = useRef<HTMLSpanElement>(null);
-  const [checkoutLoginCodeOpen, setCheckoutLoginCodeOpen] =
-    useState<boolean>(false);
-  const [checkoutLoginDialSearch, setCheckoutLoginDialSearch] =
-    useState<string>("");
-  const [checkoutLoginSelectWidth, setCheckoutLoginSelectWidth] =
-    useState<number>(72);
   const [checkoutLoginPhoneDigits, setCheckoutLoginPhoneDigits] =
     useState<string>("");
   const [checkoutPhoneLoginStep, setCheckoutPhoneLoginStep] = useState<
@@ -789,7 +586,6 @@ const CheckoutForm: React.FC = () => {
 
   const resetCheckoutPhoneLogin = useCallback(() => {
     setCheckoutLoginSelectedCountry(defaultCheckoutLoginCountry());
-    setCheckoutLoginCodeOpen(false);
     setCheckoutLoginPhoneDigits("");
     setCheckoutPhoneLoginStep("phone");
     setCheckoutPhoneOtp(
@@ -799,33 +595,6 @@ const CheckoutForm: React.FC = () => {
     setCheckoutPhoneOtpToken(null);
     setCheckoutPhoneLoginFullMobile("");
     setCheckoutPhoneLoginReentryFromOtp(false);
-    setCheckoutLoginDialSearch("");
-  }, []);
-
-  useEffect(() => {
-    if (!checkoutLoginCodeOpen) setCheckoutLoginDialSearch("");
-  }, [checkoutLoginCodeOpen]);
-
-  useEffect(() => {
-    if (!checkoutLoginMeasureRef.current) return;
-    const text = `${checkoutLoginSelectedCountry.code} (${checkoutLoginSelectedCountry.short})`;
-    checkoutLoginMeasureRef.current.textContent = text;
-    setCheckoutLoginSelectWidth(
-      checkoutLoginMeasureRef.current.offsetWidth + 28
-    );
-  }, [checkoutLoginSelectedCountry]);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        checkoutLoginPhoneWrapperRef.current &&
-        !checkoutLoginPhoneWrapperRef.current.contains(e.target as Node)
-      ) {
-        setCheckoutLoginCodeOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   useEffect(() => {
@@ -909,7 +678,6 @@ const CheckoutForm: React.FC = () => {
       setCheckoutPhoneOtp(
         Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
       );
-      setCheckoutLoginCodeOpen(false);
       setCheckoutPhoneLoginStep("otp");
       setCheckoutPhoneOtpTimer(CHECKOUT_PHONE_OTP_COOLDOWN_SEC);
       showToast.success("Success!", "OTP has been sent successfully.");
@@ -971,7 +739,6 @@ const CheckoutForm: React.FC = () => {
       Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
     );
     setCheckoutPhoneOtpTimer(0);
-    setCheckoutLoginCodeOpen(false);
   };
 
   const handleCheckoutVerifyPhoneOtp = async () => {
@@ -1008,39 +775,17 @@ const CheckoutForm: React.FC = () => {
 
   const isCheckoutPhoneOtpComplete = checkoutPhoneOtp.every((d) => d !== "");
 
-  const countryOptions = useMemo(() => getAllPhoneDialCountryOptions(), []);
-  const countryCodeOptions = useMemo(
-    () => [...new Set(countryOptions.map((c) => c.code))].sort(),
-    [countryOptions]
+  const updateCheckoutLoginCountry = useCallback(
+    (code: string, short?: string | null) => {
+      const resolved = resolvePhoneCountryOption(
+        getAllPhoneDialCountryOptions(),
+        code,
+        short ?? checkoutLoginSelectedCountry.short
+      );
+      if (resolved) setCheckoutLoginSelectedCountry(resolved);
+    },
+    [checkoutLoginSelectedCountry.short]
   );
-  const checkoutLoginFilteredCountries = useMemo(() => {
-    const q = checkoutLoginDialSearch.trim().toLowerCase();
-    if (!q) return countryOptions;
-    return countryOptions.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.code.toLowerCase().includes(q) ||
-        c.short.toLowerCase().includes(q)
-    );
-  }, [countryOptions, checkoutLoginDialSearch]);
-
-  const checkoutLoginOrderedCountries = useMemo(() => {
-    const selectedKey = `${checkoutLoginSelectedCountry.code}|${checkoutLoginSelectedCountry.short}`;
-    const selected = countryOptions.find(
-      (c) => `${c.code}|${c.short}` === selectedKey
-    );
-    if (!selected) return checkoutLoginFilteredCountries;
-    return [
-      selected,
-      ...checkoutLoginFilteredCountries.filter(
-        (c) => `${c.code}|${c.short}` !== selectedKey
-      ),
-    ];
-  }, [
-    countryOptions,
-    checkoutLoginFilteredCountries,
-    checkoutLoginSelectedCountry,
-  ]);
 
   // Split fields for rendering
   const phoneFieldIndex = personalDetails.findIndex(
@@ -1155,6 +900,28 @@ const CheckoutForm: React.FC = () => {
     })(),
   });
 
+  const checkoutCountryCode = watch("countryCode");
+  const checkoutPhoneCountryIso = watch("phoneCountryIso");
+
+  const syncGuestPhoneCountry = useCallback(
+    (code: string, short?: string | null) => {
+      const resolved = resolvePhoneCountryOption(
+        getAllPhoneDialCountryOptions(),
+        code,
+        short ?? getValues("phoneCountryIso")
+      );
+      if (!resolved) return;
+      setValue("countryCode", resolved.code, { shouldValidate: true });
+      setValue("phoneCountryIso", resolved.short, { shouldValidate: true });
+    },
+    [getValues, setValue]
+  );
+
+  const checkoutPhoneError =
+    errors.phone?.message ??
+    errors.countryCode?.message ??
+    errors.phoneCountryIso?.message;
+
   useEffect(() => {
     if (!profile) return;
     reset((prev) => {
@@ -1211,7 +978,9 @@ const CheckoutForm: React.FC = () => {
 
   /** RHF `isValid` can stay false with `delayError` + resolver; mirror Zod for the CTA. */
   const formValues = watch();
-  const isFormSubmittable = checkoutSchema.safeParse(formValues).success;
+  if (!formValues.dob) formValues.dob = undefined;
+  const result = checkoutSchema.safeParse(formValues);
+  const isFormSubmittable = result.success;
 
   // Login form (for the login section)
   const {
@@ -1354,7 +1123,7 @@ const CheckoutForm: React.FC = () => {
 
       // Switch to Payment Details tab after successful submission
       setIsInfoCompleted(true);
-      setActiveTab("payment");
+      onActiveTabChange(CheckoutTab.Payment);
     } catch (error: unknown) {
       const axiosError = error as {
         response?: { data?: { message?: string } };
@@ -1377,28 +1146,20 @@ const CheckoutForm: React.FC = () => {
   };
   const loginEmailValue = watchLoginFields("loginEmail");
   return (
-    <div className={`${styles.card} !bg-white mt-4`}>
+    <div
+      ref={checkoutCardRef}
+      className={cn(styles.card, "!bg-white mt-4 scroll-mt-36")}
+    >
       {/* Checkout Steps - Tabs */}
       <div className={styles.steps}>
         <div
-          className={`${styles.step} ${activeTab === "info" ? styles.stepActive : styles.stepInactive}`}
-          onClick={() => setActiveTab("info")}
+          className={`${styles.step} ${activeTab === CheckoutTab.Info ? styles.stepActive : styles.stepInactive}`}
+          onClick={() => onActiveTabChange(CheckoutTab.Info)}
           style={{ cursor: "pointer" }}
         >
           <span className={styles.stepNumber}>
-            {activeTab === "payment" ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="17"
-                height="17"
-                viewBox="0 0 17 17"
-                fill="none"
-              >
-                <path
-                  d="M7.16667 12.1667L13.0417 6.29167L11.875 5.125L7.16667 9.83333L4.79167 7.45833L3.625 8.625L7.16667 12.1667ZM8.33333 16.6667C7.18055 16.6667 6.09722 16.4479 5.08333 16.0104C4.06944 15.5729 3.1875 14.9792 2.4375 14.2292C1.6875 13.4792 1.09375 12.5972 0.65625 11.5833C0.21875 10.5694 0 9.48611 0 8.33333C0 7.18055 0.21875 6.09722 0.65625 5.08333C1.09375 4.06944 1.6875 3.1875 2.4375 2.4375C3.1875 1.6875 4.06944 1.09375 5.08333 0.65625C6.09722 0.21875 7.18055 0 8.33333 0C9.48611 0 10.5694 0.21875 11.5833 0.65625C12.5972 1.09375 13.4792 1.6875 14.2292 2.4375C14.9792 3.1875 15.5729 4.06944 16.0104 5.08333C16.4479 6.09722 16.6667 7.18055 16.6667 8.33333C16.6667 9.48611 16.4479 10.5694 16.0104 11.5833C15.5729 12.5972 14.9792 13.4792 14.2292 14.2292C13.4792 14.9792 12.5972 15.5729 11.5833 16.0104C10.5694 16.4479 9.48611 16.6667 8.33333 16.6667Z"
-                  fill="white"
-                />
-              </svg>
+            {activeTab === CheckoutTab.Payment ? (
+              <CircleCheck className="size-4" />
             ) : (
               "1"
             )}
@@ -1407,8 +1168,8 @@ const CheckoutForm: React.FC = () => {
         </div>
         <hr className={styles.stepSeparator} />
         <div
-          className={`${styles.step} ${activeTab === "payment" ? styles.stepActive : styles.stepInactive}`}
-          onClick={() => setActiveTab("payment")}
+          className={`${styles.step} ${activeTab === CheckoutTab.Payment ? styles.stepActive : styles.stepInactive}`}
+          onClick={() => onActiveTabChange(CheckoutTab.Payment)}
           style={{ cursor: "pointer" }}
         >
           <span className={styles.stepNumber}>2</span>
@@ -1416,7 +1177,7 @@ const CheckoutForm: React.FC = () => {
         </div>
       </div>
 
-      {activeTab === "info" ? (
+      {activeTab === CheckoutTab.Info ? (
         <>
           <div className="flex items-center justify-between">
             <p className={styles.formSectionHeader}> Your Information </p>
@@ -1425,10 +1186,10 @@ const CheckoutForm: React.FC = () => {
                 href="/account/profile"
                 className={`text-sm font-medium underline hover:opacity-80 ${styles.accountEditLink}`}
               >
-                <span className={`material-symbols-outlined text-20`}>
-                  edit
-                </span>
-                Edit
+                <div className="flex gap-0.5">
+                  <Pencil className="size-4" />
+                  <span>Edit</span>
+                </div>
               </Link>
             )}
           </div>
@@ -1530,178 +1291,31 @@ const CheckoutForm: React.FC = () => {
                     {loginMode === "phone" && (
                       <>
                         <div className={styles.formGroup}>
-                          <div className="flex items-center justify-between gap-3 mb-1">
-                            <label
-                              className={`${styles.formLabel} !mb-0 inline-block`}
-                            >
-                              Phone No.<span className="text-red-600">*</span>
-                            </label>
-                            {checkoutPhoneLoginStep === "otp" && (
-                              <button
-                                type="button"
-                                onClick={handleCheckoutEditLoginPhone}
-                                className={styles.loginPhoneEditButton}
-                              >
-                                <span
-                                  className={`material-symbols-outlined ${styles.loginPhoneEditIcon}`}
-                                  aria-hidden
-                                >
-                                  edit
-                                </span>
-                                Edit
-                              </button>
+                          <PhoneInput
+                            label="Phone No."
+                            required
+                            countryCode={checkoutLoginSelectedCountry.code}
+                            onCountryCodeChange={(code) =>
+                              updateCheckoutLoginCountry(code)
+                            }
+                            value={checkoutLoginPhoneDigits}
+                            onChange={(e) =>
+                              setCheckoutLoginPhoneDigits(e.target.value)
+                            }
+                            disabled={checkoutPhoneLoginStep === "otp"}
+                            placeholder="512-670-3358"
+                            inputMode="numeric"
+                            autoComplete="tel-national"
+                            maxLength={PHONE_NATIONAL_INPUT_MAX_LENGTH}
+                            formGroupClassName={styles.formGroup}
+                            labelClassName={`${styles.formLabel} !mb-0`}
+                            inputWrapperClassName={cn(
+                              styles.phoneWrapper,
+                              checkoutPhoneLoginStep === "otp" &&
+                                styles.phoneLoginFieldsDisabled
                             )}
-                          </div>
-                          <div
-                            ref={checkoutLoginPhoneWrapperRef}
-                            className={`relative ${styles.phoneWrapper} ${
-                              checkoutPhoneLoginStep === "otp"
-                                ? styles.phoneLoginFieldsDisabled
-                                : ""
-                            }`}
-                          >
-                            <span
-                              ref={checkoutLoginMeasureRef}
-                              className={careerPhoneStyles.measureSpan}
-                              aria-hidden="true"
-                            />
-                            <div
-                              className={careerPhoneStyles.countryDropdown}
-                              style={{
-                                width: checkoutLoginSelectWidth,
-                                alignSelf: "stretch",
-                              }}
-                            >
-                              <button
-                                type="button"
-                                className={careerPhoneStyles.countryTrigger}
-                                onClick={() =>
-                                  checkoutPhoneLoginStep !== "otp" &&
-                                  setCheckoutLoginCodeOpen((prev) => !prev)
-                                }
-                                disabled={checkoutPhoneLoginStep === "otp"}
-                                aria-expanded={checkoutLoginCodeOpen}
-                                aria-haspopup="true"
-                              >
-                                <span
-                                  className={
-                                    careerPhoneStyles.countryTriggerText
-                                  }
-                                >
-                                  {checkoutLoginSelectedCountry.code} (
-                                  {checkoutLoginSelectedCountry.short})
-                                </span>
-                                <span
-                                  className={`${careerPhoneStyles.countryArrow} ${
-                                    checkoutLoginCodeOpen
-                                      ? careerPhoneStyles.arrowOpen
-                                      : ""
-                                  }`}
-                                >
-                                  <Image
-                                    src="/images/svg/BlackArrow-dropDown.svg"
-                                    alt=""
-                                    width={9}
-                                    height={9}
-                                  />
-                                </span>
-                              </button>
-                            </div>
-                            {checkoutLoginCodeOpen &&
-                              checkoutPhoneLoginStep !== "otp" && (
-                                <div
-                                  className={`${careerPhoneStyles.countryPanel} ${styles.phoneDialDropdownFullWidth}`}
-                                >
-                                  <div
-                                    className={styles.phoneDialPanelSearchWrap}
-                                  >
-                                    <span
-                                      className={`material-symbols-outlined ${styles.phoneDialPanelSearchIcon}`}
-                                      aria-hidden
-                                    >
-                                      search
-                                    </span>
-                                    <input
-                                      type="text"
-                                      className={styles.phoneDialPanelSearch}
-                                      value={checkoutLoginDialSearch}
-                                      onChange={(e) =>
-                                        setCheckoutLoginDialSearch(
-                                          e.target.value
-                                        )
-                                      }
-                                      placeholder="Search country or code"
-                                      aria-label="Search country calling codes"
-                                      onClick={(e) => e.stopPropagation()}
-                                      onMouseDown={(e) => e.stopPropagation()}
-                                    />
-                                  </div>
-                                  {checkoutLoginOrderedCountries.map((c) => {
-                                    const isSelected =
-                                      checkoutLoginSelectedCountry.code ===
-                                        c.code &&
-                                      checkoutLoginSelectedCountry.short ===
-                                        c.short;
-                                    return (
-                                      <button
-                                        key={c.short}
-                                        type="button"
-                                        onClick={() => {
-                                          setCheckoutLoginSelectedCountry(c);
-                                          setCheckoutLoginCodeOpen(false);
-                                        }}
-                                        className={`${careerPhoneStyles.countryOption} ${
-                                          isSelected
-                                            ? careerPhoneStyles.countryOptionSelected
-                                            : ""
-                                        }`}
-                                      >
-                                        <span
-                                          className={
-                                            careerPhoneStyles.countryOptionCode
-                                          }
-                                        >
-                                          {c.code} ({c.short})
-                                        </span>
-                                        <span
-                                          className={
-                                            careerPhoneStyles.countryOptionName
-                                          }
-                                        >
-                                          {c.name}
-                                        </span>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            <input
-                              type="tel"
-                              placeholder="512-670-3358"
-                              className={styles.phoneInput}
-                              value={checkoutLoginPhoneDigits}
-                              onChange={(e) => {
-                                const cleaned = e.target.value
-                                  .replace(/\D/g, "")
-                                  .slice(0, PHONE_NATIONAL_INPUT_MAX_LENGTH);
-                                setCheckoutLoginPhoneDigits(cleaned);
-                              }}
-                              disabled={checkoutPhoneLoginStep === "otp"}
-                              inputMode="numeric"
-                              autoComplete="tel-national"
-                              onFocus={() => setCheckoutLoginCodeOpen(false)}
-                              onKeyDown={(e) => {
-                                if (
-                                  e.key.length === 1 &&
-                                  !/[0-9]/.test(e.key) &&
-                                  !e.ctrlKey &&
-                                  !e.metaKey
-                                ) {
-                                  e.preventDefault();
-                                }
-                              }}
-                            />
-                          </div>
+                            inputClassName={styles.phoneInput}
+                          />
                         </div>
 
                         <p className={styles.phoneInfoText}>
@@ -1950,7 +1564,6 @@ const CheckoutForm: React.FC = () => {
                       <SignUpPopup
                         open={signUpOpen}
                         onOpenChange={setSignUpOpen}
-                        countryCodeOptions={countryCodeOptions}
                         defaultView="register"
                       >
                         <button
@@ -1995,13 +1608,41 @@ const CheckoutForm: React.FC = () => {
                   readOnly={isAuthed}
                 />
 
-                <PhoneField
+                <Controller
+                  name="phone"
                   control={control}
-                  register={register}
-                  setValue={setValue}
-                  errors={errors}
-                  countryOptions={countryOptions}
-                  readOnly={isAuthed}
+                  render={({ field: { onChange, onBlur, value, ref } }) => (
+                    <PhoneInput
+                      label="Phone Number"
+                      required={!isAuthed}
+                      ref={ref}
+                      name="phone"
+                      value={value ?? ""}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      readOnly={isAuthed}
+                      disabled={isAuthed}
+                      countryCode={checkoutCountryCode ?? "+1"}
+                      onCountryCodeChange={(code) =>
+                        syncGuestPhoneCountry(code, checkoutPhoneCountryIso)
+                      }
+                      error={checkoutPhoneError}
+                      placeholder="Phone number"
+                      inputMode="numeric"
+                      maxLength={PHONE_NATIONAL_INPUT_MAX_LENGTH}
+                      formGroupClassName={styles.formGroup}
+                      labelClassName={styles.formLabel}
+                      inputWrapperClassName={cn(
+                        styles.phoneWrapper,
+                        isAuthed && styles.readOnlyFieldSurface
+                      )}
+                      inputClassName={cn(
+                        styles.phoneInput,
+                        isAuthed && styles.readOnlyFieldSurface
+                      )}
+                      hideChevron={isAuthed}
+                    />
+                  )}
                 />
 
                 {fieldsAfterPhone.map((field) => (
@@ -2106,6 +1747,7 @@ const CheckoutForm: React.FC = () => {
           <PaymentDetails
             totalPrice={totalPrice}
             canPay={isAuthed || isInfoCompleted}
+            onRegisterMobilePayNow={onRegisterMobilePayNow}
           />
         </>
       )}
