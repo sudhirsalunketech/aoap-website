@@ -19,29 +19,9 @@ const premiumOneBedroomData: StayDetailData = {
   ],
   mediaItems: [
     {
-      src: "/images/stays/premium-one-bedroom-1.webp",
-      type: "image",
-      alt: "Premium One Bedroom exterior view",
-    },
-    {
-      src: "/images/stays/premium-one-bedroom-2.webp",
-      type: "image",
-      alt: "Premium One Bedroom exterior view",
-    },
-    {
-      src: "/images/stays/premium-one-bedroom-3.webp",
-      type: "image",
-      alt: "Premium One Bedroom exterior view",
-    },
-    {
-      src: "/images/stays/standard-one-bedrooms.webp",
+      src: "/images/stays/premium-king-2-beds-outside.webp",
       type: "image",
       alt: "Premium One Bedroom interior view",
-    },
-    {
-      src: "/images/all-inclusive-experience/guided-trail-rides-5.webp",
-      type: "image",
-      alt: "Premium One Bedroom interior",
     },
     {
       src: "/images/stays/premium-onebedroom-kingbed-v1-1.webp",
