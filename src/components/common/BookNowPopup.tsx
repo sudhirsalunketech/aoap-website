@@ -15,7 +15,7 @@ import { MAP_PIN_IMAGES } from "@/constants/mapPinImages";
 import { useMobile } from "@/hooks/useMobile";
 import { Unit } from "@/lib/api/catalogs";
 import showToast from "@/lib/toast";
-import { cn } from "@/lib/utils";
+import { cn, pluralize } from "@/lib/utils";
 import {
   selectAdults as selectWidgetAdults,
   selectChildren as selectWidgetChildren,
@@ -23,7 +23,6 @@ import {
 } from "@/store/features/bookingSlice";
 import { selectCartItems } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
-import type { CartGuestAttribute } from "@/types/cart";
 import type {
   BookNowPopupProps,
   BookingData,
@@ -32,8 +31,7 @@ import type {
   GuestCounterReasonCtx,
   TotalsAcrossCabins,
 } from "@/types/bookNowPopup";
-
-export type { BookingData } from "@/types/bookNowPopup";
+import type { CartGuestAttribute } from "@/types/cart";
 import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -88,7 +86,7 @@ function childPlusBlockedReason(
   ctx: GuestCounterReasonCtx
 ): string | null {
   if (booking.adults < 1) {
-    return "Add at least one adult in this cabin before you can add children.";
+    return "An adult is required to book for children.";
   }
   const guestTotal = booking.adults + booking.children;
   if (guestTotal >= ctx.maxGuests) {
@@ -113,17 +111,13 @@ function petPlusBlockedReason(
     return "This cabin is not pet friendly and your search does not include pets, so pets cannot be added here.";
   }
   if (booking.adults < 1) {
-    return "Add at least one adult in this cabin before you can add pets.";
+    return "An adult is required to book for pet.";
+  }
+  if (!ctx.petsAllowed) {
+    return "This cabin is not pet friendly. Please select a different cabin.";
   }
   if (booking.pets >= PETS_MAX_COUNT) {
     return `You can add at most ${PETS_MAX_COUNT} pets per cabin.`;
-  }
-  if (
-    ctx.searchPartyActive &&
-    ctx.widgetPets > 0 &&
-    totals.pets >= ctx.widgetPets
-  ) {
-    return "Every pet from your search is already assigned.";
   }
   return null;
 }
@@ -296,13 +290,14 @@ export default function BookNowPopup({
         if (!petsAllowed && !petsFromSearch) {
           return prev;
         }
+        if (!petsAllowed) {
+          return prev;
+        }
         if (booking.adults < 1) {
           return prev;
         }
         if (booking.pets >= PETS_MAX_COUNT) return prev;
-        if (searchPartyActive && widgetPets > 0 && sum.pets >= widgetPets) {
-          return prev;
-        }
+
         return prev.map((b) =>
           b.unitId === unitId ? { ...b, pets: b.pets + 1 } : b
         );
@@ -392,7 +387,7 @@ export default function BookNowPopup({
 
   const handleBook = () => {
     if (activeCabins.length === 0) {
-      showToast.warning(
+      showToast.error(
         "Select a cabin",
         "Add at least one adult with guests in a cabin before booking.",
         TOAST_OPTS
@@ -404,7 +399,7 @@ export default function BookNowPopup({
       (b) => b.children > 0 && b.adults < 1
     );
     if (cabinChildNoAdult) {
-      showToast.warning(
+      showToast.error(
         "Adult required",
         "Children and pets require at least one adult in each cabin to book.",
         TOAST_OPTS
@@ -416,32 +411,12 @@ export default function BookNowPopup({
       (b) => b.pets > 0 && b.adults < 1
     );
     if (cabinPetNoAdult) {
-      showToast.warning(
+      showToast.error(
         "Adult required",
         "Children and pets require at least one adult in each cabin to book.",
         TOAST_OPTS
       );
       return;
-    }
-
-    if (!petsAllowed && (totalsAcrossCabins.pets > 0 || petsFromSearch)) {
-      showToast.warning(
-        "Not pet friendly",
-        "This cabin is not pet friendly. Please select a different cabin.",
-        TOAST_OPTS
-      );
-      return;
-    }
-
-    if (searchPartyActive && widgetPets > 0) {
-      if (totalsAcrossCabins.pets < widgetPets) {
-        showToast.warning(
-          "Allocate pets",
-          "Please assign all pets from your search to pet-friendly cabins before completing booking.",
-          TOAST_OPTS
-        );
-        return;
-      }
     }
 
     if (searchPartyActive && widgetPets === 0 && totalsAcrossCabins.pets > 0) {
@@ -458,7 +433,7 @@ export default function BookNowPopup({
       (totalsAcrossCabins.adults > widgetAdults ||
         totalsAcrossCabins.children > widgetChildren)
     ) {
-      showToast.warning(
+      showToast.error(
         "Above search guest count",
         "Guest count exceeded. Please update your search or reduce adults and children before continuing.",
         TOAST_OPTS
@@ -480,7 +455,12 @@ export default function BookNowPopup({
     }
 
     const activeCabinUnitIds = new Set(activeCabins.map((b) => b.unitId));
-    const { existingCartGuests, existingCartPets } = cartItems.reduce(
+    const {
+      existingCartGuests,
+      existingCartPets,
+      existingCartAdults,
+      existingCartChildren,
+    } = cartItems.reduce(
       (acc: CartGuestPetTotals, item) => {
         const attr = item.attribute as CartGuestAttribute | undefined;
         const itemUnitId = String(item.unitId ?? "").trim();
@@ -497,22 +477,31 @@ export default function BookNowPopup({
         const p = attr?.pet ?? attr?.pets ?? 0;
         acc.existingCartGuests += a + c;
         acc.existingCartPets += p;
+        acc.existingCartAdults += a;
+        acc.existingCartChildren += c;
         return acc;
       },
       {
         existingCartGuests: 0,
         existingCartPets: 0,
+        existingCartAdults: 0,
+        existingCartChildren: 0,
       } satisfies CartGuestPetTotals
     );
 
-    const thisBookingGuests = activeCabins.reduce(
-      (sum, b) => sum + b.adults + b.children,
-      0
+    const { thisBookingGuests, thisBookingPets } = activeCabins.reduce(
+      (acc, b) => {
+        acc.thisBookingGuests += b.adults + b.children;
+        acc.thisBookingPets += b.pets;
+        return acc;
+      },
+      { thisBookingGuests: 0, thisBookingPets: 0 }
     );
-    const thisBookingPets = activeCabins.reduce((sum, b) => sum + b.pets, 0);
 
+    const totalAllocatedGuests = existingCartGuests + thisBookingGuests;
+    const totalAllocatedPets = existingCartPets + thisBookingPets;
     if (searchPartyActive) {
-      if (existingCartGuests + thisBookingGuests > widgetGuestTotal) {
+      if (totalAllocatedGuests > widgetGuestTotal) {
         showToast.error(
           "Guest count exceeded",
           "Guest count exceeded. Please update your search in the booking bar.",
@@ -520,7 +509,7 @@ export default function BookNowPopup({
         );
         return;
       }
-      if (existingCartPets + thisBookingPets > widgetPets) {
+      if (totalAllocatedPets > widgetPets) {
         showToast.error(
           "Guest count exceeded",
           "Pet count exceeds your search. Please update your search in the booking bar.",
@@ -528,11 +517,51 @@ export default function BookNowPopup({
         );
         return;
       }
+
+      const totalAllocatedAdults =
+        existingCartAdults + totalsAcrossCabins.adults;
+      const totalAllocatedChildren =
+        existingCartChildren + totalsAcrossCabins.children;
+
+      // Trigger the check if the user is assigning their last remaining adult from the search criteria
+      if (totalAllocatedAdults === widgetAdults) {
+        const isChildrenRemaining = totalAllocatedChildren < widgetChildren;
+        const isPetsRemaining =
+          widgetPets > 0 && totalAllocatedPets < widgetPets;
+
+        if (isChildrenRemaining && isPetsRemaining) {
+          showToast.error(
+            "Assign remaining guests",
+            "Please assign your remaining children and pets to a cabin before completing your booking.",
+            TOAST_OPTS
+          );
+          return;
+        }
+
+        if (isChildrenRemaining) {
+          const remainingCount = widgetChildren - totalAllocatedChildren;
+          showToast.error(
+            "Assign remaining children",
+            `Please assign the remaining ${pluralize({ length: remainingCount, singular: "child", plural: "children", showCount: true })} from your search to a cabin before completing your booking.`,
+            TOAST_OPTS
+          );
+          return;
+        }
+
+        if (isPetsRemaining) {
+          showToast.error(
+            "Assign remaining pets",
+            "Please assign all pets from your search to pet-friendly cabins before completing your booking.",
+            TOAST_OPTS
+          );
+          return;
+        }
+      }
     }
 
     for (const b of activeCabins) {
       if (b.adults + b.children > maxGuests) {
-        showToast.warning(
+        showToast.error(
           "Cabin capacity",
           `Cabin ${b.unitCode} allows at most ${maxGuests} people (adults + children).`,
           TOAST_OPTS

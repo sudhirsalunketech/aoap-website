@@ -44,6 +44,8 @@ export type TotalsAcrossCabins = {
 export type CartGuestPetTotals = {
   existingCartGuests: number;
   existingCartPets: number;
+  existingCartAdults: number;
+  existingCartChildren: number;
 };
 
 export type GuestCounterReasonCtx = {

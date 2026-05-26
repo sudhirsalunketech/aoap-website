@@ -438,7 +438,7 @@ export default function ContactInteractiveSection() {
                 }
                 showAnimation
                 disabled={isSubmitting}
-                className="sm:w-28 !w-42 !text-lg sm:!text-sm"
+                className="!w-46 !text-lg sm:!text-sm"
               />
             </div>
           </form>
