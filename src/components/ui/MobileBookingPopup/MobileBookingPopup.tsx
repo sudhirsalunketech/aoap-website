@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import { useRouter } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import styles from "./MobileBookingPopup.module.scss";
 
 export type MobileBookingPopupProps = {
@@ -105,7 +106,7 @@ export default function MobileBookingPopup({
               disabled={isCheckAvailabilityDisabled}
               iconSrc="/images/svg/arrow-forward-white.svg"
               onClick={onCheckAvailability}
-              className={styles.ctaButton}
+              className={cn(styles.ctaButton, "!w-56")}
             />
           </div>
         </footer>
