@@ -14,7 +14,7 @@ export type GuestDetails = {
   addressLine1: string;
   addressLine2?: string;
   city: string;
-  state: string;
+  state: string | undefined;
   country: string;
   postalCode: string;
   profilePicUrl?: string;

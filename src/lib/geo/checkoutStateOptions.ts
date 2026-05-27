@@ -1,5 +1,7 @@
 import { Country, State } from "country-state-city";
 
+export const DEFAULT_MAILING_COUNTRY = "United States";
+
 function getIsoForCountryName(countryName: string): string | null {
   const name = countryName.trim();
   if (!name) return null;

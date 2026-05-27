@@ -1,5 +1,5 @@
 import { getAllPhoneDialCountryOptions } from "@/lib/phone/phoneDialCountryOptions";
-import type { CountryOption } from "@/components/checkout/types/checkoutFormTypes";
+import type { CountryOption } from "@/types/checkoutFormTypes";
 
 export const MIN_AGE = 18;
 export const NAME_MAX_LENGTH = 40;

@@ -1,11 +1,12 @@
 "use client";
 
+import { filterSortStringsByQuery } from "@/lib/utils/filterSortBySearchQuery";
 import styles from "@/styles/scss/Checkout.module.scss";
 import Image from "next/image";
 import React from "react";
 import { FormField } from "../../../data/checkoutFormConfig";
 // Import RHF and Zod types
-import type { CheckoutFormValues } from "@/components/checkout/types/checkoutFormTypes";
+import type { CheckoutFormValues } from "@/types/checkoutFormTypes";
 import {
   Control,
   Controller,
@@ -26,6 +27,8 @@ interface InputFieldProps {
   hintMessage?: string;
   casing?: "titlecase" | "lowercase";
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  /** Shown in the open panel when `field.options` is empty (e.g. no regions for country). */
+  emptyOptionsMessage?: string;
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -41,6 +44,7 @@ const InputField: React.FC<InputFieldProps> = ({
   hintMessage = "Special characters are not allowed",
   casing,
   inputMode,
+  emptyOptionsMessage,
 }) => {
   const [hint, setHint] = React.useState<string | null>(null);
   const hintTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -60,6 +64,8 @@ const InputField: React.FC<InputFieldProps> = ({
 
   const isSelect = field.type === "select";
   const options = field.options || [];
+  const isEmptySelect =
+    isSelect && options.length === 0 && Boolean(emptyOptionsMessage);
   // RHF field name mapping: Maps the generic ID from config to the specific key in the Zod schema
   const fieldNameMap: { [key: string]: keyof CheckoutFormValues } = {
     firstName: "firstName",
@@ -140,18 +146,20 @@ const InputField: React.FC<InputFieldProps> = ({
               control={control}
               render={({ field: controllerField }) => {
                 const selectedOption = (controllerField.value as string) || "";
-                const q = selectQuery.trim().toLowerCase();
+                const q = selectQuery.trim();
                 const filteredOptions =
                   q.length === 0
                     ? options
-                    : options.filter((opt) => opt.toLowerCase().includes(q));
+                    : filterSortStringsByQuery(options, q);
                 const orderedOptions =
-                  selectedOption && options.includes(selectedOption)
-                    ? [
-                        selectedOption,
-                        ...filteredOptions.filter((o) => o !== selectedOption),
-                      ]
-                    : filteredOptions;
+                  q.length > 0
+                    ? filteredOptions
+                    : selectedOption && options.includes(selectedOption)
+                      ? [
+                          selectedOption,
+                          ...options.filter((o) => o !== selectedOption),
+                        ]
+                      : options;
                 return (
                   <div ref={selectRef} className={styles.customSelectWrapper}>
                     <button
@@ -193,44 +201,52 @@ const InputField: React.FC<InputFieldProps> = ({
 
                     {isSelectOpen && (
                       <div className={styles.customSelectPanel} role="listbox">
-                        <div className={styles.customSelectSearchWrap}>
-                          <input
-                            ref={selectSearchRef}
-                            className={styles.customSelectSearch}
-                            type="text"
-                            value={selectQuery}
-                            placeholder={`Search ${field.label}`}
-                            onChange={(e) => setSelectQuery(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Escape") {
-                                e.preventDefault();
-                                setIsSelectOpen(false);
-                              }
-                            }}
-                            aria-label={`Search ${field.label}`}
-                          />
-                        </div>
-                        {filteredOptions.length === 0 ? (
+                        {isEmptySelect ? (
                           <div className={styles.customSelectNoResults}>
-                            No results
+                            {emptyOptionsMessage}
                           </div>
                         ) : (
-                          orderedOptions.map((option) => (
-                            <button
-                              key={option}
-                              type="button"
-                              className={`${styles.customSelectOption} ${selectedOption === option ? styles.customSelectOptionSelected : ""}`}
-                              onClick={() => {
-                                controllerField.onChange(option);
-                                controllerField.onBlur();
-                                setIsSelectOpen(false);
-                              }}
-                              role="option"
-                              aria-selected={selectedOption === option}
-                            >
-                              {option}
-                            </button>
-                          ))
+                          <>
+                            <div className={styles.customSelectSearchWrap}>
+                              <input
+                                ref={selectSearchRef}
+                                className={styles.customSelectSearch}
+                                type="text"
+                                value={selectQuery}
+                                placeholder={`Search ${field.label}`}
+                                onChange={(e) => setSelectQuery(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Escape") {
+                                    e.preventDefault();
+                                    setIsSelectOpen(false);
+                                  }
+                                }}
+                                aria-label={`Search ${field.label}`}
+                              />
+                            </div>
+                            {filteredOptions.length === 0 ? (
+                              <div className={styles.customSelectNoResults}>
+                                No results
+                              </div>
+                            ) : (
+                              orderedOptions.map((option) => (
+                                <button
+                                  key={option}
+                                  type="button"
+                                  className={`${styles.customSelectOption} ${selectedOption === option ? styles.customSelectOptionSelected : ""}`}
+                                  onClick={() => {
+                                    controllerField.onChange(option);
+                                    controllerField.onBlur();
+                                    setIsSelectOpen(false);
+                                  }}
+                                  role="option"
+                                  aria-selected={selectedOption === option}
+                                >
+                                  {option}
+                                </button>
+                              ))
+                            )}
+                          </>
                         )}
                       </div>
                     )}
