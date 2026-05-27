@@ -104,6 +104,15 @@ export default function BookingAvailabilityWidget({
           setIsNavigating(false);
         }, 2000);
       });
+    } else {
+      const startDate = dateRangeFromStore?.from
+        ? getDateFormat(dateRangeFromStore.from, DateFormat.DATE_IN_YYYY_MM_DD)
+        : "";
+      const endDate = dateRangeFromStore?.to
+        ? getDateFormat(dateRangeFromStore.to, DateFormat.DATE_IN_YYYY_MM_DD)
+        : "";
+      const campspotUrl = `${process.env.NEXT_PUBLIC_CAMPSPOT_URL}/search/${startDate}/${endDate}/guest`;
+      window.open(campspotUrl, "_blank", "noopener,noreferrer");
     }
   };
 

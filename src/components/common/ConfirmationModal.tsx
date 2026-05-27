@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  Close,
+  Content,
+  Overlay,
+  Portal,
+  Root,
+  Title,
+} from "@radix-ui/react-dialog";
+import React from "react";
 import CTAButton from "./CTAButton";
 import styles from "./styles/ConfirmationModal.module.scss";
 
@@ -25,30 +33,41 @@ export default function ConfirmationModal({
   cancelLabel = "Cancel",
   icon,
 }: ConfirmationModalProps) {
-  if (!isOpen) return null;
-
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <h3 className={styles.title}>{title}</h3>
-        <p className={styles.message}>{message}</p>
+    <Root
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+    >
+      <Portal>
+        <Overlay className="fixed inset-0 z-100 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Content className="fixed inset-0 z-110 flex items-center justify-center p-4 outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0">
+          <div className={styles.modal}>
+            <Title className={styles.title}>{title}</Title>
+            <p className={styles.message}>{message}</p>
 
-        <div className={styles.actions}>
-          <button onClick={onClose} className={styles.cancelButton}>
-            {cancelLabel}
-          </button>
-          <CTAButton
-            text={confirmLabel}
-            bgColor={styles.errorRed}
-            textColor={styles.white}
-            isMobile={false}
-            onClick={onConfirm}
-            className={styles.ctaButtonOverride}
-            icon={icon}
-            iconBackgroundColor="white"
-          />
-        </div>
-      </div>
-    </div>
+            <div className={styles.actions}>
+              <Close asChild>
+                <button type="button" className={styles.cancelButton}>
+                  {cancelLabel}
+                </button>
+              </Close>
+              <CTAButton
+                text={confirmLabel}
+                bgColor={styles.errorRed}
+                textColor={styles.white}
+                isMobile={false}
+                onClick={onConfirm}
+                className={styles.ctaButtonOverride}
+                icon={icon}
+                showAnimation={true}
+                iconBackgroundColor="white"
+              />
+            </div>
+          </div>
+        </Content>
+      </Portal>
+    </Root>
   );
 }
