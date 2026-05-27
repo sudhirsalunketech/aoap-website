@@ -1,10 +1,10 @@
 "use client";
 
+import { useSmokeAnimation } from "@/hooks/useSmokeAnimation";
+import Lottie from "lottie-react";
 import Image from "next/image";
 import React, { useState } from "react";
-import Lottie from "lottie-react";
 import styles from "./CTAButtonV2.module.scss";
-import { useSmokeAnimation } from "@/hooks/useSmokeAnimation";
 
 type CTAButtonV2Props = {
   text: string;
