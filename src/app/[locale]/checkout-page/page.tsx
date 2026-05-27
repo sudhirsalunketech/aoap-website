@@ -1,29 +1,49 @@
 // /app/checkout/page.tsx
 "use client";
 
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import Footer from "@/components/common/checkout-footer/page";
-import React, { useState, useEffect, Suspense } from "react";
 import Amenities from "@/components/checkout/Amenities";
 import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
 import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
-import styles from "../../../styles/scss/Checkout.module.scss";
+import BackButton from "@/components/common/BackButton";
 import BookingSummary from "@/components/common/BookingSummary";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import Footer from "@/components/common/checkout-footer/page";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import MobileSidebar from "@/components/MobileSidebar";
+import { useMobile } from "@/hooks/useMobile";
+import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
+import { useRouter } from "@/i18n/navigation";
+import { CART_ID } from "@/lib/constants/common";
+import { cn, getFromLocalStorage } from "@/lib/utils";
 import {
+  fetchCartItemsThunk,
   selectCartData,
   selectCartId,
   selectCartItems,
-  fetchCartItemsThunk,
 } from "@/store/features/cartSlice";
-import { getFromLocalStorage } from "@/lib/utils";
-import MobileSidebar from "@/components/MobileSidebar";
-import { CART_ID } from "@/lib/constants/common";
-import { useMobile } from "@/hooks/useMobile";
-import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import styles from "@/styles/scss/Checkout.module.scss";
+import { CheckoutTab } from "@/types/checkout/checkoutTab";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useRef, useState } from "react";
+
 const CheckoutPageContent: React.FC = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const paymentStatus = searchParams.get("payment");
+  const [activeTab, setActiveTab] = useState<CheckoutTab>(
+    paymentStatus === "failed" ? CheckoutTab.Payment : CheckoutTab.Info
+  );
+
+  const handleBack = () => {
+    if (activeTab === CheckoutTab.Payment) {
+      setActiveTab(CheckoutTab.Info);
+      return;
+    }
+    router.back();
+  };
   const dispatch = useAppDispatch();
   const cartData = useAppSelector(selectCartData);
   const cartId = useAppSelector(selectCartId);
@@ -31,6 +51,7 @@ const CheckoutPageContent: React.FC = () => {
   const hasCartItems = cartItems.length > 0;
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mobilePayNowRef = useRef<(() => void) | null>(null);
   useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   // Hydrate cart from localStorage on mount if Redux doesn't have cart data
@@ -61,7 +82,6 @@ const CheckoutPageContent: React.FC = () => {
           stickyByDefault
           stickyShowsNavLinks
           hideBookingWidget
-          showBackButton
           showSecureBadge
           hideCta
           isHomepage={false}
@@ -72,9 +92,16 @@ const CheckoutPageContent: React.FC = () => {
           className={`${styles.mainLayout} ${styles.mainLayoutBackground} ${styles.checkoutContainer}`}
         >
           <section className={`${styles.leftSection}`}>
+            <BackButton onClick={handleBack} />
             <h1 className={styles.sectionTitle}>Checkout</h1>
             <Suspense>
-              <CheckoutForm />
+              <CheckoutForm
+                activeTab={activeTab}
+                onActiveTabChange={setActiveTab}
+                onRegisterMobilePayNow={(handler) => {
+                  mobilePayNowRef.current = handler;
+                }}
+              />
             </Suspense>
             {/* Lower Sections - Server Components */}
             <div className={styles.checkoutDetailsWrapper}>
@@ -84,7 +111,9 @@ const CheckoutPageContent: React.FC = () => {
               <Terms />
             </div>
           </section>
-          <section className={`${styles.rightSection} mt-12`}>
+          <section
+            className={cn(styles.rightSection, "mt-12 sticky top-40 h-fit")}
+          >
             <Suspense fallback={null}>
               <BookingSummary showActions={false} />
             </Suspense>
@@ -104,7 +133,24 @@ const CheckoutPageContent: React.FC = () => {
       {hasCartItems && (
         <div className="block md:hidden">
           <Suspense fallback={null}>
-            <BookingSummary showActions={false} isMobile />
+            <BookingSummary
+              showActions={false}
+              isMobile
+              showMobileProceedButton
+              mobileProceedButtonLabel={
+                activeTab === CheckoutTab.Payment
+                  ? "Pay Now"
+                  : "Proceed to Payment"
+              }
+              onProceedToPayment={() => {
+                if (activeTab === CheckoutTab.Info) {
+                  setActiveTab(CheckoutTab.Payment);
+                  return;
+                }
+                mobilePayNowRef.current?.();
+              }}
+              proceedOnSamePage
+            />
           </Suspense>
         </div>
       )}
@@ -113,5 +159,9 @@ const CheckoutPageContent: React.FC = () => {
 };
 
 export default function CheckoutPage() {
-  return <CheckoutPageContent />;
+  return (
+    <Suspense fallback={<LoadingSpinner message="Loading please Wait..." />}>
+      <CheckoutPageContent />
+    </Suspense>
+  );
 }

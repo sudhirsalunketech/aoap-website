@@ -9,11 +9,11 @@ import ListingCard from "@/components/ui/ListingCard";
 import { useRouter } from "@/i18n/navigation";
 // import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import BookingSummary from "@/components/common/BookingSummary";
-import { BookingData } from "@/types/bookNowPopup";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { whatsIncludedData } from "@/data/whatsIncludedData";
 import { useMobile } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
+import { BookingData } from "@/types/bookNowPopup";
 
 import {
   CatalogProductAttributes,
@@ -512,7 +512,7 @@ function ListingsPageContent() {
           {/* Right Section - 30% with normal scrolling (hidden on mobile) */}
           {!isMobile && (
             <div className="listings-right-section ml-50 mt-12">
-              <div className="space-y-6">
+              <div className="space-y-6 sticky top-40">
                 {/* Booking Summary Card */}
                 <BookingSummary
                   checkIn={checkIn}
@@ -526,14 +526,6 @@ function ListingsPageContent() {
                     units: listing.units,
                     policy: listing.policy,
                   }))}
-                  onProceedToPayment={() => {
-                    const currentQueryString = searchParams.toString();
-                    router.push(
-                      currentQueryString
-                        ? `/checkout-page?${currentQueryString}`
-                        : "/checkout-page"
-                    );
-                  }}
                 />
 
                 {showAllInclusive && (
@@ -563,14 +555,6 @@ function ListingsPageContent() {
             policy: listing.policy,
           }))}
           isMobile
-          onProceedToPayment={() => {
-            const currentQueryString = searchParams.toString();
-            router.push(
-              currentQueryString
-                ? `/checkout-page?${currentQueryString}`
-                : "/checkout-page"
-            );
-          }}
         />
       ) : (
         isMobile &&

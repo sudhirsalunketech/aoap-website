@@ -419,6 +419,12 @@
   }
 }
 
+.customAmountError {
+  color: $error-red;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
 /* Loyalty Points Section */
 .loyaltyPointsSection {
   border-radius: 0.625rem;

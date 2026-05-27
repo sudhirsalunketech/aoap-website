@@ -114,10 +114,23 @@ const InputField: React.FC<InputFieldProps> = ({
     <div className={`${styles.formGroup}`}>
       <label
         htmlFor={field.id}
-        className={`${styles.formLabel} ${field.required ? styles.required : ""}`}
+        className={`${styles.formLabel} ${field.required && !readOnly ? styles.required : ""}`}
       >
         {field.label}
-        {field.required !== false && <span className="text-red-600">*</span>}
+        {!readOnly && field.required === true ? (
+          <>
+            {" "}
+            <span className="text-red-600">*</span>
+          </>
+        ) : null}
+        {!readOnly && field.required === false ? (
+          <>
+            {" "}
+            <span className="text-sm font-normal text-gray-500">
+              (Optional)
+            </span>
+          </>
+        ) : null}
       </label>
       <div style={{ position: "relative" }}>
         {isSelect ? (

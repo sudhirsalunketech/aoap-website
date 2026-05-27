@@ -50,6 +50,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       minLength,
       hideChevron = false,
       phoneValidateMode = "change",
+      readOnly,
       ...props
     },
     ref
@@ -213,7 +214,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       <div className={formGroupClassName}>
         <label className={labelClassName}>
           {label}
-          {required && <span className="text-red-600">*</span>}
+          {required && !readOnly ? (
+            <span className="text-red-600">*</span>
+          ) : null}
         </label>
         <div
           className={cn(
