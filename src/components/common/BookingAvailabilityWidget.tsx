@@ -126,10 +126,10 @@ export default function BookingAvailabilityWidget({
     dispatch(
       setDateRange({
         from: range.from
-          ? getDateFormat(range.from.toString(), DateFormat.DATE_IN_YYYY_MM_DD)
+          ? getDateFormat(range.from.toString(), DateFormat.ISO_FORMAT)
           : undefined,
         to: range.to
-          ? getDateFormat(range.to.toString(), DateFormat.DATE_IN_YYYY_MM_DD)
+          ? getDateFormat(range.to.toString(), DateFormat.ISO_FORMAT)
           : undefined,
       })
     );
@@ -151,8 +151,8 @@ export default function BookingAvailabilityWidget({
     if (urlCheckIn && urlCheckOut) {
       dispatch(
         setDateRange({
-          from: getDateFormat(urlCheckIn, DateFormat.DATE_IN_YYYY_MM_DD),
-          to: getDateFormat(urlCheckOut, DateFormat.DATE_IN_YYYY_MM_DD),
+          from: getDateFormat(urlCheckIn, DateFormat.ISO_FORMAT),
+          to: getDateFormat(urlCheckOut, DateFormat.ISO_FORMAT),
         })
       );
     }
