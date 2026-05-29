@@ -80,7 +80,7 @@ export const racingClinicData: ExperienceDetailData = {
   info: {
     time: "2-3 Hours",
     sessionTimes: "AM / NOON",
-    driversAge: "21+ or Permit with 21+ Guardian",
+    driversAge: "Valid Driver's License Required",
     vehicle: "1 Polaris RZR SxS included",
     cost: "Included with stay",
     passengersAge: "5+",
@@ -186,6 +186,11 @@ This surcharge functions as a self-insurance mechanism. Without it, an uninsured
       question: "Are spectators allowed to watch?",
       answer:
         "Yes. Spectators are welcome to watch from designated viewing areas along the course.",
+    },
+    {
+      question: "Is Valid driver's license required?",
+      answer:
+        "Yes, All drivers must present a valid driver's license prior to participating.",
     },
   ],
 
