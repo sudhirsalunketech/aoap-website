@@ -1,8 +1,5 @@
-import {
-  checkoutSchema,
-  loginSchema,
-} from "@/components/checkout/schema/checkoutFormSchemas";
 import type { PhoneDialCountryOption } from "@/lib/phone/phoneDialCountryOptions";
+import { checkoutSchema, loginSchema } from "@/schemas/checkoutFormSchemas";
 import { z } from "zod";
 
 export type CountryOption = PhoneDialCountryOption;

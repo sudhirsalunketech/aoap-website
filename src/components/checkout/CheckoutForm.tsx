@@ -1,23 +1,5 @@
 "use client";
 
-import {
-  ADDRESS_MAX_LENGTH,
-  CITY_MAX_LENGTH,
-  defaultCheckoutLoginCountry,
-  NAME_MAX_LENGTH,
-  PHONE_NATIONAL_INPUT_MAX_LENGTH,
-  POSTAL_CODE_MAX_LENGTH,
-  VALIDATION_DELAY_MS,
-} from "@/components/checkout/data/checkoutFormData";
-import {
-  checkoutSchema,
-  loginSchema,
-} from "@/components/checkout/schema/checkoutFormSchemas";
-import type {
-  CheckoutFormValues,
-  CountryOption,
-  LoginFormValues,
-} from "@/components/checkout/types/checkoutFormTypes";
 import ForgotPassword from "@/components/common/ForgotPassword";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
@@ -28,14 +10,33 @@ import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import ToggleOption from "@/components/common/ToggleOption";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import careerPhoneStyles from "@/components/ui/styles/careerform.module.scss";
+import {
+  ADDRESS_MAX_LENGTH,
+  CITY_MAX_LENGTH,
+  defaultCheckoutLoginCountry,
+  NAME_MAX_LENGTH,
+  PHONE_NATIONAL_INPUT_MAX_LENGTH,
+  POSTAL_CODE_MAX_LENGTH,
+  VALIDATION_DELAY_MS,
+} from "@/data/checkoutFormData";
 import { useMobile } from "@/hooks/useMobile";
-import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
+import {
+  DEFAULT_MAILING_COUNTRY,
+  getRegionsForCountryName,
+} from "@/lib/geo/checkoutStateOptions";
 import {
   getAllPhoneDialCountryOptions,
   resolvePhoneCountryOption,
 } from "@/lib/phone/phoneDialCountryOptions";
 import { splitProfileMobile } from "@/lib/utils/profilePhone";
+import { checkoutSchema, loginSchema } from "@/schemas/checkoutFormSchemas";
 import styles from "@/styles/scss/Checkout.module.scss";
+import type {
+  CheckoutFormValues,
+  CountryOption,
+  LoginFormValues,
+} from "@/types/checkoutFormTypes";
 import Image from "next/image";
 import React, {
   useCallback,
@@ -894,7 +895,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
         city: profile?.city || "",
         stateProvince: profile?.state || "",
         postalCode: profile?.postalCode || "",
-        country: profile?.country?.trim() || "United States",
+        country: profile?.country?.trim() || DEFAULT_MAILING_COUNTRY,
         dob: profile?.dob ? apiIsoDobToFormDisplay(profile.dob) : "",
       };
     })(),
@@ -948,7 +949,8 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
         city: profile.city ?? prev.city,
         stateProvince: profile.state ?? prev.stateProvince,
         postalCode: profile.postalCode ?? prev.postalCode,
-        country: profile.country?.trim() || prev.country,
+        country:
+          profile.country?.trim() || prev.country || DEFAULT_MAILING_COUNTRY,
       };
     });
   }, [profile, reset]);
@@ -958,7 +960,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     const base = addressDetails.find((f) => f.id === "state");
     if (!base) return null;
     const regions = getRegionsForCountryName(selectedCountry || "");
-    if (!regions || regions.length === 0) {
+    if (!regions?.length) {
       return { ...base, type: "text" as const, options: [] };
     }
     return { ...base, type: "select" as const, options: regions };
@@ -966,7 +968,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
 
   useEffect(() => {
     const regions = getRegionsForCountryName(selectedCountry || "");
-    if (!regions || regions.length === 0) return;
+    if (!regions?.length) return;
     const current = getValues("stateProvince");
     if (current && !regions.includes(current)) {
       setValue("stateProvince", "", {
@@ -1678,10 +1680,6 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                 {addressDetails.slice(2).map((field) => {
                   const mergedField =
                     field.id === "state" ? (mergedStateField ?? field) : field;
-                  const validationId =
-                    field.id === "state" && mergedField.type === "text"
-                      ? "state"
-                      : field.id;
                   return (
                     <InputField
                       key={field.id}
@@ -1690,7 +1688,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                       register={register}
                       error={errors}
                       readOnly={isAuthed}
-                      {...getFieldValidationProps(validationId)}
+                      {...getFieldValidationProps(field.id)}
                     />
                   );
                 })}

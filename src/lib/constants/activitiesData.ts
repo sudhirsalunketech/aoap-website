@@ -44,7 +44,7 @@ export const activitiesSections: ActivitySection[] = [
         details: {
           time: "2-3 Hours",
           sessionTimes: "AM/NOON",
-          driversAge: "21+ or Permit with 21+ Guardian",
+          driversAge: "Valid Driver's License Required",
           passengerAge: "5+ (Booster seats available)",
         },
         href: "/amenities/racing-clinic",
@@ -58,7 +58,7 @@ export const activitiesSections: ActivitySection[] = [
         details: {
           time: " 2-3 hours",
           sessionTimes: "AM/NOON",
-          driversAge: "21+ or Permit with 21+ Guardian",
+          driversAge: "Valid Driver's License Required",
           passengerAge: "5+ (Booster seats available)",
         },
         href: "/amenities/guided-trail-rides",
@@ -72,7 +72,7 @@ export const activitiesSections: ActivitySection[] = [
         details: {
           time: "2-3 Hours",
           sessionTimes: "PM",
-          driversAge: "21+ Or Permit With 21+ Guardian",
+          driversAge: "Valid Driver's License Required",
           passengerAge: "5+ (Booster Seats Available)",
         },
         href: "/amenities/guided-night-rides",
@@ -87,7 +87,7 @@ export const activitiesSections: ActivitySection[] = [
         details: {
           time: "3-4 hours",
           sessionTimes: "NOON",
-          driversAge: "21+ or Permit with 21+ Guardian",
+          driversAge: "Valid Driver's License Required",
           passengerAge: "5+",
         },
         href: "/amenities/excursion-to-disney-oklahoma",

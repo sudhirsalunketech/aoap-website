@@ -1,15 +1,15 @@
 "use client";
-import {
-  ADDRESS_MAX_LENGTH,
-  CITY_MAX_LENGTH,
-  POSTAL_CODE_MAX_LENGTH,
-} from "@/components/checkout/data/checkoutFormData";
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import DropDown, {
   type DropDownOption,
 } from "@/components/common/form-fields/DropDown";
 import { COLORS } from "@/constants/colors";
 import { MAX_SIZE_MB } from "@/constants/configKeys";
+import {
+  ADDRESS_MAX_LENGTH,
+  CITY_MAX_LENGTH,
+  POSTAL_CODE_MAX_LENGTH,
+} from "@/data/checkoutFormData";
 import {
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
@@ -23,7 +23,10 @@ import {
   type GuestProfileData,
 } from "@/lib/api/guests";
 import { COUNTRIES } from "@/lib/constants/countryCode";
-import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
+import {
+  DEFAULT_MAILING_COUNTRY,
+  getRegionsForCountryName,
+} from "@/lib/geo/checkoutStateOptions";
 import {
   cn,
   getDateFormat,
@@ -32,6 +35,12 @@ import {
 } from "@/lib/utils";
 import { GUEST_PHONE_NATIONAL_MAX } from "@/schemas/guestDetailsForm";
 import { UpdateProfileSchema } from "@/schemas/profile";
+import {
+  prioritizeSelectedOption,
+  sanitizeAddressInput,
+  sanitizeNameInput,
+  sanitizeStateInput,
+} from "@/schemas/viewYourDetails.schema";
 import { logout as logoutAction } from "@/store/features/authSlice";
 import { useAppDispatch } from "@/store/hooks";
 import { DateFormat } from "@/types/utils";
@@ -70,30 +79,8 @@ type HintField =
   | "addressLine1"
   | "addressLine2"
   | "city"
+  | "state"
   | "postalCode";
-
-const sanitizeNameInput = (value: string): string =>
-  value
-    .replace(/[^A-Za-z\s'-]/g, "")
-    .replace(/\s{2,}/g, " ")
-    .slice(0, 40);
-
-const sanitizeAddressInput = (value: string): string =>
-  value.replace(/[^A-Za-z0-9\s,.'#/\-]/g, "").slice(0, ADDRESS_MAX_LENGTH);
-
-const prioritizeSelectedOption = <T,>(
-  options: T[],
-  selectedOption: T | null | undefined
-) => {
-  if (!selectedOption || !options.includes(selectedOption)) {
-    return options;
-  }
-
-  return [
-    selectedOption,
-    ...options.filter((option) => option !== selectedOption),
-  ];
-};
 
 const securityNewPasswordSchema = z
   .string()
@@ -159,7 +146,7 @@ const defaultExtendedData: ExtendedFormData = {
   addressLine2: "",
   city: "",
   state: "",
-  country: "",
+  country: DEFAULT_MAILING_COUNTRY,
   postalCode: "",
   email: "",
   mobile: "",
@@ -244,7 +231,7 @@ const mapGuestProfileToFormData = (
     addressLine2: profile.addressLine2 || "",
     city: profile.city || "",
     state: profile.state || "",
-    country: profile.country || "",
+    country: profile.country?.trim() || DEFAULT_MAILING_COUNTRY,
     postalCode: profile.postalCode || "",
     email: profile.guest.email || "",
     mobile: profile.guest.mobile || "",
@@ -325,6 +312,8 @@ export default function YourDetailsView({
 
   const form = useForm<UpdateProfileFormData>({
     resolver: zodResolver(UpdateProfileSchema),
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -334,7 +323,7 @@ export default function YourDetailsView({
       addressLine2: "",
       city: "",
       state: "",
-      country: "",
+      country: DEFAULT_MAILING_COUNTRY,
       postalCode: "",
     },
   });
@@ -346,7 +335,8 @@ export default function YourDetailsView({
     reset,
     watch,
     setValue,
-    formState: { errors, isSubmitting },
+    clearErrors,
+    formState: { errors, isSubmitting, isSubmitted },
   } = form;
 
   const trimmedCurrentPassword = securityPasswords.currentPassword.trim();
@@ -582,7 +572,6 @@ export default function YourDetailsView({
     () => getRegionsForCountryName(selectedCountry || "") ?? [],
     [selectedCountry]
   );
-  const hasStateOptions = stateOptions.length > 0;
   const orderedCountryOptions = useMemo(
     () => prioritizeSelectedOption(countryOptions, selectedCountry),
     [countryOptions, selectedCountry]
@@ -609,6 +598,7 @@ export default function YourDetailsView({
       })),
     [orderedStateOptions]
   );
+  const hasStateRegions = stateOptions.length > 0;
   const dobValue = watch("dob");
   const firstNameValue = watch("firstName");
   const dobField = register("dob");
@@ -698,7 +688,6 @@ export default function YourDetailsView({
       }));
       setValue("profilePicUrl", croppedImageDataUrl, {
         shouldDirty: true,
-        shouldValidate: true,
       });
       setImageError(false);
       if (cropSourceUrl.startsWith("blob:")) {
@@ -1085,7 +1074,6 @@ export default function YourDetailsView({
                           dobField.onChange(event);
                           setValue("dob", event.target.value, {
                             shouldDirty: true,
-                            shouldValidate: true,
                           });
                         }}
                         ref={(element) => {
@@ -1333,71 +1321,97 @@ export default function YourDetailsView({
                             const nextStateOptions =
                               getRegionsForCountryName(value) ?? [];
                             field.onChange(value);
+                            clearErrors("state");
                             if (
-                              selectedState &&
                               nextStateOptions.length > 0 &&
+                              selectedState &&
                               !nextStateOptions.includes(selectedState)
                             ) {
                               setValue("state", "", {
                                 shouldDirty: true,
-                                shouldValidate: true,
                               });
                             }
-                            field.onBlur();
                           }}
                           placeholder="Select Country"
                           labelClassName={styles.label}
                           inputWrapperClassName={styles.accountDropdownWrapper}
                           inputClassName={styles.accountDropdownTrigger}
-                          error={errors.country?.message as string | undefined}
+                          error={
+                            isSubmitted
+                              ? (errors.country?.message as string | undefined)
+                              : undefined
+                          }
                         />
                       )}
                     />
                   </div>
                   <div className={styles.formField}>
-                    {hasStateOptions ? (
+                    {hasStateRegions ? (
                       <Controller
                         name="state"
                         control={control}
                         render={({ field }) => (
                           <DropDown
-                            label="State"
+                            label="State/Region"
                             required
                             searchable
-                            searchPlaceholder="Search State"
+                            searchPlaceholder="Search State/Region"
                             items={stateDropDownItems}
                             value={field.value || ""}
                             onChange={(value) => {
                               if (typeof value !== "string") return;
                               field.onChange(value);
-                              field.onBlur();
                             }}
-                            placeholder="Select State"
+                            placeholder="Select State/Region"
                             labelClassName={styles.label}
                             inputWrapperClassName={
                               styles.accountDropdownWrapper
                             }
                             inputClassName={styles.accountDropdownTrigger}
-                            error={errors.state?.message as string | undefined}
+                            error={
+                              isSubmitted
+                                ? (errors.state?.message as string | undefined)
+                                : undefined
+                            }
                           />
                         )}
                       />
                     ) : (
                       <>
                         <label className={styles.label}>
-                          State <span className={styles.requiredMark}>*</span>
+                          State/Region{" "}
+                          <span className={styles.requiredMark}>*</span>
                         </label>
                         <input
                           type="text"
-                          {...register("state")}
+                          {...register("state", {
+                            onChange: (event) => {
+                              const rawValue = event.target.value;
+                              const sanitizedValue =
+                                sanitizeStateInput(rawValue);
+                              if (rawValue !== sanitizedValue) {
+                                showInputHint(
+                                  "state",
+                                  "Special characters are not allowed"
+                                );
+                              }
+                              event.target.value = sanitizedValue;
+                            },
+                          })}
                           className={styles.input}
-                          placeholder="Enter State"
+                          placeholder="Enter State/Region"
+                          maxLength={CITY_MAX_LENGTH}
                         />
-                        {errors.state && (
+                        {isSubmitted && errors.state && (
                           <p className={styles.errorText}>
                             {errors.state.message}
                           </p>
                         )}
+                        {!errors.state &&
+                          activeHintField === "state" &&
+                          inputHint && (
+                            <p className={styles.hintText}>{inputHint}</p>
+                          )}
                       </>
                     )}
                   </div>
