@@ -40,7 +40,7 @@ export const EXCURSION_DISNEY_DATA: ExperienceDetailData = {
       alt: "Rugged terrain",
     },
     {
-      src: "/images/all-inclusive-experience/excursion-to-disney-3.webp",
+      src: "/images/all-inclusive-experience/excursion-to-disney-3-v1.webp",
       type: "image",
       alt: "Trail views",
     },
@@ -65,7 +65,7 @@ export const EXCURSION_DISNEY_DATA: ExperienceDetailData = {
   info: {
     time: "3-4 Hours",
     sessionTimes: "NOON",
-    driversAge: "21+ or Permit with 21+ Guardian",
+    driversAge: "Valid Driver's License Required",
     vehicle: "1 Polaris RZR SxS included",
     cost: "Included with stay",
     passengersAge: "5+",
@@ -164,6 +164,11 @@ export const EXCURSION_DISNEY_DATA: ExperienceDetailData = {
       question: "Is there an additional cost for the Excursion to Disney?",
       answer:
         "No. The Excursion to Disney is included with your stay as part of the all-inclusive experience.",
+    },
+    {
+      question: "Is Valid driver's license required?",
+      answer:
+        "Yes, All drivers must present a valid driver's license prior to participating.",
     },
   ],
   breadcrumbs: [

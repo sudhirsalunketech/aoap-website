@@ -40,7 +40,7 @@ const guidedNightRideData: ExperienceDetailData = {
   info: {
     time: "2-3 Hours",
     sessionTimes: "PM",
-    driversAge: "21+ or Permit with 21+ Guardian",
+    driversAge: "Valid Driver's License Required",
     vehicle: "1 Polaris RZR SxS included",
     cost: "Included with stay",
     passengersAge: "5+",
@@ -139,6 +139,11 @@ const guidedNightRideData: ExperienceDetailData = {
       question: "What is included with the Guided Night Ride booking?",
       answer:
         "Each Guided Night Ride booking includes a guided nighttime trail riding experience, a Polaris RZR vehicle for your group, and allows up to 5 passengers per vehicle. Please note that the dedicated Polaris RZR listed under the Racing Clinic applies specifically to the Racing Clinic and not the Guided Night Ride.",
+    },
+    {
+      question: "Is Valid driver's license required?",
+      answer:
+        "Yes, All drivers must present a valid driver's license prior to participating.",
     },
   ],
   breadcrumbs: [

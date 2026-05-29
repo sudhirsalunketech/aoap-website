@@ -63,7 +63,7 @@ const guidedTrailRidesData: ExperienceDetailData = {
   info: {
     time: "2-3 Hours",
     sessionTimes: "AM / NOON",
-    driversAge: "21+ or Permit with 21+ Guardian",
+    driversAge: "Valid Driver's License Required",
     vehicle: "1 Polaris RZR SxS",
     cost: "Included with stay",
     passengersAge: "5+",
@@ -156,6 +156,11 @@ const guidedTrailRidesData: ExperienceDetailData = {
       question: "Is there an additional cost for Guided Trail Rides?",
       answer:
         "No. Guided Trail Rides are included with your stay as part of the all-inclusive experience.",
+    },
+    {
+      question: "Is Valid driver's license required?",
+      answer:
+        "Yes, All drivers must present a valid driver's license prior to participating.",
     },
   ],
   breadcrumbs: [

@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { filterSortBySearchQuery } from "@/lib/utils/filterSortBySearchQuery";
 import React, {
   forwardRef,
   useCallback,
@@ -246,15 +247,17 @@ const DropDown = forwardRef<HTMLInputElement, DropDownProps>(
     };
 
     const listboxId = `${id}-listbox`;
-    const queryText = query.trim().toLowerCase();
+    const queryText = query.trim();
     const filteredItems = useMemo(() => {
       if (!searchable || !queryText) return items;
       if (searchFn) {
-        return items.filter((item) => searchFn(queryText, item));
+        const q = queryText.toLowerCase();
+        return items.filter((item) => searchFn(q, item));
       }
-      return items.filter((item) =>
-        item.label.toLowerCase().includes(queryText)
-      );
+      return filterSortBySearchQuery(items, queryText, (item) => [
+        item.label,
+        item.value,
+      ]);
     }, [items, queryText, searchable, searchFn]);
 
     const displayTags = useMemo(() => {

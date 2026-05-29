@@ -6,24 +6,10 @@ import {
   PHONE_NATIONAL_INPUT_MAX_LENGTH,
   POSTAL_CODE_MAX_LENGTH,
   POSTAL_CODE_MIN_LENGTH,
-} from "@/components/checkout/data/checkoutFormData";
+} from "@/data/checkoutFormData";
 import { parseDobFormValue } from "@/lib/constants/dobFormat";
-import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
-import {
-  getCheckoutPhoneIso,
-  isCheckoutPhoneValid,
-} from "@/lib/phone/checkoutPhoneValidation";
 import { z } from "zod";
-
-const checkoutNameFieldSchema = (label: "First" | "Last") =>
-  z
-    .string()
-    .min(1, `${label} Name is required.`)
-    .max(
-      NAME_MAX_LENGTH,
-      `${label} Name must be at most ${NAME_MAX_LENGTH} characters.`
-    )
-    .regex(/^[A-Za-z\s-]+$/, `${label} Name can contain letters only.`);
+import { checkoutNameFieldSchema } from "./CommonSchema";
 
 export const loginSchema = z.object({
   loginEmail: z

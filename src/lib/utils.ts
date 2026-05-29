@@ -237,6 +237,9 @@ export const getDateFormat = (
     case DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR:
       return format(dateObj, "EEE, MMM d, yyyy");
 
+    case DateFormat.ISO_FORMAT:
+      return dateObj.toISOString();
+
     default:
       return dateObj.toLocaleDateString("en-US", {
         day: "2-digit",
