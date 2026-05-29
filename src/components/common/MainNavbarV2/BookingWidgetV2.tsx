@@ -82,6 +82,7 @@ export default function BookingWidgetV2({
   const dateRangeFromStore = useAppSelector(selectDateRange);
   const dateRange = useMemo(() => {
     if (!dateRangeFromStore) return undefined;
+
     return {
       from: dateRangeFromStore.from
         ? new Date(dateRangeFromStore.from)
@@ -108,7 +109,7 @@ export default function BookingWidgetV2({
   const handleCheckAvailability = () => {
     if (isCheckingAvailability) return;
     if (adults + children + pets === 0) return;
-    console.log("enableBookingEngine", enableBookingEngine);
+
     if (enableBookingEngine) {
       // Internal navigation to listings page
       if (prefetchUrl) {
@@ -146,13 +147,14 @@ export default function BookingWidgetV2({
       dispatch(setDateRange(undefined));
       return;
     }
+
     dispatch(
       setDateRange({
         from: range.from
-          ? getDateFormat(range.from.toString(), DateFormat.DATE_IN_YYYY_MM_DD)
+          ? getDateFormat(range.from.toString(), DateFormat.ISO_FORMAT)
           : undefined,
         to: range.to
-          ? getDateFormat(range.to.toString(), DateFormat.DATE_IN_YYYY_MM_DD)
+          ? getDateFormat(range.to.toString(), DateFormat.ISO_FORMAT)
           : undefined,
       })
     );
