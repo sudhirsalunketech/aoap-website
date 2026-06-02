@@ -35,7 +35,7 @@ export const PARK_MAP_PINS: ParkMapPin[] = [
     label: "Go-Karts",
     left: "15%",
     top: "25%",
-    images: ["/images/activities/go-karts.webp"],
+    images: ["/images/map/go-karting-1.webp", "/images/map/go-karting-2.webp"],
   },
   {
     label: "Bonfires & S’mores",
