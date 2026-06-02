@@ -194,10 +194,12 @@ export default function AoapHomepageV2() {
             >
               THE ULTIMATE ALL-INCLUSIVE UPGRADE
             </p> */}
-            <h1 className="m-0 px-2 text-2xl font-bold leading-snug md:px-0 md:text-5xl md:leading-tight 2xl:text-6xl">
+            <h1 className="m-0 px-2 text-lg font-bold leading-snug md:px-0 md:text-3xl md:leading-tight 2xl:text-4xl">
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
-                <span className="block">Book Your Expedition.</span>
+                <span className="block">
+                  America&apos;s All-Inclusive Off-Road Resort.
+                </span>
                 <span className="relative inline-flex items-center justify-center px-3 min-h-[3rem] w-full max-w-[340px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -207,14 +209,28 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 px-4 text-center whitespace-nowrap">
-                    All-Inclusive Adventure.{" "}
+                    All-SxS Trail Rides. Track Racing.
                   </span>
                 </span>
-                <span className="block">Dates Filling Fast.</span>
+                <span className="relative inline-flex items-center justify-center px-3 min-h-[3rem] w-full max-w-[340px]">
+                  <Image
+                    src="/icons/home-heading-bg.svg"
+                    alt="heading-bg"
+                    fill
+                    sizes="(max-width: 768px) 90vw, 400px"
+                    className="object-contain"
+                  />
+                  <span className="relative z-10 px-4 text-center whitespace-nowrap">
+                    Real Food. Private Cabins.
+                  </span>
+                </span>
+                {/* <span className="block">Dates Filling Fast.</span> */}
               </span>
               {/* Desktop Version */}
               <span className="hidden md:block">
-                <span className="block">Book Your Expedition.</span>
+                <span className="block">
+                  America&apos;s All-Inclusive Off-Road Resort.
+                </span>
                 <span className="relative inline-block py-3 min-h-[3.5rem] min-w-[280px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -224,25 +240,40 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
-                    All-Inclusive Adventure.{" "}
+                    All-SxS Trail Rides. Track Racing.
                   </span>
                 </span>
-                <span className="block mt-0.5">Dates Filling Fast.</span>
+                <br />
+                <span className="relative inline-block py-3 min-h-[3.5rem] min-w-[280px]">
+                  <Image
+                    src="/icons/home-heading-bg.svg"
+                    alt="heading-bg"
+                    fill
+                    sizes="(max-width: 1024px) 85vw, 480px"
+                    className="object-contain"
+                  />
+                  <span className="relative z-10 whitespace-nowrap">
+                    Real Food. Private Cabins.
+                  </span>
+                </span>
+                {/* <span className="block mt-0.5">Dates Filling Fast.</span> */}
               </span>
             </h1>
 
-            {/* <p
-              className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-base 2xl:text-lg w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
+            <p
+              className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-2xl 2xl:text-xl w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
             >
               {
-                "For a limited time, every 4-night stay includes a 4-hour Spoonbill Fishing Charter for your group. No experience is required just a craving for an up to 100 pound adrenaline rush that you will never forget."
+                "From $250/person per night — 20+ activities, excursions, amenities, meals, beverages & lodging all included."
               }
-            </p> */}
-            {/* <p
-              className={`mt-2 mb-2 ${isMobile ? "text-sm" : "text-xs leading-relaxed w-[80%] "} opacity-90 font-syne`}
+            </p>
+            <p
+              className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-2xl 2xl:text-xl leading-relaxed"} opacity-90 font-syne`}
             >
-              {"The discount is automatically applied at checkout"}
-            </p> */}
+              {
+                "🔒June is fully booked. Next available dates: July & August — book now before they fill."
+              }
+            </p>
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
               text="SECURE MY DATES"
@@ -263,7 +294,7 @@ export default function AoapHomepageV2() {
               <p className="mt-2 text-sm font-syne leading-relaxed opacity-90 md:text-base 2xl:text-lg">
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "Everything included - meals, activities & lodging awaiting"
+                  "Cabins priced at maximum occupancy. Weekday and weekend rates available."
                 }
               </p>
             </div>

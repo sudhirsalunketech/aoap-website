@@ -9,7 +9,10 @@ export const MAP_PIN_IMAGES: Record<string, string[]> = {
     "/images/map/entrance.jpg",
   ],
 
-  "GO-KARTS": ["/images/activities/go-karts.webp"],
+  "GO-KARTS": [
+    "/images/map/go-karting-1.webp",
+    "/images/map/go-karting-2.webp",
+  ],
 
   CABINS: [
     "/images/map/cabins.png",
