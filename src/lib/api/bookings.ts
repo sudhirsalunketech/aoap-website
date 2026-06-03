@@ -1,12 +1,17 @@
+import { buildGuestAuthHeaders } from "@/lib/api/guestAuthHeaders";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 import { getErrorMessage, getGuestIdFromToken } from "@/lib/utils";
 import type {
   BookingConfirmationDetails,
   BookingDetailsResponse,
   BookingPublicDetailsResponse,
-  BookingRequestPayload,
-  BookingRequestResponse,
 } from "@/types/booking-details";
+import type {
+  ActiveUpcomingBookingCodesResponse,
+  BookingIdOptionsLoadResult,
+  GetBookingsResponse,
+  MyBookingsResponse,
+} from "@/types/bookings";
 import { isAxiosError } from "axios";
 import showToast from "../toast";
 import api from "./axios";
@@ -26,100 +31,69 @@ export type {
   BookingPublicDetailsResponse,
 } from "@/types/booking-details";
 
-export type Booking = {
-  bookingId: number;
-  bookingCode?: string;
-  status: string;
-  checkInDate: string;
-  checkOutDate: string;
-  checkInTime?: string;
-  checkOutTime?: string;
-  totalGuests: number;
-  nights: number;
-  days: number;
-  isBalancePaid: boolean;
-  financials: {
-    subtotal: number;
-    taxAmount: number;
-    serviceFee: number;
-    discountAmount: number;
-    loyaltyPoints: number;
-    totalAmount: number;
-    paidAmount: number;
-    balanceDue: number;
-    currency: string;
-  };
-  rewardPointsEarned: number;
-  items: {
-    title: string;
-    imageUrl?: string;
-    imageUrls?: string[];
-    guestsCount: number;
-    nights: number;
-    days: number;
-    checkIn: string;
-    checkOut: string;
-    adultsCount: number;
-    childrenCount: number;
-    price: string;
-    quantity: number;
-  }[];
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+const collectBookingCodes = (
+  rows: Array<{ bookingCode?: string } | undefined>
+): string[] => {
+  const codes = rows
+    .map((row) => row?.bookingCode?.trim() ?? "")
+    .filter(Boolean);
+  return Array.from(new Set(codes));
 };
 
-export type MyBookingsResponse = {
-  active: Booking[];
-  past: Booking[];
-};
+/** Booking codes from GET /booking/my-active-upcoming-booking-codes */
+export function extractActiveUpcomingBookingCodes(
+  payload: ActiveUpcomingBookingCodesResponse
+): string[] {
+  return collectBookingCodes([...payload.active, ...payload.upcoming]);
+}
 
-export type GetBookingsResponse = {
-  statusCode: number;
-  message: string;
-  data: Booking[];
-  total: number;
-  page: number;
-  limit: number;
-};
+/** Fallback when dedicated codes endpoint is empty or unavailable. */
+export function extractBookingCodesFromMyBookings(
+  payload: MyBookingsResponse
+): string[] {
+  return collectBookingCodes([
+    ...payload.active,
+    ...(payload.upcoming ?? []),
+    ...payload.past,
+  ]);
+}
 
-/**
- * Normalizes API body (either the payload or `{ data: payload }`) and drops empty results.
- */
-export function unwrapBookingConfirmationPayload(
+/** Pull booking out of nested API shapes (`{ data }`, `{ booking }`, success envelope). */
+function parseBookingConfirmationResponse(
   raw: unknown
 ): BookingConfirmationDetails | null {
-  if (raw == null) return null;
-  if (typeof raw !== "object") return null;
-  const obj = raw as Record<string, unknown>;
-  const dataCandidate =
-    "data" in obj && obj.data != null && typeof obj.data === "object"
-      ? (obj.data as Record<string, unknown>)
-      : obj;
-
-  const bookingCandidate =
-    "booking" in dataCandidate &&
-    dataCandidate.booking != null &&
-    typeof dataCandidate.booking === "object"
-      ? (dataCandidate.booking as BookingConfirmationDetails)
-      : (dataCandidate as BookingConfirmationDetails);
-
-  const guestCandidate =
-    "guest" in dataCandidate &&
-    dataCandidate.guest != null &&
-    typeof dataCandidate.guest === "object"
-      ? dataCandidate.guest
-      : undefined;
-
-  const payload: BookingConfirmationDetails = {
-    ...bookingCandidate,
-    guest:
-      (bookingCandidate.guest && typeof bookingCandidate.guest === "object"
-        ? bookingCandidate.guest
-        : undefined) ?? (guestCandidate as BookingConfirmationDetails["guest"]),
-  };
-
-  if (!payload.bookingId && (payload.units?.length ?? 0) === 0) {
-    return null;
+  let current: unknown = raw;
+  for (let depth = 0; depth < 4; depth++) {
+    if (!isRecord(current)) return null;
+    if (current.status === "warning") return null;
+    if (current.status === "success" && current.data) {
+      current = current.data;
+      continue;
+    }
+    if (current.booking) {
+      current = current.booking;
+      continue;
+    }
+    if (isRecord(current.data)) {
+      const inner = current.data;
+      if (
+        "bookingId" in inner ||
+        "bookingCode" in inner ||
+        "units" in inner ||
+        inner.booking
+      ) {
+        current = current.data;
+        continue;
+      }
+    }
+    break;
   }
-  return payload;
+  const booking = current as BookingConfirmationDetails;
+  if (!booking.bookingId && !(booking.units?.length ?? 0)) return null;
+  return booking;
 }
 
 export const getBookingByIdentifier = (identifier: string) => {
@@ -128,28 +102,25 @@ export const getBookingByIdentifier = (identifier: string) => {
   );
 };
 
-export type BookingConfirmationApiEnvelope = {
-  status?: string;
-  data?: BookingDetailsResponse;
-};
-
 /** Public confirmation payload after payment; accepts numeric id or booking code. */
-export const getBookingConfirmationDetails = (bookingIdOrCode: string) => {
-  return api.get<
-    | BookingDetailsResponse
-    | { data?: BookingDetailsResponse }
-    | BookingConfirmationApiEnvelope
-  >(`/booking/confirmation-details/${encodeURIComponent(bookingIdOrCode)}`);
+export const getBookingConfirmationDetails = async (
+  bookingIdOrCode: string
+): Promise<BookingConfirmationDetails | null> => {
+  const raw = await api.get(
+    `/booking/confirmation-details/${encodeURIComponent(bookingIdOrCode)}`
+  );
+  return parseBookingConfirmationResponse(raw);
 };
 
 export const getMyBookings = async (
   token?: string,
-  guestId?: string
+  guestId?: string,
+  options?: { page?: number; limit?: number }
 ): Promise<MyBookingsResponse> => {
   const queryParams = new URLSearchParams({
     filter: "all",
-    page: "1",
-    limit: "10",
+    page: String(options?.page ?? 1),
+    limit: String(options?.limit ?? 10),
   });
 
   const effectiveToken =
@@ -160,24 +131,103 @@ export const getMyBookings = async (
   const effectiveGuestId =
     guestId ??
     (typeof window !== "undefined"
-      ? (localStorage.getItem(GUEST_ID_KEY) ?? undefined)
+      ? localStorage.getItem(GUEST_ID_KEY)
       : undefined) ??
-    getGuestIdFromToken() ??
-    undefined;
+    getGuestIdFromToken();
 
   const response = await api.get<MyBookingsResponse>(
     `/booking/my-bookings?${queryParams.toString()}`,
     {
-      headers: {
-        ...(effectiveToken
-          ? { Authorization: `Bearer ${effectiveToken}` }
-          : {}),
-        ...(effectiveGuestId ? { "x-aoap-sub": effectiveGuestId } : {}),
-      },
+      headers: buildGuestAuthHeaders({
+        token: effectiveToken,
+        guestId: effectiveGuestId,
+      }),
     }
   );
 
   return response as unknown as MyBookingsResponse;
+};
+
+/** Active + upcoming booking codes for the logged-in guest (dropdowns, etc.). */
+export const getMyActiveUpcomingBookingCodes = async (
+  guestId?: string
+): Promise<ActiveUpcomingBookingCodesResponse> => {
+  const effectiveGuestId =
+    guestId ??
+    (typeof window !== "undefined"
+      ? localStorage.getItem(GUEST_ID_KEY)
+      : undefined) ??
+    getGuestIdFromToken();
+
+  const effectiveToken =
+    typeof window !== "undefined"
+      ? (localStorage.getItem(AUTH_TOKEN_KEY) ?? undefined)
+      : undefined;
+
+  try {
+    const response = await api.get<ActiveUpcomingBookingCodesResponse>(
+      "/booking/my-active-upcoming-booking-codes",
+      {
+        headers: buildGuestAuthHeaders({
+          token: effectiveToken,
+          guestId: effectiveGuestId,
+        }),
+      }
+    );
+    return response as unknown as ActiveUpcomingBookingCodesResponse;
+  } catch (error) {
+    if (effectiveGuestId && isUnauthorizedError(error)) {
+      const fallback = await api.get<ActiveUpcomingBookingCodesResponse>(
+        `/booking/guest/${encodeURIComponent(effectiveGuestId)}/active-upcoming-booking-codes`,
+        {
+          headers: buildGuestAuthHeaders({
+            token: effectiveToken,
+            guestId: effectiveGuestId,
+          }),
+        }
+      );
+      return fallback as unknown as ActiveUpcomingBookingCodesResponse;
+    }
+    throw error;
+  }
+};
+
+const isUnauthorizedError = (error: unknown): boolean =>
+  isAxiosError(error) && error.response?.status === 401;
+
+/** Resolves dropdown booking IDs from dedicated API, with my-bookings fallback. */
+export const resolveMyActiveUpcomingBookingIdOptions = async (
+  guestId?: string
+): Promise<BookingIdOptionsLoadResult> => {
+  try {
+    const codesResponse = await getMyActiveUpcomingBookingCodes(guestId);
+    const fromCodes = extractActiveUpcomingBookingCodes(codesResponse);
+    if (fromCodes.length > 0) {
+      return { codes: fromCodes };
+    }
+  } catch (error) {
+    if (isUnauthorizedError(error)) {
+      return { codes: [], hint: "auth" };
+    }
+    throw error;
+  }
+
+  try {
+    const bookingsResponse = await getMyBookings(undefined, guestId, {
+      page: 1,
+      limit: 50,
+    });
+    const fromBookings = extractBookingCodesFromMyBookings(bookingsResponse);
+    if (fromBookings.length > 0) {
+      return { codes: fromBookings };
+    }
+    return { codes: [], hint: "empty" };
+  } catch (error) {
+    if (isUnauthorizedError(error)) {
+      return { codes: [], hint: "auth" };
+    }
+    throw error;
+  }
 };
 
 export const getBookings = async (
@@ -201,18 +251,11 @@ export const getBookingDetailsById = (bookingId: string) => {
   >(`/booking/confirmation-details/${bookingId}`);
 };
 
-export const getBookingPublicDetailsById = (bookingCode: string) => {
-  return api.get<
-    BookingPublicDetailsResponse | { data?: BookingPublicDetailsResponse }
-  >(`/booking/public-details/${bookingCode}`);
-};
-
-export const submitBookingRequest = async (payload: BookingRequestPayload) => {
-  const response = await api.post<BookingRequestResponse>(
-    "/booking-requests",
-    payload
-  );
-  return response.data;
+export const getBookingPublicDetailsById = async (
+  bookingCode: string
+): Promise<BookingConfirmationDetails | null> => {
+  const raw = await api.get(`/booking/public-details/${bookingCode}`);
+  return parseBookingConfirmationResponse(raw);
 };
 
 export const downloadInvoice = async (bookingId: string | number) => {

@@ -363,32 +363,6 @@ export const requestEditContact = async (
   return response;
 };
 
-// Booking Request Types
-export type BookingRequestPayload = {
-  bookingId: string;
-  bookingRequestSubject: string;
-  bookingRequestMessage: string;
-  bookingRequestStatus: string;
-  bookingRequestRaiseType: string;
-  bookingRequestRaiseBy: string;
-  bookingDate: string;
-  specialRequestEarlyArrival: boolean;
-  specialRequestSpecialOccasion: boolean;
-  specialRequestDietary: boolean;
-  specialRequestIataNumber: string;
-  specialRequestEstimatedArrival: string;
-};
-
-/**
- * Submit a special/booking request
- * @param payload - The booking request data
- * @returns Promise resolving to the booking request response
- */
-export const submitBookingRequest = async (payload: BookingRequestPayload) => {
-  const response = await axiosAPI.post("/booking-requests", payload);
-  return response;
-};
-
 // Forgot / Reset Password
 export type ResetPasswordPayload = {
   email: string;

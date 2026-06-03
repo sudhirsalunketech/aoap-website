@@ -38,6 +38,8 @@ const config: Config = {
         "divider-gray": "#e3e3e3",
         // Text and border colors
         "text-dark": "#3a3a3a",
+        "spanish-gray": "#777777",
+        "$dim-gray": "#666",
         "neutral-333": "#333",
         "link-blue": "#0066cc",
         "border-soft": "#e2e2e2",

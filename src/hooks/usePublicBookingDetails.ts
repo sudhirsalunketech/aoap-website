@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  getBookingPublicDetailsById,
-  unwrapBookingConfirmationPayload,
-} from "@/lib/api/bookings";
+import { getBookingPublicDetailsById } from "@/lib/api/bookings";
 import type { BookingConfirmationDetails } from "@/types/booking-details";
 import { useCallback, useEffect, useState } from "react";
 
@@ -21,8 +18,7 @@ export function usePublicBookingDetails(bookingCode: string) {
 
     setLoading(true);
     try {
-      const raw = await getBookingPublicDetailsById(bookingCode);
-      setBookingDetails(unwrapBookingConfirmationPayload(raw));
+      setBookingDetails(await getBookingPublicDetailsById(bookingCode));
     } catch {
       setBookingDetails(null);
     } finally {
