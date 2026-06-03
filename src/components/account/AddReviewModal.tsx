@@ -10,7 +10,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Booking } from "@/lib/api/bookings";
+import { Booking } from "@/types/bookings";
 import {
   MAX_IMAGES,
   MAX_SIZE_MB,

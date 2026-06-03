@@ -119,6 +119,12 @@
   }
   & .inputWrappers {
     width: 30em;
+    overflow: visible;
+
+    & .innerWrapper {
+      overflow: visible;
+    }
+
     & .innerWrapper:first-child {
       padding-bottom: 3em;
     }

@@ -1,7 +1,7 @@
 import type { ApiError } from "@/types/error";
 import { DateFormat } from "@/types/utils";
 import { clsx, type ClassValue } from "clsx";
-import { format, isValid, parse } from "date-fns";
+import { format, isValid, parse, parseISO } from "date-fns";
 import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -183,70 +183,92 @@ export const normalizeDateString = (date?: string | null): string => {
   return trimmedDate;
 };
 
+/** date-fns pattern for each {@link DateFormat} (parse + format). */
+const getDateFnsPattern = (dateFormat: DateFormat): string => {
+  switch (dateFormat) {
+    case DateFormat.DATE_IN_WORDS:
+      return "PP";
+    case DateFormat.DATE_IN_WORDS_WITHOUT_YEAR:
+      return "MMM dd";
+    case DateFormat.DATE_IN_WORDS_WITH_TIME:
+      return "PP hh:mm a";
+    case DateFormat.DATE_IN_YYYY_MM_DD:
+      return "yyyy-MM-dd";
+    case DateFormat.DATE_IN_YYYY_MM_DD_WITH_TIME:
+      return "yyyy-MM-dd hh:mm a";
+    case DateFormat.DATE_IN_YYYYMMDD:
+      return "yyyyMMdd";
+    case DateFormat.TIME_IN_12_HOURS:
+      return "hh:mm a";
+    case DateFormat.WEEKDAY_IN_WORDS:
+      return "EEE";
+    case DateFormat.MONTH_FULL:
+      return "MMMM";
+    case DateFormat.MONTH_WITH_YEAR:
+      return "MMMM yyyy";
+    case DateFormat.SHORT_WEEKDAY_MONTH_DAY:
+      return "EEE, MMM d";
+    case DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR:
+      return "EEE, MMM d, yyyy";
+    case DateFormat.ISO_FORMAT:
+      return "yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\'";
+    default:
+      return "yyyy-MM-dd";
+  }
+};
+
+export const parseDate = (date: string, dateFormat: DateFormat): Date => {
+  const trimmed = date.trim();
+  if (!trimmed) throw new TypeError("Incorrect Date String");
+
+  const parsed =
+    dateFormat === DateFormat.ISO_FORMAT
+      ? parseISO(trimmed)
+      : parse(trimmed, getDateFnsPattern(dateFormat), new Date());
+
+  if (!isValid(parsed)) throw new TypeError("Incorrect Date String");
+  return parsed;
+};
+
 /**
  * Generic date formatter
  */
 export const getDateFormat = (
-  date: string | null | undefined,
+  date: string | Date | null | undefined,
   dateFormat?: DateFormat
 ): string => {
-  if (date === null || date === undefined) {
-    return "N/A";
+  if (!date) return "N/A";
+
+  let dateObj: Date;
+
+  if (date instanceof Date) {
+    dateObj = date;
+  } else {
+    const trimmed = String(date).trim();
+    if (!trimmed) return "N/A";
+
+    // Fallback logic chain: Try parsing with target format, then fallback to ISO/Normalized parsing
+    try {
+      dateObj = dateFormat
+        ? parseDate(trimmed, dateFormat)
+        : parseDate(trimmed, DateFormat.ISO_FORMAT);
+    } catch {
+      dateObj = new Date(normalizeDateString(trimmed));
+    }
   }
 
-  const normalizedDate = normalizeDateString(date);
+  if (!isValid(dateObj)) return "N/A";
+  if (dateFormat === DateFormat.ISO_FORMAT) return dateObj.toISOString();
 
-  const dateObj = new Date(normalizedDate);
-
-  // Prevent Invalid time value error
-  if (Number.isNaN(dateObj.getTime())) {
-    return "N/A";
-  }
-
-  switch (dateFormat) {
-    case DateFormat.DATE_IN_WORDS:
-      return format(dateObj, "PP");
-
-    case DateFormat.DATE_IN_WORDS_WITHOUT_YEAR:
-      return format(dateObj, "MMM dd");
-
-    case DateFormat.DATE_IN_WORDS_WITH_TIME:
-      return format(dateObj, "PP hh:mm a");
-
-    case DateFormat.DATE_IN_YYYY_MM_DD:
-      return format(dateObj, "yyyy-MM-dd");
-
-    case DateFormat.DATE_IN_YYYYMMDD:
-      return format(dateObj, "yyyyMMdd");
-
-    case DateFormat.TIME_IN_12_HOURS:
-      return format(dateObj, "hh:mm a");
-
-    case DateFormat.WEEKDAY_IN_WORDS:
-      return format(dateObj, "EEE");
-
-    case DateFormat.MONTH_FULL:
-      return format(dateObj, "MMMM");
-
-    case DateFormat.MONTH_WITH_YEAR:
-      return format(dateObj, "MMMM yyyy");
-
-    case DateFormat.SHORT_WEEKDAY_MONTH_DAY:
-      return format(dateObj, "EEE, MMM d");
-
-    case DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR:
-      return format(dateObj, "EEE, MMM d, yyyy");
-
-    case DateFormat.ISO_FORMAT:
-      return dateObj.toISOString();
-
-    default:
-      return dateObj.toLocaleDateString("en-US", {
+  // If a valid pattern exists, format it; otherwise use the default locale string
+  const pattern = dateFormat ? getDateFnsPattern(dateFormat) : null;
+  return pattern
+    ? format(dateObj, pattern)
+    : dateObj.toLocaleDateString("en-US", {
         day: "2-digit",
         month: "short",
         year: "numeric",
       });
-  }
 };
 
 /**
