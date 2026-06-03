@@ -250,7 +250,7 @@ export const activitiesSections: ActivitySection[] = [
         hideSubtitleAndCTA: true,
       },
       {
-        image: "/images/activities/go-karts.webp",
+        image: "/images/map/go-karting-2.webp",
         title: "Go Karts",
         subtitle: "Race to Victory",
         description:
