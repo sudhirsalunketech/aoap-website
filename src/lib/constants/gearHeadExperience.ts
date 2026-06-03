@@ -72,9 +72,10 @@ export const FEATURES: Feature[] = [
   {
     title: "The Adventure Hub",
     desc: "Fuel your competitive side with high-speed Go-Karts, a custom RC track, and an Arcade. Test your skill with Archery and Axe Throwing.",
-    imageUrl: "/images/map/go-karts.webp",
+    imageUrl: "/images/map/go-karting-1.webp",
     imageUrls: [
-      "/images/map/go-karts.webp",
+      "/images/map/go-karting-2.webp",
+      "/images/map/go-karting-1.webp",
       "/images/gearhead-section-images/accordion-4.webp",
     ],
     iconSrc: "/images/gearhead-section-images/amenities-track.png",
@@ -99,10 +100,12 @@ export const FEATURES: Feature[] = [
   {
     title: "Family-Focused Amenities",
     desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
-    imageUrl: "/images/webp-images/gearhead-toddler/family-focused-3.webp",
+    imageUrl: "/images/webp-images/gearhead-toddler/family-focused-6.webp",
     imageUrls: [
-      "/images/activities/animal-encounter.webp",
       "/images/webp-images/gearhead-toddler/family-focused-2.webp",
+      "/images/webp-images/gearhead-toddler/family-focused-4.webp",
+      "/images/webp-images/gearhead-toddler/family-focused-6.webp",
+      "/images/webp-images/gearhead-toddler/family-focused-7.webp",
       "/images/activities/bonfire-and-smore.webp",
     ],
     iconSrc: "/images/svg/bonfire.svg",

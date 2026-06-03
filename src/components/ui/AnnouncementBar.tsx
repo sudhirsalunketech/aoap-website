@@ -81,7 +81,7 @@ export default function AnnouncementBar({
               </span> */}
               <ArrowCircleRight className="w-[20px] h-[20px] shrink-0 text-white" />
               <span className={`text-announcement ${styles.mobileSidebarText}`}>
-                Cabins 70% Booked
+                🔒June Sold Out · Book July
               </span>
             </div>
           </div>

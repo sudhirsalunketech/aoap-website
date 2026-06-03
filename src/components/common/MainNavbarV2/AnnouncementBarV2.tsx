@@ -40,7 +40,9 @@ export default function AnnouncementBarV2({
         <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
 
         {/* Cabins 70% Booked */}
-        <span className={styles.announcementText}>Cabins 70% Booked</span>
+        <span className={styles.announcementText}>
+          🔒June Sold Out · Book July
+        </span>
       </div>
     </div>
   );
