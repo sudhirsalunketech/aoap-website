@@ -1,4 +1,5 @@
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
+import FilterTriggerButton from "@/components/common/FilterTriggerButton";
 import FiltersPopup from "@/components/common/FiltersPopup";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import FilterIcon from "@/components/icons/FilterIcon";
@@ -7,7 +8,7 @@ import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import AnnouncementBar from "./AnnouncementBar";
 import CTAButton from "./CTAButton";
 import Logo from "./Logo";
@@ -521,12 +522,11 @@ export default function MainNavBar({
                 {/* Filters button - positioned after the centered widget */}
                 {showFiltersButton && (
                   <div className="absolute right-[200px] flex items-center">
-                    <FiltersPopup>
-                      <button type="button" className="filter-button w-fit">
-                        <FilterIcon />
-                        <span className="filter-text">Filters</span>
-                      </button>
-                    </FiltersPopup>
+                    <Suspense>
+                      <FiltersPopup>
+                        <FilterTriggerButton icon={<FilterIcon />} />
+                      </FiltersPopup>
+                    </Suspense>
                   </div>
                 )}
               </>

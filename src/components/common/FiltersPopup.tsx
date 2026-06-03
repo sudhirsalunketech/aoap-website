@@ -137,6 +137,33 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
   const [disabilityParking, setDisabilityParking] = useState(false);
   const [wideEntrance, setWideEntrance] = useState(false);
 
+  // Keep filter UI in sync when URL changes (e.g. after Apply or Clear all)
+  useEffect(() => {
+    setStayTypes(searchParams.getAll("productCodes"));
+    setPriceRange([
+      urlMinPrice ? parseInt(urlMinPrice, 10) : MIN_PRICE,
+      urlMaxPrice ? parseInt(urlMaxPrice, 10) : MAX_PRICE,
+    ]);
+    setBedrooms(urlBedrooms ? parseInt(urlBedrooms, 10) : null);
+    setBeds(urlBeds ? parseInt(urlBeds, 10) : null);
+    setBathrooms(urlBathrooms ? parseInt(urlBathrooms, 10) : null);
+    setAmenities(
+      searchParams
+        .getAll("amenityIds")
+        .map(Number)
+        .filter(Boolean)
+        .map((id) => AMENITIES.find((a) => a.amenityId === id)?.id ?? "")
+        .filter(Boolean)
+    );
+  }, [
+    searchParams,
+    urlMinPrice,
+    urlMaxPrice,
+    urlBedrooms,
+    urlBeds,
+    urlBathrooms,
+  ]);
+
   // Lock body scroll when mobile bottom sheet is open
   useEffect(() => {
     if (isMobile && open) {

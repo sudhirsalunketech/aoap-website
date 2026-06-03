@@ -138,30 +138,6 @@ function ListingsPageContent() {
     });
   };
 
-  // Read filter params from URL
-  const getFilterParams = () => {
-    const productCodes = searchParams.getAll("productCodes");
-    const amenityIds = searchParams
-      .getAll("amenityIds")
-      .map(Number)
-      .filter(Boolean);
-    const minPrice = searchParams.get("minPrice");
-    const maxPrice = searchParams.get("maxPrice");
-    const noOfBedrooms = searchParams.get("noOfBedrooms");
-    const noOfBeds = searchParams.get("noOfBeds");
-    const noOfBathrooms = searchParams.get("noOfBathrooms");
-
-    return {
-      ...(productCodes.length > 0 && { productCodes }),
-      ...(amenityIds.length > 0 && { amenityIds }),
-      ...(minPrice && { minPrice: parseInt(minPrice, 10) }),
-      ...(maxPrice && { maxPrice: parseInt(maxPrice, 10) }),
-      ...(noOfBedrooms && { noOfBedrooms: parseInt(noOfBedrooms, 10) }),
-      ...(noOfBeds && { noOfBeds: parseInt(noOfBeds, 10) }),
-      ...(noOfBathrooms && { noOfBathrooms: parseInt(noOfBathrooms, 10) }),
-    };
-  };
-
   const fetchListings = useCallback(
     async (params: {
       checkIn?: string;
@@ -181,9 +157,16 @@ function ListingsPageContent() {
       try {
         const numberOfGuests = params.adults + params.children;
 
-        // Note: If getFilterParams is defined outside,
-        // make sure it's also stable or call its logic here.
-        const filters = getFilterParams();
+        const productCodes = searchParams.getAll("productCodes");
+        const amenityIds = searchParams
+          .getAll("amenityIds")
+          .map(Number)
+          .filter(Boolean);
+        const minPrice = searchParams.get("minPrice");
+        const maxPrice = searchParams.get("maxPrice");
+        const noOfBedrooms = searchParams.get("noOfBedrooms");
+        const noOfBeds = searchParams.get("noOfBeds");
+        const noOfBathrooms = searchParams.get("noOfBathrooms");
 
         const response = await fetchBulkProductPricing({
           startDate: params.checkIn,
@@ -191,7 +174,17 @@ function ListingsPageContent() {
           numberOfGuests,
           page: 1,
           limit: 10,
-          ...filters,
+          ...(productCodes.length > 0 && { productCodes }),
+          ...(amenityIds.length > 0 && { amenityIds }),
+          ...(minPrice && { minPrice: parseInt(minPrice, 10) }),
+          ...(maxPrice && { maxPrice: parseInt(maxPrice, 10) }),
+          ...(noOfBedrooms && {
+            noOfBedrooms: parseInt(noOfBedrooms, 10),
+          }),
+          ...(noOfBeds && { noOfBeds: parseInt(noOfBeds, 10) }),
+          ...(noOfBathrooms && {
+            noOfBathrooms: parseInt(noOfBathrooms, 10),
+          }),
         });
 
         const mappedListings = (response.data || [])
@@ -208,9 +201,8 @@ function ListingsPageContent() {
       } finally {
         setLoading(false);
       }
-      // Add dependencies that the function uses internally
     },
-    [dispatch]
+    [dispatch, searchParams]
   );
   const handleShare = (data: HandleShareCabinTypes) => {
     setShareData(data);
