@@ -1,8 +1,10 @@
 "use client";
 
-import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
-import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { LockKeyhole } from "lucide-react";
+import Image from "next/image";
+
+import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import styles from "./styles/AnnouncementBar.module.scss";
 
 type AnnouncementBarProps = {
@@ -80,8 +82,13 @@ export default function AnnouncementBar({
                 Lazy River Opening May 1st.
               </span> */}
               <ArrowCircleRight className="w-[20px] h-[20px] shrink-0 text-white" />
-              <span className={`text-announcement ${styles.mobileSidebarText}`}>
-                🔒June Sold Out · Book July
+              <span className="inline-flex items-center gap-1">
+                <LockKeyhole className="w-4 h-4 shrink-0 text-white" />
+                <span
+                  className={`text-announcement ${styles.mobileSidebarText}`}
+                >
+                  June Sold Out · Book July
+                </span>
               </span>
             </div>
           </div>
