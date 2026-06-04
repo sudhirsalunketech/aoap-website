@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@fontsource/material-symbols-outlined": "^5.2.41",
+    "@headlessui/react": "^2.2.10",
     "@hookform/resolvers": "^5.2.2",
     "@next/third-parties": "^16.1.6",
     "@radix-ui/react-accordion": "^1.2.12",

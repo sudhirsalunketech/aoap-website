@@ -1,12 +1,27 @@
 "use client";
 
 import careerStyles from "@/components/ui/styles/careerform.module.scss";
-import api from "@/lib/api/axios";
-import { getMyBookings } from "@/lib/api/bookings";
+import {
+  createGuestUpdateRequest,
+  listBookingRequests,
+} from "@/lib/api/bookingRequests";
+import { resolveMyActiveUpcomingBookingIdOptions } from "@/lib/api/bookings";
 import { SEND_UPDATE_REQUEST_PREFILL_KEY } from "@/lib/constants";
 import { showToast } from "@/lib/toast";
+import {
+  BookingRequestStatus,
+  type BookingRequestRow,
+} from "@/types/booking-requests";
+import type { BookingIdOptionsLoadHint } from "@/types/bookings";
 import Image from "next/image";
-import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { createPortal } from "react-dom";
 
 // Types
@@ -22,8 +37,8 @@ const BOOKING_ID_ALLOWED_REGEX = /^[A-Za-z0-9#]+$/;
 const SUBJECT_ALLOWED_REGEX = /^[A-Za-z0-9 ]+$/;
 const BOOKING_ID_CLEAN_REGEX = /[^A-Za-z0-9#]/g;
 const SUBJECT_CLEAN_REGEX = /[^A-Za-z0-9 ]/g;
-const BOOKING_ID_MIN_LENGTH = 2;
-const BOOKING_ID_MAX_LENGTH = 7;
+const BOOKING_ID_MIN_LENGTH = 4;
+const BOOKING_ID_MAX_LENGTH = 32;
 const SUBJECT_MAX_LENGTH = 200;
 const MESSAGE_MAX_LENGTH = 500;
 
@@ -32,28 +47,15 @@ const getStatusClass = (status: string) => {
     return "bg-[var(--status-submitted-bg)] text-[var(--status-submitted-text)]";
   const normalizedStatus = status.toUpperCase().replace(/\s+/g, "_");
 
-  if (normalizedStatus === "SUBMITTED")
+  if (normalizedStatus === BookingRequestStatus.SUBMITTED)
     return "bg-[var(--status-submitted-bg)] text-[var(--status-submitted-text)]";
-  if (normalizedStatus === "PENDING")
+  if (normalizedStatus === BookingRequestStatus.PENDING)
     return "bg-[var(--status-in-progress-bg)] text-[var(--status-in-progress-text)]";
-  if (normalizedStatus === "COMPLETED")
+  if (normalizedStatus === BookingRequestStatus.COMPLETED)
     return "bg-[var(--status-completed-bg)] text-[var(--status-completed-text)]";
-  if (normalizedStatus === "REJECTED")
+  if (normalizedStatus === BookingRequestStatus.REJECTED)
     return "bg-[var(--status-rejected-bg)] text-[var(--status-rejected-text)]";
   return "bg-[var(--status-submitted-bg)] text-[var(--status-submitted-text)]";
-};
-
-type ApiSpecialRequest = {
-  bookingCode?: string;
-  bookingId?: string | number;
-  subject?: string;
-  message?: string;
-  status?: string;
-  bookingRequestStatus?: string;
-  requestedDate?: string;
-  bookingRequestDate?: string;
-  createdAt?: string;
-  updatedAt?: string;
 };
 
 type SendUpdateRequestPrefill = {
@@ -72,21 +74,6 @@ const formatRequestedDate = (value?: string): string => {
   });
 };
 
-const extractSpecialRequests = (payload: unknown): ApiSpecialRequest[] => {
-  if (Array.isArray(payload)) return payload as ApiSpecialRequest[];
-  if (!payload || typeof payload !== "object") return [];
-
-  const root = payload as { data?: unknown };
-  if (Array.isArray(root.data)) return root.data as ApiSpecialRequest[];
-
-  if (root.data && typeof root.data === "object") {
-    const nested = root.data as { data?: unknown };
-    if (Array.isArray(nested.data)) return nested.data as ApiSpecialRequest[];
-  }
-
-  return [];
-};
-
 export default function SendUpdateRequestView() {
   const [currentPage, setCurrentPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -100,6 +87,7 @@ export default function SendUpdateRequestView() {
   const [messageError, setMessageError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [requests, setRequests] = useState<UpdateRequest[]>([]);
+  const [totalRequests, setTotalRequests] = useState(0);
   const [isRequestsLoading, setIsRequestsLoading] = useState(true);
   const [requestsError, setRequestsError] = useState("");
   const [selectedRequest, setSelectedRequest] = useState<UpdateRequest | null>(
@@ -107,6 +95,10 @@ export default function SendUpdateRequestView() {
   );
   const [prefilledBookingId, setPrefilledBookingId] = useState("");
   const [apiBookingIds, setApiBookingIds] = useState<string[]>([]);
+  const [isBookingIdsLoading, setIsBookingIdsLoading] = useState(false);
+  const [bookingIdsLoadHint, setBookingIdsLoadHint] = useState<
+    BookingIdOptionsLoadHint | ""
+  >("");
   const [isBookingIdFilteringActive, setIsBookingIdFilteringActive] =
     useState(false);
   const bookingIdDropdownRef = useRef<HTMLDivElement>(null);
@@ -116,25 +108,13 @@ export default function SendUpdateRequestView() {
   const mobileValueClass =
     "text-sm font-normal text-[var(--request-mobile-value-text)]";
 
-  const paginatedRequests = useMemo(() => {
-    const startIndex = (currentPage - 1) * perPage;
-    const endIndex = startIndex + perPage;
-    return requests.slice(startIndex, endIndex).map((request, index) => ({
-      ...request,
-      srNo: startIndex + index + 1,
-    }));
-  }, [currentPage, perPage, requests]);
-
   const bookingIdOptions = useMemo(() => {
-    const options = requests
-      .map((request) => request.bookingId)
-      .filter((value) => value && value !== "-");
-    options.unshift(...apiBookingIds);
+    const options = [...apiBookingIds];
     if (prefilledBookingId) {
       options.unshift(prefilledBookingId);
     }
-    return Array.from(new Set(options));
-  }, [prefilledBookingId, apiBookingIds, requests]);
+    return Array.from(new Set(options.filter(Boolean)));
+  }, [prefilledBookingId, apiBookingIds]);
   const bookingIdSearchTerm = bookingId.trim().toLowerCase();
   const filteredBookingIdOptions = useMemo(() => {
     if (!isBookingIdFilteringActive || !bookingIdSearchTerm)
@@ -144,46 +124,56 @@ export default function SendUpdateRequestView() {
     );
   }, [bookingIdOptions, bookingIdSearchTerm, isBookingIdFilteringActive]);
 
-  const fetchSpecialRequests = async () => {
-    try {
-      setIsRequestsLoading(true);
-      setRequestsError("");
+  const fetchSpecialRequests = useCallback(
+    async (page: number) => {
+      try {
+        setIsRequestsLoading(true);
+        setRequestsError("");
 
-      const response = await api.get("/booking/special-requests");
-      const rawRequests = extractSpecialRequests(response);
+        const response = await listBookingRequests({
+          page,
+          limit: perPage,
+          bookingRequestType: "NORMAL",
+        });
 
-      const mappedRequests = rawRequests.map((request, index) => {
-        const dateSource =
-          request.requestedDate ||
-          request.bookingRequestDate ||
-          request.createdAt ||
-          request.updatedAt;
-        return {
-          srNo: index + 1,
-          bookingId:
-            request.bookingCode?.trim() ||
-            String(request.bookingId ?? "").trim() ||
-            "-",
-          requestedDate: formatRequestedDate(dateSource),
-          subject: request.subject?.trim() || "-",
-          message: request.message?.trim() || "-",
-          status:
-            request.bookingRequestStatus?.trim() ||
-            request.status?.trim() ||
-            "Submitted",
-          statusColor: "",
-        } satisfies UpdateRequest;
-      });
+        const startIndex = (page - 1) * perPage;
+        const mappedRequests = response.data.map(
+          (request: BookingRequestRow, index: number) => {
+            const dateSource = request.createdAt || request.updatedAt;
+            return {
+              srNo: startIndex + index + 1,
+              bookingId:
+                request.bookingCode?.trim() ||
+                request.booking?.bookingCode?.trim() ||
+                String(request.bookingId ?? "").trim() ||
+                "-",
+              requestedDate: formatRequestedDate(dateSource),
+              subject: request.bookingRequestSubject?.trim() || "-",
+              message: request.bookingRequestMessage?.trim() || "-",
+              status:
+                request.bookingRequestStatus?.trim() ||
+                BookingRequestStatus.PENDING,
+              statusColor: "",
+            } satisfies UpdateRequest;
+          }
+        );
 
-      setRequests(mappedRequests);
-      setCurrentPage(1);
-    } catch {
-      setRequests([]);
-      setRequestsError("Unable to load request history right now.");
-    } finally {
-      setIsRequestsLoading(false);
-    }
-  };
+        setRequests(mappedRequests);
+        setTotalRequests(response.total);
+      } catch {
+        setRequests([]);
+        setTotalRequests(0);
+        setRequestsError("Unable to load request history right now.");
+        showToast.error(
+          "Unable to load requests",
+          "Unable to load request history right now."
+        );
+      } finally {
+        setIsRequestsLoading(false);
+      }
+    },
+    [perPage]
+  );
 
   const handleRequestSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -196,19 +186,19 @@ export default function SendUpdateRequestView() {
     let hasError = false;
 
     if (!trimmedBookingId) {
-      setBookingIdError("Booking ID is required.");
+      setBookingIdError("Booking code is required.");
       hasError = true;
     } else if (!BOOKING_ID_ALLOWED_REGEX.test(trimmedBookingId)) {
       setBookingIdError("Only #, letters and numbers are allowed.");
       hasError = true;
     } else if (trimmedBookingId.length < BOOKING_ID_MIN_LENGTH) {
       setBookingIdError(
-        `Booking ID must be at least ${BOOKING_ID_MIN_LENGTH} characters.`
+        `Booking code must be at least ${BOOKING_ID_MIN_LENGTH} characters.`
       );
       hasError = true;
     } else if (trimmedBookingId.length > BOOKING_ID_MAX_LENGTH) {
       setBookingIdError(
-        `Booking ID cannot exceed ${BOOKING_ID_MAX_LENGTH} characters.`
+        `Booking code cannot exceed ${BOOKING_ID_MAX_LENGTH} characters.`
       );
       hasError = true;
     } else {
@@ -247,7 +237,7 @@ export default function SendUpdateRequestView() {
     try {
       setIsSubmitting(true);
 
-      await api.post("/booking/special-requests", {
+      await createGuestUpdateRequest({
         bookingCode: trimmedBookingId,
         subject: trimmedSubject,
         message: trimmedMessage,
@@ -262,7 +252,8 @@ export default function SendUpdateRequestView() {
       setBookingIdError("");
       setSubjectError("");
       setMessageError("");
-      await fetchSpecialRequests();
+      setCurrentPage(1);
+      await fetchSpecialRequests(1);
     } catch (error) {
       const errorMessage =
         typeof error === "object" &&
@@ -326,35 +317,32 @@ export default function SendUpdateRequestView() {
   }, []);
 
   useEffect(() => {
-    fetchSpecialRequests();
-  }, []);
+    fetchSpecialRequests(currentPage);
+  }, [currentPage, fetchSpecialRequests]);
+
+  const fetchBookingIdOptions = async () => {
+    setIsBookingIdsLoading(true);
+    setBookingIdsLoadHint("");
+    try {
+      const { codes, hint } = await resolveMyActiveUpcomingBookingIdOptions();
+      setApiBookingIds(codes);
+      setBookingIdsLoadHint(hint ?? (codes.length === 0 ? "empty" : ""));
+    } catch {
+      setApiBookingIds([]);
+      setBookingIdsLoadHint("");
+      showToast.error(
+        "Unable to load bookings",
+        "We could not load your booking codes. Please try again."
+      );
+    } finally {
+      setIsBookingIdsLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchBookingIdOptions = async () => {
-      try {
-        const response = await getMyBookings();
-        const allBookings = [
-          ...(response.active || []),
-          ...(response.past || []),
-        ];
-
-        const identifiers = allBookings
-          .map(
-            (booking) =>
-              booking.bookingCode?.trim() || String(booking.bookingId)
-          )
-          .filter((value) => value.length > 0);
-
-        if (identifiers.length > 0) {
-          setApiBookingIds(Array.from(new Set(identifiers)));
-        }
-      } catch {
-        // Keep fallback dummy options when API fails.
-      }
-    };
-
+    if (!isModalOpen) return;
     fetchBookingIdOptions();
-  }, []);
+  }, [isModalOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -372,7 +360,7 @@ export default function SendUpdateRequestView() {
 
   return (
     <div className="flex flex-col gap-4">
-      {requests.length === 0 ? (
+      {!isRequestsLoading && totalRequests === 0 && !requestsError ? (
         <EmptyState
           imageSrc="/images/account/update-request.gif"
           title="No requests yet."
@@ -425,7 +413,7 @@ export default function SendUpdateRequestView() {
           <div className="space-y-3 md:hidden">
             {!isRequestsLoading &&
               !requestsError &&
-              paginatedRequests.map((request) => (
+              requests.map((request) => (
                 <article
                   key={`${request.bookingId}-${request.srNo}`}
                   className="rounded-2xl border border-[var(--pale-gray)] bg-white px-4 py-3"
@@ -480,22 +468,22 @@ export default function SendUpdateRequestView() {
               <table className="w-full table-fixed border-collapse">
                 <thead className="bg-[var(--light-orange-100)]">
                   <tr>
-                    <th className="w-[8%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                    <th className="w-[8%] whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--accent-dark)]">
                       SR. NO.
                     </th>
-                    <th className="whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                    <th className="whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--accent-dark)]">
                       BOOKING ID
                     </th>
-                    <th className="w-[14%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                    <th className="w-[14%] whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--accent-dark)]">
                       REQUESTED DATE
                     </th>
-                    <th className="w-[20%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                    <th className="w-[20%] whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--accent-dark)]">
                       SUBJECT
                     </th>
-                    <th className="w-[31%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                    <th className="w-[31%] whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--accent-dark)]">
                       MESSAGE
                     </th>
-                    <th className="w-[15%] whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-xs font-semibold uppercase text-[var(--accent-dark)]">
+                    <th className="w-[15%] whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase text-[var(--accent-dark)]">
                       STATUS
                     </th>
                   </tr>
@@ -503,7 +491,7 @@ export default function SendUpdateRequestView() {
                 <tbody>
                   {!isRequestsLoading &&
                     !requestsError &&
-                    paginatedRequests.map((request) => (
+                    requests.map((request) => (
                       <tr
                         key={`${request.bookingId}-${request.srNo}`}
                         className="cursor-pointer border-b border-[var(--pale-gray)] transition-colors hover:bg-[var(--off-white)] focus-within:bg-[var(--off-white)]"
@@ -518,16 +506,16 @@ export default function SendUpdateRequestView() {
                         role="button"
                         aria-label={`View full request ${request.srNo}`}
                       >
-                        <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                        <td className="whitespace-nowrap px-4 py-3 text-center text-sm font-normal text-black">
                           {request.srNo}
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                        <td className="whitespace-nowrap px-4 py-3 text-center text-sm font-normal text-black">
                           {request.bookingId}
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                        <td className="whitespace-nowrap px-4 py-3 text-center text-sm font-normal text-black">
                           {request.requestedDate}
                         </td>
-                        <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-sm font-normal text-black">
+                        <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left text-sm font-normal text-black">
                           <span
                             className="block overflow-hidden text-ellipsis whitespace-nowrap"
                             title={request.subject}
@@ -535,7 +523,7 @@ export default function SendUpdateRequestView() {
                             {request.subject}
                           </span>
                         </td>
-                        <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left font-['Poppins'] text-sm font-normal text-black">
+                        <td className="overflow-hidden text-ellipsis whitespace-nowrap px-4 py-3 text-left text-sm font-normal text-black">
                           <span
                             className="block overflow-hidden text-ellipsis whitespace-nowrap"
                             title={request.message}
@@ -543,7 +531,7 @@ export default function SendUpdateRequestView() {
                             {request.message}
                           </span>
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3 text-center font-['Poppins'] text-sm font-normal text-black">
+                        <td className="whitespace-nowrap px-4 py-3 text-center text-sm font-normal text-black">
                           <span
                             className={`inline-flex min-w-[90px] items-center justify-center rounded-full px-2 py-1 text-sm font-semibold ${getStatusClass(request.status)}`}
                           >
@@ -560,7 +548,7 @@ export default function SendUpdateRequestView() {
           <Pagination
             page={currentPage}
             setPage={setCurrentPage}
-            total={requests.length}
+            total={totalRequests}
             perPage={perPage}
           />
         </>
@@ -594,8 +582,8 @@ export default function SendUpdateRequestView() {
                 onSubmit={handleRequestSubmit}
                 className="flex flex-1 flex-col px-6 pb-8 pt-5"
               >
-                <label className="mb-2 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
-                  Booking ID{" "}
+                <label className="mb-2 block text-base font-semibold leading-none text-[var(--brand-black)]">
+                  Booking code{" "}
                   <span className="text-[var(--required-field-asterisk)]">
                     *
                   </span>
@@ -628,16 +616,16 @@ export default function SendUpdateRequestView() {
                         setIsBookingIdDropdownOpen(true);
                         setIsBookingIdFilteringActive(true);
                         if (cleaned.length === 0) {
-                          setBookingIdError("Booking ID is required.");
+                          setBookingIdError("Booking code is required.");
                         } else if (cleaned.length < BOOKING_ID_MIN_LENGTH) {
                           setBookingIdError(
-                            `Booking ID must be at least ${BOOKING_ID_MIN_LENGTH} characters.`
+                            `Booking code must be at least ${BOOKING_ID_MIN_LENGTH} characters.`
                           );
                         } else {
                           setBookingIdError("");
                         }
                       }}
-                      placeholder="Type or select Booking ID"
+                      placeholder="Type or select booking code"
                       className={careerStyles.customSelectInput}
                       minLength={BOOKING_ID_MIN_LENGTH}
                       maxLength={BOOKING_ID_MAX_LENGTH}
@@ -656,7 +644,7 @@ export default function SendUpdateRequestView() {
                         });
                       }}
                       className="flex h-8 w-8 items-center justify-center"
-                      aria-label="Toggle booking ID options"
+                      aria-label="Toggle booking code options"
                     >
                       <span
                         className={`${careerStyles.customSelectArrow} ${
@@ -679,7 +667,11 @@ export default function SendUpdateRequestView() {
                       className={careerStyles.customSelectPanel}
                       role="listbox"
                     >
-                      {filteredBookingIdOptions.length > 0 ? (
+                      {isBookingIdsLoading ? (
+                        <div className="px-4 py-3 text-sm text-[var(--placeholder-gray)]">
+                          Loading booking codes…
+                        </div>
+                      ) : filteredBookingIdOptions.length > 0 ? (
                         filteredBookingIdOptions.map((option) => {
                           const isSelected = bookingId === option;
                           return (
@@ -707,8 +699,12 @@ export default function SendUpdateRequestView() {
                           );
                         })
                       ) : (
-                        <div className="px-4 py-3 font-['Poppins'] text-sm text-[#777]">
-                          No booking ID found
+                        <div className="px-4 py-3 text-sm text-(--spanish-gray)">
+                          {bookingIdsLoadHint === "auth"
+                            ? "Sign in to load your booking codes."
+                            : bookingIdsLoadHint === "empty"
+                              ? "No active or upcoming bookings for your account."
+                              : "No booking code found"}
                         </div>
                       )}
                     </div>
@@ -720,7 +716,7 @@ export default function SendUpdateRequestView() {
                   </span>
                 )}
 
-                <label className="mb-2 mt-6 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
+                <label className="mb-2 mt-6 block text-base font-semibold leading-none text-[var(--brand-black)]">
                   Subject{" "}
                   <span className="text-[var(--required-field-asterisk)]">
                     *
@@ -747,7 +743,7 @@ export default function SendUpdateRequestView() {
                     }
                   }}
                   placeholder="Enter the Subject for your Request"
-                  className="h-[45px] w-full rounded-[10px] border border-[var(--border-light-blue)] bg-white px-4 font-['Poppins'] text-sm text-[var(--brand-black)] outline-none transition-colors focus:border-[var(--brand-black)]"
+                  className="h-[45px] w-full rounded-[10px] border border-[var(--border-light-blue)] bg-white px-4 text-sm text-[var(--brand-black)] outline-none transition-colors focus:border-[var(--brand-black)]"
                   required
                 />
                 <div className="mt-1 flex items-center justify-between">
@@ -756,12 +752,12 @@ export default function SendUpdateRequestView() {
                   ) : (
                     <span />
                   )}
-                  <span className="text-xs text-[#777]">
+                  <span className="text-xs text-(--spanish-gray)">
                     {subject.length}/{SUBJECT_MAX_LENGTH}
                   </span>
                 </div>
 
-                <label className="mb-2 mt-6 block font-['Poppins'] text-base font-semibold leading-none text-[var(--brand-black)]">
+                <label className="mb-2 mt-6 block text-base font-semibold leading-none text-[var(--brand-black)]">
                   Message{" "}
                   <span className="text-[var(--required-field-asterisk)]">
                     *
@@ -785,7 +781,7 @@ export default function SendUpdateRequestView() {
                     }
                   }}
                   placeholder="Enter the Message for your Request"
-                  className="min-h-[106px] w-full resize-none rounded-[10px] border border-[var(--border-light-blue)] bg-white px-4 py-3 font-['Poppins'] text-sm text-[var(--brand-black)] outline-none transition-colors focus:border-[var(--brand-black)]"
+                  className="min-h-[106px] w-full resize-none rounded-[10px] border border-[var(--border-light-blue)] bg-white px-4 py-3 text-sm text-[var(--brand-black)] outline-none transition-colors focus:border-[var(--brand-black)]"
                   required
                 />
                 <div className="mt-1 flex items-center justify-between">
@@ -794,7 +790,7 @@ export default function SendUpdateRequestView() {
                   ) : (
                     <span />
                   )}
-                  <span className="text-xs text-[#777]">
+                  <span className="text-xs text-(--spanish-gray)">
                     {message.length}/{MESSAGE_MAX_LENGTH}
                   </span>
                 </div>
@@ -834,7 +830,7 @@ export default function SendUpdateRequestView() {
                     <h3 className="font-['Syne'] text-2xl font-semibold text-[var(--brand-black)]">
                       Request Details
                     </h3>
-                    <p className="mt-1 font-['Poppins'] text-sm text-[#666]">
+                    <p className="mt-1 text-sm text-(--dim-gray)">
                       Booking {selectedRequest.bookingId}
                     </p>
                   </div>
@@ -864,7 +860,7 @@ export default function SendUpdateRequestView() {
                     <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[var(--request-mobile-label-text)]">
                       Sr. No.
                     </p>
-                    <p className="mt-1 font-['Poppins'] text-sm text-[var(--brand-black)]">
+                    <p className="mt-1 text-sm text-[var(--brand-black)]">
                       {selectedRequest.srNo}
                     </p>
                   </div>
@@ -872,7 +868,7 @@ export default function SendUpdateRequestView() {
                     <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[var(--request-mobile-label-text)]">
                       Booking ID
                     </p>
-                    <p className="mt-1 font-['Poppins'] text-sm text-[var(--brand-black)]">
+                    <p className="mt-1 text-sm text-[var(--brand-black)]">
                       {selectedRequest.bookingId}
                     </p>
                   </div>
@@ -880,7 +876,7 @@ export default function SendUpdateRequestView() {
                     <p className="text-xs font-semibold uppercase tracking-[0.02em] text-[var(--request-mobile-label-text)]">
                       Requested Date
                     </p>
-                    <p className="mt-1 font-['Poppins'] text-sm text-[var(--brand-black)]">
+                    <p className="mt-1 text-sm text-[var(--brand-black)]">
                       {selectedRequest.requestedDate}
                     </p>
                   </div>
@@ -890,7 +886,7 @@ export default function SendUpdateRequestView() {
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.02em] text-[var(--request-mobile-label-text)]">
                     Subject
                   </p>
-                  <p className="whitespace-pre-wrap break-words font-['Poppins'] text-sm text-[var(--brand-black)]">
+                  <p className="whitespace-pre-wrap break-words text-sm text-[var(--brand-black)]">
                     {selectedRequest.subject}
                   </p>
                 </div>
@@ -899,7 +895,7 @@ export default function SendUpdateRequestView() {
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.02em] text-[var(--request-mobile-label-text)]">
                     Message
                   </p>
-                  <p className="whitespace-pre-wrap break-words font-['Poppins'] text-sm text-[var(--brand-black)]">
+                  <p className="whitespace-pre-wrap break-words text-sm text-[var(--brand-black)]">
                     {selectedRequest.message}
                   </p>
                 </div>
@@ -909,7 +905,7 @@ export default function SendUpdateRequestView() {
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(null)}
-                  className="rounded-full bg-[var(--brand-orange)] px-5 py-2 font-['Poppins'] text-sm font-semibold text-white"
+                  className="rounded-full bg-[var(--brand-orange)] px-5 py-2 text-sm font-semibold text-white"
                 >
                   Close
                 </button>

@@ -18,9 +18,14 @@ function addDaysYmd(ymd: string, days: number): string {
 export function buildGoogleCalendarEventUrl(
   input: GoogleCalendarEventInput
 ): string | null {
-  const start = getDateFormat(input.startDate, DateFormat.DATE_IN_YYYYMMDD);
-  const end = getDateFormat(input.endDate, DateFormat.DATE_IN_YYYYMMDD);
-  if (start === "N/A" || end === "N/A") return null;
+  let start: string;
+  let end: string;
+  try {
+    start = getDateFormat(input.startDate, DateFormat.DATE_IN_YYYYMMDD);
+    end = getDateFormat(input.endDate, DateFormat.DATE_IN_YYYYMMDD);
+  } catch {
+    return null;
+  }
 
   const params = new URLSearchParams({
     action: "TEMPLATE",

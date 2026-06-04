@@ -197,9 +197,9 @@ export default function AoapHomepageV2() {
             <h1 className="m-0 px-2 text-lg font-bold leading-snug md:px-0 md:text-3xl md:leading-tight 2xl:text-4xl">
               {/* Mobile Version */}
               <span className="flex md:hidden flex-col items-center">
-                <span className="block">
-                  America&apos;s All-Inclusive Off-Road Resort.
-                </span>
+                {/* <span className="block">
+                  The Ultimate All-Inclusive Off-Road
+                </span> */}
                 <span className="relative inline-flex items-center justify-center px-3 min-h-[3rem] w-full max-w-[340px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -209,28 +209,19 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 px-4 text-center whitespace-nowrap">
-                    All-SxS Trail Rides. Track Racing.
+                    The Ultimate All-Inclusive Off-Road
                   </span>
                 </span>
-                <span className="relative inline-flex items-center justify-center px-3 min-h-[3rem] w-full max-w-[340px]">
-                  <Image
-                    src="/icons/home-heading-bg.svg"
-                    alt="heading-bg"
-                    fill
-                    sizes="(max-width: 768px) 90vw, 400px"
-                    className="object-contain"
-                  />
-                  <span className="relative z-10 px-4 text-center whitespace-nowrap">
-                    Real Food. Private Cabins.
-                  </span>
+                <span className="block mt-2 mb-2">
+                  {" "}
+                  Adventure Resort For Families
                 </span>
-                {/* <span className="block">Dates Filling Fast.</span> */}
               </span>
               {/* Desktop Version */}
               <span className="hidden md:block">
-                <span className="block">
-                  America&apos;s All-Inclusive Off-Road Resort.
-                </span>
+                {/* <span className="block">
+                  The Ultimate All-Inclusive Off-Road
+                </span> */}
                 <span className="relative inline-block py-3 min-h-[3.5rem] min-w-[280px]">
                   <Image
                     src="/icons/home-heading-bg.svg"
@@ -240,20 +231,13 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
-                    All-SxS Trail Rides. Track Racing.
+                    The Ultimate All-Inclusive Off-Road{" "}
                   </span>
                 </span>
                 <br />
                 <span className="relative inline-block py-3 min-h-[3.5rem] min-w-[280px]">
-                  <Image
-                    src="/icons/home-heading-bg.svg"
-                    alt="heading-bg"
-                    fill
-                    sizes="(max-width: 1024px) 85vw, 480px"
-                    className="object-contain"
-                  />
                   <span className="relative z-10 whitespace-nowrap">
-                    Real Food. Private Cabins.
+                    Adventure Resort For Families
                   </span>
                 </span>
                 {/* <span className="block mt-0.5">Dates Filling Fast.</span> */}
@@ -261,24 +245,31 @@ export default function AoapHomepageV2() {
             </h1>
 
             <p
-              className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-2xl 2xl:text-xl w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
+              className={`${isMobile ? "text-sm" : "text-lg 2xl:text-xl w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
             >
               {
-                "From $250/person per night — 20+ activities, excursions, amenities, meals, beverages & lodging all included."
+                "Skip the planning. Cabins priced at maximum occupancy. From $250/person per"
               }
             </p>
             <p
-              className={`mt-2 mb-2 ${isMobile ? "text-md" : "text-2xl 2xl:text-xl leading-relaxed"} opacity-90 font-syne`}
+              className={`${isMobile ? "text-sm" : "text-lg 2xl:text-xl leading-relaxed"} opacity-90 font-syne`}
             >
               {
-                "🔒June is fully booked. Next available dates: July & August — book now before they fill."
+                "night on weekdays and $300/person per night on weekends, every detail is handled"
+              }
+            </p>
+            <p
+              className={`${isMobile ? "text-sm" : "text-lg 2xl:text-xl leading-relaxed"} opacity-90 font-syne`}
+            >
+              {
+                "— lodging, excursions, activities, meals & beverages all included. Pure thrills, zero headaches."
               }
             </p>
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
               text="SECURE MY DATES"
               variant="white"
-              className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-2"
+              className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-6"
               onClick={handleBookClick}
             />
 
@@ -294,7 +285,7 @@ export default function AoapHomepageV2() {
               <p className="mt-2 text-sm font-syne leading-relaxed opacity-90 md:text-base 2xl:text-lg">
                 {
                   // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "Cabins priced at maximum occupancy. Weekday and weekend rates available."
+                  "June is fully booked. July & August still available — claim your dates before they're gone."
                 }
               </p>
             </div>

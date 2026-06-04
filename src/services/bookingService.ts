@@ -1,12 +1,11 @@
 import {
-  BOOKING_DATE_ONLY_FNS,
-  BOOKING_DATE_TIME_FNS,
+  DEFAULT_CHECK_IN_TIME,
+  DEFAULT_CHECK_OUT_TIME,
 } from "@/constants/bookingDateContent";
 import { getBookingByIdentifier, getMyBookings } from "@/lib/api/bookings";
-import { getCurrencyFormat } from "@/lib/utils";
-import { formatApiTimeForDisplay } from "@/lib/utils/formatApiTime";
+import { getCurrencyFormat, getDateFormat } from "@/lib/utils";
 import type { BookingDetailsResponse } from "@/types/booking-details";
-import { format, isValid } from "date-fns";
+import { DateFormat } from "@/types/utils";
 
 // Define Types (Ideally these would be in a types definition file like @/types/bookings.ts)
 // For now, defining here for clarity and strictness
@@ -99,6 +98,8 @@ export type FormatBookingDateInput = {
    * `checkInDate` is often midnight/UTC-only; use this for the guest-facing clock.
    */
   policyTime?: string | null;
+  /** Fallback when policy time is missing or unparseable */
+  defaultTime?: string;
 };
 
 /**
@@ -108,22 +109,25 @@ export type FormatBookingDateInput = {
 export const formatBookingDate = ({
   dateString,
   policyTime,
+  defaultTime,
 }: FormatBookingDateInput): string => {
   if (!dateString) return "";
-  const date = new Date(dateString);
-  if (!isValid(date)) return "";
 
-  const fullDisplay = format(date, BOOKING_DATE_TIME_FNS);
+  const datePart = getDateFormat(
+    dateString,
+    DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
+  );
+  if (datePart === "N/A") return "";
 
-  if (policyTime == null || !String(policyTime).trim()) {
-    return fullDisplay;
+  const policyTrimmed = policyTime?.trim();
+  if (!policyTrimmed) {
+    return defaultTime ? `${datePart}, ${defaultTime}` : datePart;
   }
 
-  const normalizedPolicyTime = formatApiTimeForDisplay(policyTime);
-  const datePart = format(date, BOOKING_DATE_ONLY_FNS);
-  return normalizedPolicyTime
-    ? `${datePart}, ${normalizedPolicyTime}`
-    : datePart;
+  const timePart = getDateFormat(policyTrimmed, DateFormat.TIME_IN_12_HOURS);
+  const time = timePart && timePart !== "N/A" ? timePart : (defaultTime ?? "");
+
+  return time ? `${datePart}, ${time}` : datePart;
 };
 
 export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
@@ -176,10 +180,12 @@ export const mapBookingToUI = (booking: APIBooking): FormattedBooking => {
     checkIn: formatBookingDate({
       dateString: booking.checkInDate,
       policyTime: booking.checkInTime,
+      defaultTime: DEFAULT_CHECK_IN_TIME,
     }),
     checkOut: formatBookingDate({
       dateString: booking.checkOutDate,
       policyTime: booking.checkOutTime,
+      defaultTime: DEFAULT_CHECK_OUT_TIME,
     }),
     checkInTime: booking.checkInTime,
     checkOutTime: booking.checkOutTime,
@@ -271,10 +277,12 @@ export const mapBookingDetailsToUI = (
     checkIn: formatBookingDate({
       dateString: booking.checkInDate,
       policyTime: firstUnit?.policySnapshot?.checkInTime ?? undefined,
+      defaultTime: DEFAULT_CHECK_IN_TIME,
     }),
     checkOut: formatBookingDate({
       dateString: booking.checkOutDate,
       policyTime: firstUnit?.policySnapshot?.checkOutTime ?? undefined,
+      defaultTime: DEFAULT_CHECK_OUT_TIME,
     }),
     checkInTime: firstUnit?.policySnapshot?.checkInTime ?? undefined,
     checkOutTime: firstUnit?.policySnapshot?.checkOutTime ?? undefined,

@@ -5,23 +5,34 @@ export const dynamic = "force-dynamic";
 import checkmarkAnimation from "@/assets/lottie/90904-check.json";
 import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
 import Checkbox from "@/components/common/form-fields/Checkbox";
+import TimePickerField from "@/components/common/form-fields/FormTimePicker";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { REQUEST_TAGS_CONFIG } from "@/constants/booking";
+import {
+  DEFAULT_CHECK_IN_TIME,
+  DEFAULT_CHECK_OUT_TIME,
+} from "@/constants/bookingDateContent";
 import { Link, useRouter } from "@/i18n/navigation";
-import { pluralize } from "@/lib/utils";
-
+import { submitBookingRequest } from "@/lib/api/bookingRequests";
 import {
   downloadInvoice,
   getBookingConfirmationDetails,
-  submitBookingRequest,
 } from "@/lib/api/bookings";
+import { resolveSubmittedSpecialRequests } from "@/lib/booking-details/parseSpecialRequests";
 import type {
   BookingConfirmationDetails,
   BookingDetailsResponse,
   BookingRequestPayload,
   ParsedSpecialRequests,
 } from "@/types/booking-details";
+
+import {
+  buildMemorableStayForSubmit,
+  specialRequestFormDefaultValues,
+  specialRequestFormSchema,
+  type SpecialRequestFormValues,
+} from "@/schemas/specialRequestSchema";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
@@ -34,14 +45,19 @@ import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
 import { showToast } from "@/lib/toast";
 import {
   cn,
+  getDateFormat,
   getFromLocalStorage,
   getGuestIdFromToken,
+  parseDate,
+  pluralize,
   removeFromLocalStorage,
 } from "@/lib/utils";
 import { selectIsAuthed } from "@/store/features/authSlice";
 import { clearCart } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { differenceInCalendarDays, format, parseISO } from "date-fns";
+import { DateFormat } from "@/types/utils";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { differenceInCalendarDays } from "date-fns";
 import Lottie from "lottie-react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -53,52 +69,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { Controller, useForm } from "react-hook-form";
 import styles from "./page.module.scss";
-
-// Helper function to format date for display (e.g., "Sat, Jan 4")
-const formatShortDate = (dateString?: string): string => {
-  if (!dateString) return "";
-  try {
-    return format(parseISO(dateString), "EEE, MMM d");
-  } catch {
-    return dateString;
-  }
-};
-
-// Helper function to format full date (e.g., "Sat, Jan 4, 2026")
-const formatFullDate = (dateString?: string): string => {
-  if (!dateString) return "";
-  try {
-    return format(parseISO(dateString), "EEE, MMM d, yyyy");
-  } catch {
-    return dateString;
-  }
-};
-
-/** Unwraps `{ status, data }` or `{ data }` from confirmation-details API */
-const parseConfirmationPayload = (payload: unknown): BookingDetailsResponse => {
-  if (payload == null || typeof payload !== "object") {
-    throw new Error("Invalid booking confirmation response");
-  }
-  const p = payload as Record<string, unknown>;
-  if ("data" in p && p.data != null && typeof p.data === "object") {
-    return p.data as BookingDetailsResponse;
-  }
-  return payload as BookingDetailsResponse;
-};
-
-/** e.g. "15:00:00" → "3:00 PM" */
-const formatPolicyTime = (time?: string | null): string => {
-  if (time == null || time === "") return "";
-  const m = /^(\d{1,2}):(\d{2})/.exec(time.trim());
-  if (!m) return "";
-  let h = parseInt(m[1], 10);
-  const min = m[2];
-  const ampm = h >= 12 ? "PM" : "AM";
-  h = h % 12;
-  if (h === 0) h = 12;
-  return `${h}:${min} ${ampm}`;
-};
 
 type SummaryLineItem = {
   rowKey: string;
@@ -128,17 +100,20 @@ const mapConfirmationUnitsToSummary = (
     const end = unit.endDate ?? d.checkOutDate;
     let stayNights = unit.rateSnapshot?.stayNight ?? 0;
     if (stayNights <= 0 && start && end) {
-      try {
-        stayNights = Math.max(
-          0,
-          differenceInCalendarDays(parseISO(end), parseISO(start))
-        );
-      } catch {
-        stayNights = 0;
+      const startDate = parseDate(start, DateFormat.ISO_FORMAT);
+      const endDate = parseDate(end, DateFormat.ISO_FORMAT);
+      if (startDate && endDate) {
+        stayNights = Math.max(0, differenceInCalendarDays(endDate, startDate));
       }
     }
-    const checkInT = formatPolicyTime(unit.policySnapshot?.checkInTime);
-    const checkOutT = formatPolicyTime(unit.policySnapshot?.checkOutTime);
+    const checkInT = getDateFormat(
+      unit.policySnapshot?.checkInTime ?? "",
+      DateFormat.TIME_IN_12_HOURS
+    );
+    const checkOutT = getDateFormat(
+      unit.policySnapshot?.checkOutTime ?? "",
+      DateFormat.TIME_IN_12_HOURS
+    );
     return {
       rowKey: String(unit.bookingUnitId ?? `conf-unit-${index}`),
       productName: unit.product?.name,
@@ -149,27 +124,32 @@ const mapConfirmationUnitsToSummary = (
       endDate: end,
       adultsCount: unit.attribute?.adult ?? unit.guestsCount ?? 0,
       childrenCount: unit.attribute?.child ?? 0,
-      checkInTimeLabel: checkInT || undefined,
-      checkOutTimeLabel: checkOutT || undefined,
+      checkInTimeLabel:
+        checkInT === "N/A" || !checkInT ? DEFAULT_CHECK_IN_TIME : checkInT,
+      checkOutTimeLabel:
+        checkOutT === "N/A" || !checkOutT ? DEFAULT_CHECK_OUT_TIME : checkOutT,
     };
   });
-
+const now = new Date();
+console.log(getDateFormat(now, DateFormat.ISO_FORMAT));
 const BookingConfirmationContent = () => {
   const [confirmationDetails, setConfirmationDetails] =
     useState<BookingDetailsResponse | null>(null);
   const [confirmationLoading, setConfirmationLoading] = useState(false);
-  const [earlyArrivalReq, setEarlyArrivalRequest] = useState(false);
-  const [specialOccassionReq, setSpecialOccassionRequest] = useState(false);
-  const [dietaryReq, setDietaryRequest] = useState(false);
-  const [bookingRequestMessage, setBookingRequestMessage] = useState("");
-  const [iataNumber, setIataNumber] = useState("");
-  const [estimatedTimeOfArrival, setEstimatedTimeOfArrival] = useState("");
-  const [isSubmittingRequest, setIsSubmittingRequest] =
-    useState<boolean>(false);
   const [isSpecialRequestSubmitted, setIsRequestSubmitted] =
     useState<boolean>(false);
   const [submittedRequests, setSubmittedRequests] =
     useState<ParsedSpecialRequests | null>(null);
+  const {
+    control,
+    register,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting: isSubmittingRequest },
+  } = useForm<SpecialRequestFormValues>({
+    resolver: zodResolver(specialRequestFormSchema),
+    defaultValues: specialRequestFormDefaultValues,
+  });
   const dispatch = useAppDispatch();
   const router = useRouter();
   const isLoggedIn = useAppSelector(selectIsAuthed);
@@ -205,6 +185,17 @@ const BookingConfirmationContent = () => {
     return raw;
   }, [searchParams]);
 
+  const bookingCodeFromUrl = useMemo(() => {
+    const raw = (
+      searchParams.get("bookingCode") ||
+      searchParams.get("booking-code") ||
+      ""
+    )
+      .replace(/^#/, "")
+      .trim();
+    return raw;
+  }, [searchParams]);
+
   /** Fetch key: URL query or id stashed before Stripe redirect. */
   const confirmationFetchId = useMemo(() => {
     if (bookingIdFromUrl) return bookingIdFromUrl;
@@ -227,9 +218,13 @@ const BookingConfirmationContent = () => {
 
   /** Header label: booking code only (never numeric id). */
   const bookingCodeDisplay = useMemo(() => {
-    const code = confirmationDetails?.bookingCode?.trim();
-    return code && code.length > 0 ? code : "";
-  }, [confirmationDetails]);
+    const fromApi = confirmationDetails?.bookingCode?.trim();
+    if (fromApi) return fromApi;
+    if (bookingCodeFromUrl) return bookingCodeFromUrl;
+    const fetchKey = confirmationFetchId.trim();
+    if (/^[A-Za-z0-9]{4,32}$/.test(fetchKey)) return fetchKey;
+    return "";
+  }, [confirmationDetails, bookingCodeFromUrl, confirmationFetchId]);
 
   const missingBookingReference = useMemo(
     () => storageReady && !confirmationFetchId,
@@ -278,23 +273,17 @@ const BookingConfirmationContent = () => {
 
   // GET /booking/confirmation-details/:bookingIdOrCode
   const run = useCallback(
-    async (cancelled: boolean) => {
+    async (cancelled: boolean = false) => {
       setConfirmationLoading(true);
       setConfirmationRequestFailed(false);
       try {
-        const raw = (await getBookingConfirmationDetails(
-          confirmationFetchId
-        )) as { data?: BookingConfirmationDetails };
+        const data = await getBookingConfirmationDetails(confirmationFetchId);
         if (cancelled) return;
-        setConfirmationDetails(parseConfirmationPayload(raw));
-        const data = raw?.data;
+        setConfirmationDetails(data);
 
         if (data) {
-          const { specialRequests: specialRequestsString } = data;
-
-          if (specialRequestsString) {
-            const parsed = JSON.parse(specialRequestsString);
-
+          const parsed = resolveSubmittedSpecialRequests(data);
+          if (parsed) {
             setSubmittedRequests(parsed);
             setIsRequestSubmitted(true);
           }
@@ -321,7 +310,7 @@ const BookingConfirmationContent = () => {
     return () => {
       cancelled = true;
     };
-  }, [confirmationFetchId]);
+  }, [confirmationFetchId, run]);
 
   // Guest: confirmation API `guest` object only (no cart on this page)
   const guestFromBooking = confirmationDetails?.guest;
@@ -342,23 +331,29 @@ const BookingConfirmationContent = () => {
   const firstLine = summaryLineItems[0];
   const checkInDate = firstLine?.startDate ?? confirmationDetails?.checkInDate;
   const checkOutDate = firstLine?.endDate ?? confirmationDetails?.checkOutDate;
+  const arrivalDateForEta = useMemo(() => {
+    if (!checkInDate?.trim()) return undefined;
+    try {
+      return parseDate(checkInDate.trim(), DateFormat.ISO_FORMAT);
+    } catch {
+      return undefined;
+    }
+  }, [checkInDate]);
   let stayNights = firstLine?.stayNights || 0;
   if (
     stayNights <= 0 &&
     confirmationDetails?.checkInDate &&
     confirmationDetails?.checkOutDate
   ) {
-    try {
-      stayNights = Math.max(
-        0,
-        differenceInCalendarDays(
-          parseISO(confirmationDetails.checkOutDate),
-          parseISO(confirmationDetails.checkInDate)
-        )
-      );
-    } catch {
-      stayNights = 0;
-    }
+    const checkIn = parseDate(
+      confirmationDetails.checkInDate,
+      DateFormat.ISO_FORMAT
+    );
+    const checkOut = parseDate(
+      confirmationDetails.checkOutDate,
+      DateFormat.ISO_FORMAT
+    );
+    stayNights = Math.max(0, differenceInCalendarDays(checkOut, checkIn));
   }
 
   const totalGuests =
@@ -375,23 +370,42 @@ const BookingConfirmationContent = () => {
     downloadInvoice(bookingIdValue);
   };
 
-  // Handle Special Request form submission
-  const handleSubmitSpecialRequest = async () => {
-    // Validate: at least one field should be filled or one checkbox checked
-    const hasAnyInput =
-      bookingRequestMessage.trim() ||
-      iataNumber.trim() ||
-      estimatedTimeOfArrival.trim() ||
-      earlyArrivalReq ||
-      specialOccassionReq ||
-      dietaryReq;
-
-    if (!hasAnyInput) {
+  const onInvalidSpecialRequest = (
+    errors: Partial<
+      Record<keyof SpecialRequestFormValues, { message?: string }>
+    >
+  ) => {
+    if (errors.estimatedArrivalTime?.message) {
       showToast.error(
-        "Incomplete Request",
-        "Please fill in at least one field or select a preference before submitting."
+        "Invalid arrival time",
+        errors.estimatedArrivalTime.message
       );
       return;
+    }
+
+    showToast.error(
+      "Incomplete Request",
+      errors.message?.message ||
+        "Please fill in at least one field or select a preference before submitting."
+    );
+  };
+
+  const onSubmitSpecialRequest = async (values: SpecialRequestFormValues) => {
+    const timeLabel = values.estimatedArrivalTime.trim();
+    let estimatedArrivalIso: string | undefined;
+    if (timeLabel && arrivalDateForEta) {
+      try {
+        const datePart = getDateFormat(
+          arrivalDateForEta,
+          DateFormat.DATE_IN_YYYY_MM_DD
+        );
+        estimatedArrivalIso = parseDate(
+          `${datePart} ${timeLabel}`,
+          DateFormat.DATE_IN_YYYY_MM_DD_WITH_TIME
+        ).toISOString();
+      } catch {
+        estimatedArrivalIso = undefined;
+      }
     }
 
     const bookingRequestRaiseBy =
@@ -409,7 +423,8 @@ const BookingConfirmationContent = () => {
       return;
     }
 
-    setIsSubmittingRequest(true);
+    const memorableStay = buildMemorableStayForSubmit(values);
+
     const bookingIdValue =
       confirmationDetails?.bookingId != null
         ? String(confirmationDetails.bookingId).trim()
@@ -418,41 +433,42 @@ const BookingConfirmationContent = () => {
       const payload: BookingRequestPayload = {
         bookingId: bookingIdValue,
         bookingRequest: {
-          specialRequestEarlyArrival: earlyArrivalReq,
-          specialRequestSpecialOccasion: specialOccassionReq,
-          specialRequestDietary: dietaryReq,
-          specialRequestIataNumber: iataNumber.trim() || undefined,
-          specialRequestEstimatedArrivalTime:
-            estimatedTimeOfArrival.trim() || undefined,
-          specialRequestMemorableStay:
-            bookingRequestMessage.trim() || undefined,
+          specialRequestEarlyArrival: values.earlyArrival,
+          specialRequestSpecialOccasion: values.specialOccasion,
+          specialRequestDietary: values.dietary,
+          specialRequestIataNumber: values.iataNumber.trim() || undefined,
+          specialRequestEstimatedArrival: estimatedArrivalIso ?? undefined,
+          specialRequestEstimatedArrivalTime: timeLabel || undefined,
+          specialRequestMemorableStay: memorableStay,
         },
       };
 
       await submitBookingRequest(payload);
-      await run(false);
+
+      setSubmittedRequests({
+        earlyArrival: values.earlyArrival,
+        specialOccasion: values.specialOccasion,
+        dietarySpecifications: values.dietary,
+        memorableStayRequest: memorableStay,
+        iataNumber: values.iataNumber.trim(),
+        estimatedArrivalTime: timeLabel,
+      });
+      setIsRequestSubmitted(true);
+
+      await run();
+
       showToast.success(
         "Request Submitted",
         "Your special request has been submitted successfully."
       );
 
-      // Reset form after successful submission
-      setBookingRequestMessage("");
-      setIataNumber("");
-      setEstimatedTimeOfArrival("");
-      setEarlyArrivalRequest(false);
-      setSpecialOccassionRequest(false);
-      setDietaryRequest(false);
-
-      setIsRequestSubmitted(true);
+      reset(specialRequestFormDefaultValues);
     } catch (error) {
       console.error("Error submitting special request:", error);
       showToast.error(
         "Submission Failed",
         "Something went wrong while submitting your request. Please try again."
       );
-    } finally {
-      setIsSubmittingRequest(false);
     }
   };
 
@@ -490,7 +506,7 @@ const BookingConfirmationContent = () => {
                 aria-live="polite"
                 aria-busy="true"
               >
-                <LoadingSpinner message="featching Booking Details" />
+                <LoadingSpinner message="Fetching Booking Details" />
               </div>
             </div>
           ) : showBookingUnavailableUi ? (
@@ -597,26 +613,51 @@ const BookingConfirmationContent = () => {
               <div className={styles.bookingMainContent}>
                 <div className={styles.bookingDetails}>
                   {!isSpecialRequestSubmitted && (
-                    <div className={styles.deafultCard}>
+                    <form
+                      className={styles.deafultCard}
+                      onSubmit={handleSubmit(
+                        onSubmitSpecialRequest,
+                        onInvalidSpecialRequest
+                      )}
+                      noValidate
+                    >
                       <h3 className={styles.cardHeader}>Special Requests</h3>
                       <div className={styles.requestWrapper}>
-                        <Checkbox
-                          checked={earlyArrivalReq}
-                          onChange={setEarlyArrivalRequest}
-                          label="Early Arrival"
-                          labelClassName={styles.loyaltyPointsLabel}
+                        <Controller
+                          name="earlyArrival"
+                          control={control}
+                          render={({ field }) => (
+                            <Checkbox
+                              checked={field.value}
+                              onChange={field.onChange}
+                              label="Early Arrival"
+                              labelClassName={styles.loyaltyPointsLabel}
+                            />
+                          )}
                         />
-                        <Checkbox
-                          checked={specialOccassionReq}
-                          onChange={setSpecialOccassionRequest}
-                          label="Special Occasion"
-                          labelClassName={styles.loyaltyPointsLabel}
+                        <Controller
+                          name="specialOccasion"
+                          control={control}
+                          render={({ field }) => (
+                            <Checkbox
+                              checked={field.value}
+                              onChange={field.onChange}
+                              label="Special Occasion"
+                              labelClassName={styles.loyaltyPointsLabel}
+                            />
+                          )}
                         />
-                        <Checkbox
-                          checked={dietaryReq}
-                          onChange={setDietaryRequest}
-                          label="Dietary Specifications"
-                          labelClassName={styles.loyaltyPointsLabel}
+                        <Controller
+                          name="dietary"
+                          control={control}
+                          render={({ field }) => (
+                            <Checkbox
+                              checked={field.value}
+                              onChange={field.onChange}
+                              label="Dietary Specifications"
+                              labelClassName={styles.loyaltyPointsLabel}
+                            />
+                          )}
                         />
                       </div>
 
@@ -633,12 +674,8 @@ const BookingConfirmationContent = () => {
                             <div className={styles.customMsgTextArea}>
                               <textarea
                                 id="bookingRequestMessage"
-                                name="bookingRequestMessage"
-                                value={bookingRequestMessage}
-                                onChange={(e) =>
-                                  setBookingRequestMessage(e.target.value)
-                                }
                                 placeholder="Tell us how we can make your stay special..."
+                                {...register("message")}
                               />
                             </div>
                           </div>
@@ -650,40 +687,45 @@ const BookingConfirmationContent = () => {
                               <input
                                 type="text"
                                 className={styles.input}
-                                value={iataNumber}
-                                onChange={(e) => setIataNumber(e.target.value)}
                                 placeholder="Enter IATA number"
+                                {...register("iataNumber")}
                               />
                             </div>
                             <div className={styles.innerWrapper}>
                               <span className={styles.memorableSubLabel}>
                                 Estimated Time of Arrival
                               </span>
-                              <input
-                                type="text"
-                                className={styles.input}
-                                value={estimatedTimeOfArrival}
-                                onChange={(e) =>
-                                  setEstimatedTimeOfArrival(e.target.value)
-                                }
-                                placeholder="e.g., 3:00 PM"
+                              <Controller
+                                name="estimatedArrivalTime"
+                                control={control}
+                                render={({ field }) => (
+                                  <TimePickerField
+                                    value={field.value}
+                                    onChange={field.onChange}
+                                    placeholder="Select time"
+                                  />
+                                )}
                               />
                             </div>
                           </div>
                         </div>
                       </div>
 
-                      <div className={styles.btnWrapper}>
+                      <div className="flex items-center justify-center w-full">
                         <CTAButtonV2
                           text={`${isSubmittingRequest ? "Submitting..." : "Submit"}`}
-                          onClick={() => handleSubmitSpecialRequest()}
+                          type="submit"
                           iconSrc="/icons/arrow_forward.svg"
                           iconClassName="!size-4"
-                          className={`${isSubmittingRequest && "opacity-50 pointer-events-none cursor-not-allowed disabled"}`}
+                          className={cn(
+                            isSubmittingRequest &&
+                              "opacity-50 pointer-events-none cursor-not-allowed disabled",
+                            "!w-52"
+                          )}
                           showAnimation
                         />
                       </div>
-                    </div>
+                    </form>
                   )}
                   <div className={styles.deafultCard}>
                     <h3 className={styles.cardHeader}>Take Actions</h3>
@@ -764,7 +806,7 @@ const BookingConfirmationContent = () => {
                       <div className={styles.stayDatesWrapper}>
                         <div className={styles.stayDetails}>
                           {checkInDate && checkOutDate
-                            ? `${formatShortDate(checkInDate)} - ${formatShortDate(checkOutDate)}`
+                            ? `${getDateFormat(checkInDate, DateFormat.SHORT_WEEKDAY_MONTH_DAY)} - ${getDateFormat(checkOutDate, DateFormat.SHORT_WEEKDAY_MONTH_DAY)}`
                             : "—"}
                         </div>
                         <div className={styles.stayDetails}>
@@ -845,8 +887,12 @@ const BookingConfirmationContent = () => {
                                 Check IN
                               </span>
                               <span className={styles.checkInAppliedText}>
-                                {formatFullDate(item.startDate)} |{" "}
-                                {item.checkInTimeLabel ?? "4:00 PM"}
+                                {getDateFormat(
+                                  item.startDate,
+                                  DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
+                                )}{" "}
+                                |{" "}
+                                {item.checkInTimeLabel ?? DEFAULT_CHECK_IN_TIME}
                               </span>
                             </div>
                             <div className={styles.checkInDetails}>
@@ -854,8 +900,13 @@ const BookingConfirmationContent = () => {
                                 Check out
                               </span>
                               <span className={styles.checkInAppliedText}>
-                                {formatFullDate(item.endDate)} |{" "}
-                                {item.checkOutTimeLabel ?? "11:00 AM"}
+                                {getDateFormat(
+                                  item.endDate,
+                                  DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
+                                )}{" "}
+                                |{" "}
+                                {item.checkOutTimeLabel ??
+                                  DEFAULT_CHECK_OUT_TIME}
                               </span>
                             </div>
                             <div className={styles.checkInDetails}>
