@@ -1,6 +1,6 @@
 "use client";
 
-import { Volume2 } from "lucide-react";
+import { LockKeyhole, Volume2 } from "lucide-react";
 import React from "react";
 
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
@@ -38,10 +38,12 @@ export default function AnnouncementBarV2({
 
         {/* Right arrow icon */}
         <ArrowCircleRight className="w-3 h-3 shrink-0 text-white" />
-
         {/* Cabins 70% Booked */}
-        <span className={styles.announcementText}>
-          🔒June Sold Out · Book July
+        <span className="inline-flex items-center gap-1">
+          <LockKeyhole className="w-3 h-3 shrink-0 text-white" />
+          <span className={styles.announcementText}>
+            June Sold Out · Book July
+          </span>
         </span>
       </div>
     </div>
