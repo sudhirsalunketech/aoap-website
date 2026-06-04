@@ -1,4 +1,8 @@
 import styles from "@/app/[locale]/booking-details/page.module.scss";
+import {
+  DEFAULT_CHECK_IN_TIME,
+  DEFAULT_CHECK_OUT_TIME,
+} from "@/constants/bookingDateContent";
 import { cn, getDateFormat, pluralize } from "@/lib/utils";
 import type { BookingConfirmationUnit } from "@/types/booking-details";
 import { DateFormat } from "@/types/utils";
@@ -15,6 +19,21 @@ export default function BookingUnits({ units }: BookingUnitsProps) {
         const day = night + 1;
         const adult = item.attribute?.adult ?? item.guestsCount ?? 0;
         const children = item.attribute?.child ?? 0;
+
+        let checkInTime = getDateFormat(
+          item.policySnapshot?.checkInTime ?? "",
+          DateFormat.TIME_IN_12_HOURS
+        );
+        let checkOutTime = getDateFormat(
+          item.policySnapshot?.checkOutTime ?? "",
+          DateFormat.TIME_IN_12_HOURS
+        );
+        if (!checkInTime || checkInTime === "N/A") {
+          checkInTime = DEFAULT_CHECK_IN_TIME;
+        }
+        if (!checkOutTime || checkOutTime === "N/A") {
+          checkOutTime = DEFAULT_CHECK_OUT_TIME;
+        }
 
         return (
           <div
@@ -84,7 +103,7 @@ export default function BookingUnits({ units }: BookingUnitsProps) {
                       item.startDate,
                       DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
                     )}{" "}
-                    | 4:00 PM
+                    | {checkInTime}
                   </span>
                 </div>
                 <div className={styles.checkInDetails}>
@@ -94,7 +113,7 @@ export default function BookingUnits({ units }: BookingUnitsProps) {
                       item.endDate,
                       DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
                     )}{" "}
-                    | 11:00 AM
+                    | {checkOutTime}
                   </span>
                 </div>
                 <div className={styles.checkInDetails}>

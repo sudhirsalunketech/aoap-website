@@ -8,7 +8,8 @@ import ClockIcon from "@/components/icons/ClockIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 import { Link } from "@/i18n/navigation";
-import { Booking, getMyBookings } from "@/lib/api/bookings";
+import { getMyBookings } from "@/lib/api/bookings";
+import { Booking } from "@/types/bookings";
 import {
   AUTH_TOKEN_KEY,
   SEND_UPDATE_REQUEST_PREFILL_KEY,
@@ -20,9 +21,9 @@ import {
   getPhoneHref,
 } from "@/lib/constants/contact";
 import { showToast } from "@/lib/toast";
-import { openUrlWithFallback } from "@/lib/utils";
+import { getDateFormat, openUrlWithFallback, parseDate } from "@/lib/utils";
+import { DateFormat } from "@/types/utils";
 import { formatBookingDate } from "@/services/bookingService";
-import { format } from "date-fns";
 import { selectProfile } from "@/store/features/authSlice";
 import { useAppSelector } from "@/store/hooks";
 import Image from "next/image";
@@ -36,53 +37,6 @@ interface OverviewViewProps {
 const SHOW_OVERVIEW_SIDEBAR = false;
 
 const FALLBACK_BOOKING_IMAGE = "/images/2-seater-vehicle.png";
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null;
-
-const getResponseContainers = (payload: unknown): Record<string, unknown>[] => {
-  if (!isRecord(payload)) return [];
-
-  const root = payload;
-  const data = isRecord(root.data) ? root.data : null;
-  const nestedData = data && isRecord(data.data) ? data.data : null;
-
-  return [root, data, nestedData].filter(Boolean) as Record<string, unknown>[];
-};
-
-const extractUpcomingBookings = (payload: unknown): Booking[] => {
-  const containers = getResponseContainers(payload);
-
-  for (const container of containers) {
-    const upcoming = Array.isArray(container.upcoming)
-      ? container.upcoming
-      : null;
-    if (upcoming) return upcoming as Booking[];
-  }
-
-  return [];
-};
-
-const extractFirstName = (payload: unknown): string => {
-  const containers = getResponseContainers(payload);
-
-  for (const container of containers) {
-    const firstName =
-      typeof container.firstName === "string" ? container.firstName.trim() : "";
-    if (firstName) return firstName;
-
-    const guest = isRecord(container.guest) ? container.guest : null;
-    if (
-      guest &&
-      typeof guest.firstName === "string" &&
-      guest.firstName.trim()
-    ) {
-      return guest.firstName.trim();
-    }
-  }
-
-  return "";
-};
 
 type BookingItemWithImageUrls = Booking["items"][number] & {
   imageUrls?: string[];
@@ -106,8 +60,12 @@ const getItemImage = (item: Booking["items"][number]) => {
 const getDaysToGoLabel = (checkInDate?: string) => {
   if (!checkInDate) return "";
 
-  const checkIn = new Date(checkInDate);
-  if (Number.isNaN(checkIn.getTime())) return "";
+  let checkIn: Date;
+  try {
+    checkIn = parseDate(checkInDate.trim(), DateFormat.ISO_FORMAT);
+  } catch {
+    return "";
+  }
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -115,7 +73,10 @@ const getDaysToGoLabel = (checkInDate?: string) => {
 
   const diffMs = checkIn.getTime() - today.getTime();
   const daysLeft = Math.max(0, Math.round(diffMs / (1000 * 60 * 60 * 24)));
-  const tripStart = format(checkIn, "MMM d");
+  const tripStart = getDateFormat(
+    checkIn,
+    DateFormat.DATE_IN_WORDS_WITHOUT_YEAR
+  );
 
   return `Trip starts on ${tripStart} • ${daysLeft} days left`;
 };
@@ -124,7 +85,6 @@ export default function OverviewView({
   onViewBookingDetails,
 }: OverviewViewProps) {
   const profile = useAppSelector(selectProfile);
-  const [firstNameFromBookings, setFirstNameFromBookings] = useState("");
   const [upcomingBooking, setUpcomingBooking] = useState<Booking | null>(null);
   const [isAuthReady, setIsAuthReady] = useState(false);
 
@@ -160,21 +120,18 @@ export default function OverviewView({
     const fetchUpcoming = async () => {
       try {
         const response = await getMyBookings();
-        const activeBookings = extractUpcomingBookings(response);
-
-        const upcoming = activeBookings.sort(
-          (a, b) =>
-            new Date(a.checkInDate).getTime() -
-            new Date(b.checkInDate).getTime()
-        );
-
+        const upcoming = (response.upcoming ?? []).slice().sort((a, b) => {
+          const toTime = (value?: string) => {
+            if (!value?.trim()) return 0;
+            try {
+              return parseDate(value.trim(), DateFormat.ISO_FORMAT).getTime();
+            } catch {
+              return 0;
+            }
+          };
+          return toTime(a.checkInDate) - toTime(b.checkInDate);
+        });
         setUpcomingBooking(upcoming[0] ?? null);
-
-        const bookingLevelFirstName = extractFirstName(response);
-
-        if (bookingLevelFirstName) {
-          setFirstNameFromBookings(bookingLevelFirstName);
-        }
       } catch (error) {
         console.error("Failed to fetch upcoming booking:", error);
       }
@@ -183,7 +140,7 @@ export default function OverviewView({
     fetchUpcoming();
   }, [isAuthReady, profile?.guestId]);
 
-  const greetingName = profile?.firstName || firstNameFromBookings || "Guest";
+  const greetingName = profile?.firstName || "Guest";
 
   const bookingImages = useMemo(() => {
     const apiImages =

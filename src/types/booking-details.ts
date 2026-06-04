@@ -120,6 +120,23 @@ export type BookingConfirmationGuest = {
   country?: string;
 };
 
+/** SPECIAL row from `booking_request_master` (confirmation-details / booking detail). */
+export type BookingConfirmationBookingRequest = {
+  bookingRequestId?: string;
+  bookingId?: string;
+  bookingRequestType?: string;
+  bookingRequestStatus?: string;
+  bookingRequestSubject?: string;
+  bookingRequestMessage?: string | null;
+  specialRequestEarlyArrival?: boolean;
+  specialRequestSpecialOccasion?: boolean;
+  specialRequestDietary?: boolean;
+  specialRequestIataNumber?: string | null;
+  specialRequestEstimatedArrival?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
 export type BookingConfirmationDetails = {
   bookingId?: string;
   bookingCode?: string;
@@ -132,6 +149,7 @@ export type BookingConfirmationDetails = {
   totalGuests?: number;
   guestCountBreakdown?: BookingConfirmationGuestCountBreakdown;
   specialRequests?: string | null;
+  bookingRequests?: BookingConfirmationBookingRequest[];
   cancellationReason?: string | null;
   isActive?: boolean;
   createdAt?: string;
@@ -165,7 +183,9 @@ export interface bookingRequestType {
   specialRequestSpecialOccasion: boolean;
   specialRequestDietary: boolean;
   specialRequestIataNumber?: string;
-  specialRequestEstimatedArrivalTime?: string; // matches payload field name
+  /** ISO 8601 — check-in date + selected arrival time */
+  specialRequestEstimatedArrival?: string;
+  specialRequestEstimatedArrivalTime?: string; // display label, e.g. "3:00 PM"
   specialRequestMemorableStay?: string;
 }
 export interface BookingRequestPayload {

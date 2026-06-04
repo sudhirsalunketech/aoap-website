@@ -4,7 +4,8 @@ import ConfirmationModal from "@/components/common/ConfirmationModal";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import { MAX_IMAGES } from "@/constants/configKeys";
-import { Booking, getMyBookings } from "@/lib/api/bookings";
+import { getMyBookings } from "@/lib/api/bookings";
+import { Booking } from "@/types/bookings";
 import {
   BookingTestimonial,
   createTestimonial,
@@ -13,7 +14,12 @@ import {
 } from "@/lib/api/testimonials";
 import { GUEST_ID_KEY } from "@/lib/constants";
 import showToast from "@/lib/toast";
-import { getFromLocalStorage, getGuestIdFromToken } from "@/lib/utils";
+import {
+  getFromLocalStorage,
+  getGuestIdFromToken,
+  parseDate,
+} from "@/lib/utils";
+import { DateFormat } from "@/types/utils";
 import { Trash2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
@@ -39,9 +45,14 @@ export default function MyTestimonialsView() {
     oneYearAgo.setHours(0, 0, 0, 0);
 
     const checkoutOnOrAfterOneYearAgo = (b: Booking) => {
-      const d = new Date(b.checkOutDate);
-      if (Number.isNaN(d.getTime())) return true;
-      return d >= oneYearAgo;
+      if (!b.checkOutDate?.trim()) return true;
+      try {
+        return (
+          parseDate(b.checkOutDate.trim(), DateFormat.ISO_FORMAT) >= oneYearAgo
+        );
+      } catch {
+        return true;
+      }
     };
 
     let list = bookings.filter((b) => checkoutOnOrAfterOneYearAgo(b));
