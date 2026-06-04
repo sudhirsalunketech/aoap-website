@@ -1,12 +1,12 @@
 "use client";
 
+import FilterTriggerButton from "@/components/common/FilterTriggerButton";
 import FiltersPopup from "@/components/common/FiltersPopup";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { useMobile } from "@/hooks/useMobile";
 import { Link } from "@/i18n/navigation";
-import { Settings2 } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -613,20 +613,15 @@ export default function MainNavbarV2({
                 />
               </div>
               {showFiltersButton && (
-                <FiltersPopup>
-                  <button
-                    type="button"
-                    className={styles.mobileFilterCircleButton}
-                    aria-label="Filters"
-                  >
-                    <Settings2
-                      aria-hidden
-                      className="shrink-0 text-brand-black"
-                      size={20}
-                      strokeWidth={1.5}
+                <Suspense>
+                  <FiltersPopup>
+                    <FilterTriggerButton
+                      variant="circle"
+                      className={styles.mobileFilterCircleButton}
+                      iconSize={20}
                     />
-                  </button>
-                </FiltersPopup>
+                  </FiltersPopup>
+                </Suspense>
               )}
             </div>
           </div>
@@ -915,18 +910,7 @@ export default function MainNavbarV2({
                 {showFiltersButton && (
                   <Suspense>
                     <FiltersPopup>
-                      <button
-                        type="button"
-                        className="filter-button w-fit shrink-0"
-                      >
-                        <Settings2
-                          aria-hidden
-                          className="shrink-0 text-brand-black"
-                          size={16}
-                          strokeWidth={1.5}
-                        />
-                        <span className="filter-text">Filters</span>
-                      </button>
+                      <FilterTriggerButton />
                     </FiltersPopup>
                   </Suspense>
                 )}

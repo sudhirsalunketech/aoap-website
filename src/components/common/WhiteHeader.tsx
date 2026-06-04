@@ -1,6 +1,7 @@
 "use client";
 
 import CalendarWidget from "@/components/common/CalendarWidget";
+import FilterTriggerButton from "@/components/common/FilterTriggerButton";
 import FiltersPopup from "@/components/common/FiltersPopup";
 import GuestSelector from "@/components/common/GuestSelector";
 import SignUpPopup from "@/components/common/SignUpPopup";
@@ -24,10 +25,9 @@ import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn, pluralize } from "@/lib/utils";
 import { format as formatDate, parseISO } from "date-fns";
-import { Settings2 } from "lucide-react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 
 type WhiteHeaderProps = {
   checkIn?: string | null;
@@ -531,17 +531,11 @@ export default function WhiteHeader({
                     </div>
                   </div>
                 </div>
-                <FiltersPopup>
-                  <button type="button" className="filter-button w-fit">
-                    <Settings2
-                      aria-hidden
-                      className="shrink-0 text-brand-black"
-                      size={16}
-                      strokeWidth={1.5}
-                    />
-                    <span className="filter-text">Filters</span>
-                  </button>
-                </FiltersPopup>
+                <Suspense>
+                  <FiltersPopup>
+                    <FilterTriggerButton />
+                  </FiltersPopup>
+                </Suspense>
               </div>
             </div>
           </div>
