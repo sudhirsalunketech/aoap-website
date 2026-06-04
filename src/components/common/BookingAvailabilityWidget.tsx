@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import {
   selectAdults,
   selectChildren,
@@ -24,6 +24,7 @@ import MobileBookingDateSection from "@/components/ui/MobileBookingPopup/MobileB
 import MobileBookingGuestSection from "@/components/ui/MobileBookingPopup/MobileBookingGuestSection";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { mergeBookingIntoSearchParams } from "@/lib/filters";
 import { getDateFormat } from "@/lib/utils";
 import { DateFormat } from "@/types/utils";
 import { useSearchParams } from "next/navigation";
@@ -41,8 +42,10 @@ export default function BookingAvailabilityWidget({
   navMobileBarLayout = false,
 }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
   const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
   const searchParams = useSearchParams();
+  const isOnListingsPage = pathname.includes("/listings");
   const [isMobilePopupOpen, setIsMobilePopupOpen] = useState<boolean>(false);
   const [isNavigating, setIsNavigating] = useState<boolean>(false);
 
@@ -78,17 +81,36 @@ export default function BookingAvailabilityWidget({
   }, [dateRangeFromStore]);
 
   const prefetchUrl = useMemo(() => {
-    if (!dateRange?.from || !dateRange?.to) return null;
+    if (!dateRangeFromStore?.from || !dateRangeFromStore?.to) return null;
     if (adults + children + pets === 0) return null;
 
-    return `/listings?checkIn=${getDateFormat(
-      dateRangeFromStore!.from,
-      DateFormat.DATE_IN_YYYY_MM_DD
-    )}&checkOut=${getDateFormat(
-      dateRangeFromStore!.to,
-      DateFormat.DATE_IN_YYYY_MM_DD
-    )}&adults=${adults}&children=${children}&pets=${pets}`;
-  }, [dateRangeFromStore, adults, children, pets]);
+    const params = mergeBookingIntoSearchParams(
+      new URLSearchParams(searchParams.toString()),
+      {
+        checkIn: getDateFormat(
+          dateRangeFromStore.from,
+          DateFormat.DATE_IN_YYYY_MM_DD
+        ),
+        checkOut: getDateFormat(
+          dateRangeFromStore.to,
+          DateFormat.DATE_IN_YYYY_MM_DD
+        ),
+        adults,
+        children,
+        pets,
+      }
+    );
+    const path = isOnListingsPage ? pathname : "/listings";
+    return `${path}?${params.toString()}`;
+  }, [
+    dateRangeFromStore,
+    adults,
+    children,
+    pets,
+    searchParams,
+    isOnListingsPage,
+    pathname,
+  ]);
 
   const pillNavLayout = Boolean(isMobile && navMobileBarLayout);
 

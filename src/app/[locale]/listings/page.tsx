@@ -22,6 +22,10 @@ import {
   mapApiResponseToProductPricing,
   ProductPricing,
 } from "@/lib/api/catalogs";
+import {
+  getFilterApiParamsFromSearchParams,
+  parseFiltersFromSearchParams,
+} from "@/lib/filters";
 import { cn } from "@/lib/utils";
 import {
   addToCartThunk,
@@ -157,16 +161,12 @@ function ListingsPageContent() {
       try {
         const numberOfGuests = params.adults + params.children;
 
-        const productCodes = searchParams.getAll("productCodes");
-        const amenityIds = searchParams
-          .getAll("amenityIds")
-          .map(Number)
-          .filter(Boolean);
-        const minPrice = searchParams.get("minPrice");
-        const maxPrice = searchParams.get("maxPrice");
-        const noOfBedrooms = searchParams.get("noOfBedrooms");
-        const noOfBeds = searchParams.get("noOfBeds");
-        const noOfBathrooms = searchParams.get("noOfBathrooms");
+        const filterParamsSource =
+          typeof window !== "undefined"
+            ? new URLSearchParams(window.location.search)
+            : searchParams;
+        const filterParams =
+          getFilterApiParamsFromSearchParams(filterParamsSource);
 
         const response = await fetchBulkProductPricing({
           startDate: params.checkIn,
@@ -174,17 +174,7 @@ function ListingsPageContent() {
           numberOfGuests,
           page: 1,
           limit: 10,
-          ...(productCodes.length > 0 && { productCodes }),
-          ...(amenityIds.length > 0 && { amenityIds }),
-          ...(minPrice && { minPrice: parseInt(minPrice, 10) }),
-          ...(maxPrice && { maxPrice: parseInt(maxPrice, 10) }),
-          ...(noOfBedrooms && {
-            noOfBedrooms: parseInt(noOfBedrooms, 10),
-          }),
-          ...(noOfBeds && { noOfBeds: parseInt(noOfBeds, 10) }),
-          ...(noOfBathrooms && {
-            noOfBathrooms: parseInt(noOfBathrooms, 10),
-          }),
+          ...filterParams,
         });
 
         const mappedListings = (response.data || [])
