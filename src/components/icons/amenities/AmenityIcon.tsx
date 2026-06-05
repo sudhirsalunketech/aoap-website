@@ -1368,7 +1368,7 @@ const TvWifiSvg: React.FC<IconProps> = (props) => (
   </svg>
 );
 
-const HeatSvg: React.FC<IconProps> = (props) => (
+const HeatSvg: React.FC<IconProps> = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="21"
@@ -1379,51 +1379,51 @@ const HeatSvg: React.FC<IconProps> = (props) => (
     <path
       d="M11.4844 24.1406C12.7788 24.1406 13.8281 23.0913 13.8281 21.7969C13.8281 20.5025 12.7788 19.4531 11.4844 19.4531C10.19 19.4531 9.14062 20.5025 9.14062 21.7969C9.14062 23.0913 10.19 24.1406 11.4844 24.1406Z"
       stroke="#AC8D56"
-      stroke-miterlimit="10"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeMiterlimit="10"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M16.836 17.2726C16.4398 16.8083 16.1719 16.249 16.1719 15.6385V5.85938C16.1719 3.27041 14.0732 1.17188 11.4844 1.17188C8.89559 1.17188 6.79688 3.27041 6.79688 5.85938V15.6385C6.79688 16.249 6.52893 16.8082 6.13271 17.2726C5.09086 18.4934 4.45312 20.0654 4.45312 21.7969C4.45312 25.6801 7.60113 28.8281 11.4844 28.8281C15.3676 28.8281 18.5156 25.6801 18.5156 21.7969C18.5156 20.0654 17.8779 18.4934 16.836 17.2726Z"
       stroke="#AC8D56"
-      stroke-miterlimit="10"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeMiterlimit="10"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M11.4844 5.85938V19.4531"
       stroke="#AC8D56"
-      stroke-miterlimit="10"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeMiterlimit="10"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M20.8594 1.17188H25.5469"
       stroke="#AC8D56"
-      stroke-miterlimit="10"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeMiterlimit="10"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M20.8594 5.85938H23.2031"
       stroke="#AC8D56"
-      stroke-miterlimit="10"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeMiterlimit="10"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M20.8594 10.5469H25.5469"
       stroke="#AC8D56"
-      stroke-miterlimit="10"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeMiterlimit="10"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M20.8594 15.2344H23.2031"
       stroke="#AC8D56"
-      stroke-miterlimit="10"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeMiterlimit="10"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );

@@ -222,6 +222,7 @@ export type CreateCheckoutSessionPayload = {
   sessionToken: string;
   successUrl: string;
   cancelUrl: string;
+  paymentQuoteId?: string;
 };
 
 export type CreateCheckoutSessionResponse = {

@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import React, { useId } from "react";
+import { ErrorSpan } from "@/components/common/ErrorSpan";
 
 type CheckboxProps = {
   checked: boolean;
@@ -15,6 +16,7 @@ type CheckboxProps = {
   labelClassName?: string;
   id?: string;
   name?: string;
+  error?: string;
 };
 
 /**
@@ -35,6 +37,7 @@ export default function Checkbox({
   labelClassName,
   id,
   name,
+  error,
 }: CheckboxProps) {
   const generatedId = useId();
   const checkboxId = id || `checkbox-${generatedId.replace(/:/g, "")}`;
@@ -44,28 +47,31 @@ export default function Checkbox({
   };
 
   return (
-    <div className={cn("flex items-center gap-2", className)}>
-      <input
-        type="checkbox"
-        id={checkboxId}
-        name={name}
-        checked={checked}
-        onChange={handleChange}
-        className={cn("checkbox-input", inputClassName)}
-      />
-      <label
-        htmlFor={checkboxId}
-        className={cn(" cursor-pointer", labelClassName)}
-      >
-        {label ? (
-          label
-        ) : (
-          <>
-            {normalText && <span>{normalText}</span>}
-            {boldText && <span className="font-semibold">{boldText}</span>}
-          </>
-        )}
-      </label>
+    <div>
+      <div className={cn("flex items-center gap-2", className)}>
+        <input
+          type="checkbox"
+          id={checkboxId}
+          name={name}
+          checked={checked}
+          onChange={handleChange}
+          className={cn("checkbox-input", inputClassName)}
+        />
+        <label
+          htmlFor={checkboxId}
+          className={cn(" cursor-pointer", labelClassName)}
+        >
+          {label ? (
+            label
+          ) : (
+            <>
+              {normalText && <span>{normalText}</span>}
+              {boldText && <span className="font-semibold">{boldText}</span>}
+            </>
+          )}
+        </label>
+      </div>
+      {error && <ErrorSpan error={error} />}
     </div>
   );
 }

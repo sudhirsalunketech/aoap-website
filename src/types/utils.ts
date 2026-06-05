@@ -16,3 +16,5 @@ export enum DateFormat {
   /** Parse-only — use `parseISO` via {@link parseDate}. */
   ISO_FORMAT = "ISO_FORMAT",
 }
+
+export type DebugLogType = (object | unknown)[];
