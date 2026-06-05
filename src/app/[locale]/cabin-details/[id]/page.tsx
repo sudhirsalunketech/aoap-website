@@ -11,6 +11,7 @@ import {
   fetchCabinDetail,
   type CabinDetailResponse,
 } from "@/lib/api/cabinDetails";
+import { cn } from "@/lib/utils";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -99,15 +100,14 @@ const CabinDetailsPage = () => {
 
       {/* Main Content — same max width + horizontal padding as MainNavbarV2 */}
       <main className={styles.mainLayoutBackground}>
-        <div className="w-full md:px-32 2xl:max-w-9xl mx-auto md:pt-4">
-          <section className="w-full">
+        <div className="mx-auto w-full md:px-36 md:pt-6 2xl:max-w-9xl">
+          <section className="flex w-full flex-col gap-6 md:gap-8">
             {/* Back Button - Desktop only (mobile back is overlaid on carousel) */}
-            <div className="hidden md:block mb-4">
+            <div className="hidden md:block">
               <BackButton />
             </div>
 
-            <div id="photos" className={styles["cabin-scroll"]}>
-              {/* Hero Gallery - Full width on all screens */}
+            <div className={styles["cabin-scroll"]}>
               <CabinGallery
                 title={title}
                 imageUrls={Array.isArray(imageUrls) ? imageUrls : undefined}
@@ -127,9 +127,9 @@ const CabinDetailsPage = () => {
             </div>
 
             {/* Two-column layout: Main content + Booking Sidebar */}
-            <div className="lg:grid lg:grid-cols-[2fr_1fr] 2xl:grid-cols-[1.32fr_1fr] lg:gap-8">
+            <div className="lg:grid lg:grid-cols-3 lg:gap-8 2xl:grid-cols-7">
               {/* Left Column - Main Content */}
-              <div className="w-full min-w-0">
+              <div className="flex w-full min-w-0 flex-col gap-6 md:gap-8 lg:col-span-2 2xl:col-span-4">
                 {/* Cabin Meta - Desktop only (mobile shown inside CabinGallery) */}
                 <div className="hidden md:block">
                   <CabinMeta
@@ -171,13 +171,14 @@ const CabinDetailsPage = () => {
                 </div>
 
                 {/* Map */}
-                <div id="map" className={`{styles["cabin-scroll"] !mb-8`}>
+                <div id="map" className={cn(styles["cabin-scroll"], "!mb-8")}>
                   <MapComponent
                     imageUrls={Array.isArray(imageUrls) ? imageUrls : undefined}
                     title={title}
                   />
                 </div>
               </div>
+              <div className="lg:col-span-1 2xl:col-span-3"></div>
             </div>
           </section>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import {
   startTransition,
@@ -17,6 +17,7 @@ import AddGuests from "@/components/ui/AddGuests";
 import BookingCalendar from "@/components/ui/BookingCalendar";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
+import { mergeBookingIntoSearchParams } from "@/lib/filters";
 import { getDateFormat } from "@/lib/utils";
 import { DateFormat } from "@/types/utils";
 import {
@@ -52,8 +53,10 @@ export default function BookingWidgetV2({
   compact = false,
 }: BookingWidgetV2Props) {
   const router = useRouter();
+  const pathname = usePathname();
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
+  const isOnListingsPage = pathname.includes("/listings");
   const enableBookingEngine = useConfigFlag(CONFIG_KEYS.ENABLE_BOOKING_ENGINE);
 
   // Read URL search params (present on listings page)
@@ -91,19 +94,34 @@ export default function BookingWidgetV2({
     };
   }, [dateRangeFromStore]);
 
-  // Prefetch URL for internal booking engine
-  const prefetchUrl = useMemo(() => {
-    if (!dateRange?.from || !dateRange?.to) return null;
+  // Listings URL with booking params; preserves filter query keys from the current URL
+  const listingsQueryParams = useMemo(() => {
+    if (!dateRangeFromStore?.from || !dateRangeFromStore?.to) return null;
     if (adults + children + pets === 0) return null;
 
-    return `/listings?checkIn=${getDateFormat(
-      dateRangeFromStore!.from,
-      DateFormat.DATE_IN_YYYY_MM_DD
-    )}&checkOut=${getDateFormat(
-      dateRangeFromStore!.to,
-      DateFormat.DATE_IN_YYYY_MM_DD
-    )}&adults=${adults}&children=${children}&pets=${pets}`;
-  }, [dateRangeFromStore, adults, children, pets]);
+    return mergeBookingIntoSearchParams(
+      new URLSearchParams(searchParams.toString()),
+      {
+        checkIn: getDateFormat(
+          dateRangeFromStore.from,
+          DateFormat.DATE_IN_YYYY_MM_DD
+        ),
+        checkOut: getDateFormat(
+          dateRangeFromStore.to,
+          DateFormat.DATE_IN_YYYY_MM_DD
+        ),
+        adults,
+        children,
+        pets,
+      }
+    );
+  }, [dateRangeFromStore, adults, children, pets, searchParams]);
+
+  const prefetchUrl = useMemo(() => {
+    if (!listingsQueryParams) return null;
+    const path = isOnListingsPage ? pathname : "/listings";
+    return `${path}?${listingsQueryParams.toString()}`;
+  }, [listingsQueryParams, isOnListingsPage, pathname]);
 
   // Handle check availability button click
   const handleCheckAvailability = () => {
@@ -112,9 +130,10 @@ export default function BookingWidgetV2({
 
     if (enableBookingEngine) {
       // Internal navigation to listings page
-      if (prefetchUrl) {
-        const currentUrl = window.location.pathname + window.location.search;
-        if (prefetchUrl === currentUrl) {
+      if (prefetchUrl && listingsQueryParams) {
+        const nextQuery = listingsQueryParams.toString();
+        const currentQuery = window.location.search.slice(1);
+        if (isOnListingsPage && nextQuery === currentQuery) {
           dispatch(beginAvailabilityCheck());
           dispatch(requestListingsRefetch());
           return;

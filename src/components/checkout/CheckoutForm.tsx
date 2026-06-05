@@ -10,7 +10,6 @@ import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import ToggleOption from "@/components/common/ToggleOption";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import careerPhoneStyles from "@/components/ui/styles/careerform.module.scss";
 import {
   ADDRESS_MAX_LENGTH,
   CITY_MAX_LENGTH,
@@ -56,7 +55,11 @@ import { ResendOtpChannel } from "@/types/auth";
 // 1. Import RHF and Zod dependencies
 import { normalizeEmail } from "@/data/signUpPopupSchemas";
 import { Link } from "@/i18n/navigation";
-import { createCheckoutSession, saveGuestDetails } from "@/lib/api/catalogs";
+import {
+  createCheckoutSession,
+  CreateCheckoutSessionPayload,
+  saveGuestDetails,
+} from "@/lib/api/catalogs";
 import {
   loginGuestWithMobile,
   resendOtp,
@@ -79,7 +82,14 @@ import {
   validateCheckoutLoginPhone,
 } from "@/lib/phone/checkoutPhoneValidation";
 import { showToast } from "@/lib/toast";
-import { cn, getBaseUrl, setToLocalStorage } from "@/lib/utils";
+import {
+  calculatePercentage,
+  cn,
+  debugLog,
+  getBaseUrl,
+  getCurrencyFormat,
+  setToLocalStorage,
+} from "@/lib/utils";
 import {
   fetchProfileThunk,
   selectIsAuthed,
@@ -90,6 +100,8 @@ import {
   selectCartId,
   selectCartSessionToken,
   selectCartSummaryTotalAmount,
+  selectDepositAmount,
+  setDepositAmount,
 } from "@/store/features/cartSlice";
 import {
   setGuestDetails,
@@ -99,12 +111,17 @@ import {
   type GuestDetails,
 } from "@/store/features/guestSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { CheckoutPaymentOption } from "@/types/checkout/checkoutPayment";
+import { checkoutPartialPaymentValidationApiSchema } from "@/schemas/paymentApiSchema";
+import {
+  CheckoutPaymentOption,
+  PartialPaymentRequestResponse,
+  SendPartialPaymentRequestPaymentType,
+} from "@/types/checkout/checkoutPayment";
 import { CheckoutTab } from "@/types/checkout/checkoutTab";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CircleCheck, Mail, Pencil, PhoneIcon } from "lucide-react";
+import { CircleCheck, Info, Mail, Pencil, PhoneIcon } from "lucide-react";
 import { useLocale } from "next-intl";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Control,
   Controller,
@@ -114,6 +131,27 @@ import {
   UseFormSetValue,
   useWatch,
 } from "react-hook-form";
+import {
+  PaymentFormInput,
+  getPaymentFormSchema,
+} from "@/schemas/paymentFormSchema";
+import { CommonInput } from "../common/CommonInput";
+import {
+  getPartialPaymentValidations,
+  setPartialPayment,
+} from "@/lib/api/checkout";
+import { DEFAULT_ERROR_MESSAGE } from "@/constants/common";
+import { isAxiosError } from "axios";
+import { ErrorSpan } from "@/components/common/ErrorSpan";
+import { selectConfigFlag } from "@/store/features/configSlice";
+import { CONFIG_KEYS } from "@/constants/configKeys";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Skeleton } from "@/components/ui/skeleton";
 const CHECKOUT_PHONE_OTP_LEN = 6;
 const CHECKOUT_PHONE_OTP_COOLDOWN_SEC = 60;
 
@@ -187,109 +225,211 @@ const PaymentDetails: React.FC<{
   canPay: boolean;
   onRegisterMobilePayNow?: (handler: () => void) => void;
 }> = ({ totalPrice, canPay, onRegisterMobilePayNow }) => {
+  const [isPartialPaymentLoading, setIsPartialPaymentLoading] =
+    useState<boolean>(false);
+  const isPartialPaymentEnabled = useAppSelector((state) =>
+    selectConfigFlag(state, CONFIG_KEYS.IS_PARTIAL_PAYMENT_ENABLED)
+  );
+
   const cartId = useAppSelector(selectCartId);
   const cartSessionToken = useAppSelector(selectCartSessionToken);
   const locale = useLocale();
-  const [paymentOption, setPaymentOption] = useState<CheckoutPaymentOption>(
-    CheckoutPaymentOption.Full
+  const dispatch = useAppDispatch();
+  // const [useLoyaltyPoints, setUseLoyaltyPoints] = useState<boolean>(true);
+  const depositAmount = useAppSelector(selectDepositAmount);
+  const depositAmountPercent = calculatePercentage(
+    depositAmount || 0,
+    totalPrice
   );
-  const [customAmount, setCustomAmount] = useState<string>("");
-  const [useLoyaltyPoints, setUseLoyaltyPoints] = useState<boolean>(true);
-  const [promoCode, setPromoCode] = useState<string>("");
-  const [agreeToTerms, setAgreeToTerms] = useState<boolean>(true);
-  const [emailUpdates, setEmailUpdates] = useState<boolean>(true);
-  const [isProcessingPayment, setIsProcessingPayment] =
-    useState<boolean>(false);
 
-  const depositAmount = useMemo(() => {
-    if (!Number.isFinite(totalPrice) || totalPrice <= 0) return 0;
-    return Math.round((totalPrice / 2) * 100) / 100;
-  }, [totalPrice]);
-  const loyaltyDiscount = 32;
-  const loyaltyPoints = 3200;
+  const {
+    handleSubmit,
+    register,
+    formState: { errors, isSubmitting, isValid, isLoading },
+    control,
+    setValue,
+    watch,
+  } = useForm<PaymentFormInput>({
+    resolver: zodResolver(getPaymentFormSchema(depositAmount, totalPrice)),
+    defaultValues: {
+      agreeToTerms: true,
+      emailUpdates: true,
+      selectedPaymentOption: CheckoutPaymentOption.Full,
+      customAmount: depositAmount?.toFixed(2),
+    },
+    mode: "onChange",
+  });
 
-  const handlePayNow = useCallback(async () => {
+  const paymentOption = watch("selectedPaymentOption");
+
+  const setSelectedPaymentOption = (option: CheckoutPaymentOption) => {
+    if (option === paymentOption) return;
+    setValue("selectedPaymentOption", option);
+    if (option === CheckoutPaymentOption.Custom)
+      setValue("customAmount", depositAmount?.toFixed(2));
+    else setValue("customAmount", undefined);
+  };
+
+  const validateCartSession = () => {
     if (!cartId) {
-      console.error("Cart ID is not available");
-      return;
+      return "Cart ID is not available";
     }
-
     if (!cartSessionToken) {
-      console.error("Session token is not available from cart");
-      return;
+      return "Session token is not available";
+    }
+    return null;
+  };
+
+  const sendPartialPaymentRequest = async (
+    data: PaymentFormInput
+  ): Promise<PartialPaymentRequestResponse | null> => {
+    const error = validateCartSession();
+    if (error) {
+      showToast.error("Error", error);
+      return null;
     }
 
-    if (!agreeToTerms) {
-      return;
-    }
+    const payload = {
+      cartId: cartId!,
+      paymentOption: data?.customAmount
+        ? SendPartialPaymentRequestPaymentType.CUSTOM_AMOUNT
+        : SendPartialPaymentRequestPaymentType.FULL_AMOUNT,
+      amount: data.customAmount,
+    };
 
-    setIsProcessingPayment(true);
+    const response = (await setPartialPayment(
+      payload
+    )) as unknown as PartialPaymentRequestResponse;
+    debugLog.info(response);
+    return response;
+  };
+
+  const onSubmit = async (data: PaymentFormInput) => {
+    const error = validateCartSession();
+
+    if (error) {
+      return showToast.error("Error", error);
+    }
 
     try {
+      const partialRequestResponse = await sendPartialPaymentRequest(data);
+
+      const success = partialRequestResponse?.status;
+
+      if (partialRequestResponse && !success) {
+        return showToast.error(
+          "Error",
+          partialRequestResponse?.message.toString() ||
+            "Failed to send partial payment request"
+        );
+      }
+
       const baseUrl = getBaseUrl();
       const successUrl = `${baseUrl}/${locale}/booking-confirmation`;
       const cancelUrl = `${baseUrl}/${locale}/checkout-page?payment=failed`;
 
-      const payload = {
-        cartId,
-        sessionToken: cartSessionToken,
+      const payload: CreateCheckoutSessionPayload = {
+        cartId: cartId!,
+        sessionToken: cartSessionToken!,
         successUrl,
         cancelUrl,
       };
+      if (partialRequestResponse?.data?.paymentQuoteId) {
+        payload.paymentQuoteId = partialRequestResponse?.data?.paymentQuoteId;
+      }
 
       setToLocalStorage("checkoutSessionToken", cartSessionToken);
       setToLocalStorage("checkoutAmountTotal", totalPrice);
 
       const response = await createCheckoutSession(payload);
+      const responseBookingId = String(response.bookingId).trim();
 
-      const bookingIdFromSession =
-        response?.bookingId != null && String(response.bookingId).trim() !== ""
-          ? String(response.bookingId).trim()
-          : "";
-      if (bookingIdFromSession) {
-        setToLocalStorage(POST_STRIPE_BOOKING_ID_KEY, bookingIdFromSession);
+      if (responseBookingId) {
+        setToLocalStorage(POST_STRIPE_BOOKING_ID_KEY, responseBookingId);
       }
 
       if (response?.checkoutUrl) {
         window.location.replace(response.checkoutUrl);
         return;
       } else {
-        console.error("No checkoutUrl found in response:", response);
-        setIsProcessingPayment(false);
+        showToast.error("Error", "No checkoutUrl found in response:");
       }
     } catch (error) {
-      console.error("Error creating checkout session:", error);
-      setIsProcessingPayment(false);
-      showToast.error(
-        "Payment Error",
-        "Failed to initiate payment. Please try again."
-      );
+      let message = "Failed to initiate payment. Please try again.";
+      if (isAxiosError(error)) {
+        message = error.response?.data?.message ?? DEFAULT_ERROR_MESSAGE;
+      }
+      debugLog.error(error);
+      showToast.error("Payment Error", message);
     }
-  }, [agreeToTerms, cartId, cartSessionToken, locale, totalPrice]);
+  };
+
+  const fetchPartialPaymentValdations = useCallback(async () => {
+    let message = DEFAULT_ERROR_MESSAGE;
+    let isError = true;
+    setIsPartialPaymentLoading(true);
+    try {
+      if (cartId) {
+        const response = checkoutPartialPaymentValidationApiSchema.parse(
+          await getPartialPaymentValidations(cartId)
+        );
+        // debugLog.info("Fetched Partial Payment: ", response);
+
+        if (response.status) {
+          const depositPercentage = response.data.depositPercent;
+
+          if (response.data.requiresFullPayment) {
+            dispatch(setDepositAmount());
+          } else {
+            dispatch(setDepositAmount((totalPrice * depositPercentage) / 100));
+          }
+
+          isError = false;
+        }
+      }
+    } catch (e) {
+      if (isAxiosError(e)) {
+        message = e.response?.data?.message ?? DEFAULT_ERROR_MESSAGE;
+        isError = true;
+      }
+      debugLog.error(e);
+    } finally {
+      if (isError) {
+        showToast.error("Error", message);
+      }
+      setIsPartialPaymentLoading(false);
+    }
+    return null;
+  }, [cartId, totalPrice, depositAmount]);
+
+  useEffect(() => {
+    fetchPartialPaymentValdations();
+  }, [fetchPartialPaymentValdations]);
 
   useEffect(() => {
     if (!onRegisterMobilePayNow) return;
     onRegisterMobilePayNow(() => {
-      void handlePayNow();
+      // void handlePayNow();
     });
-  }, [handlePayNow, onRegisterMobilePayNow]);
+  }, [onRegisterMobilePayNow]);
 
-  const formatPrice = (amount: number) => {
-    return `$${amount.toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`;
-  };
+  // console.log('is Form valid', isValid, errors, 'values', getValues())
 
+  debugLog.info(
+    "partial payment enabled: ",
+    isPartialPaymentEnabled,
+    "deposit: ",
+    depositAmount
+  );
   return (
-    <div className={styles.paymentDetails}>
+    <form className={styles.paymentDetails} onSubmit={handleSubmit(onSubmit)}>
       {/* Payment Options */}
       <div className={styles.paymentOptions}>
         <ToggleOption
           heading="Amount"
           description="Pay the amount now and complete your booking"
           isActive={paymentOption === CheckoutPaymentOption.Full}
-          onClick={() => setPaymentOption(CheckoutPaymentOption.Full)}
+          onClick={() => setSelectedPaymentOption(CheckoutPaymentOption.Full)}
         />
         <div
           className={cn(
@@ -298,54 +438,89 @@ const PaymentDetails: React.FC<{
               styles.paymentOptionPriceInactive
           )}
         >
-          {formatPrice(totalPrice)}
+          {getCurrencyFormat(totalPrice)}
         </div>
       </div>
 
       <hr className={styles.paymentDivider} />
 
-      <div className={styles.paymentOptions}>
-        <ToggleOption
-          heading="Deposit / Booking Amount"
-          description="Reserve your cabins now and pay the balance amount later"
-          isActive={paymentOption === CheckoutPaymentOption.Deposit}
-          onClick={() => setPaymentOption(CheckoutPaymentOption.Deposit)}
-        />
-        <div
-          className={cn(
-            styles.paymentOptionPrice,
-            paymentOption !== CheckoutPaymentOption.Deposit &&
-              styles.paymentOptionPriceInactive
-          )}
-        >
-          {formatPrice(depositAmount)}
-        </div>
-      </div>
+      {isPartialPaymentEnabled &&
+        (isPartialPaymentLoading ? (
+          <PartialPaymentCustomAmountSkeleton />
+        ) : (
+          <>
+            <hr className={styles.paymentDivider} />
 
-      <hr className={styles.paymentDivider} />
+            <div className={styles.paymentOptions}>
+              <ToggleOption
+                heading="Custom Amount"
+                disabled={isLoading || !depositAmount}
+                description="Pay a custom amount now towards your booking"
+                isActive={paymentOption === CheckoutPaymentOption.Custom}
+                onClick={() =>
+                  setSelectedPaymentOption(CheckoutPaymentOption.Custom)
+                }
+              />
+              {paymentOption === CheckoutPaymentOption.Custom &&
+                depositAmount && (
+                  <div className={styles.customAmountInput}>
+                    <div className="border-1 flex items-center justify-start gap-1 px-3 py-2 rounded-lg">
+                      <span>$</span>
+                      <CommonInput
+                        placeholder="Enter Amount in USD"
+                        registeration={register("customAmount")}
+                        className="border-0 outline-none"
+                      />
+                    </div>
+                    {errors.customAmount?.message ? (
+                      <ErrorSpan error={errors.customAmount?.message} />
+                    ) : (
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger>
+                            <div className="flex items-center gap-2 text-gray-500 text-xs mt-2">
+                              <Info size={18} />
+                              <span>
+                                Minimum amount:{" "}
+                                {getCurrencyFormat(depositAmount)}
+                              </span>
+                            </div>
+                          </TooltipTrigger>
+                          <TooltipContent align="start" side="right">
+                            <div className="space-y-2">
+                              <p className="text-base font-medium">
+                                How is this amount calculated?
+                              </p>
+                              <p className="text-sm">
+                                The minimum amount is {depositAmountPercent}% of
+                                your total booking amount
+                              </p>
+                            </div>
 
-      <div className={styles.paymentOptions}>
-        <ToggleOption
-          heading="Custom Amount"
-          description="Pay a custom amount now towards your booking"
-          isActive={paymentOption === CheckoutPaymentOption.Custom}
-          onClick={() => setPaymentOption(CheckoutPaymentOption.Custom)}
-        />
-        {paymentOption === CheckoutPaymentOption.Custom && (
-          <div className={styles.customAmountInput}>
-            <input
-              type="text"
-              inputMode="decimal"
-              placeholder="Enter Amount"
-              value={customAmount}
-              onChange={(e) => setCustomAmount(e.target.value)}
-              className={styles.formInput}
-            />
-          </div>
-        )}
-      </div>
+                            <div className="space-y-4 mt-4 pt-4 border-t w-full">
+                              <div className="flex items-center justify-between w-full">
+                                <span>Total Booking Amount</span>
+                                <span>{getCurrencyFormat(totalPrice)}</span>
+                              </div>
 
-      {/* Use Loyalty Points */}
+                              <div className="flex items-center justify-between w-full">
+                                <span>
+                                  Minimum Payment {depositAmountPercent}%
+                                </span>
+                                <span>{getCurrencyFormat(depositAmount)}</span>
+                              </div>
+                            </div>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    )}
+                  </div>
+                )}
+            </div>
+          </>
+        ))}
+
+      {/* 
       <div className={styles.loyaltyPointsSection}>
         <div className={styles.loyaltyPointsContent}>
           <Checkbox
@@ -362,6 +537,7 @@ const PaymentDetails: React.FC<{
           </div>
         </div>
       </div>
+      */}
 
       {/* Promo Code */}
       <div className={styles.promoCodeSection}>
@@ -377,12 +553,10 @@ const PaymentDetails: React.FC<{
             <span className={styles.promoCodeLabel}>Have a Promo Code?</span>
           </div>
           <div className={styles.promoCodeRight}>
-            <input
-              type="text"
-              placeholder="Enter Amount"
-              value={promoCode}
-              onChange={(e) => setPromoCode(e.target.value)}
-              className={styles.promoCodeInput}
+            <CommonInput
+              placeholder="Enter Code"
+              registeration={register("promoCode")}
+              error={errors.promoCode?.message}
             />
             <button type="button" className={styles.promoCodeApply}>
               Apply
@@ -415,36 +589,44 @@ const PaymentDetails: React.FC<{
 
       {/* Agreements */}
       <div className={styles.agreementsSection}>
-        <Checkbox
-          checked={agreeToTerms}
-          onChange={setAgreeToTerms}
-          label="I have understood and agree to the Booking Conditions and agree to the Privacy Policy"
-          labelClassName={styles.agreementLabel}
+        <Controller
+          name="agreeToTerms"
+          control={control}
+          render={({ field }) => (
+            <Checkbox
+              label="I have understood and agree to the Booking Conditions and agree to the Privacy Policy"
+              labelClassName={styles.agreementLabel}
+              onChange={field.onChange}
+              checked={field.value}
+              error={errors.agreeToTerms?.message}
+            />
+          )}
         />
-        <Checkbox
-          checked={emailUpdates}
-          onChange={setEmailUpdates}
-          label="Please email me special offers and updates"
-          labelClassName={styles.agreementLabel}
+
+        <Controller
+          name="emailUpdates"
+          control={control}
+          render={({ field }) => (
+            <Checkbox
+              checked={field.value}
+              onChange={field.onChange}
+              label="Please email me special offers and updates"
+              labelClassName={styles.agreementLabel}
+              error={errors.emailUpdates?.message}
+            />
+          )}
         />
       </div>
 
       {/* Pay Now Button */}
       <div className="flex justify-center mt-6">
         <button
-          type="button"
-          className="filter-apply-button w-64"
-          style={{
-            justifyContent: "center",
-            position: "relative",
-            opacity: canPay && agreeToTerms && !isProcessingPayment ? 1 : 0.6,
-
-            cursor:
-              canPay && agreeToTerms && !isProcessingPayment
-                ? "pointer"
-                : "not-allowed",
-          }}
-          onClick={() => {
+          type="submit"
+          className={cn(
+            "filter-apply-button w-64 !justify-center relative",
+            canPay && !isValid && "!opacity-60 !cursor-not-allowed"
+          )}
+          onClick={(e) => {
             if (!canPay) {
               showToast.error(
                 "Incomplete Information",
@@ -452,25 +634,13 @@ const PaymentDetails: React.FC<{
               );
               return;
             }
-
-            if (!agreeToTerms) {
-              showToast.error(
-                "Terms Required",
-                "Please agree to the booking conditions and privacy policy."
-              );
-              return;
-            }
-
-            if (!isProcessingPayment && canPay && agreeToTerms) {
-              void handlePayNow();
-            }
           }}
-          disabled={isProcessingPayment || !canPay || !agreeToTerms}
+          disabled={!canPay || !isValid || isSubmitting}
         >
           <span style={{ position: "relative", zIndex: 1 }}>
-            {isProcessingPayment ? "Processing..." : "Pay Now"}
+            {isSubmitting ? "Processing..." : "Pay Now"}
           </span>
-          {!isProcessingPayment && (
+          {!isSubmitting && (
             <div
               className="filter-apply-button-icon"
               style={{ position: "absolute", right: "0.75rem" }}
@@ -487,7 +657,7 @@ const PaymentDetails: React.FC<{
           )}
         </button>
       </div>
-    </div>
+    </form>
   );
 };
 
@@ -512,6 +682,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   const [authMounted, setAuthMounted] = useState<boolean>(false);
   const isAuthed = authMounted && rawIsAuthed;
   const isPhoneViewport = useMobile();
+  const router = useRouter();
 
   useEffect(() => {
     setAuthMounted(true);
@@ -547,7 +718,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
       );
       const url = new URL(window.location.href);
       url.searchParams.delete("payment");
-      window.history.replaceState({}, "", url.pathname + url.search);
+      router.replace(url.pathname + url.search);
     }
   }, [paymentStatus]);
 
@@ -733,14 +904,14 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     }
   };
 
-  const handleCheckoutEditLoginPhone = () => {
-    setCheckoutPhoneLoginReentryFromOtp(true);
-    setCheckoutPhoneLoginStep("phone");
-    setCheckoutPhoneOtp(
-      Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
-    );
-    setCheckoutPhoneOtpTimer(0);
-  };
+  // const handleCheckoutEditLoginPhone = () => {
+  //   setCheckoutPhoneLoginReentryFromOtp(true);
+  //   setCheckoutPhoneLoginStep("phone");
+  //   setCheckoutPhoneOtp(
+  //     Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
+  //   );
+  //   setCheckoutPhoneOtpTimer(0);
+  // };
 
   const handleCheckoutVerifyPhoneOtp = async () => {
     if (checkoutVerifyingPhoneOtp) return;
@@ -1768,5 +1939,17 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     </div>
   );
 };
+
+function PartialPaymentCustomAmountSkeleton() {
+  return (
+    <div className="flex gap-4 items-start py-6 px-2.5">
+      <Skeleton className="h-6 w-6 rounded-full" />
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-3xs rounded-lg" />
+        <Skeleton className="h-3 w-sm rounded-lg" />
+      </div>
+    </div>
+  );
+}
 
 export default CheckoutForm;

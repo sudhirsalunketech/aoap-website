@@ -2,12 +2,29 @@
 
 export const dynamic = "force-dynamic";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { differenceInCalendarDays } from "date-fns";
+import Lottie from "lottie-react";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { Controller, useForm } from "react-hook-form";
+
 import checkmarkAnimation from "@/assets/lottie/90904-check.json";
 import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
-import Checkbox from "@/components/common/form-fields/Checkbox";
-import TimePickerField from "@/components/common/form-fields/FormTimePicker";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import Checkbox from "@/components/common/form-fields/Checkbox";
+import TimePickerField from "@/components/common/form-fields/FormTimePicker";
 import { REQUEST_TAGS_CONFIG } from "@/constants/booking";
 import {
   DEFAULT_CHECK_IN_TIME,
@@ -20,22 +37,6 @@ import {
   getBookingConfirmationDetails,
 } from "@/lib/api/bookings";
 import { resolveSubmittedSpecialRequests } from "@/lib/booking-details/parseSpecialRequests";
-import type {
-  BookingConfirmationDetails,
-  BookingDetailsResponse,
-  BookingRequestPayload,
-  ParsedSpecialRequests,
-} from "@/types/booking-details";
-
-import {
-  buildMemorableStayForSubmit,
-  specialRequestFormDefaultValues,
-  specialRequestFormSchema,
-  type SpecialRequestFormValues,
-} from "@/schemas/specialRequestSchema";
-
-import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
 import {
   BOOKING_DETAILS_OPEN_GUEST_MODAL_KEY,
   GUEST_ID_KEY,
@@ -52,24 +53,23 @@ import {
   pluralize,
   removeFromLocalStorage,
 } from "@/lib/utils";
+import {
+  buildMemorableStayForSubmit,
+  specialRequestFormDefaultValues,
+  specialRequestFormSchema,
+  type SpecialRequestFormValues,
+} from "@/schemas/specialRequestSchema";
 import { selectIsAuthed } from "@/store/features/authSlice";
 import { clearCart } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import type {
+  BookingConfirmationDetails,
+  BookingDetailsResponse,
+  BookingRequestPayload,
+  ParsedSpecialRequests,
+} from "@/types/booking-details";
 import { DateFormat } from "@/types/utils";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { differenceInCalendarDays } from "date-fns";
-import Lottie from "lottie-react";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import { Controller, useForm } from "react-hook-form";
+
 import styles from "./page.module.scss";
 
 type SummaryLineItem = {
@@ -130,6 +130,32 @@ const mapConfirmationUnitsToSummary = (
         checkOutT === "N/A" || !checkOutT ? DEFAULT_CHECK_OUT_TIME : checkOutT,
     };
   });
+
+type SyncBookingIdInUrlParams = {
+  bookingIdFromUrl: string;
+  confirmationBookingId: number | string | null | undefined;
+  pendingBookingIdFromCheckout: string;
+};
+
+/** Keep bookingId in the URL so browser back restores confirmation (not "No booking loaded"). */
+const syncBookingIdInUrl = ({
+  bookingIdFromUrl,
+  confirmationBookingId,
+  pendingBookingIdFromCheckout,
+}: SyncBookingIdInUrlParams) => {
+  if (bookingIdFromUrl) return;
+
+  const id =
+    (confirmationBookingId != null
+      ? String(confirmationBookingId).trim()
+      : "") || pendingBookingIdFromCheckout;
+  if (!id) return;
+
+  const url = new URL(window.location.href);
+  url.searchParams.set("bookingId", id);
+  window.history.replaceState(window.history.state, "", url.toString());
+};
+
 const now = new Date();
 console.log(getDateFormat(now, DateFormat.ISO_FORMAT));
 const BookingConfirmationContent = () => {
@@ -175,7 +201,6 @@ const BookingConfirmationContent = () => {
       removeFromLocalStorage(CART_ID);
       removeFromLocalStorage("checkoutSessionToken");
       removeFromLocalStorage("checkoutAmountTotal");
-      removeFromLocalStorage(POST_STRIPE_BOOKING_ID_KEY);
       dispatch(clearCart());
     };
   }, [dispatch]);
@@ -489,6 +514,18 @@ const BookingConfirmationContent = () => {
     router.push("/account/booking-details");
   };
 
+  useEffect(() => {
+    syncBookingIdInUrl({
+      bookingIdFromUrl,
+      confirmationBookingId: confirmationDetails?.bookingId,
+      pendingBookingIdFromCheckout,
+    });
+  }, [
+    bookingIdFromUrl,
+    confirmationDetails?.bookingId,
+    pendingBookingIdFromCheckout,
+  ]);
+
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
       <MainNavbarV2
@@ -497,7 +534,7 @@ const BookingConfirmationContent = () => {
         hideBookingWidget
         isHomepage={false}
       />
-      <div className={`${styles.pagerWrapper} max-md:!mt-30`}>
+      <div className={cn(styles.pagerWrapper, "max-md:!mt-30")}>
         <div className={styles.bodyContainer}>
           {!storageReady ? (
             <div className={styles.bookingParentWrapper}>
@@ -583,23 +620,23 @@ const BookingConfirmationContent = () => {
                     className="relative w-[80px] h-[80px]"
                   />
                 </div>
-                <span className={`${styles.headerText} font-bold`}>
+                <span className={cn(styles.headerText, "font-bold")}>
                   Booking Confirmed!
                 </span>
                 <p className={styles.bookingDescription}>
                   Thank you
-                  <span className={`${styles.userDetails} font-bold`}>
+                  <span className={cn(styles.userDetails, "font-bold")}>
                     &nbsp;{guestName},
                   </span>{" "}
                   for booking with us! A confirmation
                   <br /> email has been sent to
-                  <span className={`${styles.userDetails} font-bold`}>
+                  <span className={cn(styles.userDetails, "font-bold")}>
                     &nbsp;{guestEmail}
                   </span>
                 </p>
                 <div className={styles.bookingId}>
                   <span className={styles.bookingLabel}>Booking Code: </span>
-                  <span className={`${styles.bookingNo} font-bold`}>
+                  <span className={cn(styles.bookingNo, "font-bold")}>
                     {bookingCodeDisplay ? `#${bookingCodeDisplay}` : "—"}
                   </span>
                 </div>
@@ -745,7 +782,10 @@ const BookingConfirmationContent = () => {
                           }}
                         >
                           <span
-                            className={`${styles.actionBtnIcon} material-symbols-outlined`}
+                            className={cn(
+                              styles.actionBtnIcon,
+                              "material-symbols-outlined"
+                            )}
                           >
                             article_person
                           </span>
@@ -756,7 +796,10 @@ const BookingConfirmationContent = () => {
                       )}
                       {/* <div className={styles.actionButton}>
                       <span
-                        className={`${styles.actionBtnIcon} material-symbols-outlined`}
+                        className={cn(
+                          styles.actionBtnIcon,
+                          "material-symbols-outlined"
+                        )}
                       >
                         upload
                       </span>
@@ -775,7 +818,10 @@ const BookingConfirmationContent = () => {
                         }
                       >
                         <span
-                          className={`${styles.actionBtnIcon} material-symbols-outlined`}
+                          className={cn(
+                            styles.actionBtnIcon,
+                            "material-symbols-outlined"
+                          )}
                         >
                           receipt_long
                         </span>
@@ -785,7 +831,10 @@ const BookingConfirmationContent = () => {
                       </div>
                       <div className={styles.actionButton}>
                         <span
-                          className={`${styles.actionBtnIcon} material-symbols-outlined`}
+                          className={cn(
+                            styles.actionBtnIcon,
+                            "material-symbols-outlined"
+                          )}
                         >
                           receipt_long
                         </span>
@@ -848,7 +897,10 @@ const BookingConfirmationContent = () => {
                           </div>
                           <div className={styles.groupWrapper}>
                             <span
-                              className={`${styles.actionBtnIcon} material-symbols-outlined`}
+                              className={cn(
+                                styles.actionBtnIcon,
+                                "material-symbols-outlined"
+                              )}
                             >
                               groups_2
                             </span>
@@ -861,7 +913,10 @@ const BookingConfirmationContent = () => {
                           </div>
                           <div className={styles.durationWrapper}>
                             <span
-                              className={`${styles.calendarIcon} material-symbols-outlined`}
+                              className={cn(
+                                styles.calendarIcon,
+                                "material-symbols-outlined"
+                              )}
                             >
                               calendar_month
                             </span>
@@ -870,13 +925,14 @@ const BookingConfirmationContent = () => {
                                 length: item.stayNights || 0,
                                 singular: "Night",
                                 plural: "Nights",
-                                showCount: false,
-                              })}
+                                showCount: true,
+                              })}{" "}
+                              |{" "}
                               {pluralize({
                                 length: item.stayNights + 1 || 0,
                                 singular: "Day",
                                 plural: "Days",
-                                showCount: false,
+                                showCount: true,
                               })}
                             </span>
                           </div>
@@ -914,22 +970,24 @@ const BookingConfirmationContent = () => {
                                 GUESTS
                               </span>
                               <span
-                                className={`${styles.checkInAppliedText} ${styles.greyText} `}
+                                className={cn(
+                                  styles.checkInAppliedText,
+                                  styles.greyText
+                                )}
                               >
                                 <>
-                                  {item.adultsCount}{" "}
                                   {pluralize({
                                     length: item.adultsCount || 0,
                                     singular: "Adult",
                                     plural: "Adults",
-                                    showCount: false,
+                                    showCount: true,
                                   })}{" "}
-                                  |{item.childrenCount}{" "}
+                                  |{" "}
                                   {pluralize({
                                     length: item.childrenCount || 0,
                                     singular: "Child",
                                     plural: "children",
-                                    showCount: false,
+                                    showCount: true,
                                   })}
                                 </>
                               </span>
@@ -1020,7 +1078,10 @@ const BookingConfirmationContent = () => {
 
                   {/* <div className={styles.noteWrapper}>
                   <span
-                    className={`${styles.noteIcon} material-symbols-outlined`}
+                    className={cn(
+                      styles.noteIcon,
+                      "material-symbols-outlined"
+                    )}
                   >
                     lightbulb_2
                   </span>
@@ -1066,15 +1127,24 @@ const BookingConfirmationContent = () => {
                   </div>
 
                   <div
-                    className={`${styles.amountWraper} ${styles.recievedAmountWrapper}`}
+                    className={cn(
+                      styles.amountWraper,
+                      styles.recievedAmountWrapper
+                    )}
                   >
                     <div
-                      className={`${styles.depositeLabel} ${styles.recievedAmountTxt}`}
+                      className={cn(
+                        styles.depositeLabel,
+                        styles.recievedAmountTxt
+                      )}
                     >
                       - Deposit Amount
                     </div>
                     <div
-                      className={`${styles.depositeLabel} ${styles.recievedAmountTxt}`}
+                      className={cn(
+                        styles.depositeLabel,
+                        styles.recievedAmountTxt
+                      )}
                     >
                       - $
                       {totalAmount.toLocaleString("en-US", {
@@ -1085,15 +1155,24 @@ const BookingConfirmationContent = () => {
                   </div>
 
                   <div
-                    className={`${styles.amountWraper} ${styles.balanceAmountWrapper}`}
+                    className={cn(
+                      styles.amountWraper,
+                      styles.balanceAmountWrapper
+                    )}
                   >
                     <div
-                      className={`${styles.depositeLabel} ${styles.recievedAmountTxt}`}
+                      className={cn(
+                        styles.depositeLabel,
+                        styles.recievedAmountTxt
+                      )}
                     >
                       Balance Amount
                     </div>
                     <div
-                      className={`${styles.depositeLabel} ${styles.recievedAmountTxt}`}
+                      className={cn(
+                        styles.depositeLabel,
+                        styles.recievedAmountTxt
+                      )}
                     >
                       $0.00
                     </div>

@@ -676,10 +676,16 @@ export default function BookNowPopup({
             <div>
               <div className={styles.guestHeader}>
                 <span className={styles.guestHeaderText}>
-                  No. of Guests in this stay
+                  Number of Guests for this Stay
                 </span>
                 <span className={styles.maxPeopleText}>
-                  (Max {maxGuests} People)
+                  (Maximum {maxGuests} {""}
+                  {pluralize({
+                    length: maxGuests,
+                    singular: "Guest",
+                    plural: "Guests",
+                  })}
+                  )
                 </span>
               </div>
             </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import BookNowPopup from "@/components/common/BookNowPopup";
-import { BookingData } from "@/types/bookNowPopup";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useRouter } from "@/i18n/navigation";
 import {
@@ -12,6 +11,7 @@ import {
   Unit,
 } from "@/lib/api/catalogs";
 import { cn } from "@/lib/utils";
+import { BookingData } from "@/types/bookNowPopup";
 import {
   Accessibility,
   ChevronLeft,
@@ -328,7 +328,7 @@ export default function ListingCard({
   return (
     <div
       className={cn(
-        "listing-card overflow-visible border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-lg",
+        "listing-card overflow-visible rounded-2xl border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-lg",
         isBookNowHovered && "book-now-hovered"
       )}
     >
@@ -338,10 +338,8 @@ export default function ListingCard({
         {/* Image Slider Section */}
         <div
           className={cn(
-            "relative flex-shrink-0",
-            isMobile
-              ? "h-[12.5rem] w-full"
-              : "w-full md:w-[17.5rem] xl:w-[19rem] 2xl:w-[20.625rem]"
+            "relative flex-shrink-0 overflow-hidden rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none",
+            isMobile ? "h-70 md:h-100 w-full" : "w-full xl:w-80 2xl:w-104"
           )}
           style={{ touchAction: "pan-y" }}
           onTouchStart={onTouchStart}
@@ -351,8 +349,12 @@ export default function ListingCard({
         >
           {/* Main Image */}
           <div
-            className="relative w-full h-full cursor-grab active:cursor-grabbing select-none"
+            className="relative w-full  h-full cursor-pointer active:cursor-grabbing select-none"
             onMouseDown={onDesktopMouseDown}
+            onClick={() => {
+              if (isViewDetailsPending) return;
+              router.push(`/cabin-details/${id}`);
+            }}
           >
             <Image
               src={images[currentImageIndex] || images[0]}

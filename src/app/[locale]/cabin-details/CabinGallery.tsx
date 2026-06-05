@@ -1,15 +1,17 @@
 "use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import { X } from "lucide-react";
+
 import CabinImageGallery from "@/components/common/cabinDetails/CabinImageGallery";
 import MediaCarousel, { Media } from "@/components/common/MediaCarousel";
 import ShareCabinPopUp from "@/components/common/ShareCabinPopUp";
 import { CatalogProductAttributes } from "@/lib/api/catalogs";
+import { cn } from "@/lib/utils";
 import styles from "@/styles/scss/cabindetails.module.scss";
-import { X } from "lucide-react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
-import heartIcon from "../../../../public/images/svg/heart-icon.svg";
-import shareIcon from "../../../../public/images/svg/share-icon.svg";
+
 import HeroCarousel from "./HeroCarousel";
 
 type CabinGalleryProps = {
@@ -60,27 +62,46 @@ const CabinGallery = ({
   if (CarouselMedia.length === 0 || !CarouselMedia[0]?.src) return null;
 
   return (
-    <section id="photos">
-      {/* Desktop: Title and Actions */}
-      <div className="hidden md:flex items-center justify-between w-full md:mb-0 pr-2">
-        <div className={`${styles.cabinLabel} !text-[30px]`}>{title}</div>
-        <div className="flex items-center gap-4">
-          {/* <button className="flex items-center gap-1 text-sm cursor-pointer">
-            <Image src={heartIcon} alt="save" width={14} height={14} />
-            <span className={`${styles.TextLabel} !text-sm`}>save</span>
-          </button> */}
-          <button
-            className="flex items-center gap-1 text-sm cursor-pointer"
-            onClick={handleShare}
-          >
-            <Image src={shareIcon} alt="share" width={14} height={14} />
-            <span className={`${styles.TextLabel} !text-sm`}>share</span>
-          </button>
+    <section id="photos" className="w-full">
+      {/* Desktop: title + gallery with consistent vertical gap */}
+      <div className="hidden w-full flex-col gap-4 md:flex md:gap-6">
+        <div className="flex w-full items-center justify-between pr-2">
+          <div className={cn(styles.cabinLabel, "!text-3xl")}>{title}</div>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              className="flex cursor-pointer items-center gap-1 text-sm"
+              onClick={handleShare}
+            >
+              <Image
+                src={"/images/svg/share-icon.svg"}
+                alt="share"
+                width={14}
+                height={14}
+              />
+              <span className={cn(styles.TextLabel, "!text-sm")}>share</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="relative w-full min-w-0">
+          <CabinImageGallery
+            media={allImages}
+            renderImage={(src, index, image) => (
+              <div
+                key={index}
+                onClick={() => OpenModalfn(index)}
+                className="h-full w-full min-h-0 cursor-pointer"
+              >
+                {image}
+              </div>
+            )}
+          />
         </div>
       </div>
 
-      {/* Mobile: full-width carousel + card (no -mx-4: body overflow-x clips negative margin and flattens the top-left radius) */}
-      <div className="block md:hidden w-full min-w-0">
+      {/* Mobile: full-width carousel + card */}
+      <div className="block w-full min-w-0 md:hidden">
         <HeroCarousel
           media={allImages}
           onImageClick={(index) => OpenModalfn(index)}
@@ -121,7 +142,7 @@ const CabinGallery = ({
                   aria-label="Share this stay"
                 >
                   <Image
-                    src={shareIcon}
+                    src={"/images/svg/share-icon.svg"}
                     alt="share"
                     width={16}
                     height={16}
@@ -143,74 +164,38 @@ const CabinGallery = ({
         </div>
       </div>
 
-      {/* Desktop: 5-Image Grid (>=768px) */}
-      {/* <div className="hidden md:block">
-        <CabinImageGallery
-          media={allImages}
-          renderImage={(src, index, image) => (
-            <div
-              key={index}
-              onClick={() => OpenModalfn(index)}
-              className="cursor-pointer"
-            >
-              {image}
-            </div>
-          )}
-        />
-      </div> */}
-      <div className="hidden md:block relative">
-        <CabinImageGallery
-          media={allImages}
-          renderImage={(src, index, image) => (
-            <div
-              key={index}
-              onClick={() => OpenModalfn(index)}
-              className="cursor-pointer"
-            >
-              {image}
-            </div>
-          )}
-        />
+      {openModal && (
+        <div className="fixed inset-0 z-100 flex items-center justify-center bg-black">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpenModal(false);
+            }}
+            className="absolute top-6 right-6 z-110 flex h-10 w-10 group items-center justify-center rounded-full border-2 bg-white shadow-xl transition-all duration-300 hover:bg-(--brand-orange)"
+            aria-label="Close gallery"
+          >
+            <X className="text-xl font-bold text-brand-black group-hover:text-white" />
+          </button>
 
-        {/* Share modal */}
-        <ShareCabinPopUp
-          open={shareOpen}
-          onClose={() => setShareOpen(false)}
-          title={title ?? ""}
-          imageUrl={imageUrls?.[0] ?? ""}
-          shareUrl={typeof window !== "undefined" ? window.location.href : ""}
-          attributes={attributes}
-        />
-
-        {/* OVERLAY MODAL (LIKE MAP) */}
-        {openModal && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black">
-            {/* Close button - Top Right of screen */}
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setOpenModal(false);
-              }}
-              className="absolute top-6 right-6 z-[110] flex h-10 w-10 items-center justify-center rounded-full border-2 text-white shadow-xl bg-white hover:bg-orange-200 hover:text-black transition-all duration-300"
-            >
-              <span className="text-xl font-bold">
-                <X />
-              </span>
-            </button>
-
-            {/* Carousel Wrapper - Full Width/Height */}
-            <div className="w-full h-full flex items-center justify-center">
-              <MediaCarousel
-                mediaItems={CarouselMedia}
-                isOpen={true}
-                onClose={() => setOpenModal(false)}
-                initialIndex={initialIndex}
-                isEmbedded={false} // Set to false for full-screen behavior
-              />
-            </div>
+          <div className="flex h-full w-full items-center justify-center">
+            <MediaCarousel
+              mediaItems={CarouselMedia}
+              initialIndex={initialIndex}
+              isEmbedded
+            />
           </div>
-        )}
-      </div>
+        </div>
+      )}
+
+      <ShareCabinPopUp
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        title={title ?? ""}
+        imageUrl={imageUrls?.[0] ?? ""}
+        shareUrl={typeof window !== "undefined" ? window.location.href : ""}
+        attributes={attributes}
+      />
     </section>
   );
 };
