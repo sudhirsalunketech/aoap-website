@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { createPortal } from "react-dom";
 import { SectionChevronIcon } from "@/components/icons/SectionChevronIcon";
 import styles from "@/styles/scss/Checkout.module.scss";
+import React, { useState } from "react";
+import { createPortal } from "react-dom";
 
 const Terms: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -70,9 +70,10 @@ const Terms: React.FC = () => {
                 </p>
                 <p>
                   Stay Onera emphasizes privacy, comfort, and simplicity. With
-                  no front desk or traditional check‑in / check‑out process, our
-                  minimal‑staff model enhances your sense of seclusion. If you
-                  need anything, we&apos;re just a call away.
+                  no front desk or traditional check{"\u2011"}in / check
+                  {"\u2011"}out process, our minimal{"\u2011"}staff model
+                  enhances your sense of seclusion. If you need anything,
+                  we&apos;re just a call away.
                 </p>
 
                 <p>
@@ -87,13 +88,14 @@ const Terms: React.FC = () => {
                 <p>
                   <strong>Cancellation Policies</strong>
                 </p>
-                <p>Policies are rate‑dependent:</p>
+                <p>Policies are rate{"\u2011"}dependent:</p>
 
                 <p>
-                  <strong>Standard Rate (non‑refundable):</strong> Cancel
-                  greater than 30 days from check‑in to receive a credit towards
-                  a future stay. No credit or refund for cancellations less than
-                  or equal to 30 days from check‑in.
+                  <strong>Standard Rate (non{"\u2011"}refundable):</strong>{" "}
+                  Cancel greater than 30 days from check{"\u2011"}in to receive
+                  a credit towards a future stay. No credit or refund for
+                  cancellations less than or equal to 30 days from check
+                  {"\u2011"}in.
                 </p>
 
                 <p>
@@ -113,9 +115,10 @@ const Terms: React.FC = () => {
                 </p>
 
                 <p>
-                  For cancellations of experiences or add‑ons booked through us
-                  or partners, please contact the experience host directly. We
-                  are not responsible for refunds on third‑party experiences.
+                  For cancellations of experiences or add{"\u2011"}ons booked
+                  through us or partners, please contact the experience host
+                  directly. We are not responsible for refunds on third
+                  {"\u2011"}party experiences.
                 </p>
 
                 <p>
@@ -139,17 +142,19 @@ const Terms: React.FC = () => {
                 </p>
                 <p>
                   One dog is allowed per unit for an additional $95 fee per
-                  reservation. The pet must not exceed 75 lbs. If you have
-                  questions on this policy, please call +1 512‑777‑1455.
+                  reservation.If you have questions on this policy, please call
+                  +1 512{"\u2011"}777{"\u2011"}1455.
                 </p>
 
                 <p>
-                  <strong>Check‑In/Check‑Out</strong>
+                  <strong>
+                    Check{"\u2011"}In/Check{"\u2011"}Out
+                  </strong>
                 </p>
                 <p>
-                  Check‑in: After 4:00 PM CST
+                  Check{"\u2011"}in: After 3:00 PM CST
                   <br />
-                  Check‑out: By 11:00 AM CST.
+                  Check{"\u2011"}out: By 11:00 AM CST.
                 </p>
 
                 <p>
@@ -176,8 +181,8 @@ const Terms: React.FC = () => {
                 </p>
                 <p>
                   By booking, you consent to receive updates and offers via SMS
-                  or email. You may opt out at any time. We do not share opt‑in
-                  data with third parties.
+                  or email. You may opt out at any time. We do not share opt
+                  {"\u2011"}in data with third parties.
                 </p>
 
                 <p>

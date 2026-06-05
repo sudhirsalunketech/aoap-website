@@ -34,7 +34,6 @@ export default function BookingUnits({ units }: BookingUnitsProps) {
         if (!checkOutTime || checkOutTime === "N/A") {
           checkOutTime = DEFAULT_CHECK_OUT_TIME;
         }
-
         return (
           <div
             key={item.bookingUnitId ?? item.unitId ?? `unit-${index}`}
@@ -63,7 +62,10 @@ export default function BookingUnits({ units }: BookingUnitsProps) {
               </div>
               <div className={styles.groupWrapper}>
                 <span
-                  className={`${styles.actionBtnIcon} material-symbols-outlined`}
+                  className={cn(
+                    styles.actionBtnIcon,
+                    "material-symbols-outlined"
+                  )}
                 >
                   groups_2
                 </span>
@@ -74,7 +76,10 @@ export default function BookingUnits({ units }: BookingUnitsProps) {
               </div>
               <div className={styles.durationWrapper}>
                 <span
-                  className={`${styles.calendarIcon} material-symbols-outlined`}
+                  className={cn(
+                    styles.calendarIcon,
+                    "material-symbols-outlined"
+                  )}
                 >
                   calendar_month
                 </span>
@@ -119,7 +124,7 @@ export default function BookingUnits({ units }: BookingUnitsProps) {
                 <div className={styles.checkInDetails}>
                   <span className={styles.checkInLabel}>GUESTS</span>
                   <span
-                    className={`${styles.checkInAppliedText} ${styles.greyText} `}
+                    className={cn(styles.checkInAppliedText, styles.greyText)}
                   >
                     {pluralize({
                       length: adult || 0,

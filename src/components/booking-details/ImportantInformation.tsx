@@ -23,7 +23,7 @@ const ImportantInformation = () => {
                 <h4 className="text-base ">Check-in Instruction</h4>
               </div>
               <p className="text-base pl-10 text-(--brand-black)">
-                Check-in starts at 4:00 PM. Early check-in may be available upon
+                Check-in starts at 3:00 PM. Early check-in may be available upon
                 request
               </p>
             </div>

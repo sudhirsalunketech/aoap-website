@@ -5,7 +5,7 @@ import Image from "next/image";
 import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
 import ReadMoreLink from "../news-listing/ReadMoreLink";
 import { Dialog, DialogContent } from "./dialog";
-import { reviews, type Review } from "../../lib/constants/reviewsData";
+import { reviews, type Review } from "@/lib/constants/reviewsData";
 import styles from "./styles/ReviewsSection.module.scss";
 import { useMobile } from "@/hooks/useMobile";
 import { dancingScript } from "@/lib/fonts/dancing-script";

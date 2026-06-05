@@ -1,10 +1,11 @@
 "use client";
 
-import { getAppliedFilterCount } from "@/lib/filters";
-import { cn } from "@/lib/utils";
+import { forwardRef } from "react";
 import { Settings2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { forwardRef } from "react";
+
+import { getAppliedFilterCount } from "@/lib/filters";
+import { cn } from "@/lib/utils";
 
 type FilterTriggerButtonProps = {
   variant?: "pill" | "circle";

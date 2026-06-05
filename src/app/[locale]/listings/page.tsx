@@ -1,20 +1,26 @@
 "use client";
 
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
+import { format, parseISO } from "date-fns";
+import { useTranslations } from "next-intl";
+
+import BookingSummary from "@/components/common/BookingSummary";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import ShareCabinPopUp from "@/components/common/ShareCabinPopUp";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
+import MobileSidebar from "@/components/MobileSidebar";
 import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
-import { useRouter } from "@/i18n/navigation";
-// import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import BookingSummary from "@/components/common/BookingSummary";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { whatsIncludedData } from "@/data/whatsIncludedData";
 import { useMobile } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
-import { BookingData } from "@/types/bookNowPopup";
-
+import { useRouter } from "@/i18n/navigation";
 import {
   CatalogProductAttributes,
   fetchBulkProductPricing,
@@ -39,15 +45,8 @@ import {
   selectListingsRefetchNonce,
 } from "@/store/features/listingsSearchSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { format, parseISO } from "date-fns";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import React, { Suspense, useCallback, useEffect, useState } from "react";
+import { BookingData } from "@/types/bookNowPopup";
 
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import ShareCabinPopUp from "@/components/common/ShareCabinPopUp";
-import MobileSidebar from "@/components/MobileSidebar";
 import styles from "./page.module.scss";
 
 function ListingsPageContent() {

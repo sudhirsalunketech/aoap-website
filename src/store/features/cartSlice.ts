@@ -150,7 +150,7 @@ export const deleteCartItemThunk = createAsyncThunk<
         return rejectWithValue("No cart ID available");
       }
 
-      await deleteCartItem({ cartItemId });
+      await deleteCartItem({ cartItemId, cartId });
 
       // Fetch updated cart
       const response = (await getCartItems(cartId)) as unknown as Record<

@@ -371,7 +371,10 @@ export default function BookingSummary({
               </div>
               <div className={styles.cartItemContent}>
                 <div
-                  className={`${styles.cartItemHeader} flex flex-col items-start gap-1 w-full`}
+                  className={cn(
+                    styles.cartItemHeader,
+                    "flex w-full flex-col items-start gap-1"
+                  )}
                 >
                   <div className="flex w-full items-start justify-between gap-2">
                     <h4 className={styles.cartItemTitle}>{productName}</h4>
@@ -444,7 +447,10 @@ export default function BookingSummary({
                           alt={t("capacity")}
                           width={20}
                           height={20}
-                          className={`${styles.cartItemCapacityIcon} shrink-0`}
+                          className={cn(
+                            styles.cartItemCapacityIcon,
+                            "shrink-0"
+                          )}
                           unoptimized
                         />
                         <span className="text-sm text-brand-black cursor-default truncate text-right">
@@ -456,7 +462,7 @@ export default function BookingSummary({
                           </p>
                         </div>
                       </div>
-                      <div className={`${styles.cartItemActions} shrink-0`}>
+                      <div className={cn(styles.cartItemActions, "shrink-0")}>
                         <button
                           className={styles.cartItemActionButton}
                           aria-label={t("delete")}
@@ -506,11 +512,17 @@ export default function BookingSummary({
         <div className="sm:px-4 pb-4 px-10">
           {/* Dates and Guests */}
           <div
-            className={`${styles.bookingSummaryGuestsSection} flex justify-between items-center mb-4`}
+            className={cn(
+              styles.bookingSummaryGuestsSection,
+              "mb-4 flex items-center justify-between"
+            )}
           >
             <div className="flex flex-col flex-1">
               <p
-                className={`${styles.bookingSummaryGuestsSectionItem} py-1 px-3 flex items-center justify-between`}
+                className={cn(
+                  styles.bookingSummaryGuestsSectionItem,
+                  "flex items-center justify-between px-3 py-1"
+                )}
               >
                 <span>
                   <span>{formattedCheckIn}</span>
@@ -522,7 +534,10 @@ export default function BookingSummary({
                 </span>
               </p>
               <div
-                className={`${styles.bookingSummaryGuestsSectionGuestCount} text-center py-1 px-2`}
+                className={cn(
+                  styles.bookingSummaryGuestsSectionGuestCount,
+                  "px-2 py-1 text-center"
+                )}
               >
                 <p>
                   {displayGuestCount === 1
@@ -596,7 +611,10 @@ export default function BookingSummary({
 
           {/* Financial Summary */}
           <div
-            className={`${!showActions ? "border-t border-gray-200" : "border-t border-gray-200"} pt-4 mb-4 ${isMobileView ? "space-y-3" : "space-y-2"}`}
+            className={cn(
+              "mb-4 border-t border-gray-200 pt-4",
+              isMobileView ? "space-y-3" : "space-y-2"
+            )}
           >
             <div className="flex justify-between items-center">
               <span
@@ -619,7 +637,16 @@ export default function BookingSummary({
               </span>
             </div>
             <div
-              className={`flex justify-between items-center ${!showActions ? "border-t border-gray-200 pt-3 mt-3" : ""}`}
+              className={cn(
+                "border-t border-gray-200",
+                isMobileView ? "my-3" : "my-2"
+              )}
+            />
+            <div
+              className={cn(
+                "flex items-center justify-between",
+                !showActions && "mt-3 border-t border-gray-200 pt-3"
+              )}
             >
               <span
                 className={
@@ -678,13 +705,15 @@ export default function BookingSummary({
                   }
                   className={cn(
                     "w-full",
+                    styles.desktopProceedButton,
                     isProceeding
                       ? "opacity-70 cursor-not-allowed"
                       : "opacity-100 cursor-pointer"
                   )}
                   textClassName="text-center text-sm"
                   iconSrc="/icons/arrow_forward.svg"
-                  iconClassName="!size-4"
+                  iconWrapperClassName={styles.desktopProceedIconWrapper}
+                  iconClassName="!size-3.5"
                   showAnimation={true}
                   disabled={isProceeding}
                   onClick={() => void handleProceedToPayment()}
@@ -741,7 +770,10 @@ export default function BookingSummary({
             <div className={styles.mobileDrawerHeader}>
               <div className={styles.mobileDrawerHeaderSpacer} aria-hidden />
               <p
-                className={`booking-summary-card__title ${styles.mobileDrawerTitle}`}
+                className={cn(
+                  "booking-summary-card__title",
+                  styles.mobileDrawerTitle
+                )}
               >
                 {t("bookingSummary")}
               </p>
@@ -752,7 +784,10 @@ export default function BookingSummary({
                     className={styles.mobileDrawerEditLink}
                   >
                     <span
-                      className={`material-symbols-outlined ${styles.mobileDrawerEditLinkIcon}`}
+                      className={cn(
+                        "material-symbols-outlined",
+                        styles.mobileDrawerEditLinkIcon
+                      )}
                     >
                       edit
                     </span>
@@ -862,10 +897,13 @@ export default function BookingSummary({
         {!showActions && (
           <Link
             href={listingsHref}
-            className={`booking-summary-card__title flex items-center gap-1 ${styles.editLink}`}
+            className={cn(
+              "booking-summary-card__title flex items-center gap-1",
+              styles.editLink
+            )}
           >
             <span
-              className={`material-symbols-outlined ${styles.editLinkIcon}`}
+              className={cn("material-symbols-outlined", styles.editLinkIcon)}
             >
               edit
             </span>

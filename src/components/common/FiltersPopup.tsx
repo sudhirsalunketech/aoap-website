@@ -1,5 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { startTransition, useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Range, getTrackBackground } from "react-range";
+
 import {
   Dialog,
   DialogContent,
@@ -25,11 +31,7 @@ import {
 import { cn } from "@/lib/utils";
 import { requestListingsRefetch } from "@/store/features/listingsSearchSlice";
 import { useAppDispatch } from "@/store/hooks";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import { startTransition, useCallback, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { Range, getTrackBackground } from "react-range";
+
 import Checkbox from "./form-fields/Checkbox";
 import styles from "./styles/FiltersPopup.module.scss";
 

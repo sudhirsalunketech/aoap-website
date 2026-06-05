@@ -1,7 +1,7 @@
 "use client";
 
+import { cabinDetailsData } from "@/data/cabinDetailsData/cabinDetailsData";
 import { useEffect, useState } from "react";
-import { cabinDetailsData } from "../../../data/cabinDetailsData/cabinDetailsData";
 
 const StickyCTA = () => {
   const [isVisible, setIsVisible] = useState(false);

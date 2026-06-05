@@ -5,7 +5,6 @@ import { MAP_PIN_IMAGES } from "@/constants/mapPinImages";
 import styles from "@/styles/scss/cabindetails.module.scss";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
-import mapImage from "../../../../public/images/maps-and-directions-images/map-enhanced.png";
 
 const FALLBACK_PIN = MAP_PIN_IMAGES.CABINS[0] || "/images/default-booking.webp";
 
@@ -78,7 +77,12 @@ const MapComponent = ({ imageUrls = [], title }: MapComponentProps) => {
           See this cabin on the Map
         </h1>
         <div className={`${styles.mapContainer} h-[300px] md:h-[360px]`}>
-          <Image src={mapImage} alt="map image" fill className="object-cover" />
+          <Image
+            src={"/images/maps-and-directions-images/map-enhanced.png"}
+            alt="map image"
+            fill
+            className="object-cover"
+          />
           <div
             className={styles.cabinAreaPinWrap}
             style={{ left: "19%", top: "80%" }}
