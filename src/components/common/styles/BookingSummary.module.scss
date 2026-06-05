@@ -545,19 +545,16 @@
   background: $brand-orange;
 }
 
-.desktopPayButton {
-  justify-content: center;
-  position: relative;
+// Desktop booking summary: slightly shorter Proceed to Payment CTA
+.desktopProceedButton {
+  min-height: 2.25rem !important; // 36px (default CTA is 44px)
+  padding: 0.125rem 0.125rem 0.125rem 1rem;
+  font-size: 0.875rem;
 }
 
-.desktopPayButtonLabel {
-  position: relative;
-  z-index: 1;
-}
-
-.desktopPayButtonIcon {
-  position: absolute;
-  right: 0.75rem;
+.desktopProceedIconWrapper {
+  width: 1.5rem !important;
+  height: 1.5rem !important;
 }
 
 .mobileDrawerCloseIconWrap {

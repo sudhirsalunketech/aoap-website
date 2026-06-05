@@ -1,15 +1,22 @@
 "use client";
 
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
+
 import EmptyState from "@/components/account/EmptyState";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ClockIcon from "@/components/icons/ClockIcon";
+import WavingHandIcon from "@/components/icons/WavingHandIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
+import {
+  DEFAULT_CHECK_IN_TIME,
+  DEFAULT_CHECK_OUT_TIME,
+} from "@/constants/bookingDateContent";
 import { Link } from "@/i18n/navigation";
 import { getMyBookings } from "@/lib/api/bookings";
-import { Booking } from "@/types/bookings";
 import {
   AUTH_TOKEN_KEY,
   SEND_UPDATE_REQUEST_PREFILL_KEY,
@@ -21,13 +28,13 @@ import {
   getPhoneHref,
 } from "@/lib/constants/contact";
 import { showToast } from "@/lib/toast";
-import { getDateFormat, openUrlWithFallback, parseDate } from "@/lib/utils";
-import { DateFormat } from "@/types/utils";
+import { cn, getDateFormat, openUrlWithFallback, parseDate } from "@/lib/utils";
 import { formatBookingDate } from "@/services/bookingService";
 import { selectProfile } from "@/store/features/authSlice";
 import { useAppSelector } from "@/store/hooks";
-import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { Booking } from "@/types/bookings";
+import { DateFormat } from "@/types/utils";
+
 import styles from "./styles/OverviewView.module.scss";
 
 interface OverviewViewProps {
@@ -224,7 +231,14 @@ export default function OverviewView({
     <div className={styles.container}>
       {/* Greeting Section */}
       <div className={styles.greetingSection}>
-        <h2 className={`${styles.greetingTitle}`}>👋 Hello, {greetingName}</h2>
+        <h2 className={styles.greetingTitle}>
+          <WavingHandIcon
+            width={30}
+            height={30}
+            className={styles.greetingIcon}
+          />
+          Hello, {greetingName}
+        </h2>
         <p className={styles.greetingSubtitle}>
           Your next adventure begins soon. Let&apos;s get everything ready!
         </p>
@@ -232,14 +246,15 @@ export default function OverviewView({
 
       {/* Your Next Adventure Card */}
       <div
-        className={`${styles.adventureCard} ${
-          !SHOW_OVERVIEW_SIDEBAR ? styles.adventureCardFull : ""
-        }`}
+        className={cn(
+          styles.adventureCard,
+          !SHOW_OVERVIEW_SIDEBAR && styles.adventureCardFull
+        )}
       >
         <div className={styles.cardHeader}>
           <h3 className="text-base md:text-lg">Your Next Adventure</h3>
           {upcomingBooking && (
-            <span className={`${styles.badge} text-xs`}>
+            <span className={cn(styles.badge, "text-xs")}>
               <ClockIcon width={16} height={16} />
               {getDaysToGoLabel(upcomingBooking.checkInDate)}
             </span>
@@ -252,9 +267,7 @@ export default function OverviewView({
             <div className={styles.imageGrid}>
               {shouldUseThreeImageLayout ? (
                 <>
-                  <div
-                    className={`${styles.imageItem} ${styles.imageItemFull}`}
-                  >
+                  <div className={cn(styles.imageItem, styles.imageItemFull)}>
                     <Image
                       src={bookingImages[0]}
                       alt="Cabins"
@@ -280,7 +293,7 @@ export default function OverviewView({
                   </div>
                 </>
               ) : (
-                <div className={`${styles.imageItem} ${styles.imageItemSolo}`}>
+                <div className={cn(styles.imageItem, styles.imageItemSolo)}>
                   <Image
                     src={bookingImages[0]}
                     alt="Upcoming booking"
@@ -311,6 +324,7 @@ export default function OverviewView({
                   {formatBookingDate({
                     dateString: upcomingBooking?.checkInDate,
                     policyTime: upcomingBooking?.checkInTime,
+                    defaultTime: DEFAULT_CHECK_IN_TIME,
                   }) || "N/A"}
                 </span>
               </div>
@@ -320,6 +334,7 @@ export default function OverviewView({
                   {formatBookingDate({
                     dateString: upcomingBooking?.checkOutDate,
                     policyTime: upcomingBooking?.checkOutTime,
+                    defaultTime: DEFAULT_CHECK_OUT_TIME,
                   }) || "N/A"}
                 </span>
               </div>
@@ -454,7 +469,7 @@ export default function OverviewView({
         <div className={styles.helpCenterGrid}>
           <a href={getPhoneHref()} className={styles.helpLink}>
             <svg
-              className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
+              className={cn(styles.helpLinkIcon, styles.iconOrange)}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -476,7 +491,7 @@ export default function OverviewView({
             onClick={handleEmailClick}
           >
             <svg
-              className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
+              className={cn(styles.helpLinkIcon, styles.iconOrange)}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -496,7 +511,7 @@ export default function OverviewView({
             onClick={handleSendUpdateRequestClick}
           >
             <svg
-              className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
+              className={cn(styles.helpLinkIcon, styles.iconOrange)}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -520,7 +535,7 @@ export default function OverviewView({
             className={styles.helpLink}
           >
             <WhatsAppIcon
-              className={`${styles.helpLinkIcon} ${styles.iconGreen}`}
+              className={cn(styles.helpLinkIcon, styles.iconGreen)}
             />
             <span className={styles.helpLinkText}>
               Chat with us on WhatsApp
@@ -528,7 +543,7 @@ export default function OverviewView({
           </a> */}
           <Link href="/faqs" className={styles.helpLink}>
             <svg
-              className={`${styles.helpLinkIcon} ${styles.iconOrange}`}
+              className={cn(styles.helpLinkIcon, styles.iconOrange)}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

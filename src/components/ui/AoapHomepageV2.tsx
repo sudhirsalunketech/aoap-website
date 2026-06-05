@@ -1,16 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
+
 import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import homepageStyles from "@/components/ui/styles/AoapHomepage.module.scss";
+
 import { useMobileLayoutState } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import { CAMPSPOT_URL } from "@/lib/constants/common";
-import dynamic from "next/dynamic";
-import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
 // Each gets a lightweight skeleton placeholder while the JS chunk loads.
@@ -126,7 +129,10 @@ export default function AoapHomepageV2() {
 
       {/* Desktop Sidebar: CSS-only breakpoint so SSR/first paint matches viewport (no hydration gate). */}
       <div
-        className={`hidden md:block h-[100%] ${homepageStyles.desktopSidebar} fixed z-[61]`}
+        className={cn(
+          "hidden md:block h-full fixed z-[61]",
+          homepageStyles.desktopSidebar
+        )}
       >
         <Sidebar />
       </div>
@@ -188,7 +194,7 @@ export default function AoapHomepageV2() {
           </video>
 
           {/* Copy, positioned over the video */}
-          <div className="absolute left-1/2 top-1/2 z-10 mt-10 w-full max-w-[340px] -translate-x-1/2 -translate-y-1/2 px-2 text-center text-white md:left-10 md:top-60 md:mt-0 md:max-w-fit md:w-auto md:translate-x-0 md:translate-y-0 md:px-0 md:pl-25 md:text-left">
+          <div className="absolute left-1/2 top-1/2 z-10 mt-10 w-full max-w-100 -translate-x-1/2 -translate-y-1/2 px-2 text-center text-white md:left-10 md:top-60 md:mt-0 md:max-w-fit md:w-auto md:translate-x-0 md:translate-y-0 md:px-0 md:pl-25 md:text-left">
             {/* <p
               className={`${isMobile ? "text-md" : "text-md"} opacity-90 resort-pool`}
             >
@@ -209,12 +215,13 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 px-4 text-center whitespace-nowrap">
-                    The Ultimate All-Inclusive Off-Road
+                    The Ultimate All-Inclusive Adventure Resort
                   </span>
                 </span>
                 <span className="block mt-2 mb-2">
                   {" "}
-                  Adventure Resort For Families
+                  Racing Clinics, Trail Rides, Premium Cabins, Chef-Curated
+                  Dining and More—All Included
                 </span>
               </span>
               {/* Desktop Version */}
@@ -222,7 +229,7 @@ export default function AoapHomepageV2() {
                 {/* <span className="block">
                   The Ultimate All-Inclusive Off-Road
                 </span> */}
-                <span className="relative inline-block py-3 min-h-[3.5rem] min-w-[280px]">
+                <span className="relative inline-block py-5 min-h-14 min-w-70">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
@@ -231,13 +238,17 @@ export default function AoapHomepageV2() {
                     className="object-contain"
                   />
                   <span className="relative z-10 whitespace-nowrap">
-                    The Ultimate All-Inclusive Off-Road{" "}
+                    The Ultimate All-Inclusive Adventure Resort
                   </span>
                 </span>
                 <br />
-                <span className="relative inline-block py-3 min-h-[3.5rem] min-w-[280px]">
+                <span className="relative inline-block py-3 min-h-14 min-w-70">
                   <span className="relative z-10 whitespace-nowrap">
-                    Adventure Resort For Families
+                    Racing Clinics, Trail Rides, Premium Cabins,
+                  </span>
+                  <br />
+                  <span className="relative z-10 whitespace-nowrap">
+                    Chef-Curated Dining and More—All Included.
                   </span>
                 </span>
                 {/* <span className="block mt-0.5">Dates Filling Fast.</span> */}
@@ -245,21 +256,32 @@ export default function AoapHomepageV2() {
             </h1>
 
             <p
-              className={`${isMobile ? "text-sm" : "text-lg 2xl:text-xl w-[85%] 2xl:w-[90%]"} opacity-90 font-syne`}
+              className={cn(
+                isMobile
+                  ? "text-sm"
+                  : "text-lg 2xl:text-xl w-[85%] 2xl:w-[90%]",
+                "opacity-90 font-syne"
+              )}
             >
               {
                 "Skip the planning. Cabins priced at maximum occupancy. From $250/person per"
               }
             </p>
             <p
-              className={`${isMobile ? "text-sm" : "text-lg 2xl:text-xl leading-relaxed"} opacity-90 font-syne`}
+              className={cn(
+                isMobile ? "text-sm" : "text-lg 2xl:text-xl leading-relaxed",
+                "opacity-90 font-syne"
+              )}
             >
               {
                 "night on weekdays and $300/person per night on weekends, every detail is handled"
               }
             </p>
             <p
-              className={`${isMobile ? "text-sm" : "text-lg 2xl:text-xl leading-relaxed"} opacity-90 font-syne`}
+              className={cn(
+                isMobile ? "text-sm" : "text-lg 2xl:text-xl leading-relaxed",
+                "opacity-90 font-syne"
+              )}
             >
               {
                 "— lodging, excursions, activities, meals & beverages all included. Pure thrills, zero headaches."
@@ -267,7 +289,7 @@ export default function AoapHomepageV2() {
             </p>
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
-              text="SECURE MY DATES"
+              text=" Book Your All-Inclusive Stay"
               variant="white"
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-6"
               onClick={handleBookClick}
@@ -283,17 +305,20 @@ export default function AoapHomepageV2() {
                 unoptimized
               /> */}
               <p className="mt-2 text-sm font-syne leading-relaxed opacity-90 md:text-base 2xl:text-lg">
-                {
-                  // "Next 30 bookings only: Click the button above to see what is all included in the stay before the slots fill up."
-                  "June is fully booked. July & August still available — claim your dates before they're gone."
-                }
+                All-inclusive packages range from $700 to $1,800/night (For 2-6
+                guests).
+                <br />
+                Note: Fully booked In June. Next Available Dates Mid-July.
               </p>
             </div>
           </div>
 
           {/* Jagged border at bottom of video section */}
           <div
-            className={`absolute bottom-0 left-0 right-0 z-20 ${homepageStyles.jaggedBorderTop}`}
+            className={cn(
+              "absolute bottom-0 left-0 right-0 z-20",
+              homepageStyles.jaggedBorderTop
+            )}
           />
         </section>
 
@@ -301,7 +326,10 @@ export default function AoapHomepageV2() {
         <div className="relative z-48 w-full overflow-visible">
           <GearheadExperience />
           <div
-            className={`absolute bottom-0 left-0 right-0 z-40 ${homepageStyles.jaggedBorderBottom}`}
+            className={cn(
+              "absolute bottom-0 left-0 right-0 z-40",
+              homepageStyles.jaggedBorderBottom
+            )}
           />
         </div>
         <HowItWork />

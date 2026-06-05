@@ -1,5 +1,5 @@
 import type { ApiError } from "@/types/error";
-import { DateFormat } from "@/types/utils";
+import { DateFormat, DebugLogType } from "@/types/utils";
 import { clsx, type ClassValue } from "clsx";
 import { format, isValid, parse, parseISO } from "date-fns";
 import { twMerge } from "tailwind-merge";
@@ -23,6 +23,28 @@ export type PluralizeOptions = {
   singular: string;
   plural: string;
   showCount?: boolean;
+};
+
+export function isDev(): boolean {
+  return process.env.NODE_ENV.toLowerCase() === "development";
+}
+
+export const debugLog = {
+  info: (...args: DebugLogType) => {
+    if (isDev()) {
+      console.log(...args);
+    }
+  },
+  error: (...args: DebugLogType) => {
+    if (isDev()) {
+      console.error(...args);
+    }
+  },
+  dir: (...args: DebugLogType) => {
+    if (isDev()) {
+      console.dir(...args);
+    }
+  },
 };
 
 /**
@@ -378,4 +400,8 @@ export const openUrlWithFallback = (
       onSuccess?.();
     }
   }, timeout);
+};
+
+export const calculatePercentage = (value: number, total: number) => {
+  return Math.round((value / total) * 100);
 };

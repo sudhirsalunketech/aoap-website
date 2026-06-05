@@ -12,7 +12,7 @@ import {
   removeFromLocalStorage,
   setToLocalStorage,
 } from "@/lib/utils";
-import { createAsyncThunk, createSlice, type Dispatch } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { AppDispatch } from "../index";
 
 /** ---------------- Types ---------------- */
@@ -29,6 +29,7 @@ type CartState = {
   loading: boolean;
   error: string | null;
   lastUpdated: string | null;
+  depositAmount?: number;
 };
 
 /** ---------------- Initial state ---------------- */
@@ -149,7 +150,7 @@ export const deleteCartItemThunk = createAsyncThunk<
         return rejectWithValue("No cart ID available");
       }
 
-      await deleteCartItem({ cartItemId });
+      await deleteCartItem({ cartItemId, cartId });
 
       // Fetch updated cart
       const response = (await getCartItems(cartId)) as unknown as Record<
@@ -235,6 +236,9 @@ const cartSlice = createSlice({
       state.lastUpdated = new Date().toISOString();
       removeFromLocalStorage(CART_ID);
     },
+    setDepositAmount(state, action: PayloadAction<number | undefined>) {
+      state.depositAmount = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -308,7 +312,7 @@ const cartSlice = createSlice({
   },
 });
 
-export const { clearCart } = cartSlice.actions;
+export const { clearCart, setDepositAmount } = cartSlice.actions;
 export default cartSlice.reducer;
 
 /** ---------------- Selectors ---------------- */
@@ -327,6 +331,11 @@ export const selectCartId = (state: { cart: CartState }) => {
   const cartData = state.cart.cartData;
   return (cartData?.cartId as string) || getFromLocalStorage<string>(CART_ID);
 };
+
+export const selectDepositAmount = (state: { cart: CartState }) => {
+  return state.cart.depositAmount;
+};
+
 export const selectCartSessionToken = (state: { cart: CartState }) =>
   (state.cart.cartData?.sessionToken as string) || null;
 export const selectCartTotalPrice = (state: { cart: CartState }) => {

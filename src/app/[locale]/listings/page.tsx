@@ -1,20 +1,26 @@
 "use client";
 
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
+import { format, parseISO } from "date-fns";
+import { useTranslations } from "next-intl";
+
+import BookingSummary from "@/components/common/BookingSummary";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import ShareCabinPopUp from "@/components/common/ShareCabinPopUp";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
 import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
+import MobileSidebar from "@/components/MobileSidebar";
 import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
-import { useRouter } from "@/i18n/navigation";
-// import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import BookingSummary from "@/components/common/BookingSummary";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import { whatsIncludedData } from "@/data/whatsIncludedData";
 import { useMobile } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
-import { BookingData } from "@/types/bookNowPopup";
-
+import { useRouter } from "@/i18n/navigation";
 import {
   CatalogProductAttributes,
   fetchBulkProductPricing,
@@ -22,6 +28,10 @@ import {
   mapApiResponseToProductPricing,
   ProductPricing,
 } from "@/lib/api/catalogs";
+import {
+  getFilterApiParamsFromSearchParams,
+  parseFiltersFromSearchParams,
+} from "@/lib/filters";
 import { cn } from "@/lib/utils";
 import {
   addToCartThunk,
@@ -35,15 +45,8 @@ import {
   selectListingsRefetchNonce,
 } from "@/store/features/listingsSearchSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { format, parseISO } from "date-fns";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import React, { Suspense, useCallback, useEffect, useState } from "react";
+import { BookingData } from "@/types/bookNowPopup";
 
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import ShareCabinPopUp from "@/components/common/ShareCabinPopUp";
-import MobileSidebar from "@/components/MobileSidebar";
 import styles from "./page.module.scss";
 
 function ListingsPageContent() {
@@ -138,30 +141,6 @@ function ListingsPageContent() {
     });
   };
 
-  // Read filter params from URL
-  const getFilterParams = () => {
-    const productCodes = searchParams.getAll("productCodes");
-    const amenityIds = searchParams
-      .getAll("amenityIds")
-      .map(Number)
-      .filter(Boolean);
-    const minPrice = searchParams.get("minPrice");
-    const maxPrice = searchParams.get("maxPrice");
-    const noOfBedrooms = searchParams.get("noOfBedrooms");
-    const noOfBeds = searchParams.get("noOfBeds");
-    const noOfBathrooms = searchParams.get("noOfBathrooms");
-
-    return {
-      ...(productCodes.length > 0 && { productCodes }),
-      ...(amenityIds.length > 0 && { amenityIds }),
-      ...(minPrice && { minPrice: parseInt(minPrice, 10) }),
-      ...(maxPrice && { maxPrice: parseInt(maxPrice, 10) }),
-      ...(noOfBedrooms && { noOfBedrooms: parseInt(noOfBedrooms, 10) }),
-      ...(noOfBeds && { noOfBeds: parseInt(noOfBeds, 10) }),
-      ...(noOfBathrooms && { noOfBathrooms: parseInt(noOfBathrooms, 10) }),
-    };
-  };
-
   const fetchListings = useCallback(
     async (params: {
       checkIn?: string;
@@ -181,9 +160,12 @@ function ListingsPageContent() {
       try {
         const numberOfGuests = params.adults + params.children;
 
-        // Note: If getFilterParams is defined outside,
-        // make sure it's also stable or call its logic here.
-        const filters = getFilterParams();
+        const filterParamsSource =
+          typeof window !== "undefined"
+            ? new URLSearchParams(window.location.search)
+            : searchParams;
+        const filterParams =
+          getFilterApiParamsFromSearchParams(filterParamsSource);
 
         const response = await fetchBulkProductPricing({
           startDate: params.checkIn,
@@ -191,7 +173,7 @@ function ListingsPageContent() {
           numberOfGuests,
           page: 1,
           limit: 10,
-          ...filters,
+          ...filterParams,
         });
 
         const mappedListings = (response.data || [])
@@ -208,9 +190,8 @@ function ListingsPageContent() {
       } finally {
         setLoading(false);
       }
-      // Add dependencies that the function uses internally
     },
-    [dispatch]
+    [dispatch, searchParams]
   );
   const handleShare = (data: HandleShareCabinTypes) => {
     setShareData(data);

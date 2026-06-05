@@ -19,11 +19,18 @@
 }
 
 .greetingTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 1.3rem;
   font-weight: $font-weight-semibold;
   color: $brand-black;
   font-family: $font-syne;
   margin-bottom: 0rem;
+}
+
+.greetingIcon {
+  flex-shrink: 0;
 }
 
 .greetingSubtitle {

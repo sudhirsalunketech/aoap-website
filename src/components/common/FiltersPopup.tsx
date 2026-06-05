@@ -1,5 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { startTransition, useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Range, getTrackBackground } from "react-range";
+
 import {
   Dialog,
   DialogContent,
@@ -7,13 +13,25 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useMobile } from "@/hooks/useMobile";
-import { useRouter } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import {
+  FILTER_AMENITIES,
+  FILTER_CABIN_VIEWS,
+  FILTER_MAX_PRICE,
+  FILTER_MIN_PRICE,
+  FILTER_PRICE_STEP,
+  FILTER_STAY_TYPES,
+} from "@/lib/constants/filters";
+import {
+  buildFilterState,
+  parseFiltersFromSearchParams,
+  writeFiltersToSearchParams,
+  type FilterState,
+} from "@/lib/filters";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { Range, getTrackBackground } from "react-range";
+import { requestListingsRefetch } from "@/store/features/listingsSearchSlice";
+import { useAppDispatch } from "@/store/hooks";
+
 import Checkbox from "./form-fields/Checkbox";
 import styles from "./styles/FiltersPopup.module.scss";
 
@@ -22,120 +40,86 @@ type FiltersPopupProps = {
   onApply?: (filters: FilterState) => void;
 };
 
-export type FilterState = {
-  productCodes: string[];
-  priceRange: [number, number];
-  bedrooms: number | null;
-  beds: number | null;
-  bathrooms: number | null;
-  amenityIds: number[];
-};
-
-// TODO: Verify productCode values with backend
-const STAY_TYPES = [
-  { label: "Duplex Cabins", productCode: "CABINS_DUP_FEN" },
-  { label: "Dry Cabins", productCode: "CABINS_DRY" },
-  { label: "Lakehouse Cabin", productCode: "CABINS_LAKEHOUSE" },
-  { label: "Family Cabins", productCode: "CABINS_FAMILY" },
-  { label: "Trackside Cabins", productCode: "CABINS_TRACKSIDE" },
-  { label: "Luxury One Bedroom", productCode: "CABINS_LUXURY_1BR" },
-];
-
-// TODO: Verify amenityId values with backend
-const AMENITIES = [
-  {
-    id: "air-conditioning",
-    amenityId: 5,
-    label: "Air Conditioning",
-    icon: "/icons/air-conditioning.svg",
-  },
-  {
-    id: "electricity",
-    amenityId: 6,
-    label: "Electricity",
-    icon: "/icons/power-cable.svg",
-  },
-  {
-    id: "heat",
-    amenityId: 7,
-    label: "Heat",
-    icon: "/icons/thermometer.svg",
-  },
-  {
-    id: "wifi",
-    amenityId: 8,
-    label: "WiFi",
-    icon: "/icons/wifi-rounded-border.svg",
-  },
-  {
-    id: "ceiling-fan",
-    amenityId: 9,
-    label: "Ceiling Fan",
-    icon: "/icons/fan.svg",
-  },
-  {
-    id: "king-size-bed",
-    amenityId: 10,
-    label: "King Size Bed",
-    icon: "/icons/bed.svg",
-  },
-];
-
-const CABIN_VIEWS = [
-  { id: "track-side", label: "Track Side" },
-  { id: "lake-view", label: "Lake View" },
-  { id: "trail-view", label: "Trail View" },
-];
-
-const MIN_PRICE = 0;
-const MAX_PRICE = 10000;
-const STEP = 100;
-
 export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
   const isMobile = useMobile();
+  const dispatch = useAppDispatch();
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
+  const isListingsPage = pathname.includes("/listings");
 
-  // Initialize state from URL search params
-  const urlProductCodes = searchParams.getAll("productCodes");
-  const urlAmenityIds = searchParams
-    .getAll("amenityIds")
-    .map(Number)
-    .filter(Boolean);
-  const urlMinPrice = searchParams.get("minPrice");
-  const urlMaxPrice = searchParams.get("maxPrice");
-  const urlBedrooms = searchParams.get("noOfBedrooms");
-  const urlBeds = searchParams.get("noOfBeds");
-  const urlBathrooms = searchParams.get("noOfBathrooms");
+  const initialFromUrl = parseFiltersFromSearchParams(searchParams);
 
-  const [stayTypes, setStayTypes] = useState<string[]>(urlProductCodes);
-  const [priceRange, setPriceRange] = useState<[number, number]>([
-    urlMinPrice ? parseInt(urlMinPrice, 10) : MIN_PRICE,
-    urlMaxPrice ? parseInt(urlMaxPrice, 10) : MAX_PRICE,
-  ]);
+  const [stayTypes, setStayTypes] = useState<string[]>(
+    () => initialFromUrl.productCodes
+  );
+  const [priceRange, setPriceRange] = useState<[number, number]>(
+    () => initialFromUrl.priceRange
+  );
   const [bedrooms, setBedrooms] = useState<number | null>(
-    urlBedrooms ? parseInt(urlBedrooms, 10) : null
+    () => initialFromUrl.bedrooms
   );
-  const [beds, setBeds] = useState<number | null>(
-    urlBeds ? parseInt(urlBeds, 10) : null
-  );
+  const [beds, setBeds] = useState<number | null>(() => initialFromUrl.beds);
+
   const [bathrooms, setBathrooms] = useState<number | null>(
-    urlBathrooms ? parseInt(urlBathrooms, 10) : null
+    () => initialFromUrl.bathrooms
   );
   const [amenities, setAmenities] = useState<string[]>(
-    urlAmenityIds
-      .map((id) => {
-        const match = AMENITIES.find((a) => a.amenityId === id);
-        return match?.id ?? "";
-      })
-      .filter(Boolean)
+    () => initialFromUrl.amenities
   );
   const [cabinViews, setCabinViews] = useState<string[]>([]);
   const [isApplyHovered, setIsApplyHovered] = useState(false);
   const [stepFreeAccess, setStepFreeAccess] = useState(false);
   const [disabilityParking, setDisabilityParking] = useState(false);
   const [wideEntrance, setWideEntrance] = useState(false);
+
+  const applyFilterStateFromUrl = useCallback(() => {
+    const fromUrl = parseFiltersFromSearchParams(searchParams);
+    setStayTypes(fromUrl.productCodes);
+    setPriceRange(fromUrl.priceRange);
+    setBedrooms(fromUrl.bedrooms);
+    setBeds(fromUrl.beds);
+    setBathrooms(fromUrl.bathrooms);
+    setAmenities(fromUrl.amenities);
+  }, [searchParams]);
+
+  // When the filter panel opens, load current applied filters from the URL
+  useEffect(() => {
+    applyFilterStateFromUrl();
+  }, [applyFilterStateFromUrl]);
+
+  const applyFiltersToUrl = useCallback(
+    (filters: FilterState) => {
+      if (!isListingsPage) return;
+
+      const params = writeFiltersToSearchParams(
+        new URLSearchParams(searchParams.toString()),
+        filters
+      );
+      const nextQuery = params.toString();
+      const currentQuery =
+        typeof window !== "undefined"
+          ? window.location.search.slice(1)
+          : searchParams.toString();
+
+      if (nextQuery !== currentQuery) {
+        startTransition(() => {
+          router.replace(`${pathname}?${nextQuery}`, { scroll: false });
+        });
+      }
+    },
+    [dispatch, isListingsPage, pathname, router, searchParams]
+  );
+
+  const clearedFilterState = (): FilterState => ({
+    productCodes: [],
+    priceRange: [FILTER_MIN_PRICE, FILTER_MAX_PRICE],
+    bedrooms: null,
+    beds: null,
+    bathrooms: null,
+    amenityIds: [],
+  });
 
   // Lock body scroll when mobile bottom sheet is open
   useEffect(() => {
@@ -187,33 +171,43 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
     }
   };
 
+  const handleBedroomsChange = (value: number | null) => {
+    setBedrooms(value);
+  };
+
+  const handleBedsChange = (value: number | null) => {
+    setBeds(value);
+  };
+
+  const handleBathroomsChange = (value: number | null) => {
+    setBathrooms(value);
+  };
+
+  const handlePriceRangeChange = (range: [number, number]) => {
+    setPriceRange(range);
+  };
+
   const handleCounterChange = (
     value: number | null,
-    setter: (value: number | null) => void
+    onChange: (value: number | null) => void
   ) => {
-    if (value === null) {
-      setter(1);
-    } else if (value >= 20) {
-      setter(null); // Back to "Any"
-    } else {
-      setter(value + 1);
-    }
+    if (value === null) onChange(1);
+    else if (value >= 20) onChange(null);
+    else onChange(value + 1);
   };
 
   const handleCounterDecrement = (
     value: number | null,
-    setter: (value: number | null) => void
+    onChange: (value: number | null) => void
   ) => {
-    if (value === null || value <= 1) {
-      setter(null); // Back to "Any"
-    } else {
-      setter(value - 1);
-    }
+    if (value === null || value <= 1) onChange(null);
+    else onChange(value - 1);
   };
 
   const handleClearAll = () => {
+    const cleared = clearedFilterState();
     setStayTypes([]);
-    setPriceRange([MIN_PRICE, MAX_PRICE]);
+    setPriceRange(cleared.priceRange);
     setBedrooms(null);
     setBeds(null);
     setBathrooms(null);
@@ -222,69 +216,22 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
     setStepFreeAccess(false);
     setDisabilityParking(false);
     setWideEntrance(false);
-
-    // Remove filter params from URL, keep booking params
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("productCodes");
-    params.delete("amenityIds");
-    params.delete("minPrice");
-    params.delete("maxPrice");
-    params.delete("noOfBedrooms");
-    params.delete("noOfBeds");
-    params.delete("noOfBathrooms");
-    router.push(`/listings?${params.toString()}`, { scroll: false });
+    applyFiltersToUrl(cleared);
+    onApply?.(cleared);
     setOpen(false);
   };
 
-  const buildFilterUrl = (filters: FilterState): string => {
-    const params = new URLSearchParams(searchParams.toString());
-
-    // Remove existing filter params
-    params.delete("productCodes");
-    params.delete("amenityIds");
-    params.delete("minPrice");
-    params.delete("maxPrice");
-    params.delete("noOfBedrooms");
-    params.delete("noOfBeds");
-    params.delete("noOfBathrooms");
-
-    // Add new filter params (only if they have non-default values)
-    filters.productCodes.forEach((code) => params.append("productCodes", code));
-
-    filters.amenityIds.forEach((id) =>
-      params.append("amenityIds", id.toString())
-    );
-
-    if (filters.priceRange[0] > MIN_PRICE)
-      params.set("minPrice", filters.priceRange[0].toString());
-    if (filters.priceRange[1] < MAX_PRICE)
-      params.set("maxPrice", filters.priceRange[1].toString());
-
-    if (filters.bedrooms != null)
-      params.set("noOfBedrooms", filters.bedrooms.toString());
-    if (filters.beds != null) params.set("noOfBeds", filters.beds.toString());
-    if (filters.bathrooms != null)
-      params.set("noOfBathrooms", filters.bathrooms.toString());
-
-    return `/listings?${params.toString()}`;
-  };
-
   const handleApply = () => {
-    const selectedAmenityIds = amenities
-      .map((id) => AMENITIES.find((a) => a.id === id)?.amenityId)
-      .filter((id): id is number => id != null);
-
-    const filters: FilterState = {
+    const filters = buildFilterState({
       productCodes: stayTypes,
       priceRange,
       bedrooms,
       beds,
       bathrooms,
-      amenityIds: selectedAmenityIds,
-    };
-
+      amenities,
+    });
+    applyFiltersToUrl(filters);
     onApply?.(filters);
-    router.push(buildFilterUrl(filters), { scroll: false });
     setOpen(false);
   };
 
@@ -334,7 +281,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
             <div className="sm:mt-0">
               <h3 className="filter-section-title my-4 ">Type of Stay</h3>
               <div className="flex flex-wrap gap-3 mt-2.5">
-                {STAY_TYPES.map((type) => {
+                {FILTER_STAY_TYPES.map((type) => {
                   const isSelected = stayTypes.includes(type.productCode);
                   return (
                     <button
@@ -365,10 +312,12 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
               <div className="mt-6">
                 <Range
                   values={priceRange}
-                  step={STEP}
-                  min={MIN_PRICE}
-                  max={MAX_PRICE}
-                  onChange={(values) => setPriceRange([values[0], values[1]])}
+                  step={FILTER_PRICE_STEP}
+                  min={FILTER_MIN_PRICE}
+                  max={FILTER_MAX_PRICE}
+                  onChange={(values) =>
+                    handlePriceRangeChange([values[0], values[1]])
+                  }
                   renderTrack={({ props, children }) => (
                     <div
                       {...props}
@@ -379,8 +328,8 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                         background: getTrackBackground({
                           values: priceRange,
                           colors: ["#E2E2E2", "#E48109", "#E2E2E2"],
-                          min: MIN_PRICE,
-                          max: MAX_PRICE,
+                          min: FILTER_MIN_PRICE,
+                          max: FILTER_MAX_PRICE,
                         }),
                       }}
                     >
@@ -403,7 +352,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   )}
                 />
                 <div className="flex justify-between mt-6 gap-3">
-                  <div className="w-[140px]">
+                  <div className="w-35">
                     <label className="filter-input-label">Minimum</label>
                     <div className="relative mt-1">
                       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600">
@@ -414,19 +363,24 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                         value={priceRange[0]}
                         onChange={(e) => {
                           const value = Math.max(
-                            MIN_PRICE,
+                            FILTER_MIN_PRICE,
                             Math.min(
-                              MAX_PRICE,
-                              parseInt(e.target.value) || MIN_PRICE
+                              FILTER_MAX_PRICE,
+                              parseInt(e.target.value) || FILTER_MIN_PRICE
                             )
                           );
-                          setPriceRange([value, priceRange[1]]);
+                          handlePriceRangeChange([value, priceRange[1]]);
                         }}
-                        className="w-full pl-7 pr-3 py-2 border border-[#E2E2E2] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F5A039]"
+                        onKeyDown={(e) => {
+                          if (e.key === "+" || e.key === "-") {
+                            e.preventDefault();
+                          }
+                        }}
+                        className="w-full pl-7 pr-3 py-2 border border-(--pale-gray) rounded-lg focus:outline-none focus:ring-2 focus:ring-(--brand-orange)"
                       />
                     </div>
                   </div>
-                  <div className="w-[140px]">
+                  <div className="w-35">
                     <label className="filter-input-label">Maximum</label>
                     <div className="relative mt-1">
                       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600">
@@ -439,13 +393,18 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                           const value = Math.max(
                             priceRange[0],
                             Math.min(
-                              MAX_PRICE,
-                              parseInt(e.target.value) || MAX_PRICE
+                              FILTER_MAX_PRICE,
+                              parseInt(e.target.value) || FILTER_MAX_PRICE
                             )
                           );
-                          setPriceRange([priceRange[0], value]);
+                          handlePriceRangeChange([priceRange[0], value]);
                         }}
-                        className="w-full pl-7 pr-3 py-2 border border-[#E2E2E2] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F5A039]"
+                        onKeyDown={(e) => {
+                          if (e.key === "+" || e.key === "-") {
+                            e.preventDefault();
+                          }
+                        }}
+                        className="w-full pl-7 pr-3 py-2 border border-(--pale-gray) rounded-lg focus:outline-none focus:ring-2 focus:ring-(--brand-orange)"
                       />
                     </div>
                   </div>
@@ -462,15 +421,19 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                   {
                     label: "No. of Bedrooms",
                     value: bedrooms,
-                    setter: setBedrooms,
+                    onChange: handleBedroomsChange,
                   },
-                  { label: "No. of Beds", value: beds, setter: setBeds },
+                  {
+                    label: "No. of Beds",
+                    value: beds,
+                    onChange: handleBedsChange,
+                  },
                   {
                     label: "No. of Bathrooms",
                     value: bathrooms,
-                    setter: setBathrooms,
+                    onChange: handleBathroomsChange,
                   },
-                ].map(({ label, value, setter }) => (
+                ].map(({ label, value, onChange }) => (
                   <div
                     key={label}
                     className="flex items-center justify-between filter-counter-row"
@@ -479,7 +442,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
-                        onClick={() => handleCounterDecrement(value, setter)}
+                        onClick={() => handleCounterDecrement(value, onChange)}
                         className={styles.counterButton}
                       >
                         <Image
@@ -495,7 +458,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
                       </span>
                       <button
                         type="button"
-                        onClick={() => handleCounterChange(value, setter)}
+                        onClick={() => handleCounterChange(value, onChange)}
                         className={styles.counterButton}
                       >
                         <Image
@@ -517,7 +480,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
             <div>
               <h3 className="filter-section-title">Amenities</h3>
               <div className="flex flex-wrap gap-1.5 mt-2.5">
-                {AMENITIES.map((amenity) => {
+                {FILTER_AMENITIES.map((amenity) => {
                   const isSelected = amenities.includes(amenity.id);
                   return (
                     <button
@@ -550,7 +513,7 @@ export default function FiltersPopup({ children, onApply }: FiltersPopupProps) {
             <div>
               <h3 className="filter-section-title">Cabin View</h3>
               <div className="flex flex-wrap gap-1.5 mt-2.5">
-                {CABIN_VIEWS.map((view) => {
+                {FILTER_CABIN_VIEWS.map((view) => {
                   const isSelected = cabinViews.includes(view.id);
                   return (
                     <button

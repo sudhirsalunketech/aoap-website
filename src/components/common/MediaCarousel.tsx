@@ -1,5 +1,6 @@
+import { cn } from "@/lib/utils";
 import styles from "@/styles/scss/carousel.module.scss";
-import { X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 export type MediaType = "image" | "video";
@@ -109,10 +110,17 @@ export default function MediaCarousel({
   }, [currentIndex]);
 
   const hasMultiple = mediaItems.length > 1;
+  const lastIndex = mediaItems.length - 1;
+  const canGoPrev = hasMultiple && currentIndex > 0;
+  const canGoNext = hasMultiple && currentIndex < lastIndex;
 
-  const goToNext = () => setCurrentIndex((i) => (i + 1) % mediaItems.length);
-  const goToPrev = () =>
-    setCurrentIndex((i) => (i - 1 + mediaItems.length) % mediaItems.length);
+  const goToNext = useCallback(() => {
+    setCurrentIndex((i) => (i < lastIndex ? i + 1 : i));
+  }, [lastIndex]);
+
+  const goToPrev = useCallback(() => {
+    setCurrentIndex((i) => (i > 0 ? i - 1 : i));
+  }, []);
 
   const currentMedia = mediaItems[currentIndex];
 
@@ -257,8 +265,9 @@ export default function MediaCarousel({
   }, [isDragging, mouseStart, mouseEnd, hasMultiple, goToNext, goToPrev]);
 
   useEffect(() => {
+    if (!hasMultiple) return;
     scrollActiveThumbnail();
-  }, [scrollActiveThumbnail]);
+  }, [scrollActiveThumbnail, hasMultiple]);
 
   if (!isEmbedded && !isOpen) return null;
   if (!mediaItems.length) return null;
@@ -277,10 +286,11 @@ export default function MediaCarousel({
       {/* MAIN VIEWPORT */}
       <div className="relative w-full max-w-5xl ">
         <div
-          className={`
-            relative w-full rounded-3xl overflow-hidden h-75 md:h-100 2xl:h-136 ${styles["custom-shadow"]}
-            ${className ?? ""}
-          `}
+          className={cn(
+            "relative w-full overflow-hidden rounded-3xl h-75 md:h-100 2xl:h-136",
+            styles["custom-shadow"],
+            className
+          )}
         >
           <div
             className="relative w-full h-full cursor-grab active:cursor-grabbing select-none"
@@ -293,34 +303,33 @@ export default function MediaCarousel({
             <MediaContent mediaItem={currentMedia} />
           </div>
 
-          {/* PREV / NEXT BUTTONS */}
-          <button
-            onClick={goToPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 shadow-lg w-8 h-8 rounded-full flex items-center justify-center z-10 hover:bg-white transition-colors"
-          >
-            <Image
-              src="/icons/back-arrow.svg"
-              alt="Prev"
-              width={14}
-              height={14}
-              style={{
-                filter:
-                  "invert(48%) sepia(92%) saturate(747%) hue-rotate(2deg) brightness(101%) contrast(101%)",
-              }}
-            />
-          </button>
+          {canGoPrev && (
+            <button
+              type="button"
+              onClick={goToPrev}
+              className="absolute group left-4 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full shadow-lg transition-colors bg-white hover:bg-(--brand-orange)"
+              aria-label="Previous image"
+            >
+              <ArrowLeft
+                className="size-3.5 text-(--brand-orange) w-6 group-hover:text-white"
+                aria-hidden
+              />
+            </button>
+          )}
 
-          <button
-            onClick={goToNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 shadow-lg w-8 h-8 rounded-full flex items-center justify-center z-10 hover:bg-white transition-colors"
-          >
-            <Image
-              src="/icons/arrow-forward.svg"
-              alt="Next"
-              width={14}
-              height={14}
-            />
-          </button>
+          {canGoNext && (
+            <button
+              type="button"
+              onClick={goToNext}
+              className="absolute group right-4 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full shadow-lg transition-colors bg-white hover:bg-(--brand-orange)"
+              aria-label="Next image"
+            >
+              <ArrowRight
+                className="size-3.5 text-(--brand-orange) w-6 group-hover:text-white"
+                aria-hidden
+              />
+            </button>
+          )}
 
           {currentMedia.title && (
             <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/70 to-transparent px-4 py-3 sm:px-6 sm:py-4">
@@ -332,36 +341,38 @@ export default function MediaCarousel({
         </div>
       </div>
 
-      {/* THUMBNAILS STRIP */}
-      <div className={`mt-4 w-full flex justify-center`}>
-        {" "}
-        <div
-          ref={thumbnailsRef}
-          className="flex gap-3 overflow-x-scroll pb-2 scrollbar-hide max-w-[95%] mx-auto"
-        >
-          {mediaItems.map((media, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
-                index === currentIndex
-                  ? "border-[#F5A039]"
-                  : "border-transparent opacity-100"
-              }`}
-            >
-              <Image
-                src={media.thumbnailSrc || media.src}
-                alt={media.alt}
-                className="w-full h-full object-cover"
-                width={160}
-                height={112}
-                quality={80}
-                sizes="80px"
-              />
-            </button>
-          ))}
+      {hasMultiple && (
+        <div className="mt-4 flex w-full justify-center">
+          <div
+            ref={thumbnailsRef}
+            className="mx-auto flex max-w-11/12 gap-3 overflow-x-scroll pb-2 scrollbar-hide"
+          >
+            {mediaItems.map((media, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setCurrentIndex(index)}
+                className={cn(
+                  "relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all",
+                  index === currentIndex
+                    ? "border-(--brand-orange)"
+                    : "border-transparent opacity-100"
+                )}
+              >
+                <Image
+                  src={media.thumbnailSrc || media.src}
+                  alt={media.alt}
+                  className="h-full w-full object-cover"
+                  width={160}
+                  height={112}
+                  quality={80}
+                  sizes="80px"
+                />
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

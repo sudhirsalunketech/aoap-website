@@ -195,7 +195,10 @@ export const getCartItems = (cartId: string) => {
   return axiosAPI.get(`/cart/${cartId}`);
 };
 
-export const deleteCartItem = (payload: { cartItemId: string }) => {
+export const deleteCartItem = (payload: {
+  cartItemId: string;
+  cartId: string;
+}) => {
   return axiosAPI.delete("/cart/item", { data: payload });
 };
 
@@ -222,6 +225,7 @@ export type CreateCheckoutSessionPayload = {
   sessionToken: string;
   successUrl: string;
   cancelUrl: string;
+  paymentQuoteId?: string;
 };
 
 export type CreateCheckoutSessionResponse = {
