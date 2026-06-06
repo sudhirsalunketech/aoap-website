@@ -157,6 +157,12 @@ type BookingSummaryProps = {
   showMobileProceedButton?: boolean;
   /** Label for the mobile sticky CTA (defaults to "Proceed to Payment"). */
   mobileProceedButtonLabel?: string;
+  /** Overrides default "Proceed to Payment" when `showActions` is true. */
+  proceedButtonLabel?: string;
+  /** Navigation target for proceed CTA (defaults to addons with current query). */
+  proceedHref?: string;
+  /** When true, proceed without requiring the remaining-guests checkbox (e.g. addons → checkout). */
+  bypassRemainingGuestsCheck?: boolean;
   /** Disables proceed CTAs (e.g. checkout guest info still in edit mode). */
   proceedDisabled?: boolean;
 };
@@ -173,6 +179,9 @@ export default function BookingSummary({
   isMobile = false,
   showMobileProceedButton = true,
   mobileProceedButtonLabel = "Proceed to Payment",
+  proceedButtonLabel,
+  proceedHref: proceedHrefProp,
+  bypassRemainingGuestsCheck = false,
   proceedDisabled = false,
 }: BookingSummaryProps) {
   const t = useTranslations("Listings");
@@ -206,9 +215,10 @@ export default function BookingSummary({
   } | null>(null);
   const prevRemainingGuestsRef = useRef(0);
   const currentQueryString = searchParams.toString();
-  const checkoutHref = currentQueryString
-    ? `/checkout-page?${currentQueryString}`
-    : "/checkout-page";
+  const proceedHref =
+    proceedHrefProp ??
+    (currentQueryString ? `/addons?${currentQueryString}` : "/addons");
+  const resolvedProceedButtonLabel = proceedButtonLabel ?? "Proceed to Payment";
   const listingsHref = currentQueryString
     ? `/listings?${currentQueryString}`
     : "/listings";
@@ -281,7 +291,7 @@ export default function BookingSummary({
       0
     );
     const remain = Math.max(0, guestCount - totalForRemain);
-    if (remain > 0 && !skipRemainingGuests) {
+    if (!bypassRemainingGuestsCheck && remain > 0 && !skipRemainingGuests) {
       setSkipRemainingGuestsError(true);
       return;
     }
@@ -297,7 +307,7 @@ export default function BookingSummary({
         }
         return;
       }
-      router.push(checkoutHref);
+      router.push(proceedHref);
       // Keep "Processing..." until checkout-page mounts and this unmounts
     } catch {
       setIsProceeding(false);
@@ -681,7 +691,7 @@ export default function BookingSummary({
                     isProceeding
                       ? "Processing..."
                       : showActions
-                        ? "Proceed to Payment"
+                        ? resolvedProceedButtonLabel
                         : mobileProceedButtonLabel
                   }
                   className={cn(
@@ -703,7 +713,7 @@ export default function BookingSummary({
                     isProceeding
                       ? "Processing..."
                       : showActions
-                        ? "Proceed to Payment"
+                        ? resolvedProceedButtonLabel
                         : mobileProceedButtonLabel
                   }
                   className={cn(
@@ -868,7 +878,7 @@ export default function BookingSummary({
                     isProceeding
                       ? "Processing..."
                       : showActions
-                        ? "Proceed to Payment"
+                        ? resolvedProceedButtonLabel
                         : mobileProceedButtonLabel
                   }
                   className={cn(
