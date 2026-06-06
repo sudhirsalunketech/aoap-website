@@ -206,7 +206,7 @@ export default function AoapHomepageV2() {
                 {/* <span className="block">
                   The Ultimate All-Inclusive Off-Road
                 </span> */}
-                <span className="relative inline-flex items-center justify-center px-3 min-h-[3rem] w-full max-w-[340px]">
+                <span className="relative inline-flex items-center justify-center px-3 min-h-12 w-full max-w-85">
                   <Image
                     src="/icons/home-heading-bg.svg"
                     alt="heading-bg"
@@ -218,7 +218,7 @@ export default function AoapHomepageV2() {
                     The Ultimate All-Inclusive Adventure Resort
                   </span>
                 </span>
-                <span className="block mt-2 mb-2">
+                <span className="block">
                   {" "}
                   Racing Clinics, Trail Rides, Premium Cabins, Chef-Curated
                   Dining and More—All Included
@@ -242,7 +242,7 @@ export default function AoapHomepageV2() {
                   </span>
                 </span>
                 <br />
-                <span className="relative inline-block py-3 min-h-14 min-w-70">
+                <span className="relative inline-block py-2 min-h-14 min-w-70">
                   <span className="relative z-10 whitespace-nowrap">
                     Racing Clinics, Trail Rides, Premium Cabins,
                   </span>
@@ -255,7 +255,7 @@ export default function AoapHomepageV2() {
               </span>
             </h1>
 
-            <p
+            {/* <p
               className={cn(
                 isMobile
                   ? "text-sm"
@@ -267,31 +267,11 @@ export default function AoapHomepageV2() {
                 "Skip the planning. Cabins priced at maximum occupancy. From $250/person per"
               }
             </p>
-            <p
-              className={cn(
-                isMobile ? "text-sm" : "text-lg 2xl:text-xl leading-relaxed",
-                "opacity-90 font-syne"
-              )}
-            >
-              {
-                "night on weekdays and $300/person per night on weekends, every detail is handled"
-              }
-            </p>
-            <p
-              className={cn(
-                isMobile ? "text-sm" : "text-lg 2xl:text-xl leading-relaxed",
-                "opacity-90 font-syne"
-              )}
-            >
-              {
-                "— lodging, excursions, activities, meals & beverages all included. Pure thrills, zero headaches."
-              }
-            </p>
             {/* SEE WHAT’S INCLUDED */}
             <CTAButtonV2
               text=" Book Your All-Inclusive Stay"
               variant="white"
-              className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-6"
+              className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-3"
               onClick={handleBookClick}
             />
 
@@ -304,7 +284,7 @@ export default function AoapHomepageV2() {
                 className={`object-contain w-[100px] h-auto ${isMobile ? "" : "ml-[-10px]"}`}
                 unoptimized
               /> */}
-              <p className="mt-2 text-sm font-syne leading-relaxed opacity-90 md:text-base 2xl:text-lg">
+              <p className="mt-2 text-sm font-syne leading-relaxed opacity-90 md:text-lg 2xl:text-xl">
                 All-inclusive packages range from $700 to $1,800/night (For 2-6
                 guests).
                 <br />
