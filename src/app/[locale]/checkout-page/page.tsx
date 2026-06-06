@@ -50,7 +50,8 @@ const CheckoutPageContent: React.FC = () => {
   const cartItems = useAppSelector(selectCartItems);
   const hasCartItems = cartItems.length > 0;
   const isMobile = useMobile();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [guestInfoEditing, setGuestInfoEditing] = useState<boolean>(false);
   const mobilePayNowRef = useRef<(() => void) | null>(null);
   useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
@@ -98,6 +99,7 @@ const CheckoutPageContent: React.FC = () => {
               <CheckoutForm
                 activeTab={activeTab}
                 onActiveTabChange={setActiveTab}
+                onGuestInfoEditingChange={setGuestInfoEditing}
                 onRegisterMobilePayNow={(handler) => {
                   mobilePayNowRef.current = handler;
                 }}
@@ -137,6 +139,7 @@ const CheckoutPageContent: React.FC = () => {
               showActions={false}
               isMobile
               showMobileProceedButton
+              proceedDisabled={guestInfoEditing}
               mobileProceedButtonLabel={
                 activeTab === CheckoutTab.Payment
                   ? "Pay Now"
@@ -144,6 +147,7 @@ const CheckoutPageContent: React.FC = () => {
               }
               onProceedToPayment={() => {
                 if (activeTab === CheckoutTab.Info) {
+                  if (guestInfoEditing) return;
                   setActiveTab(CheckoutTab.Payment);
                   return;
                 }

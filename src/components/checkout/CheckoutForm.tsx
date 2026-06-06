@@ -1,5 +1,6 @@
 "use client";
 
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import ForgotPassword from "@/components/common/ForgotPassword";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
@@ -402,6 +403,13 @@ const PaymentDetails: React.FC<{
     return null;
   }, [cartId, totalPrice, depositAmount]);
 
+  debugLog.info(
+    "partial payment enabled: ",
+    isPartialPaymentEnabled,
+    "deposit: ",
+    depositAmount
+  );
+
   useEffect(() => {
     fetchPartialPaymentValdations();
   }, [fetchPartialPaymentValdations]);
@@ -413,14 +421,6 @@ const PaymentDetails: React.FC<{
     });
   }, [onRegisterMobilePayNow]);
 
-  // console.log('is Form valid', isValid, errors, 'values', getValues())
-
-  debugLog.info(
-    "partial payment enabled: ",
-    isPartialPaymentEnabled,
-    "deposit: ",
-    depositAmount
-  );
   return (
     <form className={styles.paymentDetails} onSubmit={handleSubmit(onSubmit)}>
       {/* Payment Options */}
@@ -665,12 +665,14 @@ type CheckoutFormProps = {
   activeTab: CheckoutTab;
   onActiveTabChange: (tab: CheckoutTab) => void;
   onRegisterMobilePayNow?: (handler: () => void) => void;
+  onGuestInfoEditingChange?: (editing: boolean) => void;
 };
 
 const CheckoutForm: React.FC<CheckoutFormProps> = ({
   activeTab,
   onActiveTabChange,
   onRegisterMobilePayNow,
+  onGuestInfoEditingChange,
 }) => {
   // Get cartId and total amount (incl. tax) from Redux
   const cartId = useAppSelector(selectCartId);
@@ -684,43 +686,16 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   const isPhoneViewport = useMobile();
   const router = useRouter();
 
-  useEffect(() => {
-    setAuthMounted(true);
-    if (!rawIsAuthed) return;
-    void dispatch(fetchProfileThunk());
-  }, [rawIsAuthed, dispatch]);
-
   const searchParams = useSearchParams();
   const paymentStatus = searchParams.get("payment");
 
   const [isInfoCompleted, setIsInfoCompleted] = useState<boolean>(false);
+  const [isEditingGuestInfo, setIsEditingGuestInfo] = useState<boolean>(false);
   const checkoutCardRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (activeTab !== CheckoutTab.Payment) return;
-
-    const frame = requestAnimationFrame(() => {
-      checkoutCardRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, [activeTab]);
-
-  useEffect(() => {
-    if (paymentStatus === "failed") {
-      showToast.error(
-        "Payment Failed",
-        "Your payment could not be completed. Please try again.",
-        { duration: 10000 }
-      );
-      const url = new URL(window.location.href);
-      url.searchParams.delete("payment");
-      router.replace(url.pathname + url.search);
-    }
-  }, [paymentStatus]);
+  const guestFieldsReadOnly = isAuthed && !isEditingGuestInfo;
+  const isGuestFieldReadOnly = (fieldId: string) =>
+    guestFieldsReadOnly || (isAuthed && fieldId === "email");
 
   // Login mode toggle (phone first to match checkout mock)
   const [loginMode, setLoginMode] = useState<"phone" | "email">("phone");
@@ -768,14 +743,6 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     setCheckoutPhoneLoginFullMobile("");
     setCheckoutPhoneLoginReentryFromOtp(false);
   }, []);
-
-  useEffect(() => {
-    if (checkoutPhoneLoginStep !== "otp") return;
-    const interval = setInterval(() => {
-      setCheckoutPhoneOtpTimer((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [checkoutPhoneLoginStep]);
 
   const getCheckoutPhoneOtpAuthToken = () =>
     checkoutPhoneOtpToken ??
@@ -1042,7 +1009,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     setValue,
     watch,
     getValues,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
     mode: "onChange",
@@ -1094,7 +1061,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     errors.countryCode?.message ??
     errors.phoneCountryIso?.message;
 
-  useEffect(() => {
+  const applyProfileToGuestForm = useCallback(() => {
     if (!profile) return;
     reset((prev) => {
       const {
@@ -1137,23 +1104,12 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     return { ...base, type: "select" as const, options: regions };
   }, [selectedCountry]);
 
-  useEffect(() => {
-    const regions = getRegionsForCountryName(selectedCountry || "");
-    if (!regions?.length) return;
-    const current = getValues("stateProvince");
-    if (current && !regions.includes(current)) {
-      setValue("stateProvince", "", {
-        shouldValidate: true,
-        shouldDirty: true,
-      });
-    }
-  }, [selectedCountry, getValues, setValue]);
-
   /** RHF `isValid` can stay false with `delayError` + resolver; mirror Zod for the CTA. */
   const formValues = watch();
   if (!formValues.dob) formValues.dob = undefined;
   const result = checkoutSchema.safeParse(formValues);
   const isFormSubmittable = result.success;
+  const hasUnsavedGuestEdits = isEditingGuestInfo && isDirty;
 
   // Login form (for the login section)
   const {
@@ -1169,12 +1125,6 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
 
   const [isGuest, setIsGuest] = useState<boolean>(true);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (isGuest || loginMode !== "phone") {
-      resetCheckoutPhoneLogin();
-    }
-  }, [isGuest, loginMode, resetCheckoutPhoneLogin]);
 
   const handleGoogleLogin = () => {
     const apiBase =
@@ -1219,11 +1169,16 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     }
   };
 
-  const onSubmit = async (data: CheckoutFormValues) => {
+  const submitGuestDetails = async (
+    data: CheckoutFormValues,
+    options?: { advanceToPayment?: boolean }
+  ) => {
     if (!cartId) {
       console.error("Cart ID is not available");
       return;
     }
+
+    const advanceToPayment = options?.advanceToPayment ?? true;
 
     setIsSubmitting(true);
     dispatch(setGuestLoading(true));
@@ -1294,9 +1249,13 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
 
       dispatch(setGuestLoading(false));
 
-      // Switch to Payment Details tab after successful submission
-      setIsInfoCompleted(true);
-      onActiveTabChange(CheckoutTab.Payment);
+      setIsEditingGuestInfo(false);
+      if (advanceToPayment) {
+        setIsInfoCompleted(true);
+        onActiveTabChange(CheckoutTab.Payment);
+      } else {
+        showToast.success("Saved", "Your information has been updated.");
+      }
     } catch (error: unknown) {
       const axiosError = error as {
         response?: { data?: { message?: string } };
@@ -1317,7 +1276,93 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
       dispatch(setGuestLoading(false));
     }
   };
+
+  const onSubmit = (data: CheckoutFormValues) => {
+    if (hasUnsavedGuestEdits) return;
+    return submitGuestDetails(data);
+  };
+
+  const onSaveGuestChanges = (data: CheckoutFormValues) =>
+    submitGuestDetails(data, { advanceToPayment: false });
+
+  const handleSaveGuestChanges = handleSubmit(onSaveGuestChanges);
+
+  const handleCancelGuestEdit = () => {
+    applyProfileToGuestForm();
+    setIsEditingGuestInfo(false);
+  };
+
   const loginEmailValue = watchLoginFields("loginEmail");
+
+  useEffect(() => {
+    setAuthMounted(true);
+    if (!rawIsAuthed) {
+      setIsEditingGuestInfo(false);
+      return;
+    }
+    void dispatch(fetchProfileThunk());
+  }, [rawIsAuthed, dispatch]);
+
+  useEffect(() => {
+    if (activeTab !== CheckoutTab.Payment) return;
+
+    const frame = requestAnimationFrame(() => {
+      checkoutCardRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (paymentStatus === "failed") {
+      showToast.error(
+        "Payment Failed",
+        "Your payment could not be completed. Please try again.",
+        { duration: 10000 }
+      );
+      const url = new URL(window.location.href);
+      url.searchParams.delete("payment");
+      router.replace(url.pathname + url.search);
+    }
+  }, [paymentStatus, router]);
+
+  useEffect(() => {
+    if (checkoutPhoneLoginStep !== "otp") return;
+    const interval = setInterval(() => {
+      setCheckoutPhoneOtpTimer((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [checkoutPhoneLoginStep]);
+
+  useEffect(() => {
+    applyProfileToGuestForm();
+  }, [applyProfileToGuestForm]);
+
+  useEffect(() => {
+    const regions = getRegionsForCountryName(selectedCountry || "");
+    if (!regions?.length) return;
+    const current = getValues("stateProvince");
+    if (current && !regions.includes(current)) {
+      setValue("stateProvince", "", {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
+    }
+  }, [selectedCountry, getValues, setValue]);
+
+  useEffect(() => {
+    onGuestInfoEditingChange?.(hasUnsavedGuestEdits);
+  }, [hasUnsavedGuestEdits, onGuestInfoEditingChange]);
+
+  useEffect(() => {
+    if (isGuest || loginMode !== "phone") {
+      resetCheckoutPhoneLogin();
+    }
+  }, [isGuest, loginMode, resetCheckoutPhoneLogin]);
+
   return (
     <div
       ref={checkoutCardRef}
@@ -1354,17 +1399,41 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
         <>
           <div className="flex items-center justify-between">
             <p className={styles.formSectionHeader}> Your Information </p>
-            {isAuthed && (
-              <Link
-                href="/account/profile"
-                className={`text-sm font-medium underline hover:opacity-80 ${styles.accountEditLink}`}
-              >
-                <div className="flex gap-0.5">
-                  <Pencil className="size-4" />
-                  <span>Edit</span>
+            {isAuthed &&
+              (isEditingGuestInfo ? (
+                <div className="flex items-center gap-2 shrink-0">
+                  <CTAButtonV2
+                    text="Cancel"
+                    variant="white"
+                    type="button"
+                    onClick={handleCancelGuestEdit}
+                    className="!min-h-9 h-9 !pl-4 !pr-4"
+                    iconWrapperClassName="!hidden"
+                    textClassName="text-sm"
+                  />
+                  <CTAButtonV2
+                    text={isSubmitting ? "Saving..." : "Save Changes"}
+                    variant="orange"
+                    type="button"
+                    onClick={handleSaveGuestChanges}
+                    disabled={!isFormSubmittable || isSubmitting}
+                    className="!min-h-9 h-9 !pl-4 !pr-4"
+                    iconWrapperClassName="!hidden"
+                    textClassName="text-sm"
+                  />
                 </div>
-              </Link>
-            )}
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsEditingGuestInfo(true)}
+                  className={`text-sm font-medium underline hover:opacity-80 ${styles.accountEditLink}`}
+                >
+                  <div className="flex gap-0.5">
+                    <Pencil className="size-4" aria-hidden />
+                    <span>Edit</span>
+                  </div>
+                </button>
+              ))}
           </div>
           <hr className={styles.line} />
 
@@ -1755,7 +1824,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
 
           {/* Guest Form - Show when isGuest is true OR user is already logged in */}
           {(isGuest || isAuthed) && (
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form id="checkout-guest-form" onSubmit={handleSubmit(onSubmit)}>
               {/* Personal Details Section */}
               <div className={`${styles.heading} mb-4`}>
                 PERSONAL INFORMATION
@@ -1768,7 +1837,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isAuthed}
+                    readOnly={isGuestFieldReadOnly(field.id)}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
@@ -1778,7 +1847,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                   register={register}
                   setValue={setValue}
                   errors={errors}
-                  readOnly={isAuthed}
+                  readOnly={guestFieldsReadOnly}
                 />
 
                 <Controller
@@ -1825,7 +1894,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isAuthed}
+                    readOnly={isGuestFieldReadOnly(field.id)}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
@@ -1841,7 +1910,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                     control={control}
                     register={register}
                     error={errors}
-                    readOnly={isAuthed}
+                    readOnly={guestFieldsReadOnly}
                     {...getFieldValidationProps(field.id)}
                   />
                 ))}
@@ -1858,7 +1927,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                       control={control}
                       register={register}
                       error={errors}
-                      readOnly={isAuthed}
+                      readOnly={guestFieldsReadOnly}
                       {...getFieldValidationProps(field.id)}
                     />
                   );
@@ -1872,13 +1941,22 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                   style={{
                     justifyContent: "center",
                     position: "relative",
-                    opacity: isFormSubmittable && !isSubmitting ? 1 : 0.6,
+                    opacity:
+                      isFormSubmittable &&
+                      !isSubmitting &&
+                      !hasUnsavedGuestEdits
+                        ? 1
+                        : 0.6,
                     cursor:
-                      isFormSubmittable && !isSubmitting
+                      isFormSubmittable &&
+                      !isSubmitting &&
+                      !hasUnsavedGuestEdits
                         ? "pointer"
                         : "not-allowed",
                   }}
-                  disabled={!isFormSubmittable || isSubmitting}
+                  disabled={
+                    !isFormSubmittable || isSubmitting || hasUnsavedGuestEdits
+                  }
                 >
                   <span style={{ position: "relative", zIndex: 1 }}>
                     {isSubmitting

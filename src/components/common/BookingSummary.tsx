@@ -157,6 +157,8 @@ type BookingSummaryProps = {
   showMobileProceedButton?: boolean;
   /** Label for the mobile sticky CTA (defaults to "Proceed to Payment"). */
   mobileProceedButtonLabel?: string;
+  /** Disables proceed CTAs (e.g. checkout guest info still in edit mode). */
+  proceedDisabled?: boolean;
 };
 
 export default function BookingSummary({
@@ -171,6 +173,7 @@ export default function BookingSummary({
   isMobile = false,
   showMobileProceedButton = true,
   mobileProceedButtonLabel = "Proceed to Payment",
+  proceedDisabled = false,
 }: BookingSummaryProps) {
   const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
@@ -690,7 +693,7 @@ export default function BookingSummary({
                   textClassName="text-center text-sm"
                   iconSrc="/icons/arrow_forward.svg"
                   iconClassName="!size-4"
-                  disabled={isProceeding}
+                  disabled={isProceeding || proceedDisabled}
                   showAnimation={true}
                   onClick={() => void handleProceedToPayment()}
                 />
@@ -715,7 +718,7 @@ export default function BookingSummary({
                   iconWrapperClassName={styles.desktopProceedIconWrapper}
                   iconClassName="!size-3.5"
                   showAnimation={true}
-                  disabled={isProceeding}
+                  disabled={isProceeding || proceedDisabled}
                   onClick={() => void handleProceedToPayment()}
                 />
               )}
@@ -877,7 +880,7 @@ export default function BookingSummary({
                   textClassName="text-center text-sm"
                   iconSrc="/icons/arrow_forward.svg"
                   iconClassName="!size-4"
-                  disabled={isProceeding}
+                  disabled={isProceeding || proceedDisabled}
                   showAnimation={true}
                   onClick={() => void handleProceedToPayment()}
                 />
