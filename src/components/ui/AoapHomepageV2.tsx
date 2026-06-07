@@ -14,6 +14,7 @@ import { useMobileLayoutState } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import { CAMPSPOT_URL } from "@/lib/constants/common";
 import { cn } from "@/lib/utils";
+import { OfferDialog } from "../home/OfferDialog";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
 // Each gets a lightweight skeleton placeholder while the JS chunk loads.
@@ -127,6 +128,7 @@ export default function AoapHomepageV2() {
         onClose={() => setIsMobileMenuOpen(false)}
       />
 
+      <OfferDialog />
       {/* Desktop Sidebar: CSS-only breakpoint so SSR/first paint matches viewport (no hydration gate). */}
       <div
         className={cn(
