@@ -1,10 +1,8 @@
-import { cn } from "@/lib/utils";
 import Logo from "../ui/Logo";
 import { OfferDialogStep } from "@/types/home";
 import { OfferDialogStep2 } from "./OfferDialogStep2";
 import { OfferDialogStep1 } from "./OfferDialogStep1";
 import { OfferDialogStep3 } from "./OfferDialogStep3";
-import { useMobile } from "@/hooks/useMobile";
 
 type OfferDialogContentPanelProps = {
   step: OfferDialogStep;
@@ -17,8 +15,6 @@ export function OfferDialogContentPanel({
   setStep,
   handleOpenChange,
 }: OfferDialogContentPanelProps) {
-  const isMobile = useMobile();
-
   const renderStep = () => {
     switch (step) {
       case 1:
@@ -38,18 +34,13 @@ export function OfferDialogContentPanel({
   };
 
   return (
-    <div
-      className={cn(
-        "text-center flex flex-col items-center p-10 gap-5 relative",
-        isMobile ? "w-full" : "w-13/20 overflow-hidden"
-      )}
-    >
+    <div className="w-full text-center flex flex-col items-center p-10 gap-5 relative">
       <Logo
         variant="black"
-        className={cn(
-          isMobile &&
-            "absolute top-0 translate-y-[-100%] bg-white w-45 rounded-t-full"
-        )}
+        width={180}
+        height={48}
+        wrapInLink={false}
+        className="absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-2/5 bg-white w-45 h-45 rounded-t-full px-4 pt-6"
       />
       {renderStep()}
     </div>

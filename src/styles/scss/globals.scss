@@ -192,6 +192,8 @@ a {
   --off-white: #{$off-white};
   --light-peach: #{$light-peach};
   --very-light-peach: #{$very-light-peach};
+  --pumpkin-spice: #{$pumpkin-spice};
+  --color-pumpkin-spice: var(--pumpkin-spice);
   --surface-bg-2: #{$surface-bg-2};
   --surface-border-1: #{$surface-border-1};
   --accent-warm-brown: #{$accent-warm-brown};
@@ -239,7 +241,9 @@ a {
   --color-white-20: rgba(255, 255, 255, 0.2);
   --color-white-10: rgba(255, 255, 255, 0.1);
   --color-white-05: rgba(255, 255, 255, 0.05);
+
   --color-black-10: rgba(0, 0, 0, 0.1);
+  --color-black-60: rgba(0, 0, 0, 0.6);
 
   --rating-1: #df3232;
   --rating-unselected: #e6e6e6;

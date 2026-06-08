@@ -1,13 +1,14 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
-
-import { cn, debugLog } from "@/lib/utils";
+import { MoveLeft, X } from "lucide-react";
 import Image from "next/image";
-import { Dialog, DialogContent } from "../ui/dialog";
+
+import { cn, debugLog, isDev } from "@/lib/utils";
+import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { OfferDialogContentPanel } from "./OfferDialogContentPanel";
-import { useMobile } from "@/hooks/useMobile";
 import { OfferDialogStep } from "@/types/home";
+import { useMobile } from "@/hooks/useMobile";
 
 export function OfferDialog() {
   const [open, setOpen] = useState(false);
@@ -22,34 +23,44 @@ export function OfferDialog() {
   };
 
   useLayoutEffect(() => {
-    const timer = setTimeout(() => {
-      debugLog.info("OfferDialog: Opening");
-      setOpen(true);
-    }, 1000);
+    const timer = setTimeout(
+      () => {
+        debugLog.info("OfferDialog: Opening");
+        setOpen(true);
+      },
+      isDev() ? 1000 : 10000
+    );
 
     return () => {
       clearTimeout(timer);
     };
   }, []);
+
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         className={cn(
-          "p-0 rounded-lg border-0 outline-none",
-          !isMobile && "min-w-4xl"
+          "max-w-none w-137 p-0 rounded-3xl border-0 outline-none overflow-hidden max-h-[95vh] user-select-none",
+          isMobile && "w-92/100"
         )}
+        style={{ height: "auto" }}
+        hideCloseButton
       >
-        <div
-          className={cn("flex items-start", isMobile ? "flex-col" : "flex-row")}
+        <button
+          className="absolute top-4 left-4 z-20 rounded-full p-1.5 bg-(--color-black-60) outline-none"
+          onClick={() => {
+            if (step > 1) {
+              setStep((step - 1) as OfferDialogStep);
+            }
+          }}
         >
-          <div
-            className={cn(
-              "overflow-hidden max-h-[85vh] grid",
-              isMobile
-                ? "w-full rounded-t-lg grid-cols-3"
-                : "w-9/20 rounded-s-lg grid-rows-3"
-            )}
-          >
+          <MoveLeft size={16.8} className="text-white" />
+        </button>
+        <DialogClose className="absolute top-4 right-4 z-20 rounded-full p-1.5  bg-(--color-black-60) outline-none">
+          <X size={16.8} className="text-white" />
+        </DialogClose>
+        <div className="flex flex-col items-start overflow-y-auto">
+          <div className="w-full shrink-0 rounded-t-lg overflow-hidden grid grid-cols-3 h-50">
             <Image
               src="/images/activities/animal-encounter.webp"
               alt="Animal encounter at AOAP"
