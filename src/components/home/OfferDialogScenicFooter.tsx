@@ -1,18 +1,29 @@
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 
-export function OfferDialogScenicFooter() {
+type OfferDialogScenicFooterProps = {
+  children: React.ReactNode;
+  className?: string;
+};
+export function OfferDialogScenicFooter({
+  children,
+  className,
+}: OfferDialogScenicFooterProps) {
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-32 opacity-40"
-    >
-      <Image
-        src="/images/grunge-bottom-white-background.png"
-        alt=""
-        fill
-        sizes="100%"
-        className="object-cover object-bottom"
-      />
-    </div>
+    <>
+      <div className={cn("w-full space-y-1 z-20", className)}>{children}</div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
+      >
+        <Image
+          src="/images/home/tree-popup.webp"
+          alt="background trees"
+          fill
+          sizes="100%"
+          className="object-bottom"
+        />
+      </div>
+    </>
   );
 }
