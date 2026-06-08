@@ -1,9 +1,9 @@
 "use client";
 
+import { PhoneCall } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { PhoneCall } from "lucide-react";
 
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import FilterTriggerButton from "@/components/common/FilterTriggerButton";
@@ -73,6 +73,10 @@ type MainNavbarV2Props = {
    * Defaults to false (widget is visible).
    */
   hideBookingWidget?: boolean;
+  /**
+   * When true, hides the BookingWidget in Desktop.
+   */
+  hideDesktopBookingWidget?: boolean;
   /**
    * When true, hides the CTA button (e.g. "Book My Experience").
    */
@@ -198,6 +202,7 @@ export default function MainNavbarV2({
   stickyShowsNavLinks = true,
   stickyByDefault = false,
   hideBookingWidget = false,
+  hideDesktopBookingWidget = false,
   hideCta = false,
   hideAuth = false,
   showBackButton = false,
@@ -897,21 +902,23 @@ export default function MainNavbarV2({
               </nav>
             ) : (
               /* Sticky with booking widget (default) */
-              <div className="flex items-center justify-center flex-1 gap-4">
-                <div className={styles.compactWidgetContainer}>
-                  <Suspense>
-                    <BookingWidgetV2 compact={true} />
-                  </Suspense>
+              !hideDesktopBookingWidget && (
+                <div className="flex items-center justify-center flex-1 gap-4">
+                  <div className={styles.compactWidgetContainer}>
+                    <Suspense>
+                      <BookingWidgetV2 compact={true} />
+                    </Suspense>
+                  </div>
+                  {/* Filters button - right next to the booking widget */}
+                  {showFiltersButton && (
+                    <Suspense>
+                      <FiltersPopup>
+                        <FilterTriggerButton />
+                      </FiltersPopup>
+                    </Suspense>
+                  )}
                 </div>
-                {/* Filters button - right next to the booking widget */}
-                {showFiltersButton && (
-                  <Suspense>
-                    <FiltersPopup>
-                      <FilterTriggerButton />
-                    </FiltersPopup>
-                  </Suspense>
-                )}
-              </div>
+              )
             )}
 
             {/* Right side: Login/CTA - absolute right */}
