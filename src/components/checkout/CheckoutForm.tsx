@@ -403,13 +403,6 @@ const PaymentDetails: React.FC<{
     return null;
   }, [cartId, totalPrice, depositAmount]);
 
-  debugLog.info(
-    "partial payment enabled: ",
-    isPartialPaymentEnabled,
-    "deposit: ",
-    depositAmount
-  );
-
   useEffect(() => {
     fetchPartialPaymentValdations();
   }, [fetchPartialPaymentValdations]);
@@ -421,6 +414,12 @@ const PaymentDetails: React.FC<{
     });
   }, [onRegisterMobilePayNow]);
 
+  debugLog.info(
+    "partial payment enabled: ",
+    isPartialPaymentEnabled,
+    "deposit: ",
+    depositAmount
+  );
   return (
     <form className={styles.paymentDetails} onSubmit={handleSubmit(onSubmit)}>
       {/* Payment Options */}
@@ -686,6 +685,12 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   const isPhoneViewport = useMobile();
   const router = useRouter();
 
+  useEffect(() => {
+    setAuthMounted(true);
+    if (!rawIsAuthed) return;
+    void dispatch(fetchProfileThunk());
+  }, [rawIsAuthed, dispatch]);
+
   const searchParams = useSearchParams();
   const paymentStatus = searchParams.get("payment");
 
@@ -696,6 +701,18 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   const guestFieldsReadOnly = isAuthed && !isEditingGuestInfo;
   const isGuestFieldReadOnly = (fieldId: string) =>
     guestFieldsReadOnly || (isAuthed && fieldId === "email");
+  useEffect(() => {
+    if (activeTab !== CheckoutTab.Payment) return;
+
+    const frame = requestAnimationFrame(() => {
+      checkoutCardRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [activeTab]);
 
   // Login mode toggle (phone first to match checkout mock)
   const [loginMode, setLoginMode] = useState<"phone" | "email">("phone");
