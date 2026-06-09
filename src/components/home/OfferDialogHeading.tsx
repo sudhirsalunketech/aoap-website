@@ -9,7 +9,7 @@ export function OfferDialogHeading({ title }: OfferDialogHeadingProps) {
   return (
     <div className="max-w-8/10 flex flex-col items-center z-20">
       <DialogTitle>
-        <p className="font-playball text-4xl leading-tight text-(--accent-green)">
+        <p className="font-anton text-4xl leading-tight text-(--accent-green)">
           {title}
         </p>
       </DialogTitle>

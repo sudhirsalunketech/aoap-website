@@ -9,12 +9,12 @@ import { OfferDialogSubHeading } from "./OfferDialogSubHeading";
 import confettiLottie from "@/assets/lottie/confetti.json";
 
 type OfferDialogStep3Props = {
-  onDone: () => void;
+  onDone: (isConfirmed?: boolean) => void;
 };
 
 export function OfferDialogStep3({ onDone }: OfferDialogStep3Props) {
   const handleExplore = () => {
-    onDone();
+    onDone(true);
   };
 
   return (
@@ -45,7 +45,7 @@ export function OfferDialogStep3({ onDone }: OfferDialogStep3Props) {
 
         <button
           type="button"
-          onClick={onDone}
+          onClick={() => onDone()}
           className="text-sm text-(--accent-green) underline underline-offset-2 pr-8"
         >
           No thanks, maybe later

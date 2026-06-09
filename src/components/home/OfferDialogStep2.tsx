@@ -3,7 +3,6 @@
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 import { normalizePhoneDigits } from "@/data/signUpPopupSchemas";
 import { Link } from "@/i18n/navigation";
-import { useState } from "react";
 import CTAButtonV2 from "../common/CTAButtonV2";
 import { OfferDialogHeading } from "./OfferDialogHeading";
 import { OfferDialogScenicFooter } from "./OfferDialogScenicFooter";
@@ -11,13 +10,19 @@ import { OfferDialogSubHeading } from "./OfferDialogSubHeading";
 
 type OfferDialogStep2Props = {
   onNext: () => void;
-  onSkip: () => void;
+  phoneNumber: string;
+  setPhoneNumber: React.Dispatch<React.SetStateAction<string>>;
+  countryCode: string;
+  setCountryCode: React.Dispatch<React.SetStateAction<string>>;
 };
 
-export function OfferDialogStep2({ onNext, onSkip }: OfferDialogStep2Props) {
-  const [countryCode, setCountryCode] = useState("+1");
-  const [phoneNumber, setPhoneNumber] = useState("");
-
+export function OfferDialogStep2({
+  onNext,
+  phoneNumber,
+  setPhoneNumber,
+  countryCode,
+  setCountryCode,
+}: OfferDialogStep2Props) {
   return (
     <>
       <OfferDialogHeading title="Stay in the loop" />
@@ -56,25 +61,17 @@ export function OfferDialogStep2({ onNext, onSkip }: OfferDialogStep2Props) {
           onClick={onNext}
         />
 
-        <button
-          type="button"
-          onClick={onSkip}
-          className="text-sm text-(--accent-green) underline underline-offset-2 pr-8"
-        >
-          Skip for now
-        </button>
-
-        <p className="relative z-10 text-sm text-gray-400 text-justify">
+        <p className="relative z-10 text-sm text-gray-400 text-center">
           By submitting this form, you consent to receive recurring automated
           marketing and informational text messages from AOAP, including
           promotions, cart reminders, booking updates, and other related
           messages. Consent is not a condition of purchase. Msg & data rates may
-          apply. <br /> Msg frequency varies. Text HELP for help. Reply STOP to
-          unsubscribe. View our
+          apply. Msg frequency varies. Text HELP for help. Reply STOP to
+          unsubscribe. View our &nbsp;
           <Link href="/privacy-policy" className="!text-blue-600 underline">
             Privacy Policy
           </Link>{" "}
-          &{" "}
+          &nbsp; & &nbsp;
           <Link
             href="/terms-and-conditions"
             className="!text-blue-600 underline"

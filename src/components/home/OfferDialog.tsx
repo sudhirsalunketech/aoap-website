@@ -41,28 +41,31 @@ export function OfferDialog() {
       <DialogContent
         className={cn(
           "max-w-none w-137 p-0 rounded-3xl border-0 outline-none overflow-hidden max-h-[95vh] user-select-none",
-          isMobile && "w-92/100"
+          isMobile && "w-23/25"
         )}
         style={{ height: "auto" }}
         hideCloseButton
       >
-        <button
-          className="absolute top-4 left-4 z-20 rounded-full p-1.5 bg-(--color-black-60) outline-none"
-          onClick={() => {
-            if (step > 1) {
-              setStep((step - 1) as OfferDialogStep);
-            }
-          }}
-        >
-          <MoveLeft size={16.8} className="text-white" />
-        </button>
+        {step > 1 && (
+          <button
+            className="absolute top-4 left-4 z-20 rounded-full p-1.5 bg-(--color-black-60) outline-none"
+            onClick={() => {
+              if (step > 1) {
+                setStep((step - 1) as OfferDialogStep);
+              }
+            }}
+          >
+            <MoveLeft size={16.8} className="text-white" />
+          </button>
+        )}
+
         <DialogClose className="absolute top-4 right-4 z-20 rounded-full p-1.5  bg-(--color-black-60) outline-none">
           <X size={16.8} className="text-white" />
         </DialogClose>
         <div className="flex flex-col items-start overflow-y-auto">
           <div className="w-full shrink-0 rounded-t-lg overflow-hidden grid grid-cols-3 h-50">
             <Image
-              src="/images/activities/animal-encounter.webp"
+              src="/images/webp-images/gearhead-toddler/family-focused-8.webp"
               alt="Animal encounter at AOAP"
               width={0}
               height={0}
@@ -70,7 +73,7 @@ export function OfferDialog() {
               className="object-cover w-full !h-full"
             />
             <Image
-              src="/images/adventure-food-images/sit-down-dinner-7.webp"
+              src="/images/webp-images/hat-blue.webp"
               alt="Dining at AOAP"
               width={0}
               height={0}

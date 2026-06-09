@@ -3,6 +3,8 @@ import { OfferDialogStep } from "@/types/home";
 import { OfferDialogStep2 } from "./OfferDialogStep2";
 import { OfferDialogStep1 } from "./OfferDialogStep1";
 import { OfferDialogStep3 } from "./OfferDialogStep3";
+import { useState } from "react";
+import { CAMPSPOT_URL } from "@/constants/common";
 
 type OfferDialogContentPanelProps = {
   step: OfferDialogStep;
@@ -15,19 +17,40 @@ export function OfferDialogContentPanel({
   setStep,
   handleOpenChange,
 }: OfferDialogContentPanelProps) {
+  const [email, setEmail] = useState<string>("");
+  const [phoneNumber, setPhoneNumber] = useState<string>("");
+  const [countryCode, setCountryCode] = useState<string>("+1");
+
+  const handleCompletion = (isConfirmed?: boolean) => {
+    handleOpenChange(false);
+    isConfirmed &&
+      window.open(
+        `${CAMPSPOT_URL}?utm_source=homepage_popup&utm_medium=website&utm_campaign=300credit`,
+        "_blank"
+      );
+  };
   const renderStep = () => {
     switch (step) {
       case 1:
-        return <OfferDialogStep1 onNext={() => setStep(2)} />;
+        return (
+          <OfferDialogStep1
+            email={email}
+            setEmail={setEmail}
+            onNext={() => setStep(2)}
+          />
+        );
       case 2:
         return (
           <OfferDialogStep2
             onNext={() => setStep(3)}
-            onSkip={() => setStep(3)}
+            phoneNumber={phoneNumber}
+            setPhoneNumber={setPhoneNumber}
+            countryCode={countryCode}
+            setCountryCode={setCountryCode}
           />
         );
       case 3:
-        return <OfferDialogStep3 onDone={() => handleOpenChange(false)} />;
+        return <OfferDialogStep3 onDone={handleCompletion} />;
       default:
         return null;
     }
@@ -36,7 +59,7 @@ export function OfferDialogContentPanel({
   return (
     <div className="w-full text-center flex flex-col items-center p-10 gap-5 relative">
       <Logo
-        variant="black"
+        variant="black-without-text"
         width={180}
         height={48}
         wrapInLink={false}
