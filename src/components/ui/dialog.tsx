@@ -36,12 +36,14 @@ const DialogContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
     popupWithImage?: boolean;
     closeOnOutsideClick?: boolean;
+    hideCloseButton?: boolean;
   }
 >(
   (
     {
       className,
       children,
+      hideCloseButton = false,
       popupWithImage = false,
       closeOnOutsideClick = false,
       onPointerDownOutside,
@@ -89,10 +91,12 @@ const DialogContent = React.forwardRef<
           className={`${styles.borderBackground} ${styles.bottomBorder} ${popupWithImage ? styles.withBackgroundForm : ""}`}
         ></div> */}
         </div>
-        <DialogPrimitive.Close className="absolute right-3 top-3 rounded-md p-1.5 text-[var(--nav-icon-muted)] opacity-90 ring-offset-background transition-colors hover:text-[var(--brand-orange-200)] focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-          <X className="h-5 w-6 hover:text-[var(--brand-orange-200)]" />
-          <span className="sr-only">Close</span>
-        </DialogPrimitive.Close>
+        {!hideCloseButton && (
+          <DialogPrimitive.Close className="absolute right-3 top-3 rounded-md p-1.5 text-[var(--nav-icon-muted)] opacity-90 ring-offset-background transition-colors hover:text-[var(--brand-orange-200)] focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+            <X className="h-5 w-6 hover:text-[var(--brand-orange-200)]" />
+            <span className="sr-only">Close</span>
+          </DialogPrimitive.Close>
+        )}
       </DialogPrimitive.Content>
     </DialogPortal>
   )
