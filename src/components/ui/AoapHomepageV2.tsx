@@ -15,6 +15,9 @@ import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import { CAMPSPOT_URL } from "@/lib/constants/common";
 import { cn } from "@/lib/utils";
 import { OfferDialog } from "../home/OfferDialog";
+import { useAppSelector } from "@/store/hooks";
+import { selectConfigFlag } from "@/store/features/configSlice";
+import { CONFIG_KEYS } from "@/constants/configKeys";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
 // Each gets a lightweight skeleton placeholder while the JS chunk loads.
@@ -114,6 +117,9 @@ function MountWhenInView({
 export default function AoapHomepageV2() {
   const { isMobile } = useMobileLayoutState();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const isOfferDialogEnabled = useAppSelector((state) =>
+    selectConfigFlag(state, CONFIG_KEYS.IS_OFFER_DIALOG_ENABLED)
+  );
   useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   const handleBookClick = () => {
@@ -128,7 +134,6 @@ export default function AoapHomepageV2() {
         onClose={() => setIsMobileMenuOpen(false)}
       />
 
-      <OfferDialog />
       {/* Desktop Sidebar: CSS-only breakpoint so SSR/first paint matches viewport (no hydration gate). */}
       <div
         className={cn(
@@ -139,6 +144,7 @@ export default function AoapHomepageV2() {
         <Sidebar />
       </div>
 
+      {isOfferDialogEnabled && <OfferDialog />}
       <main className="flex-1 flex flex-col w-full max-w-full overflow-x-hidden">
         {/* ========================================
             NEW: MainNavbarV2 - Self-contained navbar
