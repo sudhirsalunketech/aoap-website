@@ -1,15 +1,27 @@
-// src/app/[locale]/callback/CallbackClient.tsx
 "use client";
 
-import { useEffect } from "react";
+// Built-in / External / Framework
 import { useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
+
+// Components
+import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import MobileSidebar from "@/components/MobileSidebar";
+
+// Hooks
+import { useMobile } from "@/hooks/useMobile";
 import { useAppDispatch } from "@/store/hooks";
+
+// Store / State Actions
 import {
-  setTokenFromCallback,
   fetchProfileThunk,
+  setTokenFromCallback,
 } from "@/store/features/authSlice";
+
+// Utils / Constants / API
 import { refreshAccessToken } from "@/lib/api/auth";
-import { AUTH_TOKEN_KEY, AUTH_RETURN_TO_KEY } from "@/lib/constants";
+import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 
 export default function CallbackClient({
   token,
@@ -20,6 +32,9 @@ export default function CallbackClient({
 }) {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+
+  const isMobile = useMobile();
 
   useEffect(() => {
     const handleCallback = async () => {
@@ -61,5 +76,27 @@ export default function CallbackClient({
     handleCallback();
   }, [token, router, dispatch]);
 
-  return <p className="p-6">Signing you in…</p>;
+  return (
+    <div className="h-screen overflow-hidden">
+      <div>
+        <MobileSidebar
+          isOpen={isMobile && isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
+        />
+        <MainNavbarV2
+          stickyShowsNavLinks={false}
+          stickyByDefault={true}
+          showFiltersButton={false}
+          hideCta
+          hideAuth={false}
+          hideBookingWidget={true}
+          hideDesktopBookingWidget={true}
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+        />
+      </div>
+      <div className="flex justify-center items-center h-full">
+        <LoadingSpinner message="Signing you in…" />
+      </div>
+    </div>
+  );
 }

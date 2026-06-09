@@ -11,6 +11,7 @@ type CTAButtonV2Props = {
   variant?: "orange" | "white" | "dark";
   onClick?: () => void;
   className?: string;
+  style?: React.CSSProperties;
   iconSrc?: string;
   iconWrapperClassName?: string;
   iconClassName?: string;
@@ -18,6 +19,7 @@ type CTAButtonV2Props = {
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
   showAnimation?: boolean;
+  "aria-busy"?: boolean;
 };
 
 export default function CTAButtonV2({
@@ -25,6 +27,7 @@ export default function CTAButtonV2({
   variant = "orange",
   onClick,
   className = "",
+  style,
   iconSrc = "/images/svg/buggy.svg",
   iconWrapperClassName = "",
   iconClassName = "",
@@ -32,6 +35,7 @@ export default function CTAButtonV2({
   disabled = false,
   type = "button",
   showAnimation = false,
+  "aria-busy": ariaBusy,
 }: CTAButtonV2Props) {
   const [isHovered, setIsHovered] = useState(false);
   const { animationData, preload } = useSmokeAnimation();
@@ -46,6 +50,8 @@ export default function CTAButtonV2({
       type={type}
       onClick={onClick}
       disabled={disabled}
+      aria-busy={ariaBusy}
+      style={style}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setIsHovered(false)}
       className={`
