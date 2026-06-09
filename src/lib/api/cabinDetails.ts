@@ -33,12 +33,11 @@ export type CabinDetailResponse = {
     productDescription?: string | null;
     productOverview?: string | null;
     attributes?: {
+      people?: number | null;
       no_of_beds?: number | null;
       no_of_bedrooms?: number | null;
       no_of_bathrooms?: number | null;
-      people?: number | null;
-      maxGuests?: number | null;
-      [key: string]: unknown;
+      all_inc_package?: string[] | null;
     } | null;
     productImages?: string[] | null;
   };
@@ -49,11 +48,18 @@ export type CabinDetailResponse = {
   productPolicies?: CabinDetailPolicy[];
 };
 
+export type CabinDetailApiResponse = {
+  status: boolean;
+  message: string;
+  data: CabinDetailResponse;
+};
+
 export const fetchCabinDetail = async (
-  id: number | string
-): Promise<CabinDetailResponse> => {
-  const response = await axiosAPI.get<CabinDetailResponse>(
-    `/catalog/detail/${id}`
-  );
-  return response as unknown as CabinDetailResponse;
+  productId: number
+): Promise<CabinDetailApiResponse> => {
+  const response = (await axiosAPI.get<CabinDetailApiResponse>(
+    `/catalog/detail/${productId}`
+  )) as unknown as CabinDetailApiResponse;
+
+  return response;
 };
