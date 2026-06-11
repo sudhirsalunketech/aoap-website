@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playball, Poppins, Syne } from "next/font/google";
+import { Anton, Playball, Poppins, Syne } from "next/font/google";
 import GTMRouteChangeTracker from "@/components/analytics/GTMRouteChangeTracker";
 import DeferredGoogleTagManager from "@/components/analytics/DeferredGoogleTagManager";
 import { Suspense } from "react";
@@ -9,6 +9,13 @@ import Providers from "./providers";
 import "@fontsource/material-symbols-outlined/400.css";
 
 import "@/styles/scss/globals.scss";
+
+const anton = Anton({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400"],
+  display: "swap",
+  variable: "--font-anton",
+});
 
 const poppins = Poppins({
   subsets: ["latin", "latin-ext"],
@@ -22,13 +29,6 @@ const syne = Syne({
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-syne",
-});
-
-const playball = Playball({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400"],
-  display: "swap",
-  variable: "--font-playball",
 });
 
 export const metadata: Metadata = {
@@ -61,7 +61,7 @@ export default function RootLayout({
         ) : null}
       </head>
       <body
-        className={`${poppins.variable} ${syne.variable} ${playball.variable} font-sans antialiased`}
+        className={`${poppins.variable} ${syne.variable} ${anton.variable} font-sans antialiased`}
       >
         <Providers>
           <Suspense fallback={null}>

@@ -1,0 +1,107 @@
+@use "../../../styles/scss/variables" as *;
+
+.popup {
+  min-height: 34rem;
+  max-height: 90vh;
+}
+
+.popupInner {
+  min-height: 34rem;
+  max-height: 90vh;
+}
+
+.priceSubtitle {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+.fieldLabel {
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-medium;
+  margin-bottom: 0.5rem;
+}
+
+.required {
+  color: var(--error-red);
+}
+
+.dateTrigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid $pale-gray;
+  border-radius: 0.5rem;
+  background: $white;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  color: var(--brand-black);
+}
+
+.calendarIcon {
+  color: $brand-black;
+  font-size: 1.25rem;
+}
+
+.dateField {
+  position: relative;
+}
+
+.calendarPopover {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  min-width: 18rem;
+  border-radius: 1rem;
+  background: $white;
+  box-shadow: 0 4px 24px rgba($black, 0.12);
+  padding: 1rem;
+}
+
+.pricingSummary {
+  border-radius: 0.75rem;
+  background: $light-orange-100;
+  padding: 1rem;
+}
+
+.pricingTitle {
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-weight: $font-weight-semibold;
+  margin: 0 0 0.75rem;
+}
+
+.pricingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.pricingDivider {
+  border-top: 1px solid $pale-gray;
+  margin: 0.75rem 0;
+}
+
+.pricingTotalLabel,
+.pricingTotalValue {
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-semibold;
+}

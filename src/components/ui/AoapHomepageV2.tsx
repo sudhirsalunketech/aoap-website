@@ -320,7 +320,7 @@ export default function AoapHomepageV2() {
             )}
           />
         </div>
-        <HowItWork />
+        {/* <HowItWork /> */}
         <ChooseYourAdventure />
         {/* Discover Ways to Stay Section */}
         <DiscoverWaysToStay />

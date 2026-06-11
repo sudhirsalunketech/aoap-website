@@ -1,5 +1,12 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+
+import AddonAddToCartPopup from "@/components/addons/AddonAddToCartPopup";
+import AddonGrid from "@/components/addons/AddonGrid";
 import BookingSummary from "@/components/common/BookingSummary";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
@@ -7,31 +14,25 @@ import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
 import MobileSidebar from "@/components/MobileSidebar";
-import AddonGrid from "@/components/ui/AddonGrid";
+
 import { whatsIncludedData } from "@/data/whatsIncludedData";
 import { useMobile } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import { useRouter } from "@/i18n/navigation";
+import { fetchActivitiesAddonsList } from "@/lib/api/activitiesAddons";
+import { showToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+
 import {
+  addAddonToCartThunk,
   fetchCartItemsThunk,
   selectCartId,
   selectCartItems,
+  selectCartLoading,
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { ChevronLeft } from "lucide-react";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import type { AddonItem } from "@/types/addon";
-import { Suspense, useEffect, useMemo, useState } from "react";
 
-function AddonsSectionLabel({ children }: { children: string }) {
-  return (
-    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] bg-[var(--light-orange-100)] px-4 py-2 rounded-md">
-      {children}
-    </p>
-  );
-}
+import type { AddonItem } from "@/types/addon";
 
 function AddonsPageContent() {
   const router = useRouter();
@@ -39,76 +40,65 @@ function AddonsPageContent() {
   const dispatch = useAppDispatch();
   const cartId = useAppSelector(selectCartId);
   const cartItems = useAppSelector(selectCartItems);
+  const cartLoading = useAppSelector(selectCartLoading);
   const isMobile = useMobile();
-  const hasCartItems = cartItems.length > 0;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   const [showAllInclusive, setShowAllInclusive] = useState<boolean>(true);
+  const [addons, setAddons] = useState<AddonItem[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [selectedAddon, setSelectedAddon] = useState<AddonItem | null>(null);
 
-  const currentQueryString = searchParams.toString();
-  const checkoutProceedHref = currentQueryString
-    ? `/checkout-page?${currentQueryString}`
+  const checkIn = searchParams.get("checkIn");
+  const queryString = searchParams.toString();
+  const checkoutHref = queryString
+    ? `/checkout-page?${queryString}`
     : "/checkout-page";
+  const hasAddonsInCart = cartItems.some((item) => !item.unitId);
+  const proceedButtonLabel = hasAddonsInCart
+    ? "Proceed to Payment"
+    : "Skip & Proceed to Payment";
 
-  const addons: AddonItem[] = useMemo(
-    () => [
-      {
-        id: 1,
-        title: "High Risk Youth Driver Fee",
-        description:
-          "Mandatory fee for drivers aged 16–20. Covers additional insurance liability for younger drivers.",
-        price: 500,
-        priceSuffix: "/ Per day",
-      },
-      {
-        id: 2,
-        title: "Additional Guest Accommodation",
-        description:
-          "Add extra guest capacity to your stay with flexible accommodation options.",
-        price: 500,
-        priceSuffix: "/ Per day",
-      },
-    ],
-    []
-  );
+  const loadAddons = async () => {
+    setLoading(true);
+    const response = await fetchActivitiesAddonsList({
+      activityDate: checkIn || undefined,
+      subCategoryCodes: ["ADD_ON"],
+    });
+    setAddons(response.data);
+    setLoading(false);
+  };
 
-  const premiumExperiences: AddonItem[] = useMemo(
-    () => [
-      {
-        id: 101,
-        title: "Fishing Charter",
-        description:
-          "Guided fishing experience on local waters with equipment and expert instruction.",
-        price: 250,
-        priceSuffix: "/ Per person",
-        useLogoPlaceholder: false,
-        image: "/images/offers/family-shooting-experience.webp",
-      },
-      {
-        id: 102,
-        title: "Gun-Shooting Experience",
-        description:
-          "Supervised range experience with professional instructors and safety briefing.",
-        price: 250,
-        priceSuffix: "/ Per person",
-        useLogoPlaceholder: false,
-        image: "/images/offers/shooting-experience-image.webp",
-      },
-    ],
-    []
-  );
+  const loadCartItems = () => {
+    if (cartId) dispatch(fetchCartItemsThunk(cartId));
+  };
 
-  const bookingSummaryProps = {
-    proceedButtonLabel: "Skip Proceed to Payment",
-    proceedHref: checkoutProceedHref,
-    bypassRemainingGuestsCheck: true,
+  const handleAddonPopupOpenChange = (open: boolean) => {
+    if (!open) setSelectedAddon(null);
+  };
+
+  const handleAddAddonToCart = async (payload: {
+    productId: string;
+    quantity: number;
+    date: string;
+  }) => {
+    if (!cartId) return;
+
+    const result = await dispatch(addAddonToCartThunk({ cartId, ...payload }));
+
+    if (addAddonToCartThunk.fulfilled.match(result)) {
+      showToast.success("Success", "Addon added to cart.");
+      setSelectedAddon(null);
+    }
   };
 
   useEffect(() => {
-    if (cartId) {
-      dispatch(fetchCartItemsThunk(cartId));
-    }
+    void loadAddons();
+  }, [checkIn]);
+
+  useEffect(() => {
+    loadCartItems();
   }, [dispatch, cartId]);
 
   return (
@@ -187,22 +177,35 @@ function AddonsPageContent() {
                 />
               </div>
 
-              <section className="mb-10">
-                <AddonsSectionLabel>Addons</AddonsSectionLabel>
-                <AddonGrid items={addons} isMobile={isMobile} />
-              </section>
-
-              <section>
-                <AddonsSectionLabel>PREMIUM EXPERIENCES</AddonsSectionLabel>
-                <AddonGrid items={premiumExperiences} isMobile={isMobile} />
-              </section>
+              {loading ? (
+                <LoadingSpinner message="Loading addons..." />
+              ) : (
+                <AddonGrid
+                  items={addons}
+                  isMobile={isMobile}
+                  onAddToCart={(addon) => {
+                    if (!cartId) {
+                      showToast.error(
+                        "Error",
+                        "No cart found. Please add a cabin first."
+                      );
+                      return;
+                    }
+                    setSelectedAddon(addon);
+                  }}
+                />
+              )}
             </div>
           </div>
 
           {!isMobile && (
             <div className="listings-right-section ml-50 mt-12">
               <div className="sticky top-40 space-y-6">
-                <BookingSummary {...bookingSummaryProps} />
+                <BookingSummary
+                  proceedButtonLabel={proceedButtonLabel}
+                  proceedHref={checkoutHref}
+                  bypassRemainingGuestsCheck
+                />
 
                 {showAllInclusive && (
                   <WhatsIncludedSection items={whatsIncludedData} />
@@ -215,14 +218,25 @@ function AddonsPageContent() {
         <ScenicFooterBlock />
       </main>
 
-      {isMobile && hasCartItems ? (
-        <BookingSummary {...bookingSummaryProps} isMobile />
-      ) : (
-        isMobile &&
-        showAllInclusive && (
-          <WhatsIncludedSection items={whatsIncludedData} isMobile />
-        )
+      <BookingSummary
+        mobileSticky
+        proceedButtonLabel={proceedButtonLabel}
+        proceedHref={checkoutHref}
+        bypassRemainingGuestsCheck
+      />
+
+      {isMobile && cartItems.length === 0 && showAllInclusive && (
+        <WhatsIncludedSection items={whatsIncludedData} isMobile />
       )}
+
+      <AddonAddToCartPopup
+        open={selectedAddon != null}
+        onOpenChange={handleAddonPopupOpenChange}
+        addon={selectedAddon}
+        defaultDate={checkIn}
+        isSubmitting={cartLoading}
+        onAddToCart={handleAddAddonToCart}
+      />
     </div>
   );
 }

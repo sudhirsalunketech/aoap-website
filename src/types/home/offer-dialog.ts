@@ -1,1 +1,5 @@
-export type OfferDialogStep = 1 | 2 | 3;
+export enum CampaignStepType {
+  PHONE = "phone",
+  EMAIL = "email",
+  NONE = "none",
+}
