@@ -13,6 +13,9 @@ export type CartUnitMeta = {
 
 export type CartRateSnapshot = {
   totalWithTax?: number | string;
+  totalPrice?: number | string;
+  selectedDate?: string;
+  quantity?: number;
 };
 
 export type CartProductMeta = {
@@ -24,7 +27,8 @@ export type CartItem = {
   productId?: string | number;
   productName?: string;
   productImage?: string;
-  unitId?: string | number;
+  quantity?: number | string;
+  unitId?: string | number | null;
   unitCode?: string;
   unit?: CartUnitMeta;
   guestsCount?: number;
@@ -32,4 +36,13 @@ export type CartItem = {
   rateSnapshot?: CartRateSnapshot;
   totalMinPrice?: number | string;
   catalogProduct?: CartProductMeta;
+  startDate?: string;
+  endDate?: string;
+};
+
+/** GET /cart/:cartId response */
+export type GetCartResponse = {
+  cartId?: string;
+  items?: CartItem[];
+  sessionToken?: string;
 };

@@ -1,3 +1,13 @@
+import {
+  addActivitiesAddonToCart,
+  deleteActivitiesAddonFromCart,
+  updateActivitiesAddonInCart,
+} from "@/lib/api/activitiesAddons";
+import type {
+  AddActivitiesAddonToCartPayload,
+  UpdateActivitiesAddonInCartPayload,
+} from "@/types/addon";
+import type { GetCartResponse } from "@/types/cart";
 import { BookingData } from "@/types/bookNowPopup";
 import {
   addItemsToCart,
@@ -6,6 +16,7 @@ import {
   ProductPricing,
   updateCartItem,
 } from "@/lib/api/catalogs";
+import { isAxiosError } from "axios";
 import { CART_ID } from "@/lib/constants/common";
 import {
   getFromLocalStorage,
@@ -114,19 +125,88 @@ export const addToCartThunk = createAsyncThunk<
   }
 });
 
+export const addAddonToCartThunk = createAsyncThunk<
+  { cartData: GetCartResponse },
+  AddActivitiesAddonToCartPayload,
+  { rejectValue: string }
+>("cart/addAddonToCart", async (payload, { rejectWithValue }) => {
+  try {
+    await addActivitiesAddonToCart(payload);
+
+    const cartData = (await getCartItems(payload.cartId)) as GetCartResponse;
+
+    return { cartData };
+  } catch (error) {
+    if (isAxiosError(error)) {
+      return rejectWithValue(
+        error.response?.data?.message || "Failed to add addon to cart."
+      );
+    }
+    return rejectWithValue("Failed to add addon to cart.");
+  }
+});
+
+export const updateAddonInCartThunk = createAsyncThunk<
+  { cartData: GetCartResponse },
+  {
+    cartItemId: string;
+    cartId: string;
+    payload: UpdateActivitiesAddonInCartPayload;
+  },
+  { rejectValue: string }
+>(
+  "cart/updateAddonInCart",
+  async ({ cartItemId, cartId, payload }, { rejectWithValue }) => {
+    try {
+      await updateActivitiesAddonInCart(cartItemId, payload);
+
+      const cartData = (await getCartItems(cartId)) as GetCartResponse;
+
+      return { cartData };
+    } catch (error) {
+      if (isAxiosError(error)) {
+        return rejectWithValue(
+          error.response?.data?.message || "Failed to update addon in cart."
+        );
+      }
+      return rejectWithValue("Failed to update addon in cart.");
+    }
+  }
+);
+
+export const deleteAddonFromCartThunk = createAsyncThunk<
+  { cartData: GetCartResponse },
+  { cartItemId: string; cartId: string },
+  { rejectValue: string }
+>(
+  "cart/deleteAddonFromCart",
+  async ({ cartItemId, cartId }, { rejectWithValue }) => {
+    try {
+      await deleteActivitiesAddonFromCart(cartItemId);
+
+      const cartData = (await getCartItems(cartId)) as GetCartResponse;
+
+      return { cartData };
+    } catch (error) {
+      if (isAxiosError(error)) {
+        return rejectWithValue(
+          error.response?.data?.message || "Failed to remove addon from cart."
+        );
+      }
+      return rejectWithValue("Failed to remove addon from cart.");
+    }
+  }
+);
+
 export const fetchCartItemsThunk = createAsyncThunk<
-  { cartData: Record<string, unknown> },
+  { cartData: GetCartResponse },
   string, // cartId
   { rejectValue: string }
 >("cart/fetchCartItems", async (cartId, { rejectWithValue }) => {
   try {
-    const response = (await getCartItems(cartId)) as unknown as Record<
-      string,
-      unknown
-    >;
-    console.log("response-------", response);
-    // Store response as-is
-    return { cartData: response };
+    const cartData = (await getCartItems(cartId)) as GetCartResponse;
+
+    return { cartData };
   } catch (error) {
     const errorMessage =
       error instanceof Error ? error.message : "Failed to fetch cart items.";
@@ -260,6 +340,57 @@ const cartSlice = createSlice({
         state.loading = false;
         state.error = payload || "Failed to add item to cart.";
       })
+      .addCase(addAddonToCartThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(addAddonToCartThunk.fulfilled, (state, { payload }) => {
+        state.loading = false;
+        state.cartData = payload.cartData;
+        state.error = null;
+        state.lastUpdated = new Date().toISOString();
+        const cartId = payload.cartData?.cartId as string;
+        if (cartId) {
+          setToLocalStorage(CART_ID, cartId);
+        }
+      })
+      .addCase(addAddonToCartThunk.rejected, (state, { payload }) => {
+        state.loading = false;
+        state.error = payload || "Failed to add addon to cart.";
+      })
+      .addCase(updateAddonInCartThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateAddonInCartThunk.fulfilled, (state, { payload }) => {
+        state.loading = false;
+        state.cartData = payload.cartData;
+        state.error = null;
+        state.lastUpdated = new Date().toISOString();
+      })
+      .addCase(updateAddonInCartThunk.rejected, (state, { payload }) => {
+        state.loading = false;
+        state.error = payload || "Failed to update addon in cart.";
+      })
+      .addCase(deleteAddonFromCartThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(deleteAddonFromCartThunk.fulfilled, (state, { payload }) => {
+        state.loading = false;
+        state.cartData = payload.cartData;
+        state.error = null;
+        state.lastUpdated = new Date().toISOString();
+        const items = (payload.cartData?.items as unknown[]) || [];
+        if (items.length === 0) {
+          state.cartData = null;
+          removeFromLocalStorage(CART_ID);
+        }
+      })
+      .addCase(deleteAddonFromCartThunk.rejected, (state, { payload }) => {
+        state.loading = false;
+        state.error = payload || "Failed to remove addon from cart.";
+      })
       .addCase(fetchCartItemsThunk.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -355,34 +486,42 @@ function parseCartSummaryNumber(value: unknown): number {
   return 0;
 }
 
-/** Cart API `summary.subTotalAmount` — pre-tax subtotal for the whole cart */
-export const selectCartSummarySubTotalAmount = (state: { cart: CartState }) => {
-  const summary = state.cart.cartData?.summary as
-    | Record<string, unknown>
-    | undefined;
-  if (summary && summary.subTotalAmount !== undefined) {
-    return parseCartSummaryNumber(summary.subTotalAmount);
+function isAddonCartItem(item: Record<string, unknown>): boolean {
+  const unitId = item.unitId;
+  return unitId == null || String(unitId).trim() === "";
+}
+
+/** Sum line-item subtotals — cabins and addons use different rateSnapshot fields. */
+function parseCartItemSubTotal(item: Record<string, unknown>): number {
+  const snap = item.rateSnapshot as Record<string, unknown> | undefined;
+  return parseCartSummaryNumber(
+    snap?.totalPrice ?? snap?.totalWithTax ?? item.totalMinPrice
+  );
+}
+
+/** Sum line-item totals — cabins include tax via totalWithTax; addons use totalPrice. */
+function parseCartItemTotal(item: Record<string, unknown>): number {
+  const snap = item.rateSnapshot as Record<string, unknown> | undefined;
+  if (isAddonCartItem(item)) {
+    return parseCartSummaryNumber(
+      snap?.totalPrice ?? snap?.totalWithTax ?? item.totalMinPrice
+    );
   }
-  return selectCartTotalPrice(state);
+  return parseCartSummaryNumber(
+    snap?.totalWithTax ?? snap?.totalPrice ?? item.totalMinPrice
+  );
+}
+
+/** Pre-tax subtotal for the whole cart (cabins + addons). */
+export const selectCartSummarySubTotalAmount = (state: { cart: CartState }) => {
+  const items = selectCartItems(state);
+  return items.reduce((sum, item) => sum + parseCartItemSubTotal(item), 0);
 };
 
-/** Cart API `summary.totalAmount` — final total including tax */
+/** Final total including tax for the whole cart (cabins + addons). */
 export const selectCartSummaryTotalAmount = (state: { cart: CartState }) => {
-  const summary = state.cart.cartData?.summary as
-    | Record<string, unknown>
-    | undefined;
-  if (summary && summary.totalAmount !== undefined) {
-    return parseCartSummaryNumber(summary.totalAmount);
-  }
   const items = selectCartItems(state);
-  return items.reduce((sum, item) => {
-    const snap = item.rateSnapshot as Record<string, unknown> | undefined;
-    const withTax = snap?.totalWithTax;
-    if (withTax !== undefined) {
-      return sum + parseCartSummaryNumber(withTax);
-    }
-    return sum + ((item.totalMinPrice as number) || 0);
-  }, 0);
+  return items.reduce((sum, item) => sum + parseCartItemTotal(item), 0);
 };
 export const selectCartTotalCapacity = (state: { cart: CartState }) => {
   const items = selectCartItems(state);
