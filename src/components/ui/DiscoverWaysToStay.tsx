@@ -201,8 +201,11 @@ function MobileImageSlider({ acc }: { acc: AccommodationType }) {
   );
 }
 
+const FAMILY_CABINS_ID = "1";
+
 export default function DiscoverWaysToStay() {
   const [selectedId, setSelectedId] = useState("bunkhouse");
+  const [mobileSelectedId, setMobileSelectedId] = useState(FAMILY_CABINS_ID);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [mouseStart, setMouseStart] = useState<{ x: number; y: number } | null>(
     null
@@ -326,16 +329,6 @@ export default function DiscoverWaysToStay() {
     return () => clearInterval(interval);
   }, [images.length, selectedId]);
 
-  const handleMobileSelect = (id: string) => {
-    setSelectedId(id);
-
-    setTimeout(() => {
-      document
-        .getElementById("mobile-featured")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 80);
-  };
-
   return (
     <section className="pb-14 pt-10 w-full bg-white md:pb-24 px-0 sm:px-0 lg:px-0 pt-8">
       <div className="mx-auto max-w-[1800px] px-3">
@@ -348,13 +341,13 @@ export default function DiscoverWaysToStay() {
         {/* ================= MOBILE ACCORDION  ================= */}
         <div className={`block md:hidden  mx-3 ${styles.surfacebg2}`}>
           {accommodations.map((acc, index) => {
-            const isOpen = acc.id === selectedId;
+            const isOpen = acc.id === mobileSelectedId;
 
             return (
               <div key={acc.id}>
                 {/* Title Button – always mounted */}
                 <button
-                  onClick={() => setSelectedId(isOpen ? "" : acc.id)}
+                  onClick={() => setMobileSelectedId(isOpen ? "" : acc.id)}
                   className={`py-6 w-full text-lg font-semibold text-center transition-colors duration-300
                    ${isOpen ? "hidden" : styles.brandBlackText}
                    ${index !== accommodations.length - 1 ? styles.bottomBorder : ""}
@@ -379,7 +372,7 @@ export default function DiscoverWaysToStay() {
                     <p className="font-semibold">{acc.title}</p>
 
                     <div
-                      onClick={() => setSelectedId("")}
+                      onClick={() => setMobileSelectedId("")}
                       className="absolute left-1/2 -bottom-8 -translate-x-1/2 z-20 cursor-pointer"
                     >
                       <div

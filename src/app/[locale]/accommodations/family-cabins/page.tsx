@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const familyCabinData: StayDetailData = {
   id: "family-cabins",
-  title: "Family Cabins",
+  title: "Luxury Family Cabins",
   subtitle: "Vacation With The Whole Crew",
   description: [
     "Bring the whole crew together for the ultimate family retreat. Our 2-bedroom, 2-bathroom cabins offer the perfect balance of shared space and private comfort. With custom-designed convertible sleeper sofas, you can comfortably sleep up to six guests, making your world-class adventure both memorable and affordable.",

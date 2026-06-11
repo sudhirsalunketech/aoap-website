@@ -1,6 +1,6 @@
 type Feature = {
   title: string;
-  desc: string;
+  desc?: string;
   iconSrc: string;
   iconAlt: string;
   active?: boolean;
@@ -11,7 +11,7 @@ type Feature = {
 export const FEATURES: Feature[] = [
   {
     title: "Premium Custom Cabins",
-    desc: "Relax in private cabins for 2 to 6 guests. These rustic-modern home bases keep you steps from the action.",
+    // desc: "Relax in private cabins for 2 to 6 guests. These rustic-modern home bases keep you steps from the action.",
     active: true,
     imageUrl: "/images/stays/luxury-family-cabins-4.webp",
     imageUrls: [
@@ -27,7 +27,7 @@ export const FEATURES: Feature[] = [
   },
   {
     title: "Chef-Curated Dining",
-    desc: "Enjoy Continental Breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
+    // desc: "Enjoy Continental Breakfast, to-go lunch, and gourmet 3-course dinners. Every meal is included from check-in to check-out.",
     imageUrl: "/images/adventure-food-images/sit-down-dinner-8.webp",
     imageUrls: [
       "/images/adventure-food-images/sit-down-dinner-8.webp",
@@ -45,7 +45,7 @@ export const FEATURES: Feature[] = [
   },
   {
     title: "Pro-Level Racing Clinics",
-    desc: "Master our professional tracks with a Polaris RZR SxS. Your stay includes daily, expert-led 2-hour high-octane sessions.",
+    // desc: "Master our professional tracks with a Polaris RZR SxS. Your stay includes daily, expert-led 2-hour high-octane sessions.",
     imageUrl: "/images/gearhead-section-images/water-atv-gearhead.webp",
     imageUrls: [
       "/images/gearhead-section-images/water-atv-gearhead.webp",
@@ -59,7 +59,7 @@ export const FEATURES: Feature[] = [
   },
   {
     title: "Off-Road Expeditions",
-    desc: "Experience guided trail and adrenaline-packed night rides through scenic creeks. We provide all gear and guides for your adventure.",
+    // desc: "Experience guided trail and adrenaline-packed night rides through scenic creeks. We provide all gear and guides for your adventure.",
     imageUrl: "/images/webp-images/offroad-webp/gearhead-straight-road.webp",
     imageUrls: [
       "/images/gearhead-section-images/trails-4.webp",
@@ -71,7 +71,7 @@ export const FEATURES: Feature[] = [
   },
   {
     title: "The Adventure Hub",
-    desc: "Fuel your competitive side with high-speed Go-Karts, a custom RC track, and an Arcade. Test your skill with Archery and Axe Throwing.",
+    // desc: "Fuel your competitive side with high-speed Go-Karts, a custom RC track, and an Arcade. Test your skill with Archery and Axe Throwing.",
     imageUrl: "/images/map/go-karting-1.webp",
     imageUrls: [
       "/images/map/go-karting-2.webp",
@@ -83,7 +83,7 @@ export const FEATURES: Feature[] = [
   },
   {
     title: "Pool & Lazy River",
-    desc: "Recharge at our seasonal pool complex featuring a scenic lazy river. It is the perfect spot to cool off between adventures.",
+    // desc: "Recharge at our seasonal pool complex featuring a scenic lazy river. It is the perfect spot to cool off between adventures.",
     imageUrl: "/images/map/pool-1.webp",
     imageUrls: [
       "/images/map/pool-2.webp",
@@ -99,7 +99,7 @@ export const FEATURES: Feature[] = [
   },
   {
     title: "Family-Focused Amenities",
-    desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
+    // desc: "Enjoy toddler SxS tracks, baby Highland cow encounters, and our splash pad. Relax with nightly bonfires and s'mores by the fire.",
     imageUrl: "/images/webp-images/gearhead-toddler/family-focused-6.webp",
     imageUrls: [
       "/images/webp-images/gearhead-toddler/family-focused-2.webp",
@@ -113,7 +113,7 @@ export const FEATURES: Feature[] = [
   },
   {
     title: "Full-Service Concierge",
-    desc: "Our dedicated team handles everything from itinerary reservations to seamless check-in and checkout. We make your stay effortless.",
+    // desc: "Our dedicated team handles everything from itinerary reservations to seamless check-in and checkout. We make your stay effortless.",
     imageUrl: "/images/cta-checkout.webp",
     imageUrls: ["/images/cta-checkout.webp"],
     iconSrc: "/images/svg/employee-1.svg",
