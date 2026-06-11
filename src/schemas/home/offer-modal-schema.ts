@@ -19,7 +19,7 @@ export const campaignStepSchema = z.object({
 });
 
 export const campaignSchema = z.object({
-  campaignId: z.string(),
+  campaignId: z.number(),
   campaignName: z.string(),
   campaignPageUrls: z.array(z.string()),
   isVisible: z.boolean(),
@@ -76,13 +76,14 @@ export function getOfferDialogStepSchema(
   step: Pick<CampaignStep, "campaignStepType" | "isSkippable">
 ) {
   const emailMessage = "Please enter a valid email address";
-  const emailSchema =
-    step.isSkippable || step.campaignStepType === CampaignStepType.PHONE
-      ? z.email({ message: emailMessage }).optional()
-      : z.email({ message: emailMessage });
+  const isEmailOptional =
+    step.isSkippable || step.campaignStepType !== CampaignStepType.EMAIL;
+  const emailSchema = isEmailOptional
+    ? z.email({ message: emailMessage }).optional()
+    : z.email({ message: emailMessage });
 
   const isPhoneOptional =
-    step.isSkippable || step.campaignStepType === CampaignStepType.EMAIL;
+    step.isSkippable || step.campaignStepType !== CampaignStepType.PHONE;
 
   const phoneNumberSchema = isPhoneOptional
     ? z.string().optional().superRefine(phoneLengthSuperRefine)

@@ -41,8 +41,9 @@ export function OfferDialogContentPanel({
 
   const submitCampaignProgress = async () => {
     if (
-      currentStep.campaignStepType === CampaignStepType.PHONE ||
-      currentStep.campaignStepType === CampaignStepType.EMAIL
+      (currentStep.campaignStepType === CampaignStepType.PHONE ||
+        currentStep.campaignStepType === CampaignStepType.EMAIL) &&
+      stepIndex === steps.length - 2
     ) {
       await requests.postCampaign({
         campaignId: Number(campaign.campaignId),

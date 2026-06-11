@@ -56,6 +56,7 @@ export function OfferDialog() {
       setStepIndex(0);
     }
   };
+
   const loadCampaign = useCallback(async () => {
     try {
       const response = await requests.campaigns;
@@ -77,8 +78,11 @@ export function OfferDialog() {
     if (!campaign) return;
 
     const delayMs = isDev() ? 1000 : campaign.delaySeconds * 1000;
-    const timer = setTimeout(() => {
-      setOpen(true);
+    const timer = setTimeout(async () => {
+      const isAvaialable = await requests.isOfferModalAvailable(
+        campaign.campaignId
+      );
+      if (isAvaialable) setOpen(true);
     }, delayMs);
 
     return () => {

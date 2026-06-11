@@ -38,7 +38,7 @@ export function OfferDialogStepInput({
               className="w-full p-4"
               value={field.value}
               onChange={(event) => {
-                const nextValue = event.target.value;
+                const nextValue = event.currentTarget.value;
                 field.onChange(nextValue);
                 setValues((prev) => ({ ...prev, email: nextValue }));
               }}
@@ -74,7 +74,7 @@ export function OfferDialogStepInput({
               }
               value={field.value}
               onChange={(event) => {
-                const nextValue = event.target.value;
+                const nextValue = event.currentTarget.value;
                 field.onChange(nextValue);
                 setValues((prev) => ({ ...prev, phoneNumber: nextValue }));
               }}
