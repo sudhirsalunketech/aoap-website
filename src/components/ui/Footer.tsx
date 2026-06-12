@@ -35,14 +35,18 @@ const quickLinks: FooterLink[] = [
 ];
 
 const accommodations: FooterLink[] = [
-  { label: "Luxury One Bedrooms", href: "/accommodations/luxury-one-bedrooms" },
-  { label: "Pond Cabins", href: "/accommodations/pond-cabin" },
-  { label: "Family Cabins", href: "/accommodations/family-cabins" },
-  { label: "Trackside Cabins", href: "/accommodations/trackside-cabin" },
+  { label: "Luxury Family Cabins", href: "/accommodations/family-cabins" },
   {
-    label: "Standard One Bedrooms",
-    href: "/accommodations/standard-one-bedrooms",
+    label: "Premium One Bedrooms",
+    href: "/accommodations/premium-one-bedrooms",
   },
+  { label: "Trackside Cabins", href: "/accommodations/trackside-cabin" },
+  // { label: "Luxury One Bedrooms", href: "/accommodations/luxury-one-bedrooms" },
+  { label: "Pond Cabins", href: "/accommodations/pond-cabin" },
+  // {
+  //   label: "Standard One Bedrooms",
+  //   href: "/accommodations/standard-one-bedrooms",
+  // },
 ];
 
 const resources: FooterLink[] = [

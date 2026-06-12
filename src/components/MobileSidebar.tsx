@@ -38,24 +38,9 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
 
   const staysCards = [
     {
-      title: "Luxury One Bedroom",
-      image: "/images/stays/luxury-one-bedroom.webp",
-      href: "/accommodations/luxury-one-bedrooms",
-    },
-    {
-      title: "Pond Cabin",
-      image: "/images/dropdown-section-images/stay/modern-cabins.webp",
-      href: "/accommodations/pond-cabin",
-    },
-    {
-      title: "Family Cabins",
+      title: "Luxury Family Cabins",
       image: "/images/stays/luxury-family-bedroom-outside-1.webp",
       href: "/accommodations/family-cabins",
-    },
-    {
-      title: "Trackside Cabins",
-      image: "/images/dropdown-section-images/stay/dry-cabin.webp",
-      href: "/accommodations/trackside-cabin",
     },
     {
       title: "Premium One Bedrooms",
@@ -63,10 +48,25 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
       href: "/accommodations/premium-one-bedrooms",
     },
     {
-      title: "Standard One Bedrooms",
-      image: "/images/dropdown-section-images/stay/duplex-cabin.webp",
-      href: "/accommodations/standard-one-bedrooms",
+      title: "Trackside Cabins",
+      image: "/images/dropdown-section-images/stay/dry-cabin.webp",
+      href: "/accommodations/trackside-cabin",
     },
+    {
+      title: "Pond Cabin",
+      image: "/images/dropdown-section-images/stay/modern-cabins.webp",
+      href: "/accommodations/pond-cabin",
+    },
+    // {
+    //   title: "Luxury One Bedroom",
+    //   image: "/images/stays/luxury-one-bedroom.webp",
+    //   href: "/accommodations/luxury-one-bedrooms",
+    // },
+    // {
+    //   title: "Standard One Bedrooms",
+    //   image: "/images/dropdown-section-images/stay/duplex-cabin.webp",
+    //   href: "/accommodations/standard-one-bedrooms",
+    // },
   ];
 
   const allInclusiveFeature = {
