@@ -92,19 +92,20 @@ const familyCabinData: StayDetailData = {
   ],
   faqItems: [
     {
-      question: "How many people can stay in the Family Cabin?",
+      question: "How many people can stay in the Luxury Family Cabin?",
       answer: (
         <>
-          The Family Cabin sleeps up to <strong>6 guests</strong> comfortably in{" "}
+          The Luxury Family Cabin sleeps up to <strong>6 guests</strong>{" "}
+          comfortably in{" "}
           <strong>two real bedrooms, each with a king-size bed</strong>.
         </>
       ),
     },
     {
-      question: "Where is the Family Cabin located within the park?",
+      question: "Where is the Luxury Family Cabin located within the park?",
       answer: (
         <>
-          The Family Cabin is <strong>centrally located</strong>, with{" "}
+          The Luxury Family Cabin is <strong>centrally located</strong>, with{" "}
           <strong>
             easy walking access to the tracks, dining, and the seasonal pool
             complex
@@ -114,10 +115,11 @@ const familyCabinData: StayDetailData = {
       ),
     },
     {
-      question: "How many bedrooms and bathrooms does this cabin have?",
+      question:
+        "How many bedrooms and bathrooms does this Luxury Family Cabin have?",
       answer: (
         <>
-          The cabin features <strong>two bedrooms</strong> and{" "}
+          The Luxury Family Cabin features <strong>two bedrooms</strong> and{" "}
           <strong>
             two bathrooms with a private shower, generous vanity, and fresh
             linens
@@ -128,30 +130,32 @@ const familyCabinData: StayDetailData = {
     },
     {
       question:
-        "Does this cabin include indoor living space for the whole family?",
+        "Does this Luxury Family Cabin include indoor living space for the whole family?",
       answer: (
         <>
           Yes. It includes a{" "}
-          <strong>family living room with a large couch and TV</strong>, ideal
-          for relaxing, movie nights, or downtime between activities.
+          <strong>Luxury Family living room with a large couch and TV</strong>,
+          ideal for relaxing, movie nights, or downtime between activities.
         </>
       ),
     },
     {
-      question: "Does the Family Cabin include outdoor space?",
+      question: "Does the Luxury Family Cabin include outdoor space?",
       answer: (
         <>
-          Yes. All Family Cabins include <strong>outdoor patio space</strong>.{" "}
-          <strong>Some trim levels include a private hot tub</strong>, while
-          others feature patio furniture for lounging.
+          Yes. All Luxury Family Cabins include{" "}
+          <strong>outdoor patio space</strong>.{" "}
+          <strong>Some Luxury Family Cabins include a private hot tub</strong>,
+          while others feature patio furniture for lounging.
         </>
       ),
     },
     {
-      question: "What makes the Family Cabin different from other cabins?",
+      question:
+        "What makes the Luxury Family Cabin different from other cabins?",
       answer: (
         <>
-          The Family Cabin is{" "}
+          The Luxury Family Cabin is{" "}
           <strong>designed specifically for families staying together</strong>,
           combining multiple bedrooms, shared living space, and central access
           to park amenities within the all-inclusive experience.
@@ -159,10 +163,10 @@ const familyCabinData: StayDetailData = {
       ),
     },
     {
-      question: "What is included with a Family Cabin stay?",
+      question: "What is included with a Luxury Family Cabin stay?",
       answer: (
         <>
-          The Family Cabin is part of AOA Park&apos;s fully all-inclusive
+          The Luxury Family Cabin is part of AOA Park&apos;s fully all-inclusive
           experience, which includes:
           <br />
           <br />
@@ -179,7 +183,8 @@ const familyCabinData: StayDetailData = {
       ),
     },
     {
-      question: "How are Polaris machines handled for this cabin?",
+      question:
+        "How are Polaris machines handled for this Luxury Family Cabin?",
       answer: (
         <>
           Polaris machines are{" "}
@@ -200,10 +205,10 @@ const familyCabinData: StayDetailData = {
       ),
     },
     {
-      question: "Who typically chooses the Family Cabin?",
+      question: "Who typically chooses the Luxury Family Cabin?",
       answer: (
         <>
-          Guests choose the Family Cabin for its{" "}
+          Guests choose the Luxury Family Cabin for its{" "}
           <strong>
             two-bedroom layout, shared living space, and central location
           </strong>
@@ -242,7 +247,7 @@ const familyCabinData: StayDetailData = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Accommodations", href: "/accommodations" },
-    { label: "Family Cabins" },
+    { label: "Luxury Family Cabins" },
   ],
 };
 
