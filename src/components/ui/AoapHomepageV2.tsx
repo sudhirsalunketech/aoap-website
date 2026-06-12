@@ -10,68 +10,68 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import homepageStyles from "@/components/ui/styles/AoapHomepage.module.scss";
 
+import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useMobileLayoutState } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
 import { CAMPSPOT_URL } from "@/lib/constants/common";
 import { cn } from "@/lib/utils";
-import { OfferDialog } from "../home/OfferDialog";
-import { useAppSelector } from "@/store/hooks";
 import { selectConfigFlag } from "@/store/features/configSlice";
-import { CONFIG_KEYS } from "@/constants/configKeys";
+import { useAppSelector } from "@/store/hooks";
+import { OfferDialog } from "../home/OfferDialog";
 
 // Below-fold sections: lazy loaded so they don't block the initial paint.
 // Each gets a lightweight skeleton placeholder while the JS chunk loads.
 const GearheadExperience = dynamic(
   () => import("@/components/ui/GearheadExperience"),
   {
-    loading: () => (
-      <div className="w-full h-[400px] bg-gray-100 animate-pulse" />
-    ),
+    loading: () => <div className="w-full h-100 bg-gray-100 animate-pulse" />,
   }
 );
-const ChooseYourAdventure = dynamic(
-  () => import("../common/ChooseYourAdventure"),
+// const ChooseYourAdventure = dynamic(
+//   () => import("../common/ChooseYourAdventure"),
+//   {
+//     loading: () => (
+//       <div className="w-full h-[300px] bg-gray-100 animate-pulse" />
+//     ),
+//   }
+// );
+const ItinerarySection = dynamic(
+  () => import("@/components/itineraries/ItinerarySection"),
   {
-    loading: () => (
-      <div className="w-full h-[300px] bg-gray-100 animate-pulse" />
-    ),
+    loading: () => <div className="w-full h-100 bg-gray-100 animate-pulse" />,
   }
 );
 const HowItWork = dynamic(() => import("./HowItWork"), {
-  loading: () => <div className="w-full h-[280px] bg-gray-100 animate-pulse" />,
+  loading: () => <div className="w-full h-70 bg-gray-100 animate-pulse" />,
 });
 const DiscoverWaysToStay = dynamic(
   () => import("@/components/ui/DiscoverWaysToStay"),
   {
-    loading: () => (
-      <div className="w-full h-[400px] bg-gray-100 animate-pulse" />
-    ),
+    loading: () => <div className="w-full h-100 bg-gray-100 animate-pulse" />,
   }
 );
 const ReviewsSection = dynamic(() => import("@/components/ui/ReviewsSection"), {
-  loading: () => <div className="w-full h-[300px] bg-gray-100 animate-pulse" />,
+  loading: () => <div className="w-full h-75 bg-gray-100 animate-pulse" />,
 });
 const Panorama2D = dynamic(() => import("../map/Panorama2D"), {
-  loading: () => <div className="w-full h-[400px] bg-gray-100 animate-pulse" />,
+  loading: () => <div className="w-full h-100 bg-gray-100 animate-pulse" />,
 });
 const DineLikePro = dynamic(() => import("./DineLikePro"), {
-  loading: () => <div className="w-full h-[300px] bg-gray-100 animate-pulse" />,
+  loading: () => <div className="w-full h-75 bg-gray-100 animate-pulse" />,
 });
 const ExpertAdviceSection = dynamic(
   () => import("@/components/ui/ExpertAdviceSection"),
   {
-    loading: () => (
-      <div className="w-full h-[300px] bg-gray-100 animate-pulse" />
-    ),
+    loading: () => <div className="w-full h-75 bg-gray-100 animate-pulse" />,
   }
 );
 const ScenicFooterBlock = dynamic(() => import("../common/ScenicFooterBlock"), {
-  loading: () => <div className="w-full h-[200px] bg-gray-100 animate-pulse" />,
+  loading: () => <div className="w-full h-50 bg-gray-100 animate-pulse" />,
 });
 
 function MountWhenInView({
   children,
-  minHeightClass = "min-h-[400px]",
+  minHeightClass = "min-h-100",
 }: {
   children: React.ReactNode;
   minHeightClass?: string;
@@ -321,7 +321,12 @@ export default function AoapHomepageV2() {
           />
         </div>
         {/* <HowItWork /> */}
-        <ChooseYourAdventure />
+        {/* <ChooseYourAdventure /> */}
+        <ItinerarySection
+          desktopCollapsible
+          heading="How Do You Want to Experience AOAP?"
+          subheading="Every stay is all-inclusive, but every adventure is unique. Pick the vibe that fits your group and see your pre-planned itinerary."
+        />
         {/* Discover Ways to Stay Section */}
         <DiscoverWaysToStay />
 
