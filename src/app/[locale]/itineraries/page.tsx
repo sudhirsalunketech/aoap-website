@@ -1,13 +1,16 @@
 "use client";
-import React, { Suspense, useEffect, useState } from "react";
+
+import { Suspense, useEffect, useState } from "react";
 
 import { HeroHeaderSectionV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import ItinerarySection from "@/components/itineraries/ItinerarySection";
 import MobileSidebar from "@/components/MobileSidebar";
-import styles from "./itineraries.module.scss";
 
 import { useMobile } from "@/hooks/useMobile";
+import { cn } from "@/lib/utils";
+
+import styles from "./itineraries.module.scss";
 
 function ItinerariesPageContent() {
   const isMobile = useMobile();
@@ -23,7 +26,7 @@ function ItinerariesPageContent() {
   }, [isMobileMenuOpen, isMobile]);
 
   return (
-    <div className={`${styles.itinerariesPage} ${styles.pagerWrapper}`}>
+    <div className={cn(styles.itinerariesPage, styles.pagerWrapper)}>
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}

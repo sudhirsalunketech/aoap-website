@@ -1,13 +1,11 @@
-import type { ItineraryDayData } from "@/types/itinerary";
 import Image from "next/image";
-import React from "react";
 
 import styles from "@/app/[locale]/itineraries/itineraries.module.scss";
+import ItineraryDayHeader from "@/components/itineraries/ItineraryDayHeader";
 
-import {
-  formatItineraryTime,
-  renderItineraryDayHeader,
-} from "./itineraryDayUtils";
+import { cn, formatItineraryTime } from "@/lib/utils";
+
+import type { ItineraryDayData } from "@/types/itinerary";
 
 interface ItineraryDayContentProps {
   day: ItineraryDayData;
@@ -26,7 +24,10 @@ export default function ItineraryDayContent({
     <div className={styles.itineraryDetails}>
       {showHeader && (
         <div className={styles.headerTxt}>
-          {renderItineraryDayHeader(day, styles.checkoutNote)}
+          <ItineraryDayHeader
+            day={day}
+            checkoutNoteClassName={styles.checkoutNote}
+          />
         </div>
       )}
 
@@ -38,7 +39,10 @@ export default function ItineraryDayContent({
                 <div className={styles.timeColumnCell}>
                   <div className={styles.timeIconRow}>
                     <span
-                      className={`material-symbols-outlined ${styles.clockIcon}`}
+                      className={cn(
+                        "material-symbols-outlined",
+                        styles.clockIcon
+                      )}
                     >
                       schedule
                     </span>

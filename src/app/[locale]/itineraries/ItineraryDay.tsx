@@ -1,8 +1,14 @@
-import type { ItineraryDayData } from "@/types/itinerary";
-import React from "react";
+"use client";
+
+import { useEffect, useRef } from "react";
 
 import ItineraryDayContent from "@/components/itineraries/ItineraryDayContent";
-import { renderItineraryDayHeader } from "@/components/itineraries/itineraryDayUtils";
+import ItineraryDayHeader from "@/components/itineraries/ItineraryDayHeader";
+
+import { cn } from "@/lib/utils";
+
+import type { ItineraryDayData } from "@/types/itinerary";
+
 import styles from "./itineraries.module.scss";
 
 interface ItineraryDayProps {
@@ -18,15 +24,38 @@ const ItineraryDay = ({
   isOpen,
   onToggle,
 }: ItineraryDayProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(isOpen);
+
+  useEffect(() => {
+    if (!isMobile) return;
+
+    if (isOpen && !wasOpenRef.current) {
+      requestAnimationFrame(() => {
+        containerRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    }
+
+    wasOpenRef.current = isOpen;
+  }, [isMobile, isOpen]);
+
   const toggleAccordion = () => {
     if (isMobile) onToggle();
   };
 
   return (
-    <div className={styles.itineraryContainer}>
+    <div ref={containerRef} className={styles.itineraryContainer}>
       {isMobile && (
         <div
-          className={`${styles.mobileAccordionHeader} ${isOpen ? styles.mobileAccordionHeaderOpen : styles.mobileAccordionHeaderClosed}`}
+          className={cn(
+            styles.mobileAccordionHeader,
+            isOpen
+              ? styles.mobileAccordionHeaderOpen
+              : styles.mobileAccordionHeaderClosed
+          )}
           onClick={toggleAccordion}
         >
           <div className={styles.mobileDayBadge}>
@@ -34,11 +63,18 @@ const ItineraryDay = ({
             {day.num}
           </div>
           <div className={styles.mobileTitleBox}>
-            <div style={{ flex: 1 }}>
-              {renderItineraryDayHeader(day, styles.checkoutNote)}
+            <div className="flex-1">
+              <ItineraryDayHeader
+                day={day}
+                checkoutNoteClassName={styles.checkoutNote}
+              />
             </div>
             <span
-              className={`material-symbols-outlined ${styles.chevron} ${isOpen ? styles.rotated : ""}`}
+              className={cn(
+                "material-symbols-outlined",
+                styles.chevron,
+                isOpen && styles.rotated
+              )}
             >
               expand_more
             </span>
