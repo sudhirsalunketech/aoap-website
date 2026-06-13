@@ -190,7 +190,7 @@ const DineLikePro = () => {
           </div>
         </div>
       </div>
-      <div className="relative w-screen md:mt-8">
+      {/* <div className="relative w-screen md:mt-8">
         <Image
           src="/images/activities/food-and-dining.webp"
           alt="Food and Dining"
@@ -199,7 +199,6 @@ const DineLikePro = () => {
           className="w-full object-cover object-top !h-[300px] md:!h-[500px]"
         />
         <div className={`absolute inset-0 ${styles.imageOverlayGradient}`} />
-        {/* Text Overlay */}
         <div className="absolute inset-0 flex flex-col gap-2 items-center justify-center text-center px-4 sm:px-6 lg:px-8 z-10">
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">
             Where Adventure Stories Get Shared
@@ -219,7 +218,7 @@ const DineLikePro = () => {
             }}
           />
         </div>
-      </div>
+      </div> */}
     </section>
   );
 };

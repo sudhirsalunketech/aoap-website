@@ -380,7 +380,7 @@ export default function GearheadExperience() {
       <div className="relative z-10 max-w-[1400px] pb-8 mx-auto px-4 lg:px-8 overflow-x-visible w-full pt-0 pb-0">
         <div className="text-center mb-4 pt-8 flex flex-col items-center">
           <h1 className="text-2xl lg:text-4xl 2xl:text-5xl font-bold text-white mb-3">
-            The Ultimate All-Inclusive Adventure
+            Here&apos;s Exactly What&apos;s Included
           </h1>
           <p className="text-[11px] 2xl:text-base text-white max-w-[520px] mt-3 mx-auto text-center md:translate-x-[15px] leading-relaxed">
             Your stay starts at your private cabin doorstep with unlimited
@@ -408,9 +408,9 @@ export default function GearheadExperience() {
           <div className="w-full lg:w-auto lg:shrink-0 flex relative z-30 lg:px-6 lg:translate-x-16">
             <div className="w-full max-w-full lg:max-w-[380px] flex flex-col items-center">
               {/* Feature Section Heading - centered over the card */}
-              <h2 className="text-white text-xl font-semibold mb-8 text-center w-full">
+              {/* <h2 className="text-white text-xl font-semibold mb-8 text-center w-full">
                 What&apos;s Included:
-              </h2>
+              </h2> */}
 
               {/* Card + items - fixed width so everything lines up */}
               <div
@@ -449,7 +449,7 @@ export default function GearheadExperience() {
                                   setIsImageExpanded(true);
                                 }
                               }}
-                              className={`group w-full flex items-start gap-2 py-1 px-2 transition-all focus:outline-none ${
+                              className={`group w-full flex items-start gap-2 py-3 px-2 transition-all focus:outline-none ${
                                 isSelected && isImageExpanded
                                   ? "text-white"
                                   : isSelected
@@ -482,7 +482,7 @@ export default function GearheadExperience() {
                               </div>
                               <div className="flex-1 text-left min-w-0">
                                 <span
-                                  className={`font-semibold text-sm leading-[9px] ${
+                                  className={`font-semibold text-base lg:text-lg ${
                                     isSelected && isImageExpanded
                                       ? "text-white"
                                       : isSelected
@@ -490,7 +490,7 @@ export default function GearheadExperience() {
                                         : "text-[var(--brand-black)]"
                                   }`}
                                 >
-                                  {f.title}:
+                                  {f.title}
                                 </span>
                                 <span
                                   className={`text-[11px] ml-1 leading-[14px] ${
@@ -614,14 +614,14 @@ export default function GearheadExperience() {
                                 [i]: 0,
                               }));
                             }}
-                            className={`group w-full flex items-start gap-2 py-2 px-2 rounded-xl transition-all focus:outline-none ${
+                            className={`group w-full flex items-center gap-10 py-2 px-2 rounded-xl transition-all focus:outline-none ${
                               isSelected
                                 ? "bg-[#2D4937] text-white"
                                 : "hover:bg-[var(--gearhead-hover-mint)] hover:text-[var(--gearhead-accent-green)]"
                             }`}
                           >
                             <div
-                              className={`shrink-0 flex items-center ${
+                              className={`shrink-0 flex items-center gap-4 ${
                                 isSelected
                                   ? "brightness-0 invert"
                                   : "text-gray-500 group-hover:brightness-100 group-hover:invert-0"
@@ -633,25 +633,22 @@ export default function GearheadExperience() {
                                 width={24}
                                 height={24}
                               />
-                            </div>
-                            <div
-                              className="flex-1 text-left min-w-0"
-                              style={{ lineHeight: "1.1" }}
-                            >
-                              <span
-                                className={`font-semibold text-[11px] ${isSelected ? "text-white" : "text-gray-700 group-hover:text-[var(--gearhead-accent-green)]"} leading-none`}
-                              >
-                                {f.title}:{" "}
-                              </span>
-                              <span
-                                className={`text-xs leading-none ${isSelected ? "text-white" : "text-gray-600 group-hover:text-[var(--gearhead-accent-green)]"}`}
-                              >
-                                {f.desc}
-                              </span>
+                              <div className="flex-1 text-left min-w-0 py-2">
+                                <span
+                                  className={`text-md font-medium ${isSelected ? "text-white" : "text-gray-700 group-hover:text-[var(--gearhead-accent-green)]"}`}
+                                >
+                                  {f.title}
+                                </span>
+                                <span
+                                  className={`text-xs leading-none ${isSelected ? "text-white" : "text-gray-600 group-hover:text-[var(--gearhead-accent-green)]"}`}
+                                >
+                                  {f.desc}
+                                </span>
+                              </div>
                             </div>
                             <ChevronRight
                               size={16}
-                              className={`shrink-0 self-center transition-all duration-200 ${
+                              className={`ml-auto transition-all duration-200 ${
                                 isSelected
                                   ? "text-white scale-y-125 translate-x-1"
                                   : "text-gray-400 group-hover:text-[var(--gearhead-accent-green)] group-hover:scale-y-125 group-hover:translate-x-1"
@@ -667,14 +664,9 @@ export default function GearheadExperience() {
 
               {/* View Details sign */}
               <div className="mt-4 w-full flex lg:block">
-                <button
-                  type="button"
-                  className="relative group cursor-pointer mx-auto lg:mx-2"
-                  aria-label="View Details"
-                  onClick={() => router.push("/amenities")}
-                >
+                <div className="relative group mx-auto lg:mx-2 w-40 h-11">
                   {/* Wooden Post */}
-                  <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px] h-[60px]">
+                  <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-150 h-15 pointer-events-none">
                     <Image
                       src="/images/svg/viewdetails-image/Group-1.svg"
                       alt="Wooden post"
@@ -686,7 +678,12 @@ export default function GearheadExperience() {
                   </div>
 
                   {/* Wooden Sign Container */}
-                  <div className="relative z-10 group-hover:rotate-[-3deg] group-hover:scale-105 transition-transform duration-300 w-[155px] h-[45px]">
+                  <button
+                    type="button"
+                    className="relative z-10 group-hover:-rotate-3 group-hover:scale-105 transition-transform duration-300 w-40 h-11 cursor-pointer"
+                    aria-label="View Details"
+                    onClick={() => router.push("/amenities")}
+                  >
                     <Image
                       src="/images/svg/viewdetails-image/Group.svg"
                       unoptimized
@@ -697,11 +694,11 @@ export default function GearheadExperience() {
                     />
 
                     <div className="absolute inset-0 flex items-center justify-between pl-5 pr-6">
-                      <span className="text-white text-[13px] font-semibold whitespace-nowrap">
+                      <span className="text-white text-sm font-semibold whitespace-nowrap">
                         View Details
                       </span>
 
-                      <div className="relative flex items-center justify-center w-[22px] h-[22px] -translate-x-[1px]">
+                      <div className="relative flex items-center justify-center w-5.5 h-5.5 -translate-x-px">
                         <Image
                           src="/images/svg/viewdetails-image/Ellipse-6310.svg"
                           alt="Orange circle"
@@ -722,8 +719,8 @@ export default function GearheadExperience() {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </button>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

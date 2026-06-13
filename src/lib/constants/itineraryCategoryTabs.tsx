@@ -5,14 +5,14 @@ import { ItineraryCategory } from "@/types/itinerary";
 
 export const CATEGORY_TABS = [
   {
-    id: ItineraryCategory.ThrillSeekers,
-    label: "For Thrill Seekers",
-    Icon: ThrillSeekerIcon,
-  },
-  {
     id: ItineraryCategory.Family,
     label: "For Family",
     Icon: FamilyIcon,
+  },
+  {
+    id: ItineraryCategory.ThrillSeekers,
+    label: "For Thrill Seekers",
+    Icon: ThrillSeekerIcon,
   },
   {
     id: ItineraryCategory.Couples,

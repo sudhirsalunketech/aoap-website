@@ -1,21 +1,22 @@
 "use client";
 
-import Logo from "@/components/ui/Logo";
-import { useRouter } from "@/i18n/navigation";
-import { cn, getCurrencyFormat } from "@/lib/utils";
-import type { AddonCardProps } from "@/types/addon";
 import Image from "next/image";
 import { useState } from "react";
-import styles from "./styles/ListingCard.module.scss";
+
+import Logo from "@/components/ui/Logo";
+import styles from "@/components/ui/styles/ListingCard.module.scss";
+
+import { useRouter } from "@/i18n/navigation";
+import { cn, getCurrencyFormat } from "@/lib/utils";
+
+import type { AddonCardProps } from "@/types/addon";
 
 export default function AddonCard({
-  title,
+  name,
   description,
   price,
-  priceSuffix,
-  useLogoPlaceholder = true,
+  pricingUnit,
   image,
-  isMobile = false,
   className,
   detailsPath,
   onViewDetails,
@@ -44,7 +45,8 @@ export default function AddonCard({
     router.push(detailsPath);
   };
 
-  const showLogo = useLogoPlaceholder || !image;
+  const showLogo = !image;
+  const imageAlt = name?.trim() ? `${name.trim()} addon` : "Addon image";
 
   return (
     <div
@@ -59,20 +61,22 @@ export default function AddonCard({
             <Logo variant="dark" className="h-12 w-30" wrapInLink={false} />
           </div>
         ) : (
-          <Image src={image} alt={title} fill className="object-cover" />
+          <Image src={image} alt={imageAlt} fill className="object-cover" />
         )}
       </div>
 
       <div className="flex flex-col p-4">
-        <h3 className="mb-2 text-lg font-semibold text-brand-black">{title}</h3>
+        <h3 className="mb-2 text-lg font-semibold text-brand-black">{name}</h3>
 
         <p className="mb-3 line-clamp-2 text-sm text-gray-600">{description}</p>
 
         <p className="mb-4 flex flex-wrap items-baseline gap-1">
-          <span className={styles.price}>{getCurrencyFormat(price)}</span>
-          {priceSuffix ? (
+          {price != null ? (
+            <span className={styles.price}>{getCurrencyFormat(price)}</span>
+          ) : null}
+          {pricingUnit ? (
             <span className="text-sm font-medium text-brand-black">
-              {priceSuffix}
+              {pricingUnit}
             </span>
           ) : null}
         </p>
@@ -83,9 +87,6 @@ export default function AddonCard({
             className={styles.viewDetailsButton}
             disabled={isViewDetailsPending || (!onViewDetails && !detailsPath)}
             aria-busy={isViewDetailsPending}
-            style={
-              isMobile ? { height: "2.25rem", paddingLeft: "14px" } : undefined
-            }
             onClick={handleViewDetails}
           >
             <span className="mr-2">
@@ -93,35 +94,26 @@ export default function AddonCard({
             </span>
             <Image
               src="/icons/orange-circle-arrow.svg"
-              alt=""
-              width={isMobile ? 24 : 28}
-              height={isMobile ? 24 : 28}
-              className={cn(
-                isMobile ? "h-6 w-6" : "h-6 w-6 md:h-6 md:w-6 2xl:h-7 2xl:w-7"
-              )}
+              alt="Arrow in circle"
+              width={28}
+              height={28}
+              className="h-6 w-6 2xl:h-7 2xl:w-7"
               unoptimized
-              aria-hidden
             />
           </button>
           <button
             type="button"
             className={styles.bookNowButton}
-            style={
-              isMobile ? { height: "2.25rem", paddingLeft: "14px" } : undefined
-            }
             onClick={onAddToCart}
           >
             <span className="mr-2">Add to Cart</span>
             <Image
               src="/icons/orange-circle-arrow.svg"
-              alt=""
-              width={isMobile ? 24 : 28}
-              height={isMobile ? 24 : 28}
-              className={cn(
-                isMobile ? "h-6 w-6" : "h-6 w-6 md:h-6 md:w-6 2xl:h-7 2xl:w-7"
-              )}
+              alt="Arrow in circle"
+              width={28}
+              height={28}
+              className="h-6 w-6 2xl:h-7 2xl:w-7"
               unoptimized
-              aria-hidden
             />
           </button>
         </div>

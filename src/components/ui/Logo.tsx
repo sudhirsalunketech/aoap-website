@@ -3,7 +3,7 @@ import Image from "next/image";
 import React from "react";
 import styles from "./styles/Logo.module.scss";
 
-type LogoVariant = "light" | "dark" | "black";
+type LogoVariant = "light" | "dark" | "black" | "black-without-text";
 
 type LogoProps = {
   variant?: LogoVariant;
@@ -33,6 +33,8 @@ export default function Logo({
       case "light":
       default:
         return "/images/aoap-orangewhite-icon.webp";
+      case "black-without-text":
+        return "/images/aoap-logo-black-without-text.webp";
     }
   };
 

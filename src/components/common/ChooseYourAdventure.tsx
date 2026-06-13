@@ -14,7 +14,7 @@ const ChooseYourAdventure = () => {
   return (
     <>
       <section
-        className={`py-4 w-[90%] mx-auto ${isMobile ? "" : "pl-[60px]"}`}
+        className={`pt-24 pb-10 w-[90%] mx-auto ${isMobile ? "" : "pl-[60px]"}`}
       >
         <h2
           className={`text-center text-3xl font-semibold text-[var(--brand-black)]`}

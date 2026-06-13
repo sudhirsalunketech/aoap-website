@@ -1,14 +1,21 @@
 "use client";
 
+import { isAxiosError } from "axios";
+import { useMobile } from "@/hooks/useMobile";
 import { Link, useRouter } from "@/i18n/navigation";
+import { fetchActivitiesAddonsList } from "@/lib/api/activitiesAddons";
 import { Policy, ProductPricing, Unit } from "@/lib/api/catalogs";
 import showToast from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import AddonAddToCartPopup from "@/components/addons/AddonAddToCartPopup";
 import {
   addToCartThunk,
+  deleteAddonFromCartThunk,
   deleteCartItemThunk,
+  updateAddonInCartThunk,
   selectCartCheckIn,
   selectCartCheckOut,
+  selectCartId,
   selectCartItems,
   selectCartLoading,
   selectCartNights,
@@ -20,11 +27,11 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { BookingData } from "@/types/bookNowPopup";
 import type { CartItem } from "@/types/cart";
 import { format, parseISO } from "date-fns";
-import { AlertCircle, Pencil, Trash2, X } from "lucide-react";
+import { AlertCircle, DollarSign, Pencil, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import BookNowPopup from "./BookNowPopup";
 import CTAButtonV2 from "./CTAButtonV2";
 import ConfirmationModal from "./ConfirmationModal";
@@ -153,6 +160,8 @@ type BookingSummaryProps = {
   }>;
   showActions?: boolean;
   isMobile?: boolean;
+  /** Renders sticky mobile bar only on mobile when the cart has items; otherwise returns null. */
+  mobileSticky?: boolean;
   /** Mobile sticky bar: show Proceed to Payment / Pay Now CTA. */
   showMobileProceedButton?: boolean;
   /** Label for the mobile sticky CTA (defaults to "Proceed to Payment"). */
@@ -177,6 +186,7 @@ export default function BookingSummary({
   listings = [],
   showActions = true,
   isMobile = false,
+  mobileSticky = false,
   showMobileProceedButton = true,
   mobileProceedButtonLabel = "Proceed to Payment",
   proceedButtonLabel,
@@ -188,7 +198,9 @@ export default function BookingSummary({
   const dispatch = useAppDispatch();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const isMobileDevice = useMobile();
   const cartItems = useAppSelector(selectCartItems);
+  const cartId = useAppSelector(selectCartId);
   const summarySubTotal = useAppSelector(selectCartSummarySubTotalAmount);
   const summaryTotal = useAppSelector(selectCartSummaryTotalAmount);
   const loading = useAppSelector(selectCartLoading);
@@ -212,7 +224,13 @@ export default function BookingSummary({
   const [deleteTarget, setDeleteTarget] = useState<{
     id: string;
     label: string;
+    isAddon?: boolean;
   } | null>(null);
+  const [editingAddonItem, setEditingAddonItem] = useState<CartItem | null>(
+    null
+  );
+  const [isAddonEditSubmitting, setIsAddonEditSubmitting] =
+    useState<boolean>(false);
   const prevRemainingGuestsRef = useRef(0);
   const currentQueryString = searchParams.toString();
   const proceedHref =
@@ -228,14 +246,83 @@ export default function BookingSummary({
   const [isProceeding, setIsProceeding] = useState<boolean>(false);
 
   const normalizedCartItems = cartItems as CartItem[];
+  const useMobileLayout = mobileSticky ? isMobileDevice : isMobile;
+
+  const editingAddonPopupAddon = useMemo(
+    () =>
+      editingAddonItem
+        ? {
+            addonId: String(editingAddonItem.productId ?? ""),
+            productId: String(editingAddonItem.productId ?? ""),
+            name: editingAddonItem.productName || "",
+            image: editingAddonItem.productImage || null,
+          }
+        : null,
+    [editingAddonItem]
+  );
 
   const handleRemoveFromCart = (cartItemId: string) => {
     dispatch(deleteCartItemThunk(cartItemId));
   };
   const handleConfirmDelete = () => {
-    if (deleteTarget) {
+    if (!deleteTarget) return;
+
+    if (deleteTarget.isAddon && cartId) {
+      dispatch(
+        deleteAddonFromCartThunk({
+          cartItemId: deleteTarget.id,
+          cartId,
+        })
+      );
+    } else {
       dispatch(deleteCartItemThunk(deleteTarget.id));
-      setDeleteTarget(null); // Close modal
+    }
+
+    setDeleteTarget(null);
+  };
+  const handleConfirmEditAddon = async (payload: {
+    productId: string;
+    quantity: number;
+    date: string;
+  }) => {
+    if (!cartId || !editingAddonItem) {
+      showToast.error("Error", "Unable to update addon.");
+      return;
+    }
+
+    setIsAddonEditSubmitting(true);
+
+    try {
+      const cartItemId = String(editingAddonItem.cartItemId ?? "").trim();
+      const result = await dispatch(
+        updateAddonInCartThunk({
+          cartItemId,
+          cartId,
+          payload: {
+            quantity: payload.quantity,
+            date: payload.date,
+          },
+        })
+      );
+
+      if (updateAddonInCartThunk.fulfilled.match(result)) {
+        showToast.success("Success", "Addon updated.");
+        setEditingAddonItem(null);
+      } else {
+        showToast.error(
+          "Error",
+          (result.payload as string) || "Failed to update addon."
+        );
+      }
+    } catch (error) {
+      showToast.error(
+        "Error",
+        isAxiosError(error)
+          ? error.response?.data?.message || "Failed to update addon."
+          : "Failed to update addon."
+      );
+    } finally {
+      setIsAddonEditSubmitting(false);
     }
   };
   /** Same cart path as listings: replace this product's lines, then add with `cabinBookings`. */
@@ -307,6 +394,21 @@ export default function BookingSummary({
         }
         return;
       }
+      if (!proceedHrefProp) {
+        const response = await fetchActivitiesAddonsList({
+          activityDate: checkIn || undefined,
+          subCategoryCodes: ["ADD_ON"],
+        });
+        const checkoutHref = currentQueryString
+          ? `/checkout-page?${currentQueryString}`
+          : "/checkout-page";
+        router.push(
+          Array.isArray(response.data) && response.data.length > 0
+            ? proceedHref
+            : checkoutHref
+        );
+        return;
+      }
       router.push(proceedHref);
       // Keep "Processing..." until checkout-page mounts and this unmounts
     } catch {
@@ -347,6 +449,67 @@ export default function BookingSummary({
 
     return groupedEntries.map(([productKey, productItems]) => {
       const firstItem = productItems[0];
+
+      if (!firstItem.unitId) {
+        return (
+          <div key={productKey} className={styles.addonCartCard}>
+            <div className={styles.addonCartItem}>
+              <div className={styles.cartItemImage}>
+                {firstItem.productImage ? (
+                  <Image
+                    src={firstItem.productImage}
+                    alt={(firstItem.productName as string) || ""}
+                    fill
+                    className="object-cover"
+                    unoptimized
+                  />
+                ) : null}
+              </div>
+              <div className={styles.addonCartItemDetails}>
+                <div className={styles.addonCartItemTitleRow}>
+                  <h4 className={styles.addonCartItemTitle}>
+                    {firstItem.productName}
+                  </h4>
+                  <span className={styles.addonCartItemQty}>
+                    QTY: {Number(firstItem.quantity)}
+                  </span>
+                </div>
+                <span className={styles.addonCartItemPrice}>
+                  <DollarSign size={14} strokeWidth={2} aria-hidden />
+                  {formatUsdFromApi(Number(firstItem.rateSnapshot?.totalPrice))}
+                </span>
+              </div>
+            </div>
+            {showActions ? (
+              <div className={styles.addonCartItemActionsRow}>
+                <button
+                  type="button"
+                  className={styles.addonCartItemActionBtn}
+                  aria-label={t("edit")}
+                  onClick={() => setEditingAddonItem(firstItem)}
+                >
+                  <Pencil size={16} strokeWidth={2} aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  className={styles.addonCartItemActionBtn}
+                  aria-label={t("delete")}
+                  onClick={() =>
+                    setDeleteTarget({
+                      id: String(firstItem.cartItemId ?? ""),
+                      label: firstItem.productName || "",
+                      isAddon: true,
+                    })
+                  }
+                >
+                  <Trash2 size={16} strokeWidth={2} aria-hidden />
+                </button>
+              </div>
+            ) : null}
+          </div>
+        );
+      }
+
       const productName = (firstItem.productName as string) || "";
       const productImage = (firstItem.productImage as string) || "";
       const productTotal = productItems.reduce(
@@ -762,11 +925,26 @@ export default function BookingSummary({
         cancelLabel="Cancel"
         icon={<Trash2 size={16} className="text-red-600" />}
       />
+      <AddonAddToCartPopup
+        open={editingAddonItem != null}
+        onOpenChange={(open) => {
+          if (!open) setEditingAddonItem(null);
+        }}
+        addon={editingAddonPopupAddon}
+        defaultDate={editingAddonItem?.rateSnapshot?.selectedDate}
+        initialQuantity={Number(editingAddonItem?.quantity)}
+        isSubmitting={isAddonEditSubmitting}
+        onAddToCart={handleConfirmEditAddon}
+      />
     </>
   );
 
+  if (mobileSticky && (!isMobileDevice || normalizedCartItems.length === 0)) {
+    return null;
+  }
+
   // Mobile view: sticky bottom bar with expandable drawer
-  if (isMobile) {
+  if (useMobileLayout) {
     return (
       <div className={styles.mobileWrapper}>
         {/* Backdrop overlay when expanded */}
