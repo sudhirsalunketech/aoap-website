@@ -1,17 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import ItineraryDay from "@/app/[locale]/itineraries/ItineraryDay";
 import { ITINERARY_DATA } from "@/app/[locale]/itineraries/itineraries.data";
 import styles from "@/app/[locale]/itineraries/itineraries.module.scss";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import DesktopItinerarySidebar from "@/components/itineraries/DesktopItinerarySidebar";
+
 import { useMobile } from "@/hooks/useMobile";
 import { CAMPSPOT_URL, PHONE_NUMBER } from "@/lib/constants/common";
 import { CATEGORY_TABS } from "@/lib/constants/itineraryCategoryTabs";
 import { showToast } from "@/lib/toast";
+import { cn } from "@/lib/utils";
+
 import {
   ITINERARY_DURATIONS,
   ItineraryCategory,
@@ -82,24 +85,37 @@ export default function ItinerarySection({
       )}
 
       <section
-        className={`${styles.itinerarySection} ${desktopCollapsible ? styles.itinerarySectionHomepage : ""} ${className ?? ""}`}
+        className={cn(
+          styles.itinerarySection,
+          desktopCollapsible && styles.itinerarySectionHomepage,
+          className
+        )}
       >
         {!desktopCollapsible && (
           <>
             <div className={styles.itineraryWaves} />
             <div className={styles.itineraryBorderTop} />
-            <div className={`${styles.itineraryBorderBottom} !md:mt-[-1px]`} />
+            <div
+              className={cn(styles.itineraryBorderBottom, "!md:mt-[-1px]")}
+            />
           </>
         )}
 
         <div
-          className={`${styles.categoryTabsWrapper} ${desktopCollapsible ? styles.categoryTabsWrapperHomepage : ""}`}
+          className={cn(
+            styles.categoryTabsWrapper,
+            desktopCollapsible && styles.categoryTabsWrapperHomepage
+          )}
         >
           {CATEGORY_TABS.map(({ id, label, Icon }) => (
             <button
               key={id}
               type="button"
-              className={`${desktopCollapsible ? "" : "mr-2 "} ${styles.categoryTab} ${activeCategory === id ? styles.categoryTabActive : ""}`}
+              className={cn(
+                (!desktopCollapsible || isMobile) && "mr-2",
+                styles.categoryTab,
+                activeCategory === id && styles.categoryTabActive
+              )}
               onClick={() => setActiveCategory(id)}
             >
               <span className={styles.categoryTabIcon}>
@@ -111,7 +127,10 @@ export default function ItinerarySection({
         </div>
 
         <div
-          className={`${styles.itineraryParentWrapper} ${desktopCollapsible ? styles.itineraryParentWrapperHomepage : ""}`}
+          className={cn(
+            styles.itineraryParentWrapper,
+            desktopCollapsible && styles.itineraryParentWrapperHomepage
+          )}
         >
           <div className={styles.durationTabsHeader}>
             <div className={styles.durationTabsWrapper}>
@@ -119,7 +138,10 @@ export default function ItinerarySection({
                 <button
                   key={duration}
                   type="button"
-                  className={`${styles.durationTab} ${activeDuration === duration ? styles.durationTabActive : ""}`}
+                  className={cn(
+                    styles.durationTab,
+                    activeDuration === duration && styles.durationTabActive
+                  )}
                   onClick={() => setActiveDuration(duration)}
                 >
                   {duration} Itinerary
@@ -143,12 +165,12 @@ export default function ItinerarySection({
                   height={20}
                   className={styles.itineraryActionIcon}
                 />
-                <span>Talk to Experts</span>
+                <span>Call Your Concierge</span>
               </button>
             </div>
           </div>
 
-          <div className={`md:!flex !hidden ${styles.ctaButtonsRow} `}>
+          <div className={cn("hidden md:!flex", styles.ctaButtonsRow)}>
             <CTAButtonV2
               text="Book My Experience"
               variant="orange"
@@ -175,12 +197,14 @@ export default function ItinerarySection({
                 day={day}
                 isMobile={isMobile}
                 isOpen={!isMobile || openMobileDayIndex === index}
-                onToggle={() => setOpenMobileDayIndex(index)}
+                onToggle={() =>
+                  setOpenMobileDayIndex((prev) => (prev === index ? -1 : index))
+                }
               />
             ))
           )}
 
-          <div className={`!flex md:!hidden !mb-2 ${styles.ctaButtonsRow} `}>
+          <div className={cn("mb-2 flex md:!hidden", styles.ctaButtonsRow)}>
             <CTAButtonV2
               text="Book My Experience"
               variant="orange"

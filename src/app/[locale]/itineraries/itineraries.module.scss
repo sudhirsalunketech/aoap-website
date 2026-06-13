@@ -634,6 +634,7 @@
     flex-direction: column;
     padding: 1rem 1.5rem;
     gap: 0.5rem;
+    scroll-margin-top: 10rem;
   }
 }
 
@@ -663,13 +664,17 @@ $homepage-itinerary-card-width: 72rem;
   padding-top: 0.15rem;
 }
 
+$day-chip-height: 2rem;
+
 .sidebarDayBadge {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 2.5rem;
-  padding: 0.5rem 1.25rem 0.5rem 0.75rem;
+  height: $day-chip-height;
+  min-height: $day-chip-height;
+  max-height: $day-chip-height;
+  padding: 0 1.25rem 0 0.75rem;
   border: none;
   cursor: pointer;
   font-family: inherit;
@@ -876,58 +881,64 @@ $homepage-itinerary-card-width: 72rem;
     padding: 0 1rem 2.5rem;
   }
 
-  .categoryTabsWrapperHomepage,
   .itineraryParentWrapperHomepage {
     width: min(100%, $homepage-itinerary-card-width);
     max-width: $homepage-itinerary-card-width;
     margin-inline: auto;
   }
+
+  @media (min-width: 901px) {
+    .categoryTabsWrapperHomepage {
+      width: min(100%, $homepage-itinerary-card-width);
+      max-width: $homepage-itinerary-card-width;
+      margin-inline: auto;
+    }
+  }
 }
 
 .categoryTabsWrapperHomepage {
-  width: min(90%);
-  max-width: $homepage-itinerary-card-width;
-  margin-top: 0;
-  margin-bottom: 0;
-  margin-inline: auto;
-  align-items: flex-end;
-  gap: 0.25rem;
-
   @media (min-width: 901px) {
-    gap: 0.35rem;
+    width: min(90%);
     max-width: $homepage-itinerary-card-width;
-  }
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-inline: auto;
+    align-items: flex-end;
+    gap: 0.35rem;
 
-  .categoryTab {
-    margin-right: 0;
-    background: $light-orange;
+    .categoryTab {
+      margin-right: 0;
+      background: $light-orange;
 
-    &:not(.categoryTabActive):hover {
-      background: darken($light-orange, 4%);
+      &:not(.categoryTabActive):hover {
+        background: darken($light-orange, 4%);
 
-      .categoryTabText {
-        color: $brand-orange-200;
-      }
+        .categoryTabText {
+          color: $brand-orange-200;
+        }
 
-      .categoryTabIcon {
-        color: $brand-orange-200;
+        .categoryTabIcon {
+          color: $brand-orange-200;
+        }
       }
     }
-  }
 
-  .categoryTab:not(.categoryTabActive) .categoryTabText {
-    color: $brand-orange-200;
-  }
+    .categoryTab:not(.categoryTabActive) .categoryTabText {
+      color: $brand-orange-200;
+    }
 
-  .categoryTabActive {
-    position: relative;
-    z-index: 2;
-    margin-bottom: -1px;
+    .categoryTabActive {
+      position: relative;
+      z-index: 2;
+      margin-bottom: -1px;
+    }
   }
 }
 
-.categoryTabsWrapperHomepage + .itineraryParentWrapperHomepage {
-  margin-top: 0;
+@media (min-width: 901px) {
+  .categoryTabsWrapperHomepage + .itineraryParentWrapperHomepage {
+    margin-top: 0;
+  }
 }
 
 .itineraryParentWrapperHomepage {
@@ -1129,7 +1140,7 @@ $homepage-itinerary-card-width: 72rem;
 
 .mobileAccordionHeader {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 0.5rem;
   width: 100%;
   cursor: pointer;
@@ -1145,7 +1156,11 @@ $homepage-itinerary-card-width: 72rem;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 0.5rem 1.25rem 0.5rem 0.75rem;
+  align-self: flex-start;
+  height: $day-chip-height;
+  min-height: $day-chip-height;
+  max-height: $day-chip-height;
+  padding: 0 1.25rem 0 0.75rem;
   clip-path: polygon(0% 0%, 82% 0%, 100% 50%, 82% 100%, 0% 100%);
   border-radius: 0.35rem 0 0 0.35rem;
   font-weight: 700;

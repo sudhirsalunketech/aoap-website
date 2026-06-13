@@ -1,11 +1,13 @@
 "use client";
 
-import type { ItineraryDayData } from "@/types/itinerary";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import styles from "@/app/[locale]/itineraries/itineraries.module.scss";
+import ItineraryDayContent from "@/components/itineraries/ItineraryDayContent";
 
-import ItineraryDayContent from "./ItineraryDayContent";
+import { cn } from "@/lib/utils";
+
+import type { ItineraryDayData } from "@/types/itinerary";
 
 interface DesktopItinerarySidebarProps {
   days: ItineraryDayData[];
@@ -31,7 +33,10 @@ export default function DesktopItinerarySidebar({
           <button
             key={`${day.num}-${index}`}
             type="button"
-            className={`${styles.sidebarDayBadge} ${activeDayIndex === index ? styles.sidebarDayBadgeActive : ""}`}
+            className={cn(
+              styles.sidebarDayBadge,
+              activeDayIndex === index && styles.sidebarDayBadgeActive
+            )}
             onClick={() => setActiveDayIndex(index)}
             aria-current={activeDayIndex === index ? "true" : undefined}
           >

@@ -405,3 +405,22 @@ export const openUrlWithFallback = (
 export const calculatePercentage = (value: number, total: number) => {
   return Math.round((value / total) * 100);
 };
+
+/**
+ * Normalise itinerary schedule time strings for display.
+ *
+ * Itinerary times are stored as plain strings in `itineraries.data.ts` (not Date
+ * objects), so this helper lives in utils as a shared formatter — keeping display
+ * rules in one place rather than inside a component-specific utils file.
+ *
+ * Handles: spacing before AM/PM, uppercase meridiem, en-dash spacing, and
+ * hyphenated time ranges (e.g. "10:00 – 10:45 AM", "8:00 AM").
+ */
+export const formatItineraryTime = (time: string): string => {
+  let t = time;
+  t = t.replace(/(\d)\s*(am|pm)/gi, (_, d, ap) => `${d} ${ap.toUpperCase()}`);
+  t = t.replace(/(AM|PM)\s+(AM|PM)/gi, "$1");
+  t = t.replace(/\s*\u2013\s*/g, " \u2013 ");
+  t = t.replace(/(\d)\s*-\s*(\d)/g, "$1 - $2");
+  return t;
+};
