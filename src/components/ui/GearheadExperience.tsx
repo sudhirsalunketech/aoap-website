@@ -664,14 +664,9 @@ export default function GearheadExperience() {
 
               {/* View Details sign */}
               <div className="mt-4 w-full flex lg:block">
-                <button
-                  type="button"
-                  className="relative group cursor-pointer mx-auto lg:mx-2"
-                  aria-label="View Details"
-                  onClick={() => router.push("/amenities")}
-                >
+                <div className="relative group mx-auto lg:mx-2 w-40 h-11">
                   {/* Wooden Post */}
-                  <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-[600px] h-[60px]">
+                  <div className="absolute -bottom-9 left-8 lg:left-4 z-0 w-full lg:w-150 h-15 pointer-events-none">
                     <Image
                       src="/images/svg/viewdetails-image/Group-1.svg"
                       alt="Wooden post"
@@ -683,7 +678,12 @@ export default function GearheadExperience() {
                   </div>
 
                   {/* Wooden Sign Container */}
-                  <div className="relative z-10 group-hover:rotate-[-3deg] group-hover:scale-105 transition-transform duration-300 w-[155px] h-[45px]">
+                  <button
+                    type="button"
+                    className="relative z-10 group-hover:-rotate-3 group-hover:scale-105 transition-transform duration-300 w-40 h-11 cursor-pointer"
+                    aria-label="View Details"
+                    onClick={() => router.push("/amenities")}
+                  >
                     <Image
                       src="/images/svg/viewdetails-image/Group.svg"
                       unoptimized
@@ -694,11 +694,11 @@ export default function GearheadExperience() {
                     />
 
                     <div className="absolute inset-0 flex items-center justify-between pl-5 pr-6">
-                      <span className="text-white text-[13px] font-semibold whitespace-nowrap">
+                      <span className="text-white text-sm font-semibold whitespace-nowrap">
                         View Details
                       </span>
 
-                      <div className="relative flex items-center justify-center w-[22px] h-[22px] -translate-x-[1px]">
+                      <div className="relative flex items-center justify-center w-5.5 h-5.5 -translate-x-px">
                         <Image
                           src="/images/svg/viewdetails-image/Ellipse-6310.svg"
                           alt="Orange circle"
@@ -719,8 +719,8 @@ export default function GearheadExperience() {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </button>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
