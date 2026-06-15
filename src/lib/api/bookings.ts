@@ -1,6 +1,14 @@
+// Built-in / External
+import { isAxiosError } from "axios";
+
+// Utils / API
 import { buildGuestAuthHeaders } from "@/lib/api/guestAuthHeaders";
 import { AUTH_TOKEN_KEY, GUEST_ID_KEY } from "@/lib/constants";
 import { getErrorMessage, getGuestIdFromToken } from "@/lib/utils";
+import showToast from "../toast";
+import api from "./axios";
+
+// Types
 import type {
   BookingConfirmationDetails,
   BookingDetailsResponse,
@@ -12,9 +20,6 @@ import type {
   GetBookingsResponse,
   MyBookingsResponse,
 } from "@/types/bookings";
-import { isAxiosError } from "axios";
-import showToast from "../toast";
-import api from "./axios";
 
 export type {
   BookingConfirmationDetails,
@@ -62,7 +67,7 @@ export function extractBookingCodesFromMyBookings(
 }
 
 /** Pull booking out of nested API shapes (`{ data }`, `{ booking }`, success envelope). */
-function parseBookingConfirmationResponse(
+function extractBookingConfirmationDetails(
   raw: unknown
 ): BookingConfirmationDetails | null {
   let current: unknown = raw;
@@ -96,6 +101,25 @@ function parseBookingConfirmationResponse(
   return booking;
 }
 
+const pickBookingPaymentFields = (raw: unknown) => {
+  if (!isRecord(raw)) {
+    return {
+      paymentUrl: undefined,
+      paymentMessage: undefined,
+      paymentType: undefined,
+    };
+  }
+  const b = isRecord(raw.booking) ? raw.booking : raw;
+  return {
+    paymentUrl: [raw, b]
+      .flatMap((o) => [o.partialPaymentUrl, o.paymentUrl, o.stripeCheckoutUrl])
+      .find((u) => typeof u === "string") as string | undefined,
+    paymentMessage: typeof raw.message === "string" ? raw.message : undefined,
+    paymentType:
+      typeof raw.paymentType === "string" ? raw.paymentType : undefined,
+  };
+};
+
 export const getBookingByIdentifier = (identifier: string) => {
   return api.get<BookingDetailsResponse>(
     `/booking/${encodeURIComponent(identifier)}`
@@ -105,11 +129,15 @@ export const getBookingByIdentifier = (identifier: string) => {
 /** Public confirmation payload after payment; accepts numeric id or booking code. */
 export const getBookingConfirmationDetails = async (
   bookingIdOrCode: string
-): Promise<BookingConfirmationDetails | null> => {
+) => {
   const raw = await api.get(
     `/booking/confirmation-details/${encodeURIComponent(bookingIdOrCode)}`
   );
-  return parseBookingConfirmationResponse(raw);
+
+  return {
+    booking: extractBookingConfirmationDetails(raw),
+    ...pickBookingPaymentFields(raw),
+  };
 };
 
 export const getMyBookings = async (
@@ -251,11 +279,15 @@ export const getBookingDetailsById = (bookingId: string) => {
   >(`/booking/confirmation-details/${bookingId}`);
 };
 
-export const getBookingPublicDetailsById = async (
-  bookingCode: string
-): Promise<BookingConfirmationDetails | null> => {
-  const raw = await api.get(`/booking/public-details/${bookingCode}`);
-  return parseBookingConfirmationResponse(raw);
+export const getBookingPublicDetailsById = async (bookingCode: string) => {
+  const raw = await api.get(
+    `/booking/public-details/${encodeURIComponent(bookingCode)}`
+  );
+
+  return {
+    booking: extractBookingConfirmationDetails(raw),
+    ...pickBookingPaymentFields(raw),
+  };
 };
 
 export const downloadInvoice = async (bookingId: string | number) => {

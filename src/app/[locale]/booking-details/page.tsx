@@ -1,25 +1,38 @@
 "use client";
 
 export const dynamic = "force-dynamic";
+
+// Built-in / External / Framework
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
+
+// Components
+import BookingDetailsPageShell from "@/components/booking-details/BookingDetailsPageShell";
 import BookingDetailsPageStates from "@/components/booking-details/BookingDetailsPageStates";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import MobileSidebar from "@/components/MobileSidebar";
+import styles from "./page.module.scss";
+
+// Utils / Constants / API / Hooks
 import { useMobile } from "@/hooks/useMobile";
 import { usePublicBookingDetails } from "@/hooks/usePublicBookingDetails";
 import { getBookingCodeFromSearchParams } from "@/lib/booking-details/getBookingCodeFromSearchParams";
 import { cn } from "@/lib/utils";
-import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
-import styles from "./page.module.scss";
+import { BookingDetailsPageVariant } from "@/types/bookingDetailsPage";
 
 function BookingDetailsContent() {
   const searchParams = useSearchParams();
   const bookingCode = getBookingCodeFromSearchParams(searchParams);
 
-  const { bookingDetails, loading, hasBookingData } =
-    usePublicBookingDetails(bookingCode);
+  const {
+    bookingDetails,
+    paymentUrl,
+    paymentMessage,
+    paymentType,
+    loading,
+    hasBookingData,
+  } = usePublicBookingDetails(bookingCode);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const isMobile = useMobile();
@@ -48,6 +61,9 @@ function BookingDetailsContent() {
               loading={loading}
               hasBookingData={hasBookingData}
               booking={bookingDetails}
+              paymentUrl={paymentUrl}
+              paymentMessage={paymentMessage}
+              paymentType={paymentType}
             />
           </div>
         </div>
@@ -61,9 +77,10 @@ export default function BookingDetailsPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center">
-          <LoadingSpinner message="Loading..." />
-        </div>
+        <BookingDetailsPageShell
+          variant={BookingDetailsPageVariant.Details}
+          pagerClassName="w-full mt-30 md:mt-0"
+        />
       }
     >
       <BookingDetailsContent />

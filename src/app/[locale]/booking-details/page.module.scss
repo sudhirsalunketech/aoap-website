@@ -178,8 +178,23 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
       &:not(:last-child) {
         margin: 0 1em 0 0;
+      }
+      &:hover {
+        background-color: $brand-orange;
+        border-color: $brand-orange;
+
+        & .actionBtnIcon {
+          color: $white;
+        }
+        & .actionButtonLabel {
+          color: $white;
+        }
       }
       & .actionBtnIcon {
         font-size: 1.8em;

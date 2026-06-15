@@ -1,27 +1,35 @@
-import LoadingSpinner from "@/components/common/LoadingSpinner";
+// Components
 import NoRecordsFound from "@/components/common/NoRecordsFound";
-import type { BookingConfirmationDetails } from "@/types/booking-details";
 import BookingDetailsMain from "./BookingDetailsMain";
+import BookingDetailsPageSkeleton from "./BookingDetailsPageSkeleton";
+
+// Types
+import type { BookingConfirmationDetails } from "@/types/booking-details";
+import { BookingDetailsPageVariant } from "@/types/bookingDetailsPage";
 
 type BookingDetailsPageStatesProps = {
   loading: boolean;
   hasBookingData: boolean;
   booking: BookingConfirmationDetails | null;
+  paymentUrl?: string;
+  paymentMessage?: string;
+  paymentType?: string;
 };
 
 export default function BookingDetailsPageStates({
   loading,
   hasBookingData,
   booking,
+  paymentUrl,
+  paymentMessage,
+  paymentType,
 }: BookingDetailsPageStatesProps) {
   if (loading) {
     return (
-      <div className="flex min-h-1/10 w-full flex-col items-center justify-center">
-        <LoadingSpinner
-          message="Loading booking details..."
-          className="w-full !py-0"
-        />
-      </div>
+      <BookingDetailsPageSkeleton
+        variant={BookingDetailsPageVariant.Details}
+        withWrapper={false}
+      />
     );
   }
 
@@ -36,5 +44,12 @@ export default function BookingDetailsPageStates({
     );
   }
 
-  return <BookingDetailsMain booking={booking} />;
+  return (
+    <BookingDetailsMain
+      booking={booking}
+      paymentUrl={paymentUrl}
+      paymentMessage={paymentMessage}
+      paymentType={paymentType}
+    />
+  );
 }

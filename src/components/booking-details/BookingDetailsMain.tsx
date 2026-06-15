@@ -1,14 +1,10 @@
 "use client";
 
+import { useRouter } from "@/i18n/navigation";
+import { useEffect, useMemo, useState } from "react";
+
 import styles from "@/app/[locale]/booking-details/page.module.scss";
 import SignUpPopup from "@/components/common/SignUpPopup";
-import { useRouter } from "@/i18n/navigation";
-import { getBookingDetailsSummary } from "@/lib/booking-details/getBookingDetailsSummary";
-import { resolveSubmittedSpecialRequests } from "@/lib/booking-details/parseSpecialRequests";
-import { selectIsAuthed } from "@/store/features/authSlice";
-import { useAppSelector } from "@/store/hooks";
-import type { BookingConfirmationDetails } from "@/types/booking-details";
-import { useEffect, useMemo, useState } from "react";
 import BookingDetailsActions from "./BookingDetailsActions";
 import BookingDetailsHero from "./BookingDetailsHero";
 import BookingDetailsStaySummary from "./BookingDetailsStaySummary";
@@ -16,8 +12,17 @@ import ImportantInformation from "./ImportantInformation";
 import PricingSummaryCard from "./PricingSummaryCard";
 import SpecialRequestsSummary from "./SpecialRequestsSummary";
 
+import { getBookingDetailsSummary } from "@/lib/booking-details/getBookingDetailsSummary";
+import { resolveSubmittedSpecialRequests } from "@/lib/booking-details/parseSpecialRequests";
+import { selectIsAuthed } from "@/store/features/authSlice";
+import { useAppSelector } from "@/store/hooks";
+import type { BookingConfirmationDetails } from "@/types/booking-details";
+
 type BookingDetailsMainProps = {
   booking: BookingConfirmationDetails;
+  paymentUrl?: string;
+  paymentMessage?: string;
+  paymentType?: string;
 };
 
 function getAccountBookingPath(booking: BookingConfirmationDetails): string {
@@ -30,10 +35,13 @@ function getAccountBookingPath(booking: BookingConfirmationDetails): string {
 
 export default function BookingDetailsMain({
   booking,
+  paymentUrl,
+  paymentMessage,
+  paymentType,
 }: BookingDetailsMainProps) {
   const router = useRouter();
   const isAuthed = useAppSelector(selectIsAuthed);
-  const [signUpOpen, setSignUpOpen] = useState(false);
+  const [signUpOpen, setSignUpOpen] = useState<boolean>(false);
   const [pendingAccountPath, setPendingAccountPath] = useState<string | null>(
     null
   );
@@ -59,6 +67,7 @@ export default function BookingDetailsMain({
     }
     setPendingAccountPath(path);
     setSignUpOpen(true);
+    return false;
   };
 
   const handleSignUpOpenChange = (open: boolean) => {
@@ -86,7 +95,12 @@ export default function BookingDetailsMain({
           <div className="my-4">
             <SpecialRequestsSummary specialRequests={submittedRequests} />{" "}
           </div>
-          <PricingSummaryCard booking={booking} />
+          <PricingSummaryCard
+            booking={booking}
+            paymentUrl={paymentUrl}
+            paymentMessage={paymentMessage}
+            paymentType={paymentType}
+          />
           <BookingDetailsActions
             bookingId={booking.bookingId ?? ""}
             onUpdateGuestInfo={handleUpdateGuestInfo}

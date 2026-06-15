@@ -240,3 +240,8 @@ export interface ParsedSpecialRequests {
   iataNumber?: string;
   estimatedArrivalTime?: string;
 }
+export interface BookingResponse {
+  partialPaymentUrl?: string;
+  message?: string;
+  paymentType?: string;
+}
