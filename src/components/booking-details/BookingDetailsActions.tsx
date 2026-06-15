@@ -1,15 +1,22 @@
+// Built-in / External / Framework
+import { CalendarPlus, FileText, FileUser } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+
+// Components
 import styles from "@/app/[locale]/booking-details/page.module.scss";
+
+// Utils / Constants / API
 import { downloadInvoice, previewInvoice } from "@/lib/api/bookings";
 import { WAIVER_URL } from "@/lib/constants/common";
 import { showToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { openGoogleCalendarEvent } from "@/lib/utils/googleCalendar";
-import { CalendarPlus, FileText, FileUser } from "lucide-react";
-import Link from "next/link";
 
 type bookingDetailsProp = {
   bookingId: string;
-  onUpdateGuestInfo?: () => void;
+  /** Return false to skip the opening state (e.g. when opening a modal instead). */
+  onUpdateGuestInfo?: () => boolean | void;
   checkInDate?: string;
   checkOutDate?: string;
   bookingCode?: string;
@@ -22,6 +29,14 @@ export default function BookingDetailsActions({
   checkOutDate,
   bookingCode,
 }: bookingDetailsProp) {
+  const [isOpeningGuestInfo, setIsOpeningGuestInfo] = useState<boolean>(false);
+
+  const handleUpdateGuestInfo = () => {
+    if (!onUpdateGuestInfo || isOpeningGuestInfo) return;
+    const shouldShowOpening = onUpdateGuestInfo();
+    if (shouldShowOpening !== false) setIsOpeningGuestInfo(true);
+  };
+
   const handleAddToCalendar = () => {
     if (!checkInDate?.trim() || !checkOutDate?.trim()) {
       showToast.error(
@@ -74,10 +89,13 @@ export default function BookingDetailsActions({
           </div>
         </Link>
         <div
-          className={styles.actionButton}
+          className={cn(
+            styles.actionButton,
+            isOpeningGuestInfo && "pointer-events-none opacity-50"
+          )}
           role="button"
           tabIndex={0}
-          onClick={onUpdateGuestInfo}
+          onClick={handleUpdateGuestInfo}
         >
           <span className={`${styles.actionBtnIcon} material-symbols-outlined`}>
             <FileUser className="size-5" />

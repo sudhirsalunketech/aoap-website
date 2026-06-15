@@ -1,15 +1,25 @@
+// Built-in / External / Framework
+import { CircleCheck, CreditCard, Tag } from "lucide-react";
+
+// Components
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
+
+// Utils / Types
 import { cn, getCurrencyFormat, getDateFormat } from "@/lib/utils";
 import { BookingConfirmationDetails } from "@/types/booking-details";
 import { DateFormat } from "@/types/utils";
-import { CircleCheck, CreditCard, Tag } from "lucide-react";
-import React from "react";
 
 interface PricingSummaryCardProps {
   booking?: BookingConfirmationDetails;
+  paymentUrl?: string;
+  paymentMessage?: string;
+  paymentType?: string;
 }
 export default function PricingSummaryCard({
   booking,
+  paymentUrl,
+  paymentMessage,
+  paymentType,
 }: PricingSummaryCardProps) {
   // If data hasn't loaded yet, guard against errors
   if (!booking) return <div>Loading booking details...</div>;
@@ -25,7 +35,8 @@ export default function PricingSummaryCard({
     .reduce((sum, p) => sum + (p.amount ?? 0), 0);
 
   const remainingBalance = totalAmount - amountPaid;
-  const isPartiallyPaid = remainingBalance > 0 && amountPaid > 0;
+  const isPartiallyPaid =
+    paymentType === "partial" || (remainingBalance > 0 && amountPaid > 0);
 
   const lastPaymentDate = getDateFormat(
     payments[0]?.paidAt,
@@ -88,8 +99,8 @@ export default function PricingSummaryCard({
             <div className="flex flex-col gap-2">
               <h3 className="text-xl">Partially Paid</h3>
               <p className="text-sm">
-                Thank you! Your partial payment has been received , please pay
-                remaining amount before you visit
+                {paymentMessage ||
+                  "Thank you! Your partial payment has been received, please pay the remaining amount before you visit."}
               </p>
             </div>
           </div>
@@ -141,7 +152,7 @@ export default function PricingSummaryCard({
                 Payment Method
               </div>
               <div className="text-xs 2xl:text-sm text-(--brand-black) font-medium">
-                <span className="text-black">Visa</span> ending with 4242
+                {payments[0]?.paymentMethod}
               </div>
             </div>
           </div>
@@ -159,7 +170,14 @@ export default function PricingSummaryCard({
         <div className="w-7/10 mx-auto mt-4">
           <CTAButtonV2
             text="Pay Balance Amount"
-            className={cn("w-full", remainingBalance <= 0 && "!hidden")}
+            className={cn(
+              "w-full",
+              (remainingBalance <= 0 || !paymentUrl) && "!hidden"
+            )}
+            onClick={() => {
+              if (!paymentUrl) return;
+              window.location.href = paymentUrl;
+            }}
           />
         </div>
       </div>

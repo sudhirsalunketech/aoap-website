@@ -5,7 +5,6 @@ export const dynamic = "force-dynamic";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { differenceInCalendarDays } from "date-fns";
 import Lottie from "lottie-react";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import {
   Suspense,
@@ -17,15 +16,22 @@ import {
 } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+import styles from "@/app/[locale]/booking-details/page.module.scss";
 import checkmarkAnimation from "@/assets/lottie/90904-check.json";
 import starfallAnimation from "@/assets/lottie/Starfall_Yellow.json";
+import BookingDetailsActions from "@/components/booking-details/BookingDetailsActions";
+import BookingDetailsPageShell from "@/components/booking-details/BookingDetailsPageShell";
+import BookingDetailsPageSkeleton from "@/components/booking-details/BookingDetailsPageSkeleton";
+import BookingDetailsStaySummary from "@/components/booking-details/BookingDetailsStaySummary";
+import ImportantInformation from "@/components/booking-details/ImportantInformation";
+import PricingSummaryCard from "@/components/booking-details/PricingSummaryCard";
+import SpecialRequestsSummary from "@/components/booking-details/SpecialRequestsSummary";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import TimePickerField from "@/components/common/form-fields/FormTimePicker";
-import { REQUEST_TAGS_CONFIG } from "@/constants/booking";
+
 import {
   DEFAULT_CHECK_IN_TIME,
   DEFAULT_CHECK_OUT_TIME,
@@ -36,13 +42,15 @@ import {
   downloadInvoice,
   getBookingConfirmationDetails,
 } from "@/lib/api/bookings";
+import { getBookingCodeFromSearchParams } from "@/lib/booking-details/getBookingCodeFromSearchParams";
+import { getBookingDetailsSummary } from "@/lib/booking-details/getBookingDetailsSummary";
 import { resolveSubmittedSpecialRequests } from "@/lib/booking-details/parseSpecialRequests";
 import {
   BOOKING_DETAILS_OPEN_GUEST_MODAL_KEY,
   GUEST_ID_KEY,
   POST_STRIPE_BOOKING_ID_KEY,
 } from "@/lib/constants";
-import { CART_ID, WAIVER_URL } from "@/lib/constants/common";
+import { CART_ID } from "@/lib/constants/common";
 import { showToast } from "@/lib/toast";
 import {
   cn,
@@ -63,14 +71,11 @@ import { selectIsAuthed } from "@/store/features/authSlice";
 import { clearCart } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type {
-  BookingConfirmationDetails,
   BookingDetailsResponse,
-  BookingRequestPayload,
   ParsedSpecialRequests,
 } from "@/types/booking-details";
+import { BookingDetailsPageVariant } from "@/types/bookingDetailsPage";
 import { DateFormat } from "@/types/utils";
-
-import styles from "./page.module.scss";
 
 type SummaryLineItem = {
   rowKey: string;
@@ -85,12 +90,6 @@ type SummaryLineItem = {
   checkInTimeLabel?: string;
   checkOutTimeLabel?: string;
 };
-
-/** Tailwind-only buttons — avoids global `.ctaBtn` forcing white text on outline variants. */
-const bookingEmptyBtnPrimary =
-  "inline-flex w-full min-h-[48px] sm:min-w-[11rem] shrink-0 items-center justify-center rounded-full bg-brand-orange px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-brand-orange-200 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 sm:text-base";
-const bookingEmptyBtnOutline =
-  "inline-flex w-full min-h-[48px] sm:min-w-[10rem] shrink-0 items-center justify-center rounded-full border-2 border-brand-orange bg-white px-6 py-3 text-center text-sm font-semibold text-brand-black shadow-sm transition hover:bg-light-orange-100 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 sm:text-base";
 
 const mapConfirmationUnitsToSummary = (
   d: BookingDetailsResponse
@@ -131,37 +130,14 @@ const mapConfirmationUnitsToSummary = (
     };
   });
 
-type SyncBookingIdInUrlParams = {
-  bookingIdFromUrl: string;
-  confirmationBookingId: number | string | null | undefined;
-  pendingBookingIdFromCheckout: string;
-};
-
-/** Keep bookingId in the URL so browser back restores confirmation (not "No booking loaded"). */
-const syncBookingIdInUrl = ({
-  bookingIdFromUrl,
-  confirmationBookingId,
-  pendingBookingIdFromCheckout,
-}: SyncBookingIdInUrlParams) => {
-  if (bookingIdFromUrl) return;
-
-  const id =
-    (confirmationBookingId != null
-      ? String(confirmationBookingId).trim()
-      : "") || pendingBookingIdFromCheckout;
-  if (!id) return;
-
-  const url = new URL(window.location.href);
-  url.searchParams.set("bookingId", id);
-  window.history.replaceState(window.history.state, "", url.toString());
-};
-
-const now = new Date();
-console.log(getDateFormat(now, DateFormat.ISO_FORMAT));
 const BookingConfirmationContent = () => {
   const [confirmationDetails, setConfirmationDetails] =
     useState<BookingDetailsResponse | null>(null);
-  const [confirmationLoading, setConfirmationLoading] = useState(false);
+  const [paymentUrl, setPaymentUrl] = useState<string | undefined>();
+  const [paymentMessage, setPaymentMessage] = useState<string | undefined>();
+  const [paymentType, setPaymentType] = useState<string | undefined>();
+  const [confirmationLoading, setConfirmationLoading] =
+    useState<boolean>(false);
   const [isSpecialRequestSubmitted, setIsRequestSubmitted] =
     useState<boolean>(false);
   const [submittedRequests, setSubmittedRequests] =
@@ -181,54 +157,50 @@ const BookingConfirmationContent = () => {
   const isLoggedIn = useAppSelector(selectIsAuthed);
   const searchParams = useSearchParams();
 
-  /** Filled on mount from localStorage (set before redirect to Stripe). */
   const [pendingBookingIdFromCheckout, setPendingBookingIdFromCheckout] =
-    useState("");
-  /** False until post-Stripe localStorage has been read (avoids flashing “lost” UI). */
-  const [storageReady, setStorageReady] = useState(false);
+    useState<string>("");
+  const [storageReady, setStorageReady] = useState<boolean>(false);
   const [confirmationRequestFailed, setConfirmationRequestFailed] =
-    useState(false);
+    useState<boolean>(false);
   const unavailableToastShownRef = useRef(false);
   const [isRedirecting, setIsRedirecting] = useState<boolean>(false);
 
+  const summary = useMemo(() => {
+    if (!confirmationDetails) return null;
+    return getBookingDetailsSummary(confirmationDetails);
+  }, [confirmationDetails]);
+
   useEffect(() => {
-    const raw = getFromLocalStorage<string>(POST_STRIPE_BOOKING_ID_KEY);
-    const s = typeof raw === "string" ? raw.trim() : "";
-    if (s) setPendingBookingIdFromCheckout(s);
+    const bookingCode = getBookingCodeFromSearchParams(searchParams);
+
+    if (!bookingCode) {
+      const raw = getFromLocalStorage<string>(POST_STRIPE_BOOKING_ID_KEY);
+      const s = typeof raw === "string" ? raw.trim() : "";
+      if (s) setPendingBookingIdFromCheckout(s);
+    }
+
     setStorageReady(true);
 
     return () => {
       removeFromLocalStorage(CART_ID);
       removeFromLocalStorage("checkoutSessionToken");
       removeFromLocalStorage("checkoutAmountTotal");
+      removeFromLocalStorage(POST_STRIPE_BOOKING_ID_KEY);
       dispatch(clearCart());
     };
-  }, [dispatch]);
+  }, [dispatch, searchParams]);
 
-  const bookingIdFromUrl = useMemo(() => {
-    const raw = (searchParams.get("bookingId") || "").replace(/^#/, "").trim();
-    return raw;
-  }, [searchParams]);
+  const bookingCodeFromUrl = useMemo(
+    () => getBookingCodeFromSearchParams(searchParams),
+    [searchParams]
+  );
 
-  const bookingCodeFromUrl = useMemo(() => {
-    const raw = (
-      searchParams.get("bookingCode") ||
-      searchParams.get("booking-code") ||
-      ""
-    )
-      .replace(/^#/, "")
-      .trim();
-    return raw;
-  }, [searchParams]);
-
-  /** Fetch key: URL query or id stashed before Stripe redirect. */
   const confirmationFetchId = useMemo(() => {
-    if (bookingIdFromUrl) return bookingIdFromUrl;
+    if (bookingCodeFromUrl) return bookingCodeFromUrl;
     if (pendingBookingIdFromCheckout) return pendingBookingIdFromCheckout;
     return "";
-  }, [bookingIdFromUrl, pendingBookingIdFromCheckout]);
+  }, [bookingCodeFromUrl, pendingBookingIdFromCheckout]);
 
-  /** For APIs and deep links: prefer server id, else URL / stash used to fetch. */
   const resolvedBookingId = useMemo(() => {
     if (
       confirmationDetails?.bookingId != null &&
@@ -236,12 +208,10 @@ const BookingConfirmationContent = () => {
     ) {
       return String(confirmationDetails.bookingId).trim();
     }
-    if (bookingIdFromUrl) return bookingIdFromUrl;
     if (pendingBookingIdFromCheckout) return pendingBookingIdFromCheckout;
     return "";
-  }, [confirmationDetails, bookingIdFromUrl, pendingBookingIdFromCheckout]);
+  }, [confirmationDetails, pendingBookingIdFromCheckout]);
 
-  /** Header label: booking code only (never numeric id). */
   const bookingCodeDisplay = useMemo(() => {
     const fromApi = confirmationDetails?.bookingCode?.trim();
     if (fromApi) return fromApi;
@@ -277,6 +247,20 @@ const BookingConfirmationContent = () => {
     [missingBookingReference, bookingDetailsLoadFailed]
   );
 
+  const isLoadingConfirmation = useMemo(
+    () =>
+      !storageReady ||
+      (Boolean(confirmationFetchId) &&
+        confirmationLoading &&
+        !confirmationDetails),
+    [
+      storageReady,
+      confirmationFetchId,
+      confirmationLoading,
+      confirmationDetails,
+    ]
+  );
+
   useEffect(() => {
     if (!storageReady || !showBookingUnavailableUi) return;
     if (unavailableToastShownRef.current) return;
@@ -296,18 +280,19 @@ const BookingConfirmationContent = () => {
     }
   }, [storageReady, showBookingUnavailableUi, missingBookingReference]);
 
-  // GET /booking/confirmation-details/:bookingIdOrCode
   const run = useCallback(
     async (cancelled: boolean = false) => {
       setConfirmationLoading(true);
       setConfirmationRequestFailed(false);
       try {
-        const data = await getBookingConfirmationDetails(confirmationFetchId);
+        const result = await getBookingConfirmationDetails(confirmationFetchId);
         if (cancelled) return;
-        setConfirmationDetails(data);
-
-        if (data) {
-          const parsed = resolveSubmittedSpecialRequests(data);
+        setConfirmationDetails(result.booking);
+        setPaymentUrl(result.paymentUrl);
+        setPaymentMessage(result.paymentMessage);
+        setPaymentType(result.paymentType);
+        if (result.booking) {
+          const parsed = resolveSubmittedSpecialRequests(result.booking);
           if (parsed) {
             setSubmittedRequests(parsed);
             setIsRequestSubmitted(true);
@@ -317,6 +302,9 @@ const BookingConfirmationContent = () => {
         console.error("Error fetching booking confirmation details:", error);
         if (!cancelled) {
           setConfirmationDetails(null);
+          setPaymentUrl(undefined);
+          setPaymentMessage(undefined);
+          setPaymentType(undefined);
           setConfirmationRequestFailed(true);
         }
       } finally {
@@ -328,16 +316,13 @@ const BookingConfirmationContent = () => {
 
   useEffect(() => {
     if (!confirmationFetchId) return;
-
     let cancelled = false;
-
     void run(cancelled);
     return () => {
       cancelled = true;
     };
   }, [confirmationFetchId, run]);
 
-  // Guest: confirmation API `guest` object only (no cart on this page)
   const guestFromBooking = confirmationDetails?.guest;
   const guestNameFromConfirmation = guestFromBooking
     ? `${guestFromBooking.firstName ?? ""} ${guestFromBooking.lastName ?? ""}`.trim()
@@ -364,6 +349,7 @@ const BookingConfirmationContent = () => {
       return undefined;
     }
   }, [checkInDate]);
+
   let stayNights = firstLine?.stayNights || 0;
   if (
     stayNights <= 0 &&
@@ -391,7 +377,6 @@ const BookingConfirmationContent = () => {
       confirmationDetails?.bookingId != null
         ? String(confirmationDetails.bookingId).trim()
         : resolvedBookingId;
-
     downloadInvoice(bookingIdValue);
   };
 
@@ -407,7 +392,6 @@ const BookingConfirmationContent = () => {
       );
       return;
     }
-
     showToast.error(
       "Incomplete Request",
       errors.message?.message ||
@@ -449,13 +433,12 @@ const BookingConfirmationContent = () => {
     }
 
     const memorableStay = buildMemorableStayForSubmit(values);
-
     const bookingIdValue =
       confirmationDetails?.bookingId != null
         ? String(confirmationDetails.bookingId).trim()
         : resolvedBookingId;
     try {
-      const payload: BookingRequestPayload = {
+      const payload = {
         bookingId: bookingIdValue,
         bookingRequest: {
           specialRequestEarlyArrival: values.earlyArrival,
@@ -486,7 +469,6 @@ const BookingConfirmationContent = () => {
         "Request Submitted",
         "Your special request has been submitted successfully."
       );
-
       reset(specialRequestFormDefaultValues);
     } catch (error) {
       console.error("Error submitting special request:", error);
@@ -501,7 +483,7 @@ const BookingConfirmationContent = () => {
     try {
       sessionStorage.setItem(BOOKING_DETAILS_OPEN_GUEST_MODAL_KEY, "1");
     } catch {
-      // Still navigate; user can open Add Guest Details from booking details.
+      // silent
     }
     const detailsId =
       confirmationDetails?.bookingId != null
@@ -514,18 +496,6 @@ const BookingConfirmationContent = () => {
     router.push("/account/booking-details");
   };
 
-  useEffect(() => {
-    syncBookingIdInUrl({
-      bookingIdFromUrl,
-      confirmationBookingId: confirmationDetails?.bookingId,
-      pendingBookingIdFromCheckout,
-    });
-  }, [
-    bookingIdFromUrl,
-    confirmationDetails?.bookingId,
-    pendingBookingIdFromCheckout,
-  ]);
-
   return (
     <div className="min-h-screen bg-white defaultFontWrapper">
       <MainNavbarV2
@@ -536,16 +506,10 @@ const BookingConfirmationContent = () => {
       />
       <div className={cn(styles.pagerWrapper, "max-md:!mt-30")}>
         <div className={styles.bodyContainer}>
-          {!storageReady ? (
-            <div className={styles.bookingParentWrapper}>
-              <div
-                className="mx-auto flex max-w-md flex-col items-center px-4 py-10 text-center sm:py-14"
-                aria-live="polite"
-                aria-busy="true"
-              >
-                <LoadingSpinner message="Fetching Booking Details" />
-              </div>
-            </div>
+          {isLoadingConfirmation ? (
+            <BookingDetailsPageSkeleton
+              variant={BookingDetailsPageVariant.Confirmation}
+            />
           ) : showBookingUnavailableUi ? (
             <div className={styles.bookingParentWrapper}>
               <div className="mx-auto w-full max-w-lg px-3 py-6 sm:px-6 sm:py-8">
@@ -561,7 +525,6 @@ const BookingConfirmationContent = () => {
                       : "We couldn't open this booking"}
                   </h1>
                 </div>
-
                 <div className="mt-6 rounded-3xl border border-brand-orange/30 bg-white p-5 shadow-[0_8px_28px_rgba(0,0,0,0.06)] sm:p-6">
                   <p className="text-center text-sm leading-relaxed text-neutral-333 sm:text-base">
                     {missingBookingReference
@@ -569,35 +532,25 @@ const BookingConfirmationContent = () => {
                       : "This link did not work. Use a fresh link from your latest email, or sign in to see your bookings."}
                   </p>
                 </div>
-
                 <div className="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:flex-row sm:justify-center sm:gap-4">
                   {isLoggedIn ? (
                     <Link
                       href="/account/active-bookings"
-                      className={cn(
-                        bookingEmptyBtnPrimary,
-                        "sm:max-w-[min(100%,20rem)]"
-                      )}
+                      className="inline-flex w-full min-h-12 sm:min-w-44 shrink-0 items-center justify-center rounded-full bg-brand-orange px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-brand-orange-200 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 sm:text-base"
                     >
                       My bookings
                     </Link>
                   ) : (
                     <Link
                       href="/account"
-                      className={cn(
-                        bookingEmptyBtnPrimary,
-                        "sm:max-w-[min(100%,20rem)]"
-                      )}
+                      className="inline-flex w-full min-h-12 sm:min-w-44 shrink-0 items-center justify-center rounded-full bg-brand-orange px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-brand-orange-200 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 sm:text-base"
                     >
                       Sign in
                     </Link>
                   )}
                   <Link
                     href="/"
-                    className={cn(
-                      bookingEmptyBtnOutline,
-                      "sm:max-w-[min(100%,20rem)]"
-                    )}
+                    className="inline-flex w-full min-h-12 sm:min-w-40 shrink-0 items-center justify-center rounded-full border-2 border-brand-orange bg-white px-6 py-3 text-center text-sm font-semibold text-brand-black shadow-sm transition hover:bg-light-orange-100 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 sm:text-base"
                   >
                     Home
                   </Link>
@@ -606,9 +559,9 @@ const BookingConfirmationContent = () => {
             </div>
           ) : (
             <div className={styles.bookingParentWrapper}>
+              {/* Header with Lottie animations */}
               <div className={styles.bookingHeaderWrapper}>
-                {/* Lottie Animation - Checkmark with Starfall */}
-                <div className="relative flex items-center justify-center w-[120px] h-[120px] mx-auto mb-4">
+                <div className="relative flex items-center justify-center w-30 h-30 mx-auto mb-4">
                   <Lottie
                     animationData={starfallAnimation}
                     loop={true}
@@ -617,7 +570,7 @@ const BookingConfirmationContent = () => {
                   <Lottie
                     animationData={checkmarkAnimation}
                     loop={false}
-                    className="relative w-[80px] h-[80px]"
+                    className="relative w-20 h-20"
                   />
                 </div>
                 <span className={cn(styles.headerText, "font-bold")}>
@@ -640,15 +593,11 @@ const BookingConfirmationContent = () => {
                     {bookingCodeDisplay ? `#${bookingCodeDisplay}` : "—"}
                   </span>
                 </div>
-                {confirmationFetchId && confirmationLoading ? (
-                  <p className={styles.bookingDescription} aria-live="polite">
-                    Loading booking details…
-                  </p>
-                ) : null}
               </div>
 
               <div className={styles.bookingMainContent}>
                 <div className={styles.bookingDetails}>
+                  {/* Special Request Form (if not submitted) */}
                   {!isSpecialRequestSubmitted && (
                     <form
                       className={styles.deafultCard}
@@ -702,7 +651,6 @@ const BookingConfirmationContent = () => {
                         <span className={styles.subLabelTxt}>
                           Anything else we should know?
                         </span>
-
                         <div className={styles.memorableWrapper}>
                           <div className={styles.customMsgWrapper}>
                             <span className={styles.memorableSubLabel}>
@@ -764,473 +712,67 @@ const BookingConfirmationContent = () => {
                       </div>
                     </form>
                   )}
-                  <div className={styles.deafultCard}>
-                    <h3 className={styles.cardHeader}>Take Actions</h3>
 
-                    <div className={styles.actionWrapper}>
-                      {isLoggedIn && (
-                        <div
-                          className={styles.actionButton}
-                          role="button"
-                          tabIndex={0}
-                          onClick={handleLinkGuestInfo}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              handleLinkGuestInfo();
-                            }
-                          }}
-                        >
-                          <span
-                            className={cn(
-                              styles.actionBtnIcon,
-                              "material-symbols-outlined"
-                            )}
-                          >
-                            article_person
-                          </span>
-                          <span className={styles.actionButtonLabel}>
-                            update GUEST info
-                          </span>
-                        </div>
-                      )}
-                      {/* <div className={styles.actionButton}>
-                      <span
-                        className={cn(
-                          styles.actionBtnIcon,
-                          "material-symbols-outlined"
-                        )}
-                      >
-                        upload
-                      </span>
-                      <span className={styles.actionButtonLabel}>
-                        upload documents
-                      </span>
-                    </div> */}
-                      <div
-                        className={styles.actionButton}
-                        onClick={() =>
-                          window.open(
-                            WAIVER_URL,
-                            "_blank",
-                            "noopener,noreferrer"
-                          )
-                        }
-                      >
-                        <span
-                          className={cn(
-                            styles.actionBtnIcon,
-                            "material-symbols-outlined"
-                          )}
-                        >
-                          receipt_long
-                        </span>
-                        <span className={styles.actionButtonLabel}>
-                          Sign WAIVER
-                        </span>
-                      </div>
-                      <div className={styles.actionButton}>
-                        <span
-                          className={cn(
-                            styles.actionBtnIcon,
-                            "material-symbols-outlined"
-                          )}
-                        >
-                          receipt_long
-                        </span>
-                        <span
-                          className={styles.actionButtonLabel}
-                          onClick={() => handleDownloadInvoice()}
-                        >
-                          print receipt
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className={styles.deafultCard}>
-                    <h3 className={styles.cardHeader}>Stay Summary</h3>
-
-                    <div className={styles.stayDetailsWrapper}>
-                      <div className={styles.stayDatesWrapper}>
-                        <div className={styles.stayDetails}>
-                          {checkInDate && checkOutDate
-                            ? `${getDateFormat(checkInDate, DateFormat.SHORT_WEEKDAY_MONTH_DAY)} - ${getDateFormat(checkOutDate, DateFormat.SHORT_WEEKDAY_MONTH_DAY)}`
-                            : "—"}
-                        </div>
-                        <div className={styles.stayDetails}>
-                          {stayNights} {stayNights === 1 ? "Night" : "Nights"}
-                        </div>
-                      </div>
-                      <div className={styles.guestCounts}>
-                        <div className={styles.countText}>
-                          For {totalGuests}{" "}
-                          {totalGuests === 1 ? "Guest" : "Guests"}
-                        </div>
-                      </div>
-                    </div>
-
-                    {summaryLineItems.map((item) => (
-                      <div
-                        key={item.rowKey}
-                        className={styles.guestAccomadationWrapper}
-                      >
-                        <div
-                          className={styles.accomadationImage}
-                          style={{
-                            backgroundImage: item.productImage
-                              ? `url(${item.productImage})`
-                              : undefined,
-                            backgroundSize: "cover",
-                            backgroundPosition: "center",
-                          }}
-                        >
-                          <div className={styles.allInclusive}>
-                            <div className={styles.inclusiveTxt}>
-                              All <br /> Inclusive
-                            </div>
-                          </div>
-                        </div>
-                        <div className={styles.accomadationDetails}>
-                          <div className={styles.detailHeader}>
-                            {item.productName || "Accommodation"}
-                          </div>
-                          <div className={styles.groupWrapper}>
-                            <span
-                              className={cn(
-                                styles.actionBtnIcon,
-                                "material-symbols-outlined"
-                              )}
-                            >
-                              groups_2
-                            </span>
-                            <span className={styles.guestTxt}>
-                              Booked for {item.guestsCount || 0}{" "}
-                              {(item.guestsCount || 0) === 1
-                                ? "Guest"
-                                : "Guests"}
-                            </span>
-                          </div>
-                          <div className={styles.durationWrapper}>
-                            <span
-                              className={cn(
-                                styles.calendarIcon,
-                                "material-symbols-outlined"
-                              )}
-                            >
-                              calendar_month
-                            </span>
-                            <span className={styles.durationText}>
-                              {pluralize({
-                                length: item.stayNights || 0,
-                                singular: "Night",
-                                plural: "Nights",
-                                showCount: true,
-                              })}{" "}
-                              |{" "}
-                              {pluralize({
-                                length: item.stayNights + 1 || 0,
-                                singular: "Day",
-                                plural: "Days",
-                                showCount: true,
-                              })}
-                            </span>
-                          </div>
-
-                          <div className={styles.checkInDetailsWrapper}>
-                            <div className={styles.checkInDetails}>
-                              <span className={styles.checkInLabel}>
-                                Check IN
-                              </span>
-                              <span className={styles.checkInAppliedText}>
-                                {getDateFormat(
-                                  item.startDate,
-                                  DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
-                                )}{" "}
-                                |{" "}
-                                {item.checkInTimeLabel ?? DEFAULT_CHECK_IN_TIME}
-                              </span>
-                            </div>
-                            <div className={styles.checkInDetails}>
-                              <span className={styles.checkInLabel}>
-                                Check out
-                              </span>
-                              <span className={styles.checkInAppliedText}>
-                                {getDateFormat(
-                                  item.endDate,
-                                  DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
-                                )}{" "}
-                                |{" "}
-                                {item.checkOutTimeLabel ??
-                                  DEFAULT_CHECK_OUT_TIME}
-                              </span>
-                            </div>
-                            <div className={styles.checkInDetails}>
-                              <span className={styles.checkInLabel}>
-                                GUESTS
-                              </span>
-                              <span
-                                className={cn(
-                                  styles.checkInAppliedText,
-                                  styles.greyText
-                                )}
-                              >
-                                <>
-                                  {pluralize({
-                                    length: item.adultsCount || 0,
-                                    singular: "Adult",
-                                    plural: "Adults",
-                                    showCount: true,
-                                  })}{" "}
-                                  |{" "}
-                                  {pluralize({
-                                    length: item.childrenCount || 0,
-                                    singular: "Child",
-                                    plural: "children",
-                                    showCount: true,
-                                  })}
-                                </>
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                    {isSpecialRequestSubmitted && (
-                      <div className="bg-[var(--light-orange-100)] border border-[var(--brand-orange-200)] rounded-xl min-h-50">
-                        <div className="flex items-center justify-center gap-2 text-sm p-2 pt-4 ">
-                          <Image
-                            src="/images/cabin-images/inclusive-star.svg"
-                            alt="star"
-                            width={100}
-                            height={100}
-                            className="size-4"
-                          />
-                          <span className="whitespace-nowrap text-sm md:text-lg">
-                            Special Requests
-                          </span>
-                          <Image
-                            src="/images/cabin-images/inclusive-star.svg"
-                            alt="star"
-                            width={14}
-                            height={14}
-                            className="size-4"
-                          />
-                        </div>
-                        <div className="flex flex-col gap-4 p-6">
-                          <div className="flex gap-2 w-full">
-                            {REQUEST_TAGS_CONFIG.map((tag) => {
-                              // Only render if the specific boolean in the JSON is true
-                              if (
-                                !submittedRequests?.[
-                                  tag.key as keyof ParsedSpecialRequests
-                                ]
-                              )
-                                return null;
-                              return (
-                                <span
-                                  key={tag.key}
-                                  className="bg-[var(--brand-orange)] min-h-0 justify-center items-center rounded-full py-1 px-2 md:px-3 md:py-2 text-[9px] md:text-sm text-white "
-                                >
-                                  {tag.label}
-                                </span>
-                              );
-                            })}
-                          </div>
-                          <div>
-                            <p className="text-md md:text-lg text-gray-500">
-                              What would make your stay memorable?
-                            </p>
-                            <p className="text-md md:text-lg text-black">
-                              {submittedRequests?.memorableStayRequest || "—"}
-                            </p>
-                          </div>
-
-                          {/* flex continer for IATA number and Estimated time Arrival */}
-                          <div className="grid grid-cols-2 ">
-                            {/* IATA Number Section */}
-                            <div>
-                              <p className="text-md md:text-lg text-gray-500">
-                                {" "}
-                                IATA #
-                              </p>{" "}
-                              <p className="text-md md:text-lg text-black">
-                                {submittedRequests?.iataNumber || "—"}
-                              </p>{" "}
-                            </div>
-
-                            {/* Estimated Time of Arrival */}
-
-                            <div>
-                              <p className="text-md md:text-lg text-gray-500">
-                                {" "}
-                                Estimated Time of Arrival
-                              </p>{" "}
-                              <p className="text-md md:text-lg text-black">
-                                {submittedRequests?.estimatedArrivalTime || "—"}
-                              </p>{" "}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* <div className={styles.noteWrapper}>
-                  <span
-                    className={cn(
-                      styles.noteIcon,
-                      "material-symbols-outlined"
-                    )}
-                  >
-                    lightbulb_2
-                  </span>
-                  <span className={styles.noteText}>Note</span>
-                </div>
-                <div className={styles.noteDescription}>
-                  Lorem ipsum dolor sit amet consectetur. Quis nulla massa enim
-                  nibh est magna. Lorem ipsum dolor sit amet consectetur. Quis
-                  nulla massa enim nibh est magna.
-                </div> */}
-                </div>
-                {/* <div className={styles.paymentSideBar}> */}
-                {/* <div className={styles.deafultCard}>
-                  <div className={styles.paidWrapper}>
-                    <h3 className={styles.paidHeader}>You have paid</h3>
-                  </div>
-
-                  <div className={styles.amountWraper}>
-                    <div className={styles.depositeLabel}>Deposit Amount</div>
-                    <div className={styles.depositeLabel}>
-                      $
-                      {totalAmount.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}
-                    </div>
-                  </div>
-                </div> */}
-                {/* <div className={styles.deafultCard}>
-                  <div className={styles.paidWrapper}>
-                    <h3 className={styles.paidHeader}>Balance to be paid</h3>
-                  </div>
-
-                  <div className={styles.amountWraper}>
-                    <div className={styles.depositeLabel}>Full Amount</div>
-                    <div className={styles.depositeLabel}>
-                      $
-                      {totalAmount.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}
-                    </div>
-                  </div>
-
-                  <div
-                    className={cn(
-                      styles.amountWraper,
-                      styles.recievedAmountWrapper
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        styles.depositeLabel,
-                        styles.recievedAmountTxt
-                      )}
-                    >
-                      - Deposit Amount
-                    </div>
-                    <div
-                      className={cn(
-                        styles.depositeLabel,
-                        styles.recievedAmountTxt
-                      )}
-                    >
-                      - $
-                      {totalAmount.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}
-                    </div>
-                  </div>
-
-                  <div
-                    className={cn(
-                      styles.amountWraper,
-                      styles.balanceAmountWrapper
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        styles.depositeLabel,
-                        styles.recievedAmountTxt
-                      )}
-                    >
-                      Balance Amount
-                    </div>
-                    <div
-                      className={cn(
-                        styles.depositeLabel,
-                        styles.recievedAmountTxt
-                      )}
-                    >
-                      $0.00
-                    </div>
-                  </div>
-                </div>
-
-                <div className={styles.termsWrapper}>
-                  <Checkbox
-                    checked={allterms}
-                    onChange={checkAllTerms}
-                    label="I have read and accept the PERSONAL DECLARATION AND AGREEMENT, Cancellation Policy and Terms of Service"
-                    labelClassName={styles.allterms}
+                  {/* Stay Summary (reused component) */}
+                  <BookingDetailsStaySummary
+                    checkInDate={summary?.checkInDate}
+                    checkOutDate={summary?.checkOutDate}
+                    stayNights={summary?.stayNights || 0}
+                    totalGuests={summary?.totalGuests || 0}
+                    units={summary?.units || []}
                   />
-                </div>
+                  {/* Submitted Special Requests Summary */}
+                  {isSpecialRequestSubmitted && submittedRequests && (
+                    <div className={styles.deafultCard}>
+                      <SpecialRequestsSummary
+                        specialRequests={submittedRequests}
+                      />
+                    </div>
+                  )}
 
-                <div className={styles.discountTxtWrapper}>
-                  <div className={styles.discountTxt}>
-                    Pay this amount by Nov 22, 2025 to avail Extra Discount!
-                  </div>
-                </div>
+                  {/* Pricing Summary Card */}
+                  {confirmationDetails && (
+                    <PricingSummaryCard
+                      booking={confirmationDetails}
+                      paymentUrl={paymentUrl}
+                      paymentMessage={paymentMessage}
+                      paymentType={paymentType}
+                    />
+                  )}
+                  {/* Actions (Update Guest Info, Waiver, Print Receipt) */}
+                  <BookingDetailsActions
+                    bookingId={resolvedBookingId}
+                    onUpdateGuestInfo={handleLinkGuestInfo}
+                    checkInDate={checkInDate}
+                    checkOutDate={checkOutDate}
+                    bookingCode={bookingCodeDisplay}
+                  />
 
-                <div className={styles.btnWrapper}>
-                  <button className="ctaBtn ctaBtnFull">
-                    <span className="ctaText">Pay Now</span>
-                    <span className="ctaIconWrapper">
-                      <span className="material-symbols-outlined ctIcon">
-                        arrow_forward
-                      </span>
-                    </span>
-                  </button>
-                </div> */}
-                {/* </div> */}
+                  {/* Important Information */}
+                  <ImportantInformation />
+                </div>
               </div>
 
+              {/* View Booking Details button for logged-in users */}
               {isLoggedIn && (
-                <div className={styles.btnWrapper}>
-                  <div className={styles.btnWrapper}>
-                    <CTAButtonV2
-                      // Change text dynamically based on state
-                      text={
-                        isRedirecting
-                          ? "Redirecting..."
-                          : "View Booking Details"
-                      }
-                      disabled={isRedirecting}
-                      className={cn(
-                        isRedirecting &&
-                          "opacity-50 pointer-events-none cursor-not-allowed disabled"
-                      )}
-                      onClick={() => {
-                        setIsRedirecting(true);
-                        router.push("/account");
-                      }}
-                      iconSrc="/icons/arrow_forward.svg"
-                      iconClassName="!size-4"
-                      showAnimation
-                    />
-                  </div>
+                <div className={cn(styles.btnWrapper, "mt-8")}>
+                  <CTAButtonV2
+                    text={
+                      isRedirecting ? "Redirecting..." : "View Booking Details"
+                    }
+                    disabled={isRedirecting}
+                    className={cn(
+                      isRedirecting &&
+                        "opacity-50 pointer-events-none cursor-not-allowed disabled"
+                    )}
+                    onClick={() => {
+                      setIsRedirecting(true);
+                      router.push("/account");
+                    }}
+                    iconSrc="/icons/arrow_forward.svg"
+                    iconClassName="!size-4"
+                    showAnimation
+                  />
                 </div>
               )}
             </div>
@@ -1246,11 +788,10 @@ export default function BookingConfirmation() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white h-screen defaultFontWrapper">
-          <div className="flex items-center justify-center h-screen">
-            <LoadingSpinner message="Loading...." />
-          </div>
-        </div>
+        <BookingDetailsPageShell
+          variant={BookingDetailsPageVariant.Confirmation}
+          pagerClassName="max-md:!mt-30"
+        />
       }
     >
       <BookingConfirmationContent />

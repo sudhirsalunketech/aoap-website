@@ -1,7 +1,10 @@
-import { cn } from "@/lib/utils";
+// Built-in / External / Framework
 import { CircleParking, Download, ReceiptText } from "lucide-react";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useState } from "react";
+
+// Utils
+import { cn } from "@/lib/utils";
 
 const ImportantInformation = () => {
   const [isNavigating, setIsNavigating] = useState<boolean>(false);
