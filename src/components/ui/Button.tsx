@@ -1,30 +1,40 @@
 "use client";
 
-import { cn } from "@/lib/utils"; // shadcn provides this utility
-import { ButtonHTMLAttributes } from "react";
-//import styles from "./styles/Button.module.scss";
+import { cn } from "@/lib/utils";
+import { ButtonProps, ButtonVariant } from "@/types/common";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "danger";
+function getVariantClassName(variant: ButtonVariant) {
+  switch (variant) {
+    case ButtonVariant.ICON:
+      return "bg-transparent hover:bg-gray-100 p-1.5";
+    case ButtonVariant.OUTLINE:
+      return "rounded-3xl px-4 py-2 text-sm border border-(--brand-black) bg-white hover:bg-gray-100";
+    default:
+      return "bg-(--brand-orange) text-white hover:bg-(--brand-orange-200)";
+  }
 }
 
 export function Button({
-  variant = "primary",
   className,
+  children,
+  startIcon,
+  variant = ButtonVariant.PRIMARY,
   ...props
 }: ButtonProps) {
+  const Icon = startIcon;
   return (
     <button
-      {...props}
       className={cn(
-        "px-4 py-2 rounded-md font-medium transition-colors focus:outline-none",
-        variant === "primary" &&
-          "bg-primary text-primary-foreground hover:opacity-90",
-        variant === "secondary" &&
-          "bg-secondary text-secondary-foreground hover:opacity-90",
-        variant === "danger" && "bg-red-600 text-white hover:bg-red-700",
+        "disabled:cursor-not-allowed !text-(--brand-black) rounded-lg",
+        getVariantClassName(variant),
         className
       )}
-    />
+      {...props}
+    >
+      <div className="flex items-center justify-start gap-2">
+        {Icon && <Icon className="size-4" />}
+        {children}
+      </div>
+    </button>
   );
 }

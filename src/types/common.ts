@@ -1,5 +1,26 @@
+import { LucideIcon } from "lucide-react";
+import { ComponentProps } from "react";
+
 export type Response<T = undefined> = {
-  data: T;
+  data?: T;
   message?: string;
   success: boolean;
 };
+
+export interface ButtonProps extends ComponentProps<"button"> {
+  startIcon?: LucideIcon;
+  variant?: ButtonVariant;
+}
+
+export enum ButtonVariant {
+  PRIMARY = "primary",
+  OUTLINE = "outline",
+  ICON = "icon",
+}
+
+export interface IconProps extends Omit<
+  ComponentProps<"svg">,
+  "width" | "height"
+> {
+  size?: number;
+}

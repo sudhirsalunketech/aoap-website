@@ -166,6 +166,19 @@ $gray-200: #e5e7eb;
 $gray-100: #f3f4f6;
 $gray-200: #5a5a5a;
 $grey-300: #bec3d0;
+
+// OKLCH gray scale (design system)
+$color-gray-50: oklch(98.5% 0.002 247.839);
+$color-gray-100: oklch(96.7% 0.003 264.542);
+$color-gray-200: oklch(92.8% 0.006 264.531);
+$color-gray-300: oklch(87.2% 0.01 258.338);
+$color-gray-400: oklch(70.7% 0.022 261.325);
+$color-gray-500: oklch(55.1% 0.027 264.364);
+$color-gray-600: oklch(44.6% 0.03 256.802);
+$color-gray-700: oklch(37.3% 0.034 259.733);
+$color-gray-800: oklch(27.8% 0.033 256.848);
+$color-gray-900: oklch(21% 0.034 264.665);
+$color-gray-950: oklch(13% 0.028 261.692);
 // Table specific colors
 $table-header-bg: #f5ebdd;
 
@@ -241,3 +254,13 @@ $gradient-mint: #f0f7e8;
 $gradient-cream-hover: #edd9c0;
 $gradient-beige-hover: #f5eae2;
 $gradient-mint-hover: #e4ecdb;
+
+$black-900: #111111;
+$black-800: #222222;
+$black-700: #333333;
+$black-600: #444444;
+$black-500: #555555;
+$black-400: #666666;
+$black-300: #777777;
+$black-200: #888888;
+$black-100: #999999;

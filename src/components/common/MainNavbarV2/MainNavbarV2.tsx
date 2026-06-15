@@ -5,6 +5,9 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
+import AnnouncementBarV2 from "./AnnouncementBarV2";
+import BookingWidgetV2 from "./BookingWidgetV2";
+import styles from "./MainNavbarV2.module.scss";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import FilterTriggerButton from "@/components/common/FilterTriggerButton";
 import FiltersPopup from "@/components/common/FiltersPopup";
@@ -23,6 +26,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { MyCartButton } from "@/components/common";
+
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { useMobile } from "@/hooks/useMobile";
@@ -36,10 +41,6 @@ import {
   selectProfile,
 } from "@/store/features/authSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-
-import AnnouncementBarV2 from "./AnnouncementBarV2";
-import BookingWidgetV2 from "./BookingWidgetV2";
-import styles from "./MainNavbarV2.module.scss";
 
 type BookingCTAConfig = {
   text: string;
@@ -211,6 +212,10 @@ export default function MainNavbarV2({
 }: MainNavbarV2Props) {
   const isMobile = useMobile();
   const showLoginButton = useConfigFlag(CONFIG_KEYS.SHOW_LOGIN_BUTTON);
+  const isBookingEngineEabled = useConfigFlag(
+    CONFIG_KEYS.ENABLE_BOOKING_ENGINE
+  );
+
   const pathname = usePathname();
   const isAccountActive = pathname.includes("/account");
 
@@ -733,6 +738,9 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
+              {isBookingEngineEabled && (
+                <MyCartButton className="bg-transparent text-white border-white hover:bg-transparent" />
+              )}
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
@@ -923,6 +931,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA - absolute right */}
             <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
+              {isBookingEngineEabled && <MyCartButton />}
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button

@@ -24,17 +24,17 @@
 .cartItem {
   display: flex;
   gap: 0.75rem;
-  padding: 0.75rem;
   margin-bottom: 0;
 }
 
 .cartItemImage {
   position: relative;
-  width: 3.2rem;
-  height: 3.2rem;
+  width: 6rem;
+  height: 6rem;
+  border: 2px solid #{$color-gray-100};
   aspect-ratio: 66.25 / 37.3;
   flex-shrink: 0;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   overflow: hidden;
   background: lightgray;
   background-position: 50%;
@@ -55,19 +55,17 @@
 }
 
 .cartItemTitle {
-  color: var(--brand-black);
   font-family: $font-poppins;
-  font-size: 0.875rem;
   font-style: normal;
   font-weight: $font-weight-regular;
   line-height: normal;
+  color: black;
 }
 
 .cartItemPrice {
-  color: var(--brand-black);
+  color: var(--brand-orange);
   text-align: right;
   font-family: $font-poppins;
-  font-size: 0.875rem;
   font-style: normal;
   font-weight: $font-weight-regular;
   line-height: normal;
