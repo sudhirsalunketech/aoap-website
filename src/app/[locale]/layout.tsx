@@ -1,15 +1,17 @@
-import { ReactNode, useEffectEvent } from "react";
+import { ReactNode } from "react";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { hasLocale } from "next-intl";
-import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
 import LangAttributeSetter from "@/components/LangAttributeSetter";
 import LocaleProvider from "./locale-provider";
 import AuthBootstrap from "./AuthBootstrap";
 import { ConfigProvider } from "@/components/common/ConfigProvider";
-import { getSiteBaseUrl } from "@/lib/seo/site-url";
 import { CartProvider } from "@/components/common/CartProvider";
+
+import { getSiteBaseUrl } from "@/lib/seo/site-url";
+import { routing } from "@/i18n/routing";
 
 type Props = {
   children: ReactNode;

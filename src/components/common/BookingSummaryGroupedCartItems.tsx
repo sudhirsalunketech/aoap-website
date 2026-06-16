@@ -5,6 +5,7 @@ import PriceBreakdownPopover from "@/components/common/PriceBreakdownPopover";
 import {
   cn,
   getACPFromAttributes,
+  getCurrencyFormat,
   getDateFormat,
   getNightDifference,
   pluralize,
@@ -19,10 +20,7 @@ import type {
   BookingSummaryListing,
 } from "./bookingSummary.types";
 import {
-  displayUnitCodeFromCartItem,
   formatUsdFromApi,
-  groupCartItemsByProduct,
-  guestDisplayParts,
   parseCartLineTotal,
   resolveCartProductId,
 } from "./bookingSummary.utils";
@@ -60,10 +58,9 @@ export function BookingSummaryGroupedCartItems({
   onRebookProduct,
 }: BookingSummaryGroupedCartItemsProps) {
   return (
-    <div className="space-y-4">
+    <div className="booking-summary-card__content">
       {cartItems.map((item) => {
         const productKey = item.cartItemId;
-
         if (!item.unitId) {
           return (
             <div key={productKey} className={styles.addonCartCard}>
@@ -99,15 +96,13 @@ export function BookingSummaryGroupedCartItems({
                   <Button
                     aria-label={t("edit")}
                     type="button"
-                    className="bg-(--light-orange-100) hover:bg-(--light-orange-200)"
                     variant={ButtonVariant.ICON}
                     onClick={() => onEditAddon(item)}
                   >
-                    <CartEditIcon size={24} />
+                    <CartEditIcon className="booking-summary-card__icon-button" />
                   </Button>
                   <Button
                     type="button"
-                    className="bg-(--light-orange-100) hover:bg-(--light-orange-200)"
                     aria-label={t("delete")}
                     variant={ButtonVariant.ICON}
                     onClick={() =>
@@ -118,7 +113,7 @@ export function BookingSummaryGroupedCartItems({
                       })
                     }
                   >
-                    <CartDeleteIcon size={24} />
+                    <CartDeleteIcon className="booking-summary-card__icon-button" />
                   </Button>
                 </div>
               ) : null}
@@ -169,10 +164,10 @@ export function BookingSummaryGroupedCartItems({
                   <div
                     className={cn(
                       styles.cartItemHeader,
-                      "flex w-full flex-col items-start gap-1"
+                      "flex w-full flex-col items-start"
                     )}
                   >
-                    <div className="flex w-full items-start justify-between gap-2">
+                    <div className="flex w-full items-center justify-between gap-2">
                       <h4 className={styles.cartItemTitle}>{productName}</h4>
                       {canEditProduct && (
                         <BookNowPopup
@@ -196,11 +191,9 @@ export function BookingSummaryGroupedCartItems({
                           <Button
                             aria-label={t("edit")}
                             type="button"
-                            className="bg-(--light-orange-100) hover:bg-(--light-orange-200)"
                             variant={ButtonVariant.ICON}
-                            onClick={() => onEditAddon(item)}
                           >
-                            <CartEditIcon size={24} />
+                            <CartEditIcon className="booking-summary-card__icon-button" />
                           </Button>
                         </BookNowPopup>
                       )}
@@ -228,24 +221,24 @@ export function BookingSummaryGroupedCartItems({
                       nights={nights}
                     >
                       <span className={styles.cartItemPrice}>
-                        ${formatUsdFromApi(productTotal)}
+                        {getCurrencyFormat(productTotal)}
                       </span>
                     </PriceBreakdownPopover>
                   </div>
                 </div>
               </div>
-              <div className="mt-3 space-y-3">
+              <div className="mt-2.5">
                 <div
                   key={`${productKey}-${item.unitCode}`}
                   className="flex w-full min-w-0 items-center gap-2"
                 >
                   <div className="min-w-0 shrink overflow-hidden pr-1">
-                    <span className="text-base font-medium text-brand-black truncate block">
+                    <span className="font-medium text-brand-black truncate block">
                       Cabin {item.unitName}
                     </span>
                   </div>
                   <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
-                    <div className="relative group flex min-w-0 items-center justify-end gap-2">
+                    <div className="relative flex min-w-0 items-center justify-end gap-2">
                       <Image
                         src="/icons/groups-cart.svg"
                         alt={t("capacity")}
@@ -254,7 +247,7 @@ export function BookingSummaryGroupedCartItems({
                         className={cn(styles.cartItemCapacityIcon, "shrink-0")}
                         unoptimized
                       />
-                      <span className="text-sm text-brand-black cursor-default truncate text-right">
+                      <span className="text-brand-black cursor-default truncate text-right">
                         {item.guestsCount} (
                         {getACPFromAttributes(
                           item?.attribute?.adult ?? 1,
@@ -263,16 +256,12 @@ export function BookingSummaryGroupedCartItems({
                         )}
                         )
                       </span>
-                      <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 hidden w-max min-w-55 max-w-full px-8 -translate-x-1/2 rounded-2xl border border-[#E2E2E2] bg-white px-4 py-3 shadow-[0_4px_16px_rgba(0,0,0,0.12)] group-hover:block">
-                        <p className="text-sm font-medium text-[#1f1f1f]"></p>
-                      </div>
                     </div>
                     <div className={cn(styles.cartItemActions, "shrink-0")}>
                       <Button
                         aria-label={t("delete")}
                         type="button"
                         variant={ButtonVariant.ICON}
-                        className="bg-(--light-orange-100) hover:bg-(--light-orange-200)"
                         onClick={() =>
                           onDeleteTarget({
                             id: (item.cartItemId || "").toString(),
@@ -280,7 +269,7 @@ export function BookingSummaryGroupedCartItems({
                           })
                         }
                       >
-                        <CartDeleteIcon size={24} />
+                        <CartDeleteIcon className="booking-summary-card__icon-button" />
                       </Button>
                     </div>
                   </div>

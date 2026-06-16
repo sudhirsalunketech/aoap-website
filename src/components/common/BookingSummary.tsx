@@ -80,6 +80,7 @@ function BookingSummaryMobileLayout({
   t,
 }: BookingSummaryMobileLayoutProps) {
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
+  const cartCount = useAppSelector((state) => selectCartCount(state));
 
   return (
     <div className={styles.mobileWrapper}>
@@ -91,17 +92,14 @@ function BookingSummaryMobileLayout({
       )}
 
       {isMobileExpanded ? (
-        <div className={styles.mobileDrawer}>
+        <div className={`${styles.mobileDrawer} booking-summary-card`}>
           <div className={styles.mobileDrawerHeader}>
             <div className={styles.mobileDrawerHeaderSpacer} aria-hidden />
-            <p
-              className={cn(
-                "booking-summary-card__title",
-                styles.mobileDrawerTitle
-              )}
-            >
-              {t("bookingSummary")}
-            </p>
+            <h3 className={cn("booking-summary-card__heading")}>
+              My Cart{" "}
+              {cartCount &&
+                `(${cartCount}) ${pluralize({ length: cartCount, singular: "item", plural: "items" })}`}
+            </h3>
             <div className={styles.mobileDrawerHeaderRight}>
               {!showActions && (
                 <Link
@@ -136,9 +134,7 @@ function BookingSummaryMobileLayout({
             </div>
           </div>
 
-          <div className={styles.mobileDrawerContent}>
-            <BookingSummaryContent {...contentProps} isMobileView />
-          </div>
+          <BookingSummaryContent {...contentProps} />
         </div>
       ) : (
         <>
@@ -177,7 +173,7 @@ function BookingSummaryMobileLayout({
                 {t("totalAmount")}
               </span>
               <span className={styles.mobileBottomBarTotalPrice}>
-                ${getCurrencyFormat(summaryTotal)}
+                {getCurrencyFormat(summaryTotal)}
               </span>
             </div>
 
@@ -522,17 +518,19 @@ export default function BookingSummary({
     <div className="booking-summary-card">
       <div className="flex justify-center gap-4 items-center">
         <div className="p-1.5 bg-(--light-orange-100) rounded-md text-brand-orange">
-          <ShoppingCart size={24} />
+          <ShoppingCart className="3xl:size-7" />
         </div>
 
-        <h3>
+        <h3 className="booking-summary-card__heading">
           My Cart{" "}
           {cartCount &&
             `(${cartCount}) ${pluralize({ length: cartCount, singular: "item", plural: "items" })}`}
         </h3>
       </div>
       {!showActions && (
-        <div className={!showActions ? "flex items-center justify-around" : ""}>
+        <div
+          className={cn(!showActions ? "flex items-center justify-around" : "")}
+        >
           <Link
             href={listingsHref}
             className={cn(

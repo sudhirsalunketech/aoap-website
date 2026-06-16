@@ -16,6 +16,7 @@ export enum ButtonVariant {
   PRIMARY = "primary",
   OUTLINE = "outline",
   ICON = "icon",
+  NONE = "none",
 }
 
 export interface IconProps extends Omit<

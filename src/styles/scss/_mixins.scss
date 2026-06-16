@@ -18,3 +18,9 @@
   font-family: var(--font-poppins), system-ui, sans-serif;
   font-weight: $weight;
 }
+
+@mixin respond-to-scaled-xl {
+  @media screen and (max-resolution: #{$max-scaled}) and (min-width: #{$xl}) {
+    @content;
+  }
+}

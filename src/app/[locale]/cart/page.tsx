@@ -16,9 +16,7 @@ import { useMobile } from "@/hooks/useMobile";
 const ScenicFooterBlock = dynamic(
   () => import("@/components/common/ScenicFooterBlock"),
   {
-    loading: () => (
-      <div className="w-full h-[200px] bg-gray-100 animate-pulse" />
-    ),
+    loading: () => <div className="w-full h-50 bg-gray-100 animate-pulse" />,
   }
 );
 

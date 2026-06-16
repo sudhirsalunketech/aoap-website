@@ -1,9 +1,11 @@
+import { cn } from "@/lib/utils";
+
 type shoppingCartProps = {
   size?: number;
   className?: string;
 };
 
-export function ShoppingCart({ size = 16, className }: shoppingCartProps) {
+export function ShoppingCart({ size, className }: shoppingCartProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -11,7 +13,7 @@ export function ShoppingCart({ size = 16, className }: shoppingCartProps) {
       height={size}
       viewBox="0 0 16 16"
       fill="none"
-      className={className}
+      className={cn("size-5", className)}
     >
       <g clipPath="url(#clip0_24922_252506)">
         <path

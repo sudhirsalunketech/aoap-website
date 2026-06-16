@@ -4,8 +4,9 @@ import { CalendarDays, Dot, Moon, Pencil, Trash2, Users } from "lucide-react";
 import Image from "next/image";
 import { ReactNode } from "react";
 
+import { Button } from "@/components/ui/Button";
+
 import { cn } from "@/lib/utils";
-import { Button } from "../ui/Button";
 
 export type BookedItemCardProps = {
   children?: ReactNode;

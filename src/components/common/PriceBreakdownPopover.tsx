@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import React from "react";
 import styles from "./styles/PriceBreakdownPopover.module.scss";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../ui/tooltip";
+import { getCurrencyFormat } from "@/lib/utils";
 
 type PriceBreakdownPopoverProps = {
   productName: string;
@@ -30,7 +32,6 @@ export default function PriceBreakdownPopover({
   nights,
   children,
 }: PriceBreakdownPopoverProps) {
-  const [open, setOpen] = useState(false);
   const rateSnapshot = (item.rateSnapshot as Record<string, unknown>) || {};
 
   const stayNightRaw = rateSnapshot.stayNight ?? item.stayNights ?? nights ?? 0;
@@ -46,52 +47,42 @@ export default function PriceBreakdownPopover({
   const nightLabel = stayNight === 1 ? "night" : "nights";
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        asChild
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-      >
-        {children}
-      </PopoverTrigger>
-      <PopoverContent
-        className={styles.priceBreakdownContent}
-        side="bottom"
-        align="end"
-        sideOffset={10}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-      >
-        <div className={styles.priceBreakdown}>
-          <h3 className={styles.productTitle}>{productName}</h3>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger>{children}</TooltipTrigger>
+        <TooltipContent side="left" align="start">
+          <div className={styles.priceBreakdown}>
+            <h3 className={styles.productTitle}>{productName}</h3>
 
-          <div className={styles.breakdownSection}>
-            <div className={styles.breakdownRow}>
-              <span className={styles.breakdownLabel}>
-                ${formatApiAmount(totalMinPrice)} x {stayNight} {nightLabel}
-              </span>
-              <span className={styles.breakdownValue}>
-                ${formatApiAmount(totalMinPrice)}
-              </span>
+            <div className={styles.breakdownSection}>
+              <div className={styles.breakdownRow}>
+                <span className={styles.breakdownLabel}>
+                  {getCurrencyFormat(Number(totalMinPrice))} x {stayNight}{" "}
+                  {nightLabel}
+                </span>
+                <span className={styles.breakdownValue}>
+                  {getCurrencyFormat(Number(totalMinPrice))}
+                </span>
+              </div>
+              <div className={styles.breakdownRow}>
+                <span className={styles.breakdownLabel}>Taxes</span>
+                <span className={styles.breakdownValue}>
+                  {getCurrencyFormat(Number(taxAmount))}
+                </span>
+              </div>
             </div>
-            <div className={styles.breakdownRow}>
-              <span className={styles.breakdownLabel}>Taxes</span>
-              <span className={styles.breakdownValue}>
-                ${formatApiAmount(taxAmount)}
-              </span>
+
+            <div className={styles.totalSection}>
+              <div className={styles.breakdownRow}>
+                <span className={styles.productTitle}>Total</span>
+                <span className={styles.productTitle}>
+                  {getCurrencyFormat(Number(totalWithTax))}
+                </span>
+              </div>
             </div>
           </div>
-
-          <div className={styles.totalSection}>
-            <div className={styles.breakdownRow}>
-              <span className={styles.productTitle}>Total</span>
-              <span className={styles.productTitle}>
-                ${formatApiAmount(totalWithTax)}
-              </span>
-            </div>
-          </div>
-        </div>
-      </PopoverContent>
-    </Popover>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }

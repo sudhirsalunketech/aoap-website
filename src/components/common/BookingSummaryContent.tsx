@@ -14,12 +14,10 @@ import type {
   BookingSummaryDeleteTarget,
   BookingSummaryListing,
 } from "./bookingSummary.types";
-import { formatUsdFromApi } from "./bookingSummary.utils";
 import styles from "./styles/BookingSummary.module.scss";
 import { SummaryLineItem } from "../cart";
 
 type BookingSummaryContentProps = {
-  isMobileView?: boolean;
   loading: boolean;
   cartItems: CartItem[];
   formattedCheckIn: string;
@@ -69,7 +67,6 @@ type BookingSummaryContentProps = {
 };
 
 export function BookingSummaryContent({
-  isMobileView = false,
   loading,
   cartItems,
   formattedCheckIn,
@@ -186,55 +183,31 @@ export function BookingSummaryContent({
           </div>
 
           <div className="space-y-5">
-            {(showActions || (isMobileView && showMobileProceedButton)) && (
-              <div className="flex justify-center mb-5">
-                {isMobileView ? (
-                  <CTAButtonV2
-                    text={
-                      isProceeding
-                        ? "Processing..."
-                        : showActions
-                          ? resolvedProceedButtonLabel
-                          : mobileProceedButtonLabel
-                    }
-                    className={cn(
-                      "w-9/10",
-                      isProceeding
-                        ? "opacity-70 cursor-not-allowed"
-                        : "opacity-100 cursor-pointer"
-                    )}
-                    textClassName="text-center text-sm"
-                    iconSrc="/icons/arrow_forward.svg"
-                    iconClassName="!size-4"
-                    disabled={isProceeding || proceedDisabled}
-                    showAnimation={true}
-                    onClick={() => void onProceedToPayment()}
-                  />
-                ) : (
-                  <CTAButtonV2
-                    text={
-                      isProceeding
-                        ? "Processing..."
-                        : showActions
-                          ? resolvedProceedButtonLabel
-                          : mobileProceedButtonLabel
-                    }
-                    className={cn(
-                      "w-9/10",
-                      styles.desktopProceedButton,
-                      isProceeding
-                        ? "opacity-70 cursor-not-allowed"
-                        : "opacity-100 cursor-pointer"
-                    )}
-                    textClassName="text-center text-sm"
-                    iconSrc="/icons/arrow_forward.svg"
-                    iconWrapperClassName={styles.desktopProceedIconWrapper}
-                    iconClassName="!size-3.5"
-                    showAnimation={true}
-                    disabled={isProceeding || proceedDisabled}
-                    onClick={() => void onProceedToPayment()}
-                  />
-                )}
+            {(showActions || showMobileProceedButton) && (
+              <div className="flex justify-center xl:mb-5">
+                <CTAButtonV2
+                  text={
+                    isProceeding
+                      ? "Processing..."
+                      : showActions
+                        ? resolvedProceedButtonLabel
+                        : mobileProceedButtonLabel
+                  }
+                  className={cn(
+                    "w-9/10",
+                    styles.desktopProceedButton,
+                    isProceeding
+                      ? "opacity-70 cursor-not-allowed"
+                      : "opacity-100 cursor-pointer"
+                  )}
+                  textClassName="text-center text-sm"
+                  iconSrc="/icons/arrow_forward.svg"
+                  iconWrapperClassName={styles.desktopProceedIconWrapper}
+                  iconClassName="!size-3.5"
+                  showAnimation={true}
+                  disabled={isProceeding || proceedDisabled}
+                  onClick={() => void onProceedToPayment()}
+                />
               </div>
             )}
 

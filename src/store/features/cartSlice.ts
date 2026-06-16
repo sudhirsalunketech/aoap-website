@@ -63,72 +63,77 @@ export const addToCartThunk = createAsyncThunk<
   { cartData: Record<string, unknown> },
   AddToCartPayload,
   { rejectValue: string; state: { cart: CartState } }
->("cart/addToCart", async (payload, { rejectWithValue, getState }) => {
-  try {
-    const state = getState();
-    const existingCartId =
-      (state.cart.cartData?.cartId as string) ||
-      getFromLocalStorage<string>(CART_ID) ||
-      null;
+>(
+  "cart/addToCart",
+  async (payload, { rejectWithValue, getState, dispatch }) => {
+    try {
+      const state = getState();
+      const existingCartId =
+        (state.cart.cartData?.cartId as string) ||
+        getFromLocalStorage<string>(CART_ID) ||
+        null;
 
-    const bookingItems =
-      payload.bookingData.cabinBookings &&
-      payload.bookingData.cabinBookings.length > 0
-        ? payload.bookingData.cabinBookings
-        : [
-            {
-              unitId: payload.bookingData.unitId || "",
-              adults: payload.bookingData.adults,
-              children: payload.bookingData.children,
-              pets: payload.bookingData.pets,
-            },
-          ];
+      const bookingItems =
+        payload.bookingData.cabinBookings &&
+        payload.bookingData.cabinBookings.length > 0
+          ? payload.bookingData.cabinBookings
+          : [
+              {
+                unitId: payload.bookingData.unitId || "",
+                adults: payload.bookingData.adults,
+                children: payload.bookingData.children,
+                pets: payload.bookingData.pets,
+              },
+            ];
 
-    const apiPayload = {
-      items: bookingItems.map((item) => ({
-        productId: payload.listing.id.toString(),
-        unitId: item.unitId,
-        quantity: 1,
-        durationUnit: "day",
-        startDate: payload.checkIn,
-        endDate: payload.checkOut,
-        guestsCount: item.adults + item.children,
-        attribute: {
-          adult: item.adults,
-          child: item.children,
-          pet: item.pets,
-        },
-      })),
-      ...(existingCartId && { cartId: existingCartId }),
-    };
+      const apiPayload = {
+        items: bookingItems.map((item) => ({
+          productId: payload.listing.id.toString(),
+          unitId: item.unitId,
+          quantity: 1,
+          durationUnit: "day",
+          startDate: payload.checkIn,
+          endDate: payload.checkOut,
+          guestsCount: item.adults + item.children,
+          attribute: {
+            adult: item.adults,
+            child: item.children,
+            pet: item.pets,
+          },
+        })),
+        ...(existingCartId && { cartId: existingCartId }),
+      };
 
-    const response = (await addItemsToCart(apiPayload)) as unknown as Record<
-      string,
-      unknown
-    >;
+      const response = (await addItemsToCart(apiPayload)) as unknown as Record<
+        string,
+        unknown
+      >;
 
-    const cartFromAdd =
-      (response?.cart as Record<string, unknown>) || response || {};
+      const cartFromAdd =
+        (response?.cart as Record<string, unknown>) || response || {};
 
-    const cartId = ((cartFromAdd?.cartId as string) || existingCartId || "")
-      .toString()
-      .trim();
-    if (cartId) {
-      setToLocalStorage(CART_ID, cartId);
+      const cartId = ((cartFromAdd?.cartId as string) || existingCartId || "")
+        .toString()
+        .trim();
+      if (cartId) {
+        setToLocalStorage(CART_ID, cartId);
+      }
+
+      // GET /cart/:id — same as after delete/update so summary/items stay in sync
+      const cartData = cartId
+        ? ((await getCartItems(cartId)) as unknown as Record<string, unknown>)
+        : cartFromAdd;
+
+      dispatch(getCartCountThunk());
+
+      return { cartData };
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to add item to cart.";
+      return rejectWithValue(errorMessage);
     }
-
-    // GET /cart/:id — same as after delete/update so summary/items stay in sync
-    const cartData = cartId
-      ? ((await getCartItems(cartId)) as unknown as Record<string, unknown>)
-      : cartFromAdd;
-
-    return { cartData };
-  } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to add item to cart.";
-    return rejectWithValue(errorMessage);
   }
-});
+);
 
 export const getCartCountThunk = createAsyncThunk<
   { response: CartCountAPIResponse },
@@ -279,6 +284,7 @@ export const deleteCartItemThunk = createAsyncThunk<
         unknown
       >;
 
+      dispatch(getCartCountThunk());
       return { cartData: response };
     } catch (error: unknown) {
       // Check if error is "Cart is no more" (400 status with specific message)

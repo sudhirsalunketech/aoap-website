@@ -27,9 +27,7 @@ function CartTrustBarCell({
       <Icon className="size-12" />
       <div className="max-w-50">
         <h3 className="text-base font-semibold text-brand-black">{title}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-[var(--color-gray-600)]">
-          {children}
-        </p>
+        <p className="mt-1 text-sm leading-relaxed text-gray-600">{children}</p>
       </div>
     </div>
   );
