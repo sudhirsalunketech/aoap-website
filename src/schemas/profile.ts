@@ -1,7 +1,33 @@
-// src/schemas/profile.ts
-import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
 import { z } from "zod";
+
+import {
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  PASSWORD_NUMBER_REGEX,
+  PASSWORD_SPECIAL_CHAR_REGEX,
+  PASSWORD_UPPERCASE_REGEX,
+} from "@/data/signUpPopupSchemas";
+import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
+
 import { checkoutNameFieldSchema } from "./CommonSchema";
+
+const accountNewPasswordSchema = z
+  .string()
+  .trim()
+  .min(
+    PASSWORD_MIN_LENGTH,
+    `Password must be at least ${PASSWORD_MIN_LENGTH} characters`
+  )
+  .max(
+    PASSWORD_MAX_LENGTH,
+    `Password must be at most ${PASSWORD_MAX_LENGTH} characters`
+  )
+  .regex(PASSWORD_UPPERCASE_REGEX, "Must contain at least one uppercase letter")
+  .regex(PASSWORD_NUMBER_REGEX, "Must contain at least one number")
+  .regex(
+    PASSWORD_SPECIAL_CHAR_REGEX,
+    "Must contain at least one special character"
+  );
 
 const ADDRESS_MAX_LENGTH = 100;
 const CITY_MAX_LENGTH = 90;
@@ -117,3 +143,61 @@ export const UpdateProfileSchema = z
       });
     }
   });
+
+const securityPasswordFieldsSchema = z.object({
+  currentPassword: z.string(),
+  newPassword: accountNewPasswordSchema,
+  confirmPassword: z.string(),
+});
+
+export type SecurityPasswordFormData = z.infer<
+  typeof securityPasswordFieldsSchema
+>;
+
+export const createSecurityPasswordSchema = (hasPassword: boolean) =>
+  securityPasswordFieldsSchema.superRefine((data, ctx) => {
+    if (hasPassword) {
+      if (!data.currentPassword.trim()) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Please fill in both current and new password.",
+          path: ["currentPassword"],
+        });
+      }
+
+      if (data.currentPassword.trim() === data.newPassword) {
+        ctx.addIssue({
+          code: "custom",
+          message: "New password must be different from current password.",
+          path: ["currentPassword"],
+        });
+      }
+
+      return;
+    }
+
+    if (!data.confirmPassword.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Please fill in both password fields.",
+        path: ["confirmPassword"],
+      });
+    }
+
+    if (data.newPassword !== data.confirmPassword) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Passwords do not match.",
+        path: ["confirmPassword"],
+      });
+    }
+  });
+
+export type ChangePasswordFormData = Pick<
+  SecurityPasswordFormData,
+  "currentPassword" | "newPassword"
+>;
+export type AddPasswordFormData = Pick<
+  SecurityPasswordFormData,
+  "newPassword" | "confirmPassword"
+>;
