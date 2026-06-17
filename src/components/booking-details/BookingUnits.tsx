@@ -1,4 +1,7 @@
+// Components
 import styles from "@/app/[locale]/booking-details/page.module.scss";
+
+// Utils / Constants / Types
 import {
   DEFAULT_CHECK_IN_TIME,
   DEFAULT_CHECK_OUT_TIME,

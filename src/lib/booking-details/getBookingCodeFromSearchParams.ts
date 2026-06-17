@@ -1,8 +1,7 @@
-/** Supports `booking-code` and `booking_code` query params (Stripe/email links vary). */
+/** Reads the `booking-code` query param from public booking links. */
 export function getBookingCodeFromSearchParams(
   searchParams: Pick<URLSearchParams, "get">
 ): string {
-  const raw =
-    searchParams.get("booking-code") ?? searchParams.get("booking_code") ?? "";
+  const raw = searchParams.get("booking-code") ?? "";
   return raw.replace(/^#/, "").trim();
 }

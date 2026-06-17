@@ -1,6 +1,9 @@
+// Built-in / External / Framework
+import Image from "next/image";
+
+// Utils / Constants / Types
 import { REQUEST_TAGS_CONFIG } from "@/constants/booking";
 import type { ParsedSpecialRequests } from "@/types/booking-details";
-import Image from "next/image";
 
 type SpecialRequestsSummaryProps = {
   specialRequests: ParsedSpecialRequests | null;

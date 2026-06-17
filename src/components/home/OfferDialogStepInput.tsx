@@ -5,7 +5,7 @@ import { Control, Controller, FieldErrors } from "react-hook-form";
 import { CommonInput } from "@/components/common/CommonInput";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
 
-import { OfferDialogStepFormValues, CampaignStep } from "@/schemas/home";
+import { CampaignStep, OfferDialogStepFormValues } from "@/schemas/home";
 import { CampaignStepType } from "@/types/home";
 
 type OfferDialogStepInputProps = {

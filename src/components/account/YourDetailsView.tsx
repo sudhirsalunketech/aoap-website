@@ -1,51 +1,8 @@
 "use client";
-import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
-import DropDown, {
-  type DropDownOption,
-} from "@/components/common/form-fields/DropDown";
-import { COLORS } from "@/constants/colors";
-import { MAX_SIZE_MB } from "@/constants/configKeys";
-import {
-  ADDRESS_MAX_LENGTH,
-  CITY_MAX_LENGTH,
-  POSTAL_CODE_MAX_LENGTH,
-} from "@/data/checkoutFormData";
-import {
-  PASSWORD_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-} from "@/data/signUpPopupSchemas";
-import { useRouter } from "@/i18n/navigation";
-import {
-  changeGuestPassword,
-  deleteGuestAccount,
-  getGuestProfile,
-  updateGuestProfile,
-  type GuestProfileData,
-} from "@/lib/api/guests";
-import { COUNTRIES } from "@/lib/constants/countryCode";
-import {
-  DEFAULT_MAILING_COUNTRY,
-  getRegionsForCountryName,
-} from "@/lib/geo/checkoutStateOptions";
-import {
-  cn,
-  getDateFormat,
-  getErrorMessage,
-  getNameInitials,
-} from "@/lib/utils";
-import { GUEST_PHONE_NATIONAL_MAX } from "@/schemas/guestDetailsForm";
-import { UpdateProfileSchema } from "@/schemas/profile";
-import {
-  prioritizeSelectedOption,
-  sanitizeAddressInput,
-  sanitizeNameInput,
-  sanitizeStateInput,
-} from "@/schemas/viewYourDetails.schema";
-import { logout as logoutAction } from "@/store/features/authSlice";
-import { useAppDispatch } from "@/store/hooks";
-import { DateFormat } from "@/types/utils";
+
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CalendarDays, Camera, Eye, EyeOff, X } from "lucide-react";
+import { isAxiosError } from "axios";
+import { CalendarDays, Camera, X } from "lucide-react";
 import Image from "next/image";
 import {
   useCallback,
@@ -58,11 +15,62 @@ import {
 import Cropper, { type Area } from "react-easy-crop";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
-import { addressDetails } from "../../../data/checkoutFormConfig";
+
+import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
+import DropDown, {
+  type DropDownOption,
+} from "@/components/common/form-fields/DropDown";
+import UpdatePassword from "./UpdatePassword";
 import styles from "./styles/YourDetailsView.module.scss";
 
+import { COLORS } from "@/constants/colors";
+import { MAX_SIZE_MB } from "@/constants/configKeys";
+import {
+  ADDRESS_MAX_LENGTH,
+  CITY_MAX_LENGTH,
+  POSTAL_CODE_MAX_LENGTH,
+} from "@/data/checkoutFormData";
+import {
+  changeGuestPassword,
+  deleteGuestAccount,
+  getGuestProfile,
+  setGuestPassword,
+  updateGuestProfile,
+} from "@/lib/api/guests";
+import { COUNTRIES } from "@/lib/constants/countryCode";
+import {
+  DEFAULT_MAILING_COUNTRY,
+  getRegionsForCountryName,
+} from "@/lib/geo/checkoutStateOptions";
+import showToast from "@/lib/toast";
+import {
+  cn,
+  getDateFormat,
+  getErrorMessage,
+  getNameInitials,
+} from "@/lib/utils";
+import { GUEST_PHONE_NATIONAL_MAX } from "@/schemas/guestDetailsForm";
+import {
+  UpdateProfileSchema,
+  type AddPasswordFormData,
+  type ChangePasswordFormData,
+} from "@/schemas/profile";
+import {
+  prioritizeSelectedOption,
+  sanitizeAddressInput,
+  sanitizeNameInput,
+  sanitizeStateInput,
+} from "@/schemas/viewYourDetails.schema";
+import { logout as logoutAction } from "@/store/features/authSlice";
+import { useAppDispatch } from "@/store/hooks";
+import { addressDetails } from "../../../data/checkoutFormConfig";
+
+import { useRouter } from "@/i18n/navigation";
+import type { GuestProfileData } from "@/lib/api/guests";
+import { DateFormat } from "@/types/utils";
+
 type UpdateProfileFormData = z.infer<typeof UpdateProfileSchema>;
-type SuccessModalType = "profile" | "password";
+type SuccessModalType = "profile" | "password-updated" | "password-created";
 
 interface YourDetailsViewProps {
   isEditing: boolean;
@@ -81,38 +89,6 @@ type HintField =
   | "city"
   | "state"
   | "postalCode";
-
-const securityNewPasswordSchema = z
-  .string()
-  .trim()
-  .min(
-    PASSWORD_MIN_LENGTH,
-    `Password must be ${PASSWORD_MIN_LENGTH}-${PASSWORD_MAX_LENGTH} characters long.`
-  )
-  .max(
-    PASSWORD_MAX_LENGTH,
-    `Password must be ${PASSWORD_MIN_LENGTH}-${PASSWORD_MAX_LENGTH} characters long.`
-  )
-  .regex(/[A-Z]/, "Password must include at least one uppercase letter.")
-  .regex(/[a-z]/, "Password must include at least one lowercase letter.")
-  .regex(/[0-9]/, "Password must include at least one number.")
-  .regex(
-    /[^A-Za-z0-9]/,
-    "Password must include at least one special character."
-  );
-
-const securityPasswordSchema = z
-  .object({
-    currentPassword: z
-      .string()
-      .trim()
-      .min(1, "Please fill in both current and new password."),
-    newPassword: securityNewPasswordSchema,
-  })
-  .refine((data) => data.currentPassword !== data.newPassword, {
-    message: "New password must be different from current password.",
-    path: ["currentPassword"],
-  });
 
 // Extended form data based on GuestProfile with additional UI fields
 interface ExtendedFormData {
@@ -134,7 +110,6 @@ interface ExtendedFormData {
   rewardLevel: string;
   rewardPoints: number;
   address: string;
-  password: string;
 }
 
 const defaultExtendedData: ExtendedFormData = {
@@ -153,7 +128,6 @@ const defaultExtendedData: ExtendedFormData = {
   rewardLevel: "Gold",
   rewardPoints: 0,
   address: "",
-  password: ".........",
 };
 
 // Helper function to format address string from address parts
@@ -237,7 +211,6 @@ const mapGuestProfileToFormData = (
     mobile: profile.guest.mobile || "",
     rewardLevel: "Gold", // Not in API response, keeping default
     rewardPoints: 0, // Not in API response, keeping default
-    password: ".........", // Never expose password
     address: "", // Will be set by caller
   };
 
@@ -264,25 +237,12 @@ export default function YourDetailsView({
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const [isSecurityEditing, setIsSecurityEditing] = useState<boolean>(false);
   const [securityError, setSecurityError] = useState<string | null>(null);
-  const [isSecuritySubmitting, setIsSecuritySubmitting] =
-    useState<boolean>(false);
-  const [passwordValidationMessage, setPasswordValidationMessage] = useState<
-    string | null
-  >(null);
-  const [hasInteractedWithNewPassword, setHasInteractedWithNewPassword] =
-    useState<boolean>(false);
-  const [showSecurityPasswords, setShowSecurityPasswords] = useState({
-    current: false,
-    next: false,
-  });
-  const [securityPasswords, setSecurityPasswords] = useState({
-    currentPassword: "",
-    newPassword: "",
-  });
   const [formData, setFormData] =
     useState<ExtendedFormData>(defaultExtendedData);
   const [originalData, setOriginalData] =
     useState<ExtendedFormData>(defaultExtendedData);
+  const [hasPassword, setHasPassword] = useState<boolean>(false);
+  const [authProvider, setAuthProvider] = useState<string | undefined>();
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [imageUploadError, setImageUploadError] = useState<string | null>(null);
@@ -339,13 +299,6 @@ export default function YourDetailsView({
     formState: { errors, isSubmitting, isSubmitted },
   } = form;
 
-  const trimmedCurrentPassword = securityPasswords.currentPassword.trim();
-  const trimmedNewPassword = securityPasswords.newPassword.trim();
-  const isNewPasswordValid = useMemo(
-    () => securityNewPasswordSchema.safeParse(trimmedNewPassword).success,
-    [trimmedNewPassword]
-  );
-
   const showInputHint = useCallback((field: HintField, message: string) => {
     setActiveHintField(field);
     setInputHint(message);
@@ -378,11 +331,17 @@ export default function YourDetailsView({
   );
 
   // Helper function to load guest profile data
-  const loadGuestProfile =
-    useCallback(async (): Promise<ExtendedFormData | null> => {
-      const response = await getGuestProfile();
-      return mapGuestProfileToFormData(response.data);
-    }, []);
+  const loadGuestProfile = useCallback(async () => {
+    const response = await getGuestProfile();
+    const profile = response.data;
+    if (!profile) return null;
+
+    return {
+      formData: mapGuestProfileToFormData(profile),
+      hasPassword: profile.hasPassword ?? profile.guest.hasPassword ?? false,
+      authProvider: profile.authProvider,
+    };
+  }, []);
 
   // Fetch guest data when component mounts
   useEffect(() => {
@@ -393,9 +352,11 @@ export default function YourDetailsView({
         const profileData = await loadGuestProfile();
 
         if (profileData) {
-          setFormData(profileData);
-          setOriginalData(profileData);
-          updateFormWithData(profileData);
+          setFormData(profileData.formData);
+          setOriginalData(profileData.formData);
+          setHasPassword(profileData.hasPassword);
+          setAuthProvider(profileData.authProvider);
+          updateFormWithData(profileData.formData);
         }
       } catch (error: unknown) {
         setError(getErrorMessage(error, "Failed to load guest profile"));
@@ -435,34 +396,6 @@ export default function YourDetailsView({
       }
     };
   }, []);
-
-  useEffect(() => {
-    if (!isSecurityEditing || !hasInteractedWithNewPassword) {
-      setPasswordValidationMessage(null);
-      return;
-    }
-
-    const timeoutId = setTimeout(() => {
-      if (!securityPasswords.newPassword.trim()) {
-        setPasswordValidationMessage(null);
-        return;
-      }
-      if (!isNewPasswordValid) {
-        setPasswordValidationMessage(
-          "Password must be 8–16 characters with at least one uppercase, lowercase, number, and special character."
-        );
-        return;
-      }
-      setPasswordValidationMessage("Password looks good.");
-    }, 500);
-
-    return () => clearTimeout(timeoutId);
-  }, [
-    isSecurityEditing,
-    hasInteractedWithNewPassword,
-    securityPasswords.newPassword,
-    isNewPasswordValid,
-  ]);
 
   const onSubmit = useCallback(
     async (data: UpdateProfileFormData) => {
@@ -508,9 +441,11 @@ export default function YourDetailsView({
         setImageUploadError(null);
         const refreshedProfile = await loadGuestProfile();
         if (refreshedProfile) {
-          setFormData(refreshedProfile);
-          setOriginalData(refreshedProfile);
-          updateFormWithData(refreshedProfile);
+          setFormData(refreshedProfile.formData);
+          setOriginalData(refreshedProfile.formData);
+          setHasPassword(refreshedProfile.hasPassword);
+          setAuthProvider(refreshedProfile.authProvider);
+          updateFormWithData(refreshedProfile.formData);
         } else {
           const fallbackUpdated = {
             ...formData,
@@ -737,86 +672,72 @@ export default function YourDetailsView({
 
   const handleSecurityEdit = useCallback(() => {
     setSecurityError(null);
-    setPasswordValidationMessage(null);
-    setHasInteractedWithNewPassword(false);
     setIsSecurityEditing(true);
   }, []);
 
   const handleSecurityCancel = useCallback(() => {
     setSecurityError(null);
-    setPasswordValidationMessage(null);
-    setHasInteractedWithNewPassword(false);
-    setSecurityPasswords({
-      currentPassword: "",
-      newPassword: "",
-    });
-    setShowSecurityPasswords({
-      current: false,
-      next: false,
-    });
     setIsSecurityEditing(false);
   }, []);
 
-  const handleSecuritySave = useCallback(async () => {
-    const validationResult = securityPasswordSchema.safeParse({
-      currentPassword: trimmedCurrentPassword,
-      newPassword: trimmedNewPassword,
-    });
-    if (!validationResult.success) {
-      const issues = validationResult.error.issues;
-      const currentPasswordIssue = issues.find(
-        (issue) => issue.path[0] === "currentPassword"
-      );
-      if (currentPasswordIssue) {
-        setSecurityError(currentPasswordIssue.message);
-        return;
-      }
+  const handleSecuritySubmit = useCallback(
+    async (values: ChangePasswordFormData | AddPasswordFormData) => {
+      try {
+        setSecurityError(null);
+        const response = hasPassword
+          ? await changeGuestPassword({
+              currentPassword: (values as ChangePasswordFormData)
+                .currentPassword,
+              newPassword: values.newPassword,
+            })
+          : await setGuestPassword({
+              newPassword: values.newPassword,
+              confirmPassword: (values as AddPasswordFormData).confirmPassword,
+            });
 
-      setSecurityError(null);
-      setHasInteractedWithNewPassword(true);
-      setPasswordValidationMessage(
-        "Password must be 8–16 characters with at least one uppercase, lowercase, number, and symbol."
-      );
-      return;
-    }
+        const statusCode = Number(response.statusCode);
+        const message = response.message ?? "";
+        const isSuccess =
+          statusCode === 200 ||
+          statusCode === 201 ||
+          (response as { status?: string }).status?.toLowerCase() ===
+            "success" ||
+          /successfully/i.test(message);
 
-    try {
-      setSecurityError(null);
-      setIsSecuritySubmitting(true);
-      const response = await changeGuestPassword({
-        currentPassword: trimmedCurrentPassword,
-        newPassword: trimmedNewPassword,
-      });
-      if (!response?.status) {
-        setSecurityError(response?.message || "Failed to update password");
-        return;
+        if (!isSuccess) {
+          setSecurityError(
+            message ||
+              (hasPassword
+                ? "Failed to update password"
+                : "Failed to create password")
+          );
+          return;
+        }
+
+        const successMessage =
+          message ||
+          (hasPassword
+            ? "Password changed successfully."
+            : "Password created successfully.");
+
+        setHasPassword(true);
+        setSecurityError(null);
+        setIsSecurityEditing(false);
+        showToast.success("Success!", successMessage);
+      } catch (err) {
+        const fallbackMessage = hasPassword
+          ? "Failed to update password"
+          : "Failed to create password";
+
+        if (isAxiosError(err)) {
+          setSecurityError(getErrorMessage(err, fallbackMessage));
+        } else {
+          setSecurityError(fallbackMessage);
+        }
       }
-      setSecurityPasswords({
-        currentPassword: "",
-        newPassword: "",
-      });
-      setPasswordValidationMessage(null);
-      setHasInteractedWithNewPassword(false);
-      setShowSecurityPasswords({
-        current: false,
-        next: false,
-      });
-      setIsSecurityEditing(false);
-      setSuccessModalType("password");
-      setShowSuccessModal(true);
-    } catch (err: unknown) {
-      const fallbackError = getErrorMessage(err, "Failed to update password");
-      if (fallbackError.includes("data and hash arguments required")) {
-        setSecurityError(
-          "Password could not be changed. Please verify your current password and try again."
-        );
-      } else {
-        setSecurityError(fallbackError);
-      }
-    } finally {
-      setIsSecuritySubmitting(false);
-    }
-  }, [trimmedCurrentPassword, trimmedNewPassword]);
+    },
+    [hasPassword]
+  );
 
   const handleOpenDeleteModal = useCallback(() => {
     setDeleteError(null);
@@ -1537,146 +1458,84 @@ export default function YourDetailsView({
         </div>
 
         {/* PASSWORD MANAGEMENT Sub-section */}
+        {authProvider === "google" && (
+          <div>
+            <div className={styles.sectionBanner}>
+              <span className={styles.bannerText}>Sign in methods</span>
+            </div>
+            <div className="flex justify-between items-center border bored-gray-200 py-2 px-4 rounded-xl">
+              <div className="flex gap-4 items-center">
+                <Image
+                  src="/images/svg/google.svg"
+                  alt="Google Image"
+                  height={100}
+                  width={100}
+                  className="size-8"
+                />
+                <div className="flex flex-col gap-0.5">
+                  <div className="text-sm 2xl:text-base">Google Account </div>
+                  <div className="text-xs 2xl:text-sm text-(--brand-black)">
+                    {formData.email}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div className="bg-(--success-soft) text-(--success-dark) p-2 rounded-full text-xs">
+                  {" "}
+                  Connected{" "}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
         <div className={styles.sectionBanner}>
           <span className={styles.bannerText}>PASSWORD MANAGEMENT</span>
         </div>
-        {securityError && (
-          <p className={styles.errorText} style={{ color: COLORS.errorRed }}>
-            {securityError}
-          </p>
-        )}
-
         {isSecurityEditing ? (
-          <div
-            className={`${styles.formContainer} ${styles.securityEditContainer}`}
-          >
-            <div className={styles.formField}>
-              <div className={styles.securityLabelRow}>
-                <label className={styles.label}>
-                  Current Password{" "}
-                  <span className={styles.requiredMark}>*</span>
-                </label>
-              </div>
-              <div className={styles.passwordInputWrapper}>
-                <input
-                  type={showSecurityPasswords.current ? "text" : "password"}
-                  className={`${styles.input} ${styles.passwordInput}`}
-                  value={securityPasswords.currentPassword}
-                  maxLength={PASSWORD_MAX_LENGTH}
-                  onChange={(event) =>
-                    setSecurityPasswords((prev) => ({
-                      ...prev,
-                      currentPassword: event.target.value,
-                    }))
-                  }
-                />
-                <button
-                  type="button"
-                  className={styles.passwordToggleButton}
-                  aria-label={
-                    showSecurityPasswords.current
-                      ? "Hide current password"
-                      : "Show current password"
-                  }
-                  onClick={() =>
-                    setShowSecurityPasswords((prev) => ({
-                      ...prev,
-                      current: !prev.current,
-                    }))
-                  }
-                >
-                  {showSecurityPasswords.current ? (
-                    <EyeOff size={18} aria-hidden="true" />
-                  ) : (
-                    <Eye size={18} aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div className={styles.formField}>
-              <div className={styles.securityLabelRow}>
-                <label className={styles.label}>
-                  New Password <span className={styles.requiredMark}>*</span>
-                </label>
-              </div>
-              <div className={styles.passwordInputWrapper}>
-                <input
-                  type={showSecurityPasswords.next ? "text" : "password"}
-                  className={`${styles.input} ${styles.passwordInput}`}
-                  value={securityPasswords.newPassword}
-                  maxLength={PASSWORD_MAX_LENGTH}
-                  onChange={(event) => {
-                    setHasInteractedWithNewPassword(true);
-                    setSecurityError(null);
-                    setSecurityPasswords((prev) => ({
-                      ...prev,
-                      newPassword: event.target.value,
-                    }));
-                  }}
-                />
-                <button
-                  type="button"
-                  className={styles.passwordToggleButton}
-                  aria-label={
-                    showSecurityPasswords.next
-                      ? "Hide new password"
-                      : "Show new password"
-                  }
-                  onClick={() =>
-                    setShowSecurityPasswords((prev) => ({
-                      ...prev,
-                      next: !prev.next,
-                    }))
-                  }
-                >
-                  {showSecurityPasswords.next ? (
-                    <EyeOff size={18} aria-hidden="true" />
-                  ) : (
-                    <Eye size={18} aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-              {passwordValidationMessage && (
-                <p
-                  className={`${styles.errorText} ${styles.passwordValidationText}`}
-                  style={{
-                    color: isNewPasswordValid
-                      ? COLORS.successGreen
-                      : COLORS.errorRed,
-                  }}
-                >
-                  {passwordValidationMessage}
-                </p>
-              )}
-            </div>
-
-            <div className={styles.ctaRowLeft}>
-              <CTAButtonV2
-                type="button"
-                text={isSecuritySubmitting ? "Saving..." : "Save Password"}
-                iconSrc="/images/svg/arrow-forward.svg"
-                className={styles.savePasswordButton}
-                onClick={handleSecuritySave}
-                disabled={
-                  isSecuritySubmitting ||
-                  !securityPasswordSchema.safeParse({
-                    currentPassword: trimmedCurrentPassword,
-                    newPassword: trimmedNewPassword,
-                  }).success
-                }
-              />
-            </div>
-          </div>
+          <UpdatePassword
+            hasPassword={hasPassword}
+            apiError={securityError}
+            onClearApiError={() => setSecurityError(null)}
+            onSubmit={handleSecuritySubmit}
+          />
         ) : (
           <div className={styles.formContainer}>
             <div
-              className={`${styles.formField} ${styles.passwordDisplayCompact}`}
+              className={cn(styles.formField, styles.passwordDisplayCompact)}
             >
-              <label className={styles.label}>Your Password</label>
-              <p className={`${styles.displayText} ${styles.passwordDotsText}`}>
-                .........
-              </p>
+              {hasPassword ? (
+                <>
+                  <label className={styles.label}>Your Password</label>
+                  <p
+                    className={cn(styles.displayText, styles.passwordDotsText)}
+                  >
+                    .........
+                  </p>
+                </>
+              ) : (
+                <div className="flex justify-between">
+                  <div className="flex flex-col gap-2">
+                    <h3 className="text-sm 2xl:text-base">
+                      {" "}
+                      Password not set yet
+                    </h3>
+                    <p className="text-xs 2xl:text-sm text-(--brand-black)">
+                      Create a password to sign in using your email address in
+                      addition to google
+                    </p>
+                  </div>
+                  <div>
+                    {" "}
+                    <CTAButtonV2
+                      text="Create Password"
+                      iconSrc="/images/svg/arrow-forward.svg"
+                      className={cn(styles.savePasswordButton, "min-w-50")}
+                      showAnimation
+                      onClick={handleSecurityEdit}
+                    />{" "}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -1795,15 +1654,19 @@ export default function YourDetailsView({
             </div>
 
             <h3 className={styles.modalHeading}>
-              {successModalType === "password"
+              {successModalType === "password-updated"
                 ? "Password Updated!"
-                : "Profile Updated!"}
+                : successModalType === "password-created"
+                  ? "Password Created!"
+                  : "Profile Updated!"}
             </h3>
 
             <p className={styles.modalMessage}>
-              {successModalType === "password"
+              {successModalType === "password-updated"
                 ? "Your password was updated successfully."
-                : "Your account details were saved successfully."}
+                : successModalType === "password-created"
+                  ? "Your password was created successfully."
+                  : "Your account details were saved successfully."}
             </p>
 
             <button

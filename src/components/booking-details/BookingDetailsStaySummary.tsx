@@ -1,15 +1,19 @@
+// Built-in / External / Framework
+import { MailIcon, MapPin, MoveRight, Phone } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+
+// Components
 import styles from "@/app/[locale]/booking-details/page.module.scss";
 import ContactDetailRow from "@/components/common/ContactDetailRow";
+import BookingUnits from "./BookingUnits";
+
+// Utils / Constants / Types
 import { AOAP_MAP_LINK } from "@/lib/constants/common";
 import { CONTACT_INFO } from "@/lib/constants/contact";
 import { cn, getDateFormat, pluralize } from "@/lib/utils";
 import type { BookingConfirmationUnit } from "@/types/booking-details";
 import { DateFormat } from "@/types/utils";
-import { MailIcon, MapPin, MoveRight, Phone } from "lucide-react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import BookingUnits from "./BookingUnits";
 
 type BookingDetailsStaySummaryProps = {
   checkInDate?: string;
