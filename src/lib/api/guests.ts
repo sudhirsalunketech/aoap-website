@@ -1,7 +1,6 @@
-import { ResendOtpChannel } from "@/types/auth";
 import axiosAPI from "./axios";
 
-// API Response Types
+import { ResendOtpChannel } from "@/types/auth";
 export type GuestProfile = {
   profileId: string;
   firstName: string;
@@ -16,6 +15,8 @@ export type GuestProfile = {
   postalCode: string;
   preferences: Record<string, unknown>; // arbitrary JSON
   isActive: boolean;
+  authProvider?: string;
+  hasPassword?: boolean;
   createdAt?: string; // ISO date
   updatedAt?: string; // ISO date
 };
@@ -30,6 +31,8 @@ export type GuestContact = {
   isActive: boolean;
   isPromotionsOptIn: boolean;
   isWhatsappOptIn: boolean;
+  /** True when the guest has an email/password login; false for OAuth-only accounts. */
+  hasPassword?: boolean;
 };
 
 export type GuestProfileData = GuestProfile & {
@@ -43,6 +46,16 @@ export type GetGuestProfileResponse = {
 export type ChangeGuestPasswordPayload = {
   currentPassword: string;
   newPassword: string;
+};
+
+export type SetGuestPasswordPayload = {
+  newPassword: string;
+  confirmPassword: string;
+};
+
+export type GuestPasswordResponse = {
+  statusCode: number;
+  message?: string;
 };
 
 /**
@@ -63,6 +76,7 @@ export type UpdateGuestProfileResponse = {
 };
 
 export type ChangeGuestPasswordResponse = {
+  statusCode?: string | number;
   status?: string;
   message?: string;
 };
@@ -107,6 +121,18 @@ export const changeGuestPassword = async (
     requestPayload
   );
   return response as unknown as ChangeGuestPasswordResponse;
+};
+/**
+ * Set password for guests who signed up via OAuth and do not yet have one.
+ */
+export const setGuestPassword = async (
+  payload: SetGuestPasswordPayload
+): Promise<GuestPasswordResponse> => {
+  const response = await axiosAPI.post<GuestPasswordResponse>(
+    "/guest/set-password",
+    payload
+  );
+  return response as unknown as GuestPasswordResponse;
 };
 
 /**
