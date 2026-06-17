@@ -1,78 +1,24 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { AlertCircle, Trash2 } from "lucide-react";
+import Image from "next/image";
+
 import AddonAddToCartPopup from "@/components/addons/AddonAddToCartPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
 import Checkbox from "@/components/common/form-fields/Checkbox";
-import { cn, getCurrencyFormat } from "@/lib/utils";
-import type { CartItem } from "@/types/cart";
-import { BookingData } from "@/types/bookNowPopup";
-import { AlertCircle, Trash2 } from "lucide-react";
-import Image from "next/image";
 import { BookingSummaryGroupedCartItems } from "./BookingSummaryGroupedCartItems";
-import type {
-  BookingSummaryDeleteTarget,
-  BookingSummaryListing,
-} from "./bookingSummary.types";
-import styles from "./styles/BookingSummary.module.scss";
-import { SummaryLineItem } from "../cart";
+import { SummaryLineItem } from "@/components/cart";
 
-type BookingSummaryContentProps = {
-  loading: boolean;
-  cartItems: CartItem[];
-  formattedCheckIn: string;
-  formattedCheckOut: string;
-  nights: number;
-  displayGuestCount: number;
-  remainingGuests: number;
-  skipRemainingGuests: boolean;
-  onSkipRemainingGuestsChange: (checked: boolean) => void;
-  skipRemainingGuestsError: boolean;
-  summarySubTotal: number;
-  summaryTotal: number;
-  showActions: boolean;
-  showMobileProceedButton: boolean;
-  isProceeding: boolean;
-  proceedDisabled: boolean;
-  resolvedProceedButtonLabel: string;
-  mobileProceedButtonLabel: string;
-  onProceedToPayment: () => void | Promise<void>;
-  listings: BookingSummaryListing[];
-  onEditAddon: (item: CartItem) => void;
-  onDeleteTarget: (target: BookingSummaryDeleteTarget) => void;
-  onRebookProduct: (
-    listingMeta: BookingSummaryListing | undefined,
-    firstItem: CartItem,
-    productLines: CartItem[],
-    bookingData: BookingData
-  ) => void;
-  deleteTarget: BookingSummaryDeleteTarget | null;
-  onCloseDeleteModal: () => void;
-  onConfirmDelete: () => void;
-  editingAddonItem: CartItem | null;
-  onEditingAddonOpenChange: (open: boolean) => void;
-  editingAddonPopupAddon: {
-    addonId: string;
-    productId: string;
-    name: string;
-    image: string | null;
-  } | null;
-  isAddonEditSubmitting: boolean;
-  onConfirmEditAddon: (payload: {
-    productId: string;
-    quantity: number;
-    date: string;
-  }) => Promise<void>;
-  t: (key: string, values?: Record<string, number>) => string;
-};
+import { BookingSummaryContentProps } from "./bookingSummary.types";
+import styles from "./styles/BookingSummary.module.scss";
+import { cn, getCurrencyFormat } from "@/lib/utils";
+import LoadingSpinner from "./LoadingSpinner";
 
 export function BookingSummaryContent({
   loading,
   cartItems,
-  formattedCheckIn,
-  formattedCheckOut,
-  nights,
-  displayGuestCount,
   remainingGuests,
   skipRemainingGuests,
   onSkipRemainingGuestsChange,
@@ -98,22 +44,17 @@ export function BookingSummaryContent({
   editingAddonPopupAddon,
   isAddonEditSubmitting,
   onConfirmEditAddon,
-  t,
 }: BookingSummaryContentProps) {
+  const t = useTranslations("Listings");
   return (
     <>
-      {loading ? (
-        <div className="flex items-center justify-center py-8">
-          <p>Loading...</p>
-        </div>
-      ) : cartItems.length === 0 ? (
+      {cartItems.length === 0 && !loading ? (
         <div className="flex flex-col items-center justify-center">
           <Image
             src="/images/svg/empty-cart.svg"
             alt="No Content"
-            width={55}
-            height={49}
-            style={{ width: "70px", height: "70px" }}
+            width={70}
+            height={70}
           />
           <p className="booking-summary-card__no-content-text">
             {t("noAccommodationsAdded")}
@@ -121,16 +62,18 @@ export function BookingSummaryContent({
         </div>
       ) : (
         <>
-          <BookingSummaryGroupedCartItems
-            cartItems={cartItems}
-            showActions={showActions}
-            listings={listings}
-            nights={nights}
-            t={t}
-            onEditAddon={onEditAddon}
-            onDeleteTarget={onDeleteTarget}
-            onRebookProduct={onRebookProduct}
-          />
+          {loading ? (
+            <LoadingSpinner message="Loading Cart Items..." />
+          ) : (
+            <BookingSummaryGroupedCartItems
+              cartItems={cartItems}
+              showActions={showActions}
+              listings={listings}
+              onEditAddon={onEditAddon}
+              onDeleteTarget={onDeleteTarget}
+              onRebookProduct={onRebookProduct}
+            />
+          )}
 
           {remainingGuests > 0 && !skipRemainingGuests && (
             <div className="p-3 additional-accommodation-required-container flex items-start gap-2">
@@ -154,16 +97,17 @@ export function BookingSummaryContent({
                 onChange={(checked) => onSkipRemainingGuestsChange(checked)}
                 label={t("skipRemainingGuests", { count: remainingGuests })}
                 className="flex items-start gap-2"
+                disabled={loading}
                 labelClassName="text-sm text-gray-700 cursor-pointer"
                 id="skip-remaining"
               />
-              {skipRemainingGuestsError ? (
+              {skipRemainingGuestsError && (
                 <p className="text-sm text-red-600" role="alert">
                   {t("remainingGuestsCheckboxError", {
                     count: remainingGuests,
                   })}
                 </p>
-              ) : null}
+              )}
             </div>
           )}
 
@@ -187,7 +131,7 @@ export function BookingSummaryContent({
               <div className="flex justify-center xl:mb-5">
                 <CTAButtonV2
                   text={
-                    isProceeding
+                    isProceeding || loading
                       ? "Processing..."
                       : showActions
                         ? resolvedProceedButtonLabel
@@ -205,7 +149,7 @@ export function BookingSummaryContent({
                   iconWrapperClassName={styles.desktopProceedIconWrapper}
                   iconClassName="!size-3.5"
                   showAnimation={true}
-                  disabled={isProceeding || proceedDisabled}
+                  disabled={isProceeding || proceedDisabled || loading}
                   onClick={() => void onProceedToPayment()}
                 />
               </div>

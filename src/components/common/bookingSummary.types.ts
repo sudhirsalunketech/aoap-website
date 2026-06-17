@@ -1,4 +1,6 @@
 import { Policy, Unit } from "@/lib/api/catalogs";
+import type { CartItem } from "@/types/cart";
+import { BookingData } from "@/types/bookNowPopup";
 
 export type BookingSummaryListing = {
   id: number;
@@ -17,7 +19,6 @@ export type BookingSummaryDeleteTarget = {
 export type BookingSummaryProps = {
   checkIn?: string | null;
   checkOut?: string | null;
-  nights?: number;
   guestCount?: number;
   /** Custom proceed handler. Use with `proceedOnSamePage` when not navigating away. */
   onProceedToPayment?: () => void | Promise<void>;
@@ -40,4 +41,48 @@ export type BookingSummaryProps = {
   bypassRemainingGuestsCheck?: boolean;
   /** Disables proceed CTAs (e.g. checkout guest info still in edit mode). */
   proceedDisabled?: boolean;
+};
+
+export type BookingSummaryContentProps = {
+  loading: boolean;
+  cartItems: CartItem[];
+  remainingGuests: number;
+  skipRemainingGuests: boolean;
+  onSkipRemainingGuestsChange: (checked: boolean) => void;
+  skipRemainingGuestsError: boolean;
+  summarySubTotal: number;
+  summaryTotal: number;
+  showActions: boolean;
+  showMobileProceedButton: boolean;
+  isProceeding: boolean;
+  proceedDisabled: boolean;
+  resolvedProceedButtonLabel: string;
+  mobileProceedButtonLabel: string;
+  onProceedToPayment: () => void | Promise<void>;
+  listings: BookingSummaryListing[];
+  onEditAddon: (item: CartItem) => void;
+  onDeleteTarget: (target: BookingSummaryDeleteTarget) => void;
+  onRebookProduct: (
+    listingMeta: BookingSummaryListing | undefined,
+    firstItem: CartItem,
+    productLines: CartItem[],
+    bookingData: BookingData
+  ) => void;
+  deleteTarget: BookingSummaryDeleteTarget | null;
+  onCloseDeleteModal: () => void;
+  onConfirmDelete: () => void;
+  editingAddonItem: CartItem | null;
+  onEditingAddonOpenChange: (open: boolean) => void;
+  editingAddonPopupAddon: {
+    addonId: string;
+    productId: string;
+    name: string;
+    image: string | null;
+  } | null;
+  isAddonEditSubmitting: boolean;
+  onConfirmEditAddon: (payload: {
+    productId: string;
+    quantity: number;
+    date: string;
+  }) => Promise<void>;
 };

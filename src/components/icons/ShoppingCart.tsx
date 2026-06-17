@@ -1,11 +1,11 @@
 import { cn } from "@/lib/utils";
 
-type shoppingCartProps = {
+type ShoppingCartProps = {
   size?: number;
   className?: string;
 };
 
-export function ShoppingCart({ size, className }: shoppingCartProps) {
+export function ShoppingCart({ size, className }: ShoppingCartProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

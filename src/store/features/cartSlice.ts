@@ -1,3 +1,6 @@
+import { isAxiosError } from "axios";
+import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+
 import {
   addActivitiesAddonToCart,
   deleteActivitiesAddonFromCart,
@@ -16,7 +19,6 @@ import {
   ProductPricing,
   updateCartItem,
 } from "@/lib/api/catalogs";
-import { isAxiosError } from "axios";
 import { CART_ID } from "@/lib/constants/common";
 import {
   debugLog,
@@ -24,7 +26,6 @@ import {
   removeFromLocalStorage,
   setToLocalStorage,
 } from "@/lib/utils";
-import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { AppDispatch } from "@/store";
 import { cartRequests } from "@/lib/api/cart";
 import { CART_COUNT_FAILED_MESSAGE } from "@/lib/constants/cart";
@@ -109,8 +110,7 @@ export const addToCartThunk = createAsyncThunk<
         unknown
       >;
 
-      const cartFromAdd =
-        (response?.cart as Record<string, unknown>) || response || {};
+      const cartFromAdd = response?.cart as Record<string, unknown>;
 
       const cartId = ((cartFromAdd?.cartId as string) || existingCartId || "")
         .toString()
@@ -128,8 +128,10 @@ export const addToCartThunk = createAsyncThunk<
 
       return { cartData };
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : "Failed to add item to cart.";
+      const errorMessage = isAxiosError(error)
+        ? error.response?.data?.message
+        : "Failed to add item to cart.";
+
       return rejectWithValue(errorMessage);
     }
   }
@@ -147,10 +149,12 @@ export const getCartCountThunk = createAsyncThunk<
 
     const success = response.status;
 
-    await new Promise((r) => setTimeout(r, 1000));
     if (success) {
       isError = false;
       return { response };
+    } else {
+      isError = true;
+      message = response.message ?? CART_COUNT_FAILED_MESSAGE;
     }
 
     return {
@@ -166,7 +170,7 @@ export const getCartCountThunk = createAsyncThunk<
     return rejectWithValue(message);
   } finally {
     if (isError) {
-      rejectWithValue(message);
+      return rejectWithValue(message);
     }
   }
 });

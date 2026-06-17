@@ -498,7 +498,6 @@ function ListingsPageContent() {
                 <BookingSummary
                   checkIn={checkIn}
                   checkOut={checkOut}
-                  nights={nights}
                   guestCount={adults + children}
                   listings={listings.map((listing) => ({
                     id: listing.id,
@@ -526,7 +525,6 @@ function ListingsPageContent() {
         <BookingSummary
           checkIn={checkIn}
           checkOut={checkOut}
-          nights={nights}
           guestCount={adults + children}
           listings={listings.map((listing) => ({
             id: listing.id,

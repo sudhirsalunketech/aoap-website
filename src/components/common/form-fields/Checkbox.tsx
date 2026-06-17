@@ -17,6 +17,7 @@ type CheckboxProps = {
   id?: string;
   name?: string;
   error?: string;
+  disabled?: boolean;
 };
 
 /**
@@ -38,6 +39,7 @@ export default function Checkbox({
   id,
   name,
   error,
+  disabled,
 }: CheckboxProps) {
   const generatedId = useId();
   const checkboxId = id || `checkbox-${generatedId.replace(/:/g, "")}`;
@@ -52,6 +54,7 @@ export default function Checkbox({
         <input
           type="checkbox"
           id={checkboxId}
+          disabled={disabled}
           name={name}
           checked={checked}
           onChange={handleChange}

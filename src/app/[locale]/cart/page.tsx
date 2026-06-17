@@ -11,6 +11,7 @@ import {
   CartTrustBar,
 } from "@/components/cart";
 import MobileSidebar from "@/components/MobileSidebar";
+
 import { useMobile } from "@/hooks/useMobile";
 
 const ScenicFooterBlock = dynamic(

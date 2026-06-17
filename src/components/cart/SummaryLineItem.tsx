@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type SummaryLineItemProps = {
+type SummaryLineItemProps = {
   label: string;
   price: string;
   labelClassName?: string;

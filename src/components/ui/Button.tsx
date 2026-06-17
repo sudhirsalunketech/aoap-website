@@ -21,11 +21,13 @@ export function Button({
   children,
   startIcon,
   variant = ButtonVariant.PRIMARY,
+  type = "button",
   ...props
 }: ButtonProps) {
   const Icon = startIcon;
   return (
     <button
+      type={type}
       className={cn(
         "disabled:cursor-not-allowed rounded-md",
         getVariantClassName(variant),
@@ -33,10 +35,10 @@ export function Button({
       )}
       {...props}
     >
-      <div className="flex items-center justify-start gap-2">
+      <span className="flex items-center justify-start gap-2">
         {Icon && <Icon className="size-4" />}
         {children}
-      </div>
+      </span>
     </button>
   );
 }

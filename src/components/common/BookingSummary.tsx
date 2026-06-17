@@ -1,11 +1,21 @@
 "use client";
 
 import { isAxiosError } from "axios";
+import { CircleChevronUp, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { ShoppingCart } from "@/components/icons/ShoppingCart";
+import { Button } from "@/components/ui/Button";
+import CTAButtonV2 from "./CTAButtonV2";
+import { BookingSummaryContent } from "./BookingSummaryContent";
+
 import { useMobile } from "@/hooks/useMobile";
 import { Link, useRouter } from "@/i18n/navigation";
 import { fetchActivitiesAddonsList } from "@/lib/api/activitiesAddons";
 import showToast from "@/lib/toast";
-import { cn, getCurrencyFormat, pluralize } from "@/lib/utils";
+import { cn, getCurrencyFormat } from "@/lib/utils";
 import {
   addToCartThunk,
   deleteAddonFromCartThunk,
@@ -25,32 +35,15 @@ import {
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { BookingData } from "@/types/bookNowPopup";
 import type { CartItem } from "@/types/cart";
-import { format, parseISO } from "date-fns";
-import { X } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ComponentProps,
-} from "react";
-import CTAButtonV2 from "./CTAButtonV2";
-import { BookingSummaryContent } from "./BookingSummaryContent";
 import type {
+  BookingSummaryContentProps,
   BookingSummaryDeleteTarget,
   BookingSummaryListing,
   BookingSummaryProps,
 } from "./bookingSummary.types";
-import {
-  formatUsdFromApi,
-  productPricingForCartFromSummary,
-} from "./bookingSummary.utils";
+import { productPricingForCartFromSummary } from "./bookingSummary.utils";
 import styles from "./styles/BookingSummary.module.scss";
-import { ShoppingCart } from "../icons/ShoppingCart";
-
-type BookingSummaryContentProps = ComponentProps<typeof BookingSummaryContent>;
+import { BookingSummaryHeading } from "./booking-summary";
 
 type BookingSummaryMobileLayoutProps = {
   contentProps: BookingSummaryContentProps;
@@ -63,7 +56,6 @@ type BookingSummaryMobileLayoutProps = {
   resolvedProceedButtonLabel: string;
   mobileProceedButtonLabel: string;
   onProceedToPayment: () => void | Promise<void>;
-  t: (key: string) => string;
 };
 
 function BookingSummaryMobileLayout({
@@ -77,9 +69,9 @@ function BookingSummaryMobileLayout({
   resolvedProceedButtonLabel,
   mobileProceedButtonLabel,
   onProceedToPayment,
-  t,
 }: BookingSummaryMobileLayoutProps) {
-  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
+  const t = useTranslations("Listings");
+  const [isMobileExpanded, setIsMobileExpanded] = useState<boolean>(false);
   const cartCount = useAppSelector((state) => selectCartCount(state));
 
   return (
@@ -95,11 +87,9 @@ function BookingSummaryMobileLayout({
         <div className={`${styles.mobileDrawer} booking-summary-card`}>
           <div className={styles.mobileDrawerHeader}>
             <div className={styles.mobileDrawerHeaderSpacer} aria-hidden />
-            <h3 className={cn("booking-summary-card__heading")}>
-              My Cart{" "}
-              {cartCount &&
-                `(${cartCount}) ${pluralize({ length: cartCount, singular: "item", plural: "items" })}`}
-            </h3>
+
+            <BookingSummaryHeading cartCount={cartCount} />
+
             <div className={styles.mobileDrawerHeaderRight}>
               {!showActions && (
                 <Link
@@ -117,20 +107,15 @@ function BookingSummaryMobileLayout({
                   Edit
                 </Link>
               )}
-              <button
-                type="button"
+              <Button
                 className={styles.mobileDrawerClose}
                 onClick={() => setIsMobileExpanded(false)}
                 aria-label="Close"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F1F1F1]">
-                  <X
-                    className="h-4 w-4 text-[#494745]"
-                    strokeWidth={1.2}
-                    aria-hidden
-                  />
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-100">
+                  <X className="size-5" strokeWidth={1.2} aria-hidden />
                 </span>
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -140,31 +125,13 @@ function BookingSummaryMobileLayout({
         <>
           <div
             className={styles.mobileBottomBarHeader}
+            role="button"
             onClick={() => setIsMobileExpanded(true)}
           >
             <span className={styles.mobileBottomBarTitle}>
               {t("bookingSummary")}
             </span>
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 19 19"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className={styles.mobileBottomBarArrow}
-            >
-              <circle
-                cx="9.5"
-                cy="9.5"
-                r="8.75"
-                stroke="#494745"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M9.5 6.3558L5.3557 10.5L6.425 11.5443L9.5 8.4692L12.575 11.5443L13.6443 10.5L9.5 6.3558Z"
-                fill="#494745"
-              />
-            </svg>
+            <CircleChevronUp size={20} className="text-(--brand-black)" />
           </div>
 
           <div className={styles.mobileBottomBarActions}>
@@ -188,9 +155,7 @@ function BookingSummaryMobileLayout({
                 }
                 className={cn(
                   "w-full",
-                  isProceeding
-                    ? "opacity-70 cursor-not-allowed"
-                    : "opacity-100 cursor-pointer"
+                  isProceeding && "opacity-70 cursor-not-allowed"
                 )}
                 textClassName="text-center text-sm"
                 iconSrc="/icons/arrow_forward.svg"
@@ -210,7 +175,6 @@ function BookingSummaryMobileLayout({
 export default function BookingSummary({
   checkIn: checkInProp,
   checkOut: checkOutProp,
-  nights: nightsProp,
   guestCount: guestCountProp,
   onProceedToPayment,
   proceedOnSamePage = false,
@@ -225,7 +189,6 @@ export default function BookingSummary({
   bypassRemainingGuestsCheck = false,
   proceedDisabled = false,
 }: BookingSummaryProps) {
-  const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -243,7 +206,6 @@ export default function BookingSummary({
 
   const checkIn = checkInProp ?? cartCheckIn;
   const checkOut = checkOutProp ?? cartCheckOut;
-  const nights = nightsProp ?? cartNights;
   const guestCount = guestCountProp ?? cartGuestCount;
 
   const [skipRemainingGuests, setSkipRemainingGuests] =
@@ -383,7 +345,7 @@ export default function BookingSummary({
         checkIn,
         checkOut,
       })
-    ).unwrap();
+    );
   };
 
   const handleProceedToPayment = async () => {
@@ -431,17 +393,10 @@ export default function BookingSummary({
     }
   };
 
-  const formattedCheckIn = checkIn
-    ? format(parseISO(checkIn), "EEE, MMM d")
-    : "";
-  const formattedCheckOut = checkOut
-    ? format(parseISO(checkOut), "EEE, MMM d")
-    : "";
   const totalCapacity = normalizedCartItems.reduce((sum, item) => {
     const capacity = (item.guestsCount as number) || 0;
     return sum + capacity;
   }, 0);
-  const displayGuestCount = totalCapacity;
   const remainingGuests = Math.max(0, guestCount - totalCapacity);
 
   useEffect(() => {
@@ -455,10 +410,6 @@ export default function BookingSummary({
   const contentProps = {
     loading,
     cartItems: normalizedCartItems,
-    formattedCheckIn,
-    formattedCheckOut,
-    nights,
-    displayGuestCount,
     remainingGuests,
     skipRemainingGuests,
     onSkipRemainingGuestsChange: (checked: boolean) => {
@@ -489,7 +440,6 @@ export default function BookingSummary({
     editingAddonPopupAddon,
     isAddonEditSubmitting,
     onConfirmEditAddon: handleConfirmEditAddon,
-    t,
   };
 
   if (mobileSticky && (!isMobileDevice || normalizedCartItems.length === 0)) {
@@ -509,7 +459,6 @@ export default function BookingSummary({
         resolvedProceedButtonLabel={resolvedProceedButtonLabel}
         mobileProceedButtonLabel={mobileProceedButtonLabel}
         onProceedToPayment={handleProceedToPayment}
-        t={t}
       />
     );
   }
@@ -521,11 +470,7 @@ export default function BookingSummary({
           <ShoppingCart className="3xl:size-7" />
         </div>
 
-        <h3 className="booking-summary-card__heading">
-          My Cart{" "}
-          {cartCount &&
-            `(${cartCount}) ${pluralize({ length: cartCount, singular: "item", plural: "items" })}`}
-        </h3>
+        <BookingSummaryHeading cartCount={cartCount} />
       </div>
       {!showActions && (
         <div

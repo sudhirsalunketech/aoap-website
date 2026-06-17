@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 
 import { cn } from "@/lib/utils";
 
-export type BookedItemCardProps = {
+type BookedItemCardProps = {
   children?: ReactNode;
   name: string;
   price: string;
@@ -40,7 +40,7 @@ export function BookedItemCard({
   className,
 }: BookedItemCardProps) {
   return (
-    <div className="flex flex-col w-full gap-4 rounded-xl border border-[#E8E8E8] bg-white p-4 shadow-sm max-w-4xl">
+    <div className="flex flex-col w-full gap-4 rounded-xl border bg-white p-4 shadow-sm max-w-4xl">
       <div className={cn("flex gap-4", className)}>
         <div className="w-1/5 overflow-hidden rounded-lg sm:w-44 border-2 border-gray-200">
           <Image

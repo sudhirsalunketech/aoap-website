@@ -1,7 +1,16 @@
 "use client";
 
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { CalendarIcon, DollarSign } from "lucide-react";
+import React from "react";
+
 import BookNowPopup from "@/components/common/BookNowPopup";
 import PriceBreakdownPopover from "@/components/common/PriceBreakdownPopover";
+import { CartEditIcon } from "@/components/icons/CartEditIcon";
+import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
+import { Button } from "@/components/ui/Button";
+
 import {
   cn,
   getACPFromAttributes,
@@ -12,31 +21,22 @@ import {
 } from "@/lib/utils";
 import type { CartItem } from "@/types/cart";
 import { BookingData } from "@/types/bookNowPopup";
-import { CalendarIcon, DollarSign, Pencil, Trash2 } from "lucide-react";
-import Image from "next/image";
-import React from "react";
 import type {
   BookingSummaryDeleteTarget,
   BookingSummaryListing,
 } from "./bookingSummary.types";
 import {
-  formatUsdFromApi,
   parseCartLineTotal,
   resolveCartProductId,
 } from "./bookingSummary.utils";
 import styles from "./styles/BookingSummary.module.scss";
 import { DateFormat } from "@/types/utils";
-import { CartEditIcon } from "../icons/CartEditIcon";
-import { Button } from "../ui/Button";
 import { ButtonVariant } from "@/types/common";
-import { CartDeleteIcon } from "../icons/CartDeleteIcon";
 
 type BookingSummaryGroupedCartItemsProps = {
   cartItems: CartItem[];
   showActions: boolean;
   listings: BookingSummaryListing[];
-  nights: number;
-  t: (key: string) => string;
   onEditAddon: (item: CartItem) => void;
   onDeleteTarget: (target: BookingSummaryDeleteTarget) => void;
   onRebookProduct: (
@@ -51,12 +51,11 @@ export function BookingSummaryGroupedCartItems({
   cartItems,
   showActions,
   listings,
-  nights,
-  t,
   onEditAddon,
   onDeleteTarget,
   onRebookProduct,
 }: BookingSummaryGroupedCartItemsProps) {
+  const t = useTranslations("Listings");
   return (
     <div className="booking-summary-card__content">
       {cartItems.map((item) => {
@@ -87,7 +86,7 @@ export function BookingSummaryGroupedCartItems({
                   </div>
                   <span className={styles.addonCartItemPrice}>
                     <DollarSign size={14} strokeWidth={2} aria-hidden />
-                    {formatUsdFromApi(Number(item.rateSnapshot?.totalPrice))}
+                    {getCurrencyFormat(Number(item.rateSnapshot?.totalPrice))}
                   </span>
                 </div>
               </div>

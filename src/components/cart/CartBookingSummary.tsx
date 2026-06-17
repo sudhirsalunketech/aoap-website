@@ -14,7 +14,7 @@ const SUMMARY_ITEMS = [
 const SUBTOTAL = "$13,338.00";
 const TOTAL = "$13,338.00";
 
-export type CartBookingSummaryProps = {
+type CartBookingSummaryProps = {
   className?: string;
 };
 

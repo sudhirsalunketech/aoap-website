@@ -7,7 +7,6 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 import AnnouncementBarV2 from "./AnnouncementBarV2";
 import BookingWidgetV2 from "./BookingWidgetV2";
-import styles from "./MainNavbarV2.module.scss";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import FilterTriggerButton from "@/components/common/FilterTriggerButton";
 import FiltersPopup from "@/components/common/FiltersPopup";
@@ -29,6 +28,7 @@ import {
 import { MyCartButton } from "@/components/common";
 
 import { CONFIG_KEYS } from "@/constants/configKeys";
+import styles from "./MainNavbarV2.module.scss";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { useMobile } from "@/hooks/useMobile";
 import { Link, useRouter } from "@/i18n/navigation";

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { PHONE_NUMBER } from "@/lib/constants/common";
 import { cn } from "@/lib/utils";
 
-export type CartTrustBarProps = {
+type CartTrustBarProps = {
   className?: string;
 };
 

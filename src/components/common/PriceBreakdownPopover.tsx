@@ -1,13 +1,15 @@
 "use client";
 
 import React from "react";
-import styles from "./styles/PriceBreakdownPopover.module.scss";
+
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "../ui/tooltip";
+} from "@/components/ui/tooltip";
+
+import styles from "./styles/PriceBreakdownPopover.module.scss";
 import { getCurrencyFormat } from "@/lib/utils";
 
 type PriceBreakdownPopoverProps = {
@@ -16,15 +18,6 @@ type PriceBreakdownPopoverProps = {
   nights: number;
   children: React.ReactNode;
 };
-
-/** Show API numeric values without rounding or padding (no toFixed). */
-function formatApiAmount(value: unknown): string {
-  if (value === null || value === undefined) return "0";
-  if (typeof value === "string") return value;
-  if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  const n = Number(value);
-  return Number.isFinite(n) ? String(n) : "0";
-}
 
 export default function PriceBreakdownPopover({
   productName,
