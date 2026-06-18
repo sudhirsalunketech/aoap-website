@@ -9,12 +9,12 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
 import Checkbox from "@/components/common/form-fields/Checkbox";
 import { BookingSummaryGroupedCartItems } from "./BookingSummaryGroupedCartItems";
+import LoadingSpinner from "./LoadingSpinner";
 import { SummaryLineItem } from "@/components/cart";
 
-import { BookingSummaryContentProps } from "./bookingSummary.types";
+import { BookingSummaryContentProps } from "@/types/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
 import { cn, getCurrencyFormat } from "@/lib/utils";
-import LoadingSpinner from "./LoadingSpinner";
 
 export function BookingSummaryContent({
   loading,

@@ -24,11 +24,11 @@ import { BookingData } from "@/types/bookNowPopup";
 import type {
   BookingSummaryDeleteTarget,
   BookingSummaryListing,
-} from "./bookingSummary.types";
+} from "@/types/booking-summary";
 import {
   parseCartLineTotal,
   resolveCartProductId,
-} from "./bookingSummary.utils";
+} from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
 import { DateFormat } from "@/types/utils";
 import { ButtonVariant } from "@/types/common";

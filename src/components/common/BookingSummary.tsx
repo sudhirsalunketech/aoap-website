@@ -41,8 +41,8 @@ import type {
   BookingSummaryDeleteTarget,
   BookingSummaryListing,
   BookingSummaryProps,
-} from "./bookingSummary.types";
-import { productPricingForCartFromSummary } from "./bookingSummary.utils";
+} from "@/types/booking-summary";
+import { productPricingForCartFromSummary } from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
 
 type BookingSummaryMobileLayoutProps = {

@@ -106,7 +106,7 @@ export function BookedItemCard({
               <span className="inline-flex items-center gap-1.5 text-brand-black">
                 <Image
                   src="/icons/groups-cart.svg"
-                  alt=""
+                  alt="Group Cart"
                   width={24}
                   height={24}
                   aria-hidden
