@@ -1,3 +1,6 @@
+import { isAxiosError } from "axios";
+import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+
 import {
   addActivitiesAddonToCart,
   deleteActivitiesAddonFromCart,
@@ -7,7 +10,7 @@ import type {
   AddActivitiesAddonToCartPayload,
   UpdateActivitiesAddonInCartPayload,
 } from "@/types/addon";
-import type { GetCartResponse } from "@/types/cart";
+import type { CartCountAPIResponse, GetCartResponse } from "@/types/cart";
 import { BookingData } from "@/types/bookNowPopup";
 import {
   addItemsToCart,
@@ -16,15 +19,17 @@ import {
   ProductPricing,
   updateCartItem,
 } from "@/lib/api/catalogs";
-import { isAxiosError } from "axios";
 import { CART_ID } from "@/lib/constants/common";
 import {
+  debugLog,
   getFromLocalStorage,
   removeFromLocalStorage,
   setToLocalStorage,
 } from "@/lib/utils";
-import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
-import type { AppDispatch } from "../index";
+import type { AppDispatch } from "@/store";
+import { cartRequests } from "@/lib/api/cart";
+import { CART_COUNT_FAILED_MESSAGE } from "@/lib/constants/cart";
+import showToast from "@/lib/toast";
 
 /** ---------------- Types ---------------- */
 
@@ -41,6 +46,7 @@ type CartState = {
   error: string | null;
   lastUpdated: string | null;
   depositAmount?: number;
+  cartCount?: number;
 };
 
 /** ---------------- Initial state ---------------- */
@@ -58,70 +64,114 @@ export const addToCartThunk = createAsyncThunk<
   { cartData: Record<string, unknown> },
   AddToCartPayload,
   { rejectValue: string; state: { cart: CartState } }
->("cart/addToCart", async (payload, { rejectWithValue, getState }) => {
+>(
+  "cart/addToCart",
+  async (payload, { rejectWithValue, getState, dispatch }) => {
+    try {
+      const state = getState();
+      const existingCartId =
+        (state.cart.cartData?.cartId as string) ||
+        getFromLocalStorage<string>(CART_ID) ||
+        null;
+
+      const bookingItems =
+        payload.bookingData.cabinBookings &&
+        payload.bookingData.cabinBookings.length > 0
+          ? payload.bookingData.cabinBookings
+          : [
+              {
+                unitId: payload.bookingData.unitId || "",
+                adults: payload.bookingData.adults,
+                children: payload.bookingData.children,
+                pets: payload.bookingData.pets,
+              },
+            ];
+
+      const apiPayload = {
+        items: bookingItems.map((item) => ({
+          productId: payload.listing.id.toString(),
+          unitId: item.unitId,
+          quantity: 1,
+          durationUnit: "day",
+          startDate: payload.checkIn,
+          endDate: payload.checkOut,
+          guestsCount: item.adults + item.children,
+          attribute: {
+            adult: item.adults,
+            child: item.children,
+            pet: item.pets,
+          },
+        })),
+        ...(existingCartId && { cartId: existingCartId }),
+      };
+
+      const response = (await addItemsToCart(apiPayload)) as unknown as Record<
+        string,
+        unknown
+      >;
+
+      const cartFromAdd = response?.cart as Record<string, unknown>;
+
+      const cartId = ((cartFromAdd?.cartId as string) || existingCartId || "")
+        .toString()
+        .trim();
+      if (cartId) {
+        setToLocalStorage(CART_ID, cartId);
+      }
+
+      // GET /cart/:id — same as after delete/update so summary/items stay in sync
+      const cartData = cartId
+        ? ((await getCartItems(cartId)) as unknown as Record<string, unknown>)
+        : cartFromAdd;
+
+      dispatch(getCartCountThunk());
+
+      return { cartData };
+    } catch (error) {
+      const errorMessage = isAxiosError(error)
+        ? error.response?.data?.message
+        : "Failed to add item to cart.";
+
+      return rejectWithValue(errorMessage);
+    }
+  }
+);
+
+export const getCartCountThunk = createAsyncThunk<
+  { response: CartCountAPIResponse },
+  undefined,
+  { rejectValue: string }
+>("cart/count", async (_, { rejectWithValue }) => {
+  let message = CART_COUNT_FAILED_MESSAGE;
+  let isError = true;
   try {
-    const state = getState();
-    const existingCartId =
-      (state.cart.cartData?.cartId as string) ||
-      getFromLocalStorage<string>(CART_ID) ||
-      null;
+    const response = await cartRequests.getCartItemCount();
 
-    const bookingItems =
-      payload.bookingData.cabinBookings &&
-      payload.bookingData.cabinBookings.length > 0
-        ? payload.bookingData.cabinBookings
-        : [
-            {
-              unitId: payload.bookingData.unitId || "",
-              adults: payload.bookingData.adults,
-              children: payload.bookingData.children,
-              pets: payload.bookingData.pets,
-            },
-          ];
+    const success = response.status;
 
-    const apiPayload = {
-      items: bookingItems.map((item) => ({
-        productId: payload.listing.id.toString(),
-        unitId: item.unitId,
-        quantity: 1,
-        durationUnit: "day",
-        startDate: payload.checkIn,
-        endDate: payload.checkOut,
-        guestsCount: item.adults + item.children,
-        attribute: {
-          adult: item.adults,
-          child: item.children,
-          pet: item.pets,
-        },
-      })),
-      ...(existingCartId && { cartId: existingCartId }),
-    };
-
-    const response = (await addItemsToCart(apiPayload)) as unknown as Record<
-      string,
-      unknown
-    >;
-
-    const cartFromAdd =
-      (response?.cart as Record<string, unknown>) || response || {};
-
-    const cartId = ((cartFromAdd?.cartId as string) || existingCartId || "")
-      .toString()
-      .trim();
-    if (cartId) {
-      setToLocalStorage(CART_ID, cartId);
+    if (success) {
+      isError = false;
+      return { response };
+    } else {
+      isError = true;
+      message = response.message ?? CART_COUNT_FAILED_MESSAGE;
     }
 
-    // GET /cart/:id — same as after delete/update so summary/items stay in sync
-    const cartData = cartId
-      ? ((await getCartItems(cartId)) as unknown as Record<string, unknown>)
-      : cartFromAdd;
-
-    return { cartData };
-  } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to add item to cart.";
-    return rejectWithValue(errorMessage);
+    return {
+      response: {
+        status: false,
+        message: response.message ?? CART_COUNT_FAILED_MESSAGE,
+      } satisfies CartCountAPIResponse,
+    };
+  } catch (e) {
+    if (isAxiosError(e)) {
+      message = e.response?.data?.message ?? CART_COUNT_FAILED_MESSAGE;
+    }
+    return rejectWithValue(message);
+  } finally {
+    if (isError) {
+      return rejectWithValue(message);
+    }
   }
 });
 
@@ -238,6 +288,7 @@ export const deleteCartItemThunk = createAsyncThunk<
         unknown
       >;
 
+      dispatch(getCartCountThunk());
       return { cartData: response };
     } catch (error: unknown) {
       // Check if error is "Cart is no more" (400 status with specific message)
@@ -319,9 +370,31 @@ const cartSlice = createSlice({
     setDepositAmount(state, action: PayloadAction<number | undefined>) {
       state.depositAmount = action.payload;
     },
+    setCartCount(state, action: PayloadAction<number | undefined>) {
+      state.cartCount = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
+      .addCase(getCartCountThunk.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(getCartCountThunk.fulfilled, (state, { payload }) => {
+        state.loading = false;
+        if (payload.response.status) {
+          state.cartCount = payload.response.data?.cartCount;
+        } else {
+          showToast.error(
+            "Error",
+            payload.response.message || CART_COUNT_FAILED_MESSAGE
+          );
+        }
+      })
+      .addCase(getCartCountThunk.rejected, (state, { payload }) => {
+        state.loading = false;
+        debugLog.info("Cart count error", payload);
+        showToast.error("Error", payload || CART_COUNT_FAILED_MESSAGE);
+      })
       .addCase(addToCartThunk.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -443,7 +516,7 @@ const cartSlice = createSlice({
   },
 });
 
-export const { clearCart, setDepositAmount } = cartSlice.actions;
+export const { clearCart, setDepositAmount, setCartCount } = cartSlice.actions;
 export default cartSlice.reducer;
 
 /** ---------------- Selectors ---------------- */
@@ -461,6 +534,10 @@ export const selectCartItems = (state: { cart: CartState }) => {
 export const selectCartId = (state: { cart: CartState }) => {
   const cartData = state.cart.cartData;
   return (cartData?.cartId as string) || getFromLocalStorage<string>(CART_ID);
+};
+
+export const selectCartCount = (state: { cart: CartState }) => {
+  return state.cart.cartCount;
 };
 
 export const selectDepositAmount = (state: { cart: CartState }) => {

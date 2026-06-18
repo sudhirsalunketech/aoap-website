@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Playball, Poppins, Syne } from "next/font/google";
+import { Anton, Poppins, Syne } from "next/font/google";
 import GTMRouteChangeTracker from "@/components/analytics/GTMRouteChangeTracker";
 import DeferredGoogleTagManager from "@/components/analytics/DeferredGoogleTagManager";
 import { Suspense } from "react";

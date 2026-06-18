@@ -1,3 +1,5 @@
+import { Response } from "./common";
+
 export type CartGuestAttribute = {
   adult?: number;
   adults?: number;
@@ -29,6 +31,7 @@ export type CartItem = {
   productImage?: string;
   quantity?: number | string;
   unitId?: string | number | null;
+  unitName?: string;
   unitCode?: string;
   unit?: CartUnitMeta;
   guestsCount?: number;
@@ -45,4 +48,12 @@ export type GetCartResponse = {
   cartId?: string;
   items?: CartItem[];
   sessionToken?: string;
+};
+
+export type CartCountAPIResponse = {
+  status: boolean;
+  message?: string;
+  data?: {
+    cartCount: number;
+  };
 };
