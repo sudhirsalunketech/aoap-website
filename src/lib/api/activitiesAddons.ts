@@ -24,7 +24,7 @@ export const fetchActivitiesAddonsList = (
     queryParams.append("subCategoryCodes", code)
   );
 
-  return axiosAPI.get("/master/activities/addons/list", {
+  return axiosAPI.get("/master/addons/activities-addons/list", {
     params: queryParams,
   });
 };
@@ -42,7 +42,7 @@ export const fetchActivitiesAddonDetails = (
     queryParams.set("isAdminView", String(params.isAdminView));
   }
 
-  return axiosAPI.get(`/master/activities/addons/details/${addonId}`, {
+  return axiosAPI.get(`/master/addons/activities-addons/${addonId}`, {
     params: queryParams,
   });
 };
@@ -50,16 +50,16 @@ export const fetchActivitiesAddonDetails = (
 export const addActivitiesAddonToCart = (
   payload: AddActivitiesAddonToCartPayload
 ) => {
-  return axiosAPI.post("/master/activities/addons/cart", payload);
+  return axiosAPI.post("/master/addons/add-to-cart", payload);
 };
 
 export const updateActivitiesAddonInCart = (
   cartItemId: string,
   payload: UpdateActivitiesAddonInCartPayload
 ) => {
-  return axiosAPI.put(`/master/activities/addons/cart/${cartItemId}`, payload);
+  return axiosAPI.put(`/master/addons/cart/${cartItemId}`, payload);
 };
 
 export const deleteActivitiesAddonFromCart = (cartItemId: string) => {
-  return axiosAPI.delete(`/master/activities/addons/cart/${cartItemId}`);
+  return axiosAPI.delete(`/master/addons/cart/${cartItemId}`);
 };
