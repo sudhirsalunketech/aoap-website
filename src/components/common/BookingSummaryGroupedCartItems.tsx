@@ -122,11 +122,8 @@ export function BookingSummaryGroupedCartItems({
 
         const productName = (item.productName as string) || "";
         const productImage = (item.productImage as string) || "";
-        const productTotal = cartItems.reduce(
-          (sum: number, cartItem: CartItem) =>
-            sum + (parseCartLineTotal(cartItem) ?? 0),
-          0
-        );
+        const itemTotal = parseCartLineTotal(item);
+
         const productIdStr = resolveCartProductId(item);
         const listingForProduct = listings.find(
           (l) => String(l.id) === productIdStr
@@ -220,7 +217,7 @@ export function BookingSummaryGroupedCartItems({
                       nights={nights}
                     >
                       <span className={styles.cartItemPrice}>
-                        {getCurrencyFormat(productTotal)}
+                        {getCurrencyFormat(itemTotal || 0)}
                       </span>
                     </PriceBreakdownPopover>
                   </div>
