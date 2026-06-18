@@ -1,7 +1,7 @@
 import type { ApiError } from "@/types/error";
 import { DateFormat, DebugLogType } from "@/types/utils";
 import { clsx, type ClassValue } from "clsx";
-import { format, isValid, parse, parseISO } from "date-fns";
+import { format, differenceInYears, isValid, parse, parseISO } from "date-fns";
 import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -292,6 +292,27 @@ export const getDateFormat = (
         year: "numeric",
       });
 };
+
+export function isMinimumAge(
+  dob: Date | string,
+  minYears: number = 18
+): boolean {
+  if (!dob) return false;
+
+  let birthDate: Date;
+
+  if (typeof dob === "string") {
+    birthDate = parseISO(dob);
+  } else {
+    birthDate = dob;
+  }
+
+  if (!isValid(birthDate)) return false;
+
+  const age = differenceInYears(new Date(), birthDate);
+
+  return age >= minYears;
+}
 
 /**
  * Helper function to format date

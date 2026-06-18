@@ -1,6 +1,9 @@
 import { CONTACT_INFO } from "@/lib/constants/contact";
 import { LIMITS } from "@/schemas/proposalSchema";
+import { AOAP_MAP_LINK } from "./common";
 import { DropDownOption } from "./requestProposafFormdata";
+
+import { ContactAction, ContactInteractiveCard } from "@/types/contact";
 
 export const CONTACT_INTERACTIVE_HERO = {
   bgImage: "/images/contactus-page-images/contact-bg.webp",
@@ -10,14 +13,6 @@ export const CONTACT_INTERACTIVE_HERO = {
     "Whether you're planning a visit, booking an event, or just need a quick answer, we're here for you. Reach out any time! Schedule a call to explore availability and to see if this adventure would be appropriate for you and your team!",
 } as const;
 
-type ContactInteractiveCard = {
-  icon: string;
-  label: string;
-  lines: string[];
-  action?: "call" | "email";
-  actionValue?: string;
-};
-
 export const CONTACT_INTERACTIVE_CARDS: ContactInteractiveCard[] = [
   {
     icon: "/images/contactus-page-images/crewcall-icon.png",
@@ -26,19 +21,21 @@ export const CONTACT_INTERACTIVE_CARDS: ContactInteractiveCard[] = [
       CONTACT_INFO.phone.display,
       "Monday to Saturday (8:00 am to 7:00 pm)",
     ],
-    action: "call",
+    action: ContactAction.Call,
     actionValue: `tel:${CONTACT_INFO.phone.tel}`,
   },
   {
     icon: "/images/contactus-page-images/location-icon.png",
     label: "Location",
+    action: ContactAction.Redirection,
+    actionValue: `${AOAP_MAP_LINK}`,
     lines: [CONTACT_INFO.address.full],
   },
   {
     icon: "/images/contactus-page-images/mail-icon.png",
     label: "Email Us",
     lines: [CONTACT_INFO.infoEmail],
-    action: "email",
+    action: ContactAction.Email,
     actionValue: `mailto:${CONTACT_INFO.infoEmail}`,
   },
 ];

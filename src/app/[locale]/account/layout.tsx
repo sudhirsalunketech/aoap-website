@@ -1,21 +1,27 @@
 "use client";
 
-import AccountHeader from "@/components/account/AccountHeader";
-import LogoutView from "@/components/account/LogoutView";
-import AccountSidebar from "@/components/account/AccountSidebar";
-import MobileSidebar from "@/components/MobileSidebar";
-import { createNavItems } from "@/components/account/navItems";
-import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import { setTokenFromCallback } from "@/store/features/authSlice";
-import { useAppDispatch } from "@/store/hooks";
-import type { NavItem } from "@/types/account";
-import Image from "next/image";
+import { ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
-import styles from "./page.module.scss";
+
+import AccountHeader from "@/components/account/AccountHeader";
+import AccountSidebar from "@/components/account/AccountSidebar";
+import LogoutView from "@/components/account/LogoutView";
+import { createNavItems } from "@/components/account/navItems";
+import BackButton from "@/components/common/BackButton";
+import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import MobileSidebar from "@/components/MobileSidebar";
+
 import { LABEL_TO_ROUTE } from "@/constants/account";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import { setTokenFromCallback } from "@/store/features/authSlice";
+import { useAppDispatch } from "@/store/hooks";
+
+import type { NavItem } from "@/types/account";
+
+import styles from "./page.module.scss";
 
 type AccountPathKey =
   | "overview"
@@ -235,59 +241,28 @@ export default function AccountLayout({
       />
 
       <div className={styles.contentWrapper}>
-        <div className={styles.backNav}>
-          <button
-            type="button"
-            onClick={() => router.back()}
-            className={styles.backButton}
-          >
-            <Image
-              src="/images/svg/arrow_back.svg"
-              alt="Back"
-              width={20}
-              height={20}
-              className={styles.backArrow}
-            />
-            <span>Back</span>
-          </button>
+        <div className={cn(styles.backNav, "pl-22")}>
+          <BackButton onClick={() => router.back()} />
           <span className={styles.backDivider}>|</span>
           <div className={styles.backTrail}>
             <Link href="/" className={styles.trailLink}>
               Home
             </Link>
-            <svg
+            <ChevronRight
               aria-hidden="true"
-              viewBox="0 0 24 24"
               className={styles.trailSeparator}
-            >
-              <path
-                d="M9 5L16 12L9 19"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+              strokeWidth={2.2}
+            />
             {breadcrumbLabel ? (
               <>
                 <Link href="/account" className={styles.trailLink}>
                   My Account
                 </Link>
-                <svg
+                <ChevronRight
                   aria-hidden="true"
-                  viewBox="0 0 24 24"
                   className={styles.trailSeparator}
-                >
-                  <path
-                    d="M9 5L16 12L9 19"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                  strokeWidth={2.2}
+                />
                 <span className={styles.currentTrail}>{breadcrumbLabel}</span>
               </>
             ) : (
@@ -314,20 +289,7 @@ export default function AccountLayout({
 
             <div className={styles.mainColumn}>
               <div className={styles.mobileBackNav}>
-                <button
-                  type="button"
-                  onClick={() => router.back()}
-                  className={styles.backButton}
-                >
-                  <Image
-                    src="/images/svg/arrow_back.svg"
-                    alt="Back"
-                    width={20}
-                    height={20}
-                    className={styles.backArrow}
-                  />
-                  <span>Back</span>
-                </button>
+                <BackButton onClick={() => router.back()} />
               </div>
               {headerTitle ? <AccountHeader title={headerTitle} /> : null}
               {contentClassName ? (

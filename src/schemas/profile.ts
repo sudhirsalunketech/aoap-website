@@ -8,6 +8,8 @@ import {
   PASSWORD_UPPERCASE_REGEX,
 } from "@/data/signUpPopupSchemas";
 import { getRegionsForCountryName } from "@/lib/geo/checkoutStateOptions";
+import { getDateFormat, isMinimumAge } from "@/lib/utils";
+import { DateFormat } from "@/types/utils";
 
 import { checkoutNameFieldSchema } from "./CommonSchema";
 
@@ -34,24 +36,6 @@ const CITY_MAX_LENGTH = 90;
 const POSTAL_CODE_MIN_LENGTH = 3;
 const POSTAL_CODE_MAX_LENGTH = 10;
 
-const isAtLeast18YearsOld = (dob: string): boolean => {
-  const parsed = Date.parse(dob);
-  if (Number.isNaN(parsed)) return false;
-
-  const birthDate = new Date(parsed);
-  const today = new Date();
-  let age = today.getFullYear() - birthDate.getFullYear();
-  const monthDiff = today.getMonth() - birthDate.getMonth();
-  if (
-    monthDiff < 0 ||
-    (monthDiff === 0 && today.getDate() < birthDate.getDate())
-  ) {
-    age -= 1;
-  }
-
-  return age >= 18;
-};
-
 export const UpdateProfileSchema = z
   .object({
     firstName: checkoutNameFieldSchema("First"),
@@ -59,7 +43,11 @@ export const UpdateProfileSchema = z
     dob: z
       .string()
       .min(1, "Date of birth is required")
-      .refine(isAtLeast18YearsOld, "You must be at least 18 years old"),
+      .refine(
+        (dob) =>
+          isMinimumAge(getDateFormat(dob, DateFormat.DATE_IN_YYYY_MM_DD)),
+        "You must be at least 18 years old"
+      ),
     profilePicUrl: z
       .string()
       .refine(
