@@ -95,7 +95,9 @@ const CheckoutPageContent: React.FC = () => {
           <section className={`${styles.leftSection}`}>
             <BackButton onClick={handleBack} />
             <h1 className={styles.sectionTitle}>Checkout</h1>
-            <Suspense>
+            <Suspense
+              fallback={<LoadingSpinner message="Loading please Wait..." />}
+            >
               <CheckoutForm
                 activeTab={activeTab}
                 onActiveTabChange={setActiveTab}

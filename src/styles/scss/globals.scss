@@ -228,6 +228,7 @@ a {
   --divider-gray: #{$divider-gray};
   --scrollbar-thumb: #{$scrollbar-thumb};
   --scrollbar-thumb-hover: #{$scrollbar-thumb-hover};
+
   --shadow-elevated-md: 0 8px 24px #{rgba($black, 0.1)};
   --shadow-contact-card: 0 10px 40px #{rgba($black, 0.08)};
   --shadow-contact-card-halo: 0 14px 50px #{rgba($black, 0.09)};
@@ -368,6 +369,32 @@ a {
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  --color-border-light-blue: #{$border-light-blue};
+  --color-brand-orange: #{$brand-orange};
+
+  --color-black-100: #{$black-100};
+  --color-black-200: #{$black-200};
+  --color-black-200: #{$black-200};
+  --color-black-400: #{$black-400};
+  --color-black-500: #{$black-500};
+  --color-black-600: #{$black-600};
+  --color-black-700: #{$black-700};
+  --color-black-800: #{$black-800};
+  --color-black-900: #{$black-900};
+
+  // gray
+  --color-gray-50: #{$color-gray-50};
+  --color-gray-100: #{$color-gray-100};
+  --color-gray-200: #{$color-gray-200};
+  --color-gray-300: #{$color-gray-300};
+  --color-gray-400: #{$color-gray-400};
+  --color-gray-500: #{$color-gray-500};
+  --color-gray-600: #{$color-gray-600};
+  --color-gray-700: #{$color-gray-700};
+  --color-gray-800: #{$color-gray-800};
+  --color-gray-900: #{$color-gray-900};
+  --color-gray-950: #{$color-gray-950};
 }
 
 // Base styles
@@ -904,6 +931,7 @@ a {
   min-height: calc(100vh - 200px);
   padding-left: 8rem;
   padding-right: 8rem;
+  justify-content: space-between;
 
   &--mobile {
     flex-direction: column;
@@ -915,7 +943,8 @@ a {
 }
 
 .listings-left-section {
-  width: 80%;
+  width: 65%;
+  max-width: 65em;
 
   .listings-scroll-container {
     height: auto;
@@ -945,8 +974,9 @@ a {
 }
 
 .listings-right-section {
-  width: 30%;
-  min-width: 0; // allow flex item to shrink so nested content cannot overflow the row
+  width: 25%;
+  min-width: 25.625em;
+  max-width: 30em;
   // padding-left: 1rem;
 }
 
@@ -955,17 +985,24 @@ a {
   background: #fff;
   box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
   // padding-top: 1.25rem;
-  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  font-size: $text-sm;
+  padding: 2.5em;
 
   &__title {
     color: black;
     text-align: center;
     font-family: Syne;
-    font-size: 1.25rem;
     font-style: normal;
     font-weight: 600;
     line-height: normal;
     margin-bottom: 1.25rem;
+  }
+
+  &__heading {
+    font-size: 1.25rem !important;
   }
 
   &__no-content-text {
@@ -976,6 +1013,48 @@ a {
     font-style: normal;
     font-weight: 500;
     line-height: normal;
+  }
+
+  &__icon-button {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media screen and (min-width: #{$xl}) {
+    margin-bottom: 1.25rem;
+    padding: 1.25em;
+  }
+}
+
+@include respond-to-scaled-xl {
+  .booking-summary-card {
+    padding: 2em;
+    font-size: $text-base;
+    gap: 2em;
+
+    &__heading {
+      font-size: 2rem !important;
+    }
+
+    &__icon-button {
+      width: 1.25rem;
+      width: 1.25rem;
+    }
+
+    &__content {
+      gap: 1rem;
+    }
+  }
+
+  .listings-right-section {
+    width: 30%;
   }
 }
 

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isAxiosError } from "axios";
-import { CalendarDays, Camera, X } from "lucide-react";
+import { Camera, X } from "lucide-react";
 import Image from "next/image";
 import {
   useCallback,
@@ -20,6 +20,7 @@ import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import DropDown, {
   type DropDownOption,
 } from "@/components/common/form-fields/DropDown";
+import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
 import UpdatePassword from "./UpdatePassword";
 import styles from "./styles/YourDetailsView.module.scss";
 
@@ -233,7 +234,6 @@ export default function YourDetailsView({
 }: YourDetailsViewProps) {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const dobInputRef = useRef<HTMLInputElement | null>(null);
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const [isSecurityEditing, setIsSecurityEditing] = useState<boolean>(false);
   const [securityError, setSecurityError] = useState<string | null>(null);
@@ -272,8 +272,8 @@ export default function YourDetailsView({
 
   const form = useForm<UpdateProfileFormData>({
     resolver: zodResolver(UpdateProfileSchema),
-    mode: "onSubmit",
-    reValidateMode: "onSubmit",
+    mode: "onChange",
+    reValidateMode: "onChange",
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -296,7 +296,7 @@ export default function YourDetailsView({
     watch,
     setValue,
     clearErrors,
-    formState: { errors, isSubmitting, isSubmitted },
+    formState: { errors, isSubmitting },
   } = form;
 
   const showInputHint = useCallback((field: HintField, message: string) => {
@@ -534,9 +534,7 @@ export default function YourDetailsView({
     [orderedStateOptions]
   );
   const hasStateRegions = stateOptions.length > 0;
-  const dobValue = watch("dob");
   const firstNameValue = watch("firstName");
-  const dobField = register("dob");
 
   // Calculate profile image source (must be before conditional returns)
   const imageConfig = useMemo(() => {
@@ -980,60 +978,38 @@ export default function YourDetailsView({
                 )}
               </div>
               <div className={styles.formField}>
-                <label className={styles.label}>
-                  Date of Birth {requiredMark}
-                </label>
                 {isEditing ? (
-                  <>
-                    <div className={styles.dateFieldWrapper}>
-                      <input
-                        id="account-dob"
-                        type="date"
-                        {...dobField}
-                        value={dobValue || ""}
-                        onChange={(event) => {
-                          dobField.onChange(event);
-                          setValue("dob", event.target.value, {
-                            shouldDirty: true,
-                          });
+                  <Controller
+                    name="dob"
+                    control={control}
+                    render={({ field }) => (
+                      <FormDatePicker
+                        value={field.value}
+                        onChange={(next) => field.onChange(next)}
+                        label="Date of Birth"
+                        isFieldRequired
+                        labelClassName={styles.label}
+                        triggerButtonClassName={styles.input}
+                        triggerButtonStyle={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
                         }}
-                        ref={(element) => {
-                          dobField.ref(element);
-                          dobInputRef.current = element;
-                        }}
-                        max={new Date().toISOString().slice(0, 10)}
-                        className={`${styles.input} ${styles.dateInput}`}
+                        displayTextClassName={styles.dobDisplayText}
+                        placeholder="MM-DD-YYYY"
+                        errorMessage={errors.dob?.message}
                       />
-                      <button
-                        type="button"
-                        className={styles.dateIconButton}
-                        aria-label="Open calendar"
-                        onClick={() => {
-                          const dateInput = dobInputRef.current;
-                          if (!dateInput) return;
-                          if (typeof dateInput.showPicker === "function") {
-                            dateInput.showPicker();
-                            return;
-                          }
-                          dateInput.focus();
-                          dateInput.click();
-                        }}
-                      >
-                        <CalendarDays
-                          size={16}
-                          color="var(--brand-black)"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-                    {errors.dob && (
-                      <p className={styles.errorText}>{errors.dob.message}</p>
                     )}
-                  </>
+                  />
                 ) : (
-                  <p className={styles.displayText}>
-                    {getDateFormat(formData.dob, DateFormat.DATE_IN_WORDS)}
-                  </p>
+                  <>
+                    <label className={styles.label}>
+                      Date of Birth {requiredMark}
+                    </label>
+                    <p className={styles.displayText}>
+                      {getDateFormat(formData.dob, DateFormat.DATE_IN_WORDS)}
+                    </p>
+                  </>
                 )}
               </div>
             </div>
@@ -1250,6 +1226,7 @@ export default function YourDetailsView({
                             ) {
                               setValue("state", "", {
                                 shouldDirty: true,
+                                shouldValidate: true,
                               });
                             }
                           }}
@@ -1257,11 +1234,7 @@ export default function YourDetailsView({
                           labelClassName={styles.label}
                           inputWrapperClassName={styles.accountDropdownWrapper}
                           inputClassName={styles.accountDropdownTrigger}
-                          error={
-                            isSubmitted
-                              ? (errors.country?.message as string | undefined)
-                              : undefined
-                          }
+                          error={errors.country?.message as string | undefined}
                         />
                       )}
                     />
@@ -1289,11 +1262,7 @@ export default function YourDetailsView({
                               styles.accountDropdownWrapper
                             }
                             inputClassName={styles.accountDropdownTrigger}
-                            error={
-                              isSubmitted
-                                ? (errors.state?.message as string | undefined)
-                                : undefined
-                            }
+                            error={errors.state?.message as string | undefined}
                           />
                         )}
                       />
@@ -1323,7 +1292,7 @@ export default function YourDetailsView({
                           placeholder="Enter State/Region"
                           maxLength={CITY_MAX_LENGTH}
                         />
-                        {isSubmitted && errors.state && (
+                        {errors.state && (
                           <p className={styles.errorText}>
                             {errors.state.message}
                           </p>

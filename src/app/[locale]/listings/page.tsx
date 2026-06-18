@@ -492,13 +492,12 @@ function ListingsPageContent() {
 
           {/* Right Section - 30% with normal scrolling (hidden on mobile) */}
           {!isMobile && (
-            <div className="listings-right-section ml-50 mt-12">
-              <div className="space-y-6 sticky top-40">
+            <div className="listings-right-section mt-12">
+              <div className="space-y-6 sticky top-25">
                 {/* Booking Summary Card */}
                 <BookingSummary
                   checkIn={checkIn}
                   checkOut={checkOut}
-                  nights={nights}
                   guestCount={adults + children}
                   listings={listings.map((listing) => ({
                     id: listing.id,
@@ -526,7 +525,6 @@ function ListingsPageContent() {
         <BookingSummary
           checkIn={checkIn}
           checkOut={checkOut}
-          nights={nights}
           guestCount={adults + children}
           listings={listings.map((listing) => ({
             id: listing.id,
