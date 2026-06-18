@@ -211,7 +211,7 @@ export function BookingSummaryGroupedCartItems({
                         )}{" "}
                         {item.startDate &&
                           item.endDate &&
-                          `(${nights} ${pluralize({ length: nights, singular: "Night", plural: "Nights" })})`}
+                          `(${pluralize({ showCount: true, length: nights, singular: "Night", plural: "Nights" })})`}
                       </span>
                     </div>
                     <PriceBreakdownPopover

@@ -1,6 +1,7 @@
 import { Calendar, Headset, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 import { PHONE_NUMBER } from "@/lib/constants/common";
 import { cn } from "@/lib/utils";
@@ -50,12 +51,12 @@ export function CartTrustBar({ className }: CartTrustBarProps) {
           className="border-r"
         >
           Call us at{" "}
-          <a
+          <Link
             href={`tel:${PHONE_NUMBER.replace(/\D/g, "")}`}
             className="underline underline-offset-2 hover:text-(--brand-orange-200)"
           >
             {PHONE_NUMBER}
-          </a>{" "}
+          </Link>{" "}
           for assistance
         </CartTrustBarCell>
         <CartTrustBarCell icon={Calendar} title="Flexible Planning">

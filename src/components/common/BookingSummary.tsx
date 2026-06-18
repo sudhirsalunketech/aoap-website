@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ShoppingCart } from "@/components/icons/ShoppingCart";
 import { Button } from "@/components/ui/Button";
 import CTAButtonV2 from "./CTAButtonV2";
+import { BookingSummaryHeading } from "./booking-summary";
 import { BookingSummaryContent } from "./BookingSummaryContent";
 
 import { useMobile } from "@/hooks/useMobile";
@@ -43,7 +44,6 @@ import type {
 } from "./bookingSummary.types";
 import { productPricingForCartFromSummary } from "./bookingSummary.utils";
 import styles from "./styles/BookingSummary.module.scss";
-import { BookingSummaryHeading } from "./booking-summary";
 
 type BookingSummaryMobileLayoutProps = {
   contentProps: BookingSummaryContentProps;

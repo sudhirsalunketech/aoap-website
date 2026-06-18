@@ -11,7 +11,7 @@ export function BookingSummaryHeading({
     <h3 className="booking-summary-card__heading">
       My Cart{" "}
       {cartCount &&
-        `(${cartCount}) ${pluralize({ length: cartCount, singular: "item", plural: "items" })}`}
+        `(${pluralize({ showCount: true, length: cartCount, singular: "item", plural: "items" })})`}
     </h3>
   );
 }
