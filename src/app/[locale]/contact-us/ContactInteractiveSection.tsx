@@ -1,5 +1,12 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { isAxiosError } from "axios";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+
 import CTAButtonV2 from "@/components/common/CTAButtonV2/CTAButtonV2";
 import DropDown from "@/components/common/form-fields/DropDown";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
@@ -7,6 +14,7 @@ import TextArea from "@/components/common/form-fields/TextArea";
 import TextInput from "@/components/common/form-fields/TextInput";
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+
 import { submitContactForm } from "@/lib/api/contactUs";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
 import {
@@ -30,12 +38,8 @@ import {
   type ContactInteractiveFormValues,
 } from "@/schemas/formValidationSchema";
 import { LIMITS } from "@/schemas/proposalSchema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { isAxiosError } from "axios";
-import Image from "next/image";
-import Link from "next/link";
-import React, { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+
+import { ContactAction } from "@/types/contact";
 
 const capitalizeFirstLetter = (value: string) => {
   if (!value) return value;
@@ -59,10 +63,15 @@ export default function ContactInteractiveSection() {
     reValidateMode: "onChange",
   });
   const handleContactAction = (
-    action: "call" | "email" | undefined,
+    action: ContactAction | undefined,
     actionValue: string | undefined
   ) => {
     if (!action || !actionValue) return;
+
+    if (action === ContactAction.Redirection) {
+      window.open(actionValue, "_blank", "noopener,noreferrer");
+      return;
+    }
     const isCall = action === "call";
     openUrlWithFallback(actionValue, {
       onSuccess: () => {
@@ -112,7 +121,7 @@ export default function ContactInteractiveSection() {
       if (isAxiosError(error)) {
         showToast.error(
           "Error",
-          error.message || CONTACT_FORM_COPY.genericError
+          error.response?.data?.message[0] || CONTACT_FORM_COPY.genericError
         );
       }
     }
