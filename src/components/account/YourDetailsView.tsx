@@ -21,8 +21,10 @@ import DropDown, {
   type DropDownOption,
 } from "@/components/common/form-fields/DropDown";
 import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
-import UpdatePassword from "./UpdatePassword";
+import DeleteAccountModal from "./DeleteAccountModal";
 import styles from "./styles/YourDetailsView.module.scss";
+import UpdatePassword from "./UpdatePassword";
+import YourDetailsViewSkeleton from "./YourDetailsViewSkeleton";
 
 import { COLORS } from "@/constants/colors";
 import { MAX_SIZE_MB } from "@/constants/configKeys";
@@ -254,7 +256,6 @@ export default function YourDetailsView({
   const [successModalType, setSuccessModalType] =
     useState<SuccessModalType>("profile");
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [isDeletingAccount, setIsDeletingAccount] = useState<boolean>(false);
   const [activeDropdown, setActiveDropdown] = useState<"phone" | null>(null);
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | null>(
@@ -738,33 +739,39 @@ export default function YourDetailsView({
   );
 
   const handleOpenDeleteModal = useCallback(() => {
-    setDeleteError(null);
     setShowDeleteModal(true);
   }, []);
 
   const handleCloseDeleteModal = useCallback(() => {
-    setDeleteError(null);
     setShowDeleteModal(false);
   }, []);
 
-  const handleConfirmDeleteAccount = useCallback(async () => {
-    try {
-      setDeleteError(null);
-      setIsDeletingAccount(true);
-      const response = await deleteGuestAccount();
-      if (!response?.status) {
-        setDeleteError(response?.message || "Failed to delete account");
-        return;
+  const handleConfirmDeleteAccount = useCallback(
+    async (reason: string) => {
+      try {
+        setIsDeletingAccount(true);
+        const response = await deleteGuestAccount({ deleteReason: reason });
+
+        setShowDeleteModal(false);
+        showToast.success(
+          "Success!",
+          response.message || "Your account has been deleted successfully."
+        );
+        dispatch(logoutAction());
+        router.push("/");
+      } catch (err) {
+        if (isAxiosError(err)) {
+          showToast.error(
+            "Error",
+            err.response?.data?.message || "Failed to delete account"
+          );
+        }
+      } finally {
+        setIsDeletingAccount(false);
       }
-      dispatch(logoutAction());
-      setShowDeleteModal(false);
-      router.push("/");
-    } catch (err: unknown) {
-      setDeleteError(getErrorMessage(err, "Failed to delete account"));
-    } finally {
-      setIsDeletingAccount(false);
-    }
-  }, [dispatch, router]);
+    },
+    [dispatch, router]
+  );
 
   useEffect(() => {
     if (!isEditing) return;
@@ -794,26 +801,9 @@ export default function YourDetailsView({
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, [isEditing]);
 
-  useEffect(() => {
-    if (!showDeleteModal) return;
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        handleCloseDeleteModal();
-      }
-    };
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
-  }, [showDeleteModal, handleCloseDeleteModal]);
-
   // Show loading state
   if (isLoading) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.card}>
-          <p>Loading profile data...</p>
-        </div>
-      </div>
-    );
+    return <YourDetailsViewSkeleton />;
   }
 
   return (
@@ -1649,81 +1639,12 @@ export default function YourDetailsView({
         </div>
       )}
 
-      {showDeleteModal && (
-        <div
-          className={styles.deleteModalOverlay}
-          onClick={handleCloseDeleteModal}
-          role="presentation"
-        >
-          <div
-            className={styles.deleteModalCard}
-            onClick={(event) => event.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-account-heading"
-          >
-            <button
-              type="button"
-              onClick={handleCloseDeleteModal}
-              className={styles.deleteModalClose}
-              aria-label="Close delete account confirmation"
-            >
-              <X size={20} aria-hidden="true" />
-            </button>
-
-            <div className={styles.deleteGifWrapper} aria-hidden="true">
-              <Image
-                src="/images/deleteAccount.gif"
-                alt=""
-                width={220}
-                height={220}
-                className={styles.deleteGifImage}
-                unoptimized
-              />
-            </div>
-
-            <h3
-              id="delete-account-heading"
-              className={styles.deleteModalHeading}
-            >
-              Delete your account permanently
-            </h3>
-            <p className={styles.deleteModalMessage}>
-              This action will delete your entire account, including all your
-              saved data and preferences. This cannot be undone!
-            </p>
-
-            {deleteError && <p className={styles.errorText}>{deleteError}</p>}
-
-            <div className={styles.deleteModalDivider} aria-hidden="true" />
-
-            <div className={styles.deleteModalActions}>
-              <CTAButtonV2
-                type="button"
-                text={isDeletingAccount ? "Deleting..." : "Delete Account"}
-                iconSrc="/images/svg/arrow-forward.svg"
-                variant="white"
-                className={styles.deleteConfirmButton}
-                onClick={() => {
-                  if (isDeletingAccount) return;
-                  void handleConfirmDeleteAccount();
-                }}
-                disabled={isDeletingAccount}
-              />
-              <CTAButtonV2
-                type="button"
-                text="Keep Account"
-                iconSrc="/images/svg/arrow-forward.svg"
-                variant="white"
-                className={styles.keepAccountButton}
-                onClick={() => {
-                  handleCloseDeleteModal();
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <DeleteAccountModal
+        isOpen={showDeleteModal}
+        isLoading={isDeletingAccount}
+        onConfirm={handleConfirmDeleteAccount}
+        onClose={handleCloseDeleteModal}
+      />
     </div>
   );
 }

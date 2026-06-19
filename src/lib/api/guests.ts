@@ -82,8 +82,15 @@ export type ChangeGuestPasswordResponse = {
 };
 
 export type DeleteGuestAccountResponse = {
-  status?: string;
+  statusCode?: string | number;
   message?: string;
+  data?: {
+    guestId?: string;
+  };
+};
+
+export type DeleteGuestAccountPayload = {
+  deleteReason: string;
 };
 
 /**
@@ -139,12 +146,15 @@ export const setGuestPassword = async (
  * Soft delete authenticated guest account.
  * Sets account as inactive on the server.
  */
-export const deleteGuestAccount =
-  async (): Promise<DeleteGuestAccountResponse> => {
-    const response =
-      await axiosAPI.delete<DeleteGuestAccountResponse>("/guest/account");
-    return response as unknown as DeleteGuestAccountResponse;
-  };
+export const deleteGuestAccount = async (
+  payload: DeleteGuestAccountPayload
+): Promise<DeleteGuestAccountResponse> => {
+  const response = await axiosAPI.delete<DeleteGuestAccountResponse>(
+    "/guest/account",
+    { data: payload }
+  );
+  return response as unknown as DeleteGuestAccountResponse;
+};
 
 // Sign Up Types
 export type SignUpPayload = {
