@@ -281,6 +281,7 @@ export default function AoapHomepageV2() {
               variant="white"
               className="!text-lg md:!text-base !min-h-[34px] 2xl:!text-lg mt-3"
               onClick={handleBookClick}
+              showAnimation={true}
             />
 
             <div className="max-md:flex max-md:flex-col max-md:items-center">

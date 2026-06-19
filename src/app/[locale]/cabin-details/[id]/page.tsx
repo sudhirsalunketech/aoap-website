@@ -37,13 +37,14 @@ const CabinDetailsPage = () => {
   useMobileBodyScroll(isMobileMenuOpen, isMobile);
 
   const catalog = detail?.catalog;
-  const title = catalog?.productTitle || catalog?.productName;
+  const title = catalog?.productName;
+  const subtitle = catalog?.productTitle;
   const imageUrls = catalog?.productImages ?? [];
   const attributes = catalog?.attributes ?? {};
 
   const cabinMeta = (
     <CabinMeta
-      subtitle={title}
+      subtitle={subtitle}
       guests={attributes?.people ?? 0}
       bedrooms={attributes?.no_of_bedrooms ?? 0}
       bathrooms={attributes?.no_of_bathrooms ?? 0}

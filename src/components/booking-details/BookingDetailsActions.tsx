@@ -70,7 +70,7 @@ export default function BookingDetailsActions({
       <div
         className={cn(
           styles.actionWrapper,
-          "flex flex-wrap gap-y-6 justify-between"
+          "flex flex-wrap gap-y-6 justify-between 2xl:justify-around"
         )}
       >
         <Link

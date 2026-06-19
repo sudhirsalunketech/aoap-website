@@ -5,8 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
-import AnnouncementBarV2 from "./AnnouncementBarV2";
-import BookingWidgetV2 from "./BookingWidgetV2";
+import { MyCartButton } from "@/components/common";
 import BookingAvailabilityWidget from "@/components/common/BookingAvailabilityWidget";
 import FilterTriggerButton from "@/components/common/FilterTriggerButton";
 import FiltersPopup from "@/components/common/FiltersPopup";
@@ -25,10 +24,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { MyCartButton } from "@/components/common";
+import AnnouncementBarV2 from "./AnnouncementBarV2";
+import BookingWidgetV2 from "./BookingWidgetV2";
 
 import { CONFIG_KEYS } from "@/constants/configKeys";
-import styles from "./MainNavbarV2.module.scss";
 import { useConfigFlag } from "@/hooks/useConfigFlag";
 import { useMobile } from "@/hooks/useMobile";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -41,6 +40,7 @@ import {
   selectProfile,
 } from "@/store/features/authSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import styles from "./MainNavbarV2.module.scss";
 
 type BookingCTAConfig = {
   text: string;
@@ -258,6 +258,7 @@ export default function MainNavbarV2({
         text: isMobile ? "Book" : "Book My Experience",
         bgColor: "var(--brand-orange)",
         hoverColor: "var(--brand-black)",
+        showSmokeOnHover: true,
         onClick: () => {
           if (typeof window !== "undefined") {
             window.open(
