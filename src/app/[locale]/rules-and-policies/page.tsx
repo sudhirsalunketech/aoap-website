@@ -15,8 +15,8 @@ export default function Policies() {
 
         <div className="mx-auto max-w-5xl bg-[var(--white)] px-4 py-20">
           <h2 className="mb-16 text-center font-syne text-2xl font-semibold text-[var(--brand-black)] sm:text-4xl">
-            Guidelines for a Safe & Enjoyable Experience at Americas Outdoor
-            Adventure Park
+            Guidelines for a Safe & Enjoyable Experience at America&apos;s
+            Outdoor Adventure Park
           </h2>
           <div>
             <p className="py-4 mt-3">

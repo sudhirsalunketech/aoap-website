@@ -186,15 +186,8 @@
         margin: 0 1em 0 0;
       }
       &:hover {
-        background-color: $brand-orange;
+        background-color: $light-orange-100;
         border-color: $brand-orange;
-
-        & .actionBtnIcon {
-          color: $white;
-        }
-        & .actionButtonLabel {
-          color: $white;
-        }
       }
       & .actionBtnIcon {
         font-size: 1.8em;
@@ -674,5 +667,43 @@
   .deafultCard {
     border-radius: 1.4em;
     padding: 1.4em 1.6em;
+  }
+}
+
+@include respond-to-scaled-xl {
+  .bookingParentWrapper {
+    & .actionWrapper {
+      gap: 1.25em;
+
+      & .actionButton {
+        padding: 1.25em 1.5em;
+        border-radius: 2.125em;
+        gap: 0.5em;
+
+        & .actionBtnIcon {
+          font-size: 2.1em;
+        }
+
+        & .actionButtonLabel {
+          font-size: 1.65em;
+        }
+      }
+    }
+
+    & button[class*="ctaButton"] {
+      font-size: 1.125rem;
+      min-height: 3.25rem;
+      padding: 0.2rem 0.2rem 0.2rem 1.5rem;
+    }
+
+    & button[class*="ctaButton"] [class*="iconWrapper"] {
+      width: 2.125rem;
+      height: 2.125rem;
+    }
+
+    & button[class*="ctaButton"] [class*="icon"] {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
   }
 }

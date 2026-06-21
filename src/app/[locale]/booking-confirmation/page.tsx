@@ -287,6 +287,14 @@ const BookingConfirmationContent = () => {
       try {
         const result = await getBookingConfirmationDetails(confirmationFetchId);
         if (cancelled) return;
+        if (!result.booking) {
+          setConfirmationDetails(null);
+          setPaymentUrl(undefined);
+          setPaymentMessage(undefined);
+          setPaymentType(undefined);
+          setConfirmationRequestFailed(true);
+          return;
+        }
         setConfirmationDetails(result.booking);
         setPaymentUrl(result.paymentUrl);
         setPaymentMessage(result.paymentMessage);

@@ -1,5 +1,6 @@
 import { HeroHeaderV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
+import Link from "next/link";
 
 const sectionBadge =
   "bg-[var(--light-orange-100)] rounded-lg py-3 px-4 text-center text-[var(--brand-orange-200)] text-2xl leading-none !font-poppins font-bold mb-8";
@@ -91,7 +92,7 @@ function PersonalInfoBlock() {
             or mobile phone number, bank account number, credit card number,
             debit card number or other financial information, physical
             characteristics or description, email address, account name, Social
-            Security Number (SSN), driver’s license number or state
+            Security Number (SSN), driver&apos;s license number or state
             identification card number, passport number, or other similar
             identifiers.
           </p>
@@ -111,7 +112,7 @@ function PersonalInfoBlock() {
             Inferences Drawn From Other Personal Information.
           </div>
           <p>
-            Profile reflecting a person’s preferences, characteristics,
+            Profile reflecting a person&apos;s preferences, characteristics,
             psychological trends, predispositions, behavior, attitudes,
             intelligence, abilities, and aptitudes.
           </p>
@@ -123,7 +124,7 @@ function PersonalInfoBlock() {
           </div>
           <p>
             Browsing history, search history, and information regarding a
-            consumer’s interaction with a website, application, or
+            consumer&apos;s interaction with a website, application, or
             advertisement.
           </p>
         </div>
@@ -183,8 +184,8 @@ function SourcesBlock() {
             related log information.
           </p>
           <p className="mt-2">
-            For mobile phones, we may collect your device’s GPS signal or other
-            location information derived from Wi-Fi access points and cell
+            For mobile phones, we may collect your device&apos;s GPS signal or
+            other location information derived from Wi-Fi access points and cell
             towers.
           </p>
         </div>
@@ -216,7 +217,7 @@ function CookiesBlock() {
       <div className={sectionBadge}>COOKIES POLICY</div>
       <div className={contentText}>
         <p>
-          Currently, our website use cookies to provide you with the best
+          Currently, our website uses cookies to provide you with the best
           experience possible. We, in addition to our service providers,
           affiliates, agents, advertisers, or other parties in connection with
           the website, may deploy cookies, web beacons, local shared objects,
@@ -226,9 +227,11 @@ function CookiesBlock() {
         </p>
 
         <div className={sectionItemClass}>
-          <div className={subheadingClass}>a.) “Cookies” Defined.</div>
+          <div className={subheadingClass}>
+            a.&#41; &quot;Cookies&quot; Defined.
+          </div>
           <p>
-            Cookies act as data that is communicated between a user’s web
+            Cookies act as data that is communicated between a user&apos;s web
             browser and a website or application. They are stored on your device
             to help track areas of interest, provide the best experience
             possible, and customize content, products, services, offerings, and
@@ -242,7 +245,7 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <div className={subheadingClass}>b.) 1-Pixel Images.</div>
+          <div className={subheadingClass}>b.&#41; 1-Pixel Images.</div>
           <p>
             Clear GIFs, pixel tags, or web beacons are generally 1-pixel
             transparent images located on a webpage, email, or other trackable
@@ -256,7 +259,7 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <div className={subheadingClass}>c.) Flash Cookies.</div>
+          <div className={subheadingClass}>c.&#41; Flash Cookies.</div>
           <p>
             Local Shared Objects, sometimes known as “flash cookies,” may be
             stored on your device using a media player or other software. Flash
@@ -267,7 +270,7 @@ function CookiesBlock() {
 
         <div className={sectionItemClass}>
           <div className={subheadingClass}>
-            d.) First (1st) Party & Third (3rd) Party Cookies.
+            d.&#41; First (1st) Party & Third (3rd) Party Cookies.
           </div>
           <p>
             First party cookies are stored by the domain you are visiting
@@ -283,7 +286,7 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <div className={subheadingClass}>e.) Essential Cookies.</div>
+          <div className={subheadingClass}>e.&#41; Essential Cookies.</div>
           <p>
             Essential cookies are technically necessary to provide website and
             functionality. They act as a basic form of memory and are required
@@ -294,7 +297,7 @@ function CookiesBlock() {
 
         <div className={sectionItemClass}>
           <div className={subheadingClass}>
-            f.) Performance and Function Cookies.
+            f.&#41; Performance and Function Cookies.
           </div>
           <p>
             These cookies are used to enhance performance and functionality but
@@ -305,12 +308,12 @@ function CookiesBlock() {
         </div>
 
         <div className={sectionItemClass}>
-          <div className={subheadingClass}>g.) Advertising Cookies.</div>
+          <div className={subheadingClass}>g.&#41; Advertising Cookies.</div>
           <p>
-            Advertising cookies are used to customize a user’s advertising
+            Advertising cookies are used to customize a user&apos;s advertising
             experience and prevent repetitive ads. These cookies may be used to
-            display services, products, or offerings that align with a user’s
-            interests based on prior interactions.
+            display services, products, or offerings that align with a
+            user&apos;s interests based on prior interactions.
           </p>
         </div>
 
@@ -345,10 +348,10 @@ function AdsBlock() {
         </p>
 
         <div className="pl-4 space-y-3">
-          <p>1)our own products, services, offerings, and content</p>
-          <p>2)via 3rd party advertising networks (such as AdSense) or</p>
+          <p>1&#41; our own products, services, offerings, and content</p>
+          <p>2&#41; via 3rd party advertising networks (such as AdSense) or</p>
           <p>
-            3) Affiliate programs such as the{" "}
+            3&#41; Affiliate programs such as the{" "}
             <span className="font-bold underline">Amazon.com</span> Associates
             Central or related services.
           </p>
@@ -461,17 +464,15 @@ const PrivacyPrioritySection = () => {
               <div className={subheadingClass}>5. Opt-In Method.</div>
               <p>
                 Customers may opt in for SMS messaging from AOAP Operations LLC
-                through intake forms available on our website a Customers may
-                opt in for SMS messaging from AOAP Operations LLC through intake
-                forms available on our website at{" "}
-                <a
+                through intake forms available on our website
+                <Link
                   href="https://aoapark.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={boldLinkClass}
                 >
                   https://aoapark.com
-                </a>
+                </Link>
                 . SMS consent agreements are not shared with third parties for
                 marketing purposes.
               </p>
