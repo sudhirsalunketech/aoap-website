@@ -1,72 +1,62 @@
 "use client";
 
-import { COLORS } from "@/constants/colors";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { isAxiosError } from "axios";
+import { Check, ChevronDown, CircleArrowRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import {
+  Controller,
+  useForm,
+  type ControllerRenderProps,
+} from "react-hook-form";
+
+import CloseButton from "@/components/common/CloseButton";
+import { CommonInput } from "@/components/common/CommonInput";
+import CTAButton from "@/components/common/CTAButton";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import { FormValidationTooltip } from "@/components/common/FormValidationTooltip";
+import MobileWave from "@/components/common/mobileWave";
+import styles from "./styles/ExpertAdviceSection.module.scss";
+
+import {
+  EXPERT_ADVICE_CHAR_WARNING_DURATION_MS,
+  EXPERT_ADVICE_COMMON_INPUT_CLASS,
+  EXPERT_ADVICE_FIELD_ERROR_BORDER_CLASS,
+  EXPERT_ADVICE_FIELD_LINK_CLASS,
+  EXPERT_ADVICE_FORM_IDS,
+  EXPERT_ADVICE_LINKS,
+  EXPERT_ADVICE_MESSAGES,
+  EXPERT_ADVICE_SELECT_MIN_WIDTHS,
+  EXPERT_ADVICE_STATUS_AUTO_HIDE_MS,
+  EXPERT_ADVICE_STATUS_ERROR_CLASS,
+  EXPERT_ADVICE_STATUS_MESSAGES,
+  getExpertAdviceSelectOptionClass,
+  scrollToExpertAdviceField,
+} from "@/constants/expertAdvice";
+import {
+  EXPERT_ADVICE_COPY,
+  EXPERT_ADVICE_HELP_CARDS,
+  EXPERT_ADVICE_IMAGES,
+} from "@/data/expertAdviceData";
 import { createExpertAdviceRequest } from "@/lib/api/expertAdvice";
-import { WAIVER_URL } from "@/lib/constants/common";
 import {
   EXPERIENCE_LEVEL_OPTIONS,
   GROUP_SIZE_OPTIONS,
   PRIORITY_OPTIONS,
   TRIP_TYPE_OPTIONS,
 } from "@/lib/constants/expertAdviceOptions";
-import Image from "next/image";
-import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import CTAButton from "../common/CTAButton";
-import CTAButtonV2 from "../common/CTAButtonV2/CTAButtonV2";
-import MobileWave from "../common/mobileWave";
-import styles from "./styles/ExpertAdviceSection.module.scss";
-import { COUNTRIES } from "@/lib/constants/countryCode";
-
-// import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
-// import { z } from "zod";
-
-/* ====================== STATIC DATA ====================== */
-
-const HELP_CARDS = [
-  {
-    title: "What’s included in my All-Inclusive Experience?",
-    linkText: "Get Details",
-    icon: "/icons/checklist.png",
-    href: "/amenities",
-  },
-  // {
-  //   title: "Download and fill the online Waiver form",
-  //   linkText: "Sign Now",
-  //   icon: "/icons/sign-now.svg",
-  //   href: WAIVER_URL,
-  // },
-  {
-    title: "Looking for partnerships with AOAP?",
-    linkText: "Connect with us",
-    icon: "/icons/get-in-touch.svg",
-    href: "/contact-us",
-  },
-  {
-    title: "Work with us - Careers at AOAP",
-    linkText: "Join us",
-    icon: "/icons/join-us.svg",
-    href: "/career-page",
-  },
-];
-
-/* ====================== TYPES ====================== */
-
-type ExpertAdviceFormValues = {
-  groupSize: string;
-  tripType: string;
-  experienceLevel: string;
-  priority: string;
-  name: string;
-  email: string;
-  phone: string;
-  smsConsent: boolean;
-  privacyConsent: boolean;
-};
-
-/* ====================== MAIN COMPONENT ====================== */
+import { cn } from "@/lib/utils";
+import {
+  ExpertAdviceFormDefaultValues,
+  expertAdviceSchema,
+  processExpertAdviceNameInput,
+  validateExpertAdviceFormSequentially,
+  type ExpertAdviceFormData,
+} from "@/schemas/expertAdviceSchema";
+import { CloseButtonVariant } from "@/types/closeButton";
 
 export default function ExpertAdviceSection() {
   const params = useParams();
@@ -78,194 +68,226 @@ export default function ExpertAdviceSection() {
         : params?.locale) || "en";
 
   const formRef = useRef<HTMLFormElement>(null);
-  const [success, setSuccess] = useState(false);
-  // const [submitError, setSubmitError] = useState(false);
-  const [contactError, setContactError] = useState(false);
-  const [apiError, setApiError] = useState(false);
-
-  // Auto capitalize First Letter
-  const capitalizeFirstLetter = (value: string) => {
-    if (!value) return value;
-    return value.charAt(0).toUpperCase() + value.slice(1);
-  };
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [success, setSuccess] = useState<boolean>(false);
+  const [apiError, setApiError] = useState<boolean>(false);
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
 
   const [charWarning, setCharWarning] = useState<string | null>(null);
   const charWarningTimer = useRef<NodeJS.Timeout | null>(null);
-  const flashWarning = (field: string) => {
+  const flashWarning = (field: "name" | "phone") => {
     if (charWarningTimer.current) clearTimeout(charWarningTimer.current);
     setCharWarning(field);
-    charWarningTimer.current = setTimeout(() => setCharWarning(null), 2000);
+    charWarningTimer.current = setTimeout(
+      () => setCharWarning(null),
+      EXPERT_ADVICE_CHAR_WARNING_DURATION_MS
+    );
   };
 
-  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
-  const [isCodeOpen, setIsCodeOpen] = useState(false);
-  const desktopCodeRef = useRef<HTMLDivElement>(null);
-  const mobileCodeRef = useRef<HTMLDivElement>(null);
+  const getExpertAdviceFieldTooltip = (
+    field: "name" | "phone",
+    fieldError?: string
+  ) => {
+    if (fieldError) return fieldError;
+    if (charWarning === field) {
+      return field === "name"
+        ? EXPERT_ADVICE_MESSAGES.lettersOnly
+        : EXPERT_ADVICE_MESSAGES.numbersOnly;
+    }
+    return undefined;
+  };
+
+  const [countryCode, setCountryCode] = useState<string>("+1");
 
   const {
     control,
     handleSubmit,
     reset,
+    trigger,
+    setError,
+    clearErrors,
+    getValues,
     formState: { errors, isSubmitting },
-  } = useForm<ExpertAdviceFormValues>({
-    defaultValues: {
-      groupSize: "",
-      tripType: "",
-      experienceLevel: "",
-      priority: "",
-      name: "",
-      email: "",
-      phone: "",
-      smsConsent: false,
-      privacyConsent: false,
-    },
+  } = useForm<ExpertAdviceFormData>({
+    resolver: zodResolver(expertAdviceSchema),
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
+    defaultValues: ExpertAdviceFormDefaultValues,
   });
-  const onSubmit = (
-    data: ExpertAdviceFormValues,
-    event?: React.BaseSyntheticEvent
+
+  const handleExpertAdviceNameChange = (
+    raw: string,
+    onChange: (value: string) => void
   ) => {
-    const form = (event?.target as HTMLFormElement) || formRef.current;
+    const { value, hadInvalidChars } = processExpertAdviceNameInput(raw);
+    if (hadInvalidChars) flashWarning("name");
+    onChange(value);
+    clearErrors("name");
+  };
 
-    const emailInput = form?.querySelector<HTMLInputElement>(
-      'input[type="email"]'
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setApiError(false);
+
+    const result = await validateExpertAdviceFormSequentially(
+      trigger,
+      getValues,
+      setError,
+      clearErrors
     );
-
-    // ❗ Email & Phone dono empty
-    if (!data.email && !data.phone) {
-      setContactError(true);
-      setApiError(false);
-      setSuccess(false);
-
-      emailInput?.setAttribute("required", "true");
-      emailInput?.reportValidity();
+    if (!result.isValid) {
+      scrollToExpertAdviceField(result.field);
       return;
     }
 
-    // reset states
-    setContactError(false);
+    void handleSubmit(onSubmit)();
+  };
+
+  const onSubmit = async (data: ExpertAdviceFormData) => {
     setApiError(false);
     setSuccess(false);
 
-    // ✅ CLEAN PAYLOAD (no empty strings)
     const payload = {
       groupSize: data.groupSize,
       tripType: data.tripType,
       sxsExperience: data.experienceLevel,
       priority: data.priority,
       name: data.name,
+      email: data.email,
       smsConsent: data.smsConsent,
       privacyConsent: data.privacyConsent,
-      ...(data.email ? { email: data.email } : {}),
-      ...(data.phone ? { phone: `${selectedCountry.code}${data.phone}` } : {}),
+      ...(data.phone ? { phone: `${countryCode}${data.phone}` } : {}),
     };
 
-    return createExpertAdviceRequest(payload)
-      .then(() => {
-        setSuccess(true);
-        setShowSuccessModal(true);
-        reset();
-      })
-
-      .catch(() => {
+    try {
+      await createExpertAdviceRequest(payload);
+      setSuccess(true);
+      setShowSuccessModal(true);
+      reset();
+      setCountryCode("+1");
+    } catch (error) {
+      if (isAxiosError(error)) {
         setApiError(true);
-      });
+      }
+    }
   };
   useEffect(() => {
-    if (success || apiError || contactError) {
+    if (success || apiError) {
       const timer = setTimeout(() => {
         setSuccess(false);
         setApiError(false);
-        setContactError(false);
-      }, 4000); // 4 seconds
+      }, EXPERT_ADVICE_STATUS_AUTO_HIDE_MS);
 
       return () => clearTimeout(timer);
     }
-  }, [success, apiError, contactError]);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (
-        !desktopCodeRef.current?.contains(target) &&
-        !mobileCodeRef.current?.contains(target)
-      ) {
-        setIsCodeOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [success, apiError]);
 
   return (
     <section>
       {/* ====================== TOP SECTION ====================== */}
       <div className="hidden md:block">
         <div
-          className={`${styles.desktopBg} pl-90 relative py-10 lg:py-30 mx-auto my-auto`}
+          className={cn(
+            styles.desktopBg,
+            "pl-90 relative py-10 lg:py-30 my-auto"
+          )}
         >
           <div
-            className={`${styles.desktopCard} relative w-[90%] mx-auto max-h-[420.5px] max-w-[1100px] max-[2400px]:mr-24`}
+            className={cn(
+              styles.desktopCard,
+              "relative w-9/10 mx-auto max-[2400px]:mr-24",
+              styles.desktopCardShell
+            )}
           >
             <div className={styles.polkaDotPattern} />
 
-            <div className="relative px-4 md:px-10 lg:px-10 flex flex-col lg:flex-row gap-6 lg:gap-[5rem] items-center justify-center">
-              <div className="text-white w-full lg:flex-1 lg:min-w-0 lg:max-w-[537px] flex flex-col">
+            <div className="relative px-4 md:px-10 lg:px-10 flex flex-col lg:flex-row gap-6 lg:gap-20 items-center justify-center">
+              <div
+                className={cn(
+                  "text-white w-full lg:flex-1 lg:min-w-0 flex flex-col mt-2",
+                  styles.desktopContentColumn
+                )}
+              >
                 <h2 className="text-3xl font-semibold flex items-center gap-3">
                   <Image
-                    src="/images/customer-support.gif"
-                    alt=""
+                    src={EXPERT_ADVICE_IMAGES.customerSupportGif}
+                    alt="Customer Support"
                     width={40}
                     height={40}
                     unoptimized
                   />
-                  Not sure where to start?
+                  {EXPERT_ADVICE_COPY.sectionTitle}
                 </h2>
 
                 <p className="text-base mb-4 opacity-90">
-                  We have Expert Advice to get you started
+                  {EXPERT_ADVICE_COPY.sectionSubtitle}
                 </p>
 
                 {/* ====================== FORM ====================== */}
                 <form
                   ref={formRef}
-                  onSubmit={handleSubmit(onSubmit)}
-                  id="expert-advice-form"
-                  className="space-y-4 w-[536px] h-[265px] bg-[#82614D] p-5 rounded-md font-normal text-[9.8px]"
+                  noValidate
+                  onSubmit={handleFormSubmit}
+                  id={EXPERT_ADVICE_FORM_IDS.desktop}
+                  className={cn(
+                    styles.desktopForm,
+                    "space-y-4 p-5 rounded-md font-normal overflow-visible"
+                  )}
                 >
                   {/* Line 1 */}
                   <div className="flex flex-wrap gap-3 items-center">
-                    <span>We are a group of</span>
+                    <span>{EXPERT_ADVICE_COPY.form.groupPrefix}</span>
 
                     <Controller
                       name="groupSize"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
-                        <SelectBox
-                          options={GROUP_SIZE_OPTIONS}
-                          required
-                          minWidth="43px"
-                          value={field.value}
-                          onChange={field.onChange}
-                        />
+                        <div className="relative overflow-visible">
+                          <SelectBox
+                            options={GROUP_SIZE_OPTIONS}
+                            minWidth={
+                              EXPERT_ADVICE_SELECT_MIN_WIDTHS.groupSize.desktop
+                            }
+                            value={field.value}
+                            hasError={Boolean(errors.groupSize)}
+                            onChange={(value) => {
+                              field.onChange(value);
+                              clearErrors("groupSize");
+                            }}
+                          />
+                          {errors.groupSize?.message && (
+                            <FormValidationTooltip
+                              message={errors.groupSize?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
 
-                    <span>people. This trip is more of a</span>
+                    <span>{EXPERT_ADVICE_COPY.form.groupSuffixDesktop}</span>
 
                     <Controller
                       name="tripType"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
-                        <SelectBox
-                          options={TRIP_TYPE_OPTIONS}
-                          required
-                          minWidth="140px"
-                          value={field.value}
-                          onChange={field.onChange}
-                        />
+                        <div className="relative inline-block">
+                          <SelectBox
+                            options={TRIP_TYPE_OPTIONS}
+                            minWidth={
+                              EXPERT_ADVICE_SELECT_MIN_WIDTHS.tripType.desktop
+                            }
+                            value={field.value}
+                            hasError={Boolean(errors.tripType)}
+                            onChange={(value) => {
+                              field.onChange(value);
+                              clearErrors("tripType");
+                            }}
+                          />
+                          {errors.tripType?.message && (
+                            <FormValidationTooltip
+                              message={errors.tripType?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
                   </div>
@@ -273,273 +295,296 @@ export default function ExpertAdviceSection() {
                   {/* Line 2 */}
                   <div className="flex flex-wrap gap-3 items-center">
                     <span>
-                      When it comes to Side-by-Sides (SxS), we&apos;re
+                      {EXPERT_ADVICE_COPY.form.experiencePrefixDesktop}
                     </span>
 
                     <Controller
                       name="experienceLevel"
                       control={control}
                       render={({ field }) => (
-                        <SelectBox
-                          options={EXPERIENCE_LEVEL_OPTIONS}
-                          required
-                          minWidth="130px"
-                          value={field.value}
-                          onChange={field.onChange}
-                        />
+                        <div className="relative inline-block">
+                          <SelectBox
+                            options={EXPERIENCE_LEVEL_OPTIONS}
+                            minWidth={
+                              EXPERT_ADVICE_SELECT_MIN_WIDTHS.experienceLevel
+                                .desktop
+                            }
+                            value={field.value}
+                            hasError={Boolean(errors.experienceLevel)}
+                            onChange={(value) => {
+                              field.onChange(value);
+                              clearErrors("experienceLevel");
+                            }}
+                          />
+                          {errors.experienceLevel?.message && (
+                            <FormValidationTooltip
+                              message={errors.experienceLevel?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
                   </div>
 
                   {/* Line 3 */}
                   <div className="flex flex-wrap gap-3 items-center">
-                    <span>What matters most to us is</span>
+                    <span>{EXPERT_ADVICE_COPY.form.priorityPrefix}</span>
 
                     <Controller
                       name="priority"
                       control={control}
                       render={({ field }) => (
-                        <SelectBox
-                          options={PRIORITY_OPTIONS}
-                          required
-                          minWidth="123px"
-                          value={field.value}
-                          onChange={field.onChange}
-                        />
+                        <div className="relative inline-block">
+                          <SelectBox
+                            options={PRIORITY_OPTIONS}
+                            minWidth={
+                              EXPERT_ADVICE_SELECT_MIN_WIDTHS.priority.desktop
+                            }
+                            value={field.value}
+                            hasError={Boolean(errors.priority)}
+                            onChange={(value) => {
+                              field.onChange(value);
+                              clearErrors("priority");
+                            }}
+                          />
+                          {errors.priority?.message && (
+                            <FormValidationTooltip
+                              message={errors.priority?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
                   </div>
 
                   {/* Line 4 */}
                   <div className="flex flex-wrap gap-3 items-center">
-                    <span>My name is</span>
+                    <span>{EXPERT_ADVICE_COPY.form.namePrefix}</span>
 
                     <Controller
                       name="name"
                       control={control}
-                      rules={{ required: "Name is required" }}
-                      render={({ field }) => (
-                        <div className="relative">
-                          <input
-                            {...field}
-                            required
-                            pattern="[A-Za-z\s]+"
-                            title="Only letters and spaces allowed"
-                            className="bg-transparent border-b border-white/50 outline-none w-[416px]"
-                            maxLength={50}
-                            onInvalid={(e) =>
-                              e.currentTarget.setCustomValidity(
-                                "Name must contain letters only (max 50 characters)"
-                              )
-                            }
-                            onChange={(e) => {
-                              e.currentTarget.setCustomValidity("");
-                              const raw = e.target.value;
-                              const value = raw.replace(/[^A-Za-z\s]/g, "");
-                              if (raw !== value) flashWarning("name");
-                              const formatted =
-                                value.charAt(0).toUpperCase() + value.slice(1);
-                              field.onChange(formatted);
+                      render={({ field }) => {
+                        const nameTooltip = getExpertAdviceFieldTooltip(
+                          "name",
+                          errors.name?.message
+                        );
+                        return (
+                          <ExpertAdviceInlineInput
+                            field={field}
+                            aria-invalid={Boolean(errors.name)}
+                            className={cn(
+                              styles.desktopNameField,
+                              errors.name
+                                ? EXPERT_ADVICE_FIELD_ERROR_BORDER_CLASS
+                                : "border-white/50"
+                            )}
+                            tooltip={nameTooltip}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>
+                            ) => {
+                              handleExpertAdviceNameChange(
+                                e.currentTarget.value,
+                                field.onChange
+                              );
                             }}
                           />
-                          {charWarning === "name" && (
-                            <span className="absolute -bottom-[14px] left-0 text-[8px] text-[#FFD6A5] animate-pulse">
-                              Only letters allowed
-                            </span>
-                          )}
-                        </div>
-                      )}
+                        );
+                      }}
                     />
                   </div>
 
                   {/* Line 5 */}
-                  <div className="flex flex-wrap gap-4 items-center">
-                    <span>You can reach me at</span>
+                  <div className="flex flex-col gap-3 w-full">
+                    <div className="flex items-center gap-3 w-full">
+                      <span className="shrink-0">
+                        {EXPERT_ADVICE_COPY.form.contactPrefix}
+                      </span>
 
-                    <Controller
-                      name="email"
-                      control={control}
-                      render={({ field }) => (
-                        <input
-                          {...field}
-                          type="email"
-                          placeholder="E-mail address"
-                          pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
-                          title="Please enter a valid email address (e.g., name@example.com)"
-                          className="bg-transparent border-b border-white/50 outline-none w-[165px] placeholder-white/50"
-                        />
-                      )}
-                    />
-
-                    <span>or</span>
-
-                    <Controller
-                      name="phone"
-                      control={control}
-                      render={({ field }) => (
-                        <div
-                          className="relative flex items-center border-b border-white/50 w-[163px]"
-                          ref={desktopCodeRef}
-                        >
-                          <div className="relative flex-shrink-0">
-                            <button
-                              type="button"
-                              onClick={() => setIsCodeOpen(!isCodeOpen)}
-                              className="bg-transparent text-white text-[9.8px] flex items-center pr-1 cursor-pointer outline-none whitespace-nowrap"
-                            >
-                              {selectedCountry.code} ({selectedCountry.short})
-                              <svg
-                                className={`w-2 h-2 ml-[2px] transition-transform ${isCodeOpen ? "rotate-180" : ""}`}
-                                fill="none"
-                                stroke="white"
-                                strokeWidth="2"
-                                viewBox="0 0 24 24"
-                              >
-                                <path d="M19 9l-7 7-7-7" />
-                              </svg>
-                            </button>
-                            {isCodeOpen && (
-                              <div className="absolute z-[99999] top-full mt-1 bg-white rounded-2xl shadow-xl py-2 min-w-[170px] max-h-[130px] overflow-y-auto">
-                                {COUNTRIES.map((c, idx) => {
-                                  const isSelected =
-                                    selectedCountry.code === c.code &&
-                                    selectedCountry.short === c.short;
-                                  return (
-                                    <div
-                                      key={`${c.name}-${c.code}`}
-                                      onClick={() => {
-                                        setSelectedCountry(c);
-                                        setIsCodeOpen(false);
-                                      }}
-                                      className={`
-                        px-3 py-[6px] text-[11px] cursor-pointer flex items-center justify-between gap-3
-                        ${isSelected ? "bg-[#FFEBD2] text-black font-medium" : "text-[#333] hover:bg-[#FFEBD2]"}
-                        ${idx === 0 ? "rounded-t-2xl" : ""}
-                        ${idx === COUNTRIES.length - 1 ? "rounded-b-2xl" : ""}
-                      `}
-                                    >
-                                      <span className="whitespace-nowrap">
-                                        {c.code} ({c.short})
-                                      </span>
-                                      <span className="text-[9px] text-gray-400 truncate">
-                                        {c.name}
-                                      </span>
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </div>
-                          <input
-                            {...field}
-                            type="tel"
-                            placeholder="Phone number"
-                            pattern="^\d{7,12}$"
-                            maxLength={12}
-                            inputMode="numeric"
-                            title="Enter a valid phone number"
-                            className="bg-transparent outline-none flex-1 min-w-0 placeholder-white/50"
-                            onInvalid={(e) =>
-                              e.currentTarget.setCustomValidity(
-                                "Enter valid phone number (e.g. 1234567890)"
-                              )
+                      <Controller
+                        name="email"
+                        control={control}
+                        render={({ field }) => (
+                          <ExpertAdviceInlineInput
+                            field={field}
+                            containerClassName="relative flex-1 min-w-0"
+                            type="email"
+                            placeholder={
+                              EXPERT_ADVICE_COPY.form.emailPlaceholder
                             }
-                            onChange={(e) => {
-                              e.currentTarget.setCustomValidity("");
-                              const raw = e.target.value;
-                              const value = raw.replace(/\D/g, "");
-                              if (raw !== value) flashWarning("phone");
-                              field.onChange(value);
+                            aria-invalid={Boolean(errors.email)}
+                            className={cn(
+                              "w-full placeholder-white/50",
+                              styles.desktopEmailField,
+                              errors.email
+                                ? EXPERT_ADVICE_FIELD_ERROR_BORDER_CLASS
+                                : "border-white/50"
+                            )}
+                            tooltip={errors.email?.message}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>
+                            ) => {
+                              field.onChange(e.target.value);
+                              clearErrors("email");
                             }}
                           />
-                          {charWarning === "phone" && (
-                            <span className="absolute -bottom-[14px] left-0 text-[8px] text-[#FFD6A5] animate-pulse">
-                              Only numbers allowed
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    />
+                        )}
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-3 w-full">
+                      <span className="shrink-0">
+                        {EXPERT_ADVICE_COPY.form.contactOr}
+                      </span>
+
+                      <Controller
+                        name="phone"
+                        control={control}
+                        render={({ field: { ref, ...field } }) => {
+                          const phoneTooltip = getExpertAdviceFieldTooltip(
+                            "phone",
+                            errors.phone?.message
+                          );
+                          return (
+                            <div className="relative flex-1 min-w-0">
+                              <PhoneInput
+                                {...field}
+                                ref={ref}
+                                label="Phone"
+                                labelClassName="hidden"
+                                countryCode={countryCode}
+                                onCountryCodeChange={setCountryCode}
+                                formGroupClassName="relative w-full"
+                                inputWrapperClassName={cn(
+                                  styles.expertAdvicePhoneWrapperDesktop,
+                                  "flex items-center border-b border-x-0 border-t-0 rounded-none bg-transparent shadow-none !h-auto !bg-transparent",
+                                  errors.phone
+                                    ? EXPERT_ADVICE_FIELD_ERROR_BORDER_CLASS
+                                    : "border-white/50"
+                                )}
+                                hideChevron
+                                countryWrapperClassName={cn(
+                                  "relative shrink-0 h-auto",
+                                  styles.expertAdvicePhoneCountry
+                                )}
+                                countrySelectClassName={cn(
+                                  styles.phoneCountryButton,
+                                  "!h-auto !w-auto !min-w-0 !border-0 !rounded-none !bg-transparent !pr-0"
+                                )}
+                                countryTextClassName="text-white !text-[length:inherit]"
+                                inputClassName={cn(
+                                  EXPERT_ADVICE_COMMON_INPUT_CLASS,
+                                  styles.phoneNumberInput,
+                                  "w-full !border-0 placeholder-white/50"
+                                )}
+                                placeholder={
+                                  EXPERT_ADVICE_COPY.form.phonePlaceholder
+                                }
+                                aria-invalid={Boolean(errors.phone)}
+                                onChange={(
+                                  e: React.ChangeEvent<HTMLInputElement>
+                                ) => {
+                                  const value = e.currentTarget.value;
+                                  field.onChange(value);
+                                  clearErrors("phone");
+                                }}
+                              />
+                              {phoneTooltip && (
+                                <FormValidationTooltip message={phoneTooltip} />
+                              )}
+                            </div>
+                          );
+                        }}
+                      />
+                    </div>
                   </div>
 
-                  <div className="flex flex-col space-y-[10px] text-[10px] lg:text-[8px] font-light text-white leading-snug">
+                  <div className="flex flex-col space-y-2.5 text-xs font-light text-white leading-snug">
                     {/* Checkbox 1 */}
                     <Controller
                       name="smsConsent"
                       control={control}
-                      rules={{ required: "You must accept Terms & Conditions" }}
                       render={({ field }) => (
-                        <label className="flex gap-2 items-start">
-                          <input
-                            type="checkbox"
-                            required
-                            checked={field.value}
-                            onChange={(e) => field.onChange(e.target.checked)}
-                            className="mt-[2px] accent-white w-3 h-3"
-                          />
-                          <span>
-                            I Consent to Receive SMS Notifications, Alerts &
-                            Occasional Marketing Communication from company.
-                            Message frequency varies. Message & data rates may
-                            apply. Text HELP to (888) 660-4620 for assistance.
-                            You can reply STOP to unsubscribe at any time.
-                          </span>
-                        </label>
+                        <div className="relative w-full">
+                          <label className="flex gap-2 items-start text-[8px] ">
+                            <input
+                              type="checkbox"
+                              checked={field.value}
+                              onChange={(e) => {
+                                field.onChange(e.target.checked);
+                                clearErrors("smsConsent");
+                              }}
+                              className="mt-0.5 accent-white w-3 h-3 shrink-0"
+                            />
+                            <span>{EXPERT_ADVICE_COPY.smsConsent}</span>
+                          </label>
+                          {errors.smsConsent?.message && (
+                            <FormValidationTooltip
+                              message={errors.smsConsent?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
 
                     {/* Checkbox 2 */}
-                    {/* Checkbox 2 */}
                     <Controller
                       name="privacyConsent"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
-                        <label className="flex gap-2 items-start text-white leading-[1.3]">
-                          <input
-                            type="checkbox"
-                            required
-                            checked={field.value}
-                            onChange={(e) => field.onChange(e.target.checked)}
-                            className="mt-[2px] accent-white w-3 h-3"
-                          />
+                        <div className="relative w-full">
+                          <label className="flex gap-2 items-start text-white leading-[1.3]">
+                            <input
+                              type="checkbox"
+                              checked={field.value}
+                              onChange={(e) => {
+                                field.onChange(e.target.checked);
+                                clearErrors("privacyConsent");
+                              }}
+                              className="mt-0.5 accent-white w-3 h-3 shrink-0"
+                            />
 
-                          <span className="block">
-                            I have understood and agree to the{" "}
-                            <a
-                              href="/privacy-policy"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              Privacy Policy
-                              <span aria-hidden className="text-[10px]">
-                                ↗
-                              </span>
-                            </a>{" "}
-                            |{" "}
-                            <a
-                              href="/terms-and-conditions"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              Terms & Conditions
-                              <span aria-hidden className="text-[10px]">
-                                ↗
-                              </span>
-                            </a>
-                          </span>
-                        </label>
+                            <span className="block text-[8px]">
+                              {EXPERT_ADVICE_COPY.privacyConsentPrefix}{" "}
+                              <Link
+                                href={EXPERT_ADVICE_LINKS.privacyPolicy}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={EXPERT_ADVICE_FIELD_LINK_CLASS}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {EXPERT_ADVICE_COPY.privacyPolicyLabel}
+                                <span aria-hidden className="text-[10px]">
+                                  ↗
+                                </span>
+                              </Link>{" "}
+                              {EXPERT_ADVICE_COPY.privacyConsentSeparator}{" "}
+                              <Link
+                                href={EXPERT_ADVICE_LINKS.termsConditions}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={EXPERT_ADVICE_FIELD_LINK_CLASS}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {EXPERT_ADVICE_COPY.termsConditionsLabel}
+                                <span aria-hidden className="text-[10px]">
+                                  ↗
+                                </span>
+                              </Link>
+                            </span>
+                          </label>
+                          {errors.privacyConsent?.message && (
+                            <FormValidationTooltip
+                              message={errors.privacyConsent?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
                   </div>
                 </form>
 
-                {/* CTA */}
-                <div className="flex items-center gap-3 mt-4">
+                <div className="flex items-center gap-3 mt-4 mb-4">
                   <CTAButton
                     type="submit"
                     form="expert-advice-form"
@@ -552,23 +597,27 @@ export default function ExpertAdviceSection() {
                   />
 
                   <p
-                    className={`text-sm font-normal italic transition-all duration-500 ${
-                      contactError || apiError
-                        ? "rounded-lg px-4 py-1.5 text-sm font-medium not-italic bg-[var(--very-light-peach)] text-[var(--brand-black)] border border-[var(--surface-border-1)]"
-                        : "text-[#FFFFFF]"
-                    }`}
+                    className={cn(
+                      "text-sm font-normal italic transition-all duration-500",
+                      apiError
+                        ? `text-sm ${EXPERT_ADVICE_STATUS_ERROR_CLASS}`
+                        : "text-white"
+                    )}
                   >
-                    {contactError
-                      ? "⚠ Please enter either an Email address or a Phone number."
-                      : apiError
-                        ? "❌ Something went wrong. Please try again."
-                        : "We will call you!"}
+                    {apiError
+                      ? EXPERT_ADVICE_STATUS_MESSAGES.apiError
+                      : EXPERT_ADVICE_STATUS_MESSAGES.default}
                   </p>
                 </div>
               </div>
-              <div className="hidden lg:block relative h-[280px] md:h-[410px] w-[260px] md:w-[377px]">
+              <div
+                className={cn(
+                  "hidden lg:block relative",
+                  styles.desktopCtaImage
+                )}
+              >
                 <Image
-                  src="/images/call-to-action.png"
+                  src={EXPERT_ADVICE_IMAGES.callToActionDesktop}
                   alt="call-to-action"
                   fill
                   className="object-cover rounded-lg"
@@ -583,9 +632,9 @@ export default function ExpertAdviceSection() {
       <div className="block md:hidden relative py-10">
         {/* BACKGROUND LAYER */}
         <div
-          className="absolute inset-x-0 -top-50 h-[1530px]"
+          className={cn("absolute inset-x-0 -top-50", styles.mobileBackground)}
           style={{
-            backgroundImage: "url('/images/call-to-action-bg2.png')",
+            backgroundImage: `url('${EXPERT_ADVICE_IMAGES.mobileBackground}')`,
             backgroundRepeat: "no-repeat",
             backgroundPosition: "center",
             backgroundSize: "cover",
@@ -602,15 +651,15 @@ export default function ExpertAdviceSection() {
 
           {/* ACTUAL CARD */}
           <div className="relative">
-            <div className={`${styles.mobileCard} relative z-10 pt-8`}>
+            <div className={cn(styles.mobileCard, "relative z-10 pt-8")}>
               <div className={styles.polkaDotPattern} />
               <div className="relative p-1 pb-20 text-white">
                 {/* Header only */}
                 <div className="text-center">
                   <div className="flex justify-center pt-4 mb-2">
                     <Image
-                      src="/images/customer-support.gif"
-                      alt=""
+                      src={EXPERT_ADVICE_IMAGES.customerSupportGif}
+                      alt="Customer Support"
                       width={60}
                       height={60}
                       unoptimized
@@ -618,283 +667,339 @@ export default function ExpertAdviceSection() {
                   </div>
 
                   <h2 className="text-3xl font-semibold">
-                    Not sure where to start?
+                    {EXPERT_ADVICE_COPY.sectionTitle}
                   </h2>
 
                   <p className="text-base mt-2 mb-4">
-                    We have Expert Advice to get you <br />
-                    started
+                    {EXPERT_ADVICE_COPY.sectionSubtitleMobile.line1} <br />
+                    {EXPERT_ADVICE_COPY.sectionSubtitleMobile.line2}
                   </p>
                 </div>
 
                 <form
                   ref={formRef}
-                  onSubmit={handleSubmit(onSubmit)}
-                  id="expert-advice-form-mobile"
-                  className="space-y-4 w-full px-8 py-8 font-normal text-lg"
-                  style={{
-                    color: "var(--very-light-gray-1)",
-                    backgroundColor: "var(--accent-warm-brown)",
-                  }}
+                  noValidate
+                  onSubmit={handleFormSubmit}
+                  id={EXPERT_ADVICE_FORM_IDS.mobile}
+                  className="space-y-4 w-full px-8 py-8 font-normal text-lg overflow-visible text-white bg-(--accent-warm-brown)"
                 >
                   {/* Line 1 */}
-                  <div className="flex flex-wrap items-center gap-2 leading-tight">
-                    <span>We are a group of</span>
+                  <div
+                    className="flex flex-wrap items-center gap-2 leading-tight"
+                    data-expert-advice-field="groupSize"
+                  >
+                    <span>{EXPERT_ADVICE_COPY.form.groupPrefix}</span>
 
                     <Controller
                       name="groupSize"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
-                        <SelectBox
-                          options={GROUP_SIZE_OPTIONS}
-                          required
-                          minWidth="60px"
-                          value={field.value}
-                          onChange={field.onChange}
-                        />
+                        <div className="relative inline-block">
+                          <SelectBox
+                            options={GROUP_SIZE_OPTIONS}
+                            minWidth={
+                              EXPERT_ADVICE_SELECT_MIN_WIDTHS.groupSize.mobile
+                            }
+                            value={field.value}
+                            hasError={Boolean(errors.groupSize)}
+                            onChange={(value) => {
+                              field.onChange(value);
+                              clearErrors("groupSize");
+                            }}
+                          />
+                          {errors.groupSize?.message && (
+                            <FormValidationTooltip
+                              message={errors.groupSize?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
 
-                    <span>people.</span>
+                    <span>{EXPERT_ADVICE_COPY.form.groupSuffixMobile}</span>
                   </div>
 
                   {/* Trip type */}
-                  <div className="flex flex-wrap items-center gap-2 leading-tight mt-4">
-                    <span>This trip is more of a</span>
+                  <div
+                    className="flex flex-wrap items-center gap-2 leading-tight mt-4"
+                    data-expert-advice-field="tripType"
+                  >
+                    <span>{EXPERT_ADVICE_COPY.form.tripTypePrefix}</span>
 
                     <Controller
                       name="tripType"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
-                        <SelectBox
-                          options={TRIP_TYPE_OPTIONS}
-                          required
-                          minWidth="150px"
-                          value={field.value}
-                          onChange={field.onChange}
-                        />
+                        <div className="relative inline-block">
+                          <SelectBox
+                            options={TRIP_TYPE_OPTIONS}
+                            minWidth={
+                              EXPERT_ADVICE_SELECT_MIN_WIDTHS.tripType.mobile
+                            }
+                            value={field.value}
+                            hasError={Boolean(errors.tripType)}
+                            onChange={(value) => {
+                              field.onChange(value);
+                              clearErrors("tripType");
+                            }}
+                          />
+                          {errors.tripType?.message && (
+                            <FormValidationTooltip
+                              message={errors.tripType?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
                   </div>
 
                   {/* Line 2 */}
-                  <div className="flex flex-col gap-1 leading-tight">
-                    <span>When it comes to Side-by-Sides (SxS),</span>
+                  <div
+                    className="flex flex-col gap-1 leading-tight"
+                    data-expert-advice-field="experienceLevel"
+                  >
+                    <span>
+                      {EXPERT_ADVICE_COPY.form.experiencePrefixMobileLine1}
+                    </span>
 
                     <div className="flex items-center gap-2">
-                      <span className="whitespace-nowrap">we&apos;re</span>
+                      <span className="whitespace-nowrap">
+                        {EXPERT_ADVICE_COPY.form.experiencePrefixMobileLine2}
+                      </span>
 
                       <Controller
                         name="experienceLevel"
                         control={control}
                         render={({ field }) => (
-                          <SelectBox
-                            options={EXPERIENCE_LEVEL_OPTIONS}
-                            required
-                            minWidth="140px"
-                            value={field.value}
-                            onChange={field.onChange}
-                          />
+                          <div className="relative inline-block">
+                            <SelectBox
+                              options={EXPERIENCE_LEVEL_OPTIONS}
+                              minWidth={
+                                EXPERT_ADVICE_SELECT_MIN_WIDTHS.experienceLevel
+                                  .mobile
+                              }
+                              value={field.value}
+                              hasError={Boolean(errors.experienceLevel)}
+                              onChange={(value) => {
+                                field.onChange(value);
+                                clearErrors("experienceLevel");
+                              }}
+                            />
+                            {errors.experienceLevel?.message && (
+                              <FormValidationTooltip
+                                message={errors.experienceLevel?.message}
+                              />
+                            )}
+                          </div>
                         )}
                       />
                     </div>
                   </div>
 
                   {/* Line 3 */}
-                  <div className="flex flex-wrap items-center gap-2 leading-tight">
-                    <span>What matters most to us is</span>
+                  <div
+                    className="flex flex-wrap items-center gap-2 leading-tight"
+                    data-expert-advice-field="priority"
+                  >
+                    <span>{EXPERT_ADVICE_COPY.form.priorityPrefix}</span>
 
                     <Controller
                       name="priority"
                       control={control}
                       render={({ field }) => (
-                        <SelectBox
-                          options={PRIORITY_OPTIONS}
-                          required
-                          minWidth="100px"
-                          value={field.value}
-                          onChange={field.onChange}
-                        />
+                        <div className="relative inline-block">
+                          <SelectBox
+                            options={PRIORITY_OPTIONS}
+                            minWidth={
+                              EXPERT_ADVICE_SELECT_MIN_WIDTHS.priority.mobile
+                            }
+                            value={field.value}
+                            hasError={Boolean(errors.priority)}
+                            onChange={(value) => {
+                              field.onChange(value);
+                              clearErrors("priority");
+                            }}
+                          />
+                          {errors.priority?.message && (
+                            <FormValidationTooltip
+                              message={errors.priority?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
                   </div>
                   {/* Line 4 */}
-                  <div className="flex items-center gap-2 leading-tight">
-                    <span className="whitespace-nowrap">My name is</span>
+                  <div
+                    className="flex items-center gap-2 leading-tight"
+                    data-expert-advice-field="name"
+                  >
+                    <span className="whitespace-nowrap">
+                      {EXPERT_ADVICE_COPY.form.namePrefix}
+                    </span>
 
                     <Controller
                       name="name"
                       control={control}
-                      rules={{ required: "Name is required" }}
-                      render={({ field }) => (
-                        <div className="relative flex-1 min-w-[140px]">
-                          <input
-                            {...field}
-                            required
-                            pattern="[A-Za-z\s]+"
-                            title="Only letters and spaces allowed"
-                            maxLength={50}
-                            onInvalid={(e) =>
-                              e.currentTarget.setCustomValidity(
-                                "Name must contain letters only (max 50 characters)"
-                              )
-                            }
-                            onChange={(e) => {
-                              e.currentTarget.setCustomValidity("");
-                              const raw = e.target.value;
-                              const value = raw.replace(/[^A-Za-z\s]/g, "");
-                              if (raw !== value) flashWarning("name");
-                              const formatted =
-                                value.charAt(0).toUpperCase() + value.slice(1);
-                              field.onChange(formatted);
+                      render={({ field }) => {
+                        const nameTooltip = getExpertAdviceFieldTooltip(
+                          "name",
+                          errors.name?.message
+                        );
+                        return (
+                          <ExpertAdviceInlineInput
+                            field={field}
+                            containerClassName="relative flex-1 min-w-35"
+                            aria-invalid={Boolean(errors.name)}
+                            className={cn(
+                              "w-full py-0.5",
+                              errors.name
+                                ? EXPERT_ADVICE_FIELD_ERROR_BORDER_CLASS
+                                : "border-white"
+                            )}
+                            tooltip={nameTooltip}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>
+                            ) => {
+                              handleExpertAdviceNameChange(
+                                e.currentTarget.value,
+                                field.onChange
+                              );
                             }}
-                            className="bg-transparent border-b border-white outline-none w-full py-[2px]"
                           />
-                          {charWarning === "name" && (
-                            <span className="absolute -bottom-[16px] left-0 text-[10px] text-[#FFD6A5] animate-pulse">
-                              Only letters allowed
-                            </span>
-                          )}
-                        </div>
-                      )}
+                        );
+                      }}
                     />
                   </div>
 
                   {/* Line 5 */}
-                  <div className="flex flex-wrap items-center gap-2 leading-tight">
-                    <span>You can reach me at</span>
+                  <div className="flex flex-col gap-2 leading-tight w-full">
+                    <span>{EXPERT_ADVICE_COPY.form.contactPrefix}</span>
 
-                    <Controller
-                      name="email"
-                      control={control}
-                      render={({ field }) => (
-                        <input
-                          {...field}
-                          type="email"
-                          placeholder="E-mail address"
-                          pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
-                          title="Please enter a valid email address (e.g., name@example.com)"
-                          className="bg-transparent border-b border-white outline-none w-full placeholder-white/50"
-                        />
-                      )}
-                    />
-
-                    <span>or</span>
-
-                    <Controller
-                      name="phone"
-                      control={control}
-                      render={({ field }) => (
-                        <div
-                          className="relative flex items-center border-b border-white w-full"
-                          ref={mobileCodeRef}
-                        >
-                          <div className="relative flex-shrink-0">
-                            <button
-                              type="button"
-                              onClick={() => setIsCodeOpen(!isCodeOpen)}
-                              className="bg-transparent text-white text-lg flex items-center gap-1 pr-2 cursor-pointer outline-none whitespace-nowrap"
-                            >
-                              {selectedCountry.code} ({selectedCountry.short})
-                              <svg
-                                className={`w-3 h-3 ml-[2px] transition-transform ${isCodeOpen ? "rotate-180" : ""}`}
-                                fill="none"
-                                stroke="white"
-                                strokeWidth="2"
-                                viewBox="0 0 24 24"
-                              >
-                                <path d="M19 9l-7 7-7-7" />
-                              </svg>
-                            </button>
-                            {isCodeOpen && (
-                              <div className="absolute z-[99999] top-full mt-1 bg-white rounded-2xl shadow-xl py-2 min-w-[190px] max-h-[150px] overflow-y-auto">
-                                {COUNTRIES.map((c, idx) => {
-                                  const isSelected =
-                                    selectedCountry.code === c.code &&
-                                    selectedCountry.short === c.short;
-                                  return (
-                                    <div
-                                      key={`${c.name}-${c.code}`}
-                                      onClick={() => {
-                                        setSelectedCountry(c);
-                                        setIsCodeOpen(false);
-                                      }}
-                                      className={`
-                        px-3 py-2 text-sm cursor-pointer flex items-center justify-between gap-3
-                        ${isSelected ? "bg-[#FFEBD2] text-black font-medium" : "text-[#333] hover:bg-[#FFEBD2]"}
-                        ${idx === 0 ? "rounded-t-2xl" : ""}
-                        ${idx === COUNTRIES.length - 1 ? "rounded-b-2xl" : ""}
-                      `}
-                                    >
-                                      <span className="whitespace-nowrap">
-                                        {c.code} ({c.short})
-                                      </span>
-                                      <span className="text-[10px] text-gray-400 truncate">
-                                        {c.name}
-                                      </span>
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </div>
-                          <input
-                            {...field}
-                            type="tel"
-                            placeholder="Phone number"
-                            pattern="^\d{7,15}$"
-                            maxLength={12}
-                            inputMode="numeric"
-                            title="Enter a valid phone number"
-                            className="bg-transparent outline-none flex-1 min-w-0 placeholder-white/50"
-                            onInvalid={(e) =>
-                              e.currentTarget.setCustomValidity(
-                                "Enter valid phone number (e.g. 1234567890)"
-                              )
+                    <div className="w-full" data-expert-advice-field="email">
+                      <Controller
+                        name="email"
+                        control={control}
+                        render={({ field }) => (
+                          <ExpertAdviceInlineInput
+                            field={field}
+                            containerClassName="relative w-full"
+                            type="email"
+                            placeholder={
+                              EXPERT_ADVICE_COPY.form.emailPlaceholder
                             }
-                            onChange={(e) => {
-                              e.currentTarget.setCustomValidity("");
-                              const raw = e.target.value;
-                              const value = raw.replace(/\D/g, "");
-                              if (raw !== value) flashWarning("phone");
-                              field.onChange(value);
+                            aria-invalid={Boolean(errors.email)}
+                            className={cn(
+                              "w-full placeholder-white/50",
+                              errors.email
+                                ? EXPERT_ADVICE_FIELD_ERROR_BORDER_CLASS
+                                : "border-white"
+                            )}
+                            tooltip={errors.email?.message}
+                            onChange={(
+                              e: React.ChangeEvent<HTMLInputElement>
+                            ) => {
+                              field.onChange(e.target.value);
+                              clearErrors("email");
                             }}
                           />
-                          {charWarning === "phone" && (
-                            <span className="absolute -bottom-[16px] left-0 text-[10px] text-[#FFD6A5] animate-pulse">
-                              Only numbers allowed
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    />
+                        )}
+                      />
+                    </div>
+
+                    <span>{EXPERT_ADVICE_COPY.form.contactOr}</span>
+
+                    <div className="w-full" data-expert-advice-field="phone">
+                      <Controller
+                        name="phone"
+                        control={control}
+                        render={({ field: { ref, ...field } }) => {
+                          const phoneTooltip = getExpertAdviceFieldTooltip(
+                            "phone",
+                            errors.phone?.message
+                          );
+                          return (
+                            <div className="relative w-full">
+                              <PhoneInput
+                                {...field}
+                                ref={ref}
+                                label="Phone"
+                                labelClassName="hidden"
+                                countryCode={countryCode}
+                                onCountryCodeChange={setCountryCode}
+                                formGroupClassName="relative w-full"
+                                inputWrapperClassName={cn(
+                                  styles.expertAdvicePhoneWrapperMobile,
+                                  "flex items-center gap-2 border-b border-x-0 border-t-0 rounded-none bg-transparent shadow-none !h-auto !bg-transparent",
+                                  errors.phone
+                                    ? EXPERT_ADVICE_FIELD_ERROR_BORDER_CLASS
+                                    : "border-white"
+                                )}
+                                hideChevron
+                                countryWrapperClassName={cn(
+                                  "relative shrink-0 h-auto",
+                                  styles.expertAdvicePhoneCountryMobile
+                                )}
+                                countrySelectClassName={cn(
+                                  styles.phoneCountryButtonMobile,
+                                  "!h-auto !w-auto !min-w-0 !border-0 !rounded-none !bg-transparent !pr-1"
+                                )}
+                                countryTextClassName="text-white !text-[length:inherit] truncate"
+                                inputClassName={cn(
+                                  EXPERT_ADVICE_COMMON_INPUT_CLASS,
+                                  styles.phoneNumberInput,
+                                  "w-full !border-0 placeholder-white/50"
+                                )}
+                                placeholder={
+                                  EXPERT_ADVICE_COPY.form.phonePlaceholder
+                                }
+                                aria-invalid={Boolean(errors.phone)}
+                                onChange={(
+                                  e: React.ChangeEvent<HTMLInputElement>
+                                ) => {
+                                  const value = e.currentTarget.value;
+                                  field.onChange(value);
+                                  clearErrors("phone");
+                                }}
+                              />
+                              {phoneTooltip && (
+                                <FormValidationTooltip message={phoneTooltip} />
+                              )}
+                            </div>
+                          );
+                        }}
+                      />
+                    </div>
                   </div>
 
-                  <div className="flex flex-col space-y-4 text-xs font-light text-white leading-snug accent-[#ac8d56]">
+                  <div className="flex flex-col space-y-4 text-xs font-light text-white leading-snug accent-(--bronze)">
                     {/* SMS Consent */}
                     <Controller
                       name="smsConsent"
                       control={control}
-                      rules={{ required: "You must accept Terms & Conditions" }}
                       render={({ field }) => (
-                        <label className="flex gap-2 items-start">
-                          <input
-                            type="checkbox"
-                            required
-                            checked={field.value}
-                            onChange={(e) => field.onChange(e.target.checked)}
-                            className="mt-1 w-3 h-3"
-                          />
-                          <span>
-                            I Consent to Receive SMS Notifications, Alerts &
-                            Occasional Marketing Communication from company.
-                            Message frequency varies. Message & data rates may
-                            apply. Text HELP to (888) 660-4620 for assistance.
-                            You can reply STOP to unsubscribe at any time.
-                          </span>
-                        </label>
+                        <div
+                          className="relative w-full"
+                          data-expert-advice-field="smsConsent"
+                        >
+                          <label className="flex gap-2 items-start text-[9px] ">
+                            <input
+                              type="checkbox"
+                              checked={field.value}
+                              onChange={(e) => {
+                                field.onChange(e.target.checked);
+                                clearErrors("smsConsent");
+                              }}
+                              className="mt-1 w-3 h-3"
+                            />
+                            <span>{EXPERT_ADVICE_COPY.smsConsent}</span>
+                          </label>
+                          {errors.smsConsent?.message && (
+                            <FormValidationTooltip
+                              message={errors.smsConsent?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
 
@@ -902,49 +1007,63 @@ export default function ExpertAdviceSection() {
                     <Controller
                       name="privacyConsent"
                       control={control}
-                      rules={{ required: true }}
                       render={({ field }) => (
-                        <label className="flex gap-2 items-start leading-[1.3]">
-                          <input
-                            type="checkbox"
-                            required
-                            checked={field.value}
-                            onChange={(e) => field.onChange(e.target.checked)}
-                            className="mt-1 w-3 h-3"
-                          />
-                          <span className="block">
-                            I have understood and agree to the{" "}
-                            <Link
-                              href="/privacy-policy"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              Privacy Policy
-                              <span aria-hidden className="text-[10px]">
-                                ↗
-                              </span>
-                            </Link>{" "}
-                            |{" "}
-                            <Link
-                              href="en/terms-and-conditions"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 underline underline-offset-2 font-medium hover:text-[#F7931E] transition-colors cursor-pointer"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              Terms & Conditions
-                              <span aria-hidden className="text-[10px]">
-                                ↗
-                              </span>
-                            </Link>
-                          </span>
-                        </label>
+                        <div
+                          className="relative w-full"
+                          data-expert-advice-field="privacyConsent"
+                        >
+                          <label className="flex gap-2 items-center text-[9px]">
+                            <div>
+                              <input
+                                type="checkbox"
+                                checked={field.value}
+                                onChange={(e) => {
+                                  field.onChange(e.target.checked);
+                                  clearErrors("privacyConsent");
+                                }}
+                                className="mt-1 w-3 h-3"
+                              />
+                            </div>
+                            <div className="block mt-0.2">
+                              {EXPERT_ADVICE_COPY.privacyConsentPrefix}{" "}
+                              <Link
+                                href={EXPERT_ADVICE_LINKS.privacyPolicy}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={EXPERT_ADVICE_FIELD_LINK_CLASS}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {EXPERT_ADVICE_COPY.privacyPolicyLabel}
+                                <span aria-hidden className="text-[10px]">
+                                  ↗
+                                </span>
+                              </Link>{" "}
+                              {EXPERT_ADVICE_COPY.privacyConsentSeparator}{" "}
+                              <Link
+                                href={EXPERT_ADVICE_LINKS.termsConditions}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={EXPERT_ADVICE_FIELD_LINK_CLASS}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {EXPERT_ADVICE_COPY.termsConditionsLabel}
+                                <span aria-hidden className="text-[10px]">
+                                  ↗
+                                </span>
+                              </Link>
+                            </div>
+                          </label>
+                          {errors.privacyConsent?.message && (
+                            <FormValidationTooltip
+                              message={errors.privacyConsent?.message}
+                            />
+                          )}
+                        </div>
                       )}
                     />
                   </div>
                 </form>
+
                 <div className="mt-4 flex flex-col items-center gap-2">
                   <CTAButton
                     type="submit"
@@ -958,24 +1077,23 @@ export default function ExpertAdviceSection() {
                     className="text-base"
                   />
                   <p
-                    className={`text-sm font-normal italic transition-all duration-500 ${
-                      contactError || apiError
-                        ? "rounded-lg px-4 py-1.5 text-[11px] font-medium not-italic bg-[var(--very-light-peach)] text-[var(--brand-black)] border border-[var(--surface-border-1)]"
-                        : "text-[#FFFFFF]"
-                    }`}
+                    className={cn(
+                      "text-sm font-normal italic transition-all duration-500",
+                      apiError
+                        ? `text-xs ${EXPERT_ADVICE_STATUS_ERROR_CLASS}`
+                        : "text-white"
+                    )}
                   >
-                    {contactError
-                      ? "⚠ Please enter either an Email address or a Phone number."
-                      : apiError
-                        ? "❌ Something went wrong. Please try again."
-                        : "We will call you!"}
+                    {apiError
+                      ? EXPERT_ADVICE_STATUS_MESSAGES.apiError
+                      : EXPERT_ADVICE_STATUS_MESSAGES.default}
                   </p>
                 </div>
 
                 <div className="relative w-full mt-6 rounded-lg overflow-hidden aspect-[343/223]">
                   <Image
-                    src="/images/call-to-action-2.png"
-                    alt=""
+                    src={EXPERT_ADVICE_IMAGES.callToActionMobile}
+                    alt="call-to-action"
                     fill
                     className="object-cover scale-[0.94]"
                   />
@@ -987,59 +1105,105 @@ export default function ExpertAdviceSection() {
       </div>
 
       {/* ====================== HELP CENTER ====================== */}
-      <div className="relative px-10 max-w-[1000px] mx-auto text-center">
+      <div
+        className={cn("relative px-10 mx-auto text-center", styles.helpCenter)}
+      >
         <div className="mb-14">
-          <h3 className="text-2xl font-semibold text-gray-700">Help Center</h3>
+          <h3 className="text-2xl font-semibold text-gray-700">
+            {EXPERT_ADVICE_COPY.helpCenterTitle}
+          </h3>
         </div>
         <div className="flex flex-wrap justify-center gap-15 mb-8">
-          {HELP_CARDS.map((card, i) => (
+          {EXPERT_ADVICE_HELP_CARDS.map((card, i) => (
             <HelpCard key={i} {...card} locale={locale} />
           ))}
         </div>
 
-        <Link href="/faqs" className="mt-8 inline-block">
-          <CTAButtonV2 text="View All FAQs" showAnimation />
+        <Link href={EXPERT_ADVICE_LINKS.faqs} className="mt-8 inline-block">
+          <CTAButton
+            text={EXPERT_ADVICE_COPY.viewAllFaqs}
+            isMobile={false}
+            showAnimation
+          />
         </Link>
       </div>
 
       {showSuccessModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
-          <div className="relative bg-[#82614D] text-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center animate-fadeIn">
-            {/* Close Button */}
-            <button
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
+          <div className="relative bg-(--accent-warm-brown) text-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center animate-fadeIn">
+            <CloseButton
+              variant={CloseButtonVariant.Default}
+              iconClassName="hover:text-(--brand-orange) size-5"
               onClick={() => setShowSuccessModal(false)}
-              className="absolute top-3 right-3 text-white hover:text-[#F7931E] text-xl"
-            >
-              ✕
-            </button>
+            />
 
             {/* Icon */}
-            <div className="flex justify-center mb-4">
-              <div className="bg-white text-[#82614D] rounded-full w-16 h-16 flex items-center justify-center text-3xl shadow-md">
-                ✓
+            <div className="flex justify-center mt-6 mb-4">
+              <div
+                className={cn(
+                  "bg-white rounded-full w-16 h-16 flex items-center justify-center text-3xl shadow-md",
+                  styles.successModalIcon
+                )}
+              >
+                <Check className="size-8" />
               </div>
             </div>
 
             {/* Heading */}
-            <h3 className="text-2xl font-semibold mb-3">Thank You!</h3>
+            <h3 className="text-2xl font-semibold mb-3">
+              {EXPERT_ADVICE_COPY.successModal.title}
+            </h3>
 
             {/* Message */}
             <p className="text-sm opacity-90 mb-6 leading-relaxed">
-              Let’s make this trip unforgettable. Our team will reach out to you
-              shortly.
+              {EXPERT_ADVICE_COPY.successModal.message}
             </p>
 
             {/* CTA */}
             <button
               onClick={() => setShowSuccessModal(false)}
-              className="bg-[#F7931E] font-semibold px-6 py-2 rounded-lg transition"
+              className="bg-(--accent-orange) font-semibold px-6 py-2 rounded-lg transition"
             >
-              Close
+              {EXPERT_ADVICE_COPY.successModal.close}
             </button>
           </div>
         </div>
       )}
     </section>
+  );
+}
+
+/* ====================== FORM FIELDS ====================== */
+
+type ExpertAdviceInlineInputProps = {
+  field: ControllerRenderProps<ExpertAdviceFormData, "name" | "email">;
+  tooltip?: string;
+  containerClassName?: string;
+  className?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+} & Omit<React.ComponentProps<typeof CommonInput>, "onChange">;
+
+function ExpertAdviceInlineInput({
+  field,
+  tooltip,
+  containerClassName = "relative inline-block",
+  className,
+  onChange,
+  ...props
+}: ExpertAdviceInlineInputProps) {
+  return (
+    <div className={containerClassName}>
+      <CommonInput
+        {...field}
+        {...props}
+        containerClassName="contents"
+        className={cn(EXPERT_ADVICE_COMMON_INPUT_CLASS, className)}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+          onChange?.(e);
+        }}
+      />
+      {tooltip && <FormValidationTooltip message={tooltip} />}
+    </div>
   );
 }
 
@@ -1050,18 +1214,20 @@ function SelectBox({
   minWidth,
   value,
   onChange,
-  required,
+  hasError = false,
 }: {
   options: string[];
   minWidth: string;
   value: string;
   onChange: (val: string) => void;
-  required?: boolean;
+  hasError?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!open) return;
+
     const close = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {
         setOpen(false);
@@ -1069,12 +1235,15 @@ function SelectBox({
     };
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
-  }, []);
+  }, [open]);
 
   return (
-    <div ref={ref} className="relative inline-block" style={{ minWidth }}>
+    <div
+      ref={ref}
+      className="relative inline-block overflow-visible"
+      style={{ minWidth }}
+    >
       <select
-        required={required}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         tabIndex={-1}
@@ -1089,39 +1258,37 @@ function SelectBox({
       </select>
       <div
         onClick={() => setOpen(!open)}
-        className="border-b border-white text-white text-sm flex items-center justify-between px-1 cursor-pointer"
+        className={cn(
+          "border-b text-white text-sm flex items-center justify-between px-1 cursor-pointer",
+          hasError ? EXPERT_ADVICE_FIELD_ERROR_BORDER_CLASS : "border-white"
+        )}
       >
         <span>{value || "\u00A0"}</span>
-        <svg
-          className={`w-3 h-3 transition-transform ${open ? "rotate-180" : ""}`}
-          fill="none"
-          stroke="white"
-          strokeWidth="2"
-          viewBox="0 0 24 24"
-        >
-          <path d="M19 9l-7 7-7-7" />
-        </svg>
+        <ChevronDown
+          className={cn(
+            "size-3 shrink-0 text-white transition-transform",
+            open && "rotate-180"
+          )}
+          strokeWidth={2}
+        />
       </div>
 
       {open && (
-        <div className="absolute z-[999] mt-1 bg-white rounded-2xl shadow-xl py-2 min-w-full">
+        <div className="absolute z-50 mt-1 bg-white rounded-2xl shadow-xl py-2 min-w-full">
           {options.map((opt, idx) => (
             <div
               key={opt}
-              onClick={() => {
+              onMouseDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
                 onChange(opt);
                 setOpen(false);
               }}
-              className={`
-      px-4 py-2 text-sm cursor-pointer
-      ${
-        value === opt
-          ? "bg-[#FFEBD2] text-black font-medium"
-          : "text-[#333] hover:bg-[#FFEBD2]"
-      }
-      ${idx === 0 ? "rounded-t-2xl" : ""}
-      ${idx === options.length - 1 ? "rounded-b-2xl" : ""}
-    `}
+              className={getExpertAdviceSelectOptionClass(
+                value === opt,
+                idx === 0,
+                idx === options.length - 1
+              )}
             >
               {opt}
             </div>
@@ -1148,15 +1315,20 @@ function HelpCard({
   locale: string | string[];
 }) {
   return (
-    <div className="relative bg-white rounded-lg shadow-sm px-4 py-2 pt-10 text-left border border-gray-100 hover:shadow-md transition flex flex-col justify-between w-[220px]">
-      <div className="absolute -top-4 -left-5 bg-[#4A4441] rounded-t-sm rounded-bl-sm p-2">
-        <Image src={icon} alt="" width={32} height={32} />
+    <div
+      className={cn(
+        "relative bg-white rounded-lg shadow-sm px-4 py-2 pt-10 text-left border border-gray-100 hover:shadow-md transition flex flex-col justify-between",
+        styles.helpCard
+      )}
+    >
+      <div className="absolute -top-4 -left-5 bg-(--brand-black) rounded-t-sm rounded-bl-sm p-2">
+        <Image src={icon} alt={title} width={32} height={32} />
       </div>
 
-      <h4 className="text-md text-[#2D3F33] mb-4 mt-4">{title}</h4>
+      <h4 className="text-md text-(--accent-green) mb-4 mt-4">{title}</h4>
       <Link
         href={href}
-        className=" mt-2 text-[#2D3F33] font-bold text-sm underline inline-flex items-center"
+        className=" mt-2 text-(--accent-green) font-bold text-sm underline inline-flex items-center"
         {...(href.startsWith("http") && {
           target: "_blank",
           rel: "noopener noreferrer",
@@ -1164,20 +1336,7 @@ function HelpCard({
       >
         <span className="mr-1">{linkText}</span>
 
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <line x1="8.5" y1="12" x2="14" y2="12" />
-          <polyline points="12 10 15 12 12 14" />
-        </svg>
+        <CircleArrowRight className="size-4" />
       </Link>
     </div>
   );

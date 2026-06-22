@@ -10,8 +10,8 @@ export type CreateExpertAdviceRequestPayload = {
   sxsExperience: string; // ✅ FIXED
   priority: string;
   name: string;
-  email?: string; // ✅ ADD
-  phone?: string; // ✅ ADD
+  email: string;
+  phone?: string;
   smsConsent: boolean;
   privacyConsent: boolean;
 };
