@@ -1,0 +1,20 @@
+@use "@/styles/scss/mixins" as *;
+@use "@/styles/scss/variables" as *;
+
+$cart-icon-size: 1rem;
+$button-px: 0.75rem;
+$button-py: 0.25rem;
+.myCartButton {
+  padding: $button-py $button-px;
+}
+
+.cartIcon {
+  width: $cart-icon-size;
+  height: $cart-icon-size;
+}
+
+@include respond-to-scaled-xl {
+  $cart-icon-size: 1.25rem;
+  $button-px: 1rem;
+  $button-py: 0.5rem;
+}

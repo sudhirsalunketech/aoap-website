@@ -1,0 +1,21 @@
+@use "@/styles/scss/_variables.scss" as *;
+@use "@/styles/scss/mixins" as *;
+
+$shareIconContainerPadding: calc(var(--spacing) * 1);
+
+.shareIcon {
+  width: $text-sm;
+  height: $text-sm;
+}
+
+.shareIconContainer {
+  padding: $shareIconContainerPadding;
+}
+
+@include respond-to-scaled-xl {
+  $shareIconContainerPadding: calc(var(--spacing) * 1.5);
+  .shareIcon {
+    width: $text-base;
+    height: $text-base;
+  }
+}

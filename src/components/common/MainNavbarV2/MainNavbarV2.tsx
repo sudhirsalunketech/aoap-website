@@ -739,7 +739,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {isBookingEngineEabled && (
+              {authMounted && isBookingEngineEabled && (
                 <MyCartButton className="bg-transparent text-white border-white hover:bg-transparent" />
               )}
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
@@ -932,7 +932,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA - absolute right */}
             <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
-              {isBookingEngineEabled && <MyCartButton />}
+              {authMounted && isBookingEngineEabled && <MyCartButton />}
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button

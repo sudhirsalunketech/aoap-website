@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import styles from "./styles/Badge.module.scss";
 
 type BadgeProps = {
   className?: string;
@@ -9,7 +10,8 @@ export function Badge({ className, children }: BadgeProps) {
     <div
       className={cn(
         className,
-        "absolute -top-2.5 right-0 flext size-5  text-sm text-white bg-(--brand-orange) rounded-full"
+        styles.badge,
+        "absolute -top-2.5 right-0 flext text-sm text-white bg-(--brand-orange) rounded-full flex justify-center items-center"
       )}
     >
       {children}

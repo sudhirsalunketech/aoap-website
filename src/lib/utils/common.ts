@@ -8,10 +8,15 @@ import {
   isValid,
   parse,
   parseISO,
+  startOfDay,
 } from "date-fns";
 import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+export function getTodaysDate() {
+  return startOfDay(new Date());
 }
 
 export const getACPFromAttributes = (
@@ -466,3 +471,20 @@ export const formatItineraryTime = (time: string): string => {
   t = t.replace(/(\d)\s*-\s*(\d)/g, "$1 - $2");
   return t;
 };
+
+export function getDateRangeInWords(startDate?: Date, endDate?: Date) {
+  if (!startDate || !endDate) return "N/A";
+  const isStartDateYearRequired =
+    startDate.getFullYear() !== endDate.getFullYear();
+  const formatedStartDate = getDateFormat(
+    startDate.toString(),
+    isStartDateYearRequired
+      ? DateFormat.DATE_IN_WORDS
+      : DateFormat.DATE_IN_WORDS_WITHOUT_YEAR
+  );
+  const formatedEndDate = getDateFormat(
+    endDate.toString(),
+    DateFormat.DATE_IN_WORDS
+  );
+  return `${formatedStartDate} - ${formatedEndDate}`;
+}

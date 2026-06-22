@@ -5,10 +5,11 @@ import { Badge } from "./Badge";
 import { ShoppingCart } from "@/components/icons/ShoppingCart";
 
 import { useRouter } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { cn, isDev } from "@/lib/utils";
 import { selectCartCount, selectCartLoading } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
 import { ButtonVariant } from "@/types/common";
+import styles from "./styles/MyCart.module.scss";
 
 type MyCartButtonProps = {
   className?: string;
@@ -21,15 +22,19 @@ export function MyCartButton({ className }: MyCartButtonProps) {
 
   return (
     <Button
-      className={cn("relative bg-white border", className)}
+      className={cn(
+        "relative bg-white border base-text",
+        className,
+        styles.myCartButton
+      )}
       onClick={() => router.push("/cart")}
-      disabled={isLoading}
+      disabled={isLoading || !isDev()}
       variant={ButtonVariant.OUTLINE}
     >
-      <ShoppingCart />
+      <ShoppingCart className={styles.cartIcon} />
       {cartCount !== undefined && cartCount > 0 && <Badge>{cartCount}</Badge>}
 
-      <span className="font-medium">My Cart</span>
+      <span className="font-medium">My Cart {!isDev() && "(Coming Soon)"}</span>
     </Button>
   );
 }

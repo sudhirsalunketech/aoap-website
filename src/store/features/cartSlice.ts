@@ -10,7 +10,13 @@ import type {
   AddActivitiesAddonToCartPayload,
   UpdateActivitiesAddonInCartPayload,
 } from "@/types/addon";
-import type { CartCountAPIResponse, GetCartResponse } from "@/types/cart";
+import type {
+  CartCountAPIResponse,
+  CartItem,
+  CartSummary,
+  GetCartResponse,
+  UpdateCartItemResponse,
+} from "@/types/cart";
 import { BookingData } from "@/types/bookNowPopup";
 import {
   addItemsToCart,
@@ -145,10 +151,17 @@ export const getCartCountThunk = createAsyncThunk<
   let message = CART_COUNT_FAILED_MESSAGE;
   let isError = true;
   try {
-    const response = await cartRequests.getCartItemCount();
-
+    const cartId: string | null = getFromLocalStorage("CART_ID");
+    if (!cartId) {
+      isError = false;
+      return {
+        response: {
+          status: true,
+        },
+      };
+    }
+    const response = await cartRequests.getCartItemCount(cartId);
     const success = response.status;
-
     if (success) {
       isError = false;
       return { response };
@@ -160,7 +173,7 @@ export const getCartCountThunk = createAsyncThunk<
     return {
       response: {
         status: false,
-        message: response.message ?? CART_COUNT_FAILED_MESSAGE,
+        message: message,
       } satisfies CartCountAPIResponse,
     };
   } catch (e) {
@@ -319,26 +332,35 @@ export const deleteCartItemThunk = createAsyncThunk<
 );
 
 export const updateCartItemThunk = createAsyncThunk<
-  { cartData: Record<string, unknown> },
-  {
-    cartItemId: string;
-    cartId: string;
-    productId: string;
-    unitId: string;
-    quantity: number;
-    durationUnit: string;
-    startDate: string;
-    endDate: string;
-    guestsCount: number;
-    attribute: {
-      adult: number;
-      child: number;
-      pet: number;
-    };
-  },
+  UpdateCartItemResponse,
+  CartItem,
   { rejectValue: string }
->("cart/updateCartItem", async (payload, { rejectWithValue }) => {
+>("cart/updateCartItem", async (cartItem, { rejectWithValue, getState }) => {
   try {
+    const cartId = getFromLocalStorage<string>(CART_ID);
+    if (!cartId) {
+      return {
+        success: false,
+        message: "No cart ID available",
+      };
+    }
+    const payload = {
+      cartItemId: cartItem.cartItemId?.toString() || "",
+      cartId: cartId,
+      productId: cartItem.productId?.toString() || "",
+      unitId: cartItem.unitId?.toString() || "",
+      quantity: Number(cartItem.quantity) || 0,
+      durationUnit: "day",
+      startDate: cartItem.startDate || "",
+      endDate: cartItem.endDate || "",
+      guestsCount: cartItem.guestsCount || 0,
+      attribute: {
+        adult: cartItem.attribute?.adult || 1,
+        child: cartItem.attribute?.child || 0,
+        pet: cartItem.attribute?.pet || 0,
+      },
+    };
+
     await updateCartItem(payload);
 
     // Fetch updated cart
@@ -347,7 +369,11 @@ export const updateCartItemThunk = createAsyncThunk<
       unknown
     >;
 
-    return { cartData: response };
+    return {
+      success: true,
+      message: "Cart item updated",
+      cartData: response,
+    };
   } catch (error) {
     const errorMessage =
       error instanceof Error ? error.message : "Failed to update cart item.";
@@ -381,19 +407,16 @@ const cartSlice = createSlice({
       })
       .addCase(getCartCountThunk.fulfilled, (state, { payload }) => {
         state.loading = false;
+        const cartCount = payload.response.data?.cartCount;
         if (payload.response.status) {
-          state.cartCount = payload.response.data?.cartCount;
+          if (cartCount) state.cartCount = cartCount;
         } else {
-          showToast.error(
-            "Error",
-            payload.response.message || CART_COUNT_FAILED_MESSAGE
-          );
+          debugLog.error(payload.response.message || CART_COUNT_FAILED_MESSAGE);
         }
       })
       .addCase(getCartCountThunk.rejected, (state, { payload }) => {
         state.loading = false;
         debugLog.info("Cart count error", payload);
-        showToast.error("Error", payload || CART_COUNT_FAILED_MESSAGE);
       })
       .addCase(addToCartThunk.pending, (state) => {
         state.loading = true;
@@ -505,13 +528,15 @@ const cartSlice = createSlice({
       })
       .addCase(updateCartItemThunk.fulfilled, (state, { payload }) => {
         state.loading = false;
-        state.cartData = payload.cartData;
+        if (payload.cartData) state.cartData = payload.cartData;
         state.error = null;
         state.lastUpdated = new Date().toISOString();
       })
       .addCase(updateCartItemThunk.rejected, (state, { payload }) => {
         state.loading = false;
-        state.error = payload || "Failed to update cart item.";
+        const errMessage = payload || "Failed to update cart item.";
+        state.error = errMessage;
+        showToast.error("Error", errMessage);
       });
   },
 });
@@ -593,6 +618,10 @@ function parseCartItemTotal(item: Record<string, unknown>): number {
 export const selectCartSummarySubTotalAmount = (state: { cart: CartState }) => {
   const items = selectCartItems(state);
   return items.reduce((sum, item) => sum + parseCartItemSubTotal(item), 0);
+};
+
+export const selectCartSummary = (state: { cart: CartState }) => {
+  return state.cart.cartData?.summary as CartSummary | undefined;
 };
 
 /** Final total including tax for the whole cart (cabins + addons). */

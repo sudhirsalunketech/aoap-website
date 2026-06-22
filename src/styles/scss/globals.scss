@@ -2342,3 +2342,13 @@ a {
 .shadow-tooltip {
   box-shadow: 0 0 20px 1px var(--color-gray-200);
 }
+
+.base-text {
+  font-size: $text-sm;
+}
+
+@include respond-to-scaled-xl {
+  .base-text {
+    font-size: $text-base;
+  }
+}

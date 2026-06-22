@@ -18,7 +18,7 @@ export function SummaryLineItem({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-3 text-sm text-brand-black",
+        "flex items-center justify-between base-text gap-3 text-brand-black",
         className
       )}
     >

@@ -3,9 +3,7 @@ import { getFromLocalStorage } from "@/lib/utils";
 import { CartCountAPIResponse } from "@/types/cart";
 
 export const cartRequests = {
-  async getCartItemCount() {
-    const cartId = getFromLocalStorage("CART_ID");
-
+  async getCartItemCount(cartId: string) {
     return (await axiosAPI.get(
       `/cart/${cartId}/count`
     )) as CartCountAPIResponse;

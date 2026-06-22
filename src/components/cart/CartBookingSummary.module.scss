@@ -1,0 +1,51 @@
+@use "@/styles/scss/_variables.scss" as *;
+@use "@/styles/scss/_mixins.scss" as *;
+
+$iconWrapperSize: calc(var(--spacing) * 6);
+$ctaIconSize: calc(var(--spacing) * 2.5);
+
+.title {
+  font-size: $text-base;
+  line-height: normal;
+}
+
+.ctaIcon {
+  height: $ctaIconSize !important;
+  width: $ctaIconSize !important;
+}
+
+.ctaIconWrapper {
+  height: $iconWrapperSize !important;
+  width: $iconWrapperSize !important;
+}
+
+.cartBookingSummary {
+  gap: calc(var(--spacing) * 6);
+}
+
+.subSummary {
+  gap: calc(var(--spacing) * 3);
+}
+
+.totatLineItem {
+  font-size: $text-base;
+}
+
+@include respond-to-scaled-xl {
+  $ctaIconWrapperSize: calc(var(--spacing) * 7);
+  .title {
+    font-size: $text-lg;
+  }
+
+  .subSummary {
+    gap: calc(var(--spacing) * 5);
+  }
+
+  .cartBookingSummary {
+    gap: calc(var(--spacing) * 7.5);
+  }
+
+  .totatLineItem {
+    font-size: $text-lg;
+  }
+}

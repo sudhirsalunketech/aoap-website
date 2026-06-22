@@ -19,6 +19,12 @@
   font-weight: $weight;
 }
 
+@mixin response-to-scaled-2xl {
+  @media screen and (min-resolution: #{$max-scaled-2xl}) and (min-width: #{$xl}) {
+    @content;
+  }
+}
+
 @mixin respond-to-scaled-xl {
   @media screen and (max-resolution: #{$max-scaled}) and (min-width: #{$xl}) {
     @content;

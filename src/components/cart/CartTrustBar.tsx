@@ -36,7 +36,7 @@ function CartTrustBarCell({
 
 export function CartTrustBar({ className }: CartTrustBarProps) {
   return (
-    <div className={cn("mt-10 rounded-xl border bg-gray-50 p-5", className)}>
+    <div className={cn("rounded-xl border bg-gray-50 p-5", className)}>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
         <CartTrustBarCell
           icon={ShieldCheck}
