@@ -1,0 +1,41 @@
+@use "../../../styles/scss/variables" as *;
+
+$viewport-min-height: 11rem;
+
+.wrapper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+
+  :global(> div) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+  }
+
+  :global(> div > div:first-child) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    max-width: none;
+    min-height: 0;
+    width: 100%;
+  }
+}
+
+.viewport {
+  flex: 1;
+  height: auto !important;
+  min-height: $viewport-min-height;
+
+  @media (min-width: 1024px) {
+    min-height: 0;
+  }
+}

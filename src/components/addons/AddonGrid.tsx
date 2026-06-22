@@ -6,6 +6,7 @@ export default function AddonGrid({
   items,
   isMobile = false,
   getDetailsPath,
+  onViewDetails,
   onAddToCart,
 }: AddonGridProps) {
   return (
@@ -17,6 +18,7 @@ export default function AddonGrid({
           {...addon}
           isMobile={isMobile}
           detailsPath={getDetailsPath?.(addon)}
+          onViewDetails={onViewDetails ? () => onViewDetails(addon) : undefined}
           onAddToCart={onAddToCart ? () => onAddToCart(addon) : undefined}
         />
       ))}

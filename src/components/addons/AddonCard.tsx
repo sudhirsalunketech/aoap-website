@@ -3,15 +3,16 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import Logo from "@/components/ui/Logo";
+import AddonCarousel from "@/components/addons/AddonCarousel";
 import styles from "@/components/ui/styles/ListingCard.module.scss";
 
 import { useRouter } from "@/i18n/navigation";
 import { cn, getCurrencyFormat } from "@/lib/utils";
 
-import type { AddonCardProps } from "@/types/addon";
+import { AddonCarouselVariant, type AddonCardProps } from "@/types/addon";
 
 export default function AddonCard({
+  product,
   name,
   description,
   price,
@@ -21,10 +22,23 @@ export default function AddonCard({
   detailsPath,
   onViewDetails,
   onAddToCart,
+  isMobile = false,
 }: AddonCardProps) {
+  const displayName = product?.name ?? name;
+  const displayDescription = product?.description ?? description;
+  const images =
+    product?.images && product.images.length > 0
+      ? product.images
+      : image
+        ? [image]
+        : [];
   const router = useRouter();
   const [isViewDetailsPending, setIsViewDetailsPending] =
     useState<boolean>(false);
+
+  const imageAlt = displayName?.trim()
+    ? `${displayName.trim()} addon`
+    : "Addon image";
 
   const handleViewDetails = () => {
     if (isViewDetailsPending) return;
@@ -45,9 +59,6 @@ export default function AddonCard({
     router.push(detailsPath);
   };
 
-  const showLogo = !image;
-  const imageAlt = name?.trim() ? `${name.trim()} addon` : "Addon image";
-
   return (
     <div
       className={cn(
@@ -55,20 +66,21 @@ export default function AddonCard({
         className
       )}
     >
-      <div className="relative h-56 w-full bg-off-white">
-        {showLogo ? (
-          <div className="flex h-full items-center justify-center">
-            <Logo variant="dark" className="h-12 w-30" wrapInLink={false} />
-          </div>
-        ) : (
-          <Image src={image} alt={imageAlt} fill className="object-cover" />
-        )}
-      </div>
+      <AddonCarousel
+        variant={AddonCarouselVariant.Card}
+        images={images}
+        alt={imageAlt}
+        isMobile={isMobile}
+      />
 
       <div className="flex flex-col p-4">
-        <h3 className="mb-2 text-lg font-semibold text-brand-black">{name}</h3>
+        <h3 className="mb-2 text-lg font-semibold text-brand-black">
+          {displayName}
+        </h3>
 
-        <p className="mb-3 line-clamp-2 text-sm text-gray-600">{description}</p>
+        <p className="mb-3 line-clamp-2 text-sm text-gray-600">
+          {displayDescription}
+        </p>
 
         <p className="mb-4 flex flex-wrap items-baseline gap-1">
           {price != null ? (
