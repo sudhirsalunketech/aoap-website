@@ -8,6 +8,7 @@ import MobileSidebar from "@/components/MobileSidebar";
 import Sidebar from "@/components/Sidebar";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
+import HomepageAuthErrorToast from "@/components/ui/HomepageAuthErrorToast";
 import homepageStyles from "@/components/ui/styles/AoapHomepage.module.scss";
 
 import { CONFIG_KEYS } from "@/constants/configKeys";
@@ -128,6 +129,7 @@ export default function AoapHomepageV2() {
 
   return (
     <div className="min-h-dvh bg-transparent text-gray-900 font-syne w-full max-w-full relative">
+      <HomepageAuthErrorToast />
       {/* Mobile Sidebar - Always render but only show on mobile */}
       <MobileSidebar
         isOpen={isMobile && isMobileMenuOpen}
