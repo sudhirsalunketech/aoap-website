@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import { pluralize } from "@/lib/utils";
 
 type BookingSummaryHeadingProps = {
@@ -7,11 +9,17 @@ type BookingSummaryHeadingProps = {
 export function BookingSummaryHeading({
   cartCount,
 }: BookingSummaryHeadingProps) {
+  const [mounted, setMounted] = useState<boolean>(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, [setMounted]);
   return (
     <h3 className="booking-summary-card__heading">
       My Cart{" "}
-      {cartCount &&
-        `(${pluralize({ showCount: true, length: cartCount, singular: "item", plural: "items" })})`}
+      {mounted &&
+        cartCount &&
+        `(${pluralize({ length: cartCount, singular: "item", plural: "items", showCount: true })})`}
     </h3>
   );
 }

@@ -83,6 +83,7 @@ $black-overlay-70: #000000b3;
 $brand-black-overlay: rgba(73, 71, 69, 0.651);
 $accent-2: #8c6b57;
 $accent-green: #2d4937;
+$accent-orange: #f7931e;
 // Cabin/listings `WhatsIncluded` header wave mask (globals `.whats-included-section--listing-wave-accent`)
 $accent-green-2: #28653c;
 $light-orange-100: #fff5ea;
@@ -145,6 +146,7 @@ $checkout-hr-divider: #e2e2e2;
 $surface-bg-2: #f1f2e4;
 $surface-border-1: #e1e2d1;
 $accent-warm-brown: #8b6b58;
+$accent-dark-brown: #82614d;
 $bronze: #ac8d56;
 $surface-beige: #ede3ca;
 $surface-beige-light: #ddd6ca;
@@ -267,11 +269,20 @@ $black-200: #888888;
 $black-100: #999999;
 
 $max-scaled: 1dppx;
+$max-scaled-lg: 1.5dppx;
 $xl: 80rem;
 $breakpoint-2xl: 96rem;
 
 $text-xs: 0.75rem;
 $text-sm: 0.875rem;
 $text-base: 1rem;
-$text-lg: 1.25rem;
-$text-xl: 1.5rem;
+$text-lg: 1.125rem;
+$text-xl: 1.25rem;
+$text-2xl: 1.5rem;
+$text-3xl: 1.875rem;
+$text-4xl: 2.25rem;
+$text-5xl: 3rem;
+$text-6xl: 3.75rem;
+$text-7xl: 4.5rem;
+$text-8xl: 6rem;
+$text-9xl: 8rem;

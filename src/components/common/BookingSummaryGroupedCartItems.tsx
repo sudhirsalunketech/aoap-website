@@ -15,7 +15,6 @@ import {
   cn,
   getACPFromAttributes,
   getCurrencyFormat,
-  getDateFormat,
   getNightDifference,
   pluralize,
 } from "@/lib/utils";
@@ -30,8 +29,8 @@ import {
   resolveCartProductId,
 } from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
-import { DateFormat } from "@/types/utils";
 import { ButtonVariant } from "@/types/common";
+import { getBookingCardCheckInCheckOutString } from "@/lib/utils/cart";
 
 type BookingSummaryGroupedCartItemsProps = {
   cartItems: CartItem[];
@@ -197,15 +196,10 @@ export function BookingSummaryGroupedCartItems({
                     <div className="flex gap-2 items-center">
                       <CalendarIcon size={16} />
                       <span>
-                        {getDateFormat(
+                        {getBookingCardCheckInCheckOutString(
                           item.startDate,
-                          DateFormat.DATE_IN_WORDS_WITHOUT_YEAR
-                        )}{" "}
-                        -{" "}
-                        {getDateFormat(
-                          item.endDate,
-                          DateFormat.DATE_IN_WORDS_WITHOUT_YEAR
-                        )}{" "}
+                          item.endDate
+                        )}
                         {item.startDate &&
                           item.endDate &&
                           `(${pluralize({ showCount: true, length: nights, singular: "Night", plural: "Nights" })})`}

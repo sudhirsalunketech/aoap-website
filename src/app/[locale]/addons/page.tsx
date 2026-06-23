@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
 import AddonAddToCartPopup from "@/components/addons/AddonAddToCartPopup";
+import AddonDetailsPopup from "@/components/addons/AddonDetailsPopup";
 import AddonGrid from "@/components/addons/AddonGrid";
 import BookingSummary from "@/components/common/BookingSummary";
 import Checkbox from "@/components/common/form-fields/Checkbox";
@@ -47,10 +48,14 @@ function AddonsPageContent() {
 
   const [showAllInclusive, setShowAllInclusive] = useState<boolean>(true);
   const [addons, setAddons] = useState<AddonItem[]>([]);
+  const [premiumExperiences, setPremiumExperiences] = useState<AddonItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [selectedAddon, setSelectedAddon] = useState<AddonItem | null>(null);
+  const [premiumLoading, setPremiumLoading] = useState<boolean>(true);
+  const [detailsAddon, setDetailsAddon] = useState<AddonItem | null>(null);
+  const [cartAddon, setCartAddon] = useState<AddonItem | null>(null);
 
   const checkIn = searchParams.get("checkIn");
+  const checkOut = searchParams.get("checkOut");
   const queryString = searchParams.toString();
   const checkoutHref = queryString
     ? `/checkout-page?${queryString}`
@@ -70,12 +75,34 @@ function AddonsPageContent() {
     setLoading(false);
   };
 
+  const loadPremiumExperiences = async () => {
+    setPremiumLoading(true);
+    const response = await fetchActivitiesAddonsList({
+      activityDate: checkIn || undefined,
+      subCategoryCodes: ["EXTERNAL_ACTIVITIES"],
+    });
+    setPremiumExperiences(response.data);
+    setPremiumLoading(false);
+  };
+
   const loadCartItems = () => {
     if (cartId) dispatch(fetchCartItemsThunk(cartId));
   };
 
-  const handleAddonPopupOpenChange = (open: boolean) => {
-    if (!open) setSelectedAddon(null);
+  const handleDetailsPopupOpenChange = (open: boolean) => {
+    if (!open) setDetailsAddon(null);
+  };
+
+  const handleCartPopupOpenChange = (open: boolean) => {
+    if (!open) setCartAddon(null);
+  };
+
+  const openAddToCartPopup = (addon: AddonItem) => {
+    if (!cartId) {
+      showToast.error("Error", "No cart found. Please add a cabin first.");
+      return;
+    }
+    setCartAddon(addon);
   };
 
   const handleAddAddonToCart = async (payload: {
@@ -89,12 +116,13 @@ function AddonsPageContent() {
 
     if (addAddonToCartThunk.fulfilled.match(result)) {
       showToast.success("Success", "Addon added to cart.");
-      setSelectedAddon(null);
+      setCartAddon(null);
     }
   };
 
   useEffect(() => {
-    void loadAddons();
+    loadAddons();
+    loadPremiumExperiences();
   }, [checkIn]);
 
   useEffect(() => {
@@ -177,23 +205,50 @@ function AddonsPageContent() {
                 />
               </div>
 
-              {loading ? (
-                <LoadingSpinner message="Loading addons..." />
-              ) : (
-                <AddonGrid
-                  items={addons}
-                  isMobile={isMobile}
-                  onAddToCart={(addon) => {
-                    if (!cartId) {
-                      showToast.error(
-                        "Error",
-                        "No cart found. Please add a cabin first."
-                      );
-                      return;
-                    }
-                    setSelectedAddon(addon);
-                  }}
-                />
+              {(loading || addons.length > 0) && (
+                <div className="mb-8">
+                  {!loading && (
+                    <div className="mb-4 w-full rounded-lg bg-[var(--light-peach)] px-4 py-2.5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-brand-black">
+                        Addons
+                      </p>
+                    </div>
+                  )}
+
+                  {loading ? (
+                    <LoadingSpinner message="Loading addons..." />
+                  ) : (
+                    <AddonGrid
+                      items={addons}
+                      isMobile={isMobile}
+                      onViewDetails={(addon) => setDetailsAddon(addon)}
+                      onAddToCart={openAddToCartPopup}
+                    />
+                  )}
+                </div>
+              )}
+
+              {(premiumLoading || premiumExperiences.length > 0) && (
+                <div className="mb-8">
+                  {!premiumLoading && (
+                    <div className="mb-4 w-full rounded-lg bg-[var(--light-peach)] px-4 py-2.5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-brand-black">
+                        Premium Experiences
+                      </p>
+                    </div>
+                  )}
+
+                  {premiumLoading ? (
+                    <LoadingSpinner message="Loading premium experiences..." />
+                  ) : (
+                    <AddonGrid
+                      items={premiumExperiences}
+                      isMobile={isMobile}
+                      onViewDetails={(addon) => setDetailsAddon(addon)}
+                      onAddToCart={openAddToCartPopup}
+                    />
+                  )}
+                </div>
               )}
             </div>
           </div>
@@ -229,11 +284,27 @@ function AddonsPageContent() {
         <WhatsIncludedSection items={whatsIncludedData} isMobile />
       )}
 
-      <AddonAddToCartPopup
-        open={selectedAddon != null}
-        onOpenChange={handleAddonPopupOpenChange}
-        addon={selectedAddon}
+      <AddonDetailsPopup
+        open={detailsAddon != null}
+        onOpenChange={handleDetailsPopupOpenChange}
+        addon={detailsAddon}
         defaultDate={checkIn}
+        checkIn={checkIn}
+        checkOut={checkOut}
+        isSubmitting={cartLoading}
+        onAddToCart={async (payload) => {
+          await handleAddAddonToCart(payload);
+          setDetailsAddon(null);
+        }}
+      />
+
+      <AddonAddToCartPopup
+        open={cartAddon != null}
+        onOpenChange={handleCartPopupOpenChange}
+        addon={cartAddon}
+        defaultDate={checkIn}
+        checkIn={checkIn}
+        checkOut={checkOut}
         isSubmitting={cartLoading}
         onAddToCart={handleAddAddonToCart}
       />

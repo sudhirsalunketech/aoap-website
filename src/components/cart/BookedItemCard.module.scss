@@ -1,0 +1,54 @@
+@use "@/styles/scss/_variables" as *;
+@use "@/styles/scss/mixins" as *;
+
+$product-image-size: calc(var(--spacing) * 42.5);
+
+.title {
+  font-size: $text-lg;
+}
+
+.productImage {
+  width: $product-image-size;
+  height: $product-image-size;
+}
+
+.icon {
+  height: $text-base;
+  width: $text-base;
+}
+
+.deleteIcon {
+  height: $text-sm;
+  width: $text-sm;
+}
+
+.largerIcon {
+  height: $text-xl;
+  width: $text-xl;
+}
+
+@include respond-to-scaled-xl {
+  $product-image-size: calc(var(--spacing) * 44.5);
+  .title {
+    font-size: $text-2xl;
+  }
+
+  .price {
+    font-size: $text-lg;
+  }
+
+  .icon {
+    height: $text-lg;
+    width: $text-lg;
+  }
+
+  .deleteIcon {
+    height: $text-base;
+    width: $text-base;
+  }
+
+  .largerIcon {
+    height: $text-2xl;
+    width: $text-2xl;
+  }
+}

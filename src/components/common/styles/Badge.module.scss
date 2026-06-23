@@ -1,0 +1,16 @@
+@use "@/styles/scss/variables" as *;
+@use "@/styles/scss/mixins" as *;
+
+$font-size: 0.75rem;
+$size: calc(var(--spacing) * 4);
+
+.badge {
+  font-size: $font-size;
+  width: $size;
+  height: $size;
+}
+
+@include respond-to-scaled-xl {
+  $font-size: 0.875rem;
+  $size: calc(var(--spacing) * 5);
+}

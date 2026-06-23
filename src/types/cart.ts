@@ -1,4 +1,4 @@
-import { Response } from "./common";
+import { CatalogProduct, Unit } from "@/lib/api/catalogs";
 
 export type CartGuestAttribute = {
   adult?: number;
@@ -8,6 +8,14 @@ export type CartGuestAttribute = {
   pet?: number;
   pets?: number;
 };
+
+export type ProductUnitMap = Record<
+  string,
+  {
+    units: Unit[];
+    product: CatalogProduct;
+  }
+>;
 
 export type CartUnitMeta = {
   unitCode?: string;
@@ -24,11 +32,27 @@ export type CartProductMeta = {
   productId?: number;
 };
 
+export type CartItemAmenity = {
+  amenityId: number;
+  code: string;
+  name: string;
+  description?: string;
+  categoryId: number;
+};
+
+export type CartSummary = {
+  dateRangeStart: string;
+  dateRangeEnd: string;
+  totalNights: number;
+  totalGuests: number;
+};
+
 export type CartItem = {
   cartItemId?: string | number;
   productId?: string | number;
   productName?: string;
   productImage?: string;
+  productCode: string;
   quantity?: number | string;
   unitId?: string | number | null;
   unitName?: string;
@@ -41,6 +65,7 @@ export type CartItem = {
   catalogProduct?: CartProductMeta;
   startDate?: string;
   endDate?: string;
+  amenities?: CartItemAmenity[];
 };
 
 /** GET /cart/:cartId response */
@@ -48,6 +73,12 @@ export type GetCartResponse = {
   cartId?: string;
   items?: CartItem[];
   sessionToken?: string;
+};
+
+export type UpdateCartItemResponse = {
+  success: boolean;
+  message: string;
+  cartData?: Record<string, unknown>;
 };
 
 export type CartCountAPIResponse = {

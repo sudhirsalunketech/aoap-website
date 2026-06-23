@@ -1,0 +1,39 @@
+@use "@/styles/scss/_variables" as *;
+@use "@/styles/scss/mixins" as *;
+
+$spacing: calc(var(--spacing) * 7.5);
+
+.myCart {
+  gap: $spacing;
+}
+
+.main {
+  padding-block: $spacing;
+}
+
+.subTitle {
+  font-size: $text-sm;
+}
+
+.title {
+  font-size: $text-4xl;
+}
+
+@include respond-to-scaled-xl {
+  $spacing: calc(var(--spacing) * 10);
+  .subTitle {
+    font-size: $text-base;
+  }
+
+  .title {
+    font-size: $text-5xl;
+  }
+
+  .myCart {
+    gap: $spacing;
+  }
+
+  .main {
+    padding-block: $spacing;
+  }
+}

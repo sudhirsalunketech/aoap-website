@@ -6,7 +6,8 @@ import {
   formatDobFormValue,
   parseDobFormValue,
 } from "@/lib/constants/dobFormat";
-import { cn } from "@/lib/utils";
+import { cn, parseDate } from "@/lib/utils";
+import { DateFormat } from "@/types/utils";
 import { format, isValid, startOfToday } from "date-fns";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -260,6 +261,10 @@ export type FormDatePickerProps = {
   children?: React.ReactNode;
   isFieldRequired?: boolean;
   minYear?: number;
+  /** Inclusive lower bound, `YYYY-MM-DD` */
+  minDate?: string;
+  /** Inclusive upper bound, `YYYY-MM-DD` */
+  maxDate?: string;
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   /** When true, the calendar cannot be opened and the value is display-only */
   readOnly?: boolean;
@@ -281,6 +286,8 @@ export default function FormDatePicker({
   children,
   isFieldRequired,
   minYear = FORM_DATE_PICKER_EARLIEST_YEAR,
+  minDate,
+  maxDate,
   weekStartsOn = 1,
   readOnly = false,
 }: FormDatePickerProps) {
@@ -314,6 +321,33 @@ export default function FormDatePicker({
   }, [value]);
 
   const selectedDate = parsedDob ?? undefined;
+
+  const rangeStart = useMemo(() => {
+    if (minDate) {
+      try {
+        return parseDate(minDate, DateFormat.DATE_IN_YYYY_MM_DD);
+      } catch {
+        return new Date(minYear, 0);
+      }
+    }
+    return new Date(minYear, 0);
+  }, [minDate, minYear]);
+
+  const rangeEnd = useMemo(() => {
+    if (maxDate) {
+      try {
+        return parseDate(maxDate, DateFormat.DATE_IN_YYYY_MM_DD);
+      } catch {
+        return today;
+      }
+    }
+    return today;
+  }, [maxDate, today]);
+
+  const disabledDays = useMemo(() => {
+    const rules = [{ before: rangeStart }, { after: rangeEnd }];
+    return rules;
+  }, [rangeStart, rangeEnd]);
 
   return (
     <div
@@ -397,10 +431,10 @@ export default function FormDatePicker({
               onChange(formatDobFormValue(picked));
               setOpen(false);
             }}
-            disabled={{ after: today }}
-            defaultMonth={parsedDob ?? today}
-            startMonth={new Date(minYear, 0)}
-            endMonth={today}
+            disabled={disabledDays}
+            defaultMonth={parsedDob ?? rangeStart}
+            startMonth={rangeStart}
+            endMonth={rangeEnd}
             components={{ MonthCaption: FormDatePickerMonthCaption }}
             weekStartsOn={weekStartsOn}
             formatters={{

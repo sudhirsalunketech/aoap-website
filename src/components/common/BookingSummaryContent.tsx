@@ -11,6 +11,7 @@ import Checkbox from "@/components/common/form-fields/Checkbox";
 import { BookingSummaryGroupedCartItems } from "./BookingSummaryGroupedCartItems";
 import LoadingSpinner from "./LoadingSpinner";
 import { SummaryLineItem } from "@/components/cart";
+import { ShareCart } from "./cart";
 
 import { BookingSummaryContentProps } from "@/types/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
@@ -156,17 +157,8 @@ export function BookingSummaryContent({
             )}
 
             {showActions && (
-              <div className={styles.shareCartAction}>
-                <span className={styles.shareCartText}>{t("shareCart")}</span>
-                <div className={styles.shareIconContainer}>
-                  <Image
-                    src="/images/svg/share.svg"
-                    alt="Share Cart"
-                    width={18}
-                    height={18}
-                    className={styles.shareCartIcon}
-                  />
-                </div>
+              <div className="flex justify-center">
+                <ShareCart />
               </div>
             )}
           </div>

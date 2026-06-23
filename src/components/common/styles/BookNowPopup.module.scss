@@ -85,7 +85,11 @@
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 50%;
+  min-width: 1.5rem;
+  max-width: 1.5rem;
+  flex-shrink: 0;
+  padding: 0 !important;
+  border-radius: 50% !important;
   border: 1px solid var(--gray-200);
   color: $brand-black;
   cursor: pointer;
@@ -95,6 +99,7 @@
   svg {
     width: 0.875rem !important;
     height: 0.875rem !important;
+    flex-shrink: 0;
     transition:
       color 0.2s ease,
       filter 0.2s ease;

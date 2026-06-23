@@ -1,7 +1,9 @@
+@use "../../../styles/scss/variables" as *;
+
 .fullWidthShape {
   position: relative;
   width: 100%;
-  background-color: #8c6b57;
+  background-color: $accent-2;
   overflow: hidden;
 
   /* This mask creates the wave shape across the full screen */
@@ -19,8 +21,8 @@
   opacity: 0.25;
 
   background-image:
-    radial-gradient(rgba(0, 0, 0, 0.9) 0.9px, transparent 1px),
-    radial-gradient(rgba(0, 0, 0, 0.9) 0.9px, transparent 1px);
+    radial-gradient(rgba($black, 0.9) 0.9px, transparent 1px),
+    radial-gradient(rgba($black, 0.9) 0.9px, transparent 1px);
 
   background-size: 18px 18px;
   background-position:
@@ -32,6 +34,8 @@
   background-image: url("/images/call-to-action-bg.png");
   background-size: cover;
   background-position: center;
+  position: relative;
+  overflow: visible;
 
   mask-image: linear-gradient(
     to bottom,
@@ -50,10 +54,267 @@
   );
 }
 
+.desktopCardShell {
+  max-height: 420.5px;
+  max-width: 1100px;
+  position: relative;
+  z-index: 10;
+  margin-right: auto;
+  transform: translateX(-40px);
+}
+
+.desktopContentColumn {
+  @media (min-width: 1024px) {
+    max-width: 537px;
+    padding-top: 10px;
+  }
+}
+
+.desktopForm {
+  width: 536px;
+  height: 295px;
+  box-sizing: border-box;
+  font-size: 9.8px;
+  background-color: $accent-dark-brown;
+}
+
+.desktopNameField {
+  width: 416px;
+}
+
+.desktopEmailField {
+  width: 100%;
+}
+
+.desktopCountryDropdown {
+  min-width: 170px;
+  max-height: 130px;
+}
+
+.mobileCountryDropdown {
+  min-width: 190px;
+  max-height: 150px;
+}
+
+.expertAdvicePhoneWrapperDesktop,
+.expertAdvicePhoneWrapperMobile {
+  display: flex;
+  align-items: center;
+  height: auto;
+  background: transparent !important;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  font-size: inherit;
+  line-height: inherit;
+
+  button,
+  input {
+    font-size: inherit;
+    line-height: inherit;
+    color: $white;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: $white;
+    caret-color: $white;
+    box-shadow: 0 0 0 1000px transparent inset;
+    -webkit-box-shadow: 0 0 0 1000px transparent inset;
+    transition: background-color 9999s ease-out;
+  }
+
+  button span {
+    font-size: inherit !important;
+    line-height: inherit;
+  }
+
+  [role="listbox"] {
+    z-index: 99999;
+    color: $gray-333;
+
+    input {
+      color: $gray-333;
+    }
+
+    button[role="option"] {
+      color: $gray-333 !important;
+
+      span {
+        color: $gray-333 !important;
+      }
+
+      &[aria-selected="true"] {
+        background: $light-orange-200 !important;
+        background-image: none !important;
+        color: $gray-333 !important;
+        font-weight: 500;
+
+        span {
+          color: $gray-333 !important;
+        }
+      }
+
+      &:hover {
+        background: $light-orange-200 !important;
+        background-image: none !important;
+      }
+    }
+  }
+}
+
+.expertAdvicePhoneWrapperDesktop {
+  width: 100%;
+
+  [role="listbox"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+
+    button[role="option"] {
+      justify-content: flex-start !important;
+      min-width: 0;
+      gap: 0.25rem !important;
+      padding-inline: 0.5rem !important;
+
+      span:first-child {
+        flex: 0 1 auto;
+        max-width: 48%;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      span:last-child {
+        flex: 1 1 0;
+        min-width: 0;
+        margin-left: 0 !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+.expertAdvicePhoneWrapperMobile {
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.expertAdvicePhoneCountry {
+  padding-right: 0.75rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-left: 0.35em solid transparent;
+    border-right: 0.35em solid transparent;
+    border-top: 0.35em solid $white;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+}
+
+.phoneCountryButton {
+  display: flex !important;
+  align-items: center !important;
+  height: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  border: none !important;
+  border-right: none !important;
+  background: transparent !important;
+  padding: 0 0.25rem 0 0 !important;
+  color: $white !important;
+  font-size: inherit;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.phoneNumberInput {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  color: $white;
+
+  &::placeholder {
+    color: rgb(255 255 255 / 0.5);
+  }
+
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus {
+    -webkit-text-fill-color: $white;
+    caret-color: $white;
+    box-shadow: 0 0 0 1000px transparent inset;
+    -webkit-box-shadow: 0 0 0 1000px transparent inset;
+    transition: background-color 9999s ease-out;
+  }
+}
+
+.phoneCountryButtonMobile {
+  @extend .phoneCountryButton;
+  width: auto !important;
+  overflow: hidden;
+  padding: 0 0.5rem 0 0 !important;
+
+  span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.expertAdvicePhoneCountryMobile {
+  @extend .expertAdvicePhoneCountry;
+  padding-right: 1rem;
+  margin-right: 0.25rem;
+}
+
+.desktopCtaImage {
+  position: relative;
+  height: 450px;
+  width: 377px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.mobileBackground {
+  height: 1530px;
+}
+
+.helpCenter {
+  max-width: 1000px;
+}
+
+.helpCard {
+  width: 220px;
+}
+
+.successModalIcon {
+  color: $accent-warm-brown;
+}
+
 .desktopCard {
   background-image: url("/images/image.png");
   background-size: cover;
   background-position: center;
+  min-height: 450px;
 }
 
 // Mobile
@@ -64,10 +325,4 @@
   background-image: url("/images/image.png");
   background-size: cover;
   background-position: center;
-}
-
-@media (min-resolution: 1.25dppx) and (max-resolution: 1.49dppx) {
-  .desktopCard {
-    transform: translateX(-140px);
-  }
 }

@@ -1,16 +1,9 @@
 "use client";
-import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
-import calendarStyles from "@/components/ui/styles/BookingCalendar.module.scss";
-import {
-  GroupBookingPayload,
-  submitGroupBookingEnquiry,
-} from "@/lib/api/enquiry";
-import { DATE_FNS_YYYY_MM_DD } from "@/constants/dateFormats";
+
 import { format, startOfToday } from "date-fns";
 import { X } from "lucide-react";
 import Image from "next/image";
-import PhoneIcon from "public/icons/phone-icon.svg";
-import ClockIcon from "public/icons/schedule.svg";
+import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { DateRange, DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
@@ -21,15 +14,25 @@ import {
   Path,
   useForm,
 } from "react-hook-form";
-import styles from "./groupbooking.module.scss";
-import EmailSvg from "/public/icons/email-2.svg";
 
-// Import validation logic and types
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import DropDown from "@/components/common/form-fields/DropDown";
 import PhoneInput from "@/components/common/form-fields/PhoneInput";
+import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
+import calendarStyles from "@/components/ui/styles/BookingCalendar.module.scss";
+import styles from "./groupbooking.module.scss";
+
+import EmailSvg from "public/icons/email-2.svg";
+import PhoneIcon from "public/icons/phone-icon.svg";
+import ClockIcon from "public/icons/schedule.svg";
+
 import { useBookingLimits } from "@/hooks/useBookingLimits";
 import { useMobile } from "@/hooks/useMobile";
+
+import {
+  GroupBookingPayload,
+  submitGroupBookingEnquiry,
+} from "@/lib/api/enquiry";
 import { CONTACT_INFO, GMAIL_COMPOSE_URL } from "@/lib/constants/contact";
 import { COUNTRIES } from "@/lib/constants/countryCode";
 import {
@@ -37,7 +40,7 @@ import {
   eventTypeData,
 } from "@/lib/constants/requestProposafFormdata";
 import { showToast } from "@/lib/toast";
-import { cn, openUrlWithFallback } from "@/lib/utils";
+import { cn, getDateFormat, openUrlWithFallback } from "@/lib/utils";
 import {
   COMPANY_REGEX,
   JOB_TITLE_REGEX,
@@ -45,7 +48,8 @@ import {
   ProposalFormValues,
   validateProposalForm,
 } from "@/schemas/proposalSchema";
-import Link from "next/link";
+
+import { DateFormat } from "@/types/utils";
 
 interface FormInputProps<T extends FieldValues> {
   control: Control<T>;
@@ -70,17 +74,19 @@ const toTitleCase = (str: string) =>
 export default function RequestProposalSection() {
   const isMobile = useMobile();
   const { maxGuests, maxChildren } = useBookingLimits();
-  const [success, setSuccess] = useState(false);
-  const [apiError, setApiError] = useState(false);
+  const [success, setSuccess] = useState<boolean>(false);
+  const [apiError, setApiError] = useState<boolean>(false);
 
   const formRef = useRef<HTMLFormElement>(null);
 
-  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
-  const [isCodeOpen, setIsCodeOpen] = useState(false);
+  const [selectedCountry, setSelectedCountry] = useState<
+    (typeof COUNTRIES)[number]
+  >(COUNTRIES[0]);
+  const [isCodeOpen, setIsCodeOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const today = startOfToday();
-  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState<boolean>(false);
   const [calendarRange, setCalendarRange] = useState<DateRange | undefined>(
     undefined
   );
@@ -146,34 +152,46 @@ export default function RequestProposalSection() {
 
   // Desktop: range selection (pick start then end in one calendar)
   const handleCalendarSelect = (range: DateRange | undefined) => {
-    if (editingRange?.from && editingRange?.to && range?.from) {
-      const isNewSelection =
-        range.from.getTime() !== editingRange.from.getTime() ||
-        (range.to && range.to.getTime() !== editingRange.to.getTime());
-      if (isNewSelection) {
-        const clickedDate =
-          range.to && range.to.getTime() !== editingRange.to?.getTime()
-            ? range.to
-            : range.from;
-        setEditingRange({ from: clickedDate, to: undefined });
-        return;
-      }
+    // If date range is getting reset to blank
+    if (!range) {
+      setCalendarRange(range);
+      setEditingRange(range);
+      return;
     }
 
+    // Updating the end date to undefined if it is same as start date
+    if (range?.from?.getTime() === range?.to?.getTime()) {
+      range.to = undefined;
+    }
+
+    // Setting the edit range to provided range
     setEditingRange(range);
 
-    if (
-      range?.from &&
-      range?.to &&
-      range.from.getTime() !== range.to.getTime()
-    ) {
+    // Checking if the end date is provided or not
+    const isRangeComplete = !!range.to;
+
+    // If both start and end date is provided
+    if (isRangeComplete) {
+      // Set the calendar range to start and end date
       setCalendarRange(range);
-      setValue("startDate", format(range.from, DATE_FNS_YYYY_MM_DD), {
-        shouldValidate: true,
-      });
-      setValue("endDate", format(range.to, DATE_FNS_YYYY_MM_DD), {
-        shouldValidate: true,
-      });
+
+      // Set values of start and end date
+      setValue(
+        "startDate",
+        getDateFormat(range.from, DateFormat.DATE_IN_YYYY_MM_DD),
+        {
+          shouldValidate: true,
+        }
+      );
+      setValue(
+        "endDate",
+        getDateFormat(range.to, DateFormat.DATE_IN_YYYY_MM_DD),
+        {
+          shouldValidate: true,
+        }
+      );
+
+      // Auto close after some time
       setTimeout(() => {
         setCalendarOpen(false);
         setEditingRange(undefined);
