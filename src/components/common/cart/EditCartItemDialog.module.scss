@@ -1,0 +1,30 @@
+$top-offset: 0.125rem;
+$height: 2.5rem;
+@mixin common-border-styles($bg-image-url, $top) {
+  content: "";
+  position: absolute;
+  top: $top;
+  left: 0;
+  width: 100%;
+  height: $height;
+  background-image: url(#{$bg-image-url});
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.dialogContent {
+  &::before {
+    @include common-border-styles(
+      "/images/grunge_white_background.png",
+      calc(-#{$height} + $top-offset)
+    );
+  }
+
+  &::after {
+    @include common-border-styles(
+      "/images/grunge_white_background.png",
+      calc(100% - $top-offset)
+    );
+    transform: rotate(180deg);
+  }
+}

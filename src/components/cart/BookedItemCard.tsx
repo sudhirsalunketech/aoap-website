@@ -2,13 +2,14 @@
 
 import { CalendarDays, Dot, Moon, Users } from "lucide-react";
 import Image from "next/image";
-import { Dispatch, ReactNode, SetStateAction } from "react";
+import { ReactNode } from "react";
 
 import { Button } from "@/components/ui/Button";
 import styles from "./BookedItemCard.module.scss";
 import { GroupCart } from "@/components/icons/GroupCart";
 import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
 import { CartEditIcon } from "@/components/icons/CartEditIcon";
+import PriceBreakdownPopover from "@/components/common/PriceBreakdownPopover";
 
 import { ButtonVariant } from "@/types/common";
 import {
@@ -29,7 +30,7 @@ type BookedItemCardProps = {
   children?: ReactNode;
   item: CartItem;
   onEdit: (cartItem: CartItem) => void;
-  onDelete?: () => void;
+  onDelete: (cartItem: CartItem) => void;
   className?: string;
 };
 
@@ -71,7 +72,7 @@ export function BookedItemCard({
     <div className="flex flex-col w-full gap-4 rounded-xl border bg-white p-4 shadow-sm max-w-4xl">
       <div className={cn("flex gap-4", className)}>
         <div
-          className={`${styles.productImage} overflow-hidden rounded-lg border-2 border-gray-200`}
+          className={`${styles.productImage} overflow-hidden rounded-lg border-2 border-gray-200 md:shrink-0`}
         >
           <Image
             src={imageSrc}
@@ -83,18 +84,22 @@ export function BookedItemCard({
           />
         </div>
 
-        <div className="flex flex-col gap-2.5 w-4/5">
+        <div className="flex flex-col gap-2.5 w-4/6 md:w-full lg:w-4/6">
           <div className="flex items-start justify-between gap-3">
-            <h3 className={`${styles.title} font-medium text-brand-black`}>
+            <h3
+              className={`${styles.title} font-medium text-brand-black truncate`}
+            >
               {name}
             </h3>
-
             <div className="flex shrink-0 items-center gap-2">
-              <span
-                className={`${styles.price} font-medium text-(--brand-orange-200) underline`}
-              >
-                {lineTotal ? getCurrencyFormat(lineTotal) : "N/A"}
-              </span>
+              <BookedItemCardPriceBreakdown
+                item={item}
+                name={name}
+                nights={nights}
+                lineTotal={lineTotal}
+                className="!hidden lg:!inline"
+              />
+
               <Button
                 type="button"
                 onClick={() => onEdit(item)}
@@ -107,7 +112,7 @@ export function BookedItemCard({
           </div>
 
           <div
-            className={`flex flex-wrap items-center gap-x-4 gap-y-2 base-text text-brand-black`}
+            className={`flex flex-wrap items-center gap-x-4 gap-y-2  text-(--brand-black) ${styles.features}`}
           >
             <span className="inline-flex items-center gap-1">
               <CalendarDays
@@ -132,40 +137,111 @@ export function BookedItemCard({
             </span>
           </div>
 
-          <div className="base-text text-brand-black flex items-center">
+          <div className={`text-black-500 ${styles.features}`}>
             {features.map((feature, index) => (
-              <span
-                key={`${feature}-${index.toString()}`}
-                className="flex items-center"
-              >
-                {index > 0 && <Dot className="text-brand-black" />}
+              <span key={`${feature}-${index.toString()}`}>
+                {index > 0 && <Dot className="!inline" />}
                 {feature}
               </span>
             ))}
           </div>
 
-          <div className="base-text flex items-center justify-between gap-3 border rounded-xl p-3">
-            <span className="font-medium text-brand-black">{unitId}</span>
-
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-brand-black">
-                <GroupCart className={styles.largerIcon} aria-hidden />
-                {guestBreakdown}
-              </span>
-
-              <Button
-                type="button"
-                variant={ButtonVariant.ICON}
-                onClick={onDelete}
-                aria-label="Remove booking"
-              >
-                <CartDeleteIcon className={styles.deleteIcon} aria-hidden />
-              </Button>
-            </div>
-          </div>
+          <BookedItemCardPriceBreakdown
+            item={item}
+            nights={nights}
+            name={name}
+            lineTotal={lineTotal}
+            className="!block lg:!hidden text-left"
+          />
+          <BookedItemCardUnitDetails
+            item={item}
+            unitName={unitId}
+            guestBreakdown={guestBreakdown}
+            onDelete={onDelete}
+            className="hidden lg:flex"
+          />
         </div>
       </div>
+      <BookedItemCardUnitDetails
+        item={item}
+        unitName={unitId}
+        guestBreakdown={guestBreakdown}
+        onDelete={onDelete}
+        className="lg:hidden"
+      />
       {children}
     </div>
+  );
+}
+
+type BookedItemCardUnitDetailsProps = {
+  item: CartItem;
+  guestBreakdown: string;
+  onDelete: (cartItem: CartItem) => void;
+  unitName: string;
+  className?: string;
+};
+
+function BookedItemCardUnitDetails({
+  item,
+  unitName,
+  onDelete,
+  guestBreakdown,
+  className,
+}: BookedItemCardUnitDetailsProps) {
+  return (
+    <div
+      className={cn(
+        "base-text flex items-center justify-between gap-3 border rounded-xl p-3 w-full",
+        className
+      )}
+    >
+      <span className="font-medium text-brand-black">{unitName}</span>
+
+      <div className="flex items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 text-brand-black">
+          <GroupCart className={styles.largerIcon} aria-hidden />
+          {guestBreakdown}
+        </span>
+
+        <Button
+          type="button"
+          variant={ButtonVariant.ICON}
+          onClick={() => onDelete(item)}
+          aria-label="Remove booking"
+        >
+          <CartDeleteIcon className={styles.deleteIcon} aria-hidden />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+type BookedItemCardPriceBreakdownProps = {
+  item: CartItem;
+  nights: number;
+  lineTotal: number | null;
+  name: string;
+  className?: string;
+};
+
+function BookedItemCardPriceBreakdown({
+  item,
+  name,
+  nights,
+  lineTotal,
+  className,
+}: BookedItemCardPriceBreakdownProps) {
+  return (
+    <PriceBreakdownPopover productName={name} item={item} nights={nights}>
+      <span
+        className={cn(
+          `${styles.price} font-medium text-(--brand-orange-200) underline hidden md:inline`,
+          className
+        )}
+      >
+        {lineTotal ? getCurrencyFormat(lineTotal) : "N/A"}
+      </span>
+    </PriceBreakdownPopover>
   );
 }

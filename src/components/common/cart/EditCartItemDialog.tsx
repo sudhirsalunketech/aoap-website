@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isAxiosError } from "axios";
 import {
   Dispatch,
   SetStateAction,
@@ -8,6 +9,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { DayPicker } from "react-day-picker";
 
 import { Dialog, DialogTitle, DialogContent } from "@/components/ui/dialog";
 import calendarStyles from "@/components/ui/styles/BookingCalendar.module.scss";
@@ -18,8 +20,10 @@ import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
 import { CommonPopover } from "@/components/common/CommonPopover";
 import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import { Button } from "@/components/ui/Button";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 import { CartGuestAttribute, CartItem } from "@/types/cart";
+import editStyles from "./EditCartItemDialog.module.scss";
 import {
   cn,
   debugLog,
@@ -36,7 +40,6 @@ import {
   Unit,
 } from "@/lib/api/catalogs";
 import { ButtonVariant, RequiredDateRange } from "@/types/common";
-import { DayPicker } from "react-day-picker";
 import { DateFormat } from "@/types/utils";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
@@ -44,7 +47,6 @@ import {
   selectCartSummary,
   updateCartItemThunk,
 } from "@/store/features/cartSlice";
-import { isAxiosError } from "axios";
 import showToast from "@/lib/toast";
 
 type EditCartItemDialogProps = {
@@ -72,8 +74,8 @@ export function EditCartItemDialog({
   const petCount = cartItem?.attribute?.pet || 0;
   const itemStart = cartItem?.startDate;
   const itemEnd = cartItem?.endDate;
-  const maxGuests = summary?.totalGuests || 0;
   const today = getTodaysDate();
+  const maxGuests = cartItem?.guestsCount || 0;
 
   const [bookingDateRange, setBookingDateRange] = useState<RequiredDateRange>();
   const [inputDateRange, setInputDateRange] = useState<RequiredDateRange>();
@@ -120,6 +122,9 @@ export function EditCartItemDialog({
   };
 
   const handleUpdate = async () => {
+    if (canIncrementGuests) {
+      showToast.error("Error", "Please alot all guests before booking.");
+    }
     if (cartItem?.productId && bookingDateRange) {
       const startDate = getDateFormat(
         bookingDateRange.from,
@@ -180,6 +185,8 @@ export function EditCartItemDialog({
     }
   }, [bookingDateRange, cartItem?.productCode]);
 
+  const canIncrementGuests = adultCount + childCount < maxGuests;
+
   useEffect(() => {
     fetchUnits();
   }, [fetchUnits]);
@@ -201,7 +208,9 @@ export function EditCartItemDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="min-w-170 px-0 pb-0">
+      <DialogContent
+        className={`min-w-170 px-0 pb-0 ${editStyles.dialogContent} shadow-0`}
+      >
         <DialogTitle className={styles.bookNowTitle}>
           {cartItem?.productName || "Title unavailable"}
           <p className={styles.selectAccommodation}>Edit Accommodation</p>
@@ -252,202 +261,219 @@ export function EditCartItemDialog({
             </div>
           </div>
 
-          <div className="my-4 relative">
-            <div className={styles.guestHeader}>
-              <span className={styles.locationHeaderText}>
-                Select Date Preference
-              </span>
-            </div>
-            <div className="flex items-end justify-between gap-2">
-              <div>
-                <label className="mb-1 inline-block">
-                  Stay Dates<span className="text-(--error-red)">*</span>
-                </label>
-                <CommonPopover
-                  triggerProps={{ asChild: true }}
-                  trigger={
-                    <Button
-                      variant={ButtonVariant.OUTLINE}
-                      className="rounded-lg border-border justify-between min-w-xs"
+          {isCartLoading || isListingLoading ? (
+            <LoadingSpinner message="Loading Units..." />
+          ) : (
+            <>
+              <div className="my-4 relative">
+                <div className={styles.guestHeader}>
+                  <span className={styles.locationHeaderText}>
+                    Select Date Preference
+                  </span>
+                </div>
+                <div className="flex items-end justify-between gap-2">
+                  <div>
+                    <label className="mb-1 inline-block">
+                      Stay Dates<span className="text-(--error-red)">*</span>
+                    </label>
+                    <CommonPopover
+                      triggerProps={{ asChild: true }}
+                      trigger={
+                        <Button
+                          variant={ButtonVariant.OUTLINE}
+                          className="rounded-lg border-border justify-between min-w-xs"
+                        >
+                          {!bookingDateRange?.from && !bookingDateRange?.to
+                            ? "Select A Date"
+                            : getDateRangeInWords(
+                                bookingDateRange?.from,
+                                bookingDateRange?.to
+                              )}
+                          <CalendarDaysIcon className="size-5" />
+                        </Button>
+                      }
+                      contentClassName="rounded-4xl"
                     >
-                      {!bookingDateRange?.from && !bookingDateRange?.to
-                        ? "Select A Date"
-                        : getDateRangeInWords(
-                            bookingDateRange?.from,
-                            bookingDateRange?.to
-                          )}
-                      <CalendarDaysIcon className="size-5" />
-                    </Button>
-                  }
-                  contentClassName="rounded-4xl"
-                >
-                  <div className="p-5 flex justify-center overflow-x-visible">
-                    <DayPicker
-                      mode="range"
-                      selected={inputDateRange}
-                      onSelect={(inputDateRange) => {
-                        if (
-                          inputDateRange &&
-                          inputDateRange.from &&
-                          inputDateRange.to
-                        ) {
-                          setInputDateRange({
-                            from: inputDateRange.from,
-                            to: inputDateRange.to,
-                          });
-                        }
-                      }}
-                      numberOfMonths={2}
-                      disabled={{ before: today }}
-                      defaultMonth={bookingDateRange?.from || today}
-                      weekStartsOn={1}
-                      formatters={{
-                        formatWeekdayName: (date: Date) =>
-                          getDateFormat(date, DateFormat.WEEKDAY_IN_WORDS),
-                      }}
-                      className={calendarStyles.dayPicker}
-                      hideNavigation
-                      components={{
-                        MonthCaption: BookingCalendarMonthCaption,
-                      }}
-                    />
-                  </div>{" "}
-                </CommonPopover>
-              </div>
-
-              <Button onClick={() => setBookingDateRange(inputDateRange)}>
-                Check Availability
-              </Button>
-            </div>
-          </div>
-
-          {/* Location Map */}
-          <div>
-            <div className={styles.guestHeader}>
-              <span className={styles.guestHeaderText}>
-                Number of Guests for this Stay
-              </span>
-              <span className={styles.maxPeopleText}>
-                (Maximum
-                {pluralize({
-                  length: maxGuests,
-                  singular: "Guest",
-                  plural: "Guests",
-                  showCount: true,
-                })}
-                )
-              </span>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-3">
-            {units?.length === 0 ? (
-              <div className={styles.noCabinsEmptyState}>
-                <p className={styles.noCabinsTitle}>No cabins available</p>
-                <p className={styles.noCabinsDescription}>
-                  We could not load any bookable units for this property. Try
-                  again later or pick another listing.
-                </p>
-              </div>
-            ) : (
-              units?.map((unit) => {
-                const isSelected = selectedUnitId == unit.unitId;
-                const isBooked = unit.booked;
-
-                return (
-                  <div
-                    key={unit.unitId}
-                    className={cn(
-                      "self-start rounded-lg border border-(--brand-black) bg-white p-2",
-                      isBooked &&
-                        "cursor-not-allowed border-gray-300 bg-gray-100 opacity-60",
-                      !isBooked &&
-                        isSelected &&
-                        "border-(--brand-orange) bg-(--light-orange-100)"
-                    )}
-                  >
-                    <Button
-                      type="button"
-                      variant={ButtonVariant.NONE}
-                      disabled={isBooked}
-                      onClick={() => {
-                        if (!isBooked) {
-                          handleSelectCabin(unit);
-                        }
-                      }}
-                      className={cn(
-                        "w-full px-2 pb-3 pt-2 text-left cursor-pointer flex-col",
-                        isBooked && "cursor-not-allowed opacity-60"
-                      )}
-                      aria-expanded={isSelected}
-                    >
-                      <div className="w-full">
-                        <p className="text-center text-xl font-medium leading-none text-black">
-                          Cabin
-                        </p>
-
-                        <p className="mt-2 text-center text-lg font-medium leading-none text-black">
-                          {unit.name}
-                        </p>
-                      </div>
-
-                      {isSelected && !isBooked && (
-                        <div className="mt-3 h-0.5 w-full bg-[var(--brand-orange)]" />
-                      )}
-                    </Button>
-                    {isSelected && (
-                      <div className={styles.guestCounters}>
-                        <div className="flex items-center justify-between">
-                          <span className={styles.guestLabel}>Adults</span>
-                          <div className="flex items-center gap-3">
-                            <CounterInput
-                              minValue={1}
-                              count={adultCount}
-                              setCount={(count) => {
-                                setCount({ adult: count });
-                              }}
-                              label=""
-                            />
-                          </div>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className={styles.guestLabel}>Children</span>
-                          <div className="flex items-center gap-3">
-                            <CounterInput
-                              minValue={0}
-                              count={childCount}
-                              setCount={(count) => {
-                                setCount({ children: count });
-                              }}
-                              label=""
-                            />
-                          </div>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className={styles.guestLabel}>Pets</span>
-                          <div className="flex items-center gap-3">
-                            <CounterInput
-                              minValue={0}
-                              count={petCount}
-                              setCount={(count) => {
-                                setCount({ pet: count });
-                              }}
-                              label=""
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    )}
+                      <div className="p-5 flex justify-center overflow-x-visible">
+                        <DayPicker
+                          mode="range"
+                          selected={inputDateRange}
+                          onSelect={(inputDateRange) => {
+                            if (
+                              inputDateRange &&
+                              inputDateRange.from &&
+                              inputDateRange.to
+                            ) {
+                              setInputDateRange({
+                                from: inputDateRange.from,
+                                to: inputDateRange.to,
+                              });
+                            }
+                          }}
+                          numberOfMonths={2}
+                          disabled={{ before: today }}
+                          defaultMonth={bookingDateRange?.from || today}
+                          weekStartsOn={1}
+                          formatters={{
+                            formatWeekdayName: (date: Date) =>
+                              getDateFormat(date, DateFormat.WEEKDAY_IN_WORDS),
+                          }}
+                          className={calendarStyles.dayPicker}
+                          hideNavigation
+                          components={{
+                            MonthCaption: BookingCalendarMonthCaption,
+                          }}
+                        />
+                      </div>{" "}
+                    </CommonPopover>
                   </div>
-                );
-              })
-            )}
-          </div>
+
+                  <Button onClick={() => setBookingDateRange(inputDateRange)}>
+                    Check Availability
+                  </Button>
+                </div>
+              </div>
+
+              {/* Location Map */}
+              <div>
+                <div className={styles.guestHeader}>
+                  <span className={styles.guestHeaderText}>
+                    {pluralize({
+                      length: units.length,
+                      singular: "Available Location",
+                      plural: "Available Locations",
+                      showCount: true,
+                    })}
+                  </span>
+                  <span className={styles.maxPeopleText}>
+                    (Maximum&nbsp;
+                    {pluralize({
+                      length: maxGuests,
+                      singular: "Guest",
+                      plural: "Guests",
+                      showCount: true,
+                    })}
+                    )
+                  </span>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-3">
+                {units?.length === 0 ? (
+                  <div className={styles.noCabinsEmptyState}>
+                    <p className={styles.noCabinsTitle}>No cabins available</p>
+                    <p className={styles.noCabinsDescription}>
+                      We could not load any bookable units for this property.
+                      Try again later or pick another listing.
+                    </p>
+                  </div>
+                ) : (
+                  units?.map((unit) => {
+                    const isSelected = selectedUnitId == unit.unitId;
+                    const isBooked = unit.booked;
+
+                    return (
+                      <div
+                        key={unit.unitId}
+                        className={cn(
+                          "self-start rounded-lg border border-(--brand-black) bg-white p-2",
+                          isBooked &&
+                            "cursor-not-allowed border-gray-300 bg-gray-100 opacity-60",
+                          !isBooked &&
+                            isSelected &&
+                            "border-(--brand-orange) bg-(--light-orange-100)"
+                        )}
+                      >
+                        <Button
+                          type="button"
+                          variant={ButtonVariant.NONE}
+                          disabled={isBooked}
+                          onClick={() => {
+                            if (!isBooked) {
+                              handleSelectCabin(unit);
+                            }
+                          }}
+                          className={cn(
+                            "w-full px-2 pb-3 pt-2 text-left cursor-pointer flex-col",
+                            isBooked && "cursor-not-allowed opacity-60"
+                          )}
+                          aria-expanded={isSelected}
+                        >
+                          <div className="w-full">
+                            <p className="text-center text-xl font-medium leading-none text-black">
+                              Cabin
+                            </p>
+
+                            <p className="mt-2 text-center text-lg font-medium leading-none text-black">
+                              {unit.name}
+                            </p>
+                          </div>
+
+                          {isSelected && !isBooked && (
+                            <div className="mt-3 h-0.5 w-full bg-[var(--brand-orange)]" />
+                          )}
+                        </Button>
+                        {isSelected && (
+                          <div className={styles.guestCounters}>
+                            <div className="flex items-center justify-between">
+                              <span className={styles.guestLabel}>Adults</span>
+                              <div className="flex items-center gap-3">
+                                <CounterInput
+                                  minValue={1}
+                                  canIncrement={canIncrementGuests}
+                                  count={adultCount}
+                                  setCount={(count) => {
+                                    setCount({ adult: count });
+                                  }}
+                                  label=""
+                                />
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className={styles.guestLabel}>
+                                Children
+                              </span>
+                              <div className="flex items-center gap-3">
+                                <CounterInput
+                                  minValue={0}
+                                  count={childCount}
+                                  canIncrement={canIncrementGuests}
+                                  setCount={(count) => {
+                                    setCount({ children: count });
+                                  }}
+                                  label=""
+                                />
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className={styles.guestLabel}>Pets</span>
+                              <div className="flex items-center gap-3">
+                                <CounterInput
+                                  minValue={0}
+                                  count={petCount}
+                                  canIncrement={false}
+                                  setCount={(count) => {
+                                    setCount({ pet: count });
+                                  }}
+                                  label=""
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </>
+          )}
         </div>
         <div className="flex shrink-0 justify-between gap-3 border-t px-5 pb-4 pt-4 shadow-md">
           <Button
             type="button"
             onClick={() => setIsOpen(false)}
             variant={ButtonVariant.OUTLINE}
+            className="border-border"
           >
             Cancel
           </Button>

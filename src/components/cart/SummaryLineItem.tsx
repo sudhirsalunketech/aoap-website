@@ -1,8 +1,10 @@
+import { ReactNode } from "react";
+
 import { cn } from "@/lib/utils";
 
 type SummaryLineItemProps = {
   label: string;
-  price: string;
+  price: ReactNode;
   labelClassName?: string;
   priceClassName?: string;
   className?: string;

@@ -27,6 +27,16 @@ $product-image-size: calc(var(--spacing) * 42.5);
   width: $text-xl;
 }
 
+.features {
+  font-size: $text-xs;
+}
+
+@media (min-width: #{$xl}) {
+  .features {
+    font-size: $text-sm;
+  }
+}
+
 @include respond-to-scaled-xl {
   $product-image-size: calc(var(--spacing) * 44.5);
   .title {
