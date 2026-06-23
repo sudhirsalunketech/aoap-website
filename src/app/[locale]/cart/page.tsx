@@ -9,22 +9,15 @@ import {
   BookedItemCard,
   CartBookingSummary,
   CartTrustBar,
+  EmptyCart,
 } from "@/components/cart";
 import MobileSidebar from "@/components/MobileSidebar";
 import { EditCartItemDialog } from "@/components/common/cart";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
-
-import { useMobile } from "@/hooks/useMobile";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import styles from "./CartPage.module.scss";
-import {
-  fetchCartItemsThunk,
-  selectCartId,
-  selectCartItems,
-  selectCartLoading,
-} from "@/store/features/cartSlice";
-import { CartItem } from "@/types/cart";
-
+import ConfirmationModal from "@/components/common/ConfirmationModal";
+import { BookingSummaryMobileSheet } from "@/components/common/BookingSummaryMobileSheet";
+import { CartBookingSummaryHeading } from "@/components/cart/CartBookingSummaryHeading";
+import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
 const ScenicFooterBlock = dynamic(
   () => import("@/components/common/ScenicFooterBlock"),
   {
@@ -32,12 +25,29 @@ const ScenicFooterBlock = dynamic(
   }
 );
 
+import { useMobile } from "@/hooks/useMobile";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import styles from "./CartPage.module.scss";
+import {
+  deleteCartItemThunk,
+  fetchCartItemsThunk,
+  selectCartId,
+  selectCartItems,
+  selectCartLoading,
+  selectCartTotalPrice,
+} from "@/store/features/cartSlice";
+import { CartItem } from "@/types/cart";
+import showToast from "@/lib/toast";
+import { cn } from "@/lib/utils";
+
 export default function CartPage() {
   const isMobile = useMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const cartItems = useAppSelector(selectCartItems) as CartItem[];
   const cartId = useAppSelector(selectCartId);
+  const total = useAppSelector(selectCartTotalPrice);
 
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
   const dispatch = useAppDispatch();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedCartItem, setSelectedCartItem] = useState<CartItem | null>(
@@ -50,6 +60,33 @@ export default function CartPage() {
     setIsOpen(true);
   };
 
+  const handleDelete = (cartItem: CartItem) => {
+    setSelectedCartItem(cartItem);
+    setIsDeleteModalOpen(true);
+  };
+
+  const onCloseDeleteModal = () => {
+    setIsDeleteModalOpen(false);
+    setSelectedCartItem(null);
+  };
+
+  const onConfirmDelete = async () => {
+    if (selectedCartItem?.cartItemId) {
+      const response = await dispatch(
+        deleteCartItemThunk(selectedCartItem.cartItemId.toString())
+      );
+      if (response.meta.requestStatus === "fulfilled") {
+        onCloseDeleteModal();
+      }
+    } else {
+      showToast.error(
+        "Error",
+        "Unable to delete item, Please try again after some time."
+      );
+    }
+  };
+  const isEmpty = !isCartLoading && cartItems.length === 0;
+
   useEffect(() => {
     if (cartId) {
       dispatch(fetchCartItemsThunk(cartId));
@@ -58,7 +95,7 @@ export default function CartPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-white">
+      <div className={cn(!isEmpty && "min-h-screen", " bg-white")}>
         <MobileSidebar
           isOpen={isMobile && isMobileMenuOpen}
           onClose={() => setIsMobileMenuOpen(false)}
@@ -74,43 +111,75 @@ export default function CartPage() {
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         />
 
-        <main className={`w-screen px-35 ${styles.main}`}>
-          <section className={`${styles.myCart} flex flex-col`}>
-            <div>
-              <BackButton />
-              <h1 className={styles.title}>My Cart</h1>
-              <p className={`text-black-400 ${styles.subTitle}`}>
-                Review your selections and proceed to secure your adventure.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-8 lg:flex-row lg:gap-24">
-              <div className="flex w-full flex-col gap-4 lg:w-7/10">
-                {isCartLoading ? (
-                  <LoadingSpinner message="Loading cart items..." />
-                ) : (
-                  cartItems.map((item) => {
-                    return (
-                      <BookedItemCard
-                        key={item.cartItemId}
-                        item={item}
-                        onEdit={handleEdit}
-                      />
-                    );
-                  })
-                )}
+        <main className={`w-screen mt-14 md:m-0 px-5 lg:px-35 ${styles.main}`}>
+          {isEmpty ? (
+            <EmptyCart />
+          ) : (
+            <section className={`${styles.myCart} flex flex-col`}>
+              <div>
+                <div className="hidden lg:block">
+                  <BackButton />
+                </div>
+                <h1 className={styles.title}>My Cart</h1>
+                <p className={`text-black-400 ${styles.subTitle}`}>
+                  Review your selections and proceed to secure your adventure.
+                </p>
               </div>
 
-              <aside className="w-full lg:sticky lg:top-30 lg:h-fit lg:w-87">
-                <CartBookingSummary />
-              </aside>
-            </div>
+              <div className="flex flex-col gap-8 lg:flex-row lg:gap-24">
+                <div className="flex w-full flex-col gap-4 lg:w-7/10">
+                  {isCartLoading ? (
+                    <LoadingSpinner message="Loading cart items..." />
+                  ) : (
+                    cartItems.map((item) => {
+                      return (
+                        <BookedItemCard
+                          key={item.cartItemId}
+                          item={item}
+                          onEdit={handleEdit}
+                          onDelete={handleDelete}
+                        />
+                      );
+                    })
+                  )}
+                </div>
 
-            <CartTrustBar />
-          </section>
+                <aside className="w-full lg:sticky lg:top-30 lg:h-fit lg:w-87 hidden lg:block">
+                  <CartBookingSummary />
+                </aside>
+
+                <BookingSummaryMobileSheet
+                  showActions={true}
+                  heading={<CartBookingSummaryHeading />}
+                  summaryTotal={total}
+                  showMobileProceedButton={true}
+                  isProceeding={false}
+                  proceedDisabled={false}
+                  mobileProceedButtonLabel="Proceed to Payment"
+                  proceedHrefProp="/checkout-page"
+                  onProceedToPayment={() => {}}
+                >
+                  <CartBookingSummary />
+                </BookingSummaryMobileSheet>
+              </div>
+
+              <CartTrustBar />
+            </section>
+          )}
         </main>
       </div>
       <ScenicFooterBlock />
+      <ConfirmationModal
+        isOpen={isDeleteModalOpen}
+        onClose={onCloseDeleteModal}
+        onConfirm={onConfirmDelete}
+        title="Remove Cart Item"
+        message={`Are you sure you want to remove ${selectedCartItem?.productName || ""} from your booking? This action cannot be undone.`}
+        confirmLabel="Remove"
+        cancelLabel="Cancel"
+        icon={<CartDeleteIcon size={16} className="text-red-600" />}
+      />
+
       <EditCartItemDialog
         setCartItem={setSelectedCartItem}
         isOpen={isOpen}

@@ -9,9 +9,9 @@ export function Badge({ className, children }: BadgeProps) {
   return (
     <div
       className={cn(
-        className,
         styles.badge,
-        "absolute -top-2.5 right-0 flext text-sm text-white bg-(--brand-orange) rounded-full flex justify-center items-center"
+        "absolute -top-2.5 right-0 flext text-sm text-white bg-(--brand-orange) rounded-full flex justify-center items-center",
+        className
       )}
     >
       {children}

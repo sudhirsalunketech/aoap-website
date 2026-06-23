@@ -569,6 +569,9 @@ export default function MainNavbarV2({
                 >
                   <PhoneCall />
                 </a>
+                {authMounted && isBookingEngineEabled && (
+                  <MyCartButton className="border-white bg-transparent" />
+                )}
                 {authMounted && !hideAuth && showLoginButton && (
                   <>
                     {isAuthed ? (

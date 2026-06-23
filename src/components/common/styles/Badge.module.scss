@@ -2,7 +2,7 @@
 @use "@/styles/scss/mixins" as *;
 
 $font-size: 0.75rem;
-$size: calc(var(--spacing) * 4);
+$size: calc(var(--spacing) * 4.5);
 
 .badge {
   font-size: $font-size;

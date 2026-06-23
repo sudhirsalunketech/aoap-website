@@ -23,7 +23,7 @@ export function MyCartButton({ className }: MyCartButtonProps) {
   return (
     <Button
       className={cn(
-        "relative bg-white border base-text",
+        "relative bg-white border base-text rounded-full !p-2.5",
         className,
         styles.myCartButton
       )}
@@ -32,9 +32,15 @@ export function MyCartButton({ className }: MyCartButtonProps) {
       variant={ButtonVariant.OUTLINE}
     >
       <ShoppingCart className={styles.cartIcon} />
-      {cartCount !== undefined && cartCount > 0 && <Badge>{cartCount}</Badge>}
+      {cartCount !== undefined && cartCount > 0 && (
+        <Badge className="-right-1 -top-1.5 lg:-top-2.5 lg:-right-0">
+          {cartCount}
+        </Badge>
+      )}
 
-      <span className="font-medium">My Cart {!isDev() && "(Coming Soon)"}</span>
+      <span className="hidden lg:inline font-medium">
+        My Cart {!isDev() && "(Coming Soon)"}
+      </span>
     </Button>
   );
 }

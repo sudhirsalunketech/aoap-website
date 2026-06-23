@@ -36,6 +36,7 @@ import type { AppDispatch } from "@/store";
 import { cartRequests } from "@/lib/api/cart";
 import { CART_COUNT_FAILED_MESSAGE } from "@/lib/constants/cart";
 import showToast from "@/lib/toast";
+import { Response } from "@/types/common";
 
 /** ---------------- Types ---------------- */
 
@@ -278,7 +279,7 @@ export const fetchCartItemsThunk = createAsyncThunk<
 });
 
 export const deleteCartItemThunk = createAsyncThunk<
-  { cartData: Record<string, unknown> },
+  Response,
   string, // cartItemId
   { rejectValue: string; state: { cart: CartState }; dispatch: AppDispatch }
 >(
@@ -288,21 +289,24 @@ export const deleteCartItemThunk = createAsyncThunk<
       const state = getState();
       const cartData = state.cart.cartData;
       const cartId = (cartData?.cartId as string) || null;
+      const cartItems = cartData?.items as CartItem[];
 
       if (!cartId) {
         return rejectWithValue("No cart ID available");
       }
 
-      await deleteCartItem({ cartItemId, cartId });
+      const response = (await deleteCartItem({
+        cartItemId,
+        cartId,
+      })) as unknown as Response;
 
-      // Fetch updated cart
-      const response = (await getCartItems(cartId)) as unknown as Record<
-        string,
-        unknown
-      >;
-
-      dispatch(getCartCountThunk());
-      return { cartData: response };
+      if (cartItems.length > 1) {
+        dispatch(fetchCartItemsThunk(cartId));
+        dispatch(getCartCountThunk());
+      } else {
+        dispatch(clearCart());
+      }
+      return response;
     } catch (error: unknown) {
       // Check if error is "Cart is no more" (400 status with specific message)
       const axiosError = error as {
@@ -335,7 +339,7 @@ export const updateCartItemThunk = createAsyncThunk<
   UpdateCartItemResponse,
   CartItem,
   { rejectValue: string }
->("cart/updateCartItem", async (cartItem, { rejectWithValue, getState }) => {
+>("cart/updateCartItem", async (cartItem, { rejectWithValue }) => {
   try {
     const cartId = getFromLocalStorage<string>(CART_ID);
     if (!cartId) {
@@ -375,9 +379,13 @@ export const updateCartItemThunk = createAsyncThunk<
       cartData: response,
     };
   } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to update cart item.";
-    return rejectWithValue(errorMessage);
+    let message = "Failed to update cart item.";
+
+    if (isAxiosError(error)) {
+      message = error.response?.data?.message;
+    }
+
+    return rejectWithValue(message);
   }
 });
 
@@ -390,6 +398,7 @@ const cartSlice = createSlice({
     clearCart(state) {
       state.cartData = null;
       state.error = null;
+      state.cartCount = undefined;
       state.lastUpdated = new Date().toISOString();
       removeFromLocalStorage(CART_ID);
     },
@@ -509,18 +518,17 @@ const cartSlice = createSlice({
       })
       .addCase(deleteCartItemThunk.fulfilled, (state, { payload }) => {
         state.loading = false;
-        state.cartData = payload.cartData;
         state.error = null;
-        state.lastUpdated = new Date().toISOString();
-        const items = (payload.cartData?.items as unknown[]) || [];
-        if (items.length === 0) {
-          state.cartData = null;
-          removeFromLocalStorage(CART_ID);
+        if (payload.message) {
+          showToast.success("Success", payload.message);
         }
+        state.lastUpdated = new Date().toISOString();
       })
       .addCase(deleteCartItemThunk.rejected, (state, { payload }) => {
         state.loading = false;
-        state.error = payload || "Failed to delete cart item.";
+        const errorMessage = payload || "Failed to delete cart item.";
+        state.error = errorMessage;
+        showToast.error("Error", errorMessage);
       })
       .addCase(updateCartItemThunk.pending, (state) => {
         state.loading = true;

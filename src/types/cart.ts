@@ -26,6 +26,8 @@ export type CartRateSnapshot = {
   totalPrice?: number | string;
   selectedDate?: string;
   quantity?: number;
+  pricePerNight?: number;
+  taxAmount?: number;
 };
 
 export type CartProductMeta = {
