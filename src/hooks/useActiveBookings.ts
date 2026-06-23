@@ -1,8 +1,14 @@
-import { useState, useEffect, useCallback } from "react";
-import { bookingService, FormattedBooking } from "@/services/bookingService";
+import { useCallback, useEffect, useState } from "react";
+
+import { bookingService, mapBookingToUI } from "@/services/bookingService";
+
+import type { FormattedBooking } from "@/services/bookingService";
 
 export const useActiveBookings = (type: "active" | "past" = "active") => {
   const [bookings, setBookings] = useState<FormattedBooking[]>([]);
+  const [upcomingBookings, setUpcomingBookings] = useState<FormattedBooking[]>(
+    []
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
@@ -10,8 +16,16 @@ export const useActiveBookings = (type: "active" | "past" = "active") => {
     setLoading(true);
     setError(null);
     try {
-      const formattedBookings = await bookingService.getFormattedBookings(type);
-      setBookings(formattedBookings);
+      if (type === "active") {
+        const data = await bookingService.fetchUserBookings();
+        setBookings((data.active ?? []).map(mapBookingToUI));
+        setUpcomingBookings((data.upcoming ?? []).map(mapBookingToUI));
+      } else {
+        const formattedBookings =
+          await bookingService.getFormattedBookings(type);
+        setBookings(formattedBookings);
+        setUpcomingBookings([]);
+      }
     } catch (err) {
       console.error("Failed to fetch bookings:", err);
       setError(err instanceof Error ? err : new Error("Unknown error"));
@@ -24,5 +38,5 @@ export const useActiveBookings = (type: "active" | "past" = "active") => {
     fetchBookings();
   }, [fetchBookings]);
 
-  return { bookings, loading, error };
+  return { bookings, upcomingBookings, loading, error };
 };

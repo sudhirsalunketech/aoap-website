@@ -1,29 +1,5 @@
 "use client";
 
-import CTAButtonV2 from "@/components/common/CTAButtonV2";
-import PhoneInput from "@/components/common/form-fields/PhoneInput";
-import {
-  addBookingUnitGuests,
-  formatPhoneForBookingGuestApi,
-  getBookingUnitGuests,
-  unwrapBookingUnitGuestsResponse,
-  updateBookingUnitGuest,
-  type BookingUnitGuestRecord,
-} from "@/lib/api/bookingUnitGuests";
-import { getGuestContacts } from "@/lib/api/savedGuest";
-import { GuestContact } from "@/types";
-import { getAllDialCodesLongestFirst } from "@/lib/phone/phoneDialCountryOptions";
-import { showToast } from "@/lib/toast";
-import { cn } from "@/lib/utils";
-import {
-  getGuestFormFieldError,
-  getGuestFormFieldErrors,
-  GUEST_NAME_NO_SPECIAL_CHARS_MESSAGE,
-  GUEST_PHONE_NATIONAL_MAX,
-  guestFormSchema,
-  type GuestFormFieldErrors,
-} from "@/schemas/guestDetailsForm";
-import { LIMITS } from "@/schemas/proposalSchema";
 import { CirclePlus, Home, Pencil, Users, X } from "lucide-react";
 import Image from "next/image";
 import {
@@ -37,6 +13,34 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
+import PhoneInput from "@/components/common/form-fields/PhoneInput";
+
+import {
+  addBookingUnitGuests,
+  formatPhoneForBookingGuestApi,
+  getBookingUnitGuests,
+  unwrapBookingUnitGuestsResponse,
+  updateBookingUnitGuest,
+} from "@/lib/api/bookingUnitGuests";
+import { getGuestContacts } from "@/lib/api/savedGuest";
+import { getAllDialCodesLongestFirst } from "@/lib/phone/phoneDialCountryOptions";
+import { showToast } from "@/lib/toast";
+import { cn } from "@/lib/utils";
+import { COMMON_LIMITS } from "@/schemas/CommonSchema";
+import {
+  getGuestFormFieldError,
+  getGuestFormFieldErrors,
+  GUEST_NAME_NO_SPECIAL_CHARS_MESSAGE,
+  guestFormSchema,
+} from "@/schemas/guestDetailsForm";
+import { LIMITS } from "@/schemas/proposalSchema";
+
+import type { BookingUnitGuestRecord } from "@/lib/api/bookingUnitGuests";
+import type { GuestFormFieldErrors } from "@/schemas/guestDetailsForm";
+import { GuestContact } from "@/types";
+
 import styles from "./styles/GuestDetailsModal.module.scss";
 
 type GuestType = "adult" | "child";
@@ -65,6 +69,8 @@ interface GuestDetailsModalProps {
   bookingImageUrl?: string;
   bookingCode?: string;
   bookingId?: number;
+  /** When set, guest cards load/save against this unit only */
+  bookingUnitId?: string;
   onGuestsSaved?: () => void;
 }
 
@@ -122,14 +128,24 @@ function splitE164ForForm(full?: string | null): {
   }
   const normalized = t.replace(/\s+/g, "");
   for (const code of getAllDialCodesLongestFirst()) {
+    if (normalized === code) {
+      return { phoneCode: code, phone: "" };
+    }
     if (normalized.startsWith(code)) {
+      const national = normalized.slice(code.length).replace(/\D/g, "");
       return {
         phoneCode: code,
-        phone: normalized.slice(code.length).replace(/\D/g, ""),
+        phone: national,
       };
     }
   }
   return { phoneCode: "+1", phone: normalized.slice(1).replace(/\D/g, "") };
+}
+
+function formatGuestPhoneDisplay(detail: GuestFormData | null): string | null {
+  const nationalDigits = detail?.phone?.replace(/\D/g, "") ?? "";
+  if (!nationalDigits) return null;
+  return `${detail?.phoneCode ?? "+1"} ${nationalDigits}`.trim();
 }
 
 function recordToForm(r: BookingUnitGuestRecord): GuestFormData {
@@ -172,6 +188,7 @@ export default function GuestDetailsModal({
   bookingImageUrl,
   bookingCode,
   bookingId,
+  bookingUnitId,
   onGuestsSaved,
 }: GuestDetailsModalProps) {
   // State
@@ -287,39 +304,45 @@ export default function GuestDetailsModal({
 
       if (!data?.units?.length) {
         setPrimaryUnitId("");
-        setGuestSlots(buildEmptySlots(guestsCount, ""));
+        setGuestSlots(
+          buildEmptySlots(guestsCount, bookingUnitId?.trim() ?? "")
+        );
         setLoadError(
           "No units found for this booking. Please ensure a unit is assigned before adding guest details."
         );
         return;
       }
 
-      const firstUnitId = String(data.units[0].bookingUnitId ?? "");
-      setPrimaryUnitId(firstUnitId);
+      const trimmedUnitId = bookingUnitId?.trim();
+      const targetUnit = trimmedUnitId
+        ? data.units.find((u) => String(u.bookingUnitId) === trimmedUnitId)
+        : data.units[0];
 
-      const flattened: {
-        record: BookingUnitGuestRecord;
-        unitId: string;
-      }[] = [];
-      for (const u of data.units) {
-        const unitId = String(u.bookingUnitId ?? "");
-        for (const g of u.guests || []) {
-          if (g.isActive === false) continue;
-          flattened.push({ record: g, unitId });
-        }
+      if (!targetUnit) {
+        setPrimaryUnitId("");
+        setGuestSlots(buildEmptySlots(guestsCount, trimmedUnitId ?? ""));
+        setLoadError("No unit found for this stay item.");
+        return;
       }
+
+      const unitId = String(targetUnit.bookingUnitId ?? "");
+      setPrimaryUnitId(unitId);
+
+      const activeGuests = (targetUnit.guests ?? []).filter(
+        (guest) => guest.isActive !== false
+      );
 
       const slots: GuestSlotState[] = Array.from(
         { length: guestsCount },
         (_, i) => {
-          const fg = flattened[i];
-          if (!fg) {
-            return { data: null, bookingUnitId: firstUnitId };
+          const guest = activeGuests[i];
+          if (!guest) {
+            return { data: null, bookingUnitId: unitId };
           }
           return {
-            data: recordToForm(fg.record),
-            bookingGuestId: String(fg.record.bookingGuestId),
-            bookingUnitId: fg.unitId || firstUnitId,
+            data: recordToForm(guest),
+            bookingGuestId: String(guest.bookingGuestId),
+            bookingUnitId: unitId,
           };
         }
       );
@@ -332,12 +355,12 @@ export default function GuestDetailsModal({
     } finally {
       setIsLoadingGuests(false);
     }
-  }, [bookingCode, bookingId, guestsCount, isLiveBooking]);
+  }, [bookingCode, bookingId, bookingUnitId, guestsCount, isLiveBooking]);
 
   const saveGuestToApi = async (slot: GuestSlotState, unitId: string) => {
     const nationalDigits = guestForm.phone.replace(/\D/g, "");
     const phoneApi =
-      nationalDigits.length > 0
+      nationalDigits.length >= COMMON_LIMITS.PHONE_MIN
         ? formatPhoneForBookingGuestApi(guestForm.phoneCode, guestForm.phone)
         : undefined;
     const emailTrimmed = guestForm.email.trim();
@@ -449,7 +472,7 @@ export default function GuestDetailsModal({
   const handleGuestPhoneChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
       .replace(/\D/g, "")
-      .slice(0, GUEST_PHONE_NATIONAL_MAX);
+      .slice(0, COMMON_LIMITS.PHONE_MAX);
     setGuestForm((prev) => ({ ...prev, phone: value }));
     clearFieldError("phone");
   };
@@ -745,6 +768,7 @@ export default function GuestDetailsModal({
             const fullName = detail
               ? `${detail.firstName} ${detail.lastName}`.trim()
               : "";
+            const phoneDisplay = formatGuestPhoneDisplay(detail);
 
             return (
               <Fragment key={`card-${guestNumber}`}>
@@ -764,9 +788,11 @@ export default function GuestDetailsModal({
                       <p className={styles["guest-card-field"]}>
                         {detail ? guestTypeLabel(detail.guestType) : ""}
                       </p>
-                      <p className={styles["guest-card-field"]}>
-                        {`${detail?.phoneCode} ${detail?.phone}`}
-                      </p>
+                      {phoneDisplay && (
+                        <p className={styles["guest-card-field"]}>
+                          {phoneDisplay}
+                        </p>
+                      )}
                       <p className={styles["guest-card-field"]}>
                         {detail?.email}
                       </p>
@@ -1284,7 +1310,7 @@ export default function GuestDetailsModal({
                               value={guestForm.phone}
                               onChange={handleGuestPhoneChange}
                               onBlur={() => handleGuestFieldBlur("phone")}
-                              maxLength={GUEST_PHONE_NATIONAL_MAX}
+                              maxLength={COMMON_LIMITS.PHONE_MAX}
                               inputMode="numeric"
                               placeholder="512-670-3352"
                               formGroupClassName={

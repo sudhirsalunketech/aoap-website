@@ -52,7 +52,7 @@ import {
   getErrorMessage,
   getNameInitials,
 } from "@/lib/utils";
-import { GUEST_PHONE_NATIONAL_MAX } from "@/schemas/guestDetailsForm";
+import { COMMON_LIMITS } from "@/schemas/CommonSchema";
 import {
   UpdateProfileSchema,
   type AddPasswordFormData,
@@ -414,7 +414,7 @@ export default function YourDetailsView({
         // if (
         //   !normalizedPhone ||
         //   normalizedPhone.length < 7 ||
-        //   normalizedPhone.length > GUEST_PHONE_NATIONAL_MAX
+        //   normalizedPhone.length > COMMON_LIMITS.PHONE_MAX
         // ) {
         //   setError("Please enter a valid phone number (7-15 digits).");
         //   return;
@@ -1080,7 +1080,7 @@ export default function YourDetailsView({
                       className={styles.phoneInput}
                       value={phoneInputValue}
                       readOnly
-                      maxLength={GUEST_PHONE_NATIONAL_MAX}
+                      maxLength={COMMON_LIMITS.PHONE_MAX}
                     />
                   </div>
                 ) : (
