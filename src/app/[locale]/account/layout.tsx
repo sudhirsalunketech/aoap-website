@@ -218,11 +218,12 @@ export default function AccountLayout({
     ? styles.mainContentArea
     : pathKey === "booking-details"
       ? null
-      : pathKey === "active-bookings" || pathKey === "past-bookings"
-        ? styles.mainContentAreaActiveBookings
-        : pathKey === "profile" || pathKey === "overview"
-          ? styles.mainContentAreaYourDetails
-          : styles.mainContentArea;
+      : pathKey === "active-bookings" ||
+          pathKey === "past-bookings" ||
+          pathKey === "profile" ||
+          pathKey === "overview"
+        ? styles.mainContentAreaYourDetails
+        : styles.mainContentArea;
 
   return (
     <div

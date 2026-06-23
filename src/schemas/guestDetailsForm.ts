@@ -1,9 +1,6 @@
+import { COMMON_LIMITS } from "@/schemas/CommonSchema";
 import { EMAIL_REGEX, LIMITS, NAME_REGEX } from "@/schemas/proposalSchema";
 import { z } from "zod";
-
-/** National number (digits only); length bounds allow common E.164 local lengths. */
-export const GUEST_PHONE_DIGITS_MIN = 7;
-export const GUEST_PHONE_NATIONAL_MAX = 15;
 
 /** Shown on invalid name input (schema + blocked-key feedback in the guest modal). */
 export const GUEST_NAME_NO_SPECIAL_CHARS_MESSAGE =
@@ -39,10 +36,10 @@ export const guestFormSchema = z.object({
     .refine(
       (v) =>
         v === "" ||
-        (v.length >= GUEST_PHONE_DIGITS_MIN &&
-          v.length <= GUEST_PHONE_NATIONAL_MAX),
+        (v.length >= COMMON_LIMITS.PHONE_MIN &&
+          v.length <= COMMON_LIMITS.PHONE_MAX),
       {
-        message: `Phone number must be ${GUEST_PHONE_DIGITS_MIN}–${GUEST_PHONE_NATIONAL_MAX} digits`,
+        message: `Phone number must be ${COMMON_LIMITS.PHONE_MIN}–${COMMON_LIMITS.PHONE_MAX} digits`,
       }
     ),
   email: z

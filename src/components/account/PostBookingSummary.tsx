@@ -1,6 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
+
 import styles from "./styles/BookingDetailsView.module.scss";
 
 interface PostBookingSummaryProps {

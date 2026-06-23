@@ -1,21 +1,34 @@
 "use client";
 
+import Image from "next/image";
+import { ReactNode, useCallback, useEffect, useState } from "react";
+
 import Amenities from "@/components/checkout/Amenities";
 import Policies from "@/components/checkout/checkout-components/Policies";
 import Terms from "@/components/checkout/checkout-components/Terms";
 import ThingsToKnow from "@/components/checkout/checkout-components/ThingsToKnow";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
-import { BOOKING_DATE_ONLY_FNS } from "@/constants/bookingDateContent";
+import { Button } from "@/components/ui/Button";
+import GuestDetailsModal from "./GuestDetailsModal";
+import PostBookingSummary from "./PostBookingSummary";
+
 import { useRouter } from "@/i18n/navigation";
 import { SEND_UPDATE_REQUEST_PREFILL_KEY } from "@/lib/constants";
 import { showToast } from "@/lib/toast";
-import { pluralize } from "@/lib/utils";
-import { bookingService, FormattedBooking } from "@/services/bookingService";
-import { format } from "date-fns";
-import Image from "next/image";
-import { ReactNode, useCallback, useEffect, useState } from "react";
-import GuestDetailsModal from "./GuestDetailsModal";
-import PostBookingSummary from "./PostBookingSummary";
+import {
+  cn,
+  getBookingStatusHeading,
+  getCurrencyFormat,
+  getDateFormat,
+  pluralize,
+} from "@/lib/utils";
+import { bookingService } from "@/services/bookingService";
+
+import type { BookingItem, FormattedBooking } from "@/services/bookingService";
+import { ButtonVariant } from "@/types/common";
+import { DateFormat } from "@/types/utils";
+
+import { Plus } from "lucide-react";
 import styles from "./styles/BookingDetailsView.module.scss";
 
 interface BookingDetailsViewProps {
@@ -23,6 +36,36 @@ interface BookingDetailsViewProps {
   bookingIdentifier?: string;
   type?: "active" | "past";
   thingsToKnowContent?: ReactNode;
+}
+
+function getStayItems(primaryBooking?: FormattedBooking): BookingItem[] {
+  if (!primaryBooking) return [];
+
+  if (primaryBooking.items?.length) {
+    return primaryBooking.items;
+  }
+
+  const adultsCount = primaryBooking.adults ?? 0;
+  const childrenCount = primaryBooking.children ?? 0;
+  const guestsCount =
+    adultsCount + childrenCount || primaryBooking.totalGuests || 0;
+
+  return [
+    {
+      title: primaryBooking.title,
+      imageUrl: primaryBooking.image,
+      guestsCount,
+      nights: primaryBooking.nights,
+      days: primaryBooking.days ?? primaryBooking.nights + 1,
+      checkIn: primaryBooking.checkIn,
+      checkOut: primaryBooking.checkOut,
+      adultsCount,
+      childrenCount,
+      price: primaryBooking.price ?? "",
+      quantity: primaryBooking.quantity ?? 1,
+      guestsAdded: primaryBooking.guestsAdded ?? 0,
+    },
+  ];
 }
 
 export default function BookingDetailsView({
@@ -34,9 +77,9 @@ export default function BookingDetailsView({
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<"stay" | "things">("stay");
   const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
-  const [selectedBookingItem, setSelectedBookingItem] = useState<number | null>(
-    null
-  );
+  const [selectedStayItemIndex, setSelectedStayItemIndex] = useState<
+    number | null
+  >(null);
   const [bookings, setBookings] = useState<FormattedBooking[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -62,6 +105,24 @@ export default function BookingDetailsView({
     }
   }, [bookingIdentifier, type]);
 
+  const refreshBookings = useCallback(async () => {
+    try {
+      if (bookingIdentifier) {
+        const booking =
+          await bookingService.getFormattedBookingByIdentifier(
+            bookingIdentifier
+          );
+        setBookings([booking]);
+        return;
+      }
+
+      const formattedBookings = await bookingService.getFormattedBookings(type);
+      setBookings(formattedBookings);
+    } catch (error) {
+      console.error("Failed to refresh bookings:", error);
+    }
+  }, [bookingIdentifier, type]);
+
   useEffect(() => {
     fetchBookings();
   }, [fetchBookings]);
@@ -74,36 +135,37 @@ export default function BookingDetailsView({
     );
   }
 
-  const bookingItems = bookings; // Directly use formatted items
+  const bookingItems = bookings;
   const primaryBooking = bookingItems[0];
+  const stayItems = getStayItems(primaryBooking);
 
-  const formatBookingInfoDate = (dateValue?: string) => {
-    if (!dateValue) return "-";
-    const datePart = dateValue.split("|")[0]?.trim() || dateValue;
-    const parsedDate = new Date(datePart);
+  const selectedStayItem =
+    selectedStayItemIndex != null
+      ? stayItems[selectedStayItemIndex]
+      : undefined;
 
-    if (!Number.isNaN(parsedDate.getTime())) {
-      return parsedDate.toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-      });
-    }
-
-    return datePart;
-  };
-
-  const bookingInfoCheckIn = formatBookingInfoDate(primaryBooking?.checkIn);
-  const bookingInfoCheckOut = formatBookingInfoDate(primaryBooking?.checkOut);
+  const bookingInfoCheckIn = getDateFormat(
+    primaryBooking?.checkIn,
+    DateFormat.SHORT_WEEKDAY_MONTH_DAY
+  );
+  const bookingInfoCheckOut = getDateFormat(
+    primaryBooking?.checkOut,
+    DateFormat.SHORT_WEEKDAY_MONTH_DAY
+  );
   const bookingInfoNights = primaryBooking?.nights ?? 0;
   const bookingInfoGuestCount = primaryBooking?.totalGuests ?? 0;
+  const bookingStatusDate = primaryBooking?.createdAt
+    ? getDateFormat(
+        primaryBooking.createdAt,
+        DateFormat.SHORT_WEEKDAY_MONTH_DAY_YEAR
+      )
+    : "";
   const bookingFinancials = primaryBooking?.financials;
   const bookingSubtotal = bookingFinancials?.subtotal ?? 0;
   const bookingTaxAmount = bookingFinancials?.taxAmount ?? 0;
   const bookingServiceFee = bookingFinancials?.serviceFee ?? 0;
   const bookingDiscountAmount = bookingFinancials?.discountAmount ?? 0;
   const bookingTotal = bookingFinancials?.totalAmount ?? 0;
-  const formatAmount = (amount: number) => `$${amount.toFixed(2)}`;
   const isPastBooking = (() => {
     if (type === "past") return true;
     if (!primaryBooking?.checkOut) return false;
@@ -138,9 +200,10 @@ export default function BookingDetailsView({
   };
 
   const guestModalBookingImageUrl = (() => {
-    if (!selectedBookingItem) return undefined;
-    const sel = bookingItems.find((item) => item.id === selectedBookingItem);
-    const img = sel?.image?.trim();
+    if (!selectedStayItem) return undefined;
+    const img =
+      selectedStayItem.imageUrls?.find((url) => url?.trim())?.trim() ||
+      selectedStayItem.imageUrl?.trim();
     if (!img || img === "/images/default-booking.webp") return undefined;
     return img;
   })();
@@ -240,19 +303,18 @@ export default function BookingDetailsView({
                         <span
                           className={`${styles["status-text"]} text-base md:text-xs font-semibold`}
                         >
-                          Booking Confirmed
+                          {getBookingStatusHeading(primaryBooking.status)}
                         </span>
                       </div>
                     </div>
                     <div className={styles["status-right"]}>
-                      <p
-                        className={`${styles["status-date"]} text-sm md:text-xs`}
-                      >
-                        {format(
-                          new Date(primaryBooking.createdAt!),
-                          BOOKING_DATE_ONLY_FNS
-                        )}
-                      </p>
+                      {bookingStatusDate && bookingStatusDate !== "N/A" && (
+                        <p
+                          className={`${styles["status-date"]} text-sm md:text-xs`}
+                        >
+                          {bookingStatusDate}
+                        </p>
+                      )}
                     </div>
                   </div>
                   {/* <div className={styles["status-item"]}>
@@ -382,26 +444,26 @@ export default function BookingDetailsView({
                       className={`${styles["financial-row"]} text-base md:text-xs`}
                     >
                       <span>Subtotal</span>
-                      <span>{formatAmount(bookingSubtotal)}</span>
+                      <span>{getCurrencyFormat(bookingSubtotal)}</span>
                     </div>
                     <div
                       className={`${styles["financial-row"]} text-base md:text-xs`}
                     >
                       <span>Tax</span>
-                      <span>{formatAmount(bookingTaxAmount)}</span>
+                      <span>{getCurrencyFormat(bookingTaxAmount)}</span>
                     </div>
                     <div
                       className={`${styles["financial-row"]} text-base md:text-xs`}
                     >
                       <span>Service Fee</span>
-                      <span>{formatAmount(bookingServiceFee)}</span>
+                      <span>{getCurrencyFormat(bookingServiceFee)}</span>
                     </div>
                     {bookingDiscountAmount > 0 && (
                       <div
                         className={`${styles["financial-row"]} ${styles["financial-row-negative"]} text-base md:text-xs`}
                       >
                         <span>Discount</span>
-                        <span>-{formatAmount(bookingDiscountAmount)}</span>
+                        <span>-{getCurrencyFormat(bookingDiscountAmount)}</span>
                       </div>
                     )}
                     {/* <div
@@ -435,7 +497,7 @@ export default function BookingDetailsView({
                       className={`${styles["financial-total"]} text-base md:text-sm`}
                     >
                       <span>Total Amount</span>
-                      <span>{formatAmount(bookingTotal)}</span>
+                      <span>{getCurrencyFormat(bookingTotal)}</span>
                     </div>
                   </div>
 
@@ -524,181 +586,179 @@ export default function BookingDetailsView({
 
           {/* Tab content */}
           {activeTab === "stay" && (
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] w-full mt-6 gap-4">
-              {bookingItems[0] && (
-                <div className="relative h-40 w-full max-w-md overflow-hidden rounded-xl shadow-sm">
-                  <Image
-                    src={bookingItems[0].image}
-                    alt={bookingItems[0].title}
-                    fill
-                    className="object-cover"
-                  />
-                  <span className="absolute text-center bottom-0 left-0 bg-brand-orange text-white px-2 py-1 rounded-tr-xl">
-                    All <br /> Inclusive
-                  </span>
-                </div>
-              )}
-              <div className="w-full">
-                <div>
-                  <div className="flex justify-between items-center">
-                    <h4 className="text-lg font-bold">
-                      {bookingItems[0]?.title ?? "Booking"}
-                    </h4>
-                    <span
-                      className={`text-base font-bold underline ${styles["stay-summary-booked-text"]}`}
-                    >
-                      {bookingItems[0]?.price}
-                    </span>
-                  </div>
-
-                  <div className="mt-2">
-                    <div className="flex items-center gap-3">
-                      <Image
-                        src="/icons/groups.svg"
-                        alt="Booked for guests"
-                        className="w-6 h-6"
-                        width={16}
-                        height={16}
-                      />
-                      <p
-                        className={`text-xs font-medium ${styles["stay-summary-booked-text"]}`}
-                      >
-                        Booked for {bookingItems[0]?.totalGuests ?? 0} Guests
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3 mt-2">
-                      <Image
-                        src="/icons/calendar-month.svg"
-                        alt="Booked for guests"
-                        className="w-4 h-4"
-                        width={16}
-                        height={16}
-                      />
-                      <p
-                        className={`text-xs ${styles["stay-summary-booked-text"]}`}
-                      >
-                        {bookingItems[0]?.nights ?? 0} Nights{" "}
-                        {bookingItems[0]?.days ??
-                          (bookingItems[0]?.nights ?? 0) + 1}{" "}
-                        Days
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Horizontal divider line after summary section */}
-                <div className="w-full border-t border-gray-200 my-5" />
-
-                <div>
-                  {bookingItems[0] && (
-                    <div
-                      className={`${styles["booking-details-row"]} items-start md:justify-between flex flex-col gap-2 md:flex-row text-base md:text-xs`}
-                    >
-                      <div
-                        className={`${styles["booking-details-list"]} flex flex-col gap-1.5`}
-                      >
-                        <p className={styles["booking-detail-label"]}>
-                          <span
-                            className={`${styles["booking-detail-key"]} inline-block w-28 md:w-32 mr-3`}
-                          >
-                            CHECK IN
-                          </span>
-                          <span
-                            className={
-                              styles["booking-detail-value"] +
-                              " text-sm md:text-xs"
-                            }
-                          >
-                            {bookingItems[0].checkIn}
-                          </span>
-                        </p>
-                        <p className={styles["booking-detail-label"]}>
-                          <span
-                            className={`${styles["booking-detail-key"]} inline-block w-28 md:w-32 mr-3`}
-                          >
-                            CHECK OUT
-                          </span>
-                          <span
-                            className={
-                              styles["booking-detail-value"] +
-                              " text-sm md:text-xs"
-                            }
-                          >
-                            {bookingItems[0].checkOut}
-                          </span>
-                        </p>
-                        <p className={styles["booking-detail-label"]}>
-                          <span
-                            className={`${styles["booking-detail-key"]} inline-block w-28 md:w-32 mr-3`}
-                          >
-                            GUESTS
-                          </span>
-                          <span
-                            className={
-                              styles["booking-detail-value"] +
-                              " text-sm md:text-xs"
-                            }
-                          >
-                            {bookingItems[0].adults} {""}
-                            {pluralize({
-                              length: bookingItems[0].adults ?? 0,
-                              singular: "Adult",
-                              plural: "Adults",
-                              showCount: false,
-                            })}{" "}
-                            | {bookingItems[0].children} {""}
-                            {pluralize({
-                              length: bookingItems[0].children ?? 0,
-                              singular: "Child",
-                              plural: "children",
-                              showCount: false,
-                            })}
-                          </span>
-                        </p>
-                      </div>
-
-                      <div className={styles["booking-details-actions"]}>
-                        <button
-                          className={
-                            styles["add-guest-button"] +
-                            " text-base md:text-xs px-3 py-2"
-                          }
-                          onClick={() => {
-                            setSelectedBookingItem(bookingItems[0].id);
-                            setIsGuestModalOpen(true);
-                          }}
-                        >
-                          Add Guest Details
-                          <span className={styles["add-guest-plus-wrapper"]}>
-                            <svg
-                              className={styles["add-guest-plus-icon"]}
-                              width="10"
-                              height="10"
-                              viewBox="0 0 14 14"
-                              xmlns="http://www.w3.org/2000/svg"
-                              fill="currentColor"
-                            >
-                              <path d="M6 8H0V6H6V0H8V6H14V8H8V14H6V8Z" />
-                            </svg>
-                          </span>
-                        </button>
-                        <p className="text-base md:text-xs">
-                          {bookingItems[0].guestsAdded}/
-                          {bookingItems[0].totalGuests} {""}
-                          <span>
-                            {pluralize({
-                              length: bookingItems[0].guestsAdded ?? 0,
-                              singular: "Guest's detail added",
-                              plural: "Guest's details added",
-                              showCount: false,
-                            })}
-                          </span>
-                        </p>
-                      </div>
-                    </div>
+            <div className="flex flex-col gap-6 w-full mt-6">
+              {stayItems.map((item, index) => (
+                <div key={`${primaryBooking.id}-item-${index}`}>
+                  {index > 0 && (
+                    <div className="w-full border-t border-gray-200 mb-6" />
                   )}
+                  <div className="grid grid-cols-1 md:grid-cols-3 w-full gap-4">
+                    <div className="relative h-40 w-full max-w-md overflow-hidden rounded-xl shadow-sm">
+                      <Image
+                        src={
+                          item.imageUrls?.find((url) => url?.trim())?.trim() ||
+                          item.imageUrl?.trim() ||
+                          "/images/default-booking.webp"
+                        }
+                        alt={item.title}
+                        fill
+                        className="object-cover"
+                      />
+                      <span className="absolute text-center bottom-0 left-0 bg-brand-orange text-white px-2 py-1 rounded-tr-xl">
+                        All <br /> Inclusive
+                      </span>
+                    </div>
+                    <div className="w-full md:col-span-2">
+                      <div>
+                        <div className="flex justify-between items-center">
+                          <h4 className="text-lg font-bold">{item.title}</h4>
+                          <span
+                            className={`text-base font-bold underline ${styles["stay-summary-booked-text"]}`}
+                          >
+                            {item.price}
+                          </span>
+                        </div>
+
+                        <div className="mt-2">
+                          <div className="flex items-center gap-3">
+                            <Image
+                              src="/icons/groups.svg"
+                              alt="Booked for guests"
+                              className="w-6 h-6"
+                              width={16}
+                              height={16}
+                            />
+                            <p
+                              className={`text-xs font-medium ${styles["stay-summary-booked-text"]}`}
+                            >
+                              Booked for {item.guestsCount} Guests
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-3 mt-2">
+                            <Image
+                              src="/icons/calendar-month.svg"
+                              alt="Booked duration"
+                              className="w-4 h-4"
+                              width={16}
+                              height={16}
+                            />
+                            <p
+                              className={`text-xs ${styles["stay-summary-booked-text"]}`}
+                            >
+                              {item.nights} Nights {item.days} Days
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="w-full border-t border-gray-200 my-5" />
+
+                      <div
+                        className={`${styles["booking-details-row"]} items-start md:justify-between flex flex-col gap-2 md:flex-row text-base md:text-xs`}
+                      >
+                        <div
+                          className={`${styles["booking-details-list"]} flex flex-col gap-1.5`}
+                        >
+                          <p className={styles["booking-detail-label"]}>
+                            <span
+                              className={`${styles["booking-detail-key"]} inline-block w-28 md:w-32 mr-3`}
+                            >
+                              CHECK IN
+                            </span>
+                            <span
+                              className={
+                                styles["booking-detail-value"] +
+                                " text-sm md:text-xs"
+                              }
+                            >
+                              {item.checkIn}
+                            </span>
+                          </p>
+                          <p className={styles["booking-detail-label"]}>
+                            <span
+                              className={`${styles["booking-detail-key"]} inline-block w-28 md:w-32 mr-3`}
+                            >
+                              CHECK OUT
+                            </span>
+                            <span
+                              className={
+                                styles["booking-detail-value"] +
+                                " text-sm md:text-xs"
+                              }
+                            >
+                              {item.checkOut}
+                            </span>
+                          </p>
+                          <p className={styles["booking-detail-label"]}>
+                            <span
+                              className={`${styles["booking-detail-key"]} inline-block w-28 md:w-32 mr-3`}
+                            >
+                              GUESTS
+                            </span>
+                            <span
+                              className={
+                                styles["booking-detail-value"] +
+                                " text-sm md:text-xs"
+                              }
+                            >
+                              {pluralize({
+                                length: item.adultsCount,
+                                singular: "Adult",
+                                plural: "Adults",
+                                showCount: true,
+                              })}{" "}
+                              |{" "}
+                              {pluralize({
+                                length: item.childrenCount,
+                                singular: "Child",
+                                plural: "children",
+                                showCount: true,
+                              })}
+                            </span>
+                          </p>
+                        </div>
+
+                        <div className={styles["booking-details-actions"]}>
+                          <Button
+                            type="button"
+                            variant={ButtonVariant.NONE}
+                            className={cn(
+                              styles["add-guest-button"],
+                              "text-base md:text-xs px-3 py-2 justify-between"
+                            )}
+                            onClick={() => {
+                              setSelectedStayItemIndex(index);
+                              setIsGuestModalOpen(true);
+                            }}
+                          >
+                            Add Guest Details
+                            <span className={styles["add-guest-plus-wrapper"]}>
+                              <Plus
+                                className={cn(
+                                  styles["add-guest-plus-icon"],
+                                  "w-2.5 h-2.5"
+                                )}
+                                strokeWidth={3}
+                              />
+                            </span>
+                          </Button>
+                          <p className="text-base md:text-xs">
+                            {item.guestsAdded ?? 0}/{item.guestsCount}{" "}
+                            <span>
+                              {pluralize({
+                                length: item.guestsAdded ?? 0,
+                                singular: "Guest's detail added",
+                                plural: "Guest's details added",
+                                showCount: false,
+                              })}
+                            </span>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
           )}
 
@@ -729,27 +789,20 @@ export default function BookingDetailsView({
       </div>
 
       {/* Guest Details Modal */}
-      {isGuestModalOpen && selectedBookingItem && (
+      {isGuestModalOpen && selectedStayItem && primaryBooking && (
         <GuestDetailsModal
           isOpen={isGuestModalOpen}
-          onClose={() => setIsGuestModalOpen(false)}
-          bookingTitle={
-            bookingItems.find((item) => item.id === selectedBookingItem)
-              ?.title || ""
-          }
-          guestsCount={
-            bookingItems.find((item) => item.id === selectedBookingItem)
-              ?.guests || 0
-          }
+          onClose={() => {
+            setIsGuestModalOpen(false);
+            setSelectedStayItemIndex(null);
+          }}
+          bookingTitle={selectedStayItem.title}
+          guestsCount={selectedStayItem.guestsCount}
           bookingImageUrl={guestModalBookingImageUrl}
-          bookingCode={
-            bookingItems.find((item) => item.id === selectedBookingItem)
-              ?.bookingCode
-          }
-          bookingId={
-            bookingItems.find((item) => item.id === selectedBookingItem)?.id
-          }
-          onGuestsSaved={fetchBookings}
+          bookingCode={primaryBooking.bookingCode}
+          bookingId={primaryBooking.id}
+          bookingUnitId={selectedStayItem.bookingUnitId}
+          onGuestsSaved={refreshBookings}
         />
       )}
     </div>

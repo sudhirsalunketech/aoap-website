@@ -10,6 +10,7 @@ export type Booking = {
   nights: number;
   days: number;
   isBalancePaid: boolean;
+  paymentUrl?: string;
   financials: {
     subtotal: number;
     taxAmount: number;

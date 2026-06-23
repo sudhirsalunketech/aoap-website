@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
+import BookingDetailsView from "@/components/account/BookingDetailsView";
 import EmptyState from "@/components/account/EmptyState";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
@@ -10,6 +11,7 @@ import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import ClockIcon from "@/components/icons/ClockIcon";
 import WavingHandIcon from "@/components/icons/WavingHandIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+
 import { WHATS_INCLUDED_ITEMS } from "@/constants/booking";
 import {
   DEFAULT_CHECK_IN_TIME,
@@ -28,20 +30,22 @@ import {
   getPhoneHref,
 } from "@/lib/constants/contact";
 import { showToast } from "@/lib/toast";
-import { cn, getDateFormat, openUrlWithFallback, parseDate } from "@/lib/utils";
+import {
+  cn,
+  getDateFormat,
+  getNightDifference,
+  openUrlWithFallback,
+  parseDate,
+  pluralize,
+} from "@/lib/utils";
 import { formatBookingDate } from "@/services/bookingService";
 import { selectProfile } from "@/store/features/authSlice";
 import { useAppSelector } from "@/store/hooks";
+
 import { Booking } from "@/types/bookings";
 import { DateFormat } from "@/types/utils";
 
 import styles from "./styles/OverviewView.module.scss";
-
-interface OverviewViewProps {
-  onViewBookingDetails?: (bookingIdentifier: string) => void;
-}
-
-const SHOW_OVERVIEW_SIDEBAR = false;
 
 const FALLBACK_BOOKING_IMAGE = "/images/2-seater-vehicle.png";
 
@@ -67,33 +71,34 @@ const getItemImage = (item: Booking["items"][number]) => {
 const getDaysToGoLabel = (checkInDate?: string) => {
   if (!checkInDate) return "";
 
-  let checkIn: Date;
-  try {
-    checkIn = parseDate(checkInDate.trim(), DateFormat.ISO_FORMAT);
-  } catch {
-    return "";
-  }
+  // 1. Parse and validate the check-in date safely using your central utility
+  const formattedCheckIn = getDateFormat(checkInDate, DateFormat.ISO_FORMAT);
+  if (formattedCheckIn === "N/A") return "";
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  checkIn.setHours(0, 0, 0, 0);
+  // 2. Compute the date countdown using your shared business-logic utility
+  const todayIsoString = new Date().toISOString();
+  const daysLeft = getNightDifference(todayIsoString, formattedCheckIn);
 
-  const diffMs = checkIn.getTime() - today.getTime();
-  const daysLeft = Math.max(0, Math.round(diffMs / (1000 * 60 * 60 * 24)));
+  // 3. Format the human-readable display string
   const tripStart = getDateFormat(
-    checkIn,
+    formattedCheckIn,
     DateFormat.DATE_IN_WORDS_WITHOUT_YEAR
   );
 
-  return `Trip starts on ${tripStart} • ${daysLeft} days left`;
+  return `Trip starts on ${tripStart} • ${pluralize({
+    length: daysLeft,
+    singular: "day",
+    plural: "days",
+    showCount: true,
+  })} left`;
 };
-
-export default function OverviewView({
-  onViewBookingDetails,
-}: OverviewViewProps) {
+export default function OverviewView() {
   const profile = useAppSelector(selectProfile);
   const [upcomingBooking, setUpcomingBooking] = useState<Booking | null>(null);
   const [isAuthReady, setIsAuthReady] = useState(false);
+  const [selectedBookingIdentifier, setSelectedBookingIdentifier] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     const hasToken = () =>
@@ -173,11 +178,32 @@ export default function OverviewView({
   }, [upcomingBooking]);
 
   const bookingDurationText = upcomingBooking
-    ? `${upcomingBooking.nights} NIGHT${upcomingBooking.nights > 1 ? "S" : ""} ${
-        upcomingBooking.days
-      } DAY${upcomingBooking.days > 1 ? "S" : ""}`
+    ? `
+    ${pluralize({
+      length: upcomingBooking.nights,
+      singular: "NIGHT",
+      plural: "NIGHTS",
+      showCount: true,
+    })}
+    ${pluralize({
+      length: upcomingBooking.days,
+      singular: "DAY",
+      plural: "DAYS",
+      showCount: true,
+    })}
+      `
     : "No upcoming booking";
   const sendUpdateRequestHref = "/account/send-update-request";
+
+  const handleViewBookingDetailsClick = () => {
+    if (!upcomingBooking) return;
+
+    const bookingIdentifier =
+      upcomingBooking.bookingCode?.trim() || String(upcomingBooking.bookingId);
+
+    setSelectedBookingIdentifier(bookingIdentifier);
+  };
+
   const handleSendUpdateRequestClick = () => {
     if (typeof window === "undefined" || !upcomingBooking) return;
 
@@ -215,6 +241,16 @@ export default function OverviewView({
   };
   // ⛔ STOP rendering until auth is ready
   if (!isAuthReady) return <LoadingSpinner />;
+
+  if (selectedBookingIdentifier) {
+    return (
+      <BookingDetailsView
+        bookingIdentifier={selectedBookingIdentifier}
+        onBack={() => setSelectedBookingIdentifier(null)}
+      />
+    );
+  }
+
   // ✅ EMPTY STATE FULL SCREEN (NO OTHER UI)
   if (!upcomingBooking && isAuthReady) {
     return (
@@ -248,7 +284,7 @@ export default function OverviewView({
       <div
         className={cn(
           styles.adventureCard,
-          !SHOW_OVERVIEW_SIDEBAR && styles.adventureCardFull
+          upcomingBooking?.isBalancePaid && styles.adventureCardFull
         )}
       >
         <div className={styles.cardHeader}>
@@ -358,17 +394,13 @@ export default function OverviewView({
               iconSrc="/images/svg/arrow-forward-white.svg"
               className={styles.viewBookingBtn}
               iconWrapperClassName={styles.viewBookingIconWrapper}
-              onClick={() => {
-                if (onViewBookingDetails && upcomingBooking) {
-                  onViewBookingDetails(String(upcomingBooking.bookingId));
-                }
-              }}
+              onClick={handleViewBookingDetailsClick}
             />
           </div>
         </div>
       </div>
 
-      {SHOW_OVERVIEW_SIDEBAR && (
+      {!upcomingBooking?.isBalancePaid && (
         <div className={styles.sidebar}>
           <div className={styles.sidebarCard}>
             <h3 className={styles.sidebarTitle}>Your Pending Items</h3>
@@ -410,13 +442,19 @@ export default function OverviewView({
                 </svg>
               </li>
             </ul>
-            <CTAButtonV2
-              text="Pay Balance Due"
-              variant="orange"
-              iconSrc="/images/svg/arrow-forward-white.svg"
-              iconWrapperClassName={styles.payBalanceIconWrapper}
-              className={styles.payBalanceBtn}
-            />
+            {upcomingBooking?.paymentUrl && (
+              <CTAButtonV2
+                text="Pay Balance Due"
+                variant="orange"
+                iconSrc="/images/svg/arrow-forward-white.svg"
+                iconWrapperClassName={styles.payBalanceIconWrapper}
+                className={styles.payBalanceBtn}
+                onClick={() => {
+                  if (!upcomingBooking.paymentUrl) return;
+                  window.location.href = upcomingBooking.paymentUrl;
+                }}
+              />
+            )}
           </div>
 
           <div className={styles.sidebarCard}>
