@@ -215,6 +215,7 @@ export default function MainNavbarV2({
   const isBookingEngineEabled = useConfigFlag(
     CONFIG_KEYS.ENABLE_BOOKING_ENGINE
   );
+  const isMyCartEnabled = useConfigFlag(CONFIG_KEYS.IS_MY_CART_ENABLED);
 
   const pathname = usePathname();
   const isAccountActive = pathname.includes("/account");
@@ -569,7 +570,7 @@ export default function MainNavbarV2({
                 >
                   <PhoneCall />
                 </a>
-                {authMounted && isBookingEngineEabled && (
+                {authMounted && isBookingEngineEabled && isMyCartEnabled && (
                   <MyCartButton className="border-white bg-transparent" />
                 )}
                 {authMounted && !hideAuth && showLoginButton && (
@@ -742,7 +743,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {authMounted && isBookingEngineEabled && (
+              {authMounted && isBookingEngineEabled && isMyCartEnabled && (
                 <MyCartButton className="bg-transparent text-white border-white hover:bg-transparent" />
               )}
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
@@ -935,7 +936,9 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA - absolute right */}
             <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
-              {authMounted && isBookingEngineEabled && <MyCartButton />}
+              {authMounted && isBookingEngineEabled && isMyCartEnabled && (
+                <MyCartButton />
+              )}
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button

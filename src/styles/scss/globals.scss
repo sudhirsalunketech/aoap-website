@@ -163,6 +163,7 @@ a {
   --success-dark: #{$success-dark};
   --success-soft: #{$success-soft};
   --alert-dark: #{$alert-dark};
+  --alert-soft: #{$alert-soft};
   --pale-gray: #{$pale-gray};
   --white: #{$white};
   --black: #{$black};
@@ -374,6 +375,7 @@ a {
   --radius-xl: calc(var(--radius) + 4px);
 
   --color-border-light-blue: #{$border-light-blue};
+  --color-brand-orange-600: #{$brand-orange-600};
   --color-brand-orange: #{$brand-orange};
 
   --color-black-100: #{$black-100};
@@ -994,6 +996,12 @@ a {
   font-size: $text-sm;
   padding: 2.5em;
 
+  &__heading-icon {
+    --icon-size: calc(var(--spacing) * 5);
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
   &__title {
     color: black;
     text-align: center;
@@ -1042,8 +1050,8 @@ a {
     font-size: $text-base;
     gap: 2em;
 
-    &__heading {
-      font-size: 2rem !important;
+    &__heading-icon {
+      --icon-size: calc(var(--spacing) * 7);
     }
 
     &__icon-button {

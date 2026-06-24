@@ -1,20 +1,31 @@
 @use "@/styles/scss/mixins" as *;
 @use "@/styles/scss/variables" as *;
 
-$cart-icon-size: 1rem;
-$button-px: 0.75rem;
-$button-py: 0.25rem;
 .myCartButton {
-  padding: $button-py $button-px;
+  --button-px: 0.675rem;
+  --button-py: 0.675rem;
+  padding: var(--button-py) var(--button-px);
 }
 
 .cartIcon {
-  width: $cart-icon-size;
-  height: $cart-icon-size;
+  --cart-icon-size: 1rem;
+  width: var(--cart-icon-size);
+  height: var(--cart-icon-size);
+}
+
+@include min-xl {
+  .myCartButton {
+    --button-px: 0.75rem;
+    --button-py: 0.25rem;
+  }
 }
 
 @include respond-to-scaled-xl {
-  $cart-icon-size: 1.25rem;
-  $button-px: 1rem;
-  $button-py: 0.5rem;
+  .cartIcon {
+    --cart-icon-size: 1.25rem;
+  }
+  .myCartButton {
+    --button-px: 1rem;
+    --button-py: 0.5rem;
+  }
 }

@@ -14,6 +14,7 @@ import {
   selectCartItems,
   selectCartLoading,
   selectCartNights,
+  selectCartSummary,
 } from "@/store/features/cartSlice";
 import { CartItem } from "@/types/cart";
 
@@ -26,25 +27,19 @@ export function CartBookingSummary({ className }: CartBookingSummaryProps) {
   const isCartLoading = useAppSelector(selectCartLoading);
   const cartItems = useAppSelector(selectCartItems) as CartItem[];
   const nights = useAppSelector(selectCartNights);
+  const summary = useAppSelector(selectCartSummary);
 
   const { subTotal, total, tax } = useMemo(() => {
-    let subTotal = 0;
-    let total = 0;
-    let tax = 0;
+    const subTotal = summary?.subTotalAmount || 0;
+    const total = summary?.totalAmount || 0;
+    const tax = summary?.taxAmount || 0;
 
-    cartItems.forEach((item) => {
-      const price = (item?.rateSnapshot?.pricePerNight || 0) * nights;
-
-      subTotal += Number(price);
-      total += Number(item?.rateSnapshot?.totalWithTax || 0);
-      tax += Number(item?.rateSnapshot?.taxAmount || 0);
-    });
     return {
       subTotal: getCurrencyFormat(subTotal),
       total: getCurrencyFormat(total),
-      tax: getCurrencyFormat(2),
+      tax: getCurrencyFormat(tax),
     };
-  }, [cartItems]);
+  }, [summary?.subTotalAmount, summary?.totalAmount, summary?.taxAmount]);
 
   return (
     <div

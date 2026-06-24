@@ -307,30 +307,13 @@ export const deleteCartItemThunk = createAsyncThunk<
         dispatch(clearCart());
       }
       return response;
-    } catch (error: unknown) {
+    } catch (error) {
       // Check if error is "Cart is no more" (400 status with specific message)
-      const axiosError = error as {
-        response?: {
-          status?: number;
-          data?: {
-            statusCode?: number;
-            message?: string;
-          };
-        };
-      };
-      const errorData = axiosError?.response?.data;
-      const statusCode = axiosError?.response?.status || errorData?.statusCode;
-      const errorMessage = errorData?.message;
+      let message = "Failed to delete cart item, please try again";
 
-      if (statusCode === 400 && errorMessage === "Cart is no more") {
-        // Clear cart and localStorage
-        dispatch(clearCart());
-        return rejectWithValue("Cart is no longer available");
-      }
+      if (isAxiosError(error)) message = error?.response?.data?.message;
 
-      const defaultErrorMessage =
-        error instanceof Error ? error.message : "Failed to delete cart item.";
-      return rejectWithValue(defaultErrorMessage);
+      return rejectWithValue(message);
     }
   }
 );
@@ -501,10 +484,10 @@ const cartSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchCartItemsThunk.fulfilled, (state, { payload }) => {
-        state.loading = false;
         state.cartData = payload.cartData;
         state.error = null;
         state.lastUpdated = new Date().toISOString();
+        state.loading = false;
       })
       .addCase(fetchCartItemsThunk.rejected, (state, { payload }) => {
         state.loading = false;
@@ -585,6 +568,11 @@ export const selectCartTotalPrice = (state: { cart: CartState }) => {
     const priceRaw = item.totalMinPrice as unknown;
     return sum + parseCartSummaryNumber(priceRaw);
   }, 0);
+};
+
+export const selectCartExpiration = (state: { cart: CartState }) => {
+  const cartData = state.cart.cartData;
+  return (cartData?.expiresAt as string) || null;
 };
 
 function parseCartSummaryNumber(value: unknown): number {

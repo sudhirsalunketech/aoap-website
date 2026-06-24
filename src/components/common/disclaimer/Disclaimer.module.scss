@@ -1,0 +1,30 @@
+@use "@/styles/scss/_variables" as *;
+@use "@/styles/scss/_mixins" as *;
+
+.disclaimer {
+  padding: calc(var(--spacing) * 4);
+}
+
+.startIcon {
+  --icon-size: calc(var(--spacing) * 5);
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.disclaimerTitle {
+  font-size: $text-sm;
+}
+
+@include respond-to-scaled-xl {
+  .disclaimer {
+    font-size: $text-base;
+    padding: calc(var(--spacing) * 5);
+  }
+  .startIcon {
+    --icon-size: calc(var(--spacing) * 6);
+  }
+
+  .disclaimerTitle {
+    font-size: $text-lg;
+  }
+}

@@ -145,7 +145,7 @@ export function EditCartItemDialog({
 
   const fetchUnits = useCallback(async () => {
     setIsListingLoading(true);
-    if (!bookingDateRange) {
+    if (!bookingDateRange || !cartItem?.productCode) {
       return;
     }
     try {
@@ -183,13 +183,15 @@ export function EditCartItemDialog({
     } finally {
       setIsListingLoading(false);
     }
-  }, [bookingDateRange, cartItem?.productCode]);
+  }, [bookingDateRange, cartItem?.productCode, summary?.totalGuests]);
 
   const canIncrementGuests = adultCount + childCount < maxGuests;
 
   useEffect(() => {
-    fetchUnits();
-  }, [fetchUnits]);
+    if (isOpen) {
+      fetchUnits();
+    }
+  }, [fetchUnits, isOpen]);
 
   useEffect(() => {
     if (itemStart && itemEnd) {
@@ -209,7 +211,7 @@ export function EditCartItemDialog({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent
-        className={`min-w-170 px-0 pb-0 ${editStyles.dialogContent} shadow-0`}
+        className={`w-19/20 lg:min-w-170 px-0 pb-0 ${editStyles.dialogContent} shadow-0 pt-12 lg:pt-0`}
       >
         <DialogTitle className={styles.bookNowTitle}>
           {cartItem?.productName || "Title unavailable"}
@@ -271,8 +273,8 @@ export function EditCartItemDialog({
                     Select Date Preference
                   </span>
                 </div>
-                <div className="flex items-end justify-between gap-2">
-                  <div>
+                <div className="flex items-end justify-between gap-2 flex-col lg:flex-row">
+                  <div className="w-full">
                     <label className="mb-1 inline-block">
                       Stay Dates<span className="text-(--error-red)">*</span>
                     </label>
@@ -281,7 +283,7 @@ export function EditCartItemDialog({
                       trigger={
                         <Button
                           variant={ButtonVariant.OUTLINE}
-                          className="rounded-lg border-border justify-between min-w-xs"
+                          className="rounded-lg border-border justify-between w-full lg:min-w-xs"
                         >
                           {!bookingDateRange?.from && !bookingDateRange?.to
                             ? "Select A Date"
@@ -328,7 +330,10 @@ export function EditCartItemDialog({
                     </CommonPopover>
                   </div>
 
-                  <Button onClick={() => setBookingDateRange(inputDateRange)}>
+                  <Button
+                    onClick={() => setBookingDateRange(inputDateRange)}
+                    className="w-full"
+                  >
                     Check Availability
                   </Button>
                 </div>

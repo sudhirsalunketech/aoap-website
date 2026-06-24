@@ -10,6 +10,8 @@ import { selectCartCount, selectCartLoading } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
 import { ButtonVariant } from "@/types/common";
 import styles from "./styles/MyCart.module.scss";
+import { CONFIG_KEYS } from "@/constants/configKeys";
+import { useConfigFlag } from "@/hooks/useConfigFlag";
 
 type MyCartButtonProps = {
   className?: string;
@@ -19,16 +21,17 @@ export function MyCartButton({ className }: MyCartButtonProps) {
   const router = useRouter();
   const cartCount = useAppSelector((state) => selectCartCount(state));
   const isLoading = useAppSelector((state) => selectCartLoading(state));
+  const isMyCartEnabled = useConfigFlag(CONFIG_KEYS.IS_MY_CART_ENABLED);
 
   return (
     <Button
       className={cn(
-        "relative bg-white border base-text rounded-full !p-2.5",
+        "relative bg-white border base-text rounded-full",
         className,
         styles.myCartButton
       )}
       onClick={() => router.push("/cart")}
-      disabled={isLoading || !isDev()}
+      disabled={isLoading || !isMyCartEnabled}
       variant={ButtonVariant.OUTLINE}
     >
       <ShoppingCart className={styles.cartIcon} />

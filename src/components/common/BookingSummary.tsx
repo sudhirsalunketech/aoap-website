@@ -462,7 +462,7 @@ export default function BookingSummary({
     <div className="booking-summary-card">
       <div className="flex justify-center gap-4 items-center">
         <div className="p-1.5 bg-(--light-orange-100) rounded-md text-brand-orange">
-          <ShoppingCart className="3xl:size-7" />
+          <ShoppingCart className="booking-summary-card__heading-icon" />
         </div>
 
         <BookingSummaryHeading cartCount={cartCount} />

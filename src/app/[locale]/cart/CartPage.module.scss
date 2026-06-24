@@ -7,6 +7,10 @@ $spacing: calc(var(--spacing) * 7.5);
   gap: $spacing;
 }
 
+.expirationDisclaimer {
+  gap: calc(var(--spacing) * 1);
+}
+
 .main {
   padding-block: $spacing;
 }
@@ -35,5 +39,9 @@ $spacing: calc(var(--spacing) * 7.5);
 
   .main {
     padding-block: $spacing;
+  }
+
+  .expirationDisclaimer {
+    gap: calc(var(--spacing) * 2);
   }
 }

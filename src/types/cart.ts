@@ -44,6 +44,9 @@ export type CartItemAmenity = {
 
 export type CartSummary = {
   dateRangeStart: string;
+  subTotalAmount: number;
+  taxAmount: number;
+  totalAmount: number;
   dateRangeEnd: string;
   totalNights: number;
   totalGuests: number;

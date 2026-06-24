@@ -84,7 +84,7 @@ export function BookedItemCard({
           />
         </div>
 
-        <div className="flex flex-col gap-2.5 w-4/6 md:w-full lg:w-4/6">
+        <div className="flex flex-col gap-2.5 w-4/6 xl:w-full lg:w-4/6">
           <div className="flex items-start justify-between gap-3">
             <h3
               className={`${styles.title} font-medium text-brand-black truncate`}

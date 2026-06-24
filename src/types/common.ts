@@ -29,3 +29,8 @@ export interface IconProps extends Omit<
 > {
   size?: number;
 }
+
+export enum DisclaimerVariant {
+  WARNING,
+  DANGER,
+}
