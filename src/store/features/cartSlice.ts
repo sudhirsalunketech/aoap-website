@@ -614,7 +614,10 @@ function parseCartItemTotal(item: Record<string, unknown>): number {
   const snap = item.rateSnapshot as Record<string, unknown> | undefined;
   if (isAddonCartItem(item)) {
     return parseCartSummaryNumber(
-      snap?.totalPrice ?? snap?.totalWithTax ?? item.totalMinPrice
+      item.totalPrice ??
+        snap?.totalPrice ??
+        snap?.totalWithTax ??
+        item.totalMinPrice
     );
   }
   return parseCartSummaryNumber(

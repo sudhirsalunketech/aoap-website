@@ -19,7 +19,6 @@ import showToast from "@/lib/toast";
 import { cn, getCurrencyFormat } from "@/lib/utils";
 import {
   addToCartThunk,
-  deleteAddonFromCartThunk,
   deleteCartItemThunk,
   updateAddonInCartThunk,
   selectCartCheckIn,
@@ -241,8 +240,9 @@ export default function BookingSummary({
         ? {
             addonId: String(editingAddonItem.productId ?? ""),
             productId: String(editingAddonItem.productId ?? ""),
-            name: editingAddonItem.productName || "",
-            image: editingAddonItem.productImage || null,
+            name: editingAddonItem.name ?? editingAddonItem.productName ?? "",
+            image:
+              editingAddonItem.image ?? editingAddonItem.productImage ?? null,
           }
         : null,
     [editingAddonItem]
@@ -251,24 +251,16 @@ export default function BookingSummary({
   const handleConfirmDelete = () => {
     if (!deleteTarget) return;
 
-    if (deleteTarget.isAddon && cartId) {
-      dispatch(
-        deleteAddonFromCartThunk({
-          cartItemId: deleteTarget.id,
-          cartId,
-        })
-      );
-    } else {
-      dispatch(deleteCartItemThunk(deleteTarget.id));
-    }
+    dispatch(deleteCartItemThunk(deleteTarget.id));
 
     setDeleteTarget(null);
   };
 
   const handleConfirmEditAddon = async (payload: {
-    productId: string;
+    addonId: number;
     quantity: number;
     date: string;
+    guestsCount?: number;
   }) => {
     if (!cartId || !editingAddonItem) {
       showToast.error("Error", "Unable to update addon.");
@@ -284,6 +276,7 @@ export default function BookingSummary({
           cartItemId,
           cartId,
           payload: {
+            cartId,
             quantity: payload.quantity,
             date: payload.date,
           },
@@ -433,6 +426,8 @@ export default function BookingSummary({
     deleteTarget,
     onCloseDeleteModal: () => setDeleteTarget(null),
     onConfirmDelete: handleConfirmDelete,
+    checkIn,
+    checkOut,
     editingAddonItem,
     onEditingAddonOpenChange: (open: boolean) => {
       if (!open) setEditingAddonItem(null);

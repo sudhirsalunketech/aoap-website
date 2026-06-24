@@ -30,14 +30,12 @@ function AddonCarouselDetails({
   if (!mediaItems.length) return null;
 
   return (
-    <div className={styles.wrapper}>
-      <MediaCarousel
-        isEmbedded
-        mediaItems={mediaItems}
-        initialIndex={initialIndex}
-        className={cn(styles.viewport, className)}
-      />
-    </div>
+    <MediaCarousel
+      isEmbedded
+      mediaItems={mediaItems}
+      initialIndex={initialIndex}
+      className={className}
+    />
   );
 }
 

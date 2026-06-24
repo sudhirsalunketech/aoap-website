@@ -1,4 +1,5 @@
 import { Policy, Unit } from "@/lib/api/catalogs";
+import type { AddonItem } from "@/types/addon";
 import type { CartItem } from "@/types/cart";
 import { BookingData } from "@/types/bookNowPopup";
 
@@ -71,18 +72,16 @@ export type BookingSummaryContentProps = {
   deleteTarget: BookingSummaryDeleteTarget | null;
   onCloseDeleteModal: () => void;
   onConfirmDelete: () => void;
+  checkIn?: string | null;
+  checkOut?: string | null;
   editingAddonItem: CartItem | null;
   onEditingAddonOpenChange: (open: boolean) => void;
-  editingAddonPopupAddon: {
-    addonId: string;
-    productId: string;
-    name: string;
-    image: string | null;
-  } | null;
+  editingAddonPopupAddon: AddonItem | null;
   isAddonEditSubmitting: boolean;
   onConfirmEditAddon: (payload: {
-    productId: string;
+    addonId: number;
     quantity: number;
     date: string;
+    guestsCount?: number;
   }) => Promise<void>;
 };

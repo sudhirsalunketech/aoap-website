@@ -40,6 +40,8 @@ export function BookingSummaryContent({
   deleteTarget,
   onCloseDeleteModal,
   onConfirmDelete,
+  checkIn,
+  checkOut,
   editingAddonItem,
   onEditingAddonOpenChange,
   editingAddonPopupAddon,
@@ -178,7 +180,12 @@ export function BookingSummaryContent({
         open={editingAddonItem != null}
         onOpenChange={onEditingAddonOpenChange}
         addon={editingAddonPopupAddon}
-        defaultDate={editingAddonItem?.rateSnapshot?.selectedDate}
+        defaultDate={
+          editingAddonItem?.selectedDate ??
+          editingAddonItem?.rateSnapshot?.selectedDate
+        }
+        checkIn={checkIn}
+        checkOut={checkOut}
         initialQuantity={Number(editingAddonItem?.quantity)}
         isSubmitting={isAddonEditSubmitting}
         onAddToCart={onConfirmEditAddon}

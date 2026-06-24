@@ -35,6 +35,11 @@ export type AddonItem = {
   taxAmount?: number | null;
 };
 
+export type AddonDetailsPageRoute = {
+  path: string;
+  nameIncludes: readonly string[];
+};
+
 export type GetActivitiesAddonsParams = {
   page?: number;
   limit?: number;
@@ -47,13 +52,14 @@ export type GetActivitiesAddonsParams = {
 
 export type AddActivitiesAddonToCartPayload = {
   cartId: string;
-  productId: string;
+  addonId: number;
   quantity: number;
   date: string;
   guestsCount?: number;
 };
 
 export type UpdateActivitiesAddonInCartPayload = {
+  cartId: string;
   quantity: number;
   date: string;
 };
@@ -83,9 +89,10 @@ export type AddonDetailsPopupProps = {
   checkOut?: string | null;
   isSubmitting?: boolean;
   onAddToCart: (payload: {
-    productId: string;
+    addonId: number;
     quantity: number;
     date: string;
+    guestsCount?: number;
   }) => Promise<void>;
 };
 
@@ -99,8 +106,9 @@ export type AddonAddToCartPopupProps = {
   initialQuantity?: number;
   isSubmitting?: boolean;
   onAddToCart: (payload: {
-    productId: string;
+    addonId: number;
     quantity: number;
     date: string;
+    guestsCount?: number;
   }) => Promise<void>;
 };

@@ -54,6 +54,10 @@ export type CartItem = {
   productId?: string | number;
   productName?: string;
   productImage?: string;
+  name?: string;
+  image?: string | null;
+  selectedDate?: string;
+  totalPrice?: number;
   productCode: string;
   quantity?: number | string;
   unitId?: string | number | null;

@@ -128,35 +128,61 @@
 
 .addonCartCard {
   border: 1px solid $pale-gray;
-  border-radius: 0.5rem;
-  overflow: hidden;
+  border-radius: 0.75rem;
+  background: $white;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .addonCartItem {
   display: flex;
-  gap: 0.75rem;
-  padding: 0.75rem;
+  gap: 1rem;
+}
+
+.addonCartItemImage {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: $color-gray-100;
 }
 
 .addonCartItemDetails {
-  flex: 1;
-  min-width: 0;
-}
-
-.addonCartItemTitleRow {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
 .addonCartItemTitle {
   color: var(--brand-black);
   font-family: $font-poppins;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: $font-weight-semibold;
   line-height: normal;
   margin: 0;
+}
+
+.addonCartItemPriceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.addonCartItemPrice {
+  color: $brand-orange;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
 }
 
 .addonCartItemQty {
@@ -168,22 +194,9 @@
   line-height: normal;
 }
 
-.addonCartItemPrice {
-  color: $brand-orange;
-  display: flex;
-  font-family: $font-poppins;
-  font-size: 0.875rem;
-  font-weight: $font-weight-regular;
-  line-height: normal;
-  margin-top: 0.25rem;
-  text-decoration-line: underline;
-  text-underline-offset: 2px;
-}
-
 .addonCartItemActionsRow {
   display: flex;
   gap: 0.5rem;
-  padding: 0 0.75rem 0.75rem;
 }
 
 .addonCartItemActionBtn {
@@ -197,6 +210,11 @@
   flex: 1;
   justify-content: center;
   padding: 0.875rem 0;
+}
+
+.addonCartItemActionIcon {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .cartItemActionIcon {
