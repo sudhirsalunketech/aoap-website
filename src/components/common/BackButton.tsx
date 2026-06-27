@@ -5,9 +5,10 @@ import React, { useState } from "react";
 
 type BackButtonProps = {
   onClick?: () => void;
+  label?: string;
 };
 
-const BackButton = ({ onClick }: BackButtonProps) => {
+const BackButton = ({ onClick, label = "Back" }: BackButtonProps) => {
   const router = useRouter();
   const [isHover, setIsHover] = useState(false);
 
@@ -33,7 +34,7 @@ const BackButton = ({ onClick }: BackButtonProps) => {
           <ArrowLeft className="size-4 group-hover:text-(--brand-orange-200)" />
         </span>
         <span className="group-hover:text-[var(--brand-orange-200)] group-hover:underline group-hover:underline-offset-2">
-          Back
+          {label}
         </span>
       </button>
     </div>

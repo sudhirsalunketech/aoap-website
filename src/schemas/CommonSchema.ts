@@ -8,6 +8,8 @@ export const COMMON_LIMITS = {
   DESCRIPTION_MAX: 280,
   PHONE_MIN: 10,
   PHONE_MAX: 15,
+  OTP_LENGTH: 6,
+  OTP_RESEND_SECONDS: 45,
 };
 
 export const checkoutNameFieldSchema = (label: "First" | "Last") =>
@@ -30,3 +32,11 @@ export const phoneSchema = z
   .refine((value) => value === "" || /^\d{7,12}$/.test(value), {
     message: "Enter valid phone number (e.g. 1234567890)",
   });
+
+export const otpCodeSchema = z
+  .string()
+  .trim()
+  .regex(
+    new RegExp(`^\\d{${COMMON_LIMITS.OTP_LENGTH}}$`),
+    `Verification code must be ${COMMON_LIMITS.OTP_LENGTH} digits.`
+  );
