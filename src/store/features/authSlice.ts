@@ -16,6 +16,7 @@ export type GuestProfile = {
   dob: string | null;
   isEmailVerified: boolean;
   isMobileVerified: boolean;
+  authProvider?: string | null;
   addressLine1: string | null;
   addressLine2: string | null;
   city: string | null;
@@ -117,6 +118,7 @@ function normalizeProfile(apiData: any): GuestProfile {
     dob: normalizeDobForProfile(dobCandidate),
     isEmailVerified: guest.isEmailVerified ?? false,
     isMobileVerified: guest.isMobileVerified ?? false,
+    authProvider: guest.authProvider ?? apiData?.authProvider ?? null,
     addressLine1: mergedProfile?.addressLine1 ?? apiData?.addressLine1 ?? null,
     addressLine2: mergedProfile?.addressLine2 ?? apiData?.addressLine2 ?? null,
     city: mergedProfile?.city ?? apiData?.city ?? null,

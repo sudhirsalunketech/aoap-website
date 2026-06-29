@@ -399,6 +399,24 @@ export const requestEditContact = async (
   return response;
 };
 
+export type SendOtpPayload = {
+  guestId?: string;
+  type: ResendOtpChannel;
+  email?: string;
+  mobile?: string;
+};
+
+/**
+ * Send OTP for email or mobile (JWT protected).
+ * Guest id comes from JWT; optional body guestId must match the authenticated guest.
+ */
+export const sendOtp = async (payload: SendOtpPayload, authToken?: string) => {
+  const response = await axiosAPI.post("/guest/send/otp", payload, {
+    ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+  });
+  return response;
+};
+
 // Forgot / Reset Password
 export type ResetPasswordPayload = {
   email: string;
