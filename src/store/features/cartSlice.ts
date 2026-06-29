@@ -584,39 +584,21 @@ function parseCartSummaryNumber(value: unknown): number {
   return 0;
 }
 
-function isAddonCartItem(item: Record<string, unknown>): boolean {
-  const unitId = item.unitId;
-  return unitId == null || String(unitId).trim() === "";
-}
-
-/** Sum line-item subtotals — cabins and addons use different rateSnapshot fields. */
-function parseCartItemSubTotal(item: Record<string, unknown>): number {
-  const snap = item.rateSnapshot as Record<string, unknown> | undefined;
-  return parseCartSummaryNumber(
-    snap?.totalPrice ?? snap?.totalWithTax ?? item.totalMinPrice
-  );
-}
-
-/** Sum line-item totals — cabins include tax via totalWithTax; addons use totalPrice. */
-function parseCartItemTotal(item: Record<string, unknown>): number {
-  const snap = item.rateSnapshot as Record<string, unknown> | undefined;
-  if (isAddonCartItem(item)) {
-    return parseCartSummaryNumber(
-      item.totalPrice ??
-        snap?.totalPrice ??
-        snap?.totalWithTax ??
-        item.totalMinPrice
-    );
-  }
-  return parseCartSummaryNumber(
-    snap?.totalWithTax ?? snap?.totalPrice ?? item.totalMinPrice
-  );
-}
-
 /** Pre-tax subtotal for the whole cart (cabins + addons). */
 export const selectCartSummarySubTotalAmount = (state: { cart: CartState }) => {
-  const items = selectCartItems(state);
-  return items.reduce((sum, item) => sum + parseCartItemSubTotal(item), 0);
+  const summary = selectCartSummary(state);
+  return summary?.subTotalAmount;
+};
+
+export const selectCartSummaryPetFee = (state: { cart: CartState }) => {
+  const summary = selectCartSummary(state);
+  return summary?.pet_fee;
+};
+
+/** tax amount for cart. */
+export const selectCartSummaryTaxAmount = (state: { cart: CartState }) => {
+  const summary = selectCartSummary(state);
+  return summary?.taxAmount;
 };
 
 export const selectCartSummary = (state: { cart: CartState }) => {
@@ -625,8 +607,8 @@ export const selectCartSummary = (state: { cart: CartState }) => {
 
 /** Final total including tax for the whole cart (cabins + addons). */
 export const selectCartSummaryTotalAmount = (state: { cart: CartState }) => {
-  const items = selectCartItems(state);
-  return items.reduce((sum, item) => sum + parseCartItemTotal(item), 0);
+  const summary = selectCartSummary(state);
+  return summary?.totalAmount;
 };
 export const selectCartTotalCapacity = (state: { cart: CartState }) => {
   const items = selectCartItems(state);

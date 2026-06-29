@@ -25,14 +25,14 @@ import type {
   BookingSummaryDeleteTarget,
   BookingSummaryListing,
 } from "@/types/booking-summary";
-import {
-  parseCartLineTotal,
-  resolveCartProductId,
-} from "@/lib/utils/booking-summary";
+import { resolveCartProductId } from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
 import { ButtonVariant } from "@/types/common";
 import { DateFormat } from "@/types/utils";
-import { getBookingCardCheckInCheckOutString } from "@/lib/utils/cart";
+import {
+  getBookingCardCheckInCheckOutString,
+  getCartItemTotal,
+} from "@/lib/utils/cart";
 
 type BookingSummaryGroupedCartItemsProps = {
   cartItems: CartItem[];
@@ -58,7 +58,7 @@ export function BookingSummaryGroupedCartItems({
 }: BookingSummaryGroupedCartItemsProps) {
   const t = useTranslations("Listings");
   return (
-    <div className="booking-summary-card__content">
+    <div className="booking-summary-card__content no-scrollbar">
       {cartItems.map((item) => {
         const productKey = item.cartItemId;
         if (!item.unitId) {
@@ -148,7 +148,7 @@ export function BookingSummaryGroupedCartItems({
 
         const productName = (item.productName as string) || "";
         const productImage = (item.productImage as string) || "";
-        const itemTotal = parseCartLineTotal(item);
+        const itemTotal = getCurrencyFormat(getCartItemTotal(item));
 
         const productIdStr = resolveCartProductId(item);
         const listingForProduct = listings.find(
@@ -237,9 +237,7 @@ export function BookingSummaryGroupedCartItems({
                       item={item}
                       nights={nights}
                     >
-                      <span className={styles.cartItemPrice}>
-                        {getCurrencyFormat(itemTotal || 0)}
-                      </span>
+                      <span className={styles.cartItemPrice}>{itemTotal}</span>
                     </PriceBreakdownPopover>
                   </div>
                 </div>

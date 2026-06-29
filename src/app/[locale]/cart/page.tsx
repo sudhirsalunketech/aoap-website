@@ -161,8 +161,8 @@ export default function CartPage() {
                           Your cart will expire soon
                         </DisclaimerTitle>
                         <DisclaimerText>
-                          We’re holding these accommodations for you. Complete
-                          your booking your cart is expire
+                          We&apos;re holding these accommodations for you.
+                          Complete your booking before your cart expires.
                         </DisclaimerText>
                       </div>
                     </Disclaimer>

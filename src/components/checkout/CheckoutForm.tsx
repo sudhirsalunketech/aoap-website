@@ -2384,7 +2384,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
             <hr className={`${styles.line} mb-0`} />
           </div>
           <PaymentDetails
-            totalPrice={totalPrice}
+            totalPrice={totalPrice || 0}
             canPay={isAuthed || isInfoCompleted}
             onRegisterMobilePayNow={onRegisterMobilePayNow}
           />

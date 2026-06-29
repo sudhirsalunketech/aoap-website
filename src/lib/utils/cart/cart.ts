@@ -1,5 +1,6 @@
 import { getDateFormat } from "@/lib/utils";
-import { CartItem } from "@/types/cart";
+import { selectCartSummarySubTotalAmount } from "@/store/features/cartSlice";
+import { CartItem, CartSummary } from "@/types/cart";
 import { DateFormat } from "@/types/utils";
 
 export function getBookingCardCheckInCheckOutString(
@@ -28,4 +29,16 @@ export function extractFeaturesFromAmenities(item: CartItem): string[] {
   }
 
   return features;
+}
+
+export function getCartItemTotal(item: CartItem): number {
+  const totalMinPrice = item.rateSnapshot?.totalMinPrice || 0;
+  const totalPetFee = item.rateSnapshot?.pet?.petFeeAmount || 0;
+  return totalMinPrice + totalPetFee;
+}
+
+export function getCartSubTotal(summary: CartSummary | undefined): number {
+  const subTotal = summary?.subTotalAmount || 0;
+  const petFee = summary?.pet_fee || 0;
+  return subTotal + petFee;
 }

@@ -12,6 +12,8 @@ import { BookingSummaryGroupedCartItems } from "./BookingSummaryGroupedCartItems
 import LoadingSpinner from "./LoadingSpinner";
 import { SummaryLineItem } from "@/components/cart";
 import { ShareCart } from "./cart";
+import { Divider } from "./Divider";
+import { BookingSummaryTaxTooltip } from "./BookingSummaryTaxTooltip";
 
 import { BookingSummaryContentProps } from "@/types/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
@@ -25,6 +27,7 @@ export function BookingSummaryContent({
   onSkipRemainingGuestsChange,
   skipRemainingGuestsError,
   summarySubTotal,
+  summaryTax,
   summaryTotal,
   showActions,
   showMobileProceedButton,
@@ -114,13 +117,20 @@ export function BookingSummaryContent({
             </div>
           )}
 
-          <div className="border-t" />
+          <Divider />
           <div className="space-y-3 text-sm">
             <SummaryLineItem
               label={t("subtotal")}
               price={getCurrencyFormat(summarySubTotal)}
             />
-            <div className="border-t" />
+
+            <SummaryLineItem
+              label={<BookingSummaryTaxTooltip />}
+              price={getCurrencyFormat(summaryTax)}
+            />
+
+            <Divider />
+
             <SummaryLineItem
               label={t("totalAmount")}
               price={getCurrencyFormat(summaryTotal)}

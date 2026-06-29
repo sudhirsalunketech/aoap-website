@@ -10,6 +10,7 @@ import { ShoppingCart } from "@/components/icons/ShoppingCart";
 import { Button } from "@/components/ui/Button";
 import CTAButtonV2 from "./CTAButtonV2";
 import { BookingSummaryHeading } from "./booking-summary";
+import { BookingSummaryMobileSheet } from "./BookingSummaryMobileSheet";
 import { BookingSummaryContent } from "./BookingSummaryContent";
 
 import { useMobile } from "@/hooks/useMobile";
@@ -26,11 +27,11 @@ import {
   selectCartId,
   selectCartItems,
   selectCartLoading,
-  selectCartNights,
-  selectCartSummarySubTotalAmount,
   selectCartSummaryTotalAmount,
   selectCartTotalCapacity,
   selectCartCount,
+  selectCartSummaryTaxAmount,
+  selectCartSummary,
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { BookingData } from "@/types/bookNowPopup";
@@ -43,6 +44,7 @@ import type {
 } from "@/types/booking-summary";
 import { productPricingForCartFromSummary } from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
+import { getCartSubTotal } from "@/lib/utils/cart";
 
 type BookingSummaryMobileLayoutProps = {
   contentProps: BookingSummaryContentProps;
@@ -194,13 +196,14 @@ export default function BookingSummary({
   const isMobileDevice = useMobile();
   const cartItems = useAppSelector(selectCartItems);
   const cartId = useAppSelector(selectCartId);
-  const summarySubTotal = useAppSelector(selectCartSummarySubTotalAmount);
-  const summaryTotal = useAppSelector(selectCartSummaryTotalAmount);
+  const summary = useAppSelector(selectCartSummary);
+  const summarySubTotal = getCartSubTotal(summary);
+  const summaryTax = useAppSelector(selectCartSummaryTaxAmount) || 0;
+  const summaryTotal = useAppSelector(selectCartSummaryTotalAmount) || 0;
   const loading = useAppSelector(selectCartLoading);
 
   const cartCheckIn = useAppSelector(selectCartCheckIn);
   const cartCheckOut = useAppSelector(selectCartCheckOut);
-  const cartNights = useAppSelector(selectCartNights);
   const cartGuestCount = useAppSelector(selectCartTotalCapacity);
 
   const checkIn = checkInProp ?? cartCheckIn;
@@ -400,7 +403,7 @@ export default function BookingSummary({
     prevRemainingGuestsRef.current = remainingGuests;
   }, [remainingGuests, skipRemainingGuests]);
 
-  const contentProps = {
+  const contentProps: BookingSummaryContentProps = {
     loading,
     cartItems: normalizedCartItems,
     remainingGuests,
@@ -411,6 +414,7 @@ export default function BookingSummary({
     },
     skipRemainingGuestsError,
     summarySubTotal,
+    summaryTax,
     summaryTotal,
     showActions,
     showMobileProceedButton,
@@ -443,18 +447,18 @@ export default function BookingSummary({
 
   if (useMobileLayout) {
     return (
-      <BookingSummaryMobileLayout
-        contentProps={contentProps}
+      <BookingSummaryMobileSheet
         showActions={showActions}
-        listingsHref={listingsHref}
         summaryTotal={summaryTotal}
+        heading={<BookingSummaryHeading cartCount={cartCount} />}
         showMobileProceedButton={showMobileProceedButton}
         isProceeding={isProceeding}
         proceedDisabled={proceedDisabled}
-        resolvedProceedButtonLabel={resolvedProceedButtonLabel}
+        proceedHrefProp={proceedHrefProp ?? "/checkout-page"}
         mobileProceedButtonLabel={mobileProceedButtonLabel}
-        onProceedToPayment={handleProceedToPayment}
-      />
+      >
+        <BookingSummaryContent {...contentProps} />
+      </BookingSummaryMobileSheet>
     );
   }
 

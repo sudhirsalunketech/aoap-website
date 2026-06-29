@@ -15,9 +15,13 @@ import { useConfigFlag } from "@/hooks/useConfigFlag";
 
 type MyCartButtonProps = {
   className?: string;
+  isCartButtonHidden?: boolean;
 };
 
-export function MyCartButton({ className }: MyCartButtonProps) {
+export function MyCartButton({
+  className,
+  isCartButtonHidden,
+}: MyCartButtonProps) {
   const router = useRouter();
   const cartCount = useAppSelector((state) => selectCartCount(state));
   const isLoading = useAppSelector((state) => selectCartLoading(state));
@@ -28,7 +32,8 @@ export function MyCartButton({ className }: MyCartButtonProps) {
       className={cn(
         "relative bg-white border base-text rounded-full",
         className,
-        styles.myCartButton
+        styles.myCartButton,
+        isCartButtonHidden && "hidden"
       )}
       onClick={() => router.push("/cart")}
       disabled={isLoading || !isMyCartEnabled}

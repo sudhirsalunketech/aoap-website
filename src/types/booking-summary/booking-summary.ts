@@ -52,6 +52,7 @@ export type BookingSummaryContentProps = {
   onSkipRemainingGuestsChange: (checked: boolean) => void;
   skipRemainingGuestsError: boolean;
   summarySubTotal: number;
+  summaryTax: number;
   summaryTotal: number;
   showActions: boolean;
   showMobileProceedButton: boolean;

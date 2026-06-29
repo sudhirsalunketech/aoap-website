@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type SummaryLineItemProps = {
-  label: string;
+  label: ReactNode;
   price: ReactNode;
   labelClassName?: string;
   priceClassName?: string;

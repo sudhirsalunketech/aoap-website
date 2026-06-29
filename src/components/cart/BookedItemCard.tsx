@@ -23,8 +23,8 @@ import { CartItem } from "@/types/cart";
 import {
   extractFeaturesFromAmenities,
   getBookingCardCheckInCheckOutString,
+  getCartItemTotal,
 } from "@/lib/utils/cart";
-import { parseCartLineTotal } from "@/lib/utils/booking-summary";
 
 type BookedItemCardProps = {
   children?: ReactNode;
@@ -42,7 +42,7 @@ export function BookedItemCard({
   className,
 }: BookedItemCardProps) {
   const nights = getNightDifference(item.startDate || "", item.endDate || "");
-  const lineTotal = parseCartLineTotal(item);
+  const lineTotal = getCartItemTotal(item);
   const name = item?.productName || "";
   const dateRange = getBookingCardCheckInCheckOutString(
     item.startDate,

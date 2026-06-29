@@ -13,10 +13,13 @@ import { useAppSelector } from "@/store/hooks";
 import {
   selectCartItems,
   selectCartLoading,
-  selectCartNights,
   selectCartSummary,
+  selectCartSummaryTaxAmount,
+  selectCartSummaryTotalAmount,
 } from "@/store/features/cartSlice";
 import { CartItem } from "@/types/cart";
+import { BookingSummaryTaxTooltip } from "../common";
+import { getCartItemTotal, getCartSubTotal } from "@/lib/utils/cart";
 
 type CartBookingSummaryProps = {
   className?: string;
@@ -26,20 +29,11 @@ export function CartBookingSummary({ className }: CartBookingSummaryProps) {
   const router = useRouter();
   const isCartLoading = useAppSelector(selectCartLoading);
   const cartItems = useAppSelector(selectCartItems) as CartItem[];
-  const nights = useAppSelector(selectCartNights);
   const summary = useAppSelector(selectCartSummary);
 
-  const { subTotal, total, tax } = useMemo(() => {
-    const subTotal = summary?.subTotalAmount || 0;
-    const total = summary?.totalAmount || 0;
-    const tax = summary?.taxAmount || 0;
-
-    return {
-      subTotal: getCurrencyFormat(subTotal),
-      total: getCurrencyFormat(total),
-      tax: getCurrencyFormat(tax),
-    };
-  }, [summary?.subTotalAmount, summary?.totalAmount, summary?.taxAmount]);
+  const subTotal = getCartSubTotal(summary) || 0;
+  const tax = useAppSelector(selectCartSummaryTaxAmount) || 0;
+  const total = useAppSelector(selectCartSummaryTotalAmount) || 0;
 
   return (
     <div
@@ -54,29 +48,39 @@ export function CartBookingSummary({ className }: CartBookingSummaryProps) {
         <LoadingSpinner message="Loading summary..." />
       ) : (
         <div className={`flex flex-col ${styles.subSummary}`}>
-          {cartItems.map((item) => {
-            const price = (item.rateSnapshot?.pricePerNight || 0) * nights;
-            return (
-              <SummaryLineItem
-                key={`${item.cartItemId}-summary-line-item`}
-                label={item?.productName || "N/A"}
-                price={getCurrencyFormat(price)}
-                priceClassName="underline"
-              />
-            );
-          })}
+          <div
+            className={`flex flex-col ${styles.subSummary} max-h-45 overflow-y-auto`}
+          >
+            {cartItems.map((item) => {
+              const price = getCartItemTotal(item);
+              return (
+                <SummaryLineItem
+                  key={`${item.cartItemId}-summary-line-item`}
+                  label={item?.productName || "N/A"}
+                  price={getCurrencyFormat(price)}
+                  priceClassName="underline"
+                />
+              );
+            })}
+          </div>
 
           <div className="border-t border-border-light-blue" />
 
-          <SummaryLineItem label="Subtotal" price={subTotal} />
+          <SummaryLineItem
+            label="Subtotal"
+            price={getCurrencyFormat(subTotal)}
+          />
 
-          <SummaryLineItem label="Tax" price={tax} />
+          <SummaryLineItem
+            label={<BookingSummaryTaxTooltip />}
+            price={getCurrencyFormat(tax)}
+          />
 
           <div className="border-t border-border-light-blue" />
 
           <SummaryLineItem
             label="Total Amount"
-            price={total}
+            price={getCurrencyFormat(total)}
             labelClassName={`font-semibold ${styles.totalLineItem}`}
             priceClassName={`font-semibold ${styles.totalLineItem}`}
           />
