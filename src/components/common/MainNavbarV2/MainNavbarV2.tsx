@@ -215,6 +215,7 @@ export default function MainNavbarV2({
   const isBookingEngineEabled = useConfigFlag(
     CONFIG_KEYS.ENABLE_BOOKING_ENGINE
   );
+  const isMyCartEnabled = useConfigFlag(CONFIG_KEYS.IS_MY_CART_ENABLED);
 
   const pathname = usePathname();
   const isAccountActive = pathname.includes("/account");
@@ -318,6 +319,8 @@ export default function MainNavbarV2({
   }, [isMobile, activeMenu, stickyByDefault]);
 
   const isDropdownActive = Boolean(activeMenu);
+  const isCartButtonHidden =
+    !authMounted || !isBookingEngineEabled || !isMyCartEnabled;
 
   // Navigation items
   const navItems = useMemo(
@@ -569,9 +572,10 @@ export default function MainNavbarV2({
                 >
                   <PhoneCall />
                 </a>
-                {authMounted && isBookingEngineEabled && (
-                  <MyCartButton className="border-white bg-transparent" />
-                )}
+                <MyCartButton
+                  isCartButtonHidden={isCartButtonHidden}
+                  className="border-white bg-transparent"
+                />
                 {authMounted && !hideAuth && showLoginButton && (
                   <>
                     {isAuthed ? (
@@ -742,9 +746,10 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA */}
             <div className="absolute right-[20px] top-1/2 -translate-y-1/2 flex items-center gap-4 shrink-0">
-              {authMounted && isBookingEngineEabled && (
-                <MyCartButton className="bg-transparent text-white border-white hover:bg-transparent" />
-              )}
+              <MyCartButton
+                isCartButtonHidden={isCartButtonHidden}
+                className="bg-transparent text-white border-white hover:bg-transparent"
+              />
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button
@@ -935,7 +940,7 @@ export default function MainNavbarV2({
 
             {/* Right side: Login/CTA - absolute right */}
             <div className="absolute right-[20px] flex items-center gap-4 shrink-0">
-              {authMounted && isBookingEngineEabled && <MyCartButton />}
+              <MyCartButton isCartButtonHidden={isCartButtonHidden} />
               {authMounted && !hideAuth && showLoginButton && !isAuthed && (
                 <SignUpPopup>
                   <button

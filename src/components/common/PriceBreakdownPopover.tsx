@@ -8,13 +8,17 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { SummaryLineItem } from "@/components/cart";
+import { Divider } from "./Divider";
 
 import styles from "./styles/PriceBreakdownPopover.module.scss";
-import { getCurrencyFormat } from "@/lib/utils";
+import { getCurrencyFormat, pluralize } from "@/lib/utils";
+import { CartItem } from "@/types/cart";
+import { getCartItemTotal } from "@/lib/utils/cart";
 
 type PriceBreakdownPopoverProps = {
   productName: string;
-  item: Record<string, unknown>;
+  item: CartItem;
   nights: number;
   children: React.ReactNode;
 };
@@ -25,19 +29,31 @@ export default function PriceBreakdownPopover({
   nights,
   children,
 }: PriceBreakdownPopoverProps) {
-  const rateSnapshot = (item.rateSnapshot as Record<string, unknown>) || {};
+  const rateSnapshot = item.rateSnapshot;
 
-  const stayNightRaw = rateSnapshot.stayNight ?? item.stayNights ?? nights ?? 0;
-  const stayNight =
-    typeof stayNightRaw === "string"
-      ? parseInt(stayNightRaw, 10) || 0
-      : Number(stayNightRaw) || 0;
+  const totalMinPrice = Number(
+    rateSnapshot?.totalMinPrice ?? item.totalMinPrice
+  );
+  const totalMinPriceLabel = getCurrencyFormat(totalMinPrice);
+  const totalPrice = getCurrencyFormat(Number(getCartItemTotal(item)));
+  const pricePerNight = getCurrencyFormat(Number(rateSnapshot?.pricePerNight));
+  const calculatedPricePerNight = getCurrencyFormat(totalMinPrice / nights);
+  const petFeeSingle = getCurrencyFormat(rateSnapshot?.pet?.petFeePerUnit || 0);
+  const petFeeTotal = getCurrencyFormat(rateSnapshot?.pet?.petFeeAmount || 0);
+  const petCount = rateSnapshot?.pet?.petCount || 0;
 
-  const totalMinPrice = rateSnapshot.totalMinPrice ?? item.totalMinPrice;
-  const taxAmount = rateSnapshot.taxAmount;
-  const totalWithTax = rateSnapshot.totalWithTax;
-
-  const nightLabel = stayNight === 1 ? "night" : "nights";
+  const nightLabel = pluralize({
+    length: nights,
+    singular: "Night",
+    plural: "Nights",
+    showCount: true,
+  });
+  const petLabel = pluralize({
+    length: petCount,
+    singular: "Pet",
+    plural: "Pets",
+    showCount: true,
+  });
 
   return (
     <TooltipProvider>
@@ -45,34 +61,31 @@ export default function PriceBreakdownPopover({
         <TooltipTrigger>{children}</TooltipTrigger>
         <TooltipContent side="left" align="start">
           <div className={styles.priceBreakdown}>
-            <h3 className={styles.productTitle}>{productName}</h3>
+            <h3 className={styles.productTitle}>
+              {productName}-&nbsp;{item?.unitName || "Unit name N/A"}
+            </h3>
 
             <div className={styles.breakdownSection}>
-              <div className={styles.breakdownRow}>
-                <span className={styles.breakdownLabel}>
-                  {getCurrencyFormat(Number(totalMinPrice))} x {stayNight}{" "}
-                  {nightLabel}
-                </span>
-                <span className={styles.breakdownValue}>
-                  {getCurrencyFormat(Number(totalMinPrice))}
-                </span>
-              </div>
-              <div className={styles.breakdownRow}>
-                <span className={styles.breakdownLabel}>Taxes</span>
-                <span className={styles.breakdownValue}>
-                  {getCurrencyFormat(Number(taxAmount))}
-                </span>
-              </div>
+              <SummaryLineItem
+                label={`${pricePerNight || calculatedPricePerNight} x ${nightLabel}`}
+                price={totalMinPriceLabel}
+                labelClassName="text-gray-500"
+              />
+              {petCount > 0 && (
+                <SummaryLineItem
+                  label={`${petFeeSingle} x ${petLabel}`}
+                  price={petFeeTotal}
+                  labelClassName="text-gray-500"
+                />
+              )}
             </div>
-
-            <div className={styles.totalSection}>
-              <div className={styles.breakdownRow}>
-                <span className={styles.productTitle}>Total</span>
-                <span className={styles.productTitle}>
-                  {getCurrencyFormat(Number(totalWithTax))}
-                </span>
-              </div>
-            </div>
+            <Divider />
+            <SummaryLineItem
+              label={"Total"}
+              labelClassName="font-semibold"
+              price={totalPrice}
+              priceClassName="font-semibold"
+            />
           </div>
         </TooltipContent>
       </Tooltip>

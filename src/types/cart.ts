@@ -21,6 +21,12 @@ export type CartUnitMeta = {
   unitCode?: string;
 };
 
+export type CartRateSnapshotPetBreakdown = {
+  petCount: number;
+  petFeeAmount: number;
+  petFeePerUnit: number;
+};
+
 export type CartRateSnapshot = {
   totalWithTax?: number | string;
   totalPrice?: number | string;
@@ -28,7 +34,13 @@ export type CartRateSnapshot = {
   quantity?: number;
   pricePerNight?: number;
   taxAmount?: number;
+  totalMinPrice?: number;
+  pet: CartRateSnapshotPetBreakdown;
 };
+
+export type BookingModalCounter = Required<
+  Omit<CartGuestAttribute, "adults" | "children" | "pets">
+>;
 
 export type CartProductMeta = {
   productId?: number;
@@ -44,9 +56,14 @@ export type CartItemAmenity = {
 
 export type CartSummary = {
   dateRangeStart: string;
+  subTotalAmount: number;
+  taxAmount: number;
+  totalAmount: number;
   dateRangeEnd: string;
+  pet_fee: number;
   totalNights: number;
   totalGuests: number;
+  taxPercentage: number;
 };
 
 export type CartItem = {
@@ -54,6 +71,10 @@ export type CartItem = {
   productId?: string | number;
   productName?: string;
   productImage?: string;
+  name?: string;
+  image?: string | null;
+  selectedDate?: string;
+  totalPrice?: number;
   productCode: string;
   quantity?: number | string;
   unitId?: string | number | null;

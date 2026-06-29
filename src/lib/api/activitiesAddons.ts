@@ -57,7 +57,9 @@ export const updateActivitiesAddonInCart = (
   cartItemId: string,
   payload: UpdateActivitiesAddonInCartPayload
 ) => {
-  return axiosAPI.put(`/master/addons/cart/${cartItemId}`, payload);
+  return axiosAPI.put(`/master/addons/cart/${cartItemId}`, payload, {
+    params: { cartId: payload.cartId },
+  });
 };
 
 export const deleteActivitiesAddonFromCart = (cartItemId: string) => {

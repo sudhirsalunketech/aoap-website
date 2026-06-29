@@ -10,6 +10,7 @@ import { ShoppingCart } from "@/components/icons/ShoppingCart";
 import { Button } from "@/components/ui/Button";
 import CTAButtonV2 from "./CTAButtonV2";
 import { BookingSummaryHeading } from "./booking-summary";
+import { BookingSummaryMobileSheet } from "./BookingSummaryMobileSheet";
 import { BookingSummaryContent } from "./BookingSummaryContent";
 
 import { useMobile } from "@/hooks/useMobile";
@@ -19,7 +20,6 @@ import showToast from "@/lib/toast";
 import { cn, getCurrencyFormat } from "@/lib/utils";
 import {
   addToCartThunk,
-  deleteAddonFromCartThunk,
   deleteCartItemThunk,
   updateAddonInCartThunk,
   selectCartCheckIn,
@@ -27,11 +27,11 @@ import {
   selectCartId,
   selectCartItems,
   selectCartLoading,
-  selectCartNights,
-  selectCartSummarySubTotalAmount,
   selectCartSummaryTotalAmount,
   selectCartTotalCapacity,
   selectCartCount,
+  selectCartSummaryTaxAmount,
+  selectCartSummary,
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { BookingData } from "@/types/bookNowPopup";
@@ -44,6 +44,7 @@ import type {
 } from "@/types/booking-summary";
 import { productPricingForCartFromSummary } from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
+import { getCartSubTotal } from "@/lib/utils/cart";
 
 type BookingSummaryMobileLayoutProps = {
   contentProps: BookingSummaryContentProps;
@@ -195,13 +196,14 @@ export default function BookingSummary({
   const isMobileDevice = useMobile();
   const cartItems = useAppSelector(selectCartItems);
   const cartId = useAppSelector(selectCartId);
-  const summarySubTotal = useAppSelector(selectCartSummarySubTotalAmount);
-  const summaryTotal = useAppSelector(selectCartSummaryTotalAmount);
+  const summary = useAppSelector(selectCartSummary);
+  const summarySubTotal = getCartSubTotal(summary);
+  const summaryTax = useAppSelector(selectCartSummaryTaxAmount) || 0;
+  const summaryTotal = useAppSelector(selectCartSummaryTotalAmount) || 0;
   const loading = useAppSelector(selectCartLoading);
 
   const cartCheckIn = useAppSelector(selectCartCheckIn);
   const cartCheckOut = useAppSelector(selectCartCheckOut);
-  const cartNights = useAppSelector(selectCartNights);
   const cartGuestCount = useAppSelector(selectCartTotalCapacity);
 
   const checkIn = checkInProp ?? cartCheckIn;
@@ -241,8 +243,9 @@ export default function BookingSummary({
         ? {
             addonId: String(editingAddonItem.productId ?? ""),
             productId: String(editingAddonItem.productId ?? ""),
-            name: editingAddonItem.productName || "",
-            image: editingAddonItem.productImage || null,
+            name: editingAddonItem.name ?? editingAddonItem.productName ?? "",
+            image:
+              editingAddonItem.image ?? editingAddonItem.productImage ?? null,
           }
         : null,
     [editingAddonItem]
@@ -251,24 +254,16 @@ export default function BookingSummary({
   const handleConfirmDelete = () => {
     if (!deleteTarget) return;
 
-    if (deleteTarget.isAddon && cartId) {
-      dispatch(
-        deleteAddonFromCartThunk({
-          cartItemId: deleteTarget.id,
-          cartId,
-        })
-      );
-    } else {
-      dispatch(deleteCartItemThunk(deleteTarget.id));
-    }
+    dispatch(deleteCartItemThunk(deleteTarget.id));
 
     setDeleteTarget(null);
   };
 
   const handleConfirmEditAddon = async (payload: {
-    productId: string;
+    addonId: number;
     quantity: number;
     date: string;
+    guestsCount?: number;
   }) => {
     if (!cartId || !editingAddonItem) {
       showToast.error("Error", "Unable to update addon.");
@@ -284,6 +279,7 @@ export default function BookingSummary({
           cartItemId,
           cartId,
           payload: {
+            cartId,
             quantity: payload.quantity,
             date: payload.date,
           },
@@ -407,7 +403,7 @@ export default function BookingSummary({
     prevRemainingGuestsRef.current = remainingGuests;
   }, [remainingGuests, skipRemainingGuests]);
 
-  const contentProps = {
+  const contentProps: BookingSummaryContentProps = {
     loading,
     cartItems: normalizedCartItems,
     remainingGuests,
@@ -418,6 +414,7 @@ export default function BookingSummary({
     },
     skipRemainingGuestsError,
     summarySubTotal,
+    summaryTax,
     summaryTotal,
     showActions,
     showMobileProceedButton,
@@ -433,6 +430,8 @@ export default function BookingSummary({
     deleteTarget,
     onCloseDeleteModal: () => setDeleteTarget(null),
     onConfirmDelete: handleConfirmDelete,
+    checkIn,
+    checkOut,
     editingAddonItem,
     onEditingAddonOpenChange: (open: boolean) => {
       if (!open) setEditingAddonItem(null);
@@ -448,18 +447,18 @@ export default function BookingSummary({
 
   if (useMobileLayout) {
     return (
-      <BookingSummaryMobileLayout
-        contentProps={contentProps}
+      <BookingSummaryMobileSheet
         showActions={showActions}
-        listingsHref={listingsHref}
         summaryTotal={summaryTotal}
+        heading={<BookingSummaryHeading cartCount={cartCount} />}
         showMobileProceedButton={showMobileProceedButton}
         isProceeding={isProceeding}
         proceedDisabled={proceedDisabled}
-        resolvedProceedButtonLabel={resolvedProceedButtonLabel}
+        proceedHrefProp={proceedHrefProp ?? "/checkout-page"}
         mobileProceedButtonLabel={mobileProceedButtonLabel}
-        onProceedToPayment={handleProceedToPayment}
-      />
+      >
+        <BookingSummaryContent {...contentProps} />
+      </BookingSummaryMobileSheet>
     );
   }
 
@@ -467,7 +466,7 @@ export default function BookingSummary({
     <div className="booking-summary-card">
       <div className="flex justify-center gap-4 items-center">
         <div className="p-1.5 bg-(--light-orange-100) rounded-md text-brand-orange">
-          <ShoppingCart className="3xl:size-7" />
+          <ShoppingCart className="booking-summary-card__heading-icon" />
         </div>
 
         <BookingSummaryHeading cartCount={cartCount} />

@@ -22,7 +22,11 @@ import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import { Button } from "@/components/ui/Button";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 
-import { CartGuestAttribute, CartItem } from "@/types/cart";
+import {
+  BookingModalCounter,
+  CartGuestAttribute,
+  CartItem,
+} from "@/types/cart";
 import editStyles from "./EditCartItemDialog.module.scss";
 import {
   cn,
@@ -65,47 +69,47 @@ export function EditCartItemDialog({
   const isMobile = useMobile();
   const dispatch = useAppDispatch();
   const summary = useAppSelector(selectCartSummary);
+  const [counterCounts, setCounterCounts] = useState<BookingModalCounter>({
+    adult: 1,
+    child: 0,
+    pet: 0,
+  });
 
   const isCartLoading = useAppSelector(selectCartLoading);
   const title = cartItem?.productName || "Title unavailable";
   const selectedUnitId = cartItem?.unitId;
-  const adultCount = cartItem?.attribute?.adult || 0;
-  const childCount = cartItem?.attribute?.children || 0;
-  const petCount = cartItem?.attribute?.pet || 0;
+  const adultCount = counterCounts.adult || 0;
+  const childCount = counterCounts.child;
   const itemStart = cartItem?.startDate;
   const itemEnd = cartItem?.endDate;
   const today = getTodaysDate();
-  const maxGuests = cartItem?.guestsCount || 0;
 
   const [bookingDateRange, setBookingDateRange] = useState<RequiredDateRange>();
   const [inputDateRange, setInputDateRange] = useState<RequiredDateRange>();
   const [units, setUnits] = useState<Unit[]>([]);
+  const [maxGuests, setMaxGuests] = useState<number>(1);
   const [isListingLoading, setIsListingLoading] = useState<boolean>(true);
 
   const setCount = (addFor: CartGuestAttribute) => {
-    let currAdultCount = cartItem?.attribute?.adult || 0;
-    let currChildCount = cartItem?.attribute?.children || 0;
-    let currpPetCount = cartItem?.attribute?.pet || 0;
+    let currAdultCount = counterCounts.adult || 0;
+    let currChildCount = counterCounts.child || 0;
+    let currPetCount = counterCounts.pet || 0;
 
     if (addFor.adult !== undefined) {
       currAdultCount = addFor.adult;
     }
-    if (addFor.children !== undefined) {
-      currChildCount = addFor.children;
+    if (addFor.child !== undefined) {
+      currChildCount = addFor.child;
     }
     if (addFor.pet !== undefined) {
-      currpPetCount = addFor.pet;
+      currPetCount = addFor.pet;
     }
 
     if (cartItem?.productCode) {
-      setCartItem({
-        ...cartItem,
-        attribute: {
-          ...cartItem?.attribute,
-          adult: currAdultCount,
-          children: currChildCount,
-          pet: currpPetCount,
-        },
+      setCounterCounts({
+        adult: currAdultCount,
+        child: currChildCount,
+        pet: currPetCount,
       });
     }
   };
@@ -122,9 +126,6 @@ export function EditCartItemDialog({
   };
 
   const handleUpdate = async () => {
-    if (canIncrementGuests) {
-      showToast.error("Error", "Please alot all guests before booking.");
-    }
     if (cartItem?.productId && bookingDateRange) {
       const startDate = getDateFormat(
         bookingDateRange.from,
@@ -134,18 +135,27 @@ export function EditCartItemDialog({
         bookingDateRange.to,
         DateFormat.DATE_IN_YYYY_MM_DD
       );
+      const guestsCount = counterCounts.adult + counterCounts.child;
       const response = await dispatch(
-        updateCartItemThunk({ ...cartItem, startDate, endDate })
+        updateCartItemThunk({
+          ...cartItem,
+          startDate,
+          endDate,
+          attribute: counterCounts,
+          guestsCount,
+        })
       );
       if (response.meta.requestStatus === "fulfilled") {
         setIsOpen(false);
+      } else {
+        resetCounter();
       }
     }
   };
 
   const fetchUnits = useCallback(async () => {
     setIsListingLoading(true);
-    if (!bookingDateRange) {
+    if (!bookingDateRange || !cartItem?.productCode) {
       return;
     }
     try {
@@ -169,6 +179,10 @@ export function EditCartItemDialog({
           if (product.catalogProduct?.units) {
             setUnits(product.catalogProduct.units);
           }
+          const maxGuests = product?.catalogProduct?.attributes?.people;
+          if (maxGuests) {
+            setMaxGuests(maxGuests);
+          }
         });
       }
     } catch (e) {
@@ -183,13 +197,23 @@ export function EditCartItemDialog({
     } finally {
       setIsListingLoading(false);
     }
-  }, [bookingDateRange, cartItem?.productCode]);
+  }, [bookingDateRange, cartItem?.productCode, summary?.totalGuests]);
 
-  const canIncrementGuests = adultCount + childCount < maxGuests;
+  const resetCounter = useCallback(() => {
+    setCounterCounts({
+      adult: cartItem?.attribute?.adult || 1,
+      child: cartItem?.attribute?.child || 0,
+      pet: cartItem?.attribute?.pet || 0,
+    });
+  }, [cartItem]);
+
+  const canIncreaseGuests = adultCount + childCount < maxGuests;
 
   useEffect(() => {
-    fetchUnits();
-  }, [fetchUnits]);
+    if (isOpen) {
+      fetchUnits();
+    }
+  }, [fetchUnits, isOpen]);
 
   useEffect(() => {
     if (itemStart && itemEnd) {
@@ -206,10 +230,14 @@ export function EditCartItemDialog({
     }
   }, [itemStart, itemEnd]);
 
+  useEffect(() => {
+    resetCounter();
+  }, [resetCounter]);
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent
-        className={`min-w-170 px-0 pb-0 ${editStyles.dialogContent} shadow-0`}
+        className={`w-19/20 lg:min-w-170 px-0 pb-0 ${editStyles.dialogContent} shadow-0 pt-12 lg:pt-0`}
       >
         <DialogTitle className={styles.bookNowTitle}>
           {cartItem?.productName || "Title unavailable"}
@@ -271,8 +299,8 @@ export function EditCartItemDialog({
                     Select Date Preference
                   </span>
                 </div>
-                <div className="flex items-end justify-between gap-2">
-                  <div>
+                <div className="flex items-end justify-between gap-2 flex-col lg:flex-row">
+                  <div className="w-full lg:w-auto">
                     <label className="mb-1 inline-block">
                       Stay Dates<span className="text-(--error-red)">*</span>
                     </label>
@@ -281,7 +309,7 @@ export function EditCartItemDialog({
                       trigger={
                         <Button
                           variant={ButtonVariant.OUTLINE}
-                          className="rounded-lg border-border justify-between min-w-xs"
+                          className="rounded-lg border-border justify-between w-full lg:min-w-xs"
                         >
                           {!bookingDateRange?.from && !bookingDateRange?.to
                             ? "Select A Date"
@@ -328,7 +356,10 @@ export function EditCartItemDialog({
                     </CommonPopover>
                   </div>
 
-                  <Button onClick={() => setBookingDateRange(inputDateRange)}>
+                  <Button
+                    onClick={() => setBookingDateRange(inputDateRange)}
+                    className="w-full lg:w-auto"
+                  >
                     Check Availability
                   </Button>
                 </div>
@@ -419,7 +450,7 @@ export function EditCartItemDialog({
                               <div className="flex items-center gap-3">
                                 <CounterInput
                                   minValue={1}
-                                  canIncrement={canIncrementGuests}
+                                  canIncrement={canIncreaseGuests}
                                   count={adultCount}
                                   setCount={(count) => {
                                     setCount({ adult: count });
@@ -435,10 +466,10 @@ export function EditCartItemDialog({
                               <div className="flex items-center gap-3">
                                 <CounterInput
                                   minValue={0}
+                                  canIncrement={canIncreaseGuests}
                                   count={childCount}
-                                  canIncrement={canIncrementGuests}
                                   setCount={(count) => {
-                                    setCount({ children: count });
+                                    setCount({ child: count });
                                   }}
                                   label=""
                                 />
@@ -449,8 +480,7 @@ export function EditCartItemDialog({
                               <div className="flex items-center gap-3">
                                 <CounterInput
                                   minValue={0}
-                                  count={petCount}
-                                  canIncrement={false}
+                                  count={counterCounts.pet}
                                   setCount={(count) => {
                                     setCount({ pet: count });
                                   }}
@@ -491,7 +521,7 @@ export function EditCartItemDialog({
               // !canBook && "opacity-50 cursor-not-allowed"
             )}
           >
-            <span>Book this cabin</span>
+            <span>Update</span>
             <div className="filter-apply-button-icon">
               <Image
                 src="/icons/orange-circle-arrow.svg"

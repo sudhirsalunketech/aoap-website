@@ -399,6 +399,24 @@ export const requestEditContact = async (
   return response;
 };
 
+export type SendOtpPayload = {
+  guestId?: string;
+  type: ResendOtpChannel;
+  email?: string;
+  mobile?: string;
+};
+
+/**
+ * Send OTP for email or mobile (JWT protected).
+ * Guest id comes from JWT; optional body guestId must match the authenticated guest.
+ */
+export const sendOtp = async (payload: SendOtpPayload, authToken?: string) => {
+  const response = await axiosAPI.post("/guest/send/otp", payload, {
+    ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+  });
+  return response;
+};
+
 // Forgot / Reset Password
 export type ResetPasswordPayload = {
   email: string;
@@ -459,4 +477,48 @@ export const SetNewPassword = async (payload: changePasswordPayload) => {
     payload
   );
   return response as unknown as ChangePasswordResponse;
+};
+
+export type RestoreAccountOtpPayload = {
+  msscord: string;
+  email: string;
+  mobile: string;
+  type: ResendOtpChannel;
+};
+
+export type RestoreAccountVerifyOtpPayload = RestoreAccountOtpPayload & {
+  otp: string;
+};
+
+export type RestoreAccountOtpResponse = {
+  statusCode?: number;
+  message?: string;
+};
+
+/**
+ * Send OTP to restore a deleted guest account.
+ * Public endpoint — validates msscord from the deletion email link.
+ */
+export const sendRestoreAccountOtp = async (
+  payload: RestoreAccountOtpPayload
+): Promise<RestoreAccountOtpResponse> => {
+  const response = await axiosAPI.post<RestoreAccountOtpResponse>(
+    "/guest/account/restore/send-otp",
+    payload
+  );
+  return response as unknown as RestoreAccountOtpResponse;
+};
+
+/**
+ * Verify OTP and restore a deleted guest account.
+ * Public endpoint — reactivates the account on success.
+ */
+export const verifyRestoreAccountOtp = async (
+  payload: RestoreAccountVerifyOtpPayload
+): Promise<RestoreAccountOtpResponse> => {
+  const response = await axiosAPI.post<RestoreAccountOtpResponse>(
+    "/guest/account/restore/verify-otp",
+    payload
+  );
+  return response as unknown as RestoreAccountOtpResponse;
 };

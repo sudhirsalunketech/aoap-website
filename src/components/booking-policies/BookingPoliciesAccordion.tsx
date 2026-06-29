@@ -45,7 +45,7 @@ function PolicyUl({ items }: { items: PolicyListItem[] }) {
       {items.map((li, j) => {
         const useRichLayout = Boolean(
           (li.bold != null && li.bold !== "") ||
-          (li.paragraphs != null && li.paragraphs.length > 0)
+            (li.paragraphs != null && li.paragraphs.length > 0)
         );
 
         if (!useRichLayout) {

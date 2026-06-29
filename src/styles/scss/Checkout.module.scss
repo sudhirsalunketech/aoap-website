@@ -867,6 +867,132 @@
   background: var(--surface-bg-soft) !important;
 }
 
+.phoneInputWithVerify {
+  position: relative;
+  width: 100%;
+}
+
+.phoneVerifyColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.phoneEmailRow {
+  grid-column: 1 / -1;
+}
+
+.phoneVerifyBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid $brand-orange-200;
+  border-radius: 0.75rem;
+  background-color: $light-orange-100;
+}
+
+.phoneVerifyBannerIconWrap {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid $brand-orange-200;
+  border-radius: 9999px;
+  background: $light-orange-100;
+}
+
+.phoneVerifyBannerPhoneIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--brand-black);
+}
+
+.phoneVerifyBannerBadge {
+  position: absolute;
+  right: -0.125rem;
+  bottom: -0.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoneVerifyBannerBadgeIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: $brand-orange;
+  fill: $brand-orange;
+  stroke: $white;
+}
+
+.phoneVerifyBannerTitle {
+  margin: 0 0 0.25rem;
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: 1rem;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+}
+
+.phoneVerifyBannerText {
+  margin: 0;
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: $font-weight-regular;
+  line-height: 1.25rem;
+}
+
+.phoneInputWithVerifyField {
+  padding-right: 4.75rem !important;
+}
+
+.phoneVerifyAction {
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: $brand-orange-200;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.phoneVerifiedBadge {
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 44px;
+  color: #16a34a;
+  font-family: $font-poppins;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.phoneVerifiedIcon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
 .phoneCustomSelectTrigger.readOnlyFieldSurface {
   background: transparent !important;
   cursor: default;

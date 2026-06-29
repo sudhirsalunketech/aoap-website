@@ -2,13 +2,12 @@
 
 import { isAxiosError } from "axios";
 import { isValid, parseISO } from "date-fns";
-import { X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import CloseButton from "@/components/common/CloseButton";
 import { CounterInput } from "@/components/common/CounterInput";
 import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
-import bookNowStyles from "@/components/common/styles/BookNowPopup.module.scss";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { fetchActivitiesAddonDetails } from "@/lib/api/activitiesAddons";
 import {
@@ -19,22 +18,10 @@ import showToast from "@/lib/toast";
 import { cn, getCurrencyFormat, getDateFormat } from "@/lib/utils";
 
 import type { AddonAddToCartPopupProps, AddonItem } from "@/types/addon";
+import { CloseButtonVariant } from "@/types/closeButton";
 import { DateFormat } from "@/types/utils";
 
 import styles from "./styles/AddonAddToCartPopup.module.scss";
-
-function mergeFetchedAddonDetails(
-  fetched: AddonItem,
-  fallbackAddon: AddonItem
-): AddonItem {
-  return {
-    ...fetched,
-    price:
-      fetched.price ?? fallbackAddon.price ?? fallbackAddon.minPrice ?? 250,
-    pricingUnit:
-      fetched.pricingUnit ?? fallbackAddon.pricingUnit ?? "per person",
-  };
-}
 
 export default function AddonAddToCartPopup({
   open,
@@ -84,7 +71,7 @@ export default function AddonAddToCartPopup({
     fetchActivitiesAddonDetails(addon.addonId, { activityDate })
       .then((response) => {
         if (cancelled) return;
-        setDetails(mergeFetchedAddonDetails(response.data.data, addon));
+        setDetails(response.data);
       })
       .catch((err) => {
         if (cancelled) return;
@@ -101,9 +88,8 @@ export default function AddonAddToCartPopup({
     };
   }, [open, addon, selectedDate]);
 
-  const displayPrice = details?.price ?? addon?.price ?? addon?.minPrice ?? 250;
-  const displayPricingUnit =
-    details?.pricingUnit ?? addon?.pricingUnit ?? "per person";
+  const displayPrice = details?.price ?? addon?.price ?? addon?.minPrice;
+  const displayPricingUnit = details?.pricingUnit ?? addon?.pricingUnit;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -124,34 +110,23 @@ export default function AddonAddToCartPopup({
             "relative flex min-h-0 flex-col overflow-hidden"
           )}
         >
-          <button
-            type="button"
+          <CloseButton
+            variant={CloseButtonVariant.Filled}
             onClick={() => onOpenChange(false)}
-            className="absolute right-4 top-4 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-transparent p-0 transition-colors hover:bg-off-white"
-            aria-label="Close"
-          >
-            <X
-              className="h-4 w-4 text-brand-black"
-              strokeWidth={1.5}
-              aria-hidden
-            />
-          </button>
+            className="right-4 top-4 z-50"
+            iconClassName="h-4 w-4"
+          />
 
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            <div className="flex shrink-0 items-center justify-center px-12 pb-0 pt-6 sm:px-14">
-              <div className="mb-2 mt-10 flex w-full min-w-0 max-w-full flex-col items-center text-center sm:mt-0">
-                <h2
-                  className={cn(
-                    bookNowStyles.bookNowTitle,
-                    "text-balance break-words !mb-0"
-                  )}
-                >
+            <div className="shrink-0 px-6 pb-0 pt-12 sm:px-8 sm:pt-6">
+              <div className="w-full">
+                <h2 className={styles.addToCartTitle}>
                   {details?.product?.name ??
                     addon?.product?.name ??
                     addon?.name}
                 </h2>
                 {displayPrice != null ? (
-                  <p className={styles.priceSubtitle}>
+                  <p className={styles.addToCartPriceSubtitle}>
                     From {getCurrencyFormat(displayPrice)}
                     {displayPricingUnit
                       ? ` / ${displayPricingUnit.replace(/_/g, " ")}`
@@ -162,7 +137,7 @@ export default function AddonAddToCartPopup({
             </div>
 
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto border-t border-gray-200 px-6 pb-4 pt-6">
-              <div className={styles.detailsFieldsRow}>
+              <div className={styles.addToCartFieldsStack}>
                 <FormDatePicker
                   value={
                     selectedDate ? formatDobFormValue(selectedDate) : undefined
@@ -174,17 +149,17 @@ export default function AddonAddToCartPopup({
                   minDate={checkIn ?? undefined}
                   maxDate={checkOut ?? checkIn ?? undefined}
                   label="Dates"
-                  labelClassName={styles.fieldLabel}
+                  labelClassName={styles.addToCartDateLabel}
                   fieldWrapperClassName={styles.dateField}
-                  triggerButtonClassName={styles.dateTrigger}
-                  displayTextClassName=""
-                  calendarIconClassName={styles.calendarIcon}
+                  triggerButtonClassName={styles.addToCartDateTrigger}
+                  displayTextClassName={styles.addToCartDateText}
+                  calendarIconClassName={styles.addToCartCalendarIcon}
                   placeholder="Select date"
                   isFieldRequired
                 />
 
                 <div className={styles.quantityField}>
-                  <p className={styles.fieldLabel}>
+                  <p className={styles.addToCartFieldLabel}>
                     Quantity<span className={styles.required}>*</span>
                   </p>
                   <div className={styles.quantityCounter}>
@@ -199,26 +174,28 @@ export default function AddonAddToCartPopup({
               </div>
 
               {displayPrice != null ? (
-                <div className={styles.pricingSummary}>
-                  <h3 className={styles.pricingTitle}>Pricing Summary</h3>
-                  <div className={styles.pricingRow}>
+                <div className={styles.addToCartPricingSummary}>
+                  <h3 className={styles.addToCartPricingTitle}>
+                    Pricing Summary
+                  </h3>
+                  <div className={styles.addToCartPricingRow}>
                     <span>
                       {getCurrencyFormat(displayPrice)} x {quantity}
                     </span>
                     <span>{getCurrencyFormat(displayPrice * quantity)}</span>
                   </div>
                   {details?.taxAmount != null ? (
-                    <div className={styles.pricingRow}>
+                    <div className={styles.addToCartPricingRow}>
                       <span>Taxes</span>
                       <span>{getCurrencyFormat(details.taxAmount)}</span>
                     </div>
                   ) : null}
                   <div className={styles.pricingDivider} />
-                  <div className={styles.pricingRow}>
-                    <span className={styles.pricingTotalLabel}>
+                  <div className={styles.addToCartPricingRow}>
+                    <span className={styles.addToCartPricingTotalLabel}>
                       Addon Total
                     </span>
-                    <span className={styles.pricingTotalValue}>
+                    <span className={styles.addToCartPricingTotalValue}>
                       {getCurrencyFormat(
                         displayPrice * quantity + (details?.taxAmount ?? 0)
                       )}
@@ -251,9 +228,10 @@ export default function AddonAddToCartPopup({
                 );
 
                 await onAddToCart({
-                  productId: details.productId,
+                  addonId: Number(details.addonId),
                   quantity,
                   date,
+                  guestsCount: quantity,
                 });
               }}
               disabled={isSubmitting || !selectedDate || !details}

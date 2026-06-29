@@ -2,6 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { addDays, startOfDay } from "date-fns";
+import { Clock } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import BackButton from "@/components/common/BackButton";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
@@ -17,6 +20,11 @@ import LoadingSpinner from "@/components/common/LoadingSpinner";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
 import { BookingSummaryMobileSheet } from "@/components/common/BookingSummaryMobileSheet";
 import { CartBookingSummaryHeading } from "@/components/cart/CartBookingSummaryHeading";
+import {
+  Disclaimer,
+  DisclaimerText,
+  DisclaimerTitle,
+} from "@/components/common/disclaimer/Disclaimer";
 import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
 const ScenicFooterBlock = dynamic(
   () => import("@/components/common/ScenicFooterBlock"),
@@ -31,6 +39,7 @@ import styles from "./CartPage.module.scss";
 import {
   deleteCartItemThunk,
   fetchCartItemsThunk,
+  selectCartExpiration,
   selectCartId,
   selectCartItems,
   selectCartLoading,
@@ -39,6 +48,8 @@ import {
 import { CartItem } from "@/types/cart";
 import showToast from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import { CONFIG_KEYS } from "@/constants/configKeys";
+import { useConfigFlag, useConfigLoaded } from "@/hooks/useConfigFlag";
 
 export default function CartPage() {
   const isMobile = useMobile();
@@ -54,6 +65,13 @@ export default function CartPage() {
     null
   );
   const isCartLoading = useAppSelector(selectCartLoading);
+  const expiration = useAppSelector(selectCartExpiration);
+  const isMyCartEnabled = useConfigFlag(CONFIG_KEYS.IS_MY_CART_ENABLED);
+  const isConfigLoaded = useConfigLoaded();
+  const isCartExpiringSoon =
+    expiration &&
+    startOfDay(new Date(expiration)) < startOfDay(addDays(new Date(), 3));
+  const router = useRouter();
 
   const handleEdit = (cartItem: CartItem) => {
     setSelectedCartItem(cartItem);
@@ -88,10 +106,16 @@ export default function CartPage() {
   const isEmpty = !isCartLoading && cartItems.length === 0;
 
   useEffect(() => {
-    if (cartId) {
+    if (cartId && !cartItems.length) {
       dispatch(fetchCartItemsThunk(cartId));
     }
-  }, [cartId]);
+  }, [cartId, cartItems.length, dispatch]);
+
+  useEffect(() => {
+    if (!isMyCartEnabled && isConfigLoaded) {
+      router.push("/");
+    }
+  }, [isMyCartEnabled, isConfigLoaded, router]);
 
   return (
     <>
@@ -128,6 +152,21 @@ export default function CartPage() {
 
               <div className="flex flex-col gap-8 lg:flex-row lg:gap-24">
                 <div className="flex w-full flex-col gap-4 lg:w-7/10">
+                  {isCartExpiringSoon && (
+                    <Disclaimer startIcon={Clock} className="max-w-4xl">
+                      <div
+                        className={`flex flex-col ${styles.expirationDisclaimer}`}
+                      >
+                        <DisclaimerTitle>
+                          Your cart will expire soon
+                        </DisclaimerTitle>
+                        <DisclaimerText>
+                          We&apos;re holding these accommodations for you.
+                          Complete your booking before your cart expires.
+                        </DisclaimerText>
+                      </div>
+                    </Disclaimer>
+                  )}
                   {isCartLoading ? (
                     <LoadingSpinner message="Loading cart items..." />
                   ) : (
@@ -157,7 +196,6 @@ export default function CartPage() {
                   proceedDisabled={false}
                   mobileProceedButtonLabel="Proceed to Payment"
                   proceedHrefProp="/checkout-page"
-                  onProceedToPayment={() => {}}
                 >
                   <CartBookingSummary />
                 </BookingSummaryMobileSheet>

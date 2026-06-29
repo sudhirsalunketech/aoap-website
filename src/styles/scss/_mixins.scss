@@ -30,3 +30,9 @@
     @content;
   }
 }
+
+@mixin min-xl {
+  @media screen and (min-width: #{$xl}) {
+    @content;
+  }
+}

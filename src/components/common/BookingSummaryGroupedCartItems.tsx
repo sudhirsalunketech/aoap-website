@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { CalendarIcon, DollarSign } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import React from "react";
 
 import BookNowPopup from "@/components/common/BookNowPopup";
@@ -15,6 +15,7 @@ import {
   cn,
   getACPFromAttributes,
   getCurrencyFormat,
+  getDateFormat,
   getNightDifference,
   pluralize,
 } from "@/lib/utils";
@@ -24,13 +25,14 @@ import type {
   BookingSummaryDeleteTarget,
   BookingSummaryListing,
 } from "@/types/booking-summary";
-import {
-  parseCartLineTotal,
-  resolveCartProductId,
-} from "@/lib/utils/booking-summary";
+import { resolveCartProductId } from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
 import { ButtonVariant } from "@/types/common";
-import { getBookingCardCheckInCheckOutString } from "@/lib/utils/cart";
+import { DateFormat } from "@/types/utils";
+import {
+  getBookingCardCheckInCheckOutString,
+  getCartItemTotal,
+} from "@/lib/utils/cart";
 
 type BookingSummaryGroupedCartItemsProps = {
   cartItems: CartItem[];
@@ -56,18 +58,30 @@ export function BookingSummaryGroupedCartItems({
 }: BookingSummaryGroupedCartItemsProps) {
   const t = useTranslations("Listings");
   return (
-    <div className="booking-summary-card__content">
+    <div className="booking-summary-card__content no-scrollbar">
       {cartItems.map((item) => {
         const productKey = item.cartItemId;
         if (!item.unitId) {
+          const addonName = item.name ?? item.productName;
+          const addonImage = item.image ?? item.productImage;
+          const addonDateValue =
+            item.selectedDate ?? item.rateSnapshot?.selectedDate;
+          const addonPrice = item.totalPrice ?? item.rateSnapshot?.totalPrice;
+          const addonDate = addonDateValue
+            ? getDateFormat(
+                addonDateValue,
+                DateFormat.DATE_IN_WORDS_WITHOUT_YEAR
+              )
+            : null;
+
           return (
             <div key={productKey} className={styles.addonCartCard}>
               <div className={styles.addonCartItem}>
-                <div className={styles.cartItemImage}>
-                  {item.productImage ? (
+                <div className={styles.addonCartItemImage}>
+                  {addonImage ? (
                     <Image
-                      src={item.productImage}
-                      alt={(item.productName as string) || ""}
+                      src={addonImage}
+                      alt={addonName || ""}
                       fill
                       className="object-cover"
                       unoptimized
@@ -75,53 +89,66 @@ export function BookingSummaryGroupedCartItems({
                   ) : null}
                 </div>
                 <div className={styles.addonCartItemDetails}>
-                  <div className={styles.addonCartItemTitleRow}>
-                    <h4 className={styles.addonCartItemTitle}>
-                      {item.productName}
-                    </h4>
+                  <h4 className={styles.addonCartItemTitle}>{addonName}</h4>
+                  {addonDate && (
+                    <div className="flex items-center gap-2">
+                      <CalendarIcon size={16} aria-hidden />
+                      <span>{addonDate}</span>
+                    </div>
+                  )}
+                  <div className={styles.addonCartItemPriceRow}>
+                    {addonPrice != null && (
+                      <span className={styles.addonCartItemPrice}>
+                        {getCurrencyFormat(Number(addonPrice))}
+                      </span>
+                    )}
                     <span className={styles.addonCartItemQty}>
-                      QTY: {Number(item.quantity)}
+                      QTY:{Number(item.quantity)}
                     </span>
                   </div>
-                  <span className={styles.addonCartItemPrice}>
-                    <DollarSign size={14} strokeWidth={2} aria-hidden />
-                    {getCurrencyFormat(Number(item.rateSnapshot?.totalPrice))}
-                  </span>
                 </div>
               </div>
-              {showActions ? (
+              {showActions && (
                 <div className={styles.addonCartItemActionsRow}>
                   <Button
-                    aria-label={t("edit")}
                     type="button"
+                    aria-label={t("edit")}
                     variant={ButtonVariant.ICON}
+                    className={styles.addonCartItemActionBtn}
                     onClick={() => onEditAddon(item)}
                   >
-                    <CartEditIcon className="booking-summary-card__icon-button" />
+                    <CartEditIcon
+                      className={styles.addonCartItemActionIcon}
+                      size={20}
+                    />
                   </Button>
                   <Button
                     type="button"
                     aria-label={t("delete")}
                     variant={ButtonVariant.ICON}
+                    className={styles.addonCartItemActionBtn}
                     onClick={() =>
                       onDeleteTarget({
                         id: String(item.cartItemId ?? ""),
-                        label: item.productName || "",
+                        label: addonName || "",
                         isAddon: true,
                       })
                     }
                   >
-                    <CartDeleteIcon className="booking-summary-card__icon-button" />
+                    <CartDeleteIcon
+                      className={styles.addonCartItemActionIcon}
+                      size={20}
+                    />
                   </Button>
                 </div>
-              ) : null}
+              )}
             </div>
           );
         }
 
         const productName = (item.productName as string) || "";
         const productImage = (item.productImage as string) || "";
-        const itemTotal = parseCartLineTotal(item);
+        const itemTotal = getCurrencyFormat(getCartItemTotal(item));
 
         const productIdStr = resolveCartProductId(item);
         const listingForProduct = listings.find(
@@ -210,9 +237,7 @@ export function BookingSummaryGroupedCartItems({
                       item={item}
                       nights={nights}
                     >
-                      <span className={styles.cartItemPrice}>
-                        {getCurrencyFormat(itemTotal || 0)}
-                      </span>
+                      <span className={styles.cartItemPrice}>{itemTotal}</span>
                     </PriceBreakdownPopover>
                   </div>
                 </div>

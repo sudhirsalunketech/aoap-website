@@ -1,5 +1,39 @@
 "use client";
 
+// Built-in / External / Framework
+import { zodResolver } from "@hookform/resolvers/zod";
+import { isAxiosError } from "axios";
+import {
+  CircleAlert,
+  CircleCheck,
+  Info,
+  Mail,
+  Pencil,
+  PhoneIcon,
+  Smartphone,
+} from "lucide-react";
+import { useLocale } from "next-intl";
+import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import {
+  Control,
+  Controller,
+  FieldErrors,
+  useForm,
+  UseFormRegister,
+  UseFormSetValue,
+  useWatch,
+} from "react-hook-form";
+
+// Components
+import { ErrorSpan } from "@/components/common/ErrorSpan";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import ForgotPassword from "@/components/common/ForgotPassword";
 import Checkbox from "@/components/common/form-fields/Checkbox";
@@ -10,52 +44,41 @@ import TextInput from "@/components/common/form-fields/TextInput";
 import InputField from "@/components/common/InputField";
 import SignUpPopup from "@/components/common/SignUpPopup";
 import ToggleOption from "@/components/common/ToggleOption";
+import { Button } from "@/components/ui/Button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
-  ADDRESS_MAX_LENGTH,
-  CITY_MAX_LENGTH,
-  defaultCheckoutLoginCountry,
-  NAME_MAX_LENGTH,
-  PHONE_NATIONAL_INPUT_MAX_LENGTH,
-  POSTAL_CODE_MAX_LENGTH,
-  VALIDATION_DELAY_MS,
-} from "@/data/checkoutFormData";
-import { useMobile } from "@/hooks/useMobile";
-import {
-  DEFAULT_MAILING_COUNTRY,
-  getRegionsForCountryName,
-} from "@/lib/geo/checkoutStateOptions";
-import {
-  getAllPhoneDialCountryOptions,
-  resolvePhoneCountryOption,
-} from "@/lib/phone/phoneDialCountryOptions";
-import { splitProfileMobile } from "@/lib/utils/profilePhone";
-import { checkoutSchema, loginSchema } from "@/schemas/checkoutFormSchemas";
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import styles from "@/styles/scss/Checkout.module.scss";
-import type {
-  CheckoutFormValues,
-  CountryOption,
-  LoginFormValues,
-} from "@/types/checkoutFormTypes";
-import Image from "next/image";
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { CommonInput } from "../common/CommonInput";
+
+// Utils / Constants / API
+import { CONFIG_KEYS } from "@/constants/configKeys";
+import { DEFAULT_ERROR_MESSAGE } from "@/constants/common";
 import {
   addressDetails,
   personalDetails,
   type FormField,
 } from "../../../data/checkoutFormConfig";
-
-import { ResendOtpChannel } from "@/types/auth";
-
-// 1. Import RHF and Zod dependencies
+import {
+  ADDRESS_MAX_LENGTH,
+  CITY_MAX_LENGTH,
+  defaultCheckoutLoginCountry,
+  NAME_MAX_LENGTH,
+  POSTAL_CODE_MAX_LENGTH,
+  VALIDATION_DELAY_MS,
+} from "@/data/checkoutFormData";
 import { normalizeEmail } from "@/data/signUpPopupSchemas";
+import { useMobile } from "@/hooks/useMobile";
 import { Link } from "@/i18n/navigation";
+import {
+  getPartialPaymentValidations,
+  setPartialPayment,
+} from "@/lib/api/checkout";
 import {
   createCheckoutSession,
   CreateCheckoutSessionPayload,
@@ -64,8 +87,10 @@ import {
 import {
   loginGuestWithMobile,
   resendOtp,
+  sendOtp,
   signInGuest,
   verifyMobileLoginOtp,
+  verifyOtp,
   type MobileLoginResponse,
   type ResendOtpPayload,
 } from "@/lib/api/guests";
@@ -74,14 +99,23 @@ import {
   AUTH_TOKEN_KEY,
   POST_STRIPE_BOOKING_ID_KEY,
 } from "@/lib/constants";
+import { getFriendlyBackendMessage } from "@/lib/constants/authValidation";
 import {
   apiIsoDobToFormDisplay,
   dobFormValueToApiIso,
 } from "@/lib/constants/dobFormat";
 import {
+  DEFAULT_MAILING_COUNTRY,
+  getRegionsForCountryName,
+} from "@/lib/geo/checkoutStateOptions";
+import {
   parseCheckoutNationalNumber,
   validateCheckoutLoginPhone,
 } from "@/lib/phone/checkoutPhoneValidation";
+import {
+  getAllPhoneDialCountryOptions,
+  resolvePhoneCountryOption,
+} from "@/lib/phone/phoneDialCountryOptions";
 import { showToast } from "@/lib/toast";
 import {
   calculatePercentage,
@@ -91,6 +125,14 @@ import {
   getCurrencyFormat,
   setToLocalStorage,
 } from "@/lib/utils";
+import { splitProfileMobile } from "@/lib/utils/profilePhone";
+import { checkoutSchema, loginSchema } from "@/schemas/checkoutFormSchemas";
+import { COMMON_LIMITS } from "@/schemas/CommonSchema";
+import { checkoutPartialPaymentValidationApiSchema } from "@/schemas/paymentApiSchema";
+import {
+  PaymentFormInput,
+  getPaymentFormSchema,
+} from "@/schemas/paymentFormSchema";
 import {
   fetchProfileThunk,
   selectIsAuthed,
@@ -104,6 +146,7 @@ import {
   selectDepositAmount,
   setDepositAmount,
 } from "@/store/features/cartSlice";
+import { selectConfigFlag } from "@/store/features/configSlice";
 import {
   setGuestDetails,
   setGuestError,
@@ -112,49 +155,22 @@ import {
   type GuestDetails,
 } from "@/store/features/guestSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { checkoutPartialPaymentValidationApiSchema } from "@/schemas/paymentApiSchema";
+
+// Types
+import { ResendOtpChannel } from "@/types/auth";
 import {
   CheckoutPaymentOption,
+  CheckoutTab,
+  GuestPhoneVerifyStep,
   PartialPaymentRequestResponse,
   SendPartialPaymentRequestPaymentType,
-} from "@/types/checkout/checkoutPayment";
-import { CheckoutTab } from "@/types/checkout/checkoutTab";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { CircleCheck, Info, Mail, Pencil, PhoneIcon } from "lucide-react";
-import { useLocale } from "next-intl";
-import { useRouter, useSearchParams } from "next/navigation";
-import {
-  Control,
-  Controller,
-  FieldErrors,
-  useForm,
-  UseFormRegister,
-  UseFormSetValue,
-  useWatch,
-} from "react-hook-form";
-import {
-  PaymentFormInput,
-  getPaymentFormSchema,
-} from "@/schemas/paymentFormSchema";
-import { CommonInput } from "../common/CommonInput";
-import {
-  getPartialPaymentValidations,
-  setPartialPayment,
-} from "@/lib/api/checkout";
-import { DEFAULT_ERROR_MESSAGE } from "@/constants/common";
-import { isAxiosError } from "axios";
-import { ErrorSpan } from "@/components/common/ErrorSpan";
-import { selectConfigFlag } from "@/store/features/configSlice";
-import { CONFIG_KEYS } from "@/constants/configKeys";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { Skeleton } from "@/components/ui/skeleton";
-const CHECKOUT_PHONE_OTP_LEN = 6;
-const CHECKOUT_PHONE_OTP_COOLDOWN_SEC = 60;
+} from "@/types/checkout";
+import type {
+  CheckoutFormValues,
+  CountryOption,
+  LoginFormValues,
+} from "@/types/checkoutFormTypes";
+import { ButtonVariant } from "@/types/common";
 
 function extractTokenFromMobileLoginResponse(
   response?: MobileLoginResponse | Record<string, unknown> | null
@@ -636,7 +652,7 @@ const PaymentDetails: React.FC<{
           }}
           disabled={!canPay || !isValid || isSubmitting}
         >
-          <span style={{ position: "relative", zIndex: 1 }}>
+          <span className="relative z-10">
             {isSubmitting ? "Processing..." : "Pay Now"}
           </span>
           {!isSubmitting && (
@@ -699,8 +715,20 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   const checkoutCardRef = useRef<HTMLDivElement>(null);
 
   const guestFieldsReadOnly = isAuthed && !isEditingGuestInfo;
-  const isGuestFieldReadOnly = (fieldId: string) =>
-    guestFieldsReadOnly || (isAuthed && fieldId === "email");
+  const needsGooglePhoneVerification =
+    isAuthed &&
+    profile?.authProvider === "google" &&
+    !profile?.isMobileVerified;
+  const isGuestFieldReadOnly = (fieldId: string) => {
+    if (
+      needsGooglePhoneVerification &&
+      isEditingGuestInfo &&
+      fieldId === "phone"
+    ) {
+      return false;
+    }
+    return guestFieldsReadOnly || (isAuthed && fieldId === "email");
+  };
   useEffect(() => {
     if (activeTab !== CheckoutTab.Payment) return;
 
@@ -725,7 +753,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     "phone" | "otp"
   >("phone");
   const [checkoutPhoneOtp, setCheckoutPhoneOtp] = useState<string[]>(() =>
-    Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
+    Array.from({ length: COMMON_LIMITS.OTP_LENGTH }, () => "")
   );
   const checkoutPhoneOtpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [checkoutPhoneOtpTimer, setCheckoutPhoneOtpTimer] = useState<number>(0);
@@ -747,13 +775,20 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     checkoutPhoneLoginReentryFromOtp,
     setCheckoutPhoneLoginReentryFromOtp,
   ] = useState<boolean>(false);
+  const [guestPhoneVerifyStep, setGuestPhoneVerifyStep] =
+    useState<GuestPhoneVerifyStep>(GuestPhoneVerifyStep.Phone);
+
+  const showGuestPhoneVerifyUi =
+    isEditingGuestInfo &&
+    (needsGooglePhoneVerification ||
+      guestPhoneVerifyStep === GuestPhoneVerifyStep.Verified);
 
   const resetCheckoutPhoneLogin = useCallback(() => {
     setCheckoutLoginSelectedCountry(defaultCheckoutLoginCountry());
     setCheckoutLoginPhoneDigits("");
     setCheckoutPhoneLoginStep("phone");
     setCheckoutPhoneOtp(
-      Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
+      Array.from({ length: COMMON_LIMITS.OTP_LENGTH }, () => "")
     );
     setCheckoutPhoneOtpTimer(0);
     setCheckoutPhoneOtpToken(null);
@@ -773,7 +808,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     const next = [...checkoutPhoneOtp];
     next[index] = digit;
     setCheckoutPhoneOtp(next);
-    if (digit && index < CHECKOUT_PHONE_OTP_LEN - 1) {
+    if (digit && index < COMMON_LIMITS.OTP_LENGTH - 1) {
       checkoutPhoneOtpRefs.current[index + 1]?.focus();
     }
   };
@@ -794,15 +829,15 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     const pasted = e.clipboardData
       .getData("text")
       .replace(/\D/g, "")
-      .slice(0, CHECKOUT_PHONE_OTP_LEN);
-    const next = Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "");
+      .slice(0, COMMON_LIMITS.OTP_LENGTH);
+    const next = Array.from({ length: COMMON_LIMITS.OTP_LENGTH }, () => "");
     for (let i = 0; i < pasted.length; i++) {
       next[i] = pasted[i] ?? "";
     }
     setCheckoutPhoneOtp(next);
     const focusIdx = Math.min(
       Math.max(pasted.length - 1, 0),
-      CHECKOUT_PHONE_OTP_LEN - 1
+      COMMON_LIMITS.OTP_LENGTH - 1
     );
     checkoutPhoneOtpRefs.current[focusIdx]?.focus();
   };
@@ -832,10 +867,10 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
       }
       setCheckoutPhoneLoginFullMobile(fullMobile);
       setCheckoutPhoneOtp(
-        Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
+        Array.from({ length: COMMON_LIMITS.OTP_LENGTH }, () => "")
       );
       setCheckoutPhoneLoginStep("otp");
-      setCheckoutPhoneOtpTimer(CHECKOUT_PHONE_OTP_COOLDOWN_SEC);
+      setCheckoutPhoneOtpTimer(COMMON_LIMITS.OTP_RESEND_SECONDS);
       showToast.success("Success!", "OTP has been sent successfully.");
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
@@ -877,9 +912,9 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
         }
       }
       setCheckoutPhoneOtp(
-        Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
+        Array.from({ length: COMMON_LIMITS.OTP_LENGTH }, () => "")
       );
-      setCheckoutPhoneOtpTimer(CHECKOUT_PHONE_OTP_COOLDOWN_SEC);
+      setCheckoutPhoneOtpTimer(COMMON_LIMITS.OTP_RESEND_SECONDS);
       showToast.success("Success!", "A new OTP has been sent.");
     } catch {
       showToast.error("Error!", "Failed to resend OTP. Please try again.");
@@ -892,7 +927,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   //   setCheckoutPhoneLoginReentryFromOtp(true);
   //   setCheckoutPhoneLoginStep("phone");
   //   setCheckoutPhoneOtp(
-  //     Array.from({ length: CHECKOUT_PHONE_OTP_LEN }, () => "")
+  //     Array.from({ length: COMMON_LIMITS.OTP_LENGTH }, () => "")
   //   );
   //   setCheckoutPhoneOtpTimer(0);
   // };
@@ -900,7 +935,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   const handleCheckoutVerifyPhoneOtp = async () => {
     if (checkoutVerifyingPhoneOtp) return;
     const otp = checkoutPhoneOtp.join("");
-    if (otp.length !== CHECKOUT_PHONE_OTP_LEN) {
+    if (otp.length !== COMMON_LIMITS.OTP_LENGTH) {
       showToast.error("Error!", "Please enter the full OTP.");
       return;
     }
@@ -1077,6 +1112,80 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     errors.phone?.message ??
     errors.countryCode?.message ??
     errors.phoneCountryIso?.message;
+
+  const handleGuestPhoneVerifyClick = async () => {
+    if (checkoutSendingPhoneOtp || checkoutResendingPhoneOtp) return;
+    if (!profile?.guestId) {
+      showToast.error("Error!", "Unable to send OTP. Please try again.");
+      return;
+    }
+
+    const data = getValues();
+    const normalized = parseCheckoutNationalNumber(
+      data.countryCode,
+      data.phone,
+      data.phoneCountryIso
+    );
+    const nationalDigits = normalized?.nationalNumber ?? data.phone;
+    if (!nationalDigits?.trim()) {
+      showToast.error("Error!", "Phone Number is required");
+      return;
+    }
+
+    const fullPhone = `${data.countryCode}${nationalDigits.replace(/\D/g, "")}`;
+    const authToken =
+      typeof window !== "undefined"
+        ? (localStorage.getItem(AUTH_TOKEN_KEY) ?? undefined)
+        : undefined;
+    const isResend = guestPhoneVerifyStep === GuestPhoneVerifyStep.Otp;
+
+    if (isResend) {
+      if (checkoutPhoneOtpTimer > 0) return;
+      setCheckoutResendingPhoneOtp(true);
+    } else {
+      setCheckoutSendingPhoneOtp(true);
+    }
+
+    try {
+      await sendOtp(
+        {
+          guestId: profile.guestId,
+          type: ResendOtpChannel.MOBILE,
+          mobile: fullPhone,
+          ...(data.email?.trim()
+            ? { email: normalizeEmail(data.email.trim()) }
+            : {}),
+        },
+        authToken
+      );
+      setGuestPhoneVerifyStep(GuestPhoneVerifyStep.Otp);
+      setCheckoutPhoneOtp(
+        Array.from({ length: COMMON_LIMITS.OTP_LENGTH }, () => "")
+      );
+      setCheckoutPhoneOtpTimer(COMMON_LIMITS.OTP_RESEND_SECONDS);
+      showToast.success(
+        "Success!",
+        isResend
+          ? "A new OTP has been sent."
+          : "OTP has been sent successfully."
+      );
+    } catch (err) {
+      let message = "Unable to send OTP. Please try again.";
+      if (isAxiosError(err)) {
+        message = getFriendlyBackendMessage(
+          "sendOtp",
+          err.response?.data?.message
+        );
+      }
+      showToast.error("Error!", message);
+    } finally {
+      if (isResend) {
+        setCheckoutResendingPhoneOtp(false);
+      } else {
+        setCheckoutSendingPhoneOtp(false);
+      }
+    }
+  };
 
   const applyProfileToGuestForm = useCallback(() => {
     if (!profile) return;
@@ -1299,6 +1408,38 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
     return submitGuestDetails(data);
   };
 
+  const handleGuestPhoneVerifyOtp = async () => {
+    if (checkoutVerifyingPhoneOtp) return;
+    const otp = checkoutPhoneOtp.join("");
+    if (otp.length !== COMMON_LIMITS.OTP_LENGTH) {
+      showToast.error("Error!", "Please enter the full OTP.");
+      return;
+    }
+    setCheckoutVerifyingPhoneOtp(true);
+    try {
+      const authToken =
+        typeof window !== "undefined"
+          ? (localStorage.getItem(AUTH_TOKEN_KEY) ?? undefined)
+          : undefined;
+      await verifyOtp({ type: "MOBILE", otp }, authToken);
+      await dispatch(fetchProfileThunk()).unwrap();
+      setGuestPhoneVerifyStep(GuestPhoneVerifyStep.Verified);
+      setCheckoutPhoneOtp(
+        Array.from({ length: COMMON_LIMITS.OTP_LENGTH }, () => "")
+      );
+      setCheckoutPhoneOtpTimer(0);
+      showToast.success("Success!", "Phone number verified successfully.");
+    } catch (err) {
+      let message = "OTP verification failed. Please try again.";
+      if (isAxiosError(err)) {
+        message = err.response?.data?.message ?? message;
+      }
+      showToast.error("Error!", message);
+    } finally {
+      setCheckoutVerifyingPhoneOtp(false);
+    }
+  };
+
   const onSaveGuestChanges = (data: CheckoutFormValues) =>
     submitGuestDetails(data, { advanceToPayment: false });
 
@@ -1307,6 +1448,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   const handleCancelGuestEdit = () => {
     applyProfileToGuestForm();
     setIsEditingGuestInfo(false);
+    setGuestPhoneVerifyStep(GuestPhoneVerifyStep.Phone);
   };
 
   const loginEmailValue = watchLoginFields("loginEmail");
@@ -1347,12 +1489,34 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
   }, [paymentStatus, router]);
 
   useEffect(() => {
-    if (checkoutPhoneLoginStep !== "otp") return;
+    if (
+      checkoutPhoneLoginStep !== "otp" &&
+      guestPhoneVerifyStep !== GuestPhoneVerifyStep.Otp
+    )
+      return;
     const interval = setInterval(() => {
       setCheckoutPhoneOtpTimer((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(interval);
-  }, [checkoutPhoneLoginStep]);
+  }, [checkoutPhoneLoginStep, guestPhoneVerifyStep]);
+
+  useEffect(() => {
+    if (
+      !isEditingGuestInfo &&
+      guestPhoneVerifyStep !== GuestPhoneVerifyStep.Verified
+    ) {
+      setGuestPhoneVerifyStep(GuestPhoneVerifyStep.Phone);
+    }
+  }, [isEditingGuestInfo, guestPhoneVerifyStep]);
+
+  useEffect(() => {
+    if (
+      !needsGooglePhoneVerification &&
+      guestPhoneVerifyStep !== GuestPhoneVerifyStep.Verified
+    ) {
+      setGuestPhoneVerifyStep(GuestPhoneVerifyStep.Phone);
+    }
+  }, [needsGooglePhoneVerification, guestPhoneVerifyStep]);
 
   useEffect(() => {
     applyProfileToGuestForm();
@@ -1520,19 +1684,10 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                         <div className={`${styles.loginContinueButton} mt-6`}>
                           <button
                             type="submit"
-                            className="filter-apply-button w-full"
-                            style={{
-                              justifyContent: "center",
-                              position: "relative",
-                            }}
+                            className="filter-apply-button relative w-full justify-center"
                           >
-                            <span style={{ position: "relative", zIndex: 1 }}>
-                              Continue
-                            </span>
-                            <div
-                              className="filter-apply-button-icon"
-                              style={{ position: "absolute", right: "0.75rem" }}
-                            >
+                            <span className="relative z-10">Continue</span>
+                            <div className="filter-apply-button-icon absolute right-3">
                               <Image
                                 src="/icons/orange-circle-arrow.svg"
                                 alt="Arrow in circle"
@@ -1565,7 +1720,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                             placeholder="512-670-3358"
                             inputMode="numeric"
                             autoComplete="tel-national"
-                            maxLength={PHONE_NATIONAL_INPUT_MAX_LENGTH}
+                            maxLength={COMMON_LIMITS.PHONE_MAX}
                             formGroupClassName={styles.formGroup}
                             labelClassName={`${styles.formLabel} !mb-0`}
                             inputWrapperClassName={cn(
@@ -1590,20 +1745,21 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
 
                         {checkoutPhoneLoginStep === "otp" && (
                           <div className={styles.checkoutOtpSection}>
-                            <p className={styles.checkoutOtpLabel}>
+                            <label className={styles.formLabel}>
                               Enter OTP
                               <span className="text-red-600">*</span>
-                            </p>
+                            </label>
                             <div className={styles.checkoutOtpInputs}>
                               {checkoutPhoneOtp.map((digit, i) => (
                                 <div
                                   key={`checkout-phone-otp-${i}`}
                                   className={styles.checkoutOtpDigitWrap}
+                                  ref={(el) => {
+                                    checkoutPhoneOtpRefs.current[i] =
+                                      el?.querySelector("input") ?? null;
+                                  }}
                                 >
-                                  <input
-                                    ref={(el) => {
-                                      checkoutPhoneOtpRefs.current[i] = el;
-                                    }}
+                                  <CommonInput
                                     type="text"
                                     inputMode="numeric"
                                     autoComplete="one-time-code"
@@ -1612,17 +1768,18 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                                     onChange={(e) =>
                                       handleCheckoutPhoneOtpChange(
                                         i,
-                                        e.target.value
+                                        e.currentTarget.value
                                       )
                                     }
                                     onKeyDown={(e) =>
                                       handleCheckoutPhoneOtpKeyDown(i, e)
                                     }
                                     onPaste={handleCheckoutPhoneOtpPaste}
+                                    aria-label={`OTP digit ${i + 1}`}
+                                    containerClassName="w-full"
                                     className={`${styles.checkoutOtpDigit} ${
                                       digit ? styles.checkoutOtpDigitFilled : ""
                                     }`}
-                                    aria-label={`OTP digit ${i + 1}`}
                                   />
                                 </div>
                               ))}
@@ -1639,9 +1796,9 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                                   {checkoutPhoneOtpTimer}s
                                 </span>
                               </div>
-                              <button
+                              <Button
                                 type="button"
-                                className={styles.checkoutOtpResendBtn}
+                                variant={ButtonVariant.NONE}
                                 disabled={
                                   checkoutPhoneOtpTimer > 0 ||
                                   checkoutResendingPhoneOtp
@@ -1649,9 +1806,16 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                                 onClick={() => {
                                   void handleCheckoutResendPhoneOtp();
                                 }}
+                                className={cn(
+                                  "inline-flex h-auto min-h-0 p-0 font-poppins text-xs font-semibold leading-[18px] text-(--brand-orange-200)",
+                                  checkoutPhoneOtpTimer > 0 ||
+                                    checkoutResendingPhoneOtp
+                                    ? "cursor-not-allowed opacity-50"
+                                    : "cursor-pointer hover:opacity-90"
+                                )}
                               >
                                 Re-Send OTP
-                              </button>
+                              </Button>
                             </div>
                           </div>
                         )}
@@ -1660,66 +1824,38 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                           className={`${styles.loginContinueButton} ${checkoutPhoneLoginStep === "phone" ? "" : "mt-4"}`}
                         >
                           {checkoutPhoneLoginStep === "phone" ? (
-                            <button
+                            <CTAButtonV2
                               type="button"
-                              className="filter-apply-button w-full"
-                              style={{
-                                justifyContent: "center",
-                                position: "relative",
-                                opacity: checkoutSendingPhoneOtp ? 0.6 : 1,
-                                cursor: checkoutSendingPhoneOtp
-                                  ? "not-allowed"
-                                  : "pointer",
-                              }}
-                              disabled={checkoutSendingPhoneOtp}
-                              onClick={() => {
-                                void handleCheckoutSendPhoneOtp();
-                              }}
-                            >
-                              <span style={{ position: "relative", zIndex: 1 }}>
-                                {checkoutSendingPhoneOtp
+                              text={
+                                checkoutSendingPhoneOtp
                                   ? checkoutPhoneLoginReentryFromOtp
                                     ? "Updating..."
                                     : "Sending..."
                                   : checkoutPhoneLoginReentryFromOtp
                                     ? "Update Number"
-                                    : "Send OTP"}
-                              </span>
-                              <div
-                                className="filter-apply-button-icon"
-                                style={{
-                                  position: "absolute",
-                                  right: "0.75rem",
-                                }}
-                              >
-                                <Image
-                                  src="/icons/orange-circle-arrow.svg"
-                                  alt="Processing Icon"
-                                  width={28}
-                                  height={28}
-                                  className="w-7 h-7"
-                                  unoptimized
-                                />
-                              </div>
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              className="filter-apply-button w-full"
-                              style={{
-                                justifyContent: "center",
-                                position: "relative",
-                                opacity:
-                                  isCheckoutPhoneOtpComplete &&
-                                  !checkoutVerifyingPhoneOtp
-                                    ? 1
-                                    : 0.6,
-                                cursor:
-                                  isCheckoutPhoneOtpComplete &&
-                                  !checkoutVerifyingPhoneOtp
-                                    ? "pointer"
-                                    : "not-allowed",
+                                    : "Send OTP"
+                              }
+                              variant="orange"
+                              iconSrc="/icons/orange-circle-arrow.svg"
+                              iconClassName="!size-7"
+                              className="w-full disabled:cursor-not-allowed disabled:opacity-60"
+                              disabled={checkoutSendingPhoneOtp}
+                              onClick={() => {
+                                void handleCheckoutSendPhoneOtp();
                               }}
+                            />
+                          ) : (
+                            <CTAButtonV2
+                              type="button"
+                              text={
+                                checkoutVerifyingPhoneOtp
+                                  ? "Verifying..."
+                                  : "Verify and Continue"
+                              }
+                              variant="orange"
+                              iconSrc="/icons/orange-circle-arrow.svg"
+                              iconClassName="!size-7"
+                              className="w-full disabled:cursor-not-allowed disabled:opacity-60"
                               disabled={
                                 !isCheckoutPhoneOtpComplete ||
                                 checkoutVerifyingPhoneOtp
@@ -1727,29 +1863,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                               onClick={() => {
                                 void handleCheckoutVerifyPhoneOtp();
                               }}
-                            >
-                              <span style={{ position: "relative", zIndex: 1 }}>
-                                {checkoutVerifyingPhoneOtp
-                                  ? "Verifying..."
-                                  : "Verify and Continue"}
-                              </span>
-                              <div
-                                className="filter-apply-button-icon"
-                                style={{
-                                  position: "absolute",
-                                  right: "0.75rem",
-                                }}
-                              >
-                                <Image
-                                  src="/icons/orange-circle-arrow.svg"
-                                  alt="processing icon"
-                                  width={28}
-                                  height={28}
-                                  className="w-7 h-7"
-                                  unoptimized
-                                />
-                              </div>
-                            </button>
+                            />
                           )}
                         </div>
                       </>
@@ -1842,6 +1956,32 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
           {/* Guest Form - Show when isGuest is true OR user is already logged in */}
           {(isGuest || isAuthed) && (
             <form id="checkout-guest-form" onSubmit={handleSubmit(onSubmit)}>
+              {needsGooglePhoneVerification && (
+                <div className={styles.phoneVerifyBanner}>
+                  <div className={styles.phoneVerifyBannerIconWrap}>
+                    <Smartphone
+                      className={styles.phoneVerifyBannerPhoneIcon}
+                      aria-hidden
+                    />
+                    <span className={styles.phoneVerifyBannerBadge}>
+                      <CircleAlert
+                        className={styles.phoneVerifyBannerBadgeIcon}
+                        aria-hidden
+                      />
+                    </span>
+                  </div>
+                  <div>
+                    <p className={styles.phoneVerifyBannerTitle}>
+                      Verify your phone no.
+                    </p>
+                    <p className={styles.phoneVerifyBannerText}>
+                      Phone number verification is required to complete your
+                      booking.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {/* Personal Details Section */}
               <div className={`${styles.heading} mb-4`}>
                 PERSONAL INFORMATION
@@ -1867,54 +2007,289 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                   readOnly={guestFieldsReadOnly}
                 />
 
-                <Controller
-                  name="phone"
-                  control={control}
-                  render={({ field: { onChange, onBlur, value, ref } }) => (
-                    <PhoneInput
-                      label="Phone Number"
-                      required={!isAuthed}
-                      ref={ref}
+                {showGuestPhoneVerifyUi ? (
+                  <div
+                    className={cn(
+                      styles.formGrid,
+                      styles.cols2,
+                      styles.phoneEmailRow
+                    )}
+                  >
+                    <Controller
                       name="phone"
-                      value={value ?? ""}
-                      onChange={onChange}
-                      onBlur={onBlur}
-                      readOnly={isAuthed}
-                      disabled={isAuthed}
-                      countryCode={checkoutCountryCode ?? "+1"}
-                      onCountryCodeChange={(code) =>
-                        syncGuestPhoneCountry(code, checkoutPhoneCountryIso)
-                      }
-                      error={checkoutPhoneError}
-                      placeholder="Phone number"
-                      inputMode="numeric"
-                      maxLength={PHONE_NATIONAL_INPUT_MAX_LENGTH}
-                      formGroupClassName={styles.formGroup}
-                      labelClassName={styles.formLabel}
-                      inputWrapperClassName={cn(
-                        styles.phoneWrapper,
-                        isAuthed && styles.readOnlyFieldSurface
-                      )}
-                      inputClassName={cn(
-                        styles.phoneInput,
-                        isAuthed && styles.readOnlyFieldSurface
-                      )}
-                      hideChevron={isAuthed}
-                    />
-                  )}
-                />
+                      control={control}
+                      render={({ field: { onChange, onBlur, value, ref } }) => (
+                        <div className={styles.phoneVerifyColumn}>
+                          <div className={styles.phoneInputWithVerify}>
+                            <PhoneInput
+                              label="Phone No."
+                              required
+                              ref={ref}
+                              name="phone"
+                              value={value ?? ""}
+                              onChange={onChange}
+                              onBlur={onBlur}
+                              disabled={
+                                guestPhoneVerifyStep ===
+                                  GuestPhoneVerifyStep.Otp ||
+                                guestPhoneVerifyStep ===
+                                  GuestPhoneVerifyStep.Verified
+                              }
+                              countryCode={checkoutCountryCode ?? "+1"}
+                              onCountryCodeChange={(code) =>
+                                syncGuestPhoneCountry(
+                                  code,
+                                  checkoutPhoneCountryIso
+                                )
+                              }
+                              error={checkoutPhoneError}
+                              placeholder="512-670-3358"
+                              inputMode="numeric"
+                              maxLength={COMMON_LIMITS.PHONE_MAX}
+                              formGroupClassName={styles.formGroup}
+                              labelClassName={styles.formLabel}
+                              inputWrapperClassName={cn(
+                                styles.phoneWrapper,
+                                styles.phoneInputWithVerifyField,
+                                guestPhoneVerifyStep ===
+                                  GuestPhoneVerifyStep.Otp &&
+                                  styles.phoneLoginFieldsDisabled,
+                                guestPhoneVerifyStep ===
+                                  GuestPhoneVerifyStep.Verified &&
+                                  styles.phoneLoginFieldsDisabled
+                              )}
+                              inputClassName={styles.phoneInput}
+                            />
+                            {guestPhoneVerifyStep ===
+                              GuestPhoneVerifyStep.Phone && (
+                              <Button
+                                type="button"
+                                variant={ButtonVariant.NONE}
+                                className={styles.phoneVerifyAction}
+                                disabled={checkoutSendingPhoneOtp}
+                                onClick={() => {
+                                  void handleGuestPhoneVerifyClick();
+                                }}
+                              >
+                                {checkoutSendingPhoneOtp
+                                  ? "Sending..."
+                                  : "Verify"}
+                              </Button>
+                            )}
+                            {guestPhoneVerifyStep ===
+                              GuestPhoneVerifyStep.Verified && (
+                              <span className={styles.phoneVerifiedBadge}>
+                                <CircleCheck
+                                  className={styles.phoneVerifiedIcon}
+                                  aria-hidden
+                                />
+                                Verified
+                              </span>
+                            )}
+                          </div>
 
-                {fieldsAfterPhone.map((field) => (
-                  <InputField
-                    key={field.id}
-                    field={field}
-                    control={control}
-                    register={register}
-                    error={errors}
-                    readOnly={isGuestFieldReadOnly(field.id)}
-                    {...getFieldValidationProps(field.id)}
-                  />
-                ))}
+                          {guestPhoneVerifyStep ===
+                            GuestPhoneVerifyStep.Otp && (
+                            <div className={styles.checkoutOtpSection}>
+                              <label className={styles.formLabel}>
+                                Enter OTP
+                                <span className="text-red-600">*</span>
+                              </label>
+                              <div className={styles.checkoutOtpInputs}>
+                                {checkoutPhoneOtp.map((digit, i) => (
+                                  <div
+                                    key={`guest-phone-otp-${i}`}
+                                    className={styles.checkoutOtpDigitWrap}
+                                    ref={(el) => {
+                                      checkoutPhoneOtpRefs.current[i] =
+                                        el?.querySelector("input") ?? null;
+                                    }}
+                                  >
+                                    <CommonInput
+                                      type="text"
+                                      inputMode="numeric"
+                                      autoComplete="one-time-code"
+                                      maxLength={1}
+                                      value={digit}
+                                      onChange={(e) =>
+                                        handleCheckoutPhoneOtpChange(
+                                          i,
+                                          e.currentTarget.value
+                                        )
+                                      }
+                                      onKeyDown={(e) =>
+                                        handleCheckoutPhoneOtpKeyDown(i, e)
+                                      }
+                                      onPaste={handleCheckoutPhoneOtpPaste}
+                                      aria-label={`OTP digit ${i + 1}`}
+                                      containerClassName="w-full"
+                                      className={`${styles.checkoutOtpDigit} ${
+                                        digit
+                                          ? styles.checkoutOtpDigitFilled
+                                          : ""
+                                      }`}
+                                    />
+                                  </div>
+                                ))}
+                              </div>
+                              <div className={styles.checkoutOtpResendRow}>
+                                <div className={styles.checkoutOtpTimer}>
+                                  <span
+                                    className={`${styles.checkoutOtpClock} material-symbols-outlined`}
+                                    aria-hidden
+                                  >
+                                    schedule
+                                  </span>
+                                  <span
+                                    className={styles.checkoutOtpTimerValue}
+                                  >
+                                    {checkoutPhoneOtpTimer}s
+                                  </span>
+                                </div>
+                                <Button
+                                  type="button"
+                                  variant={ButtonVariant.NONE}
+                                  disabled={
+                                    checkoutPhoneOtpTimer > 0 ||
+                                    checkoutResendingPhoneOtp
+                                  }
+                                  onClick={() => {
+                                    void handleGuestPhoneVerifyClick();
+                                  }}
+                                  className={cn(
+                                    "inline-flex h-auto min-h-0 p-0 font-poppins text-xs font-semibold leading-[18px] text-(--brand-orange-200)",
+                                    checkoutPhoneOtpTimer > 0 ||
+                                      checkoutResendingPhoneOtp
+                                      ? "cursor-not-allowed opacity-50"
+                                      : "cursor-pointer hover:opacity-90"
+                                  )}
+                                >
+                                  Re-Send OTP
+                                </Button>
+                              </div>
+                            </div>
+                          )}
+
+                          {guestPhoneVerifyStep ===
+                            GuestPhoneVerifyStep.Otp && (
+                            <div className={styles.loginContinueButton}>
+                              <button
+                                type="button"
+                                className="filter-apply-button w-full"
+                                style={{
+                                  justifyContent: "center",
+                                  position: "relative",
+                                  opacity:
+                                    isCheckoutPhoneOtpComplete &&
+                                    !checkoutVerifyingPhoneOtp
+                                      ? 1
+                                      : 0.6,
+                                  cursor:
+                                    isCheckoutPhoneOtpComplete &&
+                                    !checkoutVerifyingPhoneOtp
+                                      ? "pointer"
+                                      : "not-allowed",
+                                }}
+                                disabled={
+                                  !isCheckoutPhoneOtpComplete ||
+                                  checkoutVerifyingPhoneOtp
+                                }
+                                onClick={() => {
+                                  void handleGuestPhoneVerifyOtp();
+                                }}
+                              >
+                                <span className="relative z-10">
+                                  {checkoutVerifyingPhoneOtp
+                                    ? "Verifying..."
+                                    : "Verify and Continue"}
+                                </span>
+                                <div
+                                  className="filter-apply-button-icon"
+                                  style={{
+                                    position: "absolute",
+                                    right: "0.75rem",
+                                  }}
+                                >
+                                  <Image
+                                    src="/icons/orange-circle-arrow.svg"
+                                    alt="processing icon"
+                                    width={28}
+                                    height={28}
+                                    className="w-7 h-7"
+                                    unoptimized
+                                  />
+                                </div>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    />
+
+                    {fieldsAfterPhone.map((field) => (
+                      <InputField
+                        key={field.id}
+                        field={field}
+                        control={control}
+                        register={register}
+                        error={errors}
+                        readOnly={isGuestFieldReadOnly(field.id)}
+                        {...getFieldValidationProps(field.id)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    <Controller
+                      name="phone"
+                      control={control}
+                      render={({ field: { onChange, onBlur, value, ref } }) => (
+                        <PhoneInput
+                          label="Phone Number"
+                          required={!isAuthed}
+                          ref={ref}
+                          name="phone"
+                          value={value ?? ""}
+                          onChange={onChange}
+                          onBlur={onBlur}
+                          readOnly={isAuthed}
+                          disabled={isAuthed}
+                          countryCode={checkoutCountryCode ?? "+1"}
+                          onCountryCodeChange={(code) =>
+                            syncGuestPhoneCountry(code, checkoutPhoneCountryIso)
+                          }
+                          error={checkoutPhoneError}
+                          placeholder="Phone number"
+                          inputMode="numeric"
+                          maxLength={COMMON_LIMITS.PHONE_MAX}
+                          formGroupClassName={styles.formGroup}
+                          labelClassName={styles.formLabel}
+                          inputWrapperClassName={cn(
+                            styles.phoneWrapper,
+                            isAuthed && styles.readOnlyFieldSurface
+                          )}
+                          inputClassName={cn(
+                            styles.phoneInput,
+                            isAuthed && styles.readOnlyFieldSurface
+                          )}
+                          hideChevron={isAuthed}
+                        />
+                      )}
+                    />
+
+                    {fieldsAfterPhone.map((field) => (
+                      <InputField
+                        key={field.id}
+                        field={field}
+                        control={control}
+                        register={register}
+                        error={errors}
+                        readOnly={isGuestFieldReadOnly(field.id)}
+                        {...getFieldValidationProps(field.id)}
+                      />
+                    ))}
+                  </>
+                )}
               </div>
 
               {/* Address Details Section */}
@@ -1975,7 +2350,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                     !isFormSubmittable || isSubmitting || hasUnsavedGuestEdits
                   }
                 >
-                  <span style={{ position: "relative", zIndex: 1 }}>
+                  <span className="relative z-10">
                     {isSubmitting
                       ? "Saving..."
                       : isAuthed
@@ -2009,7 +2384,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
             <hr className={`${styles.line} mb-0`} />
           </div>
           <PaymentDetails
-            totalPrice={totalPrice}
+            totalPrice={totalPrice || 0}
             canPay={isAuthed || isInfoCompleted}
             onRegisterMobilePayNow={onRegisterMobilePayNow}
           />

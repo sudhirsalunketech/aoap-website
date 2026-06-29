@@ -23,8 +23,8 @@ import { CartItem } from "@/types/cart";
 import {
   extractFeaturesFromAmenities,
   getBookingCardCheckInCheckOutString,
+  getCartItemTotal,
 } from "@/lib/utils/cart";
-import { parseCartLineTotal } from "@/lib/utils/booking-summary";
 
 type BookedItemCardProps = {
   children?: ReactNode;
@@ -42,7 +42,7 @@ export function BookedItemCard({
   className,
 }: BookedItemCardProps) {
   const nights = getNightDifference(item.startDate || "", item.endDate || "");
-  const lineTotal = parseCartLineTotal(item);
+  const lineTotal = getCartItemTotal(item);
   const name = item?.productName || "";
   const dateRange = getBookingCardCheckInCheckOutString(
     item.startDate,
@@ -84,7 +84,7 @@ export function BookedItemCard({
           />
         </div>
 
-        <div className="flex flex-col gap-2.5 w-4/6 md:w-full lg:w-4/6">
+        <div className="flex flex-col gap-2.5 w-4/6 xl:w-full lg:w-4/6">
           <div className="flex items-start justify-between gap-3">
             <h3
               className={`${styles.title} font-medium text-brand-black truncate`}

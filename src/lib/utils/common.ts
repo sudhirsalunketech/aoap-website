@@ -1,10 +1,12 @@
+import parsePhoneNumberFromString from "libphonenumber-js";
+
 import type { ApiError } from "@/types/error";
 import { DateFormat, DebugLogType } from "@/types/utils";
 import { clsx, type ClassValue } from "clsx";
 import {
-  format,
   differenceInDays,
   differenceInYears,
+  format,
   isValid,
   parse,
   parseISO,
@@ -102,6 +104,35 @@ export const deepClone = <T>(obj: T): T => {
     console.log("Deep clone error:", error);
   }
   return obj;
+};
+
+export function maskEmail(email: string): string {
+  const [local, domain] = email.split("@");
+  if (!local || !domain) return email; // Return original if not a valid email format
+
+  if (local.length <= 1) return email;
+
+  return `${local[0]}${"•".repeat(local.length - 1)}@${domain}`;
+}
+
+export const maskPhone = (phone: string): string => {
+  if (!phone) return "";
+
+  const number = phone.trim();
+  const parsed = parsePhoneNumberFromString(number);
+
+  if (parsed) {
+    const lastFour = String(parsed.nationalNumber).slice(-4);
+    if (lastFour.length < 4) return phone;
+    return `+${parsed.countryCallingCode} ••• ••• ${lastFour}`;
+  }
+
+  if (!number.startsWith("+") || number.length < 7) return phone;
+
+  const lastFour = number.slice(3).slice(-4);
+  if (lastFour.length < 4) return phone;
+
+  return `+•• ••• ••• ${lastFour}`;
 };
 
 /**

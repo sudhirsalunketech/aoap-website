@@ -23,9 +23,12 @@ export enum ButtonVariant {
   NONE = "none",
 }
 
-export interface IconProps extends Omit<
-  ComponentProps<"svg">,
-  "width" | "height"
-> {
+export interface IconProps
+  extends Omit<ComponentProps<"svg">, "width" | "height"> {
   size?: number;
+}
+
+export enum DisclaimerVariant {
+  WARNING,
+  DANGER,
 }

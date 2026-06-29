@@ -10,14 +10,16 @@ import { CounterInput } from "@/components/common/CounterInput";
 import FormDatePicker from "@/components/common/form-fields/FormDatePicker";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import listingStyles from "@/components/ui/styles/ListingCard.module.scss";
 import { fetchActivitiesAddonDetails } from "@/lib/api/activitiesAddons";
+import { getAddonKnowMorePath } from "@/lib/utils/addon";
 import {
   formatDobFormValue,
   parseDobFormValue,
 } from "@/lib/constants/dobFormat";
 import showToast from "@/lib/toast";
 import { cn, getCurrencyFormat, getDateFormat } from "@/lib/utils";
+
+import { useRouter } from "@/i18n/navigation";
 
 import {
   AddonCarouselVariant,
@@ -29,6 +31,20 @@ import { DateFormat } from "@/types/utils";
 
 import styles from "./styles/AddonAddToCartPopup.module.scss";
 
+function getAddonImages(item: AddonItem | null | undefined): string[] {
+  if (!item) return [];
+
+  if (item.product?.images && item.product.images.length > 0) {
+    return item.product.images;
+  }
+
+  if (item.image) {
+    return [item.image];
+  }
+
+  return [];
+}
+
 export default function AddonDetailsPopup({
   open,
   onOpenChange,
@@ -39,16 +55,27 @@ export default function AddonDetailsPopup({
   onAddToCart,
   isSubmitting = false,
 }: AddonDetailsPopupProps) {
+  const router = useRouter();
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [quantity, setQuantity] = useState<number>(1);
   const [details, setDetails] = useState<AddonItem | null>(null);
 
   const minQuantity = details?.minQuantity ?? 1;
-  const displayPrice = details?.price ?? addon?.price ?? addon?.minPrice ?? 250;
-  const displayPricingUnit =
-    details?.pricingUnit ?? addon?.pricingUnit ?? "per person";
-  const displayTax = details?.taxAmount ?? 15.5;
-  const addonTotal = displayPrice * quantity + displayTax;
+  const displayPrice = details?.price ?? addon?.price ?? addon?.minPrice;
+  const displayPricingUnit = details?.pricingUnit ?? addon?.pricingUnit;
+  const displayTax = details?.taxAmount;
+  const addonTotal =
+    displayPrice != null ? displayPrice * quantity + (displayTax ?? 0) : null;
+  const detailsImages = getAddonImages(details);
+  const displayImages =
+    detailsImages.length > 0 ? detailsImages : getAddonImages(addon);
+  const displayName =
+    details?.product?.name ?? addon?.product?.name ?? addon?.name ?? "";
+  const displayDescription =
+    details?.product?.description ??
+    addon?.product?.description ??
+    addon?.description;
+  const knowMorePath = getAddonKnowMorePath(addon);
 
   useEffect(() => {
     if (!open || !addon) return;
@@ -81,13 +108,7 @@ export default function AddonDetailsPopup({
     fetchActivitiesAddonDetails(addon.addonId, { activityDate })
       .then((response) => {
         if (cancelled) return;
-        setDetails({
-          ...response.data.data,
-          price:
-            response.data.data.price ?? addon.price ?? addon.minPrice ?? 250,
-          pricingUnit:
-            response.data.data.pricingUnit ?? addon.pricingUnit ?? "per person",
-        });
+        setDetails(response.data);
       })
       .catch((err) => {
         if (cancelled) return;
@@ -113,7 +134,7 @@ export default function AddonDetailsPopup({
         )}
       >
         <DialogTitle className="sr-only">
-          {details?.product?.name} addon details
+          {displayName} addon details
         </DialogTitle>
 
         <div
@@ -129,45 +150,54 @@ export default function AddonDetailsPopup({
             iconClassName="h-4 w-4"
           />
 
-          <div className="flex min-h-0 flex-1 flex-col lg:flex-row lg:items-stretch">
-            <div className="relative flex min-h-0 w-full flex-col p-4 pt-12 lg:w-12/25 lg:p-5 lg:pt-5">
-              {details?.product?.images?.length ? (
-                <AddonCarousel
-                  variant={AddonCarouselVariant.Details}
-                  images={details.product.images}
-                  alt={details.product.name}
-                  className="!min-h-48 !rounded-2xl lg:!min-h-0"
-                />
+          <div
+            className={cn(
+              styles.detailsLayoutRow,
+              "flex min-h-0 flex-1 flex-col lg:flex-row lg:items-stretch"
+            )}
+          >
+            <div
+              className={cn(
+                "relative flex min-h-0 w-full flex-1 flex-col p-4 pt-12 lg:w-12/25 lg:p-5 lg:pt-5",
+                styles.detailsMediaPane
+              )}
+            >
+              {displayImages.length > 0 ? (
+                <div className={styles.detailsCarouselWrap}>
+                  <AddonCarousel
+                    variant={AddonCarouselVariant.Details}
+                    images={displayImages}
+                    alt={displayName}
+                    className={styles.detailsCarousel}
+                  />
+                </div>
               ) : null}
             </div>
 
             <div className="flex min-h-0 min-w-0 flex-1 flex-col border-t border-gray-200 lg:border-l lg:border-t-0">
-              <div className={styles.detailsContent}>
+              <div className={cn(styles.detailsContent, "scrollbar-hide")}>
                 <div className={styles.detailsHeader}>
-                  <h2 className={styles.detailsTitle}>
-                    {details?.product?.name}
-                  </h2>
-                  {details?.product?.description ? (
-                    <p
-                      className={cn(
-                        listingStyles.catalogDescription,
-                        styles.detailsDescription
-                      )}
-                    >
-                      {details.product.description}
+                  <h2 className={styles.detailsTitle}>{displayName}</h2>
+                  {displayDescription ? (
+                    <p className={styles.detailsDescription}>
+                      {displayDescription}
                     </p>
                   ) : null}
                 </div>
 
-                <p className={styles.detailsPriceRow}>
-                  <span className={styles.detailsPriceLabel}>Price</span>
-                  <span className={styles.detailsPriceValue}>
-                    {getCurrencyFormat(displayPrice)}
-                  </span>
-                  <span className={styles.detailsPriceUnit}>
-                    {` / ${displayPricingUnit.replace(/_/g, " ")}`}
-                  </span>
-                </p>
+                {displayPrice != null ? (
+                  <p className={styles.detailsPriceRow}>
+                    <span className={styles.detailsPriceLabel}>Price</span>
+                    <span className={styles.detailsPriceValue}>
+                      {getCurrencyFormat(displayPrice)}
+                    </span>
+                    {displayPricingUnit ? (
+                      <span className={styles.detailsPriceUnit}>
+                        {` / ${displayPricingUnit.replace(/_/g, " ")}`}
+                      </span>
+                    ) : null}
+                  </p>
+                ) : null}
 
                 <div className={styles.detailsFieldsRow}>
                   <FormDatePicker
@@ -183,11 +213,11 @@ export default function AddonDetailsPopup({
                     minDate={checkIn ?? undefined}
                     maxDate={checkOut ?? checkIn ?? undefined}
                     label="Dates"
-                    labelClassName={styles.fieldLabel}
+                    labelClassName={styles.addToCartDateLabel}
                     fieldWrapperClassName={styles.dateField}
-                    triggerButtonClassName={styles.dateTrigger}
-                    displayTextClassName="text-sm"
-                    calendarIconClassName={styles.calendarIcon}
+                    triggerButtonClassName={styles.addToCartDateTrigger}
+                    displayTextClassName={styles.addToCartDateText}
+                    calendarIconClassName={styles.addToCartCalendarIcon}
                     placeholder="Select date"
                     isFieldRequired
                   />
@@ -207,42 +237,59 @@ export default function AddonDetailsPopup({
                   </div>
                 </div>
 
-                <div className={styles.pricingSummary}>
-                  <h3 className={styles.pricingTitle}>Pricing Summary</h3>
-                  <div
-                    className={cn(styles.pricingRow, styles.pricingRowMuted)}
-                  >
-                    <span>
-                      {getCurrencyFormat(displayPrice)} x {quantity}
-                    </span>
-                    <span>{getCurrencyFormat(displayPrice * quantity)}</span>
+                {displayPrice != null ? (
+                  <div className={styles.pricingSummary}>
+                    <h3 className={styles.pricingTitle}>Pricing Summary</h3>
+                    <div
+                      className={cn(styles.pricingRow, styles.pricingRowMuted)}
+                    >
+                      <span>
+                        {getCurrencyFormat(displayPrice)} x {quantity}
+                      </span>
+                      <span>{getCurrencyFormat(displayPrice * quantity)}</span>
+                    </div>
+                    {displayTax != null ? (
+                      <div
+                        className={cn(
+                          styles.pricingRow,
+                          styles.pricingRowMuted
+                        )}
+                      >
+                        <span>Taxes</span>
+                        <span>{getCurrencyFormat(displayTax)}</span>
+                      </div>
+                    ) : null}
+                    <div className={styles.pricingDivider} />
+                    <div className={styles.pricingRow}>
+                      <span className={styles.pricingTotalLabel}>
+                        Addon Total
+                      </span>
+                      <span className={styles.pricingTotalValue}>
+                        {getCurrencyFormat(addonTotal ?? 0)}
+                      </span>
+                    </div>
                   </div>
-                  <div
-                    className={cn(styles.pricingRow, styles.pricingRowMuted)}
-                  >
-                    <span>Taxes</span>
-                    <span>{getCurrencyFormat(displayTax)}</span>
-                  </div>
-                  <div className={styles.pricingDivider} />
-                  <div className={styles.pricingRow}>
-                    <span className={styles.pricingTotalLabel}>
-                      Addon Total
-                    </span>
-                    <span className={styles.pricingTotalValue}>
-                      {getCurrencyFormat(addonTotal)}
-                    </span>
-                  </div>
-                </div>
+                ) : null}
 
-                <div className={styles.detailsActions}>
-                  <CTAButtonV2
-                    type="button"
-                    text="Know More"
-                    variant="white"
-                    onClick={() => onOpenChange(false)}
-                    className={styles.detailsClearButton}
-                    iconWrapperClassName="!hidden"
-                  />
+                <div
+                  className={cn(
+                    styles.detailsActions,
+                    !knowMorePath && styles.detailsActionsSingle
+                  )}
+                >
+                  {knowMorePath ? (
+                    <CTAButtonV2
+                      type="button"
+                      text="Know More"
+                      variant="white"
+                      onClick={() => {
+                        onOpenChange(false);
+                        router.push(knowMorePath);
+                      }}
+                      className={styles.detailsClearButton}
+                      iconWrapperClassName="!hidden"
+                    />
+                  ) : null}
                   <CTAButtonV2
                     type="button"
                     text={isSubmitting ? "Adding…" : "Add to Cart"}
@@ -260,9 +307,10 @@ export default function AddonDetailsPopup({
                       );
 
                       await onAddToCart({
-                        productId: details.productId,
+                        addonId: Number(details.addonId),
                         quantity,
                         date,
+                        guestsCount: quantity,
                       });
                     }}
                     disabled={isSubmitting || !selectedDate || !details}

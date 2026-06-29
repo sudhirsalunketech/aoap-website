@@ -35,7 +35,12 @@ $details-content-padding-bottom: 1.25rem;
 $details-title-description-gap: 0.75rem;
 $details-header-bottom-gap: 1rem;
 $details-title-padding-right: 1.75rem;
-$details-price-value-font-size: $text-xl;
+$details-body-font-size: $text-sm;
+$details-label-font-size: $text-sm;
+$details-control-font-size: $text-base;
+$details-title-font-size: $text-2xl;
+$details-description-font-size: $text-sm;
+$details-price-value-font-size: $text-2xl;
 $details-price-row-margin-bottom: 0.75rem;
 $details-price-row-padding-bottom: 0.75rem;
 
@@ -55,6 +60,114 @@ $details-price-row-padding-bottom: 0.75rem;
   line-height: normal;
   margin: $price-subtitle-margin-top 0 0;
   text-align: center;
+}
+
+.addToCartTitle {
+  color: var(--brand-black);
+  font-family: $font-syne;
+  font-size: $text-2xl;
+  font-weight: $font-weight-semibold;
+  line-height: normal;
+  margin: 0;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: break-word;
+}
+
+.addToCartPriceSubtitle {
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: $text-base;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+  margin: 0.5rem 0 0;
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+
+.addToCartFieldsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: $fields-row-margin-bottom;
+}
+
+.addToCartFieldLabel {
+  display: block;
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: $text-sm;
+  font-weight: $font-weight-medium;
+  margin: 0 0 $field-label-margin-bottom;
+}
+
+.addToCartDateLabel {
+  display: block;
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: $text-base;
+  font-weight: $font-weight-medium;
+  margin: 0 0 $field-label-margin-bottom;
+}
+
+.addToCartDateTrigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid $pale-gray;
+  border-radius: $control-radius;
+  background: $white;
+  padding: 0 $control-padding-x;
+  cursor: pointer;
+  font-family: $font-poppins;
+  font-size: $text-base;
+  color: var(--brand-black);
+  height: $control-height;
+  box-sizing: border-box;
+}
+
+.addToCartDateText {
+  font-family: $font-poppins;
+  font-size: $text-base;
+  color: var(--brand-black);
+}
+
+.addToCartCalendarIcon {
+  color: $brand-black;
+  font-size: $text-2xl;
+}
+
+.addToCartPricingSummary {
+  border-radius: $summary-radius;
+  background: $light-orange-100;
+  padding: $summary-padding-y $summary-padding-x;
+  margin-bottom: $summary-margin-bottom;
+}
+
+.addToCartPricingTitle {
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: $text-sm;
+  font-weight: $font-weight-semibold;
+  margin: 0 0 $pricing-title-margin-bottom;
+}
+
+.addToCartPricingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: $font-poppins;
+  font-size: $text-sm;
+  margin-bottom: $pricing-row-margin-bottom;
+}
+
+.addToCartPricingTotalLabel,
+.addToCartPricingTotalValue {
+  color: var(--brand-black);
+  font-family: $font-poppins;
+  font-size: $text-sm;
+  font-weight: $font-weight-semibold;
 }
 
 .fieldLabel {
@@ -174,6 +287,10 @@ $details-price-row-padding-bottom: 0.75rem;
   gap: $actions-gap;
 }
 
+.detailsActionsSingle {
+  justify-content: flex-end;
+}
+
 .detailsClearButton {
   width: auto !important;
   min-height: $clear-button-height !important;
@@ -182,7 +299,7 @@ $details-price-row-padding-bottom: 0.75rem;
   border-radius: $clear-button-radius !important;
   border: 1px solid $pale-gray !important;
   background-color: $white !important;
-  font-size: $body-font-size !important;
+  font-size: $details-body-font-size !important;
   gap: 0 !important;
 
   > span:first-child {
@@ -205,7 +322,7 @@ $details-price-row-padding-bottom: 0.75rem;
   height: $apply-button-height !important;
   padding: 0 $apply-button-padding-x !important;
   border-radius: $apply-button-radius !important;
-  font-size: $body-font-size !important;
+  font-size: $details-body-font-size !important;
   gap: $apply-button-gap !important;
 
   > span:last-child {
@@ -245,12 +362,94 @@ $details-price-row-padding-bottom: 0.75rem;
   backdrop-filter: blur(4px);
 }
 
+.detailsMediaPane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 12rem;
+
+  @media (min-width: 1024px) {
+    min-height: 0;
+    align-self: stretch;
+  }
+}
+
+.detailsLayoutRow {
+  @media (min-width: 1024px) {
+    min-height: min(36rem, 75vh);
+  }
+}
+
+.detailsCarouselWrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+
+  :global(> div) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+  }
+
+  :global(> div > div:first-child) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    max-width: none;
+    min-height: 0;
+    width: 100%;
+  }
+
+  :global(> div > *:last-child:not(:only-child)) {
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+}
+
+.detailsCarousel {
+  position: relative;
+  flex: 1;
+  height: 100% !important;
+  min-height: 10rem !important;
+  border-radius: 1rem;
+
+  > div:first-child {
+    position: absolute;
+    inset: 0;
+  }
+}
+
 .detailsContent {
   min-height: 0;
   flex: 1;
   overflow-y: auto;
   padding: $details-content-padding-top $details-content-padding-x
     $details-content-padding-bottom;
+
+  .fieldLabel {
+    font-size: $details-label-font-size;
+  }
+
+  .addToCartDateLabel {
+    font-size: $details-control-font-size;
+  }
+
+  .addToCartDateTrigger,
+  .addToCartDateText {
+    font-size: $details-control-font-size;
+  }
+
+  .pricingTitle,
+  .pricingRow,
+  .pricingTotalLabel,
+  .pricingTotalValue {
+    font-size: $details-body-font-size;
+  }
 }
 
 .detailsHeader {
@@ -260,7 +459,7 @@ $details-price-row-padding-bottom: 0.75rem;
 .detailsTitle {
   margin: 0 0 $details-title-description-gap;
   padding-right: $details-title-padding-right;
-  font-size: $text-lg;
+  font-size: $details-title-font-size;
   font-weight: $font-weight-semibold;
   color: var(--brand-black);
   line-height: normal;
@@ -268,6 +467,11 @@ $details-price-row-padding-bottom: 0.75rem;
 
 .detailsDescription {
   margin: 0;
+  color: $dark-gray-1;
+  font-family: $font-poppins;
+  font-size: $details-description-font-size;
+  font-weight: $font-weight-regular;
+  line-height: 1.5;
 }
 
 .detailsPriceRow {
@@ -283,14 +487,14 @@ $details-price-row-padding-bottom: 0.75rem;
 .detailsPriceLabel {
   flex: 1 0 100%;
   font-family: $font-poppins;
-  font-size: $body-font-size;
+  font-size: $details-label-font-size;
   font-weight: $font-weight-semibold;
   color: var(--brand-black);
 }
 
 .detailsPriceUnit {
   font-family: $font-poppins;
-  font-size: $body-font-size;
+  font-size: $details-label-font-size;
   font-weight: $font-weight-regular;
   color: var(--brand-black);
 }
@@ -338,11 +542,53 @@ $details-price-row-padding-bottom: 0.75rem;
   $details-title-description-gap: 1rem;
   $details-header-bottom-gap: 1rem;
   $details-title-padding-right: 2.25rem;
-  $details-price-value-font-size: $text-2xl;
+  $details-body-font-size: $text-base;
+  $details-label-font-size: $text-base;
+  $details-control-font-size: $text-lg;
+  $details-title-font-size: $text-3xl;
+  $details-description-font-size: $text-base;
+  $details-price-value-font-size: $text-3xl;
   $details-price-row-margin-bottom: 1rem;
   $details-price-row-padding-bottom: 1rem;
 
   .detailsTitle {
-    font-size: $text-xl;
+    font-size: $details-title-font-size;
+  }
+
+  .detailsDescription {
+    font-size: $details-description-font-size;
+  }
+
+  .addToCartTitle {
+    font-size: $text-3xl;
+  }
+
+  .addToCartPriceSubtitle {
+    font-size: $text-lg;
+    margin-top: 0.625rem;
+  }
+
+  .addToCartFieldsStack {
+    gap: 1.25rem;
+  }
+
+  .addToCartDateLabel {
+    font-size: $text-2xl;
+  }
+
+  .addToCartDateTrigger,
+  .addToCartDateText {
+    font-size: $text-2xl;
+  }
+
+  .addToCartCalendarIcon {
+    font-size: $text-3xl;
+  }
+
+  .addToCartPricingTitle,
+  .addToCartPricingRow,
+  .addToCartPricingTotalLabel,
+  .addToCartPricingTotalValue {
+    font-size: $text-base;
   }
 }

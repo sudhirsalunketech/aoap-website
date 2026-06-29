@@ -106,13 +106,22 @@ function AddonsPageContent() {
   };
 
   const handleAddAddonToCart = async (payload: {
-    productId: string;
+    addonId: number;
     quantity: number;
     date: string;
+    guestsCount?: number;
   }) => {
     if (!cartId) return;
 
-    const result = await dispatch(addAddonToCartThunk({ cartId, ...payload }));
+    const result = await dispatch(
+      addAddonToCartThunk({
+        cartId,
+        addonId: payload.addonId,
+        quantity: payload.quantity,
+        date: payload.date,
+        guestsCount: payload.guestsCount ?? payload.quantity,
+      })
+    );
 
     if (addAddonToCartThunk.fulfilled.match(result)) {
       showToast.success("Success", "Addon added to cart.");
@@ -257,6 +266,8 @@ function AddonsPageContent() {
             <div className="listings-right-section ml-50 mt-12">
               <div className="sticky top-40 space-y-6">
                 <BookingSummary
+                  checkIn={checkIn}
+                  checkOut={checkOut}
                   proceedButtonLabel={proceedButtonLabel}
                   proceedHref={checkoutHref}
                   bypassRemainingGuestsCheck
@@ -275,6 +286,8 @@ function AddonsPageContent() {
 
       <BookingSummary
         mobileSticky
+        checkIn={checkIn}
+        checkOut={checkOut}
         proceedButtonLabel={proceedButtonLabel}
         proceedHref={checkoutHref}
         bypassRemainingGuestsCheck
