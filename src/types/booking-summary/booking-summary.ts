@@ -55,7 +55,6 @@ export type BookingSummaryContentProps = {
   summaryTax: number;
   summaryTotal: number;
   showActions: boolean;
-  showMobileProceedButton: boolean;
   isProceeding: boolean;
   proceedDisabled: boolean;
   resolvedProceedButtonLabel: string;

@@ -30,7 +30,6 @@ export function BookingSummaryContent({
   summaryTax,
   summaryTotal,
   showActions,
-  showMobileProceedButton,
   isProceeding,
   proceedDisabled,
   resolvedProceedButtonLabel,
@@ -140,33 +139,31 @@ export function BookingSummaryContent({
           </div>
 
           <div className="space-y-5">
-            {(showActions || showMobileProceedButton) && (
-              <div className="flex justify-center xl:mb-5">
-                <CTAButtonV2
-                  text={
-                    isProceeding || loading
-                      ? "Processing..."
-                      : showActions
-                        ? resolvedProceedButtonLabel
-                        : mobileProceedButtonLabel
-                  }
-                  className={cn(
-                    "w-9/10",
-                    styles.desktopProceedButton,
-                    isProceeding
-                      ? "opacity-70 cursor-not-allowed"
-                      : "opacity-100 cursor-pointer"
-                  )}
-                  textClassName="text-center text-sm"
-                  iconSrc="/icons/arrow_forward.svg"
-                  iconWrapperClassName={styles.desktopProceedIconWrapper}
-                  iconClassName="!size-3.5"
-                  showAnimation={true}
-                  disabled={isProceeding || proceedDisabled || loading}
-                  onClick={() => void onProceedToPayment()}
-                />
-              </div>
-            )}
+            <div className="lg:flex justify-center xl:mb-5 hidden">
+              <CTAButtonV2
+                text={
+                  isProceeding || loading
+                    ? "Processing..."
+                    : showActions
+                      ? resolvedProceedButtonLabel
+                      : mobileProceedButtonLabel
+                }
+                className={cn(
+                  "w-9/10",
+                  styles.desktopProceedButton,
+                  isProceeding
+                    ? "opacity-70 cursor-not-allowed"
+                    : "opacity-100 cursor-pointer"
+                )}
+                textClassName="text-center text-sm"
+                iconSrc="/icons/arrow_forward.svg"
+                iconWrapperClassName={styles.desktopProceedIconWrapper}
+                iconClassName="!size-3.5"
+                showAnimation={true}
+                disabled={isProceeding || proceedDisabled || loading}
+                onClick={() => onProceedToPayment()}
+              />
+            </div>
 
             {showActions && (
               <div className="flex justify-center">

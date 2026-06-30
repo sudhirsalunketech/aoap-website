@@ -4,6 +4,7 @@ import type { ApiError } from "@/types/error";
 import { DateFormat, DebugLogType } from "@/types/utils";
 import { clsx, type ClassValue } from "clsx";
 import {
+  addDays,
   differenceInDays,
   differenceInYears,
   format,
@@ -13,6 +14,7 @@ import {
   startOfDay,
 } from "date-fns";
 import { twMerge } from "tailwind-merge";
+import { CartItem } from "@/types/cart";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -24,9 +26,32 @@ export function getTodaysDate() {
 export const getACPFromAttributes = (
   adults: number,
   children: number,
-  pets: number
+  pets: number,
+  isShort: boolean = false
 ) => {
-  return `${adults}A, ${children}C, ${pets}P`;
+  if (isShort) {
+    return `${adults}A, ${children}C, ${pets}P`;
+  }
+  const adultLabel = pluralize({
+    length: adults,
+    singular: "Adult",
+    plural: "Adults",
+    showCount: true,
+  });
+  const childrenLabel = pluralize({
+    length: children,
+    singular: "Child",
+    plural: "Children",
+    showCount: true,
+  });
+  const petLabel = pluralize({
+    length: pets,
+    singular: "Pet",
+    plural: "Pets",
+    showCount: true,
+  });
+
+  return `${adultLabel}, ${childrenLabel}, ${petLabel}`;
 };
 
 export const getNightDifference = (startDate: string, endDate: string) => {
@@ -519,3 +544,51 @@ export function getDateRangeInWords(startDate?: Date, endDate?: Date) {
   );
   return `${formatedStartDate} - ${formatedEndDate}`;
 }
+
+type BuildListingLinkUsingSummaryOptions = {
+  startDate?: Date;
+  endDate?: Date;
+  item?: CartItem;
+};
+
+export const buildListingLinkUsingSummary = ({
+  startDate,
+  endDate,
+  item,
+}: BuildListingLinkUsingSummaryOptions): string => {
+  const query = new URLSearchParams();
+  const today = getTodaysDate();
+
+  const adultCount = item?.attribute?.adult || 0;
+  const childCount = item?.attribute?.child || 0;
+  const petCount = item?.attribute?.pet || 0;
+
+  let checkInDate = getDateFormat(today, DateFormat.DATE_IN_YYYY_MM_DD);
+  let checkOutDate = getDateFormat(
+    addDays(today, 1),
+    DateFormat.DATE_IN_YYYY_MM_DD
+  );
+  let adult = "1";
+  let child = "0";
+  let pet = "0";
+
+  if (isValid(startDate))
+    checkInDate = getDateFormat(startDate, DateFormat.DATE_IN_YYYY_MM_DD);
+
+  if (isValid(endDate))
+    checkOutDate = getDateFormat(endDate, DateFormat.DATE_IN_YYYY_MM_DD);
+
+  if (adultCount) adult = adultCount.toString();
+
+  if (childCount) child = childCount.toString();
+
+  if (petCount) pet = petCount.toString();
+
+  query.append("checkIn", checkInDate);
+  query.append("checkOut", checkOutDate);
+  query.append("adults", adult);
+  query.append("children", child);
+  query.append("pets", pet);
+
+  return `/listings?${query.toString()}`;
+};

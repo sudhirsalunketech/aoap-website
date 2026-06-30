@@ -118,8 +118,13 @@ const CheckoutPageContent: React.FC = () => {
           <section
             className={cn(styles.rightSection, "mt-12 sticky top-40 h-fit")}
           >
-            <Suspense fallback={null}>
-              <BookingSummary showActions={false} />
+            <Suspense
+              fallback={<LoadingSpinner message="Loading please Wait..." />}
+            >
+              <BookingSummary
+                showActions={false}
+                showMobileProceedButton={false}
+              />
             </Suspense>
           </section>
         </main>
@@ -136,7 +141,9 @@ const CheckoutPageContent: React.FC = () => {
       {/* Mobile: Sticky bottom BookingSummary (only when cart has items) */}
       {hasCartItems && (
         <div className="block md:hidden">
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={<LoadingSpinner message="Loading please Wait..." />}
+          >
             <BookingSummary
               showActions={false}
               isMobile

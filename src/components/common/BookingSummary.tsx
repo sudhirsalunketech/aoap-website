@@ -1,14 +1,10 @@
 "use client";
 
 import { isAxiosError } from "axios";
-import { CircleChevronUp, X } from "lucide-react";
-import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ShoppingCart } from "@/components/icons/ShoppingCart";
-import { Button } from "@/components/ui/Button";
-import CTAButtonV2 from "./CTAButtonV2";
 import { BookingSummaryHeading } from "./booking-summary";
 import { BookingSummaryMobileSheet } from "./BookingSummaryMobileSheet";
 import { BookingSummaryContent } from "./BookingSummaryContent";
@@ -17,7 +13,7 @@ import { useMobile } from "@/hooks/useMobile";
 import { Link, useRouter } from "@/i18n/navigation";
 import { fetchActivitiesAddonsList } from "@/lib/api/activitiesAddons";
 import showToast from "@/lib/toast";
-import { cn, getCurrencyFormat } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import {
   addToCartThunk,
   deleteCartItemThunk,
@@ -46,133 +42,6 @@ import { productPricingForCartFromSummary } from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
 import { getCartSubTotal } from "@/lib/utils/cart";
 
-type BookingSummaryMobileLayoutProps = {
-  contentProps: BookingSummaryContentProps;
-  showActions: boolean;
-  listingsHref: string;
-  summaryTotal: number;
-  showMobileProceedButton: boolean;
-  isProceeding: boolean;
-  proceedDisabled: boolean;
-  resolvedProceedButtonLabel: string;
-  mobileProceedButtonLabel: string;
-  onProceedToPayment: () => void | Promise<void>;
-};
-
-function BookingSummaryMobileLayout({
-  contentProps,
-  showActions,
-  listingsHref,
-  summaryTotal,
-  showMobileProceedButton,
-  isProceeding,
-  proceedDisabled,
-  resolvedProceedButtonLabel,
-  mobileProceedButtonLabel,
-  onProceedToPayment,
-}: BookingSummaryMobileLayoutProps) {
-  const t = useTranslations("Listings");
-  const [isMobileExpanded, setIsMobileExpanded] = useState<boolean>(false);
-  const cartCount = useAppSelector((state) => selectCartCount(state));
-
-  return (
-    <div className={styles.mobileWrapper}>
-      {isMobileExpanded && (
-        <div
-          className={styles.mobileBackdrop}
-          onClick={() => setIsMobileExpanded(false)}
-        />
-      )}
-
-      {isMobileExpanded ? (
-        <div className={`${styles.mobileDrawer} booking-summary-card`}>
-          <div className={styles.mobileDrawerHeader}>
-            <div className={styles.mobileDrawerHeaderSpacer} aria-hidden />
-
-            <BookingSummaryHeading cartCount={cartCount} />
-
-            <div className={styles.mobileDrawerHeaderRight}>
-              {!showActions && (
-                <Link
-                  href={listingsHref}
-                  className={styles.mobileDrawerEditLink}
-                >
-                  <span
-                    className={cn(
-                      "material-symbols-outlined",
-                      styles.mobileDrawerEditLinkIcon
-                    )}
-                  >
-                    edit
-                  </span>
-                  Edit
-                </Link>
-              )}
-              <Button
-                className={styles.mobileDrawerClose}
-                onClick={() => setIsMobileExpanded(false)}
-                aria-label="Close"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-100">
-                  <X className="size-5" strokeWidth={1.2} aria-hidden />
-                </span>
-              </Button>
-            </div>
-          </div>
-
-          <BookingSummaryContent {...contentProps} />
-        </div>
-      ) : (
-        <>
-          <div
-            className={styles.mobileBottomBarHeader}
-            role="button"
-            onClick={() => setIsMobileExpanded(true)}
-          >
-            <span className={styles.mobileBottomBarTitle}>
-              {t("bookingSummary")}
-            </span>
-            <CircleChevronUp size={20} className="text-(--brand-black)" />
-          </div>
-
-          <div className={styles.mobileBottomBarActions}>
-            <div className={styles.mobileBottomBarTotal}>
-              <span className={styles.mobileBottomBarTotalLabel}>
-                {t("totalAmount")}
-              </span>
-              <span className={styles.mobileBottomBarTotalPrice}>
-                {getCurrencyFormat(summaryTotal)}
-              </span>
-            </div>
-
-            {showMobileProceedButton && (
-              <CTAButtonV2
-                text={
-                  isProceeding
-                    ? "Processing..."
-                    : showActions
-                      ? resolvedProceedButtonLabel
-                      : mobileProceedButtonLabel
-                }
-                className={cn(
-                  "w-full",
-                  isProceeding && "opacity-70 cursor-not-allowed"
-                )}
-                textClassName="text-center text-sm"
-                iconSrc="/icons/arrow_forward.svg"
-                iconClassName="!size-4"
-                disabled={isProceeding || proceedDisabled}
-                showAnimation={true}
-                onClick={() => void onProceedToPayment()}
-              />
-            )}
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
 export default function BookingSummary({
   checkIn: checkInProp,
   checkOut: checkOutProp,
@@ -186,7 +55,6 @@ export default function BookingSummary({
   showMobileProceedButton = true,
   mobileProceedButtonLabel = "Proceed to Payment",
   proceedButtonLabel,
-  proceedHref: proceedHrefProp,
   bypassRemainingGuestsCheck = false,
   proceedDisabled = false,
 }: BookingSummaryProps) {
@@ -223,9 +91,9 @@ export default function BookingSummary({
     useState<boolean>(false);
   const prevRemainingGuestsRef = useRef(0);
   const currentQueryString = searchParams.toString();
-  const proceedHref =
-    proceedHrefProp ??
-    (currentQueryString ? `/addons?${currentQueryString}` : "/addons");
+  const addonsHref = currentQueryString
+    ? `/addons?${currentQueryString}`
+    : "/addons";
   const resolvedProceedButtonLabel = proceedButtonLabel ?? "Proceed to Payment";
   const listingsHref = currentQueryString
     ? `/listings?${currentQueryString}`
@@ -352,6 +220,7 @@ export default function BookingSummary({
       0
     );
     const remain = Math.max(0, guestCount - totalForRemain);
+
     if (!bypassRemainingGuestsCheck && remain > 0 && !skipRemainingGuests) {
       setSkipRemainingGuestsError(true);
       return;
@@ -368,22 +237,19 @@ export default function BookingSummary({
         }
         return;
       }
-      if (!proceedHrefProp) {
-        const response = await fetchActivitiesAddonsList({
-          activityDate: checkIn || undefined,
-          subCategoryCodes: ["ADD_ON"],
-        });
-        const checkoutHref = currentQueryString
-          ? `/checkout-page?${currentQueryString}`
-          : "/checkout-page";
-        router.push(
-          Array.isArray(response.data) && response.data.length > 0
-            ? proceedHref
-            : checkoutHref
-        );
-        return;
-      }
-      router.push(proceedHref);
+      const response = await fetchActivitiesAddonsList({
+        activityDate: checkIn || undefined,
+        subCategoryCodes: ["ADD_ON"],
+      });
+      const checkoutHref = currentQueryString
+        ? `/checkout-page?${currentQueryString}`
+        : "/checkout-page";
+
+      return router.push(
+        Array.isArray(response.data) && response.data.length > 0
+          ? addonsHref
+          : checkoutHref
+      );
     } catch {
       setIsProceeding(false);
     }
@@ -417,7 +283,6 @@ export default function BookingSummary({
     summaryTax,
     summaryTotal,
     showActions,
-    showMobileProceedButton,
     isProceeding,
     proceedDisabled,
     resolvedProceedButtonLabel,
@@ -450,11 +315,11 @@ export default function BookingSummary({
       <BookingSummaryMobileSheet
         showActions={showActions}
         summaryTotal={summaryTotal}
+        onProceedToPayment={handleProceedToPayment}
         heading={<BookingSummaryHeading cartCount={cartCount} />}
         showMobileProceedButton={showMobileProceedButton}
         isProceeding={isProceeding}
         proceedDisabled={proceedDisabled}
-        proceedHrefProp={proceedHrefProp ?? "/checkout-page"}
         mobileProceedButtonLabel={mobileProceedButtonLabel}
       >
         <BookingSummaryContent {...contentProps} />

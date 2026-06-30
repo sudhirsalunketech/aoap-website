@@ -23,7 +23,7 @@ export function Disclaimer({
       className={cn(
         "flex items-start gap-2.5 rounded-2xl bg-brand-orange-600 base-text",
         styles.disclaimer,
-        variant === DisclaimerVariant.DANGER && "bg-(--error-red)",
+        variant === DisclaimerVariant.DANGER && "bg-(--alert-soft)",
         className
       )}
     >
@@ -32,7 +32,7 @@ export function Disclaimer({
           className={cn(
             "text-(--brand-orange)",
             styles.startIcon,
-            variant === DisclaimerVariant.DANGER && "text-red-100"
+            variant === DisclaimerVariant.DANGER && "text-(--alert-dark)"
           )}
         />
       )}

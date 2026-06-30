@@ -33,6 +33,7 @@ import {
   getBookingCardCheckInCheckOutString,
   getCartItemTotal,
 } from "@/lib/utils/cart";
+import { BookingSummaryThumbnail } from "./booking-summary/BookingSummaryThumbnail";
 
 type BookingSummaryGroupedCartItemsProps = {
   cartItems: CartItem[];
@@ -171,17 +172,13 @@ export function BookingSummaryGroupedCartItems({
           <React.Fragment key={productKey}>
             <div className="border border-gray-200 rounded-lg px-3 py-4">
               <div className={styles.cartItem}>
-                <div className={styles.cartItemImage}>
-                  {productImage && (
-                    <Image
-                      src={productImage}
-                      alt={productName}
-                      fill
-                      className="object-cover"
-                      unoptimized
-                    />
-                  )}
-                </div>
+                {productImage && (
+                  <BookingSummaryThumbnail
+                    imageSrc={productImage}
+                    name={productName}
+                    className={styles.cartItemImage}
+                  />
+                )}
                 <div className={styles.cartItemContent}>
                   <div
                     className={cn(
