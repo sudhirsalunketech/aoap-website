@@ -25,6 +25,7 @@ export type CartRateSnapshotPetBreakdown = {
   petCount: number;
   petFeeAmount: number;
   petFeePerUnit: number;
+  totalPetAmount: number;
 };
 
 export type CartRateSnapshot = {
@@ -89,6 +90,12 @@ export type CartItem = {
   startDate?: string;
   endDate?: string;
   amenities?: CartItemAmenity[];
+  booked?: boolean;
+};
+
+export type UnitCarouselItem = {
+  unit: Unit;
+  product: CatalogProduct;
 };
 
 /** GET /cart/:cartId response */

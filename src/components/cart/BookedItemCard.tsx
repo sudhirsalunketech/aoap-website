@@ -1,7 +1,6 @@
 "use client";
 
 import { CalendarDays, Dot, Moon, Users } from "lucide-react";
-import Image from "next/image";
 import { ReactNode } from "react";
 
 import { Button } from "@/components/ui/Button";
@@ -10,6 +9,7 @@ import { GroupCart } from "@/components/icons/GroupCart";
 import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
 import { CartEditIcon } from "@/components/icons/CartEditIcon";
 import PriceBreakdownPopover from "@/components/common/PriceBreakdownPopover";
+import { BookingSummaryThumbnail } from "@/components/common/booking-summary/BookingSummaryThumbnail";
 
 import { ButtonVariant } from "@/types/common";
 import {
@@ -32,6 +32,8 @@ type BookedItemCardProps = {
   onEdit: (cartItem: CartItem) => void;
   onDelete: (cartItem: CartItem) => void;
   className?: string;
+  isEditable?: boolean;
+  containerClassName?: string;
 };
 
 export function BookedItemCard({
@@ -40,6 +42,8 @@ export function BookedItemCard({
   onEdit,
   onDelete,
   className,
+  containerClassName,
+  isEditable = true,
 }: BookedItemCardProps) {
   const nights = getNightDifference(item.startDate || "", item.endDate || "");
   const lineTotal = getCartItemTotal(item);
@@ -69,20 +73,18 @@ export function BookedItemCard({
   const unitId = item?.unitName?.toString() || "";
   const imageSrc = item.productImage || "";
   return (
-    <div className="flex flex-col w-full gap-4 rounded-xl border bg-white p-4 shadow-sm max-w-4xl">
+    <div
+      className={cn(
+        "flex flex-col w-full gap-4 rounded-xl border bg-white p-4 shadow-sm max-w-4xl",
+        containerClassName
+      )}
+    >
       <div className={cn("flex gap-4", className)}>
-        <div
-          className={`${styles.productImage} overflow-hidden rounded-lg border-2 border-gray-200 md:shrink-0`}
-        >
-          <Image
-            src={imageSrc}
-            alt={name}
-            width={0}
-            height={0}
-            className="object-cover !size-full"
-            sizes="100%"
-          />
-        </div>
+        <BookingSummaryThumbnail
+          imageSrc={imageSrc}
+          name={name}
+          className={styles.productImage}
+        />
 
         <div className="flex flex-col gap-2.5 w-4/6 xl:w-full lg:w-4/6">
           <div className="flex items-start justify-between gap-3">
@@ -101,10 +103,10 @@ export function BookedItemCard({
               />
 
               <Button
-                type="button"
                 onClick={() => onEdit(item)}
                 variant={ButtonVariant.ICON}
                 aria-label="Edit booking"
+                disabled={!isEditable}
               >
                 <CartEditIcon className={styles.icon} aria-hidden />
               </Button>

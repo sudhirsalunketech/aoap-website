@@ -1,13 +1,15 @@
+"use client";
+
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { CircleChevronUp, X } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
 import CTAButtonV2 from "./CTAButtonV2";
 
 import styles from "./styles/BookingSummary.module.scss";
-import { Link } from "@/i18n/navigation";
 import { cn, getCurrencyFormat } from "@/lib/utils";
 
 type BookingSummaryMobileSheetProps = {
@@ -17,8 +19,8 @@ type BookingSummaryMobileSheetProps = {
   heading: React.ReactNode;
   isProceeding: boolean;
   proceedDisabled: boolean;
-  proceedHrefProp: string;
   mobileProceedButtonLabel: string;
+  onProceedToPayment?: () => void | Promise<void>;
   children: React.ReactNode;
 };
 
@@ -30,16 +32,14 @@ export function BookingSummaryMobileSheet({
   heading,
   proceedDisabled,
   mobileProceedButtonLabel,
-  proceedHrefProp,
   children,
+  onProceedToPayment,
 }: BookingSummaryMobileSheetProps) {
   const t = useTranslations("Listings");
   const [isMobileExpanded, setIsMobileExpanded] = useState<boolean>(false);
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   const currentQueryString = searchParams.toString();
-  const proceedHref = proceedHrefProp ?? `/addons?${currentQueryString}`;
   const resolvedProceedButtonLabel = "Proceed to Payment";
   const listingsHref = currentQueryString
     ? `/listings?${currentQueryString}`
@@ -134,7 +134,7 @@ export function BookingSummaryMobileSheet({
                 disabled={isProceeding || proceedDisabled}
                 showAnimation={true}
                 onClick={() => {
-                  router.push(proceedHref);
+                  onProceedToPayment?.();
                 }}
               />
             )}

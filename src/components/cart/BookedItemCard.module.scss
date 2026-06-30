@@ -1,15 +1,14 @@
 @use "@/styles/scss/_variables" as *;
 @use "@/styles/scss/mixins" as *;
 
-$product-image-size: calc(var(--spacing) * 42.5);
-
 .title {
   font-size: $text-lg;
 }
 
 .productImage {
-  width: $product-image-size;
-  height: $product-image-size;
+  --product-image-size: calc(var(--spacing) * 42.5);
+  width: var(--product-image-size);
+  height: var(--product-image-size);
 }
 
 .icon {
@@ -38,9 +37,12 @@ $product-image-size: calc(var(--spacing) * 42.5);
 }
 
 @include respond-to-scaled-xl {
-  $product-image-size: calc(var(--spacing) * 44.5);
   .title {
     font-size: $text-2xl;
+  }
+
+  .productImage {
+    --product-image-size: calc(var(--spacing) * 44.5);
   }
 
   .price {

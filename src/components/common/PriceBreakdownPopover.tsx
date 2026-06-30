@@ -39,7 +39,7 @@ export default function PriceBreakdownPopover({
   const pricePerNight = getCurrencyFormat(Number(rateSnapshot?.pricePerNight));
   const calculatedPricePerNight = getCurrencyFormat(totalMinPrice / nights);
   const petFeeSingle = getCurrencyFormat(rateSnapshot?.pet?.petFeePerUnit || 0);
-  const petFeeTotal = getCurrencyFormat(rateSnapshot?.pet?.petFeeAmount || 0);
+  const petFeeTotal = getCurrencyFormat(rateSnapshot?.pet.totalPetAmount || 0);
   const petCount = rateSnapshot?.pet?.petCount || 0;
 
   const nightLabel = pluralize({
