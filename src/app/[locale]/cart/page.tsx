@@ -1,22 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { addDays, startOfDay } from "date-fns";
 import { Clock } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import BackButton from "@/components/common/BackButton";
 import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
-import {
-  BookedItemCard,
-  CartBookingSummary,
-  CartTrustBar,
-  EmptyCart,
-} from "@/components/cart";
+import { CartBookingSummary, CartTrustBar, EmptyCart } from "@/components/cart";
 import MobileSidebar from "@/components/MobileSidebar";
 import { EditCartItemDialog } from "@/components/common/cart";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
 import { BookingSummaryMobileSheet } from "@/components/common/BookingSummaryMobileSheet";
 import { CartBookingSummaryHeading } from "@/components/cart/CartBookingSummaryHeading";
@@ -26,6 +20,7 @@ import {
   DisclaimerTitle,
 } from "@/components/common/disclaimer/Disclaimer";
 import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
+
 const ScenicFooterBlock = dynamic(
   () => import("@/components/common/ScenicFooterBlock"),
   {
@@ -50,6 +45,9 @@ import showToast from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag, useConfigLoaded } from "@/hooks/useConfigFlag";
+import { useMounted } from "@/hooks/useMounted";
+import { CartItemCards } from "@/components/cart/CartItemCards";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 export default function CartPage() {
   const isMobile = useMobile();
@@ -57,6 +55,7 @@ export default function CartPage() {
   const cartItems = useAppSelector(selectCartItems) as CartItem[];
   const cartId = useAppSelector(selectCartId);
   const total = useAppSelector(selectCartTotalPrice);
+  const mounted = useMounted();
 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
   const dispatch = useAppDispatch();
@@ -104,6 +103,8 @@ export default function CartPage() {
     }
   };
   const isEmpty = !isCartLoading && cartItems.length === 0;
+  const selectedUnitName = selectedCartItem?.unitName || "";
+  const selectedProductName = selectedCartItem?.productName || "";
 
   useEffect(() => {
     if (cartId && !cartItems.length) {
@@ -112,7 +113,7 @@ export default function CartPage() {
   }, [cartId, cartItems.length, dispatch]);
 
   useEffect(() => {
-    if (!isMyCartEnabled && isConfigLoaded) {
+    if (!isMyCartEnabled && isConfigLoaded && mounted) {
       router.push("/");
     }
   }, [isMyCartEnabled, isConfigLoaded, router]);
@@ -136,7 +137,7 @@ export default function CartPage() {
         />
 
         <main className={`w-screen mt-14 md:m-0 px-5 lg:px-35 ${styles.main}`}>
-          {isEmpty ? (
+          {isEmpty && mounted ? (
             <EmptyCart />
           ) : (
             <section className={`${styles.myCart} flex flex-col`}>
@@ -167,38 +168,34 @@ export default function CartPage() {
                       </div>
                     </Disclaimer>
                   )}
-                  {isCartLoading ? (
-                    <LoadingSpinner message="Loading cart items..." />
-                  ) : (
-                    cartItems.map((item) => {
-                      return (
-                        <BookedItemCard
-                          key={item.cartItemId}
-                          item={item}
-                          onEdit={handleEdit}
-                          onDelete={handleDelete}
-                        />
-                      );
-                    })
-                  )}
+                  <CartItemCards
+                    cartItems={cartItems}
+                    handleDelete={handleDelete}
+                    handleEdit={handleEdit}
+                  />
                 </div>
 
                 <aside className="w-full lg:sticky lg:top-30 lg:h-fit lg:w-87 hidden lg:block">
                   <CartBookingSummary />
                 </aside>
 
-                <BookingSummaryMobileSheet
-                  showActions={true}
-                  heading={<CartBookingSummaryHeading />}
-                  summaryTotal={total}
-                  showMobileProceedButton={true}
-                  isProceeding={false}
-                  proceedDisabled={false}
-                  mobileProceedButtonLabel="Proceed to Payment"
-                  proceedHrefProp="/checkout-page"
+                <Suspense
+                  fallback={
+                    <LoadingSpinner message="Loading Booking Summary" />
+                  }
                 >
-                  <CartBookingSummary />
-                </BookingSummaryMobileSheet>
+                  <BookingSummaryMobileSheet
+                    showActions={true}
+                    heading={<CartBookingSummaryHeading />}
+                    summaryTotal={total}
+                    showMobileProceedButton={true}
+                    isProceeding={false}
+                    proceedDisabled={false}
+                    mobileProceedButtonLabel="Proceed to Payment"
+                  >
+                    <CartBookingSummary />
+                  </BookingSummaryMobileSheet>
+                </Suspense>
               </div>
 
               <CartTrustBar />
@@ -212,7 +209,7 @@ export default function CartPage() {
         onClose={onCloseDeleteModal}
         onConfirm={onConfirmDelete}
         title="Remove Cart Item"
-        message={`Are you sure you want to remove ${selectedCartItem?.productName || ""} from your booking? This action cannot be undone.`}
+        message={`Are you sure you want to remove ${selectedProductName}${selectedUnitName ? `- (${selectedUnitName})` : ""} from your booking? This action cannot be undone.`}
         confirmLabel="Remove"
         cancelLabel="Cancel"
         icon={<CartDeleteIcon size={16} className="text-red-600" />}

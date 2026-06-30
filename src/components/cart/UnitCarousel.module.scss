@@ -1,0 +1,38 @@
+@use "@/styles/scss/variables" as *;
+@use "@/styles/scss/mixins" as *;
+
+.carouselContainer {
+  --carousel-container-padding: calc(var(--spacing) * 3);
+  border: 1px solid $accent-green;
+  background: $accent-green-light;
+  padding: var(--carousel-container-padding);
+}
+
+.carouselContent {
+  --carousel-icon-size: 1.25rem;
+  --carousel-button-padding: calc(var(--spacing) * 1);
+  --carousel-icons-width: calc(
+    var(--carousel-icon-size) * 2 + var(--carousel-button-padding) * 2
+  );
+  --carousel-left-right-offset: calc(var(--spacing) * 14);
+  width: calc(
+    100% - var(--carousel-icons-width) - var(--carousel-left-right-offset)
+  );
+  margin-inline: auto;
+}
+
+.carouselButton {
+  border: 1px solid $black-100;
+  border-radius: 100%;
+  padding: var(--carousel-button-padding);
+  background-color: white;
+}
+
+.carouselButton:hover {
+  color: inherit !important;
+}
+
+.carouselIcon {
+  width: var(--carousel-icon-size);
+  height: var(--carousel-icon-size);
+}

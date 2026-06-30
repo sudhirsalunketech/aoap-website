@@ -38,7 +38,7 @@ export function BookingSummaryTaxTooltip() {
             className="max-w-xs items-start gap-2 base-text"
             side="right"
           >
-            <h3 className="base-text">Tax Rate: {taxPercentage}</h3>
+            <h3 className="text-base">Tax Rate: {taxPercentage}</h3>
 
             <p className="text-(--brand-black)">
               The tax amount is calculated as {taxPercentage} of the taxable

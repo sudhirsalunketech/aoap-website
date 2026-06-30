@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { Suspense, useCallback, useEffect, useState } from "react";
-import { format, parseISO } from "date-fns";
-import { useTranslations } from "next-intl";
+import { parseISO } from "date-fns";
 
 import BookingSummary from "@/components/common/BookingSummary";
 import Checkbox from "@/components/common/form-fields/Checkbox";
@@ -13,25 +12,18 @@ import { MainNavbarV2 } from "@/components/common/MainNavbarV2";
 import ScenicFooterBlock from "@/components/common/ScenicFooterBlock";
 import ShareCabinPopUp from "@/components/common/ShareCabinPopUp";
 import WhatsIncludedSection from "@/components/common/WhatsIncludedSection";
-import ArrowCircleRight from "@/components/icons/ArrowCircleRight";
 import MobileSidebar from "@/components/MobileSidebar";
-import { DateRange } from "@/components/ui/BookingCalendar";
 import ListingCard from "@/components/ui/ListingCard";
 import { whatsIncludedData } from "@/data/whatsIncludedData";
 import { useMobile } from "@/hooks/useMobile";
 import { useMobileBodyScroll } from "@/hooks/useMobileBodyScroll";
-import { useRouter } from "@/i18n/navigation";
 import {
-  CatalogProductAttributes,
   fetchBulkProductPricing,
   HandleShareCabinTypes,
   mapApiResponseToProductPricing,
   ProductPricing,
 } from "@/lib/api/catalogs";
-import {
-  getFilterApiParamsFromSearchParams,
-  parseFiltersFromSearchParams,
-} from "@/lib/filters";
+import { getFilterApiParamsFromSearchParams } from "@/lib/filters";
 import { cn } from "@/lib/utils";
 import {
   addToCartThunk,
@@ -47,12 +39,8 @@ import {
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { BookingData } from "@/types/bookNowPopup";
 
-import styles from "./page.module.scss";
-
 function ListingsPageContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const t = useTranslations("Listings");
   const dispatch = useAppDispatch();
   const cartId = useAppSelector(selectCartId);
   const cartItems = useAppSelector(selectCartItems);
@@ -63,8 +51,6 @@ function ListingsPageContent() {
 
   const checkIn = searchParams.get("checkIn");
   const checkOut = searchParams.get("checkOut");
-  const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
-  const [guestCount] = useState(16); // Default guest count
   const [showAllInclusive, setShowAllInclusive] = useState(true);
   const [adults, setAdults] = useState(14);
   const [children, setChildren] = useState(2);
@@ -78,68 +64,6 @@ function ListingsPageContent() {
   );
 
   const listingsRefetchNonce = useAppSelector(selectListingsRefetchNonce);
-
-  // Update URL params and call API when dates change
-  const handleDateRangeChange = (newDateRange: DateRange | undefined) => {
-    setDateRange(newDateRange);
-    if (newDateRange?.from && newDateRange?.to) {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set("checkIn", newDateRange.from.toISOString().split("T")[0]);
-      params.set("checkOut", newDateRange.to.toISOString().split("T")[0]);
-      router.push(`/listings?${params.toString()}`, { scroll: false });
-      // Call API to update listings
-      fetchListings({
-        checkIn: newDateRange.from.toISOString().split("T")[0],
-        checkOut: newDateRange.to.toISOString().split("T")[0],
-        adults,
-        children,
-        pets,
-      });
-    }
-  };
-
-  // Update and call API when guest counts change
-  const handleAdultsChange = (count: number) => {
-    setAdults(count);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("adults", count.toString());
-    router.push(`/listings?${params.toString()}`, { scroll: false });
-    fetchListings({
-      checkIn: checkIn || undefined,
-      checkOut: checkOut || undefined,
-      adults: count,
-      children,
-      pets,
-    });
-  };
-
-  const handleChildrenChange = (count: number) => {
-    setChildren(count);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("children", count.toString());
-    router.push(`/listings?${params.toString()}`, { scroll: false });
-    fetchListings({
-      checkIn: checkIn || undefined,
-      checkOut: checkOut || undefined,
-      adults,
-      children: count,
-      pets,
-    });
-  };
-
-  const handlePetsChange = (count: number) => {
-    setPets(count);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("pets", count.toString());
-    router.push(`/listings?${params.toString()}`, { scroll: false });
-    fetchListings({
-      checkIn: checkIn || undefined,
-      checkOut: checkOut || undefined,
-      adults,
-      children,
-      pets: count,
-    });
-  };
 
   const fetchListings = useCallback(
     async (params: {
@@ -276,19 +200,6 @@ function ListingsPageContent() {
       dispatch(fetchCartItemsThunk(cartId));
     }
   }, [dispatch, fetchCartItemsThunk, cartId]);
-
-  // Initialize date range from query params
-  useEffect(() => {
-    if (checkIn && checkOut) {
-      try {
-        const from = parseISO(checkIn);
-        const to = parseISO(checkOut);
-        setDateRange({ from, to });
-      } catch {
-        // Invalid dates, keep undefined
-      }
-    }
-  }, [checkIn, checkOut]);
 
   return (
     <div className="min-h-screen bg-white">

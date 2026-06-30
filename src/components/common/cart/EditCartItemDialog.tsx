@@ -52,6 +52,8 @@ import {
   updateCartItemThunk,
 } from "@/store/features/cartSlice";
 import showToast from "@/lib/toast";
+import { selectConfigValue } from "@/store/features/configSlice";
+import { CONFIG_KEYS } from "@/constants/configKeys";
 
 type EditCartItemDialogProps = {
   isOpen: boolean;
@@ -74,8 +76,11 @@ export function EditCartItemDialog({
     child: 0,
     pet: 0,
   });
-
   const isCartLoading = useAppSelector(selectCartLoading);
+  const maxPets = Number(
+    useAppSelector((state) => selectConfigValue(state, CONFIG_KEYS.MAX_PETS))
+  );
+
   const title = cartItem?.productName || "Title unavailable";
   const selectedUnitId = cartItem?.unitId;
   const adultCount = counterCounts.adult || 0;
@@ -481,6 +486,7 @@ export function EditCartItemDialog({
                                 <CounterInput
                                   minValue={0}
                                   count={counterCounts.pet}
+                                  canIncrement={counterCounts.pet < maxPets}
                                   setCount={(count) => {
                                     setCount({ pet: count });
                                   }}

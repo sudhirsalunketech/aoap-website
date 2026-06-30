@@ -6,7 +6,7 @@ import { ButtonProps, ButtonVariant } from "@/types/common";
 function getVariantClassName(variant: ButtonVariant) {
   switch (variant) {
     case ButtonVariant.ICON:
-      return "bg-(--light-orange-100) hover:!text-white hover:bg-(--brand-orange) p-2 !text-(--brand-black)";
+      return "bg-(--light-orange-100) disabled:hover:!text-(--brand-black) hover:!text-white disabled:hover:bg-(--light-orange-100) hover:bg-(--brand-orange) p-2 !text-(--brand-black)";
     case ButtonVariant.OUTLINE:
       return "rounded-3xl text-sm border border-(--brand-black) bg-white hover:bg-gray-100";
     case ButtonVariant.NONE:
@@ -31,7 +31,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "disabled:cursor-not-allowed rounded-md flex items-center justify-start gap-2 px-4 py-2",
+        "disabled:cursor-not-allowed disabled:opacity-60 rounded-md flex items-center justify-start gap-2 px-4 py-2",
         getVariantClassName(variant),
         className
       )}
