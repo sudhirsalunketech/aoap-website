@@ -36,7 +36,7 @@ export type CartRateSnapshot = {
   pricePerNight?: number;
   taxAmount?: number;
   totalMinPrice?: number;
-  pet: CartRateSnapshotPetBreakdown;
+  pet?: CartRateSnapshotPetBreakdown;
 };
 
 export type BookingModalCounter = Required<
