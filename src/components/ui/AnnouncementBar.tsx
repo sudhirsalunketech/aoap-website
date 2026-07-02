@@ -87,7 +87,7 @@ export default function AnnouncementBar({
                 <span
                   className={`text-announcement ${styles.mobileSidebarText}`}
                 >
-                  June Sold Out · Book July
+                  Summer Dates Filling Fast • Check Availability
                 </span>
               </span>
             </div>
