@@ -551,11 +551,10 @@ type BuildListingLinkUsingSummaryOptions = {
   item?: CartItem;
 };
 
-export const buildListingLinkUsingSummary = ({
-  startDate,
-  endDate,
-  item,
-}: BuildListingLinkUsingSummaryOptions): string => {
+export const buildListingLinkUsingSummary = (
+  options?: BuildListingLinkUsingSummaryOptions
+): string => {
+  const { startDate, endDate, item } = options || {};
   const query = new URLSearchParams();
   const today = getTodaysDate();
 

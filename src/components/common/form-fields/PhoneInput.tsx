@@ -51,17 +51,14 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       hideChevron = false,
       phoneValidateMode = "change",
       readOnly,
+      disabled,
+      onChange: userOnChange,
+      onBlur: userOnBlur,
+      onKeyDown: userOnKeyDown,
       ...props
     },
     ref
   ) => {
-    const {
-      onChange: userOnChange,
-      onBlur: userOnBlur,
-      onKeyDown: userOnKeyDown,
-
-      ...inputProps
-    } = props;
     const [isCodeOpen, setIsCodeOpen] = useState(false);
     const [isMobileViewport, setIsMobileViewport] = useState(false);
     const inputWrapperRef = useRef<HTMLDivElement>(null);
@@ -186,6 +183,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       return () => mediaQuery.removeEventListener("change", updateViewport);
     }, []);
     const handleToggleCountryPicker = () => {
+      if (disabled) return;
       setIsCodeOpen((prev) => {
         if (prev) setSearchQuery("");
         return !prev;
@@ -331,7 +329,8 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             maxLength={maxLength ?? LIMITS.PHONE_MAX}
             minLength={minLength ?? LIMITS.PHONE_MIN}
             aria-invalid={Boolean(error) || undefined}
-            {...inputProps}
+            disabled={disabled}
+            {...props}
             onKeyDown={handleKeyDown}
             onChange={(e) => {
               const rawValue = e.currentTarget.value;

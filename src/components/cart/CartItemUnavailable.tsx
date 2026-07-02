@@ -31,7 +31,6 @@ import {
   Unit,
 } from "@/lib/api/catalogs";
 import { DateFormat } from "@/types/utils";
-import showToast from "@/lib/toast";
 import { Link } from "@/i18n/navigation";
 import { DisclaimerVariant } from "@/types/common";
 import styles from "./CartItemUnavailable.module.scss";
@@ -40,7 +39,7 @@ type CartItemUnavailableProps = {
   item: CartItem;
   handleDelete: (item: CartItem) => void;
   isEmpty: boolean;
-  setIsEmpty: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsEmpty: (cartItemId: string, isEmpty: boolean) => void;
 };
 
 export function CartItemUnavailable({
@@ -63,6 +62,7 @@ export function CartItemUnavailable({
     if (!item?.productCode || !isBooked) {
       return;
     }
+    const cartItemId = String(item.cartItemId);
 
     try {
       const params: BulkProductPricingParams = {
@@ -81,14 +81,14 @@ export function CartItemUnavailable({
           }
         });
         if (response.data.length === 0) {
-          setIsEmpty(true);
+          setIsEmpty(cartItemId, true);
         } else {
-          setIsEmpty(false);
+          setIsEmpty(cartItemId, false);
         }
       }
     } catch (e) {
       let message = "Failed to fetch units.";
-      setIsEmpty(true);
+      setIsEmpty(cartItemId, true);
 
       if (isAxiosError(e) && e.response?.data?.message) {
         message = e.response?.data?.message;
@@ -129,13 +129,13 @@ export function CartItemUnavailable({
         ) : (
           <div className="flex flex-col items-start gap-3">
             <h5>What would you like to do?</h5>
-            <div className="flex items-center gap-7.5">
+            <div className="flex items-center justify-between lg:gap-7.5 gap-2">
               <Link
-                className={`flex items-center gap-2.5 bg-gray-200 rounded-3xl hover:cursor-pointer hover:bg-gray-300 ${styles.optionButton}`}
+                className={`flex items-center gap-2.5 bg-gray-200 rounded-3xl hover:cursor-pointer hover:bg-gray-300 ${styles.optionButton} ${styles.searchButton}`}
                 href={buildListingLinkUsingSummary({ item })}
               >
                 <Search className={styles.icon} />
-                <span>Find Different Stay</span>
+                <span className="hidden lg:inline">Find Different Stay</span>
               </Link>
 
               <Button

@@ -105,6 +105,7 @@ export function OfferDialogStep({
           disabled={isSubmitting}
           text={buttonText}
           className="w-full !p-2.5 !bg-(--accent-green)"
+          showAnimation
           textClassName="text-base"
           iconSrc="/images/svg/arrow-forward-white.svg"
           onClick={handleSubmit(onValid)}

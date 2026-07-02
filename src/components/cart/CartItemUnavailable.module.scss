@@ -12,6 +12,16 @@
   height: var(--icon-size);
 }
 
+.searchButton {
+  padding: calc(var(--spacing) * 3);
+}
+
+@include min-xl {
+  .searchButton {
+    padding: var(--py) var(--px);
+  }
+}
+
 @include respond-to-scaled-xl {
   .icon {
     --icon-size: calc(var(--spacing) * 5);

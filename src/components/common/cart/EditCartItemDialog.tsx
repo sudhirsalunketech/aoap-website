@@ -7,6 +7,7 @@ import {
   SetStateAction,
   useCallback,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 import { DayPicker } from "react-day-picker";
@@ -14,6 +15,7 @@ import { DayPicker } from "react-day-picker";
 import { Dialog, DialogTitle, DialogContent } from "@/components/ui/dialog";
 import calendarStyles from "@/components/ui/styles/BookingCalendar.module.scss";
 import styles from "@/components/common/styles/BookNowPopup.module.scss";
+import { ShoppingCart } from "@/components/icons/ShoppingCart";
 import { CounterTipButton } from "@/components/common/CounterTipButton";
 import { CounterInput } from "@/components/common/CounterInput";
 import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
@@ -47,13 +49,15 @@ import { ButtonVariant, RequiredDateRange } from "@/types/common";
 import { DateFormat } from "@/types/utils";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
+  selectCartItems,
   selectCartLoading,
   selectCartSummary,
-  updateCartItemThunk,
 } from "@/store/features/cartSlice";
 import showToast from "@/lib/toast";
 import { selectConfigValue } from "@/store/features/configSlice";
 import { CONFIG_KEYS } from "@/constants/configKeys";
+import { handleCartItemUpdate } from "@/lib/utils/cart";
+import { DEFAULT_ERROR_MESSAGE } from "@/constants/common";
 
 type EditCartItemDialogProps = {
   isOpen: boolean;
@@ -79,6 +83,12 @@ export function EditCartItemDialog({
   const isCartLoading = useAppSelector(selectCartLoading);
   const maxPets = Number(
     useAppSelector((state) => selectConfigValue(state, CONFIG_KEYS.MAX_PETS))
+  );
+  const cartItems = useAppSelector(selectCartItems) as CartItem[];
+
+  const cartItemUnitMap = useMemo(
+    () => new Map(cartItems.map((item) => [item.unitId, item])),
+    [cartItems]
   );
 
   const title = cartItem?.productName || "Title unavailable";
@@ -131,31 +141,18 @@ export function EditCartItemDialog({
   };
 
   const handleUpdate = async () => {
-    if (cartItem?.productId && bookingDateRange) {
-      const startDate = getDateFormat(
-        bookingDateRange.from,
-        DateFormat.DATE_IN_YYYY_MM_DD
-      );
-      const endDate = getDateFormat(
-        bookingDateRange.to,
-        DateFormat.DATE_IN_YYYY_MM_DD
-      );
-      const guestsCount = counterCounts.adult + counterCounts.child;
-      const response = await dispatch(
-        updateCartItemThunk({
-          ...cartItem,
-          startDate,
-          endDate,
-          attribute: counterCounts,
-          guestsCount,
-        })
-      );
-      if (response.meta.requestStatus === "fulfilled") {
-        showToast.success("Success", "Cart Item updated");
-        setIsOpen(false);
-      } else {
-        resetCounter();
-      }
+    const response = await handleCartItemUpdate(
+      cartItem,
+      counterCounts,
+      dispatch,
+      bookingDateRange
+    );
+    if (response?.meta?.requestStatus === "fulfilled") {
+      showToast.success("Success", "Cart Item updated");
+      setIsOpen(false);
+    } else {
+      showToast.error("Error", DEFAULT_ERROR_MESSAGE);
+      resetCounter();
     }
   };
 
@@ -406,16 +403,19 @@ export function EditCartItemDialog({
                 ) : (
                   units?.map((unit) => {
                     const isSelected = selectedUnitId == unit.unitId;
-                    const isBooked = unit.booked;
+                    const inCart =
+                      unit.unitId !== cartItem?.unitId &&
+                      cartItemUnitMap.has(unit.unitId);
+                    const isDisabled = unit.booked || inCart;
 
                     return (
                       <div
                         key={unit.unitId}
                         className={cn(
-                          "self-start rounded-lg border border-(--brand-black) bg-white p-2",
-                          isBooked &&
+                          "self-start rounded-lg border border-gray-300 bg-white p-2",
+                          isDisabled &&
                             "cursor-not-allowed border-gray-300 bg-gray-100 opacity-60",
-                          !isBooked &&
+                          !isDisabled &&
                             isSelected &&
                             "border-(--brand-orange) bg-(--light-orange-100)"
                         )}
@@ -423,29 +423,32 @@ export function EditCartItemDialog({
                         <Button
                           type="button"
                           variant={ButtonVariant.NONE}
-                          disabled={isBooked}
+                          disabled={isDisabled}
                           onClick={() => {
-                            if (!isBooked) {
+                            if (!isDisabled) {
                               handleSelectCabin(unit);
                             }
                           }}
                           className={cn(
                             "w-full px-2 pb-3 pt-2 text-left cursor-pointer flex-col",
-                            isBooked && "cursor-not-allowed opacity-60"
+                            isDisabled && "cursor-not-allowed opacity-60"
                           )}
                           aria-expanded={isSelected}
                         >
                           <div className="w-full">
-                            <p className="text-center text-xl font-medium leading-none text-black">
-                              Cabin
-                            </p>
+                            <div className="flex items-center justify-center gap-2">
+                              <p className="text-center text-xl font-medium leading-none text-black">
+                                Cabin
+                              </p>
+                              {inCart && <ShoppingCart />}
+                            </div>
 
                             <p className="mt-2 text-center text-lg font-medium leading-none text-black">
                               {unit.name}
                             </p>
                           </div>
 
-                          {isSelected && !isBooked && (
+                          {isSelected && !isDisabled && (
                             <div className="mt-3 h-0.5 w-full bg-[var(--brand-orange)]" />
                           )}
                         </Button>

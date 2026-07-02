@@ -22,7 +22,7 @@ export function CartItemCards({
   handleEdit,
   handleDelete,
 }: CartItemCardsProps) {
-  const [isEmpty, setIsEmpty] = useState<boolean>(false);
+  const [isEmptyMap, setIsEmptyMap] = useState<Record<string, boolean>>({});
 
   const isCartLoading = useAppSelector(selectCartLoading);
   const mounted = useMounted();
@@ -36,13 +36,17 @@ export function CartItemCards({
           item={item}
           onEdit={handleEdit}
           onDelete={handleDelete}
-          containerClassName={cn(isEmpty && "border-(--alert-dark)")}
+          containerClassName={cn(
+            isEmptyMap[String(item?.cartItemId)] && "border-(--alert-dark)"
+          )}
         >
           <CartItemUnavailable
             item={item}
             handleDelete={handleDelete}
-            isEmpty={isEmpty}
-            setIsEmpty={setIsEmpty}
+            isEmpty={isEmptyMap[String(item.cartItemId)] || false}
+            setIsEmpty={(cartItemId, isItemEmpty) =>
+              setIsEmptyMap({ ...isEmptyMap, [cartItemId]: isItemEmpty })
+            }
           />
         </BookedItemCard>
       );
