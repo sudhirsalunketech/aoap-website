@@ -10,6 +10,7 @@ import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
 import { CartEditIcon } from "@/components/icons/CartEditIcon";
 import PriceBreakdownPopover from "@/components/common/PriceBreakdownPopover";
 import { BookingSummaryThumbnail } from "@/components/common/booking-summary/BookingSummaryThumbnail";
+import { Features } from "./Features";
 
 import { ButtonVariant } from "@/types/common";
 import {
@@ -139,14 +140,7 @@ export function BookedItemCard({
             </span>
           </div>
 
-          <div className={`text-black-500 ${styles.features}`}>
-            {features.map((feature, index) => (
-              <span key={`${feature}-${index.toString()}`}>
-                {index > 0 && <Dot className="!inline" />}
-                {feature}
-              </span>
-            ))}
-          </div>
+          <Features features={features} />
 
           <BookedItemCardPriceBreakdown
             item={item}

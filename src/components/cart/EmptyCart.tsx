@@ -3,9 +3,11 @@ import { useRouter } from "next/navigation";
 
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import styles from "./CartBookingSummary.module.scss";
+import { buildListingLinkUsingSummary } from "@/lib/utils";
 
 export function EmptyCart() {
   const router = useRouter();
+  const link = buildListingLinkUsingSummary();
   return (
     <div className="w-sm mx-auto flex flex-col items-center justify-center gap-5 base-text text-center">
       <div className="w-75 relative">
@@ -20,14 +22,11 @@ export function EmptyCart() {
       </div>
 
       <h3>Your cart is empty</h3>
-      <p>
-        Looks like you haven’t added anything to your cart yet. Start exploring
-        to build your adventure.
-      </p>
 
       <CTAButtonV2
         text="Explore Now"
-        onClick={() => router.push("/listings")}
+        onClick={() => router.push(link)}
+        showAnimation
         textClassName="base-text !py-1 text-center"
         className="!min-h-fit w-xs"
         iconSrc="/icons/arrow_forward.svg"

@@ -53,12 +53,15 @@ export function CartBookingSummary({ className }: CartBookingSummaryProps) {
           >
             {cartItems.map((item) => {
               const price = getCartItemTotal(item);
+              const isBooked = item.booked;
               return (
                 <SummaryLineItem
                   key={`${item.cartItemId}-summary-line-item`}
                   label={item?.productName || "N/A"}
-                  price={getCurrencyFormat(price)}
-                  priceClassName="underline"
+                  price={isBooked ? "Unavailable" : getCurrencyFormat(price)}
+                  priceClassName={cn(
+                    isBooked ? "text-(--alert-dark)" : "underline"
+                  )}
                 />
               );
             })}
@@ -91,9 +94,10 @@ export function CartBookingSummary({ className }: CartBookingSummaryProps) {
           text="Proceed to Payment"
           onClick={() => router.push("/checkout-page")}
           textClassName="base-text !py-1 text-center"
-          className="w-85/100 !min-h-fit"
+          className="!hidden lg:!block w-85/100 !min-h-fit"
           iconSrc="/icons/arrow_forward.svg"
           iconClassName={`${styles.ctaIcon} !text-white`}
+          showAnimation
           iconWrapperClassName={`${styles.ctaIconWrapper} !mr-1`}
         />
         <ShareCart />

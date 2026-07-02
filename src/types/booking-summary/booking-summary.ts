@@ -20,7 +20,7 @@ export type BookingSummaryDeleteTarget = {
 export type BookingSummaryProps = {
   checkIn?: string | null;
   checkOut?: string | null;
-  guestCount?: number;
+  isContentProceedHidden?: boolean;
   /** Custom proceed handler. Use with `proceedOnSamePage` when not navigating away. */
   onProceedToPayment?: () => void | Promise<void>;
   /** When true, clears "Processing..." after `onProceedToPayment` (e.g. checkout tab switch). */
@@ -46,11 +46,8 @@ export type BookingSummaryProps = {
 
 export type BookingSummaryContentProps = {
   loading: boolean;
+  isProceedHidden?: boolean;
   cartItems: CartItem[];
-  remainingGuests: number;
-  skipRemainingGuests: boolean;
-  onSkipRemainingGuestsChange: (checked: boolean) => void;
-  skipRemainingGuestsError: boolean;
   summarySubTotal: number;
   summaryTax: number;
   summaryTotal: number;
@@ -63,12 +60,6 @@ export type BookingSummaryContentProps = {
   listings: BookingSummaryListing[];
   onEditAddon: (item: CartItem) => void;
   onDeleteTarget: (target: BookingSummaryDeleteTarget) => void;
-  onRebookProduct: (
-    listingMeta: BookingSummaryListing | undefined,
-    firstItem: CartItem,
-    productLines: CartItem[],
-    bookingData: BookingData
-  ) => void;
   deleteTarget: BookingSummaryDeleteTarget | null;
   onCloseDeleteModal: () => void;
   onConfirmDelete: () => void;

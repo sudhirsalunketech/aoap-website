@@ -1,8 +1,23 @@
 "use client";
 
-import BookNowPopup from "@/components/common/BookNowPopup";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useRouter } from "@/i18n/navigation";
+import { useEffect, useRef, useState } from "react";
+import {
+  Accessibility,
+  ChevronLeft,
+  ChevronRight,
+  Cigarette,
+  PawPrint,
+} from "lucide-react";
+import Image from "next/image";
+
+import { Button } from "./Button";
+import { CtaArrow } from "@/components/common/CtaArrow";
+import BookNowPopup from "@/components/common/BookNowPopup";
+import GrayLinkWithArrow from "@/components/booking/GrayLinkWithArrow";
+import { InfoTooltip } from "@/components/common/InfoToolTip";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+
 import {
   CatalogProductAttributes,
   HandleShareCabinTypes,
@@ -12,17 +27,8 @@ import {
 } from "@/lib/api/catalogs";
 import { cn } from "@/lib/utils";
 import { BookingData } from "@/types/bookNowPopup";
-import {
-  Accessibility,
-  ChevronLeft,
-  ChevronRight,
-  Cigarette,
-  PawPrint,
-} from "lucide-react";
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { InfoTooltip } from "../common/InfoToolTip";
 import styles from "./styles/ListingCard.module.scss";
+import { ButtonVariant } from "@/types/common";
 
 type ListingCardProps = {
   id: number;
@@ -761,65 +767,28 @@ export default function ListingCard({
 
             {/* Action Buttons */}
             <div className="flex md:gap-2 2xl:gap-3">
-              <button
-                type="button"
-                className={styles.viewDetailsButton}
-                disabled={isViewDetailsPending}
-                aria-busy={isViewDetailsPending}
-                style={
-                  isMobile
-                    ? { height: "2.25rem", paddingLeft: "14px" }
-                    : undefined
-                }
-                onClick={() => {
-                  if (isViewDetailsPending) return;
-                  setIsViewDetailsPending(true);
-                  router.push(`/cabin-details/${id}`);
-                }}
+              <GrayLinkWithArrow
+                href={`/cabin-details/${id}`}
+                className={cn(
+                  isFullyBooked &&
+                    "cursor-not-allowed opacity-60 pointer-events-none",
+                  "min-w-37"
+                )}
               >
-                <span className="mr-2">
-                  {isViewDetailsPending ? "Opening…" : "View Details"}
-                </span>
-                <Image
-                  src="/icons/orange-circle-arrow.svg"
-                  alt=""
-                  width={isMobile ? 24 : 28}
-                  height={isMobile ? 24 : 28}
-                  className={cn(
-                    isMobile
-                      ? "h-6 w-6"
-                      : "h-6 w-6 md:h-6 md:w-6 2xl:h-7 2xl:w-7"
-                  )}
-                  unoptimized
-                  aria-hidden
-                />
-              </button>
+                {isViewDetailsPending ? "Opening…" : "View Details"}
+              </GrayLinkWithArrow>
+
               {isFullyBooked ? (
-                <button
-                  className={styles.bookNowButton}
-                  disabled
-                  style={{
-                    opacity: 0.6,
-                    cursor: "not-allowed",
-                    ...(isMobile
-                      ? { height: "2.25rem", paddingLeft: "14px" }
-                      : {}),
-                  }}
+                <GrayLinkWithArrow
+                  href={`/cabin-details/${id}`}
+                  className={cn(
+                    isFullyBooked &&
+                      "cursor-not-allowed opacity-60 pointer-events-none",
+                    "min-w-37"
+                  )}
                 >
-                  <span className="mr-2">Sold Out</span>
-                  <Image
-                    src="/icons/orange-circle-arrow.svg"
-                    alt="Arrow in circle"
-                    width={isMobile ? 24 : 28}
-                    height={isMobile ? 24 : 28}
-                    className={cn(
-                      isMobile
-                        ? "h-6 w-6"
-                        : "h-6 w-6 md:h-6 md:w-6 2xl:h-7 2xl:w-7"
-                    )}
-                    unoptimized
-                  />
-                </button>
+                  Sold Out
+                </GrayLinkWithArrow>
               ) : (
                 <BookNowPopup
                   title={title}
@@ -830,8 +799,9 @@ export default function ListingCard({
                   petsAllowed={policy?.petsAllowed ?? true}
                   onBook={handleBook}
                 >
-                  <button
-                    className={styles.bookNowButton}
+                  <Button
+                    variant={ButtonVariant.NONE}
+                    className={`${styles.bookNowButton} group`}
                     style={
                       isMobile
                         ? { height: "2.25rem", paddingLeft: "14px" }
@@ -841,19 +811,11 @@ export default function ListingCard({
                     onMouseLeave={() => setIsBookNowHovered(false)}
                   >
                     <span className="mr-2">Book Now</span>
-                    <Image
-                      src="/icons/orange-circle-arrow.svg"
-                      alt="Arrow in circle"
-                      width={isMobile ? 24 : 28}
-                      height={isMobile ? 24 : 28}
-                      className={cn(
-                        isMobile
-                          ? "h-6 w-6"
-                          : "h-6 w-6 md:h-6 md:w-6 2xl:h-7 2xl:w-7"
-                      )}
-                      unoptimized
+                    <CtaArrow
+                      containerClassName="bg-transparent border border-(--brand-orange) text-(--brand-orange) group-hover:text-white group-hover:border-white z-10"
+                      className="group-hover:animate-drive"
                     />
-                  </button>
+                  </Button>
                 </BookNowPopup>
               )}
             </div>

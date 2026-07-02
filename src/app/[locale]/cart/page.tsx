@@ -13,13 +13,16 @@ import MobileSidebar from "@/components/MobileSidebar";
 import { EditCartItemDialog } from "@/components/common/cart";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
 import { BookingSummaryMobileSheet } from "@/components/common/BookingSummaryMobileSheet";
-import { CartBookingSummaryHeading } from "@/components/cart/CartBookingSummaryHeading";
+import {} from "@/components/cart";
 import {
   Disclaimer,
   DisclaimerText,
   DisclaimerTitle,
 } from "@/components/common/disclaimer/Disclaimer";
 import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
+import { CartItemCards, CartBookingSummaryHeading } from "@/components/cart";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
+import GrayLinkWithArrow from "@/components/booking/GrayLinkWithArrow";
 
 const ScenicFooterBlock = dynamic(
   () => import("@/components/common/ScenicFooterBlock"),
@@ -42,12 +45,10 @@ import {
 } from "@/store/features/cartSlice";
 import { CartItem } from "@/types/cart";
 import showToast from "@/lib/toast";
-import { cn } from "@/lib/utils";
+import { buildListingLinkUsingSummary, cn } from "@/lib/utils";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag, useConfigLoaded } from "@/hooks/useConfigFlag";
 import { useMounted } from "@/hooks/useMounted";
-import { CartItemCards } from "@/components/cart/CartItemCards";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 export default function CartPage() {
   const isMobile = useMobile();
@@ -141,14 +142,22 @@ export default function CartPage() {
             <EmptyCart />
           ) : (
             <section className={`${styles.myCart} flex flex-col`}>
-              <div>
-                <div className="hidden lg:block">
-                  <BackButton />
+              <div className="flex items-start justify-between w-full">
+                <div>
+                  <div className="hidden lg:block">
+                    <BackButton />
+                  </div>
+                  <h1 className={styles.title}>My Cart</h1>
+                  <p className={`text-black-400 ${styles.subTitle}`}>
+                    Review your selections and proceed to secure your adventure.
+                  </p>
                 </div>
-                <h1 className={styles.title}>My Cart</h1>
-                <p className={`text-black-400 ${styles.subTitle}`}>
-                  Review your selections and proceed to secure your adventure.
-                </p>
+                <GrayLinkWithArrow
+                  href={buildListingLinkUsingSummary()}
+                  className="mt-3 lg:mt-0"
+                >
+                  Explore <span className="hidden lg:inline">Listing</span>
+                </GrayLinkWithArrow>
               </div>
 
               <div className="flex flex-col gap-8 lg:flex-row lg:gap-24">

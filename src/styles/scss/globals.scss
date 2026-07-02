@@ -300,6 +300,8 @@ a {
   --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
   --sidebar-border: oklch(0.923 0.003 48.717);
   --sidebar-ring: oklch(0.709 0.01 56.259);
+
+  --animate-drive: #{$animation-drive};
 }
 
 // Dark theme
@@ -404,6 +406,9 @@ a {
   --color-gray-800: #{$color-gray-800};
   --color-gray-900: #{$color-gray-900};
   --color-gray-950: #{$color-gray-950};
+
+  //animations
+  --animate-drive: #{$animation-drive};
 }
 
 // Base styles
@@ -1013,7 +1018,6 @@ a {
     font-style: normal;
     font-weight: 600;
     line-height: normal;
-    margin-bottom: 1.25rem;
   }
 
   &__heading {
@@ -2364,5 +2368,20 @@ a {
 @include respond-to-scaled-xl {
   .base-text {
     font-size: $text-base;
+  }
+}
+
+@keyframes drive {
+  0% {
+    transform: translateX(0);
+  }
+  40% {
+    transform: translateX(30px);
+  }
+  41% {
+    transform: translateX(-30px);
+  }
+  100% {
+    transform: translateX(0);
   }
 }

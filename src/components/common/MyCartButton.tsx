@@ -5,7 +5,7 @@ import { Badge } from "./Badge";
 import { ShoppingCart } from "@/components/icons/ShoppingCart";
 
 import { useRouter } from "@/i18n/navigation";
-import { cn, isDev } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { selectCartCount, selectCartLoading } from "@/store/features/cartSlice";
 import { useAppSelector } from "@/store/hooks";
 import { ButtonVariant } from "@/types/common";
@@ -46,9 +46,7 @@ export function MyCartButton({
         </Badge>
       )}
 
-      <span className="hidden lg:inline font-medium">
-        My Cart {!isDev() && "(Coming Soon)"}
-      </span>
+      <span className="hidden lg:inline font-medium">My Cart</span>
     </Button>
   );
 }

@@ -1,6 +1,8 @@
 import { getDateFormat } from "@/lib/utils";
-import { selectCartSummarySubTotalAmount } from "@/store/features/cartSlice";
-import { CartItem, CartSummary } from "@/types/cart";
+import { AppDispatch } from "@/store";
+import { updateCartItemThunk } from "@/store/features/cartSlice";
+import { BookingModalCounter, CartItem, CartSummary } from "@/types/cart";
+import { RequiredDateRange } from "@/types/common";
 import { DateFormat } from "@/types/utils";
 
 export function getBookingCardCheckInCheckOutString(
@@ -42,3 +44,31 @@ export function getCartSubTotal(summary: CartSummary | undefined): number {
   const petFee = summary?.pet_fee || 0;
   return subTotal + petFee;
 }
+
+export const handleCartItemUpdate = async (
+  item: CartItem | null,
+  counterCounts: BookingModalCounter,
+  dispatch: AppDispatch,
+  bookingDateRange?: RequiredDateRange
+) => {
+  if (item?.productId && bookingDateRange) {
+    const startDate = getDateFormat(
+      bookingDateRange.from,
+      DateFormat.DATE_IN_YYYY_MM_DD
+    );
+    const endDate = getDateFormat(
+      bookingDateRange.to,
+      DateFormat.DATE_IN_YYYY_MM_DD
+    );
+    const guestsCount = counterCounts.adult + counterCounts.child;
+    return await dispatch(
+      updateCartItemThunk({
+        ...item,
+        startDate,
+        endDate,
+        attribute: counterCounts,
+        guestsCount,
+      })
+    );
+  }
+};

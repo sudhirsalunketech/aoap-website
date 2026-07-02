@@ -299,7 +299,7 @@ export default function AoapHomepageV2() {
                 All-inclusive packages range from $700 to $1,800/night (For 2-6
                 guests).
                 <br />
-                Note: Fully booked In June. Next Available Dates Mid-July.
+                Note: Fully booked In July. Next Available Dates Mid-August.
               </p>
             </div>
           </div>

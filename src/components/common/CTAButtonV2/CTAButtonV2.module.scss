@@ -180,24 +180,8 @@
   object-fit: contain;
 }
 
-// Car Drive Animation
-@keyframes carDrive {
-  0% {
-    transform: translateX(0);
-  }
-  40% {
-    transform: translateX(30px);
-  }
-  41% {
-    transform: translateX(-30px);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
 .ctaButton:hover .icon {
-  animation: carDrive 1.2s ease-in-out infinite;
+  animation: var(--animate-drive);
 }
 
 // Responsive
