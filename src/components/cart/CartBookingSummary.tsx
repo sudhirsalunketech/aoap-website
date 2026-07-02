@@ -94,6 +94,7 @@ export function CartBookingSummary({ className }: CartBookingSummaryProps) {
           className="w-85/100 !min-h-fit"
           iconSrc="/icons/arrow_forward.svg"
           iconClassName={`${styles.ctaIcon} !text-white`}
+          showAnimation
           iconWrapperClassName={`${styles.ctaIconWrapper} !mr-1`}
         />
         <ShareCart />

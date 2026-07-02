@@ -30,14 +30,12 @@ export function CartItemCards({
     <LoadingSpinner message="Loading cart items..." />
   ) : (
     cartItems.map((item) => {
-      const isBooked = item?.booked;
       return (
         <BookedItemCard
           key={item.cartItemId}
           item={item}
           onEdit={handleEdit}
           onDelete={handleDelete}
-          isEditable={!isBooked}
           containerClassName={cn(isEmpty && "border-(--alert-dark)")}
         >
           <CartItemUnavailable

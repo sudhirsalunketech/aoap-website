@@ -12,7 +12,6 @@ import {
   PhoneIcon,
   Smartphone,
 } from "lucide-react";
-import { useLocale } from "next-intl";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, {
@@ -27,6 +26,7 @@ import {
   Controller,
   FieldErrors,
   useForm,
+  useFormContext,
   UseFormRegister,
   UseFormSetValue,
   useWatch,
@@ -75,15 +75,8 @@ import {
 import { normalizeEmail } from "@/data/signUpPopupSchemas";
 import { useMobile } from "@/hooks/useMobile";
 import { Link } from "@/i18n/navigation";
-import {
-  getPartialPaymentValidations,
-  setPartialPayment,
-} from "@/lib/api/checkout";
-import {
-  createCheckoutSession,
-  CreateCheckoutSessionPayload,
-  saveGuestDetails,
-} from "@/lib/api/catalogs";
+import { getPartialPaymentValidations } from "@/lib/api/checkout";
+import { saveGuestDetails } from "@/lib/api/catalogs";
 import {
   loginGuestWithMobile,
   resendOtp,
@@ -94,11 +87,7 @@ import {
   type MobileLoginResponse,
   type ResendOtpPayload,
 } from "@/lib/api/guests";
-import {
-  AUTH_RETURN_TO_KEY,
-  AUTH_TOKEN_KEY,
-  POST_STRIPE_BOOKING_ID_KEY,
-} from "@/lib/constants";
+import { AUTH_RETURN_TO_KEY, AUTH_TOKEN_KEY } from "@/lib/constants";
 import { getFriendlyBackendMessage } from "@/lib/constants/authValidation";
 import {
   apiIsoDobToFormDisplay,
@@ -121,18 +110,13 @@ import {
   calculatePercentage,
   cn,
   debugLog,
-  getBaseUrl,
   getCurrencyFormat,
-  setToLocalStorage,
 } from "@/lib/utils";
 import { splitProfileMobile } from "@/lib/utils/profilePhone";
 import { checkoutSchema, loginSchema } from "@/schemas/checkoutFormSchemas";
 import { COMMON_LIMITS } from "@/schemas/CommonSchema";
 import { checkoutPartialPaymentValidationApiSchema } from "@/schemas/paymentApiSchema";
-import {
-  PaymentFormInput,
-  getPaymentFormSchema,
-} from "@/schemas/paymentFormSchema";
+import { PaymentFormInput } from "@/schemas/paymentFormSchema";
 import {
   fetchProfileThunk,
   selectIsAuthed,
@@ -141,7 +125,6 @@ import {
 } from "@/store/features/authSlice";
 import {
   selectCartId,
-  selectCartSessionToken,
   selectCartSummaryTotalAmount,
   selectDepositAmount,
   setDepositAmount,
@@ -162,8 +145,6 @@ import {
   CheckoutPaymentOption,
   CheckoutTab,
   GuestPhoneVerifyStep,
-  PartialPaymentRequestResponse,
-  SendPartialPaymentRequestPaymentType,
 } from "@/types/checkout";
 import type {
   CheckoutFormValues,
@@ -240,8 +221,8 @@ const DobField: React.FC<{
 const PaymentDetails: React.FC<{
   totalPrice: number;
   canPay: boolean;
-  onRegisterMobilePayNow?: (handler: () => void) => void;
-}> = ({ totalPrice, canPay, onRegisterMobilePayNow }) => {
+  onSubmit: (data: PaymentFormInput) => Promise<void>;
+}> = ({ totalPrice, canPay, onSubmit }) => {
   const [isPartialPaymentLoading, setIsPartialPaymentLoading] =
     useState<boolean>(false);
   const isPartialPaymentEnabled = useAppSelector((state) =>
@@ -249,8 +230,6 @@ const PaymentDetails: React.FC<{
   );
 
   const cartId = useAppSelector(selectCartId);
-  const cartSessionToken = useAppSelector(selectCartSessionToken);
-  const locale = useLocale();
   const dispatch = useAppDispatch();
   // const [useLoyaltyPoints, setUseLoyaltyPoints] = useState<boolean>(true);
   const depositAmount = useAppSelector(selectDepositAmount);
@@ -266,16 +245,7 @@ const PaymentDetails: React.FC<{
     control,
     setValue,
     watch,
-  } = useForm<PaymentFormInput>({
-    resolver: zodResolver(getPaymentFormSchema(depositAmount, totalPrice)),
-    defaultValues: {
-      agreeToTerms: true,
-      emailUpdates: true,
-      selectedPaymentOption: CheckoutPaymentOption.Full,
-      customAmount: depositAmount?.toFixed(2),
-    },
-    mode: "onChange",
-  });
+  } = useFormContext<PaymentFormInput>();
 
   const paymentOption = watch("selectedPaymentOption");
 
@@ -285,100 +255,6 @@ const PaymentDetails: React.FC<{
     if (option === CheckoutPaymentOption.Custom)
       setValue("customAmount", depositAmount?.toFixed(2));
     else setValue("customAmount", undefined);
-  };
-
-  const validateCartSession = () => {
-    if (!cartId) {
-      return "Cart ID is not available";
-    }
-    if (!cartSessionToken) {
-      return "Session token is not available";
-    }
-    return null;
-  };
-
-  const sendPartialPaymentRequest = async (
-    data: PaymentFormInput
-  ): Promise<PartialPaymentRequestResponse | null> => {
-    const error = validateCartSession();
-    if (error) {
-      showToast.error("Error", error);
-      return null;
-    }
-
-    const payload = {
-      cartId: cartId!,
-      paymentOption: data?.customAmount
-        ? SendPartialPaymentRequestPaymentType.CUSTOM_AMOUNT
-        : SendPartialPaymentRequestPaymentType.FULL_AMOUNT,
-      amount: data.customAmount,
-    };
-
-    const response = (await setPartialPayment(
-      payload
-    )) as unknown as PartialPaymentRequestResponse;
-    debugLog.info(response);
-    return response;
-  };
-
-  const onSubmit = async (data: PaymentFormInput) => {
-    const error = validateCartSession();
-
-    if (error) {
-      return showToast.error("Error", error);
-    }
-
-    try {
-      const partialRequestResponse = await sendPartialPaymentRequest(data);
-
-      const success = partialRequestResponse?.status;
-
-      if (partialRequestResponse && !success) {
-        return showToast.error(
-          "Error",
-          partialRequestResponse?.message.toString() ||
-            "Failed to send partial payment request"
-        );
-      }
-
-      const baseUrl = getBaseUrl();
-      const successUrl = `${baseUrl}/${locale}/booking-confirmation`;
-      const cancelUrl = `${baseUrl}/${locale}/checkout-page?payment=failed`;
-
-      const payload: CreateCheckoutSessionPayload = {
-        cartId: cartId!,
-        sessionToken: cartSessionToken!,
-        successUrl,
-        cancelUrl,
-      };
-      if (partialRequestResponse?.data?.paymentQuoteId) {
-        payload.paymentQuoteId = partialRequestResponse?.data?.paymentQuoteId;
-      }
-
-      setToLocalStorage("checkoutSessionToken", cartSessionToken);
-      setToLocalStorage("checkoutAmountTotal", totalPrice);
-
-      const response = await createCheckoutSession(payload);
-      const responseBookingId = String(response.bookingId).trim();
-
-      if (responseBookingId) {
-        setToLocalStorage(POST_STRIPE_BOOKING_ID_KEY, responseBookingId);
-      }
-
-      if (response?.checkoutUrl) {
-        window.location.replace(response.checkoutUrl);
-        return;
-      } else {
-        showToast.error("Error", "No checkoutUrl found in response:");
-      }
-    } catch (error) {
-      let message = "Failed to initiate payment. Please try again.";
-      if (isAxiosError(error)) {
-        message = error.response?.data?.message ?? DEFAULT_ERROR_MESSAGE;
-      }
-      debugLog.error(error);
-      showToast.error("Payment Error", message);
-    }
   };
 
   const fetchPartialPaymentValdations = useCallback(async () => {
@@ -418,17 +294,11 @@ const PaymentDetails: React.FC<{
     }
     return null;
   }, [cartId, totalPrice, depositAmount]);
+  const isPayDisabled = !canPay || !isValid || isSubmitting;
 
   useEffect(() => {
     fetchPartialPaymentValdations();
   }, [fetchPartialPaymentValdations]);
-
-  useEffect(() => {
-    if (!onRegisterMobilePayNow) return;
-    onRegisterMobilePayNow(() => {
-      // void handlePayNow();
-    });
-  }, [onRegisterMobilePayNow]);
 
   debugLog.info(
     "partial payment enabled: ",
@@ -634,43 +504,18 @@ const PaymentDetails: React.FC<{
       </div>
 
       {/* Pay Now Button */}
-      <div className="flex justify-center mt-6">
-        <button
+      <div className="hidden lg:flex justify-center">
+        <CTAButtonV2
+          text={isSubmitting ? "Processing..." : "Pay Now"}
           type="submit"
-          className={cn(
-            "filter-apply-button w-64 !justify-center relative",
-            canPay && !isValid && "!opacity-60 !cursor-not-allowed"
-          )}
-          onClick={(e) => {
-            if (!canPay) {
-              showToast.error(
-                "Incomplete Information",
-                "Please complete Step 1 before proceeding to payment."
-              );
-              return;
-            }
-          }}
-          disabled={!canPay || !isValid || isSubmitting}
-        >
-          <span className="relative z-10">
-            {isSubmitting ? "Processing..." : "Pay Now"}
-          </span>
-          {!isSubmitting && (
-            <div
-              className="filter-apply-button-icon"
-              style={{ position: "absolute", right: "0.75rem" }}
-            >
-              <Image
-                src="/icons/orange-circle-arrow.svg"
-                alt="Arrow in circle"
-                width={28}
-                height={28}
-                className="w-7 h-7"
-                unoptimized
-              />
-            </div>
-          )}
-        </button>
+          disabled={isPayDisabled}
+          textClassName="base-text !py-1 text-center"
+          className="w-xs !min-h-fit"
+          iconSrc="/icons/arrow_forward.svg"
+          iconClassName="!text-white !size-3"
+          showAnimation
+          iconWrapperClassName="!mr-1 !size-6"
+        />
       </div>
     </form>
   );
@@ -678,15 +523,15 @@ const PaymentDetails: React.FC<{
 
 type CheckoutFormProps = {
   activeTab: CheckoutTab;
+  onPaymentSubmit: (data: PaymentFormInput) => Promise<void>;
   onActiveTabChange: (tab: CheckoutTab) => void;
-  onRegisterMobilePayNow?: (handler: () => void) => void;
   onGuestInfoEditingChange?: (editing: boolean) => void;
 };
 
 const CheckoutForm: React.FC<CheckoutFormProps> = ({
   activeTab,
   onActiveTabChange,
-  onRegisterMobilePayNow,
+  onPaymentSubmit,
   onGuestInfoEditingChange,
 }) => {
   // Get cartId and total amount (incl. tax) from Redux
@@ -2326,53 +2171,26 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
                 })}
               </div>
 
-              <div className="flex justify-center">
-                <button
-                  type="submit"
-                  className="filter-apply-button w-64"
-                  style={{
-                    justifyContent: "center",
-                    position: "relative",
-                    opacity:
-                      isFormSubmittable &&
-                      !isSubmitting &&
-                      !hasUnsavedGuestEdits
-                        ? 1
-                        : 0.6,
-                    cursor:
-                      isFormSubmittable &&
-                      !isSubmitting &&
-                      !hasUnsavedGuestEdits
-                        ? "pointer"
-                        : "not-allowed",
-                  }}
-                  disabled={
-                    !isFormSubmittable || isSubmitting || hasUnsavedGuestEdits
-                  }
-                >
-                  <span className="relative z-10">
-                    {isSubmitting
+              <div className="hidden lg:flex justify-center">
+                <CTAButtonV2
+                  text={
+                    isSubmitting
                       ? "Saving..."
                       : isAuthed
                         ? "Proceed to Payment"
-                        : "Save and Proceed"}
-                  </span>
-                  {!isSubmitting && (
-                    <div
-                      className="filter-apply-button-icon"
-                      style={{ position: "absolute", right: "0.75rem" }}
-                    >
-                      <Image
-                        src="/icons/orange-circle-arrow.svg"
-                        alt="Arrow in circle"
-                        width={28}
-                        height={28}
-                        className="w-7 h-7"
-                        unoptimized
-                      />
-                    </div>
-                  )}
-                </button>
+                        : "Save and Proceed"
+                  }
+                  type="submit"
+                  disabled={
+                    !isFormSubmittable || isSubmitting || hasUnsavedGuestEdits
+                  }
+                  textClassName="base-text !py-1 text-center"
+                  className="w-xs !min-h-fit"
+                  iconSrc="/icons/arrow_forward.svg"
+                  iconClassName="!text-white !size-3"
+                  showAnimation
+                  iconWrapperClassName="!mr-1 !size-6"
+                />
               </div>
             </form>
           )}
@@ -2384,9 +2202,9 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({
             <hr className={`${styles.line} mb-0`} />
           </div>
           <PaymentDetails
+            onSubmit={onPaymentSubmit}
             totalPrice={totalPrice || 0}
             canPay={isAuthed || isInfoCompleted}
-            onRegisterMobilePayNow={onRegisterMobilePayNow}
           />
         </>
       )}

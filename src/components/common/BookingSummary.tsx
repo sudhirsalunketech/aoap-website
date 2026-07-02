@@ -2,7 +2,7 @@
 
 import { isAxiosError } from "axios";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { ShoppingCart } from "@/components/icons/ShoppingCart";
 import { BookingSummaryHeading } from "./booking-summary";
@@ -13,9 +13,8 @@ import { useMobile } from "@/hooks/useMobile";
 import { Link, useRouter } from "@/i18n/navigation";
 import { fetchActivitiesAddonsList } from "@/lib/api/activitiesAddons";
 import showToast from "@/lib/toast";
-import { cn } from "@/lib/utils";
+import { cn, debugLog } from "@/lib/utils";
 import {
-  addToCartThunk,
   deleteCartItemThunk,
   updateAddonInCartThunk,
   selectCartCheckIn,
@@ -24,29 +23,25 @@ import {
   selectCartItems,
   selectCartLoading,
   selectCartSummaryTotalAmount,
-  selectCartTotalCapacity,
   selectCartCount,
   selectCartSummaryTaxAmount,
   selectCartSummary,
 } from "@/store/features/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { BookingData } from "@/types/bookNowPopup";
 import type { CartItem } from "@/types/cart";
 import type {
   BookingSummaryContentProps,
   BookingSummaryDeleteTarget,
-  BookingSummaryListing,
   BookingSummaryProps,
 } from "@/types/booking-summary";
-import { productPricingForCartFromSummary } from "@/lib/utils/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
 import { getCartSubTotal } from "@/lib/utils/cart";
 
 export default function BookingSummary({
   checkIn: checkInProp,
   checkOut: checkOutProp,
-  guestCount: guestCountProp,
   onProceedToPayment,
+  isContentProceedHidden = false,
   proceedOnSamePage = false,
   listings = [],
   showActions = true,
@@ -55,7 +50,6 @@ export default function BookingSummary({
   showMobileProceedButton = true,
   mobileProceedButtonLabel = "Proceed to Payment",
   proceedButtonLabel,
-  bypassRemainingGuestsCheck = false,
   proceedDisabled = false,
 }: BookingSummaryProps) {
   const dispatch = useAppDispatch();
@@ -72,16 +66,10 @@ export default function BookingSummary({
 
   const cartCheckIn = useAppSelector(selectCartCheckIn);
   const cartCheckOut = useAppSelector(selectCartCheckOut);
-  const cartGuestCount = useAppSelector(selectCartTotalCapacity);
 
   const checkIn = checkInProp ?? cartCheckIn;
   const checkOut = checkOutProp ?? cartCheckOut;
-  const guestCount = guestCountProp ?? cartGuestCount;
 
-  const [skipRemainingGuests, setSkipRemainingGuests] =
-    useState<boolean>(false);
-  const [skipRemainingGuestsError, setSkipRemainingGuestsError] =
-    useState<boolean>(false);
   const [deleteTarget, setDeleteTarget] =
     useState<BookingSummaryDeleteTarget | null>(null);
   const [editingAddonItem, setEditingAddonItem] = useState<CartItem | null>(
@@ -89,7 +77,6 @@ export default function BookingSummary({
   );
   const [isAddonEditSubmitting, setIsAddonEditSubmitting] =
     useState<boolean>(false);
-  const prevRemainingGuestsRef = useRef(0);
   const currentQueryString = searchParams.toString();
   const addonsHref = currentQueryString
     ? `/addons?${currentQueryString}`
@@ -175,63 +162,14 @@ export default function BookingSummary({
     }
   };
 
-  const rebookProductFromSummary = async (
-    listingMeta: BookingSummaryListing | undefined,
-    firstItem: CartItem,
-    productLines: CartItem[],
-    bookingData: BookingData
-  ) => {
-    if (!checkIn || !checkOut) return;
-    const listingPricing = productPricingForCartFromSummary(
-      listingMeta,
-      firstItem
-    );
-    if (!listingPricing) {
-      showToast.error(
-        "Unable to update booking",
-        "Live listing data is unavailable for this cart item."
-      );
-      return;
-    }
-    for (const line of productLines) {
-      const cid = String(line.cartItemId ?? "").trim();
-      if (!cid) continue;
-      try {
-        await dispatch(deleteCartItemThunk(cid)).unwrap();
-      } catch {
-        /* best-effort: continue replacing remaining lines */
-      }
-    }
-    await dispatch(
-      addToCartThunk({
-        listing: listingPricing,
-        bookingData,
-        checkIn,
-        checkOut,
-      })
-    );
-  };
-
   const handleProceedToPayment = async () => {
     if (isProceeding) return;
-
-    const totalForRemain = normalizedCartItems.reduce(
-      (sum, item) => sum + ((item.guestsCount as number) || 0),
-      0
-    );
-    const remain = Math.max(0, guestCount - totalForRemain);
-
-    if (!bypassRemainingGuestsCheck && remain > 0 && !skipRemainingGuests) {
-      setSkipRemainingGuestsError(true);
-      return;
-    }
-    setSkipRemainingGuestsError(false);
 
     setIsProceeding(true);
 
     try {
       if (onProceedToPayment) {
-        await Promise.resolve(onProceedToPayment());
+        await onProceedToPayment();
         if (proceedOnSamePage) {
           setIsProceeding(false);
         }
@@ -250,35 +188,17 @@ export default function BookingSummary({
           ? addonsHref
           : checkoutHref
       );
-    } catch {
+    } catch (e) {
+      debugLog.error(e);
+    } finally {
       setIsProceeding(false);
     }
   };
 
-  const totalCapacity = normalizedCartItems.reduce((sum, item) => {
-    const capacity = (item.guestsCount as number) || 0;
-    return sum + capacity;
-  }, 0);
-  const remainingGuests = Math.max(0, guestCount - totalCapacity);
-
-  useEffect(() => {
-    const prevRemainingGuests = prevRemainingGuestsRef.current;
-    if (remainingGuests > prevRemainingGuests && skipRemainingGuests) {
-      setSkipRemainingGuests(false);
-    }
-    prevRemainingGuestsRef.current = remainingGuests;
-  }, [remainingGuests, skipRemainingGuests]);
-
   const contentProps: BookingSummaryContentProps = {
     loading,
     cartItems: normalizedCartItems,
-    remainingGuests,
-    skipRemainingGuests,
-    onSkipRemainingGuestsChange: (checked: boolean) => {
-      setSkipRemainingGuests(checked);
-      if (checked) setSkipRemainingGuestsError(false);
-    },
-    skipRemainingGuestsError,
+    isProceedHidden: isContentProceedHidden,
     summarySubTotal,
     summaryTax,
     summaryTotal,
@@ -291,7 +211,6 @@ export default function BookingSummary({
     listings,
     onEditAddon: setEditingAddonItem,
     onDeleteTarget: setDeleteTarget,
-    onRebookProduct: rebookProductFromSummary,
     deleteTarget,
     onCloseDeleteModal: () => setDeleteTarget(null),
     onConfirmDelete: handleConfirmDelete,
@@ -335,27 +254,30 @@ export default function BookingSummary({
         </div>
 
         <BookingSummaryHeading cartCount={cartCount} />
-      </div>
-      {!showActions && (
-        <div
-          className={cn(!showActions ? "flex items-center justify-around" : "")}
-        >
-          <Link
-            href={listingsHref}
+
+        {!showActions && (
+          <div
             className={cn(
-              "booking-summary-card__title flex items-center gap-1",
-              styles.editLink
+              !showActions ? "flex items-center justify-around" : ""
             )}
           >
-            <span
-              className={cn("material-symbols-outlined", styles.editLinkIcon)}
+            <Link
+              href={listingsHref}
+              className={cn(
+                "booking-summary-card__title flex items-center gap-1",
+                styles.editLink
+              )}
             >
-              edit
-            </span>
-            Edit
-          </Link>
-        </div>
-      )}
+              <span
+                className={cn("material-symbols-outlined", styles.editLinkIcon)}
+              >
+                edit
+              </span>
+              Edit
+            </Link>
+          </div>
+        )}
+      </div>
 
       <BookingSummaryContent {...contentProps} />
     </div>

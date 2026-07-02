@@ -41,12 +41,7 @@ type BookingSummaryGroupedCartItemsProps = {
   listings: BookingSummaryListing[];
   onEditAddon: (item: CartItem) => void;
   onDeleteTarget: (target: BookingSummaryDeleteTarget) => void;
-  onRebookProduct: (
-    listingMeta: BookingSummaryListing | undefined,
-    firstItem: CartItem,
-    productLines: CartItem[],
-    bookingData: BookingData
-  ) => void;
+  onRebookProduct: (cartItem: CartItem) => void;
 };
 
 export function BookingSummaryGroupedCartItems({
@@ -189,32 +184,14 @@ export function BookingSummaryGroupedCartItems({
                     <div className="flex w-full items-center justify-between gap-2">
                       <h4 className={styles.cartItemTitle}>{productName}</h4>
                       {canEditProduct && (
-                        <BookNowPopup
-                          title={productName}
-                          maxGuests={editMaxGuests as number}
-                          units={popupUnits}
-                          locationName={productName}
-                          productId={productIdStr}
-                          petsAllowed={
-                            listingForProduct?.policy?.petsAllowed ?? true
-                          }
-                          onBook={(bookingData) =>
-                            onRebookProduct(
-                              listingForProduct,
-                              item,
-                              cartItems,
-                              bookingData
-                            )
-                          }
+                        <Button
+                          aria-label={t("edit")}
+                          type="button"
+                          variant={ButtonVariant.ICON}
+                          onClick={() => onRebookProduct(item)}
                         >
-                          <Button
-                            aria-label={t("edit")}
-                            type="button"
-                            variant={ButtonVariant.ICON}
-                          >
-                            <CartEditIcon className="booking-summary-card__icon-button" />
-                          </Button>
-                        </BookNowPopup>
+                          <CartEditIcon className="booking-summary-card__icon-button" />
+                        </Button>
                       )}
                     </div>
                     <div className="flex gap-2 items-center">

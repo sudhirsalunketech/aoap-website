@@ -151,6 +151,7 @@ export function EditCartItemDialog({
         })
       );
       if (response.meta.requestStatus === "fulfilled") {
+        showToast.success("Success", "Cart Item updated");
         setIsOpen(false);
       } else {
         resetCounter();
@@ -516,12 +517,7 @@ export function EditCartItemDialog({
           <CounterTipButton
             type="button"
             onClick={handleUpdate}
-            // onClick={handleBook}
-            // disabledReason={
-            //   !canBook
-            //     ? "No cabins are available to book for this listing."
-            //     : null
-            // }
+            disabledReason={isCartLoading ? "Updating..." : undefined}
             className={cn(
               "filter-apply-button"
               // !canBook && "opacity-50 cursor-not-allowed"

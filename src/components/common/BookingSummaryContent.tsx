@@ -1,31 +1,28 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { AlertCircle, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
+import { useState } from "react";
 import Image from "next/image";
 
 import AddonAddToCartPopup from "@/components/addons/AddonAddToCartPopup";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";
 import ConfirmationModal from "@/components/common/ConfirmationModal";
-import Checkbox from "@/components/common/form-fields/Checkbox";
 import { BookingSummaryGroupedCartItems } from "./BookingSummaryGroupedCartItems";
 import LoadingSpinner from "./LoadingSpinner";
 import { SummaryLineItem } from "@/components/cart";
-import { ShareCart } from "./cart";
+import { EditCartItemDialog, ShareCart } from "./cart";
 import { Divider } from "./Divider";
 import { BookingSummaryTaxTooltip } from "./BookingSummaryTaxTooltip";
 
 import { BookingSummaryContentProps } from "@/types/booking-summary";
 import styles from "./styles/BookingSummary.module.scss";
 import { cn, getCurrencyFormat } from "@/lib/utils";
+import { CartItem } from "@/types/cart";
 
 export function BookingSummaryContent({
   loading,
   cartItems,
-  remainingGuests,
-  skipRemainingGuests,
-  onSkipRemainingGuestsChange,
-  skipRemainingGuestsError,
   summarySubTotal,
   summaryTax,
   summaryTotal,
@@ -33,12 +30,12 @@ export function BookingSummaryContent({
   isProceeding,
   proceedDisabled,
   resolvedProceedButtonLabel,
+  isProceedHidden = false,
   mobileProceedButtonLabel,
   onProceedToPayment,
   listings,
   onEditAddon,
   onDeleteTarget,
-  onRebookProduct,
   deleteTarget,
   onCloseDeleteModal,
   onConfirmDelete,
@@ -51,6 +48,10 @@ export function BookingSummaryContent({
   onConfirmEditAddon,
 }: BookingSummaryContentProps) {
   const t = useTranslations("Listings");
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [selectedCartItem, setSelectedCartItem] = useState<CartItem | null>(
+    null
+  );
   return (
     <>
       {cartItems.length === 0 && !loading ? (
@@ -76,44 +77,11 @@ export function BookingSummaryContent({
               listings={listings}
               onEditAddon={onEditAddon}
               onDeleteTarget={onDeleteTarget}
-              onRebookProduct={onRebookProduct}
+              onRebookProduct={(item) => {
+                setSelectedCartItem(item);
+                setIsOpen(true);
+              }}
             />
-          )}
-
-          {remainingGuests > 0 && !skipRemainingGuests && (
-            <div className="p-3 additional-accommodation-required-container flex items-start gap-2">
-              <AlertCircle
-                className="flex-shrink-0 mt-0.5 text-red-500"
-                size={20}
-                strokeWidth={1.5}
-                aria-hidden
-              />
-              <p className="text-sm text-gray-800 additional-accommodation-required-text">
-                Additional Accommodation required for&nbsp;
-                <span>{remainingGuests} Remaining guests.</span>
-              </p>
-            </div>
-          )}
-
-          {remainingGuests > 0 && (
-            <div className="mb-4 flex flex-col gap-1">
-              <Checkbox
-                checked={skipRemainingGuests}
-                onChange={(checked) => onSkipRemainingGuestsChange(checked)}
-                label={t("skipRemainingGuests", { count: remainingGuests })}
-                className="flex items-start gap-2"
-                disabled={loading}
-                labelClassName="text-sm text-gray-700 cursor-pointer"
-                id="skip-remaining"
-              />
-              {skipRemainingGuestsError && (
-                <p className="text-sm text-red-600" role="alert">
-                  {t("remainingGuestsCheckboxError", {
-                    count: remainingGuests,
-                  })}
-                </p>
-              )}
-            </div>
           )}
 
           <Divider />
@@ -139,7 +107,12 @@ export function BookingSummaryContent({
           </div>
 
           <div className="space-y-5">
-            <div className="lg:flex justify-center xl:mb-5 hidden">
+            <div
+              className={cn(
+                "lg:flex justify-center xl:mb-5 hidden",
+                isProceedHidden && "hidden lg:hidden"
+              )}
+            >
               <CTAButtonV2
                 text={
                   isProceeding || loading
@@ -149,7 +122,7 @@ export function BookingSummaryContent({
                       : mobileProceedButtonLabel
                 }
                 className={cn(
-                  "w-9/10",
+                  "w-full",
                   styles.desktopProceedButton,
                   isProceeding
                     ? "opacity-70 cursor-not-allowed"
@@ -182,6 +155,12 @@ export function BookingSummaryContent({
         confirmLabel="Remove"
         cancelLabel="Cancel"
         icon={<Trash2 size={16} className="text-red-600" />}
+      />
+      <EditCartItemDialog
+        setCartItem={setSelectedCartItem}
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        cartItem={selectedCartItem}
       />
       <AddonAddToCartPopup
         open={editingAddonItem != null}

@@ -20,6 +20,8 @@ import {
   DisclaimerTitle,
 } from "@/components/common/disclaimer/Disclaimer";
 import { CartDeleteIcon } from "@/components/icons/CartDeleteIcon";
+import { CartItemCards } from "@/components/cart/CartItemCards";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 const ScenicFooterBlock = dynamic(
   () => import("@/components/common/ScenicFooterBlock"),
@@ -46,8 +48,6 @@ import { cn } from "@/lib/utils";
 import { CONFIG_KEYS } from "@/constants/configKeys";
 import { useConfigFlag, useConfigLoaded } from "@/hooks/useConfigFlag";
 import { useMounted } from "@/hooks/useMounted";
-import { CartItemCards } from "@/components/cart/CartItemCards";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 export default function CartPage() {
   const isMobile = useMobile();

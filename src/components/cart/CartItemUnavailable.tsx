@@ -60,7 +60,7 @@ export function CartItemUnavailable({
 
   const fetchUnits = useCallback(async () => {
     setIsListingLoading(true);
-    if (!item?.productCode) {
+    if (!item?.productCode || !isBooked) {
       return;
     }
 
@@ -82,6 +82,8 @@ export function CartItemUnavailable({
         });
         if (response.data.length === 0) {
           setIsEmpty(true);
+        } else {
+          setIsEmpty(false);
         }
       }
     } catch (e) {
@@ -92,8 +94,7 @@ export function CartItemUnavailable({
         message = e.response?.data?.message;
       }
 
-      showToast.error("Error", message);
-      debugLog.error(e);
+      debugLog.error(e, message);
     } finally {
       setIsListingLoading(false);
     }

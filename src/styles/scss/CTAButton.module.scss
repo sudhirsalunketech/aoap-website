@@ -32,6 +32,8 @@
   &:disabled {
     .iconWrapper {
       border: none;
+      opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 }

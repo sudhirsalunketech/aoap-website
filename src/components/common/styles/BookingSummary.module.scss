@@ -1,4 +1,4 @@
-@use "../../../styles/scss/variables" as *;
+@use "@/styles/scss/variables" as *;
 
 .bookingSummaryGuestsSection {
   color: $brand-black;
@@ -593,7 +593,7 @@
   color: $black;
 
   &:hover {
-    opacity: 0.88;
+    opacity: 0.6;
   }
 }
 
