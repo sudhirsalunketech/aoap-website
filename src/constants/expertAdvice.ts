@@ -7,7 +7,9 @@ export const EXPERT_ADVICE_MESSAGES = {
   email: "Please enter a valid email address (e.g., name@example.com)",
   phone: "Enter valid phone number (e.g. 1234567890)",
   requiredField: "Please select an item in the list.",
-  smsConsent: "You must accept Terms & Conditions",
+  smsConsent: "You must consent to receive SMS notifications to proceed.",
+  privacyConsent:
+    "You must agree to the Privacy Policy and Terms & Conditions.",
   lettersOnly: "Only letters allowed",
   numbersOnly: "Only numbers allowed",
 } as const;

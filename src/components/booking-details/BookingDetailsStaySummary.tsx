@@ -11,8 +11,10 @@ import BookingUnits from "./BookingUnits";
 // Utils / Constants / Types
 import { AOAP_MAP_LINK } from "@/lib/constants/common";
 import { CONTACT_INFO } from "@/lib/constants/contact";
-import { cn, getDateFormat, pluralize } from "@/lib/utils";
+import showToast from "@/lib/toast";
+import { cn, getDateFormat, openUrlWithFallback, pluralize } from "@/lib/utils";
 import type { BookingConfirmationUnit } from "@/types/booking-details";
+import { ContactAction } from "@/types/contact";
 import { DateFormat } from "@/types/utils";
 
 type BookingDetailsStaySummaryProps = {
@@ -31,6 +33,41 @@ export default function BookingDetailsStaySummary({
   units,
 }: BookingDetailsStaySummaryProps) {
   const router = useRouter();
+
+  const handleContactAction = (
+    action: ContactAction | undefined,
+    actionValue: string | undefined
+  ) => {
+    if (!action || !actionValue) return;
+
+    if (action === ContactAction.Redirection) {
+      window.open(actionValue, "_blank", "noopener,noreferrer");
+      return;
+    }
+    const isCall = action === "call";
+    openUrlWithFallback(actionValue, {
+      onSuccess: () => {
+        showToast.success("Success!", `${isCall ? "Dialer" : "Email"} opened!`);
+      },
+      onFallback: () => {
+        if (isCall) {
+          showToast.error(
+            "No App Found",
+            `No calling app found. Please dial ${CONTACT_INFO.phone.display}.`
+          );
+        } else {
+          window.open(
+            `https://mail.google.com/mail/?view=cm&fs=1&to=${actionValue}`,
+            "_blank"
+          );
+          showToast.success(
+            "Opening Email",
+            "Gmail has been opened in your browser."
+          );
+        }
+      },
+    });
+  };
   return (
     <div className={styles.deafultCard}>
       <h3 className={styles.cardHeader}>Stay Summary</h3>
@@ -78,9 +115,36 @@ export default function BookingDetailsStaySummary({
             />
           </div>
           <div className="flex flex-col gap-3 p-4 bg-white">
-            <ContactDetailRow Icon={MapPin} text={CONTACT_INFO.address.full} />
-            <ContactDetailRow Icon={MailIcon} text={CONTACT_INFO.email} />
-            <ContactDetailRow Icon={Phone} text={CONTACT_INFO.phone.display} />
+            <ContactDetailRow
+              Icon={MapPin}
+              text={CONTACT_INFO.address.full}
+              onClick={() => {
+                handleContactAction(
+                  ContactAction.Redirection,
+                  `${AOAP_MAP_LINK}`
+                );
+              }}
+            />
+            <ContactDetailRow
+              Icon={MailIcon}
+              text={CONTACT_INFO.email}
+              onClick={() =>
+                handleContactAction(
+                  ContactAction.Email,
+                  `tel:${CONTACT_INFO.email}`
+                )
+              }
+            />
+            <ContactDetailRow
+              Icon={Phone}
+              text={CONTACT_INFO.phone.display}
+              onClick={() =>
+                handleContactAction(
+                  ContactAction.Call,
+                  `tel:${CONTACT_INFO.phone.display}`
+                )
+              }
+            />
           </div>
           <div
             className={

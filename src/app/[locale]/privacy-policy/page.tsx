@@ -464,7 +464,7 @@ const PrivacyPrioritySection = () => {
               <div className={subheadingClass}>5. Opt-In Method.</div>
               <p>
                 Customers may opt in for SMS messaging from AOAP Operations LLC
-                through intake forms available on our website
+                through intake forms available on our website {""}
                 <Link
                   href="https://aoapark.com"
                   target="_blank"

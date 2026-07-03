@@ -82,7 +82,7 @@ export const expertAdviceSchema = z.object({
     message: EXPERT_ADVICE_MESSAGES.smsConsent,
   }),
   privacyConsent: z.boolean().refine((value) => value === true, {
-    message: EXPERT_ADVICE_MESSAGES.requiredField,
+    message: EXPERT_ADVICE_MESSAGES.privacyConsent,
   }),
 });
 

@@ -225,7 +225,7 @@ function NewsletterBox() {
             name="privacyConsent"
             control={control}
             render={({ field }) => (
-              <div className="relative w-full">
+              <div className="relative w-full flex items-center">
                 <label className="relative pl-5 block text-white leading-3.5">
                   <input
                     type="checkbox"

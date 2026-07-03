@@ -119,8 +119,33 @@
   }
   & .inputWrappers {
     width: 30em;
+
     & .innerWrapper:first-child {
       padding-bottom: 3em;
+    }
+
+    & input[type="text"] {
+      flex: none;
+      height: 2.625rem;
+      min-height: 2.625rem;
+      box-sizing: border-box;
+
+      &::placeholder {
+        color: $placeholder-gray;
+        opacity: 1;
+      }
+    }
+
+    & .timePickerButton {
+      height: 2.625rem !important;
+      min-height: 2.625rem !important;
+      padding: 8px 12px !important;
+      font-size: 1rem !important;
+      font-family: inherit !important;
+      line-height: 1.4 !important;
+      box-sizing: border-box;
+      box-shadow: none !important;
+      border-radius: 8px !important;
     }
   }
   & .btnWrapper {
@@ -510,6 +535,30 @@
 
       & .innerWrapper:first-child {
         padding-bottom: 1.4em;
+      }
+
+      & input[type="text"] {
+        flex: none;
+        height: 2.625rem;
+        min-height: 2.625rem;
+        box-sizing: border-box;
+
+        &::placeholder {
+          color: $placeholder-gray;
+          opacity: 1;
+        }
+      }
+
+      & .timePickerButton {
+        height: 2.625rem !important;
+        min-height: 2.625rem !important;
+        padding: 8px 12px !important;
+        font-size: 1rem !important;
+        font-family: inherit !important;
+        line-height: 1.4 !important;
+        box-sizing: border-box;
+        box-shadow: none !important;
+        border-radius: 8px !important;
       }
     }
 

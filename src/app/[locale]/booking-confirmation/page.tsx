@@ -696,6 +696,7 @@ const BookingConfirmationContent = () => {
                                     value={field.value}
                                     onChange={field.onChange}
                                     placeholder="Select time"
+                                    buttonClassName={styles.timePickerButton}
                                   />
                                 )}
                               />
