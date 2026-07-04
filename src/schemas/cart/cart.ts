@@ -17,4 +17,31 @@ export const cartItemUpdateSchema = z.object({
   }),
 });
 
+export const cartPricingComparisonItemSchema = z.object({
+  cartItemId: z.string(),
+  priceComparison: z.object({
+    hasPriceChanged: z.boolean(),
+    oldUnitPrice: z.number(),
+    newUnitPrice: z.number(),
+    priceDifference: z.number(),
+    oldTotalPrice: z.number(),
+    newTotalPrice: z.number(),
+    totalDifference: z.number(),
+  }),
+});
+
+export type CartPricingComparisonDataItem = z.input<
+  typeof cartPricingComparisonItemSchema
+>;
+
+export const cartPricingComparisonSchema = z.object({
+  hasAnyPriceChange: z.boolean(),
+  itemsWithPriceChange: z.number(),
+  items: z.array(cartPricingComparisonItemSchema),
+});
+
+export type CartPricingComparisonData = z.input<
+  typeof cartPricingComparisonSchema
+>;
+
 export type CartItemUpdatePayload = z.infer<typeof cartItemUpdateSchema>;

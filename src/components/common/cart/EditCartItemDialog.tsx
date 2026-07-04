@@ -10,19 +10,15 @@ import {
   useMemo,
   useState,
 } from "react";
-import { DayPicker } from "react-day-picker";
 
 import { Dialog, DialogTitle, DialogContent } from "@/components/ui/dialog";
-import calendarStyles from "@/components/ui/styles/BookingCalendar.module.scss";
 import styles from "@/components/common/styles/BookNowPopup.module.scss";
 import { ShoppingCart } from "@/components/icons/ShoppingCart";
-import { CounterTipButton } from "@/components/common/CounterTipButton";
 import { CounterInput } from "@/components/common/CounterInput";
-import { BookingCalendarMonthCaption } from "@/components/ui/BookingCalendar";
-import { CommonPopover } from "@/components/common/CommonPopover";
-import CalendarDaysIcon from "@/components/icons/CalendarDaysIcon";
 import { Button } from "@/components/ui/Button";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
+import { RangeDatePicker } from "@/components/common/RangeDatePicker";
+import CTAButtonV2 from "@/components/common/CTAButtonV2";
 
 import {
   BookingModalCounter,
@@ -31,10 +27,10 @@ import {
 } from "@/types/cart";
 import editStyles from "./EditCartItemDialog.module.scss";
 import {
+  canIncrementGuests,
   cn,
   debugLog,
   getDateFormat,
-  getDateRangeInWords,
   getTodaysDate,
   pluralize,
 } from "@/lib/utils";
@@ -210,7 +206,11 @@ export function EditCartItemDialog({
     });
   }, [cartItem]);
 
-  const canIncreaseGuests = adultCount + childCount < maxGuests;
+  const canIncreaseGuests = canIncrementGuests(
+    adultCount,
+    childCount,
+    maxGuests
+  );
 
   useEffect(() => {
     if (isOpen) {
@@ -230,6 +230,7 @@ export function EditCartItemDialog({
         from: itemStartDate,
         to: itemEndDate,
       });
+      setUnits([]);
     }
   }, [itemStart, itemEnd]);
 
@@ -307,56 +308,21 @@ export function EditCartItemDialog({
                     <label className="mb-1 inline-block">
                       Stay Dates<span className="text-(--error-red)">*</span>
                     </label>
-                    <CommonPopover
-                      triggerProps={{ asChild: true }}
-                      trigger={
-                        <Button
-                          variant={ButtonVariant.OUTLINE}
-                          className="rounded-lg border-border justify-between w-full lg:min-w-xs"
-                        >
-                          {!bookingDateRange?.from && !bookingDateRange?.to
-                            ? "Select A Date"
-                            : getDateRangeInWords(
-                                bookingDateRange?.from,
-                                bookingDateRange?.to
-                              )}
-                          <CalendarDaysIcon className="size-5" />
-                        </Button>
-                      }
-                      contentClassName="rounded-4xl"
-                    >
-                      <div className="p-5 flex justify-center overflow-x-visible">
-                        <DayPicker
-                          mode="range"
-                          selected={inputDateRange}
-                          onSelect={(inputDateRange) => {
-                            if (
-                              inputDateRange &&
-                              inputDateRange.from &&
-                              inputDateRange.to
-                            ) {
-                              setInputDateRange({
-                                from: inputDateRange.from,
-                                to: inputDateRange.to,
-                              });
-                            }
-                          }}
-                          numberOfMonths={2}
-                          disabled={{ before: today }}
-                          defaultMonth={bookingDateRange?.from || today}
-                          weekStartsOn={1}
-                          formatters={{
-                            formatWeekdayName: (date: Date) =>
-                              getDateFormat(date, DateFormat.WEEKDAY_IN_WORDS),
-                          }}
-                          className={calendarStyles.dayPicker}
-                          hideNavigation
-                          components={{
-                            MonthCaption: BookingCalendarMonthCaption,
-                          }}
-                        />
-                      </div>{" "}
-                    </CommonPopover>
+                    <RangeDatePicker
+                      dateRange={inputDateRange}
+                      onSelect={(inputDateRange) => {
+                        if (
+                          inputDateRange &&
+                          inputDateRange.from &&
+                          inputDateRange.to
+                        ) {
+                          setInputDateRange({
+                            from: inputDateRange.from,
+                            to: inputDateRange.to,
+                          });
+                        }
+                      }}
+                    />
                   </div>
 
                   <Button
@@ -517,27 +483,18 @@ export function EditCartItemDialog({
           >
             Cancel
           </Button>
-          <CounterTipButton
-            type="button"
+
+          <CTAButtonV2
+            text={isCartLoading ? "Updating..." : "Update"}
             onClick={handleUpdate}
-            disabledReason={isCartLoading ? "Updating..." : undefined}
-            className={cn(
-              "filter-apply-button"
-              // !canBook && "opacity-50 cursor-not-allowed"
-            )}
-          >
-            <span>Update</span>
-            <div className="filter-apply-button-icon">
-              <Image
-                src="/icons/orange-circle-arrow.svg"
-                alt="Arrow in circle"
-                width={28}
-                height={28}
-                className="w-7 h-7"
-                unoptimized
-              />
-            </div>
-          </CounterTipButton>
+            disabled={units.length === 0 || isCartLoading}
+            showAnimation
+            textClassName="base-text !py-1 text-center"
+            className="!min-h-fit min-w-35 disabled:opacity-60"
+            iconSrc="/icons/arrow_forward.svg"
+            iconClassName={`${styles.ctaIcon} !text-white`}
+            iconWrapperClassName={`${styles.ctaIconWrapper} !mr-1`}
+          />
         </div>
       </DialogContent>
     </Dialog>

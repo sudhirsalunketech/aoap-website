@@ -1,5 +1,4 @@
 import axiosAPI from "@/lib/api/axios";
-import { getFromLocalStorage } from "@/lib/utils";
 import { CartCountAPIResponse } from "@/types/cart";
 
 export const cartRequests = {
@@ -7,5 +6,8 @@ export const cartRequests = {
     return (await axiosAPI.get(
       `/cart/${cartId}/count`
     )) as CartCountAPIResponse;
+  },
+  async getPricingComparison(cartId: string) {
+    return await axiosAPI.get(`/cart/${cartId}/pricing-comparison`);
   },
 };

@@ -591,3 +591,11 @@ export const buildListingLinkUsingSummary = (
 
   return `/listings?${query.toString()}`;
 };
+
+export function canIncrementGuests(
+  adults: number,
+  children: number,
+  maxGuests: number
+) {
+  return adults + children < maxGuests;
+}

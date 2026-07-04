@@ -1,0 +1,22 @@
+@use "@/styles/scss/variables" as *;
+@use "@/styles/scss/mixins" as *;
+
+.priceChangeValue {
+  --font-size: #{$text-base};
+  font-size: var(--font-size);
+}
+
+.newPriceValue {
+  --font-size: #{$text-lg};
+  font-size: var(--font-size);
+}
+
+@include respond-to-scaled-xl {
+  .priceChangeValue {
+    --font-size: #{$text-lg};
+  }
+
+  .newPriceValue {
+    --font-size: #{$text-xl};
+  }
+}

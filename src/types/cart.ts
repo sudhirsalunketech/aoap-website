@@ -1,4 +1,5 @@
 import { CatalogProduct, Unit } from "@/lib/api/catalogs";
+import { CartPricingComparisonData } from "@/schemas/cart";
 
 export type CartGuestAttribute = {
   adult?: number;
@@ -117,4 +118,10 @@ export type CartCountAPIResponse = {
   data?: {
     cartCount: number;
   };
+};
+
+export type CartPricingComparisonResponse = {
+  status: boolean;
+  message?: string;
+  data?: CartPricingComparisonData;
 };

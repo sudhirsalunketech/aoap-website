@@ -796,7 +796,6 @@ export default function ListingCard({
                   units={units}
                   locationName={title}
                   productId={id.toString()}
-                  petsAllowed={policy?.petsAllowed ?? true}
                   onBook={handleBook}
                 >
                   <Button

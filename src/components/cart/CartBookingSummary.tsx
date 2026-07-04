@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { SummaryLineItem } from "./SummaryLineItem";
 import { CartBookingSummaryHeading } from "./CartBookingSummaryHeading";
 import CTAButtonV2 from "@/components/common/CTAButtonV2";

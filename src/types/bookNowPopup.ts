@@ -8,8 +8,6 @@ export type BookNowPopupProps = {
   units: Unit[];
   locationName: string;
   productId?: string;
-  /** Listing policy: pets only allowed when true (defaults true if unknown). */
-  petsAllowed?: boolean;
   onBook?: (bookingData: BookingData) => void | Promise<void>;
 };
 

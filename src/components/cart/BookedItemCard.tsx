@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Dot, Moon, Users } from "lucide-react";
+import { CalendarDays, Moon, Users } from "lucide-react";
 import { ReactNode } from "react";
 
 import { Button } from "@/components/ui/Button";
@@ -87,7 +87,7 @@ export function BookedItemCard({
           className={styles.productImage}
         />
 
-        <div className="flex flex-col gap-2.5 w-4/6 xl:w-full lg:w-4/6">
+        <div className="flex flex-col gap-2.5 w-4/6 md:w-full xl:w-full lg:w-4/6">
           <div className="flex items-start justify-between gap-3">
             <h3
               className={`${styles.title} font-medium text-brand-black truncate`}
