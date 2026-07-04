@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FAQCategory } from "../../lib/constants/faq-data";
+import { FAQCategory } from "@/types/faq";
 
 interface FaqSidebarProps {
   categories: FAQCategory[];

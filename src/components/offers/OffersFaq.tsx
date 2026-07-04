@@ -10,8 +10,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import type { FAQItem } from "@/lib/constants/faq-data";
+
 import { offersFaqCategories } from "@/lib/constants/offers-faq-data";
+import type { FAQItem } from "@/types/faq";
 
 // Two-column accordion layout for offers page
 const OffersAccordionFAQ: React.FC<{ items: FAQItem[] }> = ({ items }) => {

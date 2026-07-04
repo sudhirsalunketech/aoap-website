@@ -1,12 +1,17 @@
 "use client";
 
+import Image from "next/image";
+import { useEffect, useMemo, useRef, useState } from "react";
+
 import AccordionFAQ from "@/components/faqs/AccordionFAQ";
 import FaqSearch from "@/components/faqs/FaqSearch";
 import FaqSidebar from "@/components/faqs/FaqSidebar";
-import { faqCategories } from "@/lib/constants/faq-data";
-import { FAQCategory } from "@/lib/constants/faq-data";
-import { useEffect, useRef, useState, useMemo } from "react";
-import Image from "next/image";
+
+import {
+  faqCategories,
+  getFaqAnswerSearchText,
+} from "@/lib/constants/faq-data";
+import type { FAQCategory, FaqPageCategory } from "@/types/faq";
 
 export default function FaqInteractiveSection() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -38,12 +43,11 @@ export default function FaqInteractiveSection() {
       return faqCategories;
     }
 
-    const filtered: FAQCategory[] = faqCategories
+    const filtered: FaqPageCategory[] = faqCategories
       .map((category) => {
         const filteredItems = category.items.filter((item) => {
           const questionLower = item.question.toLowerCase();
-          const answerLower =
-            typeof item.answer === "string" ? item.answer.toLowerCase() : "";
+          const answerLower = getFaqAnswerSearchText(item.answer).toLowerCase();
           const combinedText = `${questionLower} ${answerLower}`;
           return searchWords.every((word) => combinedText.includes(word));
         });
@@ -56,7 +60,7 @@ export default function FaqInteractiveSection() {
         }
         return null;
       })
-      .filter((cat): cat is FAQCategory => cat !== null);
+      .filter((cat): cat is FaqPageCategory => cat !== null);
 
     return filtered;
   }, [searchQuery]);
@@ -104,7 +108,7 @@ export default function FaqInteractiveSection() {
           <div className="hidden md:block md:sticky md:top-24 md:self-start">
             <FaqSearch value={searchQuery} onChange={setSearchQuery} />
             <FaqSidebar
-              categories={faqCategories}
+              categories={faqCategories as FAQCategory[]}
               onNavigate={handleNavigate}
               activeId={activeSection}
             />

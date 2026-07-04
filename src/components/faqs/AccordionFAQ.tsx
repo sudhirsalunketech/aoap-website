@@ -1,5 +1,9 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+import React, { type ReactNode } from "react";
+
 import {
   Accordion,
   AccordionContent,
@@ -7,8 +11,48 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-import Image from "next/image";
-import React, { type ReactNode } from "react";
+import type { FaqListAnswer } from "@/types/faq";
+
+const answerTextClass =
+  "font-[poppins] text-base font-normal leading-[1.6] text-black";
+
+function isFaqListAnswer(answer: unknown): answer is FaqListAnswer {
+  return (
+    typeof answer === "object" &&
+    answer !== null &&
+    "listItems" in answer &&
+    "introduction" in answer
+  );
+}
+
+function FaqListAnswerContent({ answer }: { answer: FaqListAnswer }) {
+  const { paragraph } = answer;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <p className={answerTextClass}>{answer.introduction}</p>
+
+      <ul className={`${answerTextClass} my-2 list-disc space-y-1 pl-5`}>
+        {answer.listItems.map((item) => (
+          <li key={item.heading}>
+            <strong>{item.heading}</strong> – {item.description}
+          </li>
+        ))}
+      </ul>
+
+      <p className={answerTextClass}>
+        {paragraph.openingText}
+        <Link
+          href={paragraph.linkUrl}
+          className="font-bold text-black underline hover:opacity-80"
+        >
+          {paragraph.linkLabel}
+        </Link>
+        {paragraph.closingText}
+      </p>
+    </div>
+  );
+}
 
 /**
  * Splits text by **bold** markers and returns React elements.
@@ -30,9 +74,17 @@ function formatBoldInText(text: string): ReactNode {
 /**
  * Handles the logic for splitting strings into multiple <p> tags.
  */
-export function FaqAnswerBody({ answer }: { answer: string | ReactNode }) {
+export function FaqAnswerBody({
+  answer,
+}: {
+  answer: string | FaqListAnswer | ReactNode;
+}) {
+  if (isFaqListAnswer(answer)) {
+    return <FaqListAnswerContent answer={answer} />;
+  }
+
   if (typeof answer !== "string") {
-    return <>{answer}</>; // If it's already JSX, just render it[cite: 1]
+    return <>{answer}</>;
   }
 
   // Split by double newlines or single newlines to ensure paragraphs break[cite: 1]
@@ -60,7 +112,7 @@ export function FaqAnswerBody({ answer }: { answer: string | ReactNode }) {
 interface AccordionFAQProps {
   items: Array<{
     question: string;
-    answer: string | React.ReactNode;
+    answer: string | FaqListAnswer | React.ReactNode;
   }>;
   showHelpIcon?: boolean;
   value?: string;

@@ -1,4 +1,4 @@
-import type { FAQCategory } from "./faq-data";
+import type { FAQCategory } from "@/types/faq";
 
 // FAQs specifically for the Offers / Free Fishing Charter page
 export const offersFaqCategories: FAQCategory[] = [

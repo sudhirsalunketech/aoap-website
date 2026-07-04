@@ -10,8 +10,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import type { FAQItem } from "@/lib/constants/faq-data";
+
 import { shootingFaqCategories } from "@/lib/constants/shootingFaqData";
+import type { FAQItem } from "@/types/faq";
 
 const createSectionObserver = (
   onSectionIntersect: (id: string) => void

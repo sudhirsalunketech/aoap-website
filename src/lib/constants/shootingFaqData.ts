@@ -1,4 +1,4 @@
-import type { FAQCategory } from "./faq-data";
+import type { FAQCategory } from "@/types/faq";
 
 export const shootingFaqCategories: FAQCategory[] = [
   {
