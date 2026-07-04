@@ -177,7 +177,7 @@ export default function BookingSummary({
       }
       const response = await fetchActivitiesAddonsList({
         activityDate: checkIn || undefined,
-        subCategoryCodes: ["ADD_ON"],
+        subCategoryCodes: ["ADD_ON", "EXTERNAL_ACTIVITIES"],
       });
       const checkoutHref = currentQueryString
         ? `/checkout-page?${currentQueryString}`
